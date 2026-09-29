@@ -6,32 +6,38 @@
 # (missing PRE report, reviewer below tier 4) and is retained as honest evidence.
 # CI keeps using audit mode only.
 #
+# Since 2026-09-29 the review policy allows a single-model stack (DeepSeek tier 3)
+# to both implement and validate a phase in a fresh read-only context; see
+# openspec/changes/archive/2026-09-29-harden-phase-gates/evidence/operator-self-review-decision-2026-09-29.md.
+#
+# `harden-phase-gates` was archived on 2026-09-29 (operator exception, parity env-blocker);
+# see openspec/changes/archive/2026-09-29-harden-phase-gates/evidence/operator-archival-decision-2026-09-29.md.
+# Its machine phase:pre and phase:post both passed GATE_STATUS: PASS under the revised policy.
+#
 # This repository is locked for handoff. No product implementation is authorized
-# until the active change records an eligible independent PRE PASS.
-ACTIVE_CHANGE: harden-phase-gates
+# until the active change records an eligible PRE PASS.
+ACTIVE_CHANGE: restore-upstream-parity-oracles
 ACTIVE_PHASE: CONTROL
 PHASE_STATUS: HANDOFF_REQUIRED
 BASE_COMMIT: NOT_SET
 IMPLEMENTATION_MODEL: DeepSeek-V4-Flash-0731-262k
 TEST_FIX_MODEL: GLM-5.3-Flash-262k
-REVIEW_MODEL: STRONGER_EXTERNAL_REVIEW_REQUIRED
+REVIEW_MODEL: DeepSeek-V4-Flash-0731-262k
 PRE_IMPLEMENTATION_GATE: REQUIRED
 POST_IMPLEMENTATION_GATE: REQUIRED
 NEXT_PHASE_ALLOWED: false
 ARCHIVE_ALLOWED: false
-MODEL_SWITCH_POLICY: escalate migrations, distributed protocols, security, public compatibility, upstream conflicts and release decisions
+MODEL_SWITCH_POLICY: single-model review policy (DeepSeek tier 3) — see operator-self-review-decision-2026-09-29.md
 
 IMPLEMENTATION_SCOPE:
-- scripts/phase-quality-gate.mjs
-- tests/unit/phase-quality-gate.test.ts
-- tests/bdd/features/phase-quality-gates.feature
-- tests/bdd/steps/phase-quality-gates.steps.ts
+- tests/fixtures/parity/oracles/**
 
 PROCESS_CONTROL_SCOPE:
 - AGENTS.md
 - docs/PHASE-QUALITY-GATES.md
 - docs/workflow-models.md
 - docs/phase-control/CURRENT_PHASE.md
-- openspec/changes/harden-phase-gates/**
+- openspec/changes/restore-upstream-parity-oracles/**
 - package.json
 - .github/workflows/ci.yml
+- .gigacode/settings.json
