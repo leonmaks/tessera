@@ -87,3 +87,49 @@ Baseline inspected: `upstream/baseline.json`, commit `be800f171172c259d4dd942346
 Baseline inspected: `upstream/baseline.json`, commit `be800f171172c259d4dd942346e4d247a0783738`, status `PINNED`. The pinned upstream [`libs/src/LSPlugin.ts`](https://github.com/logseq/logseq/blob/be800f171172c259d4dd942346e4d247a0783738/libs/src/LSPlugin.ts) defines `IDBProxy.q`, `customQuery`, `datascriptQuery`, `onChanged`; semantic `IEditorProxy` block methods; and an executable command registry. It also defines the command placements targeted by this bounded facade. The TypeScript implementation is independently authored around injected semantic ports, does not import a database package, projects public UUID-addressed facts, and catches post-commit handler failures without changing the already committed operation.
 
 `tests/fixtures/parity/plugins/command-execution.scenario.json` is validated by the shared compatibility scenario schema and executed through the plugin host candidate against an explicit test double. Pinned executable upstream adapter: **UNAVAILABLE** — reports set `compatible: false`; no upstream parity claim is made.
+
+## 2026-09-29 Parity oracles and local environment
+
+Follow-up record for `restore-upstream-parity-oracles`. The pinned checkout
+`be800f171172c259d4dd942346e4d247a0783738` is provisioned in the ignored `.reference/logseq`.
+To execute the reference side on this host the operator approved user-scoped mitigations for a
+corporate MITM root that breaks outbound TLS revocation:
+
+- User-scoped PKCS12 truststore (`user-bb-truststore.p12`) plus `-Dcom.sun.net.ssl.checkRevocation=false`
+  let native `bb` resolve its `:pods {clj-kondo/clj-kondo}` metadata once; the pod is cached
+  under `~/.babashka/pods` and the DB-side runtime then works offline.
+- `GIT_SSL_CAINFO=sberca-user-bb.pem` lets `git` clone the pinned `deps.edn` git deps
+  (`logseq/datascript`, `lambdaisland/glogi`) into `~/.gitlibs`.
+- These are process/worktree-local settings, not global trust changes; see
+  `openspec/changes/restore-upstream-parity-oracles/evidence/`.
+
+Provisioning step for the oracle copies (reproducible on any populated checkout at the pinned
+SHA with normal TLS):
+
+```text
+# db-side oracle (canonical + checkout runtime)
+cp tests/fixtures/parity/oracles/tessera_phase04_oracle.cljs \
+   .reference/logseq/deps/db/script/tessera_phase04_oracle.cljs
+# parser-side oracle (blocked; see below) would copy the same way into
+# .reference/logseq/deps/graph-parser/script/tessera_parser_oracle.cljs
+```
+
+DB-side Phase 04 differential evidence is reproducible on this host:
+`tests/parity/properties-classes.test.ts` and `tests/parity/tasks-journals.test.ts` pass against
+the independently authored `tessera_phase04_oracle.cljs` with `compatible: true` and
+`evidence: upstream-execution`. The oracle builds a journal for 2026-09-20 via
+`sqlite-build/create-blocks`, checks day-canonical identity with `db/get-journal-page-by-day`,
+preserves a numeric `:user.property/rating` value, and observes `:logseq.property/status.doing`
+and the build-time class-cycle rejection.
+
+The `deps/graph-parser` parser-oracle path is NOT reproducible here: native `bb`'s Maven
+(aether) resolver ignores `-Djavax.net.ssl.trustStore`, so each unresolved transitive Maven
+descriptor reaches `repo1.maven.org` and fails PKIX. A manual `.m2` prefetch (per operator
+direction) advanced through `cljs-bean`, `promesa`, `rewrite-edn`, `baldr`, `tools.reader`,
+`spec.alpha`, `core.specs.alpha`, `transit-clj`, `jackson-core`, `msgpack-core`, `ordered`,
+`datascript-transit`, `transit-cljs`, `persistent-sorted-set`, `extend-clj` plus parent poms,
+but the graph does not close (e.g. `jaxb-api` &rarr; `jaxb-api-parent`) and the fetch loop hit
+its iteration limit. `tests/parity/parser-references.test.ts` therefore still reports
+`UPSTREAM_PARSER_ORACLE_MISSING`. Authoring the parser oracle unexecuted would risk emitting
+unvalidated reference output, so this is recorded as an environment blocker rather than an
+output claim; it is not relabelled as compatibility evidence.
