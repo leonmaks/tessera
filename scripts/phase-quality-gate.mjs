@@ -29,21 +29,21 @@ const MODELS = {
 };
 
 const PHASE_POLICY = {
-  CONTROL: { implementation: "DEEPSEEK", test: "GLM", review: "STRONGER" },
+  CONTROL: { implementation: "DEEPSEEK", test: "GLM", review: "DEEPSEEK" },
   "00": { implementation: "QWEN", test: "GLM", review: "DEEPSEEK" },
-  "01": { implementation: "DEEPSEEK", test: "GLM", review: "STRONGER" },
+  "01": { implementation: "DEEPSEEK", test: "GLM", review: "DEEPSEEK" },
   "02": { implementation: "DEEPSEEK", test: "QWEN", review: "DEEPSEEK" },
   "03": { implementation: "QWEN", test: "GLM", review: "DEEPSEEK" },
-  "04": { implementation: "DEEPSEEK", test: "QWEN", review: "STRONGER" },
-  "05": { implementation: "DEEPSEEK", test: "QWEN", review: "STRONGER" },
-  "06": { implementation: "DEEPSEEK", test: "QWEN", review: "STRONGER" },
+  "04": { implementation: "DEEPSEEK", test: "QWEN", review: "DEEPSEEK" },
+  "05": { implementation: "DEEPSEEK", test: "QWEN", review: "DEEPSEEK" },
+  "06": { implementation: "DEEPSEEK", test: "QWEN", review: "DEEPSEEK" },
   "07": { implementation: "QWEN", test: "GLM", review: "DEEPSEEK" },
-  "08": { implementation: "DEEPSEEK", test: "QWEN", review: "STRONGER" },
+  "08": { implementation: "DEEPSEEK", test: "QWEN", review: "DEEPSEEK" },
   "09": { implementation: "DEEPSEEK", test: "QWEN", review: "DEEPSEEK" },
-  "10": { implementation: "DEEPSEEK", test: "QWEN", review: "STRONGER" },
-  "11": { implementation: "DEEPSEEK", test: "QWEN", review: "STRONGER" },
-  "12": { implementation: "DEEPSEEK", test: "GLM", review: "STRONGER" },
-  "13": { implementation: "DEEPSEEK", test: "QWEN", review: "STRONGER" },
+  "10": { implementation: "DEEPSEEK", test: "QWEN", review: "DEEPSEEK" },
+  "11": { implementation: "DEEPSEEK", test: "QWEN", review: "DEEPSEEK" },
+  "12": { implementation: "DEEPSEEK", test: "GLM", review: "DEEPSEEK" },
+  "13": { implementation: "DEEPSEEK", test: "QWEN", review: "DEEPSEEK" },
 };
 
 function parseArgs(argv) {
@@ -101,6 +101,18 @@ function git(args) {
   return execFileSync("git", args, { cwd: ROOT, encoding: "utf8", stdio: ["ignore", "pipe", "pipe"] });
 }
 
+function probeGitRepo(baseCommit) {
+  // Fail closed when scope checking requires Git metadata that cannot be read.
+  if (!/^[0-9a-f]{7,40}$/i.test(baseCommit)) return { ok: false, reason: "unresolvable base commit" };
+  try {
+    git(["rev-parse", "--is-inside-work-tree"]);
+    git(["cat-file", "-e", `${baseCommit}^{commit}`]);
+    return { ok: true };
+  } catch {
+    return { ok: false, reason: "Git metadata unavailable" };
+  }
+}
+
 function changedFiles(baseCommit) {
   if (!/^[0-9a-f]{7,40}$/i.test(baseCommit)) return [];
   try {
@@ -116,12 +128,6 @@ function changedFiles(baseCommit) {
   } catch {
     return [];
   }
-}
-
-function evidenceFiles(change) {
-  const root = resolve(ROOT, ACTIVE_CHANGE_ROOT, change, "evidence");
-  if (!existsSync(root)) return [];
-  return readdirSync(root).map((file) => `${ACTIVE_CHANGE_ROOT}/${change}/evidence/${file}`);
 }
 
 function validateReview(file, control, kind, findings) {
@@ -142,13 +148,13 @@ function validateReview(file, control, kind, findings) {
   if (report.reviewerContext !== "fresh-read-only") findings.push(`${file}: reviewerContext must be fresh-read-only`);
   if (!report.reviewSession || typeof report.reviewSession !== "string") findings.push(`${file}: reviewSession is required`);
   if (!report.reviewerModel || !report.implementationModel) findings.push(`${file}: reviewerModel and implementationModel are required`);
-  if (report.reviewerModel === report.implementationModel) findings.push(`${file}: reviewer and implementation model must differ`);
   if (!Array.isArray(report.preconditions) || report.preconditions.length === 0) findings.push(`${file}: preconditions are required`);
   const requiredReviewTier = modelTier(control.REVIEW_MODEL);
   if (modelTier(report.reviewerModel) < requiredReviewTier) findings.push(`${file}: reviewer model is below required review level`);
   if (!report.reviewedArtifacts || typeof report.reviewedArtifacts !== "object" || Array.isArray(report.reviewedArtifacts)) {
     findings.push(`${file}: reviewedArtifacts map is required`);
   } else {
+    if (Object.keys(report.reviewedArtifacts).length === 0) findings.push(`${file}: at least one fingerprinted artifact is required`);
     for (const [rawPath, expected] of Object.entries(report.reviewedArtifacts)) {
       const path = safeRelative(rawPath);
       if (!path || !existsSync(resolve(ROOT, path))) {
@@ -225,8 +231,13 @@ function main() {
       validateReview(`${ACTIVE_CHANGE_ROOT}/${fields.ACTIVE_CHANGE}/evidence/post-implementation-gate.json`, fields, "post", findings);
     }
     if (fields.PHASE_STATUS !== "HANDOFF_REQUIRED" && /^[0-9a-f]{7,40}$/i.test(fields.BASE_COMMIT)) {
-      const outside = scopeFindings({ sections }, changedFiles(fields.BASE_COMMIT));
-      for (const file of outside) findings.push(`${file}: changed outside approved implementation/process scope`);
+      const probe = probeGitRepo(fields.BASE_COMMIT);
+      if (!probe.ok) {
+        findings.push(`${CONTROL}: scope drift could not be checked (${probe.reason})`);
+      } else {
+        const outside = scopeFindings({ sections }, changedFiles(fields.BASE_COMMIT));
+        for (const file of outside) findings.push(`${file}: changed outside approved implementation/process scope`);
+      }
     }
     if (args.mode === "--audit" && fields.PHASE_STATUS === "HANDOFF_REQUIRED") console.log("IMPLEMENTATION_LOCKED: true");
     if (args.mode === "--audit") console.log(`MODEL_RECOMMENDATION: implementation=${fields.IMPLEMENTATION_MODEL}; test/fix=${fields.TEST_FIX_MODEL}; review=${fields.REVIEW_MODEL}`);

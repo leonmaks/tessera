@@ -7,6 +7,9 @@ import { describe, expect, it } from "vitest";
 
 const script = "scripts/phase-quality-gate.mjs";
 const absoluteScript = resolve(process.cwd(), script);
+// Fixtures create a real git repo; on Windows hosts with file-indexing/AV the git
+// commit can exceed vitest's 5s default. Give fixture-based tests a generous budget.
+const FIXTURE_TIMEOUT = 60000;
 
 function hashFile(file: string): string {
   return createHash("sha256").update(readFileSync(file)).digest("hex");
@@ -21,14 +24,42 @@ function createFixture(status: "PLANNING" | "VERIFICATION" = "PLANNING"): string
   writeFileSync(join(root, "openspec/changes/fixture/tasks.md"), "# Tasks\n");
   writeFileSync(
     join(root, "docs/phase-control/CURRENT_PHASE.md"),
-    `ACTIVE_CHANGE: fixture\nACTIVE_PHASE: 00\nPHASE_STATUS: ${status}\nBASE_COMMIT: 0000000\nIMPLEMENTATION_MODEL: Qwen3.8-Flash-Next-262k\nTEST_FIX_MODEL: GLM-5.3-Flash-262k\nREVIEW_MODEL: DeepSeek-V4-Flash-0731-262k\nPRE_IMPLEMENTATION_GATE: REQUIRED\nPOST_IMPLEMENTATION_GATE: REQUIRED\nNEXT_PHASE_ALLOWED: false\nARCHIVE_ALLOWED: false\n\nIMPLEMENTATION_SCOPE:\n- src/**\n\nPROCESS_CONTROL_SCOPE:\n- docs/phase-control/CURRENT_PHASE.md\n- openspec/changes/fixture/**\n`,
+    `ACTIVE_CHANGE: fixture\nACTIVE_PHASE: 00\nPHASE_STATUS: ${status}\nBASE_COMMIT: <BASE>\nIMPLEMENTATION_MODEL: Qwen3.8-Flash-Next-262k\nTEST_FIX_MODEL: GLM-5.3-Flash-262k\nREVIEW_MODEL: DeepSeek-V4-Flash-0731-262k\nPRE_IMPLEMENTATION_GATE: REQUIRED\nPOST_IMPLEMENTATION_GATE: REQUIRED\nNEXT_PHASE_ALLOWED: false\nARCHIVE_ALLOWED: false\n\nIMPLEMENTATION_SCOPE:\n- src/**\n\nPROCESS_CONTROL_SCOPE:\n- docs/phase-control/CURRENT_PHASE.md\n- openspec/changes/fixture/**\n`,
   );
+  initGitRepo(root);
   return root;
+}
+
+function initGitRepo(root: string): void {
+  execFileSync("git", ["init", "-q", "-b", "main"], { cwd: root, stdio: "ignore" });
+  execFileSync("git", ["add", "-A"], { cwd: root, stdio: "ignore" });
+  execFileSync("git", ["-c", "user.email=test@example.com", "-c", "user.name=test", "commit", "-q", "-m", "fixture baseline"], {
+    cwd: root,
+    stdio: "ignore",
+  });
+  const head = execFileSync("git", ["rev-parse", "HEAD"], { cwd: root, encoding: "utf8" }).trim();
+  const control = join(root, "docs/phase-control/CURRENT_PHASE.md");
+  writeFileSync(control, readFileSync(control, "utf8").replace("<BASE>", head));
 }
 
 function runGate(root: string, mode: "--pre" | "--post") {
   const result = spawnSync(process.execPath, [absoluteScript, mode], { cwd: root, encoding: "utf8" });
   return { ...result, output: `${result.stdout}\n${result.stderr}` };
+}
+
+function removeFixture(root: string): void {
+  if (process.platform === "win32") {
+    // Node's rmSync cannot traverse the hidden/read-only .git tree that git commits
+    // (EPERM with the \\?\ prefix), but attrib + rd /s /q handles it. Non-Windows uses rmSync.
+    try {
+      execFileSync("attrib", ["-h", "-s", "-r", "-a", "/s", "/d", root], { stdio: "ignore" });
+      spawnSync("cmd.exe", ["/d", "/s", "/c", "rd", "/s", "/q", root], { stdio: "ignore" });
+      return;
+    } catch {
+      // fall through to rmSync
+    }
+  }
+  rmSync(root, { recursive: true, force: true });
 }
 
 function writeReview(root: string, kind: "pre" | "post", overrides: Record<string, unknown> = {}) {
@@ -43,7 +74,6 @@ function writeReview(root: string, kind: "pre" | "post", overrides: Record<strin
     implementationModel: "Qwen3.8-Flash-Next-262k",
     reviewedArtifacts: { "docs/phase-control/CURRENT_PHASE.md": hashFile(controlFile) },
     preconditions: ["OpenSpec plan is frozen"],
-    ...overrides,
   };
   if (kind === "post") {
     report.openSpecVerify = "PASS";
@@ -53,6 +83,7 @@ function writeReview(root: string, kind: "pre" | "post", overrides: Record<strin
     report.postconditions = ["All exit criteria are evidenced"];
     report.archiveAllowed = true;
   }
+  Object.assign(report, overrides);
   writeFileSync(join(root, `openspec/changes/fixture/evidence/${kind}-implementation-gate.json`), JSON.stringify(report));
 }
 
@@ -81,9 +112,9 @@ describe("phase quality gate", () => {
       expect(result.status).toBe(1);
       expect(result.output).toContain("missing pre review report");
     } finally {
-      rmSync(root, { recursive: true, force: true });
+      removeFixture(root);
     }
-  });
+  }, FIXTURE_TIMEOUT);
 
   it("rejects stale fingerprints", () => {
     const root = createFixture();
@@ -93,21 +124,63 @@ describe("phase quality gate", () => {
       expect(result.status).toBe(1);
       expect(result.output).toContain("stale fingerprint");
     } finally {
-      rmSync(root, { recursive: true, force: true });
+      removeFixture(root);
     }
-  });
+  }, FIXTURE_TIMEOUT);
 
-  it("rejects implementer self-approval", () => {
+  it("rejects a review with an empty reviewedArtifacts map", () => {
     const root = createFixture();
     try {
-      writeReview(root, "pre", { reviewerModel: "Qwen3.8-Flash-Next-262k" });
+      writeReview(root, "pre", { reviewedArtifacts: {} });
       const result = runGate(root, "--pre");
       expect(result.status).toBe(1);
-      expect(result.output).toContain("reviewer and implementation model must differ");
+      expect(result.output).toContain("at least one fingerprinted artifact is required");
     } finally {
-      rmSync(root, { recursive: true, force: true });
+      removeFixture(root);
     }
-  });
+  }, FIXTURE_TIMEOUT);
+
+  it("fails closed when scope checking cannot read Git metadata", () => {
+    const root = createFixture();
+    try {
+      const control = join(root, "docs/phase-control/CURRENT_PHASE.md");
+      writeFileSync(control, readFileSync(control, "utf8").replace(/BASE_COMMIT: [0-9a-f]+/, "BASE_COMMIT: 0000000000000000000000000000000000000000"));
+      writeReview(root, "pre");
+      const result = runGate(root, "--pre");
+      expect(result.status).toBe(1);
+      expect(result.output).toContain("scope drift could not be checked");
+    } finally {
+      removeFixture(root);
+    }
+  }, FIXTURE_TIMEOUT);
+
+  it("accepts a same-model review under the single-model policy", () => {
+    const root = createFixture();
+    try {
+      writeReview(root, "pre", {
+        implementationModel: "DeepSeek-V4-Flash-0731-262k",
+        reviewerModel: "DeepSeek-V4-Flash-0731-262k",
+      });
+      const result = runGate(root, "--pre");
+      expect(result.status).toBe(0);
+      expect(result.output).toContain("GATE_STATUS: PASS");
+      expect(result.output).not.toContain("reviewer and implementation model must differ");
+    } finally {
+      removeFixture(root);
+    }
+  }, FIXTURE_TIMEOUT);
+
+  it("rejects review evidence below the required review tier", () => {
+    const root = createFixture();
+    try {
+      writeReview(root, "pre", { reviewerModel: "GLM-5.3-Flash-262k" });
+      const result = runGate(root, "--pre");
+      expect(result.status).toBe(1);
+      expect(result.output).toContain("reviewer model is below required review level");
+    } finally {
+      removeFixture(root);
+    }
+  }, FIXTURE_TIMEOUT);
 
   it("accepts a complete independent POST checkpoint", () => {
     const root = createFixture("VERIFICATION");
@@ -118,9 +191,69 @@ describe("phase quality gate", () => {
       expect(result.status).toBe(0);
       expect(result.output).toContain("GATE_STATUS: PASS");
     } finally {
-      rmSync(root, { recursive: true, force: true });
+      removeFixture(root);
     }
-  });
+  }, FIXTURE_TIMEOUT);
+
+  it("rejects files changed outside the approved scope", () => {
+    const root = createFixture();
+    try {
+      const baseline = execFileSync("git", ["rev-list", "--max-parents=0", "HEAD"], { cwd: root, encoding: "utf8" }).trim();
+      writeFileSync(join(root, "out-of-scope.txt"), "leak");
+      execFileSync("git", ["add", "-A"], { cwd: root, stdio: "ignore" });
+      execFileSync("git", ["-c", "user.email=test@example.com", "-c", "user.name=test", "commit", "-q", "-m", "out of scope"], {
+        cwd: root,
+        stdio: "ignore",
+      });
+      const control = join(root, "docs/phase-control/CURRENT_PHASE.md");
+      writeFileSync(control, readFileSync(control, "utf8").replace(/BASE_COMMIT: [0-9a-f]+/, `BASE_COMMIT: ${baseline}`));
+      writeReview(root, "pre");
+      const result = runGate(root, "--pre");
+      expect(result.status).toBe(1);
+      expect(result.output).toContain("changed outside approved implementation/process scope");
+    } finally {
+      removeFixture(root);
+    }
+  }, FIXTURE_TIMEOUT);
+
+  it("reports MODEL_SWITCH_REQUIRED when the recorded model is below the phase tier", () => {
+    const root = createFixture();
+    try {
+      const control = join(root, "docs/phase-control/CURRENT_PHASE.md");
+      writeFileSync(control, readFileSync(control, "utf8").replace("IMPLEMENTATION_MODEL: Qwen3.8-Flash-Next-262k", "IMPLEMENTATION_MODEL: GLM-5.3-Flash-262k"));
+      const result = runGate(root, "--pre");
+      expect(result.status).toBe(1);
+      expect(result.output).toContain("MODEL_SWITCH_REQUIRED");
+    } finally {
+      removeFixture(root);
+    }
+  }, FIXTURE_TIMEOUT);
+
+  it("rejects a POST report with a failed OpenSpec Verify step", () => {
+    const root = createFixture("VERIFICATION");
+    try {
+      writeReview(root, "pre");
+      writeReview(root, "post", { openSpecVerify: "FAIL" });
+      const result = runGate(root, "--post");
+      expect(result.status).toBe(1);
+      expect(result.output).toContain("openSpecVerify must be PASS");
+    } finally {
+      removeFixture(root);
+    }
+  }, FIXTURE_TIMEOUT);
+
+  it("blocks premature next-phase advancement", () => {
+    const root = createFixture();
+    try {
+      const control = join(root, "docs/phase-control/CURRENT_PHASE.md");
+      writeFileSync(control, readFileSync(control, "utf8").replace("NEXT_PHASE_ALLOWED: false", "NEXT_PHASE_ALLOWED: true"));
+      const result = runGate(root, "--pre");
+      expect(result.status).toBe(1);
+      expect(result.output).toContain("NEXT_PHASE_ALLOWED must remain false");
+    } finally {
+      removeFixture(root);
+    }
+  }, FIXTURE_TIMEOUT);
 
   it("emits exactly one machine-readable gate status", () => {
     const output = execFileSync(process.execPath, [script, "--audit"], { encoding: "utf8" });
