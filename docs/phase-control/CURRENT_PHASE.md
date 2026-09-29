@@ -1,8 +1,14 @@
 # Tessera Phase Control
 
-# This repository is currently locked for handoff. No product implementation is
-# authorized until a future active change records an independent PRE PASS.
-ACTIVE_CHANGE: phase-quality-gates
+# Bootstrap change `phase-quality-gates` was archived on 2026-09-29 by explicit
+# operator exception; see its evidence/operator-archival-decision-2026-09-29.md.
+# The machine phase:post result for that bootstrap change remains FAIL by design
+# (missing PRE report, reviewer below tier 4) and is retained as honest evidence.
+# CI keeps using audit mode only.
+#
+# This repository is locked for handoff. No product implementation is authorized
+# until the active change records an eligible independent PRE PASS.
+ACTIVE_CHANGE: harden-phase-gates
 ACTIVE_PHASE: CONTROL
 PHASE_STATUS: HANDOFF_REQUIRED
 BASE_COMMIT: NOT_SET
@@ -26,6 +32,6 @@ PROCESS_CONTROL_SCOPE:
 - docs/PHASE-QUALITY-GATES.md
 - docs/workflow-models.md
 - docs/phase-control/CURRENT_PHASE.md
-- openspec/changes/phase-quality-gates/**
+- openspec/changes/harden-phase-gates/**
 - package.json
 - .github/workflows/ci.yml
