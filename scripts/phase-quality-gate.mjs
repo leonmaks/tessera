@@ -22,27 +22,26 @@ const REQUIRED_CONTROL_KEYS = [
 const STATUSES = new Set(["HANDOFF_REQUIRED", "PLANNING", "IMPLEMENTATION", "VERIFICATION", "CLOSED"]);
 const PHASES = new Set(["CONTROL", ...Array.from({ length: 14 }, (_, index) => String(index).padStart(2, "0"))]);
 const MODELS = {
-  GLM: { label: "GLM-5.3-Flash-262k", tier: 1 },
   QWEN: { label: "Qwen3.8-Flash-Next-262k", tier: 2 },
   DEEPSEEK: { label: "DeepSeek-V4-Flash-0731-262k", tier: 3 },
   STRONGER: { label: "STRONGER_EXTERNAL_REVIEW_REQUIRED", tier: 4 },
 };
 
 const PHASE_POLICY = {
-  CONTROL: { implementation: "DEEPSEEK", test: "GLM", review: "DEEPSEEK" },
-  "00": { implementation: "QWEN", test: "GLM", review: "DEEPSEEK" },
-  "01": { implementation: "DEEPSEEK", test: "GLM", review: "DEEPSEEK" },
+  CONTROL: { implementation: "DEEPSEEK", test: "DEEPSEEK", review: "DEEPSEEK" },
+  "00": { implementation: "QWEN", test: "DEEPSEEK", review: "DEEPSEEK" },
+  "01": { implementation: "DEEPSEEK", test: "DEEPSEEK", review: "DEEPSEEK" },
   "02": { implementation: "DEEPSEEK", test: "QWEN", review: "DEEPSEEK" },
-  "03": { implementation: "QWEN", test: "GLM", review: "DEEPSEEK" },
+  "03": { implementation: "QWEN", test: "DEEPSEEK", review: "DEEPSEEK" },
   "04": { implementation: "DEEPSEEK", test: "QWEN", review: "DEEPSEEK" },
   "05": { implementation: "DEEPSEEK", test: "QWEN", review: "DEEPSEEK" },
   "06": { implementation: "DEEPSEEK", test: "QWEN", review: "DEEPSEEK" },
-  "07": { implementation: "QWEN", test: "GLM", review: "DEEPSEEK" },
+  "07": { implementation: "QWEN", test: "DEEPSEEK", review: "DEEPSEEK" },
   "08": { implementation: "DEEPSEEK", test: "QWEN", review: "DEEPSEEK" },
   "09": { implementation: "DEEPSEEK", test: "QWEN", review: "DEEPSEEK" },
   "10": { implementation: "DEEPSEEK", test: "QWEN", review: "DEEPSEEK" },
   "11": { implementation: "DEEPSEEK", test: "QWEN", review: "DEEPSEEK" },
-  "12": { implementation: "DEEPSEEK", test: "GLM", review: "DEEPSEEK" },
+  "12": { implementation: "DEEPSEEK", test: "DEEPSEEK", review: "DEEPSEEK" },
   "13": { implementation: "DEEPSEEK", test: "QWEN", review: "DEEPSEEK" },
 };
 
@@ -81,7 +80,6 @@ function modelTier(value) {
   if (/stronger|external|astra|opus|frontier/.test(normalized)) return 4;
   if (/deepseek/.test(normalized)) return 3;
   if (/qwen/.test(normalized)) return 2;
-  if (/glm/.test(normalized)) return 1;
   return 0;
 }
 

@@ -16,9 +16,8 @@ The model recommendation never replaces tests, OpenSpec validation, architecture
 
 | Model | Primary role | Suitable work | Escalate instead when |
 |---|---|---|---|
-| GLM-5.3-Flash-262k | Test/fix and bounded documentation worker | deterministic fixtures, focused regression tests, test diagnosis with a clear contract, documentation and small mechanical repairs | the change affects architecture, schema, public compatibility, distributed behavior or unresolved upstream semantics |
 | Qwen3.8-Flash-Next-262k | Parser/UI/BDD/property worker | parsing, references, editor behavior, BDD scenarios, property tests and structured test plans | the task changes graph authority, transactions, persistence, sync or a public protocol |
-| DeepSeek-V4-Flash-0731-262k | Implementation, integration and review worker | graph transactions, worker/runtime integration, parity harnesses, cross-package behavior, complex repairs, and fresh read-only PRE/POST review | migrations, recovery, distributed protocols, security, public compatibility or an unresolved contract conflict |
+| DeepSeek-V4-Flash-0731-262k | Implementation, test/fix, integration and review worker | graph transactions, worker/runtime integration, parity harnesses, cross-package behavior, deterministic fixtures, focused regression tests, test diagnosis with a clear contract, documentation, small mechanical repairs, and fresh read-only PRE/POST review | migrations, recovery, distributed protocols, security, public compatibility, unresolved upstream semantics or an unresolved contract conflict |
 
 The implementation model, test/fix model and reviewer model are recorded separately. Under the operator-approved single-model policy the reviewer may be the same model stack as the implementer (DeepSeek tier 3), provided it runs in a fresh read-only context with honest identity (see `openspec/changes/harden-phase-gates/evidence/operator-self-review-decision-2026-09-29.md`). Review evidence still fingerprints non-empty artifacts and the machine gate recomputes every hash.
 
@@ -26,19 +25,19 @@ The implementation model, test/fix model and reviewer model are recorded separat
 
 | Phase | Capability | Implementation | Test/fix | Fresh read-only review | Mandatory escalation |
 |---:|---|---|---|---|---|
-| 00 | Repository/parity harness | Qwen3.8-Flash-Next-262k | GLM-5.3-Flash-262k | DeepSeek | baseline or provenance conflict |
-| 01 | Graph model/transactions | DeepSeek-V4-Flash-0731-262k | GLM-5.3-Flash-262k | DeepSeek | migrations, recovery or identity conflict |
+| 00 | Repository/parity harness | Qwen3.8-Flash-Next-262k | DeepSeek-V4-Flash-0731-262k | DeepSeek | baseline or provenance conflict |
+| 01 | Graph model/transactions | DeepSeek-V4-Flash-0731-262k | DeepSeek-V4-Flash-0731-262k | DeepSeek | migrations, recovery or identity conflict |
 | 02 | Outliner | DeepSeek-V4-Flash-0731-262k | Qwen3.8-Flash-Next-262k | DeepSeek | tree, UUID or ordering invariant conflict |
-| 03 | Parser/references | Qwen3.8-Flash-Next-262k | GLM-5.3-Flash-262k | DeepSeek | upstream syntax conflict |
+| 03 | Parser/references | Qwen3.8-Flash-Next-262k | DeepSeek-V4-Flash-0731-262k | DeepSeek | upstream syntax conflict |
 | 04 | Properties/tasks/journals | DeepSeek-V4-Flash-0731-262k | Qwen3.8-Flash-Next-262k | DeepSeek | schema or DB/file-graph conflict |
 | 05 | Query engine | DeepSeek-V4-Flash-0731-262k | Qwen3.8-Flash-Next-262k | DeepSeek | Datalog compatibility or resource-safety conflict |
 | 06 | Worker/RPC/subscriptions | DeepSeek-V4-Flash-0731-262k | Qwen3.8-Flash-Next-262k | DeepSeek | authority or duplicate-publication conflict |
-| 07 | React editor/UI | Qwen3.8-Flash-Next-262k | GLM-5.3-Flash-262k | DeepSeek | renderer/worker boundary conflict |
+| 07 | React editor/UI | Qwen3.8-Flash-Next-262k | DeepSeek-V4-Flash-0731-262k | DeepSeek | renderer/worker boundary conflict |
 | 08 | Import/export/assets | DeepSeek-V4-Flash-0731-262k | Qwen3.8-Flash-Next-262k | DeepSeek | rollback or round-trip mismatch |
 | 09 | Search/graph projection | DeepSeek-V4-Flash-0731-262k | Qwen3.8-Flash-Next-262k | DeepSeek | index authority or ranking contract conflict |
 | 10 | Plugin compatibility | DeepSeek-V4-Flash-0731-262k | Qwen3.8-Flash-Next-262k | DeepSeek | public facade or raw-write risk |
 | 11 | Desktop/CLI runtime | DeepSeek-V4-Flash-0731-262k | Qwen3.8-Flash-Next-262k | DeepSeek | lock, backup or process-recovery conflict |
-| 12 | RTC/sync | DeepSeek-V4-Flash-0731-262k | GLM-5.3-Flash-262k | DeepSeek | convergence, ordering or rebase conflict |
+| 12 | RTC/sync | DeepSeek-V4-Flash-0731-262k | DeepSeek-V4-Flash-0731-262k | DeepSeek | convergence, ordering or rebase conflict |
 | 13 | Remote API/hardening | DeepSeek-V4-Flash-0731-262k | Qwen3.8-Flash-Next-262k | DeepSeek | authentication, E2EE, limits or public contract |
 
 All phases and CONTROL are reviewed by a fresh read-only DeepSeek (tier 3) reviewer under the operator-approved single-model policy. A genuinely distinct stronger reviewer remains permissible and should be preferred for the escalation cases when one is available; the implementation must stop if a mandatory escalation case arises and the selected review model is not recorded.

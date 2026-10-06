@@ -8,6 +8,7 @@ export default defineConfig({
   retries: 1,
   use: {
     baseURL: "http://127.0.0.1:4180",
+    channel: "msedge",
     trace: "retain-on-failure"
   }
 });

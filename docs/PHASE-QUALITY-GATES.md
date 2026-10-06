@@ -42,19 +42,19 @@ Any required FAIL is a hard stop. A green unit suite does not override a failed 
 
 | Phase | Capability | Primary worker | Test/fix worker | Independent review | Escalate when |
 |---:|---|---|---|---|---|
-| 00 | Repository/parity harness | Qwen3.8-Flash-Next-262k | GLM-5.3-Flash-262k | DeepSeek | baseline/provenance conflict |
-| 01 | Graph model/transactions | DeepSeek-V4-Flash-0731-262k | GLM-5.3-Flash-262k | DeepSeek | migrations, recovery, identity |
+| 00 | Repository/parity harness | Qwen3.8-Flash-Next-262k | DeepSeek-V4-Flash-0731-262k | DeepSeek | baseline/provenance conflict |
+| 01 | Graph model/transactions | DeepSeek-V4-Flash-0731-262k | DeepSeek-V4-Flash-0731-262k | DeepSeek | migrations, recovery, identity |
 | 02 | Outliner | DeepSeek-V4-Flash-0731-262k | Qwen3.8-Flash-Next-262k | DeepSeek | structural invariant conflict |
-| 03 | Parser/references | Qwen3.8-Flash-Next-262k | GLM-5.3-Flash-262k | DeepSeek | upstream syntax conflict |
+| 03 | Parser/references | Qwen3.8-Flash-Next-262k | DeepSeek-V4-Flash-0731-262k | DeepSeek | upstream syntax conflict |
 | 04 | Properties/tasks/journals | DeepSeek-V4-Flash-0731-262k | Qwen3.8-Flash-Next-262k | DeepSeek | schema or DB/file-graph conflict |
 | 05 | Query engine | DeepSeek-V4-Flash-0731-262k | Qwen3.8-Flash-Next-262k | DeepSeek | Datalog compatibility or resource safety |
 | 06 | Worker/RPC/subscriptions | DeepSeek-V4-Flash-0731-262k | Qwen3.8-Flash-Next-262k | DeepSeek | authority or duplicate publication |
-| 07 | React editor/UI | Qwen3.8-Flash-Next-262k | GLM-5.3-Flash-262k | DeepSeek | renderer/worker boundary conflict |
+| 07 | React editor/UI | Qwen3.8-Flash-Next-262k | DeepSeek-V4-Flash-0731-262k | DeepSeek | renderer/worker boundary conflict |
 | 08 | Import/export/assets | DeepSeek-V4-Flash-0731-262k | Qwen3.8-Flash-Next-262k | DeepSeek | rollback or round-trip mismatch |
 | 09 | Search/graph projection | DeepSeek-V4-Flash-0731-262k | Qwen3.8-Flash-Next-262k | DeepSeek | index authority or ranking contract |
 | 10 | Plugin compatibility | DeepSeek-V4-Flash-0731-262k | Qwen3.8-Flash-Next-262k | DeepSeek | public facade or raw-write risk |
 | 11 | Desktop/CLI runtime | DeepSeek-V4-Flash-0731-262k | Qwen3.8-Flash-Next-262k | DeepSeek | lock, backup, process recovery |
-| 12 | RTC/sync | DeepSeek-V4-Flash-0731-262k | GLM-5.3-Flash-262k | DeepSeek | convergence, ordering, rebase |
+| 12 | RTC/sync | DeepSeek-V4-Flash-0731-262k | DeepSeek-V4-Flash-0731-262k | DeepSeek | convergence, ordering, rebase |
 | 13 | Remote API/hardening | DeepSeek-V4-Flash-0731-262k | Qwen3.8-Flash-Next-262k | DeepSeek | auth, E2EE, limits, public contract |
 
 The model matrix is a recommendation, not evidence of correctness. Review is a fresh read-only pass performed on the same model stack (DeepSeek tier 3) under the operator-approved single-model policy; the honest model identity must be recorded in the phase evidence. If the selected model is below the declared level, the machine gate reports `MODEL_SWITCH_REQUIRED` and the phase cannot advance. A genuinely distinct stronger reviewer, when made available, may be selected instead for any phase.

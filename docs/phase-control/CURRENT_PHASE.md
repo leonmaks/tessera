@@ -16,12 +16,12 @@
 #
 # This repository is locked for handoff. No product implementation is authorized
 # until the active change records an eligible PRE PASS.
-ACTIVE_CHANGE: restore-upstream-parity-oracles
-ACTIVE_PHASE: CONTROL
-PHASE_STATUS: HANDOFF_REQUIRED
-BASE_COMMIT: NOT_SET
+ACTIVE_CHANGE: rich-block-editor
+ACTIVE_PHASE: 07
+PHASE_STATUS: VERIFICATION
+BASE_COMMIT: 23f0225489a1dd6ea13f15478d29bd55b39a5bde
 IMPLEMENTATION_MODEL: DeepSeek-V4-Flash-0731-262k
-TEST_FIX_MODEL: GLM-5.3-Flash-262k
+TEST_FIX_MODEL: DeepSeek-V4-Flash-0731-262k
 REVIEW_MODEL: DeepSeek-V4-Flash-0731-262k
 PRE_IMPLEMENTATION_GATE: REQUIRED
 POST_IMPLEMENTATION_GATE: REQUIRED
@@ -30,14 +30,25 @@ ARCHIVE_ALLOWED: false
 MODEL_SWITCH_POLICY: single-model review policy (DeepSeek tier 3) — see operator-self-review-decision-2026-09-29.md
 
 IMPLEMENTATION_SCOPE:
-- tests/fixtures/parity/oracles/**
+- packages/editor-ui/**
+- packages/outliner/**
+- packages/domain/**
+- packages/graph-worker/**
+- packages/import-export/**
+- packages/parser/**
+- apps/web/**
+- tests/**
+- package.json
+- pnpm-lock.yaml
+- playwright.config.ts
 
 PROCESS_CONTROL_SCOPE:
 - AGENTS.md
 - docs/PHASE-QUALITY-GATES.md
 - docs/workflow-models.md
 - docs/phase-control/CURRENT_PHASE.md
-- openspec/changes/restore-upstream-parity-oracles/**
-- package.json
+- scripts/phase-quality-gate.mjs
+- docs/adr/0011-electron-desktop-runtime.md
+- openspec/changes/rich-block-editor/**
 - .github/workflows/ci.yml
 - .gigacode/settings.json

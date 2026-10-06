@@ -1,10 +1,21 @@
 @phase-07 @editor-ui
 Feature: Semantic browser editor
 
-  Scenario: Enter creates a semantic split intent
+  Scenario: Plain Enter adds a line inside the block and never splits
     Given a focused editor block "B" with content "Hello world" and caret 6
-    When the editor receives the Enter key
-    Then it sends split intent for block "B" at offset 6
+    When the editor receives the plain Enter key
+    Then no block command is sent
+
+  Scenario: Ctrl+Enter commits the pending rich document
+    Given a focused editor block "B" with content "Hello world" and caret 0
+    And the editor holds a rich document for "B"
+    When the editor receives Ctrl+Enter
+    Then it sends a content.set intent for block "B"
+
+  Scenario: Shift+Enter sends a soft-break intent
+    Given a focused editor block "B" with content "Hello world" and caret 6
+    When the editor receives Shift+Enter
+    Then it sends a soft-break intent for block "B"
 
   Scenario: Collapse is renderer-local
     Given an expanded editor block "B" with descendants

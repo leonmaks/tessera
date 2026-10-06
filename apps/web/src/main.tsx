@@ -2,6 +2,8 @@ import { useEffect, useLayoutEffect, useRef, useState, useSyncExternalStore } fr
 import { createRoot } from 'react-dom/client';
 import { createEditorClient } from '@tessera-ts/graph-client';
 import type { EditorCommand, EditorReply, EditorSnapshot } from '@tessera-ts/graph-client';
+import { RichBlockEditor, type RichEditorInstance } from '@tessera-ts/editor-ui';
+import { documentToPlainText, plainTextToDocument } from '@tessera-ts/domain';
 import './style.css';
 
 const client = createEditorClient();
@@ -14,7 +16,6 @@ function App() {
   const [ready, setReady] = useState(false);
   const [error, setError] = useState('');
   const [busy, setBusy] = useState(false);
-  const [dirty, setDirty] = useState(0);
   const [search, setSearch] = useState('');
   const [newTitle, setNewTitle] = useState('');
   const [calOffset, setCalOffset] = useState(0);
@@ -23,9 +24,11 @@ function App() {
   const [collapsed, setCollapsed] = useState<Set<string>>(() => {
     try { const value: unknown = JSON.parse(localStorage.getItem('tessera.collapsed') || '[]'); return new Set(Array.isArray(value) ? value.filter((v): v is string => typeof v === 'string') : []); } catch { return new Set(); }
   });
-  const [drafts, setDrafts] = useState<Record<string, string>>({});
-  const pending = useRef(new Map<string, string>());
-  const timer = useRef<ReturnType<typeof setTimeout> | undefined>(undefined);
+  const [maxBlock, setMaxBlock] = useState<string | undefined>();
+  // Unsaved rich documents (view state) per block until Ctrl+Enter/blur commits them.
+  const pending = useRef(new Map<string, unknown>());
+  const [dirtyCount, setDirtyCount] = useState(0);
+  const dirty = dirtyCount;
   const actions = useRef<Promise<unknown>>(Promise.resolve());
   const active = useRef<{ uuid: string; offset: number } | undefined>(undefined);
   const page = state.pages.find(p => p.uuid === pageId) ?? state.pages[0];
@@ -37,24 +40,18 @@ function App() {
 
   function navigate(id: string) { location.hash = id; setPageId(id); setSelected([]); setSearch(''); }
   function focusBlock(uuid: string, offset = 0) { setFocus({ uuid, offset, token: Date.now() + Math.random() }); }
-  async function flush() {
-    clearTimeout(timer.current);
-    for (const [uuid, content] of [...pending.current]) {
-      await client.execute({ kind: 'block.update', uuid, content });
-      if (pending.current.get(uuid) === content) {
-        pending.current.delete(uuid);
-        setDrafts(current => { const next = { ...current }; delete next[uuid]; return next; });
-      }
-      setDirty(pending.current.size);
+  async function commitAll() {
+    for (const [uuid, document] of [...pending.current]) {
+      await client.execute({ kind: 'block.content.set', uuid, document });
+      if (pending.current.get(uuid) === document) pending.current.delete(uuid);
+      setDirtyCount(pending.current.size);
     }
   }
+  async function flush() { await commitAll(); }
+  function draft(blockId: string, document: unknown) { pending.current.set(blockId, document); setDirtyCount(pending.current.size); }
   function task(action: () => Promise<void>) {
     const job = actions.current.then(async () => { setBusy(true); try { await action(); setError(''); } catch (e) { setError(e instanceof Error ? e.message : 'Не удалось сохранить'); } finally { setBusy(false); } });
     actions.current = job; return job;
-  }
-  function change(uuid: string, content: string) {
-    pending.current.set(uuid, content); setDrafts(current => ({ ...current, [uuid]: content })); setDirty(pending.current.size);
-    clearTimeout(timer.current); timer.current = setTimeout(() => { void task(flush); }, 400);
   }
   function command(command: EditorCommand, after?: (reply: EditorReply) => void) {
     void task(async () => {
@@ -68,6 +65,13 @@ function App() {
         focusBlock(reply.focus, reply.offset ?? active.current?.offset ?? 0);
       }
       after?.(reply);
+    });
+  }
+  function commitRich(blockId: string, document: unknown) {
+    void task(async () => {
+      await client.execute({ kind: 'block.content.set', uuid: blockId, document });
+      pending.current.delete(blockId); setDirtyCount(pending.current.size);
+      setFocus(undefined);
     });
   }
   function toIso(date: Date): string { return `${date.getFullYear()}-${String(date.getMonth() + 1).padStart(2, '0')}-${String(date.getDate()).padStart(2, '0')}`; }
@@ -96,13 +100,12 @@ function App() {
   useEffect(() => { document.title = page ? `${page.content} · Tessera` : 'Tessera'; }, [page?.content]);
   useEffect(() => {
     window.tesseraDesktop?.onClose(async action => {
-      if (action === 'save') clearTimeout(timer.current);
       await actions.current;
       const heading = document.querySelector<HTMLInputElement>('.page-title');
       const title = heading?.value ?? page?.content;
       const renamed = !!page && title !== client.snapshot().pages.find(p => p.uuid === page.uuid)?.content;
-      const dirty = pending.current.size > 0 || renamed || !!newTitle.trim();
-      if (action === 'inspect') return { dirty, saved: !dirty };
+      const dirtyNow = pending.current.size > 0 || renamed || !!newTitle.trim();
+      if (action === 'inspect') return { dirty: dirtyNow, saved: !dirtyNow };
       try {
         await flush();
         if (renamed && page && title) await client.execute({ kind: 'page.rename', uuid: page.uuid, title });
@@ -123,7 +126,7 @@ function App() {
       const visit = (parent: string, depth: number) => {
         for (const b of snapshot.blocks.filter(b => b.parent === parent).sort((a, b) => a.order.localeCompare(b.order))) {
           const text = b.content.split('\n'); lines.push(`${'  '.repeat(depth)}- ${text[0]}`);
-          lines.push(...text.slice(1).map(line => `${'  '.repeat(depth + 1)}${line}`)); visit(b.uuid, depth + 1);
+          lines.push(...text.slice(1).filter(line => line.length > 0).map(line => `${'  '.repeat(depth + 1)}${line}`)); visit(b.uuid, depth + 1);
         }
       };
       visit(page.uuid, 0);
@@ -175,24 +178,15 @@ function App() {
           <span className="spacer" /><button onClick={exportPage}>↓ Markdown</button>
         </div>
         {selected.length > 0 && <div className="selection-bar"><span>Выбрано: {selected.length}</span><button onClick={() => command({ kind: 'block.indent', uuids: selected })}>Вложить</button><button onClick={() => command({ kind: 'block.outdent', uuids: selected })}>Поднять</button><select aria-label="Переместить на страницу" value="" onChange={e => { if (e.target.value) command({ kind: 'block.move', uuids: selected, target: e.target.value, placement: 'inside' }, () => setSelected([])); }}><option value="">На страницу…</option>{state.pages.filter(p => p.uuid !== page.uuid).map(p => <option key={p.uuid} value={p.uuid}>{p.content}</option>)}</select><button className="danger" onClick={() => command({ kind: 'block.delete', uuids: selected }, () => setSelected([]))}>Удалить</button><button onClick={() => setSelected([])}>×</button></div>}
-        <div className="block-list" aria-label="Блоки страницы">{visible.map(({ block, depth }, index) => <div key={block.uuid} className={`block-row ${selected.includes(block.uuid) ? 'selected' : ''}`} style={{ paddingLeft: `${depth * 26}px` }} data-testid="block-row" data-uuid={block.uuid} data-depth={depth}
+        <div className="block-list" aria-label="Блоки страницы">{visible.map(({ block, depth }) => <div key={block.uuid} className={`block-row ${selected.includes(block.uuid) ? 'selected' : ''} ${maxBlock === block.uuid ? 'max' : ''}`} style={{ paddingLeft: `${depth * 26}px` }} data-testid="block-row" data-uuid={block.uuid} data-depth={depth}
           onDragOver={e => { e.preventDefault(); e.dataTransfer.dropEffect = 'move'; }} onDrop={e => { e.preventDefault(); const id = e.dataTransfer.getData('text/tessera-block'); if (id && id !== block.uuid) command({ kind: 'block.move', uuids: selected.includes(id) ? selected : [id], target: block.uuid, placement: e.altKey ? 'inside' : 'after' }); }}>
           <button className="fold" aria-label={collapsed.has(block.uuid) ? 'Развернуть блок' : 'Свернуть блок'} disabled={children(block.uuid).length === 0} onClick={() => toggle(block.uuid)}>{children(block.uuid).length ? collapsed.has(block.uuid) ? '▸' : '▾' : ''}</button>
           <button className="bullet" draggable aria-label="Выбрать блок" title="Выбрать блок. Перетащите для перемещения; Alt — вложить." onDragStart={e => e.dataTransfer.setData('text/tessera-block', block.uuid)} onClick={e => setSelected(current => e.ctrlKey || e.metaKey || e.shiftKey ? current.includes(block.uuid) ? current.filter(id => id !== block.uuid) : [...current, block.uuid] : current.length === 1 && current[0] === block.uuid ? [] : [block.uuid])}>•</button>
-          <BlockInput block={block} text={drafts[block.uuid] ?? block.content} focus={focus} onChange={text => change(block.uuid, text)} onCaret={offset => { active.current = { uuid: block.uuid, offset }; }} onBlur={() => { if (pending.current.size && !error) void task(flush); }} onKey={(event, textarea) => {
-            if (event.nativeEvent.isComposing) return;
-            const start = textarea.selectionStart, end = textarea.selectionEnd;
-            if (event.key === 'Enter' && !event.shiftKey) { event.preventDefault(); if (start !== end) { change(block.uuid, textarea.value.slice(0, start) + textarea.value.slice(end)); } command({ kind: 'block.split', uuid: block.uuid, offset: start }); }
-            else if (event.key === 'Tab') { event.preventDefault(); command({ kind: event.shiftKey ? 'block.outdent' : 'block.indent', uuids: selected.includes(block.uuid) ? selected : [block.uuid] }); }
-            else if (event.key === 'Backspace' && start === 0 && end === 0) { event.preventDefault(); command({ kind: 'block.merge', uuid: block.uuid }); }
-            else if (event.key === 'Delete' && start === textarea.value.length && end === start) { const siblings = children(block.parent); const next = siblings[siblings.findIndex(b => b.uuid === block.uuid) + 1]; if (next) { event.preventDefault(); command({ kind: 'block.merge', uuid: next.uuid }); } }
-            else if (event.key === 'ArrowUp' && start === 0 && end === 0 && visible[index - 1]) { event.preventDefault(); const previous = visible[index - 1]!.block; focusBlock(previous.uuid, (drafts[previous.uuid] ?? previous.content).length); }
-            else if (event.key === 'ArrowDown' && start === textarea.value.length && end === start && visible[index + 1]) { event.preventDefault(); focusBlock(visible[index + 1]!.block.uuid, 0); }
-          }} />
+          <RichBlock block={block} focus={focus} onDraft={draft} onCommit={commitRich} max={maxBlock === block.uuid} onActivate={() => focusBlock(block.uuid)} onToggleMax={() => setMaxBlock(current => current === block.uuid ? undefined : block.uuid)} />
           {collapsed.has(block.uuid) && children(block.uuid).length > 0 && <button className="child-count" onClick={() => toggle(block.uuid)}>{children(block.uuid).length} ↳</button>}
         </div>)}</div>
         <button className="add-block" disabled={busy} onClick={() => command({ kind: 'block.insert', parent: page.uuid, content: '' })}>+ Добавить блок</button>
-        <div className="hints"><kbd>Enter</kbd> новый блок <span>·</span> <kbd>Shift ↵</kbd> новая строка <span>·</span> <kbd>Tab</kbd> вложить<br />Выделение — точка слева. Перетаскивание — перемещение блока.</div>
+        <div className="hints"><kbd>Enter</kbd> новая строка внутри блока <span>·</span> <kbd>Ctrl+↵</kbd> готово <span>·</span> <kbd>Shift ↵</kbd> мягкий перенос<br />Новые блоки — кнопка «+ Добавить блок». Выделение — точка слева. Перетаскивание — перемещение.</div>
       </article> : <section className="empty"><div className="empty-mark">▧</div><h1>Место для ваших мыслей</h1><p>Создайте первую страницу слева.<br />Записывайте идеи, стройте планы и связывайте заметки.</p><p className="muted">Tessera сохраняет изменения автоматически.</p></section>}
     </main>
   </div>;
@@ -203,25 +197,35 @@ function PageTitle({ title, onRename }: { title: string; onRename: (title: strin
   const cancelled = useRef(false);
   return <input className="page-title" aria-label="Название страницы" value={value} maxLength={300} onChange={e => { cancelled.current = false; setValue(e.target.value); }} onBlur={() => { if (cancelled.current || !value.trim()) setValue(title); else onRename(value); cancelled.current = false; }} onKeyDown={e => { if (e.key === 'Enter') e.currentTarget.blur(); if (e.key === 'Escape') { cancelled.current = true; setValue(title); e.currentTarget.blur(); } }} />;
 }
-function BlockInput({ block, text, focus, onChange, onCaret, onBlur, onKey }: {
-  block: Block; text: string; focus: Focus | undefined; onChange: (text: string) => void; onCaret: (offset: number) => void;
-  onBlur: () => void; onKey: (event: React.KeyboardEvent<HTMLTextAreaElement>, textarea: HTMLTextAreaElement) => void;
+function RichBlock({ block, focus, onDraft, onCommit, max, onActivate, onToggleMax }: {
+  block: Block; focus: Focus | undefined; onDraft: (blockId: string, document: unknown) => void; onCommit: (blockId: string, document: unknown) => void; max: boolean; onActivate: () => void; onToggleMax: () => void;
 }) {
-  const ref = useRef<HTMLTextAreaElement>(null);
-  useLayoutEffect(() => { if (ref.current) { ref.current.style.height = '0px'; ref.current.style.height = `${ref.current.scrollHeight}px`; } }, [text]);
-  useLayoutEffect(() => {
-    const textarea = ref.current; if (!textarea) return;
-    let width = -1;
-    let frame = 0;
-    const observer = new ResizeObserver(() => {
-      if (textarea.clientWidth === width) return;
-      width = textarea.clientWidth;
-      cancelAnimationFrame(frame);
-      frame = requestAnimationFrame(() => { textarea.style.height = '0px'; textarea.style.height = `${textarea.scrollHeight}px`; });
-    });
-    observer.observe(textarea); return () => { observer.disconnect(); cancelAnimationFrame(frame); };
-  }, []);
-  useLayoutEffect(() => { if (focus?.uuid === block.uuid && ref.current) { ref.current.focus(); ref.current.setSelectionRange(focus.offset, focus.offset); } }, [focus?.token]);
-  return <textarea ref={ref} className="block-input" aria-label="Текст блока" value={text} rows={1} placeholder="Начните писать…" spellCheck maxLength={200000} onChange={e => onChange(e.target.value)} onSelect={e => onCaret(e.currentTarget.selectionStart)} onFocus={e => onCaret(e.currentTarget.selectionStart)} onBlur={onBlur} onKeyDown={e => onKey(e, e.currentTarget)} />;
+  const editorRef = useRef<RichEditorInstance>(null);
+  const raw = (block as Block & { document?: unknown }).document;
+  const initial: RichDocumentType = (raw as RichDocumentType) ?? plainTextToDocument(block.content);
+  const plainText = documentToPlainText(initial);
+  const toolbar = (action: (editor: RichEditorInstance) => void) => (e: React.MouseEvent) => { e.preventDefault(); const ed = editorRef.current; if (ed) { action(ed); ed.view.dom.focus(); } };
+  // Only the focused block mounts a TipTap editor; every other block renders a
+  // lightweight read-only surface. Clicking it activates editing on demand.
+  if (focus?.uuid !== block.uuid) {
+    return <div className="rich-block-wrap">
+      <div className="rich-block rich-readonly" data-block={block.uuid} role="textbox" aria-label="Текст блока" tabIndex={0} onClick={onActivate} onFocus={onActivate}>{plainText || ' '}</div>
+      <button type="button" className="block-expand" aria-label="Развернуть блок на весь экран" title="Развернуть на весь экран" onClick={e => { e.preventDefault(); e.stopPropagation(); onToggleMax(); }}>⛶</button>
+    </div>;
+  }
+  return <div className="rich-block-wrap" data-max={max || undefined}>
+    <div className="rich-toolbar" contentEditable={false} suppressContentEditableWarning>
+      <button type="button" tabIndex={-1} title="Жирный" aria-label="Жирный" onClick={toolbar(ed => ed.chain().focus().toggleBold().run())}><b>B</b></button>
+      <button type="button" tabIndex={-1} title="Курсив" aria-label="Курсив" onClick={toolbar(ed => ed.chain().focus().toggleItalic().run())}><i>I</i></button>
+      <button type="button" tabIndex={-1} title="Заголовок 1" aria-label="Заголовок 1" onClick={toolbar(ed => ed.chain().focus().toggleHeading({ level: 1 }).run())}>H1</button>
+      <button type="button" tabIndex={-1} title="Заголовок 2" aria-label="Заголовок 2" onClick={toolbar(ed => ed.chain().focus().toggleHeading({ level: 2 }).run())}>H2</button>
+      <button type="button" tabIndex={-1} title="Список" aria-label="Список" onClick={toolbar(ed => ed.chain().focus().toggleBulletList().run())}>•≡</button>
+      <button type="button" tabIndex={-1} title="Очистить формат" aria-label="Очистить формат" onClick={toolbar(ed => ed.chain().focus().unsetAllMarks().run())}>⌦</button>
+      <button type="button" tabIndex={-1} title={max ? 'Свернуть блок' : 'Развернуть блок на весь экран'} aria-label={max ? 'Свернуть блок' : 'Развернуть блок на весь экран'} onClick={toolbar(() => onToggleMax())}>{max ? '⤢' : '⛶'}</button>
+    </div>
+    <RichBlockEditor key={block.uuid + ':' + block.content} blockId={block.uuid} document={initial} focused={focus?.uuid === block.uuid} editorRef={editorRef}
+      onDraft={(blockId, document) => onDraft(blockId, document)} onCommit={commit => onCommit(block.uuid, { ...commit.document, schema: 1 })} />
+  </div>;
 }
+type RichDocumentType = import('@tessera-ts/domain').RichDocument;
 createRoot(document.getElementById('root')!).render(<App />);

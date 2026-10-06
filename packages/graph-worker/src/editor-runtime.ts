@@ -1,7 +1,7 @@
 import { randomUUID } from 'node:crypto';
 import { createGraphDatabase } from '@tessera-ts/graph-db';
 import { createOutliner, semanticReferencesAttribute } from '@tessera-ts/outliner';
-import { asUUID, editorRequestSchema, editorSnapshotSchema } from '@tessera-ts/domain';
+import { asUUID, editorRequestSchema, editorSnapshotSchema, parseRichDocument } from '@tessera-ts/domain';
 import type { EditorReply, EditorSnapshot } from '@tessera-ts/domain';
 import { executePageCreate } from './portable-page-runtime.js';
 
@@ -22,12 +22,19 @@ export function createEditorRuntime(path: string) {
   function serial<T>(action: () => Promise<T>): Promise<T> {
     const next = tail.then(action); tail = next.catch(() => undefined); return next;
   }
+  let migrated = false;
+  async function maybeMigrate(): Promise<void> {
+    if (migrated) return;
+    operationId = randomUUID();
+    await outliner.ensureDocuments();
+    migrated = true;
+  }
   async function snapshot(): Promise<EditorSnapshot> {
     const state = await outliner.snapshot();
     return editorSnapshotSchema.parse({ revision: db.revision, pages: state.pages(), blocks: state.blocks(), ...outliner.history() });
   }
   return {
-    read: () => serial(snapshot),
+    read: () => serial(async () => { await maybeMigrate(); return snapshot(); }),
     backlinks: (kind: 'page' | 'block', target: string) => serial(async () => {
       const sources = await db.scan([semanticReferencesAttribute]);
       return Object.freeze(sources.flatMap(source => {
@@ -42,6 +49,7 @@ export function createEditorRuntime(path: string) {
     }),
     close: () => serial(() => db.close()),
     execute: (raw: unknown): Promise<EditorReply> => serial(async () => {
+      await maybeMigrate();
       const request = editorRequestSchema.parse(raw);
       const fingerprint = JSON.stringify(request);
       const previous = completed.get(request.operationId);
@@ -67,8 +75,14 @@ export function createEditorRuntime(path: string) {
           if (duplicate) throw new Error('Страница с таким названием уже существует');
           await outliner.renamePage(asUUID(command.uuid), command.title); focus = command.uuid; break;
         }
-        case 'block.insert': focus = (await outliner.insertBlock({ content: command.content, position: { kind: 'last-child', parent: asUUID(command.parent) } })).uuid; offset = command.content.length; break;
+        case 'block.insert': {
+          const insert = command.document === undefined
+            ? { content: command.content, position: { kind: 'last-child' as const, parent: asUUID(command.parent) } }
+            : { content: command.content, document: parseRichDocument(command.document), position: { kind: 'last-child' as const, parent: asUUID(command.parent) } };
+          focus = (await outliner.insertBlock(insert)).uuid; offset = command.content.length; break;
+        }
         case 'block.update': await outliner.updateBlock(asUUID(command.uuid), command.content); break;
+        case 'block.content.set': await outliner.updateBlockDocument(asUUID(command.uuid), parseRichDocument(command.document)); break;
         case 'block.split': focus = (await outliner.splitBlock({ uuid: asUUID(command.uuid), offset: command.offset })).right; offset = 0; break;
         case 'block.merge': {
           const state = await outliner.snapshot();

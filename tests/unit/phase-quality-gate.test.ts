@@ -15,7 +15,7 @@ function hashFile(file: string): string {
   return createHash("sha256").update(readFileSync(file)).digest("hex");
 }
 
-function createFixture(status: "PLANNING" | "VERIFICATION" = "PLANNING"): string {
+function createFixture(status: "HANDOFF_REQUIRED" | "PLANNING" | "VERIFICATION" = "PLANNING"): string {
   const root = mkdtempSync(join(tmpdir(), "tessera-phase-gate-"));
   mkdirSync(join(root, "docs/phase-control"), { recursive: true });
   mkdirSync(join(root, "openspec/changes/fixture/evidence"), { recursive: true });
@@ -24,7 +24,7 @@ function createFixture(status: "PLANNING" | "VERIFICATION" = "PLANNING"): string
   writeFileSync(join(root, "openspec/changes/fixture/tasks.md"), "# Tasks\n");
   writeFileSync(
     join(root, "docs/phase-control/CURRENT_PHASE.md"),
-    `ACTIVE_CHANGE: fixture\nACTIVE_PHASE: 00\nPHASE_STATUS: ${status}\nBASE_COMMIT: <BASE>\nIMPLEMENTATION_MODEL: Qwen3.8-Flash-Next-262k\nTEST_FIX_MODEL: GLM-5.3-Flash-262k\nREVIEW_MODEL: DeepSeek-V4-Flash-0731-262k\nPRE_IMPLEMENTATION_GATE: REQUIRED\nPOST_IMPLEMENTATION_GATE: REQUIRED\nNEXT_PHASE_ALLOWED: false\nARCHIVE_ALLOWED: false\n\nIMPLEMENTATION_SCOPE:\n- src/**\n\nPROCESS_CONTROL_SCOPE:\n- docs/phase-control/CURRENT_PHASE.md\n- openspec/changes/fixture/**\n`,
+    `ACTIVE_CHANGE: fixture\nACTIVE_PHASE: 00\nPHASE_STATUS: ${status}\nBASE_COMMIT: <BASE>\nIMPLEMENTATION_MODEL: Qwen3.8-Flash-Next-262k\nTEST_FIX_MODEL: DeepSeek-V4-Flash-0731-262k\nREVIEW_MODEL: DeepSeek-V4-Flash-0731-262k\nPRE_IMPLEMENTATION_GATE: REQUIRED\nPOST_IMPLEMENTATION_GATE: REQUIRED\nNEXT_PHASE_ALLOWED: false\nARCHIVE_ALLOWED: false\n\nIMPLEMENTATION_SCOPE:\n- src/**\n\nPROCESS_CONTROL_SCOPE:\n- docs/phase-control/CURRENT_PHASE.md\n- openspec/changes/fixture/**\n`,
   );
   initGitRepo(root);
   return root;
@@ -89,21 +89,29 @@ function writeReview(root: string, kind: "pre" | "post", overrides: Record<strin
 
 describe("phase quality gate", () => {
   it("passes the locked handoff audit and reports the implementation lock", () => {
-    const result = spawnSync(process.execPath, [script, "--audit"], { encoding: "utf8" });
-
-    expect(result.status).toBe(0);
-    expect(result.stdout).toContain("IMPLEMENTATION_LOCKED: true");
-    expect(result.stdout).toContain("GATE_STATUS: PASS");
-  });
+    const root = createFixture("HANDOFF_REQUIRED");
+    try {
+      const result = spawnSync(process.execPath, [absoluteScript, "--audit"], { cwd: root, encoding: "utf8" });
+      expect(result.status).toBe(0);
+      expect(result.stdout).toContain("IMPLEMENTATION_LOCKED: true");
+      expect(result.stdout).toContain("GATE_STATUS: PASS");
+    } finally {
+      removeFixture(root);
+    }
+  }, FIXTURE_TIMEOUT);
 
   it("rejects PRE while the repository is awaiting handoff approval", () => {
-    const result = spawnSync(process.execPath, [script, "--pre"], { encoding: "utf8" });
-    const output = `${result.stdout}\n${result.stderr}`;
-
-    expect(result.status).toBe(1);
-    expect(output).toContain("handoff is locked");
-    expect(output).toContain("GATE_STATUS: FAIL");
-  });
+    const root = createFixture("HANDOFF_REQUIRED");
+    try {
+      const result = spawnSync(process.execPath, [absoluteScript, "--pre"], { cwd: root, encoding: "utf8" });
+      const output = `${result.stdout}\n${result.stderr}`;
+      expect(result.status).toBe(1);
+      expect(output).toContain("handoff is locked");
+      expect(output).toContain("GATE_STATUS: FAIL");
+    } finally {
+      removeFixture(root);
+    }
+  }, FIXTURE_TIMEOUT);
 
   it("rejects missing PRE evidence", () => {
     const root = createFixture();
@@ -173,7 +181,7 @@ describe("phase quality gate", () => {
   it("rejects review evidence below the required review tier", () => {
     const root = createFixture();
     try {
-      writeReview(root, "pre", { reviewerModel: "GLM-5.3-Flash-262k" });
+      writeReview(root, "pre", { reviewerModel: "Qwen3.8-Flash-Next-262k" });
       const result = runGate(root, "--pre");
       expect(result.status).toBe(1);
       expect(result.output).toContain("reviewer model is below required review level");
@@ -220,7 +228,7 @@ describe("phase quality gate", () => {
     const root = createFixture();
     try {
       const control = join(root, "docs/phase-control/CURRENT_PHASE.md");
-      writeFileSync(control, readFileSync(control, "utf8").replace("IMPLEMENTATION_MODEL: Qwen3.8-Flash-Next-262k", "IMPLEMENTATION_MODEL: GLM-5.3-Flash-262k"));
+      writeFileSync(control, readFileSync(control, "utf8").replace("IMPLEMENTATION_MODEL: Qwen3.8-Flash-Next-262k", "IMPLEMENTATION_MODEL: Unknown-Model-1.0"));
       const result = runGate(root, "--pre");
       expect(result.status).toBe(1);
       expect(result.output).toContain("MODEL_SWITCH_REQUIRED");
@@ -256,7 +264,12 @@ describe("phase quality gate", () => {
   }, FIXTURE_TIMEOUT);
 
   it("emits exactly one machine-readable gate status", () => {
-    const output = execFileSync(process.execPath, [script, "--audit"], { encoding: "utf8" });
-    expect(output.match(/^GATE_STATUS: (PASS|FAIL)$/gm)).toEqual(["GATE_STATUS: PASS"]);
-  });
+    const root = createFixture("HANDOFF_REQUIRED");
+    try {
+      const output = execFileSync(process.execPath, [absoluteScript, "--audit"], { cwd: root, encoding: "utf8" });
+      expect(output.match(/^GATE_STATUS: (PASS|FAIL)$/gm)).toEqual(["GATE_STATUS: PASS"]);
+    } finally {
+      removeFixture(root);
+    }
+  }, FIXTURE_TIMEOUT);
 });

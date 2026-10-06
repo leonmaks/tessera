@@ -26,14 +26,16 @@ test('journal Today opens an editable canonical page', async ({ page }) => {
   const title = await heading.inputValue();
   const snapshot = await readSnapshot(page.request);
   expect(snapshot.snapshot.pages.filter((p: { content: string }) => p.content === title)).toHaveLength(1);
-  const blocks = page.getByRole('textbox', { name: 'Текст блока' });
+  const blocks = page.locator('[data-block]');
   const before = await blocks.count();
   await page.getByRole('button', { name: 'Добавить блок' }).click();
   await expect(blocks).toHaveCount(before + 1);
-  await blocks.last().fill('Запись в дневнике');
+  await blocks.last().click();
+  await blocks.last().pressSequentially('Запись в дневнике');
+  await blocks.last().press('Control+Enter');
   await expect(page.getByRole('status')).toHaveText('Все изменения сохранены');
   await page.reload();
-  await expect(blocks.last()).toHaveValue('Запись в дневнике');
+  await expect(blocks.last()).toContainText('Запись в дневнике');
 });
 
 test('opening the calendar day twice is idempotent and does not duplicate the page', async ({ page }) => {
@@ -42,11 +44,13 @@ test('opening the calendar day twice is idempotent and does not duplicate the pa
   const heading = page.getByRole('textbox', { name: 'Название страницы', exact: true });
   await expect(heading).toHaveValue(/\d+/);
   const title = await heading.inputValue();
-  const blocks = page.getByRole('textbox', { name: 'Текст блока' });
+  const blocks = page.locator('[data-block]');
   const before = await blocks.count();
   await page.getByRole('button', { name: 'Добавить блок' }).click();
   await expect(blocks).toHaveCount(before + 1);
-  await blocks.last().fill('Одна запись');
+  await blocks.last().click();
+  await blocks.last().pressSequentially('Одна запись');
+  await blocks.last().press('Control+Enter');
   await expect(page.getByRole('status')).toHaveText('Все изменения сохранены');
   // Click the same journal day in the calendar again.
   await page.locator('.cal-day.is-today').first().click();
@@ -54,7 +58,7 @@ test('opening the calendar day twice is idempotent and does not duplicate the pa
   const snapshot = await readSnapshot(page.request);
   expect(snapshot.snapshot.pages.filter((p: { content: string }) => p.content === title)).toHaveLength(1);
   await expect(blocks).toHaveCount(before + 1);
-  await expect(blocks.last()).toHaveValue('Одна запись');
+  await expect(blocks.last()).toContainText('Одна запись');
 });
 
 test('calendar navigates between days creating distinct pages', async ({ page }) => {
