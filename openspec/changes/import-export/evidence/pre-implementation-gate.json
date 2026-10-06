@@ -1,0 +1,24 @@
+{
+  "gateStatus": "PASS",
+  "changeName": "import-export",
+  "phase": "08",
+  "reviewerContext": "fresh-read-only",
+  "reviewSession": "gigacode-fresh-read-only-self-review-2026-10-06-import-export-phase-08-pre",
+  "reviewerModel": "DeepSeek-V4-Flash-0731-262k",
+  "implementationModel": "DeepSeek-V4-Flash-0731-262k",
+  "reviewedArtifacts": {
+    "openspec/changes/import-export/proposal.md": "578892ad1b290b34bff624a270888df7268f9e203f6e961a77ec6017d9c9630f",
+    "openspec/changes/import-export/design.md": "7c64c35cd0834c716e27c42d9a7d039670074160b22e58dfcdfb9d707661d109",
+    "openspec/changes/import-export/tasks.md": "36da45b4bbf379c1986ce74f264461abe67df2561f8057f75f84264c08a4c48b",
+    "docs/phase-control/CURRENT_PHASE.md": "1c988b920c39e04e054ba003e6256c98bdf23703425994a84fcb561cec06c9ea"
+  },
+  "preconditions": [
+    "selected change: import-export; phase: 08 (React editor UI closed in phase 07)",
+    "planning coherent: proposal/design/tasks describe semantic Markdown/Org import and Logseq-compatible export, portable asset-reference metadata, bounded-depth/input handling with deterministic failure, and semantic round-trip; the existing base implementation in packages/import-export is inherited and brought to the full import-export main-spec contract (skip_specs: true, zero deltas)",
+    "scope: all planned edits fall in IMPLEMENTATION_SCOPE (packages/import-export, packages/parser, tests, package.json, pnpm-lock, playwright.config.ts) or PROCESS_CONTROL_SCOPE (docs, CURRENT_PHASE.md, openspec/specs/import-export/**, openspec/changes/import-export/**); BASE_COMMIT frozen at 6e3defbf071b62cd2ac0925c1756889209ebc8c3",
+    "model roles: implementation DeepSeek tier 3 (>= DeepSeek tier 3 for phase 08); test/fix DeepSeek tier 3 (>= Qwen tier 2); review DeepSeek tier 3 (per operator-approved single-model policy)",
+    "self-review accepted: reviewer equals implementer in a fresh read-only context with honest identity",
+    "BDD/TDD plan maps to task groups 1-3 with executable verify commands; fail-first tests precede implementation",
+    "compatibility: import-export builds immutable portable documents and performs no raw graph writes; parity corpus limited to pinned upstream snapshots available on this host, otherwise explicit test-double provenance"
+  ]
+}
