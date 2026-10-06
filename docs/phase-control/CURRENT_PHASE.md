@@ -16,10 +16,10 @@
 #
 # This repository is locked for handoff. No product implementation is authorized
 # until the active change records an eligible PRE PASS.
-ACTIVE_CHANGE: rich-block-editor
-ACTIVE_PHASE: 07
-PHASE_STATUS: VERIFICATION
-BASE_COMMIT: 23f0225489a1dd6ea13f15478d29bd55b39a5bde
+ACTIVE_CHANGE: complete-roadmap-features
+ACTIVE_PHASE: 08
+PHASE_STATUS: HANDOFF_REQUIRED
+BASE_COMMIT: be800f171172c259d4dd942346e4d247a0783738
 IMPLEMENTATION_MODEL: DeepSeek-V4-Flash-0731-262k
 TEST_FIX_MODEL: DeepSeek-V4-Flash-0731-262k
 REVIEW_MODEL: DeepSeek-V4-Flash-0731-262k
@@ -36,11 +36,19 @@ IMPLEMENTATION_SCOPE:
 - packages/graph-worker/**
 - packages/import-export/**
 - packages/parser/**
+- packages/query/**
+- packages/search/**
+- packages/plugin-host/**
+- packages/desktop/**
+- packages/sync/**
+- packages/remote-api/**
 - apps/web/**
+- apps/desktop/**
 - tests/**
 - package.json
 - pnpm-lock.yaml
 - playwright.config.ts
+- playwright.electron.config.ts
 
 PROCESS_CONTROL_SCOPE:
 - AGENTS.md
@@ -49,6 +57,6 @@ PROCESS_CONTROL_SCOPE:
 - docs/phase-control/CURRENT_PHASE.md
 - scripts/phase-quality-gate.mjs
 - docs/adr/0011-electron-desktop-runtime.md
-- openspec/changes/rich-block-editor/**
+- openspec/changes/complete-roadmap-features/**
 - .github/workflows/ci.yml
 - .gigacode/settings.json
