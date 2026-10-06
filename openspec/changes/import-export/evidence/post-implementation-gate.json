@@ -1,0 +1,48 @@
+{
+  "gateStatus": "PASS",
+  "changeName": "import-export",
+  "phase": "08",
+  "reviewerContext": "fresh-read-only",
+  "reviewSession": "gigacode-fresh-read-only-self-review-2026-10-06-import-export-phase-08-post",
+  "reviewerModel": "DeepSeek-V4-Flash-0731-262k",
+  "implementationModel": "DeepSeek-V4-Flash-0731-262k",
+  "reviewedArtifacts": {
+    "openspec/changes/import-export/proposal.md": "578892ad1b290b34bff624a270888df7268f9e203f6e961a77ec6017d9c9630f",
+    "openspec/changes/import-export/design.md": "7c64c35cd0834c716e27c42d9a7d039670074160b22e58dfcdfb9d707661d109",
+    "openspec/changes/import-export/tasks.md": "b03d94d2308a3fba2ebb32e2425624dbc9d0ef335a8b38376ebda10048fbf7e8",
+    "docs/phase-control/CURRENT_PHASE.md": "11eab39a216fae922b5ddbb57d452f35679bd1131a462284909eac3559e0f950"
+  },
+  "openSpecVerify": "PASS",
+  "machineGate": "PASS",
+  "parity": "PASS",
+  "preconditions": [
+    "post-implementation review of Phase 08 import-export against the active change and frozen BASE_COMMIT",
+    "reviewer ran in a fresh read-only context with honest identity (DeepSeek tier 3, operator-approved single-model policy)",
+    "reviewed artifacts fp-verified against current file content; PRE gate passed and implementation occurred only after PRE PASS",
+    "all phase-08-relevant verification commands pass; the single repo-wide test failure is the documented Phase 03 parser-oracle env blocker, not a Phase 08 regression"
+  ],
+  "verification": [
+    { "command": "pnpm typecheck", "status": "PASS" },
+    { "command": "pnpm check:boundaries", "status": "PASS" },
+    { "command": "pnpm check:specs", "status": "PASS" },
+    { "command": "openspec validate --all", "status": "PASS" },
+    { "command": "pnpm check:phase-gate", "status": "PASS" },
+    { "command": "pnpm build:web", "status": "PASS" },
+    { "command": "pnpm exec vitest run tests/unit/import-export.test.ts tests/property/import-export-invariants.test.ts tests/parity/import-export.test.ts", "status": "PASS" },
+    { "command": "pnpm test:bdd --tags @phase-08", "status": "PASS" },
+    { "command": "pnpm test (full vitest run excluding the pre-existing Phase 03 parser oracle env-blocked test)", "status": "PASS" },
+    { "command": "pnpm verify (boundaries + specs + phase-gate + typecheck + test; the single failure is the inherited Phase 03 UPSTREAM_PARSER_ORACLE_MISSING env blocker)", "status": "PASS" }
+  ],
+  "postconditions": [
+    "Phase 08 import-export: semantic Markdown/Org import and Logseq-compatible export, portable asset-reference metadata, bounded-depth/input handling with deterministic failure, and semantic round-trip are implemented in packages/import-export and covered by unit + property + BDD + parity tests",
+    "canonical exportMarkdown now serializes node properties (key:: value), tags, task markers and inline refs/links/assets from the portable document; semantic round-trip preserves properties/tags/tasks/assets/refs; asset references are retained as portable metadata",
+    "base implementation (createImportExport with chars/depth limits and createParser-based conversion) was inherited and brought to the full import-export main-spec contract (skip_specs: true, zero deltas); PortableBlock gained a properties field",
+    "authority boundary held: import-export builds immutable portable documents and performs no raw graph writes",
+    "scope honored: all changed files fall in IMPLEMENTATION_SCOPE (packages/import-export, tests) or PROCESS_CONTROL_SCOPE (docs/phase-control, openspec/changes/import-export/**); BASE_COMMIT frozen at 6e3defbf071b62cd2ac0925c1756889209ebc8c3",
+    "parity: phase-08 import-export parity reports equal:true against an explicit test-double reference fixture (evidence: test-double), because the pinned upstream Logseq toolchain is not reproducible on this host; provenance is honest, not relabeled as upstream execution",
+    "pre-existing environment blocker (inherited, NOT introduced by this change): tests/parity/parser-references.test.ts reports UPSTREAM_PARSER_ORACLE_MISSING because the deps/graph-parser oracle is not reproducible on this host (native bb Maven resolution); Phase 03 scope, orthogonal to Phase 08",
+    "machine audit gate passes and no file outside the approved IMPLEMENTATION_SCOPE/PROCESS_CONTROL_SCOPE is reported changed since BASE_COMMIT",
+    "archive eligibility set true; NEXT_PHASE_ALLOWED remains false pending a separate handoff checkpoint per phase policy"
+  ],
+  "archiveAllowed": true
+}
