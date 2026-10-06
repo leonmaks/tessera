@@ -85,10 +85,33 @@ export function createEditorRuntime(path: string) {
         case 'block.move': await outliner.moveBlocks(command.uuids.map(id => asUUID(id)), command.placement === 'inside' ? { kind: 'last-child', parent: asUUID(command.target) } : { kind: command.placement, block: asUUID(command.target) }); focus = command.uuids[0]; break;
         case 'history.undo': await outliner.undo(); break;
         case 'history.redo': await outliner.redo(); break;
+        case 'journal.open': {
+          const existing = await journalPageForDate(db, command.date);
+          if (existing) { focus = existing; break; }
+          const journalUuid = uuid.next();
+          await db.transact({
+            operationId: request.operationId, source: 'editor', assertions: [
+              { kind: 'entity.create', uuid: asUUID(journalUuid) },
+              { kind: 'fact.set', entity: asUUID(journalUuid), attribute: ':outliner/kind', value: 'page' },
+              { kind: 'fact.set', entity: asUUID(journalUuid), attribute: ':outliner/content', value: command.display || command.date },
+              { kind: 'fact.set', entity: asUUID(journalUuid), attribute: ':outliner/deleted', value: false },
+              { kind: 'fact.set', entity: asUUID(journalUuid), attribute: ':journal/date', value: command.date }
+            ]
+          });
+          focus = journalUuid;
+          break;
+        }
       }
       const metadata = { ...(focus ? { focus } : {}), ...(offset !== undefined ? { offset } : {}) };
       completed.set(request.operationId, { fingerprint, ...metadata });
       return { snapshot: await snapshot(), ...metadata };
     })
   };
+}
+
+type JournalScanDb = Pick<ReturnType<typeof createGraphDatabase>, 'scan'>;
+async function journalPageForDate(db: JournalScanDb, date: string): Promise<string | undefined> {
+  const pages = await db.scan([':journal/date']);
+  const found = pages.find(page => page.attributes[':journal/date']?.includes(date));
+  return found?.uuid;
 }

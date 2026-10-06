@@ -15,7 +15,8 @@ export const editorCommandSchema = z.discriminatedUnion('kind', [
   z.strictObject({ kind: z.literal('block.outdent'), uuids: selection }),
   z.strictObject({ kind: z.literal('block.move'), uuids: selection, target: uuid, placement: z.enum(['before', 'after', 'inside']) }),
   z.strictObject({ kind: z.literal('history.undo') }),
-  z.strictObject({ kind: z.literal('history.redo') })
+  z.strictObject({ kind: z.literal('history.redo') }),
+  z.strictObject({ kind: z.literal('journal.open'), date: z.string().regex(/^\d{4}-\d{2}-\d{2}$/), display: z.string().trim().min(1).max(300).default('') })
 ]);
 export const editorRequestSchema = z.strictObject({ operationId: uuid, revision: z.number().int().nonnegative(), command: editorCommandSchema });
 export type EditorCommand = z.infer<typeof editorCommandSchema>;

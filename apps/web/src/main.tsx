@@ -17,6 +17,7 @@ function App() {
   const [dirty, setDirty] = useState(0);
   const [search, setSearch] = useState('');
   const [newTitle, setNewTitle] = useState('');
+  const [calOffset, setCalOffset] = useState(0);
   const [focus, setFocus] = useState<Focus>();
   const [selected, setSelected] = useState<string[]>([]);
   const [collapsed, setCollapsed] = useState<Set<string>>(() => {
@@ -69,6 +70,20 @@ function App() {
       after?.(reply);
     });
   }
+  function toIso(date: Date): string { return `${date.getFullYear()}-${String(date.getMonth() + 1).padStart(2, '0')}-${String(date.getDate()).padStart(2, '0')}`; }
+  function openJournal(date: Date) {
+    const iso = toIso(date);
+    const display = date.toLocaleDateString('ru-RU', { day: 'numeric', month: 'long', year: 'numeric' });
+    setCalOffset(0);
+    command({ kind: 'journal.open', date: iso, display }, reply => { if (reply.focus) navigate(reply.focus); });
+  }
+  const now = new Date();
+  const calCursor = new Date(now.getFullYear(), now.getMonth() + calOffset, 1);
+  const calYear = calCursor.getFullYear(), calMonth = calCursor.getMonth();
+  const firstWeekday = (new Date(calYear, calMonth, 1).getDay() + 6) % 7;
+  const daysInMonth = new Date(calYear, calMonth + 1, 0).getDate();
+  const todayIso = toIso(now);
+  const calDays = Array.from({ length: firstWeekday + daysInMonth }, (_, i) => i < firstWeekday ? undefined : new Date(calYear, calMonth, i - firstWeekday + 1));
   useEffect(() => {
     void client.reload().then(() => setReady(true)).catch(e => setError(String(e)));
     const onHash = () => { setPageId(location.hash.slice(1)); setSelected([]); };
@@ -124,6 +139,22 @@ function App() {
     <aside className="sidebar">
       <a className="brand" href="#" onClick={() => setPageId('')}><span className="logo">▧</span> Tessera <span className="local">LOCAL</span></a>
       <label className="search">⌕ <input aria-label="Поиск" placeholder="Найти страницу или текст…" value={search} onChange={e => setSearch(e.target.value)} /></label>
+      <div className="journal">
+        <div className="section-label">ЖУРНАЛ <button className="today" aria-label="Открыть сегодняшний день" title="Сегодня" onClick={() => openJournal(now)}>Сегодня</button></div>
+        <div className="calendar" role="group" aria-label="Календарь журнала">
+          <div className="cal-head">
+            <button aria-label="Предыдущий месяц" onClick={() => setCalOffset(o => o - 1)}>◀</button>
+            <span aria-live="polite">{calCursor.toLocaleDateString('ru-RU', { month: 'long', year: 'numeric' })}</span>
+            <button aria-label="Следующий месяц" onClick={() => setCalOffset(o => o + 1)}>▶</button>
+          </div>
+          <div className="cal-grid">
+            {['Пн', 'Вт', 'Ср', 'Чт', 'Пт', 'Сб', 'Вс'].map(day => <span key={day} className="cal-dow">{day}</span>)}
+            {calDays.map((day, index) => day
+              ? <button key={index} className={`cal-day ${toIso(day) === todayIso ? 'is-today' : ''}`} aria-label={`Открыть журнал за ${day.toLocaleDateString('ru-RU')}`} onClick={() => openJournal(day)}>{day.getDate()}</button>
+              : <span key={index} />)}
+          </div>
+        </div>
+      </div>
       <div className="section-label">СТРАНИЦЫ <span>{state.pages.length}</span></div>
       <nav aria-label="Страницы">{matches.map(p => <button className={`page-link ${page?.uuid === p.uuid ? 'active' : ''}`} key={p.uuid} onClick={() => navigate(p.uuid)}><span>▤</span>{p.content}</button>)}{search && matches.length === 0 && <p className="muted">Ничего не найдено</p>}</nav>
       <form className="new-page" onSubmit={e => { e.preventDefault(); if (newTitle.trim()) command({ kind: 'page.create', title: newTitle }, reply => { navigate(reply.focus!); setNewTitle(''); }); }}>

@@ -81,3 +81,28 @@ it('renames pages, moves complete subtrees and deletes multi-selection atomicall
     expect(undone.snapshot.blocks).toEqual(move.snapshot.blocks);
   } finally { await runtime.close(); }
 });
+
+it('opens a canonical editable journal day idempotently and persists across reopening', async () => {
+  const path = join(mkdtempSync(join(tmpdir(), 'tessera-journal-')), 'graph.sqlite');
+  let runtime = createEditorRuntime(path);
+  let state = await runtime.read();
+  const run = async (command: unknown) => { const reply = await runtime.execute({ operationId: randomUUID(), revision: state.revision, command }); state = reply.snapshot; return reply; };
+  try {
+    const first = await run({ kind: 'journal.open', date: '2026-09-14', display: '14 Sep' });
+    expect(first.focus).toBeTruthy();
+    const page = first.focus!;
+    expect(state.pages.find(p => p.uuid === page)?.content).toBe('14 Sep');
+    const second = await run({ kind: 'journal.open', date: '2026-09-14', display: '2026/09/14' });
+    expect(second.focus).toBe(page);
+    const block = (await run({ kind: 'block.insert', parent: page, content: 'Дневник' })).focus!;
+    const committed = state.revision;
+    await runtime.close(); runtime = createEditorRuntime(path);
+    state = await runtime.read();
+    const reopened = await run({ kind: 'journal.open', date: '2026-09-14', display: '14 September' });
+    expect(reopened.focus).toBe(page);
+    expect(state.blocks.find(b => b.uuid === block)?.content).toBe('Дневник');
+    expect(state.revision).toBe(committed);
+    const different = await run({ kind: 'journal.open', date: '2026-09-15', display: '15 Sep' });
+    expect(different.focus).not.toBe(page);
+  } finally { await runtime.close(); }
+});

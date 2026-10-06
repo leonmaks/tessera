@@ -36,6 +36,18 @@ Portable semantic command handlers are introduced one command family at a time. 
 
 For each capability, first capture upstream behavior at the pinned baseline with an independently authored scenario; normalize only permitted internal metadata. Execute the same fixture against upstream and candidate where executable. If upstream behavior, file-graph behavior and DB-graph behavior conflict, stop that subtask, document the divergence and obtain a product decision through an OpenSpec update. Continue to report `TESSERA-LOCAL-COLLAPSE` as a named L5 difference.
 
+### Journal as an editable page (journal.open)
+
+The journal is a first-class, editable surface in the editor, not a separate read-only projection. Decision: "Journal + calendar".
+
+- A journal day is an ordinary outliner page whose title is the display date and which is additionally tagged with the `:journal/date` graph attribute holding its canonical ISO `YYYY-MM-DD`.
+- The editor command `journal.open(date, display)` (in `editor-protocol`, delivered through `createEditorRuntime`) resolves the canonical day page:
+  - if a page with `:journal/date === date` already exists, it returns that page (idempotent, mirroring `journalForDate`);
+  - otherwise it creates an outliner-compatible page and writes `:journal/date = date` in the same committed operation. The outliner service exposes no way to attach a custom attribute to a new page in one transaction, so `journal.open` issues one atomic graph transaction through the worker that materializes the page with the same `:outliner/kind`, `:outliner/content` and `:outliner/deleted` facts that `createPage` would write, plus the `:journal/date` attribute. The page is therefore visible to outliner scans and fully editable with existing block commands, while remaining a single committed revision with one `operationId`.
+- Idempotency is by attribute, not by device-generated UUID: repeated `journal.open` for one date returns the same page regardless of display formatting. This satisfies the canonical-identity and idempotent-lookup requirements in `tasks-journals` while keeping the page fully editable with existing block commands.
+- The worker (graph) is the only mutation authority: the renderer only sends `journal.open`; it never reads or writes graph storage directly.
+- UI (calendar in the sidebar, "Today" jump, day navigation) is renderer-local view state driven by committed snapshots; navigating a date issues the same semantic `journal.open` command.
+
 ### Mutation and retry sequence
 
 Semantic client/adapter intent -> runtime validation -> serialized worker command -> domain validation/derivation -> one SQLite commit/revision -> post-commit index/plugin/sync effects isolated from rollback -> revisioned snapshot/delta response. A stale client pulls/reloads/rebases only when the operation is demonstrably safe; unknown mutation outcomes remain visible to the caller. Presence bypasses the durable transaction sequence entirely.
