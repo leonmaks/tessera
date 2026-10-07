@@ -37,3 +37,17 @@ Boundaries of this authorization, stated so it cannot be stretched:
 fingerprints that change's `tasks.md` and `proposal.md` at hashes that still match the archived files, whose nine
 task boxes are all `- [x]` — i.e. in the accepted precedent the tick state and the booked fingerprint were kept
 consistent rather than allowed to drift into a gate failure.
+
+## Refresh log (each refresh verified checkbox-only first)
+
+| When | `tasks.md` hash in `evidence/pre-implementation-gate.json` | Checkbox-only evidence |
+|---|---|---|
+| booked by the PRE review (planning state) | `32f551e1f535e317ed897cc3bd16336720fa6d38357d7eba3c8399a9ab2ce2bc` (`git show 5ace048:...tasks.md`) | 19 unchecked boxes at booking |
+| refreshed with the harness commit `72b7b92` (tasks 2.4, 3.1–3.3) | `cd26a14632c0fb9f0702c7df4f30a26c582a31760dc1bb74d829620f38fe06b7` | that commit's `tasks.md` differs from `5ace048`'s only in `- [ ]` → `- [x]` on those four task lines (12 unchecked boxes remain) |
+| after tasks 4.1, 4.2, 4.4, 4.5, 4.6, 5.1, 5.2, 5.3 | `9048d2dce82a4001ca3471c1f3f9b234125d4df1e733983d6fd005910b4f5b76` | `git diff -U0` showed exactly 8 changed lines, each `- [ ] N.N` → `- [x] N.N`, with the task text byte-identical |
+| after task 5.4 (`PHASE_STATUS: VERIFICATION`, audit PASS) | `41b336259521d68de457ea779cc37256ec0889cc44bcb81b68958395d75eca65` | single line `- [ ] 5.4 …` → `- [x] 5.4 …` |
+
+Alongside these, `docs/phase-control/CURRENT_PHASE.md` moved `IMPLEMENTATION` → `VERIFICATION` and its entry was
+refreshed to `71332f412d092ef191edeb2bf2405b23a913638a4e8df1333aea2fbcb9097b72`, which is the status-transition
+refresh precondition 2 of the PRE report already allows. No `gateStatus`, conclusion, precondition,
+`supersedes` text or any other fingerprint in that report was touched.

@@ -169,7 +169,19 @@ ACTIVE_PHASE: CONTROL
 # gigacode-fresh-read-only-pre-review-2026-10-07-qualify-release-scope-evidence-booking-pass) recorded
 # GATE_STATUS: PASS from a fresh read-only reviewer at the required tier; the refresh of this file's SHA-256
 # entry in that report is a fingerprint update only, with no conclusion or precondition edited.
-PHASE_STATUS: IMPLEMENTATION
+# Moved to VERIFICATION on 2026-10-07 once every task this carrier can execute before review was done and
+# evidenced: sections 1-3 green (desktop 10 passed / 0 failed, BDD 106 scenarios and 385 steps passed, e2e
+# 13 passed / 1 skipped unchanged) and the section 4 documentation tasks delivered. Section 5 was then measured
+# rather than quoted: `pnpm test:parity` 35 passed / 1 failed with that single failure still
+# `UPSTREAM_PARSER_ORACLE_MISSING` and no test double flipped to compatible; `pnpm verify` showing boundaries,
+# specs, phase-gate audit and typecheck OK with 277 unit tests passed and the same recorded parser-oracle
+# failure as its only red; `pnpm exec openspec validate --all --strict` 23 passed / 0 failed. Task 4.3 and
+# tasks 5.4-5.6 are the gate and archive steps themselves and remain open until the POST review and the archive
+# complete. Only the SHA-256 entries of this file and of the change's `tasks.md` were refreshed in
+# `evidence/pre-implementation-gate.json` — the latter under the operator's explicit checkbox-only
+# authorization (`evidence/operator-tasks-fingerprint-decision-2026-10-07.md`) — and no review conclusion,
+# precondition or `gateStatus` was edited.
+PHASE_STATUS: VERIFICATION
 BASE_COMMIT: c56fa661fcba44b92d22c64f9f51bae651ce9a40
 IMPLEMENTATION_MODEL: DeepSeek-V4-Flash-0731-262k
 TEST_FIX_MODEL: DeepSeek-V4-Flash-0731-262k

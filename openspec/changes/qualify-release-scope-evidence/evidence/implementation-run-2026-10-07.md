@@ -133,3 +133,78 @@ cross-shell web engine channel: msedge (engine version 150.0.4078.83)
 `pnpm test:e2e --reporter=line` → `Running 14 tests using 1 worker`, `13 passed`, `1 skipped`. The re-measured
 numbers equal the ledger's quoted "13 passed / 1 skipped", so no count had drifted and the engine change cost
 the web suite nothing.
+
+## Section 4 — release-scope documentation (transcribed from the runs above)
+
+`docs/COMPATIBILITY-MATRIX.md` carries the L0–L8 release-scope table, the Phase 10–14 status sections, the
+Phase 00 wording rewritten as history, and the L5 row naming the retired-contract fixture; every evidence kind
+in that table was transcribed from the executed `pnpm test:parity` run recorded in section 5.1 below (35 passed,
+1 failed = `UPSTREAM_PARSER_ORACLE_MISSING`), which is the run whose three upstream-executed rows
+(`properties-classes`, `tasks-journals`, `query-engine`) are the only ones not marked `test-double`.
+`docs/VERIFICATION-LEDGER.md` registers `TESSERA-RICH-BLOCK-KEYBOARD`, records this change's gate run, and
+opens the `TESSERA-INTERIOR-EDIT-LINEBREAK` finding; `docs/source-map.md` records the engine mitigation next to
+the babashka/Maven ones; `docs/DESKTOP.md` no longer tells users Enter splits blocks.
+
+## Section 5 — parity boundary, full verification, OpenSpec validation (executed 2026-10-07, 23:42–23:52)
+
+### 5.1 Parity boundary untouched
+
+```text
+> pnpm test:parity
+ Test Files  1 failed | 16 passed (17)
+      Tests  1 failed | 35 passed (36)
+ FAIL  tests/parity/parser-references.test.ts > executes the same parser fixture against the pinned upstream provider
+AssertionError: promise rejected "Error: UPSTREAM_PARSER_ORACLE_MISSING" instead of resolving
+```
+
+Exactly one failure, and it is the recorded Phase 03 blocker. No test double flipped to compatible —
+`tests/parity/editor-ui.test.ts` and every other double still passes while reporting `compatible: false`.
+
+### 5.2 Full repository verification
+
+```text
+> pnpm verify
+Architecture boundaries: OK
+Specs: OK (21 capabilities)
+MODEL_RECOMMENDATION: implementation=DeepSeek-V4-Flash-0731-262k; test/fix=DeepSeek-V4-Flash-0731-262k; review=DeepSeek-V4-Flash-0731-262k
+GATE_STATUS: PASS
+> tsc -p tsconfig.json --noEmit            (no output)
+ Test Files  1 failed | 91 passed (92)
+      Tests  1 failed | 277 passed (278)
+ FAIL  tests/parity/parser-references.test.ts > executes the same parser fixture against the pinned upstream provider
+Caused by: Error: UPSTREAM_PARSER_ORACLE_MISSING
+```
+
+The only failing test is the recorded parser-oracle blocker, so there is no new failure. `pnpm verify` exits 1
+for that same recorded reason, exactly as the ledger's Phase 09 record already describes.
+
+A transient is recorded rather than hidden. In the FIRST `pnpm verify` attempt of this section (`23:42`) the
+run reported `Tests 2 failed | 276 passed (278)` because
+`tests/unit/phase-quality-gate.test.ts > passes the locked handoff audit and reports the implementation lock`
+failed inside its own fixture setup:
+
+```text
+Error: Command failed: git rev-parse HEAD
+fatal: ambiguous argument 'HEAD': unknown revision or path not in the working tree.
+ ❯ initGitRepo tests/unit/phase-quality-gate.test.ts:40:16
+```
+
+That test creates a temporary Git repository and reads `HEAD` right after writing its baseline commit. It
+reproduced zero times afterwards: `pnpm test tests/unit/phase-quality-gate.test.ts` then reported
+`Tests 14 passed (14)` in 131.88 s, and the `pnpm verify` run above reported those same 14 tests green
+(137.71 s total). This change touches neither `scripts/phase-quality-gate.mjs` nor that test file nor any
+product code, so the cause is that fixture's own Git setup under concurrent load on this host, not a
+regression. No assertion, timeout, fixture or baseline was altered and no retry rule was added to obtain these
+results.
+
+### 5.3 OpenSpec validation
+
+```text
+> pnpm exec openspec validate --all --strict
+Totals: 23 passed, 0 failed (23 items)
+  ℹ [INFO] requirements[5]: Requirement text is very long (>500 characters). Consider breaking it down.
+```
+
+All 23 items valid, including `change/qualify-release-scope-evidence`; the INFO line is the pre-existing
+length note, not a failure.
+

@@ -72,7 +72,7 @@ Baseline inspected: `upstream/baseline.json`, commit `be800f171172c259d4dd942346
 
 ## Phase 07 editor evidence
 
-Baseline inspected: `upstream/baseline.json`, commit `be800f171172c259d4dd942346e4d247a0783738`, status `PINNED`. No runnable upstream browser editor adapter is available. `tests/fixtures/parity/editor/enter-split.scenario.json` runs the independently authored semantic-intent controller against an explicit test double, reports `compatible: false`, and makes no L5 claim.
+Baseline inspected: `upstream/baseline.json`, commit `be800f171172c259d4dd942346e4d247a0783738`, status `PINNED`. No runnable upstream browser editor adapter is available. `tests/fixtures/parity/editor/enter-split.scenario.json` runs the independently authored semantic-intent controller against an explicit test double, reports `compatible: false`, and makes no L5 claim. The fixture's own name is now historical: it encodes the pre-Phase-07 contract in which an unmodified `Enter` splits a block, while the shipped editor adds a line inside the block and commits with `Ctrl+Enter` — the accepted deviation `TESSERA-RICH-BLOCK-KEYBOARD` in `docs/VERIFICATION-LEDGER.md`. The fixture is retained to keep the comparison provenance visible, not because the split behavior is still expected; `tests/e2e/editor.spec.ts`, `tests/e2e/working-editor.spec.ts` and `tests/desktop/cross-shell.spec.ts` assert the shipped contract.
 
 ## Phase 08 import/export evidence
 
@@ -161,6 +161,32 @@ Phase 13 added the versioned HTTP packaging surface for the existing fail-closed
 ## Phase 14 rich block editor core evidence (2026-10-07)
 
 Phase 14 added a narrow J01 contract delta over the Phase 07 rich-block-editor implementation, entirely within `packages/domain/src/rich-document.ts` (the canonical `RichDocument` codec) plus its unit/BDD/parity tests. The delta makes unknown/future rich node kinds persist **opaque** (verbatim) through `parseRichDocument`/`richDocumentToString`, pins a core-codec lossless round-trip contract, pins editor logical selection by block UUID + plain-text position (never a DOM index), and adds an explicit contract that inner list markers and code fences remain block content (never graph blocks). Upstream remains non-executable: upstream Logseq rich-block editing is CodeMirror/plain-text with Enter-split — the same gap already recorded as the Phase 07 D6 deviation — so no runnable pinned-upstream rich-block adapter exists on this host. `tests/parity/editor-ui.test.ts` therefore retains `compatible: false` (`evidence: test-double`) and is never relabelled as upstream execution. The opaque/lossless/selection contract behaviour is covered by candidate-only evidence: BDD `@phase-14` (4 scenarios/13 steps), `tests/unit/rich-opaque.test.ts`, `tests/unit/rich-roundtrip.test.ts` and `tests/unit/editor-selection-mapping.test.ts`. The known-node-structural-validation preservation (non-doc root, out-of-range heading, columns>24 still reject) is pinned in `tests/unit/rich-document-schema.test.ts` and `tests/unit/editor-authority.test.ts`.
+
+## Desktop web-engine mitigation for the cross-shell acceptance (2026-10-07)
+
+What changed: `tests/desktop/cross-shell.spec.ts` no longer asks Playwright for its bundled Chromium. It resolves
+a channel from `TESSERA_BROWSER_CHANNEL` (default `msedge`, documented in `.env.example`), passes it to
+`chromium.launch({ channel })`, and prints `cross-shell web engine channel: <channel> (engine version …)` from the
+launched `browser.version()`, so every run names the engine that actually executed. The environment condition
+behind the recorded gate is unchanged and was re-confirmed rather than trusted: `%LOCALAPPDATA%\ms-playwright`
+contains only `.links` under a corporate MITM proxy that blocks the download, which is also why `playwright.config.ts`
+already drives `tests/e2e` through `TESSERA_BROWSER_CHANNEL`.
+
+Why the comparison stays honest: the acceptance compares the Electron shell against a web page, and Electron *is*
+a Chromium build, so driving the web side with installed Edge keeps both sides inside the Chromium family. The
+scenario asserts public outcomes through the same `/local/editor` read in both shells — normalized block
+content/parent/page membership without UUIDs, collapse revision equality, full-state deep equality and byte-for-byte
+exported-Markdown equality — so substituting the engine changes nothing that it compares, and it created **no**
+parity evidence: `tests/parity/editor-ui.test.ts` still reports `compatible: false` (`evidence: test-double`) and no
+upstream adapter became executable.
+
+Override path: set `TESSERA_BROWSER_CHANNEL=chromium` to force the bundled engine once
+`pnpm exec playwright install chromium` succeeds, or point the variable at another installed Chromium-family build.
+There is deliberately no fallback and no skip: an unresolvable or misspelled channel fails the test loudly (verified
+with `TESSERA_BROWSER_CHANNEL=tessera-no-such-engine`, which exits non-zero reporting
+`browserType.launch: Unsupported chromium channel "tessera-no-such-engine"` and `1 failed`). Closing this gate closes
+a host limitation recorded since task 7.3; it does not close an upstream-exit gate, and the Phase 08 and Phase 10–14
+non-executable exits stay open and unrelabelled.
 
 ## Historical carrier close-out (2026-10-07)
 

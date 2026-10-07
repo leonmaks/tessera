@@ -37,8 +37,16 @@ The reference checkout at `.reference/logseq` resolves to the pinned commit. Its
 | Id | Scope | Status | Rationale |
 |---|---|---|---|
 | `TESSERA-LOCAL-COLLAPSE` | L5 block collapse | Accepted product deviation | Collapse is local renderer state and is never a graph transaction, whereas the pinned DB-Logseq outliner evidence persists it. |
+| `TESSERA-RICH-BLOCK-KEYBOARD` | L5 in-block keyboard editing only: an unmodified `Enter` adds a line inside the block and `Ctrl+Enter` commits and exits the block | Accepted product deviation | The Phase 07 rich-block surface puts the editing canvas inside one block; pinned DB-Logseq maps `Enter` to a block split. Scope is literally these two keys — it does not cover `Tab`/`Shift+Tab` or Backspace behavior, which live at the editor-controller contract layer (`packages/editor-ui/src/index.ts`, unit-pinned by `tests/unit/editor-keymap.test.ts`) rather than on the shipped web surface, where nesting is driven by the selection-bar **Вложить**/**Поднять** controls. Archive trail: the deviation existed only inside `openspec/changes/archive/2026-10-06-rich-block-editor/specs/editor-ui/spec.md`, whose own delta kept both the split and the newline scenario at once; the requirement text was synced (`1f67a39`) and reverted (`8b0205f`), and `7f6aa8c` later re-imported the retired split scenario, so the frozen main spec kept asserting the old contract until `qualify-release-scope-evidence` repaired the desync. |
 
-No other deviation is accepted. A conflict between file-graph and DB-graph behavior must be entered into an OpenSpec update before implementation of the affected behavior continues.
+Acceptance is scoped to the deviations listed above: no other deviation has been registered, and an unlisted conflict is not thereby accepted. A conflict between file-graph and DB-graph behavior must be entered into an OpenSpec update before implementation of the affected behavior continues.
+
+## Open findings (not deviations, not compatibility)
+
+| Id | Surface | Observed on this host | Status |
+|---|---|---|---|
+| `TESSERA-INTERIOR-EDIT-LINEBREAK` | L5 rich-block text materialization | Editing at a proven interior caret introduces an extra line break in persisted block content. Executed sequence now used by `tests/desktop/cross-shell.spec.ts`: type `Hello world`, `Enter`, type `again`, commit → content `"Hello world\nagain\n"`; reopen the same block, `Control+Home`, six `ArrowRight` (caret offset asserted by polling `document.getSelection()`), `Delete`, commit → content `"Hello \norld\nagain\n"`, i.e. the `w` is gone **and** a line break appeared at the edit position. An earlier draft of the driver typed `brave ` at that interior caret instead of deleting and produced `"Hello brave \nworld\nagain\n"` — the same artifact. Both shells produce it identically, so it does not affect the cross-shell comparison. Evidence: `openspec/changes/qualify-release-scope-evidence/evidence/implementation-run-2026-10-07.md`. | Open, unrepaired and deliberately not asserted as desired behavior. `packages/domain/src/rich-document.ts:131-135` joins block nodes with `\n` and inline runs with `""`, so the extra break means the persisted document gained a block node where only a character should have been lost. Not registered as a deviation (no upstream comparison was executed here) and not treated as a missing affordance; fixing it needs product work in `packages/**`, outside `qualify-release-scope-evidence`. It also undercuts the "ordinary Backspace and Delete within text edit characters normally" clause **on the shipped TipTap surface**, while that clause stays green at the editor-controller layer. Operator decision of 2026-10-07: record as an open finding only, no scope change. |
+
 
 ## Qualification rule
 
@@ -158,6 +166,51 @@ Implementation phase for the rich block editor core J01 contract delta over the 
 The roadmap Phase 14 exit is recorded as non-executable in `docs/source-map.md`: upstream Logseq rich-block editing uses CodeMirror/plain-text with Enter-split (already recorded as the Phase 07 D6 deviation), so no runnable pinned-upstream rich-block adapter exists on this host. `tests/parity/editor-ui.test.ts` therefore retains `compatible: false` (`evidence: test-double`) and is never relabelled as upstream execution. The opaque/lossless/selection contract behaviour is covered by candidate-only evidence: BDD `@phase-14`, `tests/unit/rich-opaque.test.ts`, `tests/unit/rich-roundtrip.test.ts` and `tests/unit/editor-selection-mapping.test.ts`.
 
 `pnpm phase:post` passed `GATE_STATUS: PASS` and the change was archived (`openspec archive`) into `openspec/changes/archive/2026-10-07-phase-14-rich-block-editor-core/`; the `editor-ui` and `parser-references` main specs absorbed the four ADDED requirements (specsUpdated: 4 added). Phase 14 is the final phase of the roadmap (13 + operator-extended 14); no Phase 15 is authorized. After archiving, `docs/phase-control/CURRENT_PHASE.md` returns to `HANDOFF_REQUIRED` (Acting Phase 13 archive precedent `875b025`); in this terminal state `check:phase-gate` reports FAIL solely because the active change is archived and thus no longer lives under `openspec/changes/` — an expected end-of-roadmap state, not a Phase 14 regression (every gate it needed — BDD, unit, boundaries, specs, phase-gate pre-commit, validate, typecheck, phase:pre, phase:post — passed during the phase).
+
+## Release-scope qualification run — 2026-10-07
+
+Gate run for `qualify-release-scope-evidence` (control phase, cross-phase harness + evidence work). Every command
+was executed as issued on this host; no test, tolerance, fixture, seed, baseline or report was weakened,
+relabelled or deleted, and the run produced no new upstream-execution evidence.
+
+| Gate | Result | Note |
+|---|---|---|
+| `pnpm build:desktop` | pass | `dist/desktop/web/assets/index-Dertbbqd.js` |
+| `pnpm package:desktop` | pass (`dist/releases/Tessera-win32-x64`, electron v44.4.0) | needed by the packaged case in `tests/desktop/client.spec.ts` |
+| `pnpm test:desktop` | **10 passed / 0 failed** | was 9 passed / 1 failed since task 7.3; the cross-shell acceptance now runs on an explicitly resolved Chromium-family engine and prints `cross-shell web engine channel: msedge (engine version 150.0.4078.83)` |
+| `pnpm test:bdd` | **106 scenarios passed / 385 steps passed** | was 89 passed / 1 failed; the `@electron-desktop` native acceptance row is no longer a zero-work pass — replaying the step's own Playwright invocation reports `Running 1 test using 1 worker` … `1 passed` |
+| `pnpm test:e2e` | 13 passed, 1 skipped (exit 0) | re-measured, equal to the previously quoted numbers |
+| `pnpm test:parity` | 35 passed, 1 failed | the single failure is still Phase 03 `UPSTREAM_PARSER_ORACLE_MISSING`; no test double flipped to compatible |
+| `pnpm test:property` | 18 passed / 0 failed | measured directly with `pnpm test:property`; the Phase 09 record's "15 passed" predates tests added since |
+| `pnpm typecheck` | OK | |
+| `pnpm check:boundaries` | Architecture boundaries: OK | |
+| `pnpm exec openspec validate --all --strict` | 23 passed, 0 failed (23 items) | one non-blocking INFO about a long requirement text |
+| `pnpm verify` | boundaries OK, specs OK (21), phase-gate audit PASS, typecheck OK, unit **1 failed / 277 passed** | the single failure is the same recorded `UPSTREAM_PARSER_ORACLE_MISSING`; no new failure was introduced. One earlier attempt additionally showed `tests/unit/phase-quality-gate.test.ts` failing inside its own temporary-Git-repository setup (`git rev-parse HEAD` with no commit); it reproduced zero times over a focused run (`14 passed`) and the run quoted here, and is recorded in `openspec/changes/qualify-release-scope-evidence/evidence/implementation-run-2026-10-07.md` |
+
+Fail-loud check for the engine resolution: with `TESSERA_BROWSER_CHANNEL=tessera-no-such-engine` the desktop run
+exits non-zero with `browserType.launch: Unsupported chromium channel "tessera-no-such-engine"`, reporting
+`1 failed` and zero skipped, so a missing or misspelled engine can never present itself as a pass or a skip.
+
+Two things this run changed in the evidence picture, both stated without inflating them:
+
+- the desktop cross-shell blocker listed as open since the Phase 09 run is **closed**: it was never an upstream
+  compatibility gap but a host limitation (no downloadable Playwright Chromium), now mitigated by selecting an
+  installed Chromium-family browser through `TESSERA_BROWSER_CHANNEL` (default `msedge`), documented in
+  `.env.example` and `docs/source-map.md`. Closing it created no parity evidence; `tests/parity/editor-ui.test.ts`
+  still reports `compatible: false` (`evidence: test-double`).
+- a new open finding `TESSERA-INTERIOR-EDIT-LINEBREAK` (table above) was discovered while retargeting the
+  acceptance driver. It is an open defect record, not a deviation and not a compatibility claim.
+
+`UPSTREAM_PARSER_ORACLE_MISSING` stays open and carried by the non-active `restore-parser-oracle` planning
+handoff, and the Phase 08 and Phase 10–14 roadmap exits stay non-executable open gates.
+
+After task 5.6 archives this change into
+`openspec/changes/archive/2026-10-07-qualify-release-scope-evidence/` — a destination that was listed in
+`PROCESS_CONTROL_SCOPE` in advance, following the Phase 10–13 precedent, so the move registers as no scope
+drift — `pnpm check:phase-gate` remains `GATE_STATUS: FAIL` for exactly one reason and one reason only:
+`ACTIVE_CHANGE` still names a change that no longer lives under `openspec/changes/`, i.e. the expected terminal
+end-of-roadmap state already described for Phase 13 and Phase 14. That finding is not repaired by widening scope
+lists, editing a gate report, or moving any other file.
 
 ## Historical carrier close-out — 2026-10-07
 
