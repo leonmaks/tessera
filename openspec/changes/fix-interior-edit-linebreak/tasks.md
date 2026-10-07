@@ -41,7 +41,7 @@ first use) — red transcripts stay even after green.
 
 ## 1. Red baseline: BDD and failing tests before any production edit
 
-- [ ] 1.1 Add two scenarios to `tests/bdd/features/editor.feature` (@editor-ui): "Interior Delete removes
+- [x] 1.1 Add two scenarios to `tests/bdd/features/editor.feature` (@editor-ui): "Interior Delete removes
       exactly one character" and "Recommit without edits preserves block content", observing the SHIPPED
       surface — drive them through a new step in `tests/bdd/steps/editor.steps.ts` modeled on
       `tests/bdd/steps/electron-desktop.steps.ts` (spawn `pnpm test:e2e tests/e2e/interior-edit.spec.ts`,
@@ -49,7 +49,7 @@ first use) — red transcripts stay even after green.
       `interior-edit:` so a renamed/unexecuted test cannot turn BDD green while running nothing). This
       is expected RED because 1.2 is red; do not implement the product fix to satisfy it early.
       Verify: `pnpm test:bdd` shows exactly these scenarios failing for the recorded reason.
-- [ ] 1.2 Add the permanent shipped-surface Playwright spec `tests/e2e/interior-edit.spec.ts` with title
+- [x] 1.2 Add the permanent shipped-surface Playwright spec `tests/e2e/interior-edit.spec.ts` with title
       prefix `interior-edit:` implementing BOTH delta scenarios end-to-end on `/`: create page, add
       block, click-to-activate (assert mounted TipTap surface focused), type `Hello world`, `Enter`,
       `again`, commit; read persisted content via `POST /local/editor` parsed with `editorReplySchema`;
@@ -60,12 +60,12 @@ first use) — red transcripts stay even after green.
       insertion variants and the recommit-without-edit byte-equality round-trip case.
       Verify: `pnpm test:e2e tests/e2e/interior-edit.spec.ts` fails NOW with the degradation visible in
       the recorded transcript (expected red), passes after section 2.
-- [ ] 1.3 Add failing domain tests under `tests/unit/rich-document-roundtrip.test.ts`: D2 invariant
+- [x] 1.3 Add failing domain tests under `tests/unit/rich-document-roundtrip.test.ts`: D2 invariant
       `plainTextToDocument(documentToPlainText(doc))` deep-equals `doc` for plain-text-only documents
       (paragraph/hardBreak shapes) — the asymmetric pair (`rich-document.ts:131/:366`) makes part of this
       RED pre-fix. Verify: `corepack pnpm exec vitest run tests/unit/rich-document-roundtrip.test.ts`
       shows the expected reds recorded in the evidence file.
-- [ ] 1.4 Add fast-check property files under `tests/property/` asserting: (a) round-trip idempotence of
+- [x] 1.4 Add fast-check property files under `tests/property/` asserting: (a) round-trip idempotence of
       plainTextToDocument∘documentToPlainText over generated plain-text-only documents; (b) for every
       generated document and every caret strictly inside a non-empty line (excluding the two positions
       adjacent to a `\n` separator, where deleting the separator legitimately changes the line count),

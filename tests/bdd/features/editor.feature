@@ -31,3 +31,14 @@ Feature: Semantic browser editor
     Given an editor with a stale-child reload gateway
     When the editor receives a stale child patch for "parent"
     Then it requests a child reload for "parent"
+
+  # Shipped-surface acceptance for the open finding TESSERA-INTERIOR-EDIT-LINEBREAK (fix-interior-edit-linebreak).
+  # These observe the real editor over the served host; the step spawns the e2e spec and greps the
+  # "interior-edit:" title so a renamed or unexecuted test cannot turn the gate green silently.
+  Scenario: Interior delete removes exactly one character
+    When the shipped editor interior-edit scenario "interior-edit: an interior Delete removes exactly one character with no extra line break" runs
+    Then the shipped editor interior-edit contract passes
+
+  Scenario: Recommit without edits preserves block content
+    When the shipped editor interior-edit scenario "interior-edit: recommitting an unchanged block preserves persisted content byte-for-byte" runs
+    Then the shipped editor interior-edit contract passes

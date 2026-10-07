@@ -2,7 +2,9 @@ import assert from "node:assert/strict";
 import { Given, Then, When } from "@cucumber/cucumber";
 import { createEditorController } from "../../../packages/editor-ui/src/index.js";
 import type { EditorIntent } from "../../../packages/editor-ui/src/index.js";
-interface World { editor?: ReturnType<typeof createEditorController>; intents?: EditorIntent[]; reloads?: string[]; }
+import { spawnSync } from "node:child_process";
+import { createRequire } from "node:module";
+interface World { editor?: ReturnType<typeof createEditorController>; intents?: EditorIntent[]; reloads?: string[]; spawned?: { status: number; stdout: string; stderr: string }; }
 function setup(world: World): { editor: ReturnType<typeof createEditorController>; intents: EditorIntent[] } { if (!world.intents) world.intents = []; if (!world.editor) world.editor = createEditorController({ send: intent => { world.intents!.push(intent); }, reloadChildren: parent => { (world.reloads ??= []).push(parent); } }); return { editor: world.editor, intents: world.intents }; }
 Given("a focused editor block {string} with content {string} and caret {int}", function (this: World, block: string, _content: string, offset: number) { setup(this).editor.focus(block, offset); });
 When("the editor receives the plain Enter key", function (this: World) { setup(this).editor.key("Enter"); });
@@ -21,3 +23,17 @@ Then("it sends indent intent for blocks {string}", function (this: World, blocks
 Given("an editor with a stale-child reload gateway", function (this: World) { setup(this); });
 When("the editor receives a stale child patch for {string}", function (this: World, parent: string) { setup(this).editor.requestReload(parent, true); });
 Then("it requests a child reload for {string}", function (this: World, parent: string) { assert.deepEqual(this.reloads, [parent]); });
+
+// Shipped-surface acceptance for the open finding TESSERA-INTERIOR-EDIT-LINEBREAK
+// (fix-interior-edit-linebreak). Reuse the real black-box e2e driver, not a mocked controller: spawn the
+// interior-edit spec and assert BOTH exit code 0 AND that one named scenario actually executed ("Running 1
+// test"), so a renamed or unexecuted test can never turn this BDD gate green silently.
+When("the shipped editor interior-edit scenario {string} runs", { timeout: 120000 }, function (this: World, scenario: string) {
+  const cli = createRequire(import.meta.url).resolve("@playwright/test/cli");
+  const run = spawnSync(process.execPath, [cli, "test", "--config", "playwright.config.ts", "tests/e2e/interior-edit.spec.ts", "--grep", scenario], { windowsHide: true, encoding: "utf8", timeout: 110000 });
+  assert.match(`${run.stdout}\n${run.stderr}`, /Running 1 test/, "interior-edit scenario did not execute (got: " + `${run.stdout}\n${run.stderr}`.slice(0, 400) + ")");
+  this.spawned = { status: run.status ?? -1, stdout: run.stdout, stderr: run.stderr };
+});
+Then("the shipped editor interior-edit contract passes", function (this: World) {
+  assert.equal(this.spawned?.status, 0, `interior-edit e2e run exited ${this.spawned?.status}\n${this.spawned?.stdout}\n${this.spawned?.stderr}`);
+});
