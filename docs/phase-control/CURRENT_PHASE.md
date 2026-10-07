@@ -70,21 +70,30 @@
 # the Phase 13 roadmap exit ("OpenAPI/contract tests"). The `remote-semantic-api`
 # main spec gains an ADDED "Versioned HTTP transport" requirement.
 # No implementation is authorized until this change records an eligible PRE PASS.
+#
+# `phase-13-remote-api` (Phase 13) was archived on 2026-10-07 after a green machine
+# phase:post (GATE_STATUS: PASS, archiveAllowed: true) under the single-model
+# policy; see
+# openspec/changes/archive/2026-10-07-phase-13-remote-api/evidence/post-implementation-gate.json.
+# The `remote-semantic-api` main spec absorbed the ADDED "Versioned HTTP transport"
+# requirement (specsUpdated: 1 added). Phase 13 is the FINAL roadmap phase; with
+# its archive the 13-phase implementation roadmap is complete. The repository is
+# locked and no further roadmap phase can start automatically.
 ACTIVE_CHANGE: phase-13-remote-api
 ACTIVE_PHASE: 13
-PHASE_STATUS: VERIFICATION
+PHASE_STATUS: HANDOFF_REQUIRED
 BASE_COMMIT: 29b7f5f
 IMPLEMENTATION_MODEL: DeepSeek-V4-Flash-0731-262k
 TEST_FIX_MODEL: DeepSeek-V4-Flash-0731-262k
 REVIEW_MODEL: DeepSeek-V4-Flash-0731-262k
 PRE_IMPLEMENTATION_GATE: REQUIRED
 POST_IMPLEMENTATION_GATE: REQUIRED
-# next-phase-allowed remains false: it is only set true by the separate handoff
-# checkpoint produced by the next phase's phase:pre gate (a valid PRE PASS for
-# the Phase 13 change). It is documented as a decision here, not yet granted.
+# next-phase-allowed remains false permanently: Phase 13 is the final roadmap
+# phase and there is no Phase 14. A future handoff would require a new roadmap
+# decision, not a PRE gate on a next phase.
 NEXT_PHASE_ALLOWED: false
-# archive flag resets after the Phase 12 change was archived on 2026-10-07; it
-# is set true again only by the next active phase's POST gate.
+# archive flag resets after the Phase 13 change was archived on 2026-10-07; with
+# the roadmap complete it is not set true again by any further phase's POST gate.
 ARCHIVE_ALLOWED: false
 MODEL_SWITCH_POLICY: single-model review policy (DeepSeek tier 3) — see operator-self-review-decision-2026-09-29.md
 
@@ -117,7 +126,7 @@ PROCESS_CONTROL_SCOPE:
 - openspec/specs/remote-semantic-api/**
 - openspec/specs/desktop-cli-runtime/**
 - openspec/specs/complete-roadmap-features/**
-- openspec/changes/phase-13-remote-api/**
+- openspec/changes/archive/2026-10-07-phase-13-remote-api/**
 - openspec/changes/archive/2026-10-07-phase-12-rtc-sync/**
 - openspec/changes/complete-roadmap-features/**
 - openspec/changes/archive/2026-10-07-phase-11-desktop-cli-runtime/**
