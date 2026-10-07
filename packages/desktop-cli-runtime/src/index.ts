@@ -17,10 +17,16 @@ export interface GraphDaemon {
   readonly owner: string;
   readonly reused: boolean;
   invoke(command: unknown): Promise<unknown>;
+  health(): Promise<boolean>;
   backup(): Promise<string>;
   restore(fromPath: string): Promise<void>;
   subscribe(listener: (event: DaemonEvent) => void): () => void;
   shutdown(): Promise<void>;
+}
+
+export interface ServerInfo {
+  readonly graph: string;
+  readonly owner: string;
 }
 
 function asRevision(outcome: unknown): number {
@@ -70,12 +76,16 @@ export function createRuntimeRegistry(ports: RuntimePorts) {
             emit(outcome, command);
             return outcome;
           },
+          async health() { return ports.healthy(id); },
           async backup() { if (!ports.backup) throw new Error("Backup unavailable"); return ports.backup(); },
           async restore(fromPath) { if (!ports.restore) throw new Error("Restore unavailable"); await ports.restore(fromPath); },
           subscribe(listener) { listeners.add(listener); return () => { listeners.delete(listener); }; },
           async shutdown() { if (!reused && owners.get(graph) === id) { owners.delete(graph); await ports.release(graph, id); } }
         };
       }
+    },
+    async listServers(): Promise<readonly ServerInfo[]> {
+      return [...owners.entries()].map(([graph, owner]) => ({ graph, owner }));
     }
   };
 }
