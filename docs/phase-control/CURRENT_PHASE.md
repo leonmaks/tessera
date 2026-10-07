@@ -45,7 +45,9 @@ IMPLEMENTATION_SCOPE:
 - packages/plugin-host/**
 - packages/desktop/**
 - packages/desktop-cli-runtime/**
-- packages/sync/**
+- packages/sync-client/**
+- packages/sync-protocol/**
+- packages/sync-runtime/**
 - packages/remote-api/**
 - apps/web/**
 - apps/desktop/**
