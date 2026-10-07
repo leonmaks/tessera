@@ -82,6 +82,10 @@ Baseline inspected: `upstream/baseline.json`, commit `be800f171172c259d4dd942346
 
 Baseline inspected: `upstream/baseline.json`, commit `be800f171172c259d4dd942346e4d247a0783738`, status `PINNED`. No runnable upstream search adapter is available. `tests/fixtures/parity/search/keyword.scenario.json` uses an explicit test double and reports `compatible: false`.
 
+## Phase 09 graph projection evidence
+
+Baseline inspected: `upstream/baseline.json`, commit `be800f171172c259d4dd942346e4d247a0783738`, status `PINNED`. No runnable upstream graph-projection adapter is available; upstream has no canonical bounded-neighborhood projection contract. `tests/fixtures/parity/graph-projection/bounded-neighborhood.scenario.json` exercises the independently authored `projectGraph` bounded neighborhood through an explicit test double and reports `compatible: false`; no parity claim is made.
+
 ## Phase 10 plugin evidence
 
 Baseline inspected: `upstream/baseline.json`, commit `be800f171172c259d4dd942346e4d247a0783738`, status `PINNED`. The pinned upstream [`libs/src/LSPlugin.ts`](https://github.com/logseq/logseq/blob/be800f171172c259d4dd942346e4d247a0783738/libs/src/LSPlugin.ts) defines `IDBProxy.q`, `customQuery`, `datascriptQuery`, `onChanged`; semantic `IEditorProxy` block methods; and an executable command registry. It also defines the command placements targeted by this bounded facade. The TypeScript implementation is independently authored around injected semantic ports, does not import a database package, projects public UUID-addressed facts, and catches post-commit handler failures without changing the already committed operation.
