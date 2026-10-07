@@ -163,7 +163,9 @@ The roadmap Phase 14 exit is recorded as non-executable in `docs/source-map.md`:
 
 After Phase 14, the operator closed every remaining active historical change (carriers outside the
 current Phase 14 control) by **operator archival decisions**, each recorded in
-`evidence/operator-archival-decision-2026-10-07.md`. `openspec/changes/` now contains only `archive/`.
+`evidence/operator-archival-decision-2026-10-07.md`. `openspec/changes/` now holds only `archive/` plus
+one planning handoff (`restore-parser-oracle`, the deferred parser-half, opened 2026-10-07 as a draft
+only — open tasks, not an active carrier, authorizes nothing).
 The close-out did **not** mark the two environment gates resolved; they remain open.
 
 | Change | Carrier | How closed |

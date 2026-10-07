@@ -122,12 +122,15 @@
 #   - restore-upstream-parity-oracles (operator exception: DB half real compatible:true;
 #     parser half deferred/unimplementable, archived --skip-specs so the unfulfilled
 #     'Pinned parser reference oracle' requirement is NOT synced into a main spec)
-# openspec/changes/ now contains only archive/. The two environment gates
-# (UPSTREAM_PARSER_ORACLE_MISSING, cross-shell.spec.ts chromium) remain OPEN and are recorded
-# in docs/source-map.md + docs/VERIFICATION-LEDGER.md; closing the carriers did not mark them
-# resolved. Phase 15 is not authorized; openspec/changes has no active change, so the machine
-# phase-gate has nothing to run against (check:phase-gate FAILs on "active OpenSpec change does
-# not exist") — the expected terminal end-of-roadmap state.
+# openspec/changes/ now holds only archive/ plus one planning handoff: `restore-parser-oracle`
+# (the deferred parser-half of the parity oracles, opened 2026-10-07 as a draft only). It has open
+# tasks, is NOT an active carrier, authorizes nothing, and will not start until the Maven/PKIX
+# environment blocker is resolved. The two environment gates (UPSTREAM_PARSER_ORACLE_MISSING,
+# cross-shell.spec.ts chromium) remain OPEN and are recorded in docs/source-map.md +
+# docs/VERIFICATION-LEDGER.md; closing the carriers did not mark them resolved. Phase 15 is not
+# authorized; ACTIVE_CHANGE still names the archived Phase 14 change, so the machine phase-gate has
+# nothing runnable to check (check:phase-gate FAILs on "active OpenSpec change does not exist") — the
+# expected terminal end-of-roadmap state.
 ACTIVE_CHANGE: phase-14-rich-block-editor-core
 ACTIVE_PHASE: 14
 PHASE_STATUS: HANDOFF_REQUIRED
