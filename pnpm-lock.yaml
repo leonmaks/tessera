@@ -185,7 +185,14 @@ importers:
 
   packages/platform: {}
 
-  packages/plugin-host: {}
+  packages/plugin-host:
+    dependencies:
+      '@tessera-ts/graph-worker':
+        specifier: workspace:*
+        version: link:../graph-worker
+      '@tessera-ts/plugin-sdk':
+        specifier: workspace:*
+        version: link:../plugin-sdk
 
   packages/plugin-sdk: {}
 

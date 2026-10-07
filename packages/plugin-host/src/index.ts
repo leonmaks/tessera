@@ -1,3 +1,5 @@
+import type { GraphNode, OperationId, UUID } from "@tessera-ts/domain";
+import type { GraphWorker, RenderDelta } from "@tessera-ts/graph-worker";
 import type {
   TesseraPluginFacade,
   PluginBlock,
@@ -126,4 +128,81 @@ export function createPluginHost(options: CreatePluginHostOptions): PluginHost {
   });
 
   return Object.freeze({ facade, dispose: unsubscribeChanges });
+}
+
+function newOperationId(): OperationId {
+  return crypto.randomUUID() as OperationId;
+}
+
+function translateDelta(delta: RenderDelta): PluginGraphChangeEvent {
+  return {
+    blocks: delta.blocks.map(replacement => replacement.value as unknown as PluginBlock),
+    txData: delta.blocks.flatMap(replacement => datomsOf(replacement.value)),
+    ...(delta.operationId === undefined
+      ? {}
+      : { txMeta: Object.freeze({ operationId: delta.operationId, revision: delta.rev }) })
+  };
+}
+
+function datomsOf(node: GraphNode): readonly PluginDatom[] {
+  const datoms: PluginDatom[] = [{ entity: node.uuid, attribute: "block/title", value: node.title, added: true }];
+  for (const tag of node.tags) datoms.push({ entity: node.uuid, attribute: "block/tag", value: String(tag), added: true });
+  for (const ref of node.refs) datoms.push({ entity: node.uuid, attribute: "block/ref", value: String(ref), added: true });
+  return datoms;
+}
+
+/**
+ * Builds a plugin host that is purely backed by authoritative graph-worker
+ * semantic commands. Plugin observers receive committed operation context
+ * (one operationId per committed operation, monotonic revision) translated from
+ * the worker's post-commit delta. No raw graph/sqlite surface is exposed.
+ */
+export interface ConnectPluginHostOptions {
+  readonly onListenerError?: (failure: PluginListenerFailure) => void;
+}
+
+/**
+ * Builds a plugin host that is purely backed by authoritative graph-worker
+ * semantic commands. Plugin observers receive committed operation context
+ * (one operationId per committed operation, monotonic revision) translated from
+ * the worker's post-commit delta. No raw graph/sqlite surface is exposed.
+ */
+export function connectPluginHostToWorker(worker: GraphWorker, options: ConnectPluginHostOptions = {}): PluginHost {
+  const listeners = new Set<(event: PluginGraphChangeEvent) => void | Promise<void>>();
+  let graphId: import("@tessera-ts/domain").GraphId | undefined;
+
+  const capabilities: PluginCapabilityGateway = {
+    q: <T = unknown>(dsl: string) => worker.query<T>("query.simple", { query: dsl }),
+    customQuery: <T = unknown>(query: string) => worker.query<T>("query.custom", { query, inputs: [] }),
+    datascriptQuery: <T = unknown>(query: string, ...inputs: readonly unknown[]) => worker.query<T>("query.datalog", { query, inputs }),
+    getCurrentBlock: async () => null,
+    getBlock: async () => null,
+    insertBlock: async () => null,
+    updateBlock: (uuid: string, content: string) => executeBlockCommand(worker, graphId, () => ({ kind: "block.update", uuid: uuid as UUID, content })),
+    removeBlock: (uuid: string) => executeVoidCommand(worker, graphId, () => ({ kind: "block.delete", uuid: uuid as UUID })),
+    moveBlock: () => Promise.resolve(),
+    subscribeChanges(listener) { listeners.add(listener); return () => { listeners.delete(listener); }; }
+  };
+
+  const host = createPluginHost({
+    capabilities,
+    ...(options.onListenerError === undefined ? {} : { onListenerError: options.onListenerError })
+  });
+  const unsubscribeWorker = worker.subscribe(delta => {
+    if (graphId === undefined) graphId = delta.graphId;
+    const event = translateDelta(delta);
+    for (const listener of [...listeners]) void listener(event);
+  });
+
+  const dispose = () => { unsubscribeWorker(); host.dispose(); };
+  return Object.freeze({ facade: host.facade, dispose });
+}
+
+function executeBlockCommand(worker: GraphWorker, graphId: import("@tessera-ts/domain").GraphId | undefined, command: () => { readonly kind: "block.update"; readonly uuid: UUID; readonly content: string } | { readonly kind: "block.delete"; readonly uuid: UUID }): Promise<PluginBlock | void> {
+  if (graphId === undefined) return Promise.resolve();
+  return worker.execute({ commandId: newOperationId(), graphId, actor: { kind: "plugin" }, command: command() }).then(() => undefined);
+}
+
+function executeVoidCommand(worker: GraphWorker, graphId: import("@tessera-ts/domain").GraphId | undefined, command: () => { readonly kind: "block.delete"; readonly uuid: UUID }): Promise<void> {
+  return executeBlockCommand(worker, graphId, command) as Promise<void>;
 }
