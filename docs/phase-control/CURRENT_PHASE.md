@@ -111,6 +111,23 @@
 # returns to HANDOFF_REQUIRED with ACTIVE_CHANGE still naming the archived change; in this
 # terminal state `check:phase-gate` reports FAIL only because the archived change no longer
 # lives under openspec/changes/ — an expected state, not a Phase 14 regression.
+#
+# On 2026-10-07 the operator closed every remaining active historical change (carriers outside
+# the current Phase 14 control) by operator archival decisions, documented in each change's
+# evidence/operator-archival-decision-2026-10-07.md:
+#   - fix-global-spec-validation   (doc-only; skip_specs)
+#   - complete-roadmap-features   (overturns task 9.3 "keep ACTIVE"; two env gates preserved)
+#   - working-editor              (delivery task 3.1 completed+evidenced)
+#   - electron-desktop-client     (exit-audit task 5.2 completed+evidenced)
+#   - restore-upstream-parity-oracles (operator exception: DB half real compatible:true;
+#     parser half deferred/unimplementable, archived --skip-specs so the unfulfilled
+#     'Pinned parser reference oracle' requirement is NOT synced into a main spec)
+# openspec/changes/ now contains only archive/. The two environment gates
+# (UPSTREAM_PARSER_ORACLE_MISSING, cross-shell.spec.ts chromium) remain OPEN and are recorded
+# in docs/source-map.md + docs/VERIFICATION-LEDGER.md; closing the carriers did not mark them
+# resolved. Phase 15 is not authorized; openspec/changes has no active change, so the machine
+# phase-gate has nothing to run against (check:phase-gate FAILs on "active OpenSpec change does
+# not exist") — the expected terminal end-of-roadmap state.
 ACTIVE_CHANGE: phase-14-rich-block-editor-core
 ACTIVE_PHASE: 14
 PHASE_STATUS: HANDOFF_REQUIRED

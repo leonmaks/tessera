@@ -161,3 +161,18 @@ Phase 13 added the versioned HTTP packaging surface for the existing fail-closed
 ## Phase 14 rich block editor core evidence (2026-10-07)
 
 Phase 14 added a narrow J01 contract delta over the Phase 07 rich-block-editor implementation, entirely within `packages/domain/src/rich-document.ts` (the canonical `RichDocument` codec) plus its unit/BDD/parity tests. The delta makes unknown/future rich node kinds persist **opaque** (verbatim) through `parseRichDocument`/`richDocumentToString`, pins a core-codec lossless round-trip contract, pins editor logical selection by block UUID + plain-text position (never a DOM index), and adds an explicit contract that inner list markers and code fences remain block content (never graph blocks). Upstream remains non-executable: upstream Logseq rich-block editing is CodeMirror/plain-text with Enter-split — the same gap already recorded as the Phase 07 D6 deviation — so no runnable pinned-upstream rich-block adapter exists on this host. `tests/parity/editor-ui.test.ts` therefore retains `compatible: false` (`evidence: test-double`) and is never relabelled as upstream execution. The opaque/lossless/selection contract behaviour is covered by candidate-only evidence: BDD `@phase-14` (4 scenarios/13 steps), `tests/unit/rich-opaque.test.ts`, `tests/unit/rich-roundtrip.test.ts` and `tests/unit/editor-selection-mapping.test.ts`. The known-node-structural-validation preservation (non-doc root, out-of-range heading, columns>24 still reject) is pinned in `tests/unit/rich-document-schema.test.ts` and `tests/unit/editor-authority.test.ts`.
+
+## Historical carrier close-out (2026-10-07)
+
+On 2026-10-07 the operator closed every remaining active historical change outside Phase 14 by
+operator archival decisions (each in `evidence/operator-archival-decision-2026-10-07.md` under the
+archived change): `fix-global-spec-validation`, `complete-roadmap-features` (overturns task 9.3
+"keep ACTIVE"), `working-editor` (3.1 completed), `electron-desktop-client` (5.2 completed), and
+`restore-upstream-parity-oracles` (operator exception — see the 2026-09-29 record above). For the
+parity-oracles change, the DB half was archived with its real `compatible: true` /
+`upstream-execution` record intact, `--skip-specs` avoided syncing the unfulfilled "Pinned parser
+reference oracle" requirement into the main `compatibility-oracle` spec, and the parser half remains
+recorded as an environment blocker (`UPSTREAM_PARSER_ORACLE_MISSING`) rather than relabelled. The two
+environment gates — `UPSTREAM_PARSER_ORACLE_MISSING` and the desktop `cross-shell.spec.ts` chromium
+blocker — remain open after close-out and are not marked resolved; closing a change is not
+upstream-execution evidence for its phase.

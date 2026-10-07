@@ -158,3 +158,23 @@ Implementation phase for the rich block editor core J01 contract delta over the 
 The roadmap Phase 14 exit is recorded as non-executable in `docs/source-map.md`: upstream Logseq rich-block editing uses CodeMirror/plain-text with Enter-split (already recorded as the Phase 07 D6 deviation), so no runnable pinned-upstream rich-block adapter exists on this host. `tests/parity/editor-ui.test.ts` therefore retains `compatible: false` (`evidence: test-double`) and is never relabelled as upstream execution. The opaque/lossless/selection contract behaviour is covered by candidate-only evidence: BDD `@phase-14`, `tests/unit/rich-opaque.test.ts`, `tests/unit/rich-roundtrip.test.ts` and `tests/unit/editor-selection-mapping.test.ts`.
 
 `pnpm phase:post` passed `GATE_STATUS: PASS` and the change was archived (`openspec archive`) into `openspec/changes/archive/2026-10-07-phase-14-rich-block-editor-core/`; the `editor-ui` and `parser-references` main specs absorbed the four ADDED requirements (specsUpdated: 4 added). Phase 14 is the final phase of the roadmap (13 + operator-extended 14); no Phase 15 is authorized. After archiving, `docs/phase-control/CURRENT_PHASE.md` returns to `HANDOFF_REQUIRED` (Acting Phase 13 archive precedent `875b025`); in this terminal state `check:phase-gate` reports FAIL solely because the active change is archived and thus no longer lives under `openspec/changes/` — an expected end-of-roadmap state, not a Phase 14 regression (every gate it needed — BDD, unit, boundaries, specs, phase-gate pre-commit, validate, typecheck, phase:pre, phase:post — passed during the phase).
+
+## Historical carrier close-out — 2026-10-07
+
+After Phase 14, the operator closed every remaining active historical change (carriers outside the
+current Phase 14 control) by **operator archival decisions**, each recorded in
+`evidence/operator-archival-decision-2026-10-07.md`. `openspec/changes/` now contains only `archive/`.
+The close-out did **not** mark the two environment gates resolved; they remain open.
+
+| Change | Carrier | How closed |
+|---|---|---|
+| `fix-global-spec-validation` | editorial doc-only | `openspec archive` (skip_specs); the three strict-spec failures it fixed are now green, confirmed by `openspec validate --all --strict` 23/0 after the later archives |
+| `complete-roadmap-features` | Phase 09 (+08–13 carried) | `openspec archive`; overturns task 9.3 "keep ACTIVE" — two env gates preserved unrelabelled |
+| `working-editor` | Phase 07 editor surface | task 3.1 completed+evidenced (validate Valid; build:web, typecheck, test:parity 35/1, test 277/1, verify component gates green; sole FAIL is the documented archived-ACTIVE_CHANGE phase-gate), then `openspec archive` (editor-ui delta synced, 3 added) |
+| `electron-desktop-client` | Phase 11 desktop | exit-audit task 5.2 completed+evidenced (`openspec validate --all --strict` 23/0; the three formerly-blocking spec failures fixed by `fix-global-spec-validation`; sole unresolved gate = `cross-shell.spec.ts` chromium env blocker), then `openspec archive` (desktop-cli-runtime delta synced, 5 added) |
+| `restore-upstream-parity-oracles` | pinned upstream oracles | **operator exception**: DB half real `compatible: true` / `upstream-execution` (properties-classes, tasks-journals, query-engine); parser half unimplementable on this host (`deps/graph-parser` Maven ignores the truststore → PKIX under the corporate MITM root), so `tessera_parser_oracle.cljs` was NOT authored and `UPSTREAM_PARSER_ORACLE_MISSING` stands. Archived with `--skip-specs`: the unfulfilled "Pinned parser reference oracle" requirement is **not** synced into the main `compatibility-oracle` spec; it remains only in the archived delta as history. Parser-half tasks closed as documented deferrals, not completion. |
+
+Unresolved env gates on close-out (still OPEN, not relabelled): Phase 03 `UPSTREAM_PARSER_ORACLE_MISSING`
+and the desktop `cross-shell.spec.ts` chromium blocker. The ledger's roadmap inventory continues to list
+open exit gates per phase with `compatible: false` (test-double/source-inspection) except the three
+real `compatible: true` DB/query upstream-execution rows; closing the carriers overstates nothing.
