@@ -17,7 +17,7 @@
 
 ## 5. Parity and non-executable upstream boundary
 
-- [ ] 5.1 Confirm `tests/parity/desktop-cli-runtime.test.ts` still passes and reports `compatible: false` (`evidence: test-double`); do not weaken it. Record the Phase 11 desktop/CLI control-plane exit as non-executable (no runnable pinned-upstream daemon/CLI adapter) in `docs/source-map.md` alongside the existing environment blockers. Verify with `pnpm test -- tests/parity/desktop-cli-runtime.test.ts` and `pnpm check:phase-gate`.
+- [x] 5.1 Confirm `tests/parity/desktop-cli-runtime.test.ts` still passes and reports `compatible: false` (`evidence: test-double`); do not weaken it. Record the Phase 11 desktop/CLI control-plane exit as non-executable (no runnable pinned-upstream daemon/CLI adapter) in `docs/source-map.md` alongside the existing environment blockers. Verify with `pnpm test -- tests/parity/desktop-cli-runtime.test.ts` and `pnpm check:phase-gate`.
 
 ## 6. Full qualification
 
