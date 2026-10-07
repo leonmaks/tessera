@@ -138,3 +138,21 @@ Implementation phase for the versioned remote semantic HTTP transport. The trans
 | `tests/parity/remote-api.test.ts` | passes, `compatible: false` (`evidence: test-double`), plus the OpenAPI-contract boundary assertion |
 
 The roadmap Phase 13 exit is reaffirmed as non-executable in `docs/source-map.md` ("Phase 13 remote semantic HTTP transport evidence"): upstream has no canonical remote semantic HTTP API analogue in the pinned baseline or checkout, so no runnable pinned-upstream adapter exists on this host. `tests/parity/remote-api.test.ts` therefore retains `compatible: false` (`evidence: test-double`) and is never relabelled as upstream execution. The delivered HTTP transport's fail-closed boundary (raw-datom denial before graph authority, 413 oversized, 400 fail-closed rejections, no raw datom route in the OpenAPI contract) is covered by candidate-only evidence: BDD `@remote-api`, `tests/unit/remote-api-http.test.ts`, `tests/contract/remote-api-openapi.test.ts` and `tests/property/remote-api-http.test.ts`.
+
+## Phase 14 rich-block-editor-core qualification — 2026-10-07
+
+Implementation phase for the rich block editor core J01 contract delta over the Phase 07 rich-block-editor implementation. It is a narrow, honest delta: the current strict `richDocumentSchema` (`z.strictObject`) rejected unknown/future rich node kinds; this phase makes unknown nodes persist **opaque** (verbatim) across save and read, adds a core-codec lossless round-trip contract/test, pins editor logical selection mapping by block ID + plain-text position (never a DOM index), and adds an explicit contract that inner list markers and code fences stay block content, never graph blocks. Every task was implemented fail-first (opaque retention was the sole real red gap: `tests/unit/rich-opaque.test.ts` 5/5 red before, 5/5 green after; the lossless and selection tests landed as green contract/regression guards); no test was weakened or deleted — the two existing "reject unknown node" assertions were deliberately updated to "preserve opaque" as the documented compatibility deviation (design D1), while strict validation of known core structure (non-doc root, out-of-range heading, columns>24) is retained.
+
+| Gate | Result |
+|---|---|
+| BDD `@phase-14` | 4/4 scenarios, 13/13 steps (opaque round-trip, opaque no-plain-text, inner content stays block / no split-insert, logical focus restore) |
+| Unit + contract (`rich-opaque`, `rich-roundtrip`, `editor-selection-mapping`, `rich-document-schema`, `editor-authority`, `editor-runtime`, `editor-ui`) | 43/43 passed |
+| `pnpm check:boundaries` | OK |
+| `pnpm check:specs` | OK (21 capabilities) |
+| `pnpm check:phase-gate` | `GATE_STATUS: PASS` (implementation/test-fix/review = DeepSeek-V4-Flash-0731-262k; Phase 14 primary Qwen tier 2 satisfied by DeepSeek tier 3) |
+| `pnpm exec openspec validate phase-14-rich-block-editor-core --strict` | valid |
+| `pnpm typecheck` | OK |
+| `pnpm phase:pre` | `GATE_STATUS: PASS` (fresh read-only PRE review, honest DeepSeek tier 3) |
+| `tests/parity/editor-ui.test.ts` | passes, `compatible: false` (`evidence: test-double`) |
+
+The roadmap Phase 14 exit is recorded as non-executable in `docs/source-map.md`: upstream Logseq rich-block editing uses CodeMirror/plain-text with Enter-split (already recorded as the Phase 07 D6 deviation), so no runnable pinned-upstream rich-block adapter exists on this host. `tests/parity/editor-ui.test.ts` therefore retains `compatible: false` (`evidence: test-double`) and is never relabelled as upstream execution. The opaque/lossless/selection contract behaviour is covered by candidate-only evidence: BDD `@phase-14`, `tests/unit/rich-opaque.test.ts`, `tests/unit/rich-roundtrip.test.ts` and `tests/unit/editor-selection-mapping.test.ts`.

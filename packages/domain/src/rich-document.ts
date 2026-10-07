@@ -30,11 +30,25 @@ const inlineText = z.strictObject({
   marks: z.array(markSchema).max(64).optional()
 });
 
+const KNOWN_NODE_TYPES = new Set([
+  "doc", "paragraph", "heading", "hardBreak", "text", "attachment", "image",
+  "columns", "column", "table", "tableHeaderRow", "tableRow", "tableCell",
+  "details", "detailsSummary", "detailsContent"
+]);
+
+/** A future/unknown node retained verbatim (opaque). Only matches node kinds that
+ * are NOT in the known schema, so strict validation of known kinds is preserved. */
+export const opaqueNodeSchema: z.ZodType<unknown> = z.record(z.string(), z.unknown()).refine(
+  value => typeof value === "object" && value !== null && !Array.isArray(value)
+    && !KNOWN_NODE_TYPES.has((value as { type?: unknown }).type as string)
+);
+
 export const inlineContentSchema = z.union([
   inlineText,
   z.strictObject({ type: z.literal("hardBreak") }),
   z.strictObject({ type: z.literal("attachment"), attrs: z.strictObject({ asset: z.string().min(1).max(200), label: z.string().max(300).optional() }) }),
-  z.strictObject({ type: z.literal("image"), attrs: z.strictObject({ asset: z.string().min(1).max(200), width: z.number().positive().max(100000).optional() }) })
+  z.strictObject({ type: z.literal("image"), attrs: z.strictObject({ asset: z.string().min(1).max(200), width: z.number().positive().max(100000).optional() }) }),
+  opaqueNodeSchema
 ]);
 
 const baseNode = {
@@ -66,14 +80,15 @@ export const richDocumentSchema: z.ZodType<unknown> = z.lazy(() =>
     content: z.array(
       z.union([
         blockNodeSchema,
-        z.strictObject({ type: z.literal("columns"), attrs: z.strictObject({ columns: z.number().int().min(1).max(24) }).optional(), content: z.array(z.strictObject({ type: z.literal("column"), content: z.array(blockNodeSchema).default([]) })).default([]) }),
+        z.strictObject({ type: z.literal("columns"), attrs: z.strictObject({ columns: z.number().int().min(1).max(24) }).optional(), content: z.array(z.strictObject({ type: z.literal("column"), content: z.array(z.union([blockNodeSchema, opaqueNodeSchema])).default([]) })).default([]) }),
         z.strictObject({ type: z.literal("table"), attrs: baseNode.attrs, content: z.array(z.strictObject({
           type: z.enum(["tableHeaderRow", "tableRow"]),
-          content: z.array(z.strictObject({ type: z.literal("tableCell"), attrs: z.strictObject({ width: z.number().positive().max(100000).optional() }).optional(), content: z.array(blockNodeSchema).default([]) })).min(1).max(100)
+          content: z.array(z.strictObject({ type: z.literal("tableCell"), attrs: z.strictObject({ width: z.number().positive().max(100000).optional() }).optional(), content: z.array(z.union([blockNodeSchema, opaqueNodeSchema])).default([]) })).min(1).max(100)
         })).min(1).max(1000) }),
-        z.strictObject({ type: z.literal("details"), attrs: z.strictObject({ open: z.boolean().optional() }).optional(), content: z.array(z.lazy(() => z.union([z.strictObject({ type: z.literal("detailsSummary"), content: z.array(inlineContentSchema).default([]) }), z.strictObject({ type: z.literal("detailsContent"), content: z.array(blockNodeSchema).default([]) })]))).default([]) }),
+        z.strictObject({ type: z.literal("details"), attrs: z.strictObject({ open: z.boolean().optional() }).optional(), content: z.array(z.lazy(() => z.union([z.strictObject({ type: z.literal("detailsSummary"), content: z.array(inlineContentSchema).default([]) }), z.strictObject({ type: z.literal("detailsContent"), content: z.array(z.union([blockNodeSchema, opaqueNodeSchema])).default([]) })]))).default([]) }),
         z.strictObject({ type: z.literal("attachment"), attrs: z.strictObject({ asset: z.string().min(1).max(200), label: z.string().max(300).optional() }) }),
-        z.strictObject({ type: z.literal("image"), attrs: z.strictObject({ asset: z.string().min(1).max(200), width: z.number().positive().max(100000).optional() }) })
+        z.strictObject({ type: z.literal("image"), attrs: z.strictObject({ asset: z.string().min(1).max(200), width: z.number().positive().max(100000).optional() }) }),
+        opaqueNodeSchema
       ])
     ).min(1).max(10_000)
   })
@@ -114,7 +129,7 @@ export function richDocumentToString(value: unknown): string {
  * Used for `:outliner/content`, caret offsets, search and lossy export.
  */
 export function documentToPlainText(doc: RichDocument): string {
-  return doc.content.map(renderBlock).join("\n");
+  return doc.content.map(renderBlock).filter(part => part.length > 0).join("\n");
 }
 
 function renderBlock(node: RichBlockNode | RichColumnNode): string {
@@ -127,6 +142,7 @@ function renderBlock(node: RichBlockNode | RichColumnNode): string {
     case "details": return node.content.map(renderDetailsPart).join("\n");
     case "attachment": return node.attrs.label ?? node.attrs.asset;
     case "image": return node.attrs.asset;
+    default: return "";
   }
 }
 function renderBlockCell(cell: NonNullable<RichTableRow["content"]>[number]): string {
@@ -141,7 +157,8 @@ export function renderInline(node: RichInlineNode): string {
   if (node.type === "hardBreak") return "\n";
   if (node.type === "attachment") return node.attrs.label ?? node.attrs.asset;
   if (node.type === "image") return node.attrs.asset;
-  return node.text;
+  if (node.type === "text") return node.text;
+  return "";
 }
 
 /**
@@ -232,6 +249,7 @@ function exportInline(node: RichInlineNode): ExportedInline {
   if (node.type === "hardBreak") return { text: "\n" };
   if (node.type === "attachment") return { text: node.attrs.label ?? node.attrs.asset };
   if (node.type === "image") return { text: node.attrs.asset };
+  if (node.type !== "text") return { text: "" };
   const marks = node.marks ?? [];
   return {
     text: node.text,
@@ -278,6 +296,7 @@ function markdownBlock(node: RichBlockNode | RichColumnNode, depth: number): str
     ).join("\n");
     case "attachment": return node.attrs.label ?? node.attrs.asset;
     case "image": return `![${node.attrs.asset}](${node.attrs.asset})`;
+    default: return "";
   }
 }
 
@@ -310,6 +329,7 @@ function htmlBlock(node: RichBlockNode | RichColumnNode, depth: number): string 
     ).join("")}</details>`;
     case "attachment": return `<a href="${node.attrs.asset}">${node.attrs.label ?? node.attrs.asset}</a>`;
     case "image": return `<img src="${node.attrs.asset}"${node.attrs.width ? ` width="${node.attrs.width}"` : ""} />`;
+    default: return "";
   }
 }
 

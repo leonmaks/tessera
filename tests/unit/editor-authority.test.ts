@@ -30,7 +30,7 @@ it("rejects a malformed rich document without changing the graph", async () => {
     const page = (await run({ kind: "page.create", title: "Bad" })).focus!;
     const block = (await run({ kind: "block.insert", parent: page, content: "x" })).focus!;
     const revision = state.revision;
-    await expect(run({ kind: "block.content.set", uuid: block, document: { type: "doc", schema: 1, content: [{ type: "widget" }] } })).rejects.toThrow(/Invalid rich block document/);
+    await expect(run({ kind: "block.content.set", uuid: block, document: { type: "doc", schema: 1, content: [{ type: "columns", attrs: { columns: 25 }, content: [] }] } })).rejects.toThrow(/Invalid rich block document/);
     expect(state.revision).toBe(revision);
   } finally { await runtime.close(); }
 });

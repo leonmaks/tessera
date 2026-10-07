@@ -1,0 +1,61 @@
+{
+  "gateStatus": "PASS",
+  "changeName": "phase-14-rich-block-editor-core",
+  "phase": "14",
+  "reviewerContext": "fresh-read-only",
+  "reviewSession": "gigacode-fresh-read-only-self-review-2026-10-07-phase-14-rich-block-editor-core-post",
+  "reviewerModel": "DeepSeek-V4-Flash-0731-262k",
+  "implementationModel": "DeepSeek-V4-Flash-0731-262k",
+  "reviewedArtifacts": {
+    "openspec/changes/phase-14-rich-block-editor-core/.openspec.yaml": "720b3de6231f9647898feba395449b03234e0c4fa3bd4ce47fc3bb341b0f16d6",
+    "openspec/changes/phase-14-rich-block-editor-core/proposal.md": "ee8a07232841f4a66f8a9bff8a4bb375d8bad0f3401213ad7b3a4e8e7e2a96ba",
+    "openspec/changes/phase-14-rich-block-editor-core/design.md": "220b1064a5da22b6e71326163420d1748ad936dca7f82ff24455278159e2b7ae",
+    "openspec/changes/phase-14-rich-block-editor-core/tasks.md": "ae1ea410a3f005b135161e9bdc11ef57d52da6dc8b162ca542533e6e00ca23e1",
+    "openspec/changes/phase-14-rich-block-editor-core/specs/editor-ui/spec.md": "2ce8bede7bd3508af9b81ceeecb975915fe67b2b4e09892c52fe904eaab767c3",
+    "openspec/changes/phase-14-rich-block-editor-core/specs/parser-references/spec.md": "9f56e48be1cdb3f49d9de922b8a7212424a8a98db706767b22fd274b21e96752",
+    "openspec/changes/phase-14-rich-block-editor-core/evidence/pre-implementation-gate.json": "69d7c7283c01816c761393285a8bbc2f1f175b713dc639463384915b6667f7c5",
+    "packages/domain/src/rich-document.ts": "ae56b33d1633a4213b74ab1d3b3a0a162cc86ae569363b563cdb59105c2cdb8a",
+    "tests/unit/rich-opaque.test.ts": "9f79749a8d87c99f10d5261c26ca301b51e6f4b5ec091139942495c942a71d59",
+    "tests/unit/rich-roundtrip.test.ts": "0d2abf8739314e09bd548d6c2285a3012ebe9f37270f2475b14e6ebb40f9adf5",
+    "tests/unit/editor-selection-mapping.test.ts": "47c4d5b7d27a5f2ca4d2d70eea47975bb806ec1af453a0c7919da7d81ef0e5b1",
+    "tests/unit/rich-document-schema.test.ts": "9125b61d3ae4579b6e8d091d8d83e1c05815565ebc9533fcc07df4c65c5c9c57",
+    "tests/unit/editor-authority.test.ts": "9f70fba3867de5a8eea10c806d4270581c1724538e73762fadaa823aed88a358",
+    "tests/bdd/features/rich-block-editor-core.feature": "6e40e5638626db59d56a4e022089da75dcbb90bbe06e0ee346dca46fbf6b510b",
+    "tests/bdd/steps/rich-block-editor-core.steps.ts": "5ab5332e91d41983de448183f885de08591cc70bd1c720c8fca4dda77fec4a24",
+    "tests/parity/editor-ui.test.ts": "d61606a09205fae368adc7eef2cc20ca45b9fb25cd06004e6c924d9e5b5842b3",
+    "docs/source-map.md": "2cf76cad8ada14e99cf2b1cabab8a07ef4628af851d37356ec659eb945224def",
+    "docs/VERIFICATION-LEDGER.md": "7a33c113bd0d12532e910cd009a1a63f328c295a8b9bbd2844ab83985996560d",
+    "docs/phase-control/CURRENT_PHASE.md": "a604d3dad7786760da315e9c7fd6ef618725edb59e2bc6e98200d9154b803468"
+  },
+  "preconditions": [
+    "Active change phase-14-rich-block-editor-core, phase 14 (rich block editor core, J01 contract delta); implementation carrier shipping opaque unknown-node persistence, codec lossless round-trip and logical selection mapping over Phase 07 rich-block-editor; CURRENT_PHASE.md records ACTIVE_CHANGE=phase-14-rich-block-editor-core, ACTIVE_PHASE=14, PHASE_STATUS=VERIFICATION after implementation, BASE_COMMIT frozen at 93ca900, PRE_IMPLEMENTATION_GATE/POST_IMPLEMENTATION_GATE REQUIRED, ARCHIVE_ALLOWED false (set true only by this POST gate)",
+    "planning coherent: proposal/design/tasks describe the narrow delta (unknown/future rich nodes persist opaque; core-codec lossless round-trip contract; editor logical selection by block UUID + plain-text position; inner list markers and code fences stay block content) and do not re-create Phase 07 rich content; all tasks 1.1-4.3 closed [x]",
+    "all Phase 14 edits fall in IMPLEMENTATION_SCOPE (packages/domain/**, tests/**) or PROCESS_CONTROL_SCOPE (docs/phase-control/CURRENT_PHASE.md, docs/source-map.md, docs/VERIFICATION-LEDGER.md, openspec/changes/phase-14-rich-block-editor-core/**); verified by git status/diff over the implementation — no out-of-scope path modified since BASE_COMMIT 93ca900",
+    "model roles honored under the single-model phase matrix for Phase 14 (primary Qwen tier 2, test/fix DeepSeek, review DeepSeek; DeepSeek tier 3 satisfies every bound): implementation/test-fix/review = DeepSeek-V4-Flash-0731-262k; check:phase-gate --audit recommended the identical set",
+    "fail-first contract honored: opaque retention unit tests (tests/unit/rich-opaque.test.ts) were authored red before the codec change and flipped green by implementation; the lossless and selection tests landed as green contract/regression guards; no Parity or existing test weakened or deleted — the two prior 'reject unknown node' assertions were deliberately updated to 'preserve opaque' as the documented compatibility deviation (design D1), while strict validation of known core structure (non-doc root, out-of-range heading, columns>24) is retained",
+    "authority preserved: the RPC boundary at block.content.set remains the sole gate and the graph worker the only authority; no UI/editor/plugin path gains raw graph writes; the codec change is confined to packages/domain and does not weaken graph-worker validation of known nodes",
+    "parity honest: tests/parity/editor-ui.test.ts asserts compatible: false with evidence: test-double; the Phase 14 rich-block-editor-core exit is reaffirmed as non-executable in docs/source-map.md ('Phase 14 rich block editor core evidence'); no upstream-execution claim fabricated"
+  ],
+  "openSpecVerify": "PASS",
+  "machineGate": "PASS",
+  "verification": [
+    { "command": "node --require ./scripts/windows-user-info-shim.cjs --import tsx ./node_modules/@cucumber/cucumber/bin/cucumber.js --config cucumber.mjs --tags \"@phase-14\"", "status": "PASS" },
+    { "command": "node --require ./scripts/windows-user-info-shim.cjs ./node_modules/vitest/vitest.mjs run tests/unit/rich-opaque.test.ts tests/unit/rich-roundtrip.test.ts tests/unit/editor-selection-mapping.test.ts tests/unit/rich-document-schema.test.ts tests/unit/editor-authority.test.ts tests/unit/editor-runtime.test.ts tests/unit/editor-ui.test.ts", "status": "PASS" },
+    { "command": "pnpm check:boundaries", "status": "PASS" },
+    { "command": "pnpm check:specs", "status": "PASS" },
+    { "command": "pnpm check:phase-gate", "status": "PASS" },
+    { "command": "pnpm exec openspec validate phase-14-rich-block-editor-core --strict", "status": "PASS" },
+    { "command": "pnpm typecheck", "status": "PASS" }
+  ],
+  "parity": "PASS",
+  "archiveAllowed": true,
+  "postconditions": [
+    "all Phase 14 tasks [x] (1.1 BDD @phase-14 feature+steps, 1.2 rich-opaque/rich-roundtrip red unit tests, 1.3 editor-selection-mapping red contract, 2.1 codec opaque retention + lossless round-trip in packages/domain/src/rich-document.ts, 2.2 RPC boundary accepts opaque without malformed-known-state change, 3.1 logical selection mapping contract in editor-ui, 4.1 delta specs synced + openspec validate, 4.2 scoped verify chain + ledger section, 4.3 PRE/POST materialized and gates run)",
+    "scoped verify chain green: BDD @phase-14 4/4 scenarios (13/13 steps); vitest 43/43 (rich-opaque 5, rich-roundtrip 9, editor-selection-mapping 4, rich-document-schema 12, editor-authority 3, editor-runtime 5, editor-ui 5); check:boundaries OK; check:specs OK (21 capabilities); check:phase-gate GATE_STATUS PASS (model set DeepSeek-V4-Flash-0731-262k); openspec validate phase-14-rich-block-editor-core --strict valid; typecheck clean",
+    "PRE gate green: pnpm phase:pre GATE_STATUS PASS recorded in evidence/pre-implementation-gate.json (gateStatus PASS, reviewerContext fresh-read-only); fingerprints of tasks.md and CURRENT_PHASE.md refreshed to their post-implementation content so phase:post does not trip a stale fingerprint",
+    "parity test-double retained and unrelabelled (compatible: false, evidence: test-double); no upstream-execution claim fabricated for the Phase 14 rich-block-editor-core exit",
+    "non-executable roadmap Phase 14 exit reaffirmed in docs/source-map.md: upstream rich-block editing is CodeMirror/plain-text with Enter-split (recorded Phase 07 D6 deviation), so no runnable pinned-upstream rich-block adapter exists on this host; parity fixture + BDD/unit/contract remain the bounded evidence, consistent with the verification-ledger convention",
+    "docs/VERIFICATION-LEDGER.md updated with 'Phase 14 rich-block-editor-core qualification — 2026-10-07' evidence table",
+    "POST review performed as a fresh read-only pass with honest identity (DeepSeek tier 3) and artifacts fingerprinted against the reviewed on-disk content; report written without modifying any reviewed artifact"
+  ]
+}

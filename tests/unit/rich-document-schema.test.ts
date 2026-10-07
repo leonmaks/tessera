@@ -21,8 +21,9 @@ it("accepts a canonical paragraph document and round-trips its plain text", () =
   expect(parseRichDocument(JSON.parse(richDocumentToString(doc)))).toEqual(doc);
 });
 
-it("rejects a document with an unknown node type", () => {
-  expect(() => parseRichDocument({ type: "doc", schema: 1, content: [{ type: "widget" }] })).toThrow(/Invalid rich block document/);
+it("preserves a document with an unknown node type opaque instead of rejecting it", () => {
+  const parsed = parseRichDocument({ type: "doc", schema: 1, content: [{ type: "widget" }] });
+  expect(parsed.content[0]).toEqual({ type: "widget" });
 });
 
 it("rejects a document that is not a doc root", () => {
