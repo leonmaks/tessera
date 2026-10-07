@@ -2,7 +2,7 @@ import assert from "node:assert/strict";
 import { Given, Then, When } from "@cucumber/cucumber";
 import { createPluginHost, type PluginCapabilityGateway, type PluginGraphChangeEvent } from "../../../packages/plugin-host/src/index.js";
 
-interface PluginWorld { host?: ReturnType<typeof createPluginHost>; listeners?: Set<(event: PluginGraphChangeEvent) => void | Promise<void>>; calls?: number; received?: number; }
+interface PluginWorld { host?: ReturnType<typeof createPluginHost>; listeners?: Set<(event: PluginGraphChangeEvent) => void | Promise<void>>; calls?: number; received?: number; datalogReceived?: boolean; }
 
 Given("a plugin facade with semantic capabilities", function (this: PluginWorld) {
   const listeners = new Set<(event: PluginGraphChangeEvent) => void | Promise<void>>();
@@ -34,3 +34,16 @@ When("a committed plugin graph change is published", async function (this: Plugi
 });
 
 Then("a later plugin change handler still receives it", function (this: PluginWorld) { assert.equal(this.received, 1); });
+
+When("the plugin runs a Datalog query", async function (this: PluginWorld) {
+  await this.host!.facade.DB.datascriptQuery("[:find ?e]");
+  assert.ok(this.host!.facade.DB.datascriptQuery);
+  this.datalogReceived = true;
+});
+
+Then("the plugin DB exposes no raw transact capability", function (this: PluginWorld) {
+  assert.equal(this.datalogReceived, true);
+  const db = this.host!.facade.DB as unknown as Record<string, unknown>;
+  assert.equal(typeof db.transact, "undefined");
+  assert.equal(typeof (this.host!.facade as unknown as Record<string, unknown>).graphDb, "undefined");
+});
