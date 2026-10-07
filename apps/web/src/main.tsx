@@ -17,6 +17,7 @@ function App() {
   const [error, setError] = useState('');
   const [busy, setBusy] = useState(false);
   const [search, setSearch] = useState('');
+  const [queryBlocks, setQueryBlocks] = useState<string[]>([]);
   const [newTitle, setNewTitle] = useState('');
   const [calOffset, setCalOffset] = useState(0);
   const [focus, setFocus] = useState<Focus>();
@@ -134,7 +135,16 @@ function App() {
       link.href = url; link.download = `${page.content.replace(/[<>:"/\\|?*]/g, '_')}.md`; link.click(); setTimeout(() => URL.revokeObjectURL(url), 1000);
     });
   }
-  const matches = state.pages.filter(p => !search || p.content.toLocaleLowerCase().includes(search.toLocaleLowerCase()) || state.blocks.some(b => b.page === p.uuid && b.content.toLocaleLowerCase().includes(search.toLocaleLowerCase())));
+  useEffect(() => {
+    let cancelled = false;
+    const term = search.trim();
+    if (!term) { setQueryBlocks([]); return; }
+    void client.query<{ uuid: string }[]>('search.keyword', { term }).then(hits => { if (!cancelled) setQueryBlocks(hits.map(hit => hit.uuid)); }).catch(() => { if (!cancelled) setQueryBlocks([]); });
+    return () => { cancelled = true; };
+  }, [search, state.revision]);
+  const matchedBlockUuids = new Set<string>(queryBlocks);
+  const matches = state.pages.filter(p => !search || p.content.toLocaleLowerCase().includes(search.toLocaleLowerCase())
+    || state.blocks.some(b => b.page === p.uuid && (b.content.toLocaleLowerCase().includes(search.toLocaleLowerCase()) || matchedBlockUuids.has(b.uuid))));
   return <div className="app" onKeyDown={event => {
     if ((event.ctrlKey || event.metaKey) && event.key.toLowerCase() === 's') { event.preventDefault(); void task(flush); }
     if ((event.ctrlKey || event.metaKey) && event.key.toLowerCase() === 'z' && (event.target instanceof HTMLTextAreaElement)) { event.preventDefault(); undo(event.shiftKey); }

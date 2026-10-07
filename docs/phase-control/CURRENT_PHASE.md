@@ -36,12 +36,14 @@ MODEL_SWITCH_POLICY: single-model review policy (DeepSeek tier 3) — see operat
 
 IMPLEMENTATION_SCOPE:
 - packages/graph-worker/**
+- packages/graph-client/**
 - packages/import-export/**
 - packages/parser/**
 - packages/query/**
 - packages/search/**
 - packages/plugin-host/**
 - packages/desktop/**
+- packages/desktop-cli-runtime/**
 - packages/sync/**
 - packages/remote-api/**
 - apps/web/**

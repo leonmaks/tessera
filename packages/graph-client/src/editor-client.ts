@@ -23,6 +23,12 @@ export function createEditorClient() {
       const payload = editorRequestSchema.parse({ operationId: crypto.randomUUID(), revision: state.revision, command });
       try { return await request(payload); }
       catch (error) { try { await request(null); } catch { /* retain last confirmed snapshot */ } throw error; }
+    }),
+    query: <T = unknown>(name: string, input: unknown) => serial(async () => {
+      const response = await fetch('/local/editor', { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ kind: 'query', name, input }) });
+      const raw: unknown = await response.json();
+      if (!response.ok) throw new Error(raw && typeof raw === 'object' && 'error' in raw ? String(raw.error) : 'Сервер недоступен');
+      return raw as T;
     })
   };
 }

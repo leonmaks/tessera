@@ -22,6 +22,10 @@ export function assetPath(root: string, raw: string): string {
 const ownerSchema = z.strictObject({ pid: z.number().int().positive(), token: z.string().regex(/^[a-f0-9]{64}$/), endpoint: z.string().regex(/^http:\/\/127\.0\.0\.1:\d+\/local\/editor$/) });
 const messageSchema = z.discriminatedUnion('ok', [z.strictObject({ id: z.string(), ok: z.literal(true), value: z.unknown() }), z.strictObject({ id: z.string(), ok: z.literal(false), error: z.string() })]);
 function alive(pid: number) { try { process.kill(pid, 0); return true; } catch (error) { return (error as NodeJS.ErrnoException).code !== 'ESRCH'; } }
+function isQueryEnvelope(payload: unknown): payload is { readonly name: string; readonly input: unknown } {
+  return !!payload && typeof payload === 'object' && (payload as { kind?: unknown }).kind === 'query'
+    && typeof (payload as { name?: unknown }).name === 'string';
+}
 export interface EditorHost {
   readonly owned: boolean; readonly endpoint: string; readonly path: string;
   request(payload: unknown): Promise<EditorReply>;
@@ -36,11 +40,11 @@ export async function startEditorHost(options: { path: string; workerEntry?: URL
   let lockContent = String(process.pid);
   function acquire() { const fd = openSync(lock, 'wx', 0o600); try { writeFileSync(fd, lockContent); } finally { closeSync(fd); } }
   const remote = (endpoint: string, credential: string) => async (payload: unknown): Promise<EditorReply> => {
-    if (payload !== null) editorRequestSchema.parse(payload);
+    if (payload !== null && !isQueryEnvelope(payload)) editorRequestSchema.parse(payload);
     const response = await fetch(endpoint, { method: 'POST', headers: { 'Content-Type': 'application/json', Authorization: `Bearer ${credential}` }, body: JSON.stringify(payload), signal: AbortSignal.timeout(timeoutMs), redirect: 'error' });
     const raw: unknown = await response.json();
     if (!response.ok) throw new Error(raw && typeof raw === 'object' && 'error' in raw ? String(raw.error) : 'Graph host failed');
-    return editorReplySchema.parse(raw);
+    return isQueryEnvelope(payload) ? (raw as EditorReply) : editorReplySchema.parse(raw);
   };
   try { acquire(); } catch (error) {
     if ((error as NodeJS.ErrnoException).code !== 'EEXIST') throw error;
@@ -136,8 +140,9 @@ export async function startEditorHost(options: { path: string; workerEntry?: URL
           let size = 0; const chunks: Buffer[] = [];
           for await (const chunk of req) { const buffer = Buffer.from(chunk as Uint8Array); size += buffer.length; if (size > 1_000_000) { answer(413, { error: 'Request too large' }); return; } chunks.push(buffer); }
           const payload: unknown = JSON.parse(Buffer.concat(chunks).toString('utf8'));
-          if (payload !== null) editorRequestSchema.parse(payload);
-          answer(200, editorReplySchema.parse(await call(payload)));
+          if (payload !== null && !isQueryEnvelope(payload)) editorRequestSchema.parse(payload);
+          const value = await call(payload);
+          answer(200, isQueryEnvelope(payload) ? value : editorReplySchema.parse(value));
         } catch (error) { answer(400, { error: error instanceof Error ? error.message : 'Graph request failed' }); }
       })();
     });

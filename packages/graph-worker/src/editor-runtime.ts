@@ -4,6 +4,7 @@ import { createOutliner, semanticReferencesAttribute } from '@tessera-ts/outline
 import { asUUID, editorRequestSchema, editorSnapshotSchema, parseRichDocument } from '@tessera-ts/domain';
 import type { EditorReply, EditorSnapshot } from '@tessera-ts/domain';
 import { executePageCreate } from './portable-page-runtime.js';
+import { createAuthoritativeQueryService } from './query-service.js';
 
 /** Called only in the graph worker in production. Tests may instantiate isolated databases. */
 export function createEditorRuntime(path: string) {
@@ -17,6 +18,7 @@ export function createEditorRuntime(path: string) {
       return db.transact({ ...input, operationId });
     }
   } });
+  const queryService = createAuthoritativeQueryService({ scan: pattern => db.scan(pattern) });
   let tail: Promise<unknown> = Promise.resolve();
   const completed = new Map<string, { fingerprint: string; focus?: string; offset?: number }>();
   function serial<T>(action: () => Promise<T>): Promise<T> {
@@ -47,6 +49,7 @@ export function createEditorRuntime(path: string) {
         } catch { return []; }
       }).sort());
     }),
+    query: <T = unknown>(name: string, input: unknown) => serial(() => queryService.query<T>(name, input)),
     close: () => serial(() => db.close()),
     execute: (raw: unknown): Promise<EditorReply> => serial(async () => {
       await maybeMigrate();
