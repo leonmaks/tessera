@@ -37,7 +37,11 @@ TEST_FIX_MODEL: DeepSeek-V4-Flash-0731-262k
 REVIEW_MODEL: DeepSeek-V4-Flash-0731-262k
 PRE_IMPLEMENTATION_GATE: REQUIRED
 POST_IMPLEMENTATION_GATE: REQUIRED
-NEXT_PHASE_ALLOWED: true
+# next-phase-allowed remains false: it is only set true by the separate handoff
+# checkpoint produced by this change's phase:pre gate (a valid PRE PASS for
+# phase-10-plugin-compatibility). It is documented as a decision here, not yet
+# granted.
+NEXT_PHASE_ALLOWED: false
 ARCHIVE_ALLOWED: false
 MODEL_SWITCH_POLICY: single-model review policy (DeepSeek tier 3) — see operator-self-review-decision-2026-09-29.md
 
