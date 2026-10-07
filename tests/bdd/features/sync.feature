@@ -14,8 +14,9 @@ Feature: Ordered synchronization
 
   Scenario: A stale writer rebases before retry
     Given server transaction position is 12
-    When client submits a transaction batch with t-before 10
-    Then the client pulls and rebases its own prefix before retrying
+    When the client rebases an uncommitted prefix of 2 transactions
+    Then the rebased batch targets the server position 12
+    And the server accepts the rebased batch
 
   Scenario: A partially applied batch reports partial success
     Given a large batch is applied up to a bounded server capacity
