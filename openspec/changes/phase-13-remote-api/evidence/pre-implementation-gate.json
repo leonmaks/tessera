@@ -1,0 +1,27 @@
+{
+  "gateStatus": "PASS",
+  "changeName": "phase-13-remote-api",
+  "phase": "13",
+  "reviewerContext": "fresh-read-only",
+  "reviewSession": "gigacode-fresh-read-only-self-review-2026-10-07-phase-13-remote-api-pre",
+  "reviewerModel": "DeepSeek-V4-Flash-0731-262k",
+  "implementationModel": "DeepSeek-V4-Flash-0731-262k",
+  "reviewedArtifacts": {
+    "openspec/changes/phase-13-remote-api/.openspec.yaml": "254c6b227bb553c221f416294096a2be6f35636e7b23348137e61ea4e5ac7bd4",
+    "openspec/changes/phase-13-remote-api/proposal.md": "9a9aa74bfa3edf428651d865979e89d0e791997a228903a73bc1cf077a68935d",
+    "openspec/changes/phase-13-remote-api/design.md": "665f43e5bb5c1f79f4193ecb2e15608d13abb3b78064eac79bf2f446c282183f",
+    "openspec/changes/phase-13-remote-api/tasks.md": "5ebc6837eb47779df9031127f38a60715c103ccd7bd4d53e0b0c04ee8a0bfc45",
+    "openspec/changes/phase-13-remote-api/specs/remote-semantic-api/spec.md": "9e924467b60dce970d1ec22fa396b24923758acb4f380fe3d366f326a823240f",
+    "docs/phase-control/CURRENT_PHASE.md": "3ececf5f1bc989c5a5b06b605b87e90be032dc82ea49df6ca5792241af846339"
+  },
+  "preconditions": [
+    "Active change is phase-13-remote-api, ACTIVE_PHASE 13, PHASE_STATUS PLANNING, BASE_COMMIT frozen at 29b7f5f, NEXT_PHASE_ALLOWED false (openspec validate phase-13-remote-api --strict valid; check:phase-gate PASS).",
+    "Phase 13 is an implementation carrier (not skip_specs): the transport-neutral fail-closed semantic gate (createRemoteApi, packages/remote-api) is already green via complete-roadmap-features tasks 8.3/8.4/8.5 (tagged @phase-13), and this change ships the missing versioned HTTP transport (POST /api/v1/graph), a served OpenAPI contract, and OpenAPI/contract + security-failure tests that close the Phase 13 roadmap exit 'OpenAPI/contract tests'. The remote-semantic-api main spec gains one ADDED 'Versioned HTTP transport' requirement; the two existing requirements are unchanged.",
+    "Scope discipline verified: the handoff commit 383c482 touches only PROCESS_CONTROL_SCOPE (docs/phase-control/CURRENT_PHASE.md, openspec/changes/phase-13-remote-api/**); no out-of-scope path modified; IMPLEMENTATION_SCOPE covers packages/remote-api/**, tests/**, configs.",
+    "Planning coherent: proposal/design/tasks describe the versioned HTTP transport over node:http delegating strictly to createRemoteApi.invoke (no raw datom path), the served OpenAPI document with no raw write operation, error-to-status mapping (200/400/413), and contract/security-failure tests; fail-first BDD/TDD mapped to tasks 2.1/2.2/3.1 with executable verify commands (pnpm test:bdd -- --tags @remote-api, pnpm test, check:boundaries) and explicit red-before-green expectations.",
+    "No new dependency (corporate-proxy constraint): the transport uses the standard-library node:http, mirroring the established editor-host.ts pattern.",
+    "Authority preserved: the HTTP transport never constructs a graph write and never touches graph-db; dispatch remains the sole delegation path; the raw.* guard and graph:read/graph:write scope checks inside createRemoteApi are not weakened.",
+    "Model roles match the single-model phase matrix for Phase 13 (implementation DeepSeek, test Qwen, review DeepSeek; DeepSeek tier 3 satisfies every bound): implementation/test-fix/review = DeepSeek-V4-Flash-0731-262k; check:phase-gate recommended the identical set.",
+    "Parity honest: tests/parity/remote-api.test.ts retains compatible:false with evidence:'test-double'; the non-executable upstream remote-semantic-HTTP exit is reaffirmed in docs/source-map.md alongside existing environment blockers; no upstream-execution claim fabricated."
+  ]
+}
