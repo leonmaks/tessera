@@ -98,6 +98,9 @@ importers:
 
   packages/editor-ui:
     dependencies:
+      '@tessera-ts/domain':
+        specifier: workspace:*
+        version: link:../domain
       '@tiptap/core':
         specifier: ^3.31.4
         version: 3.31.4(@tiptap/pm@3.31.4)
@@ -142,12 +145,18 @@ importers:
       '@tessera-ts/graph-db':
         specifier: workspace:*
         version: link:../graph-db
+      '@tessera-ts/graph-projection':
+        specifier: workspace:*
+        version: link:../graph-projection
       '@tessera-ts/outliner':
         specifier: workspace:*
         version: link:../outliner
       '@tessera-ts/query-engine':
         specifier: workspace:*
         version: link:../query-engine
+      '@tessera-ts/search':
+        specifier: workspace:*
+        version: link:../search
       zod:
         specifier: 4.6.2
         version: 4.6.2

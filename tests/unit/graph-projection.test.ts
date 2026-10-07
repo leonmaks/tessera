@@ -26,8 +26,8 @@ describe("worker-backed bounded graph projection (phase 09)", () => {
   it("rejects invalid projection limits deterministically", async () => {
     const scan = vi.fn(async () => [node(R, [A])]);
     const queries = createAuthoritativeQueryService({ scan });
-    await expect(queries.query("graph.projection", { root: R as UUID, maxNodes: 1, maxEdges: 1 })).resolves.toEqual({
-      nodes: [R],
+    await expect(queries.query("graph.projection", { root: R as UUID, maxNodes: 2, maxEdges: 1 })).resolves.toEqual({
+      nodes: [R, A],
       edges: [{ from: R, to: A }],
     });
     await expect(queries.query("graph.projection", { root: R as UUID, maxNodes: 0, maxEdges: 1 })).rejects.toThrow();

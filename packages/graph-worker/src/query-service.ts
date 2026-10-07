@@ -1,11 +1,15 @@
 import type { GraphEntityProjection } from "@tessera-ts/graph-db";
+import { projectGraph, type GraphEdge } from "@tessera-ts/graph-projection";
 import { createQueryEngine, type Fact, type QueryLimits } from "@tessera-ts/query-engine";
+import { createSearchIndex } from "@tessera-ts/search";
 import { z } from "zod";
 import type { GraphWorker } from "./contracts.js";
 
 const simpleInput = z.strictObject({ query: z.string().trim().min(1) });
 const datalogInput = z.strictObject({ query: z.string().trim().min(1), inputs: z.array(z.unknown()).default([]) });
 const pullInput = z.strictObject({ entity: z.string().trim().min(1), attributes: z.array(z.string().trim().min(1)).min(1) });
+const searchInput = z.strictObject({ term: z.string().trim(), limit: z.number().int().min(0).optional() });
+const projectionInput = z.strictObject({ root: z.string().trim().min(1), maxNodes: z.number().int().min(1), maxEdges: z.number().int().min(0) });
 
 export interface AuthoritativeQueryReadPort {
   scan(pattern: unknown): Promise<readonly GraphEntityProjection[]>;
@@ -19,8 +23,10 @@ export interface AuthoritativeQueryService {
 export function createAuthoritativeQueryService(read: AuthoritativeQueryReadPort, limits?: Partial<QueryLimits>): AuthoritativeQueryService {
   return Object.freeze({
     async query<T>(name: string, raw: unknown): Promise<T> {
-      const source = facts(await read.scan(["*"]));
-      const engine = limits === undefined ? createQueryEngine({ facts: source }) : createQueryEngine({ facts: source, limits });
+      const source = await read.scan(["*"]);
+      if (name === "search.keyword") { const input = searchInput.parse(raw); return keywordSearch(source, input.term, input.limit) as Promise<T>; }
+      if (name === "graph.projection") { const input = projectionInput.parse(raw); return graphProjection(source, input) as Promise<T>; }
+      const engine = limits === undefined ? createQueryEngine({ facts: facts(source) }) : createQueryEngine({ facts: facts(source), limits });
       if (name === "query.simple") { const input = simpleInput.parse(raw); return engine.simple<T>(input.query); }
       if (name === "query.datalog") { const input = datalogInput.parse(raw); return engine.datalog<T>(input.query, ...input.inputs); }
       if (name === "query.custom") { const input = datalogInput.parse(raw); return engine.custom<T>(input.query, ...input.inputs); }
@@ -28,6 +34,33 @@ export function createAuthoritativeQueryService(read: AuthoritativeQueryReadPort
       throw new Error("UNKNOWN_QUERY");
     }
   });
+}
+
+/** Rebuildable keyword index built fresh from the authoritative scan on every query. */
+function keywordSearch(source: readonly GraphEntityProjection[], term: string, limit: number | undefined): Promise<readonly { uuid: string; score: number }[]> {
+  const index = createSearchIndex();
+  index.rebuild(source.map(entity => ({ uuid: String(entity.uuid), text: textOf(entity) })));
+  return Promise.resolve(index.search(term, limit));
+}
+
+/** Bounded deterministic neighborhood derived from entity references in authoritative state. */
+function graphProjection(source: readonly GraphEntityProjection[], input: { readonly root: string; readonly maxNodes: number; readonly maxEdges: number }): Promise<{ nodes: readonly string[]; edges: readonly GraphEdge[] }> {
+  const edges: GraphEdge[] = [];
+  for (const entity of source) {
+    for (const values of Object.values(entity.attributes)) {
+      for (const value of values) {
+        if (value && typeof value === "object" && "type" in value && value.type === "entity" && "uuid" in value) {
+          edges.push({ from: String(entity.uuid), to: String((value as { type: "entity"; uuid: string }).uuid) });
+        }
+      }
+    }
+  }
+  return Promise.resolve(projectGraph(input.root, edges, { maxNodes: input.maxNodes, maxEdges: input.maxEdges }));
+}
+
+/** Concatenate the string-valued attributes of an entity for keyword matching. */
+function textOf(entity: GraphEntityProjection): string {
+  return Object.values(entity.attributes).flat().filter((value): value is string => typeof value === "string").join(" ");
 }
 
 /** Query-only plugin capabilities; mutation capabilities remain separate semantic commands. */
