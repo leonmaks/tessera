@@ -60,10 +60,20 @@
 # Control is now locked for handoff to Phase 13 (remote-api). The next phase SHALL
 # NOT start automatically: it requires a separate handoff checkpoint that opens
 # the Phase 13 OpenSpec change and records a valid PRE PASS.
-ACTIVE_CHANGE: phase-12-rtc-sync
-ACTIVE_PHASE: 12
-PHASE_STATUS: HANDOFF_REQUIRED
-BASE_COMMIT: 4dd3749ebef97c38888c39fede6ecc249e2149b8
+#
+# On 2026-10-07 control hands off to `phase-13-remote-api` as the active carrier
+# for Phase 13 (Remote semantic API and hardening). The transport-neutral
+# fail-closed semantic gate (`createRemoteApi`, `packages/remote-api`) is already
+# green via `complete-roadmap-features` tasks 8.3/8.4/8.5 (tagged `@phase-13`);
+# this change ships the missing versioned HTTP transport (`POST /api/v1/graph`), a
+# served OpenAPI contract, and OpenAPI/contract + security-failure tests that close
+# the Phase 13 roadmap exit ("OpenAPI/contract tests"). The `remote-semantic-api`
+# main spec gains an ADDED "Versioned HTTP transport" requirement.
+# No implementation is authorized until this change records an eligible PRE PASS.
+ACTIVE_CHANGE: phase-13-remote-api
+ACTIVE_PHASE: 13
+PHASE_STATUS: PLANNING
+BASE_COMMIT: 29b7f5f
 IMPLEMENTATION_MODEL: DeepSeek-V4-Flash-0731-262k
 TEST_FIX_MODEL: DeepSeek-V4-Flash-0731-262k
 REVIEW_MODEL: DeepSeek-V4-Flash-0731-262k
@@ -82,6 +92,7 @@ IMPLEMENTATION_SCOPE:
 - packages/sync-protocol/**
 - packages/sync-client/**
 - packages/sync-runtime/**
+- packages/remote-api/**
 - packages/graph-worker/**
 - packages/graph-client/**
 - packages/graph-db/**
@@ -103,8 +114,10 @@ PROCESS_CONTROL_SCOPE:
 - docs/adr/0011-electron-desktop-runtime.md
 - openspec/specs/sync/**
 - openspec/specs/rtc-sync/**
+- openspec/specs/remote-semantic-api/**
 - openspec/specs/desktop-cli-runtime/**
 - openspec/specs/complete-roadmap-features/**
+- openspec/changes/phase-13-remote-api/**
 - openspec/changes/archive/2026-10-07-phase-12-rtc-sync/**
 - openspec/changes/complete-roadmap-features/**
 - openspec/changes/archive/2026-10-07-phase-11-desktop-cli-runtime/**
