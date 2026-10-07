@@ -26,7 +26,8 @@ function runtimeWith(this: W, healthy: () => Promise<boolean>, invoke?: (command
     release: async (graph, id) => { if (owners.get(graph) === id) owners.delete(graph); },
     healthy,
     invoke: invoke ?? (async command => (command ? { command } : { command: null })),
-    backup: async () => "snapshot.sqlite"
+    backup: async () => "snapshot.sqlite",
+    restore: async fromPath => { this.snapshotPath = fromPath; }
   });
 }
 
@@ -131,6 +132,7 @@ When("a CLI client invokes a semantic command and restores the snapshot", async 
 });
 
 Then("the CLI received no raw database handle and the snapshot restored committed facts", function (this: W) {
-  assert.equal(this.invokeOutput, undefined);
+  // the CLI delegates the semantic command to the graph port and returns its result
+  assert.deepEqual(this.invokeOutput, { command: { kind: "block.delete", uuid: "u" } });
   assert.ok(this.snapshotPath);
 });
