@@ -1,0 +1,60 @@
+{
+  "gateStatus": "PASS",
+  "changeName": "phase-13-remote-api",
+  "phase": "13",
+  "reviewerContext": "fresh-read-only",
+  "reviewSession": "gigacode-fresh-read-only-self-review-2026-10-07-phase-13-remote-api-post",
+  "reviewerModel": "DeepSeek-V4-Flash-0731-262k",
+  "implementationModel": "DeepSeek-V4-Flash-0731-262k",
+  "reviewedArtifacts": {
+    "openspec/changes/phase-13-remote-api/.openspec.yaml": "254c6b227bb553c221f416294096a2be6f35636e7b23348137e61ea4e5ac7bd4",
+    "openspec/changes/phase-13-remote-api/proposal.md": "9a9aa74bfa3edf428651d865979e89d0e791997a228903a73bc1cf077a68935d",
+    "openspec/changes/phase-13-remote-api/design.md": "665f43e5bb5c1f79f4193ecb2e15608d13abb3b78064eac79bf2f446c282183f",
+    "openspec/changes/phase-13-remote-api/tasks.md": "3d801d38e6e4ffb5df79c8ac094fb31202f062eec0655159e5b41143fa586f50",
+    "openspec/changes/phase-13-remote-api/specs/remote-semantic-api/spec.md": "9e924467b60dce970d1ec22fa396b24923758acb4f380fe3d366f326a823240f",
+    "openspec/changes/phase-13-remote-api/evidence/pre-implementation-gate.json": "c40cfc78b3291e82c752862c042dc7221df68d2fb6316b6cc06d4f2def06239d",
+    "packages/remote-api/src/http.ts": "dc8399ecaec822e689eb32f8b6def191f38d917b720170d54c852e6e93b98a18",
+    "packages/remote-api/src/openapi.ts": "a5894e3d0ad7efaae7ff447ba0eee468b3679206cb2c601f36801daabc55ca31",
+    "packages/remote-api/src/index.ts": "4e9270eed41565bc604e5670c55ae6517971fe338a44b1675ff1ccec53ce9e7d",
+    "tests/unit/remote-api-http.test.ts": "ea50054768cc3ef388b34d2984ae9515dba719dfee0605bfdc4a7aeed04333aa",
+    "tests/contract/remote-api-openapi.test.ts": "fa0b842212d277a5fa75b5517e846ef111aedadfe5d828a2f24949443573d07c",
+    "tests/property/remote-api-http.test.ts": "5b7ec93af5a0833354ae3d611fb89e363010b14d99b0d96aaff7900fe23b6a45",
+    "tests/parity/remote-api.test.ts": "fbfe2088ec55976d0c0575b768d42d35454cc8d06995b39f416abb405e7b2911",
+    "tests/bdd/features/remote-api.feature": "3383dc29e64e02a438d8999e0baadf86ac5f9d17f0e6c1f0ecb290935ab474db",
+    "tests/bdd/steps/remote-api.steps.ts": "60f59019b23b6229a905bcdc3091bf0e7f4f15e8f01b1c0911b8efbb76f5ccf6",
+    "docs/source-map.md": "30bd0f7fe6503a16422f294bd6b02345c81a3f38094990f91c633f35c9f223e4",
+    "docs/VERIFICATION-LEDGER.md": "8ea6eb9854c09d464ce5f52f36a4dbd121417db140d77bcc3dd078d21b9525e4",
+    "docs/phase-control/CURRENT_PHASE.md": "634a3ad646191632a7fc4c2641eac51c3014ee47644858fb3165db90d8ae20cf"
+  },
+  "preconditions": [
+    "active change phase-13-remote-api, phase 13 (Remote semantic API and hardening); implementation carrier shipping the versioned HTTP transport for the already-green transport-neutral semantic gate (createRemoteApi, packages/remote-api); CURRENT_PHASE.md records ACTIVE_CHANGE=phase-13-remote-api, ACTIVE_PHASE=13, PHASE_STATUS=VERIFICATION after implementation, BASE_COMMIT frozen at 29b7f5f, PRE_IMPLEMENTATION_GATE/POST_IMPLEMENTATION_GATE REQUIRED, ARCHIVE_ALLOWED false (set true only by this POST gate)",
+    "planning coherent: proposal/design/tasks describe the versioned HTTP transport (POST /api/v1/graph + GET /api/v1/openapi.json) over node:http delegating strictly to createRemoteApi.invoke, the served OpenAPI contract with no raw datom route, error-to-status mapping (200/400/413), and OpenAPI/contract + HTTP security-failure tests closing the roadmap exit 'OpenAPI/contract tests'",
+    "all Phase 13 edits fall in IMPLEMENTATION_SCOPE (packages/remote-api/**, tests/**, configs) or PROCESS_CONTROL_SCOPE (docs/source-map.md, docs/VERIFICATION-LEDGER.md, docs/phase-control/CURRENT_PHASE.md, openspec/specs/remote-semantic-api/**, openspec/changes/phase-13-remote-api/**); verified by git show --stat over the handoff (383c482), PRE (56d9b6b) and implementation (e21ef7b) commits — no out-of-scope path modified",
+    "model roles honored under the single-model phase matrix for Phase 13 (implementation DeepSeek, test Qwen, review DeepSeek; DeepSeek tier 3 satisfies every bound): implementation/test-fix/review = DeepSeek-V4-Flash-0731-262k; check:phase-gate --audit recommended the identical set",
+    "fail-first contract honored: the HTTP transport BDD/unit/contract/property tests were authored before createRemoteApiServer and remoteSemanticOpenApi existed (confirmed red: createRemoteApiServer is not a function / remoteSemanticOpenApi undefined), then flipped green by the implementation; no Parity or existing test weakened or deleted",
+    "authority preserved: the HTTP transport never constructs a graph write and never touches graph-db; dispatch remains the sole delegation path; the raw.* guard and graph:read/graph:write scope checks inside createRemoteApi are not weakened; no raw datom endpoint is advertised in the OpenAPI contract (asserted)",
+    "parity honest: tests/parity/remote-api.test.ts asserts compatible: false with evidence: test-double (reference phase13-fixture-test-double) plus an OpenAPI contract boundary assertion; the Phase 13 remote-semantic-HTTP roadmap exit is reaffirmed as non-executable in docs/source-map.md ('Phase 13 remote semantic HTTP transport evidence'); no upstream-execution claim fabricated"
+  ],
+  "openSpecVerify": "PASS",
+  "machineGate": "PASS",
+  "verification": [
+    { "command": "node --require ./scripts/windows-user-info-shim.cjs --import tsx ./node_modules/@cucumber/cucumber/bin/cucumber.js --config cucumber.mjs --tags \"@remote-api\"", "status": "PASS" },
+    { "command": "node --require ./scripts/windows-user-info-shim.cjs ./node_modules/vitest/vitest.mjs run tests/unit/remote-api.test.ts tests/property/remote-api.test.ts tests/parity/remote-api.test.ts tests/unit/remote-api-http.test.ts tests/property/remote-api-http.test.ts tests/contract/remote-api-openapi.test.ts", "status": "PASS" },
+    { "command": "pnpm check:boundaries", "status": "PASS" },
+    { "command": "pnpm check:specs", "status": "PASS" },
+    { "command": "pnpm check:phase-gate", "status": "PASS" },
+    { "command": "pnpm exec openspec validate phase-13-remote-api --strict", "status": "PASS" },
+    { "command": "pnpm typecheck", "status": "PASS" }
+  ],
+  "parity": "PASS",
+  "archiveAllowed": true,
+  "postconditions": [
+    "all Phase 13 tasks [x] (1.1 handoff + PRE, 1.2 confirm @remote-api green, 2.1 fail-first BDD, 2.2 fail-first unit/contract, 3.1 HTTP transport + OpenAPI impl, 3.2 fast-check security invariant, 4.1 parity + non-executable boundary, 5.1 full qualification + POST + archive)",
+    "scoped verify chain green: BDD @remote-api 10/10 scenarios (40/40 steps); vitest 18/18 (unit remote-api 7, property remote-api 1, parity remote-api 2, unit remote-api-http 4, property remote-api-http 1, contract remote-api-openapi 3); check:boundaries OK; check:specs OK (21 capabilities); check:phase-gate GATE_STATUS PASS (model set DeepSeek-V4-Flash-0731-262k); openspec validate phase-13-remote-api --strict valid; typecheck clean",
+    "PRE gate green: pnpm phase:pre GATE_STATUS PASS recorded in evidence/pre-implementation-gate.json (gateStatus PASS, reviewerContext fresh-read-only)",
+    "parity test-double retained and unrelabelled (compatible: false); no upstream-execution claim fabricated for the Phase 13 remote-semantic-HTTP exit",
+    "non-executable roadmap Phase 13 exit reaffirmed in docs/source-map.md: upstream has no canonical remote semantic HTTP API analogue in the pinned baseline or checkout, so no runnable pinned-upstream adapter exists on this host; parity fixture + BDD/unit/contract/property remain the bounded evidence, consistent with the verification-ledger convention",
+    "docs/VERIFICATION-LEDGER.md updated with 'Phase 13 remote-api qualification — 2026-10-07' evidence table",
+    "POST review performed as a fresh read-only pass with honest identity (DeepSeek tier 3) and artifacts fingerprinted against the reviewed on-disk content; report written without modifying any reviewed artifact"
+  ]
+}
