@@ -30,3 +30,23 @@ Feature: Remote semantic API
     Given a remote semantic API with an observability hook
     When a caller submits a valid operation
     Then the remote API records bounded metadata without secret values
+
+  Scenario: HTTP transport serves the versioned semantic route
+    Given a remote semantic API over HTTP
+    When a caller submits a valid semantic operation over HTTP
+    Then the HTTP transport returns 200 and delegates the operation
+
+  Scenario: Raw mutation over HTTP is rejected before graph authority
+    Given a remote semantic API over HTTP
+    When a caller submits a raw mutation over HTTP
+    Then the HTTP transport rejects it with a fail-closed status before dispatch
+
+  Scenario: Oversized HTTP body fails closed
+    Given a remote semantic API over HTTP with a size limit
+    When a caller submits an oversized payload over HTTP
+    Then the HTTP transport rejects it with a fail-closed status before dispatch
+
+  Scenario: OpenAPI contract is served and pins no raw write path
+    Given a remote semantic API over HTTP
+    When a caller requests the OpenAPI document
+    Then the HTTP transport serves a contract that describes the versioned route and no raw datom write path

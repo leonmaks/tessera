@@ -118,3 +118,21 @@ Qualification/archive phase for ordered sync. The ordered-sync capability alread
 | `tests/parity/sync.test.ts` | passes, `compatible: false` (`evidence: test-double`) |
 
 The roadmap Phase 12 exit is recorded as non-executable in `docs/source-map.md`: upstream sync is a closed realtime service surface (a hosted GraphQL backend), not a standalone differential harness, so no runnable pinned-upstream sync adapter exists on this host. `tests/parity/sync.test.ts` therefore retains `compatible: false` (`evidence: test-double`) and is never relabelled as upstream execution. The ordered `:sync/tx-batch` wire shape (`t-before` + `txs` + client revision) was confirmed to agree with the Tessera ordered-batch shape; the independent ordered-batch/stale-rebase/presence behavior is covered by `tests/bdd/features/sync.feature` and `tests/property/sync-convergence.test.ts` (candidate evidence only).
+
+## Phase 13 remote-api qualification — 2026-10-07
+
+Implementation phase for the versioned remote semantic HTTP transport. The transport-neutral fail-closed semantic gate (`createRemoteApi`, `packages/remote-api`) was already green (carried forward through `complete-roadmap-features` tasks 8.3/8.4/8.5, tagged `@phase-13`); Phase 13 shipped the missing versioned HTTP packaging surface — `createRemoteApiServer` over `node:http` exposing `POST /api/v1/graph` and `GET /api/v1/openapi.json`, a served OpenAPI contract, and OpenAPI/contract + HTTP security-failure tests — closing the roadmap exit "OpenAPI/contract tests". Every task was implemented fail-first; the failing BDD/contract/unit/property contracts were retained (now green) and no test was weakened or deleted.
+
+| Gate | Result |
+|---|---|
+| BDD `@remote-api` | 10/10 scenarios, 40/40 steps (adds versioned-route / raw-denial-over-HTTP / oversized-413 / OpenAPI-contract scenarios) |
+| Unit + property + contract (`remote-api`, `remote-api-http`, `remote-api-openapi`) | 18/18 passed |
+| `pnpm check:boundaries` | OK |
+| `pnpm check:specs` | OK (21 capabilities) |
+| `pnpm check:phase-gate` | `GATE_STATUS: PASS` (implementation/test-fix/review = DeepSeek-V4-Flash-0731-262k) |
+| `pnpm exec openspec validate phase-13-remote-api --strict` | valid |
+| `pnpm typecheck` | OK |
+| `pnpm phase:pre` | `GATE_STATUS: PASS` (fresh read-only PRE review, honest DeepSeek tier 3) |
+| `tests/parity/remote-api.test.ts` | passes, `compatible: false` (`evidence: test-double`), plus the OpenAPI-contract boundary assertion |
+
+The roadmap Phase 13 exit is reaffirmed as non-executable in `docs/source-map.md` ("Phase 13 remote semantic HTTP transport evidence"): upstream has no canonical remote semantic HTTP API analogue in the pinned baseline or checkout, so no runnable pinned-upstream adapter exists on this host. `tests/parity/remote-api.test.ts` therefore retains `compatible: false` (`evidence: test-double`) and is never relabelled as upstream execution. The delivered HTTP transport's fail-closed boundary (raw-datom denial before graph authority, 413 oversized, 400 fail-closed rejections, no raw datom route in the OpenAPI contract) is covered by candidate-only evidence: BDD `@remote-api`, `tests/unit/remote-api-http.test.ts`, `tests/contract/remote-api-openapi.test.ts` and `tests/property/remote-api-http.test.ts`.

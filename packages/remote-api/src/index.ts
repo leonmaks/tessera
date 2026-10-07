@@ -139,3 +139,7 @@ export function createRemoteApi(dispatch: (operation: string, payload: unknown) 
     }
   };
 }
+
+export { createRemoteApiServer, type RemoteApiServerOptions } from "./http.js";
+export { remoteSemanticOpenApi, type RemoteSemanticOpenApi } from "./openapi.js";
+export type { Server as HttpServer } from "node:http";
