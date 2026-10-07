@@ -43,3 +43,22 @@ No other deviation is accepted. A conflict between file-graph and DB-graph behav
 ## Qualification rule
 
 For each phase, retain the failing test introduced before production code, the green candidate result, the parity fixture, and its provenance. Mark a phase as qualified only after its roadmap exit command and at least one relevant `upstream-execution` result have passed (unless the roadmap task explicitly records that executable upstream evidence is unavailable). Test-double reports always retain `compatible: false`.
+
+## Phase 09 release-gate run — 2026-10-07
+
+Full roadmap gate run for task 9.2 (`complete-roadmap-features`). Every gate was executed as issued; no test was weakened or deleted to reach a result. Unresolved gates are preserved as environment blockers, not relabelled as compatibility.
+
+| Gate | Result | Failures (all known environment blockers) |
+|---|---|---|
+| `pnpm test:property` | 15 passed (0 failed) | — |
+| `pnpm test:parity` | 34 passed, 1 failed | Phase 03 `UPSTREAM_PARSER_ORACLE_MISSING` (parser oracle unrunnable via corporate proxy) |
+| `pnpm test:bdd` | 89 passed, 1 failed | `electron-desktop.feature` native desktop acceptance depends on `cross-shell.spec.ts`, which needs system Playwright Chromium blocked by the corporate proxy (known since task 7.3) |
+| `pnpm test:e2e` | 13 passed, 1 skipped (exit 0) | — |
+| `pnpm test:desktop` | 9 passed, 1 failed | `cross-shell.spec.ts` chromium env blocker (see BDD row) |
+| `pnpm build:web` | pass | — |
+| `pnpm build:desktop` | pass | — |
+| `pnpm package:desktop` | pass (dist/releases/Tessera-win32-x64) | — |
+| `pnpm verify` | boundaries OK, specs OK (21), phase-gate PASS, typecheck OK, unit 240 passed / 1 failed | the 1 unit failure is the same `UPSTREAM_PARSER_ORACLE_MISSING` parity blocker |
+| `pnpm exec openspec validate --all --strict` | 26 passed, 0 failed | — |
+
+Upstream differential corpus executed (`upstream-execution` evidence, reproducible via `scripts/run-pinned-upstream.mjs` after `pnpm baseline:run`): `tests/parity/tasks-journals.test.ts` + `tests/parity/properties-classes.test.ts` (pinned DB observables oracle) and `tests/parity/query-engine.test.ts` (pinned Datascript query). The parser differential route (`parser-references.test.ts`) is authored but currently blocked by the Maven/PKIX network blocker and reports `UPSTREAM_PARSER_ORACLE_MISSING`; it is retained unrelabelled. See `docs/source-map.md` (2026-10-07 audit corrected the Phase 03 parser record so it no longer overstates `upstream-execution`).
