@@ -71,8 +71,17 @@ export interface PluginCommands {
   execute(id: string, ...args: readonly unknown[]): Promise<unknown>;
 }
 
+/** A graph-level (app) read/reaction surface. No graph-write capability. */
+export interface PluginApp {
+  q<T = unknown>(dsl: string): Promise<T>;
+  customQuery<T = unknown>(query: string): Promise<T>;
+  datascriptQuery<T = unknown>(query: string, ...inputs: readonly unknown[]): Promise<T>;
+  onStateChanged(handler: (event: PluginGraphChangeEvent) => void): () => void;
+}
+
 export interface TesseraPluginFacade {
   readonly DB: PluginDB;
   readonly Editor: PluginEditor;
   readonly Commands: PluginCommands;
+  readonly App: PluginApp;
 }

@@ -2,6 +2,7 @@ import type { GraphNode, OperationId, UUID } from "@tessera-ts/domain";
 import type { GraphWorker, RenderDelta } from "@tessera-ts/graph-worker";
 import type {
   TesseraPluginFacade,
+  PluginApp,
   PluginBlock,
   PluginCommandOptions,
   PluginDatom,
@@ -13,6 +14,7 @@ import type {
 
 export type {
   TesseraPluginFacade,
+  PluginApp,
   PluginBlock,
   PluginCommandOptions,
   PluginDatom,
@@ -123,6 +125,16 @@ export function createPluginHost(options: CreatePluginHostOptions): PluginHost {
         const action = commands.get(id);
         if (action === undefined) throw new Error(`No plugin command is registered with id "${id}".`);
         return await action(...args);
+      }
+    }),
+    App: Object.freeze({
+      q: <T>(dsl: string) => { requireNonBlankString(dsl, "App DSL query"); return capabilities.q<T>(dsl); },
+      customQuery: <T>(query: string) => { requireNonBlankString(query, "App custom query"); return capabilities.customQuery<T>(query); },
+      datascriptQuery: <T>(query: string, ...inputs: readonly unknown[]) => { requireNonBlankString(query, "App Datalog query"); return capabilities.datascriptQuery<T>(query, ...inputs); },
+      onStateChanged: (handler: (event: PluginGraphChangeEvent) => void) => {
+        requireHandler(handler);
+        changeHandlers.add(handler);
+        return () => { changeHandlers.delete(handler); };
       }
     })
   });

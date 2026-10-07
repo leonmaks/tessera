@@ -5,7 +5,7 @@
 
 ## 2. Implement App facade
 
-- [ ] 2.1 Add `PluginApp` and related types to `packages/plugin-sdk` and wire `app` into `TesseraPluginFacade`; `createPluginHost` returns an App facade that delegates reads to the injected capability query ports and reactions to the committed-change stream, with no new write surface. Verify with `pnpm typecheck` and `pnpm test -- tests/unit/plugin-app-slots.test.ts` (now green).
+- [x] 2.1 Add `PluginApp` and related types to `packages/plugin-sdk` and wire `app` into `TesseraPluginFacade`; `createPluginHost` returns an App facade that delegates reads to the injected capability query ports and reactions to the committed-change stream, with no new write surface. Verify with `pnpm typecheck` and `pnpm test -- tests/unit/plugin-app-slots.test.ts` (now green).<br>Implemented. `packages/plugin-sdk` adds `PluginApp` (q/customQuery/datascriptQuery/onStateChanged) and `TesseraPluginFacade` now includes `App`; `packages/plugin-host/src/index.ts` re-exports `PluginApp` and `createPluginHost` builds an `App` facade delegating reads to the injected capability query ports and `onStateChanged` to the shared committed-change handler set (same single-operation `operationId`/revision stream that `DB.onChanged` uses), with no new write surface. `pnpm typecheck` clean; the App fail-first unit test and the App BDD scenarios ("Plugin queries graph state through the App facade", "A plugin App handler reacts to one committed operation") are now green (BDD @plugins: 5 passed incl. App, 3 still fail-first on UI slots for 3.1; unit: App + raw-write pass, UI registry still red for 3.1).
 
 ## 3. Implement UI slots as a separate host concern
 
