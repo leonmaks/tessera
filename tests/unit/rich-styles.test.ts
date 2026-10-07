@@ -1,5 +1,5 @@
 import { expect, it } from "vitest";
-import { parseRichDocument, plainTextToDocument, documentToPlainText, richDocumentToString } from "@tessera-ts/domain";
+import { parseRichDocument, plainTextToDocument, documentToPlainText, richDocumentToString, PARAGRAPH_SEPARATOR } from "@tessera-ts/domain";
 import type { RichDocument } from "@tessera-ts/domain";
 
 it("accepts fragment marks bold, italic and strike", () => {
@@ -28,7 +28,8 @@ it("accepts foreground/background/font marks and block-level style", () => {
       { type: "paragraph", attrs: { style: { fontFamily: "Inter", fontSize: 16 } }, content: [{ type: "text", text: "block" }] },
     ],
   });
-  expect(documentToPlainText(d)).toBe("run\nblock");
+  // Two adjacent paragraphs serialized as a paragraph boundary (D2 separator), not a hard break.
+  expect(documentToPlainText(d)).toBe(`run${PARAGRAPH_SEPARATOR}block`);
 });
 
 it("font size must be a positive integer and bounded", () => {

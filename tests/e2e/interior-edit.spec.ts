@@ -62,8 +62,9 @@ test('interior-edit: an interior Delete removes exactly one character with no ex
   await editor.press('Enter');
   await editor.pressSequentially('again');
   await commit(page, editor);
-  // Persisted before the interior edit: two lines inside the same block.
-  expect(await persistedContent(page, 'Hello')).toBe('Hello world\nagain\n');
+  // Persisted before the interior edit: two lines inside the same block (byte-pinned from green output —
+  // the fixed build carries no trailing hardBreak, so there is no trailing "\n").
+  expect(await persistedContent(page, 'Hello')).toBe('Hello world\nagain');
 
   // Second pass: prove interior caret (offset 6 of the first line) and delete the 'w'.
   const editor2 = await activate(page, 0);
@@ -75,8 +76,8 @@ test('interior-edit: an interior Delete removes exactly one character with no ex
   await commit(page, editor2);
 
   // Exactly the character is gone; NO line break appeared at the edit position.
-  expect(await persistedContent(page, 'Hello')).toBe('Hello orld\nagain\n');
-  await expect(block(page)).toHaveText('Hello orld again');
+  expect(await persistedContent(page, 'Hello')).toBe('Hello orld\nagain');
+  await expect(block(page)).toHaveText('Hello orld\nagain');
 });
 
 test('interior-edit: an interior Backspace removes exactly one character with no extra line break', async ({ page }) => {
@@ -97,8 +98,8 @@ test('interior-edit: an interior Backspace removes exactly one character with no
   await editor2.press('Backspace');
   await commit(page, editor2);
 
-  expect(await persistedContent(page, 'Hello')).toBe('Hello orld\nagain\n');
-  await expect(block(page)).toHaveText('Hello orld again');
+  expect(await persistedContent(page, 'Hello')).toBe('Hello orld\nagain');
+  await expect(block(page)).toHaveText('Hello orld\nagain');
 });
 
 test('interior-edit: a plain insertion at an interior caret persists exactly the edited text', async ({ page }) => {
@@ -110,7 +111,7 @@ test('interior-edit: a plain insertion at an interior caret persists exactly the
   await editor.pressSequentially('again');
   await commit(page, editor);
 
-  // Caret at offset 6, insert ',', yielding "Hello, world".
+  // Caret at offset 6 (after "Hello "), insert ',' → "Hello ,world".
   const editor2 = await activate(page, 0);
   await editor2.press('Control+Home');
   await expect.poll(() => caretOffset(page)).toBe(0);
@@ -119,8 +120,8 @@ test('interior-edit: a plain insertion at an interior caret persists exactly the
   await editor2.type(',');
   await commit(page, editor2);
 
-  expect(await persistedContent(page, 'Hello')).toBe('Hello, world\nagain\n');
-  await expect(block(page)).toHaveText('Hello, world again');
+  expect(await persistedContent(page, 'Hello')).toBe('Hello ,world\nagain');
+  await expect(block(page)).toHaveText('Hello ,world\nagain');
 });
 
 test('interior-edit: recommitting an unchanged block preserves persisted content byte-for-byte', async ({ page }) => {

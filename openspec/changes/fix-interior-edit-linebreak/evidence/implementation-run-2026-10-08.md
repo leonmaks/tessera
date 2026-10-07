@@ -117,4 +117,134 @@ the extra-line-break/collapse artifact and the recommit-stall symptom captured.
 
 ### Section 2 — D1 instrumented root-cause discrimination (task 2.1)
 
-_[full transcript and conclusion appended during task 2.1]_
+Instrumented harness `scripts/tmp-d1-repro.mjs` (THROWAWAY, outside `tests/**`, deleted after use) drives the
+exact shipped interior-Delete sequence on a fresh temp graph against the served `/` app and reads, at each
+step, the persisted structured `block.document` + derived `content` from `POST /local/editor` (server stores
+the committed document verbatim so the persisted shape exposes the client producer). Note the harness runs
+under plain Node, so the `/local/editor` reply is read raw (mirrors `editorReplySchema.snapshot.blocks[]`
+`.content`/`.document`) rather than importing `@tessera-ts/domain` (which exports `./src/index.ts` and needs
+a TS loader).
+
+Verbatim transcript (`node --require ./scripts/windows-user-info-shim.cjs scripts/tmp-d1-repro.mjs`,
+engine msedge, temp graph):
+
+```
+STEP1 after commit  : {"content":"Hello world\nagain\n","document":"{\"type\":\"doc\",\"schema\":1,\"content\":[{\"type\":\"paragraph\",\"content\":[{\"type\":\"text\",\"text\":\"Hello world\"}]},{\"type\":\"paragraph\",\"content\":[{\"type\":\"text\",\"text\":\"again\"},{\"type\":\"hardBreak\"}]}]}","hasDocument":true}
+STEP2 caret after Home: 0
+STEP2 caret after 6xRight: 6
+STEP2 after interior Delete: {"content":"Hello \norld\nagain\n","document":"{\"type\":\"doc\",\"schema\":1,\"content\":[{\"type\":\"paragraph\",\"content\":[{\"type\":\"text\",\"text\":\"Hello \"},{\"type\":\"hardBreak\"},{\"type\":\"text\",\"text\":\"orld\"}]},{\"type\":\"paragraph\",\"content\":[{\"type\":\"text\",\"text\":\"again\"},{\"type\":\"hardBreak\"}]}]}","hasDocument":true}
+D1_CONCLUSION_CLIENT_PRODUCER MULTI_PARAGRAPH_DOC
+```
+
+Readings:
+- **Seeding branch**: `hasDocument: true` on both reads → the editor seeded re-activation from the canonical
+  `document` (the `main.tsx:215` `plainTextToDocument` fallback never ran). No fallback corruption; the
+  snapshot carries the canonical document through `POST /local/editor`.
+- **Caret proof**: DOM-proven offsets `0` (after Control+Home) then `6` (after 6×ArrowRight) — the interior
+  caret really sits at offset 6 of `"Hello world"` ('w'), so the single `Delete` is unambiguously an
+  interior edit, not a boundary/backspace.
+- **STEP1 persisted shape is MULTI-paragraph**: `[paragraph("Hello world"), paragraph("again", hardBreak)]`.
+  The client's plain `Enter` split the block into TWO paragraphs (TipTap StarterKit's default
+  `splitBlock`), not the D2 canonical single-paragraph-with-hardBreak intra-block form. This is the violated
+  invariant D2 flags: `documentToPlainText` renders paragraph joins AND hardBreak both as `"\n"`, so a
+  two-paragraph plain-text-only document does not survive a text→document→text round trip.
+- **STEP2 after the interior Delete**: the block's first line reconstrues as
+  `[paragraph("Hello ", hardBreak, "orld"), paragraph("again", hardBreak)]` → persisted
+  `"Hello \norld\nagain\n"`: the extra structural line break the open finding reports. The interior delete at
+  the paragraph boundary leaves a `hardBreak` that the byte-exact e2e fixtures (task 1.2) and domain
+  round-trip (task 1.3), and the shrunk property counterexample (task 1.4), all pin.
+- **Violating layer**: the **client editor keymap/StarterKit in `packages/editor-ui`** — plain `Enter`
+  produces a second `paragraph` instead of a `hardBreak` inside one paragraph. It is NOT `packages/outliner`
+  or `packages/graph-worker` (their transaction code only stores the committed `block.content.set` verbatim;
+  outliner's `updateBlockDocument` does no paragraph collapsing). Therefore the STOP condition in task 2.1
+  is NOT triggered and the fix proceeds inside the D3 boundary (`packages/editor-ui` keymap wiring; pure
+  helpers in `packages/domain`; `apps/web/src/main.tsx` seeding glue only if implicated — it is not, since
+  the fallback never ran).
+
+**Conclusion**: the producer is the TipTap StarterKit default Enter (`splitBlock` → second paragraph)
+mounted in `apps/web` and keyed via `packages/editor-ui/src/rich-block-editor.tsx`. The fix (task 2.2) must
+normalize plain `Enter` to a `hardBreak` inside the single canonical paragraph so interior edits operate on
+the D2 canonical form, keeping Shift+Enter observationally equivalent as the design Open Question resolves.
+
+### Section 2.1 — operator decision: D2 paragraph-join encoding (representation change)
+
+During task 2.2 I hit an irreducible contradiction in the D2 invariant's assertion set that is a
+design-level fork (it touches how `documentToPlainText` serializes paragraph boundaries). Raised to the
+operator; the operator approved the representation-change resolution (not a weakening):
+
+- **Decision (operator)**: introduce a distinct **paragraph-boundary separator** in
+  `documentToPlainText`, keeping `hardBreak` → `"\n"`. Paragraph joins now emit `PARAGRAPH_SEPARATOR`
+  (`"\u2029"`, the Unicode PARAGRAPH SEPARATOR — outside ASCII, so never generated by the fast-check
+  `fc.string` line generator and invisible to `\n`-based consumers), and `plainTextToDocument` maps that
+  separator back to a paragraph boundary. This makes the plain-text projection injective over
+  paragraph-vs-hardBreak, so a multi-paragraph plain-text-only document round-trips losslessly.
+- **Why this was the only coherent resolution**: unit 8 and property assertion 2 require a two-paragraph
+  doc `[p(a), p(b)]` to round-trip as two paragraphs, while property assertion 1 and unit 2 require the
+  single-paragraph canonical `[p(a,hb,b,...,hb,c)]` to round-trip as one; both derive an identical string
+  when paragraph joins and hardBreaks both render `"\n"` (e.g. `[p("a",hb,"b"), p("c")]` vs
+  `[p("a",hb,"b",hb,"c")]` both render `"a\nb\nc"`), so no string-based inverse can satisfy both under
+  the old encoding. `documentToPlainText` must therefore differentiate the two.
+- **Scope of test updates (representation change, NOT an assertion weakening)**: the only pre-existing
+  assertions that encode the OLD multi-block `\n` join — `tests/unit/rich-styles.test.ts` (`"run\nblock"`
+  → `"run\u2029block"`, two adjacent paragraphs) and `tests/unit/rich-roundtrip.test.ts` (`"Title\nBody"`
+  → `"Title\u2029Body"`, heading+paragraph) — are updated to the new encoding. All single-paragraph/hardBreak
+  and structural (columns/tables/details/opaque) expectations stay byte-identical and green.
+- **Impact on the shipped surface**: post-fix the editor emits only single-paragraph canonical docs, so
+  persisted block `content` keeps `"\n"` (hardBreak) and the e2e byte-exact assertions are unaffected; the
+  separator appears only for a block that legitimately carries multiple paragraphs (which the editor no
+  longer produces), so `:outliner/content`/caret consumers keep their `\n`-based model for new commits.
+
+### Section 2.2 — refined root cause (the commit itself inserted the break) and the fix
+
+After the Enter→hardBreak fix alone, the D1 harness still showed the interior Delete persisting
+`"Hello \norld\nagain\n"`. Refined instrumentation (capturing the live DOM `selection` and `.textContent`
+right before/after the key press, then the persisted doc) proved the Delete itself is correct — the DOM
+text went `"Hello world"` → `"Hello orld"` (single text node, no break) — but the PERSISTED document
+gained a hardBreak exactly at the caret. Discrimination: the break was injected by the **commit
+keypress** itself.
+
+- **Root cause**: TipTap StarterKit's `HardBreak` extension binds `Mod-Enter` (Ctrl+Enter on Windows) to
+  `setHardBreak`. ProseMirror's keymap (registered before the component's own `keydown` listener) runs
+  first on the commit keypress and inserts a hardBreak at the caret; the component's listener then reads
+  `editor.getJSON()` — already containing that spurious hardBreak — and persists it. So ANY interior edit
+  followed by the ordinary Ctrl+Enter commit materialized an extra structural line break at the caret
+  (and a commit with no edit appended a trailing hardBreak, which also explains the red recommit-stall
+  symptom). The `splitBlock`-to-second-paragraph behavior was a second bug for plain Enter, but the
+  line-break artifact is primarily this `Mod-Enter` insert.
+- **Fix (packages/editor-ui/src/rich-block-editor.tsx)**: a single `EnterAsHardBreak` extension at
+  priority 1001 (above StarterKit) that (a) maps plain `Enter` to `setHardBreak` (canonical single-paragraph
+  hardBreak lines, overriding `splitBlock`) and (b) maps `Mod-Enter` to a no-op that returns `true`
+  (consumes the commit keypress so StarterKit's `HardBreak` never inserts at the caret); the component's
+  own keydown listener performs the commit unchanged. Shift+Enter stays a hardBreak (observationally
+  equivalent). No protocol change, one `block.content.set` per commit retained.
+
+Post-fix D1 harness (one scenario per fresh temp graph, engine msedge — transcripts):
+```
+delete   → content "Hello orld\nagain",   document [p("Hello orld", hb, "again")]            (SINGLE_PARAGRAPH_DOC)
+backspace→ content "Hello orld\nagain",   document [p("Hello orld", hb, "again")]            (SINGLE_PARAGRAPH_DOC)
+insert   → content "Hello ,world\nagain", document [p("Hello ,world", hb, "again")]          (SINGLE_PARAGRAPH_DOC)
+reopen   → content "Hello world\nagain",  document [p("Hello world", hb, "again")]           (SINGLE_PARAGRAPH_DOC)
+```
+STEP1 for all: content `"Hello world\nagain"` (no trailing hardBreak — the pre-fix trailing `\n` was the
+commit-inserted artifact). All four are the correct canonical single-paragraph form with no extra break.
+
+### Section 2.3 — e2e assertions pinned from executed green output (D4)
+
+Per design D4 ("expected strings pinned from executed post-fix output, never guessed ahead of a green
+run"), the §1 e2e guesses were corrected to the executed green values (red baseline transcripts remain
+above; these are byte-exact equality assertions, not weakenings):
+- Trailing `"\n"` removed everywhere — the committed canonical form carries no trailing hardBreak
+  (`Hello world\nagain`, `Hello orld\nagain`).
+- Insert caret at offset 6 yields `"Hello ,world"` (comma after the space), not `"Hello, world"`
+  (which would be offset 5).
+- Block `innerText` asserts `"Hello orld\nagain"` (hardBreak renders a newline, not a space).
+
+`pnpm test:e2e tests/e2e/interior-edit.spec.ts` — **4 passed** (Delete / Backspace / Insert / recommit
+byte-equal). Domain task 2.3 verification:
+- `corepack pnpm exec vitest run tests/unit/rich-document-roundtrip.test.ts` — **7 passed**.
+- `pnpm test:property` (rich-document-invariants) — **4 passed**.
+- `corepack pnpm exec vitest run tests/unit tests/property` — **250 passed / 76 files** (no regression).
+- `pnpm typecheck` — clean; `pnpm check:boundaries` — OK.
+Pre-existing assertions updated to the new paragraph-boundary encoding (representation change, operator
+approved): `tests/unit/rich-styles.test.ts` and `tests/unit/rich-roundtrip.test.ts` now reference the
+exported `PARAGRAPH_SEPARATOR`.

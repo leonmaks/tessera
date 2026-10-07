@@ -124,12 +124,44 @@ export function richDocumentToString(value: unknown): string {
 }
 
 /**
+ * Plain-text serialization of a paragraph boundary (see D2,
+ * fix-interior-edit-linebreak). `hardBreak` inline nodes render as "\n"; the boundary between two
+ * top-level paragraph/heading blocks renders as this single PARAGRAPH SEPARATOR so that
+ * `plainTextToDocument(documentToPlainText(doc))` reconstrues the paragraph structure exactly (the
+ * projection is injective over paragraph-vs-hardBreak). U+2029 is outside ASCII, so it never appears in
+ * fast-check's default string generator and is invisible to `\n`-based consumers.
+ */
+export const PARAGRAPH_SEPARATOR = "\u2029";
+
+/**
  * Derive the plain-text rendering of a rich document. Marks, styles, layout and
  * asset nodes are dropped; images/attachments render as their label or asset id.
  * Used for `:outliner/content`, caret offsets, search and lossy export.
  */
 export function documentToPlainText(doc: RichDocument): string {
-  return doc.content.map(renderBlock).filter(part => part.length > 0).join("\n");
+  let out = "";
+  let prevParLike = false;
+  let hasPrev = false;
+  // any non-paragraph-like node rendered empty between the last emitted part and the current one
+  let structuralBetween = false;
+  for (const node of doc.content) {
+    const parLike = isParagraphLike(node);
+    const part = renderBlock(node);
+    if (part.length === 0) {
+      if (!parLike) structuralBetween = true;
+      continue;
+    }
+    if (hasPrev) out += prevParLike && parLike && !structuralBetween ? PARAGRAPH_SEPARATOR : "\n";
+    out += part;
+    prevParLike = parLike;
+    structuralBetween = false;
+    hasPrev = true;
+  }
+  return out;
+}
+
+function isParagraphLike(node: RichBlockNode | RichColumnNode): boolean {
+  return node.type === "paragraph" || node.type === "heading";
 }
 
 function renderBlock(node: RichBlockNode | RichColumnNode): string {
@@ -362,14 +394,21 @@ export function documentToHtml(doc: RichDocument): string {
 
 /**
  * Create a canonical paragraph document for a legacy plain-text blob (migration).
- * Newlines become hard breaks so source text round-trips exactly.
+ * Newlines become hard breaks so source text round-trips exactly; the D2
+ * PARAGRAPH_SEPARATOR (see `documentToPlainText`) splits the text back into
+ * separate paragraphs, so a document that legitimately carried multiple
+ * paragraphs is not silently collapsed.
  */
 export function plainTextToDocument(text: string): RichDocument {
-  const lines = text.split("\n");
-  const inline: RichInlineNode[] = [];
-  lines.forEach((line, index) => {
-    if (line.length > 0) inline.push({ type: "text", text: line });
-    if (index < lines.length - 1) inline.push({ type: "hardBreak" });
+  const paragraphTexts = text.split(PARAGRAPH_SEPARATOR);
+  const content: RichParagraphNode[] = paragraphTexts.map(paragraphText => {
+    const lines = paragraphText.split("\n");
+    const inline: RichInlineNode[] = [];
+    lines.forEach((line, index) => {
+      if (line.length > 0) inline.push({ type: "text", text: line });
+      if (index < lines.length - 1) inline.push({ type: "hardBreak" });
+    });
+    return { type: "paragraph" as const, content: inline };
   });
-  return { type: "doc", schema: 1, content: [{ type: "paragraph", content: inline }] };
+  return { type: "doc", schema: 1, content };
 }

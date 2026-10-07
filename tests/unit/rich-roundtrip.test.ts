@@ -1,5 +1,5 @@
 import { expect, it } from "vitest";
-import { parseRichDocument, richDocumentToString, documentToPlainText } from "@tessera-ts/domain";
+import { parseRichDocument, richDocumentToString, documentToPlainText, PARAGRAPH_SEPARATOR } from "@tessera-ts/domain";
 
 const text = (t: string, marks?: Array<{ readonly type: string; readonly attrs?: Record<string, unknown> }>) =>
   marks ? { type: "text" as const, text: t, marks } : { type: "text" as const, text: t };
@@ -89,5 +89,6 @@ it("plain text of a corpus is deterministic", () => {
     type: "doc", schema: 1,
     content: [{ type: "heading", content: [text("Title")] }, { type: "paragraph", content: [text("Body")] }]
   });
-  expect(documentToPlainText(doc)).toBe("Title\nBody");
+  // Heading + paragraph are two adjacent paragraph-like blocks → paragraph boundary (D2 separator).
+  expect(documentToPlainText(doc)).toBe(`Title${PARAGRAPH_SEPARATOR}Body`);
 });

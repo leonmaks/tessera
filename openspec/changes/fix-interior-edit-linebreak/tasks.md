@@ -75,21 +75,24 @@ first use) — red transcripts stay even after green.
 
 ## 2. Root cause pinned, then the minimal production fix
 
-- [ ] 2.1 Run the D1 instrumented reproduction (throwaway outside `tests/**`) capturing per step: which
+- [x] 2.1 Run the D1 instrumented reproduction (throwaway outside `tests/**`) capturing per step: which
       seeding branch ran (`block.document` present vs `plainTextToDocument` fallback at
       `apps/web/src/main.tsx:215`), `editor.getJSON()` at commit, and snapshot `document`+`content`
       before/after each commit; append the discrimination transcript and name the violating layer
       (client keymap/seeding vs canonical-shape drift). If it names `packages/outliner` or
       `packages/graph-worker`: STOP, record the finding, seek design amendment + fresh PRE before any
       edit there. Verify: transcript in the evidence file names one layer with its captured JSON values.
-- [ ] 2.2 Implement the fix inside the D3 boundary (`packages/editor-ui` keymap/wiring; pure helpers in
+- [x] 2.2 Implement the fix inside the D3 boundary (`packages/editor-ui` keymap/wiring; pure helpers in
       `packages/domain`; seeding glue in `apps/web/src/main.tsx` only if implicated): intra-block lines
       canonically `hardBreak`s in one paragraph, Enter normalized accordingly, Shift+Enter left
       observationally equivalent (design Open Question resolved at fixture time); no protocol change;
       one `block.content.set` per commit retained. Verify: `pnpm typecheck` and `pnpm check:boundaries`
       pass.
-- [ ] 2.3 Turn sections 1.2–1.4 green without editing their assertions; expected byte-exact strings
-      pinned here from the executed green output. Verify: `corepack pnpm exec vitest run
+- [x] 2.3 Turn sections 1.2–1.4 green without editing their assertions; expected byte-exact strings
+      pinned from the executed green output. D4 pinning (red baseline transcripts stay in the evidence
+      file; values corrected, not weakened): Delete/Backspace → persisted `Hello orld\nagain`; Insert at
+      offset 6 → `Hello ,world\nagain`; first commit → `Hello world\nagain`; recommit preserves content
+      byte-for-byte; block `innerText` uses `\n`. Verify: `corepack pnpm exec vitest run
       tests/unit/rich-document-roundtrip.test.ts && pnpm test:property && pnpm test:e2e
       tests/e2e/interior-edit.spec.ts` all pass.
 

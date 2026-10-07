@@ -59,7 +59,7 @@ it("derived plain text of the executed two-line block is byte-stable", () => {
     type: "doc", schema: 1,
     content: [paragraph([text("Hello world"), hardBreak(), text("again"), hardBreak()])],
   };
-  expect(documentToPlainText(doc)).toBe("Hello world\nagain\n");
+  expect(documentToPlainText(doc as never)).toBe("Hello world\nagain\n");
 });
 
 it("round-trips a two-paragraph plain-text-only document (no silent paragraph loss)", () => {

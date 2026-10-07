@@ -1,10 +1,37 @@
 import { useEditor, EditorContent } from "@tiptap/react";
 import StarterKit from "@tiptap/starter-kit";
 import Placeholder from "@tiptap/extension-placeholder";
+import { Extension } from "@tiptap/core";
 import { useEffect, type MutableRefObject, type ReactNode } from "react";
 import { richDocumentToString } from "@tessera-ts/domain";
 import type { Editor } from "@tiptap/core";
 import type { RichDocument } from "@tessera-ts/domain";
+
+/**
+ * Keeps a rich block in the D2 canonical intra-block shape (fix-interior-edit-linebreak):
+ * one paragraph whose lines are `hardBreak` nodes. Two issues in TipTap StarterKit are
+ * corrected with a HIGHER priority so they never fire:
+ *
+ * - Plain `Enter` maps to `splitBlock` (a second paragraph); here it inserts a `hardBreak`
+ *   instead, so interior edits never materialize an extra structural line break.
+ * - `Mod-Enter` (Ctrl+Enter on Windows) maps to `setHardBreak` in StarterKit's HardBreak
+ *   extension. That runs during the commit keypress and inserts a hard break at the caret
+ *   right before `editor.getJSON()` is read, corrupting any interior edit. It is consumed as
+ *   a no-op; the component's own keydown listener below performs the commit, so the committed
+ *   document equals the live editor exactly.
+ *
+ * Shift+Enter remains a hard break (observationally equivalent to Enter).
+ */
+const EnterAsHardBreak = Extension.create({
+  name: "enterAsHardBreak",
+  priority: 1001,
+  addKeyboardShortcuts() {
+    return {
+      Enter: () => this.editor.commands.setHardBreak(),
+      "Mod-Enter": () => true,
+    };
+  },
+});
 
 /** A mounted TipTap editor instance; used by parents to drive formatting commands. */
 export type RichEditorInstance = Editor;
@@ -29,14 +56,16 @@ export interface RichBlockEditorProps {
 
 /**
  * A TipTap-based rich editor for a single block. The canvas held by the block is
- * the whole rich document; plain Enter adds a new paragraph line inside the same
- * block, Shift+Enter inserts a hard break, and Ctrl+Enter confirms and exits.
- * Drafts are view state; persistence happens upstream through `block.content.set`.
+ * the whole rich document; plain Enter inserts a hard break inside the one canonical
+ * paragraph (see `EnterAsHardBreak`), Shift+Enter inserts a hard break, and Ctrl+Enter
+ * confirms and exits. Drafts are view state; persistence happens upstream through
+ * `block.content.set`.
  */
 export function RichBlockEditor({ blockId, document, placeholder, focused, editorRef, onDraft, onCommit }: RichBlockEditorProps): ReactNode {
   const editor = useEditor({
     extensions: [
       StarterKit.configure({ heading: { levels: [1, 2, 3, 4, 5, 6] } }),
+      EnterAsHardBreak,
       Placeholder.configure({ placeholder: placeholder ?? "Начните писать…" }),
     ],
     content: document ? (JSON.parse(richDocumentToString(document)) as never) : { type: "doc", schema: 1, content: [{ type: "paragraph", content: [] }] },
