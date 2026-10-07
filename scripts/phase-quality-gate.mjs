@@ -20,7 +20,7 @@ const REQUIRED_CONTROL_KEYS = [
   "ARCHIVE_ALLOWED",
 ];
 const STATUSES = new Set(["HANDOFF_REQUIRED", "PLANNING", "IMPLEMENTATION", "VERIFICATION", "CLOSED"]);
-const PHASES = new Set(["CONTROL", ...Array.from({ length: 14 }, (_, index) => String(index).padStart(2, "0"))]);
+const PHASES = new Set(["CONTROL", ...Array.from({ length: 15 }, (_, index) => String(index).padStart(2, "0"))]);
 const MODELS = {
   QWEN: { label: "Qwen3.8-Flash-Next-262k", tier: 2 },
   DEEPSEEK: { label: "DeepSeek-V4-Flash-0731-262k", tier: 3 },
@@ -43,6 +43,7 @@ const PHASE_POLICY = {
   "11": { implementation: "DEEPSEEK", test: "QWEN", review: "DEEPSEEK" },
   "12": { implementation: "DEEPSEEK", test: "DEEPSEEK", review: "DEEPSEEK" },
   "13": { implementation: "DEEPSEEK", test: "QWEN", review: "DEEPSEEK" },
+  "14": { implementation: "QWEN", test: "DEEPSEEK", review: "DEEPSEEK" },
 };
 
 function parseArgs(argv) {

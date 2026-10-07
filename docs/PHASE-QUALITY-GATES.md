@@ -56,6 +56,7 @@ Any required FAIL is a hard stop. A green unit suite does not override a failed 
 | 11 | Desktop/CLI runtime | DeepSeek-V4-Flash-0731-262k | Qwen3.8-Flash-Next-262k | DeepSeek | lock, backup, process recovery |
 | 12 | RTC/sync | DeepSeek-V4-Flash-0731-262k | DeepSeek-V4-Flash-0731-262k | DeepSeek | convergence, ordering, rebase |
 | 13 | Remote API/hardening | DeepSeek-V4-Flash-0731-262k | Qwen3.8-Flash-Next-262k | DeepSeek | auth, E2EE, limits, public contract |
+| 14 | Rich block editor core (J01 delta) | Qwen3.8-Flash-Next-262k | DeepSeek-V4-Flash-0731-262k | DeepSeek | codec losslessness, opaque retention, selection mapping |
 
 The model matrix is a recommendation, not evidence of correctness. Review is a fresh read-only pass performed on the same model stack (DeepSeek tier 3) under the operator-approved single-model policy; the honest model identity must be recorded in the phase evidence. If the selected model is below the declared level, the machine gate reports `MODEL_SWITCH_REQUIRED` and the phase cannot advance. A genuinely distinct stronger reviewer, when made available, may be selected instead for any phase.
 

@@ -213,6 +213,20 @@ Exit:
 - no raw datom write endpoint;
 - security failure tests.
 
+## Phase 14 — Rich block editor core (J01 contract delta)
+
+Deliver (narrow honest delta over the Phase 07 rich-block-editor implementation; not a re-creation of existing rich content handling):
+- unknown future-extension nodes persisted opaque instead of rejected by the strict rich-document schema;
+- semantic round-trip losslessness contract and test for the core codec (parse -> serialize preserves meaning and IDs of supported types);
+- editor-adapter selection/focus mapping by block ID and logical position, not DOM index;
+- explicit contract that an inner block list and the block tree are disjoint (inner markers and code fences stay content, not graph blocks).
+
+Exit:
+- rich-document codec round-trip/lossless and opaque-preservation unit tests;
+- editor-adapter logical-selection mapping tests;
+- BDD scenarios for block-tree vs inner-content separation;
+- `pnpm verify`, `pnpm test:parity`, `pnpm exec openspec validate phase-14-rich-block-editor-core --strict`.
+
 ## Global phase rule
 
 For each phase:

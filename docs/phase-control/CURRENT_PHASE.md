@@ -88,34 +88,42 @@
 # `UPSTREAM_PARSER_ORACLE_MISSING` and the `cross-shell.spec.ts` chromium dependency.
 # The `complete-roadmap-features` carrier (Phase 09) therefore remains ACTIVE and is
 # NOT archived until those blockers are resolved (fresh phase:pre/phase:post would then
-# be required). On 2026-10-07 control is locked: no further roadmap phase can start
-# automatically; a future phase (e.g. resolving the upstream-execution gates) would
-# require a new roadmap decision and an eligible PRE PASS, not an automatic start.
-ACTIVE_CHANGE: phase-13-remote-api
-ACTIVE_PHASE: 13
-PHASE_STATUS: HANDOFF_REQUIRED
-BASE_COMMIT: 29b7f5f
+# be required).
+#
+# On 2026-10-07 the operator decided to extend the roadmap with Phase 14 (rich block
+# editor core, J01 contract delta) over the already-implemented Phase 07 rich-block
+# editor. This is a narrow honest delta: unknown-node opaque persistence, codec
+# round-trip losslessness, editor-adapter logical selection mapping by ID/position,
+# and an explicit block-tree vs inner-content separation contract. It does not
+# re-create existing rich-content handling. Control hands off to `phase-14-rich-block-editor-core`
+# as the active carrier for Phase 14. No implementation is authorized until this change
+# records an eligible PRE PASS.
+ACTIVE_CHANGE: phase-14-rich-block-editor-core
+ACTIVE_PHASE: 14
+PHASE_STATUS: PLANNING
+BASE_COMMIT: 93ca900
 IMPLEMENTATION_MODEL: DeepSeek-V4-Flash-0731-262k
 TEST_FIX_MODEL: DeepSeek-V4-Flash-0731-262k
 REVIEW_MODEL: DeepSeek-V4-Flash-0731-262k
 PRE_IMPLEMENTATION_GATE: REQUIRED
 POST_IMPLEMENTATION_GATE: REQUIRED
-# next-phase-allowed remains false: the 13-phase roadmap implementation list is
-# exhausted (there is no Phase 14 in the roadmap), but this is not a grant for a
-# future phase. A subsequent phase (e.g. resolving the non-executable upstream
-# gates) requires a new roadmap decision and its own eligible PRE PASS.
+# The roadmap was extended by operator decision on 2026-10-07 to add Phase 14
+# (rich block editor core J01 contract delta). Phase 14 is now the active carrier;
+# this flag stays false (a subsequent Phase 15 would itself require a new roadmap
+# decision and its own eligible PRE PASS, not an automatic start), and the phase
+# gate opens Phase 14 once a fresh PRE review records PASS.
 NEXT_PHASE_ALLOWED: false
-# archive flag resets after the Phase 13 change was archived on 2026-10-07; it is
-# not set true by any further PRE/POST gate while control stays HANDOFF_REQUIRED,
-# and becomes eligible again only for a phase authorized by a new roadmap decision.
+# archive flag resets after the Phase 13 change was archived on 2026-10-07; it becomes
+# eligible for Phase 14 only after its own PRE/POST gates pass.
 ARCHIVE_ALLOWED: false
 MODEL_SWITCH_POLICY: single-model review policy (DeepSeek tier 3) — see operator-self-review-decision-2026-09-29.md
 
 IMPLEMENTATION_SCOPE:
-- packages/sync-protocol/**
-- packages/sync-client/**
-- packages/sync-runtime/**
-- packages/remote-api/**
+- packages/domain/**
+- packages/editor-ui/**
+- packages/outliner/**
+- packages/parser/**
+- packages/import-export/**
 - packages/graph-worker/**
 - packages/graph-client/**
 - packages/graph-db/**
@@ -135,15 +143,10 @@ PROCESS_CONTROL_SCOPE:
 - docs/IMPLEMENTATION-ROADMAP.md
 - scripts/phase-quality-gate.mjs
 - docs/adr/0011-electron-desktop-runtime.md
-- openspec/specs/sync/**
-- openspec/specs/rtc-sync/**
-- openspec/specs/remote-semantic-api/**
-- openspec/specs/desktop-cli-runtime/**
-- openspec/specs/complete-roadmap-features/**
-- openspec/changes/archive/2026-10-07-phase-13-remote-api/**
-- openspec/changes/archive/2026-10-07-phase-12-rtc-sync/**
-- openspec/changes/complete-roadmap-features/**
-- openspec/changes/archive/2026-10-07-phase-11-desktop-cli-runtime/**
-- openspec/changes/archive/2026-10-07-phase-10-plugin-compatibility/**
+- openspec/specs/editor-ui/**
+- openspec/specs/outliner/**
+- openspec/specs/parser-references/**
+- openspec/changes/phase-14-rich-block-editor-core/**
+- openspec/changes/archive/2026-10-06-rich-block-editor/**
 - .github/workflows/ci.yml
 - .gigacode/settings.json
