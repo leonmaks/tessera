@@ -147,6 +147,7 @@ Then("the duplicate mount fails without replacing the original", function (this:
 When("the plugin unmounts {string}", function (this: PluginWorld, slot: string) {
   const ui = (this.host as unknown as { ui: UIRegistryLike }).ui;
   ui.unmount(slot);
+  delete this.mountedSlots![slot];
   this.unmountCalls = [...(this.unmountCalls ?? []), slot];
 });
 

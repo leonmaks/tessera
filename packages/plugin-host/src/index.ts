@@ -47,8 +47,19 @@ export interface CreatePluginHostOptions {
   readonly onListenerError?: (failure: PluginListenerFailure) => void;
 }
 
+/**
+ * A bounded UI-slot registry. Each named slot holds at most one component;
+ * mounting over an occupied slot is a deterministic error. Component payloads
+ * are opaque; renderers derive state only from immutable worker snapshots.
+ */
+export interface PluginUI {
+  mount(slot: string, component: unknown): void;
+  unmount(slot: string): void;
+}
+
 export interface PluginHost {
   readonly facade: TesseraPluginFacade;
+  readonly ui: PluginUI;
   dispose(): void;
 }
 
@@ -56,6 +67,13 @@ export class PluginCommandCollisionError extends Error {
   constructor(id: string) {
     super(`A plugin command is already registered with id "${id}".`);
     this.name = "PluginCommandCollisionError";
+  }
+}
+
+export class UiSlotCollisionError extends Error {
+  constructor(slot: string) {
+    super(`A plugin component is already mounted in slot "${slot}".`);
+    this.name = "UiSlotCollisionError";
   }
 }
 
@@ -75,6 +93,7 @@ export function createPluginHost(options: CreatePluginHostOptions): PluginHost {
   const { capabilities, onListenerError } = options;
   const changeHandlers = new Set<(event: PluginGraphChangeEvent) => void>();
   const commands = new Map<string, (...args: readonly unknown[]) => unknown>();
+  const slots = new Map<string, unknown>();
 
   const unsubscribeChanges = capabilities.subscribeChanges(async event => {
     for (const handler of [...changeHandlers]) {
@@ -139,7 +158,19 @@ export function createPluginHost(options: CreatePluginHostOptions): PluginHost {
     })
   });
 
-  return Object.freeze({ facade, dispose: unsubscribeChanges });
+  const ui: PluginUI = Object.freeze({
+    mount(slot: string, component: unknown) {
+      requireNonBlankString(slot, "UI slot name");
+      if (slots.has(slot)) throw new UiSlotCollisionError(slot);
+      slots.set(slot, component);
+    },
+    unmount(slot: string) {
+      requireNonBlankString(slot, "UI slot name");
+      slots.delete(slot);
+    }
+  });
+
+  return Object.freeze({ facade, ui, dispose: unsubscribeChanges });
 }
 
 function newOperationId(): OperationId {
@@ -207,7 +238,7 @@ export function connectPluginHostToWorker(worker: GraphWorker, options: ConnectP
   });
 
   const dispose = () => { unsubscribeWorker(); host.dispose(); };
-  return Object.freeze({ facade: host.facade, dispose });
+  return Object.freeze({ facade: host.facade, ui: host.ui, dispose });
 }
 
 function executeBlockCommand(worker: GraphWorker, graphId: import("@tessera-ts/domain").GraphId | undefined, command: () => { readonly kind: "block.update"; readonly uuid: UUID; readonly content: string } | { readonly kind: "block.delete"; readonly uuid: UUID }): Promise<PluginBlock | void> {
