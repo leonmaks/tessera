@@ -14,12 +14,17 @@
 # see openspec/changes/archive/2026-09-29-harden-phase-gates/evidence/operator-archival-decision-2026-09-29.md.
 # Its machine phase:pre and phase:post both passed GATE_STATUS: PASS under the revised policy.
 #
+# `import-export` (Phase 08) was archived on 2026-10-07 after a green machine phase:post
+# (GATE_STATUS: PASS, archiveAllowed: true) under the single-model policy; see
+# openspec/changes/archive/2026-10-07-import-export/evidence/post-implementation-gate.json.
+# Control hands off to `complete-roadmap-features` as the active carrier for Phase 09.
+#
 # This repository is locked for handoff. No product implementation is authorized
 # until the active change records an eligible PRE PASS.
-ACTIVE_CHANGE: import-export
-ACTIVE_PHASE: 08
-PHASE_STATUS: VERIFICATION
-BASE_COMMIT: 6e3defbf071b62cd2ac0925c1756889209ebc8c3
+ACTIVE_CHANGE: complete-roadmap-features
+ACTIVE_PHASE: 09
+PHASE_STATUS: HANDOFF_REQUIRED
+BASE_COMMIT: 8b0205f40f0e2cdd6bda9131503fdabe2f4b7478
 IMPLEMENTATION_MODEL: DeepSeek-V4-Flash-0731-262k
 TEST_FIX_MODEL: DeepSeek-V4-Flash-0731-262k
 REVIEW_MODEL: DeepSeek-V4-Flash-0731-262k
@@ -30,12 +35,22 @@ ARCHIVE_ALLOWED: false
 MODEL_SWITCH_POLICY: single-model review policy (DeepSeek tier 3) — see operator-self-review-decision-2026-09-29.md
 
 IMPLEMENTATION_SCOPE:
+- packages/graph-worker/**
 - packages/import-export/**
 - packages/parser/**
+- packages/query/**
+- packages/search/**
+- packages/plugin-host/**
+- packages/desktop/**
+- packages/sync/**
+- packages/remote-api/**
+- apps/web/**
+- apps/desktop/**
 - tests/**
 - package.json
 - pnpm-lock.yaml
 - playwright.config.ts
+- playwright.electron.config.ts
 
 PROCESS_CONTROL_SCOPE:
 - AGENTS.md
@@ -45,6 +60,7 @@ PROCESS_CONTROL_SCOPE:
 - scripts/phase-quality-gate.mjs
 - docs/adr/0011-electron-desktop-runtime.md
 - openspec/specs/import-export/**
-- openspec/changes/import-export/**
+- openspec/specs/complete-roadmap-features/**
+- openspec/changes/complete-roadmap-features/**
 - .github/workflows/ci.yml
 - .gigacode/settings.json
