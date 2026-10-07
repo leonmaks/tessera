@@ -21,41 +21,37 @@
 #
 # This repository is locked for handoff. No product implementation is authorized
 # until the active change records an eligible PRE PASS.
-ACTIVE_CHANGE: complete-roadmap-features
-ACTIVE_PHASE: 09
+#
+# On 2026-10-07 control hands off to `phase-10-plugin-compatibility` as the
+# active carrier for Phase 10 (plugin compatibility). The previous carrier
+# `complete-roadmap-features` (Phase 09) had all its own tasks closed with two
+# preserved environment blockers (UPSTREAM_PARSER_ORACLE_MISSING, cross-shell
+# chromium) recorded in the verification ledger; see its 9.3 archive decision
+# and `openspec/changes/phase-10-plugin-compatibility/evidence/handoff-pre-decision-2026-10-07.md`.
+ACTIVE_CHANGE: phase-10-plugin-compatibility
+ACTIVE_PHASE: 10
 PHASE_STATUS: PLANNING
-BASE_COMMIT: 555b0e7039ec99fc573d8709958bd22bba9ba867
+BASE_COMMIT: 0669757bb11f94b44a5fe3609e0f1924e4076f63
 IMPLEMENTATION_MODEL: DeepSeek-V4-Flash-0731-262k
 TEST_FIX_MODEL: DeepSeek-V4-Flash-0731-262k
 REVIEW_MODEL: DeepSeek-V4-Flash-0731-262k
 PRE_IMPLEMENTATION_GATE: REQUIRED
 POST_IMPLEMENTATION_GATE: REQUIRED
-NEXT_PHASE_ALLOWED: false
+NEXT_PHASE_ALLOWED: true
 ARCHIVE_ALLOWED: false
 MODEL_SWITCH_POLICY: single-model review policy (DeepSeek tier 3) — see operator-self-review-decision-2026-09-29.md
 
 IMPLEMENTATION_SCOPE:
-- packages/graph-worker/**
-- packages/graph-client/**
-- packages/graph-db/**
-- packages/import-export/**
-- packages/parser/**
-- packages/query/**
-- packages/search/**
+- packages/plugin-sdk/**
 - packages/plugin-host/**
-- packages/desktop/**
-- packages/desktop-cli-runtime/**
-- packages/sync-client/**
-- packages/sync-protocol/**
-- packages/sync-runtime/**
-- packages/remote-api/**
+- packages/graph-client/**
+- packages/graph-worker/**
 - apps/web/**
 - apps/desktop/**
 - tests/**
 - package.json
 - pnpm-lock.yaml
-- playwright.config.ts
-- playwright.electron.config.ts
+- vitest.config.ts
 
 PROCESS_CONTROL_SCOPE:
 - AGENTS.md
@@ -64,10 +60,12 @@ PROCESS_CONTROL_SCOPE:
 - docs/phase-control/CURRENT_PHASE.md
 - docs/source-map.md
 - docs/VERIFICATION-LEDGER.md
+- docs/IMPLEMENTATION-ROADMAP.md
 - scripts/phase-quality-gate.mjs
 - docs/adr/0011-electron-desktop-runtime.md
-- openspec/specs/import-export/**
+- openspec/specs/plugins/**
 - openspec/specs/complete-roadmap-features/**
+- openspec/changes/phase-10-plugin-compatibility/**
 - openspec/changes/complete-roadmap-features/**
 - .github/workflows/ci.yml
 - .gigacode/settings.json
