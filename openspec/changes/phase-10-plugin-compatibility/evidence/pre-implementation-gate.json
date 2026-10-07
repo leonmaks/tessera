@@ -1,0 +1,26 @@
+{
+  "gateStatus": "PASS",
+  "changeName": "phase-10-plugin-compatibility",
+  "phase": "10",
+  "reviewerContext": "fresh-read-only",
+  "reviewSession": "gigacode-fresh-read-only-self-review-2026-10-07-phase-10-plugin-compatibility-pre",
+  "reviewerModel": "DeepSeek-V4-Flash-0731-262k",
+  "implementationModel": "DeepSeek-V4-Flash-0731-262k",
+  "reviewedArtifacts": {
+    "openspec/changes/phase-10-plugin-compatibility/proposal.md": "90c2fab0173872b4131264e58b5483cca1e02cf3dd8a1b737177f8205ef1081e",
+    "openspec/changes/phase-10-plugin-compatibility/specs/plugins/spec.md": "ffca194577420a88da026f4181a09f9184a022b27a46de0197fa1a6e5c19b8a7",
+    "openspec/changes/phase-10-plugin-compatibility/design.md": "387cd8813f92d908388dc757f84a4cdc7680e6f242cc1f43e6b57a1a0b640cf9",
+    "openspec/changes/phase-10-plugin-compatibility/tasks.md": "63c8b7eae8a0d90077cae3212ac7b8c43394988d092e3779a8f3439a97ea51cd",
+    "docs/phase-control/CURRENT_PHASE.md": "e5a353bb16b415679ac17a0e8e0aa015bb5ba1bc60fc113c3acd8741be9f3570"
+  },
+  "preconditions": [
+    "selected change: phase-10-plugin-compatibility; phase: 10 (Plugin compatibility); handoff executed from complete-roadmap-features (Phase 09, tasks closed, two preserved env blockers) per evidence/handoff-pre-decision-2026-10-07.md",
+    "planning coherent: proposal/design describe an App facade and UI slots as a separate host concern exposed through semantic query ports and worker deltas only, with no new raw-write or database-handle surface; delta spec plugins ADDED two requirements (App facade, UI-slot registry) with SHALL wording and 5 #### scenarios; all 7 existing plugins requirements remain unchanged",
+    "scope: Phase 10 edits fall in IMPLEMENTATION_SCOPE (packages/plugin-sdk, packages/plugin-host, packages/graph-client, packages/graph-worker, apps/web, apps/desktop, tests, package.json, pnpm-lock.yaml, vitest.config.ts) or PROCESS_CONTROL_SCOPE (docs, docs/phase-control/CURRENT_PHASE.md, openspec/specs/plugins/**, openspec/changes/phase-10-plugin-compatibility/**); BASE_COMMIT frozen at 0669757bb11f94b44a5fe3609e0f1924e4076f63",
+    "model roles: implementation DeepSeek tier 3 (>= DeepSeek tier 3 for phase 10); test/fix DeepSeek tier 3 (>= Qwen tier 2); review DeepSeek tier 3 (per operator-approved single-model policy)",
+    "self-review accepted: reviewer equals implementer in a fresh read-only context with honest identity; review session name and reviewedArtifacts fingerprints recorded",
+    "BDD/TDD plan maps to task groups 1-6 with executable verify commands; fail-first tests precede implementation; no task weakens an existing parity/test",
+    "authority: the plugin App facade and UI slots render from semantic query ports and committed worker deltas only; they SHALL NOT receive a raw graph/sqlite handle and SHALL NOT own graph state",
+    "parity: plugin fixtures remain compatible:false test-double; the roadmap 'compatibility test plugin' exit is non-executable on this host (no runnable pinned-upstream plugin adapter) and recorded, never relabeled as upstream execution"
+  ]
+}
