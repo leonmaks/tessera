@@ -1,0 +1,53 @@
+{
+  "gateStatus": "PASS",
+  "changeName": "phase-11-desktop-cli-runtime",
+  "phase": "11",
+  "reviewerContext": "fresh-read-only",
+  "reviewSession": "gigacode-fresh-read-only-self-review-2026-10-07-phase-11-desktop-cli-runtime-post",
+  "reviewerModel": "DeepSeek-V4-Flash-0731-262k",
+  "implementationModel": "DeepSeek-V4-Flash-0731-262k",
+  "reviewedArtifacts": {
+    "openspec/changes/phase-11-desktop-cli-runtime/evidence/pre-implementation-gate.json": "3518f010ebf07f3889aa3ba0ead00f2bcb97c935ce98da711f9d8c2656a121b2",
+    "packages/desktop-cli-runtime/src/index.ts": "8ea647c1ba8c432b1879a518008c357cf93c092cb5f8247163fecdbef65de981",
+    "apps/cli/src/index.ts": "4620728eabb1ae71f0f840180a555d2ab05666205b7d1bc56d1100d8c820104b",
+    "tests/bdd/features/desktop-cli-runtime.feature": "5bbb26010a3116d2574d2277c529199f54ce99e4af5448c44cf2f07ed8c42a3a",
+    "tests/bdd/steps/desktop-cli-runtime.steps.ts": "09e1fc3c8e619d205b961b5ee48af55cced49df8c2fefc4252431b7f26b6acdc",
+    "tests/unit/desktop-route-surface.test.ts": "f78b61bc67c8da1365dc7b30bb793edd44285811704af3ec9b200d88e87c046e",
+    "tests/property/desktop-route-safety.test.ts": "a5f89c8a604eac0c355e484588caef4ed32e15c4133ba41ac2f3ee2be90e31a3",
+    "tests/parity/desktop-cli-runtime.test.ts": "3c4fd89c163f0a312659aff3e9d861e87a135c73e1434fa8aa66f45a93af5eb7",
+    "docs/source-map.md": "2c35321a62a62e9dc918657d732ed372a10ac1d543c19b1af26ecfa134143f23",
+    "docs/VERIFICATION-LEDGER.md": "2a9417eb3a5ecfff02534d70f766637f80ab86ff1f22d45d0a2313ce7d3d6be0",
+    "docs/phase-control/CURRENT_PHASE.md": "b22314dba5327cb1a3a7a892922388efad23d261cd19befb87fd349274d936d8"
+  },
+  "preconditions": [
+    "active change phase-11-desktop-cli-runtime, phase 11 (Desktop/CLI runtime); handoff from phase-10-plugin-compatibility per handoff-pre-decision-2026-10-07.md; CURRENT_PHASE.md records PHASE_STATUS=VERIFICATION after implementation completion",
+    "BASE_COMMIT frozen at 0f74e6d3dddc2736c45109da4006ff074dd377fc; all Phase 11 edits fall in IMPLEMENTATION_SCOPE (packages/desktop-cli-runtime, packages/domain, packages/graph-db, apps/cli, apps/desktop, tests, package.json, pnpm-lock.yaml, vitest.config.ts, playwright.electron.config.ts) or PROCESS_CONTROL_SCOPE (docs/source-map.md, docs/VERIFICATION-LEDGER.md, docs/phase-control/CURRENT_PHASE.md, openspec/specs/desktop-cli-runtime/**, openspec/changes/phase-11-desktop-cli-runtime/**); no scope drift observed",
+    "planning coherent: delta spec desktop-cli-runtime ADDED four requirements (server list, health/events/shutdown routes, CLI client semantic-only, end-to-end backup/restore) with SHALL wording; the three main-spec requirements (exclusive/recoverable lifecycle, semantic routes, SQLite-consistent backup) unchanged; design maps each to GraphDaemon/registry/CLI surfaces that delegate through the semantic worker/graph port",
+    "model roles honored: implementation DeepSeek tier 3 (>= required DeepSeek tier 3 for phase 11), test/fix DeepSeek tier 3 (>= Qwen tier 2), review DeepSeek tier 3 (operator-approved single-model policy); honest identity recorded",
+    "fail-first BDD/TDD contract: fail-first scenarios and unit tests added before production code and retained (now green); no Parity or existing test weakened or deleted",
+    "authority boundary respected: runtime routes and the CLI client delegate only semantic commands (invoke/health/backup/restore/shutdown) through the graph daemon; raw.datom mutations are rejected; no surface exposes graphDb/transact or any raw database handle (verified by unit/property asserts and grep)",
+    "parity honest: tests/parity/desktop-cli-runtime.test.ts asserts compatible: false with evidence: test-double and is retained unrelabelled; Phase 11 'desktop/CLI control plane' roadmap exit recorded as non-executable in docs/source-map.md (no runnable pinned-upstream daemon/CLI adapter)"
+  ],
+  "openSpecVerify": "PASS",
+  "machineGate": "PASS",
+  "verification": [
+    { "command": "node --require ./scripts/windows-user-info-shim.cjs --import tsx ./node_modules/@cucumber/cucumber/bin/cucumber.js --config cucumber.mjs --tags \"@desktop-cli-runtime\"", "status": "PASS" },
+    { "command": "node --require ./scripts/windows-user-info-shim.cjs ./node_modules/vitest/vitest.mjs run tests/unit/desktop-route-surface.test.ts tests/unit/desktop-cli-runtime.test.ts tests/unit/backup.test.ts tests/property/desktop-route-safety.test.ts", "status": "PASS" },
+    { "command": "node --require ./scripts/windows-user-info-shim.cjs ./node_modules/vitest/vitest.mjs run tests/parity/desktop-cli-runtime.test.ts", "status": "PASS" },
+    { "command": "pnpm check:boundaries", "status": "PASS" },
+    { "command": "pnpm check:specs", "status": "PASS" },
+    { "command": "pnpm check:phase-gate", "status": "PASS" },
+    { "command": "pnpm exec openspec validate phase-11-desktop-cli-runtime --strict", "status": "PASS" },
+    { "command": "pnpm typecheck", "status": "PASS" }
+  ],
+  "parity": "PASS",
+  "archiveAllowed": true,
+  "postconditions": [
+    "all Phase 11 tasks [x] (1.1 fail-first BDD, 1.2 fail-first unit, 2.1 server list + control routes, 3.1 CLI client + end-to-end backup/restore, 4.1 fast-check property, 5.1 parity + non-executable exit, 6.1 full qualification)",
+    "scoped verify chain green: BDD @desktop-cli-runtime 7/7 scenarios (23/23 steps); unit+property 10/10 (desktop-route-surface, desktop-cli-runtime, backup, desktop-route-safety); parity desktop-cli-runtime 1/1 compatible:false (evidence: test-double); check:boundaries OK; check:specs OK (21 capabilities); check:phase-gate GATE_STATUS PASS; openspec validate strict valid; typecheck clean",
+    "parity test-double retained and unrelabelled (compatible: false); no upstream-execution claim fabricated",
+    "non-executable roadmap exit 'desktop/CLI control plane' recorded in docs/source-map.md Phase 11; parity fixture + BDD/unit/property remain the bounded evidence, consistent with verification-ledger convention",
+    "docs/VERIFICATION-LEDGER.md updated with 'Phase 11 desktop-cli-runtime qualification — 2026-10-07' evidence table",
+    "POST review performed as a fresh read-only pass with honest identity (DeepSeek tier 3) and artifacts fingerprinted against the reviewed on-disk content; report written without modifying any reviewed artifact"
+  ]
+}

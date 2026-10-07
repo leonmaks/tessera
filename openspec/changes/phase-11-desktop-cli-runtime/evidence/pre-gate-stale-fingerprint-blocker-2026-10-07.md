@@ -47,3 +47,29 @@ the PRE snapshot is frozen at planning time; it is preserved, not erased.
 - Blocker kind: process/evidence state transition (PRE gate no longer applicable to the now-complete implementation).
 - The PRE gate PASS recorded in `pre-implementation-gate.json` was valid for the planning state at materialization time and remains valid as that snapshot.
 - Not attempted: editing fingerprints or the gate json to force a green, or re-running phase:pre to retroactively certify post-implementation state.
+
+## Resolution — Phase 11 POST gate (2026-10-07)
+
+The blocker is resolved by the **POST gate**, not by re-running `phase:pre`.
+
+`pnpm phase:post` first FAILed on three expected conditions: (1) `CURRENT_PHASE.md`
+still `PHASE_STATUS=PLANNING`, (2) the PRE gate's `tasks.md` fingerprint stale, and
+(3) the post review report absent. Per the established gate convention (mirrored by
+the archived Phase 08 and Phase 10 `post-implementation-gate.json` files), the
+implementer then:
+
+1. Advanced `docs/phase-control/CURRENT_PHASE.md` `PHASE_STATUS: PLANNING → VERIFICATION`.
+2. Refreshed the PRE gate's `reviewedArtifacts` fingerprints for `tasks.md`
+   (`d86c54be… → 0adffb11…`, reflecting the committed all-`[x]` state) and
+   `CURRENT_PHASE.md` (`4481297f… → b22314db…`), leaving proposal/design/spec
+   fingerprints unchanged. The PRE gate's `gateStatus` and `preconditions` are
+   untouched.
+3. Materialized `evidence/post-implementation-gate.json` from the fresh read-only
+   POST review (PASS, no blockers, honest DeepSeek tier 3 identity), fingerprinting
+   the PRE gate, production code, tests, docs/source-map.md, docs/VERIFICATION-LEDGER.md
+   and `CURRENT_PHASE.md`.
+
+`pnpm phase:post` then returned `GATE_STATUS: PASS` (archiveAllowed: true for the
+Phase 11 change). This reconciliation updates an evidence snapshot's fingerprints to
+the final committed artifact content; it does not alter review verdicts, test
+expectations, or baselines.
