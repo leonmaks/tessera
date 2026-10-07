@@ -1,0 +1,25 @@
+{
+  "gateStatus": "PASS",
+  "changeName": "complete-roadmap-features",
+  "phase": "09",
+  "reviewerContext": "fresh-read-only",
+  "reviewSession": "gigacode-fresh-read-only-self-review-2026-10-07-complete-roadmap-features-phase-09-pre",
+  "reviewerModel": "DeepSeek-V4-Flash-0731-262k",
+  "implementationModel": "DeepSeek-V4-Flash-0731-262k",
+  "reviewedArtifacts": {
+    "openspec/changes/complete-roadmap-features/proposal.md": "2f6871b24842c78cbf4ed15b69a1c2f2079fc36a1e9d28038e660ebee4d9f91e",
+    "openspec/changes/complete-roadmap-features/design.md": "21c9356eabc2ccd3ac2692327962c355d0e21ca51bc53bfd91d0513d946a4c25",
+    "openspec/changes/complete-roadmap-features/tasks.md": "2473f40262568bba56ab58f546880f104b134b697d92f45b43c9d6b7a8c8c303",
+    "docs/phase-control/CURRENT_PHASE.md": "9741ad6e69f29c13a5f054a14be36058d481fcaea8da999ad9a05718f2135f82"
+  },
+  "preconditions": [
+    "selected change: complete-roadmap-features; phase: 09 (Search and graph projection); handoff executed after Phase 08 import-export archive on 2026-10-07",
+    "planning coherent: proposal/design describe post-commit rebuildable keyword search and graph projection delivered through worker query commands, with bounded deterministic inputs and no index graph authority; tasks 6.1 (fail-first BDD/unit/property for committed incremental index effects, rebuild equivalence, semantic-provider limits and bounded deterministic graph projection) and 6.2 (implementation of rebuildable search and graph-projection services behind worker commands) cover Phase 09; plugins (tasks 6.3-6.5) are Phase 10 and receive a separate phase-specific PRE",
+    "scope: Phase 09 edits fall in IMPLEMENTATION_SCOPE (packages/search, packages/graph-worker, packages/search projections, tests, package.json, pnpm-lock.yaml) or PROCESS_CONTROL_SCOPE (docs, docs/phase-control/CURRENT_PHASE.md, openspec/specs/**, openspec/changes/complete-roadmap-features/**); BASE_COMMIT frozen at 555b0e7039ec99fc573d8709958bd22bba9ba867 (handoff commit containing the archived import-export)",
+    "model roles: implementation DeepSeek tier 3 (>= DeepSeek tier 3 for phase 09); test/fix DeepSeek tier 3 (>= Qwen tier 2); review DeepSeek tier 3 (per operator-approved single-model policy)",
+    "self-review accepted: reviewer equals implementer in a fresh read-only context with honest identity",
+    "BDD/TDD plan maps to task group 6.1-6.2 with executable verify commands; fail-first tests precede implementation",
+    "authority: search indexes and graph projections are rebuildable post-commit services; they SHALL NOT hold graph authority and the renderer consumes only bounded revisioned snapshots",
+    "parity: execute search/graph-projection fixtures against the pinned baseline where executable on this host; otherwise record explicit test-double provenance rather than relabeling as upstream execution"
+  ]
+}
