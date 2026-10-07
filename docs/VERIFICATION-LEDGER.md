@@ -181,7 +181,7 @@ relabelled or deleted, and the run produced no new upstream-execution evidence.
 | `pnpm test:bdd` | **106 scenarios passed / 385 steps passed** | was 89 passed / 1 failed; the `@electron-desktop` native acceptance row is no longer a zero-work pass — replaying the step's own Playwright invocation reports `Running 1 test using 1 worker` … `1 passed` |
 | `pnpm test:e2e` | 13 passed, 1 skipped (exit 0) | re-measured, equal to the previously quoted numbers |
 | `pnpm test:parity` | 35 passed, 1 failed | the single failure is still Phase 03 `UPSTREAM_PARSER_ORACLE_MISSING`; no test double flipped to compatible |
-| `pnpm test:property` | 18 passed / 0 failed | measured directly with `pnpm test:property`; the Phase 09 record's "15 passed" predates tests added since |
+| `pnpm test:property` | 18 passed / 0 failed | measured directly with `pnpm test:property` (transcript in `openspec/changes/qualify-release-scope-evidence/evidence/implementation-run-2026-10-07.md` §5.2b); the Phase 09 record's "15 passed" predates tests added since |
 | `pnpm typecheck` | OK | |
 | `pnpm check:boundaries` | Architecture boundaries: OK | |
 | `pnpm exec openspec validate --all --strict` | 23 passed, 0 failed (23 items) | one non-blocking INFO about a long requirement text |

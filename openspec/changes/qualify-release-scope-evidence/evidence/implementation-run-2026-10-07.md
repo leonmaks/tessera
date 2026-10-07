@@ -44,7 +44,7 @@ EXIT 1
 ```
 
 The run exits non-zero, names the engine it could not launch, and reports `1 failed` with zero skipped — the
-spec scenario "Missing engine fails the acceptance" holds empirically.
+spec scenario "No engine is resolvable" holds empirically.
 
 ### 2.3 Operator override documented
 
@@ -207,4 +207,38 @@ Totals: 23 passed, 0 failed (23 items)
 
 All 23 items valid, including `change/qualify-release-scope-evidence`; the INFO line is the pre-existing
 length note, not a failure.
+
+### 5.2b Property set transcript (provenance for the ledger's "18 passed" row)
+
+```text
+> pnpm test:property
+ Test Files  14 passed (14)
+      Tests  18 passed (18)
+   Duration  1.87s
+```
+
+## First POST-review attempt — discarded as ineligible, and what it found
+
+A fresh read-only review pass was requested before task 5.5. Its reviewer honestly self-attested a **Qwen-family**
+model class without an attestable exact serving id, i.e. tier 2 against `REVIEW_MODEL` DeepSeek-V4-Flash-0731-262k
+(tier 3). Under the recorded policy an ineligible review is **discarded as gate evidence and re-run, never
+re-labelled**, so no `evidence/post-implementation-gate.json` was written from it and the discarded session id
+(`gigacode-fresh-read-only-post-review-2026-10-07-qualify-release-scope-evidence-quorum`) is not booked anywhere.
+
+Its one MUST-FIX was nevertheless correct and was verified against the code before being repaired. The claim under
+review said (`docs/source-map.md`, engine-mitigation section):
+
+> …which is also why `playwright.config.ts` already drives `tests/e2e` through `TESSERA_BROWSER_CHANNEL`.
+
+That is false: `playwright.config.ts:11` pins `channel: "msedge"` literally and reads no environment variable
+(`grep TESSERA_BROWSER_CHANNEL playwright*.config.ts` → no match), and that config is outside this change and
+unmodified. The sentence now reads that the config pins `use.channel: "msedge"` directly, does not read the
+variable, and that the variable affects only `tests/desktop/cross-shell.spec.ts`. The same conflation in the
+narrative comment of `docs/phase-control/CURRENT_PHASE.md` was corrected the same way, and the stale
+"tasks 5.4-5.6 … remain open" wording there was fixed to "tasks 5.5-5.6" now that task 5.4 is ticked.
+
+Two smaller points from the same discarded pass were also fixed because they were true: this file quoted the
+fail-loud scenario as "Missing engine fails the acceptance" where the delta names it **"No engine is resolvable"**,
+and the ledger's `pnpm test:property` row had no transcript behind it, which section 5.2b now supplies.
+
 

@@ -169,8 +169,10 @@ a channel from `TESSERA_BROWSER_CHANNEL` (default `msedge`, documented in `.env.
 `chromium.launch({ channel })`, and prints `cross-shell web engine channel: <channel> (engine version …)` from the
 launched `browser.version()`, so every run names the engine that actually executed. The environment condition
 behind the recorded gate is unchanged and was re-confirmed rather than trusted: `%LOCALAPPDATA%\ms-playwright`
-contains only `.links` under a corporate MITM proxy that blocks the download, which is also why `playwright.config.ts`
-already drives `tests/e2e` through `TESSERA_BROWSER_CHANNEL`.
+contains only `.links` under a corporate MITM proxy that blocks the download. The precedent for using an installed
+browser instead of a downloadable one is `playwright.config.ts`, which pins `use.channel: "msedge"` for `tests/e2e`
+directly — that config does not read `TESSERA_BROWSER_CHANNEL` and this change did not modify it, so the new
+variable affects only `tests/desktop/cross-shell.spec.ts`.
 
 Why the comparison stays honest: the acceptance compares the Electron shell against a web page, and Electron *is*
 a Chromium build, so driving the web side with installed Edge keeps both sides inside the Chromium family. The

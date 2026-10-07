@@ -138,8 +138,10 @@
 # executable gate — the `@electron-desktop` cross-shell acceptance, red since task 7.3 because
 # `tests/desktop/cross-shell.spec.ts` launches a Playwright-bundled Chromium that this host cannot download
 # (`%LOCALAPPDATA%\ms-playwright` holds only `.links`) — by resolving the web engine explicitly
-# (`TESSERA_BROWSER_CHANNEL`, default `msedge`, the mitigation already proven by `playwright.config.ts` for
-# `tests/e2e`) and failing loudly when no engine resolves instead of skipping. It additionally repairs the
+# (`TESSERA_BROWSER_CHANNEL`, default `msedge`; the same installed-Edge approach `playwright.config.ts` already
+# uses for `tests/e2e`, where the channel is hardcoded rather than read from the environment — that config is
+# outside this change and was not modified) and failing loudly when no engine resolves instead of skipping.
+# It additionally repairs the
 # evidence-documentation drift: `docs/COMPATIBILITY-MATRIX.md` still carries the 2026-09-15 note claiming zero
 # verified upstream parity fixtures while the ledger records three real `upstream-execution` rows
 # (`properties-classes`, `tasks-journals`, `query-engine`), and adds the missing Phase 10–14 sections plus a
@@ -176,7 +178,7 @@ ACTIVE_PHASE: CONTROL
 # `UPSTREAM_PARSER_ORACLE_MISSING` and no test double flipped to compatible; `pnpm verify` showing boundaries,
 # specs, phase-gate audit and typecheck OK with 277 unit tests passed and the same recorded parser-oracle
 # failure as its only red; `pnpm exec openspec validate --all --strict` 23 passed / 0 failed. Task 4.3 and
-# tasks 5.4-5.6 are the gate and archive steps themselves and remain open until the POST review and the archive
+# tasks 5.5-5.6 are the remaining gate and archive steps and stay open until the POST review and the archive
 # complete. Only the SHA-256 entries of this file and of the change's `tasks.md` were refreshed in
 # `evidence/pre-implementation-gate.json` — the latter under the operator's explicit checkbox-only
 # authorization (`evidence/operator-tasks-fingerprint-decision-2026-10-07.md`) — and no review conclusion,
