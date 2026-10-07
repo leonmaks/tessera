@@ -1,0 +1,25 @@
+{
+  "gateStatus": "PASS",
+  "changeName": "phase-11-desktop-cli-runtime",
+  "phase": "11",
+  "reviewerContext": "fresh-read-only",
+  "reviewSession": "gigacode-fresh-read-only-self-review-2026-10-07-phase-11-desktop-cli-runtime-pre",
+  "reviewerModel": "DeepSeek-V4-Flash-0731-262k",
+  "implementationModel": "DeepSeek-V4-Flash-0731-262k",
+  "reviewedArtifacts": {
+    "openspec/changes/phase-11-desktop-cli-runtime/proposal.md": "c0f6de049c6a4b257b0a6f64c664407dc86e622a9346bd622dd4fc2e90282f36",
+    "openspec/changes/phase-11-desktop-cli-runtime/design.md": "bf900ee3f510b4eb9da1dfca8923c5e8610283335e8b950dd9290bb665f0eabe",
+    "openspec/changes/phase-11-desktop-cli-runtime/tasks.md": "d86c54bed299f7f7030afd916af5e9bad9c51a277e23b8508aaac980ff2501c9",
+    "openspec/changes/phase-11-desktop-cli-runtime/specs/desktop-cli-runtime/spec.md": "77bc30349843d2688574c3b96c6ab3117cf9c9d6e4a1092b6c6fda92ac7a73e3",
+    "docs/phase-control/CURRENT_PHASE.md": "4481297fe873430ff836f8d0ad0bdb419ee57eb5b9426d9a57b7ab458a3cac80"
+  },
+  "preconditions": [
+    "Active change is phase-11-desktop-cli-runtime, ACTIVE_PHASE 11, PHASE_STATUS PLANNING, BASE_COMMIT frozen at 0f74e6d3dddc2736c45109da4006ff074dd377fc, NEXT_PHASE_ALLOWED false (openspec validate strict valid; check:phase-gate PASS; check:boundaries OK; check:specs OK).",
+    "Scope discipline verified: all Phase 11 files fall under IMPLEMENTATION_SCOPE (packages/desktop-cli-runtime, packages/domain, packages/graph-db, apps/cli, apps/desktop, tests, package.json, pnpm-lock.yaml, vitest.config.ts, playwright.electron.config.ts) or PROCESS_CONTROL_SCOPE (docs/phase-control/CURRENT_PHASE.md, openspec/specs/desktop-cli-runtime/**, openspec/changes/phase-11-desktop-cli-runtime/**).",
+    "Planning coherent: delta spec adds only the MISSING surfaces (server list, health/events/shutdown routes, real CLI client, end-to-end backup/restore) while the three main-spec requirements (exclusive/recoverable lifecycle, semantic routes, SQLite-consistent backup) are unchanged and already covered by existing code (createRuntimeRegistry, editor-host lock/recovery, backup.ts createBackupAdapter).",
+    "Model roles match the single-model phase matrix for Phase 11: implementation/test-fix/review = DeepSeek-V4-Flash-0731-262k (DeepSeek tier 3); check:phase-gate recommended the identical set.",
+    "Fail-first BDD/TDD plan is mapped to tasks 1-6 with executable verify commands (openspec validate --strict, pnpm test, pnpm typecheck, pnpm check:boundaries, pnpm test:bdd -- --tags, pnpm check:phase-gate) and explicit red-before-green expectations.",
+    "Authority preserved: routes/clients delegate through the semantic worker/graph command port, reject raw graph datom mutations, and never expose a raw database handle (invariant tested; raw.datom guard present in createRuntimeRegistry).",
+    "Parity honest: tests/parity/desktop-cli-runtime.test.ts asserts compatible:false with evidence:'test-double' (reference phase11-fixture-test-double); non-executable upstream desktop/CLI control-plane exit is to be recorded in docs/source-map.md alongside existing environment blockers."
+  ]
+}
