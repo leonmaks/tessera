@@ -4,14 +4,6 @@ Define observable DB-graph editor interactions while keeping the renderer separa
 
 ## Requirements
 
-### Requirement: Editor sends semantic structural intents
-The editor SHALL send insert, delete, split, merge, indent, outdent, and move intentions through the graph-worker command boundary and SHALL NOT access graph storage directly.
-
-#### Scenario: Enter splits a focused block
-- **GIVEN** a focused block with the caret within its text
-- **WHEN** the user presses Enter
-- **THEN** the editor SHALL issue one semantic split intention
-
 ### Requirement: Selection and hierarchy are view state
 The editor SHALL represent focus, multi-selection, collapse state, and drag/drop destination as renderer-local view state derived from immutable graph snapshots.
 
@@ -66,7 +58,10 @@ The editor SHALL address focus and selection by block identity and a logical
 - **THEN** focus SHALL target the same block identity at the logical position
 
 ### Requirement: Local editor persists actual text and structure
-The local-hosted editor SHALL edit UUID-addressed pages and blocks through semantic commands and reload committed content from filesystem SQLite after restarting the host. Draft text SHALL remain distinct from authoritative snapshots.
+The local-hosted editor SHALL edit UUID-addressed pages and blocks through semantic commands and reload
+committed content from filesystem SQLite after restarting the host. Draft text SHALL remain distinct from
+authoritative snapshots. The keyboard contract follows the `TESSERA-RICH-BLOCK-KEYBOARD` deviation: an
+unmodified `Enter` edits within the block and never changes the block tree.
 
 #### Scenario: Edit and reopen
 - **GIVEN** an open page
@@ -75,9 +70,15 @@ The local-hosted editor SHALL edit UUID-addressed pages and blocks through seman
 
 #### Scenario: Keyboard editing
 - **GIVEN** a caret in editable block text
-- **WHEN** Enter, Tab, Shift+Tab or Backspace at the start is pressed
-- **THEN** the corresponding split, indent, outdent or previous-sibling merge SHALL change the stored graph and restore focus
-- **AND** ordinary Backspace/Delete within text SHALL edit characters normally
+- **WHEN** Enter without modifiers is pressed
+- **THEN** the editor SHALL add a line inside the same block and SHALL NOT change the stored block tree
+- **AND** Ctrl+Enter SHALL commit the block content through one semantic content intention and restore focus to
+  the block tree
+- **AND** Tab or Shift+Tab over a selected block set SHALL issue the indent or outdent intention that changes
+  the stored graph and restores focus
+- **AND** Backspace at the start of a block SHALL issue one previous-sibling merge intention that changes the
+  stored graph and restores focus
+- **AND** ordinary Backspace and Delete within text SHALL edit characters normally
 
 ### Requirement: Local editor provides usable page and tree controls
 Users SHALL create, rename, search and navigate pages, select and move blocks, collapse/expand descendants, download page Markdown and undo/redo session edits.
@@ -101,3 +102,24 @@ The editor SHALL display pending, saved and failed save states. Stale writes SHA
 - **GIVEN** a request based on an older revision
 - **WHEN** it reaches the worker
 - **THEN** no mutation SHALL occur and the editor SHALL reload the snapshot while retaining unsaved text
+
+### Requirement: Editor sends explicit structural intentions
+The editor SHALL send insert, delete, split, merge, indent, outdent, and move intentions through the
+graph-worker command boundary and SHALL NOT access graph storage directly. Splitting and merging blocks are
+explicit structural operations and SHALL NOT be triggered implicitly by an unmodified `Enter`, which adds a
+line inside the same block. This keyboard contract is the explicitly accepted product deviation
+`TESSERA-RICH-BLOCK-KEYBOARD` from DB-Logseq, whose reference editor maps `Enter` to a block split.
+
+#### Scenario: Plain Enter adds a line instead of splitting
+- **GIVEN** a focused block with the caret after `Hello ` and before `world`
+- **WHEN** the user presses Enter without modifiers
+- **THEN** the block SHALL keep its text on disjoint lines inside the same block
+- **AND** no new block SHALL be created
+- **AND** no split intention SHALL be issued
+
+#### Scenario: Explicit structural commands shape the tree
+- **GIVEN** a page with a selected block
+- **WHEN** the user activates the add-block control or the selection-bar nest and raise controls
+- **THEN** the editor SHALL issue exactly one corresponding insert, indent or outdent intention through the
+  graph-worker command boundary
+- **AND** the stored graph SHALL change accordingly while focus and selection are restored

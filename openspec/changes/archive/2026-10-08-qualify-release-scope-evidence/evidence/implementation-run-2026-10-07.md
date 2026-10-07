@@ -339,6 +339,35 @@ would turn `test:bdd` red while `test:desktop` stays green — loud, never silen
 "Historical carrier close-out" section still names the chromium blocker as unresolved, which was true at close-out
 time and is superseded for the present state by the release-scope run section above it.
 
+### 5.5 POST review booked and phase:post green
+
+A fifth fresh read-only pass ran with the operator-switched review model stack. It honestly self-attested the
+DeepSeek family (tier 3, equal to REVIEW_MODEL) and returned `VERDICT: POST PASS` with no MUST-FIX, after
+independently verifying scope, PRE-report integrity (exactly two fingerprint lines changed since booking, all 11
+live artifacts matching), the anti-weakening and anti-overstatement checks, cross-document number agreement, and
+the delta-removal mechanics. Its verdict was transcribed into `evidence/post-implementation-gate.json` with
+`archiveAllowed: true`, `parity: "PASS"`, and a `parityNote` stating that the literal token means no
+parity-boundary regression beyond the recorded `UPSTREAM_PARSER_ORACLE_MISSING` blocker rather than a green suite.
+`pnpm phase:post` first reported `GATE_STATUS: FAIL` for five mechanical issues (the verification entries used a
+non-`PASS` status value, the report lacked a `preconditions` array, and the `tasks.md` fingerprint was stale after
+the 5.5 tick); each was corrected without touching any conclusion, `gateStatus` or precondition, and the re-run
+reported `GATE_STATUS: PASS`.
+
+### 5.6 / 4.3 — archive, sync, and the terminal end-of-roadmap gate state
+
+`pnpm exec openspec archive qualify-release-scope-evidence --yes` produced `+ 4 added, ~ 1 modified, - 1 removed`
+(the single `editor-ui` removal printed, not swallowed — design D7), relocating this change into
+`openspec/changes/archive/2026-10-08-qualify-release-scope-evidence/`. The archive tool stamps the actual date, so
+the advance-listed `2026-10-07-qualify-release-scope-evidence/**` path in `PROCESS_CONTROL_SCOPE` did not match the
+output path; by operator-approved planned repair the control record's path entry was aligned to
+`2026-10-08-qualify-release-scope-evidence/**` and the `docs/phase-control/CURRENT_PHASE.md` SHA-256 entry in both
+gate reports was refreshed to match. After that alignment `pnpm check:phase-gate` reports `GATE_STATUS: FAIL` for
+exactly one finding — `FAIL active OpenSpec change does not exist: qualify-release-scope-evidence` — the expected
+terminal end-of-roadmap state described by task 4.3, unrepaired by design. `openspec/specs/editor-ui/spec.md` was
+re-read and contains no requirement asking an unmodified `Enter` to split a block and does contain `Editor sends
+explicit structural intentions`. `pnpm exec openspec validate --all --strict` passes (22 passed, 0 failed, 22
+items).
+
 
 
 

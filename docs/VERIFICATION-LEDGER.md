@@ -184,7 +184,7 @@ relabelled or deleted, and the run produced no new upstream-execution evidence.
 | `pnpm test:property` | 18 passed / 0 failed | measured directly with `pnpm test:property` (transcript in `openspec/changes/qualify-release-scope-evidence/evidence/implementation-run-2026-10-07.md` §5.2b); the Phase 09 record's "15 passed" predates tests added since |
 | `pnpm typecheck` | OK | |
 | `pnpm check:boundaries` | Architecture boundaries: OK | |
-| `pnpm exec openspec validate --all --strict` | 23 passed, 0 failed (23 items) | one non-blocking INFO about a long requirement text |
+| `pnpm exec openspec validate --all --strict` | 23 passed, 0 failed (23 items) pre-archive; **22 passed, 0 failed (22 items)** post-archive | one non-blocking INFO about a long requirement text; the archived change is no longer an active item |
 | `pnpm verify` | boundaries OK, specs OK (21), phase-gate audit PASS, typecheck OK, unit **1 failed / 277 passed** | the single failure is the same recorded `UPSTREAM_PARSER_ORACLE_MISSING`; no new failure was introduced. One earlier attempt additionally showed `tests/unit/phase-quality-gate.test.ts` failing inside its own temporary-Git-repository setup (`git rev-parse HEAD` with no commit); it reproduced zero times over a focused run (`14 passed`) and the run quoted here, and is recorded in `openspec/changes/qualify-release-scope-evidence/evidence/implementation-run-2026-10-07.md` |
 
 Fail-loud check for the engine resolution: with `TESSERA_BROWSER_CHANNEL=tessera-no-such-engine` the desktop run
@@ -212,13 +212,25 @@ instead of being shaped to pass. After that change the affected suites were re-m
 `UPSTREAM_PARSER_ORACLE_MISSING` stays open and carried by the non-active `restore-parser-oracle` planning
 handoff, and the Phase 08 and Phase 10–14 roadmap exits stay non-executable open gates.
 
-After task 5.6 archives this change into
-`openspec/changes/archive/2026-10-07-qualify-release-scope-evidence/` — a destination that was listed in
-`PROCESS_CONTROL_SCOPE` in advance, following the Phase 10–13 precedent, so the move registers as no scope
-drift — `pnpm check:phase-gate` remains `GATE_STATUS: FAIL` for exactly one reason and one reason only:
-`ACTIVE_CHANGE` still names a change that no longer lives under `openspec/changes/`, i.e. the expected terminal
-end-of-roadmap state already described for Phase 13 and Phase 14. That finding is not repaired by widening scope
-lists, editing a gate report, or moving any other file.
+Task 5.6 archived this change into `openspec/changes/archive/2026-10-08-qualify-release-scope-evidence/`
+(the archive tool stamps the actual date 2026-10-08). The archive destination had been listed in
+`PROCESS_CONTROL_SCOPE` in advance under the intended `2026-10-07-…` name, following the Phase 10–13 precedent;
+because the tool stamped `2026-10-08-…`, that one path entry was aligned to the actual `2026-10-08-…` by an
+operator-approved planned repair, so the move registers as no scope drift. After that alignment, `pnpm
+check:phase-gate` returns `GATE_STATUS: FAIL` for exactly one reason and one reason only: `ACTIVE_CHANGE` still
+names a change that no longer lives under `openspec/changes/`, i.e. the expected terminal end-of-roadmap state
+already described for Phase 13 and Phase 14 (confirmed output: `FAIL active OpenSpec change does not exist:
+qualify-release-scope-evidence` and nothing else). That finding is not repaired by widening scope lists, editing a
+gate report, or moving any other file.
+
+The archive synchronized all three capabilities: `+ 4 added, ~ 1 modified, - 1 removed` — the two ADDED
+requirements into `repository-harness` and `compatibility-oracle`, and the `editor-ui` pair (the stale `Editor
+sends semantic structural intents` retired, its obligation restated by `Editor sends explicit structural
+intentions`, plus the corrected `Local editor persists actual text and structure`) — so the single removal was
+printed rather than swallowed (design D7). After the sync, `openspec/specs/editor-ui/spec.md` was re-read and
+confirmed to contain no requirement asking an unmodified `Enter` to split a block and to contain `Editor sends
+explicit structural intentions`. `pnpm exec openspec validate --all --strict` passes (22 passed, 0 failed, 22
+items — the archived change is no longer an active item).
 
 ## Historical carrier close-out — 2026-10-07
 

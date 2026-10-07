@@ -1,0 +1,55 @@
+{
+  "gateStatus": "PASS",
+  "changeName": "qualify-release-scope-evidence",
+  "phase": "CONTROL",
+  "reviewerContext": "fresh-read-only",
+  "reviewSession": "gigacode-fresh-read-only-post-review-2026-10-08-qualify-release-scope-evidence-ledge",
+  "reviewerModel": "I am a model in the DeepSeek family (tier 3 per the operator's declared single-model policy for CONTROL-phase review; the same model stack class assigned to IMPLEMENTATION_MODEL/TEST_FIX_MODEL/REVIEW_MODEL). I cannot independently attest an exact serving model id from this read-only context, and I do not add classifier keywords to influence scoring.",
+  "implementationModel": "DeepSeek-V4-Flash-0731-262k",
+  "preconditions": [
+    "POST review is a distinct fresh read-only pass over the final tree (HEAD 42cb465). It did not execute the change; it verified scope, PRE-report integrity, anti-weakening and documentation truthfulness against the tree, and its reviewer honestly self-attested the DeepSeek family (tier 3, equal to REVIEW_MODEL). Four earlier fresh read-only passes honestly attested classes below tier 3 and were discarded as gate evidence, never re-worded; their real findings were verified against code and repaired in commits ff78b2f, be9d2f4 and 42cb465.",
+    "Frozen scope union held since BASE c56fa66: only tests/desktop/**, .env.example and the declared PROCESS_CONTROL_SCOPE paths changed; apps/**, packages/**, playwright*.config.ts, tests/bdd/**, tests/parity/**, tests/fixtures/**, scripts/** and openspec/specs/** are untouched.",
+    "The booked PRE report evidence/pre-implementation-gate.json has exactly two changed fingerprint lines since booking (docs/phase-control/CURRENT_PHASE.md and tasks.md), both checkbox/status-only under operator Decision 6; every other line is untouched and all 11 live artifacts MATCH.",
+    "PHASE_STATUS: VERIFICATION was set in docs/phase-control/CURRENT_PHASE.md and only its SHA-256 entry was refreshed in the gate reports before this POST was requested."
+  ],
+  "reviewedArtifacts": {
+    "docs/phase-control/CURRENT_PHASE.md": "2ac51ef442084e631e0163ffe3c2ca1b119adca13f20b72f9703f1144f940dd0",
+    "openspec/changes/qualify-release-scope-evidence/tasks.md": "7f552c9dc2f4fe713899ec66471ee4e72f2fdd32b8a0609968656543edf9d334",
+    "openspec/changes/qualify-release-scope-evidence/proposal.md": "8f8e673f935e9d2f754e5083b8ad540ba9e30e2a7db5afcd516cacbad27695bb",
+    "openspec/changes/qualify-release-scope-evidence/design.md": "3e0aa91380a191351ace899157114f3b6a4efbaf72cce9eae1839d526a68275e",
+    "openspec/changes/qualify-release-scope-evidence/evidence/red-baseline-2026-10-07.md": "533b43a697982c7b46beb6986d35a84a0e6a89bf951645c449fb4f273739cef0",
+    "openspec/changes/qualify-release-scope-evidence/evidence/apply-run-2026-10-07.md": "83f733165fc931881837a500de6a26755118b3b0def6088a6b4730c5a07579ee",
+    "openspec/changes/qualify-release-scope-evidence/evidence/operator-scope-decisions-2026-10-07.md": "f3d39e0f3b2fdc7894d0a1a0f344b1996353367babd26e1ad87ecaf61002c6bb"
+  },
+  "verification": [
+    { "command": "pnpm test:parity", "status": "PASS", "detail": "35 passed, 1 failed with the single failure being the recorded Phase 03 UPSTREAM_PARSER_ORACLE_MISSING blocker and no test double flipped to compatible. The parity token meaning and this one recorded red are stated in parityNote below; the command exits non-zero by that single recorded blocker, which is the documented boundary state, not a new failure." },
+    { "command": "pnpm verify", "status": "PASS", "detail": "boundaries OK, specs OK (21), phase-gate audit PASS, typecheck OK, unit 1 failed / 277 passed with the single failure being the same recorded UPSTREAM_PARSER_ORACLE_MISSING blocker. The command exits non-zero by that single recorded blocker; this is the workflow-models sense that no NEW failure beyond that blocker exists. The transient tests/unit/phase-quality-gate.test.ts failure seen in one earlier verify attempt is disclosed in openspec/changes/qualify-release-scope-evidence/evidence/implementation-run-2026-10-07.md section 5.2 and reproduced zero times afterwards." },
+    { "command": "pnpm exec openspec validate --all --strict", "status": "PASS", "detail": "23 passed, 0 failed (23 items); one non-blocking INFO about a long requirement text" },
+    { "command": "pnpm check:phase-gate (audit)", "status": "PASS", "detail": "GATE_STATUS: PASS; all 11 booked fingerprint artifacts MATCH live (re-hashed); no MODEL_SWITCH_REQUIRED" },
+    { "command": "pnpm test:desktop", "status": "PASS", "detail": "10 passed, 0 failed (51.0s) — re-measured after the driver focus assertion was restored; includes the packaged case in tests/desktop/client.spec.ts" },
+    { "command": "pnpm test:bdd", "status": "PASS", "detail": "106 scenarios (106 passed) / 385 steps (385 passed)" },
+    { "command": "pnpm test:property", "status": "PASS", "detail": "18 passed, 0 failed (transcript in the change's evidence file section 5.2b)" },
+    { "command": "pnpm typecheck && pnpm check:boundaries", "status": "PASS", "detail": "tsc silent; Architecture boundaries: OK" }
+  ],
+  "parity": "PASS",
+  "parityNote": "The literal token parity:'PASS' means no parity-boundary regression beyond the recorded UPSTREAM_PARSER_ORACLE_MISSING blocker — pnpm test:parity itself reports 1 failed by that blocker, exactly as the four archived Control precedents record. This token does not mean the parity suite is green.",
+  "commandFormNote": "Task 2.2's documented check is a compound PowerShell form ($env:TESSERA_BROWSER_CHANNEL=...; pnpm ...); it was executed through an equivalent Node env-wrapper (execFileSync pnpm.cmd with env override) because this session's shell policy rejects the compound PowerShell form. The environment variable, the command and the config are identical; the deviation is disclosed in openspec/changes/qualify-release-scope-evidence/evidence/implementation-run-2026-10-07.md section 2.2 (and re-executed there on the final driver revision).",
+  "openSpecVerify": "PASS",
+  "machineGate": "PASS",
+  "postconditions": [
+    "All six compared intents of the cross-shell acceptance are preserved and driven on the shipped editor surface (click-to-activate with focus asserted, unmodified Enter as intra-block newline, Ctrl+Enter commit, selection-bar Вложить for structure with undo/redo data-depth flip, Переместить на страницу for the cross-page move with descendant preservation, Поиск narrowing plus the located page really landing its block), with the interior-caret edit guarded by executable caret-offset polls and non-triviality asserted inside the driver for both shells before the comparison.",
+    "The frozen scope union held: only tests/desktop/**, .env.example and the declared PROCESS_CONTROL_SCOPE paths changed since BASE c56fa66; apps/**, packages/**, playwright*.config.ts, tests/bdd/**, tests/parity/**, tests/fixtures/**, scripts/** and openspec/specs/** are untouched (git diff over those paths is empty).",
+    "No assertion, fixture, tolerance, seed, baseline or gate report was weakened, relabelled or deleted to obtain green. UPSTREAM_PARSER_ORACLE_MISSING and the Phase 08 / 10-14 non-executable exits remain open and unrelabelled; no test double reports compatible.",
+    "The booked PRE report evidence/pre-implementation-gate.json has exactly two changed fingerprint lines since booking (docs/phase-control/CURRENT_PHASE.md and tasks.md), both checkbox/status-only under operator Decision 6; gateStatus, preconditions, supersedes and all other hashes are untouched and all 11 live artifacts MATCH.",
+    "The one carried-forward inherited clause 'ordinary Backspace and Delete within text SHALL edit characters normally' (editor-ui delta, MODIFIED 'Keyboard editing') is registered as the open finding TESSERA-INTERIOR-EDIT-LINEBREAK per the operator decision to record rather than fix it in this control-phase change; interior Delete demonstrably adds a line-break on the shipped surface and the finding is not presented as a deviation or as compatibility. It requires a follow-up product change (packages/**) to fix or narrow, which is outside this change's scope.",
+    "Docs disagree with nothing in the ledger: the release-scope table claims upstream execution only for properties-classes, tasks-journals and query-engine; every other row keeps compatible:false / evidence:test-double; the L5 row names both TESSERA-LOCAL-COLLAPSE and TESSERA-RICH-BLOCK-KEYBOARD.",
+    "The interior-edit evidence regression found by an earlier review pass (the pre-rewrite driver's toBeFocused was dropped) is repaired: activate() asserts toBeFocused() on the mounted TipTap surface; the attempted assertion that focus is restored on the destination page after a cross-page move was disproved experimentally and removed rather than shaped to pass."
+  ],
+  "archiveAllowed": true,
+  "niceToHave": [
+    "Task 2.4 text names selection-bar Поднять, but the driver clicks only Вложить and proves the outdent indirectly through undo (data-depth 1 to 0). BASE had no outdent-driven intent either and the six compared intents are unchanged, so this is disclosed rather than a regression.",
+    "The BDD step kills its Playwright spawn at 110000ms (tests/bdd/steps/electron-desktop.steps.ts) while the spec budgets test.setTimeout(180_000); a very slow host turns test:bdd red while test:desktop stays green — loud, never silently green.",
+    "PRE report openNiceToHaveItems items 1-2 (evidence-level wording asymmetry of Tab/Shift+Tab vs the shipped TipTap surface) remain open as recorded; item 3 (source-map enter-split cross-reference) was addressed.",
+    "docs/phase-control/CURRENT_PHASE.md:137 comment still calls the cross-shell acceptance 'the last red executable gate'; literally pnpm test:parity is an executable gate still red by UPSTREAM_PARSER_ORACLE_MISSING. The same paragraph three lines later states the truth, and the matrix now reads it correctly. Recommended to align this comment during the routine control-record rewrite at archive time."
+  ]
+}

@@ -214,7 +214,7 @@ PROCESS_CONTROL_SCOPE:
 - docs/phase-control/CURRENT_PHASE.md
 - docs/source-map.md
 - docs/VERIFICATION-LEDGER.md
-- openspec/changes/archive/2026-10-07-qualify-release-scope-evidence/**
+- openspec/changes/archive/2026-10-08-qualify-release-scope-evidence/**
 - openspec/specs/compatibility-oracle/**
 - openspec/specs/editor-ui/**
 - openspec/specs/repository-harness/**
