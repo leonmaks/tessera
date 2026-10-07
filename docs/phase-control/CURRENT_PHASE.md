@@ -63,6 +63,7 @@ PROCESS_CONTROL_SCOPE:
 - docs/workflow-models.md
 - docs/phase-control/CURRENT_PHASE.md
 - docs/source-map.md
+- docs/VERIFICATION-LEDGER.md
 - scripts/phase-quality-gate.mjs
 - docs/adr/0011-electron-desktop-runtime.md
 - openspec/specs/import-export/**

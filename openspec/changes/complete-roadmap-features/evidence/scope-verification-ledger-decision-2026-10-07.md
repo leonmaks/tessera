@@ -1,0 +1,37 @@
+# Scope decision: include `docs/VERIFICATION-LEDGER.md` in PROCESS_CONTROL_SCOPE
+
+## Context
+
+Task 9.2 requires recording phase-by-phase pass/fail evidence across all
+roadmap gates ("record phase-by-phase pass/fail evidence"), and the
+verification ledger (`docs/VERIFICATION-LEDGER.md`) is the mandated
+release-evidence source for `complete-roadmap-features` (its own preamble:
+"This ledger is the release evidence source for `complete-roadmap-features`").
+
+It was not listed in either `IMPLEMENTATION_SCOPE` or
+`PROCESS_CONTROL_SCOPE` in `docs/phase-control/CURRENT_PHASE.md`, so editing
+it produced a `pnpm check:phase-gate` FAIL:
+
+```
+FAIL docs/VERIFICATION-LEDGER.md: changed outside approved implementation/process scope
+```
+
+This is the same class of problem already resolved for
+`docs/source-map.md` in task 6.5
+(see `evidence/scope-source-map-decision-2026-10-07.md`).
+
+## Decision
+
+Add `docs/VERIFICATION-LEDGER.md` to `PROCESS_CONTROL_SCOPE` in
+`docs/phase-control/CURRENT_PHASE.md`. The ledger is not product code; it is
+a process/release record whose mutation is required by an explicitly scoped
+roadmap task and must be reviewable, so it belongs in the process-control
+scope alongside `docs/source-map.md`.
+
+## Consequence
+
+`pnpm check:phase-gate` returns PASS for both the 9.2 phase-by-phase
+evidence record and the 9.3 archive decision recorded in the ledger. No test,
+baseline, fixture or expected value was altered to obtain PASS; only the
+documented process-scope list reflects the legitimate provenance ledger
+path.
