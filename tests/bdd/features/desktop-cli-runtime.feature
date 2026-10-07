@@ -21,3 +21,21 @@ Feature: Desktop CLI runtime
     Given a graph daemon owns "graph" with a live transaction
     When the daemon produces a backup snapshot
     Then the snapshot restores a current graph with its committed facts
+
+@phase-11
+  Scenario: The runtime lists its owned graph-bound servers
+    Given a graph daemon owns "graph"
+    When the runtime lists its servers
+    Then the server list contains the owning runtime without a raw database handle
+
+@phase-11
+  Scenario: A client checks daemon health
+    Given a healthy graph daemon owns "graph"
+    When the runtime checks the daemon health
+    Then the daemon reports live health over its control surface
+
+@phase-11
+  Scenario: A CLI client invokes only semantic commands and can restore a backup
+    Given a graph daemon owns "graph" with a live transaction
+    When a CLI client invokes a semantic command and restores the snapshot
+    Then the CLI received no raw database handle and the snapshot restored committed facts
