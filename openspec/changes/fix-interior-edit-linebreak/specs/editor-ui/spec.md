@@ -23,8 +23,8 @@ character edit SHALL change persisted content only at the caret.
   the block tree
 - **AND** Tab or Shift+Tab over a selected block set SHALL issue the indent or outdent intention that changes
   the stored graph and restores focus
-- **AND** Backspace at the start of a block SHALL issue one previous-sibling merge intention that changes
-  the stored graph and restores focus
+- **AND** Backspace at the start of a block SHALL issue one previous-sibling merge intention that changes the
+  stored graph and restores focus
 - **AND** ordinary Backspace and Delete within text SHALL edit characters normally
 
 #### Scenario: Interior edit removes exactly one character

@@ -64,9 +64,11 @@ first use) — red transcripts stay even after green.
       shows the expected reds recorded in the evidence file.
 - [ ] 1.4 Add fast-check property files under `tests/property/` asserting: (a) round-trip idempotence of
       plainTextToDocument∘documentToPlainText over generated plain-text-only documents; (b) for every
-      generated document and every interior caret, a one-character deletion changes the derived content
-      by exactly that character (length minus one, one character different at the caret, line count
-      unchanged). Verify: `pnpm test:property` fails red pre-fix with shrunk counterexamples recorded.
+      generated document and every caret strictly inside a non-empty line (excluding the two positions
+      adjacent to a `\n` separator, where deleting the separator legitimately changes the line count),
+      a one-character deletion changes the derived content by exactly that character (length minus one,
+      one character different at the caret, line count unchanged).
+      Verify: `pnpm test:property` fails red pre-fix with shrunk counterexamples recorded.
 
 ## 2. Root cause pinned, then the minimal production fix
 

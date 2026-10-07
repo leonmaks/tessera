@@ -22,7 +22,10 @@ Verified mechanism facts:
    seeds TipTap with `(block as Block & { document?: unknown }).document ?? plainTextToDocument(block.content)`
    (`apps/web/src/main.tsx:215`). Which branch actually runs in the shipped app is NOT yet evidenced —
    the cast suggests the field may be absent on the client side — and the defect reproduces through this
-   seeding path.
+   seeding path. Related: `RichBlock` is mounted with `key={block.uuid + ':' + block.content}`
+   (`apps/web/src/main.tsx:236`), so any commit whose derived text changes forces a full editor remount
+   that re-seeds from `initial` — this is how a persisted representation choice becomes the live editor
+   structure between commits, so D1 must capture the re-seed across passes, not just the first seed.
 4. **Editor keymap.** `RichBlockEditor` (`packages/editor-ui/src/rich-block-editor.tsx`) mounts TipTap v3
    StarterKit unchanged plus a Ctrl+Enter handler; the component doc-comment states plain Enter adds a
    paragraph line and Shift+Enter a hard break — i.e. both intra-line representations can be produced by
@@ -92,7 +95,9 @@ state, persistence enters only through one `block.content.set` per commit, one `
 monotonic revision bump (unchanged transaction sequence). Dependency direction preserved: domain imports
 no React/TipTap/Electron/SQLite. Failure semantics untouched: stale-revision rejection and failed-save
 draft retention (`Failed saves remain visible and recoverable`) keep their current tested behavior; a
-rejected commit still retains the draft.
+rejected commit still retains the draft. Bounding detail for fact 3: changing the remount `key`
+expression itself is NOT branch-selection glue; if remediation ever reaches it, that exceeds this
+boundary and requires a design amendment plus a fresh PRE rather than an in-flight widening.
 
 ### D4 — Acceptance at byte level, drivers upgraded, nothing shaped to pass
 
