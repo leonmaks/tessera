@@ -96,6 +96,8 @@ Baseline inspected: `upstream/baseline.json`, commit `be800f171172c259d4dd942346
 
 `tests/fixtures/parity/plugins/command-execution.scenario.json` is validated by the shared compatibility scenario schema and executed through the plugin host candidate against an explicit test double. Pinned executable upstream adapter: **UNAVAILABLE** — reports set `compatible: false`; no upstream parity claim is made.
 
+**Non-executable roadmap exit.** The Phase 10 roadmap exit `compatibility test plugin` is recorded as non-executable: upstream's plugin surface is a browser-facing `IDBProxy`/`IEditorProxy`/command registry (`libs/src/LSPlugin.ts`), not a standalone differential harness that can run against a pinned checkout on this host (the same class of blocker as `docs/logseq-markdown-syntax.md` import/export and `UPSTREAM_PARSER_ORACLE_MISSING`). `tests/fixtures/parity/plugins/command-execution.scenario.json` plus the plugin parity test double therefore remain the bounded evidence for this exit, alongside the candidate BDD/unit/property coverage (`tests/bdd/features/plugins.feature`, `tests/unit/plugin-app-slots.test.ts`, `tests/unit/plugin-host.test.ts`, `tests/property/plugin-safety.test.ts`).
+
 ## 2026-09-29 Parity oracles and local environment
 
 Follow-up record for `restore-upstream-parity-oracles`. The pinned checkout

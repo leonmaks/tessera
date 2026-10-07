@@ -17,7 +17,7 @@
 
 ## 5. Parity and non-executable upstream boundary
 
-- [ ] 5.1 Confirm `tests/parity/plugins.test.ts` still passes and reports `compatible: false` (`evidence: test-double`); do not weaken it. Record the Phase 10 `compatibility test plugin` roadmap exit as non-executable (no runnable pinned-upstream plugin adapter) in `docs/source-map.md` alongside the existing environment blockers. Verify with `pnpm test:parity -- tests/parity/plugins.test.ts` and `pnpm check:phase-gate`.
+- [x] 5.1 Confirm `tests/parity/plugins.test.ts` still passes and reports `compatible: false` (`evidence: test-double`); do not weaken it. Record the Phase 10 `compatibility test plugin` roadmap exit as non-executable (no runnable pinned-upstream plugin adapter) in `docs/source-map.md` alongside the existing environment blockers. Verify with `pnpm test:parity -- tests/parity/plugins.test.ts` and `pnpm check:phase-gate`.<br>Confirmed `tests/parity/plugins.test.ts` passes (`✓` in the parity run) asserting `compatible: false` with `evidence: test-double`, unchanged — no weakening. `docs/source-map.md` Phase 10 section gains a **Non-executable roadmap exit** record: the roadmap `compatibility test plugin` exit is not runnable on this host because upstream's plugin surface is a browser-facing `IDBProxy`/`IEditorProxy`/command registry (`libs/src/LSPlugin.ts`), not a standalone differential harness — the same environment-blocker class as `UPSTREAM_PARSER_ORACLE_MISSING`. The parity test double plus candidate BDD/unit/property coverage (`plugins.feature`, `plugin-app-slots.test.ts`, `plugin-host.test.ts`, `plugin-safety.test.ts`) remain the bounded evidence for that exit. `pnpm check:phase-gate` audit returns `GATE_STATUS: PASS`.
 
 ## 6. Full qualification
 
