@@ -32,6 +32,8 @@ export interface GraphDatabaseOptions { readonly path: string; readonly clock: C
 export interface GraphDatabase {
   readonly revision: number;
   readonly schemaVersion: number;
+  /** Absolute path of the underlying SQLite file, used by backup/restore adapters. */
+  readonly path: string;
   readonly listenerFailures: readonly ListenerFailure[];
   transact(input: unknown): Promise<TxReport>;
   pull(pattern: unknown, entity: unknown): Promise<PullResult>;

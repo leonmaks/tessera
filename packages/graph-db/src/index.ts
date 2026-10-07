@@ -32,6 +32,7 @@ class SqliteGraphDatabase implements GraphDatabase {
 
   get revision(): number { return Number(this.meta("revision")); }
   get schemaVersion(): number { return Number(this.meta("schema_version")); }
+  get path(): string { return this.options.path; }
   get listenerFailures(): readonly ListenerFailure[] { return freeze([...this.failures]); }
 
   async transact(input: unknown): Promise<TxReport> {
@@ -177,3 +178,4 @@ function freeze<T>(value: T): T { if (value && typeof value === "object" && !Obj
 
 export function createGraphDatabase(options: GraphDatabaseOptions): GraphDatabase { return new SqliteGraphDatabase(options); }
 export * from "./contracts.js";
+export * from "./backup.js";
