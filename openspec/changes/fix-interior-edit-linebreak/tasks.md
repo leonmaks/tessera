@@ -18,7 +18,7 @@ first use) — red transcripts stay even after green.
 
 ## 0. Control handoff and PRE (before any product edit)
 
-- [ ] 0.1 Hand the control record over: in `docs/phase-control/CURRENT_PHASE.md` set
+- [x] 0.1 Hand the control record over: in `docs/phase-control/CURRENT_PHASE.md` set
       `ACTIVE_CHANGE: fix-interior-edit-linebreak`, `PHASE_STATUS: PLANNING`,
       `BASE_COMMIT: <HEAD at handoff>`, `IMPLEMENTATION_SCOPE` = `packages/domain/**`,
       `packages/editor-ui/**`, `apps/web/src/main.tsx`, `tests/**`; `PROCESS_CONTROL_SCOPE` additionally

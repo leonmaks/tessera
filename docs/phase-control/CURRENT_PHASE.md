@@ -149,73 +149,67 @@
 # NOTHING: `UPSTREAM_PARSER_ORACLE_MISSING` stays open and carried by the still-blocked
 # `restore-parser-oracle` planning handoff, and the recorded non-executable exits of Phases 08 and 10–14 stay
 # open exit gates. No implementation is authorized until this change records an eligible PRE PASS.
-ACTIVE_CHANGE: qualify-release-scope-evidence
-ACTIVE_PHASE: CONTROL
-# Back to PLANNING on 2026-10-07 for two scope repairs, both operator-approved and both recorded in the
-# change's design (D6, D7) rather than absorbed in-flight, as AGENTS.md requires:
-#   1. apply discovered that tests/desktop/cross-shell.spec.ts drives a retired editor surface (Enter-splits,
-#      always-editable textarea); once the engine fix let it run it failed on that stale UI model, so task 2.4
-#      retargets the driver onto the shipped surface without dropping any compared intent;
-#   2. the PRE review of that repair found the frozen main spec openspec/specs/editor-ui/spec.md still
-#      requiring Enter to split a block while every green suite asserts a line inside the block, so this change
-#      also carries an editor-ui spec delta registering TESSERA-RICH-BLOCK-KEYBOARD as a named deviation —
-#      hence openspec/specs/editor-ui/** joins PROCESS_CONTROL_SCOPE below;
-#   3. the eligible PRE review (a frontier-class fresh read-only reviewer, which the machine gate accepts at
-#      tier 4 >= REVIEW_MODEL tier 3) then required two more declarations, both operator-approved: docs/DESKTOP.md
-#      still tells users "Enter splits blocks", so that shipped document joins the scope and gets corrected;
-#      and the future archived directory of this change is listed below in advance, following the Phase 10–13
-#      precedent (git show 875b025:docs/phase-control/CURRENT_PHASE.md lines 129-133), so that archiving does
-#      not register as an unplanned scope drift.
-# The record moves to IMPLEMENTATION below because the regenerated PRE report for this repaired scope
-# (evidence/pre-implementation-gate.json, reviewSession
-# gigacode-fresh-read-only-pre-review-2026-10-07-qualify-release-scope-evidence-booking-pass) recorded
-# GATE_STATUS: PASS from a fresh read-only reviewer at the required tier; the refresh of this file's SHA-256
-# entry in that report is a fingerprint update only, with no conclusion or precondition edited.
-# Moved to VERIFICATION on 2026-10-07 once every task this carrier can execute before review was done and
-# evidenced: sections 1-3 green (desktop 10 passed / 0 failed, BDD 106 scenarios and 385 steps passed, e2e
-# 13 passed / 1 skipped unchanged) and the section 4 documentation tasks delivered. Section 5 was then measured
-# rather than quoted: `pnpm test:parity` 35 passed / 1 failed with that single failure still
-# `UPSTREAM_PARSER_ORACLE_MISSING` and no test double flipped to compatible; `pnpm verify` showing boundaries,
-# specs, phase-gate audit and typecheck OK with 277 unit tests passed and the same recorded parser-oracle
-# failure as its only red; `pnpm exec openspec validate --all --strict` 23 passed / 0 failed. Task 4.3 and
-# tasks 5.5-5.6 are the remaining gate and archive steps and stay open until the POST review and the archive
-# complete. Only the SHA-256 entries of this file and of the change's `tasks.md` were refreshed in
-# `evidence/pre-implementation-gate.json` — the latter under the operator's explicit checkbox-only
-# authorization (`evidence/operator-tasks-fingerprint-decision-2026-10-07.md`) — and no review conclusion,
-# precondition or `gateStatus` was edited.
-PHASE_STATUS: VERIFICATION
-BASE_COMMIT: c56fa661fcba44b92d22c64f9f51bae651ce9a40
+#
+# `qualify-release-scope-evidence` (CONTROL) was archived on 2026-10-08 after a green machine
+# phase:post (GATE_STATUS: PASS, archiveAllowed: true) under the single-model policy; see
+# openspec/changes/archive/2026-10-08-qualify-release-scope-evidence/evidence/post-implementation-gate.json.
+# All three capabilities synced (+4 added / ~1 modified / -1 removed; the retired Enter-split requirement was
+# visibly removed, not swallowed). The end-of-roadmap terminal FAIL state resumed afterwards — ACTIVE_CHANGE
+# naming the archived change — and stood until the next handoff below.
+# On 2026-10-08 control hands off to `fix-interior-edit-linebreak` as the active corrective carrier for the
+# open finding `TESSERA-INTERIOR-EDIT-LINEBREAK` (docs/VERIFICATION-LEDGER.md open-findings table). The
+# operator decision of 2026-10-07 recorded the finding without repair and required exactly this dedicated
+# product change; the defect was re-confirmed live on 901be5f during planning (interior Delete at a
+# DOM-proven caret persists an extra line break; byte-exact transcripts in the change proposal).
+ACTIVE_CHANGE: fix-interior-edit-linebreak
+# ACTIVE_PHASE "14" names the roadmap surface of the defect — the Phase 14 rich-block editor core
+# (intra-block editing over the canonical rich document). This does NOT reopen the archived Phase 14 carrier
+# or the roadmap: Phase 14 stays archived, NEXT_PHASE_ALLOWED stays false, and no Phase 15 exists. The
+# phase-14 model policy (implementation >= Qwen tier 2; test/fix and review >= DeepSeek tier 3) is satisfied
+# by the recorded DeepSeek tier 3 assignments, so no MODEL_SWITCH_REQUIRED applies to this handoff.
+ACTIVE_PHASE: 14
+# PHASE_STATUS starts at PLANNING: the planning set is committed (73ecca3) and an eligible fresh read-only
+# PRE review for this scope must record GATE_STATUS: PASS in evidence/pre-implementation-gate.json before
+# any production edit (tasks.md section 0.2). While this change stood as a draft on 2026-10-08 the audit
+# reported its five planning files as "changed outside approved implementation/process scope" — that handoff
+# gap is exactly what this record now closes; no product file had been touched by then.
+PHASE_STATUS: PLANNING
+# BASE_COMMIT is the commit immediately before the planning-set opening commit 73ecca3; every implementation
+# change stays inside the union of the two scope sections below relative to it.
+BASE_COMMIT: 901be5fa9f8f1113615870078d832b5c0b98937e
 IMPLEMENTATION_MODEL: DeepSeek-V4-Flash-0731-262k
 TEST_FIX_MODEL: DeepSeek-V4-Flash-0731-262k
 REVIEW_MODEL: DeepSeek-V4-Flash-0731-262k
 PRE_IMPLEMENTATION_GATE: REQUIRED
 POST_IMPLEMENTATION_GATE: REQUIRED
-# The roadmap was extended by operator decision on 2026-10-07 to add Phase 14
-# (rich block editor core J01 contract delta). Phase 14 is now the active carrier;
-# this flag stays false (a subsequent Phase 15 would itself require a new roadmap
-# decision and its own eligible PRE PASS, not an automatic start), and the phase
-# gate opens Phase 14 once a fresh PRE review records PASS.
+# No next phase exists: the roadmap ended with the archived Phase 14, and this corrective carrier running
+# under the phase-14 policy does not open a Phase 15. Any follow-on work requires its own operator handoff.
 NEXT_PHASE_ALLOWED: false
-# archive flag resets after the Phase 13 change was archived on 2026-10-07; it becomes
-# eligible for Phase 14 only after its own PRE/POST gates pass.
+# Archive becomes eligible only after this change's own PRE/POST gates pass.
 ARCHIVE_ALLOWED: false
 MODEL_SWITCH_POLICY: single-model review policy (DeepSeek tier 3) — see operator-self-review-decision-2026-09-29.md
 
-# Scope for `qualify-release-scope-evidence` (ACTIVE_PHASE CONTROL), frozen at BASE_COMMIT c56fa66.
-# Deliberately narrow: this carrier repairs one desktop acceptance harness gate and the evidence
-# documentation. Product runtime packages are NOT in scope and must not be edited by this change.
+# Scope for `fix-interior-edit-linebreak` (ACTIVE_PHASE 14), frozen at BASE_COMMIT 901be5f. Deliberately
+# PRODUCT-shaped (the previous CONTROL-phase carrier touched only harness/tests and evidence documentation):
+# the fix lands in the canonical rich-document layer and the TipTap wiring per design D3, plus regression
+# tests across suites. packages/outliner and packages/graph-worker are NOT in scope — design D1 makes
+# root-cause evidence pointing there a STOP for a design amendment plus a fresh PRE, never an in-flight
+# widening. playwright*.config.ts stays out; extra time budget only via test.setTimeout inside a spec file.
+# The future archive directory is listed in advance per the Phase 10–13 precedent; the archive tool stamps the
+# actual date, and if it differs the listed path is aligned by operator-approved planned repair (precedent
+# archive/2026-10-08-qualify-release-scope-evidence). openspec/specs/editor-ui/** is listed only for the
+# archive-time sync of the MODIFIED requirement. `restore-parser-oracle` remains a non-active planning
+# handoff carrying UPSTREAM_PARSER_ORACLE_MISSING; this handoff authorizes nothing for it.
 IMPLEMENTATION_SCOPE:
-- tests/desktop/**
-- .env.example
+- packages/domain/**
+- packages/editor-ui/**
+- apps/web/src/main.tsx
+- tests/**
 
 PROCESS_CONTROL_SCOPE:
 - docs/COMPATIBILITY-MATRIX.md
-- docs/DESKTOP.md
 - docs/phase-control/CURRENT_PHASE.md
-- docs/source-map.md
 - docs/VERIFICATION-LEDGER.md
-- openspec/changes/archive/2026-10-08-qualify-release-scope-evidence/**
-- openspec/specs/compatibility-oracle/**
+- openspec/changes/archive/2026-10-08-fix-interior-edit-linebreak/**
+- openspec/changes/fix-interior-edit-linebreak/**
 - openspec/specs/editor-ui/**
-- openspec/specs/repository-harness/**
-- openspec/changes/qualify-release-scope-evidence/**
