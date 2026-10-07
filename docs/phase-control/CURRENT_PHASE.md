@@ -98,9 +98,22 @@
 # re-create existing rich-content handling. Control hands off to `phase-14-rich-block-editor-core`
 # as the active carrier for Phase 14. No implementation is authorized until this change
 # records an eligible PRE PASS.
+#
+# `phase-14-rich-block-editor-core` (Phase 14) was archived on 2026-10-07 after a
+# green machine phase:post (GATE_STATUS: PASS, archiveAllowed: true) under the
+# single-model policy; see
+# openspec/changes/archive/2026-10-07-phase-14-rich-block-editor-core/evidence/post-implementation-gate.json.
+# The `editor-ui` and `parser-references` main specs absorbed the ADDED requirements
+# (opaque persistence, codec losslessness, logical selection; inner list markers and
+# code fences stay block content — specsUpdated: 4 added). Phase 14 is the final phase
+# of the roadmap (13 phases + the operator-extended Phase 14); no Phase 15 is authorized
+# and no next change is open. Following the Phase 13 archive precedent (875b025), control
+# returns to HANDOFF_REQUIRED with ACTIVE_CHANGE still naming the archived change; in this
+# terminal state `check:phase-gate` reports FAIL only because the archived change no longer
+# lives under openspec/changes/ — an expected state, not a Phase 14 regression.
 ACTIVE_CHANGE: phase-14-rich-block-editor-core
 ACTIVE_PHASE: 14
-PHASE_STATUS: VERIFICATION
+PHASE_STATUS: HANDOFF_REQUIRED
 BASE_COMMIT: 93ca900
 IMPLEMENTATION_MODEL: DeepSeek-V4-Flash-0731-262k
 TEST_FIX_MODEL: DeepSeek-V4-Flash-0731-262k
