@@ -76,9 +76,21 @@
 # policy; see
 # openspec/changes/archive/2026-10-07-phase-13-remote-api/evidence/post-implementation-gate.json.
 # The `remote-semantic-api` main spec absorbed the ADDED "Versioned HTTP transport"
-# requirement (specsUpdated: 1 added). Phase 13 is the FINAL roadmap phase; with
-# its archive the 13-phase implementation roadmap is complete. The repository is
-# locked and no further roadmap phase can start automatically.
+# requirement (specsUpdated: 1 added).
+#
+# Status of the 13-phase implementation roadmap: all 13 phases' implementation code
+# is delivered and each phase carrier is archived. This is NOT a claim of full
+# upstream-execution qualification: the ledger's roadmap inventory still lists an
+# open exit gate per phase, most with only test-double/source-inspection evidence
+# (`compatible: false`), and the upstream-execution requirement remains non-executable
+# for the closed realtime/service adapter surfaces. Two environment blockers remain
+# unresolved and are preserved as gates, not relabelled as compatibility: Phase 03
+# `UPSTREAM_PARSER_ORACLE_MISSING` and the `cross-shell.spec.ts` chromium dependency.
+# The `complete-roadmap-features` carrier (Phase 09) therefore remains ACTIVE and is
+# NOT archived until those blockers are resolved (fresh phase:pre/phase:post would then
+# be required). On 2026-10-07 control is locked: no further roadmap phase can start
+# automatically; a future phase (e.g. resolving the upstream-execution gates) would
+# require a new roadmap decision and an eligible PRE PASS, not an automatic start.
 ACTIVE_CHANGE: phase-13-remote-api
 ACTIVE_PHASE: 13
 PHASE_STATUS: HANDOFF_REQUIRED
@@ -88,12 +100,14 @@ TEST_FIX_MODEL: DeepSeek-V4-Flash-0731-262k
 REVIEW_MODEL: DeepSeek-V4-Flash-0731-262k
 PRE_IMPLEMENTATION_GATE: REQUIRED
 POST_IMPLEMENTATION_GATE: REQUIRED
-# next-phase-allowed remains false permanently: Phase 13 is the final roadmap
-# phase and there is no Phase 14. A future handoff would require a new roadmap
-# decision, not a PRE gate on a next phase.
+# next-phase-allowed remains false: the 13-phase roadmap implementation list is
+# exhausted (there is no Phase 14 in the roadmap), but this is not a grant for a
+# future phase. A subsequent phase (e.g. resolving the non-executable upstream
+# gates) requires a new roadmap decision and its own eligible PRE PASS.
 NEXT_PHASE_ALLOWED: false
-# archive flag resets after the Phase 13 change was archived on 2026-10-07; with
-# the roadmap complete it is not set true again by any further phase's POST gate.
+# archive flag resets after the Phase 13 change was archived on 2026-10-07; it is
+# not set true by any further PRE/POST gate while control stays HANDOFF_REQUIRED,
+# and becomes eligible again only for a phase authorized by a new roadmap decision.
 ARCHIVE_ALLOWED: false
 MODEL_SWITCH_POLICY: single-model review policy (DeepSeek tier 3) — see operator-self-review-decision-2026-09-29.md
 
