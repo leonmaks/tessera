@@ -3,12 +3,9 @@ interface ObservedMeta { readonly kind?: string; readonly operation?: string; re
 interface W{api?:ReturnType<typeof createRemoteApi>;called?:boolean;error?:unknown;authzDenied?:boolean;observed?:ObservedMeta;}
 Given("a remote semantic API",function(this:W){this.api=createRemoteApi(async()=>{this.called=true;});});
 Given("a remote semantic API with a size limit of {int} bytes",function(this:W,n:number){this.api=createRemoteApi(async()=>{this.called=true;},n);});
-// The createRemoteApi options surface (authz / requireE2EE / observe) does not exist yet in
-// 8.3, so these are cast to the current `number | undefined` parameter and stay red until the
-// 8.4 surface lands.
-Given("a remote semantic API with an authorization hook",function(this:W){this.api=createRemoteApi(async()=>{this.called=true;},{authz:async()=>{this.authzDenied=true;return false;}} as unknown as number);});
-Given("a remote semantic API requiring end-to-end encryption",function(this:W){this.api=createRemoteApi(async()=>{this.called=true;},{requireE2EE:true} as unknown as number);});
-Given("a remote semantic API with an observability hook",function(this:W){this.api=createRemoteApi(async()=>{this.called=true;},{observe:(meta:ObservedMeta)=>{this.observed=meta;}} as unknown as number);});
+Given("a remote semantic API with an authorization hook",function(this:W){this.api=createRemoteApi(async()=>{this.called=true;},{authz:async()=>{this.authzDenied=true;return false;}});});
+Given("a remote semantic API requiring end-to-end encryption",function(this:W){this.api=createRemoteApi(async()=>{this.called=true;},{requireE2EE:true,verifiedKeys:new Set()});});
+Given("a remote semantic API with an observability hook",function(this:W){this.api=createRemoteApi(async()=>{this.called=true;},{observe:(meta:ObservedMeta)=>{this.observed=meta;}});});
 When("a caller submits a raw mutation",async function(this:W){try{await this.api!.invoke({operation:"raw.datom",payload:{},scopes:["graph:write"]});}catch(e){this.error=e;}});
 When("a caller submits a payload larger than the limit",async function(this:W){try{await this.api!.invoke({operation:"block.update",payload:{content:"this payload string is far longer than eight bytes"},scopes:["graph:write"]});}catch(e){this.error=e;}});
 When("a caller lacking permission submits a write operation",async function(this:W){try{await this.api!.invoke({operation:"block.update",payload:{uuid:"u",content:"c"},scopes:["graph:write"]});}catch(e){this.error=e;}});
