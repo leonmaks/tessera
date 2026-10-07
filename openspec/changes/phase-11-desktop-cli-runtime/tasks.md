@@ -21,4 +21,4 @@
 
 ## 6. Full qualification
 
-- [ ] 6.1 Run the scoped verify chain and confirm the new delta spec is still valid. Verify with `pnpm test:bdd -- --tags @desktop-cli-runtime`, `pnpm test -- tests/unit/desktop-route-surface.test.ts tests/unit/desktop-cli-runtime.test.ts tests/unit/backup.test.ts tests/property/desktop-route-safety.test.ts`, `pnpm check:boundaries`, `pnpm check:specs`, `pnpm check:phase-gate`, and `pnpm exec openspec validate phase-11-desktop-cli-runtime --strict`. Update the verification ledger with the Phase 11 evidence and, if exit criteria pass, close the task checkoffs.
+- [x] 6.1 Run the scoped verify chain and confirm the new delta spec is still valid. Verify with `pnpm test:bdd -- --tags @desktop-cli-runtime`, `pnpm test -- tests/unit/desktop-route-surface.test.ts tests/unit/desktop-cli-runtime.test.ts tests/unit/backup.test.ts tests/property/desktop-route-safety.test.ts`, `pnpm check:boundaries`, `pnpm check:specs`, `pnpm check:phase-gate`, and `pnpm exec openspec validate phase-11-desktop-cli-runtime --strict`. Update the verification ledger with the Phase 11 evidence and, if exit criteria pass, close the task checkoffs.

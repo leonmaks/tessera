@@ -83,3 +83,20 @@ Scoped verify chain for the `phase-10-plugin-compatibility` change (tasks 2.1, 3
 | `tests/parity/plugins.test.ts` | passes, `compatible: false` (`evidence: test-double`) |
 
 The roadmap Phase 10 exit `compatibility test plugin` is recorded as non-executable in `docs/source-map.md` (no runnable pinned-upstream plugin adapter; upstream plugin surface is a browser-facing `IDBProxy`/`IEditorProxy`/command registry). As with prior phases, that exit is covered by the retained parity test-double plus the candidate BDD/unit/property suite; it is not relabelled as upstream parity.
+
+## Phase 11 desktop-cli-runtime qualification — 2026-10-07
+
+Scoped verify chain for the `phase-11-desktop-cli-runtime` change (tasks 1.1, 1.2, 2.1, 3.1, 4.1, 5.1). Every task was implemented fail-first; the failing BDD/unit contracts introduced before production code are retained (now green) and no test was weakened or deleted.
+
+| Gate | Result |
+|---|---|
+| BDD `@desktop-cli-runtime` | 7/7 scenarios, 23/23 steps |
+| Unit + property (`desktop-route-surface`, `desktop-cli-runtime`, `backup`, `desktop-route-safety`) | 10/10 passed |
+| `pnpm check:boundaries` | OK |
+| `pnpm check:specs` | OK (21 capabilities) |
+| `pnpm check:phase-gate` | `GATE_STATUS: PASS` |
+| `pnpm exec openspec validate phase-11-desktop-cli-runtime --strict` | valid |
+| `pnpm typecheck` | OK |
+| `tests/parity/desktop-cli-runtime.test.ts` | passes, `compatible: false` (`evidence: test-double`) |
+
+The roadmap Phase 11 exit `desktop/CLI control plane` is recorded as non-executable in `docs/source-map.md` (no runnable pinned-upstream daemon/CLI control-plane adapter; upstream Logseq has no server-list route, authenticated graph-bound control routes, or CLI client that can be differential-tested against a pinned checkout). As with prior phases, that exit is covered by the retained parity test-double plus the candidate BDD/unit/property suite; it is not relabelled as upstream parity. The new control surfaces (server list, daemon health, CLI backup/restore) preserve the raw-handle-free invariant and reject raw `datom` mutations, enforced by `tests/property/desktop-route-safety.test.ts` across arbitrary call sequences.
