@@ -1,0 +1,135 @@
+# Implementation run — sections 2 and 3 (2026-10-07, `qualify-release-scope-evidence`)
+
+Recorded in a new file rather than appended to `apply-run-2026-10-07.md`: that file is one of the eleven paths
+fingerprinted by the booked PRE report, and precondition 2 of that report forbids editing them after booking
+(only `docs/phase-control/CURRENT_PHASE.md` and, per the operator's Decision 6 in
+`operator-tasks-fingerprint-decision-2026-10-07.md`, checkbox-only `tasks.md` state may be refreshed). Nothing
+below relabels, weakens or deletes an assertion, fixture, tolerance or baseline.
+
+Engine for every run below: `TESSERA_BROWSER_CHANNEL` unset → default `msedge`, printed by the spec itself.
+
+## Section 2 — harness
+
+### 2.1 Engine resolution and the printed pin
+
+Command: `pnpm test:desktop tests/desktop/cross-shell.spec.ts --reporter=line`
+
+```text
+Running 1 test using 1 worker
+cross-shell web engine channel: msedge (engine version 150.0.4078.83)
+  1 passed (16.2s)
+```
+
+The resolved channel and the launched `browser.version()` are printed by
+`tests/desktop/cross-shell.spec.ts` itself, so the name of the engine that actually ran is part of the run
+output rather than a narrative claim. The scenario no longer fails at the launch site; the run reaches the
+export comparison. `chromium.launch({ channel })` receives the value, with no `test.skip`/`test.fixme` anywhere
+in the file (`grep` for `skip|fixme|only\(|serial\(` in that file: no matches).
+
+### 2.2 Fail-loud proof for an unlaunchable engine
+
+Same command with `TESSERA_BROWSER_CHANNEL=tessera-no-such-engine` (the env var injected by a Node wrapper
+because this session's shell policy rejects the compound PowerShell form named in tasks.md; the environment
+variable, the command and the config are identical to the documented check):
+
+```text
+Running 1 test using 1 worker
+  1) tests\desktop\cross-shell.spec.ts:95:1 › cross-shell: identical editing, … 
+    Error: browserType.launch: Unsupported chromium channel "tessera-no-such-engine"
+      > 103 |   const browser = await chromium.launch({ channel });
+  1 failed
+    tests\desktop\cross-shell.spec.ts:95:1 › cross-shell: identical editing, … 
+ ELIFECYCLE Command failed with exit code 1.
+EXIT 1
+```
+
+The run exits non-zero, names the engine it could not launch, and reports `1 failed` with zero skipped — the
+spec scenario "Missing engine fails the acceptance" holds empirically.
+
+### 2.3 Operator override documented
+
+`.env.example` gained `TESSERA_BROWSER_CHANNEL=msedge` with its default, the `chromium` escape hatch and the
+fail-loud note. `pnpm typecheck` → exit 0; `pnpm check:boundaries` → `Architecture boundaries: OK`.
+
+### The flake that implementation found, and how it was fixed (not hidden)
+
+The first rewrite activated a block with `block(page, index).click()` and typed immediately. Standalone it
+passed; inside the full desktop suite it failed, because the click only marks the block for activation — the
+TipTap instance mounts on the next render, and keystrokes sent before that land on the read-only
+`role=textbox` surface. The fix is a real wait, not a longer sleep: `activate()` reads the clicked block's
+`data-block` id, clicks, then asserts `[data-block="<id>"][aria-label="Rich текст блока"]` exists before any
+keystroke; `commit()` additionally asserts the active editor is gone after `Ctrl+Enter`. Both shells now run the
+same driver through the same helpers.
+
+The interior-caret step also needed an executable guard rather than blind key presses, because dropped arrow
+keys silently degrade an interior edit into an append: the driver now polls `document.getSelection()` and
+asserts the caret really sits at offset 0 after `Control+Home` and at offset 6 after six `ArrowRight`s, before
+issuing the edit.
+
+### Observed candidate product defect (recorded, NOT fixed here)
+
+With the caret proven interior, an unmodified forward `Delete` inside a committed block's text removes the
+character **and** introduces a line break at the edit position in the persisted content. Executed values on this
+host, identical in both shells (from the snapshot read the comparison uses):
+
+| step | persisted `content` |
+| --- | --- |
+| after `Hello world` + `Enter` + `again` + commit | `"Hello world\nagain\n"` |
+| after reopen → `Control+Home` → 6×`ArrowRight` (caret asserted at offset 6) → `Delete` → commit | `"Hello \norld\nagain\n"` |
+| earlier variant, same edit reached by typing instead of deleting | `"Hello brave \nworld\nagain\n"` |
+
+`packages/domain/src/rich-document.ts:131-140` joins block nodes with `\n` and inline runs with `""`, so the
+extra newline means the document really gained a block node at the caret instead of only losing a character.
+Consequences for this change, stated narrowly:
+
+- it is not a missing affordance, so the tasks.md stop condition for section 2 does not fire: every step the
+  driver needs exists, both shells agree, and the cross-shell equality plus byte-for-byte export equality pass;
+- `apps/**` and `packages/**` are outside this change's scope, so nothing was changed there and no assertion was
+  adjusted to hide the artifact: the driver asserts the edit landed (`content` contains `orld`, does **not**
+  contain `world`, still contains the `again` line) instead of asserting a tidy `"Hello orld\nagain\n"`, because
+  pinning the degraded shape as expected would present a candidate defect as desired behavior;
+- the observation contradicts the clause "ordinary Backspace and Delete within text SHALL edit characters
+  normally" *at the shipped TipTap surface*, while that clause stays green at the controller layer
+  (`tests/unit/editor-keymap.test.ts`). This is exactly the residual the booked PRE report left as
+  NICE-TO-HAVE item 1. It is therefore carried into `docs/VERIFICATION-LEDGER.md` (task 4.3) and must be judged
+  in the POST review; changing the delta wording would be a planning repair, which this run deliberately does
+  not perform.
+
+## Section 3 — green acceptance and neighbours
+
+### 3.1 Fresh build, package, full desktop suite
+
+Commands: `pnpm build:desktop`, `pnpm package:desktop` (`Packaging app for platform win32 x64 using electron
+v44.4.0` → `dist\releases\Tessera-win32-x64`), then `pnpm test:desktop --reporter=line`:
+
+```text
+Running 10 tests using 1 worker
+cross-shell web engine channel: msedge (engine version 150.0.4078.83)
+  10 passed (51.5s)
+```
+
+Nine `client.spec.ts` cases plus the cross-shell acceptance, zero failures, zero skips — the desktop gate that
+was red since task 7.3 is green.
+
+### 3.2 BDD gate closed, with proof that the compared test actually ran
+
+`pnpm test:bdd` → `106 scenarios (106 passed) / 385 steps (385 passed)`.
+
+Because `tests/bdd/steps/electron-desktop.steps.ts` only asserts a zero exit code from
+`spawnSync(node, [playwrightCli, 'test', '--config', 'playwright.electron.config.ts', '--grep', <name>])`, a
+renamed Playwright test would satisfy the BDD row while executing nothing. The test title keeps the
+`cross-shell:` substring, and the step's own invocation was replayed to prove the selection is real:
+
+```text
+STATUS 0
+Running 1 test using 1 worker
+cross-shell web engine channel: msedge (engine version 150.0.4078.83)
+  ok 1 tests\desktop\cross-shell.spec.ts:126:1 › cross-shell: identical editing, history, movement, search, collapse and export (12.6s)
+  1 passed (15.7s)
+```
+
+### 3.3 Neighbouring e2e suite re-measured, not quoted
+
+`pnpm test:e2e --reporter=line` → `Running 14 tests using 1 worker`, `13 passed`, `1 skipped`. The re-measured
+numbers equal the ledger's quoted "13 passed / 1 skipped", so no count had drifted and the engine change cost
+the web suite nothing.
