@@ -21,6 +21,7 @@ async function activate(page: Page, index: number): Promise<Locator> {
   await block(page, index).click();
   const editor = page.locator(`[data-block="${uuid}"][aria-label="Rich текст блока"]`);
   await expect(editor).toHaveCount(1);
+  await expect(editor).toBeFocused();
   return editor;
 }
 

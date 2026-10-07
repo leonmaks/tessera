@@ -201,6 +201,14 @@ Two things this run changed in the evidence picture, both stated without inflati
 - a new open finding `TESSERA-INTERIOR-EDIT-LINEBREAK` (table above) was discovered while retargeting the
   acceptance driver. It is an open defect record, not a deviation and not a compatibility claim.
 
+One evidence regression found by review and repaired rather than argued about: the pre-rewrite driver asserted
+`await expect(blocks.last()).toBeFocused()` (`git show c56fa66:tests/desktop/cross-shell.spec.ts` line 17) and the
+retarget initially dropped focus coverage. `activate()` in `tests/desktop/cross-shell.spec.ts` now asserts
+`toBeFocused()` on the mounted TipTap surface, and an attempted assertion that focus is restored on the destination
+page after `Переместить на страницу` was disproved experimentally (no editor is mounted there), so it was removed
+instead of being shaped to pass. After that change the affected suites were re-measured: `pnpm test:desktop`
+10 passed / 0 failed (51.0s) and `pnpm test:bdd` 106 scenarios / 385 steps passed, matching the rows above.
+
 `UPSTREAM_PARSER_ORACLE_MISSING` stays open and carried by the non-active `restore-parser-oracle` planning
 handoff, and the Phase 08 and Phase 10–14 roadmap exits stay non-executable open gates.
 
@@ -229,7 +237,9 @@ The close-out did **not** mark the two environment gates resolved; they remain o
 | `electron-desktop-client` | Phase 11 desktop | exit-audit task 5.2 completed+evidenced (`openspec validate --all --strict` 23/0; the three formerly-blocking spec failures fixed by `fix-global-spec-validation`; sole unresolved gate = `cross-shell.spec.ts` chromium env blocker), then `openspec archive` (desktop-cli-runtime delta synced, 5 added) |
 | `restore-upstream-parity-oracles` | pinned upstream oracles | **operator exception**: DB half real `compatible: true` / `upstream-execution` (properties-classes, tasks-journals, query-engine); parser half unimplementable on this host (`deps/graph-parser` Maven ignores the truststore → PKIX under the corporate MITM root), so `tessera_parser_oracle.cljs` was NOT authored and `UPSTREAM_PARSER_ORACLE_MISSING` stands. Archived with `--skip-specs`: the unfulfilled "Pinned parser reference oracle" requirement is **not** synced into the main `compatibility-oracle` spec; it remains only in the archived delta as history. Parser-half tasks closed as documented deferrals, not completion. |
 
-Unresolved env gates on close-out (still OPEN, not relabelled): Phase 03 `UPSTREAM_PARSER_ORACLE_MISSING`
-and the desktop `cross-shell.spec.ts` chromium blocker. The ledger's roadmap inventory continues to list
-open exit gates per phase with `compatible: false` (test-double/source-inspection) except the three
-real `compatible: true` DB/query upstream-execution rows; closing the carriers overstates nothing.
+Unresolved env gates on close-out (still OPEN at that moment, not relabelled): Phase 03
+`UPSTREAM_PARSER_ORACLE_MISSING` and the desktop `cross-shell.spec.ts` chromium blocker. Of those two, the chromium
+blocker was closed later the same day by the "Release-scope qualification run — 2026-10-07" section above (a host
+engine mitigation, no parity evidence created); `UPSTREAM_PARSER_ORACLE_MISSING` is still open. The ledger's roadmap
+inventory continues to list open exit gates per phase with `compatible: false` (test-double/source-inspection) except
+the three real `compatible: true` DB/query upstream-execution rows; closing the carriers overstates nothing.

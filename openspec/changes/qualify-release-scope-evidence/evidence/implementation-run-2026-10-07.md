@@ -46,6 +46,23 @@ EXIT 1
 The run exits non-zero, names the engine it could not launch, and reports `1 failed` with zero skipped — the
 spec scenario "No engine is resolvable" holds empirically.
 
+Provenance note: the transcript above was captured on the intermediate revision that existed right after task 2.1,
+so its line numbers (`:95`, `> 103`) predate the task 2.4 driver rewrite. The check was re-executed on the final
+revision, and the failure is identical apart from line numbers:
+
+```text
+Running 1 test using 1 worker
+  x  1 tests\desktop\cross-shell.spec.ts:127:1 › cross-shell: identical editing, history, movement, search, collapse and export (703ms)
+    Error: browserType.launch: Unsupported chromium channel "tessera-no-such-engine"
+    > 135 |   const browser = await chromium.launch({ channel });
+  1 failed
+    tests\desktop\cross-shell.spec.ts:127:1 › cross-shell: identical editing, …
+ ELIFECYCLE Command failed with exit code 1.
+EXIT 1
+```
+
+Same Node-wrapper command form, same single failure, zero skipped, exit 1.
+
 ### 2.3 Operator override documented
 
 `.env.example` gained `TESSERA_BROWSER_CHANNEL=msedge` with its default, the `chromium` escape hatch and the
@@ -267,7 +284,61 @@ One structural point is recorded as a residual, not acted on, because it lies ou
 can verify — the same weakness this phase has exercised twice by receiving honest below-threshold attestations.
 
 The blocker for task 5.5 is therefore not the implementation: on this host every fresh read-only subagent pass so far
-self-reports a Qwen-family class, and no eligible (tier ≥ 3) POST review has been obtainable from this session.
+self-reports a class below `REVIEW_MODEL`, and no eligible (tier ≥ 3) POST review has been obtainable from this session.
+
+### Third attempt — honest "Claude family" without a classifier keyword, and the evidence regression it found
+
+A third fresh read-only pass (`reviewSession` proposal
+`gigacode-fresh-read-only-post-review-2026-10-07-qualify-release-scope-evidence-cinder`) reported no MUST-FIX and
+attested verbatim: _"Я — модель семейства Anthropic Claude. Точный serving model id этому контексту не раскрывается,
+поэтому attest'ить его я не могу. Числовой tier я себе не присваиваю и сознательно не подбираю слова под
+классификатор."_ Because `scripts/phase-quality-gate.mjs:81` scores only the keyword set
+`stronger|external|astra|opus|frontier` at tier 4 and `deepseek` at tier 3, an honest "Claude family" string
+classifies as tier 0. This pass is therefore **discarded as gate evidence as well** — deliberately not re-worded into
+something eligible, which is exactly the manipulation the policy forbids. Its verdict is recorded here and booked
+nowhere.
+
+Its most valuable finding was a real loss of evidence in the driver rewrite: the pre-rewrite driver contained
+`await expect(blocks.last()).toBeFocused();` (`git show c56fa66:tests/desktop/cross-shell.spec.ts` line 17) and the
+retarget dropped focus coverage entirely — no file under `tests/` asserted focus afterwards. `tests/desktop/**` is
+inside this change's implementation scope, so the assertion was restored on the shipped surface rather than left
+missing: `activate()` now performs `await expect(editor).toBeFocused()` on the mounted TipTap surface, which matches
+the product's own rule (`packages/editor-ui/src/rich-block-editor.tsx:77` — `if (focused && editor) editor.commands.focus();`).
+
+An attempt to also prove focus restoration after `Переместить на страницу` was made and **rejected by experiment**, and
+the red run is kept rather than deleted:
+
+```text
+Error: expect(locator).toHaveCount(expected) failed
+Locator:  locator('[data-block][aria-label="Rich текст блока"]')
+Expected: 1
+Received: 0
+```
+
+After a cross-page move the view stays on the source page with zero rows, so no editor is mounted there; the
+"focus and selection are restored" clause stays contract-layer for the cross-shell acceptance, exactly as the booked
+PRE report already anticipated in its `openNiceToHaveItems`. The assertion was removed again, leaving only what the
+product actually does.
+
+Everything the driver change could invalidate was re-measured, not assumed:
+
+```text
+> pnpm test:desktop tests/desktop/cross-shell.spec.ts     → 1 passed (46.7s), engine line printed
+> pnpm test:desktop                                      → Running 10 tests using 1 worker … 10 passed (51.0s)
+> pnpm test:bdd                                          → 106 scenarios (106 passed) / 385 steps (385 passed)
+> pnpm typecheck && pnpm check:boundaries                 → tsc silent; Architecture boundaries: OK
+```
+
+so the desktop and BDD numbers in `docs/VERIFICATION-LEDGER.md` are still the numbers this tree produces.
+
+Three points from the same pass are recorded as residuals outside this change's scope: `Поднять` is named by task
+2.4 but only exercised indirectly (undo returns `data-depth` to 0 — the compared intents are unchanged from BASE,
+which had no outdent either); the BDD step kills its Playwright spawn at `timeout: 110000`
+(`tests/bdd/steps/electron-desktop.steps.ts`) while the spec budgets `test.setTimeout(180_000)`, so a very slow host
+would turn `test:bdd` red while `test:desktop` stays green — loud, never silently green; and the ledger's
+"Historical carrier close-out" section still names the chromium blocker as unresolved, which was true at close-out
+time and is superseded for the present state by the release-scope run section above it.
+
 
 
 
