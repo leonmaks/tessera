@@ -13,7 +13,7 @@
 
 ## 4. Invariant and boundary property coverage
 
-- [ ] 4.1 Add a fast-check property asserting that App reads and UI-slot mounts never cause graph mutation or expose a raw database handle across arbitrary plugin read/mount/unmount sequences. Verify with `pnpm test -- tests/property/plugin-safety.test.ts tests/unit/plugin-app-slots.test.ts` and `pnpm check:boundaries`.
+- [x] 4.1 Add a fast-check property asserting that App reads and UI-slot mounts never cause graph mutation or expose a raw database handle across arbitrary plugin read/mount/unmount sequences. Verify with `pnpm test -- tests/property/plugin-safety.test.ts tests/unit/plugin-app-slots.test.ts` and `pnpm check:boundaries`.<br>Implemented `tests/property/plugin-safety.test.ts`: a fast-check property generates arbitrary sequences (0–100) of App reads (`App.q`/`customQuery`/`datascriptQuery`) and UI ops (`ui.mount`/`ui.unmount`) over non-blank query/slot strings, runs them against a `createPluginHost` whose write capability ports (`insertBlock`/`updateBlock`/`removeBlock`/`moveBlock`) are spied, and asserts (a) none of the write ports are ever invoked (no graph mutation) and (b) no raw database handle is exposed on the host/App/ui surfaces (`graphDb`/`transact` absent). Verified: `pnpm typecheck` clean, `pnpm check:boundaries` OK, property + `plugin-app-slots` unit 4/4 green.
 
 ## 5. Parity and non-executable upstream boundary
 
