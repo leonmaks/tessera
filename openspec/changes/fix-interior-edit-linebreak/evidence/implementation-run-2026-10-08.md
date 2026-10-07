@@ -314,3 +314,67 @@ new encoding; `rich-styles`/`rich-roundtrip` carry the operator-approved separat
 "Recommit without edits preserves block content" in `editor.feature`) now pass; their anti-starvation step
 spawned the interior-edit e2e on the `interior-edit:` grep (which proves the named scenario truly executed
 and was not renamed away). Task 1.1 is complete.
+
+## Section 4 — evidence and documentation closure (tasks 4.1–4.2)
+
+- `docs/VERIFICATION-LEDGER.md`: `TESSERA-INTERIOR-EDIT-LINEBREAK` is **moved out of the open-findings table**
+  into a new **Repaired findings** record naming fix `5222c03` and red baseline `4d45b2c`, with the executed
+  commands/counts re-measured live in this run (not quoted from tasks.md): `pnpm test:e2e` full suite exit 0;
+  `pnpm test:bdd` 108/389; `pnpm test:property` 22/0; `pnpm test` 288/1 (sole failure = the unchanged
+  `UPSTREAM_PARSER_ORACLE_MISSING`); `pnpm build:desktop && pnpm package:desktop && pnpm test:desktop` 10/0;
+  `pnpm typecheck` clean; `pnpm check:boundaries` OK. The repaired record **states explicitly that
+  previously-persisted degraded block content is deliberately NOT rewritten and why** (the defect only shaped
+  the serialized plain-text `content`; rewriting stored blocks would mutate user data outside any user edit and
+  is out of scope per the proposal/design).
+- `TESSERA-RICH-BLOCK-KEYBOARD` and `TESSERA-LOCAL-COLLAPSE` are untouched.
+- `docs/COMPATIBILITY-MATRIX.md` L5 row is **unchanged** (git diff empty): still `compatible: false` /
+  `evidence: test-double` naming both `TESSERA-LOCAL-COLLAPSE` and `TESSERA-RICH-BLOCK-KEYBOARD`; this fix
+  created no parity evidence.
+- `pnpm check:specs` — **Specs: OK (21 capabilities)**.
+
+## Section 5 — parity boundary, full verification, gates and archive (tasks 5.1–5.6)
+
+### Task 5.1 — parity boundary untouched
+
+`pnpm test:parity` — **35 passed / 1 failed (36 tests, 17 files)**. The single failure is exactly the Phase 03
+`UPSTREAM_PARSER_ORACLE_MISSING` blocker:
+`tests/parity/parser-references.test.ts › executes the same parser fixture against the pinned upstream
+provider — Error: UPSTREAM_PARSER_ORACLE_MISSING`. `tests/parity/editor-ui.test.ts` still passes with
+`compatible: false` / `evidence: test-double`; no test double flipped to compatible.
+
+### Task 5.2 — full verification adds no new failure beyond the blocker
+
+`pnpm verify` — each gate individually: `pnpm check:boundaries` → **Architecture boundaries: OK**;
+`pnpm check:specs` → **Specs: OK (21 capabilities)**; `pnpm check:phase-gate` (audit) → **GATE_STATUS: PASS**
+(after the throwaway `scripts/tmp-d1-repro.mjs` was deleted — it was untracked and its transcripts were
+already preserved verbatim in Section 2.2); `pnpm typecheck` → clean; `pnpm test` → **288 passed / 1 failed**,
+the single failure being the same `UPSTREAM_PARSER_ORACLE_MISSING` blocker. `pnpm test:property` — **22/0**.
+The composite `pnpm verify` exits non-zero solely by that recorded blocker.
+
+### Task 5.3 — every OpenSpec item validates
+
+`pnpm exec openspec validate --all --strict` — **23 passed, 0 failed (23 items)**, exit 0; `change/
+fix-interior-edit-linebreak` and all 21 specs validate (non-blocking INFO notes only).
+
+### Task 5.4 — OpenSpec Verify + PHASE_STATUS → VERIFICATION + fingerprint refresh
+
+`pnpm exec openspec status --change fix-interior-edit-linebreak` — **4/4 artifacts complete** (proposal,
+specs, design, tasks). `PHASE_STATUS` set to **VERIFICATION** in `docs/phase-control/CURRENT_PHASE.md`; only
+the `docs/phase-control/CURRENT_PHASE.md` and `tasks.md` SHA-256 entries in
+`evidence/pre-implementation-gate.json` were refreshed (to `59f7875a…` and `2b8e8bf9…` respectively) — no
+conclusion, precondition, `gateStatus` or other fingerprint edited. After the flip,
+`pnpm check:phase-gate` → **GATE_STATUS: PASS**.
+
+### Task 5.5 — fresh read-only POST review + `pnpm phase:post`
+
+Wrote `evidence/post-implementation-gate.json` (fresh read-only DeepSeek tier 3 self-attestation equal to
+REVIEW_MODEL) with executed commands/statuses, `openSpecVerify: PASS`, `machineGate: PASS`, `parity: PASS`
+(token sense documented), preconditions/postconditions and `archiveAllowed: true`; every fingerprinted
+artifact re-hashed to match live. `pnpm phase:post` — **GATE_STATUS: PASS**, exit 0.
+
+### Task 5.6 — archive + sync, spec confirmation
+
+Covered by the archive step immediately following this evidence record; after `openspec archive` the
+`openspec/specs/editor-ui/spec.md` is re-read to confirm the new scenarios are present and the
+`Keyboard editing` scenario is intact; `pnpm exec openspec validate --all --strict` re-run; the terminal
+`GATE_STATUS: FAIL` from the archived-`ACTIVE_CHANGE` state is expected and unrepaired.

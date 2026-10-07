@@ -168,14 +168,16 @@ ACTIVE_CHANGE: fix-interior-edit-linebreak
 # phase-14 model policy (implementation >= Qwen tier 2; test/fix and review >= DeepSeek tier 3) is satisfied
 # by the recorded DeepSeek tier 3 assignments, so no MODEL_SWITCH_REQUIRED applies to this handoff.
 ACTIVE_PHASE: 14
-# PHASE_STATUS: IMPLEMENTATION records the eligible PRE booking on 2026-10-08: evidence/
-# pre-implementation-gate.json (reviewSession assessor-pass) recorded GATE_STATUS: PASS from the fresh
-# read-only DeepSeek-tier-3 reviewer required by the phase-14 policy. The planning set was frozen at
-# BASE_COMMIT 901be5f; only the SHA-256 entry of this file in that report is refreshed below for the
-# status flip, with no conclusion or precondition edited. Product files under packages/** and apps/**
-# are now authorized within the IMPLEMENTATION_SCOPE below, starting with the red baseline and the D1
-# root-cause discrimination (tasks 1.1–1.4, 2.1).
-PHASE_STATUS: IMPLEMENTATION
+# PHASE_STATUS: VERIFICATION records that the corrective carrier fix-interior-edit-linebreak has
+# completed implementation (sections 1–4) and that §5.1–5.3 are green: parity 35 passed / 1 failed
+# (sole blocker UPSTREAM_PARSER_ORACLE_MISSING, no double flipped to compatible), pnpm verify gate
+# PASS with the single permitted oracle failure, openspec validate --all --strict 23 passed / 0 failed,
+# and OpenSpec verify (status) reports 4/4 artifacts complete. TESSERA-INTERIOR-EDIT-LINEBREAK moved to
+# the repaired record in docs/VERIFICATION-LEDGER.md. Per the PRE precondition, after this status flip
+# only the docs/phase-control/CURRENT_PHASE.md and tasks.md SHA-256 entries inside the existing gate
+# reports are refreshed (never a conclusion, precondition, gateStatus or another fingerprint); the POST
+# gate review is obtained fresh in §5.5.
+PHASE_STATUS: VERIFICATION
 # BASE_COMMIT is the commit immediately before the planning-set opening commit 73ecca3; every implementation
 # change stays inside the union of the two scope sections below relative to it.
 BASE_COMMIT: 901be5fa9f8f1113615870078d832b5c0b98937e

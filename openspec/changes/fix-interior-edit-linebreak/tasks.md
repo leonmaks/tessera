@@ -124,15 +124,15 @@ first use) — red transcripts stay even after green.
 
 ## 5. Parity boundary, full verification, gates and archive
 
-- [ ] 5.1 Parity boundary untouched. Verify: `pnpm test:parity` reports exactly one failure, Phase 03
+- [x] 5.1 Parity boundary untouched. Verify: `pnpm test:parity` reports exactly one failure, Phase 03
       `UPSTREAM_PARSER_ORACLE_MISSING`, no test double flipped to compatible.
-- [ ] 5.2 Full verification adds no new failure beyond that blocker. Verify: `pnpm verify`.
-- [ ] 5.3 Validate every OpenSpec item. Verify: `pnpm exec openspec validate --all --strict`.
-- [ ] 5.4 Run OpenSpec Verify for this change, set `PHASE_STATUS: VERIFICATION`, refresh only the
+- [x] 5.2 Full verification adds no new failure beyond that blocker. Verify: `pnpm verify`.
+- [x] 5.3 Validate every OpenSpec item. Verify: `pnpm exec openspec validate --all --strict`.
+- [x] 5.4 Run OpenSpec Verify for this change, set `PHASE_STATUS: VERIFICATION`, refresh only the
       `docs/phase-control/CURRENT_PHASE.md` SHA-256 entries in the existing gate reports (never a
       conclusion, precondition or `gateStatus`). Verify: `pnpm check:phase-gate` reports
       `GATE_STATUS: PASS`.
-- [ ] 5.5 Obtain the fresh read-only POST review (honest verbatim self-attestation, tier >=
+- [x] 5.5 Obtain the fresh read-only POST review (honest verbatim self-attestation, tier >=
       REVIEW_MODEL; ineligible passes are discarded, never re-worded) and write
       `evidence/post-implementation-gate.json` with executed commands, statuses, `parity`,
       preconditions, postconditions and archive eligibility. Verify: `pnpm phase:post` reports
