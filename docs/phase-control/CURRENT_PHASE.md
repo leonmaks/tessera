@@ -131,10 +131,26 @@
 # authorized; ACTIVE_CHANGE still names the archived Phase 14 change, so the machine phase-gate has
 # nothing runnable to check (check:phase-gate FAILs on "active OpenSpec change does not exist") — the
 # expected terminal end-of-roadmap state.
-ACTIVE_CHANGE: phase-14-rich-block-editor-core
-ACTIVE_PHASE: 14
-PHASE_STATUS: HANDOFF_REQUIRED
-BASE_COMMIT: 93ca900
+# On 2026-10-07 the operator chose the release-scope qualification path over the long-tail
+# upstream-qualification path, and control hands off to `qualify-release-scope-evidence` as the active
+# carrier with ACTIVE_PHASE CONTROL (cross-phase harness/evidence work; the CONTROL phase value and its
+# DeepSeek policy precedent is the archived `harden-phase-gates` change). The carrier closes the last red
+# executable gate — the `@electron-desktop` cross-shell acceptance, red since task 7.3 because
+# `tests/desktop/cross-shell.spec.ts` launches a Playwright-bundled Chromium that this host cannot download
+# (`%LOCALAPPDATA%\ms-playwright` holds only `.links`) — by resolving the web engine explicitly
+# (`TESSERA_BROWSER_CHANNEL`, default `msedge`, the mitigation already proven by `playwright.config.ts` for
+# `tests/e2e`) and failing loudly when no engine resolves instead of skipping. It additionally repairs the
+# evidence-documentation drift: `docs/COMPATIBILITY-MATRIX.md` still carries the 2026-09-15 note claiming zero
+# verified upstream parity fixtures while the ledger records three real `upstream-execution` rows
+# (`properties-classes`, `tasks-journals`, `query-engine`), and adds the missing Phase 10–14 sections plus a
+# per-level release-scope record. This carrier creates NO new upstream-execution evidence and relabels
+# NOTHING: `UPSTREAM_PARSER_ORACLE_MISSING` stays open and carried by the still-blocked
+# `restore-parser-oracle` planning handoff, and the recorded non-executable exits of Phases 08 and 10–14 stay
+# open exit gates. No implementation is authorized until this change records an eligible PRE PASS.
+ACTIVE_CHANGE: qualify-release-scope-evidence
+ACTIVE_PHASE: CONTROL
+PHASE_STATUS: PLANNING
+BASE_COMMIT: c56fa661fcba44b92d22c64f9f51bae651ce9a40
 IMPLEMENTATION_MODEL: DeepSeek-V4-Flash-0731-262k
 TEST_FIX_MODEL: DeepSeek-V4-Flash-0731-262k
 REVIEW_MODEL: DeepSeek-V4-Flash-0731-262k
@@ -151,35 +167,18 @@ NEXT_PHASE_ALLOWED: false
 ARCHIVE_ALLOWED: false
 MODEL_SWITCH_POLICY: single-model review policy (DeepSeek tier 3) — see operator-self-review-decision-2026-09-29.md
 
+# Scope for `qualify-release-scope-evidence` (ACTIVE_PHASE CONTROL), frozen at BASE_COMMIT c56fa66.
+# Deliberately narrow: this carrier repairs one desktop acceptance harness gate and the evidence
+# documentation. Product runtime packages are NOT in scope and must not be edited by this change.
 IMPLEMENTATION_SCOPE:
-- packages/domain/**
-- packages/editor-ui/**
-- packages/outliner/**
-- packages/parser/**
-- packages/import-export/**
-- packages/graph-worker/**
-- packages/graph-client/**
-- packages/graph-db/**
-- tests/**
-- package.json
-- pnpm-lock.yaml
-- vitest.config.ts
-- playwright.electron.config.ts
+- tests/desktop/**
+- .env.example
 
 PROCESS_CONTROL_SCOPE:
-- AGENTS.md
-- docs/PHASE-QUALITY-GATES.md
-- docs/workflow-models.md
+- docs/COMPATIBILITY-MATRIX.md
 - docs/phase-control/CURRENT_PHASE.md
 - docs/source-map.md
 - docs/VERIFICATION-LEDGER.md
-- docs/IMPLEMENTATION-ROADMAP.md
-- scripts/phase-quality-gate.mjs
-- docs/adr/0011-electron-desktop-runtime.md
-- openspec/specs/editor-ui/**
-- openspec/specs/outliner/**
-- openspec/specs/parser-references/**
-- openspec/changes/phase-14-rich-block-editor-core/**
-- openspec/changes/archive/2026-10-06-rich-block-editor/**
-- .github/workflows/ci.yml
-- .gigacode/settings.json
+- openspec/specs/compatibility-oracle/**
+- openspec/specs/repository-harness/**
+- openspec/changes/qualify-release-scope-evidence/**
