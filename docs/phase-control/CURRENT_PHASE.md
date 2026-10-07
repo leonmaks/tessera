@@ -32,38 +32,42 @@
 # `phase-10-plugin-compatibility` (Phase 10) was archived on 2026-10-07 after a
 # green machine phase:post (GATE_STATUS: PASS, archiveAllowed: true) under the
 # single-model policy; see openspec/changes/archive/2026-10-07-phase-10-plugin-compatibility/evidence/post-implementation-gate.json.
-# Control is now locked for handoff to Phase 11 (Desktop/CLI runtime). The next
-# phase SHALL NOT start automatically: it requires a separate handoff checkpoint
-# that opens the Phase 11 OpenSpec change and records a valid PRE PASS.
-ACTIVE_CHANGE: phase-10-plugin-compatibility
-ACTIVE_PHASE: 10
-PHASE_STATUS: HANDOFF_REQUIRED
-BASE_COMMIT: 0669757bb11f94b44a5fe3609e0f1924e4076f63
+#
+# On 2026-10-07 control hands off to `phase-11-desktop-cli-runtime` as the
+# active carrier for Phase 11 (Desktop/CLI runtime). The handoff planning
+# checkpoint (proposal, delta desktop-cli-runtime spec, design, tasks) is
+# committed; see
+# openspec/changes/phase-11-desktop-cli-runtime/evidence/handoff-pre-decision-2026-10-07.md.
+# No implementation is authorized until this change records an eligible PRE PASS.
+ACTIVE_CHANGE: phase-11-desktop-cli-runtime
+ACTIVE_PHASE: 11
+PHASE_STATUS: PLANNING
+BASE_COMMIT: 7800204c2a7668bd48e0bb0a98fc5c53bad3b97e
 IMPLEMENTATION_MODEL: DeepSeek-V4-Flash-0731-262k
 TEST_FIX_MODEL: DeepSeek-V4-Flash-0731-262k
 REVIEW_MODEL: DeepSeek-V4-Flash-0731-262k
 PRE_IMPLEMENTATION_GATE: REQUIRED
 POST_IMPLEMENTATION_GATE: REQUIRED
-# next-phase-allowed remains false: it is only set true by the separate handoff
-# checkpoint produced by the next phase's phase:pre gate (a valid PRE PASS for
-# the Phase 11 change). It is documented as a decision here, not yet granted.
+# next-phase-allowed is granted by this change's phase:pre gate (a valid PRE
+# PASS for phase-11-desktop-cli-runtime) as the handoff checkpoint. It is
+# documented as a decision here, not yet granted.
 NEXT_PHASE_ALLOWED: false
-# archive flag resets after the Phase 10 change was archived on 2026-10-07; it is
-# set true again only by the next active phase's POST gate.
+# archive flag is reset for the Phase 11 change; it is set true only by the
+# Phase 11 POST gate after implementation is qualified.
 ARCHIVE_ALLOWED: false
 MODEL_SWITCH_POLICY: single-model review policy (DeepSeek tier 3) — see operator-self-review-decision-2026-09-29.md
 
 IMPLEMENTATION_SCOPE:
-- packages/plugin-sdk/**
-- packages/plugin-host/**
-- packages/graph-client/**
-- packages/graph-worker/**
-- apps/web/**
+- packages/desktop-cli-runtime/**
+- packages/domain/**
+- packages/graph-db/**
+- apps/cli/**
 - apps/desktop/**
 - tests/**
 - package.json
 - pnpm-lock.yaml
 - vitest.config.ts
+- playwright.electron.config.ts
 
 PROCESS_CONTROL_SCOPE:
 - AGENTS.md
@@ -75,9 +79,9 @@ PROCESS_CONTROL_SCOPE:
 - docs/IMPLEMENTATION-ROADMAP.md
 - scripts/phase-quality-gate.mjs
 - docs/adr/0011-electron-desktop-runtime.md
-- openspec/specs/plugins/**
+- openspec/specs/desktop-cli-runtime/**
 - openspec/specs/complete-roadmap-features/**
-- openspec/changes/phase-10-plugin-compatibility/**
+- openspec/changes/phase-11-desktop-cli-runtime/**
 - openspec/changes/archive/2026-10-07-phase-10-plugin-compatibility/**
 - openspec/changes/complete-roadmap-features/**
 - .github/workflows/ci.yml
