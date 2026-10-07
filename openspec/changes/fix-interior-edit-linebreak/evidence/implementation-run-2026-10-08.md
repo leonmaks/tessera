@@ -248,3 +248,69 @@ byte-equal). Domain task 2.3 verification:
 Pre-existing assertions updated to the new paragraph-boundary encoding (representation change, operator
 approved): `tests/unit/rich-styles.test.ts` and `tests/unit/rich-roundtrip.test.ts` now reference the
 exported `PARAGRAPH_SEPARATOR`.
+
+## Section 3 — full-suite verification and test-isolation fix (tasks 3.1–3.4)
+
+### Task 3.1 — desktop cross-shell byte-exact tightening
+
+`tests/desktop/cross-shell.spec.ts` was already tightened earlier (interior-delete step asserts
+`await expect(block(page)).toHaveText('Hello orld\nagain')` and the compared moved block
+`expect(edited).toBe('Hello orld\nagain')` replacing the weaker `toContain('orld')` / `not.toContain('world')`
+/ `toContain('again')`). Verified from a clean build+package:
+
+```
+pnpm build:desktop && pnpm package:desktop && pnpm test:desktop
+Running 10 tests using 1 worker
+  ok 1-9 (client.spec.ts, incl. packaged offline restart)
+  ok 10 cross-shell: identical editing, history, movement, search, collapse and export (13.5s)
+  10 passed (50.6s)   exit 0
+```
+
+### Task 3.2 — interior-edit persisted reads made page-scoped (test-isolation fix); full e2e green
+
+Root cause of the full-suite interior-edit failures (Delete/Backspace matched a leftover block): the e2e
+suite shares ONE SQLite graph (`tests/e2e/global-setup.ts` sets a single `TESSERA_GRAPH_PATH` for all
+tests), and `POST /local/editor` returns `outliner.snapshot().blocks()` — ALL blocks graph-wide, not
+page-scoped. `persistedContent(page, 'Hello')` used `.find(b => b.content.startsWith('Hello'))` on that
+global array, so under the full suite it could match a "Hello…" block left by another test before the
+current block was written.
+
+Fix in `tests/e2e/interior-edit.spec.ts` (test-only, no production change):
+- `pageUuid(page, title)` resolves the uuid of the just-created page by its unique title from the snapshot.
+- `persistedContent(page, pageUuid, prefix)` now filters `b.page === pageUuid` first.
+- All four interior-edit tests capture `pageId` after `openPage` and thread it through every persisted read.
+DOM-block, activation, caret and `innerText` assertions were already page-scoped (the app renders only the
+current page) and are unchanged.
+
+`pnpm test:e2e` (full share-graph suite) — **exit 0**:
+
+```
+Running 18 tests using 1 worker
+  ok 6-9 interior-edit (Delete / Backspace / Insert / recommit) — previously failing Delete/Backspace now green
+  ok 15-19 working-editor incl. "edit, indent, collapse/expand, reload and history" (no flake this run)
+  16 passed, 1 flaky (journal "Today opens" — pre-existing add-block timing race, retry #1 passed), 1 skipped
+  (backlink panel: skipped for the open oracle), exit 0
+```
+
+The only non-green results are (a) a pre-existing `journal.spec.ts` add-block timing flake that auto-retried
+to green (line 32 `.toHaveCount(before + 1)` after clicking "Добавить блок") — unrelated to interior-edit and
+not modified by this change — and (b) the known `UPSTREAM_PARSER_ORACLE_MISSING` skip. Exit code is 0.
+
+### Task 3.3 — full unit + property green (only the permitted oracle blocker red)
+
+`pnpm test:property` — **22 passed / 15 files, exit 0** (zero failures; the D2 lossless invariant over
+arbitrary plain-text documents is green).
+`pnpm test` (full vitest: unit + property + contract + parity) — **288 passed / 1 failed / 289 tests across
+94 files**. The single failure is the permitted `UPSTREAM_PARSER_ORACLE_MISSING` carried by the non-active
+`restore-parser-oracle` handoff (Phase 03 parity blocker), verbatim:
+`tests/parity/parser-references.test.ts › executes the same parser fixture against the pinned upstream
+provider — Error: UPSTREAM_PARSER_ORACLE_MISSING`. `rich-document-roundtrip.test.ts` is 7/7 green with the
+new encoding; `rich-styles`/`rich-roundtrip` carry the operator-approved separator and are green.
+
+### Task 3.4 — BDD shipped-surface green (tasks 1.1 + 2.3 acceptances executed)
+
+`pnpm test:bdd` — **108 scenarios passed / 389 steps passed / exit 0** (up from the red baseline's
+106 passed + 2 failed). The two `@editor-ui` scenarios ("Interior delete removes exactly one character" /
+"Recommit without edits preserves block content" in `editor.feature`) now pass; their anti-starvation step
+spawned the interior-edit e2e on the `interior-edit:` grep (which proves the named scenario truly executed
+and was not renamed away). Task 1.1 is complete.

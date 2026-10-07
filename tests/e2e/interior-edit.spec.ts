@@ -15,10 +15,27 @@ const edited = (page: import('@playwright/test').Page) =>
     (await fetch('/local/editor', { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: 'null' }))
       .json());
 
-/** Reads the persisted plain-text content of the block whose content starts with a given fragment. */
-const persistedContent = async (page: import('@playwright/test').Page, prefix: string) => {
+/**
+ * Reads the persisted plain-text content of the block on the page identified by `pageUuid` whose
+ * content starts with the given fragment. The snapshot served by POST /local/editor is graph-wide
+ * (outliner.snapshot() returns every block), and the e2e suite shares ONE SQLite graph across all
+ * tests, so reads MUST be scoped to the current page or a leftover block from any other test can
+ * be matched instead.
+ */
+const persistedContent = async (page: import('@playwright/test').Page, pageUuid: string, prefix: string) => {
   const reply = editorReplySchema.parse(await edited(page));
-  return reply.snapshot.blocks.find((b) => b.content.startsWith(prefix))?.content ?? '<absent>';
+  return reply.snapshot.blocks.find((b) => b.page === pageUuid && b.content.startsWith(prefix))?.content ?? '<absent>';
+};
+
+/**
+ * Resolves the uuid of the page whose title equals `title` (created by openPage with a unique
+ * title), so persisted-content assertions can be scoped to the page under edit.
+ */
+const pageUuid = async (page: import('@playwright/test').Page, title: string) => {
+  const reply = editorReplySchema.parse(await edited(page));
+  const found = reply.snapshot.pages.find((p) => p.content === title);
+  if (!found) throw new Error(`page "${title}" not found in snapshot`);
+  return found.uuid;
 };
 
 const block = (page: import('@playwright/test').Page, index = 0) => page.locator('[data-block]').nth(index);
@@ -56,7 +73,9 @@ async function openPage(page: import('@playwright/test').Page, title: string) {
 
 test('interior-edit: an interior Delete removes exactly one character with no extra line break', async ({ page }) => {
   test.setTimeout(180_000);
-  await openPage(page, `InteriorDelete ${Date.now()}`);
+  const title = `InteriorDelete ${Date.now()}`;
+  await openPage(page, title);
+  const pageId = await pageUuid(page, title);
   const editor = await activate(page, 0);
   await editor.pressSequentially('Hello world');
   await editor.press('Enter');
@@ -64,7 +83,7 @@ test('interior-edit: an interior Delete removes exactly one character with no ex
   await commit(page, editor);
   // Persisted before the interior edit: two lines inside the same block (byte-pinned from green output —
   // the fixed build carries no trailing hardBreak, so there is no trailing "\n").
-  expect(await persistedContent(page, 'Hello')).toBe('Hello world\nagain');
+  expect(await persistedContent(page, pageId, 'Hello')).toBe('Hello world\nagain');
 
   // Second pass: prove interior caret (offset 6 of the first line) and delete the 'w'.
   const editor2 = await activate(page, 0);
@@ -76,13 +95,15 @@ test('interior-edit: an interior Delete removes exactly one character with no ex
   await commit(page, editor2);
 
   // Exactly the character is gone; NO line break appeared at the edit position.
-  expect(await persistedContent(page, 'Hello')).toBe('Hello orld\nagain');
+  expect(await persistedContent(page, pageId, 'Hello')).toBe('Hello orld\nagain');
   await expect(block(page)).toHaveText('Hello orld\nagain');
 });
 
 test('interior-edit: an interior Backspace removes exactly one character with no extra line break', async ({ page }) => {
   test.setTimeout(180_000);
-  await openPage(page, `InteriorBackspace ${Date.now()}`);
+  const title = `InteriorBackspace ${Date.now()}`;
+  await openPage(page, title);
+  const pageId = await pageUuid(page, title);
   const editor = await activate(page, 0);
   await editor.pressSequentially('Hello world');
   await editor.press('Enter');
@@ -98,13 +119,15 @@ test('interior-edit: an interior Backspace removes exactly one character with no
   await editor2.press('Backspace');
   await commit(page, editor2);
 
-  expect(await persistedContent(page, 'Hello')).toBe('Hello orld\nagain');
+  expect(await persistedContent(page, pageId, 'Hello')).toBe('Hello orld\nagain');
   await expect(block(page)).toHaveText('Hello orld\nagain');
 });
 
 test('interior-edit: a plain insertion at an interior caret persists exactly the edited text', async ({ page }) => {
   test.setTimeout(180_000);
-  await openPage(page, `InteriorInsert ${Date.now()}`);
+  const title = `InteriorInsert ${Date.now()}`;
+  await openPage(page, title);
+  const pageId = await pageUuid(page, title);
   const editor = await activate(page, 0);
   await editor.pressSequentially('Hello world');
   await editor.press('Enter');
@@ -120,23 +143,25 @@ test('interior-edit: a plain insertion at an interior caret persists exactly the
   await editor2.type(',');
   await commit(page, editor2);
 
-  expect(await persistedContent(page, 'Hello')).toBe('Hello ,world\nagain');
+  expect(await persistedContent(page, pageId, 'Hello')).toBe('Hello ,world\nagain');
   await expect(block(page)).toHaveText('Hello ,world\nagain');
 });
 
 test('interior-edit: recommitting an unchanged block preserves persisted content byte-for-byte', async ({ page }) => {
   test.setTimeout(180_000);
-  await openPage(page, `Reopen ${Date.now()}`);
+  const title = `Reopen ${Date.now()}`;
+  await openPage(page, title);
+  const pageId = await pageUuid(page, title);
   const editor = await activate(page, 0);
   await editor.pressSequentially('Hello world');
   await editor.press('Enter');
   await editor.pressSequentially('again');
   await commit(page, editor);
-  const before = await persistedContent(page, 'Hello');
+  const before = await persistedContent(page, pageId, 'Hello');
 
   // Re-activate and commit again without any edit.
   const editor2 = await activate(page, 0);
   await commit(page, editor2);
 
-  expect(await persistedContent(page, 'Hello')).toBe(before);
+  expect(await persistedContent(page, pageId, 'Hello')).toBe(before);
 });

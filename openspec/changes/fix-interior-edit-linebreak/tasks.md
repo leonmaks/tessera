@@ -98,27 +98,27 @@ first use) — red transcripts stay even after green.
 
 ## 3. Neighbouring suites and driver tightening
 
-- [ ] 3.1 Tighten `tests/desktop/cross-shell.spec.ts`: replace the degradation-tolerant interior-edit
+- [x] 3.1 Tighten `tests/desktop/cross-shell.spec.ts`: replace the degradation-tolerant interior-edit
       assertions (`toContain('orld')` / `not.toContain('world')`) with byte-exact equality on the pinned
       clean content for both shells; keep all six compared intents untouched.
       Verify: `pnpm build:desktop && pnpm package:desktop && pnpm test:desktop` — zero failures.
-- [ ] 3.2 Full e2e suite stays green (the pre-existing Control+Home/Delete case in
+- [x] 3.2 Full e2e suite stays green (the pre-existing Control+Home/Delete case in
       `tests/e2e/working-editor.spec.ts` included). Verify: `pnpm test:e2e` zero failures.
-- [ ] 3.3 Full unit and property suites green with the new files; the only allowed remaining failure
+- [x] 3.3 Full unit and property suites green with the new files; the only allowed remaining failure
       anywhere stays the recorded `UPSTREAM_PARSER_ORACLE_MISSING`. Verify: `pnpm test` (single failure =
       that blocker) and `pnpm test:property` zero failures.
-- [ ] 3.4 Close the BDD gate from 1.1. Verify: `pnpm test:bdd` zero failures with the desktop and
+- [x] 3.4 Close the BDD gate from 1.1. Verify: `pnpm test:bdd` zero failures with the desktop and
       interior-edit acceptances actually executed (`Running 1 test` lines in evidence).
 
 ## 4. Evidence and documentation closure
 
-- [ ] 4.1 Close `TESSERA-INTERIOR-EDIT-LINEBREAK` in `docs/VERIFICATION-LEDGER.md`: move it from the
+- [x] 4.1 Close `TESSERA-INTERIOR-EDIT-LINEBREAK` in `docs/VERIFICATION-LEDGER.md`: move it from the
       open-findings table to the repaired record naming the fix commits and executed commands/counts
       (re-measured, never quoted from this tasks file), state explicitly that previously-persisted
       degraded content is deliberately NOT rewritten and why; leave `TESSERA-RICH-BLOCK-KEYBOARD` and
       `TESSERA-LOCAL-COLLAPSE` untouched. Verify: `pnpm check:specs` OK and the ledger's quoted numbers
       equal the section 3/5 transcripts.
-- [ ] 4.2 Confirm no overstatement anywhere: L5 row in `docs/COMPATIBILITY-MATRIX.md` still reads
+- [x] 4.2 Confirm no overstatement anywhere: L5 row in `docs/COMPATIBILITY-MATRIX.md` still reads
       `compatible: false` / `evidence: test-double` naming both deviations; this fix creates no parity
       evidence. Verify: the matrix lines reviewed against the executed parity output of 5.1.
 

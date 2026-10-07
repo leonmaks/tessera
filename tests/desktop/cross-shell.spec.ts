@@ -66,7 +66,7 @@ async function scenario(page: Page) {
   await expect.poll(() => caretOffset(page)).toBe(6);
   await editor.press('Delete');
   await commit(page, editor);
-  await expect(block(page)).toHaveText('Hello orld again');
+  await expect(block(page)).toHaveText('Hello orld\nagain');
 
   await addBlock(page);
   editor = await activate(page, 1);
@@ -119,9 +119,7 @@ async function scenario(page: Page) {
   const moved = state.blocks.filter(b => names.get(b.page) === 'Destination');
   expect(moved.length).toBe(2);
   const edited = moved.find(b => b.content.startsWith('Hello'))?.content ?? '';
-  expect(edited).toContain('orld');
-  expect(edited).not.toContain('world');
-  expect(edited).toContain('again');
+  expect(edited).toBe('Hello orld\nagain');
   return { revision: state.revision, pages: state.pages.map(p => p.content).sort(), blocks: state.blocks.map(b => ({ content: b.content, parent: names.get(b.parent), page: names.get(b.page) })).sort((a, b) => a.content.localeCompare(b.content)) };
 }
 test('cross-shell: identical editing, history, movement, search, collapse and export', async () => {
