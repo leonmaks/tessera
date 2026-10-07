@@ -115,8 +115,10 @@ Rich block editor core carried by `phase-14-rich-block-editor-core` over the Pha
 
 ## Cross-phase release-scope qualification — 2026-10-07
 
-`qualify-release-scope-evidence` (control phase, no product code) closed the last red executable gate and
-corrected the drift between this document and the ledger:
+`qualify-release-scope-evidence` (control phase, no product code) closed the last acceptance gate that was red
+on this host for an environment reason — the desktop cross-shell case — and corrected the drift between this
+document and the ledger. It closed no compatibility gate: `pnpm test:parity` is still red by the one recorded
+`UPSTREAM_PARSER_ORACLE_MISSING` failure, which stays open below:
 
 - the desktop cross-shell acceptance now resolves its web engine explicitly (`TESSERA_BROWSER_CHANNEL`,
   default `msedge`, printed together with the launched `browser.version()`) and fails loudly when no engine

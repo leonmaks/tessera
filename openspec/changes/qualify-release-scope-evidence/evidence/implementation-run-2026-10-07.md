@@ -241,4 +241,34 @@ Two smaller points from the same discarded pass were also fixed because they wer
 fail-loud scenario as "Missing engine fails the acceptance" where the delta names it **"No engine is resolvable"**,
 and the ledger's `pnpm test:property` row had no transcript behind it, which section 5.2b now supplies.
 
+### Second attempt — also honestly below threshold
+
+A second fresh read-only pass (`reviewSession` proposal
+`gigacode-fresh-read-only-post-review-2026-10-07-qualify-release-scope-evidence-atlas`) again honestly
+self-attested a Qwen-family class with no attestable serving id — tier 2, still below `REVIEW_MODEL` tier 3 — so it
+too is **discarded as gate evidence** and is not booked. It reported no MUST-FIX and independently re-verified scope,
+PRE-report integrity (exactly two SHA-256 lines changed since booking, both matching live files), the anti-weakening
+checks and the number agreement across ledger/evidence/control record/matrix.
+
+Three of its nice-to-have points were wording accuracy and were applied:
+
+- `docs/COMPATIBILITY-MATRIX.md` said this change "closed the last red executable gate". Literally wrong —
+  `pnpm test:parity` is an executable gate that is still red. The sentence now says it closed the last acceptance
+  gate that was red on this host for an environment reason and closed no compatibility gate.
+- `docs/source-map.md` claimed "byte-for-byte exported-Markdown equality". The assertion is
+  `readFileSync(…, 'utf8')` plus strict string equality, so the wording now describes exactly that instead of a raw
+  byte compare. The stricter phrase survives only in the frozen planning text (`tasks.md` 2.4, design D6), which no
+  longer matches the delivered assertion — recorded here rather than silently kept.
+- The task 2.2 command-form deviation must be repeated in the POST report so it cannot read as "exact command
+  executed"; it is restated here and will be carried into that report.
+
+One structural point is recorded as a residual, not acted on, because it lies outside this change's scope:
+`scripts/phase-quality-gate.mjs:81` classifies a reviewer by a regex over a self-attested string, which no artifact
+can verify — the same weakness this phase has exercised twice by receiving honest below-threshold attestations.
+
+The blocker for task 5.5 is therefore not the implementation: on this host every fresh read-only subagent pass so far
+self-reports a Qwen-family class, and no eligible (tier ≥ 3) POST review has been obtainable from this session.
+
+
+
 

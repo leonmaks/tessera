@@ -177,10 +177,11 @@ variable affects only `tests/desktop/cross-shell.spec.ts`.
 Why the comparison stays honest: the acceptance compares the Electron shell against a web page, and Electron *is*
 a Chromium build, so driving the web side with installed Edge keeps both sides inside the Chromium family. The
 scenario asserts public outcomes through the same `/local/editor` read in both shells — normalized block
-content/parent/page membership without UUIDs, collapse revision equality, full-state deep equality and byte-for-byte
-exported-Markdown equality — so substituting the engine changes nothing that it compares, and it created **no**
-parity evidence: `tests/parity/editor-ui.test.ts` still reports `compatible: false` (`evidence: test-double`) and no
-upstream adapter became executable.
+content/parent/page membership without UUIDs, collapse revision equality, full-state deep equality and exported
+Markdown compared as exactly equal UTF-8 text (`readFileSync(…, 'utf8')` plus strict string equality, which is what
+the scenario asserts rather than a raw byte compare) — so substituting the engine changes nothing that it compares,
+and it created **no** parity evidence: `tests/parity/editor-ui.test.ts` still reports `compatible: false`
+(`evidence: test-double`) and no upstream adapter became executable.
 
 Override path: set `TESSERA_BROWSER_CHANNEL=chromium` to force the bundled engine once
 `pnpm exec playwright install chromium` succeeds, or point the variable at another installed Chromium-family build.
