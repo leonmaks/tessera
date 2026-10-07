@@ -64,11 +64,12 @@ free of graph access.
   scenarios for inner list markers staying block content (not graph blocks), code
   fences producing no block/backlink, opaque unknown-node survival across
   save/restart, and logical-selection restoration.
-- **Modified** `openspec/specs/editor-ui/spec.md` main spec gains ADDED
-  requirements for opaque persistence, core-codec losslessness and logical
-  selection mapping. `openspec/specs/parser-references/spec.md` gains an ADDED
-  requirement pinning that inner list/code markers stay block content, never graph
-  blocks.
+- **Modified** `docs/specs delta` (in this change): `openspec/specs/editor-ui/spec.md` main spec gains ADDED
+  requirements (applied after a successful POST via archive sync) for opaque
+  persistence, core-codec losslessness and logical selection mapping.
+  `openspec/specs/parser-references/spec.md` gains an ADDED requirement pinning
+  that inner list/code markers stay block content, never graph blocks. The delta
+  specs live under this change's `specs/` and are synced to main only on archive.
 
 ## Capabilities
 

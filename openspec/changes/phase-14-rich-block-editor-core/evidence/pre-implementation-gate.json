@@ -1,0 +1,29 @@
+{
+  "gateStatus": "PASS",
+  "changeName": "phase-14-rich-block-editor-core",
+  "phase": "14",
+  "reviewerContext": "fresh-read-only",
+  "reviewSession": "gigacode-fresh-read-only-self-review-2026-10-07-phase-14-rich-block-editor-core-pre",
+  "reviewerModel": "DeepSeek-V4-Flash-0731-262k",
+  "implementationModel": "DeepSeek-V4-Flash-0731-262k",
+  "reviewedArtifacts": {
+    "openspec/changes/phase-14-rich-block-editor-core/.openspec.yaml": "720b3de6231f9647898feba395449b03234e0c4fa3bd4ce47fc3bb341b0f16d6",
+    "openspec/changes/phase-14-rich-block-editor-core/proposal.md": "ee8a07232841f4a66f8a9bff8a4bb375d8bad0f3401213ad7b3a4e8e7e2a96ba",
+    "openspec/changes/phase-14-rich-block-editor-core/design.md": "220b1064a5da22b6e71326163420d1748ad936dca7f82ff24455278159e2b7ae",
+    "openspec/changes/phase-14-rich-block-editor-core/tasks.md": "843a075c67ac23fdeb4b17218420b29cbcb36a50848762dd400a93c132ff68ed",
+    "openspec/changes/phase-14-rich-block-editor-core/specs/editor-ui/spec.md": "2ce8bede7bd3508af9b81ceeecb975915fe67b2b4e09892c52fe904eaab767c3",
+    "openspec/changes/phase-14-rich-block-editor-core/specs/parser-references/spec.md": "9f56e48be1cdb3f49d9de922b8a7212424a8a98db706767b22fd274b21e96752",
+    "docs/phase-control/CURRENT_PHASE.md": "19fe107c15657f1fa7464ff3e79179ccaffbce3c6a26de115bd66cc3bd9993ab"
+  },
+  "preconditions": [
+    "Active change is phase-14-rich-block-editor-core, ACTIVE_PHASE 14, PHASE_STATUS PLANNING, BASE_COMMIT frozen at 93ca900; openspec validate phase-14-rich-block-editor-core --strict valid; check:phase-gate PASS.",
+    "Operator-approved roadmap extension on 2026-10-07 adds Phase 14 (rich block editor core, J01 contract delta) over the already-delivered Phase 07 rich-block-editor; no implementation is authorized until this PRE PASS records it. The phase gate script and model matrix were extended with Phase 14 (primary Qwen, test/fix DeepSeek, review DeepSeek); current DeepSeek tier 3 satisfies every bound and no MODEL_SWITCH_REQUIRED.",
+    "Narrow honest delta verified against the codebase: (a) unknown future rich nodes currently rejected by the strict richDocumentSchema (z.strictObject) become opaque-preserved; (b) core codec round-trip losslessness becomes a tested contract; (c) logical selection/focus mapping by block ID + position becomes contractually pinned; (d) inner list markers and code fences stay block content, never graph blocks. Plan does not re-create Phase 07 rich content.",
+    "Authority preserved: the plan keeps the RPC boundary at block.content.set as the sole gate and the graph worker as the only authority; no UI/editor/plugin path gains raw graph writes.",
+    "Intentional behaviour change recorded: design.md D1 overturns the Phase 07 strict unknown-node rejection to opaque retention as a documented compatibility deviation, while strict validation of known core structure (non-doc root, out-of-range heading, columns>24) is retained; the two existing tests pinning rejection are explicitly updated in tasks 2.1. No existing guardrail is weakened.",
+    "Fail-first order correct: tasks 1.x add BDD/unit/property red tests (rich-opaque, rich-roundtrip, editor-selection-mapping) before code; tasks 2.x/3.x implement; tasks 4.x add delta specs and run verify/parity/validate and the PRE/POST gates. Executable commands are named for every verify.",
+    "Delta specs correctly live under this change's specs/ and are synced to the editor-ui/parser-references main specs only on archive (proposal wording clarified to remove ambiguity); openspec validate --strict passes.",
+    "Parity honest: no runnable pinned upstream editor adapter exists for rich blocks; editor-ui rich behavior stays compatible:false/test-double and is not claimed as upstream execution.",
+    "Scope discipline verified: the handoff commit e515163 touches only PROCESS_CONTROL_SCOPE (docs/IMPLEMENTATION-ROADMAP.md, docs/PHASE-QUALITY-GATES.md, docs/phase-control/CURRENT_PHASE.md, scripts/phase-quality-gate.mjs, openspec/changes/phase-14-rich-block-editor-core/**); no out-of-scope file; IMPLEMENTATION_SCOPE covers packages/domain/**, packages/editor-ui/**, packages/outliner/**, tests/** for the implementation phase."
+  ]
+}
