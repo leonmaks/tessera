@@ -13,7 +13,7 @@
 
 ## 4. Invariant and boundary property coverage
 
-- [ ] 4.1 Add a fast-check property asserting the CLI client and the new control routes never cause graph mutation or expose a raw database handle across arbitrary client/route call sequences. Verify with `pnpm test -- tests/property/desktop-route-safety.test.ts` and `pnpm check:boundaries`.
+- [x] 4.1 Add a fast-check property asserting the CLI client and the new control routes never cause graph mutation or expose a raw database handle across arbitrary client/route call sequences. Verify with `pnpm test -- tests/property/desktop-route-safety.test.ts` and `pnpm check:boundaries`.
 
 ## 5. Parity and non-executable upstream boundary
 
