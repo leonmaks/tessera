@@ -29,12 +29,15 @@ first use) — red transcripts stay even after green.
       for the archive sync only. `restore-parser-oracle` stays the non-active planning handoff it is.
       Verify: `pnpm check:phase-gate` reports no control-field or scope finding beyond what the PRE
       booking expects, and `pnpm exec openspec validate --all --strict` stays valid.
-- [ ] 0.2 Obtain the fresh read-only PRE review whose reviewer honestly self-attests its class verbatim
+- [x] 0.2 Obtain the fresh read-only PRE review whose reviewer honestly self-attests its class verbatim
       (tier >= REVIEW_MODEL DeepSeek tier 3; an ineligible pass is discarded and re-run, never
       re-labelled), write `evidence/pre-implementation-gate.json` fingerprinting the frozen planning set
       (proposal/design/tasks/spec delta + CURRENT_PHASE.md) and this change's scope union against
       `BASE_COMMIT`, then move to `PHASE_STATUS: IMPLEMENTATION` refreshing only that fingerprint entry.
-      Verify: `pnpm phase:pre` reports `GATE_STATUS: PASS`.
+      Verify: `node scripts/phase-quality-gate.mjs --pre` reports `GATE_STATUS: PASS` while the record is
+      still PLANNING (the PRE gate validates the report against PHASE_STATUS=PLANNING), then after the
+      status flip `node scripts/phase-quality-gate.mjs --audit` reports `GATE_STATUS: PASS` and the
+      worktree diff against `BASE_COMMIT` stays inside the frozen scope union.
 
 ## 1. Red baseline: BDD and failing tests before any production edit
 

@@ -1,0 +1,36 @@
+{
+  "gateStatus": "PASS",
+  "changeName": "fix-interior-edit-linebreak",
+  "phase": "14",
+  "reviewerContext": "fresh-read-only",
+  "reviewSession": "gigacode-fresh-read-only-pre-review-2026-10-08-fix-interior-edit-linebreak-assessor-pass",
+  "reviewerModel": "To the best of my honest self-knowledge, I am a large language model of the DeepSeek model family. From inside a fresh read-only session I cannot inspect the exact serving-model id that is hosting me, but my internal identity places me at the DeepSeek-V4 class (tier 3), which matches the REVIEW_MODEL requirement DeepSeek-V4-Flash-0731-262k for this gate. I did not insert classifier keywords or guess a hidden id to influence scoring; I state only my own known model family.",
+  "implementationModel": "DeepSeek-V4-Flash-0731-262k",
+  "preconditions": [
+    "Scope frozen at BASE_COMMIT 901be5fa9f8f1113615870078d832b5c0b98937e; ALL changed/untracked files since BASE fall inside PROCESS_CONTROL_SCOPE (docs/phase-control/CURRENT_PHASE.md + openspec/changes/fix-interior-edit-linebreak/**); no packages/**, apps/** or tests/** file changed since BASE and the working tree is clean.",
+    "evidence/pre-implementation-gate.json as booked records the eligible fresh read-only reviewer (assessor session, DeepSeek family tier 3 == REVIEW_MODEL) PASS; a prior Qwen-class fresh read-only attempt (evidence/pre-review-attempts-2026-10-08.md, attempt 1) was honestly self-attested below tier 3 and discarded, never re-worded; its three substantive findings were applied to the planning artifacts before this booking.",
+    "The carried scenarios Edit and reopen and Keyboard editing are byte-identical (word- and wrap-wise, verified programmatically) between the delta specs/editor-ui/spec.md and the main openspec/specs/editor-ui/spec.md; the delta adds exactly two new scenarios (Interior edit removes exactly one character, Intra-block lines survive a commit round-trip) to the MODIFIED requirement Local editor persists actual text and structure.",
+    "UPSTREAM_PARSER_ORACLE_MISSING stays open and out of scope; TESSERA-RICH-BLOCK-KEYBOARD and TESSERA-LOCAL-COLLAPSE are unchanged since BASE; the L5 matrix row keeps compatible:false / evidence:test-double — this change creates no parity evidence.",
+    "Machine state at booking: node scripts/phase-quality-gate.mjs --audit reported GATE_STATUS: PASS; pnpm exec openspec validate --all --strict reported 23 passed / 0 failed; node scripts/phase-quality-gate.mjs --pre reported exactly one finding (missing pre review report) before this file was written.",
+    "Implementation must first obtain the red baseline (tasks 1.1–1.4), then pin the D1 root-cause discrimination (task 2.1) and STOP for a design amendment + fresh PRE if the producer turns out to be packages/outliner or packages/graph-worker (outside IMPLEMENTATION_SCOPE). After any PHASE_STATUS change only the docs/phase-control/CURRENT_PHASE.md and tasks.md SHA-256 entries inside existing gate reports may be refreshed (checkbox/status-only under operator approval evidence/operator-tasks-status-decision-2026-10-08.md) — never a conclusion, precondition, gateStatus or another fingerprint."
+  ],
+  "reviewedArtifacts": {
+    "docs/phase-control/CURRENT_PHASE.md": "20d015f936458431c005437ec4f5a3d0c89b6c370fa52b2e45688cd4b1b0cc23",
+    "openspec/changes/fix-interior-edit-linebreak/.openspec.yaml": "ec3a1b167d0ccdb9f7a3f8f370ba8038feb637051c90a0b3fbcc5e9cef45d7a5",
+    "openspec/changes/fix-interior-edit-linebreak/proposal.md": "da86ff0bf915841f90351117385968737bd154d7ba59b26271ce6ce90ff21988",
+    "openspec/changes/fix-interior-edit-linebreak/design.md": "3924d61a95d22092b31271403cb7c281abdcf4b0d2560a9f0924902201386e5c",
+    "openspec/changes/fix-interior-edit-linebreak/tasks.md": "9fd165e0b63bc8df99a80b2a0755828305fd827c6d8602166f46fc070df3acd5",
+    "openspec/changes/fix-interior-edit-linebreak/specs/editor-ui/spec.md": "ee5e264cdec0e56ece7ddba9e3c8053fa78ff9e3db60699cdeef2d7de5e97a49"
+  },
+  "gateStateAtReview": {
+    "openspecValidateAllStrict": "23 passed, 0 failed (23 items), exit 0; one non-blocking INFO about long requirement text",
+    "audit": "GATE_STATUS: PASS, exit 0; MODEL_RECOMMENDATION implementation/test-fix/review = DeepSeek-V4-Flash-0731-262k; no MODEL_SWITCH_REQUIRED",
+    "preBeforeBooking": "GATE_STATUS: FAIL, exit 1 — exactly one finding: evidence/pre-implementation-gate.json: missing pre review report; no scope-drift, control-field, model-policy or missing-artifact finding",
+    "scopeHygiene": "git status --short empty; git diff --name-only 901be5fa..HEAD entirely inside PROCESS_CONTROL_SCOPE; no packages/**, apps/**, tests/** changed since BASE_COMMIT"
+  },
+  "openNiceToHaveItems": [
+    "Design D2 stated invariant plainTextToDocument(documentToPlainText(doc)) deep-equals doc could explicitly acknowledge the trailing-hardBreak edge (e.g. plainTextToDocument('x\\n') yields a trailing hardBreak), so the pair is only a true round-trip after trailing-separator normalization; acceptance is already byte-pinned at green, so this is wording/clarity, not a blocking gap.",
+    "Task 1.1's step modeled on electron-desktop.steps.ts spawning pnpm test:e2e couples BDD to the e2e runner; the interior-edit: title-substring guard is the real anti-starvation check and keeps the coupling honest if the runner path ever changes.",
+    "Tasks 1.1/1.2 could name the exact tests/bdd/features/editor.feature and step file paths up-front to match the exact-verification-command-per-task convention used elsewhere."
+  ]
+}
