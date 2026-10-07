@@ -30,7 +30,7 @@
 # and `openspec/changes/phase-10-plugin-compatibility/evidence/handoff-pre-decision-2026-10-07.md`.
 ACTIVE_CHANGE: phase-10-plugin-compatibility
 ACTIVE_PHASE: 10
-PHASE_STATUS: PLANNING
+PHASE_STATUS: VERIFICATION
 BASE_COMMIT: 0669757bb11f94b44a5fe3609e0f1924e4076f63
 IMPLEMENTATION_MODEL: DeepSeek-V4-Flash-0731-262k
 TEST_FIX_MODEL: DeepSeek-V4-Flash-0731-262k
@@ -42,7 +42,10 @@ POST_IMPLEMENTATION_GATE: REQUIRED
 # phase-10-plugin-compatibility). It is documented as a decision here, not yet
 # granted.
 NEXT_PHASE_ALLOWED: false
-ARCHIVE_ALLOWED: false
+# archive is now allowed: phase-10-plugin-compatibility POST gate passed on
+# 2026-10-07 (GATE_STATUS: PASS) after a fresh read-only POST review; see
+# openspec/changes/phase-10-plugin-compatibility/evidence/post-implementation-gate.json.
+ARCHIVE_ALLOWED: true
 MODEL_SWITCH_POLICY: single-model review policy (DeepSeek tier 3) — see operator-self-review-decision-2026-09-29.md
 
 IMPLEMENTATION_SCOPE:
