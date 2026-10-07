@@ -161,6 +161,15 @@
 # operator decision of 2026-10-07 recorded the finding without repair and required exactly this dedicated
 # product change; the defect was re-confirmed live on 901be5f during planning (interior Delete at a
 # DOM-proven caret persists an extra line break; byte-exact transcripts in the change proposal).
+# `fix-interior-edit-linebreak` was archived on 2026-10-08 after a green machine phase:post
+# (GATE_STATUS: PASS, archiveAllowed: true) under the single-model policy; see
+# openspec/changes/archive/2026-10-08-fix-interior-edit-linebreak/evidence/post-implementation-gate.json.
+# The editor-ui spec synced ~1 modified (the MODIFIED `Local editor persists actual text and structure`
+# requirement now carries both new scenarios); the `Keyboard editing` scenario stayed intact. The change
+# closed `TESSERA-INTERIOR-EDIT-LINEBREAK` in the ledger's repaired-findings record (fix 5222c03, red
+# baseline 4d45b2c). The end-of-roadmap terminal FAIL state now resumes — ACTIVE_CHANGE naming the archived
+# change — and is unrepaired per the established terminal-state rule; `restore-parser-oracle` remains the
+# only planning handoff, carrying `UPSTREAM_PARSER_ORACLE_MISSING`.
 ACTIVE_CHANGE: fix-interior-edit-linebreak
 # ACTIVE_PHASE "14" names the roadmap surface of the defect — the Phase 14 rich-block editor core
 # (intra-block editing over the canonical rich document). This does NOT reopen the archived Phase 14 carrier

@@ -137,7 +137,7 @@ first use) — red transcripts stay even after green.
       `evidence/post-implementation-gate.json` with executed commands, statuses, `parity`,
       preconditions, postconditions and archive eligibility. Verify: `pnpm phase:post` reports
       `GATE_STATUS: PASS`.
-- [ ] 5.6 Archive so the MODIFIED `Local editor persists actual text and structure` requirement (with
+- [x] 5.6 Archive so the MODIFIED `Local editor persists actual text and structure` requirement (with
       both new scenarios) syncs into `openspec/specs/editor-ui/spec.md`; after sync re-read that file
       and confirm the new scenarios are present and the `Keyboard editing` scenario is intact verbatim.
       `check:phase-gate` afterwards reports only the terminal-state finding that `ACTIVE_CHANGE` names an
