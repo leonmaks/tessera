@@ -66,3 +66,20 @@ Upstream differential corpus executed (`upstream-execution` evidence, reproducib
 ## Phase 09 release-gate close-out — 2026-10-07
 
 Task 9.3 decision (`complete-roadmap-features`): the change is **not archived and remains ACTIVE**. All of its tasks.md items are now `[x]` (section 5 evidence was confirmed against the archived `working-editor`, `electron-desktop-client` and `import-export` changes rather than new work), but `docs/phase-control/CURRENT_PHASE.md` records `ARCHIVE_ALLOWED: false` / `NEXT_PHASE_ALLOWED: false`, and two environment blockers remain unresolved as gates: Phase 03 `UPSTREAM_PARSER_ORACLE_MISSING` and the `cross-shell.spec.ts` chromium dependency. No test was weakened or deleted; the unresolved gates stay preserved as evidence. The change therefore stays active until those blockers are resolved, after which a fresh phase:pre/phase:post review would be required before any archive.
+
+## Phase 10 plugin-compatibility qualification — 2026-10-07
+
+Scoped verify chain for the `phase-10-plugin-compatibility` change (tasks 2.1, 3.1, 4.1, 5.1). Every task was implemented fail-first; the failing BDD/unit contracts introduced before production code are retained (now green) and no test was weakened or deleted.
+
+| Gate | Result |
+|---|---|
+| BDD `@plugins` | 8/8 scenarios, 28/28 steps |
+| Unit + property (`plugin-app-slots`, `plugin-host`, `plugin-safety`) | 7/7 passed |
+| `pnpm check:boundaries` | OK |
+| `pnpm check:specs` | OK (21 capabilities) |
+| `pnpm check:phase-gate` | `GATE_STATUS: PASS` |
+| `pnpm exec openspec validate phase-10-plugin-compatibility --strict` | valid |
+| `pnpm typecheck` | OK |
+| `tests/parity/plugins.test.ts` | passes, `compatible: false` (`evidence: test-double`) |
+
+The roadmap Phase 10 exit `compatibility test plugin` is recorded as non-executable in `docs/source-map.md` (no runnable pinned-upstream plugin adapter; upstream plugin surface is a browser-facing `IDBProxy`/`IEditorProxy`/command registry). As with prior phases, that exit is covered by the retained parity test-double plus the candidate BDD/unit/property suite; it is not relabelled as upstream parity.
