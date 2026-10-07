@@ -100,3 +100,21 @@ Scoped verify chain for the `phase-11-desktop-cli-runtime` change (tasks 1.1, 1.
 | `tests/parity/desktop-cli-runtime.test.ts` | passes, `compatible: false` (`evidence: test-double`) |
 
 The roadmap Phase 11 exit `desktop/CLI control plane` is recorded as non-executable in `docs/source-map.md` (no runnable pinned-upstream daemon/CLI control-plane adapter; upstream Logseq has no server-list route, authenticated graph-bound control routes, or CLI client that can be differential-tested against a pinned checkout). As with prior phases, that exit is covered by the retained parity test-double plus the candidate BDD/unit/property suite; it is not relabelled as upstream parity. The new control surfaces (server list, daemon health, CLI backup/restore) preserve the raw-handle-free invariant and reject raw `datom` mutations, enforced by `tests/property/desktop-route-safety.test.ts` across arbitrary call sequences.
+
+## Phase 12 rtc-sync qualification — 2026-10-07
+
+Qualification/archive phase for ordered sync. The ordered-sync capability already existed and was green (carried forward through `complete-roadmap-features` tasks 8.1/8.2, tagged `@phase-12`), so Phase 12 was opened as a `skip_specs: true` change that verifies the existing `@sync` contract, retains the parity boundary, runs PRE→POST gates and archives. Every task was executed as issued; no test was weakened or deleted.
+
+| Gate | Result |
+|---|---|
+| BDD `@sync` | 5/5 scenarios, 17/17 steps |
+| Unit + property (`sync-runtime`, `sync-convergence`, `graph-worker`) | 9/9 passed |
+| `pnpm check:boundaries` | OK |
+| `pnpm check:specs` | OK (21 capabilities) |
+| `pnpm check:phase-gate` | `GATE_STATUS: PASS` (implementation/test-fix/review = DeepSeek-V4-Flash-0731-262k) |
+| `pnpm exec openspec validate phase-12-rtc-sync --strict` | valid (`skip_specs: true`, zero deltas) |
+| `pnpm typecheck` | OK |
+| `pnpm phase:pre` | `GATE_STATUS: PASS` (fresh read-only PRE review, honest DeepSeek tier 3) |
+| `tests/parity/sync.test.ts` | passes, `compatible: false` (`evidence: test-double`) |
+
+The roadmap Phase 12 exit is recorded as non-executable in `docs/source-map.md`: upstream sync is a closed realtime service surface (a hosted GraphQL backend), not a standalone differential harness, so no runnable pinned-upstream sync adapter exists on this host. `tests/parity/sync.test.ts` therefore retains `compatible: false` (`evidence: test-double`) and is never relabelled as upstream execution. The ordered `:sync/tx-batch` wire shape (`t-before` + `txs` + client revision) was confirmed to agree with the Tessera ordered-batch shape; the independent ordered-batch/stale-rebase/presence behavior is covered by `tests/bdd/features/sync.feature` and `tests/property/sync-convergence.test.ts` (candidate evidence only).
