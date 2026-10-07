@@ -149,7 +149,27 @@
 # open exit gates. No implementation is authorized until this change records an eligible PRE PASS.
 ACTIVE_CHANGE: qualify-release-scope-evidence
 ACTIVE_PHASE: CONTROL
-PHASE_STATUS: PLANNING
+# Back to PLANNING on 2026-10-07 for two scope repairs, both operator-approved and both recorded in the
+# change's design (D6, D7) rather than absorbed in-flight, as AGENTS.md requires:
+#   1. apply discovered that tests/desktop/cross-shell.spec.ts drives a retired editor surface (Enter-splits,
+#      always-editable textarea); once the engine fix let it run it failed on that stale UI model, so task 2.4
+#      retargets the driver onto the shipped surface without dropping any compared intent;
+#   2. the PRE review of that repair found the frozen main spec openspec/specs/editor-ui/spec.md still
+#      requiring Enter to split a block while every green suite asserts a line inside the block, so this change
+#      also carries an editor-ui spec delta registering TESSERA-RICH-BLOCK-KEYBOARD as a named deviation —
+#      hence openspec/specs/editor-ui/** joins PROCESS_CONTROL_SCOPE below;
+#   3. the eligible PRE review (a frontier-class fresh read-only reviewer, which the machine gate accepts at
+#      tier 4 >= REVIEW_MODEL tier 3) then required two more declarations, both operator-approved: docs/DESKTOP.md
+#      still tells users "Enter splits blocks", so that shipped document joins the scope and gets corrected;
+#      and the future archived directory of this change is listed below in advance, following the Phase 10–13
+#      precedent (git show 875b025:docs/phase-control/CURRENT_PHASE.md lines 129-133), so that archiving does
+#      not register as an unplanned scope drift.
+# The record moves to IMPLEMENTATION below because the regenerated PRE report for this repaired scope
+# (evidence/pre-implementation-gate.json, reviewSession
+# gigacode-fresh-read-only-pre-review-2026-10-07-qualify-release-scope-evidence-booking-pass) recorded
+# GATE_STATUS: PASS from a fresh read-only reviewer at the required tier; the refresh of this file's SHA-256
+# entry in that report is a fingerprint update only, with no conclusion or precondition edited.
+PHASE_STATUS: IMPLEMENTATION
 BASE_COMMIT: c56fa661fcba44b92d22c64f9f51bae651ce9a40
 IMPLEMENTATION_MODEL: DeepSeek-V4-Flash-0731-262k
 TEST_FIX_MODEL: DeepSeek-V4-Flash-0731-262k
@@ -176,9 +196,12 @@ IMPLEMENTATION_SCOPE:
 
 PROCESS_CONTROL_SCOPE:
 - docs/COMPATIBILITY-MATRIX.md
+- docs/DESKTOP.md
 - docs/phase-control/CURRENT_PHASE.md
 - docs/source-map.md
 - docs/VERIFICATION-LEDGER.md
+- openspec/changes/archive/2026-10-07-qualify-release-scope-evidence/**
 - openspec/specs/compatibility-oracle/**
+- openspec/specs/editor-ui/**
 - openspec/specs/repository-harness/**
 - openspec/changes/qualify-release-scope-evidence/**

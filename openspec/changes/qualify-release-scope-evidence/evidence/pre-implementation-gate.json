@@ -1,0 +1,49 @@
+{
+  "gateStatus": "PASS",
+  "changeName": "qualify-release-scope-evidence",
+  "phase": "CONTROL",
+  "reviewerContext": "fresh-read-only",
+  "reviewSession": "gigacode-fresh-read-only-pre-review-2026-10-07-qualify-release-scope-evidence-booking-pass",
+  "reviewerModel": "Anthropic Claude family, frontier-class model (self-attested; exact serving model id is not exposed to this context)",
+  "implementationModel": "DeepSeek-V4-Flash-0731-262k",
+  "supersedes": "The earlier same-day PRE PASS (reviewSession gigacode-fresh-read-only-self-review-2026-10-07-qualify-release-scope-evidence-pre, reviewerModel DeepSeek-V4-Flash-0731-262k) is superseded, not deleted. It covered the planning set before three operator-approved scope repairs (design D6 driver retarget, design D7 editor-ui keyboard-contract repair with openspec/specs/editor-ui/** in PROCESS_CONTROL_SCOPE, and the docs/DESKTOP.md plus archive-destination declarations), all recorded in evidence/operator-scope-decisions-2026-10-07.md.",
+  "reviewerTierNote": "Reviewer class is transcribed verbatim from the reviewer's own honest self-attestation, as required by the operator decision of 2026-10-07. scripts/phase-quality-gate.mjs compares tiers (modelTier(reviewerModel) >= modelTier(REVIEW_MODEL)); the attested class scores tier 4 against REVIEW_MODEL DeepSeek-V4-Flash-0731-262k (tier 3). Six other fresh read-only passes on 2026-10-07 honestly self-reported classes below tier 3 and were discarded unread rather than re-labelled; REVIEW_MODEL itself was not changed. implementationModel is the operator-declared phase assignment in docs/phase-control/CURRENT_PHASE.md.",
+  "reviewedArtifacts": {
+    "docs/phase-control/CURRENT_PHASE.md": "044abd65b1e0b9d1abdf219194354e2d6699bfff9d59c7a6399196b1348d75d3",
+    "openspec/changes/qualify-release-scope-evidence/.openspec.yaml": "720b3de6231f9647898feba395449b03234e0c4fa3bd4ce47fc3bb341b0f16d6",
+    "openspec/changes/qualify-release-scope-evidence/proposal.md": "8f8e673f935e9d2f754e5083b8ad540ba9e30e2a7db5afcd516cacbad27695bb",
+    "openspec/changes/qualify-release-scope-evidence/design.md": "3e0aa91380a191351ace899157114f3b6a4efbaf72cce9eae1839d526a68275e",
+    "openspec/changes/qualify-release-scope-evidence/tasks.md": "32f551e1f535e317ed897cc3bd16336720fa6d38357d7eba3c8399a9ab2ce2bc",
+    "openspec/changes/qualify-release-scope-evidence/specs/repository-harness/spec.md": "f037186e85a2dfc1672586b4c2edfa39d2c26c8cb0df313d122dc26b0551a79d",
+    "openspec/changes/qualify-release-scope-evidence/specs/compatibility-oracle/spec.md": "8e339bbd413337d15bb5c0f60ce8f687f1908bc557eb6c3db81017372268776a",
+    "openspec/changes/qualify-release-scope-evidence/specs/editor-ui/spec.md": "a5971bfd5e1d398f27f97f0ad88a8c9202f7db2516cd3cb844f774484e8e5f9d",
+    "openspec/changes/qualify-release-scope-evidence/evidence/red-baseline-2026-10-07.md": "533b43a697982c7b46beb6986d35a84a0e6a89bf951645c449fb4f273739cef0",
+    "openspec/changes/qualify-release-scope-evidence/evidence/apply-run-2026-10-07.md": "83f733165fc931881837a500de6a26755118b3b0def6088a6b4730c5a07579ee",
+    "openspec/changes/qualify-release-scope-evidence/evidence/operator-scope-decisions-2026-10-07.md": "f3d39e0f3b2fdc7894d0a1a0f344b1996353367babd26e1ad87ecaf61002c6bb"
+  },
+  "preconditions": [
+    "Active change qualify-release-scope-evidence, ACTIVE_PHASE=CONTROL, PHASE_STATUS=PLANNING at booking time, BASE_COMMIT=c56fa661fcba44b92d22c64f9f51bae651ce9a40 (HEAD be9ea1e is its child), NEXT_PHASE_ALLOWED=false, ARCHIVE_ALLOWED=false; PROCESS_CONTROL_SCOPE gained ONLY the three paths the recorded operator decisions authorize (openspec/specs/editor-ui/**, docs/DESKTOP.md, openspec/changes/archive/2026-10-07-qualify-release-scope-evidence/**) and IMPLEMENTATION_SCOPE stayed tests/desktop/** plus .env.example.",
+    "No planning artifact among the eleven fingerprinted paths may be edited after this booking; if one must change, that is a planning repair requiring a fresh PRE review. After any PHASE_STATUS change only the docs/phase-control/CURRENT_PHASE.md SHA-256 entry inside existing gate reports may be refreshed — never a conclusion, precondition, gateStatus or another fingerprint.",
+    "Task 2.1 must be re-measured in IMPLEMENTATION: run output must print the resolved channel AND the launched browser.version(). The three engine-resolution lines already in tests/desktop/cross-shell.spec.ts were applied during an interrupted apply run before this PRE (recorded in evidence/apply-run-2026-10-07.md) and satisfy nothing on their own.",
+    "Task 2.2 must prove fail-loud empirically: non-zero exit, the unlaunchable engine named, no skipped/passed cross-shell result, and no test.skip/test.fixme anywhere in tests/desktop/cross-shell.spec.ts.",
+    "Task 2.4 must assert inside each shell before its snapshot read, as executable assertions: at least two blocks, at least one block whose parent is another block created through Вложить, the moved block recorded on Destination, and the interior-caret edit present in that block's content — while keeping all six compared intents, full-state deep equality, collapse revision equality and byte-for-byte export equality. Ambiguous role names are disambiguated, never dropped. Time budget only via test.setTimeout(...) in the spec; playwright.electron.config.ts untouched. A missing product affordance means STOP plus a new planning repair; apps/** and packages/** stay off-limits.",
+    "The Playwright title must keep the cross-shell: substring that tests/bdd/features/electron-desktop.feature greps for, and BDD evidence must show the desktop acceptance actually executed (its Running 1 test line).",
+    "Documentation rows are transcribed only from executed parity outcomes: properties-classes, tasks-journals and query-engine are the only rows that may read upstream-executed; every other row keeps compatible:false / evidence: test-double. docs/COMPATIBILITY-MATRIX.md:25 and :53 become history, Phase 10-14 sections match the ledger without promoting an exit, and no sentence claims zero upstream fixtures in the present tense.",
+    "TESSERA-RICH-BLOCK-KEYBOARD must be registered scoped literally to unmodified Enter adding a line inside the block and Ctrl+Enter committing — never stretched to cover Tab or Backspace behavior — and docs/VERIFICATION-LEDGER.md:41 must be reworded to scope acceptance to the listed deviations instead of asserting none other exists; the L5 row names both that id and TESSERA-LOCAL-COLLAPSE.",
+    "UPSTREAM_PARSER_ORACLE_MISSING stays open with restore-parser-oracle as a non-active blocked handoff; Phases 08 and 10-14 exits stay non-executable; pnpm test:parity keeps exactly one failure and pnpm verify adds none beyond it; no assertion, tolerance, fixture, seed, baseline or report is weakened, relabelled or deleted.",
+    "POST requires a distinct fresh read-only reviewer pass that honestly self-attests its own class and records that string verbatim as reviewerModel (an ineligible review is discarded and re-run, never re-labelled; REVIEW_MODEL stays DeepSeek-V4-Flash-0731-262k), with PHASE_STATUS: VERIFICATION set first and only the CURRENT_PHASE fingerprint refreshed afterwards.",
+    "Archive per task 5.6 into the pre-listed openspec/changes/archive/2026-10-07-qualify-release-scope-evidence/; after sync, re-read openspec/specs/editor-ui/spec.md and confirm no requirement asks an unmodified Enter to split a block and that Editor sends explicit structural intentions is present; accept the post-archive check:phase-gate FAIL as the terminal state, unrepaired.",
+    "Every implementation change stays inside the frozen union of IMPLEMENTATION_SCOPE and PROCESS_CONTROL_SCOPE relative to c56fa661fcba44b92d22c64f9f51bae651ce9a40."
+  ],
+  "gateStateAtReview": {
+    "openspecValidateAllStrict": "23 passed, 0 failed (23 items), exit 0; one non-blocking INFO about a long requirement text",
+    "checkPhaseGateAudit": "GATE_STATUS: PASS, exit 0; MODEL_RECOMMENDATION implementation/test-fix/review = DeepSeek-V4-Flash-0731-262k; no MODEL_SWITCH_REQUIRED",
+    "phasePreBeforeBooking": "GATE_STATUS: FAIL, exit 1 — exactly five findings, all stale fingerprints in this report (proposal.md, design.md, tasks.md, specs/repository-harness/spec.md, docs/phase-control/CURRENT_PHASE.md); no scope-drift, control-field, model-policy or missing-report finding",
+    "scopeHygiene": "git status --porcelain -uall and git diff --name-only c56fa66..HEAD are entirely inside the scope union; tests/parity/**, tests/fixtures/**, playwright*.config.ts, apps/**, packages/** untouched"
+  },
+  "openNiceToHaveItems": [
+    "specs/editor-ui/spec.md: the Evidence-level paragraph qualifies the Tab/Shift+Tab and Backspace-at-start clauses as contract-layer but not the 'ordinary Backspace within text edits characters' clause, which holds through the shipped TipTap surface rather than packages/editor-ui/src/index.ts:65; sharpen next time the delta is legitimately open, without weakening the clause.",
+    "specs/editor-ui/spec.md 'Explicit structural commands shape the tree' pairs a shipped trigger with contract-layer wording ('exactly one intention', focus restored); executed evidence is the data-depth flip in tests/e2e/working-editor.spec.ts — keep that distinction in the ledger wording.",
+    "docs/source-map.md:75 describes enter-split.scenario.json without pointing at the deviation being registered; add the cross-reference while task 4.4 already opens that file."
+  ]
+}
