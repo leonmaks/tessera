@@ -267,7 +267,7 @@ the three real `compatible: true` DB/query upstream-execution rows; closing the 
 
 `harden-review-tier-2-eligibility` (ACTIVE_PHASE CONTROL) is a **process-control** change on an explicit operator
 decision («Объём правки: Глобально, все фазы», recorded in
-`openspec/changes/harden-review-tier-2-eligibility/evidence/operator-review-tier-decision-2026-10-08.md`): the required
+`openspec/changes/archive/2026-10-08-harden-review-tier-2-eligibility/evidence/operator-review-tier-decision-2026-10-08.md`): the required
 review class for **all phases and CONTROL** drops from DeepSeek tier 3 to Qwen tier 2 — the highest class a reviewer on
 this host honestly self-attests. It extends the 2026-09-29 single-model decision, which lowered the tier-4 wall to the
 then-honestly-available tier 3. Trigger evidence: two fresh read-only PRE attempts for `fix-rich-save-boundary-and-layout`
@@ -290,3 +290,15 @@ whenever one is actually available. The same limitation is what makes the orderi
 `PHASE_POLICY` still demanded tier 3, no honest reviewer could produce this carrier's own PRE, so the policy edit is the
 implementation under review (the shape archived `harden-phase-gates` used), with the red→green transcripts above as the
 evidence a fresh read-only reviewer checks.
+
+Closure (2026-10-08): the fresh read-only POST review ran in two rounds — round 1 issued an honest **POST FAIL** on three
+procedural bookkeeping MUST-FIX items (half-applied permitted SHA refresh, uncommitted flip, missing POST report) with zero
+implementation defects; the repairs stayed inside the rule's boundaries (`git diff cdf1fe4 a0cc683` = flip + checkbox + the two
+permitted hash lines only) and round 2 re-verified them and issued **POST PASS** (fingerprint recount 14/14). `pnpm phase:post`
+then returned `GATE_STATUS: PASS` and the carrier archived with `+1 added / ~1 modified` synced into the `phase-quality-gates`
+main spec, both requirements checked byte-identical against the delta before check-in. The POST report additionally dropped its
+own cross-fingerprint of the PRE report (the standing post-flip refresh legitimately rewrites the PRE file, which would forever
+stale that entry; archived precedent never fingerprints gate reports inside each other). Task 3.3 sequencing executed
+immediately after archive: `ACTIVE_CHANGE` returned to `fix-rich-save-boundary-and-layout` with its scope sections restored
+verbatim from adf941b, `REVIEW_MODEL` re-recorded at the honest Qwen tier 2 class, and a freshly measured `BASE_COMMIT`; its PRE
+must be booked at the new floor before any production edit.

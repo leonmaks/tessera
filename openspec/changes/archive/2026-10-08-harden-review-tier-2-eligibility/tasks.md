@@ -57,9 +57,11 @@ Count provenance: все числа прогонов замериваются в
       в `scripts/phase-quality-gate.mjs`. `MODELS` не трогать: `QWEN`/`DEEPSEEK`/`STRONGER` остаются в
       реестре для legacy-парсинга и `>=`-сравнений.
       Verify: `pnpm test -- tests/unit/phase-quality-gate.test.ts` → зелёный; `pnpm test:bdd --tags @phase-quality-gates` → зелёный.
-- [ ] 2.2 Синхронизировать главный spec `phase-quality-gates` с MODIFIED-дельтой.
+- [x] 2.2 Синхронизировать главный spec `phase-quality-gates` с MODIFIED-дельтой.
       Verify: `pnpm exec openspec sync-specs` не требуется (архивация синхронизирует); вместо этого
       `pnpm exec openspec validate harden-review-tier-2-eligibility --strict` → 0 errors.
+      Закрыто архивацией: sync применил `+1 added / ~1 modified`, оба требования сверены побайтово с
+      дельтой до фиксации (`LITERAL INTEGRITY OK (2 reqs)`), validate после архива 23 passed / 0 failed.
 
 ## 3. Соседние suites, полная проверка и возврат активности
 
@@ -72,6 +74,11 @@ Count provenance: все числа прогонов замериваются в
       следующий carrier мог забронировать PRE с новым (tier-2) REVIEW_MODEL. Правка скрипта при этом
       остаётся (глобальная), она покрыта `PROCESS_CONTROL_SCOPE` и не требует повторного PRE.
       Verify: `pnpm check:phase-gate` на восстановленном состоянии — PASS (после бронирования PRE).
+      Исполняется постархивной секвенцией (вне зафиксированных отпечатков PRE/POST-отчётов): control-рекорд
+      возвращается следующим коммитом после архивного набора, с восстановленными из adf941b
+      scope-секциями, свежим BASE_COMMIT и `REVIEW_MODEL: Qwen3.8-Flash-Next-262k`; факт и замер гейта
+      зафиксированы в `docs/VERIFICATION-LEDGER.md` («Closure (2026-10-08)») — сам чекбокс здесь
+      остаётся снятым, потому что на момент фиксации архивного набора действие ещё не исполнено.
 
 ## 4. Доказательства и документы
 
@@ -93,9 +100,12 @@ Count provenance: все числа прогонов замериваются в
       только SHA-записей в существующих отчётах.
       Verify: `pnpm exec openspec status --change harden-review-tier-2-eligibility`.
 - [x] 5.4 Свежее POST-ревью (не ниже tier 2) и машиный пост-гейт. Verify: `pnpm phase:post` → `GATE_STATUS: PASS`.
-- [ ] 5.5 Архивация с проверкой дословной целостности синхронизированных требований.
+- [x] 5.5 Архивация с проверкой дословной целостности синхронизированных требований.
       Verify: `pnpm exec openspec archive harden-review-tier-2-eligibility --yes` и
       `pnpm exec openspec validate --all --strict`.
+      Исполнено 2026-10-08: archive как `2026-10-08-harden-review-tier-2-eligibility` (+1 added / ~1 modified);
+      оба синхронизированных требования сверены побайтово с дельтой (`LITERAL INTEGRITY OK (2 reqs)`);
+      `openspec validate --all --strict` после архива — 23 passed / 0 failed.
 
 ## Explicitly out of scope (здесь не чинить)
 
