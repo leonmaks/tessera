@@ -329,3 +329,62 @@ $ pnpm test:desktop                                      # финальное д
 
 Единственный красный во всём §3 — парсерный оракул (`UPSTREAM_PARSER_ORACLE_MISSING`), разрешённый
 контрактом COMPATIBILITY-MATRIX; никаких ослаблений тестов не выполнялось.
+
+## §4 Ledger
+
+Одна Repaired-строка `TESSERA-IMMEDIATE-SAVE-STATE-RESTORE-ZOOM` добавлена в `docs/VERIFICATION-LEDGER.md`
+(коммит `e55efca`): discovery — операторский walkthrough 2026-10-08, requirements 4/6; хеш-ссылки
+красной базы `069ff4f`, production `72ab26e`, фиксов §3 `ca545b2`/`a617fcf`; re-measured числа §3.3;
+явная ссылка на product decision об удалении диалога (proposal §Product decision). Девиации и
+`L5`-строка `docs/COMPATIBILITY-MATRIX.md` не тронуты: `git diff --stat HEAD -- docs/COMPATIBILITY-MATRIX.md`
+пуст; `pnpm check:specs` → `Specs: OK (21 capabilities)`; `pnpm check:boundaries` →
+`Architecture boundaries: OK`.
+
+## §5 Гейты
+
+```text
+$ pnpm test:parity
+ Test Files  1 failed | 16 passed (17)
+      Tests  1 failed | 35 passed (36)
+ FAIL  tests/parity/parser-references.test.ts > executes the same parser fixture against the pinned upstream provider
+ AssertionError: promise rejected "Error: UPSTREAM_PARSER_ORACLE_MISSING" instead of resolving
+# ровно разрешённое падение; test doubles не перемаркировались
+
+$ pnpm exec openspec validate --all --strict
+ Totals: 23 passed, 0 failed (23 items)                   # INFO-пометки о длине — предсуществующие
+
+$ pnpm exec openspec status --change add-autosave-session-restore-zoom
+ Progress: 4/4 artifacts complete
+```
+
+Incident гейт-прогона #1 (untracked scope): первый `pnpm verify` упал на `check:phase-gate`
+находками `resume.txt / tmp-parity.txt / tmp-verify.txt: changed outside approved implementation/process
+scope` — скрипт засчитывает все untracked-файлы (`git ls-files --others`). Собственные tmp-транскрипты
+удалены после переноса содержимого в этот файл; оператор явно указал удалить `resume.txt` (чужой
+untracked-файл не удалялся без его команды). После этого дерево `git status --porcelain` пустое.
+
+Incident гейт-прогона #2 (деградация среды): второй прогон дошёл до unit-шага, где
+`tests/unit/phase-quality-gate.test.ts > passes the locked handoff audit` упал с
+`Command failed: git … commit -q -m fixture baseline` (initGitRepo, stdio ignore), а изолированный
+повтор завис. Форензика: минимальный ручной repro (init/add/commit в %TEMP%) — 786 мс, ок; git/node
+сирот нет; диск 20 ГБ свободен; в `%TEMP%` накопилось **1732** мусорных fixture-каталогов
+`tessera-*` (1648 старше часа) от дневных прогонов — тот же класс среды, что описан комментарием
+самого теста («antivirus/search-indexer pass», FIXTURE_TIMEOUT=60 с). По явномy решению оператора
+зачищено `tessera-*` старше 1 часа: `candidates 1630 removed 1630 failed 0`; контрольный
+`pnpm test tests/unit/phase-quality-gate.test.ts` → **16 passed (88.7s)**, тест в пределах бюджета.
+Ослаблений теста/гейта не было.
+
+```text
+$ pnpm verify                    # чистое дерево, после зачистки среды — exit 1 ровно на разрешённом оракуле
+Architecture boundaries: OK
+Specs: OK (21 capabilities)
+GATE_STATUS: PASS                # check:phase-gate --audit
+> tsc -p tsconfig.json --noEmit  # exit 0
+ Test Files  1 failed | 99 passed (100)
+ Tests  1 failed | 347 passed (348)
+ FAIL tests/parity/parser-references.test.ts > executes the same parser fixture against the pinned
+ upstream provider               # UPSTREAM_PARSER_ORACLE_MISSING — единственный красный цепочки
+```
+
+Цепочка PASS на всех шагах кроме разрешённого оракула (exit 1 цепочки вызывает ровно он) — формулировка
+tasks 5.2 выполждена; совпадает с практикой предыдущих carrier'ов (Phase 09 release-gate table).

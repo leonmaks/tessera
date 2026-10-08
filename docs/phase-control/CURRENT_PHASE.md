@@ -240,7 +240,19 @@ ACTIVE_PHASE: 11
 # standing rule, after each later status flip only the CURRENT_PHASE.md
 # and tasks.md SHA-256 entries inside the existing gate reports are refreshed — never a conclusion, precondition,
 # gateStatus or another report's fingerprint.
-PHASE_STATUS: IMPLEMENTATION
+# PHASE_STATUS: VERIFICATION — add-autosave-session-restore-zoom tasks §1–§4 and 5.1–5.3 evidenced in
+# openspec/changes/add-autosave-session-restore-zoom/evidence/implementation-run-2026-10-08.md: red baseline
+# 069ff4f; production 72ab26e; §3 defect fixes ca545b2 (draft-boundary heading vocabulary) and a617fcf
+# (never-loaded window teardown); ledger line e55efca. Full suites on the final tree: pnpm test 347 passed /
+# 1 failed (only UPSTREAM_PARSER_ORACLE_MISSING); pnpm test:e2e ×2 exit 0 (sole flaky pre-existing journal,
+# auto-retried green); BDD 113 scenarios / 404 steps; build+package+test:desktop 16 passed; parity 35 passed /
+# 1 failed with the same permitted oracle; openspec validate --all --strict 23/0; openspec status 4/4;
+# typecheck and boundaries clean. Two environment incidents closed without weakening any check: untracked
+# scope findings (operator-ordered resume.txt removal plus own tmp transcripts) and %TEMP% fixture-junk
+# degradation of the phase-gate unit fixtures (operator-approved cleanup of tessera-* dirs older than 1h,
+# 1630 removed / 0 failed, fixture file re-measured 16 passed). Per the standing rule only the
+# CURRENT_PHASE.md and tasks.md SHA-256 entries inside the existing gate reports are refreshed.
+PHASE_STATUS: VERIFICATION
 # BASE_COMMIT is the planning-set commit of this carrier — the newest commit predating any implementation edit;
 # every implementation edit stays inside the union of the two scope sections below relative to it (checked over
 # commits, index, worktree and untracked files by scripts/phase-quality-gate.mjs).

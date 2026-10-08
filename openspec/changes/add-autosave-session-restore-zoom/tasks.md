@@ -139,11 +139,11 @@ Evidence convention: красные и зелёные транскрипты —
 
 ## 5. Parity-граница, полная проверка, гейты и архив
 
-- [ ] 5.1 `pnpm test:parity` — единственное падение UPSTREAM_PARSER_ORACLE_MISSING; test doubles не
+- [x] 5.1 `pnpm test:parity` — единственное падение UPSTREAM_PARSER_ORACLE_MISSING; test doubles не
       перемаркированы.
-- [ ] 5.2 `pnpm verify` — цепочка PASS кроме разрешённого оракула.
-- [ ] 5.3 `pnpm exec openspec validate --all --strict` — 0 errors (INFO о длине — только предсуществующие).
-- [ ] 5.4 `pnpm exec openspec status --change add-autosave-session-restore-zoom` → 4/4; флип
+- [x] 5.2 `pnpm verify` — цепочка PASS кроме разрешённого оракула.
+- [x] 5.3 `pnpm exec openspec validate --all --strict` — 0 errors (INFO о длине — только предсуществующие).
+- [x] 5.4 `pnpm exec openspec status --change add-autosave-session-restore-zoom` → 4/4; флип
       `PHASE_STATUS: VERIFICATION` + только SHA-записи в gate-отчётах.
 - [ ] 5.5 Свежее read-only POST-ревью (tier ≥ REVIEW_MODEL, fresh-read-only) + `pnpm phase:post` PASS.
 - [ ] 5.6 Архив + дословная сверка синхронизированных требований (desktop-cli-runtime 1 MODIFIED + 2 ADDED;
