@@ -1,0 +1,139 @@
+# Implementation run — add-journal-date-display-format (2026-10-09)
+
+Carrier: phase 04 (`journals-and-queries`), CARRY_FROM=833ecf2^..HEAD (merge-base 4973ea1),
+BASE_COMMIT=50e729d65ed93483baada926ec8b5ab0ba93237b. PRE gate booked PASS with empty mustFix
+(`evidence/pre-implementation-gate.json`). Operator product decision recorded in
+`docs/phase-control/CURRENT_PHASE.md` handoff note: canonical ISO is internal truth; display format is a
+persisted setting; day titles are auto-generated and never editable; operator authorized deleting legacy
+localized-title day pages from his live graph (separate cleanup track, out of carrier scope).
+
+Model policy: IMPLEMENTATION DeepSeek-V4-Flash-0731-262k (operator class assignment), TEST_FIX /
+REVIEW Qwen3.8-Flash-Next-262k (tier-2 honest floor). No automation-model rule exists in
+`scripts/phase-quality-gate.mjs` for phase 04 (the AGENTS.md «no automation models for phase 04» sentence
+is stale documentation; recorded as evidence, not as a gate input).
+
+## §1 Red baseline (tasks 1.1–1.4)
+
+### Fixture construction chronology (registering two red-phase findings)
+
+1. The legacy-storage fixture rewrites a stored day title directly through the storage adapter
+   (`createGraphDatabase(...).transact`). First attempt used `source: 'test'` → rejected by
+   `packages/domain/src/transactions.ts` (source whitelist `editor|plugin|sync|cli|import|system`);
+   switched to `editor`. Registered: storage-level GIVEN fixtures name their source explicitly and use
+   whitelisted sources only.
+2. First rewrite used `fact.set :outliner/content`, which silently did NOT change the projected page
+   content: the attribute is multi-valued and the outliner load takes the FIRST (oldest) string, while
+   `outliner.renamePage` itself commits via `fact.replace`. Fixture switched to `kind: 'fact.replace'`
+   — same kind the production rename commits. Registered so no later author reintroduces `fact.set`
+   for title fixtures.
+
+### 1.1 BDD red — `pnpm test:bdd --tags=@journal`
+
+Baseline before editing was **2 scenarios** (2 passed). After rewriting the feature to 4 scenarios:
+
+```text
+4 scenarios (3 failed, 1 passed)
+30 steps (23 passed, 4 skipped, 3 failed)
+```
+
+Failure reasons (all correct-reason reds):
+
+- «Journal day titles are stored canonically and discoverable by canonical date» —
+  `that day page's stored title is "2026-09-14"` → received `"14 Sep 2026"` (the display value being
+  persisted, which is exactly the defect this change removes); snapshot journal-day marker step skipped.
+- «A legacy localized day title is repaired into canonical ISO on reopen» —
+  received `"8 октября 2026 г."` vs expected `"2026-09-14"` (no repair exists).
+- «Renaming a journal day is rejected with an explanation» — the rename command RESOLVED instead of
+  rejecting (worker guard missing); rejection-explanation step skipped.
+- Passing legitimately: «Opening an existing journal day focuses the same page without another page» —
+  identity-by-`:journal/date` already holds; kept green on purpose (protection scenario per tasks 1.1).
+
+Provenance note (planning-time, from the PRE review): the live graph at planning time contained no real
+legacy-title pages, and static BDD evidence carried the ISO-title count 12; the @journal live run at
+carrier start showed 2 scenarios. Recorded so the ledger row for TESSERA-JOURNAL-ISO-TITLE does not
+overstate legacy exposure.
+
+### 1.2 Unit red — `pnpm test tests/unit/journal-runtime.test.ts` (new file)
+
+```text
+Test Files  1 failed (1)
+     Tests  4 failed | 1 passed (5)
+```
+
+- retired `display` payload: command RESOLVED with page content `"14 Sep"` instead of rejecting
+  (strictObject currently permits the field) — red correct.
+- snapshot `journalDate` marker: `undefined` vs `"2026-09-14"` — red correct.
+- `page.rename` on a day page RESOLVED to `"Переименованный день"` — red correct (guard missing).
+- legacy repair: revision stayed `2` (expected `3`), content stayed `"8 октября 2026 г."` — red correct.
+- **Green at red phase, by design**: the duplicate-guard scenario (canonical name taken by another page
+  → repair skipped, identity and revision untouched) passes because identity resolution already avoids
+  duplicates. It is kept as the anti-over-repair guard, not a weakened pin.
+- Pinned accepted behavior inside the repair test: undoing the repairing open restores the localized
+  title (repair shares the open's operationId). Accepted per PRE nonCritical #7 and pinned explicitly —
+  identity keeps resolving by `:journal/date`, so the old title cannot duplicate the day.
+
+### 1.3 Contract tests red — `pnpm test tests/unit/journal-date-format.test.ts tests/unit/settings-zoom.test.ts tests/property/session-zoom-invariants.test.ts`
+
+`tests/unit/journal-date-format.test.ts` (new) and both amended files fail identically:
+
+```text
+Error: Cannot find module '../../apps/web/src/journal-date-format.js' ...
+Test Files  1 failed (1)   Tests  no tests
+```
+
+This is the intended red-on-module-resolution form (tasks preamble: red must mean «behavior does not
+exist», never a softened assertion). An implementation draft of `apps/web/src/journal-date-format.ts`
+was briefly created before the reds existed and was DELETED to restore honest red-first order; the
+working tree carries no production code from it.
+
+Amended contract registrations (recorded because they REVERSE previous pins — registered contract
+change, not softening):
+
+- `tests/unit/settings-zoom.test.ts`: `decodeSettings` now pins version-2 acceptance (previously
+  rejected v2), v1→normalized-v2 migration with default format, unknown/invalid `journalDateFormat` →
+  default (pinned lenient decode choice), encode↔decode round trip preserving the format. Every zoom
+  clamp/rejection/grid pin survives unchanged in v2 shape. `SETTINGS_KEY` stays `tessera.settings.v1`.
+- `tests/property/session-zoom-invariants.test.ts`: new describe «settings codec v2 invariants» —
+  decode yields null or fully normalized v2 with a registry-member format; valid v2 round-trips through
+  stored JSON text; format defaults exactly when unnamed/unknown. Existing zoom/session properties
+  untouched.
+
+### 1.4 E2E red — `pnpm build:desktop && pnpm test:e2e tests/e2e/journal.spec.ts` (rewritten, 5 tests)
+
+```text
+5 failed
+  1) journal Today opens a read-only canonical day that stays editable below the title
+  2) opening the calendar day twice is idempotent and does not duplicate the page
+  3) the display format restyles the open day instantly, persists, and never touches the graph
+  4) renaming a journal day over the editor endpoint is rejected and the canonical title survives
+  5) calendar navigates between days creating distinct read-only canonical pages
+     Error: expect(locator).toHaveText(expected) failed   (each, first failing assertion)
+```
+
+Each fails at its first assertion because `[data-journal-date]` (the pinned read-only day-title element)
+does not exist yet — correct-reason red. The old textbox-based expectations were removed, including the
+retitled-page test, replaced by the endpoint-rejection test (HTTP 400 + `/журнал/i` explanation +
+revision unchanged + canonical content survives), matching the error mapping in
+`scripts/editor-host.ts` (`answer(400, { error })`).
+
+Pinned UI selectors for §2.4: read-only title element carries `data-journal-date="<iso>"`; the format
+control is `getByLabel('Формат дат журнала')` with option values equal to the preset registry keys;
+day pages must NOT render `getByRole('textbox', {name:'Название страницы', exact:true})`.
+
+## Decisions registered for §2 (from PRE non-criticals and §1 findings)
+
+1. Presentation breadth: beyond the day header, the nav page link, breadcrumb, window title and search
+   results also carry `page.content`. The delta wording («re-style across all history without mutating
+   the graph», «offers no editing surface») concerns the header; the operator framing is «формат = вид».
+   Decision for §2.4: apply `formatJournalDate` to the header, nav link, breadcrumb and document.title
+   (all presentation surfaces derived from a journaled page), leaving search results on stored content.
+   Registered here so the requirement interpretation is auditable.
+2. The settings writer in `main.tsx` (`encodeSettings({version:1, zoom})`) MUST be updated to write the
+   full v2 store in §2.4, otherwise a live session would rewrite users back to v1 shape on every save.
+3. `tests/unit/editor-authority.test.ts` builds its journal.open payload from `{...command}`, so removing
+   `display` needs no edit there; the §2.1 protocol-shape verifier lives in
+   `tests/unit/journal-runtime.test.ts` (task 3.1 note per PRE nonCritical #3).
+4. `tests/unit/editor-runtime.test.ts` lines ~91–105 pin the legacy display-payload behavior
+   («14 Sep…» titles) and MUST be rewritten as part of §2.2, not deleted (PRE nonCritical #2).
+5. Search surface: `.page-link` click-to-open resolves by uuid, so formatted presentation never affects
+   navigation identity anywhere in the shell.

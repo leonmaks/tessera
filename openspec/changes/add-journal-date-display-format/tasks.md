@@ -47,7 +47,7 @@ BDD-команда: `node --require ./scripts/windows-user-info-shim.cjs --impor
 
 ## 1. Красная базовая линия: поведение раньше кода
 
-- [ ] 1.1 BDD (`tests/bdd/features/journal.feature` + `tests/bdd/steps/journal.steps.ts`): снять шаг
+- [x] 1.1 BDD (`tests/bdd/features/journal.feature` + `tests/bdd/steps/journal.steps.ts`): снять шаг
       `displayed as` как снятую продуктовую поверхность (D2) и переписать существующие 2 сценария под
       observable-формулировки нового контракта: «Opening a journal day stores the canonical ISO title»,
       «Reopening repairs a legacy title without creating a second page», «Renaming a journal day is
@@ -56,7 +56,7 @@ BDD-команда: `node --require ./scripts/windows-user-info-shim.cjs --impor
       способа регистрации в evidence). Каждый удалённый шаг имеет замещающий сценарий.
       Прогон красным по правильной причине (поле display ещё принимается, rename ещё проходит).
       Verify: `node --require ./scripts/windows-user-info-shim.cjs --import tsx ./node_modules/@cucumber/cucumber/bin/cucumber.js --config cucumber.mjs --tags=@journal`
-- [ ] 1.2 Unit-красные worker/protocol (`tests/unit/journal-runtime.test.ts`, новый файл):
+- [x] 1.2 Unit-красные worker/protocol (`tests/unit/journal-runtime.test.ts`, новый файл):
       (a) `journal.open` с payload, несущим `display`, отвергается схемой (strictObject);
       (b) создание дня пишет `:outliner/content === date` и снимок отдаёт `journalDate: date`
           для journal-страницы и отсутствие поля для обычной;
@@ -66,14 +66,14 @@ BDD-команда: `node --require ./scripts/windows-user-info-shim.cjs --impor
           сохраняет uuid, получает ISO-content ровно одной новой транзакцией (revision +1), focus
           прежний; при дубликате-имени ремонт пропускается без ошибки и без второй страницы.
       Verify: `pnpm test tests/unit/journal-runtime.test.ts`
-- [ ] 1.3 Unit/property-красные настроек и формата: новый `tests/unit/journal-date-format.test.ts`
+- [x] 1.3 Unit/property-красные настроек и формата: новый `tests/unit/journal-date-format.test.ts`
       (пресеты `YYYY-MM-DD`, `DD.MM.YYYY`, `D MMMM YYYY` на зафиксированных датах включая двузначные
       день/месяц и декабрь; неизвестный ключ формата → дефолт) и расширение
       `tests/unit/settings-zoom.test.ts` + `tests/property/session-zoom-invariants.test.ts` под codec v2
       (v1→дефолтный формат, v2 round-trip, мусор→null, формат вне реестра→дефолт; zoom-инварианты не
       ослабляются).
       Verify: `pnpm test tests/unit/journal-date-format.test.ts && pnpm test tests/unit/settings-zoom.test.ts && pnpm test:property`
-- [ ] 1.4 e2e-красные (`tests/e2e/journal.spec.ts`, переписать все 5 тестов под новый контракт):
+- [x] 1.4 e2e-красные (`tests/e2e/journal.spec.ts`, переписать все 5 тестов под новый контракт):
       заголовок дня — не textbox (read-only элемент, значение = дата в конфигурированном формате,
       дефолт ISO `/^\d{4}-\d{2}-\d{2}$/`); выбор формата в панели журнала мгновенно меняет заголовок
       уже открытого дня и НЕ создаёт graph-транзакции (revision из `/local/editor` снимка не меняется);

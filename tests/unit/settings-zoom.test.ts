@@ -1,5 +1,6 @@
 import { describe, expect, it } from "vitest";
-import { SETTINGS_KEY, ZOOM_MIN, ZOOM_MAX, ZOOM_STEP, clampZoom, nextZoom, decodeSettings } from "../../apps/web/src/settings.js";
+import { SETTINGS_KEY, ZOOM_MIN, ZOOM_MAX, ZOOM_STEP, clampZoom, nextZoom, decodeSettings, encodeSettings } from "../../apps/web/src/settings.js";
+import { DEFAULT_JOURNAL_DATE_FORMAT } from "../../apps/web/src/journal-date-format.js";
 
 // Red baseline for add-autosave-session-restore-zoom (tasks 1.2): apps/web/src/settings.ts does not
 // exist yet, so this file MUST fail on module resolution — never on a weakened assertion.
@@ -113,33 +114,55 @@ describe("nextZoom", () => {
 });
 
 describe("decodeSettings", () => {
-  it("accepts a pinned-good stored level", () => {
-    expect(decodeSettings({ version: 1, zoom: 1.4 })).toEqual({ version: 1, zoom: 1.4 });
-    expect(decodeSettings({ version: 1, zoom: 1 })).toEqual({ version: 1, zoom: 1 });
+  // Contract amendment add-journal-date-display-format (tasks 1.3, design D6): the codec moves to
+  // version 2 carrying journalDateFormat. This intentionally REVERSES the old pins that rejected
+  // version 2 and returned version 1 objects — a registered contract change, not a weakened check:
+  // legacy v1 stores decode to normalized v2 with the default format, unknown/invalid formats fall
+  // back to the default, and every zoom rejection/clamp pin survives unchanged in v2 shape.
+  it("accepts a pinned-good stored level and defaults the format", () => {
+    expect(decodeSettings({ version: 2, zoom: 1.4, journalDateFormat: "DD.MM.YYYY" })).toEqual({ version: 2, zoom: 1.4, journalDateFormat: "DD.MM.YYYY" });
+    expect(decodeSettings({ version: 2, zoom: 1 })).toEqual({ version: 2, zoom: 1, journalDateFormat: DEFAULT_JOURNAL_DATE_FORMAT });
+  });
+
+  it("decodes a legacy v1 store into normalized v2 with the default format", () => {
+    expect(decodeSettings({ version: 1, zoom: 1.4 })).toEqual({ version: 2, zoom: 1.4, journalDateFormat: DEFAULT_JOURNAL_DATE_FORMAT });
+    expect(decodeSettings({ version: 1, zoom: 9.0 })).toEqual({ version: 2, zoom: 2, journalDateFormat: DEFAULT_JOURNAL_DATE_FORMAT });
+  });
+
+  it("falls back to the default format for an invalid or unknown stored format key (pinned decode choice)", () => {
+    expect(decodeSettings({ version: 2, zoom: 1, journalDateFormat: "MM/DD/YYYY" })).toEqual({ version: 2, zoom: 1, journalDateFormat: DEFAULT_JOURNAL_DATE_FORMAT });
+    expect(decodeSettings({ version: 2, zoom: 1, journalDateFormat: 42 })).toEqual({ version: 2, zoom: 1, journalDateFormat: DEFAULT_JOURNAL_DATE_FORMAT });
   });
 
   it("rejects a wrong version, a missing field and a non-numeric zoom", () => {
-    expect(decodeSettings({ version: 2, zoom: 1 })).toBeNull();
+    expect(decodeSettings({ version: 3, zoom: 1 })).toBeNull();
     expect(decodeSettings({ zoom: 1 })).toBeNull();
-    expect(decodeSettings({ version: 1 })).toBeNull();
+    expect(decodeSettings({ version: 2 })).toBeNull();
     expect(decodeSettings({ zoom: "1" })).toBeNull();
     expect(decodeSettings({ version: 1, zoom: "1" })).toBeNull();
-    expect(decodeSettings({ version: 1, zoom: null })).toBeNull();
-    expect(decodeSettings({ version: 1, zoom: true })).toBeNull();
+    expect(decodeSettings({ version: 1 })).toBeNull();
+    expect(decodeSettings({ version: 2, zoom: null })).toBeNull();
+    expect(decodeSettings({ version: 2, zoom: true })).toBeNull();
   });
 
   it("rejects a non-finite or non-object store", () => {
-    expect(decodeSettings({ version: 1, zoom: Number.POSITIVE_INFINITY })).toBeNull();
-    expect(decodeSettings({ version: 1, zoom: Number.NEGATIVE_INFINITY })).toBeNull();
-    expect(decodeSettings({ version: 1, zoom: Number.NaN })).toBeNull();
-    for (const junk of [undefined, null, "tessera", 42, [], [{ version: 1, zoom: 1 }]]) {
+    expect(decodeSettings({ version: 2, zoom: Number.POSITIVE_INFINITY })).toBeNull();
+    expect(decodeSettings({ version: 2, zoom: Number.NEGATIVE_INFINITY })).toBeNull();
+    expect(decodeSettings({ version: 2, zoom: Number.NaN })).toBeNull();
+    for (const junk of [undefined, null, "tessera", 42, [], [{ version: 2, zoom: 1 }]]) {
       expect(decodeSettings(junk)).toBeNull();
     }
   });
 
   it("clamps an out-of-bounds stored level in (pinned decode choice)", () => {
-    expect(decodeSettings({ version: 1, zoom: 9.0 })).toEqual({ version: 1, zoom: 2 });
-    expect(decodeSettings({ version: 1, zoom: 0.1 })).toEqual({ version: 1, zoom: 0.5 });
-    expect(decodeSettings({ version: 1, zoom: 1.37 })).toEqual({ version: 1, zoom: 1.4 });
+    expect(decodeSettings({ version: 2, zoom: 9.0 })).toEqual({ version: 2, zoom: 2, journalDateFormat: DEFAULT_JOURNAL_DATE_FORMAT });
+    expect(decodeSettings({ version: 2, zoom: 0.1 })).toEqual({ version: 2, zoom: 0.5, journalDateFormat: DEFAULT_JOURNAL_DATE_FORMAT });
+    expect(decodeSettings({ version: 2, zoom: 1.37 })).toEqual({ version: 2, zoom: 1.4, journalDateFormat: DEFAULT_JOURNAL_DATE_FORMAT });
+  });
+
+  it("encodes exactly the decoded v2 shape so a page reload round-trips the format choice", () => {
+    const decoded = decodeSettings({ version: 2, zoom: 1, journalDateFormat: "D MMMM YYYY" })!;
+    expect(JSON.parse(encodeSettings(decoded))).toEqual({ version: 2, zoom: 1, journalDateFormat: "D MMMM YYYY" });
+    expect(decodeSettings(JSON.parse(encodeSettings(decoded)))).toEqual(decoded);
   });
 });

@@ -2,7 +2,8 @@ import fc from "fast-check";
 import { describe, expect, it } from "vitest";
 import { encodeSession, decodeSession, filterSession } from "../../apps/web/src/session.js";
 import type { SessionPayload } from "../../apps/web/src/session.js";
-import { ZOOM_MIN, ZOOM_MAX, clampZoom, nextZoom } from "../../apps/web/src/settings.js";
+import { ZOOM_MIN, ZOOM_MAX, clampZoom, nextZoom, decodeSettings, encodeSettings } from "../../apps/web/src/settings.js";
+import { JOURNAL_DATE_FORMATS, DEFAULT_JOURNAL_DATE_FORMAT, isJournalDateFormat } from "../../apps/web/src/journal-date-format.js";
 
 // Red baseline for add-autosave-session-restore-zoom (tasks 1.3): apps/web/src/session.ts and
 // apps/web/src/settings.ts do not exist yet, so this suite MUST fail on module resolution — the
@@ -142,6 +143,47 @@ describe("zoom invariants (design D5)", () => {
       expect(ceiling).toBe(Math.min(2, Math.round((1 + ups * 0.1) * 10) / 10));
       expect(zoom).toBe(Math.max(ZOOM_MIN, Math.round((ceiling - downs * 0.1) * 10) / 10));
       expect(onGrid(zoom)).toBe(true);
+    }));
+  });
+});
+
+describe("settings codec v2 invariants (add-journal-date-display-format D6)", () => {
+  // Contract amendment pins: decode NEVER returns a partial or version-1 object — it yields either
+  // null or a fully normalized v2 store whose format is always inside the closed preset registry.
+  const stored = fc.oneof(
+    fc.dictionary(fc.string({ maxLength: 12 }), fc.oneof(fc.integer(), fc.string({ maxLength: 12 }), fc.boolean(), fc.constant(null))),
+    fc.record({ version: fc.constantFrom(1, 2, 3), zoom: fc.oneof(fc.integer({ min: -20, max: 40 }).map((n) => n / 10), fc.string({ maxLength: 4 })) }),
+    fc.record({ version: fc.constant(2), zoom: fc.integer({ min: 5, max: 20 }).map((n) => n / 10), journalDateFormat: fc.string({ maxLength: 12 }) }),
+    fc.record({ version: fc.constant(1), zoom: fc.integer({ min: 5, max: 20 }).map((n) => n / 10) }),
+  );
+
+  it("decodes any stored shape into null or a fully normalized v2 store", () => {
+    fc.assert(fc.property(stored, (raw) => {
+      const decoded = decodeSettings(raw);
+      if (decoded === null) return;
+      expect(decoded.version).toBe(2);
+      expect(Number.isFinite(decoded.zoom)).toBe(true);
+      expect(decoded.zoom).toBeGreaterThanOrEqual(ZOOM_MIN);
+      expect(decoded.zoom).toBeLessThanOrEqual(ZOOM_MAX);
+      expect(isJournalDateFormat(decoded.journalDateFormat)).toBe(true);
+    }));
+  });
+
+  it("round-trips every valid v2 store through the stored JSON text unchanged", () => {
+    const appSettings = fc.record({
+      version: fc.constant(2 as const),
+      zoom: fc.integer({ min: 5, max: 20 }).map((n) => n / 10),
+      journalDateFormat: fc.constantFrom(...JOURNAL_DATE_FORMATS),
+    });
+    fc.assert(fc.property(appSettings, (settings) => {
+      expect(decodeSettings(JSON.parse(encodeSettings(settings)))).toEqual(settings);
+    }));
+  });
+
+  it("defaults the format exactly when the store does not name a known one", () => {
+    fc.assert(fc.property(fc.constantFrom("MM/DD/YYYY", "", "дд.мм", "YYYY-MM-DD"), (format) => {
+      const decoded = decodeSettings({ version: 2, zoom: 1, journalDateFormat: format });
+      expect(decoded?.journalDateFormat).toBe(isJournalDateFormat(format) ? format : DEFAULT_JOURNAL_DATE_FORMAT);
     }));
   });
 });
