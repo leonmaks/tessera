@@ -38,7 +38,10 @@ and a close that cannot be acknowledged visibly refuses to discard anything.
 - `apps/web/src/**`: autosave scheduler, session snapshot codec/restore, renderer-side zoom owner.
 - `apps/desktop/**` + `packages/desktop-cli-runtime/src/**`: dialog-free close flow, window-bounds
   persistence, zoom forwarding/menu rewiring, pure policy helpers (zoom clamp, bounds sanitizer).
-- Specs: `desktop-cli-runtime` 1 MODIFIED + 2 ADDED; `editor-ui` 1 ADDED (sync at archive time only).
+- Specs: `desktop-cli-runtime` 1 MODIFIED + 2 ADDED; `editor-ui` 1 MODIFIED + 1 ADDED (the MODIFIED target
+  is «A rejected block save is reported with its reason», whose «save/cancel/discard close choice remains
+  available unchanged» clause and «chooses to save» step would otherwise contradict the dialog-free close
+  after sync) (sync at archive time only).
 - Tests: red-first units/property/e2e/desktop/BDD per tasks §1; neighboring suites §3.
 - Frozen facts measured now: close flow `apps/desktop/src/main.ts:35-49` shows the dialog at :40; reply
   contract `replySchema` :17; renderer drafts `apps/web/src/main.tsx` (`pending` map, `commitAll`, unload

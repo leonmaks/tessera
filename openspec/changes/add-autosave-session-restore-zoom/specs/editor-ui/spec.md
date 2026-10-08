@@ -1,5 +1,21 @@
 # Spec Delta
 
+## MODIFIED Requirements
+
+### Requirement: A rejected block save is reported with its reason
+When the graph boundary rejects a block content commit, the editor SHALL report the rejection as a
+distinct failed-save state carrying an actionable reason, and closing the app SHALL NOT fail silently
+because of that rejection. Because closing is automatic, this explanation replaces any close
+confirmation: the app keeps the rejected drafts editable and states why it stayed open instead of
+offering a discard choice.
+
+#### Scenario: Rejected commit is not a silent refusal to close
+- **GIVEN** a block whose pending content the canonical document rejects
+- **WHEN** the user closes the desktop window while that content is still pending
+- **THEN** the app SHALL either close or report why it stayed open
+- **AND** the reported state SHALL NOT claim the content was saved
+- **AND** retrying the same content SHALL NOT be presented as progress
+
 ## ADDED Requirements
 
 ### Requirement: Editor persists edits promptly without user confirmation

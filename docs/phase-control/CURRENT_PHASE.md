@@ -266,7 +266,10 @@ MODEL_SWITCH_POLICY: single-model review policy at the honestly available class 
 # main-process call sites change. The future archive directory is listed in advance per precedent; if the archive
 # tool stamps a different date the listed path is aligned by operator-approved planned repair.
 # openspec/specs/desktop-cli-runtime/** and openspec/specs/editor-ui/** are listed only for the archive-time sync
-# (1 MODIFIED + 2 ADDED; 1 ADDED). docs/COMPATIBILITY-MATRIX.md is intentionally NOT listed: this carrier produces
+# (desktop-cli-runtime 1 MODIFIED + 2 ADDED; editor-ui 1 MODIFIED + 1 ADDED — the editor-ui MODIFIED target is
+# «A rejected block save is reported with its reason», whose save/cancel/discard clause would otherwise survive
+# sync and contradict the dialog-free close; PRE-ревью add-autosave mustFix 1). docs/COMPATIBILITY-MATRIX.md is
+# intentionally NOT listed: this carrier produces
 # no upstream-execution evidence and relabels nothing. `restore-parser-oracle` remains a non-active planning
 # handoff carrying UPSTREAM_PARSER_ORACLE_MISSING; this handoff authorizes nothing for it.
 IMPLEMENTATION_SCOPE:

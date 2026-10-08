@@ -63,7 +63,9 @@ Evidence convention: красные и зелёные транскрипты —
       Ctrl+Enter не даёт двойного коммита (snapshot revision delta == 1); `session-restore.spec.ts` — страница+
       выбор+развёрнутый блок+scroll восстанавливаются после reload; черновик mid-edit переживает перезагрузку
       и сам коммитится; `stale-session.spec.ts` — сохранённая страница удалена другим клиентом → валидная
-      деградация без alert; зум: ctrl+wheel меняет CSS zoom корня и persist в settings. Отдельный red-набор
+      деградация без alert; зум: ctrl+wheel меняет CSS zoom корня и persist в settings; адресный клавиатурный
+      зум Ctrl++/Ctrl+-/Ctrl+0 даёт тот же уровень, что ctrl+wheel (иначе roles→handlers молча снимет
+      горячие клавиши: сегодня `grep zoom tests/**` = 0 защит). Отдельный red-набор
       существующих guard-тестов не трогает: диалог-тесты electron перемаркировываются в 1.6, а не удаляются.
       Verify: `pnpm test:e2e tests/e2e/autosave.spec.ts` (+ session-restore/stale-session/zoom файлами)
 - [ ] 1.5 Desktop electron-красные: нет диалога при закрытии (dirty-контент → приложение выходит, файл графа
@@ -75,12 +77,25 @@ Evidence convention: красные и зелёные транскрипты —
       остаться до правок, кроме случаев, прямо отменяющих диалог: их переписать по новому контракту).
       Verify: `pnpm exec playwright test --config playwright.electron.config.ts -g "close"`,
       `pnpm exec playwright test --config playwright.electron.config.ts -g "session"`
-- [ ] 1.6 Перемаркировка устаревших assertions: существующие electron-тесты, ожидающие save/cancel/discard
-      диалог (включая `close: failed save keeps draft, cancel stays open, explicit save survives restart`),
-      переписываются под новый контракт (dirty → auto-commit → exit; failed → stay open with explanation).
-      Это реализация product-решения proposal, а не ослабление: каждый удалённый сценарий диалога имеет
-      замещающий сценарий авто-пути в 1.5. Красные транскрипты обоих видов сохраняются.
-      Verify: как в 1.5.
+- [ ] 1.6 Удаление потребителей снятого close-контракта — ВСЕ sites перечислены заранее (PRE-ревью
+      add-autosave mustFix 2), правка по этому списку, а не импровизацией посреди реализации:
+      (a) `tests/unit/desktop-lifecycle.test.ts:13-18` — unit на `closeDecision(save|cancel|discard)`
+          («allows close only after successful save or explicit discard») переписать под `closeAfterFlush`
+          (saved=true → true; saved=false → false); остальные case файла не трогать;
+      (b) `tests/bdd/features/electron-desktop.feature` Scenario Outline «Closing cannot silently lose a
+          draft» (4 примера save/cancel/discard) — переписать таблицу Examples под новый контракт
+          (dirty → auto-commit → exit; reject → stay open + explanation), строки discard убрать как
+          снятую продуктовую поверхность;
+      (c) `tests/bdd/steps/electron-desktop.steps.ts:34` спавнит
+          `playwright test --config playwright.electron.config.ts -g <строка Examples "close:…">` —
+          заголовки новых electron-тестов СОХРАНЯЮТ префикс `close:` (инвариант), либо таблица правится
+          синхронно с (b); красная @electron-desktop acceptance-строка без плана недопустима.
+      Существующие electron-тесты, ожидающие диалог (включая `close: failed save keeps draft, cancel stays
+      open, explicit save survives restart`), переписываются под новый контракт (dirty → auto-commit → exit;
+      failed → stay open with explanation). Это реализация product-решения proposal, а не ослабление:
+      каждый удалённый сценарий диалога имеет замещающий сценарий авто-пути в 1.5. Красные транскрипты
+      обоих видов сохраняются.
+      Verify: как в 1.5; плюс `pnpm test tests/unit/desktop-lifecycle.test.ts` и BDD-тег @electron-desktop.
 
 ## 2. Причина зафиксирована, минимальная правка (D1–D5)
 
@@ -91,7 +106,9 @@ Evidence convention: красные и зелёные транскрипты —
       при отказе; preload/replySchema без изменений протокола.
       Verify: `pnpm exec playwright test --config playwright.electron.config.ts -g "close"`
 - [ ] 2.3 D3: `apps/web/src/session.ts` codec + запись/восстановление (pageId, collapsed, selected, maxBlock,
-      scrollY, focus, drafts), миграция legacy collapsed, pagehide-sync.
+      scrollY, focus, drafts), миграция legacy collapsed, pagehide-sync; round-trip проверка записи на
+      pagehide (переполнение localStorage-квоты не должно молча ломать заявленное one-to-one — деградацию
+      зарегистрировать в evidence).
       Verify: `pnpm test tests/unit/session-codec.test.ts && pnpm test:property && pnpm test:e2e tests/e2e/session-restore.spec.ts`
 - [ ] 2.4 D4: window.json persist + `sanitizeWindowBounds` в main-процессе.
       Verify: `pnpm exec playwright test --config playwright.electron.config.ts -g "session"`
@@ -129,8 +146,8 @@ Evidence convention: красные и зелёные транскрипты —
 - [ ] 5.4 `pnpm exec openspec status --change add-autosave-session-restore-zoom` → 4/4; флип
       `PHASE_STATUS: VERIFICATION` + только SHA-записи в gate-отчётах.
 - [ ] 5.5 Свежее read-only POST-ревью (tier ≥ REVIEW_MODEL, fresh-read-only) + `pnpm phase:post` PASS.
-- [ ] 5.6 Архив + дословная сверка синхронизированных требований (1 MODIFIED + 2 ADDED desktop-cli-runtime,
-      1 ADDED editor-ui) + финальный validate.
+- [ ] 5.6 Архив + дословная сверка синхронизированных требований (desktop-cli-runtime 1 MODIFIED + 2 ADDED;
+      editor-ui 1 MODIFIED + 1 ADDED) + финальный validate.
 
 ## Explicitly out of scope (здесь не чинить)
 
