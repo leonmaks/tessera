@@ -28,22 +28,22 @@ const MODELS = {
 };
 
 const PHASE_POLICY = {
-  CONTROL: { implementation: "DEEPSEEK", test: "DEEPSEEK", review: "DEEPSEEK" },
-  "00": { implementation: "QWEN", test: "DEEPSEEK", review: "DEEPSEEK" },
-  "01": { implementation: "DEEPSEEK", test: "DEEPSEEK", review: "DEEPSEEK" },
-  "02": { implementation: "DEEPSEEK", test: "QWEN", review: "DEEPSEEK" },
-  "03": { implementation: "QWEN", test: "DEEPSEEK", review: "DEEPSEEK" },
-  "04": { implementation: "DEEPSEEK", test: "QWEN", review: "DEEPSEEK" },
-  "05": { implementation: "DEEPSEEK", test: "QWEN", review: "DEEPSEEK" },
-  "06": { implementation: "DEEPSEEK", test: "QWEN", review: "DEEPSEEK" },
-  "07": { implementation: "QWEN", test: "DEEPSEEK", review: "DEEPSEEK" },
-  "08": { implementation: "DEEPSEEK", test: "QWEN", review: "DEEPSEEK" },
-  "09": { implementation: "DEEPSEEK", test: "QWEN", review: "DEEPSEEK" },
-  "10": { implementation: "DEEPSEEK", test: "QWEN", review: "DEEPSEEK" },
-  "11": { implementation: "DEEPSEEK", test: "QWEN", review: "DEEPSEEK" },
-  "12": { implementation: "DEEPSEEK", test: "DEEPSEEK", review: "DEEPSEEK" },
-  "13": { implementation: "DEEPSEEK", test: "QWEN", review: "DEEPSEEK" },
-  "14": { implementation: "QWEN", test: "DEEPSEEK", review: "DEEPSEEK" },
+  CONTROL: { implementation: "DEEPSEEK", test: "DEEPSEEK", review: "QWEN" },
+  "00": { implementation: "QWEN", test: "DEEPSEEK", review: "QWEN" },
+  "01": { implementation: "DEEPSEEK", test: "DEEPSEEK", review: "QWEN" },
+  "02": { implementation: "DEEPSEEK", test: "QWEN", review: "QWEN" },
+  "03": { implementation: "QWEN", test: "DEEPSEEK", review: "QWEN" },
+  "04": { implementation: "DEEPSEEK", test: "QWEN", review: "QWEN" },
+  "05": { implementation: "DEEPSEEK", test: "QWEN", review: "QWEN" },
+  "06": { implementation: "DEEPSEEK", test: "QWEN", review: "QWEN" },
+  "07": { implementation: "QWEN", test: "DEEPSEEK", review: "QWEN" },
+  "08": { implementation: "DEEPSEEK", test: "QWEN", review: "QWEN" },
+  "09": { implementation: "DEEPSEEK", test: "QWEN", review: "QWEN" },
+  "10": { implementation: "DEEPSEEK", test: "QWEN", review: "QWEN" },
+  "11": { implementation: "DEEPSEEK", test: "QWEN", review: "QWEN" },
+  "12": { implementation: "DEEPSEEK", test: "DEEPSEEK", review: "QWEN" },
+  "13": { implementation: "DEEPSEEK", test: "QWEN", review: "QWEN" },
+  "14": { implementation: "QWEN", test: "DEEPSEEK", review: "QWEN" },
 };
 
 function parseArgs(argv) {

@@ -5,18 +5,18 @@
 Verified facts of the gate mechanism (each confirmed by reading `scripts/phase-quality-gate.mjs` on
 `3ffb016`):
 
-1. `MODELS` (`:24-31`) defines `QWEN` (tier 2), `DEEPSEEK` (tier 3), `STRONGER` (tier 4).
+1. `MODELS` (`:24-29`) defines `QWEN` (tier 2), `DEEPSEEK` (tier 3), `STRONGER` (tier 4).
    `modelTier` (`:79`) maps `qwen`→2, `deepseek`→3, `stronger|external|astra|opus|frontier`→4.
-2. `PHASE_POLICY` (`:33-46`) sets `review` to `DEEPSEEK` for every phase and for CONTROL.
-3. `validateControl` (`:174`) enforces `modelTier(fields.REVIEW_MODEL) < MODELS[policy.review].tier`
+2. `PHASE_POLICY` (`:30-46`) sets `review` to `DEEPSEEK` for every phase and for CONTROL.
+3. `validateControl` (`:177`) enforces `modelTier(fields.REVIEW_MODEL) < MODELS[policy.review].tier`
    ⇒ `MODEL_SWITCH_REQUIRED`. So `REVIEW_MODEL: Qwen` in the control record still fails because
    `policy.review` is tier 3.
-4. `validateReview` (`:150`) enforces `modelTier(reviewerModel) >= modelTier(control.REVIEW_MODEL)`.
+4. `validateReview` (`:132`) enforces `modelTier(reviewerModel) >= modelTier(control.REVIEW_MODEL)`.
 5. `validateReview` retains, unchanged and required: non-empty `reviewedArtifacts` fingerprint map,
    `reviewerContext: "fresh-read-only"`, `gateStatus: PASS`, `reviewSession`, `preconditions`
-   (`:141-163`). POST additionally requires `openSpecVerify: PASS`, `machineGate: PASS`, non-empty
+   (`:144-150`). POST additionally requires `openSpecVerify: PASS`, `machineGate: PASS`, non-empty
    `verification` all-PASS, `archiveAllowed: true`, `parity: PASS`, non-empty `postconditions`
-   (`:163-171`).
+   (`:166-173`).
 6. Scope drift is checked by `changedFiles(BASE_COMMIT)` across commits/index/worktree/untracked against
    the two scope sections; fail-closed when Git metadata cannot be read (`probeGitRepo`, `:103-115`).
 

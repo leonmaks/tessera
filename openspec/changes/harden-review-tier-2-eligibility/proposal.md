@@ -46,7 +46,7 @@ control value. The gate script must be edited.
 
 ### Modified Capabilities
 
-- `phase-quality-gates`: the fresh read-only reviewer requirement loweres from tier-3 (DeepSeek) to the
+- `phase-quality-gates`: the fresh read-only reviewer requirement lowers from tier-3 (DeepSeek) to the
   honestly available tier-2 (Qwen) class, for all phases and CONTROL, until a honestly self-attesting
   stronger reviewer is available on this host. Process/policy change only; no product runtime behavior
   changes.

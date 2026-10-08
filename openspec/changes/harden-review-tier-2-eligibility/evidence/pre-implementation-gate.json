@@ -1,0 +1,46 @@
+{
+  "gateStatus": "PASS",
+  "changeName": "harden-review-tier-2-eligibility",
+  "phase": "CONTROL",
+  "reviewerContext": "fresh-read-only",
+  "reviewSession": "Explore-call_763a5f9022d443068059b986",
+  "reviewerModel": "Qwen-class (honest family-level self-attestation, tier 2; exact service id not knowable from inside the reviewing session — the reviewer explicitly declined DeepSeek tier-3 identity)",
+  "implementationModel": "DeepSeek-V4-Flash-0731-262k as recorded in docs/phase-control/CURRENT_PHASE.md (the reviewer cannot attest the implementing session's genuine identity from a read-only context)",
+  "reviewedArtifacts": {
+    "openspec/changes/harden-review-tier-2-eligibility/proposal.md": "c0c0c49a4b7c2f462c6a5c3390d71937dadc5421880526ab43f085aedf17562f",
+    "openspec/changes/harden-review-tier-2-eligibility/design.md": "1368ab9d584959c1cf407a23a79af0bce7c31ef697f5e7e0b4393dfe2674ef35",
+    "openspec/changes/harden-review-tier-2-eligibility/tasks.md": "756c27da6e21d328e3bcbd570d38fe760dba81994c23b2418245bdf11dbca120",
+    "openspec/changes/harden-review-tier-2-eligibility/specs/phase-quality-gates/spec.md": "f41898e5ba52e36ab51ca2f59c87f6d54517c9a4d5ae4a797eb2b41f32a5cf21",
+    "openspec/changes/harden-review-tier-2-eligibility/evidence/operator-review-tier-decision-2026-10-08.md": "efae84271d629560d478afc06e69a2695b822b5bf0a67e3f100a18d0bbfbddea",
+    "openspec/changes/harden-review-tier-2-eligibility/evidence/implementation-run-2026-10-08.md": "ff90f7d292d2bc6d937fd4881baa655261cf41829fc39fc81c94913928a935eb",
+    "docs/phase-control/CURRENT_PHASE.md": "d69af7bacf1d6e2008b8ae1387637c77c90bb978c3848e346853b7d3a4f1dbfc",
+    "scripts/phase-quality-gate.mjs": "15df525bed002a275eaf02124bc6958aa39619c9fe596130dc91b651d1cabe6c",
+    "tests/unit/phase-quality-gate.test.ts": "4db722f80a1940a3aebdb6edc32ef9b6b40054cd914bb165e6d520364e089199",
+    "tests/bdd/features/phase-quality-gates.feature": "87e3f8d43a79f09950bbb6283c0aa68f14665c848ead4c9a02b36f834b5bda1a",
+    "tests/bdd/steps/phase-quality-gates.steps.ts": "4c0ac8046ca2ffd4918c6cec6e42a49e0a00f742c25fbebfd65bfb57d411b4e8",
+    "docs/PHASE-QUALITY-GATES.md": "c8a262c4fe0f153ccfc80c01e15dc755d1c7a38c843d761599a14d1488222aa2",
+    "docs/workflow-models.md": "236481daa18004f2f7bdea7a4185f58b31c73b43439ac75abdae573645412dfb",
+    "AGENTS.md": "89d7cf8afbbe3541d4bb03373014855955a1717d8a89b2a483bc358a109d4201"
+  },
+  "preconditions": [
+    "Active OpenSpec change exists with proposal.md, design.md, tasks.md and a phase-quality-gates spec delta, and `openspec validate --all --strict` reports 24 passed / 0 failed (reproduced independently).",
+    "ACTIVE_PHASE CONTROL is an allowed process-control value (archived precedents harden-phase-gates and qualify-release-scope-evidence); PHASE_STATUS is PLANNING; NEXT_PHASE_ALLOWED false; ARCHIVE_ALLOWED false; BASE_COMMIT adf941b resolves.",
+    "The operator decision predating the script edit is committed (openspec/changes/harden-review-tier-2-eligibility/evidence/operator-review-tier-decision-2026-10-08.md) with the verbatim scope «Объём правки: Глобально, все фазы».",
+    "`--pre` was confirmed fail-closed before this booking (finding `missing pre review report`), so no gate evidence was fabricated in advance.",
+    "Machine diff is exactly the `review` field in PHASE_POLICY for phases 00–14 and CONTROL; MODELS, modelTier, validateReview, validateControl, probeGitRepo, changedFiles, scopeFindings and every other review check are untouched (verified by git diff and full-file read).",
+    "Tests are additions only; no existing assertion removed or weakened; the guard test rejects a below-floor reviewer; `pnpm test tests/unit/phase-quality-gate.test.ts` 16/16 and `pnpm test:bdd --tags @phase-quality-gates` 3/3 (15/15 steps) reproduced independently.",
+    "Every changed path lies inside IMPLEMENTATION_SCOPE or PROCESS_CONTROL_SCOPE relative to BASE_COMMIT (audit gate PASS plus manual `git status --porcelain` enumeration); the parked carrier fix-rich-save-boundary-and-layout is byte-identical to adf941b.",
+    "Reviewer's honest self-attested class reaches the recorded floor REVIEW_MODEL (Qwen tier 2) under the gate's `>=` comparison."
+  ],
+  "reviewerVerdict": "PRE PASS",
+  "mustFix": [],
+  "nonCriticalFindingsAppliedBeforeFingerprint": [
+    "design.md Context cited stale script line numbers; corrected to PHASE_POLICY :30-46, validateControl :177, validateReview :132, retained-check block :144-150, POST block :166-173",
+    "docs/workflow-models.md model-role table assigned review only to DeepSeek while the prose set the floor at Qwen; the Qwen row now carries the fresh read-only PRE/POST review duty",
+    "proposal.md typo `loweres` -> `lowers`",
+    "the bounded retry added to initGitRepo in tests/unit/phase-quality-gate.test.ts is now recorded in evidence/implementation-run-2026-10-08.md (assertions untouched; bootstrap precedes any gate run, so it cannot move the review floor)"
+  ],
+  "orderingDisclosure": "This carrier changes the review requirement itself, so the policy edit necessarily existed in the worktree when PRE was booked: while PHASE_POLICY demanded tier 3, no honestly self-attesting reviewer on this host could produce an eligible PRE for it, and claiming a stronger identity is forbidden by the contract (both 2026-10-08 attempts for fix-rich-save-boundary-and-layout are preserved verbatim as proof of that dead end). The reviewer assessed this ordering as acceptable for this carrier and explicitly NOT transferable to product carriers, where PRE still precedes every production edit. Archived precedent: archive/2026-09-29-harden-phase-gates.",
+  "residualLimitation": "The gate cannot verify the honesty of any self-attestation, so review strength is bounded by what this host honestly declares; CONTROL.implementation and CONTROL.test remain DeepSeek tier 3 per the 2026-09-29 decision. Recorded as an accepted policy weakness, not a defect of this change.",
+  "reviewMethod": "Fresh separate session, strict read-only: git status --porcelain; git log --oneline -15; git show --stat 1d5fbe3; git diff per changed file; git diff 3ffb016 adf941b -- scripts/phase-quality-gate.mjs (empty); git diff adf941b --stat -- openspec/changes/fix-rich-save-boundary-and-layout/ (empty); node scripts/phase-quality-gate.mjs --audit (PASS) and --pre (FAIL: missing pre review report); pnpm exec openspec validate --all --strict (24/0); pnpm test tests/unit/phase-quality-gate.test.ts (16/16); pnpm test:bdd --tags @phase-quality-gates (3/3). The red baseline was not re-run because that would require mutating the worktree in a read-only session."
+}

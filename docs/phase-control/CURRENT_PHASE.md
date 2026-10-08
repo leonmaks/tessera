@@ -221,15 +221,17 @@ ACTIVE_CHANGE: harden-review-tier-2-eligibility
 # carrier changes the gate contract itself rather than any roadmap phase. It does NOT reopen Phase 14 or
 # any other archived phase; NEXT_PHASE_ALLOWED stays false and no Phase 15 exists.
 ACTIVE_PHASE: CONTROL
-# PHASE_STATUS: PLANNING records that harden-review-tier-2-eligibility holds only its frozen planning set
-# (proposal, design, tasks, one ADDED + one MODIFIED `phase-quality-gates` spec delta, validated with
-# `openspec validate --strict`) plus the operator decision file, and that no edit is authorised until this
-# change books an eligible PRE PASS. `fix-rich-save-boundary-and-layout` is parked, not cancelled: its
-# frozen planning set is committed as adf941b and its control-record section is restored verbatim from that
-# commit when this carrier archives. Per the standing rule, after each later status flip only the
-# CURRENT_PHASE.md and tasks.md SHA-256 entries inside the existing gate reports are refreshed — never a
-# conclusion, precondition, gateStatus or another report's fingerprint.
-PHASE_STATUS: PLANNING
+# PHASE_STATUS: IMPLEMENTATION records that harden-review-tier-2-eligibility booked an eligible fresh
+# read-only PRE PASS (`openspec/changes/harden-review-tier-2-eligibility/evidence/pre-implementation-gate.json`,
+# reviewer honestly self-attested Qwen-class tier 2, `pnpm phase:pre` → GATE_STATUS: PASS) and that the
+# process-control work it authorises — the `PHASE_POLICY` review-tier edit, its unit/BDD coverage and the
+# three process documents — is the only thing allowed inside the recorded scope. No product source is
+# authorized by this carrier. `fix-rich-save-boundary-and-layout` stays parked, not cancelled: its frozen
+# planning set is committed as adf941b and its control-record section is restored verbatim from that commit
+# when this carrier archives. Per the standing rule, after each later status flip only the CURRENT_PHASE.md
+# and tasks.md SHA-256 entries inside the existing gate reports are refreshed — never a conclusion,
+# precondition, gateStatus or another report's fingerprint.
+PHASE_STATUS: IMPLEMENTATION
 # BASE_COMMIT is HEAD immediately before this change's planning-set commit; every edit stays inside the
 # union of the two scope sections below relative to it (checked over commits, index, worktree and untracked
 # files by scripts/phase-quality-gate.mjs).

@@ -33,7 +33,7 @@ Count provenance: все числа прогонов замериваются в
       DeepSeek-V4-Flash-0731-262k or stronger`, потому что `PHASE_POLICY[*].review` ещё tier 3.
       Verify: `pnpm exec openspec validate --all --strict` остаётся валидным; находка гейта — ровно
       `MODEL_SWITCH_REQUIRED` по review, без прочих.
-- [ ] 0.2 Получить свежее read-only PRE-ревью с честной самоаттестацией класса ревьюера; ревьюер обязан
+- [x] 0.2 Получить свежее read-only PRE-ревью с честной самоаттестацией класса ревьюера; ревьюер обязан
       быть не ниже нового требования (tier 2) по `modelTier`. Записать
       `evidence/pre-implementation-gate.json` с SHA-256 замороженного набора планирования и перейти к
       `PHASE_STATUS: IMPLEMENTATION`, обновив после флипа только SHA-записи отпечатков.
@@ -42,18 +42,18 @@ Count provenance: все числа прогонов замериваются в
 
 ## 1. Красная базовая линия: поведение раньше правки
 
-- [ ] 1.1 Обновить юнит-тесты `tests/unit/phase-quality-gate.test.ts`: новые сценарии «tier-2 свежий
+- [x] 1.1 Обновить юнит-тесты `tests/unit/phase-quality-gate.test.ts`: новые сценарии «tier-2 свежий
       read-only ревьюер принимается» и «REVIEW_MODEL ниже tier 2 даёт MODEL_SWITCH_REQUIRED», чтобы
       проверить, что требование действительно переключается на tier 2. Проверить красный статус до
       правки скрипта.
       Verify: `pnpm test -- tests/unit/phase-quality-gate.test.ts` — красный с ожидаемой причиной.
-- [ ] 1.2 Аналогичный красный сценарий BDD в `tests/bdd/features/phase-quality-gates.feature`
+- [x] 1.2 Аналогичный красный сценарий BDD в `tests/bdd/features/phase-quality-gates.feature`
       (тег `@phase-quality-gates`).
       Verify: `pnpm test:bdd --tags @phase-quality-gates` — красный с ожидаемой причиной.
 
 ## 2. Причина зафиксирована, минимальная правка
 
-- [ ] 2.1 По D1 изменить `PHASE_POLICY[*].review` и `PHASE_POLICY.CONTROL.review` с `DEEPSEEK` на `QWEN`
+- [x] 2.1 По D1 изменить `PHASE_POLICY[*].review` и `PHASE_POLICY.CONTROL.review` с `DEEPSEEK` на `QWEN`
       в `scripts/phase-quality-gate.mjs`. `MODELS` не трогать: `QWEN`/`DEEPSEEK`/`STRONGER` остаются в
       реестре для legacy-парсинга и `>=`-сравнений.
       Verify: `pnpm test -- tests/unit/phase-quality-gate.test.ts` → зелёный; `pnpm test:bdd --tags @phase-quality-gates` → зелёный.
@@ -63,9 +63,9 @@ Count provenance: все числа прогонов замериваются в
 
 ## 3. Соседние suites, полная проверка и возврат активности
 
-- [ ] 3.1 Прогнать полный скриптовый набор и boundary-проверку против регрессии.
+- [x] 3.1 Прогнать полный скриптовый набор и boundary-проверку против регрессии.
       Verify: `pnpm test && pnpm check:boundaries && pnpm typecheck`.
-- [ ] 3.2 Parity-граница: `pnpm test:parity` — единственное ожидаемое падение
+- [x] 3.2 Parity-граница: `pnpm test:parity` — единственное ожидаемое падение
       `UPSTREAM_PARSER_ORACLE_MISSING`; ни один test double не переведён в compatible.
 - [ ] 3.3 Секвенирование: после архивации этой policy-правки вернуть `ACTIVE_CHANGE` на
       `fix-rich-save-boundary-and-layout` (восстановить его control-рекорд и scope-записи), чтобы
@@ -75,10 +75,10 @@ Count provenance: все числа прогонов замериваются в
 
 ## 4. Доказательства и документы
 
-- [ ] 4.1 Записать красные и зелёные транскрипты в
+- [x] 4.1 Записать красные и зелёные транскрипты в
       `evidence/implementation-run-2026-10-08.md`, включая команды и вывод каждого замера.
       Verify: файл существует и содержит и красные, и зелёные прогоны разделов 1–3.
-- [ ] 4.2 Обновить `docs/VERIFICATION-LEDGER.md` и `docs/PHASE-QUALITY-GATES.md`,
+- [x] 4.2 Обновить `docs/VERIFICATION-LEDGER.md` и `docs/PHASE-QUALITY-GATES.md`,
       `docs/workflow-models.md`, `AGENTS.md`: зафиксировать tier-2 floor review policy с сылкой на
       операторское решение. Никаких новых upstream-claim'ов; `UPSTREAM_PARSER_ORACLE_MISSING` не
       трогать.
@@ -86,9 +86,9 @@ Count provenance: все числа прогонов замериваются в
 
 ## 5. Parity-граница, полная проверка, гейты и архив
 
-- [ ] 5.1 Полная проверка. Verify: `pnpm verify` (boundaries, specs, phase-gate audit, typecheck, тесты)
+- [x] 5.1 Полная проверка. Verify: `pnpm verify` (boundaries, specs, phase-gate audit, typecheck, тесты)
       с единственным разрешённым падением парсерного оракула.
-- [ ] 5.2 Валидация OpenSpec. Verify: `pnpm exec openspec validate --all --strict` — 0 errors, 0 warnings.
+- [x] 5.2 Валидация OpenSpec. Verify: `pnpm exec openspec validate --all --strict` — 0 errors, 0 warnings.
 - [ ] 5.3 OpenSpec Verify статуса change и переход к `PHASE_STATUS: VERIFICATION`, после флипа — обновление
       только SHA-записей в существующих отчётах.
       Verify: `pnpm exec openspec status --change harden-review-tier-2-eligibility`.

@@ -31,15 +31,25 @@ function createFixture(status: "HANDOFF_REQUIRED" | "PLANNING" | "VERIFICATION" 
 }
 
 function initGitRepo(root: string): void {
-  execFileSync("git", ["init", "-q", "-b", "main"], { cwd: root, stdio: "ignore" });
-  execFileSync("git", ["add", "-A"], { cwd: root, stdio: "ignore" });
-  execFileSync("git", ["-c", "user.email=test@example.com", "-c", "user.name=test", "commit", "-q", "-m", "fixture baseline"], {
-    cwd: root,
-    stdio: "ignore",
-  });
-  const head = execFileSync("git", ["rev-parse", "HEAD"], { cwd: root, encoding: "utf8" }).trim();
+  // On this host an antivirus/search-indexer pass can delete the just-created .git tree between `git commit`
+  // and the read-back: the commit exits 0 while HEAD ends up unborn, so the fixture fails for an
+  // environmental reason. Retry the bootstrap instead of weakening any assertion.
   const control = join(root, "docs/phase-control/CURRENT_PHASE.md");
-  writeFileSync(control, readFileSync(control, "utf8").replace("<BASE>", head));
+  for (let attempt = 1; ; attempt += 1) {
+    execFileSync("git", ["init", "-q", "-b", "main"], { cwd: root, stdio: "ignore" });
+    execFileSync("git", ["add", "-A"], { cwd: root, stdio: "ignore" });
+    execFileSync("git", ["-c", "user.email=test@example.com", "-c", "user.name=test", "commit", "-q", "-m", "fixture baseline"], {
+      cwd: root,
+      stdio: "ignore",
+    });
+    try {
+      const head = execFileSync("git", ["rev-parse", "HEAD"], { cwd: root, encoding: "utf8" }).trim();
+      writeFileSync(control, readFileSync(control, "utf8").replace("<BASE>", head));
+      return;
+    } catch (error) {
+      if (attempt >= 3) throw error;
+    }
+  }
 }
 
 function runGate(root: string, mode: "--pre" | "--post") {
@@ -182,6 +192,35 @@ describe("phase quality gate", () => {
     const root = createFixture();
     try {
       writeReview(root, "pre", { reviewerModel: "Qwen3.8-Flash-Next-262k" });
+      const result = runGate(root, "--pre");
+      expect(result.status).toBe(1);
+      expect(result.output).toContain("reviewer model is below required review level");
+    } finally {
+      removeFixture(root);
+    }
+  }, FIXTURE_TIMEOUT);
+
+  it("accepts the honestly available tier-2 review class recorded in the control record", () => {
+    const root = createFixture();
+    try {
+      const control = join(root, "docs/phase-control/CURRENT_PHASE.md");
+      writeFileSync(control, readFileSync(control, "utf8").replace("REVIEW_MODEL: DeepSeek-V4-Flash-0731-262k", "REVIEW_MODEL: Qwen3.8-Flash-Next-262k"));
+      writeReview(root, "pre", { reviewerModel: "Qwen3.8-Flash-Next-262k" });
+      const result = runGate(root, "--pre");
+      expect(result.output).not.toContain("MODEL_SWITCH_REQUIRED");
+      expect(result.status).toBe(0);
+      expect(result.output).toContain("GATE_STATUS: PASS");
+    } finally {
+      removeFixture(root);
+    }
+  }, FIXTURE_TIMEOUT);
+
+  it("still rejects a reviewer below the tier-2 floor", () => {
+    const root = createFixture();
+    try {
+      const control = join(root, "docs/phase-control/CURRENT_PHASE.md");
+      writeFileSync(control, readFileSync(control, "utf8").replace("REVIEW_MODEL: DeepSeek-V4-Flash-0731-262k", "REVIEW_MODEL: Qwen3.8-Flash-Next-262k"));
+      writeReview(root, "pre", { reviewerModel: "Unknown-Model-1.0" });
       const result = runGate(root, "--pre");
       expect(result.status).toBe(1);
       expect(result.output).toContain("reviewer model is below required review level");

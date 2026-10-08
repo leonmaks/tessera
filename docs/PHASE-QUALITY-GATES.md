@@ -36,29 +36,29 @@ Any required FAIL is a hard stop. A green unit suite does not override a failed 
 2. **`AGENTS.md`** defines implementation constraints: graph-worker authority, dependency direction, typed boundaries, clean-room upstream use, regression-first fixes and stop conditions.
 3. **BDD/TDD/property/parity tests** define observable behavior, invariants, regression fixtures and candidate-versus-upstream evidence.
 4. **Executable gates** run `check:specs`, `check:boundaries`, `typecheck`, required tests, scope checks and evidence checks. The gate emits exactly one final `GATE_STATUS: PASS|FAIL`.
-5. **Independent gate review** is a fresh read-only review after planning and after implementation. Under the operator-approved single-model policy the reviewer may be the same model stack as the implementer (DeepSeek tier 3), provided it runs in a fresh read-only context with honest identity and fingerprints non-empty review artifacts. Review reports are fingerprinted against the reviewed artifacts.
+5. **Independent gate review** is a fresh read-only review after planning and after implementation. Under the operator-approved single-model policy the reviewer may be the same model stack as the implementer, at the highest class that honestly exists on the host (currently Qwen tier 2), provided it runs in a fresh read-only context with honest identity and fingerprints non-empty review artifacts. Review reports are fingerprinted against the reviewed artifacts.
 
 ## Phase matrix
 
 | Phase | Capability | Primary worker | Test/fix worker | Independent review | Escalate when |
 |---:|---|---|---|---|---|
-| 00 | Repository/parity harness | Qwen3.8-Flash-Next-262k | DeepSeek-V4-Flash-0731-262k | DeepSeek | baseline/provenance conflict |
-| 01 | Graph model/transactions | DeepSeek-V4-Flash-0731-262k | DeepSeek-V4-Flash-0731-262k | DeepSeek | migrations, recovery, identity |
-| 02 | Outliner | DeepSeek-V4-Flash-0731-262k | Qwen3.8-Flash-Next-262k | DeepSeek | structural invariant conflict |
-| 03 | Parser/references | Qwen3.8-Flash-Next-262k | DeepSeek-V4-Flash-0731-262k | DeepSeek | upstream syntax conflict |
-| 04 | Properties/tasks/journals | DeepSeek-V4-Flash-0731-262k | Qwen3.8-Flash-Next-262k | DeepSeek | schema or DB/file-graph conflict |
-| 05 | Query engine | DeepSeek-V4-Flash-0731-262k | Qwen3.8-Flash-Next-262k | DeepSeek | Datalog compatibility or resource safety |
-| 06 | Worker/RPC/subscriptions | DeepSeek-V4-Flash-0731-262k | Qwen3.8-Flash-Next-262k | DeepSeek | authority or duplicate publication |
-| 07 | React editor/UI | Qwen3.8-Flash-Next-262k | DeepSeek-V4-Flash-0731-262k | DeepSeek | renderer/worker boundary conflict |
-| 08 | Import/export/assets | DeepSeek-V4-Flash-0731-262k | Qwen3.8-Flash-Next-262k | DeepSeek | rollback or round-trip mismatch |
-| 09 | Search/graph projection | DeepSeek-V4-Flash-0731-262k | Qwen3.8-Flash-Next-262k | DeepSeek | index authority or ranking contract |
-| 10 | Plugin compatibility | DeepSeek-V4-Flash-0731-262k | Qwen3.8-Flash-Next-262k | DeepSeek | public facade or raw-write risk |
-| 11 | Desktop/CLI runtime | DeepSeek-V4-Flash-0731-262k | Qwen3.8-Flash-Next-262k | DeepSeek | lock, backup, process recovery |
-| 12 | RTC/sync | DeepSeek-V4-Flash-0731-262k | DeepSeek-V4-Flash-0731-262k | DeepSeek | convergence, ordering, rebase |
-| 13 | Remote API/hardening | DeepSeek-V4-Flash-0731-262k | Qwen3.8-Flash-Next-262k | DeepSeek | auth, E2EE, limits, public contract |
-| 14 | Rich block editor core (J01 delta) | Qwen3.8-Flash-Next-262k | DeepSeek-V4-Flash-0731-262k | DeepSeek | codec losslessness, opaque retention, selection mapping |
+| 00 | Repository/parity harness | Qwen3.8-Flash-Next-262k | DeepSeek-V4-Flash-0731-262k | Qwen | baseline/provenance conflict |
+| 01 | Graph model/transactions | DeepSeek-V4-Flash-0731-262k | DeepSeek-V4-Flash-0731-262k | Qwen | migrations, recovery, identity |
+| 02 | Outliner | DeepSeek-V4-Flash-0731-262k | Qwen3.8-Flash-Next-262k | Qwen | structural invariant conflict |
+| 03 | Parser/references | Qwen3.8-Flash-Next-262k | DeepSeek-V4-Flash-0731-262k | Qwen | upstream syntax conflict |
+| 04 | Properties/tasks/journals | DeepSeek-V4-Flash-0731-262k | Qwen3.8-Flash-Next-262k | Qwen | schema or DB/file-graph conflict |
+| 05 | Query engine | DeepSeek-V4-Flash-0731-262k | Qwen3.8-Flash-Next-262k | Qwen | Datalog compatibility or resource safety |
+| 06 | Worker/RPC/subscriptions | DeepSeek-V4-Flash-0731-262k | Qwen3.8-Flash-Next-262k | Qwen | authority or duplicate publication |
+| 07 | React editor/UI | Qwen3.8-Flash-Next-262k | DeepSeek-V4-Flash-0731-262k | Qwen | renderer/worker boundary conflict |
+| 08 | Import/export/assets | DeepSeek-V4-Flash-0731-262k | Qwen3.8-Flash-Next-262k | Qwen | rollback or round-trip mismatch |
+| 09 | Search/graph projection | DeepSeek-V4-Flash-0731-262k | Qwen3.8-Flash-Next-262k | Qwen | index authority or ranking contract |
+| 10 | Plugin compatibility | DeepSeek-V4-Flash-0731-262k | Qwen3.8-Flash-Next-262k | Qwen | public facade or raw-write risk |
+| 11 | Desktop/CLI runtime | DeepSeek-V4-Flash-0731-262k | Qwen3.8-Flash-Next-262k | Qwen | lock, backup, process recovery |
+| 12 | RTC/sync | DeepSeek-V4-Flash-0731-262k | DeepSeek-V4-Flash-0731-262k | Qwen | convergence, ordering, rebase |
+| 13 | Remote API/hardening | DeepSeek-V4-Flash-0731-262k | Qwen3.8-Flash-Next-262k | Qwen | auth, E2EE, limits, public contract |
+| 14 | Rich block editor core (J01 delta) | Qwen3.8-Flash-Next-262k | DeepSeek-V4-Flash-0731-262k | Qwen | codec losslessness, opaque retention, selection mapping |
 
-The model matrix is a recommendation, not evidence of correctness. Review is a fresh read-only pass performed on the same model stack (DeepSeek tier 3) under the operator-approved single-model policy; the honest model identity must be recorded in the phase evidence. If the selected model is below the declared level, the machine gate reports `MODEL_SWITCH_REQUIRED` and the phase cannot advance. A genuinely distinct stronger reviewer, when made available, may be selected instead for any phase.
+The model matrix is a recommendation, not evidence of correctness. Review is a fresh read-only pass performed on the same model stack under the operator-approved single-model policy, at the review class recorded for the phase; since 2026-10-08 that floor is Qwen tier 2 — the highest class a reviewer on this host honestly self-attests (`openspec/changes/harden-review-tier-2-eligibility/evidence/operator-review-tier-decision-2026-10-08.md`, extending the 2026-09-29 single-model decision). The honest model identity must be recorded in the phase evidence. If the selected model is below the declared level, the machine gate reports `MODEL_SWITCH_REQUIRED` and the phase cannot advance. A genuinely distinct stronger reviewer, when made available, may be selected instead for any phase and is preferred for the escalation cases; a stronger reviewer always satisfies the tier check because the gate compares tiers with `>=`.
 
 ## Machine control record
 
@@ -116,4 +116,4 @@ pnpm verify
 pnpm exec openspec validate --all --strict
 ```
 
-`check:phase-gate` is the safe audit. `phase:pre` and `phase:post` are transition gates and must be run only for the active OpenSpec change after the corresponding evidence has been produced by a fresh read-only review (same-model DeepSeek tier 3 under the single-model policy).
+`check:phase-gate` is the safe audit. `phase:pre` and `phase:post` are transition gates and must be run only for the active OpenSpec change after the corresponding evidence has been produced by a fresh read-only review (same-model reviewer at the recorded review floor — Qwen tier 2 since 2026-10-08 — under the single-model policy).

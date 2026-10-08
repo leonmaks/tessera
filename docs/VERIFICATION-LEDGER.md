@@ -262,3 +262,31 @@ blocker was closed later the same day by the "Release-scope qualification run �
 engine mitigation, no parity evidence created); `UPSTREAM_PARSER_ORACLE_MISSING` is still open. The ledger's roadmap
 inventory continues to list open exit gates per phase with `compatible: false` (test-double/source-inspection) except
 the three real `compatible: true` DB/query upstream-execution rows; closing the carriers overstates nothing.
+
+## Review-tier policy change — 2026-10-08
+
+`harden-review-tier-2-eligibility` (ACTIVE_PHASE CONTROL) is a **process-control** change on an explicit operator
+decision («Объём правки: Глобально, все фазы», recorded in
+`openspec/changes/harden-review-tier-2-eligibility/evidence/operator-review-tier-decision-2026-10-08.md`): the required
+review class for **all phases and CONTROL** drops from DeepSeek tier 3 to Qwen tier 2 — the highest class a reviewer on
+this host honestly self-attests. It extends the 2026-09-29 single-model decision, which lowered the tier-4 wall to the
+then-honestly-available tier 3. Trigger evidence: two fresh read-only PRE attempts for `fix-rich-save-boundary-and-layout`
+on 2026-10-08 preserved verbatim in that carrier's
+`evidence/pre-review-attempts-2026-10-08.md` — each reviewer explicitly disclaimed tier-3 identity, so neither verdict
+could be booked or relabelled.
+
+| Item | Value |
+|---|---|
+| Machine change | `PHASE_POLICY[*].review` and `PHASE_POLICY.CONTROL.review`: `DEEPSEEK` → `QWEN`; `MODELS`, `modelTier`, `validateReview`, `validateControl`, Git probe, scope-drift logic untouched |
+| Retained mechanics | `modelTier(reviewerModel) >= modelTier(REVIEW_MODEL)` (floor per control record), fresh-read-only context, non-empty SHA-256 fingerprints, pre/postconditions, OpenSpec Verify, parity, `MODEL_SWITCH_REQUIRED` |
+| Red baseline (before edit) | `check:phase-gate` → `FAIL MODEL_SWITCH_REQUIRED: independent review requires DeepSeek-V4-Flash-0731-262k or stronger`; new unit test red on the same finding; new BDD scenario red (`-1 +0`) |
+| After edit | `check:phase-gate` → `GATE_STATUS: PASS` with `review=Qwen3.8-Flash-Next-262k`; `tests/unit/phase-quality-gate.test.ts` 16/16; `test:bdd --tags @phase-quality-gates` 3/3 |
+| Not created | No new upstream-execution evidence, no relabelling: `UPSTREAM_PARSER_ORACLE_MISSING` stays open and carried by `restore-parser-oracle`; `docs/COMPATIBILITY-MATRIX.md` untouched |
+
+Honest limitation stated plainly: review strength on this host is bounded by what reviewers can honestly attest, and this
+change lowers that bound relative to the 2026-09-29 policy. Tier 2 is a floor, not a cap — a genuinely stronger reviewer
+stays eligible for every phase because tiers compare with `>=`, and remains the required choice for an escalation case
+whenever one is actually available. The same limitation is what makes the ordering of this carrier unusual: while
+`PHASE_POLICY` still demanded tier 3, no honest reviewer could produce this carrier's own PRE, so the policy edit is the
+implementation under review (the shape archived `harden-phase-gates` used), with the red→green transcripts above as the
+evidence a fresh read-only reviewer checks.

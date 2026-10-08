@@ -1,5 +1,5 @@
 import { execFileSync, spawnSync } from "node:child_process";
-import { mkdirSync, mkdtempSync, writeFileSync, rmSync } from "node:fs";
+import { mkdirSync, mkdtempSync, readFileSync, writeFileSync, rmSync } from "node:fs";
 import { tmpdir } from "node:os";
 import { join } from "node:path";
 import { Then, When, Before, After } from "@cucumber/cucumber";
@@ -79,4 +79,17 @@ Then("implementation is reported as locked", function (this: PhaseGateWorld) {
 
 Then("the phase gate explains that handoff approval is required", function (this: PhaseGateWorld) {
   expect(this.output).toContain("handoff is locked");
+});
+
+When("the phase audit gate runs against a control record whose REVIEW_MODEL is {string}", function (this: PhaseGateWorld, model: string) {
+  if (!this.fixture) throw new Error("phase gate fixture not initialized");
+  const control = join(this.fixture, "docs/phase-control/CURRENT_PHASE.md");
+  writeFileSync(control, readFileSync(control, "utf8").replace(/REVIEW_MODEL: .+/, `REVIEW_MODEL: ${model}`));
+  const result = spawnSync(process.execPath, [join(process.cwd(), GATE_SCRIPT), "--audit"], { cwd: this.fixture, encoding: "utf8" });
+  this.status = result.status;
+  this.output = `${result.stdout}\n${result.stderr}`;
+});
+
+Then("the phase gate recommends {string} for review", function (this: PhaseGateWorld, model: string) {
+  expect(this.output).toContain(`review=${model}`);
 });

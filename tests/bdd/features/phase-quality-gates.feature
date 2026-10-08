@@ -11,3 +11,8 @@ Feature: Phase quality gates
     When the phase PRE gate runs
     Then the phase gate fails
     And the phase gate explains that handoff approval is required
+
+  Scenario: The recorded honestly available review class satisfies the review requirement
+    When the phase audit gate runs against a control record whose REVIEW_MODEL is "Qwen3.8-Flash-Next-262k"
+    Then the phase gate passes
+    And the phase gate recommends "Qwen3.8-Flash-Next-262k" for review
