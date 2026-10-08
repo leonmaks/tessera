@@ -41,7 +41,7 @@ Evidence convention: транскрипты добавляются в
 
 ## 1. Красная базовая линия: поведение раньше кода
 
-- [ ] 1.1 Добавить BDD-сценарии в `tests/bdd/features/editor.feature` (@editor-ui): «Editor cannot
+- [x] 1.1 Добавить BDD-сценарии в `tests/bdd/features/editor.feature` (@editor-ui): «Editor cannot
       create a mark the canonical document rejects» (после применения форматирования, которого нет в
       схеме, содержимое блока коммитится одной семантической командой без отказа) и «A rejected block
       save is reported with a reason» (отклонение `block.content.set` наблюдаемо, повтор не зависает).
@@ -49,33 +49,33 @@ Evidence convention: транскрипты добавляются в
       Verify: `pnpm test:bdd --tags @editor-ui` (корневой `cucumber.mjs` профилей не объявляет — фильтр
       идёт тегом без разделителя `--`, который в cmd.exe на этой машине передаётся литерально и ломает
       вызов; правка `cucumber.mjs` вне scope этого change).
-- [ ] 1.2 Добавить unit-тест `tests/unit/rich-editor-mark-coverage.test.ts`: множество mark-типов,
+- [x] 1.2 Добавить unit-тест `tests/unit/rich-editor-mark-coverage.test.ts`: множество mark-типов,
       которые создаёт конфигурация редактора, обязано быть подмножеством `markSchema` из домена
       (список получается из домена, а не литералом).
       Verify: `pnpm test -- tests/unit/rich-editor-mark-coverage.test.ts`.
-- [ ] 1.3 Дополнить unit-тест `tests/unit/rich-opaque.test.ts`: документ со opaque-узлом
+- [x] 1.3 Дополнить unit-тест `tests/unit/rich-opaque.test.ts`: документ со opaque-узлом
       (`bulletList`/`blockquote`) проецируется в непустой plain text, содержащий текст его потомков.
       Это утверждение сохранности текстовых листьев и НЕ заявка на биективность проекции: opaque-узел
       не реконструируется из plain text через `plainTextToDocument` (генерация paragraphs-only, см. D3),
       поэтому тест проверяет, что текст не теряется, а существующий инъективный round-trip на
       plain-text-классе (`tests/property/rich-document-invariants.test.ts`) остаётся зелёным.
       Verify: `pnpm test -- tests/unit/rich-opaque.test.ts && pnpm test:property`.
-- [ ] 1.4 Добавить property-тест в `tests/property/`: для случайно сгенерированных rich-документов,
+- [x] 1.4 Добавить property-тест в `tests/property/`: для случайно сгенерированных rich-документов,
       проходящих `parseRichDocument`, `documentToPlainText` сохраняет каждый текстовый лист, включая
       листья внутри opaque-узлов. Область утверждения — сохранность текста, а не глобальная
       инъективность проекции (существующий инвариант инъективности действует на генерируемом им
       классе plain-text документов и расширяется отдельным уточнением в D3).
       Verify: `pnpm test:property`.
-- [ ] 1.5 Добавить Playwright-тесты развёрнутого режима в `tests/e2e/`: у длинного блока есть рабочая
+- [x] 1.5 Добавить Playwright-тесты развёрнутого режима в `tests/e2e/`: у длинного блока есть рабочая
       вертикальная прокрутка, кнопка сворачивания видима в пределах вьюпорта, `.topbar` остаётся
       видимым/доступным, отступ вложенности сохранён; отдельная проверка — колонка страницы шире
       прежнего лимита и сохраняет боковые поля. Текущая базовая линия этих проверок отсутствует.
       Verify: `pnpm test:e2e`.
-- [ ] 1.6 Красный desktop-тест закрытия с невалидным rich-документом: при отклонённой
+- [x] 1.6 Красный desktop-тест закрытия с невалидным rich-документом: при отклонённой
       `block.content.set` закрытие по «Сохранить» либо завершает выход, либо объясняет причину
       (текущее поведение — молчаливый отказ). Размещение — `tests/desktop/client.spec.ts`.
       Verify: `pnpm exec playwright test --config playwright.electron.config.ts -g "close"`.
-- [ ] 1.7 Красный BDD/e2e-сценарий формата заголовка дня журнала: открытое сегодня имя страницы
+- [x] 1.7 Красный BDD/e2e-сценарий формата заголовка дня журнала: открытое сегодня имя страницы
       совпадает с `YYYY-MM-DD`; повторное открытие того же дня разрешается в ту же страницу (UUID).
       Verify: `pnpm test:e2e -- journal`.
 

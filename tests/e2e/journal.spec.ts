@@ -61,6 +61,60 @@ test('opening the calendar day twice is idempotent and does not duplicate the pa
   await expect(blocks.last()).toContainText('Одна запись');
 });
 
+// Red baseline for TESSERA-RICH-SAVE-BOUNDARY (design D6): the journal day page must be
+// titled with the canonical ISO date, while identity keeps resolving by canonical date.
+test('journal day page title is the canonical ISO date', async ({ page }) => {
+  await page.goto('/');
+  await page.getByRole('button', { name: 'Открыть сегодняшний день' }).click();
+  const heading = page.getByRole('textbox', { name: 'Название страницы', exact: true });
+  // RED at baseline: display is produced with ru-RU long format ("8 октября 2026 г.").
+  await expect(heading).toHaveValue(/^\d{4}-\d{2}-\d{2}$/);
+  const title = await heading.inputValue();
+  const uuidForTitle = async () => {
+    const snapshot = await readSnapshot(page.request);
+    return snapshot.snapshot.pages.find((p: { content: string }) => p.content === title)?.uuid as string | undefined;
+  };
+  const first = await uuidForTitle();
+  expect(first).toBeTruthy();
+
+  // A second opening of the same day resolves to the SAME page node, never a duplicate.
+  await page.getByRole('textbox', { name: 'Название новой страницы' }).fill(`Away ${Date.now()}`);
+  await page.getByRole('button', { name: 'Создать страницу' }).click();
+  await page.locator('.cal-day.is-today').first().click();
+  await expect(heading).toHaveValue(/^\d{4}-\d{2}-\d{2}$/);
+  expect(await uuidForTitle()).toBe(first);
+});
+
+// Companion guard for the delta's second scenario: a journal page created/retitled earlier
+// keeps its identity when the day is reopened — the existing page opens unchanged instead of
+// a second page for the date being created. Green at baseline by intent (identity has always
+// resolved by :journal/date); it protects the presentation fix from regressing resolution.
+test('reopening a journal day resolves the existing retitled page without duplicating it', async ({ page }) => {
+  await page.goto('/');
+  await page.getByRole('button', { name: 'Открыть сегодняшний день' }).click();
+  const heading = page.getByRole('textbox', { name: 'Название страницы', exact: true });
+  await expect(heading).toHaveValue(/\S/);
+  const titleBefore = await heading.inputValue();
+  const original = await readSnapshot(page.request);
+  const uuidBefore = original.snapshot.pages.find((p: { content: string }) => p.content === titleBefore)?.uuid as string;
+  expect(uuidBefore).toBeTruthy();
+
+  // Retitle the day page exactly like an operator would.
+  await heading.fill('Renamed journal day');
+  await heading.press('Enter');
+  await expect(page.getByRole('status')).toHaveText('Все изменения сохранены');
+
+  // Leave the page and open the same calendar day again.
+  await page.getByRole('textbox', { name: 'Название новой страницы' }).fill(`Away ${Date.now()}`);
+  await page.getByRole('button', { name: 'Создать страницу' }).click();
+  await page.locator('.cal-day.is-today').first().click();
+  await expect(heading).toHaveValue('Renamed journal day');
+  const after = await readSnapshot(page.request);
+  const matches = after.snapshot.pages.filter((p: { content: string }) => p.content === 'Renamed journal day');
+  expect(matches).toHaveLength(1);
+  expect(matches[0].uuid).toBe(uuidBefore);
+});
+
 test('calendar navigates between days creating distinct pages', async ({ page }) => {
   await page.goto('/');
   const dayButtons = page.getByRole('button', { name: /Открыть журнал за \d+/ });

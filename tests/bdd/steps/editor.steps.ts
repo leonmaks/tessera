@@ -4,7 +4,7 @@ import { createEditorController } from "../../../packages/editor-ui/src/index.js
 import type { EditorIntent } from "../../../packages/editor-ui/src/index.js";
 import { spawnSync } from "node:child_process";
 import { createRequire } from "node:module";
-interface World { editor?: ReturnType<typeof createEditorController>; intents?: EditorIntent[]; reloads?: string[]; spawned?: { status: number; stdout: string; stderr: string }; }
+interface World { editor?: ReturnType<typeof createEditorController>; intents?: EditorIntent[]; reloads?: string[]; spawned?: { status: number; stdout: string; stderr: string }; spawnedSaveBoundary?: { status: number; stdout: string; stderr: string }; }
 function setup(world: World): { editor: ReturnType<typeof createEditorController>; intents: EditorIntent[] } { if (!world.intents) world.intents = []; if (!world.editor) world.editor = createEditorController({ send: intent => { world.intents!.push(intent); }, reloadChildren: parent => { (world.reloads ??= []).push(parent); } }); return { editor: world.editor, intents: world.intents }; }
 Given("a focused editor block {string} with content {string} and caret {int}", function (this: World, block: string, _content: string, offset: number) { setup(this).editor.focus(block, offset); });
 When("the editor receives the plain Enter key", function (this: World) { setup(this).editor.key("Enter"); });
@@ -36,4 +36,17 @@ When("the shipped editor interior-edit scenario {string} runs", { timeout: 12000
 });
 Then("the shipped editor interior-edit contract passes", function (this: World) {
   assert.equal(this.spawned?.status, 0, `interior-edit e2e run exited ${this.spawned?.status}\n${this.spawned?.stdout}\n${this.spawned?.stderr}`);
+});
+
+// Shipped-surface acceptance for the open finding TESSERA-RICH-SAVE-BOUNDARY
+// (fix-rich-save-boundary-and-layout): spawn the rich-save-boundary e2e spec and assert BOTH
+// exit code 0 AND that the one named scenario executed ("Running 1 test").
+When("the shipped editor save-boundary scenario {string} runs", { timeout: 120000 }, function (this: World, scenario: string) {
+  const cli = createRequire(import.meta.url).resolve("@playwright/test/cli");
+  const run = spawnSync(process.execPath, [cli, "test", "--config", "playwright.config.ts", "tests/e2e/rich-save-boundary.spec.ts", "--grep", scenario], { windowsHide: true, encoding: "utf8", timeout: 110000 });
+  assert.match(`${run.stdout}\n${run.stderr}`, /Running 1 test/, "save-boundary scenario did not execute (got: " + `${run.stdout}\n${run.stderr}`.slice(0, 400) + ")");
+  this.spawnedSaveBoundary = { status: run.status ?? -1, stdout: run.stdout, stderr: run.stderr };
+});
+Then("the shipped editor save-boundary contract passes", function (this: World) {
+  assert.equal(this.spawnedSaveBoundary?.status, 0, `save-boundary e2e run exited ${this.spawnedSaveBoundary?.status}\n${this.spawnedSaveBoundary?.stdout}\n${this.spawnedSaveBoundary?.stderr}`);
 });

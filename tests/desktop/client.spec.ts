@@ -93,6 +93,59 @@ test('close: failed save keeps draft, cancel stays open, explicit save survives 
   } finally { await cleanup(app); }
 });
 
+// Red baseline for TESSERA-RICH-SAVE-BOUNDARY (design D2): a block content commit the graph
+// boundary REJECTS (as opposed to an unavailable graph) must end either in a closed window or
+// in a decipherable report of why the window stayed open — never in a silent refusal. The
+// save/cancel/discard dialog itself stays untouched (desktop-cli-runtime requirement).
+test('close: a rejected block save explains why the window stays open', async () => {
+  const profile = mkdtempSync(join(tmpdir(), 'tessera-close-reject-'));
+  const app = await launchApp(profile);
+  try {
+    const page = await seed(app);
+    const rejection = 'Invalid rich block document: content.0 Invalid input';
+    await page.evaluate((reason: string) => {
+      const original = window.fetch.bind(window);
+      Reflect.set(window, '__originalFetch', original);
+      window.fetch = async (input: RequestInfo | URL, init?: RequestInit) => {
+        const body = typeof init?.body === 'string' ? init.body : '';
+        if (body.includes('block.content.set')) {
+          return new Response(JSON.stringify({ error: reason }), { status: 500, headers: { 'Content-Type': 'application/json' } });
+        }
+        return original(input, init);
+      };
+    }, rejection);
+
+    await typeIntoBlock(page, 'Отвергнутый черновик');
+    await expect(page.getByRole('status')).toHaveText('Не сохранено');
+    await expect(page.getByRole('alert')).toContainText(rejection);
+    // The report must name the failure as a rejected save in user language, not just relay
+    // the raw parser string (RED today: apps/web/src/main.tsx forwards e.message verbatim).
+    await expect(page.getByRole('alert')).toContainText(/отклон|отверг/i);
+
+    // Close and choose «Сохранить»: the window may stay open, but only while explaining.
+    await app.evaluate(({ dialog, BrowserWindow }) => {
+      dialog.showMessageBox = async () => ({ response: 0, checkboxChecked: false });
+      BrowserWindow.getAllWindows()[0]!.close();
+    });
+    await expect.poll(() => app.windows().length, { timeout: 5000 }).toBe(1);
+    await expect(page.getByRole('textbox', { name: 'Текст блока' })).toContainText('Отвергнутый черновик');
+    await expect(page.getByRole('status')).not.toHaveText('Все изменения сохранены');
+    await expect(page.getByRole('alert')).toContainText(/отклон|отверг/i);
+
+    // Once the rejection cause is gone, retrying the same content actually persists — the
+    // explained state must not be a dead end (window then closes on «Сохранить»).
+    await page.evaluate(() => { window.fetch = Reflect.get(window, '__originalFetch') as typeof fetch; });
+    const closed = app.waitForEvent('close');
+    await page.getByRole('button', { name: 'Повторить сохранение' }).click();
+    await expect(page.getByRole('status')).toHaveText('Все изменения сохранены');
+    await app.evaluate(({ dialog, BrowserWindow }) => {
+      dialog.showMessageBox = async () => ({ response: 0, checkboxChecked: false });
+      BrowserWindow.getAllWindows()[0]!.close();
+    });
+    await closed;
+  } finally { await cleanup(app); }
+});
+
 test('close: explicit discard loses only unacknowledged draft; title drafts save before exit', async () => {
   const profile = mkdtempSync(join(tmpdir(), 'tessera-discard-'));
   let app = await launchApp(profile);

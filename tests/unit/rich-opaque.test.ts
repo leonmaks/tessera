@@ -55,6 +55,45 @@ it("split treats an opaque node as an atomic unit", () => {
   expect(leftOpaque.length + rightOpaque.length).toBe(1);
 });
 
+// Red baseline for TESSERA-RICH-SAVE-BOUNDARY (design D3): an opaque node that DOES carry
+// descendants must not erase their text from the plain projection. This asserts text-leaf
+// preservation (display/search/export keep carrying the block), NOT bijectivity of the
+// projection — opaque nodes are never reconstructed from plain text (see tasks 1.3/1.4).
+it("an opaque list projects its descendants' text instead of vanishing", () => {
+  const doc = parseRichDocument({
+    type: "doc", schema: 1,
+    content: [
+      { type: "paragraph", content: [text("a")] },
+      {
+        type: "bulletList",
+        content: [
+          { type: "listItem", content: [{ type: "paragraph", content: [text("L1")] }] },
+          { type: "listItem", content: [{ type: "paragraph", content: [text("L2")] }] }
+        ]
+      },
+      { type: "paragraph", content: [text("b")] }
+    ]
+  });
+  const plain = documentToPlainText(doc);
+  expect(plain).toContain("L1");
+  expect(plain).toContain("L2");
+  // Known surrounding text stays intact and no projection marker is invented: exactly the
+  // four text leaves survive, one per paragraph boundary (same separators as known blocks).
+  expect(plain.split(/[\n\u2029]/).filter((line) => line.length > 0)).toEqual(["a", "L1", "L2", "b"]);
+});
+
+it("an opaque blockquote projects its inner paragraph text", () => {
+  const doc = parseRichDocument({
+    type: "doc", schema: 1,
+    content: [
+      { type: "paragraph", content: [text("q")] },
+      { type: "blockquote", attrs: { quote: true }, content: [{ type: "paragraph", content: [text("inner")] }] }
+    ]
+  });
+  const plain = documentToPlainText(doc);
+  expect(plain.split(/[\n\u2029]/).filter((line) => line.length > 0)).toEqual(["q", "inner"]);
+});
+
 it("merge retains an opaque node without dropping known text", () => {
   const left = parseRichDocument({ type: "doc", schema: 1, content: [{ type: "paragraph", content: [text("a")] }, { type: "widget", x: 1 }] });
   const right = parseRichDocument({ type: "doc", schema: 1, content: [{ type: "paragraph", content: [text("b")] }] });

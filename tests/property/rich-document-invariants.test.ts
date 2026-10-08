@@ -1,6 +1,6 @@
 import fc from "fast-check";
 import { describe, expect, it } from "vitest";
-import { documentToPlainText, plainTextToDocument } from "../../packages/domain/src/index.js";
+import { documentToPlainText, parseRichDocument, plainTextToDocument } from "../../packages/domain/src/index.js";
 
 // Structural invariants behind design D2 (fix-interior-edit-linebreak):
 //  (a) for a plain-text-only block document, text→document→text is an idempotent round trip: the D2
@@ -82,3 +82,57 @@ describe("one-character deletion at an interior caret (design D2/D4)", () => {
 });
 
 const deleteAt = (text: string, caret: number) => text.slice(0, caret) + text.slice(caret + 1);
+
+// Red baseline for TESSERA-RICH-SAVE-BOUNDARY (design D3): for ANY document accepted by
+// parseRichDocument, documentToPlainText must preserve every text leaf — including leaves
+// nested inside opaque nodes (bulletList/orderedList/blockquote/listItem are stored verbatim).
+// The claim is text-leaf preservation only, not global injectivity of the projection: the
+// existing injectivity invariants above stay scoped to the plain-text class they generate.
+const leafText = fc.string({ minLength: 1, maxLength: 8 }).filter(value => !/[\n\u2029]/.test(value));
+
+const opaqueNode: fc.Arbitrary<unknown> = fc.letrec(tie => ({
+  node: fc.oneof(
+    { depthSize: "small" },
+    leafText.map(value => ({ type: "paragraph", content: [{ type: "text", text: value }] })),
+    fc.tuple(
+      fc.constantFrom("bulletList", "orderedList", "blockquote", "listItem"),
+      fc.array(tie("node"), { minLength: 1, maxLength: 3 })
+    ).map(([type, content]) => ({ type, content }))
+  ),
+})).node;
+
+const opaqueDoc = fc
+  .tuple(leafText, fc.array(opaqueNode, { minLength: 1, maxLength: 3 }), leafText)
+  .map(([before, middle, after]) => ({
+    type: "doc",
+    schema: 1,
+    content: [
+      { type: "paragraph", content: [{ type: "text", text: before }] },
+      ...middle,
+      { type: "paragraph", content: [{ type: "text", text: after }] }
+    ]
+  }));
+
+/** Every `text` leaf carried anywhere in the generated structure, however deep or opaque. */
+function collectTextLeaves(value: unknown, into: string[]): string[] {
+  if (Array.isArray(value)) {
+    for (const item of value) collectTextLeaves(item, into);
+    return into;
+  }
+  if (value && typeof value === "object") {
+    const record = value as Record<string, unknown>;
+    if (record.type === "text" && typeof record.text === "string") into.push(record.text);
+    for (const child of Object.values(record)) collectTextLeaves(child, into);
+  }
+  return into;
+}
+
+describe("documentToPlainText preserves text leaves through opaque nodes (design D3)", () => {
+  it("keeps every text leaf of an accepted document in the plain projection", () => {
+    fc.assert(fc.property(opaqueDoc, (doc) => {
+      const parsed = parseRichDocument(doc);
+      const plain = documentToPlainText(parsed);
+      for (const leaf of collectTextLeaves(doc, [])) expect(plain).toContain(leaf);
+    }));
+  });
+});

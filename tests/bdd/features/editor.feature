@@ -42,3 +42,14 @@ Feature: Semantic browser editor
   Scenario: Recommit without edits preserves block content
     When the shipped editor interior-edit scenario "interior-edit: recommitting an unchanged block preserves persisted content byte-for-byte" runs
     Then the shipped editor interior-edit contract passes
+
+  # Shipped-surface acceptance for the open finding TESSERA-RICH-SAVE-BOUNDARY
+  # (fix-rich-save-boundary-and-layout). Same spawn-and-grep discipline as above: the step runs
+  # the named e2e scenario against the served host, so a renamed or skipped test cannot pass.
+  Scenario: Editor cannot create a mark the canonical document rejects
+    When the shipped editor save-boundary scenario "save-boundary: default shortcut formatting cannot break the block save" runs
+    Then the shipped editor save-boundary contract passes
+
+  Scenario: A rejected block save is reported with a reason
+    When the shipped editor save-boundary scenario "save-boundary: a rejected save is reported with its reason and retry stays honest" runs
+    Then the shipped editor save-boundary contract passes
