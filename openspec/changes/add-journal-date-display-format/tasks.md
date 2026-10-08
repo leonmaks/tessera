@@ -139,7 +139,7 @@ BDD-команда: `node --require ./scripts/windows-user-info-shim.cjs --impor
       предсуществующие).
 - [x] 5.4 `pnpm exec openspec status --change add-journal-date-display-format` → 4/4; флип
       `PHASE_STATUS: VERIFICATION` + только SHA-записи в gate-отчётах.
-- [ ] 5.5 Свежее read-only POST-ревью (tier ≥ REVIEW_MODEL, fresh-read-only) + `pnpm phase:post` PASS.
+- [x] 5.5 Свежее read-only POST-ревью (tier ≥ REVIEW_MODEL, fresh-read-only) + `pnpm phase:post` PASS.
 - [ ] 5.6 Архив + дословная побайтовая сверка синхронизированных требований (tasks-journals: RENAMED +
       MODIFIED блок и ADDED требование; editor-ui: 1 MODIFIED) + финальный validate 22/0 (change уходит
       в archive) .

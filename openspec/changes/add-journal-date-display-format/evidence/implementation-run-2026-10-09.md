@@ -227,3 +227,45 @@ rendering; present in every full run before and during this change.
    («14 Sep…» titles) and MUST be rewritten as part of §2.2, not deleted (PRE nonCritical #2).
 5. Search surface: `.page-link` click-to-open resolves by uuid, so formatted presentation never affects
    navigation identity anywhere in the shell.
+
+## §5 Parity boundary and verify chain (tasks 5.1–5.2), fresh transcripts at HEAD 369ec85
+
+`pnpm test:parity` (verbatim extract):
+
+```
+ ❯ tests/parity/parser-references.test.ts (1 test | 1 failed) 25ms
+AssertionError: promise rejected "Error: UPSTREAM_PARSER_ORACLE_MISSING" instead of resolving
+Caused by: Error: UPSTREAM_PARSER_ORACLE_MISSING
+ Test Files  1 failed | 16 passed (17)
+      Tests  1 failed | 35 passed (36)
+```
+
+The single red is the permitted `UPSTREAM_PARSER_ORACLE_MISSING`; no test double was relabelled.
+
+`pnpm verify` final run at HEAD 369ec85 (chain `check:boundaries && check:specs && check:phase-gate &&
+typecheck && test`): boundaries, specs and the phase-gate audit step all clean (`GATE_STATUS: PASS`),
+`tsc --noEmit` clean, unit stage `Test Files 1 failed | 101 passed (102)`, `Tests 1 failed | 363 passed
+(364)` with the ONLY failing test `tests/parity/parser-references.test.ts` (`UPSTREAM_PARSER_ORACLE_MISSING`)
+— exit code 1 is caused exclusively by that sanctioned red (transcript `.tmp/verify-final.log`).
+
+Load-induced flake registered during the FIRST verify attempt of this booking pass:
+`tests/unit/phase-quality-gate.test.ts > passes the locked handoff audit and reports the implementation lock`
+failed after a 104 s duration with `Command failed: git … commit -q -m fixture baseline` (git-fixture
+operations starved under parallel load on this host). Root cause investigation before any edit: isolated
+re-run of the whole file → 16 passed (the same test took 5.7 s), and an immediate full `pnpm test` re-run
+showed only the oracle red (363/1); the file is not touched anywhere in `50e729d..HEAD` (POST scope-audit
+commit inventory). Registered as an environment flake — no assertion was changed.
+
+### §5.5 Pre-booking packaged-desktop observation (registered, no action in this change)
+
+While the fresh read-only POST review was running, two consecutive SELECTIVE packaged runs
+(`pnpm test:desktop -- cross-shell`, default prunable-shape filter) ended exit 1 with the identical
+signature: `mainWindow.reload()` in `tests/desktop/cross-shell.spec.ts` timed out waiting for
+`.editor-shell`. A single SERIAL run of exactly both selected spec paths under the same prunable shape
+returned `[1-2/2]` 2 passed, exit 0, and a fresh FULL `pnpm test:desktop` (the whole Electron project)
+reported 16 passed / 16, exit 0 (`[1/16]…[16/16]`). No tracked file changed throughout (the probe applied
+its restore logic over an empty diff). An Electron instance launched from `dist/desktop/main.mjs` against
+the operator's real `%APPDATA%\Tessera` profile was running concurrently on this host; the reload timeout
+is confined to the packaged-launch path this change does not touch (`dist/desktop` wiring, unchanged in
+scope). Registered as an environment/timing observation on pre-existing infrastructure, NOT as a carrier
+regression; no selector or assertion was relaxed.
