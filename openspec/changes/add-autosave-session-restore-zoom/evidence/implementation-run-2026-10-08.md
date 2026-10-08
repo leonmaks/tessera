@@ -62,7 +62,84 @@ POST-ревью fix-rich-save-boundary-and-layout.
 
 ## §1 Красная базовая линия
 
-(заполняется по ходу прогонов)
+### §1.1–§1.3 (unit/property/BDD) — красные транскрипты (исполнены на дереве после 82e62be)
+
+- `pnpm test tests/unit/session-codec.test.ts` → exit 1:
+  `Error: Cannot find module '../../apps/web/src/session.js' … Test Files 1 failed (1)` — красное по
+  отсутствию модуля, ассерты не тронуты.
+- `pnpm test tests/unit/settings-zoom.test.ts` → exit 1: `Cannot find module '../../apps/web/src/settings.js'`.
+- `pnpm test tests/unit/desktop-policy-close-bounds-zoom.test.ts` → exit 1, `Tests 8 failed | 1 passed (9)`:
+  `AssertionError: expected 'undefined' to be 'function' // typeof closeAfterFlush` и
+  `TypeError: sanitizeWindowBounds is not a function`. Прошедший 9-й —Regression-guard «существующие
+  экспорты остаются», зелёный заранее, честно.
+- `pnpm test:property` → exit 1, `Test Files 1 failed | 15 passed (16)` — падает только новый файл,
+  `Cannot find module '../../apps/web/src/session.js'`; чужие property-файлы зелёные.
+- Tег BDD
+  `node --require ./scripts/windows-user-info-shim.cjs --import tsx ./node_modules/@cucumber/cucumber/bin/cucumber.js --config cucumber.mjs --tags=@desktop-cli-runtime`
+  → exit 1: `ERR_MODULE_NOT_FOUND ... apps\web\src\autosave.js imported from tests/bdd/steps/desktop-cli-runtime.steps.ts`
+  — красный по загрузке steps-модуля тега (все 12 сценариев тега не исполняются до D1–D5; честная
+  причина зарегистрирована комментарием в самом блоке шагов).
+- Соседние guard-тесты после добавления фичи: `pnpm test tests/unit/bdd-config.test.ts
+  tests/unit/desktop-cli-runtime.test.ts tests/unit/desktop-lifecycle.test.ts` → 6 passed (Gherkin-парсинг
+  валиден, lifecycle-файл не затронут). Регистрация всех 14 новых шагов проверена скриптом
+  (`checked 14 steps, unregistered 0`) — красный не по причине undefined-step.
+- **Коррекция ошибочного пина до любой реализации (не ослабление ради зелёного):** в
+  tests/unit/settings-zoom.test.ts «honours explicit bounds» красная правка содержала
+  `clampZoom(0.3, 0.2, 0.4) === 0.4`, что противоречит семантике клампа (значение ВНУТРИ границ
+  сохраняется) и property-инварианту clamp. Заменено на пару `0.3→0.3` (внутри — сохраняется) и
+  `0.5→0.4` (выше — к потолку). Реализации модулей на момент правки не существовало; пин
+  региструется здесь и будет виден POST-ревьюеру в диффе.
+- Закреплённые контрактные пины красного набора (обязательны для зелёной реализации):
+  decodeSession принимает УЖЕ РАЗОБРАННОе значение (JSON-текст → null); focus.offset ≥0 finite;
+  decodeSettings — вне диапазона clamp-in (9→2, 0.1→0.5, 1.37→1.4), не-finite → null;
+  sanitizeWindowBounds — без округления (float → undefined), |v|≤100000 включительно,
+  размеры 700×500 включительно; closeAfterFlush — `typeof==='function' && length===1`, true→true,
+  false→false; autosave scheduler — один trailing-таймер на период покоя, setTimer/clearTimer инъекцией.
+
+### §1.4/§1.5 (e2e/electron) — красные транскрипты (все прогнаны на дереве после 82e62be; прогоны с
+### временным флагом --retries=0 без изменения конфигов: фейлы детерминированные)
+
+- `pnpm test:e2e tests/e2e/autosave.spec.ts` → 2/2 RED:
+  `autosave: paused typing commits the draft without any user action (17.1s)` —
+  `Expected: "Все изменения сохранены" Received: "Сохранение…" Timeout: 15000ms` (черновик в
+  pending, статуса saved нет); `autosave: manual save after autosave coalesces into one revision`
+  — та же причина. Замерено: dirty-текст статуса сегодня «Сохранение…».
+- `pnpm test:e2e tests/e2e/session-restore.spec.ts` → 3/3 RED; предусловия прошли ДО красной
+  проверки («Выбрано: 1», редактор смонтирован, `.block-row.max` прикреплён, `window.scrollY > 0`,
+  маркер черновика виден): `tessera.session.v1 must be written / Received: null` — ключа нет вообще.
+- `pnpm test:e2e tests/e2e/stale-session.spec.ts` → RED: до красной строки прошли alert=0, статус
+  saved и полный цикл создания страницы; падение
+  `stale uuids must be filtered out of the rewritten payload` (в payload все 5 фейковых uuid).
+- `pnpm test:e2e tests/e2e/zoom.spec.ts` → 2/2 RED: `ctrl+wheel must change the CSS zoom … Expected:
+  >= 0.05 Received: 0`; клавиатура `Expected: 1.2 Received: 1`. Попутный замер для D5: Chromium сам
+  НЕ применяет ctrl+wheel в CSS-зум (`fallback setVisualZoomLevelLimits` измерением НЕ требуется).
+- `pnpm exec playwright test --config playwright.electron.config.ts tests/desktop/close-autosave.spec.ts -g "close:"`
+  → `close: dirty draft flushes and the app exits with no dialog consulted` FAIL с прямым
+  доказательством `dialog consultations: 1` (текущий save/cancel/discard);
+  `close: acknowledged content never asks anything` — легитимный зелёный guard (для чистого
+  состояния диалога нет и сегодня). Заголовок сохраняет префикс `close:` (инвариант 1.6c).
+  Измерено: в inject-скоупе main-процесса Electron НЕТ `require` (REQUIRE_PROBE
+  `require is not defined`), поэтому счётчик диалогов читается из живого main-процесса — маркерный
+  файл оставлен безвредным no-op guard'ом.
+- `pnpm exec playwright test --config playwright.electron.config.ts tests/desktop/session-zoom.spec.ts -g "session"`
+  → `session: window bounds persist through window.json and relaunch` FAIL
+  (`window.json must be written on resize/move debounce — Received: false`);
+  `zoom: ctrl+wheel level survives relaunch and export bytes match` FAIL на зуме, причём экспорт-
+  конвейер подтверждён зелёным ДО красной строки (file A побайтово `# Desktop\n\n- Zoom parity\n`);
+  `session: corrupt window.json falls back to defaults without dialogs` — честно
+  green-by-absence (файл никто не читает; оставлен guard'ом для sanitizeWindowBounds: мусор ⇒
+  1280×850, alert 0). Примечание: `-g "session"` захватывает и `zoom:`-тест этого файла (grep
+  матчит заголовок с путём) — проверено эмпирически.
+- Отклонения красного набора от первичного брифа (все зарегистрированы): направление ctrl+wheel не
+  пинится (D5 фиксирует шаг/кламп/persist, не вектор) — пин |Δ|≥0.05 + границы + persist; знак
+  заминен ровно на клавиатуре (Ctrl+=,+0.2 / Ctrl+-,+0.1 / Ctrl+0,1.0); autosave-тест 2 —
+  форвард-контракт (сегодня commitRich безусловно шлёт команду; коалесценция ручной дорожки —
+  требование D1, фейл сегодня всё равно «автосейв не наступил»); ⛶-локатор заскоплен на
+  `.rich-toolbar` (role-запрос падал strict-mode violation — дефект локатора, не продукта);
+  scroll-тест опирается красным на `stored.scrollY > 0`, т.к. Chromium сам восстанавливает скролл
+  при reload.
+- Все тесты electron/e2e создавались БЕЗ product-заглушек: красный = «состояние есть, но не
+  персистится / диалог спрашивается / зум не двигается», а не «контрола нет».
 
 ## §2 Зелёные прогоны D1–D5
 

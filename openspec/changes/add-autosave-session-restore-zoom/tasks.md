@@ -44,21 +44,21 @@ Evidence convention: красные и зелёные транскрипты —
 
 ## 1. Красная базовая линия: поведение раньше кода
 
-- [ ] 1.1 BDD (`tests/bdd/features/desktop-cli-runtime.feature`): «Edits persist without any confirmation
+- [x] 1.1 BDD (`tests/bdd/features/desktop-cli-runtime.feature`): «Edits persist without any confirmation
       when typing pauses», «Closing acknowledges pending work and exits without a prompt», «Relaunch restores
       page, selection and drafts», «Ctrl+wheel zoom survives restart» — observable-behavior формулировки;
       зарегистрировать шаги; прогон жёлтым/красным по правильной причине.
       Verify: `node --require ./scripts/windows-user-info-shim.cjs --import tsx ./node_modules/@cucumber/cucumber/bin/cucumber.js --config cucumber.mjs --tags=@desktop-cli-runtime`
-- [ ] 1.2 Unit-красные: чистые хелперы — `closeAfterFlush`, `sanitizeWindowBounds` (мусор/границы/JSON-устойчивость),
+- [x] 1.2 Unit-красные: чистые хелперы — `closeAfterFlush`, `sanitizeWindowBounds` (мусор/границы/JSON-устойчивость),
       `nextZoom`/`clampZoom` (клампы 0.5–2.0, шаг, направление), session codec (round-trip, фильтрация
       отсутствующих uuid, деградация на мусоре). Размещение: `tests/unit/session-codec.test.ts`,
       `tests/unit/desktop-policy-close-bounds-zoom.test.ts`, `tests/unit/settings-zoom.test.ts`.
       Verify: `pnpm test tests/unit/session-codec.test.ts`, `pnpm test tests/unit/desktop-policy-close-bounds-zoom.test.ts`,
       `pnpm test tests/unit/settings-zoom.test.ts`
-- [ ] 1.3 Property (`tests/property/`): fast-check round-trip session payload ↔ storage string с фильтрующими
+- [x] 1.3 Property (`tests/property/`): fast-check round-trip session payload ↔ storage string с фильтрующими
       инвариантами (никаких неизвестных uuid после decode; zoom всегда внутри границ после clamp любой
       последовательности). Verify: `pnpm test:property`
-- [ ] 1.4 e2e-красные (web-шейлы браузера, общие графы конфига): `autosave.spec.ts` — набрал текст, ничего не
+- [x] 1.4 e2e-красные (web-шейлы браузера, общие графы конфига): `autosave.spec.ts` — набрал текст, ничего не
       сохранял явно → статус «Все изменения сохранены» без нажатий, reload сохраняет контент; ручная дорожка
       Ctrl+Enter не даёт двойного коммита (snapshot revision delta == 1); `session-restore.spec.ts` — страница+
       выбор+развёрнутый блок+scroll восстанавливаются после reload; черновик mid-edit переживает перезагрузку
@@ -68,7 +68,7 @@ Evidence convention: красные и зелёные транскрипты —
       горячие клавиши: сегодня `grep zoom tests/**` = 0 защит). Отдельный red-набор
       существующих guard-тестов не трогает: диалог-тесты electron перемаркировываются в 1.6, а не удаляются.
       Verify: `pnpm test:e2e tests/e2e/autosave.spec.ts` (+ session-restore/stale-session/zoom файлами)
-- [ ] 1.5 Desktop electron-красные: нет диалога при закрытии (dirty-контент → приложение выходит, файл графа
+- [x] 1.5 Desktop electron-красные: нет диалога при закрытии (dirty-контент → приложение выходит, файл графа
       содержит текст); reject-случай (fetch-shim 500, как в существующем close-тесте) → окно остаётся +
       объяснение + повтор закрывает после починки; bounds persist: setBounds → закрыть → перезапуск → getBounds
       совпал; zoom persist: выставленный CSS zoom → перезапуск → тот же уровень; экспорт побайтово идентичен

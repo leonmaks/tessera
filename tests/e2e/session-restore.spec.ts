@@ -1,0 +1,208 @@
+import { expect, test, type Page } from '@playwright/test';
+import { editorReplySchema } from '@tessera-ts/domain';
+
+// Red baseline for add-autosave-session-restore-zoom, design D3 (tasks 1.4).
+//
+// Pinned contract: the renderer persists
+//   localStorage['tessera.session.v1'] =
+//     {version:1, pageId, collapsed:[], selected:[], maxBlock, scrollY, focus:{uuid,offset}|null,
+//      drafts:[{uuid,document}]}
+// debounced (~300 ms) and synchronously on pagehide, and restores it against the live graph on
+// load — drafts re-entering the editing pipeline and committing themselves.
+//
+// Today nothing writes that key at all: apps/web/src/main.tsx persists only the collapsed set
+// under the legacy 'tessera.collapsed' key, and page/selection/focus/maxBlock/scroll are plain
+// React state. Every red below therefore fails on "the session payload never appears", never on
+// a control that does not exist — each test first produces the state through the shipped surface
+// and asserts it is visibly there before reloading. Production arrives in tasks 2.3.
+
+const SESSION_KEY = 'tessera.session.v1';
+const SAVED = 'Все изменения сохранены';
+const PENDING = 'Сохранение…';
+
+type SessionV1 = {
+  readonly version: unknown;
+  readonly pageId: unknown;
+  readonly collapsed: unknown;
+  readonly selected: unknown;
+  readonly maxBlock: unknown;
+  readonly scrollY: unknown;
+  readonly focus: unknown;
+  readonly drafts: unknown;
+};
+
+const readSessionRaw = async (page: Page) => page.evaluate((key: string) => localStorage.getItem(key), SESSION_KEY);
+
+async function readSession(page: Page): Promise<SessionV1 | undefined> {
+  const raw = await readSessionRaw(page);
+  // A corrupt payload is itself a contract violation, so letting JSON.parse throw is the honest
+  // failure mode here rather than swallowing it.
+  return raw === null ? undefined : (JSON.parse(raw) as SessionV1);
+}
+
+function idList(value: unknown): string[] {
+  return Array.isArray(value) ? value.filter((entry): entry is string => typeof entry === 'string') : [];
+}
+function focusUuid(value: unknown): string | undefined {
+  if (typeof value !== 'object' || value === null) return undefined;
+  const uuid = (value as { uuid?: unknown }).uuid;
+  return typeof uuid === 'string' ? uuid : undefined;
+}
+function scrollValue(value: unknown): number {
+  return typeof value === 'number' && Number.isFinite(value) ? value : 0;
+}
+function draftCount(value: unknown): number {
+  return Array.isArray(value) ? value.length : 0;
+}
+
+const snapshot = async (page: Page) =>
+  editorReplySchema.parse(
+    await page.evaluate(async () =>
+      (await fetch('/local/editor', { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: 'null' })).json()),
+  ).snapshot;
+
+const blockSurface = (page: Page, index = 0) => page.getByRole('textbox', { name: 'Текст блока' }).nth(index);
+const blockRowByText = (page: Page, text: string) =>
+  page.getByRole('textbox', { name: 'Текст блока' }).filter({ hasText: text });
+const activeEditor = (page: Page) => page.getByRole('textbox', { name: 'Rich текст блока' });
+const saveStatus = (page: Page) => page.getByRole('status');
+const pageTitle = (page: Page) => page.getByRole('textbox', { name: 'Название страницы', exact: true });
+
+async function openPage(page: Page, title: string) {
+  await page.goto('/');
+  await page.getByRole('textbox', { name: 'Название новой страницы' }).fill(title);
+  await page.getByRole('button', { name: 'Создать страницу' }).click();
+  await page.getByRole('button', { name: 'Добавить блок' }).click();
+}
+
+async function activate(page: Page, index = 0) {
+  await blockSurface(page, index).click();
+  const editor = activeEditor(page);
+  await expect(editor).toHaveCount(1);
+  await expect(editor).toBeFocused();
+  return editor;
+}
+
+async function commit(page: Page, editor: ReturnType<typeof activeEditor>) {
+  await editor.press('Control+Enter');
+  await expect(activeEditor(page)).toHaveCount(0);
+  await expect(saveStatus(page)).toHaveText(SAVED);
+}
+
+/** uuid of the block with the given committed content on page `title`. */
+async function blockUuid(page: Page, title: string, content: string) {
+  const snap = await snapshot(page);
+  const pageUuid = snap.pages.find((entry) => entry.content === title)?.uuid ?? '';
+  const found = snap.blocks.find((block) => block.page === pageUuid && block.content === content);
+  if (!found) throw new Error(`block "${content}" not found in snapshot`);
+  return { pageUuid, blockUuid: found.uuid };
+}
+
+test('session: selection and expanded block survive reload', async ({ page }) => {
+  test.setTimeout(180_000);
+  const title = `SessionView ${Date.now()}`;
+  await openPage(page, title);
+
+  const first = await activate(page);
+  await first.pressSequentially('First alpha');
+  await commit(page, first);
+
+  await page.getByRole('button', { name: 'Добавить блок' }).click();
+  const secondEditor = activeEditor(page);
+  await expect(secondEditor).toBeFocused();
+  await secondEditor.pressSequentially('Second beta');
+  await commit(page, secondEditor);
+
+  const { pageUuid, blockUuid: second } = await blockUuid(page, title, 'Second beta');
+
+  // Produce the view state through the real controls first: bullet click selects, clicking the
+  // read-only surface activates/focuses, ⛶ sets maxBlock ("expanded").
+  await page.getByRole('button', { name: 'Выбрать блок' }).nth(1).click();
+  await expect(page.getByText('Выбрано: 1')).toBeVisible();
+  await blockSurface(page, 1).click();
+  await expect(activeEditor(page)).toHaveCount(1);
+  // Scoped to the mounted editor's own toolbar: every *other* read-only row carries an equally
+  // named ⛶ control, so a role query here would be a strict-mode violation, not a product defect.
+  await page.locator('.rich-block-wrap .rich-toolbar button[aria-label="Развернуть блок на весь экран"]').click();
+  await expect(page.locator('.block-row.max')).toBeAttached();
+
+  // The write must have happened without any navigation (debounced persistence).
+  await expect.poll(() => readSessionRaw(page), { timeout: 5_000, message: `${SESSION_KEY} must be written` }).not.toBeNull();
+  const stored = await readSession(page);
+  expect(stored?.version, 'session payload is versioned').toBe(1);
+  expect(stored?.pageId, 'the open page is remembered').toBe(pageUuid);
+  expect(idList(stored?.selected), 'the selected block is remembered').toContain(second);
+  expect(stored?.maxBlock, 'the expanded block is remembered').toBe(second);
+
+  await page.reload();
+
+  // Still the same page, both rows rendered, and the persisted selection still names the very
+  // same block uuid (restored against the live graph, not replayed as a write).
+  await expect(pageTitle(page)).toHaveValue(title);
+  await expect(blockSurface(page, 0)).toContainText('First alpha');
+  await expect(blockSurface(page, 1)).toContainText('Second beta');
+  const restored = await readSession(page);
+  expect(idList(restored?.selected), 'selection survives the reload').toContain(second);
+  expect(restored?.maxBlock, 'the expanded block survives the reload').toBe(second);
+});
+
+test('session: uncommitted draft returns after reload and commits itself', async ({ page }) => {
+  test.setTimeout(180_000);
+  const marker = `Draft ${Date.now()}`;
+  const title = `SessionDraft ${Date.now()}`;
+  await openPage(page, title);
+  const editor = await activate(page);
+  await editor.pressSequentially(marker);
+  // No Ctrl+Enter anywhere below. The draft exists only in the renderer's `pending` map today.
+  await expect(activeEditor(page)).toContainText(marker);
+  await expect(saveStatus(page)).toHaveText(PENDING);
+
+  await expect.poll(() => readSessionRaw(page), { timeout: 8_000, message: 'the draft must reach the session store' })
+    .toContain(marker);
+  const stored = await readSession(page);
+  expect(draftCount(stored?.drafts), 'the pending document is stored as a draft').toBeGreaterThanOrEqual(1);
+
+  await page.reload();
+
+  // Restore puts the draft back into the editing pipeline and D1 commits it without any click.
+  await expect(blockSurface(page)).toContainText(marker, { timeout: 15_000 });
+  await expect(saveStatus(page)).toHaveText(SAVED, { timeout: 15_000 });
+  const { pageUuid } = await blockUuid(page, title, marker);
+  expect(pageUuid).not.toBe('');
+});
+
+test('session: long list restores scroll position', async ({ page }) => {
+  test.setTimeout(180_000);
+  const rows = 30;
+  await openPage(page, `SessionScroll ${Date.now()}`);
+  for (let row = 1; row <= rows; row++) {
+    await page.getByRole('button', { name: 'Добавить блок' }).click();
+    const editor = activeEditor(page);
+    await expect(editor).toBeFocused();
+    await editor.pressSequentially(`Row ${row}`);
+    await editor.press('Control+Enter');
+    await expect(activeEditor(page)).toHaveCount(0);
+  }
+  await expect(saveStatus(page)).toHaveText(SAVED);
+
+  const lastRow = blockRowByText(page, `Row ${rows}`);
+  await expect(lastRow).toHaveCount(1);
+  await lastRow.click(); // activation scrolls the tail of the list into view
+  await expect(activeEditor(page)).toHaveCount(1);
+  const scrolled = await page.evaluate(() => window.scrollY);
+  expect(scrolled, 'precondition: the list really overflows the viewport and is scrolled down').toBeGreaterThan(0);
+
+  await expect.poll(() => readSessionRaw(page), { timeout: 5_000, message: `${SESSION_KEY} must be written` }).not.toBeNull();
+  const stored = await readSession(page);
+  expect(scrollValue(stored?.scrollY), 'the scroll offset is part of the session payload').toBeGreaterThan(0);
+
+  await page.reload();
+
+  // After restore the tail row must be visible again without the user scrolling anywhere.
+  const restored = blockRowByText(page, `Row ${rows}`);
+  await expect(restored).toBeVisible();
+  const height = page.viewportSize()?.height ?? 720;
+  const box = await restored.boundingBox();
+  expect(box, 'the restored row is laid out').not.toBeNull();
+  expect(box !== null && box.y >= -4 && box.y <= height - 8, 'the stored scroll offset is re-applied').toBe(true);
+});

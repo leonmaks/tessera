@@ -136,3 +136,189 @@ Then("the CLI received no raw database handle and the snapshot restored committe
   assert.deepEqual(this.invokeOutput, { command: { kind: "block.delete", uuid: "u" } });
   assert.ok(this.snapshotPath);
 });
+
+// --- add-autosave-session-restore-zoom (tasks 1.1): red baseline -------------------------------
+// These four scenarios pin the observable behaviour of designs D1/D3/D4/D5 before any of it exists.
+// The imports below are intentionally direct module imports: apps/web/src/autosave.ts, session.ts and
+// settings.ts do not exist yet, so this whole steps module fails to load when cucumber resolves it.
+// That load failure is the honest red for @desktop-cli-runtime (it also surfaces on the eight
+// pre-existing scenarios above, which is expected until D1/D3/D4/D5 land) — never a reason to route
+// around the missing implementation with a stub or a dynamic import.
+import { createAutosaveScheduler } from "../../../apps/web/src/autosave.js";
+import type { AutosaveScheduler } from "../../../apps/web/src/autosave.js";
+import { encodeSession, decodeSession, filterSession } from "../../../apps/web/src/session.js";
+import type { SessionPayload } from "../../../apps/web/src/session.js";
+import { ZOOM_MIN, ZOOM_MAX, ZOOM_STEP, nextZoom, decodeSettings } from "../../../apps/web/src/settings.js";
+import type { AppSettings } from "../../../apps/web/src/settings.js";
+import { closeAfterFlush } from "../../../packages/desktop-cli-runtime/src/desktop-policy.js";
+
+/** A pending edit as the renderer queues it: a semantic block.update command, not a raw datom write. */
+interface PendingEdit {
+  uuid: string;
+  content: string;
+}
+
+interface SessionZoomW extends W {
+  autosave?: AutosaveScheduler;
+  armedTimers?: (() => void)[];
+  flushRuns?: number;
+  userActions?: number;
+  committed?: { kind: "block.update"; uuid: string; content: string }[];
+  saveStatus?: string;
+  pending?: PendingEdit[];
+  flush?: () => Promise<boolean>;
+  acknowledged?: number;
+  dialogConsulted?: boolean;
+  closeAllowed?: boolean;
+  snapshot?: SessionPayload;
+  live?: { pages: ReadonlySet<string>; blocks: ReadonlySet<string> };
+  restored?: SessionPayload | null;
+  wheelZoom?: number;
+  persisted?: string;
+  settings?: AppSettings | null;
+}
+
+const draftDocument = (text: string): unknown => ({
+  type: "doc",
+  schema: 1,
+  content: [{ type: "paragraph", content: [{ type: "text", text }] }],
+});
+
+Given("an editor with two pending block drafts", function (this: SessionZoomW) {
+  this.pending = [
+    { uuid: "b1", content: "первый несохранённый черновик" },
+    { uuid: "b2", content: "второй несохранённый черновик" },
+  ];
+  this.committed = [];
+  this.flushRuns = 0;
+  this.userActions = 0;
+  this.dialogConsulted = false;
+  this.saveStatus = "dirty";
+  this.armedTimers = [];
+  // fail-first: the autosave scheduler is the only thing that may arm the typing-pause timer.
+  this.autosave = createAutosaveScheduler({
+    delayMs: 700,
+    run: async () => {
+      this.flushRuns = this.flushRuns! + 1;
+      this.saveStatus = "saving";
+      for (const edit of this.pending!.splice(0)) this.committed!.push({ kind: "block.update", uuid: edit.uuid, content: edit.content });
+      await Promise.resolve();
+      this.saveStatus = this.pending!.length === 0 ? "saved" : "dirty";
+    },
+    setTimer: (callback) => {
+      this.armedTimers!.push(callback);
+      return `autosave-timer-${this.armedTimers!.length}`;
+    },
+    clearTimer: () => undefined,
+  });
+  // two keystrokes inside one typing burst: each edit kicks autosave, nothing else touches the scheduler
+  this.autosave.kick();
+  this.autosave.kick();
+});
+
+When("the typing pause passes the autosave window", async function (this: SessionZoomW) {
+  const armed = this.armedTimers!;
+  assert.ok(armed.length > 0, "fail-first: autosave must arm a trailing timer for the typing pause");
+  armed[armed.length - 1]!();
+  // let the queued run settle; the scheduler swallows run() rejection, so this await is total
+  await new Promise((resolve) => setTimeout(resolve, 0));
+  await new Promise((resolve) => setTimeout(resolve, 0));
+});
+
+Then("both drafts are committed through semantic content commands without any user action", function (this: SessionZoomW) {
+  assert.equal(this.flushRuns, 1, "one quiet typing period must produce exactly one flush");
+  assert.equal(this.userActions, 0, "nothing but the typing pause itself may drive the flush");
+  assert.deepEqual(this.committed, [
+    { kind: "block.update", uuid: "b1", content: "первый несохранённый черновик" },
+    { kind: "block.update", uuid: "b2", content: "второй несохранённый черновик" },
+  ]);
+});
+
+Then("the save status reaches the fully-saved state", function (this: SessionZoomW) {
+  assert.deepEqual(this.pending, []);
+  assert.equal(this.saveStatus, "saved");
+});
+
+Given("a closing desktop window with pending drafts that the graph accepts", function (this: SessionZoomW) {
+  this.pending = [{ uuid: "b1", content: "несохранённый текст" }];
+  this.dialogConsulted = false;
+  this.acknowledged = 0;
+  this.flushRuns = 0;
+  // the graph accepts every semantic commit handed to it by the close-time flush
+  this.flush = async () => {
+    this.flushRuns = this.flushRuns! + 1;
+    this.acknowledged = this.pending!.length;
+    return true;
+  };
+});
+
+When("the close flow flushes the drafts", async function (this: SessionZoomW) {
+  const saved = await this.flush!();
+  assert.equal(this.flushRuns, 1);
+  this.closeAllowed = closeAfterFlush(saved);
+});
+
+Then("no save cancel discard dialog is ever consulted", function (this: SessionZoomW) {
+  assert.equal(this.dialogConsulted, false, "the close flow must never ask the user save/cancel/discard");
+  // fail-first: the close policy is a total synchronous function of one flag, so a dialog answer
+  // cannot be an input to it at all.
+  assert.equal(typeof closeAfterFlush, "function", "fail-first: closeAfterFlush must exist");
+  assert.equal(closeAfterFlush.length, 1, "close policy may depend only on whether every draft was acknowledged");
+  assert.equal(closeAfterFlush(true), true);
+  assert.equal(closeAfterFlush(false), false);
+});
+
+Then("the close decision allows exit only because every draft was acknowledged", function (this: SessionZoomW) {
+  assert.equal(this.acknowledged, this.pending!.length);
+  assert.equal(this.closeAllowed, true);
+  assert.equal(closeAfterFlush(false), false, "an unacknowledged draft must keep the window open");
+});
+
+Given("a session snapshot with a page, a collapsed set, a selection and one draft", function (this: SessionZoomW) {
+  this.snapshot = {
+    version: 1,
+    pageId: "page-a",
+    collapsed: ["b2"],
+    selected: ["b3"],
+    maxBlock: "b3",
+    scrollY: 240,
+    focus: { uuid: "b3", offset: 3 },
+    drafts: [{ uuid: "b3", document: draftDocument("черновик посреди правки") }],
+  };
+  this.live = { pages: new Set(["page-a", "page-b"]), blocks: new Set(["b1", "b2", "b3"]) };
+});
+
+When("a fresh shell restores that snapshot against the same live graph", function (this: SessionZoomW) {
+  // localStorage hands back text, and decodeSession takes the already-parsed shape
+  const decoded = decodeSession(JSON.parse(encodeSession(this.snapshot!)));
+  assert.ok(decoded, "a snapshot the shell wrote itself must decode instead of degrading");
+  this.restored = filterSession(decoded, this.live!);
+});
+
+Then("the page, collapsed set, selection and draft text are restored unchanged", function (this: SessionZoomW) {
+  const restored = this.restored!;
+  assert.deepEqual(restored, this.snapshot);
+  assert.equal(restored.pageId, "page-a");
+  assert.deepEqual(restored.selected, ["b3"]);
+  assert.deepEqual(restored.collapsed, ["b2"]);
+  assert.deepEqual(restored.drafts[0]?.document, draftDocument("черновик посреди правки"));
+});
+
+Given("a zoom level raised through ctrl+wheel steps", function (this: SessionZoomW) {
+  let zoom = 1;
+  for (let step = 0; step < 3; step++) zoom = nextZoom(zoom, 1);
+  this.wheelZoom = zoom;
+  this.persisted = JSON.stringify({ version: 1, zoom });
+});
+
+When("a fresh shell loads the persisted settings", function (this: SessionZoomW) {
+  this.settings = decodeSettings(JSON.parse(this.persisted!));
+});
+
+Then("the level equals the last applied value within the bounded limits", function (this: SessionZoomW) {
+  assert.ok(this.settings, "fail-first: persisted settings must decode");
+  const expected = Math.round((1 + 3 * ZOOM_STEP) * 10) / 10;
+  assert.equal(this.wheelZoom, expected, "three ctrl+wheel steps must land on three grid steps up");
+  assert.equal(this.settings!.zoom, this.wheelZoom);
+  assert.ok(this.settings!.zoom >= ZOOM_MIN && this.settings!.zoom <= ZOOM_MAX);
+});

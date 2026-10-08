@@ -39,3 +39,25 @@ Feature: Desktop CLI runtime
     Given a graph daemon owns "graph" with a live transaction
     When a CLI client invokes a semantic command and restores the snapshot
     Then the CLI received no raw database handle and the snapshot restored committed facts
+
+  Scenario: Edits persist without any confirmation when typing pauses
+    Given an editor with two pending block drafts
+    When the typing pause passes the autosave window
+    Then both drafts are committed through semantic content commands without any user action
+    And the save status reaches the fully-saved state
+
+  Scenario: Closing acknowledges pending work and exits without a prompt
+    Given a closing desktop window with pending drafts that the graph accepts
+    When the close flow flushes the drafts
+    Then no save cancel discard dialog is ever consulted
+    And the close decision allows exit only because every draft was acknowledged
+
+  Scenario: Relaunch restores page selection and drafts
+    Given a session snapshot with a page, a collapsed set, a selection and one draft
+    When a fresh shell restores that snapshot against the same live graph
+    Then the page, collapsed set, selection and draft text are restored unchanged
+
+  Scenario: Ctrl+wheel zoom survives restart
+    Given a zoom level raised through ctrl+wheel steps
+    When a fresh shell loads the persisted settings
+    Then the level equals the last applied value within the bounded limits
