@@ -89,7 +89,7 @@ Count provenance: все числа прогонов замериваются в
 - [x] 5.1 Полная проверка. Verify: `pnpm verify` (boundaries, specs, phase-gate audit, typecheck, тесты)
       с единственным разрешённым падением парсерного оракула.
 - [x] 5.2 Валидация OpenSpec. Verify: `pnpm exec openspec validate --all --strict` — 0 errors, 0 warnings.
-- [ ] 5.3 OpenSpec Verify статуса change и переход к `PHASE_STATUS: VERIFICATION`, после флипа — обновление
+- [x] 5.3 OpenSpec Verify статуса change и переход к `PHASE_STATUS: VERIFICATION`, после флипа — обновление
       только SHA-записей в существующих отчётах.
       Verify: `pnpm exec openspec status --change harden-review-tier-2-eligibility`.
 - [ ] 5.4 Свежее POST-ревью (не ниже tier 2) и машиный пост-гейт. Verify: `pnpm phase:post` → `GATE_STATUS: PASS`.
