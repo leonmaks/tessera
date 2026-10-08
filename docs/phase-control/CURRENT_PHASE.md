@@ -209,79 +209,79 @@
 # task 3.3 sequencing: ACTIVE_CHANGE returns with the scope sections restored verbatim from adf941b, REVIEW_MODEL
 # re-recorded at the honest tier-2 class, and a freshly measured BASE_COMMIT covering the archived policy history; the
 # global review-floor edit is covered by PROCESS_CONTROL_SCOPE of that archived carrier and needs no repeat PRE here.
-ACTIVE_CHANGE: fix-rich-save-boundary-and-layout
-# ACTIVE_PHASE "14" names the strictest roadmap surface this carrier touches — the rich-block document
-# boundary (Phase 14 / Phase 07 editor UI, plus Phase 04 journal presentation and Phase 11 desktop close
-# reporting are touched only as far as their existing requirements allow). This does NOT reopen the archived
-# Phase 14 carrier or the roadmap: Phase 14 stays archived, NEXT_PHASE_ALLOWED stays false, no Phase 15 exists.
-# The phase-14 model policy (implementation >= Qwen tier 2; test/fix >= DeepSeek tier 3; review >= Qwen tier 2 since the
-# archived harden-review-tier-2-eligibility decision of 2026-10-08) is the binding requirement among the phases spanned
-# and is satisfied by the recorded assignments, so no MODEL_SWITCH_REQUIRED applies to this handoff.
-ACTIVE_PHASE: 14
-# PHASE_STATUS: VERIFICATION records that fix-rich-save-boundary-and-layout completed its implementation under the
-# PRE PASS it booked at the tier-2 review floor (fresh read-only reviewer, honest tier-2 self-attestation, empty mustFix
-# list — openspec/changes/fix-rich-save-boundary-and-layout/evidence/pre-implementation-gate.json, reviewedArtifacts
-# frozen over the adf941b-identical planning set at HEAD acdf4eb; `pnpm phase:pre` GATE_STATUS: PASS). The red-first
-# sequence ran in full: red baseline d91accf before any production edit; fixes D1–D6 in 2f82571; evidence sections 1–5
-# and the ledger closure of TESSERA-RICH-SAVE-BOUNDARY in 6329c67+. Measured green: full e2e exit 0 (one pre-existing
-# cold-start flake retried green), full BDD 111/111, repackaged desktop 11/11, `pnpm verify` chain PASS with the sole
-# permitted UPSTREAM_PARSER_ORACLE_MISSING failure, openspec validate --all --strict 23/0. POST review and the machine
-# post-gate are the remaining transition steps. Per the standing rule, after each later status flip only the
-# CURRENT_PHASE.md and tasks.md SHA-256 entries inside the existing gate reports are refreshed — never a conclusion,
-# precondition, gateStatus or another report's fingerprint. The two pre-review attempts from the tier-3 era stay
-# preserved verbatim as history.
-PHASE_STATUS: VERIFICATION
-# BASE_COMMIT is HEAD of the archive commit of harden-review-tier-2-eligibility — the newest commit predating this
-# control-record restoration; every implementation edit stays inside the union of the two scope sections below relative
-# to it (checked over commits, index, worktree and untracked files by scripts/phase-quality-gate.mjs).
-BASE_COMMIT: 9947f170e85edc7fe9a3df12464ae45e235a5cde
+# On 2026-10-08, following the operator directive «открывай handoff desktop-cli-runtime по требованиям 4 и 6»,
+# control hands off to `add-autosave-session-restore-zoom` as the active corrective carrier for the two product
+# expectations the archived fix-rich-save-boundary-and-layout carrier explicitly deferred (its Explicitly-out-of-scope
+# record and this file's terminal note): promptless immediate saving with one-to-one session restore after close and
+# OS reboot (requirement 4), and Ctrl+wheel zoom with persisted settings (requirement 6). The carrier removes the
+# save/cancel/discard close confirmation via a registered breaking product decision recorded in its proposal
+# (openspec/changes/add-autosave-session-restore-zoom/proposal.md §Product decision), replacing choice with automatic
+# persistence plus visible refusal-to-discard; upstream DB-Logseq behaves this way per source inspection of the pinned
+# baseline (inspection only — no parity claim). No implementation is authorized until this change records an eligible
+# PRE PASS. Model policy note: PHASE_POLICY["11"] requires implementation>=DeepSeek tier 3, test>=Qwen tier 2,
+# review>=Qwen tier 2; IMPLEMENTATION_MODEL below is the operator's recorded class assignment under the single-model
+# operational precedent (fix-interior-edit-linebreak, fix-rich-save-boundary-and-layout) — fresh reviewers honestly
+# cannot attest the implementing session's model identity and only attest their own class at the tier-2 floor.
+ACTIVE_CHANGE: add-autosave-session-restore-zoom
+# ACTIVE_PHASE "11" names the primary contract surface this carrier modifies — the desktop/CLI runtime spec
+# (dialog-free close, session restore, zoom/settings). The editor-side autosave reuses the already-pinned editor-ui
+# semantic content contract without introducing any new phase-14 rich-document mechanism, and journal/outliner
+# surfaces are untouched. This does NOT reopen any archived carrier or the roadmap: NEXT_PHASE_ALLOWED stays false.
+ACTIVE_PHASE: 11
+# PHASE_STATUS: PLANNING — add-autosave-session-restore-zoom has its planning set committed (09332e5; proposal,
+# design D1–D5, tasks, spec deltas desktop-cli-runtime 1 MODIFIED + 2 ADDED and editor-ui 1 ADDED; openspec validate
+# --all --strict 23/0; status 4/4) but has booked NO review yet. Production edits remain unauthorized until a fresh
+# read-only PRE PASS is recorded in openspec/changes/add-autosave-session-restore-zoom/evidence/pre-implementation-gate.json
+# and `pnpm phase:pre` returns GATE_STATUS: PASS (fail-closed expectation: before booking, --pre must fail with exactly
+# the "missing pre review report" finding). Per the standing rule, after each later status flip only the CURRENT_PHASE.md
+# and tasks.md SHA-256 entries inside the existing gate reports are refreshed — never a conclusion, precondition,
+# gateStatus or another report's fingerprint.
+PHASE_STATUS: PLANNING
+# BASE_COMMIT is the planning-set commit of this carrier — the newest commit predating any implementation edit;
+# every implementation edit stays inside the union of the two scope sections below relative to it (checked over
+# commits, index, worktree and untracked files by scripts/phase-quality-gate.mjs).
+BASE_COMMIT: 09332e501db485203bd9a542e8b370a0a98938b0
 IMPLEMENTATION_MODEL: DeepSeek-V4-Flash-0731-262k
-TEST_FIX_MODEL: DeepSeek-V4-Flash-0731-262k
+TEST_FIX_MODEL: Qwen3.8-Flash-Next-262k
 # REVIEW_MODEL is re-recorded at the honestly available class after the archived tier-2 policy decision; higher classes
 # stay eligible (the gate compares tiers with >=) and remain required for escalation cases when actually available.
 REVIEW_MODEL: Qwen3.8-Flash-Next-262k
 PRE_IMPLEMENTATION_GATE: REQUIRED
 POST_IMPLEMENTATION_GATE: REQUIRED
 # No next phase exists: the roadmap ended with the archived Phase 14, and this corrective carrier running
-# under the phase-14 policy does not open a Phase 15. Any follow-on work requires its own operator handoff.
+# under the phase-11 policy does not open a Phase 15. Any follow-on work requires its own operator handoff.
 NEXT_PHASE_ALLOWED: false
-# Archive eligibility was reached only after both of this change's own gates passed: the fresh read-only POST PASS
-# (empty mustFix, archiveAllowed: true — evidence/post-implementation-gate.json) and the machine `pnpm phase:post`
-# GATE_STATUS: PASS on 2026-10-08.
-ARCHIVE_ALLOWED: true
+# Archive becomes eligible only after add-autosave-session-restore-zoom's own PRE and POST gates pass.
+ARCHIVE_ALLOWED: false
 MODEL_SWITCH_POLICY: single-model review policy at the honestly available class (Qwen tier 2) — see archive/2026-10-08-harden-review-tier-2-eligibility/evidence/operator-review-tier-decision-2026-10-08.md, extending operator-self-review-decision-2026-09-29.md
 
-# Scope for `fix-rich-save-boundary-and-layout` (ACTIVE_PHASE 14), restored verbatim from the adf941b planning set and
-# measured against BASE_COMMIT 9947f17 after the archived CONTROL carrier. Deliberately
-# PRODUCT-shaped and deliberately narrow: the canonical rich-document layer (opaque-node projection per design
-# D3), the TipTap extension configuration (mark coverage per D1), the renderer's failed-save reporting (per D2),
-# the single stylesheet (per D4/D5) and the journal display argument (per D6), plus regression tests across
-# suites. packages/outliner, packages/graph-worker, packages/desktop-cli-runtime and apps/desktop are NOT in
-# scope — root-cause evidence pointing there is a STOP for a design amendment plus a fresh PRE, never an
-# in-flight widening (that is exactly how the deferred autocommit/zoom/session work stays out).
-# playwright*.config.ts stays out; extra time budget only via test.setTimeout inside a spec file.
-# The future archive directory is listed in advance per the Phase 10–13 precedent; the archive tool stamps the
-# actual date, and if it differs the listed path is aligned by operator-approved planned repair (precedent
-# archive/2026-10-08-qualify-release-scope-evidence). openspec/specs/editor-ui/** and
-# openspec/specs/tasks-journals/** are listed only for the archive-time sync of the ADDED requirements.
-# docs/COMPATIBILITY-MATRIX.md is intentionally NOT listed: this carrier produces no new upstream-execution
-# evidence and relabels nothing, so the L5 row stays compatible: false / evidence: test-double untouched.
-# `restore-parser-oracle` remains a non-active planning handoff carrying UPSTREAM_PARSER_ORACLE_MISSING;
-# this handoff authorizes nothing for it.
+# Scope for `add-autosave-session-restore-zoom` (ACTIVE_PHASE 11), measured against BASE_COMMIT 09332e5.
+# PRODUCT-shaped and deliberately narrow per design D1–D5: the renderer's save scheduler and session/zoom state
+# (apps/web), the Electron shell's close flow, window-bounds persistence and menu/preload zoom forwarding
+# (apps/desktop), and the pure policy helpers next to the existing desktop policy (packages/desktop-cli-runtime),
+# plus regression tests across suites. packages/graph-worker, packages/domain, packages/outliner, packages/editor-ui,
+# apps/web/src/style.css beyond what D5 needs, playwright*.config.ts and cucumber.mjs are NOT in scope — root-cause
+# evidence pointing there is a STOP for a design amendment plus a fresh PRE, never an in-flight widening.
+# The replySchema / tessera:close-request protocol and the preload close channel keep their wire shapes; only
+# main-process call sites change. The future archive directory is listed in advance per precedent; if the archive
+# tool stamps a different date the listed path is aligned by operator-approved planned repair.
+# openspec/specs/desktop-cli-runtime/** and openspec/specs/editor-ui/** are listed only for the archive-time sync
+# (1 MODIFIED + 2 ADDED; 1 ADDED). docs/COMPATIBILITY-MATRIX.md is intentionally NOT listed: this carrier produces
+# no upstream-execution evidence and relabels nothing. `restore-parser-oracle` remains a non-active planning
+# handoff carrying UPSTREAM_PARSER_ORACLE_MISSING; this handoff authorizes nothing for it.
 IMPLEMENTATION_SCOPE:
-- packages/domain/**
-- packages/editor-ui/**
-- apps/web/src/main.tsx
-- apps/web/src/style.css
+- apps/web/src/**
+- apps/desktop/**
+- packages/desktop-cli-runtime/**
 - tests/**
 
 PROCESS_CONTROL_SCOPE:
 - docs/phase-control/CURRENT_PHASE.md
 - docs/VERIFICATION-LEDGER.md
-- openspec/changes/fix-rich-save-boundary-and-layout/**
-- openspec/changes/archive/2026-10-08-fix-rich-save-boundary-and-layout/**
+- openspec/changes/add-autosave-session-restore-zoom/**
+- openspec/changes/archive/2026-10-08-add-autosave-session-restore-zoom/**
+- openspec/specs/desktop-cli-runtime/**
 - openspec/specs/editor-ui/**
-- openspec/specs/tasks-journals/**
 
 # `fix-rich-save-boundary-and-layout` was archived on 2026-10-08 after a green machine phase:post
 # (GATE_STATUS: PASS) and a fresh read-only POST PASS (empty mustFix, honest tier-2 self-attestation,
