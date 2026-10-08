@@ -128,10 +128,10 @@ Evidence convention: красные и зелёные транскрипты —
 
 ## 4. Доказательства и документы
 
-- [ ] 4.1 Транскрипты §1–§3 (красные, включая перемаркировку диалоговых тестов, и зелёные) в
+- [x] 4.1 Транскрипты §1–§3 (красные, включая перемаркировку диалоговых тестов, и зелёные) в
       `evidence/implementation-run-2026-10-08.md` (критичные — внутри файла, не только %TEMP%).
       Verify: файл содержит команды+выводы каждого замера.
-- [ ] 4.2 `docs/VERIFICATION-LEDGER.md`: одна Repaired-строка `TESSERA-IMMEDIATE-SAVE-STATE-RESTORE-ZOOM`
+- [x] 4.2 `docs/VERIFICATION-LEDGER.md`: одна Repaired-строка `TESSERA-IMMEDIATE-SAVE-STATE-RESTORE-ZOOM`
       (discovery: операторский walkthrough 2026-10-08, requirements 4/6; красная база и фикс — по хешам
       коммитов; re-measured числа; явная ссылка на product decision об удалении диалога). Девиации и
       `L5`-строку `docs/COMPATIBILITY-MATRIX.md` не трогать.
