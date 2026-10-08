@@ -292,7 +292,15 @@ ACTIVE_PHASE: 04
 # "missing pre review report" finding. Per the standing rule, after each later status flip only the
 # CURRENT_PHASE.md and tasks.md SHA-256 entries inside the existing gate reports are refreshed — never a
 # conclusion, precondition, gateStatus or another report's fingerprint.
-PHASE_STATUS: IMPLEMENTATION
+# PHASE_STATUS: VERIFICATION — add-journal-date-display-format tasks §1–§4 and 5.1–5.3 evidenced in
+# openspec/changes/add-journal-date-display-format/evidence/implementation-run-2026-10-09.md: red baseline
+# 1100cb1, production 8c0e071, full-suite evidence b980547, ledger/matrix registration d2e50af. Re-measured
+# 2026-10-09: pnpm test 363 passed / 1 failed (sole failure the unchanged UPSTREAM_PARSER_ORACLE_MISSING);
+# pnpm test:parity 35 passed / 1 failed (same single permitted red); pnpm test:e2e 33 passed / 1 pre-existing
+# fixme skip; pnpm test:bdd 115 scenarios / 420 steps; pnpm test:property 32; packaged desktop 16 passed;
+# typecheck clean; check:specs OK (21 capabilities); check:boundaries OK; openspec validate --all --strict
+# 23/0; openspec status 4/4. POST review and pnpm phase:post must pass before archive.
+PHASE_STATUS: VERIFICATION
 # BASE_COMMIT is the planning-set commit of this carrier — the newest commit predating any implementation edit;
 # every implementation edit stays inside the union of the two scope sections below relative to it (checked over
 # commits, index, worktree and untracked files by scripts/phase-quality-gate.mjs).
