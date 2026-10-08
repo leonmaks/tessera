@@ -388,3 +388,16 @@ GATE_STATUS: PASS                # check:phase-gate --audit
 
 Цепочка PASS на всех шагах кроме разрешённого оракула (exit 1 цепочки вызывает ровно он) — формулировка
 tasks 5.2 выполждена; совпадает с практикой предыдущих carrier'ов (Phase 09 release-gate table).
+
+Свежее read-only POST-ревью (5.5): независимая general-purpose сессия, строгий read-only, честная
+tier-2 самоаттестация — вердикт **POST PASS**, mustFix [], 7 nonCritical (зарегистрированы в отчёте).
+Ревьюер лично: git-audits всех 10 коммитов 09332e5..HEAD (все in-scope), пересчёт fingerprint'ов
+(совпали; замороженный набор байт-идентичен PRE-объекту, tasks.md — только чекбоксы), `--audit` PASS,
+`--post` до букинга FAIL ровно «missing post review report» (fail-closed), validate 23/0, status 4/4,
+`pnpm test tests/unit/web-draft-boundary.test.ts` 5 passed. Отчёт забронирован
+`evidence/post-implementation-gate.json` (коммит `2ad99ee`), после чего:
+
+```text
+$ pnpm phase:post
+GATE_STATUS: PASS                  # exit 0 — машинный POST гейт зелёный
+```
