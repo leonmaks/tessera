@@ -106,15 +106,15 @@ Evidence convention: транскрипты добавляются в
 - [x] 3.1 Прогнать клавиатурный контракт и контракт round-trip (девиация `TESSERA-RICH-BLOCK-KEYBOARD`
       не должна сдвинуться: Enter остаётся внутриблочным, Ctrl+Enter коммитит без лишнего break).
       Verify: `pnpm test -- tests/unit/editor-keymap.test.ts && pnpm test -- tests/unit/rich-roundtrip.test.ts`.
-- [ ] 3.2 Прогнать editor-BDD и десктопный набор целиком, включая export и восстановление после
+- [x] 3.2 Прогнать editor-BDD и десктопный набор целиком, включая export и восстановление после
       перезапуска. Verify: `pnpm test:bdd && pnpm test:desktop`.
 
 ## 4. Доказательства и документы
 
-- [ ] 4.1 Записать красные и зелёные транскрипты в
+- [x] 4.1 Записать красные и зелёные транскрипты в
       `evidence/implementation-run-2026-10-08.md`, включая командy и вывод каждого замера.
       Verify: файл существует и содержит и красные, и зелёные прогоны каждого раздела 1–3.
-- [ ] 4.2 Обновить `docs/VERIFICATION-LEDGER.md`: открыть находку `TESSERA-RICH-SAVE-BOUNDARY` в таблице
+- [x] 4.2 Обновить `docs/VERIFICATION-LEDGER.md`: открыть находку `TESSERA-RICH-SAVE-BOUNDARY` в таблице
       Open findings с формулировкой из proposal (несогласованность rich-редактирования с документом
       + потеря текста opaque-списков + недоступность развёрнутого блока), описать фикс и закрыть её
       переносом в Repaired с указанием коммита правки; `TESSERA-INTERIOR-EDIT-LINEBREAK` остаётся в

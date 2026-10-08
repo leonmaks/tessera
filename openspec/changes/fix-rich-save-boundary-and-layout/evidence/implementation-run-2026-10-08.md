@@ -137,6 +137,18 @@ fixed-оверлей с `overflow-y:auto` у .block-row.max, sticky-панель
   retry #1 зелёный) — тот же задокументированный тайминг-класс холодного сервера.
 - BDD @editor-ui после правок: exit 0 (`%TEMP%\bdd-editor-ui-green.log`) — оба ранее красных
   сценария зелёные, все 16 сценариев набора проходят.
+- Задача 3.2, полный BDD: `111 scenarios (111 passed) / 398 steps (398 passed)`
+  (`%TEMP%\bdd-full-green.log`, exit 0).
+- Задача 3.2, desktop целиком после `pnpm package:desktop` (свежие бандлы включены в
+  `dist/releases/Tessera-win32-x64`): `pnpm test:desktop` — `11 passed (56.6s)`, exit 0
+  (`%TEMP%\desktop-full-green.log`); включает packaged smoke, export и кросс-оболочечный
+  байт-точный round-trip.
+- Задача 4.2: в синхронизированном ledger таблица Open findings пуста, а прецедент
+  `TESSERA-INTERIOR-EDIT-LINEBREAK` хранит одиночную строку Repaired с встроенным описанием
+  находки; поэтому `TESSERA-RICH-SAVE-BOUNDARY` записана сразу строкой Repaired, содержащей
+  discovery-формулировку, красную базу `d91accf` и коммит правки `2f82571` (промежуточный
+  open-этап свёрнут в итоговую запись по прецеденту, а не опущен). Проверки: `pnpm check:specs`
+  → `Specs: OK (21 capabilities)`; `git diff --name-only docs/COMPATIBILITY-MATRIX.md` пуст.
 
 ### Две итерации зелёной фазы D2 (честно)
 
