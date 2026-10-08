@@ -120,9 +120,9 @@ Evidence convention: красные и зелёные транскрипты —
 
 ## 3. Соседние suites против регрессии
 
-- [ ] 3.1Keyboard-contract девиация не сдвинулась: `pnpm test tests/unit/editor-keymap.test.ts &&
+- [x] 3.1Keyboard-contract девиация не сдвинулась: `pnpm test tests/unit/editor-keymap.test.ts &&
       pnpm test tests/unit/rich-roundtrip.test.ts`; interior-edit и recommit e2e-гарды зелёные.
-- [ ] 3.2 Полные наборы: `pnpm test` (единственный разрешённый красный — парсерный оракул), `pnpm test:e2e`,
+- [x] 3.2 Полные наборы: `pnpm test` (единственный разрешённый красный — парсерный оракул), `pnpm test:e2e`,
       `pnpm test:bdd`, `pnpm build:desktop && pnpm package:desktop && pnpm test:desktop` (packaged smoke +
       cross-shell byte-exact обязательно после правок renderer'а).
 

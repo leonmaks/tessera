@@ -227,4 +227,105 @@ Precondition-риск из планинга («Сохранение…» про�
 
 ## §3 Соседние suites
 
-(заполняется)
+### §3.1 Defect-found: editor-native heading vocabulary ломал save-границу (закрыт в scope)
+
+Симптом в соседних suites (`working-editor.spec.ts`, `rich-save-boundary.spec.ts`) выглядел как
+флейк msedge: блок после активации иногда содержал заголовок без набора текста, статус «Не сохранено»,
+последующие команды (в т.ч. «Добавить блок») молча не исполнялись, локаторы таймаутили.
+
+Криминалистика (исполняемые замеры, не догадки):
+- Снап графа в момент фейла: первый канонический блок страницы остаётся `paragraph`, а новый блок
+  приходит как `{"type":"heading","attrs":{"level":2},…}` — редактор самопроизвольно был в
+  heading-state.
+- Живой отвергаемый draft payload, захваченный на границе:
+  `[heading attrs{level:2} 'Parent', paragraph]`; ответ графа — zod `strictObject`:
+  `Invalid rich block document: content.0 … Unrecognized key: "level"`. Канон домена кодирует уровень
+  через `attrs.style.fontSize` (domain `depthToLevel`: ≥28→H1, ≥24→H2, ≥20→H3;
+  `packages/domain/src/rich-document.ts:373-379`), `attrs.level` запрещён схемой.
+- Стек materialization (`Element.prototype.insertBefore` wrap): вызов идёт из TipTap
+  `createChain().run()` → `view.dispatch`, т.е. из приложения, не из тестового ввода.
+- Единственный продюсер `attrs.level` в приложении — toolbar-цепочки H1/H2 (`toggleHeading({level})`
+  в `apps/web/src/main.tsx`). Зонд голых `richBlockExtensions` (create+focus, без команд) даёт
+  канонический doc.
+- Механика каскада: `command()` ожидает `flush()`, а autosave повторно отвергает зависший
+  неканонический draft ⇒ каждая последующая команда падает до `execute` (deadlock очереди).
+  Семантика reject сохранена сознательно (её пишит контракт fix-rich-save-boundary); устранён
+  источник отвергаемого shape, а не валидность.
+
+Ремонт (все файлы в IMPLEMENTATION_SCOPE): новый `apps/web/src/draft-boundary.ts` —
+`canonicalizeEditorDocument` переписывает `heading.attrs.level` → `attrs.style.fontSize` на
+draft/commit/restore-границах (`draft()`, `commitRich()`, read-side `applySession` в `main.tsx`);
+существующий явный числовой `style.fontSize` приоритетнее уровня; не-doc/мусор транзитится нетронутым,
+так что строгость графовой валидации не изменилась. Прецедент D1 (отключать у источника то, что нельзя
+канонически представить) расширяется контрактом: editor-native vocab нормализуется на границе draft.
+Тесты: `tests/unit/web-draft-boundary.test.ts` (5 tests: таблица headingFontSize, живой payload →
+parseable с fontSize 24, level отбрасывается при явном размере, вложенность columns, транзит мусора);
+e2e-pin `save-boundary: heading toolbar edits persist through the boundary` (H2 кнопка → текст →
+коммит без alert → персист → в хранимом JSON нет `"level"` → reload readonly).
+
+Честная регистрация: спонтанный переход живого редактора в heading-state под msedge **не локализован**
+(Heisenbug: с тяжёлой инструментацией — prototype-wrap/CDP-throttle/sampling profiler — флейк не
+воспроизводился 0/5, 0/6, 0/8, 0/22; без неё наблюдался 2/5). Класс неканонических heading-draft'ов
+обезврежен полностью (любой продюсер level-now), а остаточная деградация осталась loud:
+`afterEach`-гард `__tesseraEditorDegraded === 0` в `working-editor.spec.ts`.
+
+Мышиный репро на исправленном дереве (тот же харнес, что воспроизводил deadlock), ×8 подряд —
+все строки зелёные:
+```text
+ok after-commit degraded= 0 status= Все изменения сохранены   # ×8
+```
+
+### §3.2 Incident (предыдущее окно, исправлен в scope): never-loaded окно блокировало quit
+
+pw:browser лента проблемного teardown-прогона:
+```text
+<launching> … [pid=18132] <launched>
+[pid=18132][err] … ERR_FAILED (-2) loading 'tessera://app/index.html'   # окно создано, страница не загрузилась
+[pid=18132] <gracefully close start>   # requestClose дожидается IPC persist 20с — не отвечает
+Worker teardown timeout of 60000ms exceeded.
+[pid=18132] <kill>
+taskkill stdout: SUCCESS: the process with PID 18132 has been terminated.
+```
+Причина: `requestClose` для никогда не загруженного окна ждал renderer-IPC вечно, модалка выхода
+блокировала quit. Ремонт в `apps/desktop/src/main.ts`: шорткат `webContents.getURL() === ''`
+(persist bounds → host.close → destroy → quit) и `quitting`-гард в bootstrap-catch. Контроль ×2 exit 0
+(до heading-ремонта) + полный набор §3.3 ниже (после).
+
+### §3.3 Контрольные транскрипты (все после финальных правок дерева; HEAD 72ab26e + рабочие правки)
+
+```text
+$ pnpm typecheck                                        # exit 0
+
+$ pnpm test                                              # единственная красная — разрешённый оракул
+ Test Files  1 failed | 99 passed (100)
+ Tests  1 failed | 347 passed (348)
+ FAIL tests/parity/parser-references.test.ts > executes the same parser fixture against the pinned
+ upstream provider                                        # UPSTREAM_PARSER_ORACLE_MISSING (docs/COMPATIBILITY-MATRIX)
+
+$ pnpm test tests/unit/editor-keymap.test.ts tests/unit/rich-roundtrip.test.ts
+ Test Files  2 passed (2)   Tests  15 passed (15)         # 3.1: keyboard-contract девиация не сдвинулась
+
+$ pnpm test:e2e tests/e2e/rich-save-boundary.spec.ts     # 4 passed (включая новый heading-pin)
+$ pnpm test:e2e tests/e2e/working-editor.spec.ts         # 6 passed (прежние два фейла зелёные)
+
+$ pnpm test:e2e                                          # прогон #1, exit 0
+ 32 passed (3.0m) | 1 flaky | 1 skipped
+$ pnpm test:e2e                                          # прогон #2 (контроль), exit 0
+ 32 passed | 1 flaky | 1 skipped
+# единственный flaky в обоих: journal.spec.ts «Today opens an editable canonical page»
+# (attempt1 toHaveCount, retry зелёный) — предсуществующий, задокументирован в
+# docs/VERIFICATION-LEDGER.md (строки TESSERA-INTERIOR-EDIT-LINEBREAK / TESSERA-RICH-SAVE-BOUNDARY:
+# "pre-existing … auto-retried to green"). Изолированный контроль:
+$ pnpm test:e2e tests/e2e/journal.spec.ts                # 5 passed
+
+$ node --require ./scripts/windows-user-info-shim.cjs --import tsx ./node_modules/@cucumber/cucumber/bin/cucumber.js --config cucumber.mjs
+ 113 scenarios (113 passed)
+ 404 steps (404 passed)                                   # полный набор, совпадает с эталоном
+
+$ pnpm build:desktop && pnpm package:desktop             # vite build OK; electron v44.4.0 → dist\releases\Tessera-win32-x64
+$ pnpm test:desktop                                      # финальное дерево (renderer-правки включены в бандл 707.71 kB)
+ 16 passed (1.3m)                                        # exit 0; packaged smoke + cross-shell byte-exact включительно
+```
+
+Единственный красный во всём §3 — парсерный оракул (`UPSTREAM_PARSER_ORACLE_MISSING`), разрешённый
+контрактом COMPATIBILITY-MATRIX; никаких ослаблений тестов не выполнялось.
