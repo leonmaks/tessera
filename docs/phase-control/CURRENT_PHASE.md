@@ -170,26 +170,55 @@
 # baseline 4d45b2c). The end-of-roadmap terminal FAIL state now resumes — ACTIVE_CHANGE naming the archived
 # change — and is unrepaired per the established terminal-state rule; `restore-parser-oracle` remains the
 # only planning handoff, carrying `UPSTREAM_PARSER_ORACLE_MISSING`.
-ACTIVE_CHANGE: fix-interior-edit-linebreak
-# ACTIVE_PHASE "14" names the roadmap surface of the defect — the Phase 14 rich-block editor core
-# (intra-block editing over the canonical rich document). This does NOT reopen the archived Phase 14 carrier
-# or the roadmap: Phase 14 stays archived, NEXT_PHASE_ALLOWED stays false, and no Phase 15 exists. The
-# phase-14 model policy (implementation >= Qwen tier 2; test/fix and review >= DeepSeek tier 3) is satisfied
-# by the recorded DeepSeek tier 3 assignments, so no MODEL_SWITCH_REQUIRED applies to this handoff.
+# On 2026-10-08 the operator directed a corrective batch over the editing surface and explicitly chose
+# the standard carrier path (OpenSpec change + fresh PRE review) instead of unauthorised direct edits.
+# Control hands off to `fix-rich-save-boundary-and-layout` as the active corrective carrier for the defects
+# whose mechanism is already pinned by executed evidence on 3ffb016:
+#   (a) the editor can produce marks the canonical document rejects — measured `link`/`code` PARSE=rejected
+#       ("Invalid rich block document: content.0 Invalid input"); `block.content.set` calls parseRichDocument
+#       inside the command handler (packages/graph-worker/src/editor-runtime.ts:88), so the commit is rejected
+#       forever, the close handshake reports { dirty: true, saved: false } (apps/web/src/main.tsx:116),
+#       closeDecision returns false (packages/desktop-cli-runtime/src/desktop-policy.ts:6-10) and
+#       requestClose() returns at apps/desktop/src/main.ts:43 while the dialog itself never states the reason
+#       (:40) — the renderer does show a raw role="alert" and "Не сохранять" still works, which is exactly why
+#       this is repairable reporting plus a schema/extension mismatch rather than a lost-data bug. This is the
+#       operator-reported "Сохранить does not close the app".
+#   (b) opaque node kinds lose their descendant text because renderBlock returns "" for unknown types
+#       (measured: bulletList PARSE=accepted with PLAINTEXT=[]), so the toolbar's own list control empties
+#       :outliner/content, search and the read-only view.
+#   (c) `.block-row.max{position:fixed;inset:0;z-index:50;align-items:center}` has no overflow anywhere in the
+#       subtree: an expanded long block is clipped top and bottom with no scroll possible, the page chrome is
+#       covered, and the format toolbar at top:-38px buries the collapse control off-screen.
+#   (d) the page column is capped by .document{max-width:910px} and .block-row.max .rich-block-wrap{max-width:920px}.
+#   (e) the journal day title is built with toLocaleDateString('ru-RU', … long …) (apps/web/src/main.tsx:81);
+#       openspec/specs/tasks-journals/spec.md permits any presentation because identity stays canonical by date.
+# Deliberately deferred to a SEPARATE follow-on handoff, not widened into this one: debounced autocommit of
+# drafts and draft persistence, window bounds / last page / focus / selection restore, Ctrl+wheel zoom and a
+# settings store (these need a desktop-cli-runtime delta and a new settings surface), and the rich-fidelity
+# feature set (rich render of read-only blocks, markdown on paste, tables, link as a rich-document entity,
+# GFM output of documentToMarkdown). The save/cancel/discard close choice is NOT removed: desktop-cli-runtime
+# still requires it and this carrier keeps it as a safety net while making a refused close explainable.
+ACTIVE_CHANGE: fix-rich-save-boundary-and-layout
+# ACTIVE_PHASE "14" names the strictest roadmap surface this carrier touches — the rich-block document
+# boundary (Phase 14 / Phase 07 editor UI, plus Phase 04 journal presentation and Phase 11 desktop close
+# reporting are touched only as far as their existing requirements allow). This does NOT reopen the archived
+# Phase 14 carrier or the roadmap: Phase 14 stays archived, NEXT_PHASE_ALLOWED stays false, no Phase 15 exists.
+# The phase-14 model policy (implementation >= Qwen tier 2; test/fix and review >= DeepSeek tier 3) is the
+# binding requirement among the phases spanned and is satisfied by the recorded DeepSeek tier 3 assignments,
+# so no MODEL_SWITCH_REQUIRED applies to this handoff.
 ACTIVE_PHASE: 14
-# PHASE_STATUS: VERIFICATION records that the corrective carrier fix-interior-edit-linebreak has
-# completed implementation (sections 1–4) and that §5.1–5.3 are green: parity 35 passed / 1 failed
-# (sole blocker UPSTREAM_PARSER_ORACLE_MISSING, no double flipped to compatible), pnpm verify gate
-# PASS with the single permitted oracle failure, openspec validate --all --strict 23 passed / 0 failed,
-# and OpenSpec verify (status) reports 4/4 artifacts complete. TESSERA-INTERIOR-EDIT-LINEBREAK moved to
-# the repaired record in docs/VERIFICATION-LEDGER.md. Per the PRE precondition, after this status flip
-# only the docs/phase-control/CURRENT_PHASE.md and tasks.md SHA-256 entries inside the existing gate
-# reports are refreshed (never a conclusion, precondition, gateStatus or another fingerprint); the POST
-# gate review is obtained fresh in §5.5.
-PHASE_STATUS: VERIFICATION
-# BASE_COMMIT is the commit immediately before the planning-set opening commit 73ecca3; every implementation
-# change stays inside the union of the two scope sections below relative to it.
-BASE_COMMIT: 901be5fa9f8f1113615870078d832b5c0b98937e
+# PHASE_STATUS: PLANNING records that fix-rich-save-boundary-and-layout holds only its frozen planning set
+# (proposal, design, tasks, two ADDED-only spec deltas, validated with `openspec validate --strict`) and that
+# no production edit is authorised until this change books an eligible PRE PASS. The previous carrier's
+# VERIFICATION record for fix-interior-edit-linebreak is preserved in its archive directory and in
+# docs/VERIFICATION-LEDGER.md; TESSERA-INTERIOR-EDIT-LINEBREAK stays in the repaired record. Per the standing
+# rule, after each later status flip only the CURRENT_PHASE.md and tasks.md SHA-256 entries inside the existing
+# gate reports are refreshed — never a conclusion, precondition, gateStatus or another report's fingerprint.
+PHASE_STATUS: PLANNING
+# BASE_COMMIT is HEAD immediately before this change's planning-set commit; every implementation edit stays
+# inside the union of the two scope sections below relative to it (checked over commits, index, worktree and
+# untracked files by scripts/phase-quality-gate.mjs).
+BASE_COMMIT: 3ffb016a871d3cbffd0b507105a7cb0dcaf34066
 IMPLEMENTATION_MODEL: DeepSeek-V4-Flash-0731-262k
 TEST_FIX_MODEL: DeepSeek-V4-Flash-0731-262k
 REVIEW_MODEL: DeepSeek-V4-Flash-0731-262k
@@ -202,27 +231,33 @@ NEXT_PHASE_ALLOWED: false
 ARCHIVE_ALLOWED: false
 MODEL_SWITCH_POLICY: single-model review policy (DeepSeek tier 3) — see operator-self-review-decision-2026-09-29.md
 
-# Scope for `fix-interior-edit-linebreak` (ACTIVE_PHASE 14), frozen at BASE_COMMIT 901be5f. Deliberately
-# PRODUCT-shaped (the previous CONTROL-phase carrier touched only harness/tests and evidence documentation):
-# the fix lands in the canonical rich-document layer and the TipTap wiring per design D3, plus regression
-# tests across suites. packages/outliner and packages/graph-worker are NOT in scope — design D1 makes
-# root-cause evidence pointing there a STOP for a design amendment plus a fresh PRE, never an in-flight
-# widening. playwright*.config.ts stays out; extra time budget only via test.setTimeout inside a spec file.
+# Scope for `fix-rich-save-boundary-and-layout` (ACTIVE_PHASE 14), frozen at BASE_COMMIT 3ffb016. Deliberately
+# PRODUCT-shaped and deliberately narrow: the canonical rich-document layer (opaque-node projection per design
+# D3), the TipTap extension configuration (mark coverage per D1), the renderer's failed-save reporting (per D2),
+# the single stylesheet (per D4/D5) and the journal display argument (per D6), plus regression tests across
+# suites. packages/outliner, packages/graph-worker, packages/desktop-cli-runtime and apps/desktop are NOT in
+# scope — root-cause evidence pointing there is a STOP for a design amendment plus a fresh PRE, never an
+# in-flight widening (that is exactly how the deferred autocommit/zoom/session work stays out).
+# playwright*.config.ts stays out; extra time budget only via test.setTimeout inside a spec file.
 # The future archive directory is listed in advance per the Phase 10–13 precedent; the archive tool stamps the
 # actual date, and if it differs the listed path is aligned by operator-approved planned repair (precedent
-# archive/2026-10-08-qualify-release-scope-evidence). openspec/specs/editor-ui/** is listed only for the
-# archive-time sync of the MODIFIED requirement. `restore-parser-oracle` remains a non-active planning
-# handoff carrying UPSTREAM_PARSER_ORACLE_MISSING; this handoff authorizes nothing for it.
+# archive/2026-10-08-qualify-release-scope-evidence). openspec/specs/editor-ui/** and
+# openspec/specs/tasks-journals/** are listed only for the archive-time sync of the ADDED requirements.
+# docs/COMPATIBILITY-MATRIX.md is intentionally NOT listed: this carrier produces no new upstream-execution
+# evidence and relabels nothing, so the L5 row stays compatible: false / evidence: test-double untouched.
+# `restore-parser-oracle` remains a non-active planning handoff carrying UPSTREAM_PARSER_ORACLE_MISSING;
+# this handoff authorizes nothing for it.
 IMPLEMENTATION_SCOPE:
 - packages/domain/**
 - packages/editor-ui/**
 - apps/web/src/main.tsx
+- apps/web/src/style.css
 - tests/**
 
 PROCESS_CONTROL_SCOPE:
-- docs/COMPATIBILITY-MATRIX.md
 - docs/phase-control/CURRENT_PHASE.md
 - docs/VERIFICATION-LEDGER.md
-- openspec/changes/archive/2026-10-08-fix-interior-edit-linebreak/**
-- openspec/changes/fix-interior-edit-linebreak/**
+- openspec/changes/fix-rich-save-boundary-and-layout/**
+- openspec/changes/archive/2026-10-08-fix-rich-save-boundary-and-layout/**
 - openspec/specs/editor-ui/**
+- openspec/specs/tasks-journals/**
