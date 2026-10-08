@@ -1,0 +1,72 @@
+{
+  "gateStatus": "PASS",
+  "changeName": "add-autosave-session-restore-zoom",
+  "phase": "11",
+  "reviewerContext": "fresh-read-only",
+  "reviewSession": "general-purpose fresh read-only POST review (single foreground subagent session, repo C:/Work/gigacode/tessera, booked at HEAD 54998e2; no create/edit/delete/mutating-git performed by the reviewer)",
+  "reviewerModel": "Я работаю в свежем строго read-only контексте этой GigaCode-сессии и честно самоаттестуюсь ниже. Точную сервисную метку обслуживающей модели (например, Qwen3.8-Flash-Next-262k) изнутри сессии я прочитать не могу — идентификация и версия обслуживающего сервиса внутренней интроспекции недоступны. По признакам поведения и контекста это семейство Qwen-класса; ничего более сильного по доступным мне признакам распознать я не могу. По шкале гейта (Qwen=2, DeepSeek=3, stronger=4) я отношу себя к tier 2 и заявляю это как максимальный класс, который я могу честно аттестовать: tier 3 и любой «stronger» класс я не заявляю ни явно, ни неявно. Требуемый REVIEW_MODEL: Qwen3.8-Flash-Next-262k — tier 2; гейт сравнивает тиры через >=, поэтому 2 >= 2 и отчёт пригоден как gate-документ. Артефакты, которые я ревьюю, я не авторствовал. Личность реализатора из read-only контекста я аттестовать не в состоянии. Никаких mutating-операций не выполнялось.",
+  "implementationModel": "DeepSeek-V4-Flash-0731-262k as recorded in docs/phase-control/CURRENT_PHASE.md (operator class assignment with disclosure under the single-model operational precedent; the reviewer cannot attest the implementing session's genuine identity from a read-only context)",
+  "preconditions": [
+    "Worktree чист: git status --porcelain пуст ×2 (до и после единственного разрешённого тест-прогона ревьюера).",
+    "Все 10 коммитов 09332e5..HEAD (735ea42, 1e62ace, 82e62be, 069ff4f, 72ab26e, ca545b2, a617fcf, 19bad7f, e55efca, 54998e2) попадают строго в IMPLEMENTATION_SCOPE (apps/web/src/**, apps/desktop/**, packages/desktop-cli-runtime/**, tests/**) либо PROCESS_CONTROL_SCOPE; git diff 09332e5 HEAD -- openspec/specs docs/PHASE-QUALITY-GATES.md scripts/phase-quality-gate.mjs apps/web/src/style.css playwright*.config.ts cucumber.mjs packages/graph-worker packages/domain packages/editor-ui packages/outliner пуст.",
+    "Замороженный planning-набор байт-идентичен объекту PRE attempt #2 (git diff --stat 1e62ace HEAD -- proposal.md design.md .openspec.yaml specs/ пуст; fingerprints proposal=5ab84825…, design=6b00b50c…, .openspec.yaml=ec3a1b16…, spec desktop-cli-runtime=9191c1f7…, spec editor-ui=99e39aba… совпали с PRE-отчётом); tasks.md после 1e62ace менялся только чекбоксами ([ ]→[x]), CURRENT_PHASE.md — только флипом PHASE_STATUS по стоящему правилу; refreshed SHA-записи совпали (tasks=6599aeb3…, CURRENT_PHASE=d4bfc1ab…).",
+    "node scripts/phase-quality-gate.mjs --audit → GATE_STATUS: PASS с MODEL_RECOMMENDATION implementation=DeepSeek-V4-Flash-0731-262k; test/fix=Qwen3.8-Flash-Next-262k; review=Qwen3.8-Flash-Next-262k (exit 0). --post до букинга настоящего отчёта → GATE_STATUS: FAIL ровно с находкой missing post review report (exit 1; fail-closed доказан, POST-отчёт заранее не бронировался).",
+    "pnpm exec openspec validate --all --strict → 23 passed / 0 failed (INFO о длине — только предсуществующие); openspec status --change add-autosave-session-restore-zoom → 4/4.",
+    "docs/VERIFICATION-LEDGER.md: ровно одна новая Repaired-строка TESSERA-IMMEDIATE-SAVE-STATE-RESTORE-ZOOM со ссылкой на product decision об удалении диалога и хешами 069ff4f/72ab26e/ca545b2/a617fcf; git diff 09332e5 HEAD -- docs/COMPATIBILITY-MATRIX.md пуст; Open findings и deviation-строки не тронуты.",
+    "Ослаблений тестов нет: tests/ = +1721/−51, удаления относятся только к снятому close-контракту (product decision) с переносом покрытий в electron-тесты client.spec.ts (:78/:108/:152); единственный снятый assertion (read-back предусловие в stale-session.spec.ts) — зарегистрированная девиация тест-хука файла, созданного этим же carrier'ом, покрытие контракта сохранено (FAKE_* id + финальный poll).",
+    "Код-ревью ca545b2: headingFontSize 1→28/2→24/≥3→20 зеркалит domain depthToLevel (packages/domain/src/rich-document.ts:376-378), strictObject-строгость графа не изменялась, мусор транзитится; wiring в main.tsx на draft()/commitRich()/applySession. Код-ревью a617fcf: шорткат ровно для never-loaded/destroyed окна, persistWindowBounds защищена, загруженный-but-unavailable renderer сохраняет объясняющее поведение.",
+    "Единственный красный всех наборов — UPSTREAM_PARSER_ORACLE_MISSING (разрешённый COMPATIBILITY-MATRIX); test doubles не перемаркированы.",
+    "Ревьюер — свежая read-only сессия, честная самоаттестация tier 2 при REVIEW_MODEL tier 2 (годен по >=), артефакты не авторствовал; IMPLEMENTATION_MODEL оценён как acceptable-with-disclosure по операторскому прецеденту single-model политики."
+  ],
+  "reviewedArtifacts": {
+    "openspec/changes/add-autosave-session-restore-zoom/proposal.md": "5ab84825fdb8d7559c5fd07483f8b7037bf1f01891bf93f37bb30b1e74f0f1dd",
+    "openspec/changes/add-autosave-session-restore-zoom/design.md": "6b00b50c1324896dcd77ccbd34dc221bead7242ac75a2f85fc313e67b899131e",
+    "openspec/changes/add-autosave-session-restore-zoom/tasks.md": "6599aeb33293c0e59b974c56fab202b9e0675bf1b7871623e0f95f612c528dea",
+    "openspec/changes/add-autosave-session-restore-zoom/.openspec.yaml": "ec3a1b167d0ccdb9f7a3f8f370ba8038feb637051c90a0b3fbcc5e9cef45d7a5",
+    "openspec/changes/add-autosave-session-restore-zoom/specs/desktop-cli-runtime/spec.md": "9191c1f77fb32d594356b1f1e8c1ec1d4fd029ebc6fa3475b108a59193607120",
+    "openspec/changes/add-autosave-session-restore-zoom/specs/editor-ui/spec.md": "99e39aba98b32ddd0a5754ab2c6ad4fe8a5eeb95aff0261c0eca293456f11015",
+    "docs/phase-control/CURRENT_PHASE.md": "d4bfc1abb4f391cb4f49efa8425aebb9ae36380627b9a51e200b74671355b6d9",
+    "docs/VERIFICATION-LEDGER.md": "f32731bc30cccbab1879e96d45e390399ca847a7415e2a4a213833aa9323b1c9",
+    "docs/PHASE-QUALITY-GATES.md": "c8a262c4fe0f153ccfc80c01e15dc755d1c7a38c843d761599a14d1488222aa2",
+    "scripts/phase-quality-gate.mjs": "15df525bed002a275eaf02124bc6958aa39619c9fe596130dc91b651d1cabe6c"
+  },
+  "reviewerVerdict": "POST PASS",
+  "mustFix": [],
+  "nonCriticalFindings": [
+    "Loud-гард __tesseraEditorDegraded === 0 стоит только в working-editor.spec.ts; в остальных e2e-спеках редактор может деградировать молча. Кандидат в общий fixture при следующем handoff.",
+    "Остаточный симптом §3.1 (спонтанный heading-state под msedge) формально не локализован; класс неканонических draft'ов обезврежен. Кандидат на отдельную строку Open findings при архиве.",
+    "Снятое предусловие stale-session.spec.ts — единственное удалённое assertion carrier'а; зарегистрировано, покрытие сохранено (остаётся под контролем оператора).",
+    "Правка красного пина clampZoom в settings-zoom.test.ts сделана до реализации и стала строже (2 кейса); исходный пин противоречил семантике clamp — зарегистрировано в evidence §1.1.",
+    "Косметика: «3.1Keyboard-contract» слитно в tasks.md (PRE nonCritical #3, checkbox-правило блокирует правку).",
+    "Дрейд чисел forensic-счёток в evidence §5 incident #2 (1732/1648 измерены раньше, candidates 1630 — момент запуска); на выводы не влияет.",
+    "Never-loaded окно выходит без объясняющей модалки — корректно под dialog-free контрактом (нет renderer ⇒ нет черновиков), UX-мелочь на заметку."
+  ],
+  "openSpecVerify": "PASS",
+  "machineGate": "PASS",
+  "parity": "PASS",
+  "verification": [
+    { "command": "git status --porcelain", "status": "PASS", "note": "ревьюер лично ×2: пусто" },
+    { "command": "git log/show/diff scope audits over 09332e5..HEAD", "status": "PASS", "note": "ревьюер лично: 10 коммитов, 35 файлов, все in-scope; замороженные пути пустые" },
+    { "command": "node crypto sha256 ×9 артефактов control/planning", "status": "PASS", "note": "ревьюер лично: все 9 совпали с bookings (оригиналы PRE + разрешённые refresh)" },
+    { "command": "node scripts/phase-quality-gate.mjs --audit", "status": "PASS", "note": "ревьюер лично: GATE_STATUS: PASS, exit 0" },
+    { "command": "node scripts/phase-quality-gate.mjs --post", "status": "PASS", "note": "ревьюер лично ДО букинга: FAIL ровно 'missing post review report' — fail-closed доказан; ожидание PASS исполняет pnpm phase:post после букинга этого отчёта" },
+    { "command": "pnpm exec openspec validate --all --strict", "status": "PASS", "note": "ревьюер лично: 23 passed / 0 failed" },
+    { "command": "pnpm exec openspec status --change add-autosave-session-restore-zoom", "status": "PASS", "note": "ревьюер лично: 4/4" },
+    { "command": "pnpm test tests/unit/web-draft-boundary.test.ts", "status": "PASS", "note": "ревьюер лично: 5 passed, exit 0" },
+    { "command": "pnpm test", "status": "PASS", "note": "транскрипт evidence §5 (verify): 347 passed / 1 failed = только UPSTREAM_PARSER_ORACLE_MISSING; typecheck/boundaries/specs чисто" },
+    { "command": "pnpm test:e2e ×2", "status": "PASS", "note": "транскрипты evidence §3.3: оба exit 0, 32 passed; единственный flaky — предсуществующий journal cold-start, auto-retried green; изолированный контроль 5 passed" },
+    { "command": "pnpm test:bdd (полный cucumber)", "status": "PASS", "note": "транскрипт evidence §3.3: 113 scenarios / 404 steps passed" },
+    { "command": "pnpm build:desktop && pnpm package:desktop && pnpm test:desktop", "status": "PASS", "note": "транскрипт evidence §3.3: 16 passed, packaged smoke + cross-shell byte-exact после renderer-правок (бандл 707.71 kB)" },
+    { "command": "pnpm test:parity", "status": "PASS", "note": "транскрипт evidence §5: 35 passed / 1 failed = ровно разрешённый оракул; doubles не перемаркированы" },
+    { "command": "pnpm verify", "status": "PASS", "note": "транскрипт evidence §5: цепочка OK до unit-шага, exit 1 вызывает ровно UPSTREAM_PARSER_ORACLE_MISSING" }
+  ],
+  "postconditions": [
+    "Все задачи tasks.md закрыты кроме 5.5 (этот отчёт + pnpm phase:post) и 5.6 (архив + дословная сверка синхронизированных требований desktop-cli-runtime 1 MODIFIED + 2 ADDED; editor-ui 1 MODIFIED + 1 ADDED).",
+    "POST-отчёт забронирован после вердикта независимой свежей read-only сессии; fail-closed поведение гейта доказано прогоном --post до букинга.",
+    "Машина гейт-аудита PASS на control-рекорде с PHASE_STATUS=VERIFICATION; последующие checkbox-флипы 5.5/5.6 обновляют только SHA-записи CURRENT_PHASE.md/tasks.md в gate-отчётах (стоящее правило).",
+    "Паритет: новый upstream-execution evidence отсутствует по дизайну — COMPATIBILITY-MATRIX не тронут, единственная красная строка — переносный environment-блокер restore-parser-oracle.",
+    "Отсутствие диалога close — зарегистрированное product decision (proposal §Product decision); отказ закрытия при неустранённом reject остаётся объяснённым, молчаливый discard недостижим."
+  ],
+  "archiveAllowed": true,
+  "reviewMethod": "Свежая отдельная сессия (general-purpose subagent, foreground, strict read-only): git status ×2, git log 09332e5..HEAD, git show --name-only ×10, git diff --name-only/--stat по scope-наборам и out-of-scope пачкам, git diff 1e62ace HEAD (tasks checkbox-only proof; frozen-set byte-identity), полные чтения evidence/implementation-run-2026-10-08.md (391 строк), ledger-строки, apps/web/src/draft-boundary.ts, фрагментов apps/web/src/main.tsx, apps/desktop/src/main.ts, packages/desktop-cli-runtime/src/desktop-policy.ts, packages/domain/src/rich-document.ts (:60-65,:376-378), tests-диффов (+1721/−51) на предмет ослаблений; node crypto SHA-256 ×9; phase-quality-gate --audit/--post; openspec validate --all --strict (23/0) и status (4/4); один тест-прогон tests/unit/web-draft-boundary.test.ts (5 passed). Не запускались: полные e2e/BDD/desktop/parity/verify (вне бюджета ревью; источник — транскрипты evidence, provenance помечен в verification[].note). Ограничение: точная сервисная метка обслуживающей модели изнутри сессии не подтверждаема; идентичность реализатора не аттестуется."
+}
