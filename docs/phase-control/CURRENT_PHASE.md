@@ -198,66 +198,86 @@
 # feature set (rich render of read-only blocks, markdown on paste, tables, link as a rich-document entity,
 # GFM output of documentToMarkdown). The save/cancel/discard close choice is NOT removed: desktop-cli-runtime
 # still requires it and this carrier keeps it as a safety net while making a refused close explainable.
-ACTIVE_CHANGE: fix-rich-save-boundary-and-layout
-# ACTIVE_PHASE "14" names the strictest roadmap surface this carrier touches — the rich-block document
-# boundary (Phase 14 / Phase 07 editor UI, plus Phase 04 journal presentation and Phase 11 desktop close
-# reporting are touched only as far as their existing requirements allow). This does NOT reopen the archived
-# Phase 14 carrier or the roadmap: Phase 14 stays archived, NEXT_PHASE_ALLOWED stays false, no Phase 15 exists.
-# The phase-14 model policy (implementation >= Qwen tier 2; test/fix and review >= DeepSeek tier 3) is the
-# binding requirement among the phases spanned and is satisfied by the recorded DeepSeek tier 3 assignments,
-# so no MODEL_SWITCH_REQUIRED applies to this handoff.
-ACTIVE_PHASE: 14
-# PHASE_STATUS: PLANNING records that fix-rich-save-boundary-and-layout holds only its frozen planning set
-# (proposal, design, tasks, two ADDED-only spec deltas, validated with `openspec validate --strict`) and that
-# no production edit is authorised until this change books an eligible PRE PASS. The previous carrier's
-# VERIFICATION record for fix-interior-edit-linebreak is preserved in its archive directory and in
-# docs/VERIFICATION-LEDGER.md; TESSERA-INTERIOR-EDIT-LINEBREAK stays in the repaired record. Per the standing
-# rule, after each later status flip only the CURRENT_PHASE.md and tasks.md SHA-256 entries inside the existing
-# gate reports are refreshed — never a conclusion, precondition, gateStatus or another report's fingerprint.
+# On 2026-10-08 control hands off to `harden-review-tier-2-eligibility` (ACTIVE_PHASE CONTROL), a
+# process-control carrier created on explicit operator decision («Объём правки: Глобально, все фазы»):
+# the required review class is lowered from DeepSeek tier 3 to the honestly available Qwen tier 2, for all
+# phases and CONTROL, until a reviewer honestly attests stronger. Both fresh read-only PRE attempts for
+# `fix-rich-save-boundary-and-layout` honestly self-attested below tier 3 and could therefore be neither
+# booked nor re-labelled as gate evidence — the same unreachable-wall defect that the archived
+# `harden-phase-gates` fixed for the tier-4 requirement on 2026-09-29, extended here by the operator. The
+# decision file is openspec/changes/harden-review-tier-2-eligibility/evidence/operator-review-tier-decision-2026-10-08.md;
+# every other fail-closed review mechanic (fresh-read-only context, non-empty SHA-256 fingerprints,
+# preconditions/postconditions, OpenSpec Verify, machine audit, parity, scope drift) is retained.
+# Ordering note, stated plainly: while `PHASE_POLICY[*].review` still demanded tier 3, no honest reviewer on
+# this host could produce this carrier's own PRE, so the policy edit is itself the implementation under
+# review — exactly the shape archived `harden-phase-gates` used. The red unit/BDD baseline, the `PHASE_POLICY`
+# edit and the documentation sync are reviewed by the fresh read-only PRE booked by this carrier after the
+# script no longer requires a class the host cannot honestly attest.
+# `fix-rich-save-boundary-and-layout` keeps its frozen planning set (committed as adf941b) and returns to
+# ACTIVE_CHANGE when this carrier archives; its PRE is then re-booked at the revised tier-2 floor.
+ACTIVE_CHANGE: harden-review-tier-2-eligibility
+# ACTIVE_PHASE CONTROL is the cross-phase process-control value, used per the archived
+# `harden-phase-gates` (2026-09-29) and `qualify-release-scope-evidence` (2026-10-08) precedents: this
+# carrier changes the gate contract itself rather than any roadmap phase. It does NOT reopen Phase 14 or
+# any other archived phase; NEXT_PHASE_ALLOWED stays false and no Phase 15 exists.
+ACTIVE_PHASE: CONTROL
+# PHASE_STATUS: PLANNING records that harden-review-tier-2-eligibility holds only its frozen planning set
+# (proposal, design, tasks, one ADDED + one MODIFIED `phase-quality-gates` spec delta, validated with
+# `openspec validate --strict`) plus the operator decision file, and that no edit is authorised until this
+# change books an eligible PRE PASS. `fix-rich-save-boundary-and-layout` is parked, not cancelled: its
+# frozen planning set is committed as adf941b and its control-record section is restored verbatim from that
+# commit when this carrier archives. Per the standing rule, after each later status flip only the
+# CURRENT_PHASE.md and tasks.md SHA-256 entries inside the existing gate reports are refreshed — never a
+# conclusion, precondition, gateStatus or another report's fingerprint.
 PHASE_STATUS: PLANNING
-# BASE_COMMIT is HEAD immediately before this change's planning-set commit; every implementation edit stays
-# inside the union of the two scope sections below relative to it (checked over commits, index, worktree and
-# untracked files by scripts/phase-quality-gate.mjs).
-BASE_COMMIT: 3ffb016a871d3cbffd0b507105a7cb0dcaf34066
+# BASE_COMMIT is HEAD immediately before this change's planning-set commit; every edit stays inside the
+# union of the two scope sections below relative to it (checked over commits, index, worktree and untracked
+# files by scripts/phase-quality-gate.mjs).
+BASE_COMMIT: adf941bec1b18dfe8f5ab3593a96b8683c14d94d
 IMPLEMENTATION_MODEL: DeepSeek-V4-Flash-0731-262k
 TEST_FIX_MODEL: DeepSeek-V4-Flash-0731-262k
-REVIEW_MODEL: DeepSeek-V4-Flash-0731-262k
+# REVIEW_MODEL is the field this carrier changes. The recorded honest class becomes Qwen tier 2 because no
+# reviewer on this host honestly self-attests DeepSeek tier 3; `PHASE_POLICY[*].review` (and CONTROL) is
+# lowered to match it by this carrier's own implementation task. Higher classes stay eligible because the
+# gate compares tiers with >=. See evidence/operator-review-tier-decision-2026-10-08.md.
+REVIEW_MODEL: Qwen3.8-Flash-Next-262k
 PRE_IMPLEMENTATION_GATE: REQUIRED
 POST_IMPLEMENTATION_GATE: REQUIRED
-# No next phase exists: the roadmap ended with the archived Phase 14, and this corrective carrier running
-# under the phase-14 policy does not open a Phase 15. Any follow-on work requires its own operator handoff.
+# No next phase exists: the roadmap ended with the archived Phase 14. Any follow-on work requires its own
+# operator handoff; this carrier authorizes nothing beyond its own gate-contract edit.
 NEXT_PHASE_ALLOWED: false
 # Archive becomes eligible only after this change's own PRE/POST gates pass.
 ARCHIVE_ALLOWED: false
-MODEL_SWITCH_POLICY: single-model review policy (DeepSeek tier 3) — see operator-self-review-decision-2026-09-29.md
+MODEL_SWITCH_POLICY: single-model review policy at the honestly available class (Qwen tier 2) — see operator-review-tier-decision-2026-10-08.md, extending operator-self-review-decision-2026-09-29.md
 
-# Scope for `fix-rich-save-boundary-and-layout` (ACTIVE_PHASE 14), frozen at BASE_COMMIT 3ffb016. Deliberately
-# PRODUCT-shaped and deliberately narrow: the canonical rich-document layer (opaque-node projection per design
-# D3), the TipTap extension configuration (mark coverage per D1), the renderer's failed-save reporting (per D2),
-# the single stylesheet (per D4/D5) and the journal display argument (per D6), plus regression tests across
-# suites. packages/outliner, packages/graph-worker, packages/desktop-cli-runtime and apps/desktop are NOT in
-# scope — root-cause evidence pointing there is a STOP for a design amendment plus a fresh PRE, never an
-# in-flight widening (that is exactly how the deferred autocommit/zoom/session work stays out).
-# playwright*.config.ts stays out; extra time budget only via test.setTimeout inside a spec file.
-# The future archive directory is listed in advance per the Phase 10–13 precedent; the archive tool stamps the
-# actual date, and if it differs the listed path is aligned by operator-approved planned repair (precedent
-# archive/2026-10-08-qualify-release-scope-evidence). openspec/specs/editor-ui/** and
-# openspec/specs/tasks-journals/** are listed only for the archive-time sync of the ADDED requirements.
+# Scope for `harden-review-tier-2-eligibility` (ACTIVE_PHASE CONTROL), frozen at BASE_COMMIT adf941b.
+# Process-control only: the gate script, its unit and BDD coverage, and the `phase-quality-gates` main spec
+# synced at archive time. NO product source (packages/**, apps/**) is in scope, no dependency change, no
+# persistence or network surface. Rollback reverts `PHASE_POLICY[*].review` to DEEPSEEK — a mechanical edit
+# of the same file.
+# The future archive directory is listed in advance per the Phase 10–13 precedent; if the archive tool stamps
+# a different date, the listed path is aligned by operator-approved planned repair (precedent
+# archive/2026-10-08-qualify-release-scope-evidence).
+# `openspec/changes/fix-rich-save-boundary-and-layout/**` is listed ONLY as a read-only pass-through so the
+# parked carrier's committed files do not read as scope drift while this carrier is active; this carrier
+# makes no edit there (its content is frozen at adf941b).
 # docs/COMPATIBILITY-MATRIX.md is intentionally NOT listed: this carrier produces no new upstream-execution
-# evidence and relabels nothing, so the L5 row stays compatible: false / evidence: test-double untouched.
+# evidence and relabels nothing.
 # `restore-parser-oracle` remains a non-active planning handoff carrying UPSTREAM_PARSER_ORACLE_MISSING;
 # this handoff authorizes nothing for it.
 IMPLEMENTATION_SCOPE:
-- packages/domain/**
-- packages/editor-ui/**
-- apps/web/src/main.tsx
-- apps/web/src/style.css
-- tests/**
+- scripts/phase-quality-gate.mjs
+- tests/unit/phase-quality-gate.test.ts
+- tests/bdd/features/phase-quality-gates.feature
+- tests/bdd/steps/phase-quality-gates.steps.ts
+- openspec/specs/phase-quality-gates/**
 
 PROCESS_CONTROL_SCOPE:
 - docs/phase-control/CURRENT_PHASE.md
 - docs/VERIFICATION-LEDGER.md
+- docs/PHASE-QUALITY-GATES.md
+- docs/workflow-models.md
+- AGENTS.md
+- openspec/changes/harden-review-tier-2-eligibility/**
+- openspec/changes/archive/2026-10-08-harden-review-tier-2-eligibility/**
 - openspec/changes/fix-rich-save-boundary-and-layout/**
-- openspec/changes/archive/2026-10-08-fix-rich-save-boundary-and-layout/**
-- openspec/specs/editor-ui/**
-- openspec/specs/tasks-journals/**
