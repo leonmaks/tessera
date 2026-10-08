@@ -10,6 +10,16 @@ const client = createEditorClient();
 type Block = EditorSnapshot['blocks'][number];
 type Focus = { uuid: string; offset: number; token: number };
 
+// D2 (fix-rich-save-boundary-and-layout): a graph-level document rejection must read as a
+// distinct "save refused", not as the generic/graph-unavailable failure. The wire reason is
+// preserved verbatim inside the user-language report so nothing actionable is dropped; any
+// other failure text is passed through untouched (existing callers pin their own formatting).
+function describeSaveError(raw: string): string {
+  return raw.includes('Invalid rich block document')
+    ? `Содержимое блока отклонено графом. Причина: ${raw.replace(/^Error:\s*/, '')} Черновик не потерян — исправьте содержимое и повторите сохранение.`
+    : raw;
+}
+
 function App() {
   const state = useSyncExternalStore(client.subscribe, client.snapshot);
   const [pageId, setPageId] = useState(location.hash.slice(1));
@@ -51,7 +61,7 @@ function App() {
   async function flush() { await commitAll(); }
   function draft(blockId: string, document: unknown) { pending.current.set(blockId, document); setDirtyCount(pending.current.size); }
   function task(action: () => Promise<void>) {
-    const job = actions.current.then(async () => { setBusy(true); try { await action(); setError(''); } catch (e) { setError(e instanceof Error ? e.message : 'Не удалось сохранить'); } finally { setBusy(false); } });
+    const job = actions.current.then(async () => { setBusy(true); try { await action(); setError(''); } catch (e) { setError(describeSaveError(e instanceof Error ? e.message : 'Не удалось сохранить')); } finally { setBusy(false); } });
     actions.current = job; return job;
   }
   function command(command: EditorCommand, after?: (reply: EditorReply) => void) {
@@ -78,9 +88,10 @@ function App() {
   function toIso(date: Date): string { return `${date.getFullYear()}-${String(date.getMonth() + 1).padStart(2, '0')}-${String(date.getDate()).padStart(2, '0')}`; }
   function openJournal(date: Date) {
     const iso = toIso(date);
-    const display = date.toLocaleDateString('ru-RU', { day: 'numeric', month: 'long', year: 'numeric' });
+    // D6: the day page title is the canonical ISO date; identity already resolves by date,
+    // so presentation stays locale-independent.
     setCalOffset(0);
-    command({ kind: 'journal.open', date: iso, display }, reply => { if (reply.focus) navigate(reply.focus); });
+    command({ kind: 'journal.open', date: iso, display: iso }, reply => { if (reply.focus) navigate(reply.focus); });
   }
   const now = new Date();
   const calCursor = new Date(now.getFullYear(), now.getMonth() + calOffset, 1);
@@ -113,7 +124,7 @@ function App() {
         if (newTitle.trim()) { const reply = await client.execute({ kind: 'page.create', title: newTitle }); setNewTitle(''); if (reply.focus) navigate(reply.focus); }
         setError('');
         return { dirty: pending.current.size > 0, saved: pending.current.size === 0 };
-      } catch (e) { setError(String(e)); return { dirty: true, saved: false }; }
+      } catch (e) { setError(describeSaveError(String(e))); return { dirty: true, saved: false }; }
     });
   });
   function toggle(uuid: string) { setCollapsed(current => { const next = new Set(current); if (next.has(uuid)) next.delete(uuid); else next.add(uuid); return next; }); }

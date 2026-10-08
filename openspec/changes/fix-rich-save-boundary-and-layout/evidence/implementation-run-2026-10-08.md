@@ -103,3 +103,57 @@ guard идентичности журнала), desktop (`close: a rejected bloc
 Ни один существующий тест не ослаблен; базовая линия соседних проверок (2 зелёных close,
 14 зелёных BDD) сохранена. Коммит красной базы предшествует любой production-правке.
 
+## Green runs (раздел 2)
+
+Production-правки: D1 (`richBlockExtensions` в packages/editor-ui + экспорт из index),
+D3 (`renderOpaque` в packages/domain/src/rich-document.ts, default-ветка `renderBlock`),
+D2 (`describeSaveError` в apps/web/src/main.tsx для обеих веток — task-catch и onClose-catch),
+D6 (`display: iso` в openJournal, `setCalOffset(0)` сохранён), D4/D5 (style.css: переменные
+`--page-margin`/`--content-max`/`--topbar-height`, `width:min(...)`+`margin:0 auto` у .document,
+fixed-оверлей с `overflow-y:auto` у .block-row.max, sticky-панель `[data-max]>.rich-toolbar`,
+якорь `.block-row.max .block-expand`). Перед каждым desktop/e2e-прогоном — `pnpm build:desktop`.
+
+- `pnpm typecheck` — чисто (после каждой правки; первая итерация D2 ловит TS-несоответствие helper'а).
+- Целевые unit/property: `rich-editor-mark-coverage` 2 passed, `rich-opaque` 7 passed,
+  `rich-document-invariants` 23 passed (`%TEMP%\t-green-unit.txt`, `%TEMP%\t-green-prop2.txt`).
+- Соседние редакторные (3.1): `editor-keymap rich-roundtrip rich-document-schema editor-runtime`
+  — `Tests 32 passed (32)`; первый прогон прерван параллельным `npm run package:desktop`
+  (EPERM rename node_modules/.bin — инфраструктурная коллизия, не тест), повторён чисто
+  (`%TEMP%\t-green-near.txt`).
+- `pnpm test` (полный vitest): `Tests 1 failed | 295 passed (296)`; единственный фейс —
+  разрешённый красный набор `tests/parity/parser-references.test.ts`
+  `Error: UPSTREAM_PARSER_ORACLE_MISSING: tests/parity/fixtures/parser-reference-manifest.json`.
+  Suite включает `tests/unit/phase-quality-gate.test.ts` (~250s) — общая длительность ~7 мин ожидаема.
+- e2e D4/D5: `pnpm test:e2e e2e/block-layout` — `2 passed`. Фиксация измерения: отступление
+  вложенности считывается по `.rich-block-wrap`, т.к. inline padding строки не сдвигает границу
+  самой строки (старая форма замера дала бы 0 даже при правильном рендере; в красной фазе это
+  было маскировано более ранним width-фейлом того же файла).
+- e2e D2/D1/D6: `rich-save-boundary` `3 passed`; `journal.spec.ts` `3 passed` (ISO, rename-guard,
+  старый формат) — `%TEMP%\t-green-boundary.txt`, `%TEMP%\t-green-journal.txt`.
+- Desktop: `pnpm test:desktop tests/desktop/client.spec.ts` — `3 passed (13.6s)`, включая новый
+  reject-тест (`%TEMP%\t-close-desktop3.txt`).
+- Полный e2e `pnpm test:e2e`: `23 passed / 1 flaky (1.1m)`, exit 0; flaky — существующий класс
+  `journal Today opens an editable canonical page` (первая попытка не дождалась вставки блока,
+  retry #1 зелёный) — тот же задокументированный тайминг-класс холодного сервера.
+- BDD @editor-ui после правок: exit 0 (`%TEMP%\bdd-editor-ui-green.log`) — оба ранее красных
+  сценария зелёные, все 16 сценариев набора проходят.
+
+### Две итерации зелёной фазы D2 (честно)
+
+1. Первая зелёная версия унифицировала текст ошибки в один `saveErrorText(error)` для обеих
+   веток и сломала закрепленный контракт существующего close-теста: каналы renderer'а дают
+   **разные** форматы (`task().catch → e.message` против `onClose.catch → String(e)`), и
+   legacy-ожидали `Error: simulated offline` во второй ветке. Форматы каналов не меняются;
+   helper оборачивает только rejection.
+2. Вторая версия ловила отклонение по префиксу `/^Invalid rich block document/`, но onClose-канал
+   даёт `String(e)` с префиксом `Error: ` — маркер не находился, close-тест оставался красен
+   (`1 failed | 2 passed`). Исправлено на `.includes(...)` + вырезание `Error: `-префикса из
+   встраиваемой причины; после этого 3/3 зелёные.
+
+### Флейк-класс (отражён, не ослаблен)
+
+Существующий `journal.spec.ts > journal Today opens an editable canonical page and stays
+reversible on journal navigation` падал в отдельных прогонах (awaited count 0 / снимок before=1
+vs expected 0) и проходил retry #1 — пред-существующий тайминг-класс холодного dev-сервера
+(spec этого change не изменялся; retries включены конфигом). Ничего не отключалось и не удалялось.
+

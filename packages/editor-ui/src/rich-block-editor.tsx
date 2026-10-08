@@ -2,6 +2,7 @@ import { useEditor, EditorContent } from "@tiptap/react";
 import StarterKit from "@tiptap/starter-kit";
 import Placeholder from "@tiptap/extension-placeholder";
 import { Extension } from "@tiptap/core";
+import type { Extensions } from "@tiptap/core";
 import { useEffect, type MutableRefObject, type ReactNode } from "react";
 import { richDocumentToString } from "@tessera-ts/domain";
 import type { Editor } from "@tiptap/core";
@@ -36,6 +37,22 @@ const EnterAsHardBreak = Extension.create({
 /** A mounted TipTap editor instance; used by parents to drive formatting commands. */
 export type RichEditorInstance = Editor;
 
+/**
+ * The single source of truth for the block editor's TipTap configuration
+ * (TESSERA-RICH-SAVE-BOUNDARY, design D1). `code`, `link` and `underline` produce marks
+ * the canonical rich-document schema cannot represent, so they are disabled AT THE SOURCE
+ * instead of being allowed to create a block the graph boundary will reject. The guard in
+ * tests/unit/rich-editor-mark-coverage.test.ts checks this array against the domain
+ * `markSchema`; widening the editor here without widening the schema fails that guard.
+ */
+export function richBlockExtensions(placeholder = "Начните писать…"): Extensions {
+  return [
+    StarterKit.configure({ heading: { levels: [1, 2, 3, 4, 5, 6] }, code: false, link: false, underline: false }),
+    EnterAsHardBreak,
+    Placeholder.configure({ placeholder })
+  ];
+}
+
 export interface RichBlockCommit {
   readonly document: RichDocument;
   readonly text: string;
@@ -63,11 +80,7 @@ export interface RichBlockEditorProps {
  */
 export function RichBlockEditor({ blockId, document, placeholder, focused, editorRef, onDraft, onCommit }: RichBlockEditorProps): ReactNode {
   const editor = useEditor({
-    extensions: [
-      StarterKit.configure({ heading: { levels: [1, 2, 3, 4, 5, 6] } }),
-      EnterAsHardBreak,
-      Placeholder.configure({ placeholder: placeholder ?? "Начните писать…" }),
-    ],
+    extensions: richBlockExtensions(placeholder),
     content: document ? (JSON.parse(richDocumentToString(document)) as never) : { type: "doc", schema: 1, content: [{ type: "paragraph", content: [] }] },
     editorProps: {
       attributes: {

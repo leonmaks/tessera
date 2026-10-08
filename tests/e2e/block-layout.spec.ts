@@ -95,7 +95,10 @@ test.describe('page column follows the window width', () => {
     await page.getByRole('button', { name: 'Вложить' }).click();
     const rows = page.getByTestId('block-row');
     await expect(rows.nth(1)).toHaveAttribute('data-depth', '1');
-    const [parentRow, childRow] = await Promise.all([rows.nth(0).boundingBox(), rows.nth(1).boundingBox()]);
-    expect(childRow!.x - parentRow!.x, 'nested block is visibly indented').toBeGreaterThan(10);
+    // Depth indents the row's CONTENT (inline padding-left); the row border box itself spans
+    // the column in both rows, so visibility of the indent is measured on the block surface.
+    const parentBox = await rows.nth(0).locator('.rich-block-wrap').boundingBox();
+    const childBox = await rows.nth(1).locator('.rich-block-wrap').boundingBox();
+    expect(childBox!.x - parentBox!.x, 'nested block is visibly indented').toBeGreaterThan(10);
   });
 });

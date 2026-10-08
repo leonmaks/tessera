@@ -20,7 +20,7 @@ Evidence convention: транскрипты добавляются в
 
 ## 0. Control handoff и PRE (до любой production-правки)
 
-- [ ] 0.1 Зафиксировать передачу управления: в `docs/phase-control/CURRENT_PHASE.md` установить
+- [x] 0.1 Зафиксировать передачу управления: в `docs/phase-control/CURRENT_PHASE.md` установить
       `ACTIVE_CHANGE: fix-rich-save-boundary-and-layout`, `PHASE_STATUS: PLANNING`,
       `BASE_COMMIT: 3ffb016a871d3cbffd0b507105a7cb0dcaf34066`, модели DeepSeek-V4-Flash-0731-262k для
       implementation/test-fix/review, `IMPLEMENTATION_SCOPE` = `packages/domain/**`,
@@ -32,7 +32,7 @@ Evidence convention: транскрипты добавляются в
       архивации. `restore-parser-oracle` остаётся неактивным planning-handoff'ом.
       Verify: `pnpm check:phase-gate` не даёт находений кроме ожидаемого терминального состояния до
       передачи, и `pnpm exec openspec validate --all --strict` остаётся валидным после.
-- [ ] 0.2 Получить свежее read-only PRE-ревью с честной самоаттестацией класса ревьюера (не ниже
+- [x] 0.2 Получить свежее read-only PRE-ревью с честной самоаттестацией класса ревьюера (не ниже
       REVIEW_MODEL), записать `evidence/pre-implementation-gate.json` с SHA-256 замороженного набора
       планирования (proposal/design/tasks/spec-дели + CURRENT_PHASE.md) и перейти к
       `PHASE_STATUS: IMPLEMENTATION`, обновив после флипа только SHA-записи отпечатков.
@@ -81,10 +81,10 @@ Evidence convention: транскрипты добавляются в
 
 ## 2. Причина зафиксирована, минимальная правка
 
-- [ ] 2.1 По D1 привести конфигурацию расширений редактора к покрытию схемы в
+- [x] 2.1 По D1 привести конфигурацию расширений редактора к покрытию схемы в
       `packages/editor-ui/src/rich-block-editor.tsx`; ничего не ослаблять в `markSchema`.
       Verify: `pnpm test -- tests/unit/rich-editor-mark-coverage.test.ts && pnpm test -- tests/unit/rich-document-schema.test.ts`.
-- [ ] 2.2 По D2 сделать отказ сохранения различимым в рендерере (`apps/web/src/main.tsx`): различать
+- [x] 2.2 По D2 сделать отказ сохранения различимым в рендерере (`apps/web/src/main.tsx`): различать
       «граф недоступен» и «документ блока отвергнут», давать разбираемое сообщение и не выдавать
       повтор отвергнутого содержимого за прогресс. Контракт close-reply (`replySchema` в
       `apps/desktop/src/main.ts`) НЕ расширяется и набор кнопок диалога не меняется: отчётность
@@ -92,18 +92,18 @@ Evidence convention: транскрипты добавляются в
       («либо закрыться, либо объяснить, почему окно осталось открытым»). Правка `apps/desktop/**` —
       STOP с поправкой к design и новым PRE.
       Verify: `pnpm exec playwright test --config playwright.electron.config.ts -g "close"`.
-- [ ] 2.3 По D3 сделать `renderBlock`/`documentToPlainText` рекурсивными по opaque-узлам
+- [x] 2.3 По D3 сделать `renderBlock`/`documentToPlainText` рекурсивными по opaque-узлам
       (`packages/domain/src/rich-document.ts`), сохранив инъективность разделителей.
       Verify: `pnpm test -- tests/unit/rich-opaque.test.ts && pnpm test:property`.
-- [ ] 2.4 По D4/D5 править `apps/web/src/style.css`: скролл и выравнивание развёрнутого блока,
+- [x] 2.4 По D4/D5 править `apps/web/src/style.css`: скролл и выравнивание развёрнутого блока,
       доступность формат-тулбара, ширина колонки через поля; заводятся CSS-переменные отступов.
       Verify: `pnpm test:e2e`.
-- [ ] 2.5 По D6 передать ISO-дату в `display` (`apps/web/src/main.tsx`).
+- [x] 2.5 По D6 передать ISO-дату в `display` (`apps/web/src/main.tsx`).
       Verify: `pnpm test:e2e -- journal && pnpm test -- tests/unit/editor-runtime.test.ts`.
 
 ## 3. Соседние suites против регрессии
 
-- [ ] 3.1 Прогнать клавиатурный контракт и контракт round-trip (девиация `TESSERA-RICH-BLOCK-KEYBOARD`
+- [x] 3.1 Прогнать клавиатурный контракт и контракт round-trip (девиация `TESSERA-RICH-BLOCK-KEYBOARD`
       не должна сдвинуться: Enter остаётся внутриблочным, Ctrl+Enter коммитит без лишнего break).
       Verify: `pnpm test -- tests/unit/editor-keymap.test.ts && pnpm test -- tests/unit/rich-roundtrip.test.ts`.
 - [ ] 3.2 Прогнать editor-BDD и десктопный набор целиком, включая export и восстановление после

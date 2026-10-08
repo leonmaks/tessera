@@ -174,7 +174,7 @@ function renderBlock(node: RichBlockNode | RichColumnNode): string {
     case "details": return node.content.map(renderDetailsPart).join("\n");
     case "attachment": return node.attrs.label ?? node.attrs.asset;
     case "image": return node.attrs.asset;
-    default: return "";
+    default: return renderOpaque(node);
   }
 }
 function renderBlockCell(cell: NonNullable<RichTableRow["content"]>[number]): string {
@@ -191,6 +191,44 @@ export function renderInline(node: RichInlineNode): string {
   if (node.type === "image") return node.attrs.asset;
   if (node.type === "text") return node.text;
   return "";
+}
+
+/**
+ * D3 (fix-rich-save-boundary-and-layout, TESSERA-RICH-SAVE-BOUNDARY): an unknown node kind
+ * is retained verbatim by the schema, but its text must still reach the plain projection —
+ * otherwise display, search and export silently lose list/quote content. Recurses into the
+ * generic `content` array: `text`/`hardBreak` children continue the current inline run,
+ * anything else starts a new segment, and segments join with "\n" (the same block-boundary
+ * separator known containers already use); `attrs.label` is the last fallback, mirroring
+ * attachment/image. The projection stays lossy by design — the opaque document stored
+ * verbatim remains the authoritative content.
+ */
+function renderOpaque(value: unknown): string {
+  if (!value || typeof value !== "object") return "";
+  const record = value as Record<string, unknown>;
+  if (record.type === "text" && typeof record.text === "string") return record.text;
+  if (record.type === "hardBreak") return "\n";
+  if (Array.isArray(record.content)) {
+    const segments: string[] = [];
+    let inlineRun = "";
+    for (const child of record.content) {
+      const part = renderOpaque(child);
+      const type = child && typeof child === "object" ? (child as { type?: unknown }).type : undefined;
+      if (type === "text" || type === "hardBreak") {
+        inlineRun += part;
+        continue;
+      }
+      if (inlineRun.length > 0) segments.push(inlineRun);
+      inlineRun = "";
+      if (part.length > 0) segments.push(part);
+    }
+    if (inlineRun.length > 0) segments.push(inlineRun);
+    const joined = segments.join("\n");
+    if (joined.length > 0) return joined;
+  }
+  const attrs = record.attrs;
+  const label = attrs && typeof attrs === "object" ? (attrs as Record<string, unknown>).label : undefined;
+  return typeof label === "string" ? label : "";
 }
 
 /**
