@@ -22,7 +22,7 @@ BDD-команда: `node --require ./scripts/windows-user-info-shim.cjs --impor
 
 ## 0. Control handoff и PRE (до любой production-правки)
 
-- [ ] 0.1 Зафиксировать передачу управления в `docs/phase-control/CURRENT_PHASE.md`:
+- [x] 0.1 Зафиксировать передачу управления в `docs/phase-control/CURRENT_PHASE.md`:
       `ACTIVE_CHANGE: add-journal-date-display-format`, `ACTIVE_PHASE: 04` (главный изменяемый
       контрактный surface — tasks-journals; editor-ui/phase-07 покрыт scope'ом), `PHASE_STATUS: PLANNING`,
       `BASE_COMMIT:` HEAD на момент передачи (≥ archive-коммит 8c64f03),
@@ -39,7 +39,7 @@ BDD-команда: `node --require ./scripts/windows-user-info-shim.cjs --impor
       Проверить, что рабочее дерево чисто (гейт считает любой untracked drift'ом) и никаких временных
       файлов в корне не остаётся.
       Verify: `pnpm check:phase-gate` PASS на PLANNING; `pnpm exec openspec validate --all --strict` = 23/0.
-- [ ] 0.2 Свежее read-only PRE-ревью (tier ≥ REVIEW_MODEL, fresh-read-only, честная самоаттестация),
+- [x] 0.2 Свежее read-only PRE-ревью (tier ≥ REVIEW_MODEL, fresh-read-only, честная самоаттестация),
       букинг `evidence/pre-implementation-gate.json` с SHA-256 замороженного планирующего набора +
       CURRENT_PHASE.md, затем `pnpm phase:pre` → GATE_STATUS: PASS и флип `PHASE_STATUS: IMPLEMENTATION`
       с обновлением только SHA-записей CURRENT_PHASE.md/tasks.md в отчётах (standing rule). Fail-closed

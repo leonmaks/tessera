@@ -284,7 +284,15 @@ ACTIVE_PHASE: 04
 # D1–D6, tasks 21, spec deltas tasks-journals RENAMED+MODIFIED + 1 ADDED and editor-ui 1 MODIFIED; openspec
 # validate --all --strict 23/0; openspec status 4/4). No production edit is authorized until a fresh read-only
 # PRE PASS is booked under this change and `pnpm phase:pre` returns GATE_STATUS: PASS at PHASE_STATUS=PLANNING.
-PHASE_STATUS: PLANNING
+# PHASE_STATUS: IMPLEMENTATION — fresh read-only PRE issued PRE PASS with empty mustFix (8 nonCritical findings
+# carried into implementation/evidence); the report is booked at
+# openspec/changes/add-journal-date-display-format/evidence/pre-implementation-gate.json and `pnpm phase:pre`
+# returned GATE_STATUS: PASS at PHASE_STATUS=PLANNING (exit 0), which authorizes production edits strictly
+# inside the scope sections below. Fail-closed proof retained: before booking, --pre failed with exactly the
+# "missing pre review report" finding. Per the standing rule, after each later status flip only the
+# CURRENT_PHASE.md and tasks.md SHA-256 entries inside the existing gate reports are refreshed — never a
+# conclusion, precondition, gateStatus or another report's fingerprint.
+PHASE_STATUS: IMPLEMENTATION
 # BASE_COMMIT is the planning-set commit of this carrier — the newest commit predating any implementation edit;
 # every implementation edit stays inside the union of the two scope sections below relative to it (checked over
 # commits, index, worktree and untracked files by scripts/phase-quality-gate.mjs).
