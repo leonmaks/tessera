@@ -20,7 +20,7 @@ Evidence convention: красные и зелёные транскрипты —
 
 ## 0. Control handoff и PRE (до любой production-правки)
 
-- [ ] 0.1 Зафиксировать передачу управления в `docs/phase-control/CURRENT_PHASE.md`:
+- [x] 0.1 Зафиксировать передачу управления в `docs/phase-control/CURRENT_PHASE.md`:
       `ACTIVE_CHANGE: add-autosave-session-restore-zoom`, `ACTIVE_PHASE: 11`, `PHASE_STATUS: PLANNING`,
       `BASE_COMMIT:` HEAD на момент передачи (archive-коммит 0b28a6f или новее),
       `IMPLEMENTATION_MODEL: DeepSeek-V4-Flash-0731-262k`, `TEST_FIX_MODEL: Qwen3.8-Flash-Next-262k`,
@@ -36,7 +36,7 @@ Evidence convention: красные и зелёные транскрипты —
       (desktop-cli-runtime); autosave использует существующий editor-ui контракт без новых механизмов
       phase-14. Verify: `pnpm check:phase-gate` PASS на PLANNING; `pnpm exec openspec validate --all --strict`
       остаётся валидным.
-- [ ] 0.2 Свежее read-only PRE-ревью (честная самоаттестация ≥ REVIEW_MODEL tier), букинг
+- [x] 0.2 Свежее read-only PRE-ревью (честная самоаттестация ≥ REVIEW_MODEL tier), букинг
       `evidence/pre-implementation-gate.json` с SHA-256 замороженного планирующего набора + CURRENT_PHASE.md,
       затем `pnpm phase:pre` → GATE_STATUS: PASS и флип `PHASE_STATUS: IMPLEMENTATION` с обновлением только
       SHA-записей CURRENT_PHASE.md/tasks.md в отчётах. Проверить fail-closed: до букинга `--pre` обязан

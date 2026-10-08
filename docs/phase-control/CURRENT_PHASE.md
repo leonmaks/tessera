@@ -228,15 +228,19 @@ ACTIVE_CHANGE: add-autosave-session-restore-zoom
 # semantic content contract without introducing any new phase-14 rich-document mechanism, and journal/outliner
 # surfaces are untouched. This does NOT reopen any archived carrier or the roadmap: NEXT_PHASE_ALLOWED stays false.
 ACTIVE_PHASE: 11
-# PHASE_STATUS: PLANNING — add-autosave-session-restore-zoom has its planning set committed (09332e5; proposal,
-# design D1–D5, tasks, spec deltas desktop-cli-runtime 1 MODIFIED + 2 ADDED and editor-ui 1 ADDED; openspec validate
-# --all --strict 23/0; status 4/4) but has booked NO review yet. Production edits remain unauthorized until a fresh
-# read-only PRE PASS is recorded in openspec/changes/add-autosave-session-restore-zoom/evidence/pre-implementation-gate.json
-# and `pnpm phase:pre` returns GATE_STATUS: PASS (fail-closed expectation: before booking, --pre must fail with exactly
-# the "missing pre review report" finding). Per the standing rule, after each later status flip only the CURRENT_PHASE.md
+# PHASE_STATUS: IMPLEMENTATION — add-autosave-session-restore-zoom planning set committed (09332e5 plus the
+# PRE-mustFix amendment 1e62ace; proposal, design D1–D5, tasks, spec deltas desktop-cli-runtime 1 MODIFIED +
+# 2 ADDED and editor-ui 1 MODIFIED + 1 ADDED; openspec validate --all --strict 23/0; status 4/4). Fresh
+# read-only PRE attempt #2 issued PRE PASS with empty mustFix (attempt #1 PRE FAIL — two mustFix closed by
+# 1e62ace); the report is booked at
+# openspec/changes/add-autosave-session-restore-zoom/evidence/pre-implementation-gate.json and `pnpm phase:pre`
+# returned GATE_STATUS: PASS at PHASE_STATUS=PLANNING (exit 0, GATE_STATUS: PASS; audit also PASS), which
+# authorizes production edits strictly inside the scope sections below. Fail-closed
+# proof retained: before booking, --pre failed with exactly the "missing pre review report" finding. Per the
+# standing rule, after each later status flip only the CURRENT_PHASE.md
 # and tasks.md SHA-256 entries inside the existing gate reports are refreshed — never a conclusion, precondition,
 # gateStatus or another report's fingerprint.
-PHASE_STATUS: PLANNING
+PHASE_STATUS: IMPLEMENTATION
 # BASE_COMMIT is the planning-set commit of this carrier — the newest commit predating any implementation edit;
 # every implementation edit stays inside the union of the two scope sections below relative to it (checked over
 # commits, index, worktree and untracked files by scripts/phase-quality-gate.mjs).
