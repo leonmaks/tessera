@@ -120,6 +120,64 @@ Pinned UI selectors for §2.4: read-only title element carries `data-journal-dat
 control is `getByLabel('Формат дат журнала')` with option values equal to the preset registry keys;
 day pages must NOT render `getByRole('textbox', {name:'Название страницы', exact:true})`.
 
+## §2 Implementation green (tasks 2.1–2.5)
+
+Production edits: `packages/domain/src/editor-protocol.ts` (display removed from journal.open;
+`journalDate` optional ISO on snapshot page entries), `packages/graph-worker/src/editor-runtime.ts`
+(create title = `command.date`; snapshot joins `:journal/date`; day-guard in `page.rename`; lazy
+repair via `outliner.renamePage` with case-insensitive duplicate skip), `apps/web/src/journal-date-format.ts`
+(new pure module per red pins), `apps/web/src/settings.ts` (codec v2, total normalization to
+`{ version: 2, zoom, journalDateFormat }`), `apps/web/src/main.tsx` (read-only `<h1 class="page-title
+page-title--static" data-journal-date>` for day pages; format select in the journal panel; single v2
+settings writer shared by zoom and format; presentation breadth: header + nav page-link + breadcrumb +
+document.title use the derived form; close-flush never reads a rename intent from a day page),
+`apps/web/src/style.css` (`.journal-format`, `.page-title--static`).
+
+### Load-bearing discovery: graph-db `scan` projects EVERY entity
+
+`db.scan([':journal/date'])` returns a projection for every entity in the graph — the pattern selects
+which attributes to project, it does NOT filter by presence (packages/graph-db/src/index.ts:73-78).
+The first rename-guard draft (`journaled.some(e => e.uuid === command.uuid)`) therefore rejected
+renaming ORDINARY pages and turned two previously-green tests red (`editor-runtime.test.ts` rename
+test, `journal-runtime.test.ts` ordinary-rename leg) with «Заголовок дня журнала формируется
+автоматически». Root-caused to scan semantics (not patched blindly), guard tightened to require a
+string value at `attributes[':journal/date'][0]`; snapshot enrichment already uses the same value
+check. `journalPageForDate` was always safe because it filters with `.includes(date)`. Registered so
+no future consumer treats scan-pattern as a filter.
+
+### Red-phase test rewriting note (task 2.2 companion, PRE nonCritical #2)
+
+`tests/unit/editor-runtime.test.ts` legacy journal test retargeted to the new contract (no display
+payload; content pins `'2026-09-14'`; plus a strengthened pin that reopening a canonical day is a
+pure focus with revision unchanged). File-level incident: this tracked file carries CRLF endings and
+its literal day-display value used slashes (`'2026/09/14'`) where terminal rendering displayed
+hyphens — an anchor-based edit failed until byte-dumped; fixed via an EOL-preserving script in gitignored
+`.tmp/` (removed after use). No production bytes were affected.
+
+### Green transcripts
+
+```text
+pnpm typecheck                                         → TYPECHECK CLEAN
+pnpm test tests/unit/editor-authority.test.ts          → 3 passed (note: does NOT cover the protocol change — see PRE nonCritical #3; journal-runtime 1.2(a)/(b) are the real verifiers)
+pnpm test tests/unit/journal-runtime.test.ts tests/unit/journals.test.ts tests/unit/editor-runtime.test.ts tests/unit/semantic-services.test.ts
+                                                       → Test Files 4 passed | Tests 16 passed
+pnpm test tests/unit/journal-date-format.test.ts tests/unit/settings-zoom.test.ts → Tests 24 passed
+pnpm test tests/unit/settings-zoom.test.ts             → Tests 19 passed
+pnpm test:property                                     → Test Files 16 passed | Tests 32 passed
+pnpm test:bdd --tags=@journal                          → 4 scenarios (4 passed) / 30 steps
+pnpm build:desktop && pnpm test:e2e tests/e2e/journal.spec.ts → 5 passed (after two test-only fixes below)
+```
+
+Test-only fixes during §2 green (no assertion weakened; both recorded):
+
+1. `calendar navigates…` initial failure was MY assertion bug — compared page uuids against ISO date
+   strings. Replaced with length/Set-size/content-per-date assertions.
+2. Reading `[data-journal-date]` right after clicking a calendar day raced the async journal.open
+   (the previous day element still matched the ISO regex; a stale `2026-10-01` was read as "second"
+   day). Fixed with `expect.poll(...getAttribute('data-journal-date'))` waits (openToday helper + the
+   next-month step). The first version of fix 2 still failed once because the graph is shared between
+   files and session restore can land an arbitrary day first — poll-by-exact-ISO resolves it.
+
 ## Decisions registered for §2 (from PRE non-criticals and §1 findings)
 
 1. Presentation breadth: beyond the day header, the nav page link, breadcrumb, window title and search

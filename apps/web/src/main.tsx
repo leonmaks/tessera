@@ -9,6 +9,9 @@ import { canonicalizeEditorDocument } from './draft-boundary.js';
 import { SESSION_KEY, decodeSession, encodeSession, filterSession } from './session.js';
 import type { SessionPayload } from './session.js';
 import { SETTINGS_KEY, decodeSettings, encodeSettings, nextZoom } from './settings.js';
+import type { AppSettings } from './settings.js';
+import { DEFAULT_JOURNAL_DATE_FORMAT, JOURNAL_DATE_FORMATS, formatJournalDate, isJournalDateFormat } from './journal-date-format.js';
+import type { JournalDateFormat } from './journal-date-format.js';
 import './style.css';
 
 const client = createEditorClient();
@@ -17,14 +20,16 @@ type Focus = { uuid: string; offset: number; token: number };
 
 // D5: zoom is renderer-owned view state, applied before first paint so a relaunched shell never
 // flashes the default scale. Storage failures degrade silently to the neutral level.
-function readStoredZoom(): number {
+// D6 (add-journal-date-display-format): the journal date display format ships along in the same
+// v2 store and is read at the same moment — a relaunch paints titles in the stored format.
+function readStoredSettings(): AppSettings | null {
   try {
     const raw = localStorage.getItem(SETTINGS_KEY);
-    const decoded = raw === null ? null : decodeSettings(JSON.parse(raw));
-    return decoded?.zoom ?? 1;
-  } catch { return 1; }
+    return raw === null ? null : decodeSettings(JSON.parse(raw));
+  } catch { return null; }
 }
-const initialZoom = readStoredZoom();
+const initialSettings = readStoredSettings();
+const initialZoom = initialSettings?.zoom ?? 1;
 document.documentElement.style.zoom = String(initialZoom);
 
 // D2 (fix-rich-save-boundary-and-layout): a graph-level document rejection must read as a
@@ -79,10 +84,23 @@ function App() {
   const sessionFlushNow = useRef<() => void>(() => {});
   const autosave = useRef(createAutosaveScheduler({ delayMs: 700, run: () => autosaveTask.current() }));
   const zoomRef = useRef(initialZoom);
+  const [dateFormat, setDateFormat] = useState<JournalDateFormat>(initialSettings?.journalDateFormat ?? DEFAULT_JOURNAL_DATE_FORMAT);
+  const formatRef = useRef<JournalDateFormat>(dateFormat);
+  function persistSettings() {
+    // One v2 writer for the whole store (zoom + journalDateFormat), so no save path can rewrite
+    // a live user back to the legacy shape.
+    try { localStorage.setItem(SETTINGS_KEY, encodeSettings({ version: 2, zoom: zoomRef.current, journalDateFormat: formatRef.current })); } catch { /* settings persistence is optional */ }
+  }
+  function changeFormat(value: string) {
+    if (!isJournalDateFormat(value)) return;
+    setDateFormat(value); formatRef.current = value; persistSettings();
+  }
+  const dayAware = (entry: { content: string; journalDate?: string | undefined }): string =>
+    entry.journalDate !== undefined ? formatJournalDate(entry.journalDate, dateFormat) : entry.content;
   function applyZoom(direction: -1 | 0 | 1) {
     zoomRef.current = nextZoom(zoomRef.current, direction);
     document.documentElement.style.zoom = String(zoomRef.current);
-    try { localStorage.setItem(SETTINGS_KEY, encodeSettings({ version: 1, zoom: zoomRef.current })); } catch { /* settings persistence is optional */ }
+    persistSettings();
   }
   const page = state.pages.find(p => p.uuid === pageId) ?? state.pages[0];
   const pageBlocks = state.blocks.filter(b => b.page === page?.uuid);
@@ -138,10 +156,10 @@ function App() {
   function toIso(date: Date): string { return `${date.getFullYear()}-${String(date.getMonth() + 1).padStart(2, '0')}-${String(date.getDate()).padStart(2, '0')}`; }
   function openJournal(date: Date) {
     const iso = toIso(date);
-    // D6: the day page title is the canonical ISO date; identity already resolves by date,
-    // so presentation stays locale-independent.
+    // D1/D2 (add-journal-date-display-format): only the canonical date travels to the graph —
+    // titles are auto-generated ISO and every on-screen form derives from journalDate + setting.
     setCalOffset(0);
-    command({ kind: 'journal.open', date: iso, display: iso }, reply => { if (reply.focus) navigate(reply.focus); });
+    command({ kind: 'journal.open', date: iso }, reply => { if (reply.focus) navigate(reply.focus); });
   }
   const now = new Date();
   const calCursor = new Date(now.getFullYear(), now.getMonth() + calOffset, 1);
@@ -254,7 +272,7 @@ function App() {
   }
   useEffect(() => { scheduleSessionPersist(); }, [page?.uuid, collapsed, selected, maxBlock, focus, dirtyCount, state.revision, error]);
   useEffect(() => { try { localStorage.setItem('tessera.collapsed', JSON.stringify([...collapsed])); } catch { /* view state persistence is optional */ } }, [collapsed]);
-  useEffect(() => { document.title = page ? `${page.content} · Tessera` : 'Tessera'; }, [page?.content]);
+  useEffect(() => { document.title = page ? `${dayAware(page)} · Tessera` : 'Tessera'; }, [page?.content, page?.journalDate, dateFormat]);
   autosaveTask.current = async () => { if (pending.current.size > 0) await task(flush); };
   sessionKick.current = scheduleSessionPersist;
   sessionFlushNow.current = persistSessionImmediate;
@@ -262,9 +280,10 @@ function App() {
     window.tesseraDesktop?.onZoom?.(direction => applyZoom(direction));
     window.tesseraDesktop?.onClose(async action => {
       await actions.current;
-      const heading = document.querySelector<HTMLInputElement>('.page-title');
+      // A journal day has no editable title: never read a rename intent from a day page.
+      const heading = page?.journalDate === undefined ? document.querySelector<HTMLInputElement>('.page-title') : null;
       const title = heading?.value ?? page?.content;
-      const renamed = !!page && title !== client.snapshot().pages.find(p => p.uuid === page.uuid)?.content;
+      const renamed = !!page && page.journalDate === undefined && title !== client.snapshot().pages.find(p => p.uuid === page.uuid)?.content;
       const dirtyNow = pending.current.size > 0 || renamed || !!newTitle.trim();
       if (action === 'inspect') return { dirty: dirtyNow, saved: !dirtyNow };
       try {
@@ -327,9 +346,12 @@ function App() {
               : <span key={index} />)}
           </div>
         </div>
+        <label className="journal-format">Формат дат журнала
+          <select aria-label="Формат дат журнала" value={dateFormat} onChange={e => changeFormat(e.target.value)}>{JOURNAL_DATE_FORMATS.map(format => <option key={format} value={format}>{format}</option>)}</select>
+        </label>
       </div>
       <div className="section-label">СТРАНИЦЫ <span>{state.pages.length}</span></div>
-      <nav aria-label="Страницы">{matches.map(p => <button className={`page-link ${page?.uuid === p.uuid ? 'active' : ''}`} key={p.uuid} onClick={() => navigate(p.uuid)}><span>▤</span>{p.content}</button>)}{search && matches.length === 0 && <p className="muted">Ничего не найдено</p>}</nav>
+      <nav aria-label="Страницы">{matches.map(p => <button className={`page-link ${page?.uuid === p.uuid ? 'active' : ''}`} key={p.uuid} onClick={() => navigate(p.uuid)}><span>▤</span>{dayAware(p)}</button>)}{search && matches.length === 0 && <p className="muted">Ничего не найдено</p>}</nav>
       <form className="new-page" onSubmit={e => { e.preventDefault(); if (newTitle.trim()) command({ kind: 'page.create', title: newTitle }, reply => { navigate(reply.focus!); setNewTitle(''); }); }}>
         <input aria-label="Название новой страницы" placeholder="Новая страница…" value={newTitle} maxLength={300} onChange={e => setNewTitle(e.target.value)} />
         <button aria-label="Создать страницу" title="Создать страницу" disabled={busy || !newTitle.trim()}>+</button>
@@ -337,11 +359,13 @@ function App() {
       <footer><span className="status-dot" /> Локальный граф<br /><small>Данные хранятся на этом компьютере</small></footer>
     </aside>
     <main>
-      <header className="topbar"><div className="breadcrumb">Мои заметки <span>/</span> {page?.content || 'Начало'}</div><div className="save" role="status">{error ? 'Не сохранено' : busy || dirty ? 'Сохранение…' : ready ? 'Все изменения сохранены' : 'Загрузка…'}</div></header>
+      <header className="topbar"><div className="breadcrumb">Мои заметки <span>/</span> {(page && dayAware(page)) || 'Начало'}</div><div className="save" role="status">{error ? 'Не сохранено' : busy || dirty ? 'Сохранение…' : ready ? 'Все изменения сохранены' : 'Загрузка…'}</div></header>
       {error && <div className="error" role="alert"><span>{error}</span><button onClick={() => { void task(async () => { await client.reload(); await flush(); setReady(true); }); }}>Повторить сохранение</button></div>}
       {page ? <article className="document">
         <div className="eyebrow">СТРАНИЦА <span>• {pageBlocks.length} блоков</span></div>
-        <PageTitle key={page.uuid + page.content} title={page.content} onRename={title => { if (title.trim() && title !== page.content) command({ kind: 'page.rename', uuid: page.uuid, title }); }} />
+        {page.journalDate !== undefined
+          ? <h1 className="page-title page-title--static" data-journal-date={page.journalDate}>{formatJournalDate(page.journalDate, dateFormat)}</h1>
+          : <PageTitle key={page.uuid + page.content} title={page.content} onRename={title => { if (title.trim() && title !== page.content) command({ kind: 'page.rename', uuid: page.uuid, title }); }} />}
         <div className="toolbar">
           <button onClick={() => undo()} disabled={busy || !state.canUndo} title="Ctrl+Z">↶ Отменить</button>
           <button onClick={() => undo(true)} disabled={busy || !state.canRedo} title="Ctrl+Shift+Z">↷ Повторить</button>

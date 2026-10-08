@@ -21,13 +21,13 @@ export const editorCommandSchema = z.discriminatedUnion('kind', [
   z.strictObject({ kind: z.literal('block.move'), uuids: selection, target: uuid, placement: z.enum(['before', 'after', 'inside']) }),
   z.strictObject({ kind: z.literal('history.undo') }),
   z.strictObject({ kind: z.literal('history.redo') }),
-  z.strictObject({ kind: z.literal('journal.open'), date: z.string().regex(/^\d{4}-\d{2}-\d{2}$/), display: z.string().trim().min(1).max(300).default('') })
+  z.strictObject({ kind: z.literal('journal.open'), date: z.string().regex(/^\d{4}-\d{2}-\d{2}$/) })
 ]);
 export const editorRequestSchema = z.strictObject({ operationId: uuid, revision: z.number().int().nonnegative(), command: editorCommandSchema });
 export type EditorCommand = z.infer<typeof editorCommandSchema>;
 export const editorSnapshotSchema = z.strictObject({
   revision: z.number().int().nonnegative(),
-  pages: z.array(z.strictObject({ uuid, kind: z.literal('page'), content })),
+  pages: z.array(z.strictObject({ uuid, kind: z.literal('page'), content, journalDate: z.string().regex(/^\d{4}-\d{2}-\d{2}$/).optional() })),
   blocks: z.array(z.strictObject({ uuid, kind: z.literal('block'), content, parent: uuid, page: uuid, order: z.string(), "document": editorDocumentSchema.optional() })),
   canUndo: z.boolean(), canRedo: z.boolean()
 });

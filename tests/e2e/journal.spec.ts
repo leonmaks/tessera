@@ -29,11 +29,18 @@ const sendCommand = async (request: APIRequestContext, revision: number, command
 const dayTitle = (page: import('@playwright/test').Page) => page.locator('[data-journal-date]');
 const titleBox = (page: import('@playwright/test').Page) => page.getByRole('textbox', { name: 'Название страницы', exact: true });
 
+const todayIso = (() => { const d = new Date(); return `${d.getFullYear()}-${String(d.getMonth() + 1).padStart(2, '0')}-${String(d.getDate()).padStart(2, '0')}`; })();
+const openToday = async (page: import('@playwright/test').Page) => {
+  await page.getByRole('button', { name: 'Открыть сегодняшний день' }).click();
+  // The shared E2E graph may restore an arbitrary day page first — wait for THIS day to land.
+  await expect.poll(() => dayTitle(page).getAttribute('data-journal-date'), { timeout: 10_000 }).toBe(todayIso);
+};
+
 const isoToDayMonthYear = (iso: string): string => `${iso.slice(8, 10)}.${iso.slice(5, 7)}.${iso.slice(0, 4)}`;
 
 test('journal Today opens a read-only canonical day that stays editable below the title', async ({ page }) => {
   await page.goto('/');
-  await page.getByRole('button', { name: 'Открыть сегодняшний день' }).click();
+  await openToday(page);
   await expect(dayTitle(page)).toHaveText(/^\d{4}-\d{2}-\d{2}$/);
   await expect(titleBox(page)).toHaveCount(0);
   const iso = await dayTitle(page).getAttribute('data-journal-date');
@@ -54,7 +61,7 @@ test('journal Today opens a read-only canonical day that stays editable below th
 
 test('opening the calendar day twice is idempotent and does not duplicate the page', async ({ page }) => {
   await page.goto('/');
-  await page.getByRole('button', { name: 'Открыть сегодняшний день' }).click();
+  await openToday(page);
   await expect(dayTitle(page)).toHaveText(/^\d{4}-\d{2}-\d{2}$/);
   const iso = await dayTitle(page).getAttribute('data-journal-date');
   const blocks = page.locator('[data-block]');
@@ -76,7 +83,7 @@ test('opening the calendar day twice is idempotent and does not duplicate the pa
 
 test('the display format restyles the open day instantly, persists, and never touches the graph', async ({ page }) => {
   await page.goto('/');
-  await page.getByRole('button', { name: 'Открыть сегодняшний день' }).click();
+  await openToday(page);
   await expect(dayTitle(page)).toHaveText(/^\d{4}-\d{2}-\d{2}$/);
   const iso = await dayTitle(page).getAttribute('data-journal-date');
   const revisionBefore = (await readSnapshot(page.request)).snapshot.revision as number;
@@ -99,7 +106,7 @@ test('the display format restyles the open day instantly, persists, and never to
 
 test('renaming a journal day over the editor endpoint is rejected and the canonical title survives', async ({ page }) => {
   await page.goto('/');
-  await page.getByRole('button', { name: 'Открыть сегодняшний день' }).click();
+  await openToday(page);
   await expect(dayTitle(page)).toHaveText(/^\d{4}-\d{2}-\d{2}$/);
   const iso = await dayTitle(page).getAttribute('data-journal-date');
 
@@ -129,12 +136,16 @@ test('calendar navigates between days creating distinct read-only canonical page
   await page.getByRole('button', { name: 'Следующий месяц' }).click();
   const other = page.getByRole('button', { name: /Открыть журнал за \d+/ }).first();
   await other.click();
+  // journal.open lands asynchronously — wait for the day element to switch pages before reading.
+  await expect.poll(() => dayTitle(page).getAttribute('data-journal-date'), { timeout: 10_000 }).not.toBe(first);
   await expect(dayTitle(page)).toHaveText(/^\d{4}-\d{2}-\d{2}$/);
   const second = await dayTitle(page).getAttribute('data-journal-date');
   expect(second).not.toBe(first);
   await expect(titleBox(page)).toHaveCount(0);
   const snapshot = await readSnapshot(page.request);
   const created = snapshot.snapshot.pages.filter((p: { journalDate?: string }) => p.journalDate === first || p.journalDate === second);
-  expect(created.map((p: { uuid: string }) => p.uuid).sort()).toEqual([first, second].sort());
+  expect(created).toHaveLength(2);
   expect(new Set(created.map((p: { uuid: string }) => p.uuid)).size).toBe(2);
+  expect(created.find((p: { journalDate?: string }) => p.journalDate === first)?.content).toBe(first);
+  expect(created.find((p: { journalDate?: string }) => p.journalDate === second)?.content).toBe(second);
 });

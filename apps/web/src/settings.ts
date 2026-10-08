@@ -1,10 +1,17 @@
 // D5 (add-autosave-session-restore-zoom): one persisted zoom level owned by the renderer, shared
 // by both shells. Pure module — storage access and DOM application live in main.tsx; the grid and
 // bounds contract is pinned by tests/unit/settings-zoom.test.ts and tests/property.
+// D6 (add-journal-date-display-format): the store moves to version 2 carrying journalDateFormat.
+// A registered contract change (not a softening): legacy v1 stores decode to a normalized v2 with
+// the default format, an unknown stored format decodes to the default, and every zoom pin holds.
+
+import { DEFAULT_JOURNAL_DATE_FORMAT, isJournalDateFormat } from './journal-date-format.js';
+import type { JournalDateFormat } from './journal-date-format.js';
 
 export interface AppSettings {
-  version: 1;
+  version: 2;
   zoom: number;
+  journalDateFormat: JournalDateFormat;
 }
 
 export const SETTINGS_KEY = 'tessera.settings.v1';
@@ -32,10 +39,13 @@ export function encodeSettings(settings: AppSettings): string {
 export function decodeSettings(raw: unknown): AppSettings | null {
   if (typeof raw !== 'object' || raw === null || Array.isArray(raw)) return null;
   const value = raw as Record<string, unknown>;
-  if (value.version !== 1) return null;
+  if (value.version !== 1 && value.version !== 2) return null;
   const zoom = value.zoom;
   if (typeof zoom !== 'number' || !Number.isFinite(zoom)) return null;
   // A stored level outside today's bounds is clamped in (pinned decode choice), never rejected:
-  // the user's persisted preference stays as close as possible.
-  return { version: 1, zoom: clampZoom(zoom) };
+  // the user's persisted preference stays as close as possible. A v1 store lacks the format and a
+  // format outside the closed registry is not a reason to lose the whole store — both decode to
+  // the default (pinned), so normalization to v2 is total.
+  const journalDateFormat = isJournalDateFormat(value.journalDateFormat) ? value.journalDateFormat : DEFAULT_JOURNAL_DATE_FORMAT;
+  return { version: 2, zoom: clampZoom(zoom), journalDateFormat };
 }

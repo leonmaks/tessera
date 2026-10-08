@@ -33,7 +33,16 @@ export function createEditorRuntime(path: string) {
   }
   async function snapshot(): Promise<EditorSnapshot> {
     const state = await outliner.snapshot();
-    return editorSnapshotSchema.parse({ revision: db.revision, pages: state.pages(), blocks: state.blocks(), ...outliner.history() });
+    const journaled = await db.scan([':journal/date']);
+    const dates = new Map(journaled.flatMap(entry => {
+      const date = entry.attributes[':journal/date']?.[0];
+      return typeof date === 'string' ? [[entry.uuid, date] as const] : [];
+    }));
+    const pages = state.pages().map(page => {
+      const journalDate = dates.get(page.uuid);
+      return journalDate === undefined ? page : { ...page, journalDate };
+    });
+    return editorSnapshotSchema.parse({ revision: db.revision, pages, blocks: state.blocks(), ...outliner.history() });
   }
   return {
     read: () => serial(async () => { await maybeMigrate(); return snapshot(); }),
@@ -74,6 +83,8 @@ export function createEditorRuntime(path: string) {
           break;
         }
         case 'page.rename': {
+          const journaled = await db.scan([':journal/date']);
+          if (journaled.some(entry => entry.uuid === command.uuid && typeof entry.attributes[':journal/date']?.[0] === 'string')) throw new Error('Заголовок дня журнала формируется автоматически');
           const duplicate = (await outliner.snapshot()).pages().some(p => p.uuid !== command.uuid && p.content.toLocaleLowerCase() === command.title.toLocaleLowerCase());
           if (duplicate) throw new Error('Страница с таким названием уже существует');
           await outliner.renamePage(asUUID(command.uuid), command.title); focus = command.uuid; break;
@@ -104,13 +115,20 @@ export function createEditorRuntime(path: string) {
         case 'history.redo': await outliner.redo(); break;
         case 'journal.open': {
           const existing = await journalPageForDate(db, command.date);
-          if (existing) { focus = existing; break; }
+          if (existing) {
+            focus = existing;
+            const pages = (await outliner.snapshot()).pages();
+            const stored = pages.find(p => p.uuid === existing)?.content;
+            const canonicalNameTaken = pages.some(p => p.uuid !== existing && p.content.toLocaleLowerCase() === command.date.toLocaleLowerCase());
+            if (stored !== undefined && stored !== command.date && !canonicalNameTaken) await outliner.renamePage(asUUID(existing), command.date);
+            break;
+          }
           const journalUuid = uuid.next();
           await db.transact({
             operationId: request.operationId, source: 'editor', assertions: [
               { kind: 'entity.create', uuid: asUUID(journalUuid) },
               { kind: 'fact.set', entity: asUUID(journalUuid), attribute: ':outliner/kind', value: 'page' },
-              { kind: 'fact.set', entity: asUUID(journalUuid), attribute: ':outliner/content', value: command.display || command.date },
+              { kind: 'fact.set', entity: asUUID(journalUuid), attribute: ':outliner/content', value: command.date },
               { kind: 'fact.set', entity: asUUID(journalUuid), attribute: ':outliner/deleted', value: false },
               { kind: 'fact.set', entity: asUUID(journalUuid), attribute: ':journal/date', value: command.date }
             ]

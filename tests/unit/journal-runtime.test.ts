@@ -11,7 +11,7 @@ import { createGraphDatabase } from '../../packages/graph-db/src/index.js';
 // fixture below rewrites :outliner/content through the storage adapter directly and is used only in
 // GIVEN position; all expectations travel through the public editor command surface.
 
-type PageEntry = { uuid: string; content: string; journalDate?: string };
+type PageEntry = { uuid: string; content: string; journalDate?: string | undefined };
 const tmpDb = () => join(mkdtempSync(join(tmpdir(), 'tessera-journal-runtime-')), 'graph.sqlite');
 const rewriteStoredTitle = async (path: string, entity: string, title: string): Promise<void> => {
   const db = createGraphDatabase({ path, uuid: { next: randomUUID }, clock: { now: Date.now } });

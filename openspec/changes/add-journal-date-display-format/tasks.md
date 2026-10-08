@@ -86,24 +86,24 @@ BDD-команда: `node --require ./scripts/windows-user-info-shim.cjs --impor
 
 ## 2. Причина зафиксирована, минимальная правка (D1–D6)
 
-- [ ] 2.1 D2+D5 протокол (`packages/domain/src/editor-protocol.ts`): удалить `display` из
+- [x] 2.1 D2+D5 протокол (`packages/domain/src/editor-protocol.ts`): удалить `display` из
       `journal.open`; в entry страниц снимка добавить `journalDate: z.string().regex(iso).optional()`.
       Никаких других полей/семантик. Verify: `pnpm test tests/unit/editor-authority.test.ts` (валидные
       таблицы протокола) + компиляция (`pnpm typecheck`, если есть в скриптах, иначе сборка ниже).
-- [ ] 2.2 Worker (`packages/graph-worker/src/editor-runtime.ts`): заголовок создания = `command.date`;
+- [x] 2.2 Worker (`packages/graph-worker/src/editor-runtime.ts`): заголовок создания = `command.date`;
       `snapshot()` обогащает pages по `:journal/date`; guard `page.rename` для день-страниц; ленивый
       ремонт legacy-заголовка одной операцией `outliner.renamePage` c duplicate-check (D3). Ничего не
       менять в semantic-services (`journal.get`, `:journal/display`).
       Verify: `pnpm test tests/unit/journal-runtime.test.ts && pnpm test tests/unit/journals.test.ts && pnpm test tests/unit/editor-runtime.test.ts && pnpm test tests/unit/semantic-services.test.ts`
-- [ ] 2.3 Web-презентация (`apps/web/src/journal-date-format.ts` новый чистый модуль;
+- [x] 2.3 Web-презентация (`apps/web/src/journal-date-format.ts` новый чистый модуль;
       `apps/web/src/main.tsx`): для страниц с `journalDate` рендер read-only заголовка из
       формата+даты (не input), PageTitle/editable-путь исключает день; close/dirty-логика (~:265-272)
       не считает journal-заголовок rename-намерением; select формата в панели журнала (aria-label
       «Формат дат журнала») пишет настройку и триггерит re-render без команды графу.
       Verify: `pnpm test:e2e tests/e2e/journal.spec.ts`
-- [ ] 2.4 Настройки (`apps/web/src/settings.ts`): codec v2 (см. 1.3), дефолт формата
+- [x] 2.4 Настройки (`apps/web/src/settings.ts`): codec v2 (см. 1.3), дефолт формата
       `YYYY-MM-DD`. Verify: `pnpm test tests/unit/settings-zoom.test.ts && pnpm test:property`
-- [ ] 2.5 BDD-зелёный: шаги 1.1 сходятся на реализации.
+- [x] 2.5 BDD-зелёный: шаги 1.1 сходятся на реализации.
       Verify: команда тега @journal из 1.1 (ожидание: все сценарии passed).
 
 ## 3. Соседние suites против регрессии
