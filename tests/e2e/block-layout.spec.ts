@@ -62,7 +62,7 @@ test.describe('expanded block stays scrollable and operable', () => {
 });
 
 test.describe('page column follows the window width', () => {
-  test.use({ viewport: { width: 1800, height: 900 } });
+  test.use({ viewport: { width: 2400, height: 900 } });
 
   test('block-layout: wide window widens the column and nesting indentation stays visible', async ({ page }) => {
     test.setTimeout(180_000);
@@ -76,12 +76,24 @@ test.describe('page column follows the window width', () => {
     const metrics = await page.evaluate(() => {
       const main = document.querySelector('main')!.getBoundingClientRect();
       const column = document.querySelector('.document')!.getBoundingClientRect();
-      return { available: main.width, column: column.width };
+      const styles = getComputedStyle(document.querySelector('.document')!);
+      const sidebar = document.querySelector('.sidebar')!.getBoundingClientRect();
+      const calendar = document.querySelector('.calendar')!.getBoundingClientRect();
+      return {
+        available: main.width,
+        column: column.width,
+        padLeft: Number.parseFloat(styles.paddingLeft),
+        padRight: Number.parseFloat(styles.paddingRight),
+        calendarGutter: calendar.x - sidebar.x
+      };
     });
-    // The old hard cap clamped the document to 910px inside an ~1530px main area.
-    expect(metrics.column, 'column is no longer clipped near the old 910px cap').toBeGreaterThan(950);
-    const sideMargin = (metrics.available - metrics.column) / 2;
-    expect(sideMargin, 'column keeps declared side margins').toBeGreaterThanOrEqual(8);
+    // Product decision (operator, 2026-10-09): the column is NOT clipped by any fixed maximum;
+    // it spans the window with side gutters equal to the calendar's left gutter in the navigator.
+    expect(metrics.calendarGutter, 'the navigator calendar gutter is the reference gutter').toBeGreaterThan(0);
+    expect(metrics.padLeft, 'left editor gutter matches the navigator calendar gutter').toBe(metrics.calendarGutter);
+    expect(metrics.padRight, 'right editor gutter mirrors the left one').toBe(metrics.padLeft);
+    expect(metrics.column, 'no fixed maximum clips the column on a wide window')
+      .toBeGreaterThanOrEqual(metrics.available - metrics.padLeft - metrics.padRight - 1);
 
     // Nesting indentation survives the width change.
     await page.getByRole('button', { name: 'Добавить блок' }).click();
