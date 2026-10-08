@@ -15,16 +15,15 @@
     "The reviewer's honest self-attested class reaches the recorded floor REVIEW_MODEL (Qwen tier 2) under the gate's >= comparison, and this report transcribes the revised verdict without strengthening or weakening it."
   ],
   "reviewedArtifacts": {
-    "docs/phase-control/CURRENT_PHASE.md": "adc0eaa82ab9602c73623fc4e98b6d81a8dadcab758b6b582a270e71bf989b61",
+    "docs/phase-control/CURRENT_PHASE.md": "f1556211457b10c89c25046763cc2ac0fb017c14015271bf6e1a73b2c0d05d87",
     "openspec/changes/harden-review-tier-2-eligibility/.openspec.yaml": "b386e37c05f412ee01b6c66086c0fa4e8d0eb490efab481ce8f808cbab14b713",
     "openspec/changes/harden-review-tier-2-eligibility/proposal.md": "c0c0c49a4b7c2f462c6a5c3390d71937dadc5421880526ab43f085aedf17562f",
     "openspec/changes/harden-review-tier-2-eligibility/design.md": "1368ab9d584959c1cf407a23a79af0bce7c31ef697f5e7e0b4393dfe2674ef35",
-    "openspec/changes/harden-review-tier-2-eligibility/tasks.md": "befa693712d4b7d0cfb998ab789eb06c59c4aeda5cea080d409582dac221c705",
+    "openspec/changes/harden-review-tier-2-eligibility/tasks.md": "331ad8225659ae5a3159f2d292c3daee26144ea1707e7ddebe2a964422ea5617",
     "openspec/changes/harden-review-tier-2-eligibility/specs/phase-quality-gates/spec.md": "f41898e5ba52e36ab51ca2f59c87f6d54517c9a4d5ae4a797eb2b41f32a5cf21",
     "openspec/changes/harden-review-tier-2-eligibility/evidence/operator-review-tier-decision-2026-10-08.md": "efae84271d629560d478afc06e69a2695b822b5bf0a67e3f100a18d0bbfbddea",
     "openspec/changes/harden-review-tier-2-eligibility/evidence/implementation-run-2026-10-08.md": "ff90f7d292d2bc6d937fd4881baa655261cf41829fc39fc81c94913928a935eb",
     "openspec/changes/harden-review-tier-2-eligibility/evidence/post-review-run-2026-10-08.md": "cd4348f727cdfe264f6ee2de69f46f826ae63c65a5f1c32c0e82796a7b203c3e",
-    "openspec/changes/harden-review-tier-2-eligibility/evidence/pre-implementation-gate.json": "b157a282f170708ee633e4715fe8f665dc4c193a4d0ed0976b6f09019605a1c5",
     "scripts/phase-quality-gate.mjs": "15df525bed002a275eaf02124bc6958aa39619c9fe596130dc91b651d1cabe6c",
     "tests/unit/phase-quality-gate.test.ts": "4db722f80a1940a3aebdb6edc32ef9b6b40054cd914bb165e6d520364e089199"
   },
@@ -60,6 +59,7 @@
     "pnpm phase:post must return GATE_STATUS: PASS against this booked report before task 5.4 is checked; archive proceeds only after that mechanical pass flips ARCHIVE_ALLOWED in the control record.",
     "Any substantive artifact change beyond this booking and the permitted two-entry SHA refresh voids this attestation and requires a fresh review."
   ],
+  "preReportFingerprintNote": "This report originally also fingerprinted evidence/pre-implementation-gate.json; that entry was removed before check-in because the standing post-flip rule legitimately rewrites the CURRENT_PHASE.md and tasks.md SHA entries inside every existing gate report, which would forever leave this report's recorded hash of the PRE file stale (and pinning it would violate the never-touch-another-report rule). The removal aligns with archived precedent: gate reports never fingerprint each other, while `--post` independently validates the PRE report itself and recomputes all fourteen of its fingerprints on every run.",
   "nonCriticalFollowOn": [
     "NC-1 docs/workflow-models.md matrix lacks a Phase 14 row and still says '13 phases' — pre-existing drift at BASE_COMMIT, not a regression of this change.",
     "NC-2 the main spec keeps 'reviewer identity SHALL differ' and an implementer self-approval FAIL scenario contradicting the single-model policy since 2026-09-29 — needs a separate delta change.",

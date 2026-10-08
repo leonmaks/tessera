@@ -223,13 +223,16 @@ ACTIVE_CHANGE: harden-review-tier-2-eligibility
 ACTIVE_PHASE: CONTROL
 # PHASE_STATUS: VERIFICATION records that harden-review-tier-2-eligibility's implementation is frozen for
 # verification: OpenSpec status reports 4/4 artifacts complete, `pnpm verify` is green apart from the
-# registered UPSTREAM_PARSER_ORACLE_MISSING, and the machine audit passes. The next step is a fresh
-# read-only POST review at the recorded tier-2 floor; archive is not eligible before that review and
-# `pnpm phase:post` pass. `fix-rich-save-boundary-and-layout` stays parked (frozen planning set committed
-# as adf941b) and its control-record section is restored verbatim from that commit when this carrier
-# archives. Per the standing rule, after each later status flip only the CURRENT_PHASE.md and tasks.md
-# SHA-256 entries inside the existing gate reports are refreshed — never a conclusion, precondition,
-# gateStatus or another report's fingerprint.
+# registered UPSTREAM_PARSER_ORACLE_MISSING, and the machine audit passes. The fresh read-only POST review
+# at the recorded tier-2 floor completed with a revised POST PASS (round 1 was FAIL on procedural
+# bookkeeping MUST-FIX items, closed within the permitted boundaries — see
+# evidence/post-review-run-2026-10-08.md) and `pnpm phase:post` returned GATE_STATUS: PASS against the
+# booked report. The remaining steps are archive+sync (tasks 5.5/2.2) and returning ACTIVE_CHANGE to
+# `fix-rich-save-boundary-and-layout` (task 3.3): its control-record section is restored verbatim from
+# commit adf941b with REVIEW_MODEL Qwen3.8-Flash-Next-262k and a freshly recorded BASE_COMMIT. Per the
+# standing rule, after each later status flip only the CURRENT_PHASE.md and tasks.md SHA-256 entries inside
+# the existing gate reports are refreshed — never a conclusion, precondition, gateStatus or another
+# report's fingerprint.
 PHASE_STATUS: VERIFICATION
 # BASE_COMMIT is HEAD immediately before this change's planning-set commit; every edit stays inside the
 # union of the two scope sections below relative to it (checked over commits, index, worktree and untracked
@@ -247,8 +250,8 @@ POST_IMPLEMENTATION_GATE: REQUIRED
 # No next phase exists: the roadmap ended with the archived Phase 14. Any follow-on work requires its own
 # operator handoff; this carrier authorizes nothing beyond its own gate-contract edit.
 NEXT_PHASE_ALLOWED: false
-# Archive becomes eligible only after this change's own PRE/POST gates pass.
-ARCHIVE_ALLOWED: false
+# This change's own PRE and POST gates have passed (POST PASS booked, `pnpm phase:post` GATE_STATUS: PASS).
+ARCHIVE_ALLOWED: true
 MODEL_SWITCH_POLICY: single-model review policy at the honestly available class (Qwen tier 2) — see operator-review-tier-decision-2026-10-08.md, extending operator-self-review-decision-2026-09-29.md
 
 # Scope for `harden-review-tier-2-eligibility` (ACTIVE_PHASE CONTROL), frozen at BASE_COMMIT adf941b.
