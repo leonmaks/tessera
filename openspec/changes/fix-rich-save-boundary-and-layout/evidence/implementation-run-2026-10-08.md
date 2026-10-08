@@ -162,6 +162,35 @@ fixed-оверлей с `overflow-y:auto` у .block-row.max, sticky-панель
    (`1 failed | 2 passed`). Исправлено на `.includes(...)` + вырезание `Error: `-префикса из
    встраиваемой причины; после этого 3/3 зелёные.
 
+### Раздел 5 (5.1/5.3)
+
+- 5.1 `pnpm test:parity` (`%TEMP%\parity-51.log`, exit 1): `Test Files 1 failed | 16 passed (17)`,
+  `Tests 1 failed | 35 passed (36)`; единственный фейс —
+  `tests/parity/parser-references.test.ts` / `UPSTREAM_PARSER_ORACLE_MISSING`
+  (`AssertionError: promise rejected "Error: UPSTREAM_PARSER_ORACLE_MISSING" instead of
+  resolving`). Изолированный `test:parity` считает только parity-набор (36), полный `pnpm test`
+  агрегирует все vitest-файлы (296) — красный файл в обоих случаях один и тот же. Ни один test
+  double не переведён в compatible.
+- 5.3 `pnpm exec openspec validate --all --strict` → `Totals: 23 passed, 0 failed (23 items)`
+  (`%TEMP%\validate-53.log`, exit 0).
+- 5.2 первый прогон `pnpm verify` (`%TEMP%\verify-52.log`) дал `2 failed | 294 passed (296)`:
+  помимо разрешённого оракула упал `tests/unit/phase-quality-gate.test.ts > reports
+  MODEL_SWITCH_REQUIRED…` — bootstrap временного fixture-репозитория не смог выполнить
+  `git commit` (файл теста сам документирует класс: антивирус/индексатор на этом хосте удаляет
+  только что созданный `.git`; существующий цикл retry ловит повреждение HEAD после коммита, но
+  не исключение самого коммита — пред-существующая слабость harness'а, не ослабляется и не
+  правится вне этого carrier'а). Изолированный повтор файла: `16 passed (16)`, exit 0
+  (`%TEMP%\gate-rerun.log`) — средовый flake, продукт-код не затронут. Канонический прогон
+  `pnpm verify` перезапущен без параллельных процессов (`%TEMP%\verify-52b.log`).
+- 5.2 канонический `pnpm verify` (`%TEMP%\verify-52b.log`): границы/спеки/гейт-аудит зелёные,
+  `GATE_STATUS: PASS`, typecheck чистый, `Test Files 1 failed | 94 passed (95)`,
+  `Tests 1 failed | 295 passed (296)` — единственный фейс есть разрешённый
+  `UPSTREAM_PARSER_ORACLE_MISSING`.
+- 5.4 `pnpm exec openspec status --change fix-rich-save-boundary-and-layout` →
+  `Progress: 4/4 artifacts complete` (proposal/specs/design/tasks); `PHASE_STATUS` переключён
+  на `VERIFICATION`, после флипа обновлены только SHA-записи CURRENT_PHASE.md и tasks.md в
+  существующем PRE-отчёте.
+
 ### Флейк-класс (отражён, не ослаблен)
 
 Существующий `journal.spec.ts > journal Today opens an editable canonical page and stays

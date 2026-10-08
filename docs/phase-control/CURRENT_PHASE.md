@@ -218,15 +218,19 @@ ACTIVE_CHANGE: fix-rich-save-boundary-and-layout
 # archived harden-review-tier-2-eligibility decision of 2026-10-08) is the binding requirement among the phases spanned
 # and is satisfied by the recorded assignments, so no MODEL_SWITCH_REQUIRED applies to this handoff.
 ACTIVE_PHASE: 14
-# PHASE_STATUS: IMPLEMENTATION records that fix-rich-save-boundary-and-layout booked an eligible PRE PASS at the
-# current tier-2 review floor: a fresh read-only reviewer (honest tier-2 self-attestation) issued PRE PASS with an
-# empty mustFix list (openspec/changes/fix-rich-save-boundary-and-layout/evidence/pre-implementation-gate.json,
-# reviewedArtifacts frozen over the adf941b-identical planning set at HEAD acdf4eb) and `pnpm phase:pre` returned
-# GATE_STATUS: PASS. Production edits are now authorized only inside the two scope sections below, red-first per
-# tasks.md section 1; the two pre-review attempts from the tier-3 era stay preserved verbatim as history. Per the
-# standing rule, after each later status flip only the CURRENT_PHASE.md and tasks.md SHA-256 entries inside the
-# existing gate reports are refreshed — never a conclusion, precondition, gateStatus or another report's fingerprint.
-PHASE_STATUS: IMPLEMENTATION
+# PHASE_STATUS: VERIFICATION records that fix-rich-save-boundary-and-layout completed its implementation under the
+# PRE PASS it booked at the tier-2 review floor (fresh read-only reviewer, honest tier-2 self-attestation, empty mustFix
+# list — openspec/changes/fix-rich-save-boundary-and-layout/evidence/pre-implementation-gate.json, reviewedArtifacts
+# frozen over the adf941b-identical planning set at HEAD acdf4eb; `pnpm phase:pre` GATE_STATUS: PASS). The red-first
+# sequence ran in full: red baseline d91accf before any production edit; fixes D1–D6 in 2f82571; evidence sections 1–5
+# and the ledger closure of TESSERA-RICH-SAVE-BOUNDARY in 6329c67+. Measured green: full e2e exit 0 (one pre-existing
+# cold-start flake retried green), full BDD 111/111, repackaged desktop 11/11, `pnpm verify` chain PASS with the sole
+# permitted UPSTREAM_PARSER_ORACLE_MISSING failure, openspec validate --all --strict 23/0. POST review and the machine
+# post-gate are the remaining transition steps. Per the standing rule, after each later status flip only the
+# CURRENT_PHASE.md and tasks.md SHA-256 entries inside the existing gate reports are refreshed — never a conclusion,
+# precondition, gateStatus or another report's fingerprint. The two pre-review attempts from the tier-3 era stay
+# preserved verbatim as history.
+PHASE_STATUS: VERIFICATION
 # BASE_COMMIT is HEAD of the archive commit of harden-review-tier-2-eligibility — the newest commit predating this
 # control-record restoration; every implementation edit stays inside the union of the two scope sections below relative
 # to it (checked over commits, index, worktree and untracked files by scripts/phase-quality-gate.mjs).

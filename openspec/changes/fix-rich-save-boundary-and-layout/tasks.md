@@ -125,13 +125,13 @@ Evidence convention: транскрипты добавляются в
 
 ## 5. Parity-граница, полная проверка, гейты и архив
 
-- [ ] 5.1 Parity-набор прогнать как есть: единственное ожидаемое падение —
+- [x] 5.1 Parity-набор прогнать как есть: единственное ожидаемое падение —
       `UPSTREAM_PARSER_ORACLE_MISSING`; ни один test double не переведён в compatible.
       Verify: `pnpm test:parity`.
-- [ ] 5.2 Полная проверка. Verify: `pnpm verify` (boundaries, specs, phase-gate audit, typecheck, тесты)
+- [x] 5.2 Полная проверка. Verify: `pnpm verify` (boundaries, specs, phase-gate audit, typecheck, тесты)
       с единственным разрешённым падением парсерного оракула.
-- [ ] 5.3 Валидация OpenSpec. Verify: `pnpm exec openspec validate --all --strict` — 0 errors, 0 warnings.
-- [ ] 5.4 Открытый OpenSpec Verify статуса change и переход к `PHASE_STATUS: VERIFICATION`, после флипа
+- [x] 5.3 Валидация OpenSpec. Verify: `pnpm exec openspec validate --all --strict` — 0 errors, 0 warnings.
+- [x] 5.4 Открытый OpenSpec Verify статуса change и переход к `PHASE_STATUS: VERIFICATION`, после флипа
       — обновление только SHA-записей в существующих отчётах.
       Verify: `pnpm exec openspec status --change fix-rich-save-boundary-and-layout`.
 - [ ] 5.5 Свежее POST-ревью и машиный пост-гейт. Verify: `pnpm phase:post` → `GATE_STATUS: PASS`.
