@@ -222,12 +222,28 @@
 # review>=Qwen tier 2; IMPLEMENTATION_MODEL below is the operator's recorded class assignment under the single-model
 # operational precedent (fix-interior-edit-linebreak, fix-rich-save-boundary-and-layout) — fresh reviewers honestly
 # cannot attest the implementing session's model identity and only attest their own class at the tier-2 floor.
-ACTIVE_CHANGE: add-autosave-session-restore-zoom
-# ACTIVE_PHASE "11" names the primary contract surface this carrier modifies — the desktop/CLI runtime spec
-# (dialog-free close, session restore, zoom/settings). The editor-side autosave reuses the already-pinned editor-ui
-# semantic content contract without introducing any new phase-14 rich-document mechanism, and journal/outliner
-# surfaces are untouched. This does NOT reopen any archived carrier or the roadmap: NEXT_PHASE_ALLOWED stays false.
-ACTIVE_PHASE: 11
+# On 2026-10-09, on the operator directive «применяй change» for their requirement
+# «5. Формат даты в заголовке дня журнала должен быть: YYYY-MM-DD», control hands off to
+# `add-journal-date-display-format` as the active corrective carrier. Operator product decision 2026-10-08/09:
+# journal day titles are auto-generated from the canonical journal date, read-only at every surface, stored in
+# canonical ISO `YYYY-MM-DD`, while presentation follows a persisted display-format setting whose default is
+# `YYYY-MM-DD` (so today's pinned behavior stays the default). The carrier removes `display` from editor-protocol
+# `journal.open` (breaking internal editor protocol, recorded in its proposal), rejects `page.rename` on journal
+# day pages at the graph-worker boundary, lazily repairs legacy non-ISO day titles inside `journal.open`, exposes
+# `journalDate` on snapshot page entries, and adds the settings codec v2 display preset. The operator stated the
+# existing legacy localized-title pages carry no significant information and may be deleted (recorded here and to
+# be mirrored in the ledger product-decision line); the contract repairs titles rather than deleting pages, so no
+# destructive graph migration ships with this carrier. No implementation is authorized until this change records
+# an eligible PRE PASS. Model policy note: PHASE_POLICY["04"] requires implementation>=DeepSeek tier 3,
+# test>=Qwen tier 2, review>=Qwen tier 2; IMPLEMENTATION_MODEL below is the operator's recorded class assignment
+# under the single-model operational precedent — fresh reviewers only honestly attest their own class at the
+# tier-2 floor.
+ACTIVE_CHANGE: add-journal-date-display-format
+# ACTIVE_PHASE "04" names the primary contract surface this carrier modifies — the tasks-journals capability
+# (journal identity/presentation). The editor-ui controls requirement is amended for the rename exception and
+# the snapshot journalDate marker; the semantic `journal.get` surface (`:journal/display`) is untouched.
+# This does NOT reopen any archived carrier or the roadmap: NEXT_PHASE_ALLOWED stays false.
+ACTIVE_PHASE: 04
 # PHASE_STATUS: IMPLEMENTATION — add-autosave-session-restore-zoom planning set committed (09332e5 plus the
 # PRE-mustFix amendment 1e62ace; proposal, design D1–D5, tasks, spec deltas desktop-cli-runtime 1 MODIFIED +
 # 2 ADDED and editor-ui 1 MODIFIED + 1 ADDED; openspec validate --all --strict 23/0; status 4/4). Fresh
@@ -264,11 +280,15 @@ ACTIVE_PHASE: 11
 # change, so the end-of-roadmap terminal FAIL state resumes (check:phase-gate reports the active change as no
 # longer living under openspec/changes/) — the expected terminal state per the established rule, unrepaired.
 # The archived gate reports keep their pre-archive artifact paths per the fix-rich carrier precedent.
-PHASE_STATUS: HANDOFF_REQUIRED
+# PHASE_STATUS: PLANNING — add-journal-date-display-format planning set committed (50e729d: proposal, design
+# D1–D6, tasks 21, spec deltas tasks-journals RENAMED+MODIFIED + 1 ADDED and editor-ui 1 MODIFIED; openspec
+# validate --all --strict 23/0; openspec status 4/4). No production edit is authorized until a fresh read-only
+# PRE PASS is booked under this change and `pnpm phase:pre` returns GATE_STATUS: PASS at PHASE_STATUS=PLANNING.
+PHASE_STATUS: PLANNING
 # BASE_COMMIT is the planning-set commit of this carrier — the newest commit predating any implementation edit;
 # every implementation edit stays inside the union of the two scope sections below relative to it (checked over
 # commits, index, worktree and untracked files by scripts/phase-quality-gate.mjs).
-BASE_COMMIT: 09332e501db485203bd9a542e8b370a0a98938b0
+BASE_COMMIT: 50e729d65ed93483baada926ec8b5ab0ba93237b
 IMPLEMENTATION_MODEL: DeepSeek-V4-Flash-0731-262k
 TEST_FIX_MODEL: Qwen3.8-Flash-Next-262k
 # REVIEW_MODEL is re-recorded at the honestly available class after the archived tier-2 policy decision; higher classes
@@ -277,41 +297,42 @@ REVIEW_MODEL: Qwen3.8-Flash-Next-262k
 PRE_IMPLEMENTATION_GATE: REQUIRED
 POST_IMPLEMENTATION_GATE: REQUIRED
 # No next phase exists: the roadmap ended with the archived Phase 14, and this corrective carrier running
-# under the phase-11 policy does not open a Phase 15. Any follow-on work requires its own operator handoff.
+# under the phase-04 policy does not open a Phase 15. Any follow-on work requires its own operator handoff.
 NEXT_PHASE_ALLOWED: false
-# Archive becomes eligible only after add-autosave-session-restore-zoom's own PRE and POST gates pass.
+# Archive becomes eligible only after add-journal-date-display-format's own PRE and POST gates pass.
 ARCHIVE_ALLOWED: false
 MODEL_SWITCH_POLICY: single-model review policy at the honestly available class (Qwen tier 2) — see archive/2026-10-08-harden-review-tier-2-eligibility/evidence/operator-review-tier-decision-2026-10-08.md, extending operator-self-review-decision-2026-09-29.md
 
-# Scope for `add-autosave-session-restore-zoom` (ACTIVE_PHASE 11), measured against BASE_COMMIT 09332e5.
-# PRODUCT-shaped and deliberately narrow per design D1–D5: the renderer's save scheduler and session/zoom state
-# (apps/web), the Electron shell's close flow, window-bounds persistence and menu/preload zoom forwarding
-# (apps/desktop), and the pure policy helpers next to the existing desktop policy (packages/desktop-cli-runtime),
-# plus regression tests across suites. packages/graph-worker, packages/domain, packages/outliner, packages/editor-ui,
-# apps/web/src/style.css beyond what D5 needs, playwright*.config.ts and cucumber.mjs are NOT in scope — root-cause
-# evidence pointing there is a STOP for a design amendment plus a fresh PRE, never an in-flight widening.
-# The replySchema / tessera:close-request protocol and the preload close channel keep their wire shapes; only
-# main-process call sites change. The future archive directory is listed in advance per precedent; if the archive
-# tool stamps a different date the listed path is aligned by operator-approved planned repair.
-# openspec/specs/desktop-cli-runtime/** and openspec/specs/editor-ui/** are listed only for the archive-time sync
-# (desktop-cli-runtime 1 MODIFIED + 2 ADDED; editor-ui 1 MODIFIED + 1 ADDED — the editor-ui MODIFIED target is
-# «A rejected block save is reported with its reason», whose save/cancel/discard clause would otherwise survive
-# sync and contradict the dialog-free close; PRE-ревью add-autosave mustFix 1). docs/COMPATIBILITY-MATRIX.md is
-# intentionally NOT listed: this carrier produces
-# no upstream-execution evidence and relabels nothing. `restore-parser-oracle` remains a non-active planning
+# Scope for `add-journal-date-display-format` (ACTIVE_PHASE 04), measured against BASE_COMMIT 50e729d.
+# PRODUCT-shaped and deliberately narrow per design D1–D6: the editor protocol schemas
+# (packages/domain/src/editor-protocol.ts — `journal.open` loses `display`; snapshot page entries gain optional
+# `journalDate`), the editor runtime journal semantics (packages/graph-worker/src/editor-runtime.ts — canonical
+# ISO title on create, rename rejection for day pages, lazy legacy-title repair, snapshot journalDate join), the
+# web renderer presentation and settings (apps/web/src/** — read-only day header, journal panel format select,
+# settings codec v2, new pure journal-date-format module) and regression tests across suites. Everything else —
+# packages/graph-worker beyond editor-runtime journal/title paths, packages/outliner, packages/desktop-cli-runtime,
+# apps/desktop, playwright*.config.ts, cucumber.mjs and the semantic `journal.get` surface (`:journal/display`) —
+# is NOT in scope; root-cause evidence pointing there is a STOP for a design amendment plus a fresh PRE, never an
+# in-flight widening. The future archive directory is listed in advance per precedent; if the archive tool stamps a
+# different date the listed path is aligned by operator-approved planned repair.
+# openspec/specs/tasks-journals/** and openspec/specs/editor-ui/** are listed only for the archive-time sync
+# (tasks-journals: RENAMED+MODIFIED requirement + 1 ADDED; editor-ui: 1 MODIFIED). docs/COMPATIBILITY-MATRIX.md is
+# listed ONLY to append the new deviation row for this product decision (task 4.2); existing rows are not
+# relabelled and no upstream-execution evidence is produced. `restore-parser-oracle` remains a non-active planning
 # handoff carrying UPSTREAM_PARSER_ORACLE_MISSING; this handoff authorizes nothing for it.
 IMPLEMENTATION_SCOPE:
+- packages/domain/src/**
+- packages/graph-worker/src/**
 - apps/web/src/**
-- apps/desktop/**
-- packages/desktop-cli-runtime/**
 - tests/**
 
 PROCESS_CONTROL_SCOPE:
 - docs/phase-control/CURRENT_PHASE.md
 - docs/VERIFICATION-LEDGER.md
-- openspec/changes/add-autosave-session-restore-zoom/**
-- openspec/changes/archive/2026-10-08-add-autosave-session-restore-zoom/**
-- openspec/specs/desktop-cli-runtime/**
+- docs/COMPATIBILITY-MATRIX.md
+- openspec/changes/add-journal-date-display-format/**
+- openspec/changes/archive/2026-10-09-add-journal-date-display-format/**
+- openspec/specs/tasks-journals/**
 - openspec/specs/editor-ui/**
 
 # `fix-rich-save-boundary-and-layout` was archived on 2026-10-08 after a green machine phase:post
