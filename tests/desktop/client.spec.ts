@@ -67,7 +67,15 @@ test('renderer isolation: no Node, external navigation, popups or native content
   } finally { await cleanup(app); }
 });
 
-test('close: failed save keeps draft, cancel stays open, explicit save survives restart', async () => {
+// add-autosave-session-restore-zoom D2: close never asks anything — it flushes through the
+// semantic path and exits. A save the graph rejected keeps the window open WITH an explanation;
+// fixing the cause and retrying must then let the same close exit. The stub below only absorbs
+// the "window stayed open" notice so no real modal blocks the harness; the exit/hold itself is
+// decided entirely by the app. The `close:` title prefix is an acceptance invariant (BDD grep).
+const absorbCloseNotices = (app: Awaited<ReturnType<typeof launchApp>>) =>
+  app.evaluate(({ dialog }) => { dialog.showMessageBox = async () => ({ response: 0, checkboxChecked: false }); });
+
+test('close: failed save keeps draft and holds the window open until a retry persists', async () => {
   const profile = mkdtempSync(join(tmpdir(), 'tessera-close-'));
   let app = await launchApp(profile);
   try {
@@ -76,27 +84,27 @@ test('close: failed save keeps draft, cancel stays open, explicit save survives 
     const draft = page.getByRole('textbox', { name: 'Текст блока' });
     await typeIntoBlock(page, 'Не потерять черновик');
     await expect(page.getByRole('alert')).toContainText('simulated offline');
-    await app.evaluate(({ dialog, BrowserWindow }) => {
-      dialog.showMessageBox = async () => ({ response: 0, checkboxChecked: false });
-      BrowserWindow.getAllWindows()[0]!.close();
-    });
+    await absorbCloseNotices(app);
+    await app.evaluate(({ BrowserWindow }) => { BrowserWindow.getAllWindows()[0]!.close(); });
+    // A rejected flush must hold the window open with the draft still on screen…
+    await expect.poll(() => app.windows().length, { timeout: 5000 }).toBe(1);
     await expect(draft).toContainText('Не потерять черновик');
     await expect(page.getByRole('alert')).toContainText('Error: simulated offline');
-    await app.evaluate(({ dialog, BrowserWindow }) => { dialog.showMessageBox = async () => ({ response: 1, checkboxChecked: false }); BrowserWindow.getAllWindows()[0]!.close(); });
-    await expect(draft).toContainText('Не потерять черновик');
+    // …and once the cause is gone, the same close commits and exits without being asked how.
     await page.evaluate(() => { window.fetch = Reflect.get(window, '__originalFetch') as typeof fetch; });
     const closed = app.waitForEvent('close');
-    await app.evaluate(({ dialog, BrowserWindow }) => { dialog.showMessageBox = async () => ({ response: 0, checkboxChecked: false }); BrowserWindow.getAllWindows()[0]!.close(); });
+    await app.evaluate(({ BrowserWindow }) => { BrowserWindow.getAllWindows()[0]!.close(); });
     await closed;
     app = await launchApp(profile);
     await expect((await app.firstWindow()).getByRole('textbox', { name: 'Текст блока' })).toContainText('Не потерять черновик');
   } finally { await cleanup(app); }
 });
 
-// Red baseline for TESSERA-RICH-SAVE-BOUNDARY (design D2): a block content commit the graph
-// boundary REJECTS (as opposed to an unavailable graph) must end either in a closed window or
-// in a decipherable report of why the window stayed open — never in a silent refusal. The
-// save/cancel/discard dialog itself stays untouched (desktop-cli-runtime requirement).
+// Red baseline for TESSERA-RICH-SAVE-BOUNDARY (design D2), retargeted by
+// add-autosave-session-restore-zoom D2: a block content commit the graph boundary REJECTS must
+// end either in a closed window or in a decipherable report of why the window stayed open —
+// never in a silent refusal. The confirmation dialog is gone, so the explanation is carried by
+// the renderer report alone.
 test('close: a rejected block save explains why the window stays open', async () => {
   const profile = mkdtempSync(join(tmpdir(), 'tessera-close-reject-'));
   const app = await launchApp(profile);
@@ -122,47 +130,51 @@ test('close: a rejected block save explains why the window stays open', async ()
     // the raw parser string (RED today: apps/web/src/main.tsx forwards e.message verbatim).
     await expect(page.getByRole('alert')).toContainText(/отклон|отверг/i);
 
-    // Close and choose «Сохранить»: the window may stay open, but only while explaining.
-    await app.evaluate(({ dialog, BrowserWindow }) => {
-      dialog.showMessageBox = async () => ({ response: 0, checkboxChecked: false });
-      BrowserWindow.getAllWindows()[0]!.close();
-    });
+    // Closing over a rejection keeps the window open, but only while explaining.
+    await absorbCloseNotices(app);
+    await app.evaluate(({ BrowserWindow }) => { BrowserWindow.getAllWindows()[0]!.close(); });
     await expect.poll(() => app.windows().length, { timeout: 5000 }).toBe(1);
     await expect(page.getByRole('textbox', { name: 'Текст блока' })).toContainText('Отвергнутый черновик');
     await expect(page.getByRole('status')).not.toHaveText('Все изменения сохранены');
     await expect(page.getByRole('alert')).toContainText(/отклон|отверг/i);
 
     // Once the rejection cause is gone, retrying the same content actually persists — the
-    // explained state must not be a dead end (window then closes on «Сохранить»).
+    // explained state must not be a dead end (the next close then exits on its own).
     await page.evaluate(() => { window.fetch = Reflect.get(window, '__originalFetch') as typeof fetch; });
     const closed = app.waitForEvent('close');
     await page.getByRole('button', { name: 'Повторить сохранение' }).click();
     await expect(page.getByRole('status')).toHaveText('Все изменения сохранены');
-    await app.evaluate(({ dialog, BrowserWindow }) => {
-      dialog.showMessageBox = async () => ({ response: 0, checkboxChecked: false });
-      BrowserWindow.getAllWindows()[0]!.close();
-    });
+    await app.evaluate(({ BrowserWindow }) => { BrowserWindow.getAllWindows()[0]!.close(); });
     await closed;
   } finally { await cleanup(app); }
 });
 
-test('close: explicit discard loses only unacknowledged draft; title drafts save before exit', async () => {
-  const profile = mkdtempSync(join(tmpdir(), 'tessera-discard-'));
+test('close: unacknowledged draft survives a held exit and title drafts save before exit', async () => {
+  const profile = mkdtempSync(join(tmpdir(), 'tessera-close-held-'));
   let app = await launchApp(profile);
   try {
     let page = await seed(app);
     await typeIntoBlock(page, 'Committed');
     await expect(page.getByRole('status')).toHaveText('Все изменения сохранены');
-    await page.evaluate(() => { window.fetch = async () => { throw new Error('offline'); }; });
-    await typeIntoBlock(page, 'Discard me');
+    await page.evaluate(() => { Reflect.set(window, '__originalFetch', window.fetch); window.fetch = async () => { throw new Error('offline'); }; });
+    await typeIntoBlock(page, 'Held for retry');
     await expect(page.getByRole('alert')).toBeVisible();
+    await absorbCloseNotices(app);
+    await app.evaluate(({ BrowserWindow }) => { BrowserWindow.getAllWindows()[0]!.close(); });
+    await expect.poll(() => app.windows().length, { timeout: 5000 }).toBe(1);
+    // Nothing was discarded while the window held open — the very same draft is still on screen
+    // and lands intact once the cause is gone and the user retries.
+    await expect(page.getByRole('textbox', { name: 'Текст блока' })).toContainText('Held for retry');
+    await page.evaluate(() => { window.fetch = Reflect.get(window, '__originalFetch') as typeof fetch; });
+    await page.getByRole('button', { name: 'Повторить сохранение' }).click();
+    await expect(page.getByRole('status')).toHaveText('Все изменения сохранены');
     let closed = app.waitForEvent('close');
-    await app.evaluate(({ dialog, BrowserWindow }) => { dialog.showMessageBox = async () => ({ response: 2, checkboxChecked: false }); BrowserWindow.getAllWindows()[0]!.close(); });
+    await app.evaluate(({ BrowserWindow }) => { BrowserWindow.getAllWindows()[0]!.close(); });
     await closed; app = await launchApp(profile); page = await app.firstWindow();
-    await expect(page.getByRole('textbox', { name: 'Текст блока' })).toContainText('Committed');
+    await expect(page.getByRole('textbox', { name: 'Текст блока' })).toContainText('Held for retry');
     await page.getByRole('textbox', { name: 'Название страницы', exact: true }).fill('Renamed before exit');
     closed = app.waitForEvent('close');
-    await app.evaluate(({ dialog, BrowserWindow }) => { dialog.showMessageBox = async () => ({ response: 0, checkboxChecked: false }); BrowserWindow.getAllWindows()[0]!.close(); });
+    await app.evaluate(({ BrowserWindow }) => { BrowserWindow.getAllWindows()[0]!.close(); });
     await closed; app = await launchApp(profile); page = await app.firstWindow();
     await expect(page.getByRole('textbox', { name: 'Название страницы', exact: true })).toHaveValue('Renamed before exit');
   } finally { await cleanup(app); }

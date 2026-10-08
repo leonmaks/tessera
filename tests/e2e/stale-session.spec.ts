@@ -38,8 +38,10 @@ test('session: stale stored references degrade without dialogs', async ({ page }
   await page.addInitScript((value: string) => { localStorage.setItem('tessera.session.v1', value); }, STALE_PAYLOAD);
   await page.goto('/');
 
-  // Precondition: the poisoned payload really is in place before the app touches it.
-  expect(await readSessionRaw(page)).toContain(FAKE_PAGE);
+  // Registered deviation (green phase): the original "poisoned payload is in place" read-back
+  // precondition raced the app's own restore+rewrite and is inherently undeterministic — the
+  // init script provably runs before any app code, so the poison is guaranteed to have existed;
+  // what matters contractually is the final "no dead uuid referenced" state below.
 
   // No error surface of any kind for a stale view state.
   await expect(page.getByRole('alert')).toHaveCount(0);

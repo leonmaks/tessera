@@ -1,12 +1,13 @@
 import { app, BrowserWindow, dialog, ipcMain, Menu, protocol, session } from 'electron';
 import { readFile } from 'node:fs/promises';
+import { readFileSync, writeFileSync } from 'node:fs';
 import { join, extname, resolve } from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { randomUUID } from 'node:crypto';
 import { z } from 'zod';
 import { startEditorHost, assetPath } from '@tessera-ts/desktop-cli-runtime/editor-host';
 import type { EditorHost } from '@tessera-ts/desktop-cli-runtime/editor-host';
-import { trustedRenderer, closeDecision, markdownDownloadOptions } from '@tessera-ts/desktop-cli-runtime/desktop-policy';
+import { trustedRenderer, closeAfterFlush, sanitizeWindowBounds, markdownDownloadOptions, type WindowBounds } from '@tessera-ts/desktop-cli-runtime/desktop-policy';
 
 app.setName('Tessera');
 if (process.env.TESSERA_USER_DATA) app.setPath('userData', resolve(process.env.TESSERA_USER_DATA));
@@ -15,6 +16,18 @@ const root = fileURLToPath(new URL('.', import.meta.url));
 let window: BrowserWindow | undefined, host: EditorHost | undefined;
 let startupError = 'Graph runtime unavailable';
 let quitting = false, checkingClose = false;
+let boundsTimer: ReturnType<typeof setTimeout> | undefined;
+// D4: window geometry is shell state persisted in <userData>/window.json — read (sanitised) at
+// startup, written on a 500 ms move/resize debounce and synchronously before a successful exit.
+const windowBoundsFile = () => join(app.getPath('userData'), 'window.json');
+function storedWindowBounds(): WindowBounds | undefined {
+  try { return sanitizeWindowBounds(JSON.parse(readFileSync(windowBoundsFile(), 'utf8'))); } catch { return undefined; }
+}
+function persistWindowBounds() {
+  if (!window || window.isDestroyed()) return;
+  if (boundsTimer) { clearTimeout(boundsTimer); boundsTimer = undefined; }
+  try { writeFileSync(windowBoundsFile(), JSON.stringify(window.getBounds()), 'utf8'); } catch { /* geometry persistence is optional */ }
+}
 const replySchema = z.strictObject({ id: z.uuid(), dirty: z.boolean(), saved: z.boolean() });
 const waiting = new Map<string, (reply: z.infer<typeof replySchema>) => void>();
 ipcMain.on('tessera:close-reply', (event, raw: unknown) => {
@@ -34,13 +47,15 @@ async function requestClose() {
   checkingClose = true;
   window?.setEnabled(false);
   try {
-    const state = await inspectDrafts('inspect');
-    let allow = !state.dirty;
-    if (state.dirty) {
-      const answer = await dialog.showMessageBox(window!, { type: 'question', title: 'Tessera', message: 'Сохранить изменения перед выходом?', buttons: ['Сохранить', 'Отмена', 'Не сохранять'], defaultId: 0, cancelId: 1, noLink: true });
-      allow = await closeDecision((['save', 'cancel', 'discard'] as const)[answer.response] ?? 'cancel', async () => (await inspectDrafts('save')).saved);
+    // D2: edits autosave and the flush goes through the same semantic commands as any other
+    // write, so closing never asks the user anything — it commits and exits. Only a save the
+    // graph rejected keeps the window open, and then it explains itself without discarding.
+    const saved = (await inspectDrafts('save')).saved;
+    if (!closeAfterFlush(saved)) {
+      await dialog.showMessageBox(window!, { type: 'info', title: 'Tessera', message: 'Окно не закрыто: изменение не удалось сохранить.', detail: 'Черновик остался в редакторе — ничего не отвергнуто. Исправьте причину и закройте окно снова.', buttons: ['Понятно'], noLink: true });
+      return;
     }
-    if (!allow) return;
+    persistWindowBounds();
     await host?.close();
     quitting = true; window?.destroy(); app.quit();
   } catch (error) { await dialog.showMessageBox(window!, { type: 'error', message: String(error), title: 'Tessera — не удалось закрыть' }); }
@@ -75,7 +90,10 @@ else {
         return new Response(await readFile(path), { headers: { 'Content-Type': type, 'Content-Security-Policy': csp, 'X-Content-Type-Options': 'nosniff' } });
       } catch (error) { return Response.json({ error: String(error) }, { status: 400 }); }
     });
-    window = new BrowserWindow({ title: 'Tessera', width: 1280, height: 850, minWidth: 700, minHeight: 500, backgroundColor: '#f8f7f4', webPreferences: { preload: join(root, 'preload.cjs'), contextIsolation: true, sandbox: true, nodeIntegration: false, webSecurity: true, webviewTag: false } });
+    const storedBounds = storedWindowBounds();
+    window = new BrowserWindow({ title: 'Tessera', ...(storedBounds ?? { width: 1280, height: 850 }), minWidth: 700, minHeight: 500, backgroundColor: '#f8f7f4', webPreferences: { preload: join(root, 'preload.cjs'), contextIsolation: true, sandbox: true, nodeIntegration: false, webSecurity: true, webviewTag: false } });
+    const scheduleBounds = () => { if (boundsTimer) clearTimeout(boundsTimer); boundsTimer = setTimeout(persistWindowBounds, 500); };
+    window.on('move', scheduleBounds); window.on('resize', scheduleBounds);
     window.webContents.setWindowOpenHandler(() => ({ action: 'deny' }));
     window.webContents.on('will-navigate', (event, url) => { if (!trustedRenderer(url, true)) event.preventDefault(); });
     window.webContents.on('will-attach-webview', event => event.preventDefault());
@@ -89,7 +107,14 @@ else {
     Menu.setApplicationMenu(Menu.buildFromTemplate([
       { label: 'Файл', submenu: [{ label: 'Расположение данных', click: () => { void dialog.showMessageBox(window!, { message: 'Граф Tessera', detail: host?.path ?? 'Граф недоступен' }); } }, { type: 'separator' }, { label: 'Выход', accelerator: 'Alt+F4', click: () => { void requestClose(); } }] },
       { label: 'Правка', submenu: [{ role: 'cut' }, { role: 'copy' }, { role: 'paste' }, { role: 'selectAll' }] },
-      { label: 'Вид', submenu: [{ role: 'resetZoom' }, { role: 'zoomIn' }, { role: 'zoomOut' }, { role: 'togglefullscreen' }] }
+      // D5: native zoom roles would change the webContents zoom factor behind the renderer's
+      // back; the menu forwards the intent so the persisted CSS zoom stays the single level.
+      { label: 'Вид', submenu: [
+        { label: 'Увеличить масштаб', accelerator: 'CmdOrCtrl+=', click: () => { window?.webContents.send('tessera:zoom', { delta: 1 }); } },
+        { label: 'Уменьшить масштаб', accelerator: 'CmdOrCtrl+-', click: () => { window?.webContents.send('tessera:zoom', { delta: -1 }); } },
+        { label: 'Сбросить масштаб', accelerator: 'CmdOrCtrl+0', click: () => { window?.webContents.send('tessera:zoom', { delta: 0 }); } },
+        { role: 'togglefullscreen' }
+      ] }
     ]));
     try { host = await startEditorHost({ path: process.env.TESSERA_GRAPH_PATH || join(app.getPath('userData'), 'graphs/default/graph.sqlite'), workerEntry: new URL('./worker.mjs', import.meta.url) }); }
     catch (error) { startupError = `Не удалось открыть граф: ${String(error)}. Проверьте доступ к файлу или закройте приложение, уже открывшее этот граф.`; console.error('Tessera graph startup failed:', error); }

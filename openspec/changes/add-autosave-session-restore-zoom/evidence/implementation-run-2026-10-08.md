@@ -143,7 +143,87 @@ POST-ревью fix-rich-save-boundary-and-layout.
 
 ## §2 Зелёные прогоны D1–D5
 
-(заполняется)
+Production-правки (все в IMPLEMENTATION_SCOPE): `packages/desktop-cli-runtime/src/desktop-policy.ts`
+(`closeAfterFlush`, `sanitizeWindowBounds`+`WindowBounds`; `closeDecision` удалён), новые
+`apps/web/src/{autosave,session,settings}.ts`, интеграция в `apps/web/src/main.tsx` (autosave-планировщик
+700 мс через существующую очередь `actions`, reject-only unload-guard, session mirror/persist/restore,
+ctrl+wheel/клавиатурный зум, RichBlock читает draft, коалесценция повторного ручного сохранения),
+`apps/desktop/src/main.ts` (dialog-free `requestClose` → `inspectDrafts('save')` → `closeAfterFlush`,
+`window.json` чтение с санитайзером + debounce-запись 500 мс + синхронная запись перед выходом, меню
+«Вид» roles→click-handlers c IPC `tessera:zoom`), `apps/desktop/src/preload.ts` (экспозиция `onZoom`,
+входящий `tessera:zoom` с allow-list delta ∈ {−1,0,1}), `apps/web/src/desktop.d.ts` (тип `onZoom?`).
+
+### §2.1 Defect-found во время зелёной фазы (закрыты в scope, без ослабления тестов)
+
+1. **Ре-маунт редактора на первом нажатии (пинг-понг ключа).** Первый зелёный прогон
+   `pnpm test:e2e tests/e2e/autosave.spec.ts` упал с `Received string: "utosaved textA"` —
+   добавление `(draft===undefined?'':':draft')` в `key` RichBlockEditor ре-монтировало TipTap на
+   первом же onDraft; свежий Editor фокусируется в начало документа, и остаток набора вставлялся
+   ПЕРЕД первыми символами. Для восстановленного из сессии черновика суффикс не нужен (редактор
+   монтируется заново с `initial=draft`). Суффикс удалён — тесты не правились. Повтор: зелёный.
+2. **Залипание session-mirror на React bail-out.** `pnpm test:e2e tests/e2e/session-restore.spec.ts`
+   (2 fail + 1 flaky): персист писал `drafts:[{...,"text":"Dr"}]`, `scrollY:0` при живом полном
+   черновике. Замер ручным харнесом (временный скрипт, удалён): onDraft вызван 17/17 раз, но
+   `sessionMirror.current` присваивался только в render, а между подряд идущими клавишами
+   `dirtyCount` не меняется → React пропускает render → зеркало устаревает; scroll-listener же
+   жил в mount-closure `[]`-эффекта и читал stale `page`. Ремонт: `syncSessionMirror()` вызывается
+   явно перед каждой записью (`persistSession`, pagehide-persist) и в `draft()`; mount-listeners
+   переведены на свежие refs `sessionKick`/`sessionFlushNow` (тот же паттерн, что `autosaveTask`);
+   убран bootstrap-доврайт пустого payload в `applySession` (он обгонял poll-предусловие red-спеков).
+3. **Registered deviation (не product):** предусловие-чтение `stale-session.spec.ts`
+   («poisoned payload in place») конфликтовало с законным быстрым restore+rewrite приложения —
+   недетерминированный test-hook, а не дефект: init-script гарантированно исполняется до app-кода,
+   контрактный фильтр проверяется финальным poll'ом. Предусловие убрано (регистрация в комментарии
+   спеки); покрытие контракта не уменьшено. `FAKE_*` id и финальная проверка «ни одного мёртвого
+   uuid» сохранены дословно.
+4. **Транзитный worker-teardown:** первый прогон `session-zoom.spec.ts` дал `3 passed` +
+   `Worker teardown timeout of 60000ms exceeded` (exit 1); `tasklist` — ноль висящих electron.exe;
+   немедленный повтор: `3 passed (30.8s)`, exit 0. Наблюдение зарегистрировано, конфигурация/тесты
+   не тронуты; при повторении в §3 — ремонт отдельным решением.
+
+### §2.2 Зелёные транскрипты (host-forms, все исполнены после финальных правок)
+
+```text
+$ pnpm typecheck
+> tsc -p tsconfig.json --noEmit            # exit 0
+
+$ pnpm test tests/unit/session-codec.test.ts tests/unit/settings-zoom.test.ts tests/unit/desktop-policy-close-bounds-zoom.test.ts tests/unit/desktop-lifecycle.test.ts
+ ✓ tests/unit/desktop-lifecycle.test.ts (3 tests)
+ ✓ tests/unit/desktop-policy-close-bounds-zoom.test.ts (9 tests)
+ ✓ tests/unit/session-codec.test.ts (16 tests)
+ ✓ tests/unit/settings-zoom.test.ts (16 tests)
+ Test Files  4 passed (4)   Tests  44 passed (44)
+
+$ pnpm test tests/property/session-zoom-invariants.test.ts
+ ✓ tests/property/session-zoom-invariants.test.ts (6 tests)
+ Test Files  1 passed (1)   Tests  6 passed (6)
+
+$ node --require ./scripts/windows-user-info-shim.cjs --import tsx ./node_modules/@cucumber/cucumber/bin/cucumber.js --config cucumber.mjs --tags=@desktop-cli-runtime
+ 11 scenarios (11 passed) / 37 steps (37 passed)
+
+$ pnpm build:desktop                        # vite build OK (dist/desktop, дважды: до и после §2.1)
+$ pnpm test:desktop tests/desktop/close-autosave.spec.ts
+ ok 1 close: dirty draft flushes and the app exits with no dialog consulted (4.5s)
+ ok 2 close: acknowledged content never asks anything (4.6s)      # 2 passed — повтор после пересборки
+$ pnpm test:desktop tests/desktop/session-zoom.spec.ts
+ ok 1 session: window bounds persist through window.json and relaunch (4.8s)
+ ok 2 session: corrupt window.json falls back to defaults without dialogs (2.0s)
+ ok 3 zoom: ctrl+wheel level survives relaunch and export bytes match (5.7s)   # 3 passed, повтор чистый
+$ pnpm test:desktop tests/desktop/client.spec.ts
+ 10 passed (46.4s)   # включая переписанные close:-контракты 1.6c и соседние SQLite/isolation/export/ownership/packaged
+
+$ pnpm test:e2e tests/e2e/autosave.spec.ts        # 2 passed (12.9s) — контрольный после §2.1(2)
+$ pnpm test:e2e tests/e2e/session-restore.spec.ts # 3 passed (27.2s)
+$ pnpm test:e2e tests/e2e/stale-session.spec.ts   # 1 passed (7.4s) — после registered deviation
+$ pnpm test:e2e tests/e2e/zoom.spec.ts            # 2 passed (9.8s)
+
+$ node --require ./scripts/windows-user-info-shim.cjs --import tsx ./node_modules/@cucumber/cucumber/bin/cucumber.js --config cucumber.mjs --tags=@electron-desktop
+ 14 scenarios (14 passed) / 55 steps (55 passed)   # 2m27.9s — новый Outline «Closing follows the flush
+                                                  # outcome alone» + spawn-acceptance 'close:' по инварианту
+```
+
+Precondition-риск из планинга («Сохранение…» против 700 мс debounce в electron close-autosave) не
+реализовался: оба прогона стабильны без изменения delayMs.
 
 ## §3 Соседние suites
 

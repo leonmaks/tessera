@@ -7,8 +7,8 @@ import { randomUUID } from 'node:crypto';
 import { execFileSync, spawnSync } from 'node:child_process';
 import { createRequire } from 'node:module';
 import { startEditorHost } from '../../../packages/desktop-cli-runtime/src/editor-host.js';
-import { closeDecision, trustedRenderer } from '../../../packages/desktop-cli-runtime/src/desktop-policy.js';
-interface DesktopWorld { host: Awaited<ReturnType<typeof startEditorHost>>; second?: Awaited<ReturnType<typeof startEditorHost>>; path: string; choice: 'save' | 'cancel' | 'discard'; allowed: boolean; status: number }
+import { closeAfterFlush, trustedRenderer } from '../../../packages/desktop-cli-runtime/src/desktop-policy.js';
+interface DesktopWorld { host: Awaited<ReturnType<typeof startEditorHost>>; second?: Awaited<ReturnType<typeof startEditorHost>>; path: string; saved: boolean; allowed: boolean; status: number }
 let built = false;
 Given('the built Electron desktop client', { timeout: 120000 }, function () {
   if (built) return;
@@ -30,8 +30,8 @@ When('another desktop client opens the same graph', async function (this: Deskto
 Then('the original writer remains the only owner', function (this: DesktopWorld) { assert.equal(this.host.owned, true); assert.equal(this.second?.owned, false); assert.equal(this.second.endpoint, this.host.endpoint); });
 When('an unauthenticated caller requests the graph', async function (this: DesktopWorld) { this.status = (await fetch(this.host.endpoint, { method: 'POST', body: 'null' })).status; });
 Then('the desktop request is rejected without changing revision', async function (this: DesktopWorld) { assert.equal(this.status, 403); assert.equal((await this.host.request(null)).snapshot.revision, 0); });
-Given('a desktop close choice of {string}', function (this: DesktopWorld, choice: DesktopWorld['choice']) { this.choice = choice; });
-When('desktop saving returns {string}', async function (this: DesktopWorld, saved: string) { this.allowed = await closeDecision(this.choice, async () => saved === 'true'); });
+Given('a close flush outcome of {string}', function (this: DesktopWorld, saved: string) { this.saved = saved === 'true'; });
+When('the flush outcome is evaluated for closing', function (this: DesktopWorld) { this.allowed = closeAfterFlush(this.saved); });
 Then('desktop closing is {string}', function (this: DesktopWorld, allowed: string) { assert.equal(this.allowed, allowed === 'true'); });
 When('a note targets an untrusted native URL', function (this: DesktopWorld) { this.allowed = trustedRenderer('file:///secret', true); });
 Then('the desktop navigation is denied', function (this: DesktopWorld) { assert.equal(this.allowed, false); });

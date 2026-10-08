@@ -20,12 +20,12 @@
     "Реализатор обязан дописывать в electron-desktop.steps.ts все согласованные места (:10 import, :11 union DesktopWorld, :22 spawn, :33-35 шаги) при переписывании §1.6(c), иначе типизация/BDD-прогон упадут после удаления closeDecision (PRE nonCritical #2).",
     "Ревьюер — свежая read-only сессия, честная самоаттестация tier 2 (Qwen-class) при REVIEW_MODEL tier 2 (годен по >=), артефакты не авторствовал; IMPLEMENTATION_MODEL DeepSeek-V4-Flash-0731-262k оценён ревьюером как acceptable-with-disclosure (операторское назначение класса, раскрыто в model-policy-комментарии и tasks 0.1; прецеденты archive/2026-10-08-fix-interior-edit-linebreak и archive/2026-10-08-fix-rich-save-boundary-and-layout архивированы); зарегистрирован follow-on CONTROL-carrier за симметрией implementation-tier (PRE #1 nonCritical #4) — вне scope этого carrier'а.",
     "Замороженные proposal.md/design.md/обе spec-дели правятся до POST только через новый PRE; tasks.md меняется только чекбоксами задач, после чего в gate-отчётах обновляются исключительно SHA-записи CURRENT_PHASE.md/tasks.md (правило зафиксировано в комментарии control-рекорда).",
-    "Единственный разрешённый красный — UPSTREAM_PARSER_ORACLE_MISSING; test doubles и docs/COMPATIBILITY-MATRIX.md не перемаркируются; product decision об удалении диалога (proposal §Product decision) обязателен к явной ссылке в ledger-строке (tasks 4.2); отказ закрытия при不可починимом reject остаётся объяснённым (renderer alert + нативный inform-диалог), молчаливый discard недостижим."
+    "Единственный разрешённый красный — UPSTREAM_PARSER_ORACLE_MISSING; test doubles и docs/COMPATIBILITY-MATRIX.md не перемаркируются; product decision об удалении диалога (proposal §Product decision) обязателен к явной ссылке в ledger-строке (tasks 4.2); отказ закрытия при неустранённом reject остаётся объяснённым (renderer alert + нативный inform-диалог), молчаливый discard недостижим."
   ],
   "reviewedArtifacts": {
     "openspec/changes/add-autosave-session-restore-zoom/proposal.md": "5ab84825fdb8d7559c5fd07483f8b7037bf1f01891bf93f37bb30b1e74f0f1dd",
     "openspec/changes/add-autosave-session-restore-zoom/design.md": "6b00b50c1324896dcd77ccbd34dc221bead7242ac75a2f85fc313e67b899131e",
-    "openspec/changes/add-autosave-session-restore-zoom/tasks.md": "9aab573fe63e30bee7cea298a193cbdac2adb025a75a521968f68432d1de4485",
+    "openspec/changes/add-autosave-session-restore-zoom/tasks.md": "eeb2df9b200ce43a68563b6169303bd4e8ba810024dd909f07cfcd28348c52a0",
     "openspec/changes/add-autosave-session-restore-zoom/.openspec.yaml": "ec3a1b167d0ccdb9f7a3f8f370ba8038feb637051c90a0b3fbcc5e9cef45d7a5",
     "openspec/changes/add-autosave-session-restore-zoom/specs/desktop-cli-runtime/spec.md": "9191c1f77fb32d594356b1f1e8c1ec1d4fd029ebc6fa3475b108a59193607120",
     "openspec/changes/add-autosave-session-restore-zoom/specs/editor-ui/spec.md": "99e39aba98b32ddd0a5754ab2c6ad4fe8a5eeb95aff0261c0eca293456f11015",

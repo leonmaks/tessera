@@ -4,11 +4,27 @@ import { createEditorClient } from '@tessera-ts/graph-client';
 import type { EditorCommand, EditorReply, EditorSnapshot } from '@tessera-ts/graph-client';
 import { RichBlockEditor, type RichEditorInstance } from '@tessera-ts/editor-ui';
 import { documentToPlainText, plainTextToDocument } from '@tessera-ts/domain';
+import { createAutosaveScheduler } from './autosave.js';
+import { SESSION_KEY, decodeSession, encodeSession, filterSession } from './session.js';
+import type { SessionPayload } from './session.js';
+import { SETTINGS_KEY, decodeSettings, encodeSettings, nextZoom } from './settings.js';
 import './style.css';
 
 const client = createEditorClient();
 type Block = EditorSnapshot['blocks'][number];
 type Focus = { uuid: string; offset: number; token: number };
+
+// D5: zoom is renderer-owned view state, applied before first paint so a relaunched shell never
+// flashes the default scale. Storage failures degrade silently to the neutral level.
+function readStoredZoom(): number {
+  try {
+    const raw = localStorage.getItem(SETTINGS_KEY);
+    const decoded = raw === null ? null : decodeSettings(JSON.parse(raw));
+    return decoded?.zoom ?? 1;
+  } catch { return 1; }
+}
+const initialZoom = readStoredZoom();
+document.documentElement.style.zoom = String(initialZoom);
 
 // D2 (fix-rich-save-boundary-and-layout): a graph-level document rejection must read as a
 // distinct "save refused", not as the generic/graph-unavailable failure. The wire reason is
@@ -19,6 +35,11 @@ function describeSaveError(raw: string): string {
     ? `Содержимое блока отклонено графом. Причина: ${raw.replace(/^Error:\s*/, '')} Черновик не потерян — исправьте содержимое и повторите сохранение.`
     : raw;
 }
+
+// D1 coalescing predicate: structurally-identical documents are "already saved" for the graph,
+// so a redundant manual Ctrl+Enter stays a no-op transaction-wise.
+const sameDocument = (a: unknown, b: unknown): boolean =>
+  a !== undefined && b !== undefined && (a === b || JSON.stringify(a) === JSON.stringify(b));
 
 function App() {
   const state = useSyncExternalStore(client.subscribe, client.snapshot);
@@ -42,6 +63,26 @@ function App() {
   const dirty = dirtyCount;
   const actions = useRef<Promise<unknown>>(Promise.resolve());
   const active = useRef<{ uuid: string; offset: number } | undefined>(undefined);
+  // D1: last acknowledged document per block — an explicit save of content the autosave already
+  // committed coalesces into zero extra transactions (the e2e pins revision delta == 1).
+  const committed = useRef(new Map<string, unknown>());
+  // D1: the unload guard stays armed only while a save was rejected; continuous autosave makes a
+  // merely-pending draft safe to lose (the session store carries it back, design D3).
+  const failedSave = useRef(false);
+  const scrollRef = useRef(0);
+  const sessionActive = useRef(false);
+  const sessionTimer = useRef<ReturnType<typeof setTimeout> | undefined>(undefined);
+  const autosaveTask = useRef<() => Promise<void>>(async () => {});
+  // Mount-time listeners must reach the CURRENT render's session writers, never a stale closure.
+  const sessionKick = useRef<() => void>(() => {});
+  const sessionFlushNow = useRef<() => void>(() => {});
+  const autosave = useRef(createAutosaveScheduler({ delayMs: 700, run: () => autosaveTask.current() }));
+  const zoomRef = useRef(initialZoom);
+  function applyZoom(direction: -1 | 0 | 1) {
+    zoomRef.current = nextZoom(zoomRef.current, direction);
+    document.documentElement.style.zoom = String(zoomRef.current);
+    try { localStorage.setItem(SETTINGS_KEY, encodeSettings({ version: 1, zoom: zoomRef.current })); } catch { /* settings persistence is optional */ }
+  }
   const page = state.pages.find(p => p.uuid === pageId) ?? state.pages[0];
   const pageBlocks = state.blocks.filter(b => b.page === page?.uuid);
   const children = (parent: string) => pageBlocks.filter(b => b.parent === parent).sort((a, b) => a.order.localeCompare(b.order));
@@ -55,13 +96,14 @@ function App() {
     for (const [uuid, document] of [...pending.current]) {
       await client.execute({ kind: 'block.content.set', uuid, document });
       if (pending.current.get(uuid) === document) pending.current.delete(uuid);
+      committed.current.set(uuid, document);
       setDirtyCount(pending.current.size);
     }
   }
   async function flush() { await commitAll(); }
-  function draft(blockId: string, document: unknown) { pending.current.set(blockId, document); setDirtyCount(pending.current.size); }
+  function draft(blockId: string, document: unknown) { pending.current.set(blockId, document); setDirtyCount(pending.current.size); autosave.current.kick(); syncSessionMirror(); scheduleSessionPersist(); }
   function task(action: () => Promise<void>) {
-    const job = actions.current.then(async () => { setBusy(true); try { await action(); setError(''); } catch (e) { setError(describeSaveError(e instanceof Error ? e.message : 'Не удалось сохранить')); } finally { setBusy(false); } });
+    const job = actions.current.then(async () => { setBusy(true); try { await action(); setError(''); failedSave.current = false; } catch (e) { setError(describeSaveError(e instanceof Error ? e.message : 'Не удалось сохранить')); failedSave.current = true; } finally { setBusy(false); } });
     actions.current = job; return job;
   }
   function command(command: EditorCommand, after?: (reply: EditorReply) => void) {
@@ -79,9 +121,15 @@ function App() {
     });
   }
   function commitRich(blockId: string, document: unknown) {
+    if (sameDocument(committed.current.get(blockId), document)) {
+      // Autosave (or an earlier explicit save) already acknowledged this exact content; the
+      // manual path closes the editing pass without advancing the graph a second time.
+      pending.current.delete(blockId); setDirtyCount(pending.current.size); setFocus(undefined); return;
+    }
     void task(async () => {
       await client.execute({ kind: 'block.content.set', uuid: blockId, document });
       pending.current.delete(blockId); setDirtyCount(pending.current.size);
+      committed.current.set(blockId, document);
       setFocus(undefined);
     });
   }
@@ -101,16 +149,104 @@ function App() {
   const todayIso = toIso(now);
   const calDays = Array.from({ length: firstWeekday + daysInMonth }, (_, i) => i < firstWeekday ? undefined : new Date(calYear, calMonth, i - firstWeekday + 1));
   useEffect(() => {
-    void client.reload().then(() => setReady(true)).catch(e => setError(String(e)));
+    void client.reload().then(() => { applySession(); setReady(true); }).catch(e => setError(String(e)));
     const onHash = () => { setPageId(location.hash.slice(1)); setSelected([]); };
-    const unload = (event: BeforeUnloadEvent) => { if (pending.current.size) { event.preventDefault(); event.returnValue = ''; } };
+    // D1: only an acknowledged-save failure justifies holding the host back; continuous autosave
+    // plus the D3 session store make a merely-pending draft recoverable without a native prompt.
+    const unload = (event: BeforeUnloadEvent) => { if (failedSave.current && pending.current.size) { event.preventDefault(); event.returnValue = ''; } };
+    // D3: keep the stored session round-trip verified on the synchronous pagehide write — a
+    // quota overflow must degrade visibly (flag for diagnostics), never silently claim one-to-one.
+    const flushSessionOnHide = () => { sessionFlushNow.current(); };
+    const trackScroll = () => { scrollRef.current = window.scrollY; sessionKick.current(); };
     window.addEventListener('hashchange', onHash); window.addEventListener('beforeunload', unload);
+    window.addEventListener('pagehide', flushSessionOnHide); window.addEventListener('scroll', trackScroll, { passive: true });
     const poll = setInterval(() => { if (!pending.current.size) void client.reload().catch(e => setError(String(e))); }, 2000);
-    return () => { clearInterval(poll); window.removeEventListener('hashchange', onHash); window.removeEventListener('beforeunload', unload); };
+    return () => { clearInterval(poll); window.removeEventListener('hashchange', onHash); window.removeEventListener('beforeunload', unload); window.removeEventListener('pagehide', flushSessionOnHide); window.removeEventListener('scroll', trackScroll); };
   }, []);
+  // D5: the renderer is the single zoom owner in both shells — Ctrl+wheel (Chromium does not
+  // self-apply it as CSS zoom under this shell, measured in the red phase), the documented
+  // keyboard accelerators, and the desktop menu intents all funnel through applyZoom.
+  useEffect(() => {
+    const onWheel = (event: WheelEvent) => { if (!event.ctrlKey || event.deltaY === 0) return; event.preventDefault(); applyZoom(event.deltaY < 0 ? 1 : -1); };
+    const onKeyDown = (event: KeyboardEvent) => {
+      if (!(event.ctrlKey || event.metaKey)) return;
+      if (event.key === '=' || event.key === '+') { event.preventDefault(); applyZoom(1); }
+      else if (event.key === '-' || event.key === '_') { event.preventDefault(); applyZoom(-1); }
+      else if (event.key === '0') { event.preventDefault(); applyZoom(0); }
+    };
+    window.addEventListener('wheel', onWheel, { passive: false });
+    window.addEventListener('keydown', onKeyDown);
+    return () => { window.removeEventListener('wheel', onWheel); window.removeEventListener('keydown', onKeyDown); };
+  }, []);
+  // D3 session store plumbing: the mirror is refreshed explicitly before every write (and on
+  // each render for view-state edits). Reading the refs only at render time is not enough —
+  // React bails out between keystrokes whose dirtyCount matches, which would persist a stale
+  // draft snapshot.
+  const sessionMirror = useRef<SessionPayload>({ version: 1, pageId: null, collapsed: [], selected: [], maxBlock: null, scrollY: 0, focus: null, drafts: [] });
+  function syncSessionMirror() {
+    sessionMirror.current = {
+      version: 1,
+      pageId: page?.uuid ?? null,
+      collapsed: [...collapsed],
+      selected,
+      maxBlock: maxBlock ?? null,
+      scrollY: scrollRef.current,
+      focus: focus ? { uuid: focus.uuid, offset: focus.offset } : null,
+      drafts: [...pending.current].map(([uuid, document]) => ({ uuid, document }))
+    };
+  }
+  syncSessionMirror();
+  function writeSession(payload: SessionPayload) { try { localStorage.setItem(SESSION_KEY, encodeSession(payload)); } catch { /* view state persistence is optional */ } }
+  function persistSession() { syncSessionMirror(); writeSession(sessionMirror.current); }
+  // D3: the synchronous pagehide write keeps its round-trip verified — quota overflow must
+  // degrade visibly (diagnostic flag), never silently claim a one-to-one restore.
+  function persistSessionImmediate() {
+    syncSessionMirror();
+    const encoded = encodeSession(sessionMirror.current);
+    try {
+      localStorage.setItem(SESSION_KEY, encoded);
+      if (localStorage.getItem(SESSION_KEY) !== encoded) Reflect.set(window, '__tesseraSessionDegraded', 'round-trip-mismatch');
+    } catch { Reflect.set(window, '__tesseraSessionDegraded', 'storage-unavailable'); }
+  }
+  function scheduleSessionPersist() {
+    if (!sessionActive.current) return;
+    if (sessionTimer.current) clearTimeout(sessionTimer.current);
+    sessionTimer.current = setTimeout(persistSession, 300);
+  }
+  function applySession() {
+    let parsed: unknown;
+    try { const raw = localStorage.getItem(SESSION_KEY); parsed = raw === null ? undefined : JSON.parse(raw); } catch { parsed = undefined; }
+    const decoded = parsed === undefined ? null : decodeSession(parsed);
+    const snap = client.snapshot();
+    const live = { pages: new Set(snap.pages.map(p => p.uuid)), blocks: new Set(snap.blocks.map(b => b.uuid)) };
+    sessionActive.current = true;
+    if (!decoded) return;
+    const restored = filterSession(decoded, live);
+    if (restored.pageId) setPageId(restored.pageId);
+    setCollapsed(new Set(restored.collapsed));
+    setSelected(restored.selected);
+    if (restored.maxBlock) setMaxBlock(restored.maxBlock);
+    scrollRef.current = restored.scrollY;
+    for (const entry of restored.drafts) pending.current.set(entry.uuid, entry.document);
+    if (restored.drafts.length > 0) {
+      // Restored drafts re-enter the editing pipeline (D1 commits them, no direct graph writes);
+      // the caret lands where the user left off only while real work is pending.
+      setDirtyCount(pending.current.size);
+      const first = restored.drafts[0]!;
+      focusBlock(first.uuid, restored.focus?.uuid === first.uuid ? restored.focus.offset : 0);
+      autosave.current.kick();
+    }
+    if (restored.scrollY > 0) requestAnimationFrame(() => window.scrollTo(0, restored.scrollY));
+    writeSession(restored);
+  }
+  useEffect(() => { scheduleSessionPersist(); }, [page?.uuid, collapsed, selected, maxBlock, focus, dirtyCount, state.revision, error]);
   useEffect(() => { try { localStorage.setItem('tessera.collapsed', JSON.stringify([...collapsed])); } catch { /* view state persistence is optional */ } }, [collapsed]);
   useEffect(() => { document.title = page ? `${page.content} · Tessera` : 'Tessera'; }, [page?.content]);
+  autosaveTask.current = async () => { if (pending.current.size > 0) await task(flush); };
+  sessionKick.current = scheduleSessionPersist;
+  sessionFlushNow.current = persistSessionImmediate;
   useEffect(() => {
+    window.tesseraDesktop?.onZoom?.(direction => applyZoom(direction));
     window.tesseraDesktop?.onClose(async action => {
       await actions.current;
       const heading = document.querySelector<HTMLInputElement>('.page-title');
@@ -203,7 +339,7 @@ function App() {
           onDragOver={e => { e.preventDefault(); e.dataTransfer.dropEffect = 'move'; }} onDrop={e => { e.preventDefault(); const id = e.dataTransfer.getData('text/tessera-block'); if (id && id !== block.uuid) command({ kind: 'block.move', uuids: selected.includes(id) ? selected : [id], target: block.uuid, placement: e.altKey ? 'inside' : 'after' }); }}>
           <button className="fold" aria-label={collapsed.has(block.uuid) ? 'Развернуть блок' : 'Свернуть блок'} disabled={children(block.uuid).length === 0} onClick={() => toggle(block.uuid)}>{children(block.uuid).length ? collapsed.has(block.uuid) ? '▸' : '▾' : ''}</button>
           <button className="bullet" draggable aria-label="Выбрать блок" title="Выбрать блок. Перетащите для перемещения; Alt — вложить." onDragStart={e => e.dataTransfer.setData('text/tessera-block', block.uuid)} onClick={e => setSelected(current => e.ctrlKey || e.metaKey || e.shiftKey ? current.includes(block.uuid) ? current.filter(id => id !== block.uuid) : [...current, block.uuid] : current.length === 1 && current[0] === block.uuid ? [] : [block.uuid])}>•</button>
-          <RichBlock block={block} focus={focus} onDraft={draft} onCommit={commitRich} max={maxBlock === block.uuid} onActivate={() => focusBlock(block.uuid)} onToggleMax={() => setMaxBlock(current => current === block.uuid ? undefined : block.uuid)} />
+          <RichBlock block={block} draft={pending.current.get(block.uuid)} focus={focus} onDraft={draft} onCommit={commitRich} max={maxBlock === block.uuid} onActivate={() => focusBlock(block.uuid)} onToggleMax={() => setMaxBlock(current => current === block.uuid ? undefined : block.uuid)} />
           {collapsed.has(block.uuid) && children(block.uuid).length > 0 && <button className="child-count" onClick={() => toggle(block.uuid)}>{children(block.uuid).length} ↳</button>}
         </div>)}</div>
         <button className="add-block" disabled={busy} onClick={() => command({ kind: 'block.insert', parent: page.uuid, content: '' })}>+ Добавить блок</button>
@@ -218,12 +354,14 @@ function PageTitle({ title, onRename }: { title: string; onRename: (title: strin
   const cancelled = useRef(false);
   return <input className="page-title" aria-label="Название страницы" value={value} maxLength={300} onChange={e => { cancelled.current = false; setValue(e.target.value); }} onBlur={() => { if (cancelled.current || !value.trim()) setValue(title); else onRename(value); cancelled.current = false; }} onKeyDown={e => { if (e.key === 'Enter') e.currentTarget.blur(); if (e.key === 'Escape') { cancelled.current = true; setValue(title); e.currentTarget.blur(); } }} />;
 }
-function RichBlock({ block, focus, onDraft, onCommit, max, onActivate, onToggleMax }: {
-  block: Block; focus: Focus | undefined; onDraft: (blockId: string, document: unknown) => void; onCommit: (blockId: string, document: unknown) => void; max: boolean; onActivate: () => void; onToggleMax: () => void;
+function RichBlock({ block, draft, focus, onDraft, onCommit, max, onActivate, onToggleMax }: {
+  block: Block; draft: unknown; focus: Focus | undefined; onDraft: (blockId: string, document: unknown) => void; onCommit: (blockId: string, document: unknown) => void; max: boolean; onActivate: () => void; onToggleMax: () => void;
 }) {
   const editorRef = useRef<RichEditorInstance>(null);
   const raw = (block as Block & { document?: unknown }).document;
-  const initial: RichDocumentType = (raw as RichDocumentType) ?? plainTextToDocument(block.content);
+  // A pending (possibly session-restored) draft outranks the committed snapshot — the user must
+  // keep seeing exactly what they typed until the autosave commit replaces it.
+  const initial: RichDocumentType = (draft as RichDocumentType) ?? (raw as RichDocumentType) ?? plainTextToDocument(block.content);
   const plainText = documentToPlainText(initial);
   const toolbar = (action: (editor: RichEditorInstance) => void) => (e: React.MouseEvent) => { e.preventDefault(); const ed = editorRef.current; if (ed) { action(ed); ed.view.dom.focus(); } };
   // Only the focused block mounts a TipTap editor; every other block renders a

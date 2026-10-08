@@ -15,16 +15,14 @@ Feature: Independent and safe desktop editor
     When an unauthenticated caller requests the graph
     Then the desktop request is rejected without changing revision
 
-  Scenario Outline: Closing cannot silently lose a draft
-    Given a desktop close choice of "<choice>"
-    When desktop saving returns "<saved>"
+  Scenario Outline: Closing follows the flush outcome alone
+    Given a close flush outcome of "<saved>"
+    When the flush outcome is evaluated for closing
     Then desktop closing is "<allowed>"
     Examples:
-      | choice  | saved | allowed |
-      | save    | true  | true    |
-      | save    | false | false   |
-      | cancel  | true  | false   |
-      | discard | false | true    |
+      | saved | allowed |
+      | true  | true    |
+      | false | false   |
 
   Scenario: Hostile content cannot navigate the desktop shell
     When a note targets an untrusted native URL

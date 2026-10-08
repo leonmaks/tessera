@@ -77,7 +77,7 @@ Evidence convention: красные и зелёные транскрипты —
       остаться до правок, кроме случаев, прямо отменяющих диалог: их переписать по новому контракту).
       Verify: `pnpm exec playwright test --config playwright.electron.config.ts -g "close"`,
       `pnpm exec playwright test --config playwright.electron.config.ts -g "session"`
-- [ ] 1.6 Удаление потребителей снятого close-контракта — ВСЕ sites перечислены заранее (PRE-ревью
+- [x] 1.6 Удаление потребителей снятого close-контракта — ВСЕ sites перечислены заранее (PRE-ревью
       add-autosave mustFix 2), правка по этому списку, а не импровизацией посреди реализации:
       (a) `tests/unit/desktop-lifecycle.test.ts:13-18` — unit на `closeDecision(save|cancel|discard)`
           («allows close only after successful save or explicit discard») переписать под `closeAfterFlush`
@@ -99,20 +99,20 @@ Evidence convention: красные и зелёные транскрипты —
 
 ## 2. Причина зафиксирована, минимальная правка (D1–D5)
 
-- [ ] 2.1 D1: debounce-autosave в `apps/web/src/main.tsx` (~700 ms idle через существующую очередь `actions`),
+- [x] 2.1 D1: debounce-autosave в `apps/web/src/main.tsx` (~700 ms idle через существующую очередь `actions`),
       without-new-command-kinds; unload-guard только для reject-состояния. Никаких изменений схемы/воркера.
       Verify: `pnpm test:e2e tests/e2e/autosave.spec.ts`
-- [ ] 2.2 D2: диалог-фри close в `apps/desktop/src/main.ts` + `closeAfterFlush` в desktop-policy; inform-диалог
+- [x] 2.2 D2: диалог-фри close в `apps/desktop/src/main.ts` + `closeAfterFlush` в desktop-policy; inform-диалог
       при отказе; preload/replySchema без изменений протокола.
       Verify: `pnpm exec playwright test --config playwright.electron.config.ts -g "close"`
-- [ ] 2.3 D3: `apps/web/src/session.ts` codec + запись/восстановление (pageId, collapsed, selected, maxBlock,
+- [x] 2.3 D3: `apps/web/src/session.ts` codec + запись/восстановление (pageId, collapsed, selected, maxBlock,
       scrollY, focus, drafts), миграция legacy collapsed, pagehide-sync; round-trip проверка записи на
       pagehide (переполнение localStorage-квоты не должно молча ломать заявленное one-to-one — деградацию
       зарегистрировать в evidence).
       Verify: `pnpm test tests/unit/session-codec.test.ts && pnpm test:property && pnpm test:e2e tests/e2e/session-restore.spec.ts`
-- [ ] 2.4 D4: window.json persist + `sanitizeWindowBounds` в main-процессе.
+- [x] 2.4 D4: window.json persist + `sanitizeWindowBounds` в main-процессе.
       Verify: `pnpm exec playwright test --config playwright.electron.config.ts -g "session"`
-- [ ] 2.5 D5: renderer-owned zoom (`apps/web/src/settings.ts`, ctrl+wheel/pinch listener, CSS zoom root,
+- [x] 2.5 D5: renderer-owned zoom (`apps/web/src/settings.ts`, ctrl+wheel/pinch listener, CSS zoom root,
       localStorage settings), preload inbound `tessera:zoom`, меню-роли → click-handlers; fallback
       `setVisualZoomLevelLimits` только если красный замер показал самоприменение Chromium.
       Verify: зум-e2e + `pnpm exec playwright test --config playwright.electron.config.ts -g "session"`
