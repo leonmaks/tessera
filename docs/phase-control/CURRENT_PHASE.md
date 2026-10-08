@@ -218,14 +218,15 @@ ACTIVE_CHANGE: fix-rich-save-boundary-and-layout
 # archived harden-review-tier-2-eligibility decision of 2026-10-08) is the binding requirement among the phases spanned
 # and is satisfied by the recorded assignments, so no MODEL_SWITCH_REQUIRED applies to this handoff.
 ACTIVE_PHASE: 14
-# PHASE_STATUS: PLANNING records that fix-rich-save-boundary-and-layout holds only its frozen planning set
-# (proposal, design, tasks, two ADDED-only spec deltas, validated with `openspec validate --strict`; byte-identical to
-# the adf941b planning set) and that no production edit is authorised until this change books an eligible PRE PASS at the
-# current tier-2 review floor. The intervening CONTROL carrier's evidence is preserved in its archive directory and in
-# docs/VERIFICATION-LEDGER.md; TESSERA-INTERIOR-EDIT-LINEBREAK stays in the repaired record. Per the standing
-# rule, after each later status flip only the CURRENT_PHASE.md and tasks.md SHA-256 entries inside the existing
-# gate reports are refreshed — never a conclusion, precondition, gateStatus or another report's fingerprint.
-PHASE_STATUS: PLANNING
+# PHASE_STATUS: IMPLEMENTATION records that fix-rich-save-boundary-and-layout booked an eligible PRE PASS at the
+# current tier-2 review floor: a fresh read-only reviewer (honest tier-2 self-attestation) issued PRE PASS with an
+# empty mustFix list (openspec/changes/fix-rich-save-boundary-and-layout/evidence/pre-implementation-gate.json,
+# reviewedArtifacts frozen over the adf941b-identical planning set at HEAD acdf4eb) and `pnpm phase:pre` returned
+# GATE_STATUS: PASS. Production edits are now authorized only inside the two scope sections below, red-first per
+# tasks.md section 1; the two pre-review attempts from the tier-3 era stay preserved verbatim as history. Per the
+# standing rule, after each later status flip only the CURRENT_PHASE.md and tasks.md SHA-256 entries inside the
+# existing gate reports are refreshed — never a conclusion, precondition, gateStatus or another report's fingerprint.
+PHASE_STATUS: IMPLEMENTATION
 # BASE_COMMIT is HEAD of the archive commit of harden-review-tier-2-eligibility — the newest commit predating this
 # control-record restoration; every implementation edit stays inside the union of the two scope sections below relative
 # to it (checked over commits, index, worktree and untracked files by scripts/phase-quality-gate.mjs).
