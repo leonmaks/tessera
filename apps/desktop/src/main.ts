@@ -44,6 +44,16 @@ async function inspectDrafts(action: 'inspect' | 'save') {
 }
 async function requestClose() {
   if (checkingClose || quitting) return;
+  // D2 boundary refinement (§3 defect): the save-gate needs a renderer that can answer. A window
+  // whose document never loaded has no user data to lose — waiting its 20 s inspect timeout and
+  // then opening a modal would deadlock the exit forever (observed as a forced-kill teardown
+  // timeout). A loaded-but-unreachable renderer keeps the old explained-hold behaviour below.
+  if (!window || window.isDestroyed() || window.webContents.getURL() === '') {
+    persistWindowBounds();
+    await host?.close();
+    quitting = true; window?.destroy(); app.quit();
+    return;
+  }
   checkingClose = true;
   window?.setEnabled(false);
   try {
@@ -119,5 +129,5 @@ else {
     try { host = await startEditorHost({ path: process.env.TESSERA_GRAPH_PATH || join(app.getPath('userData'), 'graphs/default/graph.sqlite'), workerEntry: new URL('./worker.mjs', import.meta.url) }); }
     catch (error) { startupError = `Не удалось открыть граф: ${String(error)}. Проверьте доступ к файлу или закройте приложение, уже открывшее этот граф.`; console.error('Tessera graph startup failed:', error); }
     await window.loadURL('tessera://app/index.html');
-  }).catch(error => { console.error(error); dialog.showErrorBox('Tessera — ошибка запуска', String(error)); void (host?.close() ?? Promise.resolve()).finally(() => { quitting = true; app.quit(); }); });
+  }).catch(error => { if (quitting || window?.isDestroyed()) { quitting = true; app.quit(); return; } console.error(error); dialog.showErrorBox('Tessera — ошибка запуска', String(error)); void (host?.close() ?? Promise.resolve()).finally(() => { quitting = true; app.quit(); }); });
 }
