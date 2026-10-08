@@ -135,7 +135,7 @@ Evidence convention: транскрипты добавляются в
       — обновление только SHA-записей в существующих отчётах.
       Verify: `pnpm exec openspec status --change fix-rich-save-boundary-and-layout`.
 - [x] 5.5 Свежее POST-ревью и машиный пост-гейт. Verify: `pnpm phase:post` → `GATE_STATUS: PASS`.
-- [ ] 5.6 Архивация с проверкой дословной целостности синхронизированных требований.
+- [x] 5.6 Архивация с проверкой дословной целостности синхронизированных требований.
       Verify: `pnpm exec openspec archive fix-rich-save-boundary-and-layout --yes` и
       `pnpm exec openspec validate --all --strict`.
 

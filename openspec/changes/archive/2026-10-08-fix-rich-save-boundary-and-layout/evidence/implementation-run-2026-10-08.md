@@ -205,6 +205,20 @@ fixed-оверлей с `overflow-y:auto` у .block-row.max, sticky-панель
   `GATE_STATUS: PASS` (`%TEMP%\phase-post.log`); после чекбокса 5.5 обновлены только SHA-записи
   tasks.md в обоих gate-отчётах.
 
+- 5.6 Архивация: `pnpm exec openspec archive fix-rich-save-boundary-and-layout --yes` →
+  `editor-ui: +5 added`, `tasks-journals: +1 added`, `Totals: + 6, ~ 0, - 0, → 0`, archived as
+  `2026-10-08-fix-rich-save-boundary-and-layout` (путь совпал с заранее перечисленным в
+  PROCESS_CONTROL_SCOPE). Дословная целостность синхронизации проверена скриптом-гарнисоном
+  (транскрипт `%TEMP%\verbatim-check.log`, гарнисон удалён после замера): все шесть блоков
+  `### Requirement:` из дели побайтово равны блокам в `openspec/specs/editor-ui/spec.md` и
+  `openspec/specs/tasks-journals/spec.md`:
+  «Editor rich formatting stays within the persisted document contract»,
+  «A rejected block save is reported with its reason»,
+  «Opaque rich nodes keep a readable projection»,
+  «Expanded block stays scrollable and operable»,
+  «Page content uses the available window width» (editor-ui) и
+  «Journal day page title uses the canonical ISO date» (tasks-journals).
+
 ### Флейк-класс (отражён, не ослаблен)
 
 Существующий `journal.spec.ts > journal Today opens an editable canonical page and stays

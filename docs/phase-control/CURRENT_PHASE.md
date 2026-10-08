@@ -245,8 +245,10 @@ POST_IMPLEMENTATION_GATE: REQUIRED
 # No next phase exists: the roadmap ended with the archived Phase 14, and this corrective carrier running
 # under the phase-14 policy does not open a Phase 15. Any follow-on work requires its own operator handoff.
 NEXT_PHASE_ALLOWED: false
-# Archive becomes eligible only after this change's own PRE/POST gates pass.
-ARCHIVE_ALLOWED: false
+# Archive eligibility was reached only after both of this change's own gates passed: the fresh read-only POST PASS
+# (empty mustFix, archiveAllowed: true — evidence/post-implementation-gate.json) and the machine `pnpm phase:post`
+# GATE_STATUS: PASS on 2026-10-08.
+ARCHIVE_ALLOWED: true
 MODEL_SWITCH_POLICY: single-model review policy at the honestly available class (Qwen tier 2) — see archive/2026-10-08-harden-review-tier-2-eligibility/evidence/operator-review-tier-decision-2026-10-08.md, extending operator-self-review-decision-2026-09-29.md
 
 # Scope for `fix-rich-save-boundary-and-layout` (ACTIVE_PHASE 14), restored verbatim from the adf941b planning set and
@@ -280,3 +282,20 @@ PROCESS_CONTROL_SCOPE:
 - openspec/changes/archive/2026-10-08-fix-rich-save-boundary-and-layout/**
 - openspec/specs/editor-ui/**
 - openspec/specs/tasks-journals/**
+
+# `fix-rich-save-boundary-and-layout` was archived on 2026-10-08 after a green machine phase:post
+# (GATE_STATUS: PASS) and a fresh read-only POST PASS (empty mustFix, honest tier-2 self-attestation,
+# archiveAllowed: true); see
+# openspec/changes/archive/2026-10-08-fix-rich-save-boundary-and-layout/evidence/post-implementation-gate.json.
+# The editor-ui spec absorbed +5 added requirements and tasks-journals +1 added (all six verified
+# byte-verbatim against the deltas before commit). The carrier closed TESSERA-RICH-SAVE-BOUNDARY in the
+# ledger's repaired-findings record (red baseline d91accf, fix 2f82571) and produced no parity evidence:
+# the L5 matrix row stays compatible:false / evidence:test-double untouched. The end-of-roadmap terminal
+# FAIL state now resumes — ACTIVE_CHANGE names the archived change, which no longer lives under
+# openspec/changes/ — and is unrepaired per the established terminal-state rule. `restore-parser-oracle`
+# remains the only planning handoff carrying UPSTREAM_PARSER_ORACLE_MISSING. The explicitly deferred
+# operator expectations stay OPEN for a future operator handoff of their own (deliberately NOT started
+# here, per NEXT_PHASE_ALLOWED: false and the carrier's Explicitly-out-of-scope record): immediate save
+# without confirmation and full state restore after close/reboot, Ctrl+wheel zoom and the settings layer
+# (all needing a desktop-cli-runtime delta), plus rich-fidelity rendering, tables and link-as-entity work.
+# The save/cancel/discard close dialog remains required by openspec/specs/desktop-cli-runtime/spec.md.
