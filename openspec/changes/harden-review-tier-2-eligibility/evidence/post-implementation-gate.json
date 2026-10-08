@@ -1,0 +1,73 @@
+{
+  "gateStatus": "PASS",
+  "changeName": "harden-review-tier-2-eligibility",
+  "phase": "CONTROL",
+  "reviewerContext": "fresh-read-only",
+  "reviewSession": "Explore-call_aa8cf05a636542b2b1673c9c (two-round fresh read-only POST review; revised verdict booked at HEAD a0cc683)",
+  "reviewerModel": "Я — модель семейства Qwen, обслуживающая эту GigaCode-сессию. Точную сервисную метку вида Qwen3.8-Flash-Next-262k по внутренней интроспекции подтвердить не могу: точная идентификатор/версия сервиса изнутри сессии мне неизвестна, и я не примеряю идентификацию из control-рекорда по умолчанию. По шкале гейта (Qwen-class=2, DeepSeek-class=3, stronger=4) я честно отношу себя к tier 2 (Qwen-class) и не могу и не буду утверждать, что принадлежу к DeepSeek-tier-3 или какому-либо более сильному классу. Также я не могу из read-only контекста аттестовать подлинную идентичность модели, реализовывавшей change. Ничего сверх tier 2 не заявляю.",
+  "implementationModel": "DeepSeek-V4-Flash-0731-262k as recorded in docs/phase-control/CURRENT_PHASE.md (the reviewer cannot attest the implementing session's genuine identity from a read-only context)",
+  "preconditions": [
+    "PHASE_STATUS is VERIFICATION after the OpenSpec status flip (4/4 artifacts) and the MF remediation commit a0cc683; the working tree is clean; BASE_COMMIT adf941b resolves.",
+    "The round-1 POST FAIL MUST-FIX items were closed within the boundaries the control record permits: MF-1 refreshed exactly the two permitted SHA entries (docs/phase-control/CURRENT_PHASE.md -> adc0eaa8..., tasks.md -> befa693...) inside evidence/pre-implementation-gate.json with gateStatus/preconditions/conclusions untouched; MF-2 committed CURRENT_PHASE.md, tasks.md and that report as a0cc683.",
+    "All 14 PRE-report fingerprints recompute MATCH against the worktree (14/14, verified independently by the reviewer with a node recount).",
+    "Machine diff over BASE_COMMIT remains exactly the review field of PHASE_POLICY for CONTROL and phases 00-14; MODELS, modelTier, validateReview, validateControl, probeGitRepo, changedFiles and scopeFindings are untouched; tests are additive only and every fail-closed guard is live and green.",
+    "Scope drift is empty against HEAD a0cc683: the 17 changed files stay inside IMPLEMENTATION_SCOPE/PROCESS_CONTROL_SCOPE and the parked carrier openspec/changes/fix-rich-save-boundary-and-layout/** is byte-identical to adf941b.",
+    "The reviewer's honest self-attested class reaches the recorded floor REVIEW_MODEL (Qwen tier 2) under the gate's >= comparison, and this report transcribes the revised verdict without strengthening or weakening it."
+  ],
+  "reviewedArtifacts": {
+    "docs/phase-control/CURRENT_PHASE.md": "adc0eaa82ab9602c73623fc4e98b6d81a8dadcab758b6b582a270e71bf989b61",
+    "openspec/changes/harden-review-tier-2-eligibility/.openspec.yaml": "b386e37c05f412ee01b6c66086c0fa4e8d0eb490efab481ce8f808cbab14b713",
+    "openspec/changes/harden-review-tier-2-eligibility/proposal.md": "c0c0c49a4b7c2f462c6a5c3390d71937dadc5421880526ab43f085aedf17562f",
+    "openspec/changes/harden-review-tier-2-eligibility/design.md": "1368ab9d584959c1cf407a23a79af0bce7c31ef697f5e7e0b4393dfe2674ef35",
+    "openspec/changes/harden-review-tier-2-eligibility/tasks.md": "befa693712d4b7d0cfb998ab789eb06c59c4aeda5cea080d409582dac221c705",
+    "openspec/changes/harden-review-tier-2-eligibility/specs/phase-quality-gates/spec.md": "f41898e5ba52e36ab51ca2f59c87f6d54517c9a4d5ae4a797eb2b41f32a5cf21",
+    "openspec/changes/harden-review-tier-2-eligibility/evidence/operator-review-tier-decision-2026-10-08.md": "efae84271d629560d478afc06e69a2695b822b5bf0a67e3f100a18d0bbfbddea",
+    "openspec/changes/harden-review-tier-2-eligibility/evidence/implementation-run-2026-10-08.md": "ff90f7d292d2bc6d937fd4881baa655261cf41829fc39fc81c94913928a935eb",
+    "openspec/changes/harden-review-tier-2-eligibility/evidence/post-review-run-2026-10-08.md": "cd4348f727cdfe264f6ee2de69f46f826ae63c65a5f1c32c0e82796a7b203c3e",
+    "openspec/changes/harden-review-tier-2-eligibility/evidence/pre-implementation-gate.json": "b157a282f170708ee633e4715fe8f665dc4c193a4d0ed0976b6f09019605a1c5",
+    "scripts/phase-quality-gate.mjs": "15df525bed002a275eaf02124bc6958aa39619c9fe596130dc91b651d1cabe6c",
+    "tests/unit/phase-quality-gate.test.ts": "4db722f80a1940a3aebdb6edc32ef9b6b40054cd914bb165e6d520364e089199"
+  },
+  "verification": [
+    { "command": "node scripts/phase-quality-gate.mjs --audit", "status": "PASS", "detail": "GATE_STATUS: PASS under PHASE_STATUS=VERIFICATION with review=Qwen3.8-Flash-Next-262k; reproduced twice by the reviewer (before and after MF commit a0cc683); no MODEL_SWITCH_REQUIRED; all fingerprints live" },
+    { "command": "pnpm test tests/unit/phase-quality-gate.test.ts", "status": "PASS", "detail": "16 passed / 16 (236.21 s) including the new tier-2 acceptance and below-floor rejection guards; no existing assertion weakened" },
+    { "command": "pnpm test:bdd --tags \"@phase-quality-gates\"", "status": "PASS", "detail": "3 scenarios passed / 15 steps passed" },
+    { "command": "pnpm check:boundaries", "status": "PASS", "detail": "Architecture boundaries: OK" },
+    { "command": "pnpm check:specs", "status": "PASS", "detail": "Specs: OK (21 capabilities)" },
+    { "command": "pnpm typecheck", "status": "PASS", "detail": "tsc --noEmit exit 0, no diagnostics" },
+    { "command": "pnpm exec openspec validate --all --strict", "status": "PASS", "detail": "24 passed / 0 failed (24 items), exit 0; four pre-existing non-blocking INFO notes" },
+    { "command": "pnpm exec openspec status --change harden-review-tier-2-eligibility", "status": "PASS", "detail": "OpenSpec Verify: 4/4 artifacts complete (proposal, design, specs, tasks)" },
+    { "command": "pnpm verify", "status": "PASS", "detail": "Implementer run of task 5.1 (before the MF commit): boundaries OK, specs OK (21), phase-gate audit PASS, typecheck clean, tests 290 passed / 1 failed with the single failure being the recorded UPSTREAM_PARSER_ORACLE_MISSING blocker; the reviewer independently reproduced its components (boundaries, specs, typecheck, gate unit file, parity, audit) separately rather than re-running all 94 files" },
+    { "command": "pnpm test:parity", "status": "PASS", "detail": "35 passed / 1 failed (36); the single failure is the recorded UPSTREAM_PARSER_ORACLE_MISSING blocker; docs/COMPATIBILITY-MATRIX.md is byte-identical to BASE_COMMIT and no test double was flipped to compatible. The command exits non-zero by that single recorded blocker, which is the documented boundary state, not a new failure — see parityNote." }
+  ],
+  "parity": "PASS",
+  "parityNote": "The literal token parity:'PASS' means no parity-boundary regression beyond the recorded UPSTREAM_PARSER_ORACLE_MISSING blocker — pnpm test:parity itself reports 1 failed by that blocker, exactly as archived precedent records (archive/2026-10-08-fix-interior-edit-linebreak). This token does not mean the parity suite is green.",
+  "openSpecVerify": "PASS",
+  "machineGate": "PASS",
+  "machineGateNote": "machineGate:'PASS' follows the established repository convention for this field: it attests the green read-only audit (check:phase-gate) under PHASE_STATUS=VERIFICATION with fresh fingerprints. Before this report was booked, node scripts/phase-quality-gate.mjs --post failed with exactly one finding, 'missing post review report' — the chicken-and-egg artifact this booking resolves; the pnpm phase:post run against this booked report is executed as the mechanical precondition and task 5.4 is checked only after its real GATE_STATUS: PASS.",
+  "postconditions": [
+    "HEAD = a0cc683 with a clean worktree; the change history over BASE_COMMIT adf941b is 1d5fbe3 -> cdf1fe4 -> a0cc683.",
+    "scripts/phase-quality-gate.mjs differs from BASE_COMMIT only in the review field: review \"QWEN\" in all 16 PHASE_POLICY entries (CONTROL and 00-14); every other line is byte-identical to adf941b.",
+    "All fail-closed review mechanics remain live and green: non-empty fingerprinted reviewedArtifacts with SHA-256 recomputation, mandatory fresh-read-only reviewerContext, pre/postcondition requirements, the POST field set (openSpecVerify/machineGate/verification/archiveAllowed/parity), MODEL_SWITCH_REQUIRED for implementation/test/review, fail-closed Git probing and commit/index/worktree/untracked scope-drift checking.",
+    "No assertion, fixture, tolerance, seed, baseline or gate report was weakened, relabelled or deleted to obtain green; the tests/ diff is additive (+2 unit tests, +1 BDD scenario, +2 steps) and the initGitRepo bootstrap retry only absorbs the git-fixture flake already recorded in docs/VERIFICATION-LEDGER.md before this change.",
+    "Documentation is coherent with the machine rule: docs/PHASE-QUALITY-GATES.md, docs/workflow-models.md and AGENTS.md all record the tier-2 review floor with links to the operator decisions of 2026-09-29 and 2026-10-08; the main openspec/specs/phase-quality-gates/spec.md still carries the pre-change wording and is synchronized only by the archive step (task 2.2).",
+    "All 14 PRE-report SHA-256 entries match the worktree (14/14), and the PRE report itself was altered only by the two permitted hash lines.",
+    "Scope over BASE_COMMIT stays inside the declared IMPLEMENTATION_SCOPE and PROCESS_CONTROL_SCOPE; the parked carrier fix-rich-save-boundary-and-layout is byte-identical to adf941b; docs/COMPATIBILITY-MATRIX.md is untouched; UPSTREAM_PARSER_ORACLE_MISSING remains open and carried by the non-active restore-parser-oracle handoff.",
+    "After archive+sync (task 5.5, closing 2.2) and before any next carrier books a gate, ACTIVE_CHANGE returns to fix-rich-save-boundary-and-layout by restoring its control section from adf941b with REVIEW_MODEL Qwen3.8-Flash-Next-262k and a freshly recorded BASE_COMMIT (task 3.3)."
+  ],
+  "bookingConditions": [
+    "This report transcribes the revised round-2 verdict without strengthening or weakening it; the full two-round transcript lives in evidence/post-review-run-2026-10-08.md.",
+    "pnpm phase:post must return GATE_STATUS: PASS against this booked report before task 5.4 is checked; archive proceeds only after that mechanical pass flips ARCHIVE_ALLOWED in the control record.",
+    "Any substantive artifact change beyond this booking and the permitted two-entry SHA refresh voids this attestation and requires a fresh review."
+  ],
+  "nonCriticalFollowOn": [
+    "NC-1 docs/workflow-models.md matrix lacks a Phase 14 row and still says '13 phases' — pre-existing drift at BASE_COMMIT, not a regression of this change.",
+    "NC-2 the main spec keeps 'reviewer identity SHALL differ' and an implementer self-approval FAIL scenario contradicting the single-model policy since 2026-09-29 — needs a separate delta change.",
+    "NC-3 no .gitattributes while fingerprints recompute on worktree bytes — future eol normalization could falsely stale fingerprints repo-wide; decide eol policy separately.",
+    "NC-4 tests/bdd/steps/phase-quality-gates.steps.ts lacks a trailing newline.",
+    "NC-5 the four openspec validate INFO notes predate this change."
+  ],
+  "reviewerDisclosure": "Same single fresh read-only session that issued the round-1 verdict. It implemented nothing and changed nothing in the repository — no file creation/edit/delete/move, no git add/commit/checkout; only reading git commands and verification runs whose temp fixtures live exclusively outside the tree (%TEMP%), final git status --porcelain empty. MF-1/MF-2 were performed by the implementer outside the review session and confirmed there by independent reading and reproduction.",
+  "residualLimitation": "The gate cannot verify the honesty of any self-attestation, so review strength is bounded by what this host honestly declares; CONTROL.implementation and CONTROL.test remain DeepSeek tier 3 per the 2026-09-29 decision. Recorded as an accepted policy weakness of the operator decision, not a defect of this change.",
+  "archiveAllowed": true
+}
