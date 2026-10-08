@@ -252,7 +252,19 @@ ACTIVE_PHASE: 11
 # degradation of the phase-gate unit fixtures (operator-approved cleanup of tessera-* dirs older than 1h,
 # 1630 removed / 0 failed, fixture file re-measured 16 passed). Per the standing rule only the
 # CURRENT_PHASE.md and tasks.md SHA-256 entries inside the existing gate reports are refreshed.
-PHASE_STATUS: VERIFICATION
+# PHASE_STATUS: HANDOFF_REQUIRED — `add-autosave-session-restore-zoom` was archived on 2026-10-08 after a
+# green machine phase:post (GATE_STATUS: PASS, re-confirmed on the final tree) and a fresh read-only POST PASS
+# (empty mustFix, honest tier-2 self-attestation, archiveAllowed: true); see
+# openspec/changes/archive/2026-10-08-add-autosave-session-restore-zoom/evidence/post-implementation-gate.json.
+# The desktop-cli-runtime spec absorbed +2 added / ~1 modified and editor-ui +1 added / ~1 modified — all five
+# requirement blocks verified byte-verbatim against the deltas before commit; final openspec validate --all
+# --strict 22 passed / 0 failed. The carrier closed TESSERA-IMMEDIATE-SAVE-STATE-RESTORE-ZOOM in the ledger
+# (red baseline 069ff4f, production 72ab26e, §3 fixes ca545b2/a617fcf) and produced no parity evidence: the
+# L5 matrix row stays compatible:false / evidence:test-double untouched. ACTIVE_CHANGE still names the archived
+# change, so the end-of-roadmap terminal FAIL state resumes (check:phase-gate reports the active change as no
+# longer living under openspec/changes/) — the expected terminal state per the established rule, unrepaired.
+# The archived gate reports keep their pre-archive artifact paths per the fix-rich carrier precedent.
+PHASE_STATUS: HANDOFF_REQUIRED
 # BASE_COMMIT is the planning-set commit of this carrier — the newest commit predating any implementation edit;
 # every implementation edit stays inside the union of the two scope sections below relative to it (checked over
 # commits, index, worktree and untracked files by scripts/phase-quality-gate.mjs).

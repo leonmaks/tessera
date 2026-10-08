@@ -401,3 +401,28 @@ tier-2 самоаттестация — вердикт **POST PASS**, mustFix []
 $ pnpm phase:post
 GATE_STATUS: PASS                  # exit 0 — машинный POST гейт зелёный
 ```
+
+Контроль на финальном дереве (после букинга транскриптов и флипа 5.5): `pnpm phase:post` → PASS и
+`pnpm check:phase-gate` → PASS (MODEL_RECOMMENDATION без MODEL_SWITCH_REQUIRED).
+
+## §5.6 Архив и дословная сверка
+
+```text
+$ pnpm exec openspec archive add-autosave-session-restore-zoom --yes
+ Task status: 22/23 tasks            # последний незакрытый — сама задача 5.6
+ Applying changes to openspec/specs/desktop-cli-runtime/spec.md:  + 2 added  ~ 1 modified
+ Applying changes to openspec/specs/editor-ui/spec.md:            + 1 added  ~ 1 modified
+ Specs updated successfully.
+ Change 'add-autosave-session-restore-zoom' archived as '2026-10-08-add-autosave-session-restore-zoom'.
+```
+
+Дословная побайтовая сверка 5 синхронизированных блоков требований (архивная дельта ↔ мейн-спек,
+node-crypto сверка текстовых блоков): «Desktop failures and closing preserve user control»,
+«Desktop restores the full session», «Desktop zoom follows input and persists»,
+«A rejected block save is reported with its reason», «Editor persists edits promptly without user
+confirmation» — все VERBATIM (checked 5, bad 0). Финальный `pnpm exec openspec validate --all --strict`
+→ 22 passed / 0 failed (INFO-пометки о длине предсуществующие). CONTROL-флипы: ledger-строка
+`TESSERA-IMMEDIATE-SAVE-STATE-RESTORE-ZOOM` закрыта в той же форензике; CURRENT_PHASE возвращается к
+HANDOFF_REQUIRED с ожидаемым терминальным FAIL (`active OpenSpec change does not exist`), как
+задокументировано правилом конца roadmap; COMPATIBILITY-MATRIX не тронут — новый parity-evidence
+отсутствует по дизайну.
