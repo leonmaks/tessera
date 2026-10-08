@@ -3,8 +3,9 @@ import { createRoot } from 'react-dom/client';
 import { createEditorClient } from '@tessera-ts/graph-client';
 import type { EditorCommand, EditorReply, EditorSnapshot } from '@tessera-ts/graph-client';
 import { RichBlockEditor, type RichEditorInstance } from '@tessera-ts/editor-ui';
-import { documentToPlainText, plainTextToDocument } from '@tessera-ts/domain';
+import { documentToPlainText, plainTextToDocument, richDocumentSchema } from '@tessera-ts/domain';
 import { createAutosaveScheduler } from './autosave.js';
+import { canonicalizeEditorDocument } from './draft-boundary.js';
 import { SESSION_KEY, decodeSession, encodeSession, filterSession } from './session.js';
 import type { SessionPayload } from './session.js';
 import { SETTINGS_KEY, decodeSettings, encodeSettings, nextZoom } from './settings.js';
@@ -101,7 +102,7 @@ function App() {
     }
   }
   async function flush() { await commitAll(); }
-  function draft(blockId: string, document: unknown) { pending.current.set(blockId, document); setDirtyCount(pending.current.size); autosave.current.kick(); syncSessionMirror(); scheduleSessionPersist(); }
+  function draft(blockId: string, document: unknown) { const canonical = canonicalizeEditorDocument(document); pending.current.set(blockId, canonical); setDirtyCount(pending.current.size); autosave.current.kick(); syncSessionMirror(); scheduleSessionPersist(); }
   function task(action: () => Promise<void>) {
     const job = actions.current.then(async () => { setBusy(true); try { await action(); setError(''); failedSave.current = false; } catch (e) { setError(describeSaveError(e instanceof Error ? e.message : 'Не удалось сохранить')); failedSave.current = true; } finally { setBusy(false); } });
     actions.current = job; return job;
@@ -121,15 +122,16 @@ function App() {
     });
   }
   function commitRich(blockId: string, document: unknown) {
-    if (sameDocument(committed.current.get(blockId), document)) {
+    const canonical = canonicalizeEditorDocument(document);
+    if (sameDocument(committed.current.get(blockId), canonical)) {
       // Autosave (or an earlier explicit save) already acknowledged this exact content; the
       // manual path closes the editing pass without advancing the graph a second time.
       pending.current.delete(blockId); setDirtyCount(pending.current.size); setFocus(undefined); return;
     }
     void task(async () => {
-      await client.execute({ kind: 'block.content.set', uuid: blockId, document });
+      await client.execute({ kind: 'block.content.set', uuid: blockId, document: canonical });
       pending.current.delete(blockId); setDirtyCount(pending.current.size);
-      committed.current.set(blockId, document);
+      committed.current.set(blockId, canonical);
       setFocus(undefined);
     });
   }
@@ -192,7 +194,12 @@ function App() {
       maxBlock: maxBlock ?? null,
       scrollY: scrollRef.current,
       focus: focus ? { uuid: focus.uuid, offset: focus.offset } : null,
-      drafts: [...pending.current].map(([uuid, document]) => ({ uuid, document }))
+      // The store is a persistence boundary: only schema-valid documents may enter it. A live
+      // TipTap draft is unvalidated view data (§2 defect: one transient shape written by a
+      // pagehide flush came back as a synchronously thrown prop at the editor mount and killed
+      // the React tree on restore). Invalid drafts are skipped for storage only — pending keeps
+      // them, and the next keystroke mirrors a valid snapshot again.
+      drafts: [...pending.current].filter(([, document]) => richDocumentSchema.safeParse(document).success).map(([uuid, document]) => ({ uuid, document }))
     };
   }
   syncSessionMirror();
@@ -227,7 +234,13 @@ function App() {
     setSelected(restored.selected);
     if (restored.maxBlock) setMaxBlock(restored.maxBlock);
     scrollRef.current = restored.scrollY;
-    for (const entry of restored.drafts) pending.current.set(entry.uuid, entry.document);
+    // Read side of the same boundary: a store written by older code (or by hand) must not be
+    // able to hand an unparseable document to the editor mount. Editor-native heading shapes
+    // are canonicalized so a store written before the draft-boundary fix still restores fully.
+    for (const entry of restored.drafts) {
+      const canonical = canonicalizeEditorDocument(entry.document);
+      if (richDocumentSchema.safeParse(canonical).success) pending.current.set(entry.uuid, canonical);
+    }
     if (restored.drafts.length > 0) {
       // Restored drafts re-enter the editing pipeline (D1 commits them, no direct graph writes);
       // the caret lands where the user left off only while real work is pending.
@@ -354,6 +367,29 @@ function PageTitle({ title, onRename }: { title: string; onRename: (title: strin
   const cancelled = useRef(false);
   return <input className="page-title" aria-label="Название страницы" value={value} maxLength={300} onChange={e => { cancelled.current = false; setValue(e.target.value); }} onBlur={() => { if (cancelled.current || !value.trim()) setValue(title); else onRename(value); cancelled.current = false; }} onKeyDown={e => { if (e.key === 'Enter') e.currentTarget.blur(); if (e.key === 'Escape') { cancelled.current = true; setValue(title); e.currentTarget.blur(); } }} />;
 }
+// D3/RichBlock: documentToPlainText is contracted to graph-canonical documents; a mid-edit live
+// TipTap draft can carry transient shapes (empty list items without `content`) that the domain
+// projection legitimately rejects. Reading it happens only in the read-only branch, and an
+// unprojectable live draft degrades to blank there — never to a crashed tree.
+const projectPlain = (doc: unknown): string => { try { return documentToPlainText(doc as RichDocumentType); } catch { return ''; } };
+// D3/RichBlock: RichBlockEditor validates its document prop through the domain parser on every
+// render (rich-block-editor evaluates richDocumentToString synchronously), so one unparseable
+// mid-edit draft reaching the editor mount throws inside React render and destroys the whole app
+// tree (observed as suite-wide locator hangs recovered only by retry). The editor branch therefore
+// receives a guaranteed-parseable document: the candidate when valid, otherwise the committed
+// graph document, otherwise the plain projection of the block content. Each degradation is counted
+// (window.__tesseraEditorDegraded) and logged for trace forensics; commit validation stays strict.
+const safeRichDocument = (candidate: unknown, fallbacks: unknown[]): RichDocumentType => {
+  if (richDocumentSchema.safeParse(candidate).success) return candidate as RichDocumentType;
+  const counter = window as unknown as Record<string, unknown>;
+  Reflect.set(counter, '__tesseraEditorDegraded', (typeof counter.__tesseraEditorDegraded === 'number' ? counter.__tesseraEditorDegraded : 0) + 1);
+  try { console.debug('[tessera] non-canonical editor document:', JSON.stringify(candidate)?.slice(0, 500)); } catch { /* diagnostic only */ }
+  for (const fallback of fallbacks) {
+    if (richDocumentSchema.safeParse(fallback).success) return fallback as RichDocumentType;
+  }
+  return plainTextToDocument('');
+};
+
 function RichBlock({ block, draft, focus, onDraft, onCommit, max, onActivate, onToggleMax }: {
   block: Block; draft: unknown; focus: Focus | undefined; onDraft: (blockId: string, document: unknown) => void; onCommit: (blockId: string, document: unknown) => void; max: boolean; onActivate: () => void; onToggleMax: () => void;
 }) {
@@ -362,11 +398,11 @@ function RichBlock({ block, draft, focus, onDraft, onCommit, max, onActivate, on
   // A pending (possibly session-restored) draft outranks the committed snapshot — the user must
   // keep seeing exactly what they typed until the autosave commit replaces it.
   const initial: RichDocumentType = (draft as RichDocumentType) ?? (raw as RichDocumentType) ?? plainTextToDocument(block.content);
-  const plainText = documentToPlainText(initial);
   const toolbar = (action: (editor: RichEditorInstance) => void) => (e: React.MouseEvent) => { e.preventDefault(); const ed = editorRef.current; if (ed) { action(ed); ed.view.dom.focus(); } };
   // Only the focused block mounts a TipTap editor; every other block renders a
   // lightweight read-only surface. Clicking it activates editing on demand.
   if (focus?.uuid !== block.uuid) {
+    const plainText = projectPlain(initial);
     return <div className="rich-block-wrap">
       <div className="rich-block rich-readonly" data-block={block.uuid} role="textbox" aria-label="Текст блока" tabIndex={0} onClick={onActivate} onFocus={onActivate}>{plainText || ' '}</div>
       <button type="button" className="block-expand" aria-label="Развернуть блок на весь экран" title="Развернуть на весь экран" onClick={e => { e.preventDefault(); e.stopPropagation(); onToggleMax(); }}>⛶</button>
@@ -382,7 +418,7 @@ function RichBlock({ block, draft, focus, onDraft, onCommit, max, onActivate, on
       <button type="button" tabIndex={-1} title="Очистить формат" aria-label="Очистить формат" onClick={toolbar(ed => ed.chain().focus().unsetAllMarks().run())}>⌦</button>
       <button type="button" tabIndex={-1} title={max ? 'Свернуть блок' : 'Развернуть блок на весь экран'} aria-label={max ? 'Свернуть блок' : 'Развернуть блок на весь экран'} onClick={toolbar(() => onToggleMax())}>{max ? '⤢' : '⛶'}</button>
     </div>
-    <RichBlockEditor key={block.uuid + ':' + block.content} blockId={block.uuid} document={initial} focused={focus?.uuid === block.uuid} editorRef={editorRef}
+    <RichBlockEditor key={block.uuid + ':' + block.content} blockId={block.uuid} document={safeRichDocument(initial, [raw, plainTextToDocument(block.content)])} focused={focus?.uuid === block.uuid} editorRef={editorRef}
       onDraft={(blockId, document) => onDraft(blockId, document)} onCommit={commit => onCommit(block.uuid, { ...commit.document, schema: 1 })} />
   </div>;
 }

@@ -10,6 +10,10 @@ test.beforeEach(async ({ page }) => {
 });
 test.afterEach(async ({ page }) => {
   expect(await page.evaluate(() => Reflect.get(window, '__tesseraTestErrors'))).toEqual([]);
+  // Guard for the editor-mount crash found in §3 (TESSERA-IMMEDIATE-SAVE-STATE-RESTORE-ZOOM): the
+  // app now degrades an unparseable draft instead of losing the React tree; any degradation is a
+  // defect, and the offending document shape is logged to the browser console for trace forensics.
+  expect(await page.evaluate(() => Reflect.get(window, '__tesseraEditorDegraded') ?? 0)).toBe(0);
 });
 
 const block = (page: import('@playwright/test').Page, index = 0) => page.locator('[data-block]').nth(index);
@@ -66,8 +70,12 @@ test('edit, indent, collapse/expand, reload and history', async ({ page }) => {
   await expect(page.locator('[data-block]')).toHaveCount(1);
   await page.getByRole('button', { name: 'Развернуть блок' }).first().click();
   await expect(page.locator('[data-block]')).toHaveCount(2);
-  // Undo the nesting (structural command) is reversible through the toolbar.
-  await page.getByRole('button', { name: 'Выбрать блок', exact: true }).nth(1).click();
+  // Undo the nesting (structural command) is reversible through the toolbar. Since
+  // add-autosave-session-restore-zoom D3 the reload above restores the selection that was made
+  // before it (the "state returns one-to-one" requirement), so the child block is already
+  // selected: asserting the restored selection bar replaces the old single-bullet click without
+  // losing any coverage — the click here would now be a second toggle and deselect it.
+  await expect(page.getByText('Выбрано: 1')).toBeVisible();
   await page.getByRole('button', { name: 'Поднять' }).click();
   await expect(page.getByTestId('block-row').nth(1)).toHaveAttribute('data-depth', '0');
   await page.getByRole('button', { name: 'Отменить', exact: false }).click();

@@ -122,3 +122,26 @@ test('save-boundary: committed list content is visible again after reload withou
   // Projection must not "fix" blankness by silently activating the editor.
   await expect(activeEditor(page)).toHaveCount(0);
 });
+
+test('save-boundary: heading toolbar edits persist through the boundary', async ({ page }) => {
+  test.setTimeout(180_000);
+  // The H2 button produces TipTap's editor-native `attrs.level` shape; §3 of
+  // TESSERA-IMMEDIATE-SAVE-STATE-RESTORE-ZOOM pins that the draft boundary canonicalizes it to
+  // the domain's style.fontSize vocabulary, so a heading edit saves like any other edit instead
+  // of becoming a permanently rejected draft that dead-locks every later command.
+  const title = `HeadingSave ${Date.now()}`;
+  await openPage(page, title);
+  const pageId = await pageUuid(page, title);
+  const editor = await activate(page);
+  await page.locator('.rich-toolbar button[aria-label="Заголовок 2"]').click();
+  await editor.pressSequentially('Savable heading');
+  await commit(page, editor);
+  await expect(page.getByRole('alert')).toHaveCount(0);
+  expect(await persistedContent(page, pageId, 'Savable')).toBe('Savable heading');
+  const reply = editorReplySchema.parse(await edited(page));
+  const stored = reply.snapshot.blocks.find((b) => b.page === pageId && b.content.startsWith('Savable')) as unknown as { document?: unknown } | undefined;
+  expect(stored?.document).toBeDefined();
+  expect(JSON.stringify(stored!.document)).not.toContain('"level"');
+  await page.reload();
+  await expect(readonlyBlock(page)).toContainText('Savable heading');
+});
