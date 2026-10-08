@@ -178,6 +178,38 @@ Test-only fixes during §2 green (no assertion weakened; both recorded):
    next-month step). The first version of fix 2 still failed once because the graph is shared between
    files and session restore can land an arbitrary day first — poll-by-exact-ISO resolves it.
 
+## §3 Neighbor suites and full runs
+
+```text
+pnpm test tests/unit/desktop-cli-runtime.test.ts tests/unit/session-codec.test.ts tests/unit/rich-roundtrip.test.ts tests/unit/editor-keymap.test.ts
+                                                       → Test Files 4 passed | Tests 33 passed
+   (task 3.1 note per PRE nonCritical #3: desktop-cli-runtime.test.ts contains no journal.open
+    payload construction — it cannot verify the display removal; journal-runtime 1.2(a) does.)
+pnpm test            → Test Files 1 failed | 101 passed | Tests 1 failed | 363 passed
+   The single failure is tests/parity/parser-references.test.ts with exactly
+   `Error: UPSTREAM_PARSER_ORACLE_MISSING` — the only permitted red, reason verified verbatim.
+pnpm test:e2e        → first run: 1 failed (zoom.spec.ts version pin) / 32 passed / 1 skipped;
+                       after the registered v2-pin amendment described below: 33 passed / 1 skipped
+pnpm test:bdd        → 115 scenarios (115 passed) / 420 steps (420 passed)
+   Count provenance: carrier baseline was 113 scenarios; the @journal feature rewrite takes
+   2 → 4 scenarios (net +2). The static '14 steps' planning note (PRE nonCritical #1) is superseded
+   by measured transcripts: @journal now prints 4 scenarios / 30 steps.
+pnpm build:desktop && pnpm package:desktop && pnpm test:desktop → packaged win32-x64 (electron 44.4.0),
+   tests/desktop: 16 passed — includes the cross-shell byte-exact snapshot/export comparison after
+   the renderer change. No regressions.
+```
+
+The one e2e regression found by the full suite was itself a contract pin this change intentionally
+reverses: `tests/e2e/zoom.spec.ts:72` asserted the settings store carries `version === 1`. With codec
+v2 as the only writer shape the store correctly reads `version: 2`; the pin was retargeted to 2 with
+the zoom value/grid/reload assertions untouched (registered amendment, matching the settings-zoom
+unit retargeting in §1.3), and `pnpm test:e2e tests/e2e/zoom.spec.ts` re-ran green (2 passed). Full
+suite re-run green afterwards.
+
+Pre-existing skip (NOT introduced here, unrelated): `@phase-07 backlink panel is derived from the
+worker semantic projection` — `test.fixme` in tests/e2e/editor.spec.ts:49 with a TODO about wiki-link
+rendering; present in every full run before and during this change.
+
 ## Decisions registered for §2 (from PRE non-criticals and §1 findings)
 
 1. Presentation breadth: beyond the day header, the nav page link, breadcrumb, window title and search

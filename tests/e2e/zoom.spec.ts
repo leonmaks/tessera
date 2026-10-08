@@ -4,8 +4,10 @@ import { expect, test, type Page } from '@playwright/test';
 //
 // Pinned contract: the renderer owns one zoom factor; Ctrl+wheel over the content and
 // Ctrl+'=' / Ctrl+'-' / Ctrl+'0' move it on a 0.1 grid inside [0.5 .. 2.0], it is applied as CSS
-// `zoom` on <html> and persisted as localStorage['tessera.settings.v1'] = {"version":1,"zoom":n},
-// restored on the next load. Today apps/web has no zoom code at all and no settings store exists,
+// `zoom` on <html> and persisted as localStorage['tessera.settings.v1'] =
+// {"version":2,"zoom":n,"journalDateFormat":…} (codec v2 per add-journal-date-display-format — a
+// registered contract amendment of the original {"version":1,"zoom":n} pin), restored on the next load.
+// Today apps/web has no zoom code at all and no settings store exists,
 // so every expectation below fails on "the level never moved / the key never appears". The only
 // zoom affordances in the product are native Electron menu roles (apps/desktop/src/main.ts), which
 // never touch documentElement.style.zoom. Production arrives in tasks 2.5.
@@ -69,7 +71,9 @@ test('zoom: ctrl+wheel over the editor changes and persists zoom', async ({ page
 
   // The same number must live in the settings store …
   const stored = await readSettings(page);
-  expect(stored?.version, `${SETTINGS_KEY} is versioned`).toBe(1);
+  // Codec v2 (add-journal-date-display-format D6): the writer always persists the normalized v2
+  // shape; the zoom assertions below are unchanged. Registered amendment, not a loosened pin.
+  expect(stored?.version, `${SETTINGS_KEY} is versioned`).toBe(2);
   expect(typeof stored?.zoom, 'zoom is stored as a number').toBe('number');
   expect(tenth(Number(stored?.zoom))).toBe(tenth(level));
 

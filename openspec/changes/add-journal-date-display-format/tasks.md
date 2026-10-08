@@ -108,12 +108,12 @@ BDD-команда: `node --require ./scripts/windows-user-info-shim.cjs --impor
 
 ## 3. Соседние suites против регрессии
 
-- [ ] 3.1 Точечные соседи: `pnpm test tests/unit/desktop-cli-runtime.test.ts` (payload-schema не
+- [x] 3.1 Точечные соседи: `pnpm test tests/unit/desktop-cli-runtime.test.ts` (payload-schema не
       принимает journal.open c display; если fixture шлёт display — правка fixture по новому протоколу
       с транскриптом), `pnpm test tests/unit/session-codec.test.ts`, `pnpm test tests/unit/rich-roundtrip.test.ts`,
       `pnpm test tests/unit/editor-keymap.test.ts`; e2e-файлы rich-save-boundary/autosave/session-restore —
       прогон всех файлов `tests/e2e/` целиком в 3.2.
-- [ ] 3.2 Полные наборы: `pnpm test` (единственный разрешённый красный — парсерный оракул),
+- [x] 3.2 Полные наборы: `pnpm test` (единственный разрешённый красный — парсерный оракул),
       `pnpm test:e2e`, `pnpm test:bdd`, `pnpm build:desktop && pnpm package:desktop && pnpm test:desktop`
       (packaged smoke + cross-shell byte-exact обязательно после правок renderer'а).
 
