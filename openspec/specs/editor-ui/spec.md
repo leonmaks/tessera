@@ -99,7 +99,7 @@ character edit SHALL change persisted content only at the caret.
 - **AND** the stored block document SHALL NOT have gained or lost structural nodes during the round-trip
 
 ### Requirement: Local editor provides usable page and tree controls
-Users SHALL create, rename, search and navigate pages, select and move blocks, collapse/expand descendants, download page Markdown and undo/redo session edits.
+Users SHALL create, rename, search and navigate pages, select and move blocks, collapse/expand descendants, download page Markdown and undo/redo session edits. Rename applies to ordinary pages: a journal day page has an auto-generated title and is not a rename target — the editor offers no editable title control for it, and a semantic rename of a journal day page SHALL be rejected by the graph worker without a graph change (see `tasks-journals`). Editor snapshots SHALL identify a journal day page with its canonical date so consumers can render the read-only title without a second authority.
 
 Collapse/expand SHALL remain local interface state and SHALL NOT be written to the authoritative graph or synchronized through graph transactions. This is the explicitly accepted product deviation `TESSERA-LOCAL-COLLAPSE` from DB-Logseq.
 
@@ -112,6 +112,18 @@ Collapse/expand SHALL remain local interface state and SHALL NOT be written to t
 - **GIVEN** two saved pages
 - **WHEN** the user selects a page in navigation
 - **THEN** its ordered blocks SHALL be displayed and editable
+
+#### Scenario: Renaming a journal day page is rejected
+- **GIVEN** an open journal day page
+- **WHEN** a rename intention targets that page through the semantic command boundary
+- **THEN** the request SHALL be rejected with an actionable reason
+- **AND** the stored page title and revision SHALL be unchanged
+
+#### Scenario: Snapshot marks the journal day page
+- **GIVEN** an editor snapshot containing a journal day page for canonical date D
+- **WHEN** a consumer inspects that page entry
+- **THEN** the entry SHALL expose that the page is a journal day with date D
+- **AND** a non-journal page entry SHALL carry no journal date
 
 ### Requirement: Failed saves remain visible and recoverable
 The editor SHALL display pending, saved and failed save states. Stale writes SHALL be rejected before mutation and SHALL retain the draft for explicit retry after authoritative reload.

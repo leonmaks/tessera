@@ -300,7 +300,27 @@ ACTIVE_PHASE: 04
 # fixme skip; pnpm test:bdd 115 scenarios / 420 steps; pnpm test:property 32; packaged desktop 16 passed;
 # typecheck clean; check:specs OK (21 capabilities); check:boundaries OK; openspec validate --all --strict
 # 23/0; openspec status 4/4. POST review and pnpm phase:post must pass before archive.
-PHASE_STATUS: VERIFICATION
+# PHASE_STATUS: HANDOFF_REQUIRED — `add-journal-date-display-format` was archived on 2026-10-09 after a
+# green machine phase:post (GATE_STATUS: PASS booked fresh: fail-closed --post proof 'missing post review
+# report' taken BEFORE booking, then PASS after) and a fresh read-only POST PASS (empty mustFix, honest
+# tier-2 self-attestation, archiveAllowed: true; all ten reviewedArtifacts hashes independently recomputed
+# and matched byte-for-byte by both the reviewer and the implementing session); see
+# openspec/changes/archive/2026-10-09-add-journal-date-display-format/evidence/post-implementation-gate.json.
+# The tasks-journals spec absorbed +1 added / ~1 modified / →1 renamed and editor-ui ~1 modified — every
+# requirement block verified byte-verbatim against the deltas before commit (old FROM header absent, TO
+# header present exactly once); final openspec validate --all --strict 22 passed / 0 failed (length INFOs
+# informational only). Fresh re-measurements at HEAD 14d14db: pnpm test:parity 35/1-oracle, pnpm verify
+# chain clean to the unit stage where the ONLY failure is the permitted parser oracle (363 passed / 1);
+# one load-induced phase-quality-gate unit flake under parallel load was root-caused and registered in the
+# evidence (§5) with isolated 16/16 and full-run green controls. The carrier closed TESSERA-JOURNAL-ISO-TITLE
+# in the ledger and gained only the named L3j carve-out row in the matrix; no new parity evidence was created.
+# Operator decision 2026-10-09 for the live graph: the six empty legacy-title day pages are NOT deleted —
+# they will be normalized by the shipped lazy repair when opened (no raw-graph-write route was used or needed).
+# ACTIVE_CHANGE still names the archived change, so the end-of-roadmap terminal FAIL state resumes
+# (check:phase-gate reports the active change as no longer living under openspec/changes/) — the expected
+# terminal state per the established rule, unrepaired. The archived gate reports keep their pre-archive
+# artifact paths per the fix-rich carrier precedent.
+PHASE_STATUS: HANDOFF_REQUIRED
 # BASE_COMMIT is the planning-set commit of this carrier — the newest commit predating any implementation edit;
 # every implementation edit stays inside the union of the two scope sections below relative to it (checked over
 # commits, index, worktree and untracked files by scripts/phase-quality-gate.mjs).
