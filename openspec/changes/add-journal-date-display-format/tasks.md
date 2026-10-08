@@ -119,10 +119,10 @@ BDD-команда: `node --require ./scripts/windows-user-info-shim.cjs --impor
 
 ## 4. Доказательства и документы
 
-- [ ] 4.1 Транскрипты §1–§3 (красные и зелёные, включая count-provenance-замер @journal 2/14 из
+- [x] 4.1 Транскрипты §1–§3 (красные и зелёные, включая count-provenance-замер @journal 2/14 из
       планирования) в `evidence/implementation-run-<дата>.md`; критичные внутри файла, не только %TEMP%.
       Verify: файл содержит команды+выводы каждого замера.
-- [ ] 4.2 `docs/VERIFICATION-LEDGER.md`: product-decision-строка `TESSERA-JOURNAL-ISO-TITLE`
+- [x] 4.2 `docs/VERIFICATION-LEDGER.md`: product-decision-строка `TESSERA-JOURNAL-ISO-TITLE`
       (операторское решение 2026-10-08: автогенерируемый read-only ISO-заголовок дня + настраиваемая
       презентация; явная отмена прежнего прецедента «persisted journal titles NOT rewritten» с причиной);
       регистрация девиации от DB-Logseq (locale-named journal pages) в `docs/COMPATIBILITY-MATRIX.md`
