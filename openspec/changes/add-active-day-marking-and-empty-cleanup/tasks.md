@@ -84,7 +84,7 @@ add-journal-date-display-format` (терминальное состояние п
 
 ## 1. Красная базовая линия: поведение раньше кода
 
-- [ ] 1.1 BDD уровня команд (`tests/bdd/features/journal.feature` + `tests/bdd/steps/journal.steps.ts`;
+- [x] 1.1 BDD уровня команд (`tests/bdd/features/journal.feature` + `tests/bdd/steps/journal.steps.ts`;
       harness этого файла двигает `createEditorRuntime` напрямую, поэтому здесь закрепляется контракт
       смысловых команд, а не триггеры рендерера): «Removing an empty journal day is one operation and one undo
       restores it», «A day that still has blocks survives removal», «A removal targeting an ordinary page is
@@ -105,11 +105,20 @@ add-journal-date-display-format` (терминальное состояние п
       выполнена.
       Verify: `node --require ./scripts/windows-user-info-shim.cjs --import tsx ./node_modules/@cucumber/cucumber/bin/cucumber.js --config cucumber.mjs --tags=@journal`
       и тот же прогон с `--tags=@editor` (≥1 scenario)
-- [ ] 1.2 BDD outliner (`tests/bdd/features/outliner.feature` + `tests/bdd/steps/outliner.steps.ts`; новый
+      Замер (красный): `@journal` → `.tmp/bdd-journal-red.txt` = `8 scenarios (4 passed, 4 failed)` /
+      `62 steps (45 passed, 13 skipped, 4 failed)`; `@editor` → `.tmp/bdd-editor-red.txt` =
+      `4 scenarios (4 failed)` / `31 steps (15 passed, 12 skipped, 4 failed)`. Полный набор до реализации —
+      `.tmp/bdd-full-red.txt` = `126 scenarios (115 passed, 11 failed)`. Зелёный (задача 2.6):
+      `.tmp/bdd-journal-green.txt` = `8 scenarios (8 passed)`, `.tmp/bdd-editor-green.txt` =
+      `4 scenarios (4 passed)` — ненулевой `scenarios` в каждом transcript.
+- [x] 1.2 BDD outliner (`tests/bdd/features/outliner.feature` + `tests/bdd/steps/outliner.steps.ts`; новый
       сценарий получает сценарный тег `@outliner` по правилу 1.1): сценарий
       «Remove a page and its blocks as one operation» + «one undo restores the page subtree».
       Verify: та же команда с `--tags=@outliner` (≥1 scenario)
-- [ ] 1.3 Unit worker-красные (`tests/unit/editor-runtime.test.ts` — расширить существующие таблицы команд):
+      Замер: красный `.tmp/bdd-outliner-red.txt` = `3 scenarios (3 failed)` / `22 steps (7 passed,
+      12 skipped, 3 failed)`; зелёный `.tmp/bdd-outliner-green.txt` = `3 scenarios (3 passed)` /
+      `22 steps (22 passed)`.
+- [x] 1.3 Unit worker-красные (`tests/unit/editor-runtime.test.ts` — расширить существующие таблицы команд):
       (a) `block.content.settle` пустым документом на листе → блок удалён, revision +1, `undo` возвращает его
           на прежнее место; (b) settle непустым документом → содержимое сохранено как `block.content.set`;
       (c) settle пустым документом блока с ребёнком → блок жив, стал пустым, ребёнок сохранил parent и order;
@@ -124,15 +133,25 @@ add-journal-date-display-format` (терминальное состояние п
           отклонена с причиной, revision не двигается (D9: пустота, которую нельзя вычислить, не считается
           пустой).
       Verify: `pnpm test tests/unit/editor-runtime.test.ts`
-- [ ] 1.4 Unit outliner-красные (`tests/unit/outliner.test.ts`): `deletePage` снимает страницу и все её блоки с
+      Замер: красный `.tmp/unit-editor-runtime-red.txt` = `Tests 9 failed | 5 passed (14)` — отказы по
+      правильной причине (команда `block.content.settle` ещё не обрабатывается, `page.delete` отклоняется
+      схемой, `journal.open` возвращает мёртвую страницу); зелёный после 2.3 —
+      `.tmp/unit-worker-green2.txt` = `Tests 14 passed (14)`, а после добавления кейсов 3.1a —
+      `.tmp/unit-worker-green3.txt` = `Tests 16 passed (16)`.
+- [x] 1.4 Unit outliner-красные (`tests/unit/outliner.test.ts`): `deletePage` снимает страницу и все её блоки с
       живого уровня, чужая страница не затронута, таргет-блок отклоняется без изменения графа, один `undo`
       восстанавливает страницу с UUID/parent/order.
       Verify: `pnpm test tests/unit/outliner.test.ts`
-- [ ] 1.5 Property-красные (`tests/property/outliner-invariants.test.ts`): для случайных деревьев —
+      Замер: красный `.tmp/unit-outliner-red.txt` = `Tests 3 failed | 4 passed (7)`; зелёный
+      `.tmp/unit-outliner-green.txt` = `Tests 7 passed (7)`.
+- [x] 1.5 Property-красные (`tests/property/outliner-invariants.test.ts`): для случайных деревьев —
       `deletePage(uuid)` ⇒ ни страница, ни её блоки не резолвятся живыми; `undo` даёт идентичную живую
       проекцию до удаления; блоки чужих страниц побитово не изменились. Существующие инварианты не ослабляются.
       Verify: `pnpm test:property`
-- [ ] 1.6 e2e-красные (`tests/e2e/journal.spec.ts`): ячейка открытого дня имеет `aria-current="date"` и класс
+      Замер: красный `.tmp/property-red.txt` = `Test Files 1 failed | 15 passed (16)` /
+      `Tests 1 failed | 32 passed (33)`; зелёный `.tmp/property-green.txt` = `Tests 33 passed (33)` —
+      ни один существующий инвариант не удалён и не ослаблен.
+- [x] 1.6 e2e-красные (`tests/e2e/journal.spec.ts`): ячейка открытого дня имеет `aria-current="date"` и класс
       активной даты, соседние ячейки — нет; «сегодня» сохраняет собственный признак при открытом другом дне
       (существующий клик-пин `.cal-day.is-today` остаётся без изменений — по D6 признак `is-today` сохраняется,
       поэтому новый контракт его не аннулирует; добавляется отдельный новый пин на `is-active`/`aria-current`);
@@ -161,27 +180,58 @@ add-journal-date-display-format` (терминальное состояние п
       с текстом и уже тогда проверять две различные живые страницы; красная причина и зелёный прогон — в
       evidence.
       Verify: `pnpm build:desktop && pnpm test:e2e tests/e2e/journal.spec.ts`
-- [ ] 1.7 Desktop-красный (`tests/desktop/close-autosave.spec.ts`): закрытие окна при открытом дне с
+      Замер (красный): `tests/e2e/journal.spec.ts` → `.tmp/e2e-journal-red.txt` = `8 failed / 6 passed
+      (4.8m)`; четыре файла набора (`journal`, `editor`, `autosave`, `session-restore`) →
+      `.tmp/e2e-settle-red.txt` = `9 failed / 1 skipped / 13 passed (6.4m)` (skip — предсуществующий skip
+      backlink-панели). Красная цитата переставленного предсуществующего пина снята отдельным прогоном
+      `.tmp/e2e-repin-red.txt`: прежняя (f8264b0) редакция `calendar navigates between days…`,
+      воспроизведённая против реализации, даёт `expect(created).toHaveLength(2)` →
+      `Expected length: 2 / Received length: 1` (первый пустой день удалён при уходе — новый контракт), тогда
+      как наполненный текстом вариант того же пина зелёный и до, и после
+      (`.tmp/e2e-journal-repoint-green.txt` = `1 passed`).
+      Замер (зелёный, после 2.4/2.5): `.tmp/e2e-settle-green3.txt` = `25 passed / 1 skipped (2.6m)` — тот же
+      набор файлов. Промежуточный `.tmp/e2e-settle-green.txt` (`3 failed / 1 skipped / 21 passed`) замером §2
+      не считается: он шёл параллельно с правками продукта (vite отдаёт исходники) и послужил диагностикой
+      трёх дефектов, каждый из которых закрыт пином (реестр — в §4 evidence).
+- [x] 1.7 Desktop-красный (`tests/desktop/close-autosave.spec.ts`): закрытие окна при открытом дне с
       очищенным блоком НЕ удаляет ни блок, ни страницу (Non-Goal cleanup на закрытии закрепляется пином),
       состояние восстанавливается.
       Verify: `pnpm build:desktop && pnpm package:desktop && pnpm test:desktop`
+      Замер: первая в истории execution-проверка этого пина упала по причине харнесса (substring-матч
+      `getByRole('button', { name: 'Журнал' })` дал strict-mode нарушение на ячейках календаря; шаг также
+      предполагал, что `journal.open` создаёт первый блок, и стирал лист через `fill('')`). После починки на
+      штатные якоря — `.tmp/desktop-journal-red2.txt` = `1 passed`. Поведенческий красный для этого пина
+      получить нельзя (cleanup на закрытии отсутствует по решению оператора), поэтому зубы проверены
+      мутацией: close-хэндлер переключён `flush()` → `flush('leave')`, пин краснеет ровно на месте Non-Goal
+      («на закрытии не удаляется ни блок, ни страница», `toHaveCount(2)` → получено `1`,
+      `.tmp/desktop-journal-mutation-red.txt`); мутация откачена, бандл пересобран, пин зелёный в полном
+      desktop-прогоне §3.2. Подробности — §1.7 evidence.
 
 ## 2. Причина зафиксирована, минимальная правка (D1–D9)
 
-- [ ] 2.1 Протокол (`packages/domain/src/editor-protocol.ts`): ветки
+- [x] 2.1 Протокол (`packages/domain/src/editor-protocol.ts`): ветки
       `{ kind: 'block.content.settle', uuid, document }` и `{ kind: 'page.delete', uuid }` в
       `editorCommandSchema`. Иных изменений схем (снимок, reply) нет.
       Verify: `pnpm typecheck && pnpm test tests/unit/editor-authority.test.ts`
-- [ ] 2.2 Outliner (`packages/outliner/src/index.ts`): метод `deletePage(uuid)` — живой page-guard (иначе
+      Замер: `pnpm typecheck` чист (`.tmp/typecheck-impl.txt`, после финальных правок —
+      `.tmp/typecheck-impl4.txt`); `editor-authority` в составе соседского прогона
+      `.tmp/unit-journal-neighbors.txt` = `Test Files 4 passed (4)` / `Tests 14 passed (14)`
+      (`journals`, `journal-runtime`, `semantic-services`, `editor-authority`). Диф файла — ровно две
+      ветки дискриминаторного union (`git diff --stat`: `packages/domain/src/editor-protocol.ts | 2 +`).
+- [x] 2.2 Outliner (`packages/outliner/src/index.ts`): метод `deletePage(uuid)` — живой page-guard (иначе
       ошибка), одна `mutate`, страница + все блоки с `page === uuid` помечаются удалёнными (D4).
       Verify: `pnpm test tests/unit/outliner.test.ts && pnpm test:property`
-- [ ] 2.3 Worker (`packages/graph-worker/src/editor-runtime.ts`): кейс `block.content.settle` (лист +
+      Замер: `.tmp/unit-outliner-green.txt` = `Tests 7 passed (7)`; `.tmp/property-green.txt` =
+      `Tests 33 passed (33)`.
+- [x] 2.3 Worker (`packages/graph-worker/src/editor-runtime.ts`): кейс `block.content.settle` (лист +
       `documentToPlainText().trim()` пуст → `deleteBlock`, иначе `updateBlockDocument`; отсутствующий блок →
       no-op; документ не парсится → отклонение без удаления, D9/(i)) и кейс `page.delete` (не день → ошибка;
       живые блоки остались → no-op; иначе `deletePage`) — обе
       операции остаются одной транзакцией с `operationId` запроса; фильтр `:outliner/deleted` в
       `journalPageForDate` (D5).
       Verify: `pnpm test tests/unit/editor-runtime.test.ts && pnpm test tests/unit/journals.test.ts && pnpm test tests/unit/journal-runtime.test.ts && pnpm test tests/unit/semantic-services.test.ts`
+      Замер: `.tmp/unit-worker-green3.txt` = `Tests 16 passed (16)` (включая кейсы 3.1a);
+      `.tmp/unit-journal-neighbors.txt` = `Tests 14 passed (14)`.
 - [ ] 2.4 Рендерер, окончание правки (`apps/web/src/main.tsx`): ref редактируемого блока из `focus`; единый
       `finishEditing(blockId)` — взять итоговый документ из `pending` (`:67`), а если автосейв его уже забрал —
       из `committed` (`:74`); снять `pending`, пустой лист → `block.content.settle` в тихом
@@ -193,7 +243,13 @@ add-journal-date-display-format` (терминальное состояние п
       (`navigate`, `openJournal`, `hashchange`), в котором черновик редактируемого блока уходит через settle
       ДО команды перехода (D2); вычистка `pending`/`committed` по_uuid_ из answer-снимка.
       Verify: `pnpm test:e2e tests/e2e/editor.spec.ts tests/e2e/autosave.spec.ts`
-- [ ] 2.5 Рендерер, очистка дня и календарь (`apps/web/src/main.tsx`, `apps/web/src/style.css`): ref
+      Замер: `.tmp/e2e-settle-green3.txt` — `editor.spec.ts`: `ok 3 Ctrl+Enter commits and Enter keeps the
+      block`, `ok 4 collapse is renderer-local`, `ok 5 leaving an emptied leaf by activating another block
+      settles it like Ctrl+Enter`, `ok 6 background autosave of an erased draft keeps the block while the edit
+      is open` (+ предсуществующий skip backlink-панели); `autosave.spec.ts`: `ok 1 paused typing commits the
+      draft without any user action`, `ok 2 manual save after autosave coalesces into one revision`. Итог
+      набора: `25 passed / 1 skipped`.
+- [x] 2.5 Рендерер, очистка дня и календарь (`apps/web/src/main.tsx`, `apps/web/src/style.css`): ref
       `openedPageUuid`, заполняемый только при явном резолве перехода (хэш→страница, ответ `journal.open`,
       восстановление сессии), и effect-diff по нему → `page.delete` для предыдущей страницы дня с нулём живых
       блоков (после `flush('leave')`; первый проход ref пуст, fallback `pages[0]` кандидатом не считается —
@@ -201,13 +257,37 @@ add-journal-date-display-format` (терминальное состояние п
       `aria-current="date"` по `page?.journalDate` и CSS-правило после `.cal-day.is-today` (D6); курсор месяцев
       из effect по `page?.journalDate` вместо `setCalOffset(0)` в `openJournal` (D7).
       Verify: `pnpm build:desktop && pnpm test:e2e tests/e2e/journal.spec.ts`
-- [ ] 2.6 BDD-зелёный: сценарии 1.1–1.2 сходятся на реализации.
+      Замер: `.tmp/e2e-settle-green3.txt` = `25 passed / 1 skipped (2.6m)`, включая новые пины
+      `open journal day carries the active mark while today keeps its own sign`,
+      `calendar follows the month of the opened journal day`, `marking the open day and following its month
+      never touch the graph`, `erasing the only block and clicking another date removes the leaf and the empty
+      day`, `a day emptied after the background save finished is still removed on leave`,
+      `Ctrl+Enter removes the emptied leaf immediately and leaving removes the empty day`,
+      `reopening a removed day yields a fresh live canonical page`, `an ordinary page without blocks survives
+      being left`, `a journal day the user never opened is not a removal candidate`.
+      Отклонение от буквальной формулировки D7 (зарегистрировано, не ослабление): реактивный эффект строго по
+      `page?.journalDate` возвращал курсор в месяц открытого дня на КАЖДОМ фоновом снимке (poll
+      `client.reload()` каждые 2 с даёт новый объект снимка), из-за чего ручной переход на 53 месяца не
+      сходился; курсор переведён на идентичность резолва (`followedPage`-ref) плюс явный `setCalOffset` в
+      момент клика по дню. Красный/зелёный транскрипты дефекта и регрессионный пин
+      `stepping the calendar away from the open day survives a background graph revision`:
+      `.tmp/e2e-d7-red.txt` = `2 failed` (в т.ч. `open journal day…` — `открытый день не возвращает курсор в
+      свой месяц`, received `август 2031 г.`) и `.tmp/e2e-d7-green.txt` = `2 passed`.
+      Самоисправление при ревью собственного диффа: временный «багнутый» вариант для красной пары убрал и
+      явный `setCalOffset` из обработчика открытия дня, а возврат только эффекта его не восстановил —
+      кнопка «Сегодня» оставляла курсор в месяце последнего открытого дня вместо текущего. Строка возвращена,
+      добавлен регресс-пин `the Today button brings the cursor back to the current month from a far opened
+      day`, итоговые наборы перемерены серией C (см. 3.2 и evidence §3a).
+- [x] 2.6 BDD-зелёный: сценарии 1.1–1.2 сходятся на реализации.
       Verify: команды тегов `@journal`, `@editor` и `@outliner` из 1.1–1.2 (ожидание: все сценарии passed, в
       каждом transcript — ненулевой `scenarios`)
+      Замер: `8 scenarios (8 passed)` / `62 steps (62 passed)` (`.tmp/bdd-journal-green.txt`),
+      `4 scenarios (4 passed)` / `31 steps (31 passed)` (`.tmp/bdd-editor-green.txt`),
+      `3 scenarios (3 passed)` / `22 steps (22 passed)` (`.tmp/bdd-outliner-green.txt`).
 
 ## 3. Соседние suites против регрессии
 
-- [ ] 3.1 Точечные соседи (ожидаемое переставление пинов под новый контракт — с транскриптами):
+- [x] 3.1 Точечные соседи (ожидаемое переставление пинов под новый контракт — с транскриптами):
       `pnpm test tests/unit/editor-runtime.test.ts`, `pnpm test tests/unit/outliner.test.ts`,
       `pnpm test tests/unit/web-draft-boundary.test.ts`, `pnpm test tests/unit/editor-ui.test.ts`,
       `pnpm test tests/unit/editor-keymap.test.ts`, `pnpm test tests/unit/session-codec.test.ts`;
@@ -215,19 +295,52 @@ add-journal-date-display-format` (терминальное состояние п
       `stale-session`, `block-layout`, `zoom` — полный прогон `tests/e2e/` в 3.2. Если какой-либо пин
       «пустой блок остаётся на странице» станет красным, он переставляется как реализация нового контракта и
       регистрируется в evidence (не ослабляется).
-- [ ] 3.1a Гонки и каналы отказа закрепляются пином явно (не текстом): пустое содержимое сначала сохранено
+      Замер: `.tmp/unit-worker-green3.txt` = `Tests 16 passed (16)`, `.tmp/unit-outliner-green.txt` =
+      `Tests 7 passed (7)`, `.tmp/unit-neighbors-31.txt` = `Test Files 4 passed (4)` /
+      `Tests 32 passed (32)` (`web-draft-boundary`, `editor-ui`, `editor-keymap`, `session-codec`).
+      Ни один пин «пустой блок остаётся на странице» красным не стал: единственный предсуществующий пин,
+      которого касается новый контракт, — `calendar navigates between days…`, он переставлен и зарегистрирован
+      в §4 (красная цитата измерена отдельно). Полный прогон `tests/e2e/` — в 3.2.
+- [x] 3.1a Гонки и каналы отказа закрепляются пином явно (не текстом): пустое содержимое сначала сохранено
       autosave'ом, затем settle удаляет блок → revision +2 допустим, а `pending`/`committed` по удалённому
       uuid вычищены (Risks D2/D9); отказ cleanup не поднимает `failedSave`, а schema-отказ settle — поднимает
       (D9).
       Verify: соответствующие кейсы `pnpm test tests/unit/editor-runtime.test.ts` + e2e-прогон 1.6/2.4
-- [ ] 3.2 Полные наборы серийно: `pnpm test` (единственный разрешённый красный — парсерный оракул),
+      Замер: `.tmp/unit-worker-green3.txt` = `Tests 16 passed (16)` — кейсы
+      «settles content the background save already committed as a second transaction and stays idempotent»
+      (revision +2, `pending`/`committed` вычищены, повторный settle = no-op, `undo` возвращает лист) и
+      «separates the quiet graph-state rejection from the visible protocol rejection of a settle»
+      (повтор `page.delete` → отказ без `issues`; settle с лишним полем → `issues` есть, revision не
+      двигается). E2E-лег: тайминг-пин `a day emptied after the background save finished is still removed on
+      leave` и охранка `keep`-режима `background autosave of an erased draft keeps the block while the edit is
+      open` — оба зелёные в `.tmp/e2e-settle-green3.txt`.
+- [x] 3.2 Полные наборы серийно: `pnpm test` (единственный разрешённый красный — парсерный оракул),
       `pnpm test:e2e`, `pnpm test:bdd`, `pnpm test:property`,
       `pnpm build:desktop && pnpm package:desktop && pnpm test:desktop` (packaged smoke + cross-shell
       byte-exact обязательно после правок renderer'а).
+      Замер (серии прогонялись последовательно, `.tmp/full-*.txt`):
+      `pnpm test` = `Test Files 1 failed | 101 passed (102)` / `Tests 1 failed | 378 passed (379)` —
+      единственное падение `tests/parity/parser-references.test.ts` с
+      `UPSTREAM_PARSER_ORACLE_MISSING` (разрешённое); два падения
+      (`phase-quality-gate` git-fixture) из базовой линии планирования `planning-baseline.txt` были
+      окруженческими (git commit фикстуры) и здесь зелёные.
+      `pnpm test:bdd` = `126 scenarios (126 passed)` / `505 steps (505 passed)`.
+      `pnpm test:property` = `Test Files 16 passed (16)` / `Tests 33 passed (33)`.
+      `pnpm test:e2e` = `46 passed / 1 skipped` (skip — предсуществующий `test.fixme` wiki-link).
+      `pnpm build:desktop && pnpm package:desktop && pnpm test:desktop` = `17 passed` (packaged smoke +
+      cross-shell byte-exact после правок renderer'а + новый desktop-пин 1.7).
+      `pnpm test:parity` (замер 5.1) = `Test Files 1 failed | 16 passed (17)` /
+      `Tests 1 failed | 35 passed (36)` — то же единственное разрешённое падение оракула.
+      Итоговая серия C после самоисправления в 2.5 (эти строки считаются финальными; приведённые выше —
+      измерения промежуточных состояний): `pnpm typecheck` без `error TS` (`.tmp/typecheck-impl6.txt`),
+      `pnpm test:e2e` = `47 passed / 1 skipped` (`.tmp/full-e2e-final.txt`; +1 к прежнему счётчику — ровно
+      новый пин про кнопку «Сегодня»), `pnpm package:desktop` → свежий бандл
+      `dist/desktop/web/assets/index-DYeqZGj5.js` (`.tmp/full-package-final.txt`),
+      `pnpm test:desktop` = `17 passed` против этого бандла (`.tmp/full-desktop-final.txt`).
 
 ## 4. Доказательства и документы
 
-- [ ] 4.1 Транскрипты §1–§3 (красные и зелёные, с count-строками) в
+- [x] 4.1 Транскрипты §1–§3 (красные и зелёные, с count-строками) в
       `evidence/implementation-run-2026-10-09.md`; отдельно — перечень переставленных предсуществующих пинов
       с причиной и цитатой красного падения до правки; отдельно — реестр оговоренных carve-out'ов:
       идемпотентность `journal.open` («Journal lookup is idempotent … same UUID»,
@@ -236,7 +349,18 @@ add-journal-date-display-format` (терминальное состояние п
       датированный архивный путь `PROCESS_CONTROL_SCOPE` как предсказуемое падение гейта при архивации в
       другой день; легальность `revision +2` при гонке autosave/settle.
       Verify: файл содержит команды и выводы каждого замера и все три carve-out'а.
-- [ ] 4.2 `docs/VERIFICATION-LEDGER.md`: строка находки `TESSERA-EMPTY-BLOCK-AND-DAY-CLEANUP` (обнаружение —
+      Замер: `evidence/implementation-run-2026-10-09.md` — §1 (красные count-строки по слоям), §2 (зелёные,
+      включая пару дефект→регресс-пин для D7 с `.tmp/e2e-d7-red.txt`/`.tmp/e2e-d7-green.txt`), §3 (полные
+      наборы и вторая BDD-серия после починки харнесса desktop-пина), реестр переставленных пинов с
+      измеренной красной цитатой и реестр carve-out'ов (идемпотентность `journal.open`, `revision +2`,
+      cleanup на закрытии + dated archive path + формулировка идентичности курсора месяцев); §3a — итоговая
+      серия C после самоисправления (`.tmp/typecheck-impl6.txt`, `.tmp/full-e2e-final.txt` =
+      `47 passed / 1 skipped`, `.tmp/full-package-final.txt`, `.tmp/full-desktop-final.txt` = `17 passed`);
+      §6 отвечает на все одиннадцать non-critical находок PRE-ревью попытки №3 по порядку массива
+      `nonCriticalFindingsToRecordInEvidence` (в т.ч. регистрирует carve-out «Ctrl+Enter» из
+      `openspec/specs/editor-ui/spec.md:77-78` пунктом 6 реестра и подтверждает измерением косметику якорей,
+      которая не правится, потому что планирующий набор заморожен SHA-картой PRE).
+- [x] 4.2 `docs/VERIFICATION-LEDGER.md`: строка находки `TESSERA-EMPTY-BLOCK-AND-DAY-CLEANUP` (обнаружение —
       операторский TODO 2026-10-09: активная дата не подсвечивалась, пустые листья-блоки и пустые дни
       накапливались, команды удаления страницы не существовало, разрешение `:journal/date` не фильтровало
       мягко удалённые страницы) с красной базой, фиксом и перемеренными прогонами. Девиацией от upstream не
@@ -244,15 +368,49 @@ add-journal-date-display-format` (терминальное состояние п
       `docs/COMPATIBILITY-MATRIX.md` не перемаркируются (матрица правится только если POST-ревью потребует
       регистрационной строки).
       Verify: `pnpm check:specs` OK; diff ledger содержит новую строку, удалённых строк нет.
+      Замер: `pnpm check:specs` → `Specs: OK (21 capabilities)` (`.tmp/check-specs.txt`);
+      `git diff --numstat docs/VERIFICATION-LEDGER.md` → `2  0` (добавлены строка находки и пустая строка
+      разделителя, удалённых строк нет); `docs/COMPATIBILITY-MATRIX.md` не тронут — девиацией от upstream
+      находка не оформляется.
 
 ## 5. Parity-граница, полная проверка, гейты и архив
 
-- [ ] 5.1 `pnpm test:parity` — единственное падение `UPSTREAM_PARSER_ORACLE_MISSING`; test doubles не
+- [x] 5.1 `pnpm test:parity` — единственное падение `UPSTREAM_PARSER_ORACLE_MISSING`; test doubles не
       перемаркированы.
-- [ ] 5.2 `pnpm verify` — цепочка PASS кроме разрешённого оракула.
-- [ ] 5.3 `pnpm exec openspec validate --all --strict` — 0 errors (INFO о длине — только предсуществующие).
-- [ ] 5.4 `pnpm exec openspec status --change add-active-day-marking-and-empty-cleanup` → 4/4; флип
+      Замер: `.tmp/full-parity.txt` = `Test Files 1 failed | 16 passed (17)` /
+      `Tests 1 failed | 35 passed (36)`; падение — только `tests/parity/parser-references.test.ts` с
+      `UPSTREAM_PARSER_ORACLE_MISSING`. Марки `L1`/`L2`/`L3a`-… в `docs/COMPATIBILITY-MATRIX.md` и doubles в
+      `tests/parity/doubles/` не изменялись (`git status` по этим путям пуст).
+- [x] 5.2 `pnpm verify` — цепочка PASS кроме разрешённого оракула.
+      Замер (финальный прогон после серии C): `.tmp/verify-final.txt` — `Architecture boundaries: OK`,
+      `Specs: OK (21 capabilities)`, `GATE_STATUS: PASS`, typecheck без `error TS`,
+      `Test Files 1 failed | 101 passed (102)` / `Tests 1 failed | 378 passed (379)`; единственное падение —
+      `tests/parity/parser-references.test.ts` с `UPSTREAM_PARSER_ORACLE_MISSING` (разрешённый красный), из-за
+      него итоговый `pnpm verify` завершается с кодом 1 (`ELIFECYCLE Command failed with exit code 1`) — то же
+      состояние, что и базовая линия планирования. До финальной правки renderer'а тот же прогон давал
+      `.tmp/verify-impl.txt` с теми же счётчиками.
+- [x] 5.3 `pnpm exec openspec validate --all --strict` — 0 errors (INFO о длине — только предсуществующие).
+      Замер: `.tmp/validate-final.txt` = `Totals: 23 passed, 0 failed (23 items)` (прогон после последних
+      правок `tasks.md`); предупреждений 7 — все предсуществующие (`Change name should be kebab-case` у
+      заархивированных change'ей и `requirement text contains unusual characters`), новых нет. Промежуточные
+      прогоны серии: `.tmp/validate-impl-final.txt` = `23 passed, 0 failed` — прогон ДО исправления дубля
+      task-id `3.2` в `tasks.md` (он и дал предупреждение `Task ID "3.2" is duplicated`, зарегистрированное в
+      оговорке §3.1a); `.tmp/validate-final.txt` — прогон ПОСЛЕ правки, `23 passed, 0 failed` и без того
+      предупреждения.
+- [x] 5.4 `pnpm exec openspec status --change add-active-day-marking-and-empty-cleanup` → 4/4; флип
       `PHASE_STATUS: VERIFICATION` + только SHA-записи в gate-отчётах.
+      Замер: `.tmp/status-impl-final.txt` = `Progress: 4/4 artifacts complete` /
+      `All planning artifacts complete!`. Реализация и тесты зафиксированы коммитом
+      `d650c01ba975632669054224151e57b7bc482ce0`; `docs/phase-control/CURRENT_PHASE.md` переключён на
+      `PHASE_STATUS: VERIFICATION` с буком реальных SHA (планинг `f526e5f`, handoff `6001447`, FAIL попытки
+      №1 `7f8635e`, FAIL попытки №2 `82f3128`, PRE PASS вместе с флипом в IMPLEMENTATION `f8264b0`,
+      реализация и тесты `d650c01`) и финальными счётчиками. Оговорка честности: первая версия этого бука
+      содержала три выдуманных SHA из скомпрессированного саммари (`43b7d22`, `9a4128c`, `6086600`) — они
+      проверены `git log` как несуществующие и заменены на фактические до коммита.
+      В `evidence/pre-implementation-gate.json` и обоих FAIL-отчётах попыток №1–№2 после букинга не
+      менялось ничего (машинный отчёт пишется гейтом, FAIL-отчёты неизменяемы по standing rule); стоячее
+      правило 0.3 ограничивает пост-букинг-правки SHA-записями `CURRENT_PHASE.md`/`tasks.md`, чем и
+      ограничивается этот шаг — текстовые вердикты PRE не изменялись.
 - [ ] 5.5 Свежее read-only POST-ревью (tier ≥ REVIEW_MODEL, fresh-read-only) + `pnpm phase:post` PASS.
 - [ ] 5.6 Архив + побайтовая сверка синхронизированных требований (tasks-journals: 2 ADDED; editor-ui: 1 ADDED;
       outliner: 1 ADDED) + финальный `openspec validate --all --strict` 22/0 (change уходит в archive).
