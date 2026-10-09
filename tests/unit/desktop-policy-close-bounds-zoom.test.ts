@@ -83,3 +83,39 @@ it('keeps the existing renderer and export policies exported beside the new ones
   expect(trustedRenderer('https://app/', true)).toBe(false);
   expect(markdownDownloadOptions('note.md', 'blob:tessera://app/uuid', true)?.defaultPath).toBe('note.md');
 });
+
+// Red baseline for add-journal-and-pages-navigation (tasks 1.2): trustedRenderer must trust exactly
+// the closed route table of design D2 and nothing wider. Every acceptance is paired with the
+// malformed spelling beside it, because a prefix rule would pass the whole left column while also
+// handing the shell a catch-all document. The two expectations above and the `index.html#page`
+// expectation in desktop-lifecycle.test.ts stay as they are — the route is never derived from a
+// fragment, so the fragment policy is unchanged rather than widened.
+const routedUuid = '018f3c2e-7b9a-7a51-9c6f-4f7bd2f3c1aa';
+
+it('trusts every first-party route address of the closed table', () => {
+  expect(trustedRenderer('tessera://app/', true)).toBe(true);
+  expect(trustedRenderer('tessera://app/journal', true)).toBe(true);
+  expect(trustedRenderer('tessera://app/journal/2026-10-26', true)).toBe(true);
+  expect(trustedRenderer('tessera://app/pages', true)).toBe(true);
+  expect(trustedRenderer(`tessera://app/pages/${routedUuid}`, true)).toBe(true);
+});
+
+it('refuses malformed routes beside each accepted shape', () => {
+  expect(trustedRenderer('tessera://app/journal/2026-1-5', true)).toBe(false);
+  expect(trustedRenderer('tessera://app/journal/2026-13-45', true)).toBe(false);
+  expect(trustedRenderer('tessera://app/journal/2026-10-26/extra', true)).toBe(false);
+  expect(trustedRenderer('tessera://app/pages/x', true)).toBe(false);
+  expect(trustedRenderer('tessera://app/pages/not-a-uuid', true)).toBe(false);
+  expect(trustedRenderer('tessera://app/Journal', true)).toBe(false);
+  expect(trustedRenderer('tessera://app/journal/../etc', true)).toBe(false);
+});
+
+it('keeps query strings, foreign origins and non-main frames refused on a route address', () => {
+  expect(trustedRenderer('tessera://app/index.html?next=//evil', true)).toBe(false);
+  expect(trustedRenderer('tessera://app/journal/2026-10-26?next=//evil', true)).toBe(false);
+  expect(trustedRenderer('https://app/journal', true)).toBe(false);
+  expect(trustedRenderer('tessera://app.evil/journal', true)).toBe(false);
+  expect(trustedRenderer('tessera://evil@app/journal', true)).toBe(false);
+  expect(trustedRenderer('tessera://app:80/journal', true)).toBe(false);
+  expect(trustedRenderer('tessera://app/journal/2026-10-26', false)).toBe(false);
+});

@@ -63,7 +63,7 @@ env-gate, а не как совместимость.
 
 ## 1. Красная базовая линия: поведение раньше кода
 
-- [ ] 1.1 `tests/unit/app-routes.test.ts` — грамматика D1/D2: `parseRoute('/journal/2026-10-26')`
+- [x] 1.1 `tests/unit/app-routes.test.ts` — грамматика D1/D2: `parseRoute('/journal/2026-10-26')`
       → `{kind:'journal-day',date:'2026-10-26'}`, `hrefFor` того же маршрута =
       `/journal/2026-10-26` (пункт 1 постановки), `/journal` ↔ `journal-feed`, `/`,
       `/index.html`; отказы: `/journal/2026-1-5`, `/journal/2026-13-45`, `/journal/%32026`,
@@ -71,8 +71,10 @@ env-gate, а не как совместимость.
       сценарии «Day link exposes its canonical path» (форма адреса) и «Invalid date address resolves
       to no day» (адрес не даёт ни дня, ни транзакции).
       Verify: `pnpm test tests/unit/app-routes.test.ts` (красный: модуля нет)
-      Замер:
-- [ ] 1.2 `tests/unit/desktop-policy-close-bounds-zoom.test.ts` — allowlist D4: принимаются
+      Замер: красный по нужной причине — `Error: Cannot find module
+      '../../packages/domain/src/routes.js'`, `Test Files 1 failed (1)`, `Tests no tests`, exit 1.
+      Транскрипт — `evidence/implementation-run-2026-10-10.md` (§1, 1.1).
+- [x] 1.2 `tests/unit/desktop-policy-close-bounds-zoom.test.ts` — allowlist D4: принимаются
       `tessera://app/`, `/index.html`, `/journal`, `/journal/2026-10-26`, `/pages`,
       `/pages/<uuid>`; отвергаются `/journal/2026-1-5`, `/pages/x`, `/Journal`, `/journal/../etc`,
       `/index.html?next=//evil`, `https://app/journal`, `tessera://app.evil/journal`. Отказы
@@ -82,8 +84,12 @@ env-gate, а не как совместимость.
       lifecycle-файла про `index.html#page`: маршрут из fragment не выводится, а нынешнее отношение
       политики к fragment сохраняется (D4).
       Verify: `pnpm test tests/unit/desktop-policy-close-bounds-zoom.test.ts`
-      Замер:
-- [ ] 1.3 `tests/bdd/features/journal-navigation.feature` (тег `@journal-navigation`) —
+      Замер: `Tests 1 failed | 11 passed (12)`; пал именно положительный случай маршрута
+      (`expected false to be true` на `trustedRenderer('tessera://app/journal', true)`), пары
+      отказов зелёны, потому что политика сегодня и так fail-closed. Правка файла — только
+      добавления (`git diff --numstat` → `36 0`); закреплённые `:82`/`:83` и
+      `desktop-lifecycle.test.ts:4` не изменялись и прошли.
+- [x] 1.3 `tests/bdd/features/journal-navigation.feature` (тег `@journal-navigation`) —
       observable-поведение ленты D6: дни с блоками показаны по убыванию даты, пустой день в ленте
       отсутствует, реальная страница с блоками в ленту не попадает, чтение ленты не меняет
       ревизию графа; виртуальное дерево D6: корневые блоки под своим днём, вложенная группа
@@ -97,8 +103,13 @@ env-gate, а не как совместимость.
       по росту revision ровно на одну операцию. Единственный писатель графа остаётся воркером
       (`packages/graph-worker`), UI-слой не получает второй авторитет.
       Verify: `pnpm test:bdd --tags @journal-navigation` (красный)
-      Замер:
-- [ ] 1.4 `tests/e2e/navigation.spec.ts` — `<a>`-навигация D3/D7: ссылка дня имеет ровно
+      Замер: `16 scenarios (1 passed, 15 failed)`, `107 steps (68 passed, 24 skipped, 15 failed)`;
+      все 15 провалов — `ERR_MODULE_NOT_FOUND … apps\web\src\journal-views.js` (лента, производное
+      дерево и множество реальных страниц ещё не существуют). Модуль подключается лениво
+      (`await import`), поэтому остальные фичи набора во время красной фазы не ломаются. Единственный
+      зелёный сценарий — «Renaming an ordinary page cannot capture a journal date identity»: это
+      закрепленный отказ воркера (`editor-runtime.ts:84-88`), он обязан остаться зелёным после §2.
+- [x] 1.4 `tests/e2e/navigation.spec.ts` — `<a>`-навигация D3/D7: ссылка дня имеет ровно
       `href="/journal/<дата>"`; клик по секции «Журнал» ведёт на `/journal`; `/pages` показывает
       навигатор реальных страниц с подлинными именами; `/pages/<uuid>` открывает редактируемую
       страницу; deep-link работает перезагрузкой документа; «назад/вперёд» восстанавливают экран и
@@ -109,19 +120,51 @@ env-gate, а не как совместимость.
       страницы рисует ленту, а не первую страницу снапшота; клик с модификатором (Ctrl) не
       проглатывается перехватом — этот случай исполним только здесь и не подменяется юнит-тестом.
       Verify: `pnpm test:e2e navigation.spec.ts` (красный)
-      Замер:
-- [ ] 1.5 `tests/desktop/client.spec.ts` — deep-link внутри Electron: загрузка окна на
+      Замер: прогон `pnpm test:e2e navigation.spec.ts --retries=0 --reporter=list` —
+      `8 failed / 1 passed (1.7m)`. Провалы — `element(s) not found` на `.journal-feed a.feed-day`,
+      `getByRole('link', { name: 'ЖУРНАЛ' })`, `nav[aria-label="Дерево страниц"]` и `.not-found`,
+      то есть на отсутствии маршрутизации. Оговорка про единственный зелёный прогон («a deep link …
+      survives a document reload»): он проходит по запасной выборке первой страницы
+      (`apps/web/src/main.tsx:105`) и SPA-fallback dev-сервера, а не по настоящему маршруту; задача
+      2.6 убирает резерв, после чего прогон обязан остаться зелёным уже по причине.
+- [x] 1.5 `tests/desktop/client.spec.ts` — deep-link внутри Electron: загрузка окна на
       `/journal/<дата>` отдаёт документ приложения с ассетами, handshake закрытия по-прежнему
       проходит (доверие рендерера на маршруте), выгрузка Markdown разрешена; неизвестный путь
       документом не раздаётся.
       Verify: `pnpm build:desktop` затем `pnpm test:desktop client.spec.ts`
-      Замер:
-- [ ] 1.6 Красная база зафиксирована: транскрипты 1.1–1.5 сняты до правок и содержат провалы по
+      Замер: `pnpm build:desktop` собрал шейл (`dist/desktop/web/index.html 0.34 kB`,
+      `assets/index-BzPfjbJC.css`, `assets/index-BuCXqlvB.js`) с абсолютными путями ассетов в
+      `index.html` — риск относительных путей из PRE-замечания подтверждён как отсутствующий.
+      `pnpm test:desktop client.spec.ts -g "route:"` — `3 failed`: навигация главного кадра на
+      `tessera://app/journal/<дата>` отвергается guard'ом (`apps/desktop/src/main.ts:115`), поэтому
+      документ на маршруте не появляется, а за ним падает и прогон handshake/экспорта. Третий прогон
+      вскрыл отдельный реальный пробел, который закрепляет дельта-сценарий «Query-carrying address is
+      refused»: `отказ обязан быть у каждого адреса, получено: 400, 400, 400, 400, 200, 400, 400` —
+      пятая позиция это `/index.html?next=//evil`, и сегодня `protocol.handle`
+      (`apps/desktop/src/main.ts:105-107`) раздаёт документ по адресу с query, потому что query вовсе
+      не участвует в решении.
+- [x] 1.6 Красная база зафиксирована: транскрипты 1.1–1.5 сняты до правок и содержат провалы по
       причине «нет маршрутизации» (не по инфраструктуре); ни один существующий assert не изменён,
       ни один тест не помечен skipped; имена новых файлов добавлены в `IMPLEMENTATION_SCOPE`
       сверкой `git status`.
       Verify: `pnpm test tests/unit/app-routes.test.ts`
-      Замер:
+      Замер: транскрипты — `evidence/implementation-run-2026-10-10.md` (§1); версии хоста замером
+      команды — `node --version` = `v24.21.0`, `pnpm --version` = `10.33.0`; контроль красной базы —
+      `Test Files 1 failed (1)` при `Cannot find module '../../packages/domain/src/routes.js'`.
+      `git diff --numstat` по изменённым тестовым файлам даёт нули удалённых строк (`77 0`, `36 0`),
+      skipped-флагов нет; `git status --porcelain` перечисляет ровно шесть путей
+      (`tests/unit/app-routes.test.ts`, `tests/unit/desktop-policy-close-bounds-zoom.test.ts`,
+      `tests/bdd/features/journal-navigation.feature`, `tests/bdd/steps/journal-navigation.steps.ts`,
+      `tests/e2e/navigation.spec.ts`, `tests/desktop/client.spec.ts`) — все под
+      `IMPLEMENTATION_SCOPE` (`tests/**`).
+      Две решения по букве грамматики, принятые при съёмке красной базы и зафиксированные здесь:
+      разбор таблицы закрыт и регистрозависим (`/Journal` не маршрут — иначе задача 1.2 теряет
+      смысл, а D4 требует, чтобы allowlist был ровно замыканием `parseRoute`), а каноническая дата
+      проверяется строже формы из `editor-protocol.ts:26` — совпадает `\d{4}-\d{2}-\d{2}` и это
+      реальный календарный день, иначе `/journal/2026-13-45` не мог бы быть отвергнут по требованию
+      задачи 1.1. Оба сужения уже пересмотрены в PRE (попытка №2, предпосылка про «тот же синтаксис»
+      читается как верхняя граница, а не как запрет сузить) и ни одного контрактного расширения не
+      производят.
 
 ### Покрытие сценариев дельт проверяющими задачами
 

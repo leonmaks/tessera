@@ -232,6 +232,83 @@ test('ownership: explicit existing graph reuses host and does not replace or ter
   } finally { await cleanup(app); await host.close(); }
 });
 
+// Red baseline for add-journal-and-pages-navigation (tasks 1.5): the shell serves the editor
+// document only for the closed first-party route table of design D2/D4, and renderer trust follows
+// exactly that table. Today `/journal/<date>` is neither routed nor trusted: the navigation guard
+// aborts the load and the close handshake stops answering. Every refusal beside an accepted address
+// is deliberate — a prefix rule would pass the whole journal tree and turn `/foreign.html` into a
+// first-party document too.
+test('route: a journal day address receives the editor document and its absolute assets', async () => {
+  const app = await launchApp();
+  try {
+    const page = await seed(app);
+    await page.getByRole('button', { name: 'Открыть сегодняшний день' }).click();
+    const iso = await page.locator('[data-journal-date]').getAttribute('data-journal-date');
+    expect(iso).toMatch(/^\d{4}-\d{2}-\d{2}$/);
+
+    await page.goto(`tessera://app/journal/${iso}`);
+    await expect(page.locator('[data-journal-date]')).toHaveAttribute('data-journal-date', iso!);
+    const assets = await page.evaluate(() => [...document.querySelectorAll('link[rel="stylesheet"], script[src]')].map(node => (node as HTMLLinkElement).href));
+    expect(assets.length, 'документ маршрута ссылается на собранные ассеты').toBeGreaterThan(0);
+    expect(assets.every(href => href.startsWith('tessera://app/assets/')), 'ассеты обязаны быть абсолютными первосторонними путями').toBe(true);
+    const statuses = await page.evaluate(async (urls: string[]) => Promise.all(urls.map(async url => (await fetch(url)).status)), assets);
+    expect(statuses, 'каждый ассет маршрута получен').toEqual(statuses.map(() => 200));
+
+    // Перезагрузка документа на маршруте — холодная загрузка шейла по этому адресу.
+    await page.reload();
+    await expect(page.locator('[data-journal-date]')).toHaveAttribute('data-journal-date', iso!);
+    expect(page.url()).toBe(`tessera://app/journal/${iso}`);
+  } finally { await cleanup(app); }
+});
+
+test('route: renderer trust at a route address keeps the close handshake and the Markdown export', async () => {
+  const app = await launchApp();
+  const output = join(mkdtempSync(join(tmpdir(), 'tessera-route-export-')), 'journal.md');
+  try {
+    const page = await seed(app);
+    await page.getByRole('button', { name: 'Открыть сегодняшний день' }).click();
+    const iso = await page.locator('[data-journal-date]').getAttribute('data-journal-date');
+    await page.goto(`tessera://app/journal/${iso}`);
+    await typeIntoBlock(page, 'Запись на маршруте дня');
+    await expect(page.getByRole('status')).toHaveText('Все изменения сохранены');
+
+    await app.evaluate(({ session }, path) => { session.defaultSession.once('will-download', (_event, item) => { item.setSavePath(path); }); }, output);
+    await page.getByRole('button', { name: 'Markdown' }).click();
+    await expect.poll(() => existsSync(output) && readFileSync(output, 'utf8'), { message: 'выгрузка Markdown разрешена на адресе маршрута' }).toContain('Запись на маршруте');
+
+    // Handshake закрытия читает ту же политику доверия: честный ответ рендерера на маршруте обязан
+    // привести к штатному выходу, а не к удержанию окна молчанием.
+    await absorbCloseNotices(app);
+    const closed = app.waitForEvent('close');
+    await app.evaluate(({ BrowserWindow }) => { BrowserWindow.getAllWindows()[0]!.close(); });
+    await closed;
+  } finally { await cleanup(app); }
+});
+
+test('route: unknown, malformed and query-carrying addresses are refused while routes get the document', async () => {
+  const app = await launchApp();
+  try {
+    const page = await seed(app);
+    const refusals = await page.evaluate(async (paths: string[]) => Promise.all(paths.map(async path => {
+      try { return (await fetch(path)).status; } catch { return 0; }
+    })), ['/foreign.html', '/journal/2026-1-5', '/journal/2026-13-45', '/journal/../etc', '/index.html?next=//evil', '/journal/2026-10-26?next=//evil', '/assets/missing.js']);
+    expect(refusals.every(status => status >= 400 || status === 0), `отказ обязан быть у каждого адреса, получено: ${refusals.join(', ')}`).toBe(true);
+
+    const served = await page.evaluate(async (paths: string[]) => Promise.all(paths.map(async path => {
+      const response = await fetch(path);
+      const body = await response.text();
+      return { status: response.status, type: response.headers.get('content-type'), csp: response.headers.get('content-security-policy'), nosniff: response.headers.get('x-content-type-options'), document: body.includes('id="root"') };
+    })), ['/', '/index.html', '/journal', '/journal/2026-10-26', '/pages', `/pages/${crypto.randomUUID()}`]);
+    for (const entry of served) {
+      expect(entry.status, 'первосторонний маршрут отдаёт документ').toBe(200);
+      expect(entry.type, 'документ маршрута подписан типом HTML').toContain('text/html');
+      expect(entry.csp, 'заголовки безопасности те же, что у базового адреса').toBeTruthy();
+      expect(entry.nosniff).toBe('nosniff');
+      expect(entry.document).toBe(true);
+    }
+  } finally { await cleanup(app); }
+});
+
 test('packaged: offline restart from path with spaces preserves UUIDs and revision', async () => {
   const dir = mkdtempSync(join(tmpdir(), 'Tessera packaged '));
   const install = join(dir, 'App with spaces'); cpSync(resolve('dist/releases/Tessera-win32-x64'), install, { recursive: true });
