@@ -345,7 +345,19 @@ ACTIVE_PHASE: 04
 # 420 steps passed.
 # No production edit is authorized until a fresh read-only PRE PASS is booked under this change and
 # `pnpm phase:pre` returns GATE_STATUS: PASS at PHASE_STATUS=PLANNING.
-PHASE_STATUS: PLANNING
+# PRE lifecycle for this carrier (all three attempts booked, no report edited after booking):
+# attempt #1 PRE FAIL (4 mustFix: settle/flush order, pages[0]-fallback cleanup candidate, non-existent
+# @editor/@outliner BDD selectors producing a falsely-green 0-scenario run, self-contradicting ADDED scenarios
+# in the tasks-journals delta) — evidence/pre-implementation-gate-attempt1-fail.md, repaired in 7f8635e;
+# attempt #2 PRE FAIL (1 mustFix: settling an editing pass must not depend on a draft still queued in `pending`,
+# because the 700 ms autosave drains it — plus a deterministic autosave-timing pin) —
+# evidence/pre-implementation-gate-attempt2-fail.md, repaired in 82f3128;
+# attempt #3 PRE PASS at HEAD 82f3128 — evidence/pre-implementation-gate.json (reviewerContext
+# fresh-read-only, honest Qwen-class tier-2 self-attestation, 13 fingerprinted artifacts), and
+# `pnpm phase:pre` → GATE_STATUS: PASS. Production edits are now authorized strictly inside the two scope
+# sections below; the eleven non-critical findings booked in the PRE report must be reflected in
+# evidence/implementation-run-2026-10-09.md rather than silently fixed.
+PHASE_STATUS: IMPLEMENTATION
 # BASE_COMMIT is the planning-set commit of this carrier — the newest commit predating any implementation edit;
 # every implementation edit stays inside the union of the two scope sections below relative to it (checked over
 # commits, index, worktree and untracked files by scripts/phase-quality-gate.mjs).

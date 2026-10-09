@@ -57,7 +57,7 @@ add-journal-date-display-format` (терминальное состояние п
 - [x] 0.2 Транскрипт планирующих замеров (BDD @journal, полный BDD, полный unit-набор) в
       `evidence/planning-baseline-2026-10-09.md` с дословными count-строками.
       Verify: файл содержит команду и count-строку каждого прогона.
-- [ ] 0.3 Свежее read-only PRE-ревью (tier ≥ REVIEW_MODEL, fresh-read-only, честная самоаттестация), букинг
+- [x] 0.3 Свежее read-only PRE-ревью (tier ≥ REVIEW_MODEL, fresh-read-only, честная самоаттестация), букинг
       `evidence/pre-implementation-gate.json` с SHA-256 замороженного планирующего набора + CURRENT_PHASE.md,
       затем `pnpm phase:pre` → GATE_STATUS: PASS и флип `PHASE_STATUS: IMPLEMENTATION` с обновлением только
       SHA-записей CURRENT_PHASE.md/tasks.md в отчётах (standing rule). Fail-closed контроль: до букинга
