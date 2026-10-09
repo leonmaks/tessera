@@ -13,6 +13,13 @@ app.setName('Tessera');
 if (process.env.TESSERA_USER_DATA) app.setPath('userData', resolve(process.env.TESSERA_USER_DATA));
 protocol.registerSchemesAsPrivileged([{ scheme: 'tessera', privileges: { standard: true, secure: true, supportFetchAPI: true, corsEnabled: true } }]);
 const root = fileURLToPath(new URL('.', import.meta.url));
+// DevTools is a debug surface, so the shipped shell keeps it off by design: the app menu carries the
+// entry only when asked for. TESSERA_DEVTOOLS=off|menu|open wins over the default (menu unpackaged,
+// off packaged); an unrecognised value falls back to the default instead of silently enabling.
+const devtoolsRequested = process.env.TESSERA_DEVTOOLS;
+const devtoolsMode = devtoolsRequested === 'off' || devtoolsRequested === 'menu' || devtoolsRequested === 'open'
+  ? devtoolsRequested
+  : app.isPackaged ? 'off' : 'menu';
 let window: BrowserWindow | undefined, host: EditorHost | undefined;
 let startupError = 'Graph runtime unavailable';
 let quitting = false, checkingClose = false;
@@ -123,11 +130,15 @@ else {
         { label: 'Увеличить масштаб', accelerator: 'CmdOrCtrl+=', click: () => { window?.webContents.send('tessera:zoom', { delta: 1 }); } },
         { label: 'Уменьшить масштаб', accelerator: 'CmdOrCtrl+-', click: () => { window?.webContents.send('tessera:zoom', { delta: -1 }); } },
         { label: 'Сбросить масштаб', accelerator: 'CmdOrCtrl+0', click: () => { window?.webContents.send('tessera:zoom', { delta: 0 }); } },
-        { role: 'togglefullscreen' }
+        { role: 'togglefullscreen' },
+        ...(devtoolsMode === 'off' ? [] : [{ label: 'Инструменты разработчика', role: 'toggleDevTools' as const }])
       ] }
     ]));
     try { host = await startEditorHost({ path: process.env.TESSERA_GRAPH_PATH || join(app.getPath('userData'), 'graphs/default/graph.sqlite'), workerEntry: new URL('./worker.mjs', import.meta.url) }); }
     catch (error) { startupError = `Не удалось открыть граф: ${String(error)}. Проверьте доступ к файлу или закройте приложение, уже открывшее этот граф.`; console.error('Tessera graph startup failed:', error); }
+    // 'open' is the only mode that shows the panel unasked, and only for an explicit operator
+    // request: a docked panel perturbs webContents geometry, which the desktop specs measure.
+    if (devtoolsMode === 'open') window.webContents.openDevTools();
     await window.loadURL('tessera://app/index.html');
   }).catch(error => { if (quitting || window?.isDestroyed()) { quitting = true; app.quit(); return; } console.error(error); dialog.showErrorBox('Tessera — ошибка запуска', String(error)); void (host?.close() ?? Promise.resolve()).finally(() => { quitting = true; app.quit(); }); });
 }
