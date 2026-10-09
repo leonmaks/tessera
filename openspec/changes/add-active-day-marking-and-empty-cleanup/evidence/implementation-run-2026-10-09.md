@@ -379,7 +379,7 @@ pages). Not registered as an upstream deviation; no compatibility-matrix level i
 | --- | --- | --- | --- |
 | 5.1 | `pnpm test:parity` | `Test Files 1 failed \| 16 passed (17)` / `Tests 1 failed \| 35 passed (36)`; падение — только `tests/parity/parser-references.test.ts` с `UPSTREAM_PARSER_ORACLE_MISSING`. Test doubles (`tests/parity/doubles/`) и уровни `docs/COMPATIBILITY-MATRIX.md` не перемаркированы | `.tmp/full-parity.txt` |
 | 5.2 | `pnpm verify` | `Architecture boundaries: OK`, `Specs: OK (21 capabilities)`, `GATE_STATUS: PASS`, `tsc -p tsconfig.json --noEmit` без `error TS`, `Test Files 1 failed \| 101 passed (102)` / `Tests 1 failed \| 378 passed (379)`. Единственное падение — тот же разрешённый оракул, поэтому вся цепочка завершается `ELIFECYCLE Command failed with exit code 1`: состояние совпадает с базовой линией планирования, красный не подавляется | `.tmp/verify-final.txt` |
-| 5.3 | `pnpm exec openspec validate --all --strict` | `Totals: 23 passed, 0 failed (23 items)`; 7 предупреждений — все предсуществующие (kebab-case у архивных change, «unusual characters» в существующих требованиях), новых нет | `.tmp/validate-final.txt` |
+| 5.3 | `pnpm exec openspec validate --all --strict` | `Totals: 23 passed, 0 failed (23 items)`; INFO-строк 9, все — «Requirement text is very long» в main-спеках, собственный change прошёл `✓` без предупреждений | `.tmp/validate-final.txt` |
 | 5.4 | `pnpm exec openspec status --change add-active-day-marking-and-empty-cleanup` | `Progress: 4/4 artifacts complete` / `All planning artifacts complete!` | `.tmp/status-impl-final.txt` |
 
 Реализация и тесты зафиксированы коммитом `d650c01ba975632669054224151e57b7bc482ce0` (реальные SHA ленты
@@ -449,9 +449,47 @@ Control-рекорд требует, чтобы находки попытки �
 11. **Provenance букинга** (attempt-1 в `7f8635e`, attempt-2 в `82f3128`, review попытки №3 на HEAD
     `82f3128`) и правило «при флипе обновляется только SHA-запись» — зафиксированы в tasks 5.4 и в §5 выше.
 
+## 6a. POST-ревью (task 5.5): попытка №1 FAIL → ремонт bookkeeping → попытка №2 PASS
+
+Попытка №1 — свежая строго read-only сессия на HEAD `899f5c1` (запрещённые к чтению PRE-артефакты она не
+открывала, заморозку доказывала git-блобами). Вердикт `POST FAIL`, `mustFix` из двух пунктов, оба — про
+bookkeeping, ни один про продукт:
+
+1. `node scripts/phase-quality-gate.mjs --post` падал ТРЕМЯ находками вместо одной: два `stale fingerprint`
+   (`tasks.md`, `docs/phase-control/CURRENT_PHASE.md`) внутри уже забуканного
+   `evidence/pre-implementation-gate.json` плюс `missing post review report`. Причина: flip-коммит тронул
+   control-файл, а стоячее правило требует обновить ровно эти две SHA-записи в существующих gate-отчётах.
+2. `tasks.md` оставлял `- [ ] 2.4`, хотя его же Замер-блок и текст VERIFICATION-флипа утверждали, что §2
+   закрыт целиком.
+
+Отчёт попытки №1 букован неизменяемым файлом `evidence/post-implementation-gate-attempt1-fail.md` и не
+правился. Ремонт — коммит `989c42c`: тик 2.4 с честным уточнением формулировки (имена функций
+`settleEditing`/`settleBlock`; у браузерного `hashchange` нет предшествующей команды, поэтому settle идёт на
+переходе резолва в том же effect) и ровно две SHA-записи в PRE-отчёте; после этого `--post` снова даёт ровно
+одну находку `missing post review report` (`.tmp/post-round1fix.txt`), то есть fail-closed состояние
+доказано, а POST-отчёт заранее не бронировался (каталог `evidence/` показан ревьюером: файла нет).
+
+Попытка №2 — новая свежая строго read-only сессия на HEAD `989c42c`: `POST PASS`, `mustFix: []`,
+`archiveAllowed: true` (с явной оговоркой «только по цепочке букинг → `pnpm phase:post` → архив»). Ревьюер
+сам снял: побайтовый дифф PRE-отчёта относительно `f8264b0` (изменено ровно два значения, а не три — этой
+цифрой он же поправил формулировку своего задания), независимый пересчёт sha256 по байтам worktree, scope по
+всем коммитам `f526e5f..HEAD` (30 путей, все в двух scope-секциях), pathspec-дифф защищённых путей (пусто),
+целость замороженного планинга относительно `82f3128`, authority-грепы в `apps/**` (no matches), тест-дифф
+(1064 добавления при 3 удалениях, все три объяснены и не содержат удалённых assert), ledger `2 0` при
+неприкосновенной матрице, `--audit` PASS и `--post` fail-closed, ровно один vitest-прогон
+(`tests/unit/editor-runtime.test.ts` = `Tests 16 passed (16)`), сверку четырёх финальных транскриптов.
+Его non-critical находки учтены: букирую отчёт попытки №1 (сделано), исправляю неверное описание замера 5.3
+(сделано — см. §5 выше: INFO-строк 9, все про длину требования в main-спеках), регистрирую отложенность
+cleanup для бренд-ссылки и расхождение именования владельца прохода (уже в реестре carve-out'ов и §6 п.1).
+
+Отпечатки артефактов POST-отчёт несёт собственные, переснятые реализующей сессией по байтам дерева после
+всех bookkeeping-правок; значение `scripts/phase-quality-gate.mjs` в payload попытки №2 было переписано
+ревьюером с искажением символа — забукано фактически измеренное
+(`15df525bed002a275eaf02124bc6958aa39619c9fe596130dc91b651d1cabe6c`), как и в PRE-букинге.
+
 ## 7. Что осталось до закрытия
 
-POST-ревью в свежем read-only контексте, `pnpm phase:post`, затем архив с побайтовой сверкой трёх дельт
-(`tasks-journals`: 2 ADDED; `editor-ui`: 1 ADDED; `outliner`: 1 ADDED) и финальный
-`openspec validate --all --strict`. Ожидается предсказуемое падение `PROCESS_CONTROL_SCOPE` из-за датированного
-архивного пути (carve-out №9) — оно регистрируется, а не обходится.
+Архив (task 5.6) с побайтовой сверкой трёх дельт (`tasks-journals`: 2 ADDED; `editor-ui`: 1 ADDED;
+`outliner`: 1 ADDED) и финальным `openspec validate --all --strict`. Ожидается предсказуемое падение
+`PROCESS_CONTROL_SCOPE` из-за датированного архивного пути (carve-out №4/№9) — оно регистрируется, а не
+обходится. `PHASE_STATUS` и `ARCHIVE_ALLOWED` в control-рекорде до зелёного `pnpm phase:post` не меняются.

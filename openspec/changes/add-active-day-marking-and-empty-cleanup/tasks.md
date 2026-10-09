@@ -397,9 +397,13 @@ add-journal-date-display-format` (терминальное состояние п
       `.tmp/verify-impl.txt` с теми же счётчиками.
 - [x] 5.3 `pnpm exec openspec validate --all --strict` — 0 errors (INFO о длине — только предсуществующие).
       Замер: `.tmp/validate-final.txt` = `Totals: 23 passed, 0 failed (23 items)` (прогон после последних
-      правок `tasks.md`); предупреждений 7 — все предсуществующие (`Change name should be kebab-case` у
-      заархивированных change'ей и `requirement text contains unusual characters`), новых нет. Промежуточные
-      прогоны серии: `.tmp/validate-impl-final.txt` = `23 passed, 0 failed` — прогон ДО исправления дубля
+      правок `tasks.md`); INFO-строк 9, все — `Requirement text is very long (>500 characters)` в main-спеках
+      (`compatibility-oracle` ×2, `desktop-cli-runtime` ×2, `editor-ui` ×3, `phase-quality-gates`,
+      `tasks-journals`); собственный change этого носителя прошёл строкой
+      `✓ change/add-active-day-marking-and-empty-cleanup` без единого предупреждения. Первичная формулировка
+      этого замера была неверной («предупреждений 7 … kebab-case/unusual characters») — находка POST-ревью
+      попытки №1; описание исправлено по факту измерения, сам замер не перезаписывался. Промежуточные прогоны
+      серии: `.tmp/validate-impl-final.txt` = `23 passed, 0 failed` — прогон ДО исправления дубля
       task-id `3.2` в `tasks.md` (он и дал предупреждение `Task ID "3.2" is duplicated`, зарегистрированное в
       оговорке §3.1a); `.tmp/validate-final.txt` — прогон ПОСЛЕ правки, `23 passed, 0 failed` и без того
       предупреждения.
@@ -413,11 +417,23 @@ add-journal-date-display-format` (терминальное состояние п
       реализация и тесты `d650c01`) и финальными счётчиками. Оговорка честности: первая версия этого бука
       содержала три выдуманных SHA из скомпрессированного саммари (`43b7d22`, `9a4128c`, `6086600`) — они
       проверены `git log` как несуществующие и заменены на фактические до коммита.
-      В `evidence/pre-implementation-gate.json` и обоих FAIL-отчётах попыток №1–№2 после букинга не
-      менялось ничего (машинный отчёт пишется гейтом, FAIL-отчёты неизменяемы по standing rule); стоячее
-      правило 0.3 ограничивает пост-букинг-правки SHA-записями `CURRENT_PHASE.md`/`tasks.md`, чем и
-      ограничивается этот шаг — текстовые вердикты PRE не изменялись.
-- [ ] 5.5 Свежее read-only POST-ревью (tier ≥ REVIEW_MODEL, fresh-read-only) + `pnpm phase:post` PASS.
+      Машинный `evidence/pre-implementation-gate.json` и оба FAIL-отчёта попыток №1–№2 по части вердиктов,
+      mustFix, preconditions и adjudication не изменялись никогда; отпечатки `tasks.md` и
+      `CURRENT_PHASE.md` в этом же отчёте обновлены стоячим правилом позже (коммит `989c42c`, подробности в
+      5.5) — это единственные разрешённые пост-букинг-правки.
+- [x] 5.5 Свежее read-only POST-ревью (tier ≥ REVIEW_MODEL, fresh-read-only) + `pnpm phase:post` PASS.
+      Замер: попытка №1 (свежая read-only сессия на HEAD `899f5c1`) вынесла `POST FAIL` с двумя mustFix —
+      отсутствие стоячего SHA-refresh в `evidence/pre-implementation-gate.json` и нетронутый чекбокс 2.4 при
+      забуканном замере §2; отчёт букается неизменяемым артефактом
+      `evidence/post-implementation-gate-attempt1-fail.md` и нигде не правился. Ремонт — коммит `989c42c`
+      (тик 2.4 с честным уточнением + ровно две SHA-записи в PRE-отчёте), после чего
+      `node scripts/phase-quality-gate.mjs --post` снова даёт РОВНО одну находку
+      `missing post review report` (`.tmp/post-round1fix.txt`) — fail-closed подтверждён, отчёт заранее не
+      бронировался. Попытка №2 (новая свежая read-only сессия на HEAD `989c42c`) вынесла `POST PASS` с
+      пустым `mustFix` и `archiveAllowed: true` (условно — только по цепочке «букинг → `pnpm phase:post` →
+      архив»); её payload с независимым пересъёмом отпечатков забукан в
+      `evidence/post-implementation-gate.json`, а машинный прогон `pnpm phase:post` снят после букинга и
+      забукан там же (`machineGate: PASS`, транскрипт `.tmp/post-machine-final.txt`).
 - [ ] 5.6 Архив + побайтовая сверка синхронизированных требований (tasks-journals: 2 ADDED; editor-ui: 1 ADDED;
       outliner: 1 ADDED) + финальный `openspec validate --all --strict` 22/0 (change уходит в archive).
 
