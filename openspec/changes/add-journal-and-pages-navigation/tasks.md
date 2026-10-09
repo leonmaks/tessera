@@ -23,7 +23,7 @@ env-gate, а не как совместимость.
 
 ## 0. Control handoff и PRE (до любой production-правки)
 
-- [ ] 0.1 Планинг-сет закоммичен (`.openspec.yaml`, `proposal.md`, `design.md`, `tasks.md`,
+- [x] 0.1 Планинг-сет закоммичен (`.openspec.yaml`, `proposal.md`, `design.md`, `tasks.md`,
       три дельты, `evidence/planning-baseline-2026-10-10.md`); этот коммит становится
       `BASE_COMMIT`; `docs/phase-control/CURRENT_PHASE.md` получает handoff-комментарий оператора
       (директива 2026-10-10 дословно, решения по роутингу/именам/ленте, model-policy note фазы
@@ -32,19 +32,34 @@ env-gate, а не как совместимость.
       Verify: `pnpm exec openspec validate --all --strict` (23 items / 0 failed);
       `pnpm exec openspec status --change add-journal-and-pages-navigation` (4/4);
       `pnpm check:phase-gate` (ожиданный аудит-FAIL только на статусе PLANNING без PRE-отчёта).
-      Замер:
-- [ ] 0.2 Fail-closed замер: `pnpm phase:pre` **до** букинга отчёта обязан дать ровно одну находку
+      Замер: планинг-сет = `0561abb`, control flip = `135f5fb`; повторная валидация после правок
+      по обоим раундам ревью — `Totals: 23 passed, 0 failed (23 items)`; `pnpm check:phase-gate`
+      на PLANNING дал `GATE_STATUS: PASS`.
+- [x] 0.2 Fail-closed замер: `pnpm phase:pre` **до** букинга отчёта обязан дать ровно одну находку
       `... missing pre review report` и `GATE_STATUS: FAIL`. Транскрипт — в
       `evidence/planning-baseline-2026-10-10.md`.
       Verify: `pnpm phase:pre`
-      Замер:
-- [ ] 0.3 Букинг `evidence/pre-implementation-gate.json`: свежее read-only ревью,
+      Замер: транскрипт в evidence; находка ровно одна —
+      `FAIL openspec/changes/add-journal-and-pages-navigation/evidence/pre-implementation-gate.json: missing pre review report`,
+      `GATE_STATUS: FAIL`, exit 1.
+- [x] 0.3 Букинг `evidence/pre-implementation-gate.json`: свежее read-only ревью,
       `reviewerContext: "fresh-read-only"`, `reviewedArtifacts` — машинно пересчитанные SHA-256
       замороженного планинг-сета и `docs/phase-control/CURRENT_PHASE.md`; затем
       `pnpm phase:pre` = `GATE_STATUS: PASS`, флип `PHASE_STATUS: IMPLEMENTATION` и пересчёт
       только записей `CURRENT_PHASE.md`/`tasks.md` внутри уже забуканного отчёта.
       Verify: `pnpm phase:pre`
-      Замер:
+      Замер: попытка №1 — PRE FAIL (4 mustFix, ремонт `926edc4`, отчёт букирован неотредактированным);
+      попытка №2 — независимая свежая read-only сессия, PRE PASS, `newBlockers` пуст. Первая
+      запись карты отклонена гейтом (`stale fingerprint for scripts/phase-quality-gate.mjs`) из-за
+      ручного переноса hex; вся карта `reviewedArtifacts` перезаписана машинно (13 отпечатков),
+      после чего на `PHASE_STATUS: PLANNING` получено `pnpm phase:pre` → `GATE_STATUS: PASS`.
+      После флипа `PHASE_STATUS: IMPLEMENTATION` режим `--pre` по замыслу гейта больше не
+      применим и отвечает `FAIL docs/phase-control/CURRENT_PHASE.md: PRE gate requires
+      PHASE_STATUS=PLANNING` — это не регрессия, а штатное состояние реализации; зелёным
+      контрольным прогоном этапа остаётся `pnpm check:phase-gate` (аудит) = `GATE_STATUS: PASS`,
+      а отчёт PRE перечитывается режимом `--post`. По стоячему правилу после флипа обновлены
+      ровно две SHA-записи — `CURRENT_PHASE.md` и `tasks.md`; выводы рецензии, `mustFix`,
+      `preconditions` и остальные артефакты карты не изменялись.
 
 ## 1. Красная базовая линия: поведение раньше кода
 

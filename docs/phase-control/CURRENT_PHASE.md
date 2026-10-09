@@ -418,12 +418,22 @@ ACTIVE_PHASE: 04
 # the open journal day is marked on the calendar, an editing pass never leaves an emptied leaf block behind, and
 # a journal day left without blocks is removed on leave (never on close — deliberate Non-Goal with a
 # mutation-proven desktop pin).
-# PHASE_STATUS: PLANNING — add-journal-and-pages-navigation planning set committed (0561abb: proposal, design
-# D1–D8, tasks §0–§5 plus Explicitly-out-of-scope, three ADDED deltas — tasks-journals +4 requirements/+18
-# scenarios, editor-ui +2/+10, desktop-cli-runtime +1/+6; `openspec validate --all --strict` 23 passed/0 failed
-# against the measured 22/0 baseline; `openspec status` Progress 4/4). Fail-closed proof for `pnpm phase:pre`
-# (exactly "missing pre review report") is captured in the carrier's evidence before any PRE report is booked.
-PHASE_STATUS: PLANNING
+# PHASE_STATUS: IMPLEMENTATION — add-journal-and-pages-navigation records a green PRE lifecycle. Attempt #1
+# (fresh read-only) issued PRE FAIL with four mustFix; the repair shipped as its own commit 926edc4 (the planning set
+# is never amended because BASE_COMMIT must stay resolvable) and the FAIL report is booked unedited as
+# evidence/pre-implementation-gate-attempt1-fail.md. Attempt #2 (a different fresh read-only session, Qwen tier-2 floor
+# self-attestation under the single-model policy) issued PRE PASS with an empty newBlockers list; all four mustFix were
+# adjudicated closed with independent code reading, and its three non-blocking findings were closed before booking
+# (path-only route parsing so desktop-lifecycle.test.ts:4 stays green; canonical date without a live day resolves to
+# not-found with no journal.open and no transaction; the stale handoff anchor :33/:124 corrected to :41/:115/:119).
+# Delta counters were re-measured after the repair: tasks-journals +4 requirements/+19 scenarios, editor-ui +2/+11,
+# desktop-cli-runtime +1/+6 — total +7/+36 against the measured 22/0 baseline (`openspec validate --all --strict`
+# 23 passed/0 failed, `openspec status` Progress 4/4). The fail-closed proof (exactly "missing pre review report") and
+# both review reports are in the carrier's evidence; evidence/pre-implementation-gate.json carries the PASS booking
+# with machine-measured SHA-256 fingerprints, and `pnpm phase:pre` returned GATE_STATUS: PASS while this record still
+# read PLANNING (after the flip the same mode answers "PRE gate requires PHASE_STATUS=PLANNING" by design, and the
+# booked report is re-read by --post). No implementation edit has been made yet: §1 red baseline comes first.
+PHASE_STATUS: IMPLEMENTATION
 # BASE_COMMIT is the planning-set commit of this carrier — the newest commit predating any implementation edit;
 # every implementation edit stays inside the union of the two scope sections below relative to it (checked over
 # commits, index, worktree and untracked files by scripts/phase-quality-gate.mjs).
