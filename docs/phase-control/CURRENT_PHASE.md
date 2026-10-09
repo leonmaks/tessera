@@ -238,10 +238,27 @@
 # test>=Qwen tier 2, review>=Qwen tier 2; IMPLEMENTATION_MODEL below is the operator's recorded class assignment
 # under the single-model operational precedent — fresh reviewers only honestly attest their own class at the
 # tier-2 floor.
-ACTIVE_CHANGE: add-journal-date-display-format
+# On 2026-10-09, on the operator TODO of the same date («Нужно подсвечивать дату текущей открытой страницы
+# журнала на календаре…», «Если в блоке редактирования нет символов, его нужно удалять…», «Если на странице
+# журнала нет блоков, её нужно удалять…»), control hands off to `add-active-day-marking-and-empty-cleanup` as
+# the active corrective carrier. Operator scoping answers recorded at planning: an empty block is removed only
+# when it has no descendants (children are never promoted), and only journal day pages are auto-removed, only
+# at the moment the user leaves them — closing the application performs no cleanup. The carrier adds two
+# editor-protocol commands (`block.content.settle`, `page.delete`), the outliner `deletePage` structural
+# operation, a worker-side fix so `:journal/date` resolution ignores soft-deleted pages, and the calendar
+# active-day marking with a month cursor that follows the open day; no SQLite schema change and no destructive
+# migration ships with it. The operator explicitly chose the standard carrier path (OpenSpec change plus fresh
+# PRE review) over the direct-repair precedent (TESSERA-FULL-WIDTH-COLUMN-GUTTER). Model policy note:
+# PHASE_POLICY["04"] requires implementation>=DeepSeek tier 3, test>=Qwen tier 2, review>=Qwen tier 2;
+# IMPLEMENTATION_MODEL below is the operator's recorded class assignment under the single-model operational
+# precedent — fresh reviewers honestly attest only their own class at the tier-2 floor. No implementation is
+# authorized until this change records an eligible PRE PASS.
+ACTIVE_CHANGE: add-active-day-marking-and-empty-cleanup
 # ACTIVE_PHASE "04" names the primary contract surface this carrier modifies — the tasks-journals capability
-# (journal identity/presentation). The editor-ui controls requirement is amended for the rename exception and
-# the snapshot journalDate marker; the semantic `journal.get` surface (`:journal/display`) is untouched.
+# (calendar marking of the open day, journal-day page lifecycle). The editor-ui capability gains the
+# end-of-editing-pass requirement and the outliner capability gains the reversible page-removal operation;
+# both are covered by the scope sections below. The semantic `journal.get` surface (`:journal/display`),
+# plugin-host, remote-api and sync surfaces stay untouched; the new commands live only in the editor protocol.
 # This does NOT reopen any archived carrier or the roadmap: NEXT_PHASE_ALLOWED stays false.
 ACTIVE_PHASE: 04
 # PHASE_STATUS: IMPLEMENTATION — add-autosave-session-restore-zoom planning set committed (09332e5 plus the
@@ -320,11 +337,19 @@ ACTIVE_PHASE: 04
 # (check:phase-gate reports the active change as no longer living under openspec/changes/) — the expected
 # terminal state per the established rule, unrepaired. The archived gate reports keep their pre-archive
 # artifact paths per the fix-rich carrier precedent.
-PHASE_STATUS: HANDOFF_REQUIRED
+# PHASE_STATUS: PLANNING — add-active-day-marking-and-empty-cleanup planning set committed (f526e5f: proposal,
+# design D1–D9, tasks 0–5, spec deltas tasks-journals 2 ADDED + editor-ui 1 ADDED + outliner 1 ADDED;
+# openspec validate --all --strict 23 passed / 0 failed; openspec status 4/4). Planning measurements on HEAD
+# 9e49a1b before any edit: `openspec validate --all --strict` 22/0, `check:phase-gate` FAIL with the terminal
+# end-of-roadmap finding, BDD `--tags=@journal` 4 scenarios / 30 steps passed, full BDD 115 scenarios /
+# 420 steps passed.
+# No production edit is authorized until a fresh read-only PRE PASS is booked under this change and
+# `pnpm phase:pre` returns GATE_STATUS: PASS at PHASE_STATUS=PLANNING.
+PHASE_STATUS: PLANNING
 # BASE_COMMIT is the planning-set commit of this carrier — the newest commit predating any implementation edit;
 # every implementation edit stays inside the union of the two scope sections below relative to it (checked over
 # commits, index, worktree and untracked files by scripts/phase-quality-gate.mjs).
-BASE_COMMIT: 50e729d65ed93483baada926ec8b5ab0ba93237b
+BASE_COMMIT: f526e5f90fe55428b75cae27c573dd765a380e53
 IMPLEMENTATION_MODEL: DeepSeek-V4-Flash-0731-262k
 TEST_FIX_MODEL: Qwen3.8-Flash-Next-262k
 # REVIEW_MODEL is re-recorded at the honestly available class after the archived tier-2 policy decision; higher classes
@@ -335,30 +360,35 @@ POST_IMPLEMENTATION_GATE: REQUIRED
 # No next phase exists: the roadmap ended with the archived Phase 14, and this corrective carrier running
 # under the phase-04 policy does not open a Phase 15. Any follow-on work requires its own operator handoff.
 NEXT_PHASE_ALLOWED: false
-# Archive becomes eligible only after add-journal-date-display-format's own PRE and POST gates pass.
+# Archive becomes eligible only after add-active-day-marking-and-empty-cleanup's own PRE and POST gates pass.
 ARCHIVE_ALLOWED: false
 MODEL_SWITCH_POLICY: single-model review policy at the honestly available class (Qwen tier 2) — see archive/2026-10-08-harden-review-tier-2-eligibility/evidence/operator-review-tier-decision-2026-10-08.md, extending operator-self-review-decision-2026-09-29.md
 
-# Scope for `add-journal-date-display-format` (ACTIVE_PHASE 04), measured against BASE_COMMIT 50e729d.
-# PRODUCT-shaped and deliberately narrow per design D1–D6: the editor protocol schemas
-# (packages/domain/src/editor-protocol.ts — `journal.open` loses `display`; snapshot page entries gain optional
-# `journalDate`), the editor runtime journal semantics (packages/graph-worker/src/editor-runtime.ts — canonical
-# ISO title on create, rename rejection for day pages, lazy legacy-title repair, snapshot journalDate join), the
-# web renderer presentation and settings (apps/web/src/** — read-only day header, journal panel format select,
-# settings codec v2, new pure journal-date-format module) and regression tests across suites. Everything else —
-# packages/graph-worker beyond editor-runtime journal/title paths, packages/outliner, packages/desktop-cli-runtime,
-# apps/desktop, playwright*.config.ts, cucumber.mjs and the semantic `journal.get` surface (`:journal/display`) —
-# is NOT in scope; root-cause evidence pointing there is a STOP for a design amendment plus a fresh PRE, never an
-# in-flight widening. The future archive directory is listed in advance per precedent; if the archive tool stamps a
+# Scope for `add-active-day-marking-and-empty-cleanup` (ACTIVE_PHASE 04), measured against BASE_COMMIT f526e5f.
+# PRODUCT-shaped and deliberately narrow per design D1–D9: the editor protocol schemas
+# (packages/domain/src/editor-protocol.ts — two added command branches `block.content.settle` and `page.delete`,
+# no other schema change), the outliner structural operation (packages/outliner/src/index.ts — `deletePage`
+# marking the page and its blocks in one mutate, reversible by undo), the editor runtime policy
+# (packages/graph-worker/src/editor-runtime.ts — settle semantics with the worker-side empty-leaf check,
+# page.delete journal-day/emptiness guards, `:outliner/deleted` filter in journalPageForDate) and the web
+# renderer (apps/web/src/** — editing-pass end handling, page-change cleanup effect, calendar active-day mark
+# and month cursor, style.css rule). Everything else — packages/editor-ui (no editor-component change is
+# needed: the pass-end sweep reads existing draft state), packages/desktop-cli-runtime, apps/desktop,
+# packages/graph-client, playwright*.config.ts, cucumber.mjs, the semantic `journal.get` surface
+# (`:journal/display`), plugin-host/remote-api/sync surfaces and SQLite schema/migrations — is NOT in scope;
+# root-cause evidence pointing there is a STOP for a design amendment plus a fresh PRE, never an in-flight
+# widening. The future archive directory is listed in advance per precedent; if the archive tool stamps a
 # different date the listed path is aligned by operator-approved planned repair.
-# openspec/specs/tasks-journals/** and openspec/specs/editor-ui/** are listed only for the archive-time sync
-# (tasks-journals: RENAMED+MODIFIED requirement + 1 ADDED; editor-ui: 1 MODIFIED). docs/COMPATIBILITY-MATRIX.md is
-# listed ONLY to append the new deviation row for this product decision (task 4.2); existing rows are not
-# relabelled and no upstream-execution evidence is produced. `restore-parser-oracle` remains a non-active planning
-# handoff carrying UPSTREAM_PARSER_ORACLE_MISSING; this handoff authorizes nothing for it.
+# openspec/specs/tasks-journals/**, openspec/specs/editor-ui/** and openspec/specs/outliner/** are listed only
+# for the archive-time sync (tasks-journals: 2 ADDED; editor-ui: 1 ADDED; outliner: 1 ADDED).
+# docs/COMPATIBILITY-MATRIX.md is listed ONLY in case POST review requires a registration row (task 4.2);
+# existing rows are not relabelled and no upstream-execution evidence is produced. `restore-parser-oracle`
+# remains a non-active planning handoff carrying UPSTREAM_PARSER_ORACLE_MISSING; this handoff authorizes
+# nothing for it.
 IMPLEMENTATION_SCOPE:
 - packages/domain/src/**
 - packages/graph-worker/src/**
+- packages/outliner/src/**
 - apps/web/src/**
 - tests/**
 
@@ -366,10 +396,11 @@ PROCESS_CONTROL_SCOPE:
 - docs/phase-control/CURRENT_PHASE.md
 - docs/VERIFICATION-LEDGER.md
 - docs/COMPATIBILITY-MATRIX.md
-- openspec/changes/add-journal-date-display-format/**
-- openspec/changes/archive/2026-10-09-add-journal-date-display-format/**
+- openspec/changes/add-active-day-marking-and-empty-cleanup/**
+- openspec/changes/archive/2026-10-09-add-active-day-marking-and-empty-cleanup/**
 - openspec/specs/tasks-journals/**
 - openspec/specs/editor-ui/**
+- openspec/specs/outliner/**
 
 # `fix-rich-save-boundary-and-layout` was archived on 2026-10-08 after a green machine phase:post
 # (GATE_STATUS: PASS) and a fresh read-only POST PASS (empty mustFix, honest tier-2 self-attestation,

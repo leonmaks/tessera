@@ -11,9 +11,15 @@ gate-отчёт не ослабляется ради зелёного. Там, �
 Count provenance. Планирующее измерение на HEAD `9e49a1b` (рабочее дерево чисто, до любой правки):
 `pnpm exec openspec validate --all --strict` → 22 passed / 0 failed (22 items) — с этим change ожидается
 23 / 0; `pnpm check:phase-gate` → `GATE_STATUS: FAIL` c находкой `active OpenSpec change does not exist:
-add-journal-date-display-format` (терминальное состояние после архива прошлого carrier'а). Полные наборы
-замеряются свежими прогонами того же HEAD (`--tags=@journal`, полный BDD, `pnpm test`); транскрипты — в
-`evidence/planning-baseline-2026-10-09.md`, числа красной базы §1 наследуются вслепую только из них.
+add-journal-date-display-format` (терминальное состояние после архива прошлого carrier'а). Свежие прогоны тех
+же наборов на том же HEAD (дословные транскрипты — `evidence/planning-baseline-2026-10-09.md`): BDD
+`--tags=@journal` → 4 scenarios / 30 steps passed; полный BDD → 115 scenarios / 420 steps passed; полный
+`pnpm test` → Tests 3 failed / 361 passed (364), где одно падение — разрешённый оракул, а два падения
+`tests/unit/phase-quality-gate.test.ts` — load-induced деградация собственных git-фикстур в `%TEMP%`
+(контрольный изолированный прогон того же файла 16 passed / 16). Если этот flake повторится в §3.2, он
+переснимается изолированно и регистрируется в evidence как окруженческий класс с контрольным прогоном —
+ослаблять или удалять проверки ради зелёного нельзя. Числа красной базы §1 берутся только из фактических
+прогонов §1.
 Предсуществующий единственный разрешённый красный всех наборов — `UPSTREAM_PARSER_ORACLE_MISSING`.
 
 Хост-формы (cmd.exe): `pnpm test <файл>` БЕЗ голого `--`; тег cucumber слитно (`--tags=@journal`,
@@ -25,7 +31,7 @@ add-journal-date-display-format` (терминальное состояние п
 
 ## 0. Control handoff и PRE (до любой production-правки)
 
-- [ ] 0.1 Зафиксировать передачу управления в `docs/phase-control/CURRENT_PHASE.md`:
+- [x] 0.1 Зафиксировать передачу управления в `docs/phase-control/CURRENT_PHASE.md`:
       `ACTIVE_CHANGE: add-active-day-marking-and-empty-cleanup`, `ACTIVE_PHASE: 04` (главный изменяемый
       контрактный surface — tasks-journals: отметка открытого дня и жизненный цикл пустого дня; editor-ui и
       outliner покрыты scope'ом), `PHASE_STATUS: PLANNING`, `BASE_COMMIT:` HEAD планирующего коммита,
@@ -37,15 +43,18 @@ add-journal-date-display-format` (терминальное состояние п
       `packages/outliner/src/**`, `apps/web/src/**`, `tests/**`.
       `PROCESS_CONTROL_SCOPE` дополнительно = `docs/phase-control/CURRENT_PHASE.md`,
       `docs/VERIFICATION-LEDGER.md`, `docs/COMPATIBILITY-MATRIX.md` (только регистрация, без перемаркировки
-      существующих уровней), `openspec/changes/add-active-day-marking-and-empty-cleanup/**`, будущий архивный
-      путь `openspec/changes/archive/*-add-active-day-marking-and-empty-cleanup/**` и синхронизация при
+      существующих уровней), `openspec/changes/add-active-day-marking-and-empty-cleanup/**`, путь архива
+      `openspec/changes/archive/2026-10-09-add-active-day-marking-and-empty-cleanup/**` (гейт сопоставляет
+      записи скоупа только как точный путь или `/**`-префикс — scripts/phase-quality-gate.mjs:`scopeFindings`,
+      поэтому дата фиксируется заранее, а её расхождение выравнивается операторски утверждённой правкой) и
+      синхронизация при
       архивации `openspec/specs/tasks-journals/**`, `openspec/specs/editor-ui/**`,
       `openspec/specs/outliner/**`.
       Проверить чистоту рабочего дерева после коммита планинга (гейт считает любой untracked drift'ом) и
       отсутствие временных файлов вне gitignored путей.
       Verify: `pnpm check:phase-gate` PASS после флипа на PLANNING; `pnpm exec openspec validate --all --strict`
       = 23/0; `pnpm exec openspec status --change add-active-day-marking-and-empty-cleanup` = 4/4.
-- [ ] 0.2 Транскрипт планирующих замеров (BDD @journal, полный BDD, полный unit-набор) в
+- [x] 0.2 Транскрипт планирующих замеров (BDD @journal, полный BDD, полный unit-набор) в
       `evidence/planning-baseline-2026-10-09.md` с дословными count-строками.
       Verify: файл содержит команду и count-строку каждого прогона.
 - [ ] 0.3 Свежее read-only PRE-ревью (tier ≥ REVIEW_MODEL, fresh-read-only, честная самоаттестация), букинг
