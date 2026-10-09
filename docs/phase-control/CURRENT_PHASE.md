@@ -271,7 +271,7 @@
 # carrier adds a DOM-free route grammar in packages/domain, replaces hash addressing in apps/web, and widens
 # desktop asset serving and renderer trust to exactly that closed route set — a correctness requirement, not a
 # convenience: the close handshake and the Markdown export trust both consult trustedRenderer
-# (packages/desktop-cli-runtime/src/desktop-policy.ts:5, consumed at apps/desktop/src/main.ts:33 and :124), so a
+# (packages/desktop-cli-runtime/src/desktop-policy.ts:5, consumed at apps/desktop/src/main.ts:41, :115 and :119), so a
 # renderer reloaded at /journal/<date> would otherwise be unable to close or export. No SQLite schema change, no
 # editor-protocol command change and no destructive migration ships with it. Model policy note:
 # PHASE_POLICY["04"] requires implementation>=DeepSeek tier 3, test>=Qwen tier 2, review>=Qwen tier 2;
