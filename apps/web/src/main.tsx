@@ -435,7 +435,7 @@ function App() {
     if ((event.ctrlKey || event.metaKey) && event.key.toLowerCase() === 'z' && (event.target instanceof HTMLTextAreaElement)) { event.preventDefault(); undo(event.shiftKey); }
   }}>
     <aside className="sidebar">
-      <a className="brand" href="#" onClick={() => setPageId('')}><span className="logo">▧</span> Tessera <span className="local">LOCAL</span></a>
+      <a className="brand" href="#" onClick={() => setPageId('')}><span className="logo">▧</span> Tessera</a>
       <label className="search">⌕ <input aria-label="Поиск" placeholder="Найти страницу или текст…" value={search} onChange={e => setSearch(e.target.value)} /></label>
       <div className="journal">
         <div className="section-label">ЖУРНАЛ <button className="today" aria-label="Открыть сегодняшний день" title="Сегодня" onClick={() => openJournal(now)}>Сегодня</button></div>
@@ -465,7 +465,7 @@ function App() {
       <footer><span className="status-dot" /> Локальный граф<br /><small>Данные хранятся на этом компьютере</small></footer>
     </aside>
     <main>
-      <header className="topbar"><div className="breadcrumb">Мои заметки <span>/</span> {(page && dayAware(page)) || 'Начало'}</div><div className="save" role="status">{error ? 'Не сохранено' : busy || dirty ? 'Сохранение…' : ready ? 'Все изменения сохранены' : 'Загрузка…'}</div></header>
+      <header className="topbar"><div className="breadcrumb">Журнал <span>/</span> {(page && dayAware(page)) || 'Начало'}</div><div className="save" role="status">{error ? 'Не сохранено' : busy || dirty ? 'Сохранение…' : ready ? 'Все изменения сохранены' : 'Загрузка…'}</div></header>
       {error && <div className="error" role="alert"><span>{error}</span><button onClick={() => { void task(async () => { await client.reload(); await flush(); setReady(true); }); }}>Повторить сохранение</button></div>}
       {page ? <article className="document">
         <div className="eyebrow">СТРАНИЦА <span>• {pageBlocks.length} блоков</span></div>
