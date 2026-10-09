@@ -39,9 +39,25 @@
 `PHASE_STATUS: PLANNING` (задача 0.2); его транскрипт дописывается в этот файл, потому что до
 флипа режим `--pre` обязан падать по другой причине — «handoff is locked». Транскрипт:
 
+```text
+$ git rev-parse HEAD
+135f5fb  (docs(phase): hand control to add-journal-and-pages-navigation … ; планинг-сет = 0561abb)
+
+$ pnpm check:phase-gate
+MODEL_RECOMMENDATION: implementation=DeepSeek-V4-Flash-0731-262k; test/fix=Qwen3.8-Flash-Next-262k; review=Qwen3.8-Flash-Next-262k
+GATE_STATUS: PASS
+
+$ pnpm phase:pre
+GATE_STATUS: FAIL
+FAIL openspec/changes/add-journal-and-pages-navigation/evidence/pre-implementation-gate.json: missing pre review report
+ELIFECYCLE  Command failed with exit code 1.
 ```
-(дополняется в задаче 0.2)
-```
+
+Аудит зелёный: control-рекорд прочитан целиком, обе scope-секции непустые, `BASE_COMMIT` валиден,
+дрейфа относительно `0561abb` нет (изменённые после базы файлы — только
+`docs/phase-control/CURRENT_PHASE.md`, он входит в `PROCESS_CONTROL_SCOPE`). Режим `--pre` падает
+**ровно одной** находкой — отсутствием отчёта ревью, то есть fail-closed контроль жив и букинг
+отчёта действительно является переходящим условием, а не формальностью.
 
 ## Средняя граница parity (не закрывается этим change)
 
