@@ -357,7 +357,18 @@ ACTIVE_PHASE: 04
 # `pnpm phase:pre` → GATE_STATUS: PASS. Production edits are now authorized strictly inside the two scope
 # sections below; the eleven non-critical findings booked in the PRE report must be reflected in
 # evidence/implementation-run-2026-10-09.md rather than silently fixed.
-PHASE_STATUS: IMPLEMENTATION
+# PHASE_STATUS: VERIFICATION — add-active-day-marking-and-empty-cleanup tasks §1–§4 and 5.1–5.4 evidenced in
+# openspec/changes/add-active-day-marking-and-empty-cleanup/evidence/implementation-run-2026-10-09.md: planning
+# set f526e5f handed off at 6001447, PRE attempt #1 FAIL booked in 7f8635e, attempt #2 FAIL booked in 82f3128,
+# attempt #3 PRE PASS booked together with the flip to IMPLEMENTATION in f8264b0; red tests and production
+# landed together in d650c01 (TDD order is recorded per-layer in the evidence file, not as separate commits).
+# Re-measured 2026-10-09 after the last renderer edit: pnpm test 378 passed / 1 failed (sole
+# failure the unchanged UPSTREAM_PARSER_ORACLE_MISSING); pnpm test:parity 35 passed / 1 failed (same permitted
+# red); pnpm test:e2e 47 passed / 1 pre-existing fixme skip; pnpm test:bdd 126 scenarios / 505 steps;
+# pnpm test:property 33; packaged desktop 17 passed against the freshly built bundle; typecheck clean;
+# check:specs OK (21 capabilities); check:boundaries OK; GATE_STATUS: PASS; openspec validate --all --strict
+# 23/0; openspec status 4/4. POST review and pnpm phase:post must pass before archive.
+PHASE_STATUS: VERIFICATION
 # BASE_COMMIT is the planning-set commit of this carrier — the newest commit predating any implementation edit;
 # every implementation edit stays inside the union of the two scope sections below relative to it (checked over
 # commits, index, worktree and untracked files by scripts/phase-quality-gate.mjs).
