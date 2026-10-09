@@ -368,7 +368,28 @@ ACTIVE_PHASE: 04
 # pnpm test:property 33; packaged desktop 17 passed against the freshly built bundle; typecheck clean;
 # check:specs OK (21 capabilities); check:boundaries OK; GATE_STATUS: PASS; openspec validate --all --strict
 # 23/0; openspec status 4/4. POST review and pnpm phase:post must pass before archive.
-PHASE_STATUS: VERIFICATION
+# PHASE_STATUS: HANDOFF_REQUIRED — `add-active-day-marking-and-empty-cleanup` was archived on 2026-10-09 after
+# a green machine phase:post (fail-closed `--post` proof taken BEFORE booking — exactly one finding,
+# `missing post review report` (.tmp/post-round1fix.txt) — then `GATE_STATUS: PASS` after booking,
+# .tmp/post-machine-final2.txt) and a fresh read-only POST PASS with empty mustFix (attempt №2 on HEAD 989c42c,
+# honest tier-2 self-attestation, archiveAllowed: true). POST attempt №1 issued POST FAIL with two bookkeeping
+# mustFix (missing standing SHA-refresh in the booked PRE report; unticked task 2.4) and is retained UNEDITED as
+# openspec/changes/archive/2026-10-09-add-active-day-marking-and-empty-cleanup/evidence/post-implementation-gate-attempt1-fail.md;
+# the repair commit 989c42c changed only the two permitted SHA records plus that checkbox. The implementing
+# session re-measured every reviewedArtifacts hash from worktree bytes, which caught two hand-typed hashes the
+# machine gate rejected — the measured values were booked instead of the expectation being weakened.
+# Specs absorbed at archive: tasks-journals +2 ADDED requirements (+10 scenarios), editor-ui +1 (+8),
+# outliner +1 (+4); every block verified byte-verbatim against its delta (SHA-256 match ×3; no MODIFIED or
+# REMOVED delta existed), `pnpm check:specs` OK (21 capabilities), final `openspec validate --all --strict`
+# 22 passed / 0 failed after the move. Final measurements: unit 378 passed / 1 failed and parity 35 passed /
+# 1 failed with the ONLY failure the unchanged UPSTREAM_PARSER_ORACLE_MISSING; e2e 47 passed / 1 pre-existing
+# fixme skip; BDD 126 scenarios / 505 steps; property 33; packaged desktop 17 against the freshly built bundle;
+# typecheck clean. The carrier closed TESSERA-EMPTY-BLOCK-AND-DAY-CLEANUP in the ledger append-only (numstat
+# 2/0) and created no new parity evidence — docs/COMPATIBILITY-MATRIX.md is untouched. Delivered operator TODO:
+# the open journal day is marked on the calendar, an editing pass never leaves an emptied leaf block behind, and
+# a journal day left without blocks is removed on leave (never on close — deliberate Non-Goal with a
+# mutation-proven desktop pin).
+PHASE_STATUS: HANDOFF_REQUIRED
 # BASE_COMMIT is the planning-set commit of this carrier — the newest commit predating any implementation edit;
 # every implementation edit stays inside the union of the two scope sections below relative to it (checked over
 # commits, index, worktree and untracked files by scripts/phase-quality-gate.mjs).

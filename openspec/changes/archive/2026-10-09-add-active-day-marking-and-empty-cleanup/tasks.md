@@ -434,8 +434,22 @@ add-journal-date-display-format` (терминальное состояние п
       архив»); её payload с независимым пересъёмом отпечатков забукан в
       `evidence/post-implementation-gate.json`, а машинный прогон `pnpm phase:post` снят после букинга и
       забукан там же (`machineGate: PASS`, транскрипт `.tmp/post-machine-final.txt`).
-- [ ] 5.6 Архив + побайтовая сверка синхронизированных требований (tasks-journals: 2 ADDED; editor-ui: 1 ADDED;
+- [x] 5.6 Архив + побайтовая сверка синхронизированных требований (tasks-journals: 2 ADDED; editor-ui: 1 ADDED;
       outliner: 1 ADDED) + финальный `openspec validate --all --strict` 22/0 (change уходит в archive).
+      Замер: синк выполнен добавлением блоков дельт в конец раздела `## Requirements` целевых спеков
+      (`openspec/specs/tasks-journals/spec.md` +2 требования / +10 сценариев, было 7 стало 9;
+      `openspec/specs/editor-ui/spec.md` +1 / +8, было 15 стало 16; `openspec/specs/outliner/spec.md` +1 / +4,
+      было 9 стало 10) без какой-либо правки существующих требований. Побайтовая сверка снята скриптом
+      (`.tmp/sync-deltas.mjs` + независимый повторный прогон сравнения хешей): для каждой capability текст
+      блока найден в целевом спеке и его SHA-256 совпадает с текстом дельты (`identical true` ×3), модифицированных
+      и удалённых требований нет ни в одной дельте (все три — только `## ADDED Requirements`).
+      `pnpm check:specs` → `Specs: OK (21 capabilities)` (`.tmp/check-specs-archive.txt`); валидация ДО переноса —
+      `Totals: 23 passed, 0 failed (23 items)` (`.tmp/validate-presync.txt`); перенос
+      `openspec/changes/add-active-day-marking-and-empty-cleanup` →
+      `openspec/changes/archive/2026-10-09-add-active-day-marking-and-empty-cleanup`; финальный прогон после
+      переноса — `.tmp/validate-archive-final.txt`. Датированный архивный путь уже перечислен в
+      PROCESS_CONTROL_SCOPE (`CURRENT_PHASE.md:423`) и архивация случилась в тот же календарный день, поэтому
+      ожидаемое carve-out-падение №4/№9 здесь не сработало.
 
 ## Explicitly out of scope (здесь не чинить)
 
