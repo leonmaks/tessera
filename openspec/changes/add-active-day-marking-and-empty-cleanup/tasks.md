@@ -72,6 +72,15 @@ add-journal-date-display-format` (терминальное состояние п
       четырём mustFix (design D2/D3/D9 + последовательность операций + Risks, deltas `tasks-journals` и
       `editor-ui`, tasks 1.1/1.2/1.3(i)/1.6/2.3–2.6/3.1a), после чего требуется НОВОЕ ревью (попытка №2) по
       прецеденту `add-autosave-session-restore-zoom`.
+      Попытка №2 (по набору коммита `7f8635e`) вынесла `PRE FAIL` с одним mustFix: окончание правки было
+      описано как маршрутизация черновика, а после фонового автосохранения (`main.tsx:117`, трейлер 700 мс)
+      черновика в `pending` уже нет ⇒ settle не отправился бы, пустой лист выжил бы, guard дня дал бы no-op;
+      предписанный пин шёл быстрым путём и этого не поймал бы. FAIL-отчёт букается отдельным артефактом
+      `evidence/pre-implementation-gate-attempt2-fail.md` (не правится); plan исправлен — D2 обязан отправлять
+      settle всегда с документом из `pending`/`committed`, tasks 1.6 получил детерминированный тайминг-пин,
+      tasks 2.4/«Последовательность операций»/Risks приведены в соответствие, плюс учтены non-critical ревьюера
+      (якоря, лексика сценария про неоткрытую страницу, канонические заголовки в сцене разметки, перенос
+      BDD-сценариев settle в runtime-управляемый `block-settle.feature`). Требуется попытка №3.
 
 ## 1. Красная базовая линия: поведение раньше кода
 
@@ -80,16 +89,19 @@ add-journal-date-display-format` (терминальное состояние п
       смысловых команд, а не триггеры рендерера): «Removing an empty journal day is one operation and one undo
       restores it», «A day that still has blocks survives removal», «A removal targeting an ordinary page is
       rejected without a graph change», «Reopening a removed day creates a fresh live canonical page»
-      (регрессия D5), а также `block.content.settle` в `tests/bdd/features/editor.feature` +
-      `tests/bdd/steps/editor.steps.ts`: пустой лист удаляется, пустой блок с ребёнком остаётся и сохраняет
+      (регрессия D5); командные сценарии `block.content.settle` — в новый runtime-управляемый файл
+      `tests/bdd/features/block-settle.feature` + `tests/bdd/steps/block-settle.steps.ts` (тот же образец, что
+      `journal.steps.ts`: свой `createEditorRuntime` на сценарий и свой teardown; `tests/bdd/steps/editor.steps.ts:3`
+      для этого не годится — он двигает `createEditorController` из `packages/editor-ui` и спавнит Playwright
+      (`:32`, `:45`)): пустой лист удаляется, пустой блок с ребёнком остаётся и сохраняет
       детей, непустой итог сохраняется. Каждый сценарий red'ом по правильной причине (команды ещё нет /
       повторное открытие возвращает мёртвую страницу).
       Теги (замерено при планировании, HEAD `9e49a1b`): `editor.feature:1` = `@phase-07 @editor-ui`,
       `outliner.feature:1` = `@phase-02`; тегов `@editor`/`@outliner` в репозитории нет, а `cucumber.mjs` не
       передаёт `--fail-empty-test-run`, поэтому прогон с несуществующим тегом дал бы `0 scenarios` и
-      ложно-зелёное доказательство. Новые сценарии 1.1–1.2 обязаны получить явные сценарные теги `@editor`
-      (`editor.feature`) и `@outliner` (`outliner.feature`) — правка внутри `tests/**`; существующие
-      feature-теги сохраняются. Каждый transcript обязан показать ненулевой `scenarios`, иначе задача не
+      ложно-зелёное доказательство. Новый `block-settle.feature` получает feature-тег `@editor` (плюс
+      `@phase-14 @editor-ui` по образцу существующих редакторных фич), новый сценарий в `outliner.feature` —
+      сценарный тег `@outliner` — правки внутри `tests/**`; существующие feature-теги сохраняются. Каждый transcript обязан показать ненулевой `scenarios`, иначе задача не
       выполнена.
       Verify: `node --require ./scripts/windows-user-info-shim.cjs --import tsx ./node_modules/@cucumber/cucumber/bin/cucumber.js --config cucumber.mjs --tags=@journal`
       и тот же прогон с `--tags=@editor` (≥1 scenario)
@@ -130,10 +142,18 @@ add-journal-date-display-format` (терминальное состояние п
       `Ctrl+Enter`; возврат по клику на дату → живой день; обычная страница с нулём блоков переживает уход с
       неё; пустой день, который никогда не открывали (в том числе `pages[0]`-fallback при нерезолвнувшемся
       хэше), не удалён (D3).
+      Детерминированный тайминг-пин (по finding попытки №2): вариант того же сценария, в котором после стирания
+      текста ожидается завершение фонового автосохранения (статус «Все изменения сохранены», то есть `pending`
+      уже пуст), и только затем выполняется уход кликом по другой дате без `Ctrl+Enter` → лист удалён и пустой
+      день удалён; отдельно — тот же путь через активацию другого блока. Быстрый путь (<700 мс) этот регресс не
+      ловит, поэтому он не заменяет этот пин.
       Дополнительно `tests/e2e/editor.spec.ts` (или `working-editor.spec.ts`) — выход активацией другого блока
       усаживает пустой лист так же, как `Ctrl+Enter`; там же — фоновый autosave стёртого черновика при
       открытой правке блок НЕ удаляет (режим `keep`, D2); `tests/e2e/session-restore.spec.ts` — после удаления
       пустого дня перезапуск не восстанавливает несуществующую страницу (filterSession).
+      Дни во всех сценах календаря строятся через `journal.open`: открытие legacy-дня с неканоническим
+      заголовком порождает транзакцию ленивого ремонта (`packages/graph-worker/src/editor-runtime.ts:119-123`),
+      из-за чего пин «revision остаётся R» стал бы ложным по чужой причине.
       Известное пересечение с существующим пином, которое обязано быть переставлено (не ослаблено): тест
       `calendar navigates between days creating distinct read-only canonical pages`
       (`tests/e2e/journal.spec.ts:129`) создаёт два дня без блоков и ожидает оба живыми — по новому
@@ -163,10 +183,12 @@ add-journal-date-display-format` (терминальное состояние п
       `journalPageForDate` (D5).
       Verify: `pnpm test tests/unit/editor-runtime.test.ts && pnpm test tests/unit/journals.test.ts && pnpm test tests/unit/journal-runtime.test.ts && pnpm test tests/unit/semantic-services.test.ts`
 - [ ] 2.4 Рендерер, окончание правки (`apps/web/src/main.tsx`): ref редактируемого блока из `focus`; единый
-      `finishEditing(blockId, document)` — снять `pending`, пустой лист → `block.content.settle` в тихом
+      `finishEditing(blockId)` — взять итоговый документ из `pending` (`:67`), а если автосейв его уже забрал —
+      из `committed` (`:74`); снять `pending`, пустой лист → `block.content.settle` в тихом
       cleanup-канале (D9: отказ по состоянию графа вернёт черновик в `pending` и не поднимет
       `error`/`failedSave`; schema-отказ и непустой итог остаются в видимом канале), непустой →
-      прежний путь коалесинга `commitRich` (D8); режимы `flush`/`commitAll` — `keep` для периодического
+      прежний путь коалесинга `commitRich` (D8); settle отправляется независимо от того, остался ли черновик
+      в `pending` (D2, тайминг-пин 1.6); режимы `flush`/`commitAll` — `keep` для периодического
       autosave (без изменений поведения) и `leave` для окончания правки и всех точек смены открытой страницы
       (`navigate`, `openJournal`, `hashchange`), в котором черновик редактируемого блока уходит через settle
       ДО команды перехода (D2); вычистка `pending`/`committed` по_uuid_ из answer-снимка.
@@ -207,8 +229,13 @@ add-journal-date-display-format` (терминальное состояние п
 
 - [ ] 4.1 Транскрипты §1–§3 (красные и зелёные, с count-строками) в
       `evidence/implementation-run-2026-10-09.md`; отдельно — перечень переставленных предсуществующих пинов
-      с причиной и цитатой красного падения до правки.
-      Verify: файл содержит команды и выводы каждого замера.
+      с причиной и цитатой красного падения до правки; отдельно — реестр оговоренных carve-out'ов:
+      идемпотентность `journal.open` («Journal lookup is idempotent … same UUID»,
+      `openspec/specs/tasks-journals/spec.md:42-48`) действует, пока страница жива, а удалённая страница
+      перестаёт быть идентичностью даты (existing-requirement без MODIFIED-дельты не переписывается);
+      датированный архивный путь `PROCESS_CONTROL_SCOPE` как предсказуемое падение гейта при архивации в
+      другой день; легальность `revision +2` при гонке autosave/settle.
+      Verify: файл содержит команды и выводы каждого замера и все три carve-out'а.
 - [ ] 4.2 `docs/VERIFICATION-LEDGER.md`: строка находки `TESSERA-EMPTY-BLOCK-AND-DAY-CLEANUP` (обнаружение —
       операторский TODO 2026-10-09: активная дата не подсвечивалась, пустые листья-блоки и пустые дни
       накапливались, команды удаления страницы не существовало, разрешение `:journal/date` не фильтровало

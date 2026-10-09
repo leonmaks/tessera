@@ -3,7 +3,9 @@
 ### Requirement: An editing pass never leaves an empty leaf block behind
 Activating a block for editing SHALL open an editing pass over that block, and ending the pass — with the
 explicit commit key, by activating another block, or by navigating away from the page — SHALL settle the
-block's final content through one semantic command. A block whose final content holds no characters and which
+block's final content through one semantic command. The settle SHALL be issued for the block that was edited
+whenever its pass ends, whether or not a draft is still queued for saving at that moment: a draft that a
+background save already persisted is still an editing pass that has to end. A block whose final content holds no characters and which
 has no descendant blocks SHALL be removed instead of being stored empty. A block that still has descendant
 blocks SHALL be kept even when it is emptied, so no subtree is orphaned or reparented. Blocks that received no
 edit during the pass SHALL NOT be touched. Emptiness SHALL be decided only from a content projection that was

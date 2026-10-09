@@ -29,8 +29,8 @@ day-removal requirement below and is not attributed to marking.
 - **AND** the opened day's cell SHALL carry the active-day mark
 
 #### Scenario: Marking does not touch the graph
-- **GIVEN** a journal day page for an existing date is open, that day still keeps at least one live block, and
-  the graph revision is R
+- **GIVEN** a journal day page for an existing date is open, that day still keeps at least one live block, both
+  days involved already carry their canonical ISO titles, and the graph revision is R
 - **WHEN** the user opens another existing journal day that also keeps at least one live block and changes the
   displayed month
 - **THEN** the graph revision SHALL remain R
@@ -66,10 +66,11 @@ never to the removed page.
   the revision
 
 #### Scenario: A day that was never opened is not a removal candidate
-- **GIVEN** an empty journal day page exists and was never opened in this session, and the user moves from the
-  page shown to them without having opened it
+- **GIVEN** an empty journal day page exists which the user never navigated to and which is not the page
+  restored from the saved session — for instance the page the application falls back to when the requested
+  page cannot be resolved
 - **WHEN** the application settles the page the user left
-- **THEN** the never-opened day page SHALL stay live
+- **THEN** that never-opened day page SHALL stay live
 - **AND** no graph transaction SHALL be issued for it
 
 #### Scenario: Reopening a removed day creates a fresh page
