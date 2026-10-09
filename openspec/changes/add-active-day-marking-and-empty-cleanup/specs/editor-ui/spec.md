@@ -6,7 +6,11 @@ explicit commit key, by activating another block, or by navigating away from the
 block's final content through one semantic command. A block whose final content holds no characters and which
 has no descendant blocks SHALL be removed instead of being stored empty. A block that still has descendant
 blocks SHALL be kept even when it is emptied, so no subtree is orphaned or reparented. Blocks that received no
-edit during the pass SHALL NOT be touched. Settling non-empty content SHALL preserve the existing prompt
+edit during the pass SHALL NOT be touched. Emptiness SHALL be decided only from a content projection that was
+actually read successfully: when the final content cannot be projected or parsed, the block SHALL be treated as
+non-empty and SHALL be kept. A settle whose payload is rejected by the protocol schema SHALL be reported in the
+same visible channel as any other rejected block save, so a malformed command cannot become a silent no-op.
+Settling non-empty content SHALL preserve the existing prompt
 persistence contract, including coalescing content that is already saved into zero graph transactions, and a
 rejected non-empty save SHALL stay visible and recoverable. Removal of an empty leaf block SHALL be reversible
 with undo and SHALL NOT change any other block.
@@ -32,6 +36,24 @@ with undo and SHALL NOT change any other block.
 - **GIVEN** a page contains empty blocks that were never activated for editing in this session
 - **WHEN** the user edits another block and ends the edit
 - **THEN** those untouched blocks SHALL remain present
+
+#### Scenario: Autosave inside an open editing pass does not remove the block
+- **GIVEN** the user erased all characters of a block and the editing pass over that block is still open
+- **WHEN** the background save of the draft runs on its own timer
+- **THEN** the block SHALL still exist
+- **AND** the removal SHALL wait until the editing pass ends
+
+#### Scenario: Content that cannot be projected is not treated as empty
+- **GIVEN** the final content of an edited block cannot be projected to plain text or parsed
+- **WHEN** the editing pass ends
+- **THEN** the block SHALL be kept
+- **AND** its stored content SHALL NOT be replaced by a removal
+
+#### Scenario: A malformed settle is reported like any rejected save
+- **GIVEN** a settle command for an edited block carries a payload the editor protocol schema rejects
+- **WHEN** the command is rejected
+- **THEN** the failure SHALL be reported through the visible failed-save channel
+- **AND** the user's draft SHALL remain recoverable
 
 #### Scenario: Removed block returns on undo
 - **GIVEN** a block was removed because the user left it empty

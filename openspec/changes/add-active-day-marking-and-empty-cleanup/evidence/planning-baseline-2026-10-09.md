@@ -5,6 +5,11 @@ count-строки приводятся дословно; вывод коман�
 перенесён сюда целиком в значимых частях. Красная база §1 замеряется отдельными прогонами и не наследуется
 из этого файла.
 
+Provenance коммитов планинга: планирующие артефакты change закоммичены в `f526e5f` (он же `BASE_COMMIT` в
+control-записи), этот evidence-файл и текст передачи управления — в follow-up коммите `6001447`. Цифра
+`23 passed / 0 failed` снята уже после `f526e5f`, то есть на дереве `6001447`; оба коммита попадают в
+`PROCESS_CONTROL_SCOPE`, на замеры продуктов кода это не влияет (файлы продукта между ними не менялись).
+
 ## 1. OpenSpec и фазовый гейт
 
 ```text
@@ -58,9 +63,15 @@ node --require ./scripts/windows-user-info-shim.cjs --import tsx ./node_modules/
 420 steps (420 passed)
 ```
 
-Замечание provenance: `@journal`-фича движет `createEditorRuntime` напрямую (`tests/bdd/steps/journal.steps.ts:6`),
+Замечание provenance: `@journal`-фича движет `createEditorRuntime` напрямую (импорт `createEditorRuntime` в
+`tests/bdd/steps/journal.steps.ts:7`, `Given` на `:19-23`),
 поэтому новые сценарии журнала здесь закрепляют контракт смысловых команд, а не триггеры рендерера — см.
 tasks 1.1 и design D2/D3.
+
+Замер тегов для Verify-строк tasks 1.1/1.2: `tests/bdd/features/editor.feature:1` = `@phase-07 @editor-ui`,
+`tests/bdd/features/outliner.feature:1` = `@phase-02`; отдельных тегов `@editor`/`@outliner` в репозитории нет,
+поэтому новые сценарии получают их явно, а каждый transcript обязан показать ненулевой `scenarios`
+(`cucumber.mjs` не передаёт `--fail-empty-test-run`).
 
 ## 3. Unit/property/parity-набор
 

@@ -6,7 +6,9 @@ calendar agree about which date the user is looking at. The mark SHALL follow th
 wall clock, SHALL be exposed as an accessible current-date marker, and SHALL remain distinct from the mark of
 the real calendar day. When the open journal day belongs to another month, the calendar SHALL display that
 month so the mark stays visible; manual month navigation SHALL stay free until another journal day is opened.
-Marking and month following are presentation only and SHALL NOT issue a graph transaction.
+Marking and month following are presentation only and SHALL NOT issue a graph transaction. This requirement
+constrains marking and month following only: a transaction caused by leaving an emptied day belongs to the
+day-removal requirement below and is not attributed to marking.
 
 #### Scenario: Open journal day carries the active mark
 - **GIVEN** the journal page for canonical date D is open
@@ -27,13 +29,17 @@ Marking and month following are presentation only and SHALL NOT issue a graph tr
 - **AND** the opened day's cell SHALL carry the active-day mark
 
 #### Scenario: Marking does not touch the graph
-- **GIVEN** a journal day page for an existing date is open and the graph revision is R
-- **WHEN** the user opens another existing journal day and changes the displayed month
+- **GIVEN** a journal day page for an existing date is open, that day still keeps at least one live block, and
+  the graph revision is R
+- **WHEN** the user opens another existing journal day that also keeps at least one live block and changes the
+  displayed month
 - **THEN** the graph revision SHALL remain R
 
 ### Requirement: A journal day without blocks is removed when the user leaves it
 A journal day page that has no blocks left SHALL be removed from the graph at the moment the user leaves it,
-so empty days do not accumulate. Removal SHALL apply to journal day pages only — a semantic page removal
+so empty days do not accumulate. A page SHALL only become a removal candidate after the user actually opened
+it, so an empty page that merely happens to be listed or displayed as a fallback SHALL NOT be removed. Removal
+SHALL apply to journal day pages only — a semantic page removal
 targeting any other page SHALL be rejected without a graph change — and SHALL be a no-op without a transaction
 while the day still has live blocks. The removal SHALL be one semantic operation covering the page and its
 blocks, SHALL be reversible by one undo, and SHALL NOT be triggered by closing the application. A canonical
@@ -58,6 +64,13 @@ never to the removed page.
 - **THEN** the page SHALL stay live
 - **AND** a semantic page removal targeting it SHALL be rejected with an actionable reason and SHALL NOT move
   the revision
+
+#### Scenario: A day that was never opened is not a removal candidate
+- **GIVEN** an empty journal day page exists and was never opened in this session, and the user moves from the
+  page shown to them without having opened it
+- **WHEN** the application settles the page the user left
+- **THEN** the never-opened day page SHALL stay live
+- **AND** no graph transaction SHALL be issued for it
 
 #### Scenario: Reopening a removed day creates a fresh page
 - **GIVEN** the journal day page for date D was removed because the user left it empty

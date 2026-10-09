@@ -62,6 +62,16 @@ add-journal-date-display-format` (терминальное состояние п
       затем `pnpm phase:pre` → GATE_STATUS: PASS и флип `PHASE_STATUS: IMPLEMENTATION` с обновлением только
       SHA-записей CURRENT_PHASE.md/tasks.md в отчётах (standing rule). Fail-closed контроль: до букинга
       `--pre` обязан падать ровно находкой missing pre review report.
+      Попытка №1 (2026-10-09) вынесла `PRE FAIL` с четырьмя mustFix (порядок settle/flush в D2–D3; кандидат на
+      очистку из `pages[0]`-fallback; несуществующие теги `@editor`/`@outliner` в Verify-строках; конфликт двух
+      ADDED-сценариев `tasks-journals` — «Marking does not touch the graph» против удаления пустого дня) и
+      списком non-critical (устаревшие якоря, provenance evidence-коммита, пин `.cal-day.is-today` новым
+      контрактом не аннулируется, правила «сбой проекции ⇒ не пусто» и «schema-отказ остаётся видимым»,
+      гонка autosave). FAIL-отчёт попытки №1 букается отдельным артефактом
+      `evidence/pre-implementation-gate-attempt1-fail.md` и НЕ правится; планирующий набор исправлен по всем
+      четырём mustFix (design D2/D3/D9 + последовательность операций + Risks, deltas `tasks-journals` и
+      `editor-ui`, tasks 1.1/1.2/1.3(i)/1.6/2.3–2.6/3.1a), после чего требуется НОВОЕ ревью (попытка №2) по
+      прецеденту `add-autosave-session-restore-zoom`.
 
 ## 1. Красная базовая линия: поведение раньше кода
 
@@ -74,11 +84,19 @@ add-journal-date-display-format` (терминальное состояние п
       `tests/bdd/steps/editor.steps.ts`: пустой лист удаляется, пустой блок с ребёнком остаётся и сохраняет
       детей, непустой итог сохраняется. Каждый сценарий red'ом по правильной причине (команды ещё нет /
       повторное открытие возвращает мёртвую страницу).
+      Теги (замерено при планировании, HEAD `9e49a1b`): `editor.feature:1` = `@phase-07 @editor-ui`,
+      `outliner.feature:1` = `@phase-02`; тегов `@editor`/`@outliner` в репозитории нет, а `cucumber.mjs` не
+      передаёт `--fail-empty-test-run`, поэтому прогон с несуществующим тегом дал бы `0 scenarios` и
+      ложно-зелёное доказательство. Новые сценарии 1.1–1.2 обязаны получить явные сценарные теги `@editor`
+      (`editor.feature`) и `@outliner` (`outliner.feature`) — правка внутри `tests/**`; существующие
+      feature-теги сохраняются. Каждый transcript обязан показать ненулевой `scenarios`, иначе задача не
+      выполнена.
       Verify: `node --require ./scripts/windows-user-info-shim.cjs --import tsx ./node_modules/@cucumber/cucumber/bin/cucumber.js --config cucumber.mjs --tags=@journal`
-      и тот же прогон с `--tags=@editor`
-- [ ] 1.2 BDD outliner (`tests/bdd/features/outliner.feature` + `tests/bdd/steps/outliner.steps.ts`): сценарий
+      и тот же прогон с `--tags=@editor` (≥1 scenario)
+- [ ] 1.2 BDD outliner (`tests/bdd/features/outliner.feature` + `tests/bdd/steps/outliner.steps.ts`; новый
+      сценарий получает сценарный тег `@outliner` по правилу 1.1): сценарий
       «Remove a page and its blocks as one operation» + «one undo restores the page subtree».
-      Verify: та же команда с `--tags=@outliner`
+      Verify: та же команда с `--tags=@outliner` (≥1 scenario)
 - [ ] 1.3 Unit worker-красные (`tests/unit/editor-runtime.test.ts` — расширить существующие таблицы команд):
       (a) `block.content.settle` пустым документом на листе → блок удалён, revision +1, `undo` возвращает его
           на прежнее место; (b) settle непустым документом → содержимое сохранено как `block.content.set`;
@@ -89,7 +107,10 @@ add-journal-date-display-format` (терминальное состояние п
       (f) `page.delete` дня с блоками → no-op без транзакции, страница жива;
       (g) `page.delete` пустого дня → страница и её бывшие блоки отсутствуют в снимке, undo возвращает;
       (h) `journal.open` той же даты после (g) → НОВАЯ живая страница с каноническим ISO-заголовком, а не
-          uuid удалённой (регрессия D5).
+          uuid удалённой (регрессия D5);
+      (i) settle документом, который не парсится (`parseRichDocument` бросает) → блок НЕ удалён, команда
+          отклонена с причиной, revision не двигается (D9: пустота, которую нельзя вычислить, не считается
+          пустой).
       Verify: `pnpm test tests/unit/editor-runtime.test.ts`
 - [ ] 1.4 Unit outliner-красные (`tests/unit/outliner.test.ts`): `deletePage` снимает страницу и все её блоки с
       живого уровня, чужая страница не затронута, таргет-блок отклоняется без изменения графа, один `undo`
@@ -101,12 +122,17 @@ add-journal-date-display-format` (терминальное состояние п
       Verify: `pnpm test:property`
 - [ ] 1.6 e2e-красные (`tests/e2e/journal.spec.ts`): ячейка открытого дня имеет `aria-current="date"` и класс
       активной даты, соседние ячейки — нет; «сегодня» сохраняет собственный признак при открытом другом дне
-      (существующий клик-пин `.cal-day.is-today` переставляется под новый контракт с объяснением); заголовок
-      месяца следует за месяцем открытого дня; составной сценарий оператора — создать блок, ввести текст,
-      стереть, `Ctrl+Enter` → блок исчез; затем уход на другую страницу → пустой день исчез из навигации;
-      возврат по клику на дату → живой день; обычная страница с нулём блоков переживает уход с неё.
+      (существующий клик-пин `.cal-day.is-today` остаётся без изменений — по D6 признак `is-today` сохраняется,
+      поэтому новый контракт его не аннулирует; добавляется отдельный новый пин на `is-active`/`aria-current`);
+      заголовок месяца следует за месяцем открытого дня; составной сценарий оператора — создать блок, ввести
+      текст, стереть и уйти кликом по другой дате календаря БЕЗ `Ctrl+Enter` → блок исчез и пустой день исчез
+      из навигации (проверяет порядок `flush('leave')` до перехода, D2); тот же составной сценарий через
+      `Ctrl+Enter`; возврат по клику на дату → живой день; обычная страница с нулём блоков переживает уход с
+      неё; пустой день, который никогда не открывали (в том числе `pages[0]`-fallback при нерезолвнувшемся
+      хэше), не удалён (D3).
       Дополнительно `tests/e2e/editor.spec.ts` (или `working-editor.spec.ts`) — выход активацией другого блока
-      усаживает пустой лист так же, как `Ctrl+Enter`; `tests/e2e/session-restore.spec.ts` — после удаления
+      усаживает пустой лист так же, как `Ctrl+Enter`; там же — фоновый autosave стёртого черновика при
+      открытой правке блок НЕ удаляет (режим `keep`, D2); `tests/e2e/session-restore.spec.ts` — после удаления
       пустого дня перезапуск не восстанавливает несуществующую страницу (filterSession).
       Известное пересечение с существующим пином, которое обязано быть переставлено (не ослаблено): тест
       `calendar navigates between days creating distinct read-only canonical pages`
@@ -131,24 +157,31 @@ add-journal-date-display-format` (терминальное состояние п
       Verify: `pnpm test tests/unit/outliner.test.ts && pnpm test:property`
 - [ ] 2.3 Worker (`packages/graph-worker/src/editor-runtime.ts`): кейс `block.content.settle` (лист +
       `documentToPlainText().trim()` пуст → `deleteBlock`, иначе `updateBlockDocument`; отсутствующий блок →
-      no-op) и кейс `page.delete` (не день → ошибка; живые блоки остались → no-op; иначе `deletePage`) — обе
+      no-op; документ не парсится → отклонение без удаления, D9/(i)) и кейс `page.delete` (не день → ошибка;
+      живые блоки остались → no-op; иначе `deletePage`) — обе
       операции остаются одной транзакцией с `operationId` запроса; фильтр `:outliner/deleted` в
       `journalPageForDate` (D5).
       Verify: `pnpm test tests/unit/editor-runtime.test.ts && pnpm test tests/unit/journals.test.ts && pnpm test tests/unit/journal-runtime.test.ts && pnpm test tests/unit/semantic-services.test.ts`
 - [ ] 2.4 Рендерер, окончание правки (`apps/web/src/main.tsx`): ref редактируемого блока из `focus`; единый
       `finishEditing(blockId, document)` — снять `pending`, пустой лист → `block.content.settle` в тихом
-      cleanup-канале (D9: отказ вернёт черновик в `pending` и не поднимет `error`/`failedSave`), непустой →
-      прежний путь коалесинга `commitRich` (D8); вызовы из `Ctrl+Enter`-коммита, смены активируемого блока и
-      смены страницы; вычистка `pending`/`committed` по_uuid_ из answer-снимка.
+      cleanup-канале (D9: отказ по состоянию графа вернёт черновик в `pending` и не поднимет
+      `error`/`failedSave`; schema-отказ и непустой итог остаются в видимом канале), непустой →
+      прежний путь коалесинга `commitRich` (D8); режимы `flush`/`commitAll` — `keep` для периодического
+      autosave (без изменений поведения) и `leave` для окончания правки и всех точек смены открытой страницы
+      (`navigate`, `openJournal`, `hashchange`), в котором черновик редактируемого блока уходит через settle
+      ДО команды перехода (D2); вычистка `pending`/`committed` по_uuid_ из answer-снимка.
       Verify: `pnpm test:e2e tests/e2e/editor.spec.ts tests/e2e/autosave.spec.ts`
-- [ ] 2.5 Рендерер, очистка дня и календарь (`apps/web/src/main.tsx`, `apps/web/src/style.css`): effect-diff по
-      открытой странице → `page.delete` для предыдущей страницы дня с нулём живых блоков (только после
-      обычного flush; первый проход ref пуст — не удаляем, D3); отметка активной даты `is-active` +
+- [ ] 2.5 Рендерер, очистка дня и календарь (`apps/web/src/main.tsx`, `apps/web/src/style.css`): ref
+      `openedPageUuid`, заполняемый только при явном резолве перехода (хэш→страница, ответ `journal.open`,
+      восстановление сессии), и effect-diff по нему → `page.delete` для предыдущей страницы дня с нулём живых
+      блоков (после `flush('leave')`; первый проход ref пуст, fallback `pages[0]` кандидатом не считается —
+      D3); отметка активной даты `is-active` +
       `aria-current="date"` по `page?.journalDate` и CSS-правило после `.cal-day.is-today` (D6); курсор месяцев
       из effect по `page?.journalDate` вместо `setCalOffset(0)` в `openJournal` (D7).
       Verify: `pnpm build:desktop && pnpm test:e2e tests/e2e/journal.spec.ts`
 - [ ] 2.6 BDD-зелёный: сценарии 1.1–1.2 сходятся на реализации.
-      Verify: команды тегов `@journal` и `@outliner` из 1.1–1.2 (ожидание: все сценарии passed)
+      Verify: команды тегов `@journal`, `@editor` и `@outliner` из 1.1–1.2 (ожидание: все сценарии passed, в
+      каждом transcript — ненулевой `scenarios`)
 
 ## 3. Соседние suites против регрессии
 
@@ -160,6 +193,11 @@ add-journal-date-display-format` (терминальное состояние п
       `stale-session`, `block-layout`, `zoom` — полный прогон `tests/e2e/` в 3.2. Если какой-либо пин
       «пустой блок остаётся на странице» станет красным, он переставляется как реализация нового контракта и
       регистрируется в evidence (не ослабляется).
+- [ ] 3.1a Гонки и каналы отказа закрепляются пином явно (не текстом): пустое содержимое сначала сохранено
+      autosave'ом, затем settle удаляет блок → revision +2 допустим, а `pending`/`committed` по удалённому
+      uuid вычищены (Risks D2/D9); отказ cleanup не поднимает `failedSave`, а schema-отказ settle — поднимает
+      (D9).
+      Verify: соответствующие кейсы `pnpm test tests/unit/editor-runtime.test.ts` + e2e-прогон 1.6/2.4
 - [ ] 3.2 Полные наборы серийно: `pnpm test` (единственный разрешённый красный — парсерный оракул),
       `pnpm test:e2e`, `pnpm test:bdd`, `pnpm test:property`,
       `pnpm build:desktop && pnpm package:desktop && pnpm test:desktop` (packaged smoke + cross-shell
