@@ -41,6 +41,12 @@ history traversal.
 - **THEN** the editor SHALL state that the page was not found
 - **AND** the address bar SHALL NOT be silently rewritten to another location
 
+#### Scenario: Listing screen is not replaced by some page
+- **GIVEN** a graph with at least one page and an address that does not address any page
+- **WHEN** that address is opened
+- **THEN** the listing of the addressed section SHALL be displayed
+- **AND** no other page SHALL be substituted for the missing addressed page
+
 ### Requirement: Ordinary pages have a dedicated navigator
 The editor SHALL offer a first-party ordinary-page navigator whose tree lists ordinary pages by
 their stored titles and exposes their blocks as descendants, addressing each page by its own

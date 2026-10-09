@@ -52,29 +52,44 @@ env-gate, а не как совместимость.
       → `{kind:'journal-day',date:'2026-10-26'}`, `hrefFor` того же маршрута =
       `/journal/2026-10-26` (пункт 1 постановки), `/journal` ↔ `journal-feed`, `/`,
       `/index.html`; отказы: `/journal/2026-1-5`, `/journal/2026-13-45`, `/journal/%32026`,
-      `/pages/not-a-uuid`, `/journal/2026-10-26/extra`, `/foreign`, `/journal?x=1`.
+      `/pages/not-a-uuid`, `/journal/2026-10-26/extra`, `/foreign`, `/journal?x=1`. Закрывает
+      сценарии «Day link exposes its canonical path» (форма адреса) и «Invalid date address resolves
+      to no day» (адрес не даёт ни дня, ни транзакции).
       Verify: `pnpm test tests/unit/app-routes.test.ts` (красный: модуля нет)
       Замер:
 - [ ] 1.2 `tests/unit/desktop-policy-close-bounds-zoom.test.ts` — allowlist D4: принимаются
       `tessera://app/`, `/index.html`, `/journal`, `/journal/2026-10-26`, `/pages`,
       `/pages/<uuid>`; отвергаются `/journal/2026-1-5`, `/pages/x`, `/Journal`, `/journal/../etc`,
-      `/index.html?next=//evil`, `https://app/journal`, `tessera://app.evil/journal`.
-      Существующие отрицательные ожидания (`desktop-lifecycle.test.ts:5`,
-      `desktop-policy-close-bounds-zoom.test.ts:82-83`) остаются без изменений.
+      `/index.html?next=//evil`, `https://app/journal`, `tessera://app.evil/journal`. Отказы
+      проверяются парами к положительным случаям; существующие ожидания
+      (`desktop-lifecycle.test.ts:5`, а в этом файле `:82` — доверие к `index.html` и `:83` —
+      отказ чужому хосту) остаются без изменений.
       Verify: `pnpm test tests/unit/desktop-policy-close-bounds-zoom.test.ts`
       Замер:
 - [ ] 1.3 `tests/bdd/features/journal-navigation.feature` (тег `@journal-navigation`) —
       observable-поведение ленты D6: дни с блоками показаны по убыванию даты, пустой день в ленте
-      отсутствует, ссылка дня ведёт на `/journal/<дата>`, вложенные блоки остаются группой внутри
-      своего дня; D5: реальная страница с заголовком `2026-10-26` не появляется ни в ленте, ни в
-      календарной ветке, а день журнала не появляется в навигаторе `/pages` — при двух разных UUID.
+      отсутствует, реальная страница с блоками в ленту не попадает, чтение ленты не меняет
+      ревизию графа; виртуальное дерево D6: корневые блоки под своим днём, вложенная группа
+      остаётся группой, свёрнутная остаётся скрытой, перенос блока между днями перецепляет дерево
+      и не меняет UUID, запись ленты является ссылкой, а не копью. Пространства имён D5 на
+      контрпримере «реальная страница с заголовком `2026-10-26` и день `2026-10-26`».
+      Порядок предпосылок закреплён: сначала `page.create` (день ещё отсутствует), затем
+      `journal.open`; обратный порядок через команду создания даёт коллизию заголовков
+      (`packages/graph-worker/src/portable-page-runtime.ts:12-17`) и является отдельным сценарием
+      «Page creation cannot cross into the journal namespace». Создание страницы утверждается и
+      по росту revision ровно на одну операцию. Единственный писатель графа остаётся воркером
+      (`packages/graph-worker`), UI-слой не получает второй авторитет.
       Verify: `pnpm test:bdd --tags @journal-navigation` (красный)
       Замер:
 - [ ] 1.4 `tests/e2e/navigation.spec.ts` — `<a>`-навигация D3/D7: ссылка дня имеет ровно
-      `href="/journal/<дата>"`; клик по секции «Журнал» ведёт на `/journal`; лента `/journal`
-      упорядочена по убыванию; `/pages` показывает навигатор реальных страниц с подлинными
-      именами; `/pages/<uuid>` открывает редактируемую страницу; deep-link работает перезагрузкой
-      документа; «назад/вперёд» восстанавливают экран и не теряют черновик (D8).
+      `href="/journal/<дата>"`; клик по секции «Журнал» ведёт на `/journal`; `/pages` показывает
+      навигатор реальных страниц с подлинными именами; `/pages/<uuid>` открывает редактируемую
+      страницу; deep-link работает перезагрузкой документа; «назад/вперёд» восстанавливают экран и
+      не теряют черновик (D8); адресная форма реальной страницы, подставленная UUID дня журнала,
+      даёт объяснение «не найдено» со ссылкой на `/journal/<дата>` и не показывает содержимое дня;
+      нерезолвляющийся адрес не переписывается молча; адрес без страницы рисует ленту, а не первую
+      страницу снапшота; клик с модификатором (Ctrl) не проглатывается перехватом — этот случай
+      исполним только здесь и не подменяется юнит-тестом.
       Verify: `pnpm test:e2e navigation.spec.ts` (красный)
       Замер:
 - [ ] 1.5 `tests/desktop/client.spec.ts` — deep-link внутри Electron: загрузка окна на
@@ -83,6 +98,55 @@ env-gate, а не как совместимость.
       документом не раздаётся.
       Verify: `pnpm build:desktop` затем `pnpm test:desktop client.spec.ts`
       Замер:
+- [ ] 1.6 Красная база зафиксирована: транскрипты 1.1–1.5 сняты до правок и содержат провалы по
+      причине «нет маршрутизации» (не по инфраструктуре); ни один существующий assert не изменён,
+      ни один тест не помечен skipped; имена новых файлов добавлены в `IMPLEMENTATION_SCOPE`
+      сверкой `git status`.
+      Verify: `pnpm test tests/unit/app-routes.test.ts`
+      Замер:
+
+### Покрытие сценариев дельт проверяющими задачами
+
+Каждый сценарий трёх дельт имеет адрес (сверка по `#### Scenario:`; 19 + 11 + 6 = 36).
+
+| Требование | Сценарий | Где проверяется |
+|---|---|---|
+| Journal day pages are addressable by canonical date URLs | Day link exposes its canonical path | 1.1 (грамматика), 1.4 (`href`) |
+| Journal day pages are addressable by canonical date URLs | Date URL resolves to the identity owned by the date | 1.4 |
+| Journal day pages are addressable by canonical date URLs | Reload preserves the addressed day | 1.4 |
+| Journal day pages are addressable by canonical date URLs | Invalid date address resolves to no day | 1.1, 1.4 |
+| The journal feed lists non-empty journal days newest first | Days with content are listed newest first | 1.3 |
+| The journal feed lists non-empty journal days newest first | Empty day is absent from the feed | 1.3 |
+| The journal feed lists non-empty journal days newest first | Day becomes listed once it has content | 1.3 |
+| The journal feed lists non-empty journal days newest first | Feed reading writes nothing | 1.3 (ревизия не меняется) |
+| The journal feed lists non-empty journal days newest first | Ordinary pages are not part of the journal feed | 1.3 |
+| Virtual tree derived from block attachment | Root blocks attach under their day | 1.3 |
+| Virtual tree derived from block attachment | Nested group stays a group | 1.3 |
+| Virtual tree derived from block attachment | Collapsed subtree stays collapsed | 1.3 |
+| Virtual tree derived from block attachment | Moving a block reattaches it in the view | 1.3 |
+| Separate navigation namespaces | Date-titled ordinary page stays ordinary | 1.3 |
+| Separate navigation namespaces | Ordinary navigator omits journal days | 1.3, 1.4 |
+| Separate navigation namespaces | Journal listings omit ordinary pages | 1.3 |
+| Separate navigation namespaces | Namespace addresses do not cross-resolve | 1.4 (объяснение + ссылка), 1.3 (счётчики) |
+| Separate navigation namespaces | Page creation cannot cross into the journal namespace | 1.3, 1.4 |
+| Separate navigation namespaces | Renaming an ordinary page cannot capture a journal date identity | 1.3 (регрессия закрепленного отказа воркера — 3.1) |
+| Editor navigation uses shareable first-party page URLs | Page control exposes an address | 1.4 |
+| Editor navigation uses shareable first-party page URLs | Activation keeps the editor session | 1.4 (settle перед сменой экрана) |
+| Editor navigation uses shareable first-party page URLs | History traversal restores the addressed view | 1.4 |
+| Editor navigation uses shareable first-party page URLs | Address survives reload | 1.4, 1.5 |
+| Editor navigation uses shareable first-party page URLs | Modifier clicks keep native semantics | 1.4 |
+| Editor navigation uses shareable first-party page URLs | Unresolvable address explains itself | 1.4 |
+| Editor navigation uses shareable first-party page URLs | Listing screen is not replaced by some page | 1.4 |
+| Ordinary pages have a dedicated navigator | Navigator lists real titles only | 1.3, 1.4 |
+| Ordinary pages have a dedicated navigator | Blocks appear as descendants of their page | 1.3 |
+| Ordinary pages have a dedicated navigator | Opening a page from the navigator | 1.4 |
+| Ordinary pages have a dedicated navigator | Creation lands on the new address | 1.3 (revision +1), 1.4 |
+| Desktop shell serves the document for first-party routes only | Route address receives the editor document | 1.5 |
+| Desktop shell serves the document for first-party routes only | Asset serving keeps its rules | 1.2, 1.5 |
+| Desktop shell serves the document for first-party routes only | Traversal and unknown paths are refused | 1.2, 1.5 |
+| Desktop shell serves the document for first-party routes only | Query-carrying address is refused | 1.2 |
+| Desktop shell serves the document for first-party routes only | Malformed route is refused | 1.2 |
+| Desktop shell serves the document for first-party routes only | Renderer trust follows the same closed set | 1.2, 1.5 (handshake и экспорт) |
 
 ## 2. Причина зафиксирована, минимальная правка (D1–D8)
 
@@ -111,13 +175,30 @@ env-gate, а не как совместимость.
       Verify: `pnpm test:bdd --tags @journal-navigation`; `pnpm test:e2e navigation.spec.ts`
       Замер:
 - [ ] 2.5 Ветка `/pages` и `/pages/<uuid>` (D7) + разделение сайдбара: секция `СТРАНИЦЫ` и её
-      счётчик считают только реальные страницы, форма создания ведёт на `/pages/<uuid>`,
-      календарь ведёт в `/journal/<дата>`.
+      счётчик считают только реальные страницы (поисковый список остаётся списком — меняется его
+      множество, а не алгоритм сопоставления), переход после создания строится по сорту страницы,
+      разрешённой в пост-командном снапшоте (день → `/journal/<дата>`, реальная страница →
+      `/pages/<uuid>`; при коллизии заголовка с днём — объяснение без смены адреса, D5), календарь
+      ведёт в `/journal/<дата>`, первая секция breadcrumb следует за веткой («Журнал» / «Страницы»).
       Verify: `pnpm test:e2e navigation.spec.ts`; `pnpm test:bdd --tags @journal-navigation`
       Замер:
 - [ ] 2.6 Состояние «Страница не найдена» для нерезолвляющегося маршрута без молчаливой
-      переписки адреса (D8, Отказоустойчивость).
+      переписки адреса (D8, Отказоустойчивость): адресная форма реальной страницы с UUID дня
+      журнала даёт объяснение со ссылкой на `/journal/<дата>` и не показывает содержимое дня;
+      убрана резервная выборка `state.pages.find(p => p.uuid === pageId) ?? state.pages[0]`
+      (`apps/web/src/main.tsx:105`) — адрес без страницы рисует ленту либо обзор реальных страниц.
+      Второе является наблюдаемым изменением поведения и зарегистрировано в proposal Impact и в
+      сценарии «Listing screen is not replaced by some page».
       Verify: `pnpm test:e2e navigation.spec.ts`
+      Замер:
+- [ ] 2.7 Перенос носителя адреса в существующих e2e-наборах, где hash был способом навигации:
+      `tests/e2e/journal.spec.ts:474` (с комментарием `:472` про запасной вариант на первой
+      странице) и `tests/e2e/session-restore.spec.ts:243`, `:262`. Меняются только шаги перехода
+      (переход по маршруту вместо записи hash) и, где ожидание опиралось на резервную выборку
+      первой страницы, — оно переписывается на ожидаемый экран; ни одно утверждение о пустом дне,
+      курсе календаря, формате даты или восстановлении сессии не ослабляется и не удаляется.
+      Расхождение ожидания после переноса = STOP и корневой анализ вместо правки ожидания.
+      Verify: `pnpm test:e2e journal.spec.ts`; `pnpm test:e2e session-restore.spec.ts`
       Замер:
 
 ## 3. Соседние suites против регрессии
@@ -156,7 +237,7 @@ env-gate, а не как совместимость.
 
 ## 5. Parity-граница, полная проверка, гейты и архив
 
-- [ ] 5.1 Parity-прогон с честной фиксацией среднего блокера (ослабления ожидааний нет).
+- [ ] 5.1 Parity-прогон с честной фиксацией среднего блокера (ослабления ожиданий нет).
       Verify: `pnpm test:parity`
       Замер:
 - [ ] 5.2 Полная проверка.
@@ -182,4 +263,5 @@ env-gate, а не как совместимость.
 - SSR/пререндер, i18n-слаги дат, серверная авторизация маршрутов, история URL как граф-данные.
 - Правила пустого дня, формат заголовка дня, сворачивание блоков
   (`TESSERA-LOCAL-COLLAPSE`), rich-клавиатура (`TESSERA-RICH-BLOCK-KEYBOARD`).
-- Переиспользование sidebar-поиска между ветками и любые изменения поиска.
+- Алгоритм сопоставления и ранжирования sidebar-поиска: секция `СТРАНИЦЫ` — тот же поисковый
+  список, и задача 2.5 меняет только его множество (реальные страницы), а не matching/ranking.

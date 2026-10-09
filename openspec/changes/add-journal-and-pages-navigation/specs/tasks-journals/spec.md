@@ -113,10 +113,22 @@ graph, and an address of one namespace SHALL NEVER resolve to a page of the othe
 - **THEN** only journal day pages SHALL be offered
 
 #### Scenario: Namespace addresses do not cross-resolve
-- **GIVEN** a journal day and an ordinary page
-- **WHEN** an ordinary-page address is opened for the journal day's UUID, or a journal date address
-  is opened for a date whose day does not exist
-- **THEN** neither namespace SHALL silently display the other kind's page
+- **GIVEN** a journal day for `2026-10-26` with UUID D and an ordinary page with UUID P
+- **WHEN** the ordinary-page address form is opened with D
+- **THEN** the day's content SHALL NOT be rendered under that address
+- **AND** the editor SHALL state that no ordinary page was found and offer the address
+  `/journal/2026-10-26` of that day as an explicit link
+- **AND** the address bar SHALL NOT be rewritten silently
+- **WHEN** a journal date address is opened for a date whose day does not exist
+- **THEN** no ordinary page SHALL be displayed in its place
+
+#### Scenario: Page creation cannot cross into the journal namespace
+- **GIVEN** a journal day exists for `2026-10-26`
+- **WHEN** the user creates a page titled `2026-10-26` from the ordinary-page navigator
+- **THEN** no ordinary page with that title SHALL be claimed to exist
+- **AND** the ordinary-page navigator and its counter SHALL be unchanged
+- **AND** the editor SHALL NOT display the journal day under an ordinary-page address
+- **AND** the user SHALL be told that the title is held by the journal day `2026-10-26`
 
 #### Scenario: Renaming an ordinary page cannot capture a journal date identity
 - **GIVEN** a journal day exists for `2026-10-26`
