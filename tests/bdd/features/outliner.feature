@@ -50,3 +50,34 @@ Feature: Outliner structural behavior
     And I undo the last outliner operation
     Then block "B" belongs to page "A"
     And block "C" belongs to page "A"
+
+  @outliner
+  Scenario: Remove a page and its blocks as one operation
+    Given page "P" contains block "B"
+    And block "B" contains block "C"
+    And page "Q" exists
+    And page "Q" contains block "D"
+    When I remove page "P"
+    Then page "P" is not a live page
+    And block "B" is not a live block
+    And block "C" is not a live block
+    And page "Q" is a live page
+    And the children of page "Q" are "D"
+
+  @outliner
+  Scenario: One undo restores the removed page subtree
+    Given page "P" contains block "B"
+    And block "B" contains block "C"
+    When I remove page "P"
+    And I undo the last outliner operation
+    Then page "P" is a live page again
+    And the children of page "P" are "B"
+    And the children of block "B" are "C"
+    And the UUIDs of "B" and "C" are unchanged
+
+  @outliner
+  Scenario: Removing something other than a live page is rejected without a graph change
+    Given page "P" contains block "B"
+    When I try to remove block "B"
+    Then the page removal fails with an explanation
+    And the graph snapshot is unchanged

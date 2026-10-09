@@ -42,6 +42,77 @@ test('@phase-07 collapse is renderer-local', async ({ page }) => {
   await page.getByRole('button', { name: 'Развернуть блок' }).first().click();
 });
 
+// add-active-day-marking-and-empty-cleanup (tasks 1.6). Red baseline: выход из пустого листа через
+// активацию другого блока обязан усадить его так же, как Ctrl+Enter (D2), а фоновый autosave стёртого
+// черновика при открытой правке — НЕ трогать блок (режим keep). Первый тест сегодня краснеет, потому
+// что settle-команды нет; второй — охранная граница, она обязана остаться зелёной и после реализации.
+const readSnapshot = async (page: import('@playwright/test').Page) =>
+  (await page.request.post('/local/editor', { data: 'null', headers: { 'Content-Type': 'application/json' } })).json() as Promise<{
+    snapshot: { pages: { uuid: string; content: string }[]; blocks: { uuid: string; page: string; content: string }[] };
+  }>;
+
+const contentsOf = async (page: import('@playwright/test').Page, title: string) => {
+  const state = await readSnapshot(page);
+  const pageUuid = state.snapshot.pages.find((entry) => entry.content === title)?.uuid ?? '';
+  return state.snapshot.blocks.filter((block) => block.page === pageUuid).map((block) => block.content).sort();
+};
+
+test('leaving an emptied leaf by activating another block settles it like Ctrl+Enter', async ({ page }) => {
+  test.setTimeout(180_000);
+  const title = `SettleOnActivate ${Date.now()}`;
+  await page.goto('/');
+  await page.getByRole('textbox', { name: 'Название новой страницы' }).fill(title);
+  await page.getByRole('button', { name: 'Создать страницу' }).click();
+  await page.getByRole('button', { name: 'Добавить блок' }).click();
+  const witness = page.locator('[data-block]').first();
+  await witness.click();
+  await witness.pressSequentially('Оставленная строка');
+  await witness.press('Control+Enter');
+  await expect(page.getByRole('status')).toHaveText('Все изменения сохранены');
+
+  await page.getByRole('button', { name: 'Добавить блок' }).click();
+  const second = page.getByRole('textbox', { name: 'Rich текст блока' });
+  await expect(second).toBeFocused();
+  await second.pressSequentially('Временная строка');
+  await second.press('Control+A');
+  await second.press('Backspace');
+  await expect(second).toHaveText('');
+
+  // Выход — клик по другому блоку, без Ctrl+Enter.
+  await page.locator('[data-block]').first().click();
+  await expect(page.getByRole('textbox', { name: 'Rich текст блока' })).toBeFocused();
+  await expect(page.getByRole('status')).toHaveText('Все изменения сохранены');
+  await expect.poll(() => contentsOf(page, title), { message: 'пустой лист удалён при уходе активацией' })
+    .toEqual(['Оставленная строка']);
+});
+
+test('background autosave of an erased draft keeps the block while the edit is open', async ({ page }) => {
+  test.setTimeout(180_000);
+  const title = `KeepWhileEditing ${Date.now()}`;
+  await page.goto('/');
+  await page.getByRole('textbox', { name: 'Название новой страницы' }).fill(title);
+  await page.getByRole('button', { name: 'Создать страницу' }).click();
+  await page.getByRole('button', { name: 'Добавить блок' }).click();
+  const first = page.locator('[data-block]').first();
+  await first.click();
+  await first.pressSequentially('Исходная строка');
+  await first.press('Control+Enter');
+  await expect(page.getByRole('status')).toHaveText('Все изменения сохранены');
+
+  const editor = page.getByRole('textbox', { name: 'Rich текст блока' });
+  await expect(editor).toHaveCount(0);
+  await page.locator('[data-block]').first().click();
+  await expect(editor).toBeFocused();
+  await editor.press('Control+A');
+  await editor.press('Backspace');
+  // Правка ещё открыта: автосейв может записать пустой документ, но удаление листа привязано к уходу.
+  await expect(page.getByRole('status'), 'предусловие: фон забрал стёртый черновик')
+    .toHaveText('Все изменения сохранены', { timeout: 15_000 });
+  await expect(editor, 'пока правка открыта, блок не удаляется').toHaveCount(1);
+  await expect(page.locator('[data-block]')).toHaveCount(1);
+  expect(await contentsOf(page, title)).toEqual(['']);
+});
+
 // TODO(fixme): the rich block editor does not yet render [[wiki-link]] as a clickable
 // link; backlink derivation itself is worker-verified by tests/unit/editor-runtime.test.ts
 // ("materializes semantic backlinks in the same committed block update"). UI link

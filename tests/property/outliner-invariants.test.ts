@@ -50,4 +50,40 @@ describe("outliner invariant suite bootstrap", () => {
       await graph.close();
     }), { numRuns: 30 });
   });
+
+  it("removes a whole page at once, keeps other pages byte-identical and is undone in one step", async () => {
+    await fc.assert(fc.asyncProperty(fc.array(fc.constantFrom("insert", "indent", "nest"), { minLength: 1, maxLength: 18 }), fc.boolean(), async (commands, removeFirst) => {
+      let sequence = 900;
+      const uuid = { next: () => `00000000-0000-4000-8000-${(++sequence).toString().padStart(12, "0")}` };
+      const graph = createGraphDatabase({ path: ":memory:", clock: { now: () => 1 }, uuid });
+      const outliner = createOutliner({ graph, uuid });
+      const first = await outliner.createPage("first");
+      const second = await outliner.createPage("second");
+      const blocks: UUID[] = [];
+      for (const command of commands) {
+        if (command === "insert" || blocks.length === 0) blocks.push((await outliner.insertBlock({ content: String(blocks.length), position: { kind: "last-child", parent: first.uuid } })).uuid);
+        else if (command === "indent" && blocks.length > 1) await outliner.indent([blocks.at(-1)!]);
+        else await outliner.insertBlock({ content: `n${blocks.length}`, position: { kind: "last-child", parent: blocks[Math.floor(blocks.length / 2)]! } });
+      }
+      const victim = removeFirst ? first : second;
+      const survivor = removeFirst ? second : first;
+      const projection = async () => (await outliner.snapshot()).blocks().map(node => JSON.stringify(node)).sort();
+      const before = await outliner.snapshot();
+      const victimBlocks = before.blocks().filter(node => node.page === victim.uuid).map(node => node.uuid);
+      const survivorBlocksBefore = before.blocks().filter(node => node.page === survivor.uuid).map(node => JSON.stringify(node)).sort();
+      const projectionBefore = before.blocks().map(node => JSON.stringify(node)).sort();
+      const revision = graph.revision;
+      await outliner.deletePage(victim.uuid);
+      const after = await outliner.snapshot();
+      expect(after.node(victim.uuid)).toBeUndefined();
+      expect(after.pages().map(node => node.uuid)).not.toContain(victim.uuid);
+      for (const uuidValue of victimBlocks) expect(after.node(uuidValue)).toBeUndefined();
+      expect(after.blocks().filter(node => node.page === survivor.uuid).map(node => JSON.stringify(node)).sort()).toEqual(survivorBlocksBefore);
+      expect(graph.revision).toBe(revision + 1);
+      await outliner.undo();
+      expect(await projection()).toEqual(projectionBefore);
+      expect((await outliner.snapshot()).node(victim.uuid)).toMatchObject({ uuid: victim.uuid, kind: "page" });
+      await graph.close();
+    }), { numRuns: 25 });
+  });
 });

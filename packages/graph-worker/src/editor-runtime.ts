@@ -1,7 +1,7 @@
 import { randomUUID } from 'node:crypto';
 import { createGraphDatabase } from '@tessera-ts/graph-db';
 import { createOutliner, semanticReferencesAttribute } from '@tessera-ts/outliner';
-import { asUUID, editorRequestSchema, editorSnapshotSchema, parseRichDocument } from '@tessera-ts/domain';
+import { asUUID, documentToPlainText, editorRequestSchema, editorSnapshotSchema, parseRichDocument } from '@tessera-ts/domain';
 import type { EditorReply, EditorSnapshot } from '@tessera-ts/domain';
 import { executePageCreate } from './portable-page-runtime.js';
 import { createAuthoritativeQueryService } from './query-service.js';
@@ -97,6 +97,26 @@ export function createEditorRuntime(path: string) {
         }
         case 'block.update': await outliner.updateBlock(asUUID(command.uuid), command.content); break;
         case 'block.content.set': await outliner.updateBlockDocument(asUUID(command.uuid), parseRichDocument(command.document)); break;
+        case 'block.content.settle': {
+          // D9/(i): a document that cannot be parsed is never treated as empty, so the block survives
+          // the rejection. A block that is no longer live settles into nothing — no transaction.
+          const document = parseRichDocument(command.document);
+          const state = await outliner.snapshot();
+          const target = state.node(asUUID(command.uuid));
+          if (target === undefined || target.kind !== 'block') break;
+          if (documentToPlainText(document).trim().length === 0 && state.children(target.uuid).length === 0) await outliner.deleteBlock(target.uuid);
+          else await outliner.updateBlockDocument(target.uuid, document);
+          break;
+        }
+        case 'page.delete': {
+          const journaled = await db.scan([':journal/date']);
+          if (!journaled.some(entry => entry.uuid === command.uuid && typeof entry.attributes[':journal/date']?.[0] === 'string')) throw new Error('Удалять можно только страницу журнала');
+          const state = await outliner.snapshot();
+          // D3: a day that still carries blocks is left alone, and leaving it empty is not an error.
+          if (state.blocks().some(block => block.page === command.uuid)) break;
+          await outliner.deletePage(asUUID(command.uuid));
+          break;
+        }
         case 'block.split': focus = (await outliner.splitBlock({ uuid: asUUID(command.uuid), offset: command.offset })).right; offset = 0; break;
         case 'block.merge': {
           const state = await outliner.snapshot();
@@ -145,8 +165,15 @@ export function createEditorRuntime(path: string) {
 }
 
 type JournalScanDb = Pick<ReturnType<typeof createGraphDatabase>, 'scan'>;
-async function journalPageForDate(db: JournalScanDb, date: string): Promise<string | undefined> {
+const deletedAttribute = ':outliner/deleted';
+// D5: a removed day stops being the identity of its date, so the lookup only resolves live pages.
+async function liveJournalPages(db: JournalScanDb) {
+  const removed = await db.scan([deletedAttribute]);
+  const gone = new Set(removed.filter(entry => entry.attributes[deletedAttribute]?.includes(true) === true).map(entry => entry.uuid));
   const pages = await db.scan([':journal/date']);
-  const found = pages.find(page => page.attributes[':journal/date']?.includes(date));
+  return pages.filter(page => !gone.has(page.uuid));
+}
+async function journalPageForDate(db: JournalScanDb, date: string): Promise<string | undefined> {
+  const found = (await liveJournalPages(db)).find(page => page.attributes[':journal/date']?.includes(date));
   return found?.uuid;
 }

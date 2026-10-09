@@ -1,6 +1,17 @@
 import { expect, test } from '@playwright/test';
 import type { APIRequestContext } from '@playwright/test';
 
+// Red baseline for add-active-day-marking-and-empty-cleanup (tasks 1.6).
+//
+// Pinned contract: (a) the calendar cell of the OPEN journal day carries the active-day mark and
+// an accessible current-date marker (`is-active` + `aria-current="date"`), the real calendar day
+// keeps its own `is-today` sign, marking/month following issue no graph transaction; (b) ending an
+// editing pass over a block that holds no characters removes that leaf block through one semantic
+// command; (c) leaving a journal day whose last block was just removed deletes the empty day, and
+// reopening that date yields a fresh live canonical page. Before production the commands do not
+// exist, the renderer never sends them and the empty day survives, so every red below fails on the
+// product behaviour, never on a missing control.
+
 test.beforeEach(async ({ page }) => {
   await page.addInitScript(() => {
     const errors: string[] = [];
@@ -127,9 +138,11 @@ test('renaming a journal day over the editor endpoint is rejected and the canoni
 });
 
 test('calendar navigates between days creating distinct read-only canonical pages', async ({ page }) => {
+  // Re-pointed for add-active-day-marking-and-empty-cleanup (tasks 1.6): under the new contract a
+  // journal day that is left with zero blocks is removed, so this navigation pin has to give each
+  // day a block with text before it steps away from it.
   await page.goto('/');
-  const dayButtons = page.getByRole('button', { name: /Открыть журнал за \d+/ });
-  await dayButtons.nth(0).click();
+  await openDayWithText(page, page.locator('.cal-day').first(), 'Первый день');
   await expect(dayTitle(page)).toHaveText(/^\d{4}-\d{2}-\d{2}$/);
   const first = await dayTitle(page).getAttribute('data-journal-date');
   // Step to the next calendar month so a different date is guaranteed.
@@ -148,4 +161,325 @@ test('calendar navigates between days creating distinct read-only canonical page
   expect(new Set(created.map((p: { uuid: string }) => p.uuid)).size).toBe(2);
   expect(created.find((p: { journalDate?: string }) => p.journalDate === first)?.content).toBe(first);
   expect(created.find((p: { journalDate?: string }) => p.journalDate === second)?.content).toBe(second);
+});
+
+// --- add-active-day-marking-and-empty-cleanup (tasks 1.6) -------------------------------------
+// Calendar/cleanup fixtures travel through the same public editor surface the app uses, so a retry
+// against a graph that already carries leftovers cannot turn a red pin green by accident.
+
+const activeEditor = (page: import('@playwright/test').Page) => page.getByRole('textbox', { name: 'Rich текст блока' });
+const saveStatus = (page: import('@playwright/test').Page) => page.getByRole('status');
+const blockSurface = (page: import('@playwright/test').Page, index = -1) =>
+  index === -1 ? page.locator('[data-block]').last() : page.locator('[data-block]').nth(index);
+const calendarHeader = (page: import('@playwright/test').Page) => page.locator('.cal-head span[aria-live="polite"]');
+const SAVED = 'Все изменения сохранены';
+
+const isoOf = (date: Date): string => `${date.getFullYear()}-${String(date.getMonth() + 1).padStart(2, '0')}-${String(date.getDate()).padStart(2, '0')}`;
+const monthLabel = (date: Date): string => new Date(date.getFullYear(), date.getMonth(), 1).toLocaleDateString('ru-RU', { month: 'long', year: 'numeric' });
+/** Signed month distance from the current month for a rendered calendar header (undefined if unknown). */
+function monthOffsetOf(label: string): number | undefined {
+  const base = new Date();
+  for (let offset = -72; offset <= 72; offset++) {
+    if (monthLabel(new Date(base.getFullYear(), base.getMonth() + offset, 1)) === label) return offset;
+  }
+  return undefined;
+}
+
+/** Graph state read straight from the public editor surface, typed for the assertions below. */
+type GraphState = {
+  revision: number;
+  pages: { uuid: string; content: string; journalDate?: string }[];
+  blocks: { uuid: string; page: string; content: string }[];
+};
+const stateOf = async (request: APIRequestContext): Promise<GraphState> =>
+  (await readSnapshot(request)).snapshot as GraphState;
+
+async function runCommand(request: APIRequestContext, command: unknown) {
+  const before = await readSnapshot(request);
+  const reply = await sendCommand(request, before.snapshot.revision, command);
+  expect(reply.status()).toBe(200);
+  return (await reply.json()).snapshot as GraphState;
+}
+
+/** Creates `iso` when missing and strips leftovers, so the day is guaranteed to hold zero blocks. */
+async function prepareEmptyDay(request: APIRequestContext, iso: string): Promise<string> {
+  const snap = await stateOf(request);
+  const existing = snap.pages.find(page => page.journalDate === iso)?.uuid;
+  const owned = snap.blocks.filter(block => block.page === existing).map(block => block.uuid);
+  if (!existing) await runCommand(request, { kind: 'journal.open', date: iso });
+  else if (owned.length > 0) await runCommand(request, { kind: 'block.delete', uuids: owned });
+  const after = await stateOf(request);
+  const uuid = after.pages.find(page => page.journalDate === iso)?.uuid;
+  expect(uuid, 'день существует как живая страница').toBeTruthy();
+  expect(after.blocks.filter(block => block.page === uuid), 'на дне не осталось живых блоков').toHaveLength(0);
+  return uuid!;
+}
+
+async function showMonthOf(page: import('@playwright/test').Page, iso: string): Promise<void> {
+  const wanted = monthOffsetOf(monthLabel(new Date(Number(iso.slice(0, 4)), Number(iso.slice(5, 7)) - 1, 1)))!;
+  for (let guard = 0; guard < 80; guard++) {
+    const shown = monthOffsetOf((await calendarHeader(page).innerText().then(text => text.trim())))!;
+    expect(shown, 'календарь показывает ожидаемый месяц').toBeDefined();
+    if (shown === wanted) return;
+    await page.getByRole('button', { name: wanted > shown ? 'Следующий месяц' : 'Предыдущий месяц' }).click();
+  }
+  throw new Error(`календарь не дошёл до месяца ${iso}`);
+}
+
+async function openDay(page: import('@playwright/test').Page, iso: string): Promise<void> {
+  await showMonthOf(page, iso);
+  await page.getByRole('button', { name: `Открыть журнал за ${isoToDayMonthYear(iso)}` }).click();
+  await expect.poll(() => dayTitle(page).getAttribute('data-journal-date'), { timeout: 10_000 }).toBe(iso);
+}
+
+async function addBlockWithText(page: import('@playwright/test').Page, text: string): Promise<void> {
+  await page.getByRole('button', { name: 'Добавить блок' }).click();
+  const block = blockSurface(page);
+  await block.click();
+  await block.pressSequentially(text);
+}
+
+/** Types text into the newest block and erases every character of it. */
+async function typeAndEraseBlock(page: import('@playwright/test').Page): Promise<void> {
+  await addBlockWithText(page, 'Временная запись');
+  await expect(blockSurface(page)).toContainText('Временная запись');
+  await blockSurface(page).press('Control+A');
+  await blockSurface(page).press('Backspace');
+  await expect(activeEditor(page)).toHaveText('');
+}
+
+const liveBlocksOfPage = async (request: APIRequestContext, pageUuid: string) =>
+  (await stateOf(request)).blocks.filter(block => block.page === pageUuid);
+const livePageForDate = async (request: APIRequestContext, iso: string) =>
+  (await stateOf(request)).pages.find(page => page.journalDate === iso);
+/** Two days of the CURRENT month that are not today, so a calendar month never needs stepping. */
+function twoMonthDays(): [string, string] {
+  const base = new Date();
+  const days = [1, 2].includes(base.getDate()) ? [3, 4] : [1, 2];
+  return [isoOf(new Date(base.getFullYear(), base.getMonth(), days[0]!)), isoOf(new Date(base.getFullYear(), base.getMonth(), days[1]!))];
+}
+
+/** Opens the day under `cell` and leaves it holding one committed text block. */
+async function openDayWithText(page: import('@playwright/test').Page, cell: import('@playwright/test').Locator, text: string): Promise<void> {
+  await cell.click();
+  await expect.poll(() => dayTitle(page).getAttribute('data-journal-date'), { timeout: 10_000 }).toBeTruthy();
+  await addBlockWithText(page, text);
+  await blockSurface(page).press('Control+Enter');
+  await expect(saveStatus(page)).toHaveText(SAVED);
+}
+
+test('open journal day carries the active mark while today keeps its own sign', async ({ page }) => {
+  test.setTimeout(180_000);
+  const [first, second] = twoMonthDays();
+  await prepareEmptyDay(page.request, first);
+  await prepareEmptyDay(page.request, second);
+  await page.goto('/');
+  await openDay(page, first);
+  await addBlockWithText(page, 'Открытый день');
+  await blockSurface(page).press('Control+Enter');
+  await expect(saveStatus(page)).toHaveText(SAVED);
+
+  const marked = page.locator('.cal-day.is-active');
+  await expect(marked, 'у открытого дня есть признак активной даты').toHaveCount(1);
+  await expect(marked).toHaveAttribute('aria-current', 'date');
+  await expect(marked).toHaveText(String(Number(first.slice(8, 10))));
+  await expect(page.locator('.cal-day[aria-current="date"]'), 'признак текущей даты только у открытого дня').toHaveCount(1);
+
+  const today = page.locator('.cal-day.is-today');
+  await expect(today, 'признак настоящего дня сохраняется').toHaveCount(1);
+  await expect(today).not.toHaveAttribute('aria-current', 'date');
+  await expect(today).not.toHaveClass(/is-active/);
+
+  // A neighbour cell carries neither marker.
+  await openDay(page, second);
+  await expect(page.locator('.cal-day.is-active')).toHaveText(String(Number(second.slice(8, 10))));
+  await expect(marked).not.toHaveClass(/is-today/);
+});
+
+test('calendar follows the month of the opened journal day', async ({ page }) => {
+  test.setTimeout(180_000);
+  const nextMonth = new Date(new Date().getFullYear(), new Date().getMonth() + 1, 1);
+  const iso = isoOf(new Date(nextMonth.getFullYear(), nextMonth.getMonth(), 1));
+  await prepareEmptyDay(page.request, iso);
+  await page.goto('/');
+  // The user walks to another month without opening anything there yet.
+  await page.getByRole('button', { name: 'Следующий месяц' }).click();
+  await expect(calendarHeader(page)).toHaveText(monthLabel(nextMonth));
+  await page.getByRole('button', { name: `Открыть журнал за ${isoToDayMonthYear(iso)}` }).click();
+  await expect.poll(() => dayTitle(page).getAttribute('data-journal-date'), { timeout: 10_000 }).toBe(iso);
+  await expect(calendarHeader(page), 'календарь следует за месяцем открытого дня').toHaveText(monthLabel(nextMonth));
+  await expect(page.locator('.cal-day.is-active')).toHaveText('1');
+});
+
+// Regression for the D7 defect caught by `reopening a removed day…` in the first green run: every 2 s
+// background reload and every background revision handed the renderer a fresh snapshot object, and a
+// month cursor derived from the open day's date re-firing on that object snapped the calendar back to
+// the open day's month, so walking to a far month never converged. The cursor may only follow the day
+// the resolve actually moved to.
+test('stepping the calendar away from the open day survives a background graph revision', async ({ page }) => {
+  test.setTimeout(180_000);
+  const iso = '2031-08-15';
+  await prepareEmptyDay(page.request, iso);
+  await page.goto('/');
+  await openDay(page, iso);
+  await page.getByRole('button', { name: 'Следующий месяц' }).click();
+  await page.getByRole('button', { name: 'Следующий месяц' }).click();
+  const stepped = monthLabel(new Date(2031, 9, 1));
+  await expect(calendarHeader(page)).toHaveText(stepped);
+
+  // A write that does NOT change the open page — exactly the churn of the autosave/background reload
+  // loop. The counter proves the renderer ingested the new snapshot before the cursor is re-checked.
+  const before = await stateOf(page.request);
+  await runCommand(page.request, { kind: 'page.create', title: `Фоновая правка ${Date.now()}` });
+  await expect.poll(async () => (await stateOf(page.request)).revision, { message: 'граф принял фоновую транзакцию' })
+    .toBeGreaterThan(before.revision);
+  const counter = page.locator('.section-label').filter({ hasText: 'СТРАНИЦЫ' });
+  await expect(counter).toContainText(String(before.pages.length + 1));
+  await expect(page.locator('[data-journal-date]')).toHaveAttribute('data-journal-date', iso);
+  await expect(calendarHeader(page), 'открытый день не возвращает курсор в свой месяц').toHaveText(stepped);
+});
+
+// Second half of D7: the cursor must still follow an explicit intent. «Сегодня» is pressed while the
+// calendar browses another month, so only the request itself knows which month has to become visible —
+// the resolve-identity effect alone cannot express it (the today page may already be the open one).
+test('the Today button brings the cursor back to the current month from a far opened day', async ({ page }) => {
+  test.setTimeout(180_000);
+  const iso = '2031-08-15';
+  await prepareEmptyDay(page.request, iso);
+  await page.goto('/');
+  await openDay(page, iso);
+  await expect(calendarHeader(page)).toHaveText(monthLabel(new Date(2031, 7, 1)));
+  await openToday(page);
+  await expect(calendarHeader(page), '«Сегодня» возвращает курсор в текущий месяц').toHaveText(monthLabel(new Date()));
+});
+
+test('marking the open day and following its month never touch the graph', async ({ page }) => {
+  test.setTimeout(180_000);
+  const [first, second] = twoMonthDays();
+  await prepareEmptyDay(page.request, first);
+  await prepareEmptyDay(page.request, second);
+  await page.goto('/');
+  for (const [iso, text] of [[first, 'Первый живой день'], [second, 'Второй живой день']] as const) {
+    await openDay(page, iso);
+    await addBlockWithText(page, text);
+    await blockSurface(page).press('Control+Enter');
+    await expect(saveStatus(page)).toHaveText(SAVED);
+  }
+  const settled = await readSnapshot(page.request);
+  expect(settled.snapshot.pages.filter((p: { journalDate?: string }) => p.journalDate === first || p.journalDate === second)).toHaveLength(2);
+
+  await openDay(page, first);
+  await expect(saveStatus(page)).toHaveText(SAVED);
+  const moved = await readSnapshot(page.request);
+  expect(moved.snapshot.revision, 'разметка открытого дня не создаёт транзакцию').toBe(settled.snapshot.revision);
+  await expect(page.locator('.cal-day.is-active')).toHaveText(String(Number(first.slice(8, 10))));
+});
+
+test('erasing the only block and clicking another date removes the leaf and the empty day', async ({ page }) => {
+  test.setTimeout(180_000);
+  const left = '2031-03-05';
+  const leftUuid = await prepareEmptyDay(page.request, left);
+  await page.goto('/');
+  await openDay(page, left);
+  // Полное действие оператора: блок создан, набран, стёр, выход — без Ctrl+Enter и без паузы на
+  // фоновое сохранение, то есть черновик ещё жив в renderer'е.
+  await typeAndEraseBlock(page);
+  await openToday(page);
+  await expect(saveStatus(page)).toHaveText(SAVED);
+
+  await expect.poll(async () => (await liveBlocksOfPage(page.request, leftUuid)).length, { message: 'стёртый лист удаляется вместе с правкой' }).toBe(0);
+  await expect.poll(() => livePageForDate(page.request, left), { message: 'пустой день удаляется при уходе' }).toBeUndefined();
+});
+
+test('a day emptied after the background save finished is still removed on leave', async ({ page }) => {
+  test.setTimeout(180_000);
+  const left = '2031-03-12';
+  const leftUuid = await prepareEmptyDay(page.request, left);
+  await page.goto('/');
+  await openDay(page, left);
+  await typeAndEraseBlock(page);
+  // Тайминг-пин: фоновое сохранение уже забрало черновик (pending пуст), editing pass всё ещё открыт.
+  await expect(saveStatus(page)).toHaveText(SAVED, { timeout: 15_000 });
+  await openToday(page);
+
+  await expect.poll(async () => (await liveBlocksOfPage(page.request, leftUuid)).length, { message: 'settle обязан уйти и после того, как автосейв опустошил черновик' }).toBe(0);
+  await expect.poll(() => livePageForDate(page.request, left), { message: 'пустой день удаляется при уходе' }).toBeUndefined();
+});
+
+test('Ctrl+Enter removes the emptied leaf immediately and leaving removes the empty day', async ({ page }) => {
+  test.setTimeout(180_000);
+  const left = '2031-03-19';
+  const leftUuid = await prepareEmptyDay(page.request, left);
+  await page.goto('/');
+  await openDay(page, left);
+  await typeAndEraseBlock(page);
+  await blockSurface(page).press('Control+Enter');
+  await expect(saveStatus(page)).toHaveText(SAVED);
+  await expect.poll(async () => (await liveBlocksOfPage(page.request, leftUuid)).length, { message: 'пустой лист удалён по явной клавише' }).toBe(0);
+  await expect(dayTitle(page)).toHaveText(left);
+
+  await openToday(page);
+  await expect.poll(() => livePageForDate(page.request, left), { message: 'пустой день удалён при уходе' }).toBeUndefined();
+});
+
+test('reopening a removed day yields a fresh live canonical page', async ({ page }) => {
+  test.setTimeout(180_000);
+  const left = '2031-03-26';
+  const leftUuid = await prepareEmptyDay(page.request, left);
+  await page.goto('/');
+  await openDay(page, left);
+  await typeAndEraseBlock(page);
+  await openToday(page);
+  await expect.poll(() => livePageForDate(page.request, left), { timeout: 15_000 }).toBeUndefined();
+
+  await openDay(page, left);
+  const revived = await livePageForDate(page.request, left);
+  expect(revived?.uuid, 'дата снова разрешается в живую страницу').toBeTruthy();
+  expect(revived!.uuid).not.toBe(leftUuid);
+  await expect(dayTitle(page)).toHaveText(left);
+});
+
+test('an ordinary page without blocks survives being left', async ({ page }) => {
+  test.setTimeout(180_000);
+  const day = '2031-04-02';
+  await prepareEmptyDay(page.request, day);
+  await page.goto('/');
+  const title = `Пустая обычная ${Date.now()}`;
+  await page.getByRole('textbox', { name: 'Название новой страницы' }).fill(title);
+  await page.getByRole('button', { name: 'Создать страницу' }).click();
+  // Переход на созданную страницу стоит команде очереди сохранений; снимок читается после того, как
+  // страница появилась, иначе пин зависел бы от скорости очереди, а не от контракта очистки.
+  await expect.poll(async () => {
+    const snap = await readSnapshot(page.request);
+    return snap.snapshot.pages.find((entry: { content: string }) => entry.content === title)?.uuid;
+  }, { message: 'созданная страница живая', timeout: 15_000 }).toBeTruthy();
+  const created = await readSnapshot(page.request);
+  const ordinaryUuid = created.snapshot.pages.find((entry: { uuid: string; content: string }) => entry.content === title)!.uuid;
+  expect(created.snapshot.blocks.filter((block: { page: string }) => block.page === ordinaryUuid)).toHaveLength(0);
+
+  await openDay(page, day);
+  const after = await readSnapshot(page.request);
+  expect(after.snapshot.pages.some((entry: { uuid: string }) => entry.uuid === ordinaryUuid), 'обычная страница не чистится этим путём').toBe(true);
+});
+
+test('a journal day the user never opened is not a removal candidate', async ({ page }) => {
+  test.setTimeout(180_000);
+  const neverOpened = '1997-01-02';
+  const neverUuid = await prepareEmptyDay(page.request, neverOpened);
+  const opened = '2031-04-05';
+  await prepareEmptyDay(page.request, opened);
+  await page.goto('/');
+  // Нерезолвнувшийся хэш: приложение показывает pages[0] как запасную страницу, но пользователь
+  // никуда на неё не переходил — она не кандидат на очистку.
+  await page.evaluate(() => { location.hash = 'несуществующая-страница'; });
+  await expect(page.locator('.cal-day').first()).toBeVisible();
+  const fallback = await readSnapshot(page.request);
+  expect(fallback.snapshot.pages.some((entry: { uuid: string }) => entry.uuid === neverUuid)).toBe(true);
+
+  await openDay(page, opened);
+  await addBlockWithText(page, 'Живая запись открытого дня');
+  await blockSurface(page).press('Control+Enter');
+  await expect(saveStatus(page)).toHaveText(SAVED);
+  const after = await readSnapshot(page.request);
+  expect(after.snapshot.pages.some((entry: { uuid: string }) => entry.uuid === neverUuid), 'запасная неоткрытая страница остаётся живым днём').toBe(true);
 });

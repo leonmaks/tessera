@@ -84,3 +84,40 @@ Then("block {string} remains a child of block {string}", async function (this: O
 Then("the UUIDs of {string} and {string} are unchanged", async function (this: OutlinerWorld, first: string, second: string) { const snapshot = await setup(this).outliner.snapshot(); assert.equal(snapshot.block(await block(this, first)).uuid, await block(this, first)); assert.equal(snapshot.block(await block(this, second)).uuid, await block(this, second)); });
 Then("the operation fails with error {string}", function (this: OutlinerWorld, code: string) { assert.equal((this.error as { code?: string } | undefined)?.code, code); });
 Then("the graph snapshot is unchanged", async function (this: OutlinerWorld) { assert.deepEqual(await setup(this).outliner.snapshot(), this.before); });
+
+function pageRemover(outliner: ReturnType<typeof createOutliner>): (uuid: UUID) => Promise<void> {
+  const deletePage = (outliner as unknown as { deletePage?: (uuid: UUID) => Promise<void> }).deletePage;
+  if (typeof deletePage !== "function") throw new Error("OutlinerService.deletePage is not implemented yet");
+  return uuid => deletePage.call(outliner, uuid);
+}
+When("I remove page {string}", async function (this: OutlinerWorld, pageName: string) { const remove = pageRemover(setup(this).outliner!); await remove(await page(this, pageName)); });
+When("I try to remove block {string}", async function (this: OutlinerWorld, content: string) {
+  const state = setup(this);
+  const remove = pageRemover(state.outliner);
+  this.before = await state.outliner.snapshot();
+  this.error = undefined;
+  try { await remove(await block(this, content)); } catch (error) { this.error = error; }
+});
+Then("page {string} is a live page", async function (this: OutlinerWorld, pageName: string) {
+  const state = setup(this);
+  const uuid = await page(this, pageName);
+  assert.ok((await state.outliner.snapshot()).pages().some(node => node.uuid === uuid), "a page of another page must stay live");
+});
+Then("page {string} is not a live page", async function (this: OutlinerWorld, pageName: string) {
+  const state = setup(this);
+  const uuid = await page(this, pageName);
+  assert.equal((await state.outliner.snapshot()).pages().some(node => node.uuid === uuid), false, "removed page must not resolve as a live page");
+});
+Then("page {string} is a live page again", async function (this: OutlinerWorld, pageName: string) {
+  const state = setup(this);
+  const uuid = await page(this, pageName);
+  assert.ok((await state.outliner.snapshot()).pages().some(node => node.uuid === uuid), "one undo must restore the removed page");
+});
+Then("block {string} is not a live block", async function (this: OutlinerWorld, content: string) {
+  const state = setup(this);
+  assert.equal((await state.outliner.snapshot()).node(await block(this, content)), undefined, "blocks of a removed page must not resolve as live nodes");
+});
+Then("the page removal fails with an explanation", function (this: OutlinerWorld) {
+  const message = this.error instanceof Error ? this.error.message : String(this.error ?? "");
+  assert.ok(message.trim().length > 0, "expected the page removal to be rejected with an actionable reason");
+});

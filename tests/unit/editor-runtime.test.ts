@@ -4,6 +4,7 @@ import { join } from 'node:path';
 import { randomUUID } from 'node:crypto';
 import { expect, it } from 'vitest';
 import { createEditorRuntime } from '../../packages/graph-worker/src/editor-runtime.js';
+import { plainTextToDocument } from '../../packages/domain/src/index.js';
 
 it('persists real pages and block text across reopening and rejects stale/raw commands', async () => {
   const path = join(mkdtempSync(join(tmpdir(), 'tessera-editor-')), 'graph.sqlite');
@@ -107,5 +108,192 @@ it('opens a canonical journal day idempotently and persists across reopening', a
     expect(state.revision).toBe(committed);
     const different = await run({ kind: 'journal.open', date: '2026-09-15' });
     expect(different.focus).not.toBe(page);
+  } finally { await runtime.close(); }
+});
+
+const emptyDoc = plainTextToDocument('');
+const doc = (text: string) => plainTextToDocument(text);
+const rejectedByProtocol = (error: unknown) => Array.isArray((error as { issues?: unknown })?.issues);
+
+async function editor() {
+  const runtime = createEditorRuntime(':memory:');
+  const view = { state: await runtime.read() };
+  const run = async (command: unknown) => {
+    const reply = await runtime.execute({ operationId: randomUUID(), revision: view.state.revision, command });
+    view.state = reply.snapshot;
+    return reply;
+  };
+  return { runtime, view, run };
+}
+
+const liveOrder = (snapshot: { blocks: readonly { parent: string; order: string; content: string }[] }, parent: string) =>
+  snapshot.blocks.filter(block => block.parent === parent).sort((a, b) => a.order.localeCompare(b.order)).map(block => block.content);
+
+it('settles an emptied leaf block as one removal that one undo reverses', async () => {
+  const { runtime, view, run } = await editor();
+  try {
+    const page = (await run({ kind: 'page.create', title: 'Notes' })).focus!;
+    await run({ kind: 'block.insert', parent: page, content: 'Первая строка' });
+    const leaf = (await run({ kind: 'block.insert', parent: page, content: 'Вторая строка' })).focus!;
+    const before = view.state.revision;
+    const settled = await run({ kind: 'block.content.settle', uuid: leaf, document: emptyDoc });
+    expect(settled.snapshot.blocks.some(b => b.uuid === leaf)).toBe(false);
+    expect(settled.snapshot.revision).toBe(before + 1);
+    expect(liveOrder(settled.snapshot, page)).toEqual(['Первая строка']);
+    const undone = await run({ kind: 'history.undo' });
+    expect(undone.snapshot.blocks.find(b => b.uuid === leaf)).toMatchObject({ content: 'Вторая строка', parent: page, page });
+    expect(liveOrder(undone.snapshot, page)).toEqual(['Первая строка', 'Вторая строка']);
+  } finally { await runtime.close(); }
+});
+
+it('keeps a block that ends its editing pass with text and stores that content', async () => {
+  const { runtime, view, run } = await editor();
+  try {
+    const page = (await run({ kind: 'page.create', title: 'Notes' })).focus!;
+    const block = (await run({ kind: 'block.insert', parent: page, content: 'Черновик' })).focus!;
+    const before = view.state.revision;
+    const settled = await run({ kind: 'block.content.settle', uuid: block, document: doc('Итоговый текст') });
+    expect(settled.snapshot.blocks.find(b => b.uuid === block)?.content).toBe('Итоговый текст');
+    expect(settled.snapshot.revision).toBe(before + 1);
+    const stored = await run({ kind: 'block.content.set', uuid: block, document: doc('Итоговый текст') });
+    expect(stored.snapshot.revision).toBe(settled.snapshot.revision);
+  } finally { await runtime.close(); }
+});
+
+it('empties a block that has children without orphaning or reparenting them', async () => {
+  const { runtime, view, run } = await editor();
+  try {
+    const page = (await run({ kind: 'page.create', title: 'Notes' })).focus!;
+    const parent = (await run({ kind: 'block.insert', parent: page, content: 'Родитель' })).focus!;
+    const child = (await run({ kind: 'block.insert', parent, content: 'Потомок' })).focus!;
+    const before = view.state.revision;
+    const settled = await run({ kind: 'block.content.settle', uuid: parent, document: emptyDoc });
+    expect(settled.snapshot.blocks.find(b => b.uuid === parent)?.content).toBe('');
+    expect(settled.snapshot.blocks.find(b => b.uuid === child)).toMatchObject({ parent, page });
+    expect(settled.snapshot.revision).toBe(before + 1);
+  } finally { await runtime.close(); }
+});
+
+it('ignores a settle for a block that is already gone and validates the settle payload', async () => {
+  const { runtime, view, run } = await editor();
+  try {
+    const page = (await run({ kind: 'page.create', title: 'Notes' })).focus!;
+    const block = (await run({ kind: 'block.insert', parent: page, content: 'Исчезнет' })).focus!;
+    const deleted = await run({ kind: 'block.delete', uuids: [block] });
+    const before = deleted.snapshot.revision;
+    const settled = await run({ kind: 'block.content.settle', uuid: block, document: emptyDoc });
+    expect(settled.snapshot.revision).toBe(before);
+    await expect(runtime.execute({ operationId: randomUUID(), revision: before, command: { kind: 'block.content.settle', uuid: block } })).rejects.toThrow();
+    await expect(runtime.execute({ operationId: randomUUID(), revision: before, command: { kind: 'block.content.settle', uuid: block, document: emptyDoc, extra: true } })).rejects.toThrow();
+  } finally { await runtime.close(); }
+});
+
+it('keeps a block whose settle document cannot be parsed and reports the rejection', async () => {
+  const { runtime, view, run } = await editor();
+  try {
+    const page = (await run({ kind: 'page.create', title: 'Notes' })).focus!;
+    const block = (await run({ kind: 'block.insert', parent: page, content: 'Текст' })).focus!;
+    const before = view.state.revision;
+    // Protocol-shaped but graph-invalid: an empty content array cannot be projected to a document.
+    await expect(runtime.execute({ operationId: randomUUID(), revision: before, command: { kind: 'block.content.settle', uuid: block, document: { type: 'doc', content: [] } } }))
+      .rejects.toThrow(/rich block document/i);
+    const state = await runtime.read();
+    expect(state.blocks.some(b => b.uuid === block)).toBe(true);
+    expect(state.revision).toBe(before);
+  } finally { await runtime.close(); }
+});
+
+it('rejects a page removal targeting an ordinary page without moving the revision', async () => {
+  const { runtime, view, run } = await editor();
+  try {
+    const page = (await run({ kind: 'page.create', title: 'Обычная страница' })).focus!;
+    const before = view.state.revision;
+    const error = await run({ kind: 'page.delete', uuid: page }).then(() => undefined, reason => reason);
+    expect(error).toBeDefined();
+    expect(rejectedByProtocol(error)).toBe(false);
+    expect(String(error && (error as Error).message).trim().length).toBeGreaterThan(0);
+    const state = await runtime.read();
+    expect(state.pages.some(p => p.uuid === page)).toBe(true);
+    expect(state.revision).toBe(before);
+  } finally { await runtime.close(); }
+});
+
+it('treats a page removal of a day that still has blocks as a no-op without a transaction', async () => {
+  const { runtime, view, run } = await editor();
+  try {
+    const day = (await run({ kind: 'journal.open', date: '2026-09-14' })).focus!;
+    await run({ kind: 'block.insert', parent: day, content: 'Заметка' });
+    const before = view.state.revision;
+    const reply = await run({ kind: 'page.delete', uuid: day });
+    expect(reply.snapshot.revision).toBe(before);
+    expect(reply.snapshot.pages.some(p => p.uuid === day)).toBe(true);
+  } finally { await runtime.close(); }
+});
+
+it('removes an emptied journal day as one operation and restores it on undo', async () => {
+  const { runtime, view, run } = await editor();
+  try {
+    const day = (await run({ kind: 'journal.open', date: '2026-09-14' })).focus!;
+    const block = (await run({ kind: 'block.insert', parent: day, content: 'Черновик' })).focus!;
+    const emptied = await run({ kind: 'block.delete', uuids: [block] });
+    const before = emptied.snapshot.revision;
+    const removed = await run({ kind: 'page.delete', uuid: day });
+    expect(removed.snapshot.pages.some(p => p.uuid === day)).toBe(false);
+    expect(removed.snapshot.blocks.some(b => b.uuid === block)).toBe(false);
+    expect(removed.snapshot.revision).toBe(before + 1);
+    const undone = await run({ kind: 'history.undo' });
+    expect(undone.snapshot.pages.find(p => p.uuid === day)).toMatchObject({ content: '2026-09-14' });
+  } finally { await runtime.close(); }
+});
+
+// Tasks 3.1a: the race between the background save and the end of an editing pass, plus the two
+// rejection channels D9 separates. Both are pinned at the command contract because that is where the
+// renderer classifies them: a protocol rejection is visible, a graph-state rejection is quiet.
+it('settles content the background save already committed as a second transaction and stays idempotent', async () => {
+  const { runtime, view, run } = await editor();
+  try {
+    const page = (await run({ kind: 'page.create', title: 'Гонка' })).focus!;
+    const leaf = (await run({ kind: 'block.insert', parent: page, content: 'Строка до стирания' })).focus!;
+    const saved = await run({ kind: 'block.content.set', uuid: leaf, document: emptyDoc });
+    expect(saved.snapshot.revision).toBe(view.state.revision);
+    const settled = await run({ kind: 'block.content.settle', uuid: leaf, document: emptyDoc });
+    expect(settled.snapshot.revision, 'автосейв и settle — две разные транзакции').toBe(saved.snapshot.revision + 1);
+    expect(settled.snapshot.blocks.some(b => b.uuid === leaf)).toBe(false);
+    const again = await run({ kind: 'block.content.settle', uuid: leaf, document: emptyDoc });
+    expect(again.snapshot.revision, 'повторный settle уже удалённого листа ничего не добавляет').toBe(settled.snapshot.revision);
+    const undone = await run({ kind: 'history.undo' });
+    expect(undone.snapshot.blocks.find(b => b.uuid === leaf)).toMatchObject({ content: '', parent: page, page });
+  } finally { await runtime.close(); }
+});
+
+it('separates the quiet graph-state rejection from the visible protocol rejection of a settle', async () => {
+  const { runtime, view, run } = await editor();
+  try {
+    const day = (await run({ kind: 'journal.open', date: '2026-09-14' })).focus!;
+    await run({ kind: 'page.delete', uuid: day });
+    const before = view.state.revision;
+    const gone = await run({ kind: 'page.delete', uuid: day }).then(() => undefined, reason => reason);
+    expect(gone).toBeDefined();
+    expect(rejectedByProtocol(gone), 'отказ по состоянию графа не является схемным').toBe(false);
+    const invalid = await run({ kind: 'block.content.settle', uuid: day, document: { type: 'doc', content: [] }, extra: 1 } as unknown as Record<string, unknown>)
+      .then(() => undefined, reason => reason);
+    expect(invalid).toBeDefined();
+    expect(rejectedByProtocol(invalid), 'схемный отказ остаётся в видимом канале').toBe(true);
+    expect((await runtime.read()).revision).toBe(before);
+  } finally { await runtime.close(); }
+});
+
+it('opens a fresh canonical day page after the previous one was removed', async () => {
+  const { runtime, run } = await editor();
+  try {
+    const day = (await run({ kind: 'journal.open', date: '2026-09-14' })).focus!;
+    await run({ kind: 'page.delete', uuid: day });
+    const reopened = await run({ kind: 'journal.open', date: '2026-09-14' });
+    expect(reopened.focus).toBeTruthy();
+    expect(reopened.focus).not.toBe(day);
+    const state = await runtime.read();
+    const page = state.pages.find(p => p.uuid === reopened.focus);
+    expect(page).toMatchObject({ content: '2026-09-14', journalDate: '2026-09-14' });
+    expect(state.pages.some(p => p.uuid === day)).toBe(false);
   } finally { await runtime.close(); }
 });

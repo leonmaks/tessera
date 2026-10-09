@@ -1,6 +1,7 @@
 import { describe, expect, it } from "vitest";
 import { createGraphDatabase } from "../../packages/graph-db/src/index.js";
 import { createOutliner } from "../../packages/outliner/src/index.js";
+import { asUUID } from "../../packages/domain/src/index.js";
 
 function ids() {
   let value = 0;
@@ -76,6 +77,64 @@ describe("outliner semantic commands", () => {
     await outliner.deleteBlock(a.uuid);
     expect((await outliner.snapshot()).children(target.uuid).map(block => block.content)).toEqual(["C"]);
     expect(graph.revision).toBe(beforeDelete + 1);
+    await graph.close();
+  });
+});
+
+describe("outliner page removal", () => {
+  it("takes the page and every block of its subtree off the live level in one transaction", async () => {
+    const { graph, outliner } = open();
+    const page = await outliner.createPage("P");
+    const parent = await outliner.insertBlock({ content: "B", position: { kind: "last-child", parent: page.uuid } });
+    const child = await outliner.insertBlock({ content: "C", position: { kind: "last-child", parent: parent.uuid } });
+    const other = await outliner.createPage("Q");
+    const foreign = await outliner.insertBlock({ content: "D", position: { kind: "last-child", parent: other.uuid } });
+    const foreignBefore = (await outliner.snapshot()).block(foreign.uuid);
+    const before = graph.revision;
+    await outliner.deletePage(page.uuid);
+    const snapshot = await outliner.snapshot();
+    expect(snapshot.node(page.uuid)).toBeUndefined();
+    expect(snapshot.node(parent.uuid)).toBeUndefined();
+    expect(snapshot.node(child.uuid)).toBeUndefined();
+    expect(snapshot.pages().map(entry => entry.uuid)).toEqual([other.uuid]);
+    expect(snapshot.block(foreign.uuid)).toEqual(foreignBefore);
+    expect(graph.revision).toBe(before + 1);
+    await graph.close();
+  });
+
+  it("restores the removed page subtree with identity and order on a single undo", async () => {
+    const { graph, outliner } = open();
+    const page = await outliner.createPage("P");
+    const first = await outliner.insertBlock({ content: "A", position: { kind: "last-child", parent: page.uuid } });
+    const second = await outliner.insertBlock({ content: "B", position: { kind: "last-child", parent: page.uuid } });
+    const nested = await outliner.insertBlock({ content: "C", position: { kind: "last-child", parent: second.uuid } });
+    const live = await outliner.snapshot();
+    const before = { page, first, second, nested, children: live.children(page.uuid), nestedChildren: live.children(second.uuid) };
+    await outliner.deletePage(page.uuid);
+    expect((await outliner.snapshot()).pages().map(entry => entry.uuid)).not.toContain(page.uuid);
+    await outliner.undo();
+    const restored = await outliner.snapshot();
+    expect(restored.node(page.uuid)).toMatchObject({ uuid: page.uuid, kind: "page", content: "P" });
+    expect(restored.children(page.uuid).map(block => block.uuid)).toEqual(before.children.map(block => block.uuid));
+    expect(restored.children(page.uuid).map(block => block.order)).toEqual(before.children.map(block => block.order));
+    expect(restored.block(nested.uuid)).toMatchObject({ parent: second.uuid, page: page.uuid });
+    expect(restored.children(second.uuid).map(block => block.order)).toEqual(before.nestedChildren.map(block => block.order));
+    await graph.close();
+  });
+
+  it("rejects a removal that targets anything other than a live page without a graph change", async () => {
+    const { graph, outliner } = open();
+    const page = await outliner.createPage("P");
+    const block = await outliner.insertBlock({ content: "B", position: { kind: "last-child", parent: page.uuid } });
+    const before = await outliner.snapshot();
+    const revision = graph.revision;
+    await expect(outliner.deletePage(block.uuid)).rejects.toThrow();
+    expect(await outliner.snapshot()).toEqual(before);
+    expect(graph.revision).toBe(revision);
+    await expect(outliner.deletePage(asUUID("00000000-0000-4000-8000-999999999999"))).rejects.toThrow();
+    expect(graph.revision).toBe(revision);
+    await outliner.deletePage(page.uuid);
+    await expect(outliner.deletePage(page.uuid)).rejects.toThrow();
     await graph.close();
   });
 });

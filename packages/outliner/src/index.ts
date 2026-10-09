@@ -33,6 +33,7 @@ export interface OutlinerSnapshot {
 }
 export interface OutlinerService {
   renamePage(uuid: UUID, content: string): Promise<void>;
+  deletePage(uuid: UUID): Promise<void>;
   deleteBlocks(uuids: readonly UUID[]): Promise<void>;
   history(): { canUndo: boolean; canRedo: boolean };
   createPage(content: string): Promise<{ uuid: UUID }>;
@@ -83,6 +84,7 @@ class GraphOutliner implements OutlinerService {
   constructor(private readonly options: OutlinerOptions) {}
   history() { return { canUndo: this.undoStack.length > 0, canRedo: this.redoStack.length > 0 }; }
   async renamePage(uuid: UUID, content: string): Promise<void> { await this.mutate(state => { const page = this.liveNode(state, uuid); if (page.kind !== 'page') throw new Error('Not a page'); page.content = content; }); }
+  async deletePage(uuid: UUID): Promise<void> { await this.mutate(state => { const page = this.liveNode(state, uuid); if (page.kind !== 'page') throw new Error('Not a page'); for (const node of state.values()) if (!node.deleted && (node.uuid === uuid || node.page === uuid)) node.deleted = true; }); }
   async deleteBlocks(uuids: readonly UUID[]): Promise<void> { await this.mutate(state => { const roots = this.roots(state, uuids); const parents = new Set(roots.map(uuid => this.liveBlock(state, uuid).parent)); for (const uuid of roots) for (const node of this.descendants(state, uuid)) node.deleted = true; for (const parent of parents) this.assignChildren(state, parent, this.children(state, parent)); }); }
   async createPage(content: string): Promise<{ uuid: UUID }> { const uuid = this.nextUuid(); await this.mutate(state => { state.set(uuid, { uuid, kind: "page", content, deleted: false }); }); return { uuid }; }
   async insertBlock(input: InsertBlockInput): Promise<{ uuid: UUID }> {

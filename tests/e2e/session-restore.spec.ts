@@ -1,4 +1,5 @@
-import { expect, test, type Page } from '@playwright/test';
+import { expect, test, type APIRequestContext, type Page } from '@playwright/test';
+import { randomUUID } from 'node:crypto';
 import { editorReplySchema } from '@tessera-ts/domain';
 
 // Red baseline for add-autosave-session-restore-zoom, design D3 (tasks 1.4).
@@ -67,6 +68,7 @@ const blockRowByText = (page: Page, text: string) =>
 const activeEditor = (page: Page) => page.getByRole('textbox', { name: 'Rich текст блока' });
 const saveStatus = (page: Page) => page.getByRole('status');
 const pageTitle = (page: Page) => page.getByRole('textbox', { name: 'Название страницы', exact: true });
+const dayHeading = (page: Page) => page.locator('[data-journal-date]');
 
 async function openPage(page: Page, title: string) {
   await page.goto('/');
@@ -205,4 +207,71 @@ test('session: long list restores scroll position', async ({ page }) => {
   const box = await restored.boundingBox();
   expect(box, 'the restored row is laid out').not.toBeNull();
   expect(box !== null && box.y >= -4 && box.y <= height - 8, 'the stored scroll offset is re-applied').toBe(true);
+});
+
+// add-active-day-marking-and-empty-cleanup (tasks 1.6): filterSession must degrade a stored session
+// against the live graph after an empty journal day has been removed on leave. Red today for the same
+// reason as every other removal pin in this change — `page.delete` does not exist yet, so the day (and
+// its draft) stays alive and nothing has to be filtered; the reload leg is a guard for D3.
+
+const graphSnapshot = async (request: APIRequestContext) =>
+  editorReplySchema.parse(
+    await (await request.post('/local/editor', { headers: { 'Content-Type': 'application/json' }, data: 'null' })).json(),
+  ).snapshot;
+
+async function graphCommand(request: APIRequestContext, command: Record<string, unknown>): Promise<void> {
+  const current = await graphSnapshot(request);
+  const reply = await request.post('/local/editor', {
+    headers: { 'Content-Type': 'application/json' },
+    data: JSON.stringify({ operationId: randomUUID(), revision: current.revision, command }),
+  });
+  if (!reply.ok()) throw new Error(`${String(command.kind)} отклонена: ${await reply.text()}`);
+  editorReplySchema.parse(await reply.json());
+}
+
+test('session: a removed empty journal day is not restored on reload', async ({ page, request }) => {
+  test.setTimeout(180_000);
+  const iso = '2032-05-08';
+  await graphCommand(request, { kind: 'journal.open', date: iso });
+  let snap = await graphSnapshot(request);
+  const day = snap.pages.find((entry) => entry.journalDate === iso);
+  expect(day, 'journal.open создал день').toBeTruthy();
+  const leftovers = snap.blocks.filter((block) => block.page === day!.uuid).map((block) => block.uuid);
+  if (leftovers.length > 0) await graphCommand(request, { kind: 'block.delete', uuids: leftovers });
+
+  await page.goto('/');
+  await page.evaluate((uuid: string) => { location.hash = uuid; }, day!.uuid);
+  await expect(dayHeading(page)).toHaveAttribute('data-journal-date', iso);
+  await page.getByRole('button', { name: 'Добавить блок' }).click();
+  const editor = activeEditor(page);
+  await expect(editor).toBeFocused();
+  await editor.pressSequentially('Временная строка дня');
+  await editor.press('Control+A');
+  await editor.press('Backspace');
+  await expect(editor).toHaveText('');
+
+  await expect.poll(() => readSessionRaw(page), { timeout: 8_000, message: 'черновик и страница должны попасть в сессию' })
+    .toContain(day!.uuid);
+  const stored = await readSession(page);
+  expect(stored?.pageId, 'уход ещё не выполнен — открыт именно день').toBe(day!.uuid);
+  const leaf = (await graphSnapshot(request)).blocks.find((block) => block.page === day!.uuid)!.uuid;
+
+  // Уход со страницы: любая другая живая страница через тот же hash-route, что использует приложение.
+  const other = (await graphSnapshot(request)).pages.find((entry) => entry.journalDate === undefined);
+  expect(other, 'в графе есть обычная страница').toBeTruthy();
+  await page.evaluate((uuid: string) => { location.hash = uuid; }, other!.uuid);
+  await expect(dayHeading(page)).toHaveCount(0);
+  await expect.poll(async () => (await graphSnapshot(request)).pages.find((entry) => entry.journalDate === iso), {
+    message: 'пустой день удаляется при уходе, иначе filterSession нечего отфильтровать',
+  }).toBeUndefined();
+
+  await page.reload();
+  // D3 writes the degraded payload only after the store has been compared with the live graph, and
+  // localStorage still carries the pre-reload snapshot until then — so the pin waits for the rewrite
+  // instead of reading whatever happens to be stored at mount time.
+  await expect.poll(async () => (await readSession(page))?.pageId, { timeout: 8_000, message: 'несуществующая страница не восстанавливается' })
+    .not.toBe(day!.uuid);
+  await expect.poll(() => readSessionRaw(page) ?? '', { timeout: 8_000, message: 'удалённый блок не остаётся в сессии' })
+    .not.toContain(leaf);
+  await expect(page.getByRole('alert')).toHaveCount(0);
 });

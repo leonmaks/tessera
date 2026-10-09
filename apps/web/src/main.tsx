@@ -110,8 +110,63 @@ function App() {
   if (page) collect(page.uuid, 0);
 
   function navigate(id: string) { location.hash = id; setPageId(id); setSelected([]); setSearch(''); }
-  function focusBlock(uuid: string, offset = 0) { setFocus({ uuid, offset, token: Date.now() + Math.random() }); }
-  async function commitAll() {
+  // D2: the block whose editing pass is currently open. Written imperatively wherever the caret is
+  // placed or dropped — an effect would already have moved it on before a queued settle could read
+  // it, which would settle the block the user just clicked into.
+  const editing = useRef<string | undefined>(undefined);
+  function focusBlock(uuid: string, offset = 0) { editing.current = uuid; setFocus({ uuid, offset, token: Date.now() + Math.random() }); }
+  function endFocus() { editing.current = undefined; setFocus(undefined); }
+  // D9: a protocol rejection or a stale-revision conflict belongs to the user; a cleanup the graph
+  // itself refused (the block or day is already gone) stays in the quiet channel and must not arm
+  // the failed-save guard.
+  const graphStateRejections = [/not found/i, /Not a page/, /только страницу журнала/];
+  function isQuietCleanupRejection(error: unknown): boolean {
+    if (typeof error !== 'object' || error === null) return false;
+    if (Array.isArray((error as { issues?: unknown }).issues)) return false;
+    const message = String((error as Error).message ?? error);
+    return graphStateRejections.some(pattern => pattern.test(message));
+  }
+  async function settleEditing(): Promise<void> {
+    const uuid = editing.current;
+    if (uuid === undefined) return;
+    editing.current = undefined;
+    await settleBlock(uuid);
+  }
+  async function settleBlock(uuid: string | undefined): Promise<void> {
+    if (uuid === undefined) return;
+    // The draft may already be gone from `pending` because the autosave took it — the final document
+    // still travels, so an erased block settles even after the background save finished (tasks 1.6).
+    const document = pending.current.get(uuid) ?? committed.current.get(uuid);
+    if (document === undefined) return;
+    // D8: an empty ending always travels as a settle — even when the autosave already acknowledged the
+    // same empty document, because removing the leaf is the point. A non-empty ending keeps the old
+    // coalescing rule, so walking past a block that is already saved costs no transaction.
+    const emptied = projectPlain(document).trim().length === 0;
+    pending.current.delete(uuid);
+    setDirtyCount(pending.current.size);
+    if (!emptied && sameDocument(committed.current.get(uuid), document)) return;
+    try {
+      const reply = await client.execute(emptied ? { kind: 'block.content.settle', uuid, document } : { kind: 'block.content.set', uuid, document });
+      if (reply.snapshot.blocks.some(block => block.uuid === uuid)) committed.current.set(uuid, document);
+      else committed.current.delete(uuid);
+    } catch (error) {
+      if (!isQuietCleanupRejection(error)) throw error;
+      pending.current.set(uuid, document);
+      setDirtyCount(pending.current.size);
+    }
+  }
+  // The uuid is captured at call time: by the time the serial action queue runs, the caret may have
+  // moved to another block and the ref would name the wrong one.
+  function endEditing() {
+    const uuid = editing.current;
+    if (uuid === undefined) return;
+    editing.current = undefined;
+    void task(() => settleBlock(uuid));
+  }
+  // `keep` is the periodic autosave: it writes documents and removes nothing. `leave` terminates the
+  // open editing pass through settle BEFORE the command that changes the open page (D2).
+  async function commitAll(mode: 'keep' | 'leave' = 'keep') {
+    if (mode === 'leave') await settleEditing();
     for (const [uuid, document] of [...pending.current]) {
       await client.execute({ kind: 'block.content.set', uuid, document });
       if (pending.current.get(uuid) === document) pending.current.delete(uuid);
@@ -119,15 +174,15 @@ function App() {
       setDirtyCount(pending.current.size);
     }
   }
-  async function flush() { await commitAll(); }
+  async function flush(mode: 'keep' | 'leave' = 'keep') { await commitAll(mode); }
   function draft(blockId: string, document: unknown) { const canonical = canonicalizeEditorDocument(document); pending.current.set(blockId, canonical); setDirtyCount(pending.current.size); autosave.current.kick(); syncSessionMirror(); scheduleSessionPersist(); }
   function task(action: () => Promise<void>) {
     const job = actions.current.then(async () => { setBusy(true); try { await action(); setError(''); failedSave.current = false; } catch (e) { setError(describeSaveError(e instanceof Error ? e.message : 'Не удалось сохранить')); failedSave.current = true; } finally { setBusy(false); } });
     actions.current = job; return job;
   }
-  function command(command: EditorCommand, after?: (reply: EditorReply) => void) {
+  function command(command: EditorCommand, after?: (reply: EditorReply) => void, mode: 'keep' | 'leave' = 'keep') {
     void task(async () => {
-      await flush();
+      await flush(mode);
       const reply = await client.execute(command);
       if (reply.focus && reply.snapshot.blocks.some(b => b.uuid === reply.focus)) {
         const target = reply.snapshot.blocks.find(b => b.uuid === reply.focus)!;
@@ -141,25 +196,42 @@ function App() {
   }
   function commitRich(blockId: string, document: unknown) {
     const canonical = canonicalizeEditorDocument(document);
+    if (projectPlain(canonical).trim().length === 0) {
+      // D8: an empty result bypasses the coalescing below — the settle must go out even when the
+      // autosave already acknowledged the same empty document, because removing the leaf is the point.
+      if (editing.current === blockId) editing.current = undefined;
+      void task(async () => { await settleBlock(blockId); endFocus(); });
+      return;
+    }
     if (sameDocument(committed.current.get(blockId), canonical)) {
       // Autosave (or an earlier explicit save) already acknowledged this exact content; the
       // manual path closes the editing pass without advancing the graph a second time.
-      pending.current.delete(blockId); setDirtyCount(pending.current.size); setFocus(undefined); return;
+      pending.current.delete(blockId); setDirtyCount(pending.current.size); endFocus(); return;
     }
     void task(async () => {
       await client.execute({ kind: 'block.content.set', uuid: blockId, document: canonical });
       pending.current.delete(blockId); setDirtyCount(pending.current.size);
       committed.current.set(blockId, canonical);
-      setFocus(undefined);
+      endFocus();
     });
   }
   function toIso(date: Date): string { return `${date.getFullYear()}-${String(date.getMonth() + 1).padStart(2, '0')}-${String(date.getDate()).padStart(2, '0')}`; }
+  /** Signed month distance from the current month, i.e. the calendar offset that shows `iso`. */
+  function monthOffsetFromToday(iso: string): number {
+    const base = new Date();
+    const target = new Date(Number(iso.slice(0, 4)), Number(iso.slice(5, 7)) - 1, 1);
+    return (target.getFullYear() - base.getFullYear()) * 12 + target.getMonth() - base.getMonth();
+  }
   function openJournal(date: Date) {
     const iso = toIso(date);
     // D1/D2 (add-journal-date-display-format): only the canonical date travels to the graph —
     // titles are auto-generated ISO and every on-screen form derives from journalDate + setting.
-    setCalOffset(0);
-    command({ kind: 'journal.open', date: iso }, reply => { if (reply.focus) navigate(reply.focus); });
+    // D7: the click itself moves the cursor onto the month of the day it opened — «Сегодня» can be pressed
+    // while the calendar browses elsewhere, and re-opening the already open day has no resolve transition
+    // for the effect below to react to.
+    setCalOffset(monthOffsetFromToday(iso));
+    // D2: leaving the current page settles the open editing pass before this command runs.
+    command({ kind: 'journal.open', date: iso }, reply => { if (reply.focus) navigate(reply.focus); }, 'leave');
   }
   const now = new Date();
   const calCursor = new Date(now.getFullYear(), now.getMonth() + calOffset, 1);
@@ -273,6 +345,40 @@ function App() {
   useEffect(() => { scheduleSessionPersist(); }, [page?.uuid, collapsed, selected, maxBlock, focus, dirtyCount, state.revision, error]);
   useEffect(() => { try { localStorage.setItem('tessera.collapsed', JSON.stringify([...collapsed])); } catch { /* view state persistence is optional */ } }, [collapsed]);
   useEffect(() => { document.title = page ? `${dayAware(page)} · Tessera` : 'Tessera'; }, [page?.content, page?.journalDate, dateFormat]);
+  // D3: leaving a journal day that ended up without blocks removes it. A candidate is only ever
+  // registered by an explicit hash→page resolve, so the `pages[0]` fallback and a day the user never
+  // opened are never candidates, and the first pass has no previous page to remove.
+  const openedPageUuid = useRef<string | undefined>(undefined);
+  useEffect(() => {
+    const resolved = state.pages.find(entry => entry.uuid === pageId)?.uuid;
+    if (resolved === undefined) return;
+    const previous = openedPageUuid.current;
+    if (previous === resolved) return;
+    openedPageUuid.current = resolved;
+    if (previous === undefined) return;
+    void task(async () => {
+      // The open editing pass ends first: a day is only empty once its last leaf has been settled.
+      await settleEditing();
+      const live = client.snapshot();
+      const left = live.pages.find(entry => entry.uuid === previous);
+      if (left?.journalDate === undefined) return;
+      if (live.blocks.some(block => block.page === previous)) return;
+      try { await client.execute({ kind: 'page.delete', uuid: previous }); }
+      catch (error) { if (!isQuietCleanupRejection(error)) throw error; }
+    });
+  }, [pageId, state.pages]);
+  // D7: the month cursor follows the day the resolve ACTUALLY moved to (explicit hash resolve, same
+  // identity rule as D3), so neither the `pages[0]` fallback nor the 2 s background reload can drag a
+  // cursor the user has stepped somewhere else back onto the open day's month.
+  const followedPage = useRef<string | undefined>(undefined);
+  useEffect(() => {
+    const open = state.pages.find(entry => entry.uuid === pageId);
+    if (open === undefined) return;
+    if (followedPage.current === open.uuid) return;
+    followedPage.current = open.uuid;
+    if (open.journalDate === undefined) return;
+    setCalOffset(monthOffsetFromToday(open.journalDate));
+  }, [pageId, state.pages]);
   autosaveTask.current = async () => { if (pending.current.size > 0) await task(flush); };
   sessionKick.current = scheduleSessionPersist;
   sessionFlushNow.current = persistSessionImmediate;
@@ -342,7 +448,7 @@ function App() {
           <div className="cal-grid">
             {['Пн', 'Вт', 'Ср', 'Чт', 'Пт', 'Сб', 'Вс'].map(day => <span key={day} className="cal-dow">{day}</span>)}
             {calDays.map((day, index) => day
-              ? <button key={index} className={`cal-day ${toIso(day) === todayIso ? 'is-today' : ''}`} aria-label={`Открыть журнал за ${day.toLocaleDateString('ru-RU')}`} onClick={() => openJournal(day)}>{day.getDate()}</button>
+              ? <button key={index} className={`cal-day ${toIso(day) === todayIso ? 'is-today' : ''} ${page?.journalDate !== undefined && toIso(day) === page.journalDate ? 'is-active' : ''}`} aria-current={page?.journalDate !== undefined && toIso(day) === page.journalDate ? 'date' : undefined} aria-label={`Открыть журнал за ${day.toLocaleDateString('ru-RU')}`} onClick={() => openJournal(day)}>{day.getDate()}</button>
               : <span key={index} />)}
           </div>
         </div>
@@ -376,7 +482,7 @@ function App() {
           onDragOver={e => { e.preventDefault(); e.dataTransfer.dropEffect = 'move'; }} onDrop={e => { e.preventDefault(); const id = e.dataTransfer.getData('text/tessera-block'); if (id && id !== block.uuid) command({ kind: 'block.move', uuids: selected.includes(id) ? selected : [id], target: block.uuid, placement: e.altKey ? 'inside' : 'after' }); }}>
           <button className="fold" aria-label={collapsed.has(block.uuid) ? 'Развернуть блок' : 'Свернуть блок'} disabled={children(block.uuid).length === 0} onClick={() => toggle(block.uuid)}>{children(block.uuid).length ? collapsed.has(block.uuid) ? '▸' : '▾' : ''}</button>
           <button className="bullet" draggable aria-label="Выбрать блок" title="Выбрать блок. Перетащите для перемещения; Alt — вложить." onDragStart={e => e.dataTransfer.setData('text/tessera-block', block.uuid)} onClick={e => setSelected(current => e.ctrlKey || e.metaKey || e.shiftKey ? current.includes(block.uuid) ? current.filter(id => id !== block.uuid) : [...current, block.uuid] : current.length === 1 && current[0] === block.uuid ? [] : [block.uuid])}>•</button>
-          <RichBlock block={block} draft={pending.current.get(block.uuid)} focus={focus} onDraft={draft} onCommit={commitRich} max={maxBlock === block.uuid} onActivate={() => focusBlock(block.uuid)} onToggleMax={() => setMaxBlock(current => current === block.uuid ? undefined : block.uuid)} />
+          <RichBlock block={block} draft={pending.current.get(block.uuid)} focus={focus} onDraft={draft} onCommit={commitRich} max={maxBlock === block.uuid} onActivate={() => { endEditing(); focusBlock(block.uuid); }} onToggleMax={() => setMaxBlock(current => current === block.uuid ? undefined : block.uuid)} />
           {collapsed.has(block.uuid) && children(block.uuid).length > 0 && <button className="child-count" onClick={() => toggle(block.uuid)}>{children(block.uuid).length} ↳</button>}
         </div>)}</div>
         <button className="add-block" disabled={busy} onClick={() => command({ kind: 'block.insert', parent: page.uuid, content: '' })}>+ Добавить блок</button>

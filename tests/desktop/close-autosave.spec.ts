@@ -133,3 +133,52 @@ test('close: acknowledged content never asks anything', async () => {
     } finally { await cleanup(relaunched); }
   } finally { await cleanup(app); }
 });
+
+// Карв-аут add-active-day-marking-and-empty-cleanup (tasks 1.7). Очистка пустых страниц привязана к
+// уходу со страницы внутри приложения; закрытие окна остаётся путём flush'а черновика (autosave D2),
+// а не точкой удаления. Пин ставит на дне два блока, второй очищает до нуля и закрывает окно без
+// явного сохранения: ни блок, ни страница не должны исчезнуть, состояние обязано вернуться после
+// перезапуска. Дня достаточно двух строк, потому что journal.open при повторном открытии сам создаёт
+// один пустой блок — одна строка не различила бы живую страницу и заново созданную.
+test('close: a cleared block and its journal day are left alone and come back', async () => {
+  test.setTimeout(240_000);
+  const profile = mkdtempSync(join(tmpdir(), 'tessera-close-journal-'));
+  const graphPath = join(profile, 'graph.sqlite');
+  let app = await launchApp(profile, { TESSERA_GRAPH_PATH: graphPath });
+  try {
+    const page = await app.firstWindow();
+    await page.getByRole('button', { name: 'Открыть сегодняшний день' }).click();
+    await expect(page.locator('[data-journal-date]')).toHaveCount(1, { timeout: 20_000 });
+    // День открывается пустым (journal.open не создаёт блоков), поэтому обе строки ставятся через
+    // «Добавить блок»: одна строка не различила бы живую страницу и заново созданный день.
+    await page.getByRole('button', { name: 'Добавить блок' }).click();
+    const witness = page.getByRole('textbox', { name: 'Rich текст блока' });
+    await expect(witness).toBeFocused();
+    await witness.fill('Свидетель выхода');
+    await witness.press('Control+Enter');
+    await expect(page.getByRole('status')).toHaveText('Все изменения сохранены');
+    await page.getByRole('button', { name: 'Добавить блок' }).click();
+    const second = page.getByRole('textbox', { name: 'Rich текст блока' });
+    await expect(second).toBeFocused();
+    await second.fill('Вторая строка');
+    await second.press('Control+Enter');
+    await expect(page.getByRole('status')).toHaveText('Все изменения сохранены');
+
+    // Второй блок очищается полностью, и окно закрывается без Ctrl+Enter: черновик ещё не подтверждён.
+    await page.locator('[data-block]').nth(1).click();
+    const again = page.getByRole('textbox', { name: 'Rich текст блока' });
+    await expect(again).toBeFocused();
+    await again.press('Control+A');
+    await again.press('Backspace');
+    await expect(again).toHaveText('');
+    expect(await closeWindow(app), 'окно закрывается').toBe(true);
+
+    app = await launchApp(profile, { TESSERA_GRAPH_PATH: graphPath });
+    const back = await app.firstWindow();
+    await back.getByRole('button', { name: 'Открыть сегодняшний день' }).click();
+    await expect(back.getByRole('textbox', { name: 'Текст блока' }).filter({ hasText: 'Свидетель выхода' }))
+      .toHaveCount(1, { timeout: 20_000 });
+    await expect(back.locator('[data-block]'), 'на закрытии не удаляется ни блок, ни страница')
+      .toHaveCount(2);
+  } finally { await cleanup(app); }
+});

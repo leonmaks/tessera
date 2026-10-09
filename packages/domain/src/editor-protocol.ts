@@ -10,9 +10,11 @@ export const editorDocumentSchema: z.ZodType<unknown> = z.any().refine((value) =
 export const editorCommandSchema = z.discriminatedUnion('kind', [
   z.strictObject({ kind: z.literal('page.create'), title: z.string().trim().min(1).max(300) }),
   z.strictObject({ kind: z.literal('page.rename'), uuid, title: z.string().trim().min(1).max(300) }),
+  z.strictObject({ kind: z.literal('page.delete'), uuid }),
   z.strictObject({ kind: z.literal('block.insert'), parent: uuid, content, "document": editorDocumentSchema.optional() }),
   z.strictObject({ kind: z.literal('block.update'), uuid, content }),
   z.strictObject({ kind: z.literal('block.content.set'), uuid, "document": editorDocumentSchema }),
+  z.strictObject({ kind: z.literal('block.content.settle'), uuid, "document": editorDocumentSchema }),
   z.strictObject({ kind: z.literal('block.split'), uuid, offset: z.number().int().nonnegative() }),
   z.strictObject({ kind: z.literal('block.merge'), uuid }),
   z.strictObject({ kind: z.literal('block.delete'), uuids: selection }),
