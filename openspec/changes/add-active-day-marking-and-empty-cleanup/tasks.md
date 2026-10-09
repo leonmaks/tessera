@@ -232,7 +232,7 @@ add-journal-date-display-format` (терминальное состояние п
       Verify: `pnpm test tests/unit/editor-runtime.test.ts && pnpm test tests/unit/journals.test.ts && pnpm test tests/unit/journal-runtime.test.ts && pnpm test tests/unit/semantic-services.test.ts`
       Замер: `.tmp/unit-worker-green3.txt` = `Tests 16 passed (16)` (включая кейсы 3.1a);
       `.tmp/unit-journal-neighbors.txt` = `Tests 14 passed (14)`.
-- [ ] 2.4 Рендерер, окончание правки (`apps/web/src/main.tsx`): ref редактируемого блока из `focus`; единый
+- [x] 2.4 Рендерер, окончание правки (`apps/web/src/main.tsx`): ref редактируемого блока из `focus`; единый
       `finishEditing(blockId)` — взять итоговый документ из `pending` (`:67`), а если автосейв его уже забрал —
       из `committed` (`:74`); снять `pending`, пустой лист → `block.content.settle` в тихом
       cleanup-канале (D9: отказ по состоянию графа вернёт черновик в `pending` и не поднимет
@@ -249,6 +249,12 @@ add-journal-date-display-format` (терминальное состояние п
       is open` (+ предсуществующий skip backlink-панели); `autosave.spec.ts`: `ok 1 paused typing commits the
       draft without any user action`, `ok 2 manual save after autosave coalesces into one revision`. Итог
       набора: `25 passed / 1 skipped`.
+      Уточнение к букве шага (регистрируется, не ослабляется): владелец прохода в коде называется
+      `settleEditing`/`settleBlock`, а не `finishEditing` (обязанность та же — evidence §6 п.1); для пути
+      `hashchange`, который инициирует сам браузер, «команды перехода», перед которой нужно успеть settle,
+      не существует — черновик уходит через settle на переходе резолва в том же effect-механизме
+      (`apps/web/src/main.tsx:352-368` вызывает `settleEditing()` до `page.delete`), отдельного e2e-пина на
+      аппаратное изменение хэша не добавлялось.
 - [x] 2.5 Рендерер, очистка дня и календарь (`apps/web/src/main.tsx`, `apps/web/src/style.css`): ref
       `openedPageUuid`, заполняемый только при явном резолве перехода (хэш→страница, ответ `journal.open`,
       восстановление сессии), и effect-diff по нему → `page.delete` для предыдущей страницы дня с нулём живых
