@@ -4,7 +4,7 @@ import { awaitSaved } from '../support/save-state.js';
 // Red baseline for add-sidebar-resize (tasks 1.1/1.3/1.4/1.5).
 //
 // Pinned contract: the right boundary of the left sidebar carries a resize affordance — hovering it
-// paints a thick bright band (operator-fixed accent: Tailwind sky-600, oklch) with the
+// paints a thick bright band (operator-fixed accent: Tailwind teal-300, oklch) with the
 // horizontal-resize cursor, applied and removed both with a quick 200ms fade and NO delay (S10,
 // operator's final word «фейд 200мс без задержки») — and press-and-drag resizes the sidebar live:
 // leftward down to the smallest width where the calendar (with its horizontal paddings and the
@@ -17,15 +17,16 @@ import { awaitSaved } from '../support/save-state.js';
 // hover still waits out a 500ms delay, the calendar is a single always-one node, and the drag
 // math ignores zoom — every scenario below fails on its targeted defect.
 
-// Operator-fixed accent: sky-600 (oklch lightness 58.8%, chroma 0.158, hue 241.966). Computed
-// style serialization of oklch may keep either the percent or the numeric lightness, so the
-// components are matched after whitespace stripping instead of one exact rgb string.
+// Operator-fixed accent, second amendment (2026-10-10): Tailwind teal-300,
+// oklch(77.7% 0.152 181.912). Computed style serialization of oklch may keep either the percent or
+// the numeric lightness, so the components are matched after whitespace stripping instead of one
+// exact rgb string.
 const expectSkyAccent = (color: string, label: string): void => {
   const flat = color.replace(/\s+/g, '');
   expect(flat.startsWith('oklch('), `${label}: цвет задан в oklch`).toBe(true);
-  expect(flat, `${label}: светлота sky-600`).toMatch(/0\.588|58\.8%/);
-  expect(flat, `${label}: хрома sky-600`).toMatch(/0\.158/);
-  expect(flat, `${label}: тон sky-600`).toMatch(/241\.966/);
+  expect(flat, `${label}: светлота teal-300`).toMatch(/0\.777|77\.7%/);
+  expect(flat, `${label}: хрома teal-300`).toMatch(/0\.152/);
+  expect(flat, `${label}: тон teal-300`).toMatch(/181\.912/);
 };
 
 type BarState = { width: string; color: string };
@@ -76,7 +77,7 @@ test.describe(() => {
     await page.waitForTimeout(400);
     const hovered = await bar(page);
     expect(parseInt(hovered.width, 10), 'полоса становится толстой').toBeGreaterThanOrEqual(5);
-    expectSkyAccent(hovered.color, 'подсветка sky-600');
+    expectSkyAccent(hovered.color, 'подсветка teal-300');
 
     // И на вход, и на выход — те же 200мс без задержки: после ухода курсора за 400мс полоса
     // уже полностью прозрачна. Переход окончен, цвет сериализуется как написано — oklch либо
@@ -208,6 +209,14 @@ test.describe(() => {
       Math.abs(base.calWidth - (base.asideWidth - base.pads - 2)),
       'один календарь занимает всю ширину контента панели',
     ).toBeLessThanOrEqual(3);
+    // S13: у каждого бокса свой видимый заголовок месяца — и на дефолтной ширине тоже.
+    const monthTitle = (isoMonth: string): string => {
+      const [y, m] = isoMonth.split('-').map(Number) as [number, number];
+      return new Date(y, m - 1, 1).toLocaleDateString('ru-RU', { month: 'long', year: 'numeric' });
+    };
+    expect(await page.locator('.calendar .cal-month-name').count(), 'заголовок месяца видим').toBe(1);
+    expect(await page.locator('.calendar .cal-month-name').textContent(), 'заголовок называет свой месяц')
+      .toBe(monthTitle(cur));
 
     // Естественная ширина одного месяца: однорамочный probe max-content на сетке
     // (repeat(7,1fr) схлопывается свободно — только probe даёт собственную ширину),
@@ -246,11 +255,18 @@ test.describe(() => {
     await page.waitForTimeout(80);
     expect(await page.locator('.calendar').count(), 'когда влезает два — их ровно два').toBe(2);
     expect(await months(), 'когда влезает два — текущий и следующий').toEqual([cur, next]);
+    const titlesAtTwo = await page.evaluate(() =>
+      Array.from(document.querySelectorAll('.calendar .cal-month-name')).map(node => node.textContent));
+    expect(titlesAtTwo, 'у каждого из двух боксов свой заголовок месяца').toEqual([monthTitle(cur), monthTitle(next)]);
 
     await dragToMonths(3);
     await page.waitForTimeout(80);
     expect(await page.locator('.calendar').count(), 'когда влезает три — их ровно три').toBe(3);
     expect(await months(), 'когда влезает три — предыдущий, текущий и следующий').toEqual([prev, cur, next]);
+    const titlesAtThree = await page.evaluate(() =>
+      Array.from(document.querySelectorAll('.calendar .cal-month-name')).map(node => node.textContent));
+    expect(titlesAtThree, 'у каждого из трёх боксов свой заголовок месяца')
+      .toEqual([monthTitle(prev), monthTitle(cur), monthTitle(next)]);
 
     // Заголовок остаётся одним на всю полосу: единственная живая метка и единственная пара стрелок.
     expect(await page.locator('.cal-head span[aria-live="polite"]').count(), 'метка месяца одна').toBe(1);

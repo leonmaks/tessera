@@ -93,16 +93,23 @@ test('opening the calendar day twice is idempotent and does not duplicate the pa
   await expect(blocks.last()).toContainText('Одна запись');
 });
 
-test('the display format restyles the open day instantly, persists, and never touches the graph', async ({ page }) => {
+test('the display format is chosen in Settings, restyles the day, persists and never touches the graph', async ({ page }) => {
   await page.goto('/');
   await openToday(page);
   await expect(dayTitle(page)).toHaveText(/^\d{4}-\d{2}-\d{2}$/);
   const iso = await dayTitle(page).getAttribute('data-journal-date');
   const revisionBefore = (await readSnapshot(page.request)).snapshot.revision as number;
 
+  // add-sidebar-resize S14: the select left the sidebar — it lives on the settings screen now.
+  await page.getByRole('button', { name: 'Ещё' }).click();
+  await page.getByRole('menuitem', { name: 'Настройки' }).click();
+  await expect(page).toHaveURL(/\/settings$/);
+
   const format = page.getByLabel('Формат дат журнала');
   await expect(format).toBeVisible();
   await format.selectOption('DD.MM.YYYY');
+
+  await page.goBack();
   await expect(dayTitle(page)).toHaveText(isoToDayMonthYear(iso!));
   const after = await readSnapshot(page.request);
   expect(after.snapshot.revision).toBe(revisionBefore);
@@ -111,6 +118,9 @@ test('the display format restyles the open day instantly, persists, and never to
 
   await page.reload();
   await expect(dayTitle(page)).toHaveText(isoToDayMonthYear(iso!));
+
+  await page.getByRole('button', { name: 'Ещё' }).click();
+  await page.getByRole('menuitem', { name: 'Настройки' }).click();
   await expect(format).toHaveValue('DD.MM.YYYY');
   const reloaded = await readSnapshot(page.request);
   expect(reloaded.snapshot.revision).toBe(revisionBefore);

@@ -33,6 +33,18 @@ it('maps the ordinary page navigator and the ordinary page address', () => {
   expect(hrefFor({ kind: 'page', uuid })).toBe(`/pages/${uuid}`);
 });
 
+// add-sidebar-resize S14: the settings screen is a first-party address like the others — closed
+// literal table entry, same trust predicate, no query or fragment tolerance.
+it('maps the settings screen onto /settings both ways', () => {
+  expect(parseRoute('/settings')).toEqual({ kind: 'settings' });
+  expect(parseRoute('/settings/')).toEqual({ kind: 'settings' });
+  expect(hrefFor({ kind: 'settings' })).toBe('/settings');
+  expect(isFirstPartyPath('/settings')).toBe(true);
+  expect(parseRoute('/Settings')).toBeUndefined();
+  expect(parseRoute('/settings/extra')).toBeUndefined();
+  expect(parseRoute('/settings?x=1')).toBeUndefined();
+});
+
 it('refuses a date that is not a canonical calendar day', () => {
   for (const path of ['/journal/2026-1-5', '/journal/2026-13-45', '/journal/2026-02-30', '/journal/2026-00-10', '/journal/%32026-10-26', '/journal/2026-10-26T00']) {
     expect(parseRoute(path)).toBeUndefined();
@@ -61,7 +73,7 @@ it('normalizes a single trailing slash and matches the table case-sensitively', 
 });
 
 it('keeps the first-party predicate in step with the parser over the closed table', () => {
-  const accepted = ['/', '/index.html', '/journal', '/journal/2026-10-26', '/pages', `/pages/${uuid}`];
+  const accepted = ['/', '/index.html', '/journal', '/journal/2026-10-26', '/pages', `/pages/${uuid}`, '/settings'];
   const refused = ['/journal/2026-1-5', '/journal/2026-13-45', '/journal/%32026-10-26', '/pages/not-a-uuid', '/journal/2026-10-26/extra', '/foreign', '/journal?x=1', '/Journal', '/journal/../etc'];
   for (const path of accepted) {
     expect(isFirstPartyPath(path)).toBe(true);

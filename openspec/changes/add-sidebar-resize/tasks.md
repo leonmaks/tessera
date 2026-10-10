@@ -12,6 +12,11 @@
       sky-600 accent replacing the delegated orange.
 - [x] 1.5 Red-first e2e for S10 (affordance reaches full/empty within ~400ms — no delay) and S11
       (capacity strip: 1/2/3 months by width, composition base±1, default DOM identity).
+- [ ] 1.6 Red-first for the third follow-up round: teal-300 accent components in the hover pin,
+      per-month visible titles in the capacity pin, `tests/e2e/settings.spec.ts` (menu entry opens
+      `/settings`; format control restyles a day without graph writes and persists; storage facts
+      moved off the sidebar), the reworked journal display-format path, and domain route cases for
+      `/settings` in `tests/unit/app-routes.test.ts`.
 
 ## 2. Renderer implementation
 
@@ -29,6 +34,11 @@
 - [x] 2.8 S11: calendar area refactored into a capacity-driven flex strip (shared single header,
       equal flex month boxes, unit probe, k = clamp(...,1,3), shifts 1→[base], 2→[base,+1],
       3→[base−1,base,+1], `data-journal-month` markers).
+- [ ] 2.9 S12: affordance color → oklch(77.7% 0.152 181.912) (teal-300) in CSS and in the e2e pin.
+- [ ] 2.10 S13: visible per-box month titles (`cal-month-name`) + visually hidden header label.
+- [ ] 2.11 S14: `settings` route kind in the domain table; More-menu entry becomes a first-party
+      link; minimal `.settings` screen with the journal-format select and the storage block;
+      sidebar drops its format select and footer lines.
 
 ## 3. Verification gates on the branch
 

@@ -323,7 +323,7 @@ test('route: unknown, malformed and query-carrying addresses are refused while r
       const response = await fetch(path);
       const body = await response.text();
       return { status: response.status, type: response.headers.get('content-type'), csp: response.headers.get('content-security-policy'), nosniff: response.headers.get('x-content-type-options'), document: body.includes('id="root"') };
-    })), ['/', '/index.html', '/journal', '/journal/2026-10-26', '/pages', `/pages/${crypto.randomUUID()}`]);
+    })), ['/', '/index.html', '/journal', '/journal/2026-10-26', '/pages', `/pages/${crypto.randomUUID()}`, '/settings']);
     for (const entry of served) {
       expect(entry.status, 'первосторонний маршрут отдаёт документ').toBe(200);
       expect(entry.type, 'документ маршрута подписан типом HTML').toContain('text/html');

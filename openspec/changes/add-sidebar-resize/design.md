@@ -102,6 +102,29 @@ width.
   the count follows the width continuously with the base slot always visible. Each month box
   carries `data-journal-month="YYYY-MM"` for deterministic composition assertions. The S5 left
   minimum stays «один месяц влезает целиком» — numerically unchanged.
+- **S12 — Accent, second operator amendment (2026-10-10, late follow-up):** the affordance color is
+  **oklch(77.7% 0.152 181.912)** (Tailwind teal-300), superseding the sky-600 decision inside S1.
+  Same rule as before: e2e pins the oklch components, not an rgb re-serialization.
+- **S13 — A title on every visible month (operator: «сделай заголовки к каждому месяцу — сейчас
+  надписан только текущий»).** Each `.calendar` box in the strip carries its own visible month
+  title (`cal-month-name`, the exact ru «месяц год» format) directly above its grid. The shared
+  header keeps its structure and its standing pins — the singular `.cal-head span[aria-live]`
+  still announces the cursor month with the same text (journal.spec asserts it verbatim) and ◀/▶
+  stay the only navigation buttons — but the span becomes visually hidden, because otherwise the
+  base month would be labelled twice (in the header AND in its own box). Playwright's `toHaveText`
+  reads text nodes regardless of visual clipping, so all header pins hold untouched.
+- **S14 — Settings screen (operator: формат дат журнала и строки «Локальный граф»/«Данные хранятся
+  на этом компьютере» переезжают на страницу настроек; «ей пока нет — создай её, пока там просто
+  складываем, затем упорядочим»; вызов — из меню «Ещё» → «Настройки»).** A fourth route kind
+  `settings` enters the closed domain route table (`/settings` literal in `parseRoute`, `/settings`
+  in `hrefFor`); because trust = `isFirstPartyPath`, the desktop shell trusts the address through
+  the same predicate with no separate allowlist edit. The More menu's «Настройки» entry changes
+  from an inert disabled button to a first-party link. The screen itself is a minimal stack
+  (`.settings`, mirroring `.pages-index` scaffolding): the journal date format select (same
+  aria-label and same v2-settings persistence, so open day pages restyle through the identical
+  handler) and the storage facts block («Локальный граф» + «Данные хранятся на этом компьютере»)
+  that LEAVES the sidebar footer. Ordering/visual organization is explicitly deferred by the
+  operator.
 
 ## Out of scope
 

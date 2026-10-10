@@ -61,6 +61,36 @@ width this renders exactly today's single full-width calendar.
 - **THEN** there is still exactly one cursor label and exactly one pair of previous/next month
   buttons, and they shift every visible month together
 
+#### Scenario: Every visible month carries its own title
+
+- **WHEN** the strip shows one or more month boxes
+- **THEN** each box shows a visible title naming that box's own month in the journal month format,
+  so no visible month is left unlabelled
+
+### Requirement: Settings gathers view preferences and storage facts
+
+A settings screen lives at the first-party `/settings` address and opens from the More menu's
+«Настройки» entry. It stacks the journal date format control (with the same behavior it had in the
+sidebar: choices restyle day pages through the display setting, persist locally, and never touch
+the graph) and the local-storage facts that used to sit in the sidebar footer.
+
+#### Scenario: The More menu opens the settings screen
+
+- **WHEN** the user opens the More menu and presses «Настройки»
+- **THEN** the shell addresses `/settings` and shows the settings screen
+
+#### Scenario: The journal date format is chosen in Settings
+
+- **WHEN** a journal day is open and the user switches the date format on the settings screen
+- **THEN** returning to the day shows the new presentation while the stored page keeps its
+  canonical ISO title, no graph revision is produced, and the choice survives a reload
+
+#### Scenario: Storage facts live on the settings screen, not in the sidebar
+
+- **WHEN** the settings screen is shown
+- **THEN** it carries the local-graph line with its status dot and the «данные хранятся на этом
+  компьютере» note, and the sidebar footer no longer shows them
+
 ### Requirement: The main pane never scrolls horizontally
 
 The main pane SHALL never present a horizontal scrollbar, whatever its content does: content wider
