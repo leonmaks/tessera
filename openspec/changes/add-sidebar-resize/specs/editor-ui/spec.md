@@ -23,3 +23,14 @@ dragging the boundary SHALL resize the sidebar live within the bounded range def
 - **THEN** the released width keeps the journal calendar — its own horizontal paddings plus the
   panel's inner padding — fully visible inside the sidebar area
 - **AND** neither the document nor the main pane gains a horizontal scrollbar
+
+### Requirement: The main pane never scrolls horizontally
+
+The main pane SHALL never present a horizontal scrollbar, whatever its content does: content wider
+than the pane is clipped, and horizontal wheel input cannot scroll it.
+
+#### Scenario: An unbreakable token cannot widen the pane
+
+- **WHEN** a committed block contains one very long unbroken token
+- **THEN** the main pane's computed horizontal overflow is hidden and horizontal wheel input leaves
+  its scroll position at zero

@@ -6,6 +6,8 @@
       accent, `ew-resize` cursor, removal also delayed), drag right caps at 70% of the window,
       drag left stops where the calendar with paddings is fully visible without horizontal overflow.
 - [ ] 1.2 Red run evidence recorded before any production edit.
+- [ ] 1.3 Red-first e2e scenario for S8: main pane's computed `overflow-x` is hidden and horizontal
+      wheel input cannot scroll it over an unbreakable-token block.
 
 ## 2. Renderer implementation
 
@@ -16,6 +18,7 @@
 - [ ] 2.3 Drag mechanics: pointer capture, live clamped width (cap = 70% window, min = inner padding
       + calendar min-content measured at drag start), transition disabled while dragging,
       touch-action none, release on up/cancel.
+- [ ] 2.4 S8: `main{overflow-x:hidden}`, expanded-block overlay `overflow:hidden auto`.
 
 ## 3. Verification gates on the branch
 

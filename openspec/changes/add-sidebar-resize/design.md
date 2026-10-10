@@ -58,6 +58,14 @@ width.
   main pane keeps `min-width:0`; the cap guarantee means `document.documentElement` never gains
   horizontal overflow. No keyboard/a11y resize contract is added (not requested; aria-label +
   separator role still describe the handle).
+- **S8 — The main pane never scrolls horizontally (operator follow-up mid-carrier, verbatim: «Убери
+  горизонтальный скролл в главной панели. Он не должен там появляться от слова совсем.»).** `main`
+  currently sets only `overflow-y:auto`, which computes `overflow-x` to `auto` — any unbreakable
+  token in a committed block produces a real horizontal scrollbar. Decision: `main{overflow-x:hidden}`
+  (content wider than the pane clips instead of scrolling) and the same for the expanded-block
+  overlay (`.block-row.max` moves to `overflow:hidden auto`), so no horizontal scrollbar exists in
+  the main pane region at all. Observable pinned by e2e: computed `overflowX === 'hidden'` AND
+  horizontal wheel input leaves `main.scrollLeft` at zero over an unbreakable-token block.
 
 ## Out of scope
 
