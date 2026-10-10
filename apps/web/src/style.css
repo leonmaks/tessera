@@ -117,3 +117,10 @@ main{overflow-x:hidden}
 .settings{padding:48px var(--editor-side) 90px;max-width:720px}
 .settings .journal-format{margin-top:6px}
 .settings .settings-storage{margin-top:34px}
+/* S16 (слово оператора: «уменьши вертикальный паддинг topbar py=2px»): панель прижимается к
+   кнопкам — 2px сверху и снизу вместо 8px; переменная высоты следует за фактической высотой
+   (32px кнопки + 4px паддинг + 1px нижняя рамка = 37px, на узком экране 28+4+1 = 33px), чтобы
+   оверлей развёрнутого блока, отсчитывающий inset от неё, по-прежнему начинался ниже панели. */
+.topbar{padding:2px 16px}
+:root{--topbar-height:37px}
+@media(max-width:480px){.topbar{padding:2px 10px}:root{--topbar-height:33px}}
