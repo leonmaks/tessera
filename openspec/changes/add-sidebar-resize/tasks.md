@@ -37,4 +37,4 @@
       sidebar tests, journal/navigation suites.
 - [x] 3.3 Full chain (build:web BEFORE test:desktop): BDD, full e2e, vitest (single known
       UPSTREAM_PARSER_ORACLE_MISSING), desktop, typecheck, build.
-- [ ] 3.4 Commit on the branch; merge into `main` only on the operator's explicit word.
+- [x] 3.4 Commit on the branch; merge into `main` only on the operator's explicit word.
