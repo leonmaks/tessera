@@ -1,9 +1,9 @@
-import { useEditor, EditorContent } from "@tiptap/react";
+import { useEditor, EditorContent, type UseEditorOptions } from "@tiptap/react";
 import StarterKit from "@tiptap/starter-kit";
 import Placeholder from "@tiptap/extension-placeholder";
 import { Extension } from "@tiptap/core";
 import type { Extensions } from "@tiptap/core";
-import { useEffect, type MutableRefObject, type ReactNode } from "react";
+import { useEffect, useRef, useState, type MutableRefObject, type ReactNode } from "react";
 import { richDocumentToString } from "@tessera-ts/domain";
 import type { Editor } from "@tiptap/core";
 import type { Node as PMNode } from "@tiptap/pm/model";
@@ -143,7 +143,17 @@ export interface RichBlockEditorProps {
  * `block.content.set`.
  */
 export function RichBlockEditor({ blockId, document, placeholder, focused, caret, editorRef, onDraft, onCommit }: RichBlockEditorProps): ReactNode {
-  const editor = useEditor({
+  // The options object is built once per mount and handed to useEditor unchanged forever after.
+  // TipTap's useEditor compares the options it was last given against the live editor on EVERY parent
+  // render, and on a mismatch calls Editor.setOptions — which ends in `view.updateState(this.state)`,
+  // a full ProseMirror DOM resync under the person's fingers. This component re-renders whenever the
+  // graph publishes (an autosave echo, the idle poll), so fresh closures per render used to force that
+  // resync repeatedly behind an open editing pass; the callbacks are read through refs instead, and
+  // the mount stays byte-identical between renders.
+  const onDraftRef = useRef(onDraft);
+  const editorRefSlot = useRef(editorRef);
+  useEffect(() => { onDraftRef.current = onDraft; editorRefSlot.current = editorRef; });
+  const [editorOptions] = useState<UseEditorOptions>(() => ({
     extensions: richBlockExtensions(placeholder),
     content: document ? (JSON.parse(richDocumentToString(document)) as never) : { type: "doc", schema: 1, content: [{ type: "paragraph", content: [] }] },
     editorProps: {
@@ -154,10 +164,11 @@ export function RichBlockEditor({ blockId, document, placeholder, focused, caret
       },
     },
     onUpdate: ({ editor }) => {
-      if (editorRef) editorRef.current = editor;
-      if (onDraft) onDraft(blockId, editor.getJSON() as unknown as RichDocument, editor.getText());
+      if (editorRefSlot.current) editorRefSlot.current.current = editor;
+      if (onDraftRef.current) onDraftRef.current(blockId, editor.getJSON() as unknown as RichDocument, editor.getText());
     },
-  });
+  }));
+  const editor = useEditor(editorOptions);
 
   useEffect(() => {
     const instance = editor;

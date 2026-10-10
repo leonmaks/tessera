@@ -166,8 +166,20 @@ function App() {
   // placed or dropped — an effect would already have moved it on before a queued settle could read
   // it, which would settle the block the user just clicked into.
   const editing = useRef<string | undefined>(undefined);
-  function focusBlock(uuid: string, offset?: number) { editing.current = uuid; setFocus({ uuid, offset, token: Date.now() + Math.random() }); }
-  function endFocus() { editing.current = undefined; setFocus(undefined); }
+  // The counter of explicit caret placements by the person. A command reply's focus hint is only a
+  // suggestion computed when the command was issued; while it was in flight the person may have placed
+  // the caret somewhere else entirely, and a settle/cleanup started BY that very placement would then
+  // yank the pass back (measured: activating a block while an empty neighbour settled moved the open
+  // editor onto the neighbour with its stale offset). A hint that lost the race is dropped.
+  const caretIntent = useRef(0);
+  // Every change to which block holds the editing pass — opening one and closing one alike —
+  // advances this counter. A deferred save-task tail closes the pass only when the counter still
+  // matches what it saw when its gesture was queued; otherwise a commit confirmed several gestures
+  // ago would kill the pass the person opened since (measured: Ctrl+Enter on one block, immediate
+  // activation of the next, the late endFocus unmounted the new editor under the caret).
+  const passGeneration = useRef(0);
+  function focusBlock(uuid: string, offset?: number) { caretIntent.current += 1; passGeneration.current += 1; editing.current = uuid; setFocus({ uuid, offset, token: Date.now() + Math.random() }); }
+  function endFocus() { editing.current = undefined; passGeneration.current += 1; setFocus(undefined); }
   // TESSERA-CARET-JUMPS-TO-START: the mount epoch of a block's live editor. Unmounting a mounted
   // editor throws away the caret the user is typing with, so the epoch moves only on a plain-text
   // content change this renderer did not cause itself (undo/redo, another client) — never on the
@@ -253,26 +265,36 @@ function App() {
     actions.current = job; return job;
   }
   function command(command: EditorCommand, after?: (reply: EditorReply) => void, mode: 'keep' | 'leave' = 'keep') {
+    // The intent watermark is taken when the gesture asks for the command, NOT when the queued action
+    // eventually runs: the save queue can hold the task across a whole later placement, and reading it
+    // late made the stale reply.focus win over the person's click (measured pass steal).
+    const intentAtIssue = caretIntent.current;
     void task(async () => {
       await flush(mode);
       const reply = await client.execute(command);
       if (reply.focus && reply.snapshot.blocks.some(b => b.uuid === reply.focus)) {
-        const target = reply.snapshot.blocks.find(b => b.uuid === reply.focus)!;
-        const expand = new Set(collapsed); let parent = target.parent;
-        for (let i = 0; i < reply.snapshot.blocks.length; i++) { expand.delete(parent); const ancestor = reply.snapshot.blocks.find(b => b.uuid === parent); if (!ancestor) break; parent = ancestor.parent; }
-        setCollapsed(expand);
-        focusBlock(reply.focus, reply.offset);
+        // A hint issued before the person's latest explicit caret placement is stale — see caretIntent.
+        if (intentAtIssue === caretIntent.current) {
+          const target = reply.snapshot.blocks.find(b => b.uuid === reply.focus)!;
+          const expand = new Set(collapsed); let parent = target.parent;
+          for (let i = 0; i < reply.snapshot.blocks.length; i++) { expand.delete(parent); const ancestor = reply.snapshot.blocks.find(b => b.uuid === parent); if (!ancestor) break; parent = ancestor.parent; }
+          setCollapsed(expand);
+          focusBlock(reply.focus, reply.offset);
+        }
       }
       after?.(reply);
     });
   }
   function commitRich(blockId: string, document: unknown) {
     const canonical = canonicalizeEditorDocument(document);
+    // Captured when the key went down; by the time the queued tail runs the person may have opened
+    // a pass elsewhere — that newer pass must survive this commit's bookkeeping.
+    const generationAtCommit = passGeneration.current;
     if (projectPlain(canonical).trim().length === 0) {
       // D8: an empty result bypasses the coalescing below — the settle must go out even when the
       // autosave already acknowledged the same empty document, because removing the leaf is the point.
       if (editing.current === blockId) editing.current = undefined;
-      void task(async () => { await settleBlock(blockId); endFocus(); });
+      void task(async () => { await settleBlock(blockId); if (generationAtCommit === passGeneration.current) endFocus(); });
       return;
     }
     if (sameDocument(committed.current.get(blockId), canonical)) {
@@ -285,7 +307,7 @@ function App() {
       await client.execute({ kind: 'block.content.set', uuid: blockId, document: canonical });
       pending.current.delete(blockId); setDirtyCount(pending.current.size);
       committed.current.set(blockId, canonical);
-      endFocus();
+      if (generationAtCommit === passGeneration.current) endFocus();
     });
   }
   function toIso(date: Date): string { return `${date.getFullYear()}-${String(date.getMonth() + 1).padStart(2, '0')}-${String(date.getDate()).padStart(2, '0')}`; }

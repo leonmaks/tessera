@@ -12,7 +12,10 @@ export function createEditorClient() {
     const raw: unknown = await response.json();
     if (!response.ok) throw new Error(raw && typeof raw === 'object' && 'error' in raw ? String(raw.error) : 'Сервер недоступен');
     const reply = editorReplySchema.parse(raw);
-    if (reply.snapshot.revision >= state.revision) { state = freeze(reply.snapshot); for (const listener of listeners) listener(); }
+    // Revisions are monotonic — one committed transaction advances exactly one step — so an equal
+    // revision means "nothing changed". Publishing that anyway replaced the snapshot object on every
+    // idle reload and re-rendered the whole page behind an open editing pass; absorb it silently.
+    if (reply.snapshot.revision > state.revision) { state = freeze(reply.snapshot); for (const listener of listeners) listener(); }
     return reply;
   }
   return {
