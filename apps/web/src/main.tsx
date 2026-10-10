@@ -698,7 +698,14 @@ function RichBlock({ block, draft, focus, epoch, onDraft, onCommit, max, onActiv
       <button type="button" tabIndex={-1} title="Очистить формат" aria-label="Очистить формат" onClick={toolbar(ed => ed.chain().focus().unsetAllMarks().run())}>⌦</button>
       <button type="button" tabIndex={-1} title={max ? 'Свернуть блок' : 'Развернуть блок на весь экран'} aria-label={max ? 'Свернуть блок' : 'Развернуть блок на весь экран'} onClick={toolbar(() => onToggleMax())}>{max ? '⤢' : '⛶'}</button>
     </div>
-    <RichBlockEditor key={block.uuid + ':' + epoch} blockId={block.uuid} document={safeRichDocument(initial, [raw, plainTextToDocument(block.content)])} focused={focus?.uuid === block.uuid} caret={focus?.offset} editorRef={editorRef}
+    {/*
+      The open editing pass owns its element: the epoch is deliberately absent from the key of the
+      block being edited (TESSERA-CARET-JUMPS-TO-START). A foreign commit — another tab, another
+      client, a sync apply — raises the epoch under a pass that is still open, and replacing the
+      contenteditable then both throws away the caret and restores it at the offset the pass was
+      ENTERED at. Nothing downstream of a keystroke may rebuild the surface being typed into.
+    */}
+    <RichBlockEditor key={block.uuid + ':' + (focus?.uuid === block.uuid ? 'open' : epoch)} blockId={block.uuid} document={safeRichDocument(initial, [raw, plainTextToDocument(block.content)])} focused={focus?.uuid === block.uuid} caret={focus?.offset} editorRef={editorRef}
       onDraft={(blockId, document) => onDraft(blockId, document)} onCommit={commit => onCommit(block.uuid, { ...commit.document, schema: 1 })} />
   </div>;
 }
