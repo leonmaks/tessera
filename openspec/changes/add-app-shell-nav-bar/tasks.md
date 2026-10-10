@@ -34,3 +34,15 @@
 
 - [ ] 4.1 After all exit criteria pass: sync the editor-ui delta into the main spec and archive the
       change (operator-controlled checkpoint).
+
+## 5. Second operator iteration (2026-10-10)
+
+- [ ] 5.1 Update the delta (bar composition/sizing, breadcrumbs in the document header, silent idle
+      status, right group order) and the e2e scenarios to the new contract; red run recorded.
+- [ ] 5.2 Shared `awaitSaved` helper (`tests/support/save-state.ts`); flip the save-status anchors in
+      e2e + desktop specs (label → silence); «Не сохранено» anchors move to the alert banner.
+- [ ] 5.3 Renderer: `.topbar` auto height (8px/16px padding, `--topbar-height` 48/44), breadcrumb into
+      the article header replacing the eyebrow, `.save` transient-only text, right group [Ещё,
+      правый сайдбар].
+- [ ] 5.4 Gates rerun on the branch (focused shell ×2, full e2e, vitest, desktop, BDD, typecheck,
+      build); commit on the branch; merge only on the operator's explicit word.

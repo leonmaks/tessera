@@ -2,9 +2,12 @@
 
 ### Requirement: Application navigation bar spans the shell
 The web shell SHALL render one horizontal navigation bar across the full application width ABOVE the
-left sidebar, containing breadcrumbs and the save status between a left-pinned icon group (Toggle left
-sidebar, Go back, Go forward, Search — in that order) and a right-pinned icon group (Toggle right
-sidebar, More — in that order). The bar is below the system Electron menu and replaces nothing about it.
+left sidebar as a left-pinned icon group (Toggle left sidebar, Go back, Go forward, Search — in that
+order) and a right-pinned icon group (More, Toggle right sidebar — in that order). The bar hosts no
+breadcrumbs and no persistent saved-state label: once every write is acknowledged the bar is silent,
+and only transient activity («Сохранение…» while unacknowledged writes exist, «Загрузка…» before the
+graph first answers) is announced there. The bar has no fixed height of its own — its height follows
+from its buttons plus 8px vertical and 16px horizontal padding.
 
 #### Scenario: Placement above the sidebar
 - **GIVEN** the app shell is rendered
@@ -16,12 +19,40 @@ sidebar, More — in that order). The bar is below the system Electron menu and 
 - **GIVEN** the navigation bar is rendered
 - **WHEN** its buttons are enumerated
 - **THEN** the left group reads Toggle left sidebar, Go back, Go forward, Search, and the right group
-  reads Toggle right sidebar, More
+  reads More, Toggle right sidebar
 
 #### Scenario: Inert reserved controls
 - **GIVEN** the right sidebar cycle has not started
 - **WHEN** the shell renders the right group
 - **THEN** Toggle right sidebar is visible but disabled
+
+#### Scenario: The idle bar stays silent about saving
+- **GIVEN** a page whose every draft has been committed to the graph
+- **WHEN** the navigation bar is inspected
+- **THEN** it holds no saved-state text such as «Все изменения сохранены»
+
+#### Scenario: Bar height follows its content
+- **GIVEN** the shell is rendered on a desktop viewport
+- **WHEN** the navigation bar's box and its buttons are measured
+- **THEN** the bar's height equals the button height plus 16px of vertical padding, with no fixed
+  height applied
+
+### Requirement: Document header carries the breadcrumbs
+An open page or journal day SHALL show the navigation breadcrumbs in the document header, directly
+above the page title, in the place of the former «СТРАНИЦА» eyebrow: a link to the namespace root
+(«Страницы» for ordinary pages, «Журнал» for journal days) followed by the open document's display
+title. The navigation bar hosts no breadcrumbs.
+
+#### Scenario: Breadcrumbs on a page
+- **GIVEN** an ordinary page is open
+- **WHEN** its document header is inspected
+- **THEN** it shows a link to the pages index followed by the page title, and the navigation bar
+  contains no breadcrumb element
+
+#### Scenario: Breadcrumbs on a journal day
+- **GIVEN** a journal day is open
+- **WHEN** its document header is inspected
+- **THEN** it shows a link to the journal feed followed by the day's display title
 
 ### Requirement: Left sidebar collapses smoothly and remembers its state
 The renderer SHALL toggle the left sidebar with a smooth slide animation, persist its visibility across

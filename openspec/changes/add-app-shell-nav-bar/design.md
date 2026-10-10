@@ -83,8 +83,26 @@ Operator decisions taken at booking (ask_user_question, 2026-10-10):
   while the shell underneath is rebuilt. Measured placement assertions use bounding boxes (bar top at
   viewport top, width = viewport width, sidebar top ≥ bar bottom) instead of style inspection.
 
+### Second operator iteration (2026-10-10, same active change)
+
+- **D11 — Bar sizing.** No fixed height on `.topbar`: `padding: 8px 16px`, the height follows from the
+  32px buttons (48px total). `--topbar-height` becomes 48px (44px at ≤480px where buttons are 28px) so
+  `.block-row.max` keeps overlaying exactly below the bar.
+- **D12 — Breadcrumbs into the document header.** The breadcrumb element leaves the bar and takes the
+  «СТРАНИЦА» eyebrow's place above the page title (branch-root link + document display title, journal
+  days formatted per the date setting). The block-count span of the old eyebrow is dropped with it;
+  listing/not-found screens have no breadcrumbs.
+- **D13 — Save status.** The idle label «Все изменения сохранены» is removed (operator decision; global
+  sync lights return later as per-block фонарики — deferred, not scoped here). The `.save` live region
+  stays only for transient states: «Сохранение…» while unacknowledged writes exist, «Загрузка…» before
+  the graph first answers; empty when idle; failures keep surfacing through the existing `role="alert"`
+  banner in the main pane. The ~85 test anchors flip mechanically from asserting the label to asserting
+  silence via a shared helper (`awaitSaved`).
+- **D14 — Right group order.** Left-to-right: More, then Toggle right sidebar (still disabled).
+
 ## Out of scope
 
 Right sidebar surface and its toggle behavior beyond the inert button (operator point 6); the Settings
 screen behind the inert menu entry; any change to the system Electron menu; content of the More menu
-beyond the two named entries.
+beyond the two named entries; per-block sync indicators (фонарики) — explicitly deferred by the
+operator to a later discussion.
