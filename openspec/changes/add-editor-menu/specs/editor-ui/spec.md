@@ -1,0 +1,71 @@
+## ADDED Requirements
+
+### Requirement: Block contour is invisible in view mode and sage in edit mode
+Every block carries a 1px outline at all times. Outside an editing pass the outline SHALL be
+painted in the page background color, so it is effectively invisible while still reserving its
+space. Entering an editing pass SHALL repaint that same 1px contour in rgb(89, 122, 97).
+
+#### Scenario: View mode contour matches the background
+- **WHEN** a committed block is displayed outside any editing pass
+- **THEN** the editor menu is not rendered anywhere for that block
+- **AND** the block's computed outline width is 1px and its color equals the page background color
+
+#### Scenario: Editing pass repaints the contour
+- **WHEN** a block enters its editing pass
+- **THEN** its computed outline width stays 1px and its color becomes exactly rgb(89, 122, 97)
+
+### Requirement: The editor menu is hidden by default and toggled layout-independently
+A block that enters its editing pass SHALL show no editor menu until the user asks for it.
+Ctrl+Shift+P SHALL toggle the menu for the block being edited, recognized by the physical key
+position of P, so the shortcut works identically on any installed keyboard layout.
+
+#### Scenario: Entering a block leaves the menu closed
+- **WHEN** a read-only block is activated into its editing pass
+- **THEN** no editor menu is visible for that block
+
+#### Scenario: Ctrl+Shift+P shows and hides the menu
+- **GIVEN** a block is being edited
+- **WHEN** Ctrl+Shift+P is pressed twice
+- **THEN** the menu appears after the first press and disappears after the second
+
+#### Scenario: The shortcut ignores the character layer
+- **GIVEN** a block is being edited
+- **WHEN** a key event arrives whose physical code is KeyP with Ctrl and Shift held but whose
+  produced character belongs to a non-English layout (for example «З»)
+- **THEN** the menu toggles exactly as with the English layout
+
+### Requirement: The shown menu owns the top of the edited block
+When shown, the menu SHALL sit at the very top of the edited block, span the block's full text
+width, and be one text line tall — the edited block's own line height. The menu occupies flow
+space: showing it SHALL shift the block's first line down by exactly the menu height, and hiding
+it SHALL return that line to its former position.
+
+#### Scenario: Geometry of the open menu
+- **WHEN** the menu is shown for a block being edited
+- **THEN** its horizontal extent equals the edited block's text width
+- **AND** its height differs from the edited block's computed line height by no more than 1px
+- **AND** its bottom edge sits directly above the block's first text line
+
+#### Scenario: Showing the menu pushes the first line down
+- **GIVEN** the caret sits on the first line of a block being edited
+- **WHEN** the menu is shown
+- **THEN** that line's vertical position increases by exactly the menu height
+- **AND** hiding the menu restores the line to its former position
+
+### Requirement: Text never hides beneath the shown menu
+If the edited content has scrolled past the top of the visible pane area, the shown menu SHALL pin
+to that visible boundary and remain visible. While the menu is shown, caret movement SHALL never
+place the caret or its current line under the menu: the text scrolls down by whole lines just
+enough to keep the caret at or below the menu's bottom edge.
+
+#### Scenario: The menu pins to the visible boundary
+- **GIVEN** a block taller than the visible pane area with its menu shown
+- **WHEN** the pane is scrolled so the block's top edge is above the visible boundary
+- **THEN** the menu remains fully visible with its top edge at the pane's visible boundary
+
+#### Scenario: Moving the caret up under the menu keeps it visible
+- **GIVEN** the menu is pinned at the visible boundary over a tall block
+- **WHEN** the caret is moved upward toward and past the region beneath the menu
+- **THEN** the text scrolls down just enough that the caret's line stays entirely below the menu's
+  bottom edge
+- **AND** at no moment does the caret rest underneath the menu
