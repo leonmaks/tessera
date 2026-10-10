@@ -1,5 +1,5 @@
 import { useEffect, useLayoutEffect, useRef, useState, useSyncExternalStore } from 'react';
-import type { CSSProperties } from 'react';
+import type { CSSProperties, KeyboardEvent as ReactKeyboardEvent } from 'react';
 import { createRoot } from 'react-dom/client';
 import { createEditorClient } from '@tessera-ts/graph-client';
 import type { EditorCommand, EditorReply, EditorSnapshot } from '@tessera-ts/graph-client';
@@ -931,11 +931,57 @@ function RichBlock({ block, draft, focus, epoch, onDraft, onCommit, max, onActiv
   block: Block; draft: unknown; focus: Focus | undefined; epoch: number; onDraft: (blockId: string, document: unknown) => void; onCommit: (blockId: string, document: unknown) => void; max: boolean; onActivate: (caret?: number) => void; onToggleMax: () => void;
 }) {
   const editorRef = useRef<RichEditorInstance>(null);
+  // add-editor-menu M2/M3: «Меню редактора» скрыто по умолчанию в каждом проходе редактирования
+  // и показывается Ctrl+Shift+P. Шорткат сопоставляется по физическому положению клавиши
+  // (event.code), поэтому работает одинаково на любой раскладке — русская «З» на той же клавише
+  // переключает меню так же, как английская P.
+  const [menuOpen, setMenuOpen] = useState(false);
+  const menuRef = useRef<HTMLDivElement>(null);
   const raw = snapshotDocument(block);
   // A pending (possibly session-restored) draft outranks the committed snapshot — the user must
   // keep seeing exactly what they typed until the autosave commit replaces it.
   const initial: RichDocumentType = (draft as RichDocumentType) ?? (raw as RichDocumentType) ?? plainTextToDocument(block.content);
   const toolbar = (action: (editor: RichEditorInstance) => void) => (e: React.MouseEvent) => { e.preventDefault(); const ed = editorRef.current; if (ed) { action(ed); ed.view.dom.focus(); } };
+  // M4: высота панели равна высоте одной строки текущего блока — измеряется с самой поверхности
+  // редактирования, а не фиксируется числом.
+  useEffect(() => {
+    if (!menuOpen) return;
+    const menu = menuRef.current;
+    const surface = editorRef.current?.view.dom as HTMLElement | undefined;
+    if (!menu || !surface) return;
+    const lineHeight = parseFloat(getComputedStyle(surface).lineHeight);
+    if (Number.isFinite(lineHeight) && lineHeight > 0) menu.style.height = `${lineHeight}px`;
+  }, [menuOpen]);
+  // M7: при открытом МР каретка никогда не остаётся под панелью — если выделение ушло вверх под
+  // меню, панель прокрутки доскроллирует содержимое вниз ровно на недостающий зазор. Коррекция
+  // гонится и сразу после открытия (липкий пин может накрыть каретку в момент появления).
+  useEffect(() => {
+    if (!menuOpen) return;
+    const keepCaretBelowMenu = () => {
+      const menu = menuRef.current;
+      const surface = editorRef.current?.view.dom as HTMLElement | undefined;
+      if (!menu || !surface) return;
+      const selection = document.getSelection();
+      if (!selection || selection.rangeCount === 0) return;
+      const range = selection.getRangeAt(0);
+      if (!surface.contains(range.startContainer)) return;
+      const caret = range.getBoundingClientRect();
+      if (caret.top === 0 && caret.bottom === 0) return;
+      const menuBottom = menu.getBoundingClientRect().bottom;
+      if (caret.top >= menuBottom - 1) return;
+      const scroller = (max ? menu.closest('.block-row.max') : null) ?? document.querySelector('main');
+      if (scroller) (scroller as HTMLElement).scrollTop -= menuBottom - caret.top;
+    };
+    keepCaretBelowMenu();
+    document.addEventListener('selectionchange', keepCaretBelowMenu);
+    return () => document.removeEventListener('selectionchange', keepCaretBelowMenu);
+  }, [menuOpen, max]);
+  const onMenuShortcut = (e: ReactKeyboardEvent<HTMLDivElement>) => {
+    if (e.ctrlKey && e.shiftKey && e.code === 'KeyP') {
+      e.preventDefault();
+      setMenuOpen(current => !current);
+    }
+  };
   // Only the focused block mounts a TipTap editor; every other block renders a
   // lightweight read-only surface. Clicking it activates editing on demand — measured on
   // mousedown, because the browser focuses the surface before `click` is delivered and that focus
@@ -951,8 +997,8 @@ function RichBlock({ block, draft, focus, epoch, onDraft, onCommit, max, onActiv
       <button type="button" className="block-expand" aria-label="Развернуть блок на весь экран" title="Развернуть на весь экран" onClick={e => { e.preventDefault(); e.stopPropagation(); onToggleMax(); }}>⛶</button>
     </div>;
   }
-  return <div className="rich-block-wrap" data-max={max || undefined}>
-    <div className="rich-toolbar" contentEditable={false} suppressContentEditableWarning>
+  return <div className="rich-block-wrap" data-max={max || undefined} onKeyDown={onMenuShortcut}>
+    {menuOpen && <div ref={menuRef} className="rich-toolbar" contentEditable={false} suppressContentEditableWarning>
       <button type="button" tabIndex={-1} title="Жирный" aria-label="Жирный" onClick={toolbar(ed => ed.chain().focus().toggleBold().run())}><b>B</b></button>
       <button type="button" tabIndex={-1} title="Курсив" aria-label="Курсив" onClick={toolbar(ed => ed.chain().focus().toggleItalic().run())}><i>I</i></button>
       <button type="button" tabIndex={-1} title="Заголовок 1" aria-label="Заголовок 1" onClick={toolbar(ed => ed.chain().focus().toggleHeading({ level: 1 }).run())}>H1</button>
@@ -960,7 +1006,7 @@ function RichBlock({ block, draft, focus, epoch, onDraft, onCommit, max, onActiv
       <button type="button" tabIndex={-1} title="Список" aria-label="Список" onClick={toolbar(ed => ed.chain().focus().toggleBulletList().run())}>•≡</button>
       <button type="button" tabIndex={-1} title="Очистить формат" aria-label="Очистить формат" onClick={toolbar(ed => ed.chain().focus().unsetAllMarks().run())}>⌦</button>
       <button type="button" tabIndex={-1} title={max ? 'Свернуть блок' : 'Развернуть блок на весь экран'} aria-label={max ? 'Свернуть блок' : 'Развернуть блок на весь экран'} onClick={toolbar(() => onToggleMax())}>{max ? '⤢' : '⛶'}</button>
-    </div>
+    </div>}
     {/*
       The open editing pass owns its element: the epoch is deliberately absent from the key of the
       block being edited (TESSERA-CARET-JUMPS-TO-START). A foreign commit — another tab, another

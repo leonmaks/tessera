@@ -124,3 +124,14 @@ main{overflow-x:hidden}
 .topbar{padding:2px 16px}
 :root{--topbar-height:37px}
 @media(max-width:480px){.topbar{padding:2px 10px}:root{--topbar-height:33px}}
+/* add-editor-menu M1/M2 (слово оператора, «Меню редактора»): контур блока всегда 1px; в режиме
+   просмотра он окрашен фоном страницы и потому невидим, но резервирует геометрию — вход в
+   редактирование ничего не сдвигает. В проходе редактирования контур перекрашивается в фирменный
+   шалфейный акцент S15. */
+.rich-block,.rich-readonly{outline:1px solid #fafbf8}
+.rich-block:focus{outline:1px solid rgb(89, 122, 97)}
+/* M4–M6: МР — липкая полоса во всю ширину блока, прибитая к верху блока и к границе видимости
+   панели, когда блок уехал за неё; высоту задаёт мера строки текущего блока (JS). Прежняя
+   плавающая плашка-абсолют над блоком и её компактный вариант в развёрнутом блоке отставлены. */
+.rich-toolbar{position:sticky;top:0;left:0;width:100%;border-radius:0;padding:0 4px;box-shadow:none;align-items:center}
+.block-row.max [data-max]>.rich-toolbar{position:sticky;top:0;left:0;width:100%;margin:0}

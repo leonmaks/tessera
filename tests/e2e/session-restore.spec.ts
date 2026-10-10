@@ -125,6 +125,9 @@ test('session: selection and expanded block survive reload', async ({ page }) =>
   await expect(activeEditor(page)).toHaveCount(1);
   // Scoped to the mounted editor's own toolbar: every *other* read-only row carries an equally
   // named ⛶ control, so a role query here would be a strict-mode violation, not a product defect.
+  // add-editor-menu: панель форматирования теперь скрыта по умолчанию — раскрываем её шорткатом.
+  await page.keyboard.press('Control+Shift+p');
+  await expect(page.locator('.rich-block-wrap .rich-toolbar')).toHaveCount(1);
   await page.locator('.rich-block-wrap .rich-toolbar button[aria-label="Развернуть блок на весь экран"]').click();
   await expect(page.locator('.block-row.max')).toBeAttached();
 

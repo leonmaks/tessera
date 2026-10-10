@@ -111,6 +111,9 @@ test('save-boundary: committed list content is visible again after reload withou
   await editor.pressSequentially('Alpha item');
   await editor.press('Enter');
   await editor.pressSequentially('Beta item');
+  // add-editor-menu: панель форматирования теперь скрыта по умолчанию — раскрываем её шорткатом.
+  await page.keyboard.press('Control+Shift+p');
+  await expect(page.locator('.rich-block-wrap .rich-toolbar')).toHaveCount(1);
   await page.locator('.rich-toolbar button[aria-label="Список"]').click();
   // bulletList is stored opaque and IS accepted by the boundary today; what is lost is its
   // readable projection (documentToPlainText returns ""), so the read view goes blank.
@@ -134,6 +137,9 @@ test('save-boundary: heading toolbar edits persist through the boundary', async 
   await openPage(page, title);
   const pageId = await pageUuid(page, title);
   const editor = await activate(page);
+  // add-editor-menu: панель форматирования теперь скрыта по умолчанию — раскрываем её шорткатом.
+  await page.keyboard.press('Control+Shift+p');
+  await expect(page.locator('.rich-block-wrap .rich-toolbar')).toHaveCount(1);
   await page.locator('.rich-toolbar button[aria-label="Заголовок 2"]').click();
   await editor.pressSequentially('Savable heading');
   await commit(page, editor);
