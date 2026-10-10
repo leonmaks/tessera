@@ -84,17 +84,22 @@ html,body,#root{height:100%}
 /* add-sidebar-resize S1–S4: ручка границы живёт в .shell (overflow aside обрезал бы ребёнка за его
    краем), ширина панели едет через --sidebar-w, чтобы правило .closed{width:0} продолжало побеждать
    по специфичности. Полоса-подсветка появляется и гаснет плавно с задержкой 500мс в ОБЕ стороны;
-   акцент #e8590c выбран намеренно контрастным к приглушённой палитре. Зона захвата и курсор — без
-   задержки. На время перетаскивания анимация ширины выключена, иначе панель отстаёт от указателя. */
+   акцент зафиксирован оператором — sky-600 (tailwindcss). Зона захвата и курсор — без задержки.
+   На время перетаскивания анимация ширины выключена, иначе панель отстаёт от указателя. */
 .shell{position:relative}
 .sidebar{width:var(--sidebar-w,268px)}
 .sidebar-inner{width:100%}
 .sidebar.dragging{transition:none}
 .sidebar-resizer{position:absolute;top:0;bottom:0;width:14px;z-index:40;cursor:ew-resize;touch-action:none}
-.sidebar-resizer::after{content:'';position:absolute;left:50%;top:0;bottom:0;width:2px;transform:translateX(-50%);border-radius:2px;background:rgba(0,0,0,0);transition:width .25s ease .5s,background-color .25s ease .5s}
-.sidebar-resizer:hover::after,.sidebar-resizer.dragging::after{width:6px;background:#e8590c}
+.sidebar-resizer::after{content:'';position:absolute;left:50%;top:0;bottom:0;width:2px;transform:translateX(-50%);border-radius:2px;background:rgba(0,0,0,0);transition:width .2s ease,background-color .2s ease}
+.sidebar-resizer:hover::after,.sidebar-resizer.dragging::after{width:6px;background:oklch(58.8% 0.158 241.966)}
 body.sidebar-resizing{cursor:ew-resize !important;user-select:none}
 /* S8 (слово оператора): горизонтального скролла в главной панели нет от слова совсем — контент,
    который шире панели, обрезается; то же правило для развёрнутого блока поверх панели. */
 main{overflow-x:hidden}
 .block-row.max{overflow:hidden auto}
+/* S11 (слово оператора: «если влезает 1 календарь — один; 2 — текущий и следующий;
+   3 — предыдущий, текущий, следующий»): равные коробки месяцев с общим зазором; на дефолтной
+   ширине полоса даёт ровно один бокс во всю ширину контента — прежний вид календаря. */
+.journal-calendars{display:flex;gap:8px;align-items:flex-start}
+.journal-calendars .calendar{flex:1 1 0;min-width:0}

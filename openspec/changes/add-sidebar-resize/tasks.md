@@ -10,7 +10,7 @@
       wheel input cannot scroll it over an unbreakable-token block.
 - [x] 1.4 Red-first e2e for S9 (boundary tracks the pointer at zoom 1.3, ±2px) and the operator's
       sky-600 accent replacing the delegated orange.
-- [ ] 1.5 Red-first e2e for S10 (affordance reaches full/empty within ~400ms — no delay) and S11
+- [x] 1.5 Red-first e2e for S10 (affordance reaches full/empty within ~400ms — no delay) and S11
       (capacity strip: 1/2/3 months by width, composition base±1, default DOM identity).
 
 ## 2. Renderer implementation
@@ -25,8 +25,8 @@
 - [x] 2.4 S8: `main{overflow-x:hidden}`, expanded-block overlay `overflow:hidden auto`.
 - [x] 2.5 S9: divide drag targets, calendar-min rects and the 70% cap by the live root zoom.
 - [x] 2.6 Accent color → oklch(58.8% 0.158 241.966) (sky-600) in the affordance rule.
-- [ ] 2.7 S10: affordance transition retimed to `.2s ease` with NO delay in both directions.
-- [ ] 2.8 S11: calendar area refactored into a capacity-driven flex strip (shared single header,
+- [x] 2.7 S10: affordance transition retimed to `.2s ease` with NO delay in both directions.
+- [x] 2.8 S11: calendar area refactored into a capacity-driven flex strip (shared single header,
       equal flex month boxes, unit probe, k = clamp(...,1,3), shifts 1→[base], 2→[base,+1],
       3→[base−1,base,+1], `data-journal-month` markers).
 

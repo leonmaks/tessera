@@ -71,6 +71,11 @@ function App() {
   const [queryBlocks, setQueryBlocks] = useState<string[]>([]);
   const [newTitle, setNewTitle] = useState('');
   const [calOffset, setCalOffset] = useState(0);
+  // add-sidebar-resize S11: ёмкостная полоса месяцев. Единица месяца и горизонтальный хром панели
+  // измеряются один раз после монтирования той же величиной, что задаёт и левый минимум (S5);
+  // видимое число месяцев пересчитывается от живой ширины сайдбара при каждом рендере.
+  const stripRef = useRef<HTMLDivElement | null>(null);
+  const [stripMetrics, setStripMetrics] = useState<{ unit: number; chrome: number } | null>(null);
   const [focus, setFocus] = useState<Focus>();
   const [selected, setSelected] = useState<string[]>([]);
   const [collapsed, setCollapsed] = useState<Set<string>>(() => {
@@ -189,27 +194,56 @@ function App() {
   const SIDEBAR_DEFAULT_WIDTH = 268;
   const [sidebarWidth, setSidebarWidth] = useState<number | null>(null);
   const [sidebarResizing, setSidebarResizing] = useState(false);
+  // S9: the root carries CSS `zoom`, so pointer clientX arrives in VISUAL pixels while the sidebar
+  // width is a LAYOUT value that renders scaled by the zoom factor — applying it verbatim jumps the
+  // boundary ×zoom away from the pointer. Every drag conversion divides by the live root zoom.
+  function rootZoom(): number {
+    const cs = getComputedStyle(document.documentElement) as CSSStyleDeclaration & { zoom?: string | number };
+    const raw = typeof cs.zoom === 'number' ? cs.zoom : parseFloat(String(cs.zoom ?? ''));
+    return Number.isFinite(raw) && raw > 0 ? raw : 1;
+  }
+  // S5/S11: собственная ширина одного месяца — однорамочный probe на сетке (repeat(7,1fr)
+  // схлопывается свободно, поэтому собственную ширину даёт только такой probe; сам бокс-календарь
+  // под flex-basis:0 на width не отвечает) плюс коробочные паддинги и рамки календаря. Одна и та
+  // же величина задаёт и левый минимум перетаскивания («месяц виден полностью»), и порог полосы.
+  function measureMonthUnit(): number | null {
+    const cal = document.querySelector<HTMLElement>('.calendar');
+    const grid = cal?.querySelector<HTMLElement>('.cal-grid');
+    if (!cal || !grid) return null;
+    const prevWidth = grid.style.width;
+    grid.style.width = 'max-content';
+    // rects scale with zoom, layout values do not — same division as the drag target.
+    const natural = grid.getBoundingClientRect().width / rootZoom();
+    grid.style.width = prevWidth;
+    const cs = getComputedStyle(cal);
+    return (
+      natural +
+      parseFloat(cs.paddingLeft) + parseFloat(cs.paddingRight) +
+      parseFloat(cs.borderLeftWidth) + parseFloat(cs.borderRightWidth)
+    );
+  }
   function measureSidebarMin(): number {
     const inner = document.querySelector<HTMLElement>('.sidebar-inner');
-    const cal = document.querySelector<HTMLElement>('.calendar');
-    if (!inner || !cal) return 180;
+    const aside = document.querySelector<HTMLElement>('.sidebar');
+    const unit = measureMonthUnit();
+    if (!inner || !aside || unit === null) return 180;
     const cs = getComputedStyle(inner);
+    const acs = getComputedStyle(aside);
     const pads = parseFloat(cs.paddingLeft) + parseFloat(cs.paddingRight);
-    const prev = cal.style.width;
-    cal.style.width = 'min-content';
-    const minContent = cal.getBoundingClientRect().width;
-    cal.style.width = prev;
-    return Math.ceil(pads + minContent);
+    const borders = parseFloat(acs.borderLeftWidth) + parseFloat(acs.borderRightWidth);
+    return Math.ceil(pads + borders + unit);
   }
   function onResizerPointerDown(event: React.PointerEvent<HTMLDivElement>) {
     if (event.button !== 0) return;
     event.preventDefault();
+    const zoom = rootZoom();
     const min = measureSidebarMin();
-    const max = Math.round(window.innerWidth * 0.7);
+    // The cap is visual («70% окна»): divide so the RENDERED sidebar, not its layout value, fills it.
+    const max = Math.round((window.innerWidth * 0.7) / zoom);
     void event.currentTarget.setPointerCapture(event.pointerId);
     document.body.classList.add('sidebar-resizing');
     setSidebarResizing(true);
-    const apply = (clientX: number) => setSidebarWidth(Math.max(min, Math.min(max, clientX)));
+    const apply = (clientX: number) => setSidebarWidth(Math.max(min, Math.min(max, clientX / zoom)));
     const onMove = (move: PointerEvent) => apply(move.clientX);
     const finish = () => {
       window.removeEventListener('pointermove', onMove);
@@ -407,11 +441,23 @@ function App() {
   }
   const now = new Date();
   const calCursor = new Date(now.getFullYear(), now.getMonth() + calOffset, 1);
-  const calYear = calCursor.getFullYear(), calMonth = calCursor.getMonth();
-  const firstWeekday = (new Date(calYear, calMonth, 1).getDay() + 6) % 7;
-  const daysInMonth = new Date(calYear, calMonth + 1, 0).getDate();
   const todayIso = toIso(now);
-  const calDays = Array.from({ length: firstWeekday + daysInMonth }, (_, i) => i < firstWeekday ? undefined : new Date(calYear, calMonth, i - firstWeekday + 1));
+  // S11: каждый бокс полосы строит матрицу дней того же вида, что и прежний единственный
+  // календарь; видимые сдвиги задаёт ёмкость — 1 → [base], 2 → [base, base+1],
+  // 3 → [base−1, base, base+1] — а порог считает ту же единицу месяца, что и минимум S5.
+  const calDaysFor = (year: number, month: number): (Date | undefined)[] => {
+    const firstWeekday = (new Date(year, month, 1).getDay() + 6) % 7;
+    const daysInMonth = new Date(year, month + 1, 0).getDate();
+    return Array.from({ length: firstWeekday + daysInMonth }, (_, i) => i < firstWeekday ? undefined : new Date(year, month, i - firstWeekday + 1));
+  };
+  const CAL_GAP = 8;
+  const sidebarLayoutWidth = sidebarWidth ?? SIDEBAR_DEFAULT_WIDTH;
+  const calCapacity = (() => {
+    if (!stripMetrics) return 1;
+    const avail = sidebarLayoutWidth - stripMetrics.chrome;
+    return Math.max(1, Math.min(3, Math.floor((avail + CAL_GAP) / (stripMetrics.unit + CAL_GAP))));
+  })();
+  const calShifts = calCapacity >= 3 ? [-1, 0, 1] : calCapacity === 2 ? [0, 1] : [0];
   useEffect(() => {
     void client.reload().then(() => { applySession(); setReady(true); }).catch(e => setError(String(e)));
     // D2/D4 (add-journal-and-pages-navigation): every address change settles the editing pass that is
@@ -431,6 +477,21 @@ function App() {
     window.addEventListener('pagehide', flushSessionOnHide); mainPaneRef.current?.addEventListener('scroll', trackScroll, { passive: true });
     const poll = setInterval(() => { if (!pending.current.size) void client.reload().catch(e => setError(String(e))); }, 2000);
     return () => { clearInterval(poll); unsubscribeRoutes(); window.removeEventListener('beforeunload', unload); window.removeEventListener('pagehide', flushSessionOnHide); mainPaneRef.current?.removeEventListener('scroll', trackScroll); };
+  }, []);
+  // S11: единица месяца и хром панели читаются один раз после монтирования (probe внутри одного
+  // кадра, никогда не отрисовывается); дальше ёмкость живёт от ширины сайдбара в рендере.
+  useLayoutEffect(() => {
+    const inner = document.querySelector<HTMLElement>('.sidebar-inner');
+    const aside = document.querySelector<HTMLElement>('.sidebar');
+    const unit = measureMonthUnit();
+    if (!inner || !aside || unit === null) return;
+    const ics = getComputedStyle(inner);
+    const acs = getComputedStyle(aside);
+    setStripMetrics({
+      unit,
+      chrome: parseFloat(ics.paddingLeft) + parseFloat(ics.paddingRight) +
+        parseFloat(acs.borderLeftWidth) + parseFloat(acs.borderRightWidth),
+    });
   }, []);
   // D5: the renderer is the single zoom owner in both shells — Ctrl+wheel (Chromium does not
   // self-apply it as CSS zoom under this shell, measured in the red phase), the documented
@@ -672,18 +733,30 @@ function App() {
       <label className="search">⌕ <input ref={searchFieldRef} aria-label="Поиск" placeholder="Найти страницу или текст…" value={search} onChange={e => setSearch(e.target.value)} /></label>
       <div className="journal">
         <div className="section-label"><a className="section-link" href={hrefFor({ kind: 'journal-feed' })}>ЖУРНАЛ</a> <button className="today" aria-label="Открыть сегодняшний день" title="Сегодня" onClick={() => openJournal(now)}>Сегодня</button></div>
-        <div className="calendar" role="group" aria-label="Календарь журнала">
-          <div className="cal-head">
-            <button aria-label="Предыдущий месяц" onClick={() => setCalOffset(o => o - 1)}>◀</button>
-            <span aria-live="polite">{calCursor.toLocaleDateString('ru-RU', { month: 'long', year: 'numeric' })}</span>
-            <button aria-label="Следующий месяц" onClick={() => setCalOffset(o => o + 1)}>▶</button>
-          </div>
-          <div className="cal-grid">
-            {['Пн', 'Вт', 'Ср', 'Чт', 'Пт', 'Сб', 'Вс'].map(day => <span key={day} className="cal-dow">{day}</span>)}
-            {calDays.map((day, index) => day
-              ? <button key={index} className={`cal-day ${toIso(day) === todayIso ? 'is-today' : ''} ${page?.journalDate !== undefined && toIso(day) === page.journalDate ? 'is-active' : ''}`} aria-current={page?.journalDate !== undefined && toIso(day) === page.journalDate ? 'date' : undefined} aria-label={`Открыть журнал за ${day.toLocaleDateString('ru-RU')}`} onClick={() => openJournal(day)}>{day.getDate()}</button>
-              : <span key={index} />)}
-          </div>
+        <div className="cal-head">
+          <button aria-label="Предыдущий месяц" onClick={() => setCalOffset(o => o - 1)}>◀</button>
+          <span aria-live="polite">{calCursor.toLocaleDateString('ru-RU', { month: 'long', year: 'numeric' })}</span>
+          <button aria-label="Следующий месяц" onClick={() => setCalOffset(o => o + 1)}>▶</button>
+        </div>
+        {/* S11 (слово оператора: «если влезает 1 календарь — один; 2 — текущий и следующий;
+            3 — предыдущий, текущий, следующий»): заголовок один на всю полосу, коробки месяцев
+            равные и никогда не уже собственной ширины месяца. */}
+        <div className="journal-calendars" ref={stripRef}>
+          {calShifts.map(shift => {
+            const boxDate = new Date(calCursor.getFullYear(), calCursor.getMonth() + shift, 1);
+            const boxKey = `${boxDate.getFullYear()}-${String(boxDate.getMonth() + 1).padStart(2, '0')}`;
+            const boxDays = calDaysFor(boxDate.getFullYear(), boxDate.getMonth());
+            return (
+              <div className="calendar" role="group" aria-label="Календарь журнала" data-journal-month={boxKey} key={boxKey}>
+                <div className="cal-grid">
+                  {['Пн', 'Вт', 'Ср', 'Чт', 'Пт', 'Сб', 'Вс'].map(day => <span key={day} className="cal-dow">{day}</span>)}
+                  {boxDays.map((day, index) => day
+                    ? <button key={index} className={`cal-day ${toIso(day) === todayIso ? 'is-today' : ''} ${page?.journalDate !== undefined && toIso(day) === page.journalDate ? 'is-active' : ''}`} aria-current={page?.journalDate !== undefined && toIso(day) === page.journalDate ? 'date' : undefined} aria-label={`Открыть журнал за ${day.toLocaleDateString('ru-RU')}`} onClick={() => openJournal(day)}>{day.getDate()}</button>
+                    : <span key={index} />)}
+                </div>
+              </div>
+            );
+          })}
         </div>
         <label className="journal-format">Формат дат журнала
           <select aria-label="Формат дат журнала" value={dateFormat} onChange={e => changeFormat(e.target.value)}>{JOURNAL_DATE_FORMATS.map(format => <option key={format} value={format}>{format}</option>)}</select>
