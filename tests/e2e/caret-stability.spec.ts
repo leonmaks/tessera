@@ -1,4 +1,5 @@
 import { expect, test } from '@playwright/test';
+import { awaitSaved } from '../support/save-state.js';
 
 // Permanent regression fixture for the open finding TESSERA-CARET-JUMPS-TO-START: while an editing
 // pass stays open, nothing the renderer does around the editor may relocate the caret. The operator's
@@ -102,7 +103,7 @@ test('caret-stability: clicking inside a committed block puts the caret where it
   const editor = await activate(page, 0);
   await editor.pressSequentially('Hello world');
   await editor.press('Control+Enter');
-  await expect(page.getByRole('status')).toHaveText('Все изменения сохранены');
+  await awaitSaved(page);
 
   // Click into the middle of the character 'w' — index 6 of "Hello world".
   const uuid = await block(page).getAttribute('data-block');

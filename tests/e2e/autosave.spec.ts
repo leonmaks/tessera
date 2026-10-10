@@ -1,5 +1,6 @@
 import { expect, test, type Page } from '@playwright/test';
 import { editorReplySchema } from '@tessera-ts/domain';
+import { awaitSaved } from '../support/save-state.js';
 
 // Red baseline for add-autosave-session-restore-zoom, design D1 (tasks 1.4).
 //
@@ -24,8 +25,6 @@ const revision = async (page: Page) => (await snapshot(page)).revision;
 
 const blockSurface = (page: Page, index = 0) => page.getByRole('textbox', { name: 'Текст блока' }).nth(index);
 const activeEditor = (page: Page) => page.getByRole('textbox', { name: 'Rich текст блока' });
-const saveStatus = (page: Page) => page.getByRole('status');
-const SAVED = 'Все изменения сохранены';
 
 async function openPage(page: Page, title: string) {
   await page.goto('/');
@@ -51,8 +50,8 @@ test('autosave: paused typing commits the draft without any user action', async 
 
   // Deliberate absence: no Control+Enter, no Ctrl+S, no blur trick, no button click anywhere
   // below. D1 promises the ~700 ms idle debounce commits through the same semantic command.
-  await expect(saveStatus(page), 'an idle editing burst must commit itself')
-    .toHaveText(SAVED, { timeout: 15_000 });
+  // An idle editing burst must commit itself.
+  await awaitSaved(page, { timeout: 15_000 });
 
   const settled = await revision(page);
   // The debounce must be coalesced, not repeating: the same document cannot be committed twice.
@@ -70,8 +69,8 @@ test('autosave: manual save after autosave coalesces into one revision', async (
 
   const editor = await activate(page);
   await editor.pressSequentially('Coalesced text');
-  await expect(saveStatus(page), 'the idle debounce must commit first')
-    .toHaveText(SAVED, { timeout: 15_000 });
+  // The idle debounce must commit first.
+  await awaitSaved(page, { timeout: 15_000 });
   const afterAutosave = await revision(page);
   expect(afterAutosave - before, 'one editing burst is one transaction').toBe(1);
 
@@ -79,6 +78,6 @@ test('autosave: manual save after autosave coalesces into one revision', async (
   // path coalesces with the autosave instead of re-writing identical content.
   await editor.press('Control+Enter');
   await expect(page.getByRole('alert')).toHaveCount(0);
-  await expect(saveStatus(page)).toHaveText(SAVED, { timeout: 15_000 });
+  await awaitSaved(page, { timeout: 15_000 });
   expect(await revision(page) - before, 'a redundant manual save must not advance the revision').toBe(1);
 });

@@ -5,6 +5,7 @@ import { mkdtempSync, readFileSync } from 'node:fs';
 import { join, resolve } from 'node:path';
 import { tmpdir } from 'node:os';
 import { editorReplySchema } from '@tessera-ts/domain';
+import { awaitSaved } from '../support/save-state.js';
 
 const block = (page: Page, index = 0) => page.locator('[data-block]').nth(index);
 const row = (page: Page, index = 0) => page.getByTestId('block-row').nth(index);
@@ -27,7 +28,7 @@ async function activate(page: Page, index: number): Promise<Locator> {
 
 async function commit(page: Page, editor: Locator) {
   await editor.press('Control+Enter');
-  await expect(page.getByRole('status')).toHaveText('Все изменения сохранены');
+  await awaitSaved(page);
   await expect(activeEditor(page)).toHaveCount(0);
 }
 

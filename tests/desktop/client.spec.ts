@@ -6,6 +6,7 @@ import { randomUUID } from 'node:crypto';
 import { startEditorHost } from '@tessera-ts/desktop-cli-runtime/editor-host';
 import { tmpdir } from 'node:os';
 import { join, resolve } from 'node:path';
+import { awaitSaved } from '../support/save-state.js';
 
 const launchApp = (profile = mkdtempSync(join(tmpdir(), 'tessera-desktop-')), extra: Record<string, string> = {}) => electron.launch({ args: [resolve('dist/desktop/main.mjs')], env: { ...process.env, TESSERA_USER_DATA: profile, ...extra } });
 async function cleanup(app: Awaited<ReturnType<typeof launchApp>>) {
@@ -39,9 +40,9 @@ test('SQLite runtime: independent editor saves and restarts', async () => {
     await page.getByRole('textbox', { name: 'Название новой страницы' }).fill('Electron notes');
     await page.getByRole('button', { name: 'Создать страницу' }).click();
     await page.getByRole('button', { name: 'Добавить блок' }).click();
-    await expect(page.getByRole('status')).toHaveText('Все изменения сохранены');
+    await awaitSaved(page);
     await typeIntoBlock(page, 'Сохранено в Electron');
-    await expect(page.getByRole('status')).toHaveText('Все изменения сохранены');
+    await awaitSaved(page);
     await app.close(); app = await launch(); page = await app.firstWindow();
     await expect(page.getByRole('textbox', { name: 'Текст блока' })).toContainText('Сохранено в Electron');
   } finally { await cleanup(app); }
@@ -124,7 +125,7 @@ test('close: a rejected block save explains why the window stays open', async ()
     }, rejection);
 
     await typeIntoBlock(page, 'Отвергнутый черновик');
-    await expect(page.getByRole('status')).toHaveText('Не сохранено');
+    // The failure surfaces through the alert banner; the bar itself stays silent about saving.
     await expect(page.getByRole('alert')).toContainText(rejection);
     // The report must name the failure as a rejected save in user language, not just relay
     // the raw parser string (RED today: apps/web/src/main.tsx forwards e.message verbatim).
@@ -135,7 +136,6 @@ test('close: a rejected block save explains why the window stays open', async ()
     await app.evaluate(({ BrowserWindow }) => { BrowserWindow.getAllWindows()[0]!.close(); });
     await expect.poll(() => app.windows().length, { timeout: 5000 }).toBe(1);
     await expect(page.getByRole('textbox', { name: 'Текст блока' })).toContainText('Отвергнутый черновик');
-    await expect(page.getByRole('status')).not.toHaveText('Все изменения сохранены');
     await expect(page.getByRole('alert')).toContainText(/отклон|отверг/i);
 
     // Once the rejection cause is gone, retrying the same content actually persists — the
@@ -143,7 +143,7 @@ test('close: a rejected block save explains why the window stays open', async ()
     await page.evaluate(() => { window.fetch = Reflect.get(window, '__originalFetch') as typeof fetch; });
     const closed = app.waitForEvent('close');
     await page.getByRole('button', { name: 'Повторить сохранение' }).click();
-    await expect(page.getByRole('status')).toHaveText('Все изменения сохранены');
+    await awaitSaved(page);
     await app.evaluate(({ BrowserWindow }) => { BrowserWindow.getAllWindows()[0]!.close(); });
     await closed;
   } finally { await cleanup(app); }
@@ -155,7 +155,7 @@ test('close: unacknowledged draft survives a held exit and title drafts save bef
   try {
     let page = await seed(app);
     await typeIntoBlock(page, 'Committed');
-    await expect(page.getByRole('status')).toHaveText('Все изменения сохранены');
+    await awaitSaved(page);
     await page.evaluate(() => { Reflect.set(window, '__originalFetch', window.fetch); window.fetch = async () => { throw new Error('offline'); }; });
     await typeIntoBlock(page, 'Held for retry');
     await expect(page.getByRole('alert')).toBeVisible();
@@ -167,7 +167,7 @@ test('close: unacknowledged draft survives a held exit and title drafts save bef
     await expect(page.getByRole('textbox', { name: 'Текст блока' })).toContainText('Held for retry');
     await page.evaluate(() => { window.fetch = Reflect.get(window, '__originalFetch') as typeof fetch; });
     await page.getByRole('button', { name: 'Повторить сохранение' }).click();
-    await expect(page.getByRole('status')).toHaveText('Все изменения сохранены');
+    await awaitSaved(page);
     let closed = app.waitForEvent('close');
     await app.evaluate(({ BrowserWindow }) => { BrowserWindow.getAllWindows()[0]!.close(); });
     await closed; app = await launchApp(profile); page = await app.firstWindow();
@@ -185,7 +185,7 @@ test('export: native Markdown destination and cancellation', async () => {
   const output = join(mkdtempSync(join(tmpdir(), 'tessera-export-')), 'notes.md');
   try {
     const page = await seed(app); await typeIntoBlock(page, 'Export content');
-    await expect(page.getByRole('status')).toHaveText('Все изменения сохранены');
+    await awaitSaved(page);
     await app.evaluate(({ session }, output) => { session.defaultSession.once('will-download', (_event, item) => { item.setSavePath(output); }); }, output);
     // add-app-shell-nav-bar D8: page export lives in the More menu, not the article toolbar.
     await page.getByRole('button', { name: 'Ещё' }).click();
@@ -194,7 +194,7 @@ test('export: native Markdown destination and cancellation', async () => {
     await app.evaluate(({ session }) => { session.defaultSession.once('will-download', (_event, item) => item.cancel()); });
     await page.getByRole('button', { name: 'Ещё' }).click();
     await page.getByRole('menuitem', { name: 'Экспорт страницы' }).click();
-    await expect(page.getByRole('status')).toHaveText('Все изменения сохранены');
+    await awaitSaved(page);
     expect(readFileSync(output, 'utf8')).toBe('# Desktop\n\n- Export content\n');
   } finally { await cleanup(app); }
 });
@@ -203,7 +203,7 @@ test('startup failure: unavailable graph displays an error, never saved', async 
   const profile = mkdtempSync(join(tmpdir(), 'tessera-unavailable-'));
   const invalid = join(profile, 'directory.sqlite'); mkdirSync(invalid);
   const app = await launchApp(profile, { TESSERA_GRAPH_PATH: invalid });
-  try { const page = await app.firstWindow(); await expect(page.getByRole('alert')).toBeVisible(); await expect(page.getByRole('status')).toHaveText('Не сохранено'); }
+  try { const page = await app.firstWindow(); await expect(page.getByRole('alert')).toBeVisible(); }
   finally { await cleanup(app); }
 });
 
@@ -217,7 +217,6 @@ test('startup failure: graph path cannot be created because its parent is a regu
   try {
     const page = await app.firstWindow();
     await expect(page.getByRole('alert')).toContainText(blocker);
-    await expect(page.getByRole('status')).toHaveText('Не сохранено');
     expect(existsSync(join(profile, 'graphs'))).toBe(false);
   } finally { await cleanup(app); }
 });
@@ -227,7 +226,7 @@ test('ownership: second process activates original instance without another writ
   const app = await launchApp(profile);
   try {
     const page = await seed(app);
-    await expect(page.getByRole('status')).toHaveText('Все изменения сохранены');
+    await awaitSaved(page);
     const lock = join(profile, 'graphs/default/graph.sqlite.lock'); const before = readFileSync(lock, 'utf8');
     await app.evaluate(({ app }) => { app.once('second-instance', () => { Reflect.set(globalThis, '__activated', true); }); });
     const executable: string = createRequire(import.meta.url)('electron');
@@ -294,7 +293,7 @@ test('route: renderer trust at a route address keeps the close handshake and the
     await page.getByRole('button', { name: 'Добавить блок' }).click();
     await expect(page.getByRole('textbox', { name: 'Текст блока' })).toHaveCount(1);
     await typeIntoBlock(page, 'Запись на маршруте дня');
-    await expect(page.getByRole('status')).toHaveText('Все изменения сохранены');
+    await awaitSaved(page);
 
     await app.evaluate(({ session }, path) => { session.defaultSession.once('will-download', (_event, item) => { item.setSavePath(path); }); }, output);
     // add-app-shell-nav-bar D8: the export control lives in the More menu on route addresses too.
@@ -344,7 +343,7 @@ test('packaged: offline restart from path with spaces preserves UUIDs and revisi
   try {
     let page = await seed(app);
     await typeIntoBlock(page, 'Persisted in packaged app');
-    await expect(page.getByRole('status')).toHaveText('Все изменения сохранены');
+    await awaitSaved(page);
     const read = () => page.evaluate(async () => (await (await fetch('/local/editor', { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: 'null' })).json()).snapshot);
     const before = await read();
     await app.close(); app = await launch(); page = await app.firstWindow();

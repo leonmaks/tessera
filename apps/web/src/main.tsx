@@ -578,8 +578,9 @@ function App() {
     if ((event.ctrlKey || event.metaKey) && event.key.toLowerCase() === 'z' && (event.target instanceof HTMLTextAreaElement)) { event.preventDefault(); undo(event.shiftKey); }
     if (event.key === 'Escape' && moreOpen) setMoreOpen(false);
   }}>
-    {/* D2 (add-app-shell-nav-bar): the navigation bar spans the full application width above the left
-        sidebar; breadcrumbs and the save status sit between the pinned icon groups. */}
+    {/* D2/D11–D14 (add-app-shell-nav-bar): the navigation bar spans the full application width above the left
+        sidebar. It carries only the pinned icon groups and transient save activity — the breadcrumbs
+        live in the document header, and the idle bar says nothing about saving. */}
     <header className="topbar">
       <div className="nav-group">
         <button className="nav-btn" aria-label="Показать/скрыть левый сайдбар" aria-expanded={sidebarOpen} title="Левый сайдбар" onClick={toggleSidebar}><PanelLeftIcon /></button>
@@ -587,11 +588,10 @@ function App() {
         <button className="nav-btn" aria-label="Вперёд" title="Вперёд" onClick={() => window.history.forward()}><ArrowRightIcon /></button>
         <button className="nav-btn" aria-label="Поиск на панели" title="Поиск" onClick={revealSearch}><MagnifierIcon /></button>
       </div>
-      <div className="breadcrumb"><a href={hrefFor(onPagesBranch ? { kind: 'pages-index' } : { kind: 'journal-feed' })}>{onPagesBranch ? 'Страницы' : 'Журнал'}</a> <span>/</span> {(page && dayAware(page)) || 'Начало'}</div>
-      <div className="save" role="status">{error ? 'Не сохранено' : busy || dirty ? 'Сохранение…' : ready ? 'Все изменения сохранены' : 'Загрузка…'}</div>
+      <div className="save" role="status">{busy || dirty ? 'Сохранение…' : ready ? '' : 'Загрузка…'}</div>
       <div className="nav-group nav-right">
-        {/* The right sidebar is a separate cycle (operator point 6); its place in the row is already fixed. */}
-        <button className="nav-btn" aria-label="Показать/скрыть правый сайдбар" title="Правый сайдбар появится в отдельном цикле" disabled><PanelRightIcon /></button>
+        {/* The More menu opens first in the row; the right sidebar is a separate cycle (operator point 6)
+            and stays the inert tail of the group. */}
         <div className="more-wrap">
           <button className="nav-btn" aria-label="Ещё" title="Ещё" aria-haspopup="menu" aria-expanded={moreOpen} onClick={() => setMoreOpen(o => !o)}><DotsIcon /></button>
           {moreOpen && <>
@@ -603,6 +603,7 @@ function App() {
             </div>
           </>}
         </div>
+        <button className="nav-btn" aria-label="Показать/скрыть правый сайдбар" title="Правый сайдбар появится в отдельном цикле" disabled><PanelRightIcon /></button>
       </div>
     </header>
     <div className="shell">
@@ -642,7 +643,9 @@ function App() {
       {error && <div className="error" role="alert"><span>{error}</span><button onClick={() => { void task(async () => { await client.reload(); await flush(); setReady(true); }); }}>Повторить сохранение</button></div>}
       {namespaceNotice && <div className="namespace-notice"><span>Имя «{namespaceNotice.date}» уже занято днём журнала, поэтому обычная страница с таким заголовком не создана.</span> <a href={hrefFor({ kind: 'journal-day', date: namespaceNotice.date })}>{`/journal/${namespaceNotice.date}`}</a></div>}
       {page ? <article className="document">
-        <div className="eyebrow">СТРАНИЦА <span>• {pageBlocks.length} блоков</span></div>
+        {/* D12 (add-app-shell-nav-bar, second iteration): the breadcrumbs took the eyebrow's place above
+            the title; the block-count span went away with the eyebrow. */}
+        <div className="breadcrumb"><a href={hrefFor(onPagesBranch ? { kind: 'pages-index' } : { kind: 'journal-feed' })}>{onPagesBranch ? 'Страницы' : 'Журнал'}</a> <span>/</span> {dayAware(page)}</div>
         {page.journalDate !== undefined
           ? <h1 className="page-title page-title--static" data-journal-date={page.journalDate}>{formatJournalDate(page.journalDate, dateFormat)}</h1>
           : <PageTitle key={page.uuid + page.content} title={page.content} onRename={title => { if (title.trim() && title !== page.content) command({ kind: 'page.rename', uuid: page.uuid, title }); }} />}

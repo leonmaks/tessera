@@ -18,8 +18,6 @@ import { randomUUID } from 'node:crypto';
 // infrastructure detail. The E2E graph is shared by the whole suite, so nothing here assumes an
 // empty graph — assertions are about the entries this file seeds.
 
-const SAVED = 'Все изменения сохранены';
-
 type GraphState = { revision: number; pages: { uuid: string; content: string; journalDate?: string }[]; blocks: { uuid: string; page: string; content: string }[] };
 
 const graphSnapshot = async (request: APIRequestContext): Promise<GraphState> =>

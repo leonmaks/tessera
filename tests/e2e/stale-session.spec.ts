@@ -1,4 +1,5 @@
 import { expect, test, type Page } from '@playwright/test';
+import { awaitSaved } from '../support/save-state.js';
 
 // Red baseline for add-autosave-session-restore-zoom, design D3 stale-reference degradation
 // (tasks 1.4). A syntactically valid tessera.session.v1 whose ids no longer exist in the graph
@@ -9,7 +10,6 @@ import { expect, test, type Page } from '@playwright/test';
 // already passes (which is exactly the point: the app must never become unusable over view state).
 
 const SESSION_KEY = 'tessera.session.v1';
-const SAVED = 'Все изменения сохранены';
 
 // Hard-coded literals (not runtime randomUUID) so the transcript names the exact ids it expected
 // to see filtered out. All five are well-formed but deliberately absent from a fresh graph.
@@ -45,7 +45,7 @@ test('session: stale stored references degrade without dialogs', async ({ page }
 
   // No error surface of any kind for a stale view state.
   await expect(page.getByRole('alert')).toHaveCount(0);
-  await expect(page.getByRole('status')).toHaveText(SAVED, { timeout: 15_000 });
+  await awaitSaved(page, { timeout: 15_000 });
 
   // The app is fully usable: create a page, add a block, type, commit.
   const title = `StaleRecovery ${Date.now()}`;
@@ -58,7 +58,7 @@ test('session: stale stored references degrade without dialogs', async ({ page }
   await editor.pressSequentially('Recovered after stale session');
   await editor.press('Control+Enter');
   await expect(page.getByRole('textbox', { name: 'Текст блока' })).toContainText('Recovered after stale session');
-  await expect(page.getByRole('status')).toHaveText(SAVED, { timeout: 15_000 });
+  await awaitSaved(page, { timeout: 15_000 });
   await expect(page.getByRole('alert')).toHaveCount(0);
 
   // D3: the stored payload is rewritten against the live graph, i.e. none of the dead ids may be

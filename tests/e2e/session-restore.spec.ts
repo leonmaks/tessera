@@ -1,6 +1,7 @@
 import { expect, test, type APIRequestContext, type Page } from '@playwright/test';
 import { randomUUID } from 'node:crypto';
 import { editorReplySchema } from '@tessera-ts/domain';
+import { awaitSaved } from '../support/save-state.js';
 
 // Red baseline for add-autosave-session-restore-zoom, design D3 (tasks 1.4).
 //
@@ -18,7 +19,6 @@ import { editorReplySchema } from '@tessera-ts/domain';
 // and asserts it is visibly there before reloading. Production arrives in tasks 2.3.
 
 const SESSION_KEY = 'tessera.session.v1';
-const SAVED = 'Все изменения сохранены';
 const PENDING = 'Сохранение…';
 
 type SessionV1 = {
@@ -88,7 +88,7 @@ async function activate(page: Page, index = 0) {
 async function commit(page: Page, editor: ReturnType<typeof activeEditor>) {
   await editor.press('Control+Enter');
   await expect(activeEditor(page)).toHaveCount(0);
-  await expect(saveStatus(page)).toHaveText(SAVED);
+  await awaitSaved(page);
 }
 
 /** uuid of the block with the given committed content on page `title`. */
@@ -181,7 +181,7 @@ test('session: uncommitted draft returns after reload and commits itself', async
 
   // Restore puts the draft back into the editing pipeline and D1 commits it without any click.
   await expect(blockSurface(page)).toContainText(marker, { timeout: 15_000 });
-  await expect(saveStatus(page)).toHaveText(SAVED, { timeout: 15_000 });
+  await awaitSaved(page, { timeout: 15_000 });
   const { pageUuid } = await blockUuid(page, title, marker);
   expect(pageUuid).not.toBe('');
 });
@@ -198,12 +198,13 @@ test('session: long list restores scroll position', async ({ page }) => {
     await editor.press('Control+Enter');
     await expect(activeEditor(page)).toHaveCount(0);
   }
-  await expect(saveStatus(page)).toHaveText(SAVED);
+  await awaitSaved(page);
 
   const lastRow = blockRowByText(page, `Row ${rows}`);
   await expect(lastRow).toHaveCount(1);
   await lastRow.click(); // activation scrolls the tail of the list into view
   await expect(activeEditor(page)).toHaveCount(1);
+  await awaitSaved(page);
   // add-app-shell-nav-bar D1: the shell locks itself to the viewport and the MAIN pane owns scrolling,
   // so the offset this scenario measures and the session stores is the pane's, not the window's.
   const scrolled = await page.evaluate(() => document.querySelector('main')?.scrollTop ?? -1);

@@ -1,4 +1,5 @@
 import { expect, test, type Page } from '@playwright/test';
+import { awaitSaved } from '../support/save-state.js';
 
 // Red baseline for add-autosave-session-restore-zoom, design D5 (tasks 1.4).
 //
@@ -17,7 +18,6 @@ import { expect, test, type Page } from '@playwright/test';
 // contract states it — on the keyboard shortcuts below.
 
 const SETTINGS_KEY = 'tessera.settings.v1';
-const SAVED = 'Все изменения сохранены';
 
 const cssZoom = async (page: Page) =>
   page.evaluate(() => Number.parseFloat((getComputedStyle(document.documentElement) as unknown as { zoom?: string }).zoom ?? '') || 1);
@@ -52,7 +52,7 @@ test('zoom: ctrl+wheel over the editor changes and persists zoom', async ({ page
   const editor = await activate(page);
   await editor.pressSequentially('Zoomed content');
   await editor.press('Control+Enter');
-  await expect(page.getByRole('status')).toHaveText(SAVED);
+  await awaitSaved(page);
 
   const initial = await cssZoom(page);
   const area = await page.getByTestId('block-row').first().boundingBox();
@@ -88,7 +88,7 @@ test('zoom: keyboard shortcuts step and reset', async ({ page }) => {
   const editor = await activate(page);
   await editor.pressSequentially('Keyboard zoom');
   await editor.press('Control+Enter');
-  await expect(page.getByRole('status')).toHaveText(SAVED);
+  await awaitSaved(page);
 
   const initial = await cssZoom(page);
 

@@ -2,6 +2,7 @@ import { test, expect, _electron as electron, type Page } from '@playwright/test
 import { existsSync, mkdtempSync, readFileSync, writeFileSync } from 'node:fs';
 import { tmpdir } from 'node:os';
 import { join, resolve } from 'node:path';
+import { awaitSaved } from '../support/save-state.js';
 
 // Red baselines for add-autosave-session-restore-zoom, designs D4 (window bounds) and D5 (zoom)
 // in the Electron shell (tasks 1.5).
@@ -42,7 +43,7 @@ async function typeIntoBlock(page: Page, text: string) {
   await expect(editor).toHaveCount(1);
   await editor.fill(text);
   await editor.press('Control+Enter');
-  await expect(page.getByRole('status')).toHaveText('Все изменения сохранены');
+  await awaitSaved(page);
 }
 
 async function windowBounds(app: App): Promise<Bounds> {
@@ -116,7 +117,7 @@ test('session: corrupt window.json falls back to defaults without dialogs', asyn
     expect(bounds.width).toBe(1280);
     expect(bounds.height).toBe(850);
     await expect(page.getByRole('alert')).toHaveCount(0);
-    await expect(page.getByRole('status')).toHaveText('Все изменения сохранены', { timeout: 20_000 });
+    await awaitSaved(page, { timeout: 20_000 });
     await expect(page.getByRole('textbox', { name: 'Название новой страницы' })).toBeEditable();
   } finally { await cleanup(app); }
 });
@@ -151,7 +152,7 @@ test('zoom: ctrl+wheel level survives relaunch and export bytes match', async ()
     await app.close();
     app = await launchApp(profile);
     const relaunched = await app.firstWindow();
-    await expect(relaunched.getByRole('status')).toHaveText('Все изменения сохранены', { timeout: 20_000 });
+    await awaitSaved(relaunched, { timeout: 20_000 });
     await expect.poll(() => cssZoom(relaunched), { timeout: 15_000 }).toBeCloseTo(level, 2);
 
     // Zoom is presentation only: the exported bytes are identical at both levels.

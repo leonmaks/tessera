@@ -1,4 +1,5 @@
 import { expect, test } from '@playwright/test';
+import { awaitSaved } from '../support/save-state.js';
 
 // Fixture for the caret finding that survived 54eeee8: the caret resets to the position it was placed at
 // when the editing pass was ENTERED. Measured cause: a commit whose content this renderer did not write
@@ -114,7 +115,7 @@ async function enterAtCharacter(page: import('@playwright/test').Page, index: nu
   const live = await enterBlock(page, uuid, 0);
   await live.pressSequentially('Hello world');
   await live.press('Control+Enter');
-  await expect(page.getByRole('status')).toHaveText('Все изменения сохранены');
+  await awaitSaved(page);
   await activateAtCharacter(page, uuid, index);
   await settledEditor(page, uuid);
   return uuid;
@@ -207,7 +208,7 @@ test('caret-reset: a caret moved inside a journal-day block survives a backgroun
   const { editor, uuid } = await openTodayWithBlock(page);
   await editor.pressSequentially('Hello world');
   await editor.press('Control+Enter');
-  await expect(page.getByRole('status')).toHaveText('Все изменения сохранены');
+  await awaitSaved(page);
 
   await activateAtCharacter(page, uuid, 2);
   await settledEditor(page, uuid);
@@ -231,7 +232,7 @@ test('caret-reset: a journal-day autosave commit keeps the caret at the caret wh
   const { editor, uuid } = await openTodayWithBlock(page);
   await editor.pressSequentially('Hello world');
   await editor.press('Control+Enter');
-  await expect(page.getByRole('status')).toHaveText('Все изменения сохранены');
+  await awaitSaved(page);
 
   await activateAtCharacter(page, uuid, 2);
   await settledEditor(page, uuid);
@@ -276,7 +277,7 @@ test('caret-reset: a foreign commit to the same block leaves the open pass alone
   await anchorLive.waitFor({ state: 'visible', timeout: 15_000 });
   await anchorLive.pressSequentially('signal');
   await anchorLive.press('Control+Enter');
-  await expect(page.getByRole('status')).toHaveText('Все изменения сохранены');
+  await awaitSaved(page);
 
   await page.locator(`[data-block="${uuid}"][aria-label="Текст блока"]`).waitFor({ state: 'visible', timeout: 15_000 });
   await activateAtCharacter(page, uuid, 5);
@@ -366,7 +367,7 @@ test('caret-reset: a pass opened on the heels of a commit outlives that commit',
   await anchorLive.waitFor({ state: 'visible', timeout: 15_000 });
   await anchorLive.pressSequentially('anchor');
   await anchorLive.press('Control+Enter');
-  await expect(page.getByRole('status')).toHaveText('Все изменения сохранены');
+  await awaitSaved(page);
 
   const uuid = await enterAtCharacter(page, 5);
 

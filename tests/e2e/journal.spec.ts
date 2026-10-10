@@ -1,5 +1,6 @@
 import { expect, test } from '@playwright/test';
 import type { APIRequestContext } from '@playwright/test';
+import { awaitSaved } from '../support/save-state.js';
 
 // Red baseline for add-active-day-marking-and-empty-cleanup (tasks 1.6).
 //
@@ -63,7 +64,7 @@ test('journal Today opens a read-only canonical day that stays editable below th
   await blocks.last().click();
   await blocks.last().pressSequentially('Запись в дневнике');
   await blocks.last().press('Control+Enter');
-  await expect(page.getByRole('status')).toHaveText('Все изменения сохранены');
+  await awaitSaved(page);
   await page.reload();
   await expect(blocks.last()).toContainText('Запись в дневнике');
   await expect(dayTitle(page)).toHaveText(iso!);
@@ -82,7 +83,7 @@ test('opening the calendar day twice is idempotent and does not duplicate the pa
   await blocks.last().click();
   await blocks.last().pressSequentially('Одна запись');
   await blocks.last().press('Control+Enter');
-  await expect(page.getByRole('status')).toHaveText('Все изменения сохранены');
+  await awaitSaved(page);
   // Click the same journal day in the calendar again.
   await page.locator('.cal-day.is-today').first().click();
   await expect(dayTitle(page)).toHaveText(iso!);
@@ -168,11 +169,9 @@ test('calendar navigates between days creating distinct read-only canonical page
 // against a graph that already carries leftovers cannot turn a red pin green by accident.
 
 const activeEditor = (page: import('@playwright/test').Page) => page.getByRole('textbox', { name: 'Rich текст блока' });
-const saveStatus = (page: import('@playwright/test').Page) => page.getByRole('status');
 const blockSurface = (page: import('@playwright/test').Page, index = -1) =>
   index === -1 ? page.locator('[data-block]').last() : page.locator('[data-block]').nth(index);
 const calendarHeader = (page: import('@playwright/test').Page) => page.locator('.cal-head span[aria-live="polite"]');
-const SAVED = 'Все изменения сохранены';
 
 const isoOf = (date: Date): string => `${date.getFullYear()}-${String(date.getMonth() + 1).padStart(2, '0')}-${String(date.getDate()).padStart(2, '0')}`;
 const monthLabel = (date: Date): string => new Date(date.getFullYear(), date.getMonth(), 1).toLocaleDateString('ru-RU', { month: 'long', year: 'numeric' });
@@ -265,7 +264,7 @@ async function openDayWithText(page: import('@playwright/test').Page, cell: impo
   await expect.poll(() => dayTitle(page).getAttribute('data-journal-date'), { timeout: 10_000 }).toBeTruthy();
   await addBlockWithText(page, text);
   await blockSurface(page).press('Control+Enter');
-  await expect(saveStatus(page)).toHaveText(SAVED);
+  await awaitSaved(page);
 }
 
 test('open journal day carries the active mark while today keeps its own sign', async ({ page }) => {
@@ -277,7 +276,7 @@ test('open journal day carries the active mark while today keeps its own sign', 
   await openDay(page, first);
   await addBlockWithText(page, 'Открытый день');
   await blockSurface(page).press('Control+Enter');
-  await expect(saveStatus(page)).toHaveText(SAVED);
+  await awaitSaved(page);
 
   const marked = page.locator('.cal-day.is-active');
   await expect(marked, 'у открытого дня есть признак активной даты').toHaveCount(1);
@@ -366,13 +365,13 @@ test('marking the open day and following its month never touch the graph', async
     await openDay(page, iso);
     await addBlockWithText(page, text);
     await blockSurface(page).press('Control+Enter');
-    await expect(saveStatus(page)).toHaveText(SAVED);
+    await awaitSaved(page);
   }
   const settled = await readSnapshot(page.request);
   expect(settled.snapshot.pages.filter((p: { journalDate?: string }) => p.journalDate === first || p.journalDate === second)).toHaveLength(2);
 
   await openDay(page, first);
-  await expect(saveStatus(page)).toHaveText(SAVED);
+  await awaitSaved(page);
   const moved = await readSnapshot(page.request);
   expect(moved.snapshot.revision, 'разметка открытого дня не создаёт транзакцию').toBe(settled.snapshot.revision);
   await expect(page.locator('.cal-day.is-active')).toHaveText(String(Number(first.slice(8, 10))));
@@ -388,7 +387,7 @@ test('erasing the only block and clicking another date removes the leaf and the 
   // фоновое сохранение, то есть черновик ещё жив в renderer'е.
   await typeAndEraseBlock(page);
   await openToday(page);
-  await expect(saveStatus(page)).toHaveText(SAVED);
+  await awaitSaved(page);
 
   await expect.poll(async () => (await liveBlocksOfPage(page.request, leftUuid)).length, { message: 'стёртый лист удаляется вместе с правкой' }).toBe(0);
   await expect.poll(() => livePageForDate(page.request, left), { message: 'пустой день удаляется при уходе' }).toBeUndefined();
@@ -402,7 +401,7 @@ test('a day emptied after the background save finished is still removed on leave
   await openDay(page, left);
   await typeAndEraseBlock(page);
   // Тайминг-пин: фоновое сохранение уже забрало черновик (pending пуст), editing pass всё ещё открыт.
-  await expect(saveStatus(page)).toHaveText(SAVED, { timeout: 15_000 });
+  await awaitSaved(page, { timeout: 15_000 });
   await openToday(page);
 
   await expect.poll(async () => (await liveBlocksOfPage(page.request, leftUuid)).length, { message: 'settle обязан уйти и после того, как автосейв опустошил черновик' }).toBe(0);
@@ -417,7 +416,7 @@ test('Ctrl+Enter removes the emptied leaf immediately and leaving removes the em
   await openDay(page, left);
   await typeAndEraseBlock(page);
   await blockSurface(page).press('Control+Enter');
-  await expect(saveStatus(page)).toHaveText(SAVED);
+  await awaitSaved(page);
   await expect.poll(async () => (await liveBlocksOfPage(page.request, leftUuid)).length, { message: 'пустой лист удалён по явной клавише' }).toBe(0);
   await expect(dayTitle(page)).toHaveText(left);
 
@@ -484,7 +483,7 @@ test('a journal day the user never opened is not a removal candidate', async ({ 
   await openDay(page, opened);
   await addBlockWithText(page, 'Живая запись открытого дня');
   await blockSurface(page).press('Control+Enter');
-  await expect(saveStatus(page)).toHaveText(SAVED);
+  await awaitSaved(page);
   const after = await readSnapshot(page.request);
   expect(after.snapshot.pages.some((entry: { uuid: string }) => entry.uuid === neverUuid), 'запасная неоткрытая страница остаётся живым днём').toBe(true);
 });

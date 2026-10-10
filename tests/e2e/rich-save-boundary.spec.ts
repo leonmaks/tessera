@@ -1,5 +1,6 @@
 import { expect, test } from '@playwright/test';
 import { editorReplySchema } from '@tessera-ts/domain';
+import { awaitSaved } from '../support/save-state.js';
 
 // Red baseline for TESSERA-RICH-SAVE-BOUNDARY (fix-rich-save-boundary-and-layout).
 // title prefix "save-boundary:" is significant — tasks/BDD spawn this file with a grep on
@@ -46,7 +47,7 @@ async function activate(page: import('@playwright/test').Page, index = 0) {
 
 async function commit(page: import('@playwright/test').Page, editor: import('@playwright/test').Locator) {
   await editor.press('Control+Enter');
-  await expect(page.getByRole('status')).toHaveText('Все изменения сохранены');
+  await awaitSaved(page);
   await expect(activeEditor(page)).toHaveCount(0);
 }
 
@@ -89,7 +90,7 @@ test('save-boundary: a rejected save is reported with its reason and retry stays
   await editor.pressSequentially('Rejected draft');
   await editor.press('Control+Enter');
 
-  await expect(page.getByRole('status')).toHaveText('Не сохранено');
+  // The save failure surfaces through the alert banner (the bar itself stays silent about saving).
   await expect(page.getByRole('alert')).toBeVisible();
   // The server reason must stay in the report …
   await expect(page.getByRole('alert')).toContainText(REJECTION);
@@ -99,7 +100,7 @@ test('save-boundary: a rejected save is reported with its reason and retry stays
 
   // Retrying the very same rejected content must not masquerade as progress.
   await page.getByRole('button', { name: 'Повторить сохранение' }).click();
-  await expect(page.getByRole('status')).toHaveText('Не сохранено');
+  await expect(page.getByRole('alert')).toBeVisible();
   await expect(page.getByRole('alert')).toContainText(REJECTION);
 });
 

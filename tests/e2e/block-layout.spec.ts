@@ -1,4 +1,5 @@
 import { expect, test } from '@playwright/test';
+import { awaitSaved } from '../support/save-state.js';
 
 // Red baseline for TESSERA-RICH-SAVE-BOUNDARY (design D4/D5): expanding a block to the whole
 // window must stay readable and reversible, and the page column must follow the window width.
@@ -28,7 +29,7 @@ test.describe('expanded block stays scrollable and operable', () => {
       if (line < 15) await editor.press('Enter');
     }
     await editor.press('Control+Enter');
-    await expect(page.getByRole('status')).toHaveText('Все изменения сохранены');
+    await awaitSaved(page);
 
     // Shrink the window: now the rendered block height exceeds the viewport, then expand it.
     await page.setViewportSize({ width: 1280, height: 320 });
@@ -71,7 +72,7 @@ test.describe('page column follows the window width', () => {
     const editor = page.getByRole('textbox', { name: 'Rich текст блока' });
     await editor.pressSequentially('A long enough sentence so the rendered block visibly uses the horizontal space available to the page column.');
     await editor.press('Control+Enter');
-    await expect(page.getByRole('status')).toHaveText('Все изменения сохранены');
+    await awaitSaved(page);
 
     const metrics = await page.evaluate(() => {
       const main = document.querySelector('main')!.getBoundingClientRect();
@@ -102,7 +103,7 @@ test.describe('page column follows the window width', () => {
     const editor2 = page.getByRole('textbox', { name: 'Rich текст блока' });
     await editor2.pressSequentially('Child block');
     await editor2.press('Control+Enter');
-    await expect(page.getByRole('status')).toHaveText('Все изменения сохранены');
+    await awaitSaved(page);
     await page.getByRole('button', { name: 'Выбрать блок', exact: true }).nth(1).click();
     await page.getByRole('button', { name: 'Вложить' }).click();
     const rows = page.getByTestId('block-row');

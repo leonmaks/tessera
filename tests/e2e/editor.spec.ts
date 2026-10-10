@@ -1,4 +1,5 @@
 import { expect, test } from '@playwright/test';
+import { awaitSaved } from '../support/save-state.js';
 
 test('@phase-07 Ctrl+Enter commits and Enter keeps the block', async ({ page }) => {
   await page.goto('/');
@@ -13,7 +14,7 @@ test('@phase-07 Ctrl+Enter commits and Enter keeps the block', async ({ page }) 
   await expect(blocks).toHaveCount(1);
   // Ctrl+Enter confirms and persists the document.
   await blocks.first().press('Control+Enter');
-  await expect(page.getByRole('status')).toHaveText('Все изменения сохранены');
+  await awaitSaved(page);
   await page.reload();
   await expect(blocks.first()).toContainText('Hello world');
 });
@@ -68,7 +69,7 @@ test('leaving an emptied leaf by activating another block settles it like Ctrl+E
   await witness.click();
   await witness.pressSequentially('Оставленная строка');
   await witness.press('Control+Enter');
-  await expect(page.getByRole('status')).toHaveText('Все изменения сохранены');
+  await awaitSaved(page);
 
   await page.getByRole('button', { name: 'Добавить блок' }).click();
   const second = page.getByRole('textbox', { name: 'Rich текст блока' });
@@ -81,7 +82,7 @@ test('leaving an emptied leaf by activating another block settles it like Ctrl+E
   // Выход — клик по другому блоку, без Ctrl+Enter.
   await page.locator('[data-block]').first().click();
   await expect(page.getByRole('textbox', { name: 'Rich текст блока' })).toBeFocused();
-  await expect(page.getByRole('status')).toHaveText('Все изменения сохранены');
+  await awaitSaved(page);
   await expect.poll(() => contentsOf(page, title), { message: 'пустой лист удалён при уходе активацией' })
     .toEqual(['Оставленная строка']);
 });
@@ -97,7 +98,7 @@ test('background autosave of an erased draft keeps the block while the edit is o
   await first.click();
   await first.pressSequentially('Исходная строка');
   await first.press('Control+Enter');
-  await expect(page.getByRole('status')).toHaveText('Все изменения сохранены');
+  await awaitSaved(page);
 
   const editor = page.getByRole('textbox', { name: 'Rich текст блока' });
   await expect(editor).toHaveCount(0);
@@ -106,8 +107,8 @@ test('background autosave of an erased draft keeps the block while the edit is o
   await editor.press('Control+A');
   await editor.press('Backspace');
   // Правка ещё открыта: автосейв может записать пустой документ, но удаление листа привязано к уходу.
-  await expect(page.getByRole('status'), 'предусловие: фон забрал стёртый черновик')
-    .toHaveText('Все изменения сохранены', { timeout: 15_000 });
+  // Предусловие: фон забрал стёртый черновик.
+  await awaitSaved(page, { timeout: 15_000 });
   await expect(editor, 'пока правка открыта, блок не удаляется').toHaveCount(1);
   await expect(page.locator('[data-block]')).toHaveCount(1);
   expect(await contentsOf(page, title)).toEqual(['']);

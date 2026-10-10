@@ -1,5 +1,6 @@
 import { expect, test } from '@playwright/test';
 import { readFile } from 'node:fs/promises';
+import { awaitSaved } from '../support/save-state.js';
 
 test.beforeEach(async ({ page }) => {
   await page.addInitScript(() => {
@@ -43,7 +44,7 @@ test('rich editor: Ctrl+Enter persists a document that survives reload', async (
   await block(page).pressSequentially('second line');
   await expect(page.locator('[data-block]')).toHaveCount(1);
   await block(page).press('Control+Enter');
-  await expect(page.getByRole('status')).toHaveText('Все изменения сохранены');
+  await awaitSaved(page);
   await page.reload();
   await expect(block(page)).toContainText('second line');
 });
@@ -95,7 +96,7 @@ test('pages navigate, rename, search text, select and move blocks, and export', 
   await block(page).click();
   await block(page).pressSequentially('Уникальная заметка');
   await block(page).press('Control+Enter');
-  await expect(page.getByRole('status')).toHaveText('Все изменения сохранены');
+  await awaitSaved(page);
   await page.getByRole('button', { name: 'Выбрать блок', exact: true }).click();
   await page.getByRole('combobox', { name: 'Переместить на страницу' }).selectOption({ label: title });
   await expect(page.locator('[data-block]')).toHaveCount(0);
@@ -106,7 +107,7 @@ test('pages navigate, rename, search text, select and move blocks, and export', 
   const heading = page.getByRole('textbox', { name: 'Название страницы', exact: true });
   await heading.fill(`${title} renamed`); await heading.press('Enter');
   await expect(heading).toHaveValue(`${title} renamed`);
-  await expect(page.getByRole('status')).toHaveText('Все изменения сохранены');
+  await awaitSaved(page);
   // add-app-shell-nav-bar D8: page export lives in the More menu since the article toolbar lost the
   // markdown button; the downloaded artifact is the same.
   await page.getByRole('button', { name: 'Ещё' }).click();
@@ -131,7 +132,7 @@ test('multi-select deletion is reversible and the editor fits desktop and mobile
     await block(page, count).click();
     await block(page, count).pressSequentially(content);
     await block(page, count).press('Control+Enter');
-    await expect(page.getByRole('status')).toHaveText('Все изменения сохранены');
+    await awaitSaved(page);
   }
   const bullets = page.getByRole('button', { name: 'Выбрать блок', exact: true });
   await bullets.nth(0).click(); await bullets.nth(2).click({ modifiers: ['Control'] });
@@ -156,7 +157,7 @@ test('Shift+Enter soft break and Delete edit text without freezing', async ({ pa
   await block(page).press('Control+Home');
   await block(page).press('Delete');
   await block(page).press('Control+Enter');
-  await expect(page.getByRole('status')).toHaveText('Все изменения сохранены');
+  await awaitSaved(page);
   await page.reload();
   await expect(block(page)).toContainText('irst');
 });

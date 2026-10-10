@@ -2,6 +2,7 @@ import { test, expect, _electron as electron, type Page } from '@playwright/test
 import { existsSync, mkdtempSync } from 'node:fs';
 import { tmpdir } from 'node:os';
 import { join, resolve } from 'node:path';
+import { awaitSaved } from '../support/save-state.js';
 
 // Red baseline for add-autosave-session-restore-zoom, designs D2 + D1 (tasks 1.5/1.6c).
 //
@@ -37,7 +38,7 @@ async function seed(app: App) {
   await page.getByRole('button', { name: 'Создать страницу' }).click();
   await page.getByRole('button', { name: 'Добавить блок' }).click();
   await expect(page.getByRole('textbox', { name: 'Текст блока' })).toHaveCount(1);
-  await expect(page.getByRole('status')).toHaveText('Все изменения сохранены');
+  await awaitSaved(page);
   return page;
 }
 
@@ -118,7 +119,7 @@ test('close: acknowledged content never asks anything', async () => {
     const editor = await activateEditor(page);
     await editor.fill('Acknowledged before exit');
     await editor.press('Control+Enter');
-    await expect(page.getByRole('status')).toHaveText('Все изменения сохранены');
+    await awaitSaved(page);
     await expect(page.getByRole('alert')).toHaveCount(0);
 
     await installDialogSpy(app, join(profile, 'dialog-calls.log'));
@@ -156,13 +157,13 @@ test('close: a cleared block and its journal day are left alone and come back', 
     await expect(witness).toBeFocused();
     await witness.fill('Свидетель выхода');
     await witness.press('Control+Enter');
-    await expect(page.getByRole('status')).toHaveText('Все изменения сохранены');
+    await awaitSaved(page);
     await page.getByRole('button', { name: 'Добавить блок' }).click();
     const second = page.getByRole('textbox', { name: 'Rich текст блока' });
     await expect(second).toBeFocused();
     await second.fill('Вторая строка');
     await second.press('Control+Enter');
-    await expect(page.getByRole('status')).toHaveText('Все изменения сохранены');
+    await awaitSaved(page);
 
     // Второй блок очищается полностью, и окно закрывается без Ctrl+Enter: черновик ещё не подтверждён.
     await page.locator('[data-block]').nth(1).click();

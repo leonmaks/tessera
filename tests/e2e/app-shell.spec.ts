@@ -1,9 +1,12 @@
 import { expect, test, type Page } from '@playwright/test';
+import { awaitSaved } from '../support/save-state.js';
 
 // The application shell contract (add-app-shell-nav-bar): one full-width navigation bar above the left
 // sidebar, Logseq-style icon groups pinned to its ends, a sidebar that slides away and back with its
 // state persisted, independently scrolling panes, and a More menu that owns page export. Placement is
-// measured through bounding boxes — never through style inspection.
+// measured through bounding boxes — never through style inspection. Second operator iteration: the bar
+// has no fixed height, hosts no breadcrumbs and no idle saved-state label, and its right group reads
+// More, Toggle right sidebar.
 
 const toggleLeft = 'Показать/скрыть левый сайдбар';
 const goBack = 'Назад';
@@ -19,7 +22,7 @@ async function createPage(page: Page, title: string) {
   // A fresh page carries no blocks yet — the first one is added explicitly, like every other fixture.
   await page.getByRole('button', { name: '+ Добавить блок' }).click();
   await expect(page.locator('[data-block]').first()).toBeAttached({ timeout: 15_000 });
-  await expect(page.getByRole('status')).toHaveText('Все изменения сохранены');
+  await awaitSaved(page);
 }
 
 async function sidebarWidth(page: Page): Promise<number> {
@@ -36,7 +39,8 @@ test.beforeEach(async ({ page }) => {
 });
 
 test('shell: the navigation bar spans the viewport above the sidebar and carries both groups in order', async ({ page }) => {
-  await createPage(page, `ShellBar ${Date.now()}`);
+  const title = `ShellBar ${Date.now()}`;
+  await createPage(page, title);
   const viewport = page.viewportSize()!;
 
   const bar = await page.locator('.topbar').boundingBox();
@@ -46,14 +50,44 @@ test('shell: the navigation bar spans the viewport above the sidebar and carries
   expect(Math.abs(bar.width - viewport.width)).toBeLessThanOrEqual(1);
   expect(side.y, 'the sidebar must start below the bar, not beside it').toBeGreaterThanOrEqual(bar.y + bar.height - 1);
 
+  // Second iteration D11: the bar owns no fixed height — its box is the buttons plus 16px of
+  // vertical padding.
+  const button = await page.locator('.topbar .nav-btn').first().boundingBox();
+  if (!button) throw new Error('nav button is not measurable');
+  expect(Math.abs(bar.height - (button.height + 16)), 'the bar height follows from its content').toBeLessThanOrEqual(1);
+
   const labels = await page.locator('.topbar button').evaluateAll(buttons => buttons.map(b => b.getAttribute('aria-label')));
   const left = labels.slice(0, 4);
   expect(left).toEqual([toggleLeft, goBack, goForward, searchButton]);
-  expect(labels.at(-2)).toBe(toggleRight);
-  expect(labels.at(-1)).toBe(moreButton);
+  expect(labels.at(-2)).toBe(moreButton);
+  expect(labels.at(-1)).toBe(toggleRight);
 
-  await expect(page.locator('.topbar [role="status"]')).toHaveText('Все изменения сохранены');
+  // D13: no idle saved-state label in the bar; the live region carries only transient states.
+  await expect(page.locator('.topbar [role="status"]')).toHaveText('');
+
+  // D12: the breadcrumbs live in the document header now, not in the bar.
+  await expect(page.locator('.topbar .breadcrumb')).toHaveCount(0);
+  const crumbs = page.locator('main .breadcrumb');
+  await expect(crumbs.getByRole('link', { name: 'Страницы' })).toBeVisible();
+  await expect(crumbs).toContainText(title);
+
   await expect(page.getByRole('button', { name: toggleRight })).toBeDisabled();
+});
+
+test('shell: a journal day shows its own breadcrumbs above the title', async ({ page }) => {
+  await createPage(page, `ShellDay ${Date.now()}`);
+  await page.getByRole('button', { name: 'Открыть сегодняшний день' }).click();
+  const day = page.locator('[data-journal-date]');
+  await expect(day).toBeAttached({ timeout: 15_000 });
+  const iso = await day.getAttribute('data-journal-date');
+  expect(iso).toMatch(/^\d{4}-\d{2}-\d{2}$/);
+  const crumbs = page.locator('main .breadcrumb');
+  await expect(crumbs.getByRole('link', { name: 'Журнал' })).toBeVisible();
+  // The crumb names the day exactly as the title renders it (the display format setting decides
+  // what that looks like — with the default ISO format the two coincide by design).
+  const title = (await day.textContent())?.trim() ?? '';
+  expect(title, 'the day renders a display title').not.toBe('');
+  await expect(crumbs).toContainText(title);
 });
 
 test('shell: the sidebar slides away and back, and the state survives a reload', async ({ page }) => {
@@ -111,7 +145,7 @@ test('shell: the main pane and the sidebar scroll independently', async ({ page 
     await page.keyboard.type(`Строка ${i} для высоты`);
     await page.keyboard.press('Control+Enter');
   }
-  await expect(page.getByRole('status')).toHaveText('Все изменения сохранены');
+  await awaitSaved(page);
   // A long sidebar: enough ordinary pages that the navigator overflows. Creating a page navigates to
   // it, so every iteration returns to the original page through the shell's own back control — no
   // ambiguity in which link is which.
@@ -155,7 +189,7 @@ test('shell: the More menu holds export and the inert settings entry, and dismis
   await page.getByRole('button', { name: '+ Добавить блок' }).click();
   await page.keyboard.type('Экспортируемая строка');
   await page.keyboard.press('Control+Enter');
-  await expect(page.getByRole('status')).toHaveText('Все изменения сохранены');
+  await awaitSaved(page);
 
   const more = page.getByRole('button', { name: moreButton });
   await more.click();

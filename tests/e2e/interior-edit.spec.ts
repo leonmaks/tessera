@@ -1,5 +1,6 @@
 import { expect, test } from '@playwright/test';
 import { editorReplySchema } from '@tessera-ts/domain';
+import { awaitSaved } from '../support/save-state.js';
 
 // Permanent regression fixture for the open finding TESSERA-INTERIOR-EDIT-LINEBREAK:
 // an ordinary character edit at an interior caret must not introduce a structural line
@@ -60,7 +61,7 @@ async function activate(page: import('@playwright/test').Page, index: number) {
 /** Commits through the shipped surface (Ctrl+Enter, wait for saved) and asserts the editor unmounts. */
 async function commit(page: import('@playwright/test').Page, editor: import('@playwright/test').Locator) {
   await editor.press('Control+Enter');
-  await expect(page.getByRole('status')).toHaveText('Все изменения сохранены');
+  await awaitSaved(page);
   await expect(activeEditor(page)).toHaveCount(0);
 }
 

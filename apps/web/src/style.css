@@ -32,12 +32,17 @@ html{overflow:hidden}
 .app{flex-direction:column;height:100vh}
 .shell{display:flex;flex:1;min-height:0}
 main{overflow-y:auto;height:100%}
-.topbar{justify-content:flex-start}
+/* D11: панель без фиксированной высоты — её размер дают кнопки плюс 8px вертикального паддинга. */
+.topbar{height:auto;padding:8px 16px;justify-content:flex-start}
+:root{--topbar-height:48px}
 .save{margin-left:auto;text-align:right;white-space:nowrap}
 .nav-group{display:flex;align-items:center;gap:4px}
 .nav-right{margin-left:14px}
 .nav-btn{width:32px;height:32px;display:inline-flex;align-items:center;justify-content:center;border-radius:6px;color:#66755f}
-.breadcrumb{margin-left:10px;min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+/* D12: breadcrumbs переехали из панели в шапку документа, на место бровки «СТРАНИЦА». */
+.breadcrumb{min-width:0}
+.document .breadcrumb{font-size:10px;color:#7c8b71;letter-spacing:1.6px;margin:0 0 6px;overflow:visible;white-space:normal}
+.document .breadcrumb span{margin:0 8px}
 .sidebar{position:static;height:auto;padding:0;transition:width .22s ease;overflow:hidden}
 .sidebar:not(.closed){overflow-y:auto}
 .sidebar.closed{width:0;border-right-width:0}
@@ -52,4 +57,4 @@ main{overflow-y:auto;height:100%}
 @media(max-width:760px){.sidebar{width:200px}.sidebar-inner{width:200px;padding:20px 12px}}
 /* На узком экране сама панель навигации обязана помещаться в ширину: компактнее кнопки и отступы —
    иначе именно шапка, а не контент, раздувает documentElement.scrollWidth. */
-@media(max-width:480px){:root{--topbar-height:40px}.topbar{padding:0 10px;gap:8px}.nav-group{gap:2px}.nav-btn{width:28px;height:28px}.nav-right{margin-left:8px}.save{font-size:11px}.sidebar{width:190px}.sidebar-inner{width:190px;padding:15px 10px}}
+@media(max-width:480px){:root{--topbar-height:44px}.topbar{padding:8px 10px;gap:8px}.nav-group{gap:2px}.nav-btn{width:28px;height:28px}.nav-right{margin-left:8px}.save{font-size:11px}.sidebar{width:190px}.sidebar-inner{width:190px;padding:15px 10px}}
