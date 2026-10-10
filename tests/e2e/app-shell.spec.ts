@@ -50,11 +50,12 @@ test('shell: the navigation bar spans the viewport above the sidebar and carries
   expect(Math.abs(bar.width - viewport.width)).toBeLessThanOrEqual(1);
   expect(side.y, 'the sidebar must start below the bar, not beside it').toBeGreaterThanOrEqual(bar.y + bar.height - 1);
 
-  // Second iteration D11: the bar owns no fixed height — its box is the buttons plus 16px of
-  // vertical padding.
+  // Second iteration D11: the bar owns no fixed height — its box follows its content (S16 since:
+  // buttons + 4px vertical padding + 1px bottom border).
   const button = await page.locator('.topbar .nav-btn').first().boundingBox();
   if (!button) throw new Error('nav button is not measurable');
-  expect(Math.abs(bar.height - (button.height + 16)), 'the bar height follows from its content').toBeLessThanOrEqual(1);
+  // add-sidebar-resize S16: панель жмётся к контенту — паддинг 2px сверху и снизу плюс нижняя рамка 1px.
+  expect(Math.abs(bar.height - (button.height + 5)), 'the bar height follows from its content').toBeLessThanOrEqual(1);
 
   const labels = await page.locator('.topbar button').evaluateAll(buttons => buttons.map(b => b.getAttribute('aria-label')));
   const left = labels.slice(0, 4);
@@ -235,4 +236,23 @@ test('shell: the More menu holds export and the live settings entry, and dismiss
   await menu.getByRole('menuitem', { name: 'Настройки' }).click();
   await expect(page).toHaveURL(/\/settings$/);
   await expect(page.locator('.settings')).toBeVisible();
+});
+
+// add-sidebar-resize S16 (слово оператора: «уменьши вертикальный паддинг topbar py=2px»): панель
+// прижимается к кнопкам, а переменная высоты, от которой оверлей развёрнутого блока отсчитывает свой
+// inset, обязана оставаться синхронной фактической высоте панели.
+test('shell: the navigation bar hugs its content with a 2px vertical padding', async ({ page }) => {
+  await page.goto('/');
+  const bar = await page.evaluate(() => {
+    const topbar = document.querySelector('.topbar');
+    if (!topbar) throw new Error('нет панели навигации');
+    const cs = getComputedStyle(topbar);
+    return { pt: cs.paddingTop, pb: cs.paddingBottom, h: topbar.getBoundingClientRect().height };
+  });
+  expect(bar.pt, 'верхний вертикальный паддинг панели ровно 2px').toBe('2px');
+  expect(bar.pb, 'нижний вертикальный паддинг панели ровно 2px').toBe('2px');
+  expect(Math.round(bar.h), 'высота панели следует за кнопками (32px + 4px паддинга + 1px рамка)').toBe(37);
+  const declared = await page.evaluate(() =>
+    getComputedStyle(document.documentElement).getPropertyValue('--topbar-height').trim());
+  expect(declared, '--topbar-height синхронна фактической высоте').toBe('37px');
 });

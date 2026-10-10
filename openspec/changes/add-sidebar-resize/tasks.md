@@ -18,6 +18,9 @@
       moved off the sidebar), the reworked journal display-format path, and domain route cases for
       `/settings` in `tests/unit/app-routes.test.ts`.
 - [x] 1.7 Red-first for S15: the hover pin expects exactly rgb(89, 122, 97) and exactly a 3px band.
+- [x] 1.8 Red-first for S16: the top bar's computed vertical padding is exactly 2px, its rendered
+      height follows its content (37px = 32 buttons + 4 padding + 1 bottom border; 33px ≤480px)
+      and `--topbar-height` stays in step.
 
 ## 2. Renderer implementation
 
@@ -41,6 +44,8 @@
       link; minimal `.settings` screen with the journal-format select and the storage block;
       sidebar drops its format select and footer lines.
 - [x] 2.12 S15: affordance color → rgb(89, 122, 97) and shown band 6px → 3px.
+- [x] 2.13 S16: `.topbar` vertical padding 8px → 2px; `--topbar-height` follows the real rendered
+      height incl. the 1px bottom border: 48px → 37px (44px → 33px at ≤480px).
 
 ## 3. Verification gates on the branch
 

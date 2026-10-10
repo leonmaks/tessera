@@ -110,6 +110,15 @@ width.
   band is **3px** instead of 6px («толщину в 2 раза меньше»; the 2px transparent rest state stays,
   so the hover/drag band halves). The fade timing and all other mechanics are untouched. e2e now
   pins the exact computed rgb string and the exact 3px width.
+- **S16 — Top bar hugs its content (operator follow-up: «уменьши вертикальный паддинг topbar
+  py=2px», 2026-10-11).** The navigation bar's vertical padding drops from 8px to **2px** on both
+  sides; `--topbar-height` follows the real rendered height — buttons 32 + padding 4 + bottom
+  border 1 = **37px** (28+4+1 = **33px** at ≤480px) — because `.block-row.max` anchors its expanded
+  overlay to that variable. Measured during the round: with `height:auto` the 1px `border-bottom`
+  counts into the box, so an earlier buttons+padding-only estimate (36/32) was off by one — the
+  same off-by-one a ±1 slack in a standing pin had hidden. The invariant «overlay starts below the
+  bar» must survive the shrink automatically through the same var.
+  Horizontal padding and every control inside the bar are untouched.
 - **S13 — A title on every visible month (operator: «сделай заголовки к каждому месяцу — сейчас
   надписан только текущий»).** Each `.calendar` box in the strip carries its own visible month
   title (`cal-month-name`, the exact ru «месяц год» format) directly above its grid. The shared
