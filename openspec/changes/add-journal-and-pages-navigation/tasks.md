@@ -371,19 +371,46 @@ env-gate, а не как совместимость.
 
 ## 4. Доказательства и документы
 
-- [ ] 4.1 `evidence/implementation-run-2026-10-10.md` — красная базовая линия (транскрипты 1.1–1.5
-      до правок), зелёные прогоны 2.x/3.x по задачам, версии `node`/`pnpm` замером команды,
-      номера коммитов красной линии и производственных правок.
+- [x] 4.1 `evidence/implementation-run-2026-10-10.md` — красная базовая линия (транскрипты 1.1–1.5
+      до правок), зелёные прогоны 2.x/3.x по задачам, номера коммитов красной линии и производственных
+      правок.
       Verify: файл существует и цитирует фактические прогоны
-      Замер:
-- [ ] 4.2 `docs/VERIFICATION-LEDGER.md` — строка carrier'а, регистрация границы
+      Замер: файл — §1 (красная база: 1.1 модуля нет, 1.2 `1 failed | 11 passed`, 1.3
+      `15 failures / 16 scenarios`, 1.4 `8 failed, 1 passed`, 1.5 `3 failed`, 1.6 итог), §2 (зелёные
+      прогоны 2.1/2.2, 2.3–2.6, побочная находка по сайдбару, закрепы 2.4–2.6), §3 (регрессии и
+      переносы 3.1–3.4 + финальные прогоны 3.5). Версии хоста сняты командой и записаны в §3.4:
+      `node --version` = `v24.21.0`, `pnpm --version` = `10.33.0`. Номера коммитов (сняты
+      `git rev-parse`/`git log`): красная линия — `c86c5ed`
+      (`test(navigation): red baseline for routes, journal feed views and shell allowlist
+      (tasks 1.1-1.6)`), букинг PRE PASS и флип в IMPLEMENTATION — `309d807`, BASE_COMMIT control-
+      записи — `0561abb33ed5248d08867a4011cb82ff9faa1333` (он же коммит планирующего набора),
+      производственные правки — `9e6af1c053c312341d41679a0de5976f43e96236`
+      (`feat(navigation): address-routed journal feed and page tree (tasks 2.1-3.4)`,
+      22 файлов, 968 добавлений / 88 удалений).
+- [x] 4.2 `docs/VERIFICATION-LEDGER.md` — строка carrier'а, регистрация границы
       не-эквивалентности маршрутизации (у закреплённого upstream своя схема адресации; новых
       upstream-execution доказательств change не производит) и открытого env-блокера
       `UPSTREAM_PARSER_ORACLE_MISSING`; `docs/DESKTOP.md` — раздел о первосторонних маршрутах
       оболочки и о требовании rewrite для веб-прода. `docs/COMPATIBILITY-MATRIX.md` не меняется:
       новых уровней совместимости change не вносит (фиксация причины в ledger).
       Verify: `git diff --name-only` перечисляет ровно ожидаемые файлы
-      Замер:
+      Замер: после коммита производственных правок `git diff --name-only` пусто (дерево чистое:
+      `git status --porcelain` пусто), поэтому состав носителя снимается как `git diff --name-only
+      0561abb3… HEAD` = ровно 32 пути, и все они ожидаемые: 9 производственных
+      (`apps/desktop/src/main.ts`; `apps/web/src/journal-views.ts`, `main.tsx`, `router.ts`,
+      `style.css`; `packages/domain/src/routes.ts`, `index.ts`;
+      `packages/desktop-cli-runtime/src/desktop-policy.ts`, `shell-routes.ts`); 10 тестовых
+      (`tests/unit/app-routes.test.ts`, `tests/unit/desktop-policy-close-bounds-zoom.test.ts`,
+      `tests/e2e/{journal,navigation,session-restore,working-editor}.spec.ts`,
+      `tests/desktop/{client,cross-shell}.spec.ts`,
+      `tests/bdd/{features/journal-navigation.feature,steps/journal-navigation.steps.ts}`); 10 путей
+      change (proposal, design, tasks, дельты `tasks-journals` и `editor-ui` — правки PRE round-1
+      mustFix, `desktop-cli-runtime` с BASE не менялся, 5 evidence-файлов); 3 документа
+      (`docs/DESKTOP.md`, `docs/VERIFICATION-LEDGER.md`, `docs/phase-control/CURRENT_PHASE.md`).
+      Вне диффа остались синк-таргеты `openspec/specs/**` и матрица:
+      `git diff --name-only 0561abb3… HEAD -- docs/COMPATIBILITY-MATRIX.md` → пусто. Все 32 пути
+      покрыты IMPLEMENTATION_SCOPE ∪ PROCESS_CONTROL_SCOPE control-записи (то же самое проверяет
+      машинный гейт прогоном scope-аудита).
 
 ## 5. Parity-граница, полная проверка, гейты и архив
 
@@ -401,9 +428,21 @@ env-gate, а не как совместимость.
       правок; новых parity-доказательств этот change не производит и не заявляет (route-грамматика —
       продуктовое решение, граница зафиксирована в реестре), `docs/COMPATIBILITY-MATRIX.md` не
       тронута. Транскрипт — `evidence/implementation-run-2026-10-10.md` (§3.4).
-- [ ] 5.2 Полная проверка.
+- [x] 5.2 Полная проверка.
       Verify: `pnpm verify`
-      Замер:
+      Замер: `pnpm verify` = `check:boundaries && check:specs && check:phase-gate && typecheck && test`
+      поверх закоммиченного дерева (`9e6af1c`). Первые четыре шага зелёные:
+      `Architecture boundaries: OK`, `Specs: OK (21 capabilities)`,
+      `GATE_STATUS: PASS` (+ `MODEL_RECOMMENDATION: implementation=DeepSeek-V4-Flash-0731-262k;
+      test/fix=Qwen3.8-Flash-Next-262k; review=Qwen3.8-Flash-Next-262k`), `tsc --noEmit` без вывода.
+      Падает последний шаг — `Test Files  1 failed | 102 passed (103)`,
+      `Tests  1 failed | 390 passed (391)` (`Duration 185.37s`), единственный провал
+      `tests/parity/parser-references.test.ts > executes the same parser fixture against the pinned
+      upstream provider`, итоговый exit code 1. Это ровно тот же переносимый env-блокер
+      `UPSTREAM_PARSER_ORACLE_MISSING` из 5.1: `pnpm verify` давал exit 1 на этом же тесте и до start
+      носителя (красная база §1.6), и после него; перемаркировки в «skipped» или ослабления assert нет,
+      черновик `restore-parser-oracle` остаётся отдельным handoff. Граница честно зафиксирована в
+      реестре (`docs/VERIFICATION-LEDGER.md`, раздел carrier'а).
 - [ ] 5.3 Флип `PHASE_STATUS: VERIFICATION`, букинг POST-отчёта свежего read-only ревью,
       `pnpm phase:post` = `GATE_STATUS: PASS`, синк трёх дельт в main-спеки побайтово,
       `openspec validate --all --strict` = 0 ошибок, архив change и возврат контроля к

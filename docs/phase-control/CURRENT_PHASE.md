@@ -433,7 +433,18 @@ ACTIVE_PHASE: 04
 # with machine-measured SHA-256 fingerprints, and `pnpm phase:pre` returned GATE_STATUS: PASS while this record still
 # read PLANNING (after the flip the same mode answers "PRE gate requires PHASE_STATUS=PLANNING" by design, and the
 # booked report is re-read by --post). No implementation edit has been made yet: §1 red baseline comes first.
-PHASE_STATUS: IMPLEMENTATION
+PHASE_STATUS: VERIFICATION
+# Verification flip (2026-10-10). The sentence above ("No implementation edit has been made yet") is the state of
+# this record at PRE-booking time and is kept as history. Implementation is now complete and committed: red baseline
+# c86c5ed, production commit 9e6af1c053c312341d41679a0de5976f43e96236 (22 files, 968 insertions / 88 deletions),
+# every path inside the union of the two scope sections below relative to BASE_COMMIT 0561abb (measured set = 32
+# paths). Measured sets on the final tree: e2e 1 pre-existing skip + 56 passed; desktop 24 passed; BDD
+# 142 scenarios / 613 steps; unit 1 failed | 390 passed; parity 1 failed | 35 passed; pnpm verify exits 1 on exactly
+# that one UPSTREAM_PARSER_ORACLE_MISSING test — the carried Phase 03 environment blocker, red before and after this
+# carrier, which restore-parser-oracle still owns. No parity claim was produced and docs/COMPATIBILITY-MATRIX.md is
+# untouched. All transcripts live in
+# openspec/changes/add-journal-and-pages-navigation/evidence/implementation-run-2026-10-10.md (§1 red, §2 green,
+# §3 regressions and final runs, §3.5 final re-measurements).
 # BASE_COMMIT is the planning-set commit of this carrier — the newest commit predating any implementation edit;
 # every implementation edit stays inside the union of the two scope sections below relative to it (checked over
 # commits, index, worktree and untracked files by scripts/phase-quality-gate.mjs).
