@@ -190,6 +190,11 @@ test.describe(() => {
 
     // База: на дефолтной ширине — ровно один месяц, растянутый на всю ширину контента панели,
     // как до появления полосы (DOM-тождественность дефолта).
+    const key = (d: Date): string => `${d.getFullYear()}-${String(d.getMonth() + 1).padStart(2, '0')}`;
+    const now = new Date();
+    const cur = key(now);
+    const next = key(new Date(now.getFullYear(), now.getMonth() + 1, 1));
+    const prev = key(new Date(now.getFullYear(), now.getMonth() - 1, 1));
     const base = await page.evaluate(() => {
       const aside = document.querySelector('.sidebar');
       const inner = document.querySelector('.sidebar-inner');
@@ -244,12 +249,6 @@ test.describe(() => {
       );
     const dragToMonths = (k: number): Promise<void> =>
       dragBoundaryTo(page, base.pads + base.border + k * unit + (k - 1) * GAP + SLACK);
-
-    const key = (d: Date): string => `${d.getFullYear()}-${String(d.getMonth() + 1).padStart(2, '0')}`;
-    const now = new Date();
-    const cur = key(now);
-    const next = key(new Date(now.getFullYear(), now.getMonth() + 1, 1));
-    const prev = key(new Date(now.getFullYear(), now.getMonth() - 1, 1));
 
     await dragToMonths(2);
     await page.waitForTimeout(80);

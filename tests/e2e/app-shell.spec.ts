@@ -183,7 +183,7 @@ test('shell: the main pane and the sidebar scroll independently', async ({ page 
   expect(await scrollOf('main'), 'scrolling the sidebar must not move the main pane').toBeGreaterThan(mainBefore);
 });
 
-test('shell: the More menu holds export and the inert settings entry, and dismisses cleanly', async ({ page }) => {
+test('shell: the More menu holds export and the live settings entry, and dismisses cleanly', async ({ page }) => {
   const title = `ShellMenu ${Date.now()}`;
   await createPage(page, title);
   await page.getByRole('button', { name: '+ Добавить блок' }).click();
@@ -200,8 +200,11 @@ test('shell: the More menu holds export and the inert settings entry, and dismis
   await expect(groups).toHaveCount(2);
   await expect(menu.getByRole('separator')).toHaveCount(1);
   await expect(menu.getByRole('menuitem', { name: 'Экспорт страницы' })).toBeEnabled();
+  // add-sidebar-resize S14 (слово оператора): пункт «Настройки» больше не инертный — он ведёт на
+  // первосторонний адрес /settings; прежний пин об инертной заглушке заменён этим контрактом.
   const settingsItem = menu.getByRole('menuitem', { name: 'Настройки' });
-  await expect(settingsItem).toBeDisabled();
+  await expect(settingsItem).toBeEnabled();
+  await expect(settingsItem).toHaveAttribute('href', '/settings');
 
   // Escape dismisses without firing anything.
   await page.keyboard.press('Escape');
@@ -225,4 +228,11 @@ test('shell: the More menu holds export and the inert settings entry, and dismis
 
   // The export control no longer lives in the article toolbar.
   await expect(page.locator('.toolbar').getByRole('button', { name: '↓ Markdown' })).toHaveCount(0);
+
+  // S14: и сам переход — меню открывает экран настроек по первостороннему адресу.
+  await more.click();
+  await expect(menu).toBeVisible();
+  await menu.getByRole('menuitem', { name: 'Настройки' }).click();
+  await expect(page).toHaveURL(/\/settings$/);
+  await expect(page.locator('.settings')).toBeVisible();
 });

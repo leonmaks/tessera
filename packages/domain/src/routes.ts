@@ -10,7 +10,8 @@ export type AppRoute =
   | { kind: 'journal-feed' }
   | { kind: 'journal-day'; date: string }
   | { kind: 'pages-index' }
-  | { kind: 'page'; uuid: string };
+  | { kind: 'page'; uuid: string }
+  | { kind: 'settings' };
 
 // Identical to the identifier rule of editor-protocol.ts:3, so an address can never carry an
 // identifier the command surface would refuse.
@@ -42,6 +43,8 @@ export function parseRoute(pathname: string): AppRoute | undefined {
   const path = pathname.length > 1 && pathname.endsWith('/') && !pathname.endsWith('//') ? pathname.slice(0, -1) : pathname;
   if (path === '/' || path === '/index.html' || path === '/journal') return { kind: 'journal-feed' };
   if (path === '/pages') return { kind: 'pages-index' };
+  // add-sidebar-resize S14: the settings screen is a first-party address like the rest of the table.
+  if (path === '/settings') return { kind: 'settings' };
   if (path.startsWith('/journal/')) {
     const date = path.slice('/journal/'.length);
     return isCanonicalDate(date) ? { kind: 'journal-day', date } : undefined;
@@ -59,6 +62,7 @@ export function hrefFor(route: AppRoute): string {
     case 'journal-day': return `/journal/${route.date}`;
     case 'pages-index': return '/pages';
     case 'page': return `/pages/${route.uuid}`;
+    case 'settings': return '/settings';
   }
 }
 

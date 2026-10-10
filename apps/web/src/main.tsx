@@ -716,7 +716,8 @@ function App() {
             <div className="menu" role="menu" aria-label="Ещё">
               <div role="group"><button role="menuitem" onClick={() => { setMoreOpen(false); exportPage(); }}>Экспорт страницы</button></div>
               <hr role="separator" />
-              <div role="group"><button role="menuitem" disabled title="Настройки появятся в отдельном цикле">Настройки</button></div>
+              {/* S14: «Настройки» — живой первосторонний переход на /settings вместо инертной заглушки. */}
+              <div role="group"><a role="menuitem" href={hrefFor({ kind: 'settings' })}>Настройки</a></div>
             </div>
           </>}
         </div>
@@ -748,6 +749,8 @@ function App() {
             const boxDays = calDaysFor(boxDate.getFullYear(), boxDate.getMonth());
             return (
               <div className="calendar" role="group" aria-label="Календарь журнала" data-journal-month={boxKey} key={boxKey}>
+                {/* S13: у каждого бокса свой видимый заголовок месяца — «надписан только текущий» больше не так. */}
+                <div className="cal-month-name">{boxDate.toLocaleDateString('ru-RU', { month: 'long', year: 'numeric' })}</div>
                 <div className="cal-grid">
                   {['Пн', 'Вт', 'Ср', 'Чт', 'Пт', 'Сб', 'Вс'].map(day => <span key={day} className="cal-dow">{day}</span>)}
                   {boxDays.map((day, index) => day
@@ -758,9 +761,6 @@ function App() {
             );
           })}
         </div>
-        <label className="journal-format">Формат дат журнала
-          <select aria-label="Формат дат журнала" value={dateFormat} onChange={e => changeFormat(e.target.value)}>{JOURNAL_DATE_FORMATS.map(format => <option key={format} value={format}>{format}</option>)}</select>
-        </label>
       </div>
       <div className="section-label"><a className="section-link" href={hrefFor({ kind: 'pages-index' })}>СТРАНИЦЫ</a> <span>{realPages.length}</span></div>
       <nav aria-label="Страницы">{matches.map(p => <a className={`page-link ${page?.uuid === p.uuid ? 'active' : ''}`} key={p.uuid} href={hrefFor({ kind: 'page', uuid: p.uuid })}><span>▤</span>{dayAware(p)}</a>)}{search && matches.length === 0 && <p className="muted">Ничего не найдено</p>}</nav>
@@ -768,7 +768,8 @@ function App() {
         <input aria-label="Название новой страницы" placeholder="Новая страница…" value={newTitle} maxLength={300} onChange={e => setNewTitle(e.target.value)} />
         <button aria-label="Создать страницу" title="Создать страницу" disabled={busy || !newTitle.trim()}>+</button>
       </form>
-      <footer><span className="status-dot" /> Локальный граф<br /><small>Данные хранятся на этом компьютере</small></footer>
+      {/* S14: строки «Локальный граф»/«Данные хранятся…» переехали на экран настроек вместе с
+          выбором формата дат — сайдбар их больше не показывает. */}
       </div>
     </aside>
     {sidebarOpen && (
@@ -819,6 +820,15 @@ function App() {
         {/* Одна вложенность: в графе нет отношения «страница-родитель», форма дерева держится под неё,
             чтобы вложенность появилась без смены разметки. */}
         <nav aria-label="Дерево страниц" className="pages-tree">{realPages.length === 0 ? <p className="muted">Обычных страниц пока нет — создайте их слева или откройте день журнала.</p> : <ul>{realPages.map(entry => <li key={entry.uuid}><a href={hrefFor({ kind: 'page', uuid: entry.uuid })}>{entry.content}</a></li>)}</ul>}</nav>
+      </section> : route?.kind === 'settings' ? <section className="settings">
+        <h1 className="screen-title">Настройки</h1>
+        {/* S14 (слово оператора: «пока там просто складываем, затем упорядочим») — минимальный склад:
+            формат дат журнала (тот же выбор и то же локальное хранение, что были в сайдбаре) и факты
+            локального хранения, переехавшие из футера сайдбара. */}
+        <label className="journal-format">Формат дат журнала
+          <select aria-label="Формат дат журнала" value={dateFormat} onChange={e => changeFormat(e.target.value)}>{JOURNAL_DATE_FORMATS.map(format => <option key={format} value={format}>{format}</option>)}</select>
+        </label>
+        <footer className="settings-storage"><span className="status-dot" /> Локальный граф<br /><small>Данные хранятся на этом компьютере</small></footer>
       </section> : <section className="not-found">
         <h1>Адрес не найден</h1>
         {route?.kind === 'journal-day' && <p>Дня журнала <code>{route.date}</code> не существует. Переход по адресу ничего не создаёт — откройте дату в календаре слева.</p>}

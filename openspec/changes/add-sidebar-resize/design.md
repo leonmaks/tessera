@@ -124,7 +124,10 @@ width.
   aria-label and same v2-settings persistence, so open day pages restyle through the identical
   handler) and the storage facts block («Локальный граф» + «Данные хранятся на этом компьютере»)
   that LEAVES the sidebar footer. Ordering/visual organization is explicitly deferred by the
-  operator.
+  operator. The activation supersedes the standing app-shell pin «the More menu holds export and
+  the inert settings entry»: within this change that pin is rewritten to assert the live entry
+  (enabled link to /settings) plus the navigation itself, intent — menu structure, dismissals,
+  export — preserved.
 
 ## Out of scope
 
