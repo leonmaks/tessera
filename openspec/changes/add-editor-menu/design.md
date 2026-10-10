@@ -40,9 +40,10 @@ Operator brief (2026-10-11), items mapped to round pins M1–M7:
   minimal correction rather than quantized line steps: the observable contract is «caret never
   under the menu», and one arrow-up press displaces the caret by one line anyway.
 
-Standing tests: `rich-save-boundary` (list, heading actions) and `session-restore` (expand button)
-drive toolbar buttons directly — each gains a Ctrl+Shift+P prelude now that the menu ships hidden.
-No other suite touches the toolbar.
+Standing tests: `block-view-formatting` (bold, italic, H1 — role-based lookups, so a
+`.rich-toolbar` grep missed them and the first full e2e caught all three), `rich-save-boundary`
+(list, heading actions) and `session-restore` (expand button) drive toolbar buttons directly — each
+gains a Ctrl+Shift+P prelude now that the menu ships hidden. No other suite touches the toolbar.
 
 Verification: red-first `tests/e2e/editor-menu.spec.ts` (7 pins, one per M item; colors, boxes and
 coords pinned to computed values), focused suite `dist/red-menu.config.ts` against the shared dev

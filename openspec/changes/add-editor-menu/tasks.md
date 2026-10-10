@@ -27,7 +27,8 @@
 - [x] 2.4 M7: selectionchange correction while the menu is open — caret client rect vs menu bottom,
       pane scrollTop decreased by the shortfall; one correction immediately after opening.
 - [x] 2.5 Standing suites: Ctrl+Shift+P prelude added to the toolbar-driving tests in
-      `rich-save-boundary.spec.ts` and `session-restore.spec.ts`.
+      `block-view-formatting.spec.ts` (caught by the first full e2e — role-based lookups evade a
+      `.rich-toolbar` grep), `rich-save-boundary.spec.ts` and `session-restore.spec.ts`.
 
 ## 3. Verification gates on the branch
 

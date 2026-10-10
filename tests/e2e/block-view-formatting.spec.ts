@@ -30,6 +30,9 @@ async function commitAndReadSurface(page: Page): Promise<ReturnType<Page['locato
 test('полужирное начертание живёт после ухода из блока', async ({ page }) => {
   test.setTimeout(120_000);
   const editor = await openEditor(page, `Формат Ж ${Date.now()}`);
+  // add-editor-menu: панель форматирования теперь скрыта по умолчанию — раскрываем её шорткатом.
+  await page.keyboard.press('Control+Shift+p');
+  await expect(page.locator('.rich-block-wrap .rich-toolbar')).toHaveCount(1);
   await page.getByRole('button', { name: 'Жирный' }).click();
   await editor.pressSequentially('жирный фрагмент');
   await page.getByRole('button', { name: 'Жирный' }).click();
@@ -49,6 +52,9 @@ test('полужирное начертание живёт после ухода
 test('курсив живёт после ухода из блока', async ({ page }) => {
   test.setTimeout(120_000);
   const editor = await openEditor(page, `Формат К ${Date.now()}`);
+  // add-editor-menu: панель форматирования теперь скрыта по умолчанию — раскрываем её шорткатом.
+  await page.keyboard.press('Control+Shift+p');
+  await expect(page.locator('.rich-block-wrap .rich-toolbar')).toHaveCount(1);
   await page.getByRole('button', { name: 'Курсив' }).click();
   await editor.pressSequentially('наклонный');
 
@@ -65,6 +71,9 @@ test('курсив живёт после ухода из блока', async ({ p
 test('заголовок остаётся заголовком в прочитанном блоке', async ({ page }) => {
   test.setTimeout(120_000);
   const editor = await openEditor(page, `Формат H1 ${Date.now()}`);
+  // add-editor-menu: панель форматирования теперь скрыта по умолчанию — раскрываем её шорткатом.
+  await page.keyboard.press('Control+Shift+p');
+  await expect(page.locator('.rich-block-wrap .rich-toolbar')).toHaveCount(1);
   await page.getByRole('button', { name: 'Заголовок 1' }).click();
   await editor.pressSequentially('Большой заголовок');
 
