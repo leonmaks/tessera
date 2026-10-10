@@ -1,2 +1,4 @@
 # Windows launchers must stay CRLF: cmd.exe mis-parses label and block constructs written LF-only.
 *.cmd text eol=crlf
+# Shell scripts travel to Linux hosts; CRLF breaks the shebang line there.
+*.sh text eol=lf
