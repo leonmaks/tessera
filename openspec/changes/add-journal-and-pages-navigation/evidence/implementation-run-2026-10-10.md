@@ -510,3 +510,33 @@ Non-Goal «на закрытии ничего не удаляется» не з�
   шли с настройками конфига по умолчанию (`retry=1` для e2e), флешащих повторных провалов не было —
   count-строки в §3.5 относятся к первому успешному прохождению каждого прогона.
 
+## §5 POST-ревью и букинг POST-гейта
+
+- Основание ревью: HEAD `e31607418c0bc541f0a923f6e077e016d70b6ae8`, чистое дерево. Ревью — свежий строго
+  read-only контекст (делегированный read-only субагент без истории реализующей сессии), честная
+  самоаттестация класса — максимум Qwen-class tier 2 при требуемом REVIEW_MODEL
+  `Qwen3.8-Flash-Next-262k` (гейт сравнивает тиры через `>=`).
+- Вердикт ревьюера: **POST PASS**, `mustFix` пуст, восемь косметических находок перенесены в
+  `post-implementation-gate.json → nonCriticalFindings[]`. Ревьюер независимо переснял 24 отпечатка и все
+  перечитанные production-диффы; полные наборы не перезапускал (бюджет 15 минут) и пометил это в
+  `verification[]` — реализующая сессия приняла их count-строки как забуканные в §3.4/§3.5.
+- Ключевая находка ревьюера — не продуктовая, а процессная: подтверждён полный побайтовый откат
+  замороженного `design.md` (`34d6734a36f7dafc915e254b22a3ac027798a5efaad09b845bef5231ba2e52fd`) и
+  признано достаточным, что нарушение заморозки (§4.1) осталось в истории коммита `9e6af1c` как
+  зарегистрированный факт, а не переписывается.
+- Refresh карты PRE выполнен машинно (скрипт подставляет пересчитанные значения): `tasks.md`
+  `e1fd436f… → fcd3cca4…`, `CURRENT_PHASE.md` `c7c36f19… → 84f1050f…`; после refresh все 13 записей карты
+  дают `MATCH` при пересчёте по байтам worktree, `git diff` файла = ровно 2 изменённые строки.
+- Лестница прогонов гейта (дословно): до букинга POST-отчёта — `GATE_STATUS: FAIL` с тремя находками
+  (`stale fingerprint …/tasks.md`, `stale fingerprint docs/phase-control/CURRENT_PHASE.md`,
+  `missing post review report`); сразу после букинга — `GATE_STATUS: FAIL` с
+  `.tmp-book-post.mjs: changed outside approved implementation/process scope` и
+  `.tmp-fix-concat.mjs: changed outside approved implementation/process scope` (два временных скрипта
+  пересчёта отпечатков лежали вне scope как untracked; удалены, scope не расширялся); финальный прогон на
+  чистом дереве — `pnpm phase:post` → `GATE_STATUS: PASS`, exit 0, и `pnpm check:phase-gate` →
+  `GATE_STATUS: PASS` с прежним `MODEL_RECOMMENDATION`. Ожидания гейта ни разу не правились.
+- Букированный отчёт: `evidence/post-implementation-gate.json` (24 отпечатка, снятые машиной; из 24
+  значении 23 побайтово совпали со снятыми ревьюером, разошёлся только `pre-implementation-gate.json` —
+  он обновлялся уже после ревью по standing-правилу и забукрован новым значением `c22252f5…`).
+  `ARCHIVE_ALLOWED` в control-записи остаётся `false` до задачи 5.3.
+
