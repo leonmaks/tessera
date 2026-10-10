@@ -10,7 +10,7 @@ For distribution: `pnpm package:desktop` produces:
 - `dist/releases/Tessera-win32-x64/Tessera.exe`
 - `dist/releases/Tessera-win32-x64.zip`
 
-Extract the entire ZIP before running `Tessera.exe`; the EXE needs its neighboring Electron resources. The distribution contains its own Node/Chromium runtime and works offline. It is unsigned, has no installer or automatic updater, and Windows may display an unsigned-app warning. Only Windows x64 is qualified here. Packaging uses Windows `tar.exe`; it reuses the Electron cache only after checking the archive against the installed package's SHA-256 checksum.
+Extract the entire ZIP before running `Tessera.exe`; the EXE needs its neighboring Electron resources. The distribution contains its own Node/Chromium runtime and works offline. It is unsigned, has no installer or automatic updater, and Windows may display an unsigned-app warning. Only Windows x64 is qualified here. Packaging uses Windows `tar.exe`; it reuses the Electron cache only after checking the archive against the installed package's SHA-256 checksum. The ZIP is not self-locating: launch it through `deploy/Tessera.cmd` to keep the profile and the graph inside one folder, which is also the deployment route for a machine where the user has no admin rights — see [docs/DEPLOY-PORTABLE.md](DEPLOY-PORTABLE.md).
 
 ## Data and editing
 
