@@ -19,7 +19,11 @@ import './style.css';
 
 const client = createEditorClient();
 type Block = EditorSnapshot['blocks'][number];
-type Focus = { uuid: string; offset: number; token: number };
+// TESSERA-CARET-JUMPS-TO-START: `offset` is the caret position the renderer is asked to place, in
+// the block's logical plain-text space. It stays optional because not every focus request knows one
+// (a keyboard activation onto the read-only surface has no point to claim) and inventing 0 here is
+// exactly what put the caret at the start of the block under the user's fingers.
+type Focus = { uuid: string; offset?: number | undefined; token: number };
 
 // D5: zoom is renderer-owned view state, applied before first paint so a relaunched shell never
 // flashes the default scale. Storage failures degrade silently to the neutral level.
@@ -77,7 +81,6 @@ function App() {
   const [dirtyCount, setDirtyCount] = useState(0);
   const dirty = dirtyCount;
   const actions = useRef<Promise<unknown>>(Promise.resolve());
-  const active = useRef<{ uuid: string; offset: number } | undefined>(undefined);
   // D1: last acknowledged document per block — an explicit save of content the autosave already
   // committed coalesces into zero extra transactions (the e2e pins revision delta == 1).
   const committed = useRef(new Map<string, unknown>());
@@ -163,8 +166,26 @@ function App() {
   // placed or dropped — an effect would already have moved it on before a queued settle could read
   // it, which would settle the block the user just clicked into.
   const editing = useRef<string | undefined>(undefined);
-  function focusBlock(uuid: string, offset = 0) { editing.current = uuid; setFocus({ uuid, offset, token: Date.now() + Math.random() }); }
+  function focusBlock(uuid: string, offset?: number) { editing.current = uuid; setFocus({ uuid, offset, token: Date.now() + Math.random() }); }
   function endFocus() { editing.current = undefined; setFocus(undefined); }
+  // TESSERA-CARET-JUMPS-TO-START: the mount epoch of a block's live editor. Unmounting a mounted
+  // editor throws away the caret the user is typing with, so the epoch moves only on a plain-text
+  // content change this renderer did not cause itself (undo/redo, another client) — never on the
+  // echo of its own autosave. `block.content` is the graph's stable projection of the block; the
+  // rich document is not, and fingerprinting that made the epoch flap on every idle re-read, which
+  // swallowed keystrokes (interior-edit measured caret 5 where 6 arrows were pressed).
+  const editorEpochs = useRef(new Map<string, { content: string; epoch: number }>());
+  const ownWrites = useRef(new Map<string, string>());
+  function editorEpoch(block: Block): number {
+    const previous = editorEpochs.current.get(block.uuid);
+    // The claim is spent the moment its echo shows up, so an outside change that later reproduces
+    // the same text (undo of our write, then redo) is still recognised as outside and remounts.
+    const ours = ownWrites.current.get(block.uuid) === block.content;
+    if (ours) ownWrites.current.delete(block.uuid);
+    const epoch = previous !== undefined && (previous.content === block.content || ours) ? previous.epoch : (previous?.epoch ?? 0) + 1;
+    editorEpochs.current.set(block.uuid, { content: block.content, epoch });
+    return epoch;
+  }
   // D9: a protocol rejection or a stale-revision conflict belongs to the user; a cleanup the graph
   // itself refused (the block or day is already gone) stays in the quiet channel and must not arm
   // the failed-save guard.
@@ -194,6 +215,7 @@ function App() {
     pending.current.delete(uuid);
     setDirtyCount(pending.current.size);
     if (!emptied && sameDocument(committed.current.get(uuid), document)) return;
+    ownWrites.current.set(uuid, projectPlain(document));
     try {
       const reply = await client.execute(emptied ? { kind: 'block.content.settle', uuid, document } : { kind: 'block.content.set', uuid, document });
       if (reply.snapshot.blocks.some(block => block.uuid === uuid)) committed.current.set(uuid, document);
@@ -217,6 +239,7 @@ function App() {
   async function commitAll(mode: 'keep' | 'leave' = 'keep') {
     if (mode === 'leave') await settleEditing();
     for (const [uuid, document] of [...pending.current]) {
+      ownWrites.current.set(uuid, projectPlain(document));
       await client.execute({ kind: 'block.content.set', uuid, document });
       if (pending.current.get(uuid) === document) pending.current.delete(uuid);
       committed.current.set(uuid, document);
@@ -238,7 +261,7 @@ function App() {
         const expand = new Set(collapsed); let parent = target.parent;
         for (let i = 0; i < reply.snapshot.blocks.length; i++) { expand.delete(parent); const ancestor = reply.snapshot.blocks.find(b => b.uuid === parent); if (!ancestor) break; parent = ancestor.parent; }
         setCollapsed(expand);
-        focusBlock(reply.focus, reply.offset ?? active.current?.offset ?? 0);
+        focusBlock(reply.focus, reply.offset);
       }
       after?.(reply);
     });
@@ -257,6 +280,7 @@ function App() {
       // manual path closes the editing pass without advancing the graph a second time.
       pending.current.delete(blockId); setDirtyCount(pending.current.size); endFocus(); return;
     }
+    ownWrites.current.set(blockId, projectPlain(canonical));
     void task(async () => {
       await client.execute({ kind: 'block.content.set', uuid: blockId, document: canonical });
       pending.current.delete(blockId); setDirtyCount(pending.current.size);
@@ -335,7 +359,9 @@ function App() {
       selected,
       maxBlock: maxBlock ?? null,
       scrollY: scrollRef.current,
-      focus: focus ? { uuid: focus.uuid, offset: focus.offset } : null,
+      // The session codec pins a numeric offset, so a focus request that never claimed a position
+      // stores the neutral one; restoring it places the caret where the mount puts it, as before.
+      focus: focus ? { uuid: focus.uuid, offset: focus.offset ?? 0 } : null,
       // The store is a persistence boundary: only schema-valid documents may enter it. A live
       // TipTap draft is unvalidated view data (§2 defect: one transient shape written by a
       // pagehide flush came back as a synchronously thrown prop at the editor mount and killed
@@ -549,7 +575,7 @@ function App() {
           onDragOver={e => { e.preventDefault(); e.dataTransfer.dropEffect = 'move'; }} onDrop={e => { e.preventDefault(); const id = e.dataTransfer.getData('text/tessera-block'); if (id && id !== block.uuid) command({ kind: 'block.move', uuids: selected.includes(id) ? selected : [id], target: block.uuid, placement: e.altKey ? 'inside' : 'after' }); }}>
           <button className="fold" aria-label={collapsed.has(block.uuid) ? 'Развернуть блок' : 'Свернуть блок'} disabled={children(block.uuid).length === 0} onClick={() => toggle(block.uuid)}>{children(block.uuid).length ? collapsed.has(block.uuid) ? '▸' : '▾' : ''}</button>
           <button className="bullet" draggable aria-label="Выбрать блок" title="Выбрать блок. Перетащите для перемещения; Alt — вложить." onDragStart={e => e.dataTransfer.setData('text/tessera-block', block.uuid)} onClick={e => setSelected(current => e.ctrlKey || e.metaKey || e.shiftKey ? current.includes(block.uuid) ? current.filter(id => id !== block.uuid) : [...current, block.uuid] : current.length === 1 && current[0] === block.uuid ? [] : [block.uuid])}>•</button>
-          <RichBlock block={block} draft={pending.current.get(block.uuid)} focus={focus} onDraft={draft} onCommit={commitRich} max={maxBlock === block.uuid} onActivate={() => { endEditing(); focusBlock(block.uuid); }} onToggleMax={() => setMaxBlock(current => current === block.uuid ? undefined : block.uuid)} />
+          <RichBlock block={block} draft={pending.current.get(block.uuid)} focus={focus} epoch={editorEpoch(block)} onDraft={draft} onCommit={commitRich} max={maxBlock === block.uuid} onActivate={caret => { endEditing(); focusBlock(block.uuid, caret); }} onToggleMax={() => setMaxBlock(current => current === block.uuid ? undefined : block.uuid)} />
           {collapsed.has(block.uuid) && children(block.uuid).length > 0 && <button className="child-count" onClick={() => toggle(block.uuid)}>{children(block.uuid).length} ↳</button>}
         </div>)}</div>
         <button className="add-block" disabled={busy} onClick={() => command({ kind: 'block.insert', parent: page.uuid, content: '' })}>+ Добавить блок</button>
@@ -583,11 +609,18 @@ function PageTitle({ title, onRename }: { title: string; onRename: (title: strin
   const cancelled = useRef(false);
   return <input className="page-title" aria-label="Название страницы" value={value} maxLength={300} onChange={e => { cancelled.current = false; setValue(e.target.value); }} onBlur={() => { if (cancelled.current || !value.trim()) setValue(title); else onRename(value); cancelled.current = false; }} onKeyDown={e => { if (e.key === 'Enter') e.currentTarget.blur(); if (e.key === 'Escape') { cancelled.current = true; setValue(title); e.currentTarget.blur(); } }} />;
 }
+// TEMP-PROBE(caret-jumps)
+function probe(entry: Record<string, unknown>): void {
+  const host = window as unknown as { __probe?: Record<string, unknown>[] };
+  host.__probe = [...(host.__probe ?? []), { ...entry, at: Math.round(performance.now()) }];
+}
 // D3/RichBlock: documentToPlainText is contracted to graph-canonical documents; a mid-edit live
 // TipTap draft can carry transient shapes (empty list items without `content`) that the domain
 // projection legitimately rejects. Reading it happens only in the read-only branch, and an
 // unprojectable live draft degrades to blank there — never to a crashed tree.
 const projectPlain = (doc: unknown): string => { try { return documentToPlainText(doc as RichDocumentType); } catch { return ''; } };
+// The rich document the graph carries for a block, when the snapshot provides one at all.
+const snapshotDocument = (block: Block): unknown => (block as Block & { document?: unknown }).document;
 // D3/RichBlock: RichBlockEditor validates its document prop through the domain parser on every
 // render (rich-block-editor evaluates richDocumentToString synchronously), so one unparseable
 // mid-edit draft reaching the editor mount throws inside React render and destroys the whole app
@@ -605,22 +638,53 @@ const safeRichDocument = (candidate: unknown, fallbacks: unknown[]): RichDocumen
   }
   return plainTextToDocument('');
 };
+// TESSERA-CARET-JUMPS-TO-START: activating a block replaces the read-only surface with a freshly
+// mounted editor, so the caret the browser placed in that surface dies together with it. While the
+// pointer is still over the surface its point is translated into the block's logical plain-text
+// offset — the same space a command reply and the session store address. Chromium names the hit test
+// caretRangeFromPoint, Firefox caretPositionFromPoint; when neither resolves, no position is claimed
+// rather than inventing the start of the block.
+type PointCaret = { readonly node: Node; readonly offset: number };
+interface PointCaretHost {
+  caretRangeFromPoint?(x: number, y: number): { readonly startContainer: Node; readonly startOffset: number } | null;
+  caretPositionFromPoint?(x: number, y: number): { readonly offsetNode: Node; readonly offset: number } | null;
+}
+function caretInsideText(surface: HTMLElement, x: number, y: number): number | undefined {
+  const host = document as unknown as PointCaretHost;
+  const range = host.caretRangeFromPoint?.(x, y);
+  const position = range !== null && range !== undefined ? undefined : host.caretPositionFromPoint?.(x, y);
+  const point: PointCaret | undefined = range !== null && range !== undefined
+    ? { node: range.startContainer, offset: range.startOffset }
+    : position !== null && position !== undefined ? { node: position.offsetNode, offset: position.offset } : undefined;
+  if (point === undefined || !surface.contains(point.node)) return undefined;
+  // The surface projects the block as one plain-text run, so the logical offset is the count of
+  // characters before the hit point across every text node it spans.
+  const walker = document.createTreeWalker(surface, NodeFilter.SHOW_TEXT);
+  let before = 0;
+  for (let node = walker.nextNode(); node !== null; node = walker.nextNode()) {
+    if (node === point.node) return before + point.offset;
+    before += (node as Text).data.length;
+  }
+  return undefined;
+}
 
-function RichBlock({ block, draft, focus, onDraft, onCommit, max, onActivate, onToggleMax }: {
-  block: Block; draft: unknown; focus: Focus | undefined; onDraft: (blockId: string, document: unknown) => void; onCommit: (blockId: string, document: unknown) => void; max: boolean; onActivate: () => void; onToggleMax: () => void;
+function RichBlock({ block, draft, focus, epoch, onDraft, onCommit, max, onActivate, onToggleMax }: {
+  block: Block; draft: unknown; focus: Focus | undefined; epoch: number; onDraft: (blockId: string, document: unknown) => void; onCommit: (blockId: string, document: unknown) => void; max: boolean; onActivate: (caret?: number) => void; onToggleMax: () => void;
 }) {
   const editorRef = useRef<RichEditorInstance>(null);
-  const raw = (block as Block & { document?: unknown }).document;
+  const raw = snapshotDocument(block);
   // A pending (possibly session-restored) draft outranks the committed snapshot — the user must
   // keep seeing exactly what they typed until the autosave commit replaces it.
   const initial: RichDocumentType = (draft as RichDocumentType) ?? (raw as RichDocumentType) ?? plainTextToDocument(block.content);
   const toolbar = (action: (editor: RichEditorInstance) => void) => (e: React.MouseEvent) => { e.preventDefault(); const ed = editorRef.current; if (ed) { action(ed); ed.view.dom.focus(); } };
   // Only the focused block mounts a TipTap editor; every other block renders a
-  // lightweight read-only surface. Clicking it activates editing on demand.
+  // lightweight read-only surface. Clicking it activates editing on demand — measured on
+  // mousedown, because the browser focuses the surface before `click` is delivered and that focus
+  // already swaps the surface out, so by click time there is nothing left to locate the caret in.
   if (focus?.uuid !== block.uuid) {
     const plainText = projectPlain(initial);
     return <div className="rich-block-wrap">
-      <div className="rich-block rich-readonly" data-block={block.uuid} role="textbox" aria-label="Текст блока" tabIndex={0} onClick={onActivate} onFocus={onActivate}>{plainText || ' '}</div>
+      <div className="rich-block rich-readonly" data-block={block.uuid} role="textbox" aria-label="Текст блока" tabIndex={0} onMouseDown={e => { if (e.button !== 0) return; onActivate(caretInsideText(e.currentTarget, e.clientX, e.clientY)); }} onFocus={() => onActivate()}>{plainText || ' '}</div>
       <button type="button" className="block-expand" aria-label="Развернуть блок на весь экран" title="Развернуть на весь экран" onClick={e => { e.preventDefault(); e.stopPropagation(); onToggleMax(); }}>⛶</button>
     </div>;
   }
@@ -634,7 +698,7 @@ function RichBlock({ block, draft, focus, onDraft, onCommit, max, onActivate, on
       <button type="button" tabIndex={-1} title="Очистить формат" aria-label="Очистить формат" onClick={toolbar(ed => ed.chain().focus().unsetAllMarks().run())}>⌦</button>
       <button type="button" tabIndex={-1} title={max ? 'Свернуть блок' : 'Развернуть блок на весь экран'} aria-label={max ? 'Свернуть блок' : 'Развернуть блок на весь экран'} onClick={toolbar(() => onToggleMax())}>{max ? '⤢' : '⛶'}</button>
     </div>
-    <RichBlockEditor key={block.uuid + ':' + block.content} blockId={block.uuid} document={safeRichDocument(initial, [raw, plainTextToDocument(block.content)])} focused={focus?.uuid === block.uuid} editorRef={editorRef}
+    <RichBlockEditor key={block.uuid + ':' + epoch} blockId={block.uuid} document={safeRichDocument(initial, [raw, plainTextToDocument(block.content)])} focused={focus?.uuid === block.uuid} caret={focus?.offset} editorRef={editorRef}
       onDraft={(blockId, document) => onDraft(blockId, document)} onCommit={commit => onCommit(block.uuid, { ...commit.document, schema: 1 })} />
   </div>;
 }

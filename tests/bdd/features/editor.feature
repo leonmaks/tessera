@@ -53,3 +53,18 @@ Feature: Semantic browser editor
   Scenario: A rejected block save is reported with a reason
     When the shipped editor save-boundary scenario "save-boundary: a rejected save is reported with its reason and retry stays honest" runs
     Then the shipped editor save-boundary contract passes
+
+  # Shipped-surface acceptance for the open finding TESSERA-CARET-JUMPS-TO-START: the caret the user
+  # placed must survive whatever the renderer does around the editor. Same spawn-and-grep discipline
+  # as above — the step runs the named e2e scenario against the served host.
+  Scenario: Background autosave does not move the caret
+    When the shipped editor caret-stability scenario "caret-stability: caret stays put across a background autosave commit of the same block" runs
+    Then the shipped editor caret-stability contract passes
+
+  Scenario: Clicking inside a block places the caret at the clicked character
+    When the shipped editor caret-stability scenario "caret-stability: clicking inside a committed block puts the caret where it was clicked" runs
+    Then the shipped editor caret-stability contract passes
+
+  Scenario: Ctrl+Home and Ctrl+End move the caret inside the block
+    When the shipped editor caret-stability scenario "caret-stability: Ctrl+Home and Ctrl+End move the caret to the ends of the block" runs
+    Then the shipped editor caret-stability contract passes

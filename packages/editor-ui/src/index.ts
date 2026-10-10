@@ -95,5 +95,5 @@ function renderBlock(node: unknown): string {
   return "";
 }
 
-export { RichBlockEditor, richBlockExtensions } from "./rich-block-editor.js";
+export { RichBlockEditor, richBlockExtensions, textOffsetToPosition } from "./rich-block-editor.js";
 export type { RichBlockEditorProps, RichBlockCommit, RichEditorInstance } from "./rich-block-editor.js";

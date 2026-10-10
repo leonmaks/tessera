@@ -6,7 +6,46 @@ import type { Extensions } from "@tiptap/core";
 import { useEffect, type MutableRefObject, type ReactNode } from "react";
 import { richDocumentToString } from "@tessera-ts/domain";
 import type { Editor } from "@tiptap/core";
+import type { Node as PMNode } from "@tiptap/pm/model";
+import { TextSelection } from "@tiptap/pm/state";
 import type { RichDocument } from "@tessera-ts/domain";
+
+/**
+ * Maps a logical plain-text caret offset onto a ProseMirror text position. The logical space is the
+ * block's inline plain run — a hard break is one character there, exactly like `\n` on screen — so
+ * the caller (a click point measured over the read-only surface, a command reply, a restored
+ * session) never has to know anything about the document tree. An offset past the last character
+ * resolves to `"end"` rather than to a position `TextSelection.create` would refuse.
+ *
+ * Known bound: the domain projection also charges one character per boundary between top-level
+ * blocks (`PARAGRAPH_SEPARATOR`), which this walk does not charge. A block made of several
+ * paragraphs — reachable through paste or import, never through the editor's own keys, which add
+ * hard breaks — therefore resolves one position late per preceding boundary.
+ */
+export function textOffsetToPosition(doc: PMNode, offset: number): number | "end" {
+  let remaining = offset;
+  let target = -1;
+  doc.descendants((node, position) => {
+    if (target >= 0) return false;
+    if (node.isText) {
+      if (remaining <= node.nodeSize) {
+        target = position + remaining;
+        return false;
+      }
+      remaining -= node.nodeSize;
+      return false;
+    }
+    if (node.type.name === "hardBreak") {
+      if (remaining === 0) {
+        target = position;
+        return false;
+      }
+      remaining -= 1;
+    }
+    return true;
+  });
+  return target >= 0 ? target : "end";
+}
 
 /**
  * Keeps a rich block in the D2 canonical intra-block shape (fix-interior-edit-linebreak):
@@ -38,6 +77,24 @@ const EnterAsHardBreak = Extension.create({
 export type RichEditorInstance = Editor;
 
 /**
+ * `Ctrl+Home` / `Ctrl+End` inside one block (TESSERA-CARET-JUMPS-TO-START). Neither TipTap nor
+ * ProseMirror binds them, and Chromium does not run its own move-to-start-of-content action inside a
+ * contenteditable, so both keys were silent: pressing `Ctrl+Home` left the caret exactly where it
+ * was. The pinned interior-edit suite only exposes that once the caret is no longer parked at the
+ * start of the block by accident. Plain `Home`/`End` stay with the browser — measured to move.
+ */
+const BlockNavigation = Extension.create({
+  name: "blockNavigation",
+  priority: 1000,
+  addKeyboardShortcuts() {
+    return {
+      "Mod-Home": ({ editor }) => editor.commands.setTextSelection(TextSelection.atStart(editor.state.doc)),
+      "Mod-End": ({ editor }) => editor.commands.setTextSelection(TextSelection.atEnd(editor.state.doc))
+    };
+  }
+});
+
+/**
  * The single source of truth for the block editor's TipTap configuration
  * (TESSERA-RICH-SAVE-BOUNDARY, design D1). `code`, `link` and `underline` produce marks
  * the canonical rich-document schema cannot represent, so they are disabled AT THE SOURCE
@@ -49,6 +106,7 @@ export function richBlockExtensions(placeholder = "Начните писать�
   return [
     StarterKit.configure({ heading: { levels: [1, 2, 3, 4, 5, 6] }, code: false, link: false, underline: false }),
     EnterAsHardBreak,
+    BlockNavigation,
     Placeholder.configure({ placeholder })
   ];
 }
@@ -63,6 +121,12 @@ export interface RichBlockEditorProps {
   readonly document?: RichDocument;
   readonly placeholder?: string;
   readonly focused?: boolean;
+  /**
+   * Logical plain-text caret offset to place the caret at when this editor takes focus. Absent
+   * means "just take focus" — the caller has no position to claim (a keyboard activation onto an
+   * already-known spot), and the mount default stays.
+   */
+  readonly caret?: number | undefined;
   /** Mutable ref that receives the mounted TipTap Editor so parents can drive formatting. */
   readonly editorRef?: MutableRefObject<RichEditorInstance | null>;
   /** Called whenever a local draft changes (debounced commit is handled upstream). */
@@ -78,7 +142,7 @@ export interface RichBlockEditorProps {
  * confirms and exits. Drafts are view state; persistence happens upstream through
  * `block.content.set`.
  */
-export function RichBlockEditor({ blockId, document, placeholder, focused, editorRef, onDraft, onCommit }: RichBlockEditorProps): ReactNode {
+export function RichBlockEditor({ blockId, document, placeholder, focused, caret, editorRef, onDraft, onCommit }: RichBlockEditorProps): ReactNode {
   const editor = useEditor({
     extensions: richBlockExtensions(placeholder),
     content: document ? (JSON.parse(richDocumentToString(document)) as never) : { type: "doc", schema: 1, content: [{ type: "paragraph", content: [] }] },
@@ -116,8 +180,9 @@ export function RichBlockEditor({ blockId, document, placeholder, focused, edito
   }, [editor, editorRef]);
 
   useEffect(() => {
-    if (focused && editor) editor.commands.focus();
-  }, [focused, editor]);
+    if (!focused || !editor) return;
+    editor.commands.focus(caret === undefined ? null : textOffsetToPosition(editor.state.doc, caret));
+  }, [focused, caret, editor]);
 
   return <EditorContent editor={editor} />;
 }
