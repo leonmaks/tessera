@@ -81,3 +81,20 @@ html,body,#root{height:100%}
 /* R1-паритет: raw-проекция блока хранит переводы строк текстом — как ProseMirror, показываем их
    разрывами; без этого прочитанный многострочный блок схлопывается в одну строку с пробелами. */
 .rich-readonly{white-space:pre-wrap}
+/* add-sidebar-resize S1–S4: ручка границы живёт в .shell (overflow aside обрезал бы ребёнка за его
+   краем), ширина панели едет через --sidebar-w, чтобы правило .closed{width:0} продолжало побеждать
+   по специфичности. Полоса-подсветка появляется и гаснет плавно с задержкой 500мс в ОБЕ стороны;
+   акцент #e8590c выбран намеренно контрастным к приглушённой палитре. Зона захвата и курсор — без
+   задержки. На время перетаскивания анимация ширины выключена, иначе панель отстаёт от указателя. */
+.shell{position:relative}
+.sidebar{width:var(--sidebar-w,268px)}
+.sidebar-inner{width:100%}
+.sidebar.dragging{transition:none}
+.sidebar-resizer{position:absolute;top:0;bottom:0;width:14px;z-index:40;cursor:ew-resize;touch-action:none}
+.sidebar-resizer::after{content:'';position:absolute;left:50%;top:0;bottom:0;width:2px;transform:translateX(-50%);border-radius:2px;background:rgba(0,0,0,0);transition:width .25s ease .5s,background-color .25s ease .5s}
+.sidebar-resizer:hover::after,.sidebar-resizer.dragging::after{width:6px;background:#e8590c}
+body.sidebar-resizing{cursor:ew-resize !important;user-select:none}
+/* S8 (слово оператора): горизонтального скролла в главной панели нет от слова совсем — контент,
+   который шире панели, обрезается; то же правило для развёрнутого блока поверх панели. */
+main{overflow-x:hidden}
+.block-row.max{overflow:hidden auto}

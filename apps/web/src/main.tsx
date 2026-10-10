@@ -1,4 +1,5 @@
 import { useEffect, useLayoutEffect, useRef, useState, useSyncExternalStore } from 'react';
+import type { CSSProperties } from 'react';
 import { createRoot } from 'react-dom/client';
 import { createEditorClient } from '@tessera-ts/graph-client';
 import type { EditorCommand, EditorReply, EditorSnapshot } from '@tessera-ts/graph-client';
@@ -179,6 +180,47 @@ function App() {
   function revealSearch() {
     if (!sidebarOpen) toggleSidebar();
     window.setTimeout(() => searchFieldRef.current?.focus(), 240);
+  }
+  // add-sidebar-resize S3/S4/S5: the boundary width is transient view state (the operator asked for
+  // resizing, not remembering). Left clamp is measured from the calendar at drag start — its
+  // min-content border box plus the panel's inner horizontal padding; right clamp is 70% of the
+  // window. The synchronous `width:min-content` probe below happens inside one frame on pointerdown
+  // and is restored before anything can paint.
+  const SIDEBAR_DEFAULT_WIDTH = 268;
+  const [sidebarWidth, setSidebarWidth] = useState<number | null>(null);
+  const [sidebarResizing, setSidebarResizing] = useState(false);
+  function measureSidebarMin(): number {
+    const inner = document.querySelector<HTMLElement>('.sidebar-inner');
+    const cal = document.querySelector<HTMLElement>('.calendar');
+    if (!inner || !cal) return 180;
+    const cs = getComputedStyle(inner);
+    const pads = parseFloat(cs.paddingLeft) + parseFloat(cs.paddingRight);
+    const prev = cal.style.width;
+    cal.style.width = 'min-content';
+    const minContent = cal.getBoundingClientRect().width;
+    cal.style.width = prev;
+    return Math.ceil(pads + minContent);
+  }
+  function onResizerPointerDown(event: React.PointerEvent<HTMLDivElement>) {
+    if (event.button !== 0) return;
+    event.preventDefault();
+    const min = measureSidebarMin();
+    const max = Math.round(window.innerWidth * 0.7);
+    void event.currentTarget.setPointerCapture(event.pointerId);
+    document.body.classList.add('sidebar-resizing');
+    setSidebarResizing(true);
+    const apply = (clientX: number) => setSidebarWidth(Math.max(min, Math.min(max, clientX)));
+    const onMove = (move: PointerEvent) => apply(move.clientX);
+    const finish = () => {
+      window.removeEventListener('pointermove', onMove);
+      window.removeEventListener('pointerup', finish);
+      window.removeEventListener('pointercancel', finish);
+      document.body.classList.remove('sidebar-resizing');
+      setSidebarResizing(false);
+    };
+    window.addEventListener('pointermove', onMove);
+    window.addEventListener('pointerup', finish);
+    window.addEventListener('pointercancel', finish);
   }
   // D6: a route is derived from the sort of page a command actually produced, never from the control
   // that was pressed — a create that resolved onto a journal day belongs under /journal/<date>.
@@ -621,7 +663,10 @@ function App() {
       </div>
     </header>
     <div className="shell">
-    <aside className={`sidebar ${sidebarOpen ? '' : 'closed'}`}>
+    {/* add-sidebar-resize S1/S3: width lives in the --sidebar-w variable so the closed-slide rule
+        keeps winning by specificity; the handle is a shell sibling (the aside's overflow would clip
+        an outside-hanging child) and renders only while the sidebar is open. */}
+    <aside className={`sidebar ${sidebarOpen ? '' : 'closed'} ${sidebarResizing ? 'dragging' : ''}`} style={sidebarWidth !== null ? ({ '--sidebar-w': `${sidebarWidth}px` } as CSSProperties) : undefined}>
       <div className="sidebar-inner">
       <a className="brand" href={hrefFor({ kind: 'journal-feed' })}><span className="logo">▧</span> Tessera</a>
       <label className="search">⌕ <input ref={searchFieldRef} aria-label="Поиск" placeholder="Найти страницу или текст…" value={search} onChange={e => setSearch(e.target.value)} /></label>
@@ -653,6 +698,11 @@ function App() {
       <footer><span className="status-dot" /> Локальный граф<br /><small>Данные хранятся на этом компьютере</small></footer>
       </div>
     </aside>
+    {sidebarOpen && (
+      <div className={`sidebar-resizer ${sidebarResizing ? 'dragging' : ''}`} role="separator" aria-orientation="vertical" aria-label="Изменить ширину боковой панели"
+        style={{ left: `${(sidebarWidth ?? SIDEBAR_DEFAULT_WIDTH) - 7}px` }}
+        onPointerDown={onResizerPointerDown} />
+    )}
     <main ref={mainPaneRef}>
       {error && <div className="error" role="alert"><span>{error}</span><button onClick={() => { void task(async () => { await client.reload(); await flush(); setReady(true); }); }}>Повторить сохранение</button></div>}
       {namespaceNotice && <div className="namespace-notice"><span>Имя «{namespaceNotice.date}» уже занято днём журнала, поэтому обычная страница с таким заголовком не создана.</span> <a href={hrefFor({ kind: 'journal-day', date: namespaceNotice.date })}>{`/journal/${namespaceNotice.date}`}</a></div>}

@@ -37,9 +37,10 @@ width.
   `--sidebar-w` (fallback 268px) consumed by one appended rule `.sidebar{width:var(--sidebar-w,268px)}`
   (later than the base and media rules, so it wins by order at equal specificity). The existing
   `.sidebar.closed{width:0}` keeps winning over the var rule by specificity, so open/close keeps
-  animating 0 ↔ the user's width. `.sidebar-inner` switches from fixed 268px to `width:inherit` so
-  the content tracks the user's width (the clip-not-squish trick only mattered for the animation;
-  during drag the transition is disabled on the aside via `.dragging{transition:none}`).
+  animating 0 ↔ the user's width. `.sidebar-inner` switches from fixed 268px to `width:100%` so
+  the content tracks the user's width without overflowing the panel (the clip-not-squish trick only
+  mattered for the animation; during drag the transition is disabled on the aside via
+  `.dragging{transition:none}`).
 - **S4 — Right cap.** During drag the width clamps at `Math.round(window.innerWidth * 0.7)`.
 - **S5 — Left minimum from the calendar, measured, not hardcoded.** On `pointerdown` the minimum is
   computed synchronously: `.sidebar-inner` horizontal padding (from computed style) + the calendar's
