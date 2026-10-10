@@ -61,3 +61,27 @@ Feature: Desktop CLI runtime
     Given a zoom level raised through ctrl+wheel steps
     When a fresh shell loads the persisted settings
     Then the level equals the last applied value within the bounded limits
+
+@portable
+  Scenario: The portable launcher relocates profile and graph into the deployment folder
+    Given a deployment folder holding the Linux runtime with an echo binary
+    When the Linux portable launcher starts from that folder
+    Then the runtime receives the deployment profile directory as its user data location
+    And the runtime receives the deployment data directory as its graph path
+
+@portable
+  Scenario: The shipped launcher carries no isolation-disabling option
+    Then the Linux portable launcher script refuses any sandbox-disabling option
+    And the Windows portable launcher script refuses any sandbox-disabling option
+
+@portable
+  Scenario: A missing runtime directory is refused with a non-zero exit
+    Given a deployment folder without a runtime
+    When the Linux portable launcher starts from that folder
+    Then the launcher fails with a non-zero exit naming the runtime path it expected
+
+@portable
+  Scenario: An unwritable data location is reported with the path it tried
+    Given the built Electron desktop client
+    When the packaged desktop scenario "graph path cannot be created" runs as the only selected test
+    Then its observable desktop contract passes

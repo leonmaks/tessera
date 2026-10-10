@@ -122,6 +122,63 @@ location;
 stale-owner recovery never steals a live pid (`packages/desktop-cli-runtime/src/editor-host.ts` recovery guard);
 revision rejection/rebase behavior in sync is untouched because no revisioned flow is touched.
 
+**D6 — the PRE freeze covers planning inputs only; a file this carrier is obliged to edit cannot live in the frozen
+map, and proves its pre-change state through Git instead.**
+Recorded during the booking pass, before any POST report existed. The booked PRE map
+(`evidence/pre-implementation-gate.json`, attempt 5) fingerprinted fourteen paths, three of which this carrier's own
+scope sections require it to change: `scripts/package-desktop.mjs` (task 4.2), `docs/DESKTOP.md` (task 4.6),
+`docs/DEPLOY-PORTABLE.md` (task 4.7). Machine re-measurement printed **four `STALE` lines and ten `MATCH` lines out of
+fourteen**: those three plus `docs/phase-control/CURRENT_PHASE.md`, whose own entry the standing rule rewrites at every
+`PHASE_STATUS` flip. Per-path booked-versus-measured digests are tabulated in
+`evidence/pre-review-attempts.md` under attempt 6 and are deliberately not duplicated here — this file is itself one of
+the fingerprinted paths, so a digest quoted inside it goes stale by being written.
+Because `--post` re-validates the PRE report (`scripts/phase-quality-gate.mjs:229`) and
+`docs/PHASE-QUALITY-GATES.md:94` admits no exception — «The machine gate recomputes every listed SHA-256 fingerprint. A
+stale report is FAIL» — the POST criterion was **ungreenable by construction**, the same defect class attempts 1 and 4
+rejected for other reasons. Reverting the three files is not available: tasks 4.2/4.6/4.7 demand their edits. Refreshing
+their entries in place is not chosen either, because rewriting a fingerprint until the gate stops complaining is exactly
+the alteration of review evidence that `AGENTS.md` forbids.
+
+Decision: the exclusion test is **a task of this carrier naming the file as an edit target** (plus the two entries the
+standing re-measure rule already covers), not mere membership in a scope section — scope sections admit
+`openspec/changes/add-sberos-portable-desktop/**` as a whole, so a scope-membership test would disqualify the very
+planning artifacts under review and leave a map that cannot satisfy the gate's non-empty requirement
+(`scripts/phase-quality-gate.mjs:156`). Under that test eleven entries stay: proposal, design, tasks, the delta spec,
+`evidence/pre-review-attempts.md`, `deploy/probe-sberos-linux.sh`, `deploy/Tessera.cmd`, `.gitattributes`,
+`scripts/phase-quality-gate.mjs`, `scripts/build-desktop.mjs`, `docs/phase-control/CURRENT_PHASE.md`; three are excluded.
+Four consequences follow, each checkable:
+
+1. **No equality claim against attempt 5 for surviving entries.** The correction itself rewrote `design.md`, `tasks.md`,
+   `evidence/pre-review-attempts.md` and the control record, so four of the eleven surviving entries necessarily differ
+   from their attempt-5 values. What is claimed instead is narrower: the map's values are captured by machine pass after
+   the last planning-set edit, and from that moment nothing may change them except the two entries the standing rule
+   re-measures.
+2. **`evidence/pre-review-attempts.md` survives the freeze only under a stated order of operations.** Review verdicts are
+   appended verbatim *before* fingerprints are captured — which is how attempts 1–5 were recorded — and the file is not
+   edited after its own booking. If any later step ever needs to change it, that is a task naming a frozen file as an
+   edit target, and the answer is to remove it from the map in a fresh booking, never to rewrite a digest in place.
+3. **Executing a frozen file is not editing it.** `deploy/probe-sberos-linux.sh` stays in the map although group 1 runs it
+   on the laptop; if the laptop run shows the instrument itself is wrong, fixing it requires a fresh re-booking first.
+4. **The three excluded files are proven by Git, not by hope.** `BASE_COMMIT`
+   `3afddf531f887c7ddf7c10cc38f1b9ad47450009` holds their pre-change bytes, and hashing those blobs reproduces the
+   attempt-5 values exactly (`evidence/pre-review-attempts.md`), so exclusion loses no auditability; task 4.2 additionally
+   froze the behavioral baseline that matters (`evidence/windows-baseline-manifest.md`, identical regular-file manifest
+   `894f064fbb8454ea74ac9b572edb1aa8402654b471ca6c8121cd463ad1733c1f`). They return to a fingerprint map in the POST
+   report, where implementation is finished and the comparison is meaningful.
+
+Process consequence, authorized verbatim by the operator as «Ремонт в объёме + свежий PRE (рекомендую)»
+(`evidence/operator-decisions-2026-10-10.md`, Decision 3): `PHASE_STATUS` returns to `PLANNING` for a fresh read-only
+re-booking of the corrected map, then goes back to `IMPLEMENTATION`. The sixth pass issued **PRE FAIL** with five
+mustFix — booked verbatim in `evidence/pre-review-attempts.md` — and none of them was edited away: they are corrections
+to criteria (a false measurement claim inside this decision, inconsistent entry counts, the self-referential findings
+file resolved by consequence 2 above, the `-g "unwritable"` selector that matched no spec, and a drifted line citation in
+task 5.5). The seventh fresh read-only pass re-measured each of those five repairs and issued **PRE PASS** with
+`mustFix: (none)` and four advisories, every one of them folded into the artifacts before a single digest was captured;
+its verdict is booked verbatim in `evidence/pre-review-attempts.md` under attempt 7. Attempt 5's PASS stays on record
+untouched — byte-for-byte in `evidence/pre-implementation-gate-attempt5-pass.md`, since the canonical report path holds
+only the newest booking — the mustFix history of attempts 1–4 and 6 is unchanged, and the implementation already in the
+working tree was disclosed to that reviewer as existing work whose approval is not what the pass was asked about.
+
 ## Risks / Trade-offs
 
 - Missing runtime libraries on a hardened desktop (no `libnss3`, `libgbm`, `libgtk-3`, …) → probe reports each loader

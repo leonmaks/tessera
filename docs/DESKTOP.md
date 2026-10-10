@@ -12,6 +12,12 @@ For distribution: `pnpm package:desktop` produces:
 
 Extract the entire ZIP before running `Tessera.exe`; the EXE needs its neighboring Electron resources. The distribution contains its own Node/Chromium runtime and works offline. It is unsigned, has no installer or automatic updater, and Windows may display an unsigned-app warning. Only Windows x64 is qualified here. Packaging uses Windows `tar.exe`; it reuses the Electron cache only after checking the archive against the installed package's SHA-256 checksum. The ZIP is not self-locating: launch it through `deploy/Tessera.cmd` to keep the profile and the graph inside one folder, which is also the deployment route for a machine where the user has no admin rights — see [docs/DEPLOY-PORTABLE.md](DEPLOY-PORTABLE.md).
 
+`node scripts/package-desktop.mjs --platform linux --arch x64` packs the same `dist/desktop` output into
+`dist/releases/Tessera-linux-x64.tar.gz`, started with `deploy/Tessera.sh`. The positional shorthand
+`node scripts/package-desktop.mjs linux-x64` selects the same target; the flag form is the one documented everywhere else.
+That target is documented in [docs/DEPLOY-SBEROS.md](DEPLOY-SBEROS.md), including which of its steps have actually been
+executed on a Linux host; nothing here claims a second qualified platform.
+
 ## Data and editing
 
 Desktop defaults to Electron's user-data directory, normally `%APPDATA%/Tessera/graphs/default/graph.sqlite`. Use **Файл → Расположение данных** for the actual path. `TESSERA_GRAPH_PATH` explicitly selects another graph; `TESSERA_USER_DATA` selects a separate application profile (useful for testing). Relative graph overrides resolve against the launch directory, so prefer absolute paths. Default data is independent of launch directory.

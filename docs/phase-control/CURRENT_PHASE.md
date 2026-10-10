@@ -566,8 +566,10 @@ ACTIVE_PHASE: 11
 # implementation or whether the stage is handed to the prescribed class. That question is raised, not assumed away.
 # PHASE_STATUS: IMPLEMENTATION — add-sberos-portable-desktop records a green PRE lifecycle. Five fresh read-only
 # attempts were run and only the fifth passed: attempts #1–#4 returned PRE FAIL (four/two/one/one mustFix items) and
-# booked nothing, every repair landed inside this carrier's scope, and no report was edited after booking
-# (evidence/pre-review-attempts.md keeps all four FAIL verdicts verbatim). After the last artifact fold,
+# booked nothing, every repair landed inside this carrier's scope, and no report was edited after booking.
+# evidence/pre-review-attempts.md quotes attempts #2–#4 verbatim and records attempt #1 by its demands and the repairs
+# they produced, because that first report was delivered in session and never written to a file — a gap stated there
+# rather than papered over. After the last artifact fold,
 # openspec/changes/add-sberos-portable-desktop/evidence/pre-implementation-gate.json was booked with reviewerVerdict
 # "PRE PASS", mustFix [], nine preconditions, reviewAttempt 5 and reviewedArtifacts whose SHA-256 values were computed
 # mechanically from the reviewed bytes by a node pass over the files themselves — no hand-transcribed hex anywhere.
@@ -598,6 +600,41 @@ ACTIVE_PHASE: 11
 # if one ever becomes available here. On evidence the operator selected «Запущу probe сейчас и пришлю отчёт», so
 # groups 2–5 proceed branch-independently while tasks 1.1–1.3 wait for the laptop report; until that report is booked,
 # no document may state which sandbox branch SberOS gets, and the POST review stays a separate fresh read-only pass.
+# Attempt 6 re-booking (2026-10-10, design D6). The attempt-5 frozen map included three files that this carrier's own
+# scope sections oblige it to edit — scripts/package-desktop.mjs (task 4.2), docs/DESKTOP.md (task 4.6),
+# docs/DEPLOY-PORTABLE.md (task 4.7) — and since --post re-validates the PRE report
+# (scripts/phase-quality-gate.mjs:229) with no exception for stale digests (docs/PHASE-QUALITY-GATES.md:94), the POST
+# criterion was ungreenable by construction: three stale-fingerprint findings for every possible implementation. The
+# measured digests, the two rejected repairs (revert the required edits; overwrite the hex in the report that grants
+# permission) and the BASE_COMMIT hash proof are booked in evidence/pre-review-attempts.md under attempt 6, with the
+# operator authorization quoted verbatim («Ремонт в объёме + свежий PRE (рекомендую)»). PHASE_STATUS is therefore returned
+# to PLANNING for one fresh read-only pass over the corrected planning set. This is a control-record repair, not a
+# restart, and the reviewer is told so: groups 2–5 are already implemented and measured on disk (deploy/Tessera.sh, the
+# --platform/--arch packaging parameter, tests/unit/portable-launchers.test.ts,
+# tests/bdd/steps/portable-desktop.steps.ts, the extra tests/desktop/client.spec.ts case, docs/DEPLOY-SBEROS.md), that
+# work is disclosed as existing and is not what this pass approves; attempts 1–5 and their mustFix history stay untouched,
+# and attempt 5's PASS remains on record as superseded rather than erased. While the status reads PLANNING, booking work
+# continues (evidence files, the ledger row, tasks §2–§5 ticks) and no new production surface is opened beyond the
+# carrier. After attempt 6 issues PRE PASS, the status returns to IMPLEMENTATION and only tasks.md plus this record's own
+# map entries are re-measured by machine pass.
+# Attempt 7 booking and the return to IMPLEMENTATION (2026-10-10, design D6, tasks 8.4/8.5). The seventh fresh
+# read-only pass re-measured all five attempt-6 repairs and issued PRE PASS with an empty mustFix list and four
+# advisories, every one folded into the artifacts before a single digest was captured; its verdict is booked verbatim
+# in openspec/changes/add-sberos-portable-desktop/evidence/pre-review-attempts.md under attempt 7, and the superseded
+# attempt-5 PASS is retained byte-for-byte in …/evidence/pre-implementation-gate-attempt5-pass.md because the gate
+# reads only the canonical report path. The corrected freeze holds eleven fingerprints instead of fourteen:
+# scripts/package-desktop.mjs (task 4.2), docs/DESKTOP.md (task 4.6) and docs/DEPLOY-PORTABLE.md (task 4.7) left the
+# map, and their pre-change bytes are proven by BASE_COMMIT blobs that hash exactly to the attempt-5 values —
+# re-measured during the booking pass: 1628 B 39853f38…, 5956 B b535c580…, 8510 B 42bec7ba… Machine facts of that
+# pass: `node scripts/phase-quality-gate.mjs --pre` printed GATE_STATUS: PASS while this record still read PLANNING;
+# deliberately rewriting one of the eleven digests (.gitattributes -> sixty-four zeroes) made it print
+# GATE_STATUS: FAIL with `stale fingerprint for .gitattributes` and exit 1, and restoring the bytes byte-identically
+# brought PASS back, so the freeze still bites on a single altered value. Four of the eleven entries intentionally
+# differ from their attempt-5 digests (design.md, tasks.md, evidence/pre-review-attempts.md and this record), which is
+# exactly what design D6 consequence 1 states instead of claiming equality. This flip is the standing-rule edit it
+# describes; afterwards only this record's and tasks.md's map entries were re-measured by machine pass, per the
+# ordering rule in docs/PHASE-QUALITY-GATES.md:98. Nothing about the flip changes scope or claims: groups 1 and 6
+# stay blocked on the operator's laptop probe report, and SberOS Linux x86_64 qualification stays unclaimed.
 PHASE_STATUS: IMPLEMENTATION
 # Closed 2026-10-10: add-journal-and-pages-navigation ran its full lifecycle under the Phase 04 policy — red
 # baseline c86c5ed, production 9e6af1c053c312341d41679a0de5976f43e96236, tasks §1–§5 all evidenced in

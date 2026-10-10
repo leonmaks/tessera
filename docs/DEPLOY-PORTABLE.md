@@ -109,7 +109,8 @@ the default profile was ever used, `%APPDATA%\Tessera`.
   `dist/releases/Tessera-win32-x64.zip` is 159 073 414 bytes.
 - The packaged bundle carries the current editor: `blockNavigation` with `Mod-Home`/`Mod-End` and the
   logical-caret mapper are present in the minified renderer under both `dist/desktop/web` and
-  `dist/releases/Tessera-win32-x64/resources/app/dist/desktop/web`, which is how staleness of an old
+  `dist/releases/Tessera-win32-x64/resources/app/web` (the packager puts the contents of `dist/desktop`
+  into `resources/app`, so the renderer lands in `resources/app/web`), which is how staleness of an old
   ZIP gets caught.
 - `deploy/Tessera.cmd` was exercised in a throwaway directory. Without a sibling `Tessera-win32-x64`
   it prints `Tessera.exe is missing: extract the whole Tessera-win32-x64 folder next to this file.`

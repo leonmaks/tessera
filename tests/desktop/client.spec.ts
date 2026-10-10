@@ -1,5 +1,5 @@
 import { test, expect, _electron as electron, type Page } from '@playwright/test';
-import { mkdtempSync, existsSync, readFileSync, mkdirSync, cpSync } from 'node:fs';
+import { mkdtempSync, existsSync, readFileSync, mkdirSync, writeFileSync, cpSync } from 'node:fs';
 import { spawn } from 'node:child_process';
 import { createRequire } from 'node:module';
 import { randomUUID } from 'node:crypto';
@@ -202,6 +202,21 @@ test('startup failure: unavailable graph displays an error, never saved', async 
   const app = await launchApp(profile, { TESSERA_GRAPH_PATH: invalid });
   try { const page = await app.firstWindow(); await expect(page.getByRole('alert')).toBeVisible(); await expect(page.getByRole('status')).toHaveText('Не сохранено'); }
   finally { await cleanup(app); }
+});
+
+test('startup failure: graph path cannot be created because its parent is a regular file (unwritable location)', async () => {
+  // A no-administrator laptop hits this for real when the chosen folder is read-only or occupied by
+  // a file: creating the parent directory fails without any privilege involved, so the client has to
+  // name the path it tried instead of quietly opening a graph somewhere else.
+  const profile = mkdtempSync(join(tmpdir(), 'tessera-blocked-'));
+  const blocker = join(profile, 'blocked.sqlite'); writeFileSync(blocker, 'not a directory');
+  const app = await launchApp(profile, { TESSERA_GRAPH_PATH: join(blocker, 'nested', 'graph.sqlite') });
+  try {
+    const page = await app.firstWindow();
+    await expect(page.getByRole('alert')).toContainText(blocker);
+    await expect(page.getByRole('status')).toHaveText('Не сохранено');
+    expect(existsSync(join(profile, 'graphs'))).toBe(false);
+  } finally { await cleanup(app); }
 });
 
 test('ownership: second process activates original instance without another writer', async () => {
