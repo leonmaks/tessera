@@ -1,7 +1,18 @@
+import { isFirstPartyPath } from '@tessera-ts/domain';
+
+// D4 (add-journal-and-pages-navigation): renderer trust is exactly the closed route table. This is
+// the same predicate the request handler serves from, because three consumers read it — the close
+// handshake, the window navigation guard and Markdown export trust — so a hand-written copy of the
+// path rule would let the shell serve an address whose renderer is not trusted (no clean exit, no
+// export) or trust an address it never serves. A fragment is still not part of the decision, and a
+// query is still refused outright.
+export { resolveShellRequest } from './shell-routes.js';
+export type { ShellRequest } from './shell-routes.js';
+
 export function trustedRenderer(raw: string, mainFrame: boolean): boolean {
   try {
     const url = new URL(raw);
-    return mainFrame && url.protocol === 'tessera:' && url.hostname === 'app' && !url.port && !url.username && !url.password && (url.pathname === '/' || url.pathname === '/index.html') && !url.search;
+    return mainFrame && url.protocol === 'tessera:' && url.hostname === 'app' && !url.port && !url.username && !url.password && isFirstPartyPath(url.pathname) && !url.search;
   } catch { return false; }
 }
 // add-autosave-session-restore-zoom D2: edits are persisted automatically and the close path

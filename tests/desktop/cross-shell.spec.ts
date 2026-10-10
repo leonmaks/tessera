@@ -98,15 +98,17 @@ async function scenario(page: Page) {
   await page.getByRole('textbox', { name: 'Название новой страницы' }).fill('Destination');
   await page.getByRole('button', { name: 'Создать страницу' }).click();
   await expect(page.getByRole('textbox', { name: 'Название страницы', exact: true })).toHaveValue('Destination');
-  await page.getByRole('navigation').getByRole('button', { name: 'Parity' }).click();
+  // add-journal-and-pages-navigation (2.7): in both shells the navigator's address carrier is a real
+  // link now; the compared intents and every assertion below are unchanged.
+  await page.getByRole('navigation').getByRole('link', { name: 'Parity' }).click();
   await page.getByRole('button', { name: 'Выбрать блок', exact: true }).first().click();
   await page.getByRole('combobox', { name: 'Переместить на страницу' }).selectOption({ label: 'Destination' });
   await expect(rows(page)).toHaveCount(0);
 
   // Search intent: the filtered list narrows AND the located page really lands the moved block.
   await page.getByRole('textbox', { name: 'Поиск' }).fill('again');
-  await expect(page.getByRole('navigation').getByRole('button')).toHaveCount(1);
-  await page.getByRole('navigation').getByRole('button').first().click();
+  await expect(page.getByRole('navigation').getByRole('link')).toHaveCount(1);
+  await page.getByRole('navigation').getByRole('link').first().click();
   await expect(rows(page)).toHaveCount(2);
   await expect(block(page)).toContainText('Hello orld');
 

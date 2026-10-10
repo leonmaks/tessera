@@ -76,6 +76,7 @@ Feature: Journal navigation views are derived from block attachment and one name
     Given an empty local editor graph
     And an ordinary page titled "2026-10-26" holding a block "Обычная запись"
     And a journal day "2026-10-26" with the root blocks "Запись дня"
+    When the journal feed is read
     Then the ordinary page "2026-10-26" and the journal day "2026-10-26" are distinct live pages
     And the ordinary-page navigator omits every journal day
     And the journal feed lists only journal days

@@ -99,7 +99,9 @@ test('pages navigate, rename, search text, select and move blocks, and export', 
   await page.getByRole('button', { name: 'Выбрать блок', exact: true }).click();
   await page.getByRole('combobox', { name: 'Переместить на страницу' }).selectOption({ label: title });
   await expect(page.locator('[data-block]')).toHaveCount(0);
-  await page.getByRole('navigation').getByRole('button', { name: title, exact: false }).first().click();
+  // add-journal-and-pages-navigation (2.7): the navigator carrier became a real address link, so the
+  // same step clicks a link instead of a button; the clicked target and every assertion are unchanged.
+  await page.getByRole('navigation').getByRole('link', { name: title, exact: false }).first().click();
   await expect(block(page)).toContainText('Уникальная заметка');
   const heading = page.getByRole('textbox', { name: 'Название страницы', exact: true });
   await heading.fill(`${title} renamed`); await heading.press('Enter');
@@ -110,7 +112,7 @@ test('pages navigate, rename, search text, select and move blocks, and export', 
   expect(downloaded.suggestedFilename()).toBe(`${title} renamed.md`);
   expect(await readFile((await downloaded.path())!, 'utf8')).toBe(`# ${title} renamed\n\n- Уникальная заметка\n`);
   await page.getByRole('textbox', { name: 'Поиск' }).fill('Уникальная');
-  await expect(page.getByRole('navigation').getByRole('button')).toHaveCount(1);
+  await expect(page.getByRole('navigation').getByRole('link')).toHaveCount(1);
 });
 
 test('multi-select deletion is reversible and the editor fits desktop and mobile', async ({ page }) => {

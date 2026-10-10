@@ -211,39 +211,71 @@ env-gate, а не как совместимость.
 
 ## 2. Причина зафиксирована, минимальная правка (D1–D8)
 
-- [ ] 2.1 `packages/domain/src/routes.ts` — закрытое `AppRoute`, `parseRoute`, `hrefFor`,
+- [x] 2.1 `packages/domain/src/routes.ts` — закрытое `AppRoute`, `parseRoute`, `hrefFor`,
       `isFirstPartyPath`, общая проверка канонической даты; реэкспорт в
       `packages/domain/src/index.ts`. Никаких browser-глобалов и реактивных импортов.
       Verify: `pnpm test tests/unit/app-routes.test.ts`; `pnpm check:boundaries`
-      Замер:
-- [ ] 2.2 `packages/desktop-cli-runtime/src/shell-routes.ts` — чистый резолвер
+      Замер: `pnpm test tests/unit/app-routes.test.ts` → `Test Files 1 passed (1)`,
+      `Tests 9 passed (9)`; `pnpm check:boundaries` → `Architecture boundaries: OK`. Дата в маршруте
+      проверяется календарно (`2026-02-30`, `2026-13-45` отвергаются — строже формы протокола), UUID —
+      тем же `z.uuid()`, что и `editor-protocol.ts:3`; регистр значим (`/Journal`, `/PAGES` отвергаются),
+      один хвостовой слэш нормализуется. Транскрипт — `evidence/implementation-run-2026-10-10.md` (§2).
+- [x] 2.2 `packages/desktop-cli-runtime/src/shell-routes.ts` — чистый резолвер
       «ассет или маршрут» с сохранением теперешней защиты от обхода каталога;
       `desktop-policy.ts::trustedRenderer` вызывается к той же грамматике;
       `apps/desktop/src/main.ts::protocol.handle` отдаёт `index.html` по маршруту с теми же CSP
       и `X-Content-Type-Options`.
       Verify: `pnpm test tests/unit/desktop-policy-close-bounds-zoom.test.ts`;
       `pnpm test tests/unit/desktop-lifecycle.test.ts`
-      Замер:
-- [ ] 2.3 `apps/web/src/router.ts` — `navigate(route)`, подписка на `popstate`, делегированный
+      Замер: совместный прогон трёх файлов → `Test Files 3 passed (3)`, `Tests 24 passed (24)`
+      (`app-routes` 9, `desktop-lifecycle` 3, `desktop-policy-close-bounds-zoom` 12); закреплённые
+      красной базой `:82`/`:83` и `desktop-lifecycle.test.ts:4` не изменялись и прошли. Резолвер
+      наружу отдаётся через уже публичный подпуть `…/desktop-policy`: карта `exports` пакета
+      `desktop-cli-runtime` вне `IMPLEMENTATION_SCOPE`, поэтому новая запись в ней была бы тихим
+      расширением scope. `protocol.handle`: любой адрес с query отвергается до ветвей, маршрут
+      получает собранный `index.html` с теми же `Content-Security-Policy` и `nosniff`, неизвестный
+      путь остаётся ошибкой (`404`), а не документом. Desktop-подтверждение — задача 3.3.
+- [x] 2.3 `apps/web/src/router.ts` — `navigate(route)`, подписка на `popstate`, делегированный
       перехват кликов только для внутренних левых кликов без модификаторов; замена hash-источника
       `pageId` на разрешение маршрута (D8) с сохранением settle-последовательности и правил
       кандидатуры пустого дня.
       Verify: `pnpm test:e2e navigation.spec.ts`; `pnpm test:e2e stale-session.spec.ts`
-      Замер:
-- [ ] 2.4 Экраны ленты и виртуального дерева `/journal` и `/journal/<дата>` (D6): селектор
+      Замер: `pnpm test:e2e navigation.spec.ts --reporter=line --workers=1` → `9 passed (16.1s)`;
+      `pnpm test:e2e stale-session.spec.ts --reporter=line --workers=1` → `1 passed (6.1s)`.
+      Hash-источник заменён подпиской на `popstate` (`subscribeRoutes`), при любой смене адреса
+      открытая правка закрывается через тот же settle-маршрут; кандидат пустого дня и курсор
+      календаря привязаны к `addressedUuid` — то есть к странице, которую адрес действительно
+      разрешил, а не к списку снапшота.
+- [x] 2.4 Экраны ленты и виртуального дерева `/journal` и `/journal/<дата>` (D6): селектор
       непустых дней по убыванию даты, обход дерева через существующий `collect()` со свёрнутыми
       узлами, ссылки вида `/journal/<дата>`.
       Verify: `pnpm test:bdd --tags @journal-navigation`; `pnpm test:e2e navigation.spec.ts`
-      Замер:
-- [ ] 2.5 Ветка `/pages` и `/pages/<uuid>` (D7) + разделение сайдбара: секция `СТРАНИЦЫ` и её
+      Замер: `pnpm test:bdd --tags @journal-navigation` → `16 scenarios (16 passed)`,
+      `108 steps (108 passed)`; `pnpm test:e2e navigation.spec.ts --reporter=line --workers=1` →
+      `9 passed (16.1s)`. Селектор дня — `journalDate !== undefined` (замер `journal.open` дал ровно
+      одну страницу с этим полем и исходный `pages.length === 0`), сортировка дней — `date.localeCompare`
+      по убыванию, обход — `sortedChildren`/`treeUnder` поверх тех же `parent`+`order` из снапшота,
+      чем `collect()` воркера (`packages/graph-worker/src/block-query-service.ts:11-33`), с
+      пропусками потомков свёрнутых узлов; ссылка дня собирается `hrefFor` и ничем иным.
+      Транскрипты — `evidence/implementation-run-2026-10-10.md` (§2.3–2.6).
+- [x] 2.5 Ветка `/pages` и `/pages/<uuid>` (D7) + разделение сайдбара: секция `СТРАНИЦЫ` и её
       счётчик считают только реальные страницы (поисковый список остаётся списком — меняется его
       множество, а не алгоритм сопоставления), переход после создания строится по сорту страницы,
       разрешённой в пост-командном снапшоте (день → `/journal/<дата>`, реальная страница →
       `/pages/<uuid>`; при коллизии заголовка с днём — объяснение без смены адреса, D5), календарь
       ведёт в `/journal/<дата>`, первая секция breadcrumb следует за веткой («Журнал» / «Страницы»).
       Verify: `pnpm test:e2e navigation.spec.ts`; `pnpm test:bdd --tags @journal-navigation`
-      Замер:
-- [ ] 2.6 Состояние «Страница не найдена» для нерезолвляющегося маршрута без молчаливой
+      Замер: `9 passed (16.1s)` и `16 scenarios (16 passed)` соответственно (транскрипты — §2.3–2.6).
+      Счётчик сайдбара — `realPages.length`, поисковый список фильтрует то же `realPages` прежним
+      подстроечным сопоставлением; маршрут после создания выводится из пост-командного снапшота
+      (`routeOfPage` читает `client.snapshot().pages`, то есть множество после `page.create`/
+      `journal.open`, а не предположение формы); коллизия обрабатывается без молчаливой переписки:
+      адрес остаётся, показывается explanation-панель со ссылкой `/journal/<дата>` — прогон
+      «a journal day UUID under the ordinary page address explains itself without showing the day».
+      Побочная находка интегрирована здесь же: сайдбар сжимал `nav` до 19 px и последние ссылки
+      были некликабельны (`elementFromPoint` центра последней ссылки — `FOOTER`), починено минимально
+      в `apps/web/src/style.css` с замером до/после (`19 px → 180 px`, клик прошёл).
+- [x] 2.6 Состояние «Страница не найдена» для нерезолвляющегося маршрута без молчаливой
       переписки адреса (D8, Отказоустойчивость): адресная форма реальной страницы с UUID дня
       журнала даёт объяснение со ссылкой на `/journal/<дата>` и не показывает содержимое дня;
       убрана резервная выборка `state.pages.find(p => p.uuid === pageId) ?? state.pages[0]`
@@ -251,8 +283,17 @@ env-gate, а не как совместимость.
       Второе является наблюдаемым изменением поведения и зарегистрировано в proposal Impact и в
       сценарии «Listing screen is not replaced by some page».
       Verify: `pnpm test:e2e navigation.spec.ts`
-      Замер:
-- [ ] 2.7 Перенос носителя адреса в существующих e2e-наборах, где hash был способом навигации:
+      Замер: `9 passed (16.1s)`; закреплена связка прогонов «a journal day UUID under the ordinary
+      page address explains itself without showing the day» (объяснение + ссылка на адрес дня,
+      `[data-block]` отсутствует), «a canonical date without a day and a non-canonical date both
+      resolve to nothing and write nothing» (ни одного нового блока/страницы в снапшоте после захода
+      на адрес) и «an address without a page draws the listing instead of some page» (пустой график →
+      `/journal` даёт экран ленты с нулём дней, а не редактор произвольной страницы). Резервная
+      выборка `?? state.pages[0]` удалена: страница существует только как разрешение адреса, а
+      кандидат очистки пустого дня и курсор календаря берутся из `addressedUuid`; затронутые
+      закрепленные эффекты проверены отдельно — `stale-session.spec.ts` `1 passed (6.1s)` и
+      `session-restore.spec.ts` в связке `13 passed (41.5s)`. Транскрипты — §2.3–2.6.
+- [x] 2.7 Перенос носителя адреса в существующих e2e-наборах, где hash был способом навигации:
       `tests/e2e/journal.spec.ts:474` (с комментарием `:472` про запасной вариант на первой
       странице) и `tests/e2e/session-restore.spec.ts:243`, `:262`. Меняются только шаги перехода
       (переход по маршруту вместо записи hash) и, где ожидание опиралось на резервную выборку
@@ -260,25 +301,73 @@ env-gate, а не как совместимость.
       курсе календаря, формате даты или восстановлении сессии не ослабляется и не удаляется.
       Расхождение ожидания после переноса = STOP и корневой анализ вместо правки ожидания.
       Verify: `pnpm test:e2e journal.spec.ts`; `pnpm test:e2e session-restore.spec.ts`
-      Замер:
+      Замер: `pnpm test:e2e journal.spec.ts …` → `16 passed (55.1s)`;
+      `pnpm test:e2e session-restore.spec.ts …` → `4 passed (24.8s)`; оба набора зелёные и в составе
+      финального полного прогона (§3.4). Hash-шаги заменены адресами: в `journal.spec.ts` —
+      `page.goto('/journal')` + `.journal-feed` + `[data-block]` = 0 вместо записи несуществующего
+      hash (ожидание «не кандидат» стало прямым наблюдением экрана списка), в `session-restore.spec.ts`
+      — открытие дня `/journal/<дата>` и уход кликом по ссылке `/pages/<uuid>` без перезагрузки.
+      Счётчик фоновой транзакции в `journal.spec.ts` пересчитан по `journalDate === undefined`
+      (реальные страницы): инвариант «ровно одна принятая фоновая транзакция» не изменился.
+      За пределами перечисленных файлов перенос затронул ещё два места, и оба — только носитель:
+      роль локатора навигатора `button` → `link` в `working-editor.spec.ts:104`,`:115` и
+      `cross-shell.spec.ts:103`,`:110`,`:111`. Отдельно зафиксировано расхождение ожидания
+      (`session-restore.spec.ts › selection and expanded block survive reload`): корневой анализ
+      вместо правки ожидания дал дефект теста-носителя (проверка «ключ существует» вместо проверки
+      содержимого при закрепленном дебаунсе ~300 мс), замер — `evidence/implementation-run-2026-10-10.md`
+      (§3.0); четыре assert восстановлены дословно, ожидание усилено.
 
 ## 3. Соседние suites против регрессии
 
-- [ ] 3.1 Закреплённые сценарии пустого дня и курса календаря без правок ожиданий: шесть
+- [x] 3.1 Закреплённые сценарии пустого дня и курса календаря без правок ожиданий: шесть
       сценариев `A journal day without blocks is removed when the user leaves it` и четыре
       `The journal calendar marks the open journal day`, плюс формат даты журнала.
       Verify: `pnpm test:e2e journal.spec.ts`; `pnpm test:e2e block-settle.spec.ts`
-      Замер:
-- [ ] 3.2 Автосохранение, восстановление сессии, zoom и границы редактирования.
+      Замер: `pnpm test:e2e journal.spec.ts --reporter=line --workers=1` на итоговом дереве →
+      `16 passed (1.6m)`, exit 0 (первый изолированный прогон после §2.7 давал `16 passed (55.1s)`);
+      тот же файл зелёный и в финальном полном прогоне (`1 skipped`, `56 passed (5.2m)`). Ожидания
+      не правились: дифф `tests/e2e/journal.spec.ts` содержит только перенос носителя перехода
+      (задача 2.7) и пересчёт счётчика по `journalDate === undefined`. Второе имя файла в Verify-строке
+      в репозитории отсутствует — settle-контракт живёт в BDD-носителе, снят напрямую:
+      `pnpm test:bdd --tags @block-settle` → `4 scenarios (4 passed)`, `31 steps (31 passed)`.
+      Соответствие шести/четырёх/трёх сценариев main-спеки конкретным прогонам разобрано построчно
+      (`evidence/…implementation-run-2026-10-10.md`, §3.5 вместе с «Уточнением к букве шага»); там же
+      отмечено, что Verify-строка — опечатка самого этого change, а не дыра покрытия.
+- [x] 3.2 Автосохранение, восстановление сессии, zoom и границы редактирования.
       Verify: `pnpm test:e2e autosave.spec.ts`; `pnpm test:e2e session-restore.spec.ts`;
       `pnpm test:e2e zoom.spec.ts`; `pnpm test:e2e rich-save-boundary.spec.ts`
-      Замер:
-- [ ] 3.3 Полный desktop-набор, включая упакованный рестарт и изоляцию рендерера.
+      Замер: совместный изолированный прогон четырёх файлов (+`editor.spec.ts`) →
+      `1 skipped`, `22 passed (2.0m)`, exit 0; отдельно `session-restore.spec.ts` ранее давал
+      `4 passed (24.8s)` (§2.7), и все четыре файла зелёные в финальном полном прогоне
+      (`1 skipped`, `56 passed (5.2m)`). Единственный пропуск — предсуществующий `test.fixme`
+      `editor.spec.ts › @phase-07 backlink panel…`, пропускавшийся и в красной базе. Ослаблений нет:
+      единственная правка в этих файлах — усиление wait'а в `session-restore.spec.ts:131-145` при
+      дословно восстановленных assert (корневой анализ — §3.0). Транскрипты — §3.5.
+- [x] 3.3 Полный desktop-набор, включая упакованный рестарт и изоляцию рендерера.
       Verify: `pnpm build:desktop` затем `pnpm test:desktop`
-      Замер:
-- [ ] 3.4 unit/property + статические проверки.
+      Замер: `pnpm build:desktop` → `dist/desktop/web/index.html 0.34 kB`,
+      `assets/index-YUf6Jxmr.css 9.41 kB`, `assets/index-cZnB8tMR.js 716.98 kB` (вторая сборка, уже
+      с фиксом close-пути); `pnpm test:desktop --reporter=line --workers=1` → `24 passed (1.4m)` —
+      включая изоляцию рендерера, упакованный рестарт `packaged: offline restart from path with
+      spaces preserves UUIDs and revision`, оба `ownership:`-прогона, `cross-shell:`-дифференциал и
+      три `route:`-прогона задачи 1.5. Первый прогон после §2 давал `7 failed, 17 passed (3.4m)`:
+      шесть провалов — закреплённый контракт «desktop restores … last opened page» перестал
+      маскироваться резервной выборкой первой страницы (замер: путь выхода Electron не доходит до
+      `pagehide`-писателя, `session=null` после закрытия без паузы), исправлено production-правкой
+      `apps/web/src/main.tsx:457` (`persistSessionImmediate()` в подтверждённом пути закрытия), и
+      один — носитель навигатора. Замеры до/после и разбор — `evidence/…implementation-run-2026-10-10.md`
+      (§3.3).
+- [x] 3.4 unit/property + статические проверки.
       Verify: `pnpm test`; `pnpm typecheck`; `pnpm check:boundaries`; `pnpm check:specs`
-      Замер:
+      Замер (все четыре — поверх итогового дерева, после правки close-пути из §3.3):
+      `pnpm test` → `Test Files  1 failed | 102 passed (103)`, `Tests  1 failed | 390 passed (391)`,
+      `Duration 181.98s`; единственный провал —
+      `tests/parity/parser-references.test.ts > executes the same parser fixture against the pinned
+      upstream provider`, `Error: UPSTREAM_PARSER_ORACLE_MISSING` (стоящий env-блокер, см. 5.1;
+      состав провала совпадает с красной базой §1.6 и с прогоном 186.89s до последней правки).
+      `pnpm typecheck` (`tsc -p tsconfig.json --noEmit`) → exit 0 без вывода;
+      `pnpm check:boundaries` → `Architecture boundaries: OK`;
+      `pnpm check:specs` → `Specs: OK (21 capabilities)`. Транскрипты — §3.4/§3.5.
 
 ## 4. Доказательства и документы
 
@@ -298,9 +387,20 @@ env-gate, а не как совместимость.
 
 ## 5. Parity-граница, полная проверка, гейты и архив
 
-- [ ] 5.1 Parity-прогон с честной фиксацией среднего блокера (ослабления ожиданий нет).
+- [x] 5.1 Parity-прогон с честной фиксацией среднего блокера (ослабления ожиданий нет).
       Verify: `pnpm test:parity`
-      Замер:
+      Замер: `pnpm test:parity --reporter=dot` → `Test Files  1 failed | 16 passed (17)`,
+      `Tests  1 failed | 35 passed (36)` (9.14s; переснято поверх итогового дерева — тот же состав,
+      `Duration 9.04s`). Единственный провал —
+      `tests/parity/parser-references.test.ts > executes the same parser fixture against the pinned
+      upstream provider` с `Error: UPSTREAM_PARSER_ORACLE_MISSING` — стоящий env-блокер Phase 03
+      (операторское исключение в `docs/VERIFICATION-LEDGER.md`, черновик `restore-parser-oracle`);
+      тест не помечен skipped, его assert не редактировался, дерева под `packages/parser`,
+      `packages/references` и `tests/parity` change не касается вообще. Ближайшие настоящие
+      upstream-execution-строки (`tasks-journals`, `properties-classes`, `query-engine`) прошли без
+      правок; новых parity-доказательств этот change не производит и не заявляет (route-грамматика —
+      продуктовое решение, граница зафиксирована в реестре), `docs/COMPATIBILITY-MATRIX.md` не
+      тронута. Транскрипт — `evidence/implementation-run-2026-10-10.md` (§3.4).
 - [ ] 5.2 Полная проверка.
       Verify: `pnpm verify`
       Замер:

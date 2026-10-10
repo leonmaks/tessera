@@ -3,9 +3,12 @@ import { createRoot } from 'react-dom/client';
 import { createEditorClient } from '@tessera-ts/graph-client';
 import type { EditorCommand, EditorReply, EditorSnapshot } from '@tessera-ts/graph-client';
 import { RichBlockEditor, type RichEditorInstance } from '@tessera-ts/editor-ui';
-import { documentToPlainText, plainTextToDocument, richDocumentSchema } from '@tessera-ts/domain';
+import { documentToPlainText, hrefFor, parseRoute, plainTextToDocument, richDocumentSchema } from '@tessera-ts/domain';
+import type { AppRoute } from '@tessera-ts/domain';
 import { createAutosaveScheduler } from './autosave.js';
 import { canonicalizeEditorDocument } from './draft-boundary.js';
+import { currentPath, goTo, replaceRoute, routedLinkClick, subscribeRoutes } from './router.js';
+import { journalDateOf, journalFeed, ordinaryPages, sortedChildren, treeUnder } from './journal-views.js';
 import { SESSION_KEY, decodeSession, encodeSession, filterSession } from './session.js';
 import type { SessionPayload } from './session.js';
 import { SETTINGS_KEY, decodeSettings, encodeSettings, nextZoom } from './settings.js';
@@ -49,7 +52,10 @@ const sameDocument = (a: unknown, b: unknown): boolean =>
 
 function App() {
   const state = useSyncExternalStore(client.subscribe, client.snapshot);
-  const [pageId, setPageId] = useState(location.hash.slice(1));
+  // D4 (add-journal-and-pages-navigation): the address is the source of "what is open". The snapshot
+  // of the store is the pathname string, so React never compares route objects.
+  const path = useSyncExternalStore(subscribeRoutes, currentPath);
+  const route = parseRoute(path);
   const [ready, setReady] = useState(false);
   const [error, setError] = useState('');
   const [busy, setBusy] = useState(false);
@@ -63,6 +69,9 @@ function App() {
     try { const value: unknown = JSON.parse(localStorage.getItem('tessera.collapsed') || '[]'); return new Set(Array.isArray(value) ? value.filter((v): v is string => typeof v === 'string') : []); } catch { return new Set(); }
   });
   const [maxBlock, setMaxBlock] = useState<string | undefined>();
+  // D5: set when a creation on the pages branch resolved onto a journal day (the title was already
+  // held by that date) — the branch keeps its address and explains the reuse instead of crossing over.
+  const [namespaceNotice, setNamespaceNotice] = useState<{ date: string } | undefined>();
   // Unsaved rich documents (view state) per block until Ctrl+Enter/blur commits them.
   const pending = useRef(new Map<string, unknown>());
   const [dirtyCount, setDirtyCount] = useState(0);
@@ -102,14 +111,54 @@ function App() {
     document.documentElement.style.zoom = String(zoomRef.current);
     persistSettings();
   }
-  const page = state.pages.find(p => p.uuid === pageId) ?? state.pages[0];
+  // D4/D6 (add-journal-and-pages-navigation): the address picks the open page and the two namespaces
+  // never cross — a day route resolves by its canonical date, a page route by UUID, and a day UUID
+  // under /pages/<uuid> is not that day. There is no "first page of the snapshot" fallback any more:
+  // an address that resolves to nothing explains itself instead (see the not-found branch).
+  const journalDays = state.pages.filter(entry => entry.journalDate !== undefined);
+  const realPages = ordinaryPages(state.pages);
+  const addressedDay = route?.kind === 'journal-day' ? journalDays.find(entry => entry.journalDate === route.date) : undefined;
+  const addressedPage = route?.kind === 'page' ? realPages.find(entry => entry.uuid === route.uuid) : undefined;
+  // A journal day addressed in the ordinary-page form stays a day: it is named in the explanation.
+  const dayUnderPageAddress = route?.kind === 'page' && addressedPage === undefined
+    ? journalDays.find(entry => entry.uuid === route.uuid)
+    : undefined;
+  const dayUnderPageDate = dayUnderPageAddress?.journalDate;
+  const page = addressedDay ?? addressedPage;
+  // The identity the address actually resolved to. Only that may register an empty-day candidate or
+  // move the calendar cursor, so a listing screen and a failed resolve stay inert (as before, when
+  // neither the pages[0] fallback nor a listing counted as an explicit resolve).
+  const addressedUuid = page?.uuid;
   const pageBlocks = state.blocks.filter(b => b.page === page?.uuid);
-  const children = (parent: string) => pageBlocks.filter(b => b.parent === parent).sort((a, b) => a.order.localeCompare(b.order));
+  const children = (parent: string) => sortedChildren(parent, pageBlocks);
   const visible: { block: Block; depth: number }[] = [];
-  function collect(parent: string, depth: number) { for (const block of children(parent)) { visible.push({ block, depth }); if (!collapsed.has(block.uuid)) collect(block.uuid, depth + 1); } }
-  if (page) collect(page.uuid, 0);
+  if (page) {
+    const byUuid = new Map(pageBlocks.map(b => [b.uuid, b] as const));
+    for (const node of treeUnder(page.uuid, pageBlocks, collapsed)) {
+      const block = byUuid.get(node.uuid);
+      if (block) visible.push({ block, depth: node.depth });
+    }
+  }
+  const feed = journalFeed(state.pages, state.blocks);
 
-  function navigate(id: string) { location.hash = id; setPageId(id); setSelected([]); setSearch(''); }
+  function navigateTo(target: AppRoute) { goTo(target); setSelected([]); setSearch(''); }
+  // D6: a route is derived from the sort of page a command actually produced, never from the control
+  // that was pressed — a create that resolved onto a journal day belongs under /journal/<date>.
+  function routeOfPage(uuid: string | undefined): AppRoute | undefined {
+    if (uuid === undefined) return undefined;
+    const date = journalDateOf(client.snapshot().pages, uuid);
+    return date !== undefined ? { kind: 'journal-day', date } : { kind: 'page', uuid };
+  }
+  function openResolved(uuid: string | undefined) {
+    const target = routeOfPage(uuid);
+    if (target === undefined) return;
+    // D5: the creation form on the pages branch never crosses into the journal namespace. When the
+    // title was already held by a journal day, `page.create` reused that day — the address stays put
+    // and the reuse is explained with a link to the day's own address form.
+    if (target.kind === 'journal-day' && route?.kind === 'pages-index') { setNamespaceNotice({ date: target.date }); return; }
+    setNamespaceNotice(undefined);
+    navigateTo(target);
+  }
   // D2: the block whose editing pass is currently open. Written imperatively wherever the caret is
   // placed or dropped — an effect would already have moved it on before a queued settle could read
   // it, which would settle the block the user just clicked into.
@@ -231,7 +280,7 @@ function App() {
     // for the effect below to react to.
     setCalOffset(monthOffsetFromToday(iso));
     // D2: leaving the current page settles the open editing pass before this command runs.
-    command({ kind: 'journal.open', date: iso }, reply => { if (reply.focus) navigate(reply.focus); }, 'leave');
+    command({ kind: 'journal.open', date: iso }, reply => { if (reply.focus) navigateTo({ kind: 'journal-day', date: iso }); }, 'leave');
   }
   const now = new Date();
   const calCursor = new Date(now.getFullYear(), now.getMonth() + calOffset, 1);
@@ -242,7 +291,10 @@ function App() {
   const calDays = Array.from({ length: firstWeekday + daysInMonth }, (_, i) => i < firstWeekday ? undefined : new Date(calYear, calMonth, i - firstWeekday + 1));
   useEffect(() => {
     void client.reload().then(() => { applySession(); setReady(true); }).catch(e => setError(String(e)));
-    const onHash = () => { setPageId(location.hash.slice(1)); setSelected([]); };
+    // D2/D4 (add-journal-and-pages-navigation): every address change settles the editing pass that is
+    // still open, including a change that came from history and therefore has no command of its own
+    // to flush through. The queued job captures the currently edited block before React re-renders.
+    const onRoute = () => { void task(async () => { await settleEditing(); }); setSelected([]); setNamespaceNotice(undefined); };
     // D1: only an acknowledged-save failure justifies holding the host back; continuous autosave
     // plus the D3 session store make a merely-pending draft recoverable without a native prompt.
     const unload = (event: BeforeUnloadEvent) => { if (failedSave.current && pending.current.size) { event.preventDefault(); event.returnValue = ''; } };
@@ -250,10 +302,10 @@ function App() {
     // quota overflow must degrade visibly (flag for diagnostics), never silently claim one-to-one.
     const flushSessionOnHide = () => { sessionFlushNow.current(); };
     const trackScroll = () => { scrollRef.current = window.scrollY; sessionKick.current(); };
-    window.addEventListener('hashchange', onHash); window.addEventListener('beforeunload', unload);
+    const unsubscribeRoutes = subscribeRoutes(onRoute); window.addEventListener('beforeunload', unload);
     window.addEventListener('pagehide', flushSessionOnHide); window.addEventListener('scroll', trackScroll, { passive: true });
     const poll = setInterval(() => { if (!pending.current.size) void client.reload().catch(e => setError(String(e))); }, 2000);
-    return () => { clearInterval(poll); window.removeEventListener('hashchange', onHash); window.removeEventListener('beforeunload', unload); window.removeEventListener('pagehide', flushSessionOnHide); window.removeEventListener('scroll', trackScroll); };
+    return () => { clearInterval(poll); unsubscribeRoutes(); window.removeEventListener('beforeunload', unload); window.removeEventListener('pagehide', flushSessionOnHide); window.removeEventListener('scroll', trackScroll); };
   }, []);
   // D5: the renderer is the single zoom owner in both shells — Ctrl+wheel (Chromium does not
   // self-apply it as CSS zoom under this shell, measured in the red phase), the documented
@@ -319,7 +371,11 @@ function App() {
     sessionActive.current = true;
     if (!decoded) return;
     const restored = filterSession(decoded, live);
-    if (restored.pageId) setPageId(restored.pageId);
+    // D4: the address wins over the stored session — a deep link must never be stolen by an old
+    // visit. Only an address that lists pages (/, /index.html, /journal, /pages) hands the choice
+    // back to the stored page, which is the desktop shell's cold start at index.html.
+    const listed = route?.kind === 'journal-feed' || route?.kind === 'pages-index';
+    if (restored.pageId && listed) { const target = routeOfPage(restored.pageId); if (target) replaceRoute(target); }
     setCollapsed(new Set(restored.collapsed));
     setSelected(restored.selected);
     if (restored.maxBlock) setMaxBlock(restored.maxBlock);
@@ -346,11 +402,12 @@ function App() {
   useEffect(() => { try { localStorage.setItem('tessera.collapsed', JSON.stringify([...collapsed])); } catch { /* view state persistence is optional */ } }, [collapsed]);
   useEffect(() => { document.title = page ? `${dayAware(page)} · Tessera` : 'Tessera'; }, [page?.content, page?.journalDate, dateFormat]);
   // D3: leaving a journal day that ended up without blocks removes it. A candidate is only ever
-  // registered by an explicit hash→page resolve, so the `pages[0]` fallback and a day the user never
-  // opened are never candidates, and the first pass has no previous page to remove.
+  // registered by an explicit address→page resolve (D4 above), so a listing screen, an unresolved
+  // address and a day the user never opened are never candidates, and the first pass has no previous
+  // page to remove.
   const openedPageUuid = useRef<string | undefined>(undefined);
   useEffect(() => {
-    const resolved = state.pages.find(entry => entry.uuid === pageId)?.uuid;
+    const resolved = addressedUuid;
     if (resolved === undefined) return;
     const previous = openedPageUuid.current;
     if (previous === resolved) return;
@@ -366,19 +423,19 @@ function App() {
       try { await client.execute({ kind: 'page.delete', uuid: previous }); }
       catch (error) { if (!isQuietCleanupRejection(error)) throw error; }
     });
-  }, [pageId, state.pages]);
-  // D7: the month cursor follows the day the resolve ACTUALLY moved to (explicit hash resolve, same
-  // identity rule as D3), so neither the `pages[0]` fallback nor the 2 s background reload can drag a
-  // cursor the user has stepped somewhere else back onto the open day's month.
+  }, [addressedUuid, state.pages]);
+  // D7: the month cursor follows the day the address ACTUALLY resolved to (same identity rule as D3),
+  // so neither a listing screen nor the 2 s background reload can drag a cursor the user has stepped
+  // somewhere else back onto the open day's month.
   const followedPage = useRef<string | undefined>(undefined);
   useEffect(() => {
-    const open = state.pages.find(entry => entry.uuid === pageId);
+    const open = state.pages.find(entry => entry.uuid === addressedUuid);
     if (open === undefined) return;
     if (followedPage.current === open.uuid) return;
     followedPage.current = open.uuid;
     if (open.journalDate === undefined) return;
     setCalOffset(monthOffsetFromToday(open.journalDate));
-  }, [pageId, state.pages]);
+  }, [addressedUuid, state.pages]);
   autosaveTask.current = async () => { if (pending.current.size > 0) await task(flush); };
   sessionKick.current = scheduleSessionPersist;
   sessionFlushNow.current = persistSessionImmediate;
@@ -394,8 +451,12 @@ function App() {
       if (action === 'inspect') return { dirty: dirtyNow, saved: !dirtyNow };
       try {
         await flush();
+        // A desktop exit never reaches the `pagehide` writer (measured: closing the window without an
+        // idle pause left no stored session at all), so the acknowledged close path is the last place
+        // where "the shell restores the last opened page" can still be honoured one-to-one.
+        persistSessionImmediate();
         if (renamed && page && title) await client.execute({ kind: 'page.rename', uuid: page.uuid, title });
-        if (newTitle.trim()) { const reply = await client.execute({ kind: 'page.create', title: newTitle }); setNewTitle(''); if (reply.focus) navigate(reply.focus); }
+        if (newTitle.trim()) { const reply = await client.execute({ kind: 'page.create', title: newTitle }); setNewTitle(''); const target = routeOfPage(reply.focus); if (target) goTo(target); }
         setError('');
         return { dirty: pending.current.size > 0, saved: pending.current.size === 0 };
       } catch (e) { setError(describeSaveError(String(e))); return { dirty: true, saved: false }; }
@@ -428,17 +489,22 @@ function App() {
     return () => { cancelled = true; };
   }, [search, state.revision]);
   const matchedBlockUuids = new Set<string>(queryBlocks);
-  const matches = state.pages.filter(p => !search || p.content.toLocaleLowerCase().includes(search.toLocaleLowerCase())
+  // D5: the navigator and its search cover the ordinary-page namespace only — journal days are reached
+  // by the calendar and the feed, so one list no longer mixes two kinds of page.
+  const matches = realPages.filter(p => !search || p.content.toLocaleLowerCase().includes(search.toLocaleLowerCase())
     || state.blocks.some(b => b.page === p.uuid && (b.content.toLocaleLowerCase().includes(search.toLocaleLowerCase()) || matchedBlockUuids.has(b.uuid))));
-  return <div className="app" onKeyDown={event => {
+  const onPagesBranch = route?.kind === 'pages-index' || route?.kind === 'page';
+  // D4: one delegated handler routes exactly the unmodified left clicks on first-party hrefs; modifier
+  // clicks and foreign addresses stay with the browser, which is what makes "open in new tab" work.
+  return <div className="app" onClick={event => { routedLinkClick(event.nativeEvent); }} onKeyDown={event => {
     if ((event.ctrlKey || event.metaKey) && event.key.toLowerCase() === 's') { event.preventDefault(); void task(flush); }
     if ((event.ctrlKey || event.metaKey) && event.key.toLowerCase() === 'z' && (event.target instanceof HTMLTextAreaElement)) { event.preventDefault(); undo(event.shiftKey); }
   }}>
     <aside className="sidebar">
-      <a className="brand" href="#" onClick={() => setPageId('')}><span className="logo">▧</span> Tessera</a>
+      <a className="brand" href={hrefFor({ kind: 'journal-feed' })}><span className="logo">▧</span> Tessera</a>
       <label className="search">⌕ <input aria-label="Поиск" placeholder="Найти страницу или текст…" value={search} onChange={e => setSearch(e.target.value)} /></label>
       <div className="journal">
-        <div className="section-label">ЖУРНАЛ <button className="today" aria-label="Открыть сегодняшний день" title="Сегодня" onClick={() => openJournal(now)}>Сегодня</button></div>
+        <div className="section-label"><a className="section-link" href={hrefFor({ kind: 'journal-feed' })}>ЖУРНАЛ</a> <button className="today" aria-label="Открыть сегодняшний день" title="Сегодня" onClick={() => openJournal(now)}>Сегодня</button></div>
         <div className="calendar" role="group" aria-label="Календарь журнала">
           <div className="cal-head">
             <button aria-label="Предыдущий месяц" onClick={() => setCalOffset(o => o - 1)}>◀</button>
@@ -456,17 +522,18 @@ function App() {
           <select aria-label="Формат дат журнала" value={dateFormat} onChange={e => changeFormat(e.target.value)}>{JOURNAL_DATE_FORMATS.map(format => <option key={format} value={format}>{format}</option>)}</select>
         </label>
       </div>
-      <div className="section-label">СТРАНИЦЫ <span>{state.pages.length}</span></div>
-      <nav aria-label="Страницы">{matches.map(p => <button className={`page-link ${page?.uuid === p.uuid ? 'active' : ''}`} key={p.uuid} onClick={() => navigate(p.uuid)}><span>▤</span>{dayAware(p)}</button>)}{search && matches.length === 0 && <p className="muted">Ничего не найдено</p>}</nav>
-      <form className="new-page" onSubmit={e => { e.preventDefault(); if (newTitle.trim()) command({ kind: 'page.create', title: newTitle }, reply => { navigate(reply.focus!); setNewTitle(''); }); }}>
+      <div className="section-label"><a className="section-link" href={hrefFor({ kind: 'pages-index' })}>СТРАНИЦЫ</a> <span>{realPages.length}</span></div>
+      <nav aria-label="Страницы">{matches.map(p => <a className={`page-link ${page?.uuid === p.uuid ? 'active' : ''}`} key={p.uuid} href={hrefFor({ kind: 'page', uuid: p.uuid })}><span>▤</span>{dayAware(p)}</a>)}{search && matches.length === 0 && <p className="muted">Ничего не найдено</p>}</nav>
+      <form className="new-page" onSubmit={e => { e.preventDefault(); if (newTitle.trim()) command({ kind: 'page.create', title: newTitle }, reply => { openResolved(reply.focus); setNewTitle(''); }); }}>
         <input aria-label="Название новой страницы" placeholder="Новая страница…" value={newTitle} maxLength={300} onChange={e => setNewTitle(e.target.value)} />
         <button aria-label="Создать страницу" title="Создать страницу" disabled={busy || !newTitle.trim()}>+</button>
       </form>
       <footer><span className="status-dot" /> Локальный граф<br /><small>Данные хранятся на этом компьютере</small></footer>
     </aside>
     <main>
-      <header className="topbar"><div className="breadcrumb">Журнал <span>/</span> {(page && dayAware(page)) || 'Начало'}</div><div className="save" role="status">{error ? 'Не сохранено' : busy || dirty ? 'Сохранение…' : ready ? 'Все изменения сохранены' : 'Загрузка…'}</div></header>
+      <header className="topbar"><div className="breadcrumb"><a href={hrefFor(onPagesBranch ? { kind: 'pages-index' } : { kind: 'journal-feed' })}>{onPagesBranch ? 'Страницы' : 'Журнал'}</a> <span>/</span> {(page && dayAware(page)) || 'Начало'}</div><div className="save" role="status">{error ? 'Не сохранено' : busy || dirty ? 'Сохранение…' : ready ? 'Все изменения сохранены' : 'Загрузка…'}</div></header>
       {error && <div className="error" role="alert"><span>{error}</span><button onClick={() => { void task(async () => { await client.reload(); await flush(); setReady(true); }); }}>Повторить сохранение</button></div>}
+      {namespaceNotice && <div className="namespace-notice"><span>Имя «{namespaceNotice.date}» уже занято днём журнала, поэтому обычная страница с таким заголовком не создана.</span> <a href={hrefFor({ kind: 'journal-day', date: namespaceNotice.date })}>{`/journal/${namespaceNotice.date}`}</a></div>}
       {page ? <article className="document">
         <div className="eyebrow">СТРАНИЦА <span>• {pageBlocks.length} блоков</span></div>
         {page.journalDate !== undefined
@@ -487,7 +554,26 @@ function App() {
         </div>)}</div>
         <button className="add-block" disabled={busy} onClick={() => command({ kind: 'block.insert', parent: page.uuid, content: '' })}>+ Добавить блок</button>
         <div className="hints"><kbd>Enter</kbd> новая строка внутри блока <span>·</span> <kbd>Ctrl+↵</kbd> готово <span>·</span> <kbd>Shift ↵</kbd> мягкий перенос<br />Новые блоки — кнопка «+ Добавить блок». Выделение — точка слева. Перетаскивание — перемещение.</div>
-      </article> : <section className="empty"><div className="empty-mark">▧</div><h1>Место для ваших мыслей</h1><p>Создайте первую страницу слева.<br />Записывайте идеи, стройте планы и связывайте заметки.</p><p className="muted">Tessera сохраняет изменения автоматически.</p></section>}
+      </article> : route?.kind === 'journal-feed' ? <nav className="journal-feed" aria-label="Лента журнала">
+        <h1 className="screen-title">Журнал</h1>
+        {feed.length === 0 && <section className="empty"><div className="empty-mark">▧</div><h1>Место для ваших мыслей</h1><p>Создайте первую страницу слева.<br />Записывайте идеи, стройте планы и связывайте заметки.</p><p className="muted">Tessera сохраняет изменения автоматически.</p></section>}
+        {feed.map(day => <article className="feed-entry" key={day.uuid}>
+          <a className="feed-day" href={hrefFor({ kind: 'journal-day', date: day.date })}>{formatJournalDate(day.date, dateFormat)}</a>
+          <span className="feed-count">блоков: {day.blocks}</span>
+          <ul className="feed-blocks">{sortedChildren(day.uuid, state.blocks.filter(block => block.page === day.uuid)).slice(0, 4).map(block => <li key={block.uuid}>{block.content.split('\n')[0]}</li>)}</ul>
+        </article>)}
+      </nav> : route?.kind === 'pages-index' ? <section className="pages-index">
+        <h1 className="screen-title">Страницы</h1>
+        {/* Одна вложенность: в графе нет отношения «страница-родитель», форма дерева держится под неё,
+            чтобы вложенность появилась без смены разметки. */}
+        <nav aria-label="Дерево страниц" className="pages-tree">{realPages.length === 0 ? <p className="muted">Обычных страниц пока нет — создайте их слева или откройте день журнала.</p> : <ul>{realPages.map(entry => <li key={entry.uuid}><a href={hrefFor({ kind: 'page', uuid: entry.uuid })}>{entry.content}</a></li>)}</ul>}</nav>
+      </section> : <section className="not-found">
+        <h1>Адрес не найден</h1>
+        {route?.kind === 'journal-day' && <p>Дня журнала <code>{route.date}</code> не существует. Переход по адресу ничего не создаёт — откройте дату в календаре слева.</p>}
+        {dayUnderPageDate !== undefined && <p>Под этим адресом стоит день журнала <code>{dayUnderPageDate}</code>. Дни журнала живут в собственном пространстве имён и адресуются датой: <a href={hrefFor({ kind: 'journal-day', date: dayUnderPageDate })}>{`/journal/${dayUnderPageDate}`}</a>.</p>}
+        {(route === undefined || (route.kind === 'page' && dayUnderPageAddress === undefined)) && <p>Страница по адресу <code>{path}</code> не найдена — возможно, она была удалена.</p>}
+        <p className="muted"><a href={hrefFor({ kind: 'journal-feed' })}>Лента журнала</a> · <a href={hrefFor({ kind: 'pages-index' })}>Все страницы</a></p>
+      </section>}
     </main>
   </div>;
 }

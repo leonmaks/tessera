@@ -30,11 +30,11 @@ interface JournalNavWorld {
   collapsed?: Set<string>;
   revisionBefore?: number;
   navigatorCount?: number;
-  createdFocus?: string;
+  createdFocus?: string | undefined;
   renameError?: string;
   revisionBeforeRename?: number;
 }
-interface NavPage { uuid: string; content: string; journalDate?: string }
+interface NavPage { uuid: string; content: string; journalDate?: string | undefined }
 interface NavBlock { uuid: string; content: string; parent: string; page: string; order: string }
 
 function maps(world: JournalNavWorld) {

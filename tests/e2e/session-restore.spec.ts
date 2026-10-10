@@ -128,8 +128,21 @@ test('session: selection and expanded block survive reload', async ({ page }) =>
   await page.locator('.rich-block-wrap .rich-toolbar button[aria-label="Развернуть блок на весь экран"]').click();
   await expect(page.locator('.block-row.max')).toBeAttached();
 
-  // The write must have happened without any navigation (debounced persistence).
-  await expect.poll(() => readSessionRaw(page), { timeout: 5_000, message: `${SESSION_KEY} must be written` }).not.toBeNull();
+  // The write must have happened without any navigation (debounced persistence). The store is
+  // rewritten by the pinned ~300 ms debounce, so "the key exists" can still observe an older
+  // snapshot — measured at the routing integration: pageId+selection landed together ~500 ms after
+  // the control. The wait is therefore expressed as the very values asserted below; the expectations
+  // themselves are unchanged.
+  await expect
+    .poll(
+      async () => {
+        const value = await readSession(page);
+        return value?.version === 1 && value.pageId === pageUuid
+          && idList(value.selected).includes(second) && value.maxBlock === second;
+      },
+      { timeout: 5_000, message: `${SESSION_KEY} must hold the debounced view state without navigation` },
+    )
+    .toBe(true);
   const stored = await readSession(page);
   expect(stored?.version, 'session payload is versioned').toBe(1);
   expect(stored?.pageId, 'the open page is remembered').toBe(pageUuid);
@@ -239,8 +252,7 @@ test('session: a removed empty journal day is not restored on reload', async ({ 
   const leftovers = snap.blocks.filter((block) => block.page === day!.uuid).map((block) => block.uuid);
   if (leftovers.length > 0) await graphCommand(request, { kind: 'block.delete', uuids: leftovers });
 
-  await page.goto('/');
-  await page.evaluate((uuid: string) => { location.hash = uuid; }, day!.uuid);
+  await page.goto(`/journal/${iso}`);
   await expect(dayHeading(page)).toHaveAttribute('data-journal-date', iso);
   await page.getByRole('button', { name: 'Добавить блок' }).click();
   const editor = activeEditor(page);
@@ -256,10 +268,13 @@ test('session: a removed empty journal day is not restored on reload', async ({ 
   expect(stored?.pageId, 'уход ещё не выполнен — открыт именно день').toBe(day!.uuid);
   const leaf = (await graphSnapshot(request)).blocks.find((block) => block.page === day!.uuid)!.uuid;
 
-  // Уход со страницы: любая другая живая страница через тот же hash-route, что использует приложение.
+  // Уход со страницы: любая другая живая страница по ссылке навигатора — то есть тем же маршрутным
+  // переходом внутри приложения (add-journal-and-pages-navigation), которым пользуется сам рендерер,
+  // а не перезагрузкой документа: очистка пустого дня привязана к уходу, а не к загрузке.
   const other = (await graphSnapshot(request)).pages.find((entry) => entry.journalDate === undefined);
   expect(other, 'в графе есть обычная страница').toBeTruthy();
-  await page.evaluate((uuid: string) => { location.hash = uuid; }, other!.uuid);
+  await page.locator(`nav[aria-label="Страницы"] a[href="/pages/${other!.uuid}"]`).click();
+  await expect(page).toHaveURL(new RegExp(`/pages/${other!.uuid}$`));
   await expect(dayHeading(page)).toHaveCount(0);
   await expect.poll(async () => (await graphSnapshot(request)).pages.find((entry) => entry.journalDate === iso), {
     message: 'пустой день удаляется при уходе, иначе filterSession нечего отфильтровать',

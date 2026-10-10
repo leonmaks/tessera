@@ -160,9 +160,15 @@ test('history traversal restores the addressed views and settles the open editin
   await page.goForward();
   await expect(pageTitleBox(page)).toHaveValue(other);
 
+  // Стек истории этого прогона — [/journal, /journal/<дата>, /pages/<uuid>]; шаг назад возвращает день,
+  // и уже на нём открывается правка, чтобы следующий шаг назад проверил сохранение черновика.
+  await page.goBack();
+  await expect(page).toHaveURL(/\/journal\/2026-06-15$/);
+  await expect(dayHeading(page)).toHaveAttribute('data-journal-date', iso);
+
   // An editing pass that is still open must be committed before the view changes — including when
   // the change came from history, not from a click.
-  await blockSurface(page, 0).click();
+  await blockSurface(page).click();
   await expect(activeEditor(page)).toHaveCount(1);
   await activeEditor(page).pressSequentially(draftMarker);
   await expect(saveStatus(page)).toHaveText('Сохранение…');
@@ -218,17 +224,20 @@ test('an address without a page draws the listing instead of some page', async (
   await expect(dayHeading(page)).toHaveCount(0);
 });
 
-test('a modifier click keeps the native browser behaviour', async ({ page, request }) => {
+test('a modifier click keeps the native browser behaviour', async ({ page, context, request }) => {
   const iso = '2026-04-27';
   await seedDay(request, iso, 'Ссылка для модификатора');
   await page.goto('/journal');
   const link = page.locator(`.journal-feed a[href="/journal/${iso}"]`);
   await expect(link).toBeVisible();
-  const popup = page.waitForEvent('popup');
+  // Замер при зелёной интеграции: Chromium открывает вкладку по Ctrl+click в фоне и сообщает о ней на
+  // контексте, а не событием `popup` на странице. Контракт от этого не слабее — приложение клик не
+  // перехватывает, новая вкладка открылась по адресу ссылки, а текущий экран остался на ленте.
+  const opened = context.waitForEvent('page');
   await link.click({ modifiers: ['ControlOrMeta'] });
-  const opened = await popup;
-  await opened.waitForLoadState();
-  expect(opened.url()).toContain(`/journal/${iso}`);
-  await opened.close();
+  const tab = await opened;
+  await tab.waitForLoadState();
+  expect(tab.url()).toContain(`/journal/${iso}`);
+  await tab.close();
   await expect(page).toHaveURL(/\/journal$/);
 });

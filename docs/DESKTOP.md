@@ -22,6 +22,29 @@ Create pages in the left sidebar and add blocks with **+ Добавить бло
 
 Application rollback/replacement leaves the user-data directory and any explicit graph path intact. No schema migration is introduced. Build/package commands replace only disposable output under `dist`, never graph data. Do not copy a live SQLite file as a backup; use a SQLite-consistent backup capability.
 
+## First-party addresses
+
+The window is served by a registered `tessera://app` scheme whose handler resolves a request in
+exactly one of two ways: a real file inside the bundled `web` directory (path traversal and symlink
+escapes are refused before reading), or one path of a closed route table — `/`, `/index.html`,
+`/journal`, `/journal/<YYYY-MM-DD>`, `/pages/<uuid>`. Nothing else is a document: an unknown path is
+an error response, not a fallback `index.html`, and any address carrying a query string is refused
+outright, including `/index.html?…`. The same table decides which frame is a trusted renderer, so the
+close handshake and the native Markdown export stay available at a route address exactly as they are
+at `/index.html`.
+
+In-app navigation rewrites the address with `history.pushState`; it triggers neither a network load
+nor `will-navigate`, so deep links, reloads and browser-style back/forward all resolve through that
+same table. A cold start lands on `/index.html`, which is the journal feed — a listing screen, not an
+arbitrary page. The page the user left is view state recovered from the stored session: because a
+desktop exit never reaches the renderer's `pagehide` writer, the acknowledged close path persists that
+session synchronously before the window goes away.
+
+Addressing here is a Tessera product decision, not a claim about Logseq's own URL scheme; see the
+carrier note `add-journal-and-pages-navigation` in `docs/VERIFICATION-LEDGER.md`. Deploying the same
+renderer as a web product needs a server-side rewrite of unknown paths onto `index.html`: only the
+shell knows the closed table, so a bare static host would answer a deep link with its own 404.
+
 ## Verification
 
 `pnpm build:desktop` builds main, sandboxed preload, graph worker and shared web resources.

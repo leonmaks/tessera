@@ -226,7 +226,11 @@ test('ownership: explicit existing graph reuses host and does not replace or ter
   const saved = await host.request({ operationId: randomUUID(), revision: 0, command: { kind: 'page.create', title: 'Existing web graph' } });
   const app = await launchApp(join(profile, 'desktop'), { TESSERA_GRAPH_PATH: host.path });
   try {
-    await expect((await app.firstWindow()).getByRole('textbox', { name: 'Название страницы', exact: true })).toHaveValue('Existing web graph');
+    // add-journal-and-pages-navigation (2.7): a cold start at index.html is a listing screen instead of
+    // an arbitrary page, so host attachment is read by opening the existing page at its own address.
+    const page = await app.firstWindow();
+    await page.getByRole('navigation').getByRole('link', { name: 'Existing web graph' }).click();
+    await expect(page.getByRole('textbox', { name: 'Название страницы', exact: true })).toHaveValue('Existing web graph');
     await app.close();
     expect((await host.request(null)).snapshot.pages).toEqual(saved.snapshot.pages);
   } finally { await cleanup(app); await host.close(); }
@@ -248,7 +252,7 @@ test('route: a journal day address receives the editor document and its absolute
 
     await page.goto(`tessera://app/journal/${iso}`);
     await expect(page.locator('[data-journal-date]')).toHaveAttribute('data-journal-date', iso!);
-    const assets = await page.evaluate(() => [...document.querySelectorAll('link[rel="stylesheet"], script[src]')].map(node => (node as HTMLLinkElement).href));
+    const assets = await page.evaluate(() => [...document.querySelectorAll<HTMLLinkElement | HTMLScriptElement>('link[rel="stylesheet"], script[src]')].map(node => node instanceof HTMLScriptElement ? node.src : node.href));
     expect(assets.length, 'документ маршрута ссылается на собранные ассеты').toBeGreaterThan(0);
     expect(assets.every(href => href.startsWith('tessera://app/assets/')), 'ассеты обязаны быть абсолютными первосторонними путями').toBe(true);
     const statuses = await page.evaluate(async (urls: string[]) => Promise.all(urls.map(async url => (await fetch(url)).status)), assets);
@@ -269,6 +273,8 @@ test('route: renderer trust at a route address keeps the close handshake and the
     await page.getByRole('button', { name: 'Открыть сегодняшний день' }).click();
     const iso = await page.locator('[data-journal-date]').getAttribute('data-journal-date');
     await page.goto(`tessera://app/journal/${iso}`);
+    await page.getByRole('button', { name: 'Добавить блок' }).click();
+    await expect(page.getByRole('textbox', { name: 'Текст блока' })).toHaveCount(1);
     await typeIntoBlock(page, 'Запись на маршруте дня');
     await expect(page.getByRole('status')).toHaveText('Все изменения сохранены');
 

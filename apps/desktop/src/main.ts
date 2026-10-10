@@ -5,9 +5,9 @@ import { join, extname, resolve } from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { randomUUID } from 'node:crypto';
 import { z } from 'zod';
-import { startEditorHost, assetPath } from '@tessera-ts/desktop-cli-runtime/editor-host';
+import { startEditorHost } from '@tessera-ts/desktop-cli-runtime/editor-host';
 import type { EditorHost } from '@tessera-ts/desktop-cli-runtime/editor-host';
-import { trustedRenderer, closeAfterFlush, sanitizeWindowBounds, markdownDownloadOptions, type WindowBounds } from '@tessera-ts/desktop-cli-runtime/desktop-policy';
+import { trustedRenderer, closeAfterFlush, resolveShellRequest, sanitizeWindowBounds, markdownDownloadOptions, type WindowBounds } from '@tessera-ts/desktop-cli-runtime/desktop-policy';
 
 app.setName('Tessera');
 if (process.env.TESSERA_USER_DATA) app.setPath('userData', resolve(process.env.TESSERA_USER_DATA));
@@ -93,17 +93,26 @@ else {
       try {
         const url = new URL(request.url);
         if (url.hostname !== 'app' || url.port || url.username || url.password) return new Response('Forbidden', { status: 403 });
+        // D4 (add-journal-and-pages-navigation): a first-party address is a closed path grammar, so it
+        // never carries a query. Answering /index.html?next=//evil with the document would hand the
+        // renderer an URL that trustedRenderer refuses — the shell must not serve what it does not trust.
+        if (url.search) return Response.json({ error: 'Query is not part of a first-party address' }, { status: 400 });
         if (url.pathname === '/local/editor') {
           if (!host) return Response.json({ error: startupError }, { status: 503 });
           const origin = request.headers.get('origin');
-          if (url.search || (origin && origin !== 'tessera://app')) return new Response('Forbidden origin', { status: 403 });
+          if (origin && origin !== 'tessera://app') return new Response('Forbidden origin', { status: 403 });
           if (request.method !== 'POST' || request.headers.get('content-type') !== 'application/json') return new Response('JSON POST required', { status: 405 });
           const text = await request.text(); if (Buffer.byteLength(text) > 1_000_000) return new Response('Too large', { status: 413 });
           return Response.json(await host.request(JSON.parse(text)), { headers: { 'Cache-Control': 'no-store' } });
         }
         if (request.method !== 'GET') return new Response('Method not allowed', { status: 405 });
-        const path = assetPath(join(root, 'web'), url.pathname === '/' ? '/index.html' : url.pathname);
-        const type = ({ '.html': 'text/html', '.js': 'text/javascript', '.css': 'text/css', '.svg': 'image/svg+xml' } as Record<string, string>)[extname(path)] ?? 'application/octet-stream';
+        // D4: an existing file is served exactly as before; a recognised route gets the same packaged
+        // document with the same headers; anything else stays an error instead of a catch-all document,
+        // which is what keeps /foreign.html and /journal/../etc untrustworthy addresses.
+        const target = resolveShellRequest(join(root, 'web'), url.pathname);
+        if (!target) return Response.json({ error: `Unknown address: ${url.pathname}` }, { status: 404 });
+        const path = target.kind === 'route' ? join(root, 'web', 'index.html') : target.path;
+        const type = target.kind === 'route' ? 'text/html' : (({ '.html': 'text/html', '.js': 'text/javascript', '.css': 'text/css', '.svg': 'image/svg+xml' } as Record<string, string>)[extname(path)] ?? 'application/octet-stream');
         return new Response(await readFile(path), { headers: { 'Content-Type': type, 'Content-Security-Policy': csp, 'X-Content-Type-Options': 'nosniff' } });
       } catch (error) { return Response.json({ error: String(error) }, { status: 400 }); }
     });

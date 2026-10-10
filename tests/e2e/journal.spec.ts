@@ -334,7 +334,10 @@ test('stepping the calendar away from the open day survives a background graph r
   await expect.poll(async () => (await stateOf(page.request)).revision, { message: 'граф принял фоновую транзакцию' })
     .toBeGreaterThan(before.revision);
   const counter = page.locator('.section-label').filter({ hasText: 'СТРАНИЦЫ' });
-  await expect(counter).toContainText(String(before.pages.length + 1));
+  // add-journal-and-pages-navigation D5: счётчик секции «Страницы» считает только реальные страницы —
+  // дни журнала живут в собственном пространстве имён. Инвариант пина не изменился: счётчик отражает
+  // ровно одну принятую фоновую транзакцию, то есть рендерер уже переварил новый снимок.
+  await expect(counter).toContainText(String(before.pages.filter(entry => entry.journalDate === undefined).length + 1));
   await expect(page.locator('[data-journal-date]')).toHaveAttribute('data-journal-date', iso);
   await expect(calendarHeader(page), 'открытый день не возвращает курсор в свой месяц').toHaveText(stepped);
 });
@@ -468,10 +471,12 @@ test('a journal day the user never opened is not a removal candidate', async ({ 
   const neverUuid = await prepareEmptyDay(page.request, neverOpened);
   const opened = '2031-04-05';
   await prepareEmptyDay(page.request, opened);
-  await page.goto('/');
-  // Нерезолвнувшийся хэш: приложение показывает pages[0] как запасную страницу, но пользователь
-  // никуда на неё не переходил — она не кандидат на очистку.
-  await page.evaluate(() => { location.hash = 'несуществующая-страница'; });
+  await page.goto('/journal');
+  // Механизм запасной страницы убран маршрутизацией (add-journal-and-pages-navigation): адрес ленты
+  // не разрешается ни в одну страницу, поэтому рендерер вообще ничего не «открыл» — и ни один день не
+  // становится кандидатом на очистку. Прежний незакрытый хэш выражал ровно это же состояние.
+  await expect(page.locator('.journal-feed')).toBeVisible();
+  await expect(page.locator('[data-block]')).toHaveCount(0);
   await expect(page.locator('.cal-day').first()).toBeVisible();
   const fallback = await readSnapshot(page.request);
   expect(fallback.snapshot.pages.some((entry: { uuid: string }) => entry.uuid === neverUuid)).toBe(true);
