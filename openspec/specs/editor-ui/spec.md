@@ -377,7 +377,8 @@ order) and a right-pinned icon group (More, Toggle right sidebar — in that ord
 breadcrumbs and no persistent saved-state label: once every write is acknowledged the bar is silent,
 and only transient activity («Сохранение…» while unacknowledged writes exist, «Загрузка…» before the
 graph first answers) is announced there. The bar has no fixed height of its own — its height follows
-from its buttons plus 8px vertical and 16px horizontal padding.
+from its buttons plus 2px vertical and 16px horizontal padding plus its own 1px bottom border
+(add-sidebar-resize S16 superseded the former 8px vertical padding).
 
 #### Scenario: Placement above the sidebar
 - **GIVEN** the app shell is rendered
@@ -404,8 +405,8 @@ from its buttons plus 8px vertical and 16px horizontal padding.
 #### Scenario: Bar height follows its content
 - **GIVEN** the shell is rendered on a desktop viewport
 - **WHEN** the navigation bar's box and its buttons are measured
-- **THEN** the bar's height equals the button height plus 16px of vertical padding, with no fixed
-  height applied
+- **THEN** the bar's height equals the button height plus 2px of vertical padding plus the 1px
+  bottom border, with no fixed height applied
 
 ### Requirement: Document header carries the breadcrumbs
 An open page or journal day SHALL show the navigation breadcrumbs in the document header, directly
@@ -482,7 +483,199 @@ presses. The article toolbar no longer hosts the export control.
 - **WHEN** the person presses Escape or clicks outside the menu
 - **THEN** the menu closes without performing any action
 
-#### Scenario: Inert settings entry
+#### Scenario: Settings entry opens the settings screen
 - **GIVEN** the More menu is open
 - **WHEN** the lower group is inspected
-- **THEN** «Настройки» is present but disabled, and pressing it performs nothing
+- **THEN** «Настройки» is an enabled anchor carrying the first-party /settings address
+- **AND** pressing it addresses /settings and shows the settings screen (add-sidebar-resize S14
+  superseded the former inert placeholder)
+
+### Requirement: Zoom relayouts the whole shell at every level
+The pinned renderer zoom contract is unchanged (CSS `zoom` on `<html>`, persisted 0.1-grid level in
+[0.5..2.0]). At every stored level the shell SHALL recalculate its dimensions from the real window:
+viewport-height rules are compensated by the same level so no shell part is clipped above level one
+and no dead band appears below it, fixed overlays keep clear of the navigation bar, and ctrl+wheel
+deltas SHALL accumulate so one classic wheel notch moves the level by exactly one 0.1 step.
+
+#### Scenario: Shell fills the viewport at zoom above one
+- **WHEN** the zoom level is raised to 1.3
+- **THEN** the app shell's rendered height equals the window inner height within 2px
+- **AND** the document element reports no vertical overflow beyond the window
+
+#### Scenario: No dead band at zoom below one
+- **WHEN** the zoom level is lowered to 0.7
+- **THEN** the app shell's rendered height still equals the window inner height within 2px
+
+#### Scenario: Trackpad wheel deltas accumulate into grid steps
+- **WHEN** twelve ctrl+wheel events with deltaY 25 arrive over the content
+- **THEN** the level moved by exactly two 0.1 steps, not by twelve
+
+#### Scenario: Pointer-to-caret mapping stays exact under zoom
+- **WHEN** a text block is activated by clicking the middle of its rendered text at zoom 1.3
+- **THEN** the editor caret lands within two logical characters of the clicked position
+
+### Requirement: The journal feed owns the pane with operator geometry
+The `/journal` screen SHALL span the full width and height of the main pane (no max-width constraint
+and no right-side void) and SHALL be padded 20px on top, right and bottom with 28px on the left.
+Ordinary-page listings are not affected by this geometry change.
+
+#### Scenario: Feed pane spans the whole main width
+- **WHEN** the journal feed is open
+- **THEN** the feed container's horizontal padding is 28px left and 20px elsewhere
+- **AND** the feed's right edge reaches the main pane's right padding boundary with no empty column behind it
+
+### Requirement: Journal feed entries collapse behind chevron controls
+Feed entries SHALL reveal their content only on request: every entry starts collapsed, a 22px chevron
+button left of the date toggles that single entry, and a double-chevron control directly under the
+«Журнал» title expands every entry at once — flipping to a collapse-all affordance while everything
+is open. Expansion is renderer view state and never produces a graph transaction.
+
+#### Scenario: Entries start collapsed and unfold individually
+- **WHEN** the journal feed lists days with blocks
+- **THEN** no entry shows block content before its fold button is pressed
+- **AND** pressing one entry's fold reveals exactly that entry's block list
+
+#### Scenario: Раскрыть всё opens every entry at once
+- **WHEN** the «Раскрыть всё» control under the screen title is pressed
+- **THEN** every listed entry shows its block content and the control reads «Свернуть всё»
+- **AND** pressing it again collapses every entry back
+
+### Requirement: Journal dates carry the calendar glyph
+A decorative calendar icon SHALL precede each feed entry's date link and the static date title on a
+journal day page, matching the Logseq journal identity; the date text remains the accessible name
+and the link href semantics do not change.
+
+#### Scenario: Calendar glyph precedes the feed date
+- **WHEN** the journal feed lists an entry
+- **THEN** the date link renders a calendar icon before the formatted date text
+
+#### Scenario: Calendar glyph precedes the day title
+- **WHEN** a journal day page is open
+- **THEN** the static date heading renders a calendar icon before the formatted date text
+
+### Requirement: The block gutter aligns bullets to the left edge
+On the document canvas the bullet button of a top-level block SHALL start exactly at the 28px left
+content edge, nested rows keep their relative indent, and a parent block's fold chevron SHALL be a
+22px control hanging in the left margin strictly before the bullet boundary at every depth.
+
+#### Scenario: Bullet column starts at the document's left edge
+- **WHEN** a page shows its top-level blocks
+- **THEN** the first bullet button's left edge sits within 1px of the 28px content boundary
+
+#### Scenario: Fold chevron hangs left of the bullet boundary
+- **WHEN** a block holds children
+- **THEN** its fold button is 22px wide and its right edge stays before that row's bullet's left edge
+
+### Requirement: Read-only blocks render the same formatting as the editor
+A block outside the editing pass SHALL render its canonical rich document — marks, headings, hard
+breaks, editor-native lists and quotes, domain tables/columns/details — with the same visual
+vocabulary the open editor uses, through element rendering only (no HTML string enters the DOM). The
+read-only surface keeps its wrapper contract so activation and caret translation behave exactly as
+before, and formatting differences between editing and viewing disappear.
+
+#### Scenario: Bold survives leaving the block
+- **WHEN** bold formatting is applied to a selection and the editing pass ends
+- **THEN** the read-only surface renders that run with computed font-weight of at least 600
+
+#### Scenario: Line breaks survive leaving the block
+- **WHEN** a multi-line block leaves the editing pass
+- **THEN** the read-only surface renders the same number of visible lines with a hard break
+
+#### Scenario: Markup typed into a block stays literal text
+- **WHEN** a block's content contains script-tag markup
+- **THEN** the read-only surface presents it as inert text without creating elements from it
+
+### Requirement: The left sidebar boundary is pointer-resizable within bounded limits
+Hovering the right edge of the left sidebar SHALL paint a thick bright band over the boundary with
+the horizontal-resize cursor, applying and removing both with a quick 200ms fade and no delay.
+Pressing and dragging the boundary SHALL resize the sidebar live within the bounded range defined
+below.
+
+#### Scenario: Hover paints the boundary quickly and fades it quickly
+- **WHEN** the pointer rests on the sidebar's right boundary for about 400ms
+- **THEN** the boundary shows a wide bright band and the horizontal-resize cursor
+- **AND** after the pointer leaves and about 400ms pass, the band is gone again
+
+#### Scenario: Dragging right stops at the 70% cap
+- **WHEN** the boundary is dragged far to the right of 70% of the window width
+- **THEN** the released sidebar width equals 70% of the window's inner width
+
+#### Scenario: Dragging left stops where the calendar fits completely
+- **WHEN** the boundary is dragged far to the left
+- **THEN** the released width keeps the journal calendar — its own horizontal paddings plus the
+  panel's inner padding — fully visible inside the sidebar area
+- **AND** neither the document nor the main pane gains a horizontal scrollbar
+
+#### Scenario: The boundary stays under the pointer at any zoom level
+- **WHEN** the shell is zoomed above one and the boundary is dragged to a pointer position
+- **THEN** the released boundary sits within 2px of the released pointer, with no jump on grab or
+  during the drag
+
+### Requirement: The calendar strip shows as many months as fit
+The journal calendar area SHALL render a strip of month boxes driven by the sidebar's width: one
+month when only one fits, current plus next when two fit, previous, current and next when three
+fit. All months share ONE header — the singular cursor label and the same previous/next buttons —
+and each box keeps its full content visible (no clipped stationary months). At the default sidebar
+width this renders exactly today's single full-width calendar.
+
+#### Scenario: One month at the default width
+- **WHEN** the sidebar sits at its default width
+- **THEN** exactly one calendar month renders, filling the panel content width like before the
+  strip existed
+
+#### Scenario: Two months once the width allows it
+- **WHEN** the sidebar is dragged wide enough for two months but not three
+- **THEN** exactly the current and the next month render side by side
+
+#### Scenario: Three months at wide widths
+- **WHEN** the sidebar is dragged wide enough for three months
+- **THEN** exactly the previous, current and next month render side by side
+
+#### Scenario: Navigation stays a single shared header
+- **WHEN** several months are visible at once
+- **THEN** there is still exactly one cursor label and exactly one pair of previous/next month
+  buttons, and they shift every visible month together
+
+#### Scenario: Every visible month carries its own title
+- **WHEN** the strip shows one or more month boxes
+- **THEN** each box shows a visible title naming that box's own month in the journal month format,
+  so no visible month is left unlabelled
+
+### Requirement: Settings gathers view preferences and storage facts
+A settings screen lives at the first-party `/settings` address and opens from the More menu's
+«Настройки» entry. It stacks the journal date format control (with the same behavior it had in the
+sidebar: choices restyle day pages through the display setting, persist locally, and never touch
+the graph) and the local-storage facts that used to sit in the sidebar footer.
+
+#### Scenario: The More menu opens the settings screen
+- **WHEN** the user opens the More menu and presses «Настройки»
+- **THEN** the shell addresses `/settings` and shows the settings screen
+
+#### Scenario: The journal date format is chosen in Settings
+- **WHEN** a journal day is open and the user switches the date format on the settings screen
+- **THEN** returning to the day shows the new presentation while the stored page keeps its
+  canonical ISO title, no graph revision is produced, and the choice survives a reload
+
+#### Scenario: Storage facts live on the settings screen, not in the sidebar
+- **WHEN** the settings screen is shown
+- **THEN** it carries the local-graph line with its status dot and the «данные хранятся на этом
+  компьютере» note, and the sidebar footer no longer shows them
+
+### Requirement: The top bar hugs its content
+The navigation bar keeps a 2px vertical padding, so its rendered height follows its content — the
+buttons it wraps plus that padding and its bottom border — and the height variable the
+expanded-block overlay anchors to stays in step with the real bar height.
+
+#### Scenario: A 2px vertical padding with the height variable in step
+- **WHEN** the shell renders at desktop width
+- **THEN** the bar's computed vertical padding is exactly 2px, its rendered height equals its
+  buttons plus that padding plus its bottom border, and the height variable reports the same number
+
+### Requirement: The main pane never scrolls horizontally
+The main pane SHALL never present a horizontal scrollbar, whatever its content does: content wider
+than the pane is clipped, and horizontal wheel input cannot scroll it.
+
+#### Scenario: An unbreakable token cannot widen the pane
+- **WHEN** a committed block contains one very long unbroken token
+- **THEN** the main pane's computed horizontal overflow is hidden and horizontal wheel input leaves
+  its scroll position at zero

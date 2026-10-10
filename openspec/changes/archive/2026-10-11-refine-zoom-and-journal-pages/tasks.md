@@ -41,5 +41,5 @@
 
 ## 4. Spec sync
 
-- [ ] 4.1 After all exit criteria pass: sync the editor-ui delta into the main spec and archive the
-      change (operator-controlled checkpoint).
+- [x] 4.1 After all exit criteria pass: sync the editor-ui delta into the main spec and archive the
+      change (operator checkpoint executed 2026-10-11: main-spec sync validated 21/0, then archived).
