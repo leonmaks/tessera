@@ -4,7 +4,7 @@ import { awaitSaved } from '../support/save-state.js';
 // Red baseline for add-sidebar-resize (tasks 1.1/1.3/1.4/1.5).
 //
 // Pinned contract: the right boundary of the left sidebar carries a resize affordance — hovering it
-// paints a thick bright band (operator-fixed accent: Tailwind teal-300, oklch) with the
+// paints a bright band (operator-fixed accent: the house sage rgb(89, 122, 97), 3px shown) with the
 // horizontal-resize cursor, applied and removed both with a quick 200ms fade and NO delay (S10,
 // operator's final word «фейд 200мс без задержки») — and press-and-drag resizes the sidebar live:
 // leftward down to the smallest width where the calendar (with its horizontal paddings and the
@@ -17,16 +17,11 @@ import { awaitSaved } from '../support/save-state.js';
 // hover still waits out a 500ms delay, the calendar is a single always-one node, and the drag
 // math ignores zoom — every scenario below fails on its targeted defect.
 
-// Operator-fixed accent, second amendment (2026-10-10): Tailwind teal-300,
-// oklch(77.7% 0.152 181.912). Computed style serialization of oklch may keep either the percent or
-// the numeric lightness, so the components are matched after whitespace stripping instead of one
-// exact rgb string.
-const expectSkyAccent = (color: string, label: string): void => {
-  const flat = color.replace(/\s+/g, '');
-  expect(flat.startsWith('oklch('), `${label}: цвет задан в oklch`).toBe(true);
-  expect(flat, `${label}: светлота teal-300`).toMatch(/0\.777|77\.7%/);
-  expect(flat, `${label}: хрома teal-300`).toMatch(/0\.152/);
-  expect(flat, `${label}: тон teal-300`).toMatch(/181\.912/);
+// Operator-fixed accent, third amendment (2026-10-11): rgb(89, 122, 97) — the house sage of the
+// logo (#597a61) — and the shown band halves to 3px. Authored rgb serializes back unchanged in the
+// settled state, so the pin is the exact computed string.
+const expectBoundaryAccent = (color: string, label: string): void => {
+  expect(color, `${label}: фирменный шалфей rgb(89, 122, 97)`).toBe('rgb(89, 122, 97)');
 };
 
 type BarState = { width: string; color: string };
@@ -76,12 +71,11 @@ test.describe(() => {
     // Фейд 200мс БЕЗ задержки: полный цвет задолго до 400мс (раньше тут ждали 900мс из-за .5s delay).
     await page.waitForTimeout(400);
     const hovered = await bar(page);
-    expect(parseInt(hovered.width, 10), 'полоса становится толстой').toBeGreaterThanOrEqual(5);
-    expectSkyAccent(hovered.color, 'подсветка teal-300');
+    expect(hovered.width, 'полоса показывается толщиной ровно 3px').toBe('3px');
+    expectBoundaryAccent(hovered.color, 'подсветка rgb(89, 122, 97)');
 
     // И на вход, и на выход — те же 200мс без задержки: после ухода курсора за 400мс полоса
-    // уже полностью прозрачна. Переход окончен, цвет сериализуется как написано — oklch либо
-    // прозрачный rgba; промежуточные кадры не сравниваем.
+    // уже полностью прозрачна. Переход окончен — цвет сериализуется ровно как написано; промежуточные кадры не сравниваем.
     await page.mouse.move(box.x + box.width / 2 + 120, box.y + box.height / 2);
     await page.waitForTimeout(400);
     const cooled = await bar(page);

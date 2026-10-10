@@ -105,6 +105,11 @@ width.
 - **S12 — Accent, second operator amendment (2026-10-10, late follow-up):** the affordance color is
   **oklch(77.7% 0.152 181.912)** (Tailwind teal-300), superseding the sky-600 decision inside S1.
   Same rule as before: e2e pins the oklch components, not an rgb re-serialization.
+- **S15 — Accent and thickness, third operator amendment (2026-10-11):** the affordance color is
+  **rgb(89, 122, 97)** — the house sage of the logo (#597a61) — superseding teal-300, and the shown
+  band is **3px** instead of 6px («толщину в 2 раза меньше»; the 2px transparent rest state stays,
+  so the hover/drag band halves). The fade timing and all other mechanics are untouched. e2e now
+  pins the exact computed rgb string and the exact 3px width.
 - **S13 — A title on every visible month (operator: «сделай заголовки к каждому месяцу — сейчас
   надписан только текущий»).** Each `.calendar` box in the strip carries its own visible month
   title (`cal-month-name`, the exact ru «месяц год» format) directly above its grid. The shared
