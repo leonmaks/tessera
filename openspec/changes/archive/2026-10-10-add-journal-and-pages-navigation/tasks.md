@@ -443,12 +443,35 @@ env-gate, а не как совместимость.
       носителя (красная база §1.6), и после него; перемаркировки в «skipped» или ослабления assert нет,
       черновик `restore-parser-oracle` остаётся отдельным handoff. Граница честно зафиксирована в
       реестре (`docs/VERIFICATION-LEDGER.md`, раздел carrier'а).
-- [ ] 5.3 Флип `PHASE_STATUS: VERIFICATION`, букинг POST-отчёта свежего read-only ревью,
+- [x] 5.3 Флип `PHASE_STATUS: VERIFICATION`, букинг POST-отчёта свежего read-only ревью,
       `pnpm phase:post` = `GATE_STATUS: PASS`, синк трёх дельт в main-спеки побайтово,
       `openspec validate --all --strict` = 0 ошибок, архив change и возврат контроля к
       `HANDOFF_REQUIRED` с `NEXT_PHASE_ALLOWED: false`.
       Verify: `pnpm phase:post`; `pnpm exec openspec validate --all --strict`
-      Замер:
+      Замер: по шагам. (а) Флип `PHASE_STATUS: IMPLEMENTATION → VERIFICATION` вместе с тиками 3.x/4.x/5.1/5.2 —
+      коммит `e316074`. (б)Свежий строго read-only обзор (делегированный ревьюер без истории реализующей
+      сессии, честная самоаттестация максимум Qwen-class tier 2 при REVIEW_MODEL Qwen3.8-Flash-Next-262k)
+      вынес **POST PASS** с пустым `mustFix`; отчёт букован в
+      `evidence/post-implementation-gate.json` (24 машиной переснятых SHA-256; 23 из них побайтово совпали со
+      снятыми ревьюером, разошёлся только refreshнутый по standing-правилу `pre-implementation-gate.json`).
+      (в) `pnpm phase:post` → `GATE_STATUS: PASS` (exit 0) на дереве букинга `7b0df9e`; до букинга тот же шаг
+      давал FAIL ровно с тремя находками, а первым прогоном после букинга — FAIL на двух вне-scope temp-скриптах,
+      которые были удалены (лестница зафиксирована в evidence §5; ожиданий гейта не трогали).
+      (г) Архив: `pnpm exec openspec archive add-journal-and-pages-navigation --yes` →
+      `Applying changes to openspec/specs/desktop-cli-runtime/spec.md: + 1 added`,
+      `editor-ui: + 2 added`, `tasks-journals: + 4 added`, `Totals: + 7, ~ 0, - 0, → 0`,
+      `Change 'add-journal-and-pages-navigation' archived as '2026-10-10-add-journal-and-pages-navigation'`.
+      Побайтовая сверка после синка: все семь блоков `### Requirement:` из дельт встречаются в main-спеках
+      ровно один раз дословно (`ALL BLOCKS BYTE-VERBATIM`; скрипт пересчёта удалён сразу после прогона).
+      Предупреждение CLI про 24/25 задач — это сама задача 5.3, отмечаемая этим же шагом; честный след
+      остаётся в транскрипте. (д) `pnpm exec openspec validate --all --strict` →
+      `Totals: 22 passed, 0 failed (22 items)` (было 23 предмета с живым change — после архива их 22),
+      INFO-строки только «Requirement text is very long». (е) Контроль возвращён к
+      `PHASE_STATUS: HANDOFF_REQUIRED`, `NEXT_PHASE_ALLOWED: false`, `ARCHIVE_ALLOWED: false`
+      (запасов на архив нет); терминальный транскрипт `pnpm check:phase-gate` →
+      `IMPLEMENTATION_LOCKED: true`, `FAIL active OpenSpec change does not exist:
+      add-journal-and-pages-navigation`, `GATE_STATUS: FAIL` — ожидаемое состояние конца этапа по прецеденту
+      2026-10-08/2026-10-09, зацитированное в control-записи и не чинимое.
 
 ## Explicitly out of scope (здесь не чинить)
 

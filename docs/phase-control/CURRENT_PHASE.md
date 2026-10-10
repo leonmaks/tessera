@@ -433,7 +433,40 @@ ACTIVE_PHASE: 04
 # with machine-measured SHA-256 fingerprints, and `pnpm phase:pre` returned GATE_STATUS: PASS while this record still
 # read PLANNING (after the flip the same mode answers "PRE gate requires PHASE_STATUS=PLANNING" by design, and the
 # booked report is re-read by --post). No implementation edit has been made yet: §1 red baseline comes first.
-PHASE_STATUS: VERIFICATION
+PHASE_STATUS: HANDOFF_REQUIRED
+# Closed 2026-10-10: add-journal-and-pages-navigation ran its full lifecycle under the Phase 04 policy — red
+# baseline c86c5ed, production 9e6af1c053c312341d41679a0de5976f43e96236, tasks §1–§5 all evidenced in
+# openspec/changes/archive/2026-10-10-add-journal-and-pages-navigation/evidence/implementation-run-2026-10-10.md
+# (§1 red, §2 green, §3 regressions plus §3.5 final re-measurements, §4 process findings, §5 POST booking).
+# A fresh strictly read-only review pass issued POST PASS with an empty mustFix at HEAD e316074 and the report is
+# booked at …/evidence/post-implementation-gate.json with machine-measured fingerprints; `pnpm phase:post` printed
+# GATE_STATUS: PASS at that commit (booked in 7b0df9e), which is what unlocked archival. The change was then
+# archived by `openspec archive --yes` as 2026-10-10-add-journal-and-pages-navigation: desktop-cli-runtime +1,
+# editor-ui +2, tasks-journals +4 requirements (+7 requirements / +36 scenarios total), and all seven requirement
+# blocks were re-verified byte-verbatim against the deltas after the sync. ARCHIVE_ALLOWED stays false because the
+# closed record carries no pending archive; NEXT_PHASE_ALLOWED stays false — no Phase 15 exists and the roadmap
+# ended with the archived Phase 14.
+# One process violation is retained on the record rather than rewritten: after PRE booking, a green-phase
+# paragraph had been appended to the SHA-frozen design.md (commit 9e6af1c). The machine gate reported it as a
+# stale fingerprint, the paragraph was removed, design.md recomputes to the booked 34d6734a36f7da…52fd, and the
+# content plus the finding live in evidence §4.1/§4.2 and in the ledger row
+# "Process violation self-caught by the machine gate". History was not rewritten.
+# The end-of-roadmap terminal FAIL state resumes by design: ACTIVE_CHANGE names the archived change, which no
+# longer lives under openspec/changes/, so the gate reports the missing active change; this is the established
+# unrepaired terminal state, and its transcript is quoted below verbatim. Full suites on the final tree: e2e
+# 1 pre-existing skip + 56 passed, desktop 24 passed, BDD 142 scenarios / 613 steps, unit 390 passed /
+# 1 failed, parity 35 passed / 1 failed — the single red being UPSTREAM_PARSER_ORACLE_MISSING, the carried
+# Phase 03 environment blocker which only the draft `restore-parser-oracle` may resolve. No parity claim was
+# produced by this carrier and docs/COMPATIBILITY-MATRIX.md stayed untouched.
+# Still OPEN for separate operator handoffs (deliberately NOT started here): full state restore after
+# close/reboot beyond the last-opened page, journal links to real pages (both levels), and the previously
+# deferred TESSERA-LOCAL-COLLAPSE / TESSERA-RICH-BLOCK-KEYBOARD findings.
+# Terminal transcript, captured on this closed record: `pnpm check:phase-gate` →
+# `IMPLEMENTATION_LOCKED: true`, `MODEL_RECOMMENDATION: implementation=DeepSeek-V4-Flash-0731-262k;
+# test/fix=Qwen3.8-Flash-Next-262k; review=Qwen3.8-Flash-Next-262k`,
+# `FAIL active OpenSpec change does not exist: add-journal-and-pages-navigation`, `GATE_STATUS: FAIL`, exit 1 —
+# and `openspec validate --all --strict` → `Totals: 22 passed, 0 failed (22 items)`. The gate failure is the
+# expected end-of-roadmap condition, not a regression to repair; the spec corpus itself stays clean.
 # Verification flip (2026-10-10). The sentence above ("No implementation edit has been made yet") is the state of
 # this record at PRE-booking time and is kept as history. Implementation is now complete and committed: red baseline
 # c86c5ed, production commit 9e6af1c053c312341d41679a0de5976f43e96236 (22 files, 968 insertions / 88 deletions),
