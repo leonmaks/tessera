@@ -1,0 +1,66 @@
+# Design — add-sidebar-resize
+
+Operator requirement (verbatim, 2026-10-10): resizable left sidebar. Hovering the right boundary
+makes it thick and brightly highlighted (color is my call), the thickness/highlight are applied and
+removed smoothly with a 500ms delay, the horizontal-resize cursor shows; the boundary moves by
+press-and-drag: left — down to the minimum width where the calendar with its horizontal paddings is
+fully visible without creating a horizontal scrollbar, right — up to 70% of the total app window
+width.
+
+## Evidence gathered before booking
+
+- Current shell: `.shell` wraps `<aside class="sidebar">` + `<main>`; sidebar width is a fixed CSS
+  `268px` (`.sidebar-inner` also fixed at 268px so the close animation clips instead of squishing).
+  `.sidebar{transition:width .22s ease}` animates the slide toggle; `.sidebar.closed{width:0}`.
+- The calendar is `.calendar` inside `.sidebar-inner` (padding `30px 20px`, so 40px horizontal
+  padding belongs to the panel itself); the calendar box adds its own `padding:10px` and 1px border,
+  `box-sizing:border-box` globally.
+- `overflow:hidden` on `.sidebar` clips content past the panel box, so an affordance hanging OUTSIDE
+  the panel's right edge must not be a child of the aside (it would be clipped); the resizer lives
+  in `.shell` instead.
+
+## Decisions
+
+- **S1 — Boundary affordance.** A dedicated handle `.sidebar-resizer` is a sibling of the aside,
+  absolutely positioned across the boundary (14px hit zone straddling it, full shell height),
+  always carrying `cursor:ew-resize`. Its visual bar (`::after`, centered on the boundary) is 2px
+  and transparent at rest; hovered or dragged it becomes a 6px bright band. Accent color decision:
+  **#e8590c** (saturated orange) — deliberately outside the muted sage palette so "яркий" is honest,
+  with sufficient contrast on the light surfaces around both sides of the boundary.
+- **S2 — Delayed smooth transition (in AND out).** The bar transitions
+  `width .25s ease .5s, background-color .25s ease .5s`; because the same rule covers both states,
+  appearing AND disappearing are delayed 500ms then animate smoothly, exactly as worded. The HIT
+  ZONE and CURSOR are NOT delayed (the affordance must be catchable immediately; only the visual
+  grows lazily). While dragging, `.dragging` pins the shown state with zero delay so mid-drag
+  pointer excursions never blink the bar off.
+- **S3 — Width plumbing without breaking the slide toggle.** The aside gets an inline CSS variable
+  `--sidebar-w` (fallback 268px) consumed by one appended rule `.sidebar{width:var(--sidebar-w,268px)}`
+  (later than the base and media rules, so it wins by order at equal specificity). The existing
+  `.sidebar.closed{width:0}` keeps winning over the var rule by specificity, so open/close keeps
+  animating 0 ↔ the user's width. `.sidebar-inner` switches from fixed 268px to `width:inherit` so
+  the content tracks the user's width (the clip-not-squish trick only mattered for the animation;
+  during drag the transition is disabled on the aside via `.dragging{transition:none}`).
+- **S4 — Right cap.** During drag the width clamps at `Math.round(window.innerWidth * 0.7)`.
+- **S5 — Left minimum from the calendar, measured, not hardcoded.** On `pointerdown` the minimum is
+  computed synchronously: `.sidebar-inner` horizontal padding (from computed style) + the calendar's
+  min-content border-box width, measured by momentarily setting `width:min-content` on the calendar
+  and reading its bounding box (one synchronous reflow inside a single frame — never painted), then
+  restoring. This is precisely «календарь с гориз. паддингами показывается полностью»: the calendar
+  plus the panel's own inner padding never clip, and because the clamp holds, no horizontal
+  scrollbar can appear on the document or the main pane.
+- **S6 — Drag mechanics.** `pointerdown` on the handle records intent and calls
+  `setPointerCapture`; `pointermove` applies the clamped width live (no rAF throttle needed — a
+  style write per move event is what every resizer does and React batches); `pointerup`/`pointercancel`
+  release. `touch-action:none` on the handle stops scroll gestures from stealing the drag. Clicking
+  without moving is a no-op (the boundary already sits under the cursor).
+- **S7 — Guardrails.** The handle renders only while the sidebar is open. No persistence: the
+  operator asked for resizing, not remembering; width resets to 268px on reload like today. The
+  main pane keeps `min-width:0`; the cap guarantee means `document.documentElement` never gains
+  horizontal overflow. No keyboard/a11y resize contract is added (not requested; aria-label +
+  separator role still describe the handle).
+
+## Out of scope
+
+- Persistence of the chosen width across reloads (operator did not ask; layout store untouched).
+- Keyboard-driven resize, double-click reset, right-sidebar resizing.
+- Mobile breakpoints: the handle works wherever the sidebar is open; no special small-screen rules.
