@@ -17,7 +17,7 @@
       `/settings`; format control restyles a day without graph writes and persists; storage facts
       moved off the sidebar), the reworked journal display-format path, and domain route cases for
       `/settings` in `tests/unit/app-routes.test.ts`.
-- [ ] 1.7 Red-first for S15: the hover pin expects exactly rgb(89, 122, 97) and exactly a 3px band.
+- [x] 1.7 Red-first for S15: the hover pin expects exactly rgb(89, 122, 97) and exactly a 3px band.
 
 ## 2. Renderer implementation
 
@@ -40,7 +40,7 @@
 - [x] 2.11 S14: `settings` route kind in the domain table; More-menu entry becomes a first-party
       link; minimal `.settings` screen with the journal-format select and the storage block;
       sidebar drops its format select and footer lines.
-- [ ] 2.12 S15: affordance color → rgb(89, 122, 97) and shown band 6px → 3px.
+- [x] 2.12 S15: affordance color → rgb(89, 122, 97) and shown band 6px → 3px.
 
 ## 3. Verification gates on the branch
 
