@@ -589,6 +589,15 @@ ACTIVE_PHASE: 11
 # (unit contracts plus the desktop unwritable-location pin), then group 4 (`deploy/Tessera.sh`, packaging
 # parameterization, docs/DEPLOY-SBEROS.md, the docs/DESKTOP.md pointer and the 4.7 correction); the operator-side probe
 # result and the laptop qualification (group 6) stay outstanding and gate only the qualification claim.
+# Handoff checkpoint answered the same day, booked in
+# openspec/changes/add-sberos-portable-desktop/evidence/operator-decisions-2026-10-10.md with both selections quoted
+# verbatim. On the class question the operator selected «Всё здесь, зафиксировать понижение»: production for this
+# carrier is performed by this session, whose honest self-attestation is Qwen tier 2, while IMPLEMENTATION_MODEL keeps
+# the Phase 11 recommendation untouched — the deviation is booked as an explicit operator decision under the recorded
+# single-model precedent rather than hidden by editing a control field, and a genuinely stronger model stays preferred
+# if one ever becomes available here. On evidence the operator selected «Запущу probe сейчас и пришлю отчёт», so
+# groups 2–5 proceed branch-independently while tasks 1.1–1.3 wait for the laptop report; until that report is booked,
+# no document may state which sandbox branch SberOS gets, and the POST review stays a separate fresh read-only pass.
 PHASE_STATUS: IMPLEMENTATION
 # Closed 2026-10-10: add-journal-and-pages-navigation ran its full lifecycle under the Phase 04 policy — red
 # baseline c86c5ed, production 9e6af1c053c312341d41679a0de5976f43e96236, tasks §1–§5 all evidenced in
