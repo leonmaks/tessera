@@ -43,13 +43,18 @@ Operator requirements, verbatim structure (2026-10-10):
   `<html>`, renderer-owned level, 0.1 grid in [0.5..2.0], settings store v2, Ctrl+wheel and
   Ctrl+=/-/0 gestures, export bytes untouched by zoom. No mechanism switch (native Electron
   zoomFactor would invalidate those pins without observable gain).
-- **Z2 — Viewport-unit compensation.** Every viewport-height rule inside the zoomed tree divides by
-  a synced custom property: `html,body{height:100%}`, `.app{height:calc(100% / var(--tessera-zoom))}`
-  (replacing both the base `min-height:100vh` and the shell override `height:100vh`;
-  `min-height` dropped where height wins), `.empty{margin:calc(15vh / var(--tessera-zoom)) auto}`.
-  `applyZoom` and the boot write set `--tessera-zoom` next to `zoom`. Fixed-position overlays need
-  no change: their px insets scale with zoom exactly like the topbar they avoid, and zero insets
-  anchor to the real viewport edges (verified by probe geometry).
+- **Z2 — Viewport-unit replacement by a percentage chain.** Probe refinement: under root zoom this
+  engine family DIVIDES percentage heights of `html` by the zoom (computed 553.85px = 720/1.3), but
+  viewport (`vh`) units bypass that division (the observed 936px clip). Therefore every viewport-lock
+  length moves from `vh` onto the percentage chain `html,body,#root{height:100%}` +
+  `.app{height:100%}` (replacing both the base `min-height:100vh` and the shell override
+  `height:100vh`; `min-height` dropped where height wins) — `#root` is the previously missing link
+  between body and the app element. The `100vh` sidebar rule stays dead (the later
+  `position:static;height:auto` override wins everywhere), and the empty-state margin leaves `vh` for
+  fixed values so it stops scaling twice. No custom property needed and `applyZoom` keeps writing
+  exactly what it wrote before (level only). Fixed-position overlays need no change: their px insets
+  scale with zoom exactly like the topbar they avoid, and zero insets anchor to the real viewport
+  edges (verified by probe geometry).
 - **Z3 — Wheel accumulation.** The wheel handler accumulates `deltaY` (×16 when `deltaMode` is lines)
   into a bounded register and issues one `applyZoom(step)` per accumulated 120 units, leftover kept
   for the next tick. A classic mouse notch (120) remains exactly one 0.1 step — the existing pins
@@ -101,6 +106,23 @@ Operator requirements, verbatim structure (2026-10-10):
 - **R3 — Formatting parity pins.** Red-first e2e: bold applied via the toolbar survives blur with
   computed font-weight ≥ 600, italic survives with font-style, an H1 keeps heading semantics, and a
   script-tag payload typed into the block stays literal text (no HTML injection through the view).
+- **R4 — Formatting discriminator (gate repair, BDD round).** The first implementation rendered
+  every schema-valid document structurally; that broke three standing shipped contracts
+  (interior-edit, caret-stability click targeting, cross-shell): they pin `firstChild` of
+  `[data-block]` to ONE text node holding the exact `\n`-separated content, and ProseMirror-shaped
+  DOM (`<p>`/`<br>`) dissolves both the text node and the whitespace at line boundaries. Decision:
+  `RichReadonlyView` engages only when the document carries real formatting (marks, non-paragraph
+  blocks, paragraph align/style attrs, embedded references); documents of bare paragraphs and hard
+  breaks stay on the raw-text projection with `white-space:pre-wrap`, which also restores the
+  visual line separation (the original req-11 defect) without violating the pinned DOM shape. The
+  «мягкий перенос» scenario pins the observable (`\n` preserved in textContent + ≥2 rendered line
+  boxes), not the `<br>` element.
+- **G1a — Symmetric-gutter pin superseded (full-e2e gate repair).** `block-layout.spec.ts` pinned
+  the editor's left gutter to the navigator calendar's gutter (symmetric 20px) from an earlier
+  carrier. The operator's point 7 explicitly sets an asymmetric 28px left / 20px other-side
+  geometry, and G1 shares it with ordinary pages. The old symmetric assertion is replaced by the
+  documented new geometry (padLeft=28, padRight=20); its actual intent — column spans the window,
+  no fixed maximum, nesting indentation visible — remains asserted.
 
 ## Out of scope
 

@@ -78,21 +78,19 @@ test.describe('page column follows the window width', () => {
       const main = document.querySelector('main')!.getBoundingClientRect();
       const column = document.querySelector('.document')!.getBoundingClientRect();
       const styles = getComputedStyle(document.querySelector('.document')!);
-      const sidebar = document.querySelector('.sidebar')!.getBoundingClientRect();
-      const calendar = document.querySelector('.calendar')!.getBoundingClientRect();
       return {
         available: main.width,
         column: column.width,
         padLeft: Number.parseFloat(styles.paddingLeft),
-        padRight: Number.parseFloat(styles.paddingRight),
-        calendarGutter: calendar.x - sidebar.x
+        padRight: Number.parseFloat(styles.paddingRight)
       };
     });
-    // Product decision (operator, 2026-10-09): the column is NOT clipped by any fixed maximum;
-    // it spans the window with side gutters equal to the calendar's left gutter in the navigator.
-    expect(metrics.calendarGutter, 'the navigator calendar gutter is the reference gutter').toBeGreaterThan(0);
-    expect(metrics.padLeft, 'left editor gutter matches the navigator calendar gutter').toBe(metrics.calendarGutter);
-    expect(metrics.padRight, 'right editor gutter mirrors the left one').toBe(metrics.padLeft);
+    // Product decision (operator, 2026-10-10, refine-zoom-and-journal-pages G1): the editor canvas
+    // carries an asymmetric gutter — 28px on the left, where bullets and fold chevrons anchor, and
+    // 20px on the other sides — shared by journal days and ordinary pages. The column is NOT
+    // clipped by any fixed maximum; it spans the window between those gutters.
+    expect(metrics.padLeft, 'left editor gutter is the 28px bullet boundary').toBe(28);
+    expect(metrics.padRight, 'right editor gutter is 20px').toBe(20);
     expect(metrics.column, 'no fixed maximum clips the column on a wide window')
       .toBeGreaterThanOrEqual(metrics.available - metrics.padLeft - metrics.padRight - 1);
 

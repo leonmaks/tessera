@@ -4,7 +4,7 @@ import { createEditorClient } from '@tessera-ts/graph-client';
 import type { EditorCommand, EditorReply, EditorSnapshot } from '@tessera-ts/graph-client';
 import { RichBlockEditor, type RichEditorInstance } from '@tessera-ts/editor-ui';
 import { documentToPlainText, hrefFor, parseRoute, plainTextToDocument, richDocumentSchema } from '@tessera-ts/domain';
-import type { AppRoute } from '@tessera-ts/domain';
+import type { AppRoute, RichBlockNode, RichInlineNode } from '@tessera-ts/domain';
 import { createAutosaveScheduler } from './autosave.js';
 import { canonicalizeEditorDocument } from './draft-boundary.js';
 import { currentPath, goTo, replaceRoute, routedLinkClick, subscribeRoutes } from './router.js';
@@ -14,7 +14,8 @@ import type { SessionPayload } from './session.js';
 import { SETTINGS_KEY, decodeSettings, encodeSettings, nextZoom } from './settings.js';
 import type { AppSettings } from './settings.js';
 import { LAYOUT_KEY, decodeLayout, encodeLayout } from './layout.js';
-import { ArrowLeftIcon, ArrowRightIcon, DotsIcon, MagnifierIcon, PanelLeftIcon, PanelRightIcon } from './icons.js';
+import { ArrowLeftIcon, ArrowRightIcon, CalendarIcon, ChevronIcon, ChevronsDownDoubleIcon, DotsIcon, MagnifierIcon, PanelLeftIcon, PanelRightIcon } from './icons.js';
+import { RichReadonlyView } from './rich-readonly-view.js';
 import { DEFAULT_JOURNAL_DATE_FORMAT, JOURNAL_DATE_FORMATS, formatJournalDate, isJournalDateFormat } from './journal-date-format.js';
 import type { JournalDateFormat } from './journal-date-format.js';
 import './style.css';
@@ -75,6 +76,9 @@ function App() {
     try { const value: unknown = JSON.parse(localStorage.getItem('tessera.collapsed') || '[]'); return new Set(Array.isArray(value) ? value.filter((v): v is string => typeof v === 'string') : []); } catch { return new Set(); }
   });
   const [maxBlock, setMaxBlock] = useState<string | undefined>();
+  // refine-zoom-and-journal-pages J2: which feed entries the renderer has unfolded — pure view
+  // state, default collapsed for every entry, never persisted and never a graph transaction.
+  const [feedOpen, setFeedOpen] = useState<Set<string>>(new Set());
   // D4 (add-app-shell-nav-bar): the sidebar's visibility is a persisted layout preference, decoded
   // tolerantly so a corrupted store degrades to the default (open) instead of breaking the shell.
   const [sidebarOpen, setSidebarOpen] = useState<boolean>(() => {
@@ -154,6 +158,11 @@ function App() {
     }
   }
   const feed = journalFeed(state.pages, state.blocks);
+  // refine-zoom-and-journal-pages J3: the «Раскрыть всё» control expands every entry at once and
+  // reads «Свернуть всё» while everything stands open (Logseq's toggle affordance).
+  const feedAllOpen = feed.length > 0 && feed.every(day => feedOpen.has(day.uuid));
+  function toggleFeedAll() { setFeedOpen(feedAllOpen ? new Set() : new Set(feed.map(day => day.uuid))); }
+  function toggleFeedEntry(uuid: string) { setFeedOpen(current => { const next = new Set(current); if (next.has(uuid)) next.delete(uuid); else next.add(uuid); return next; }); }
 
   function navigateTo(target: AppRoute) { goTo(target); setSelected([]); setSearch(''); }
   // D4 (add-app-shell-nav-bar): the visibility flip is persisted at the moment it happens, degrading
@@ -384,8 +393,13 @@ function App() {
   // D5: the renderer is the single zoom owner in both shells — Ctrl+wheel (Chromium does not
   // self-apply it as CSS zoom under this shell, measured in the red phase), the documented
   // keyboard accelerators, and the desktop menu intents all funnel through applyZoom.
+  // refine-zoom-and-journal-pages Z3: wheel deltas accumulate instead of firing a full 0.1 step
+  // per event — a classic notch (120 units) stays exactly one step, while the micro-deltas of a
+  // trackpad glide compose into smooth motion instead of slamming into the clamp.
+  const WHEEL_TICK = 120;
   useEffect(() => {
-    const onWheel = (event: WheelEvent) => { if (!event.ctrlKey || event.deltaY === 0) return; event.preventDefault(); applyZoom(event.deltaY < 0 ? 1 : -1); };
+    let wheelAccum = 0;
+    const onWheel = (event: WheelEvent) => { if (!event.ctrlKey || event.deltaY === 0) return; event.preventDefault(); const delta = event.deltaMode === 1 ? event.deltaY * 16 : event.deltaY; wheelAccum = Math.max(-360, Math.min(360, wheelAccum + delta)); const ticks = Math.trunc(wheelAccum / WHEEL_TICK); if (ticks !== 0) { wheelAccum -= ticks * WHEEL_TICK; applyZoom(ticks > 0 ? -1 : 1); } };
     const onKeyDown = (event: KeyboardEvent) => {
       if (!(event.ctrlKey || event.metaKey)) return;
       if (event.key === '=' || event.key === '+') { event.preventDefault(); applyZoom(1); }
@@ -647,7 +661,7 @@ function App() {
             the title; the block-count span went away with the eyebrow. */}
         <div className="breadcrumb"><a href={hrefFor(onPagesBranch ? { kind: 'pages-index' } : { kind: 'journal-feed' })}>{onPagesBranch ? 'Страницы' : 'Журнал'}</a> <span>/</span> {dayAware(page)}</div>
         {page.journalDate !== undefined
-          ? <h1 className="page-title page-title--static" data-journal-date={page.journalDate}>{formatJournalDate(page.journalDate, dateFormat)}</h1>
+          ? <h1 className="page-title page-title--static" data-journal-date={page.journalDate}><CalendarIcon size={26} />{formatJournalDate(page.journalDate, dateFormat)}</h1>
           : <PageTitle key={page.uuid + page.content} title={page.content} onRename={title => { if (title.trim() && title !== page.content) command({ kind: 'page.rename', uuid: page.uuid, title }); }} />}
         <div className="toolbar">
           {/* Page export moved into the More menu (add-app-shell-nav-bar D8); undo/redo stay here. */}
@@ -658,7 +672,7 @@ function App() {
         {selected.length > 0 && <div className="selection-bar"><span>Выбрано: {selected.length}</span><button onClick={() => command({ kind: 'block.indent', uuids: selected })}>Вложить</button><button onClick={() => command({ kind: 'block.outdent', uuids: selected })}>Поднять</button><select aria-label="Переместить на страницу" value="" onChange={e => { if (e.target.value) command({ kind: 'block.move', uuids: selected, target: e.target.value, placement: 'inside' }, () => setSelected([])); }}><option value="">На страницу…</option>{state.pages.filter(p => p.uuid !== page.uuid).map(p => <option key={p.uuid} value={p.uuid}>{p.content}</option>)}</select><button className="danger" onClick={() => command({ kind: 'block.delete', uuids: selected }, () => setSelected([]))}>Удалить</button><button onClick={() => setSelected([])}>×</button></div>}
         <div className="block-list" aria-label="Блоки страницы">{visible.map(({ block, depth }) => <div key={block.uuid} className={`block-row ${selected.includes(block.uuid) ? 'selected' : ''} ${maxBlock === block.uuid ? 'max' : ''}`} style={{ paddingLeft: `${depth * 26}px` }} data-testid="block-row" data-uuid={block.uuid} data-depth={depth}
           onDragOver={e => { e.preventDefault(); e.dataTransfer.dropEffect = 'move'; }} onDrop={e => { e.preventDefault(); const id = e.dataTransfer.getData('text/tessera-block'); if (id && id !== block.uuid) command({ kind: 'block.move', uuids: selected.includes(id) ? selected : [id], target: block.uuid, placement: e.altKey ? 'inside' : 'after' }); }}>
-          <button className="fold" aria-label={collapsed.has(block.uuid) ? 'Развернуть блок' : 'Свернуть блок'} disabled={children(block.uuid).length === 0} onClick={() => toggle(block.uuid)}>{children(block.uuid).length ? collapsed.has(block.uuid) ? '▸' : '▾' : ''}</button>
+          <button className="fold" style={{ left: `${depth * 26 - 26}px` }} aria-label={collapsed.has(block.uuid) ? 'Развернуть блок' : 'Свернуть блок'} disabled={children(block.uuid).length === 0} onClick={() => toggle(block.uuid)}>{children(block.uuid).length > 0 ? <ChevronIcon direction={collapsed.has(block.uuid) ? 'right' : 'down'} /> : null}</button>
           <button className="bullet" draggable aria-label="Выбрать блок" title="Выбрать блок. Перетащите для перемещения; Alt — вложить." onDragStart={e => e.dataTransfer.setData('text/tessera-block', block.uuid)} onClick={e => setSelected(current => e.ctrlKey || e.metaKey || e.shiftKey ? current.includes(block.uuid) ? current.filter(id => id !== block.uuid) : [...current, block.uuid] : current.length === 1 && current[0] === block.uuid ? [] : [block.uuid])}>•</button>
           <RichBlock block={block} draft={pending.current.get(block.uuid)} focus={focus} epoch={editorEpoch(block)} onDraft={draft} onCommit={commitRich} max={maxBlock === block.uuid} onActivate={caret => { endEditing(); focusBlock(block.uuid, caret); }} onToggleMax={() => setMaxBlock(current => current === block.uuid ? undefined : block.uuid)} />
           {collapsed.has(block.uuid) && children(block.uuid).length > 0 && <button className="child-count" onClick={() => toggle(block.uuid)}>{children(block.uuid).length} ↳</button>}
@@ -667,11 +681,15 @@ function App() {
         <div className="hints"><kbd>Enter</kbd> новая строка внутри блока <span>·</span> <kbd>Ctrl+↵</kbd> готово <span>·</span> <kbd>Shift ↵</kbd> мягкий перенос<br />Новые блоки — кнопка «+ Добавить блок». Выделение — точка слева. Перетаскивание — перемещение.</div>
       </article> : route?.kind === 'journal-feed' ? <nav className="journal-feed" aria-label="Лента журнала">
         <h1 className="screen-title">Журнал</h1>
+        {feed.length > 0 && <button className="feed-toggle-all" aria-expanded={feedAllOpen} onClick={toggleFeedAll}><ChevronsDownDoubleIcon />{feedAllOpen ? 'Свернуть всё' : 'Раскрыть всё'}</button>}
         {feed.length === 0 && <section className="empty"><div className="empty-mark">▧</div><h1>Место для ваших мыслей</h1><p>Создайте первую страницу слева.<br />Записывайте идеи, стройте планы и связывайте заметки.</p><p className="muted">Tessera сохраняет изменения автоматически.</p></section>}
         {feed.map(day => <article className="feed-entry" key={day.uuid}>
-          <a className="feed-day" href={hrefFor({ kind: 'journal-day', date: day.date })}>{formatJournalDate(day.date, dateFormat)}</a>
-          <span className="feed-count">блоков: {day.blocks}</span>
-          <ul className="feed-blocks">{sortedChildren(day.uuid, state.blocks.filter(block => block.page === day.uuid)).slice(0, 4).map(block => <li key={block.uuid}>{block.content.split('\n')[0]}</li>)}</ul>
+          <div className="feed-head">
+            <button className="feed-fold" aria-expanded={feedOpen.has(day.uuid)} aria-label={`${feedOpen.has(day.uuid) ? 'Свернуть' : 'Раскрыть'} страницу за ${day.date}`} onClick={() => toggleFeedEntry(day.uuid)}><ChevronIcon direction={feedOpen.has(day.uuid) ? 'down' : 'right'} /></button>
+            <a className="feed-day" href={hrefFor({ kind: 'journal-day', date: day.date })}><CalendarIcon size={18} />{formatJournalDate(day.date, dateFormat)}</a>
+            <span className="feed-count">блоков: {day.blocks}</span>
+          </div>
+          {feedOpen.has(day.uuid) && <ul className="feed-blocks">{sortedChildren(day.uuid, state.blocks.filter(block => block.page === day.uuid)).map(block => <li key={block.uuid}>{block.content.split('\n')[0]}</li>)}</ul>}
         </article>)}
       </nav> : route?.kind === 'pages-index' ? <section className="pages-index">
         <h1 className="screen-title">Страницы</h1>
@@ -705,6 +723,26 @@ function probe(entry: Record<string, unknown>): void {
 // projection legitimately rejects. Reading it happens only in the read-only branch, and an
 // unprojectable live draft degrades to blank there — never to a crashed tree.
 const projectPlain = (doc: unknown): string => { try { return documentToPlainText(doc as RichDocumentType); } catch { return ''; } };
+
+// R1 + parity: когда документ несёт настоящее форматирование (marks, заголовки, контейнеры,
+// выравнивание/стили абзаца, вложенные ссылки) — читающий поверхность обязана показать его
+// богатым словарём редактора. Документ из голых абзацев и переносов строк рендерится ровно как
+// прежний сырой текст: контракты interior-edit/caret-stability закрепляют за [data-block]
+// текстовый узел firstChild с точным `\n`-разделением — ProseMirror-структура его разрушает.
+const richFormattedDocument = (candidate: unknown): RichDocumentType | null => {
+  if (!richDocumentSchema.safeParse(candidate).success) return null;
+  const document = candidate as RichDocumentType;
+  const carriesFormatting = (node: RichBlockNode | RichInlineNode): boolean => {
+    if (node.type === 'paragraph') {
+      if (node.attrs?.align || node.attrs?.style) return true;
+      return node.content.some(child => carriesFormatting(child));
+    }
+    if (node.type === 'hardBreak') return false;
+    if (node.type === 'text') return Array.isArray(node.marks) && node.marks.length > 0;
+    return true;
+  };
+  return document.content.some(node => carriesFormatting(node)) ? document : null;
+};
 // The rich document the graph carries for a block, when the snapshot provides one at all.
 const snapshotDocument = (block: Block): unknown => (block as Block & { document?: unknown }).document;
 // D3/RichBlock: RichBlockEditor validates its document prop through the domain parser on every
@@ -743,13 +781,15 @@ function caretInsideText(surface: HTMLElement, x: number, y: number): number | u
     ? { node: range.startContainer, offset: range.startOffset }
     : position !== null && position !== undefined ? { node: position.offsetNode, offset: position.offset } : undefined;
   if (point === undefined || !surface.contains(point.node)) return undefined;
-  // The surface projects the block as one plain-text run, so the logical offset is the count of
-  // characters before the hit point across every text node it spans.
-  const walker = document.createTreeWalker(surface, NodeFilter.SHOW_TEXT);
+  // The read-only surface projects the block as rich DOM (refine-zoom-and-journal-pages R2), so the
+  // logical offset accumulates one character per text node plus one per <br> — the `\n` the plain
+  // projection charges for a hard break. The residual multi-paragraph boundary bound is the same
+  // documented limitation textOffsetToPosition carries.
+  const walker = document.createTreeWalker(surface, NodeFilter.SHOW_TEXT | NodeFilter.SHOW_ELEMENT, node => node.nodeType === Node.TEXT_NODE || node.nodeName === 'BR' ? NodeFilter.FILTER_ACCEPT : NodeFilter.FILTER_SKIP);
   let before = 0;
   for (let node = walker.nextNode(); node !== null; node = walker.nextNode()) {
     if (node === point.node) return before + point.offset;
-    before += (node as Text).data.length;
+    before += node.nodeType === Node.TEXT_NODE ? (node as Text).data.length : 1;
   }
   return undefined;
 }
@@ -768,9 +808,13 @@ function RichBlock({ block, draft, focus, epoch, onDraft, onCommit, max, onActiv
   // mousedown, because the browser focuses the surface before `click` is delivered and that focus
   // already swaps the surface out, so by click time there is nothing left to locate the caret in.
   if (focus?.uuid !== block.uuid) {
+    // refine-zoom-and-journal-pages R1: the read-only surface renders the rich document with the
+    // editor's visual vocabulary instead of collapsing it to plain text — but only when the
+    // document carries formatting; bare paragraphs stay on the shipped raw-text projection.
     const plainText = projectPlain(initial);
+    const formattedDocument = richFormattedDocument(initial);
     return <div className="rich-block-wrap">
-      <div className="rich-block rich-readonly" data-block={block.uuid} role="textbox" aria-label="Текст блока" tabIndex={0} onMouseDown={e => { if (e.button !== 0) return; onActivate(caretInsideText(e.currentTarget, e.clientX, e.clientY)); }} onFocus={() => onActivate()}>{plainText || ' '}</div>
+      <div className="rich-block rich-readonly" data-block={block.uuid} role="textbox" aria-label="Текст блока" tabIndex={0} onMouseDown={e => { if (e.button !== 0) return; onActivate(caretInsideText(e.currentTarget, e.clientX, e.clientY)); }} onFocus={() => onActivate()}>{formattedDocument ? <RichReadonlyView document={formattedDocument} /> : (plainText || ' ')}</div>
       <button type="button" className="block-expand" aria-label="Развернуть блок на весь экран" title="Развернуть на весь экран" onClick={e => { e.preventDefault(); e.stopPropagation(); onToggleMax(); }}>⛶</button>
     </div>;
   }

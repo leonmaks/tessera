@@ -38,3 +38,30 @@ export function MagnifierIcon() {
 export function DotsIcon() {
   return <svg {...base} fill="currentColor" stroke="none"><circle cx="5" cy="12" r="1.6" /><circle cx="12" cy="12" r="1.6" /><circle cx="19" cy="12" r="1.6" /></svg>;
 }
+
+// refine-zoom-and-journal-pages J5/G3: the Logseq-flavoured journal glyphs — a chevron for the
+// fold buttons (pointing right collapsed, down expanded), the stacked double chevron of the feed's
+// «Раскрыть всё» control and the calendar sheet that precedes journal dates. Same inline-SVG
+// discipline: currentColor strokes, decorative, no new dependency.
+export function ChevronIcon({ direction, size = 22 }: { direction: 'right' | 'down'; size?: number }) {
+  return (
+    <svg {...base} width={size} height={size} style={direction === 'right' ? { transform: 'rotate(-90deg)' } : undefined}>
+      <path d="m6 9 6 6 6-6" />
+    </svg>
+  );
+}
+
+export function ChevronsDownDoubleIcon({ size = 40 }: { size?: number }) {
+  return (
+    <svg {...base} width={size} height={size}><path d="m6 5 6 6 6-6" /><path d="m6 13 6 6 6-6" /></svg>
+  );
+}
+
+export function CalendarIcon({ size = 18 }: { size?: number }) {
+  return (
+    <svg {...base} width={size} height={size}>
+      <rect x="3" y="4.5" width="18" height="16" rx="2" />
+      <path d="M8 2.5v4M16 2.5v4M3 9.5h18" />
+    </svg>
+  );
+}

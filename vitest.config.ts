@@ -10,7 +10,7 @@ export default defineConfig({
   },
   test: {
     environment: "node",
-    include: ["tests/**/*.test.ts", "packages/**/*.test.ts"],
+    include: ["tests/**/*.test.ts", "tests/**/*.test.tsx", "packages/**/*.test.ts"],
     exclude: ["tests/e2e/**", "**/node_modules/**", "**/dist/**"],
     coverage: {
       reporter: ["text", "html", "lcov"]
