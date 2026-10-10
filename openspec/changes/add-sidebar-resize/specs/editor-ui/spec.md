@@ -24,6 +24,12 @@ dragging the boundary SHALL resize the sidebar live within the bounded range def
   panel's inner padding — fully visible inside the sidebar area
 - **AND** neither the document nor the main pane gains a horizontal scrollbar
 
+#### Scenario: The boundary stays under the pointer at any zoom level
+
+- **WHEN** the shell is zoomed above one and the boundary is dragged to a pointer position
+- **THEN** the released boundary sits within 2px of the released pointer, with no jump on grab or
+  during the drag
+
 ### Requirement: The main pane never scrolls horizontally
 
 The main pane SHALL never present a horizontal scrollbar, whatever its content does: content wider

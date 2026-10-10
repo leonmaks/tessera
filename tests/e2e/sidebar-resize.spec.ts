@@ -1,18 +1,29 @@
 import { expect, test } from '@playwright/test';
 import { awaitSaved } from '../support/save-state.js';
 
-// Red baseline for add-sidebar-resize (tasks 1.1/1.3).
+// Red baseline for add-sidebar-resize (tasks 1.1/1.3/1.4).
 //
 // Pinned contract: the right boundary of the left sidebar carries a resize affordance — hovering it
-// paints a thick bright band with the horizontal-resize cursor, applied and removed smoothly with a
-// 500ms delay — and press-and-drag resizes the sidebar live: leftward down to the smallest width
-// where the calendar (with its horizontal paddings and the panel's inner padding) is fully visible
-// without any horizontal scrollbar, rightward up to 70% of the window's inner width. The main pane
-// itself never scrolls horizontally, whatever its content does. Today the boundary is inert
-// decoration: no handle exists, and `main` computes overflow-x:auto, so every scenario below fails
-// on the missing element or the visible horizontal scrollbar.
+// paints a thick bright band (operator-fixed accent: Tailwind sky-600, oklch) with the
+// horizontal-resize cursor, applied and removed smoothly with a 500ms delay — and press-and-drag
+// resizes the sidebar live: leftward down to the smallest width where the calendar (with its
+// horizontal paddings and the panel's inner padding) is fully visible without any horizontal
+// scrollbar, rightward up to 70% of the window's inner width. Under the shell's root CSS zoom the
+// boundary must stay exactly under the pointer (S9): pointer events deliver visual-space clientX
+// while the width is layout-space, so the verbatim conversion renders a ×zoom jump. The main pane
+// itself never scrolls horizontally. Today there is no handle, the accent is orange, and the drag
+// math ignores zoom — every scenario below fails on its targeted defect.
 
-const ACCENT = 'rgb(232, 89, 12)';
+// Operator-fixed accent: sky-600 (oklch lightness 58.8%, chroma 0.158, hue 241.966). Computed
+// style serialization of oklch may keep either the percent or the numeric lightness, so the
+// components are matched after whitespace stripping instead of one exact rgb string.
+const expectSkyAccent = (color: string, label: string): void => {
+  const flat = color.replace(/\s+/g, '');
+  expect(flat.startsWith('oklch('), `${label}: цвет задан в oklch`).toBe(true);
+  expect(flat, `${label}: светлота sky-600`).toMatch(/0\.588|58\.8%/);
+  expect(flat, `${label}: хрома sky-600`).toMatch(/0\.158/);
+  expect(flat, `${label}: тон sky-600`).toMatch(/241\.966/);
+};
 
 type BarState = { width: string; color: string };
 
@@ -62,13 +73,13 @@ test.describe(() => {
     await page.waitForTimeout(900);
     const hovered = await bar(page);
     expect(parseInt(hovered.width, 10), 'полоса становится толстой').toBeGreaterThanOrEqual(5);
-    expect(hovered.color, 'подсветка ярким цветом').toBe(ACCENT);
+    expectSkyAccent(hovered.color, 'подсветка sky-600');
 
     // Уход курсора: подсветка НЕ исчезает мгновенно — только после той же задержки.
     await page.mouse.move(box.x + box.width / 2 + 120, box.y + box.height / 2);
     await page.waitForTimeout(200);
     const justLeft = await bar(page);
-    expect(justLeft.color, 'сразу после ухода полоса ещё на месте').toBe(ACCENT);
+    expect(justLeft.color, 'сразу после ухода полоса ещё на месте').toBe(hovered.color);
     await page.waitForTimeout(800);
     const cooled = await bar(page);
     expect(cooled.color, 'после задержки полоса погасла').toBe('rgba(0, 0, 0, 0)');
@@ -140,5 +151,33 @@ test.describe(() => {
     await page.waitForTimeout(80);
     const scrolled = await page.evaluate(() => document.querySelector('main')!.scrollLeft);
     expect(scrolled, 'горизонтальное колесо не двигает панель').toBe(0);
+  });
+
+  test('при зуме граница остаётся чётко под курсором (S9)', async ({ page }) => {
+    test.setTimeout(120_000);
+    await page.goto('/');
+    // Клавиатурный шаг закреплённого зум-контракта: три нажатия → уровень 1.3.
+    for (let i = 0; i < 3; i++) await page.keyboard.press('Control+=');
+    const zoom = await page.evaluate(() => {
+      const cs = getComputedStyle(document.documentElement) as CSSStyleDeclaration & { zoom?: string | number };
+      return typeof cs.zoom === 'number' ? cs.zoom : parseFloat(String(cs.zoom ?? ''));
+    });
+    expect(zoom, 'зум реально поднят перед проверкой трекинга').toBeGreaterThan(1);
+
+    const handle = page.locator('.sidebar-resizer');
+    const box = await handle.boundingBox();
+    if (!box) throw new Error('ручка границы не найдена');
+    const y = box.y + box.height / 2;
+    await page.mouse.move(box.x + box.width / 2, y);
+    await page.mouse.down();
+    await page.waitForTimeout(50);
+    const grabbed = await sidebarBox(page);
+    expect(Math.abs(grabbed.width - (box.x + box.width / 2)), 'на захвате граница не отпрыгивает').toBeLessThanOrEqual(2);
+    await page.mouse.move(600, y, { steps: 10 });
+    await page.mouse.up();
+    await page.waitForTimeout(60);
+
+    const released = await sidebarBox(page);
+    expect(Math.abs(released.width - 600), 'после сброса граница ровно под курсором при зуме').toBeLessThanOrEqual(2);
   });
 });

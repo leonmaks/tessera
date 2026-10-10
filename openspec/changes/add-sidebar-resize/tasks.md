@@ -8,6 +8,8 @@
 - [x] 1.2 Red run evidence recorded before any production edit.
 - [x] 1.3 Red-first e2e scenario for S8: main pane's computed `overflow-x` is hidden and horizontal
       wheel input cannot scroll it over an unbreakable-token block.
+- [ ] 1.4 Red-first e2e for S9 (boundary tracks the pointer at zoom 1.3, ±2px) and the operator's
+      sky-600 accent replacing the delegated orange.
 
 ## 2. Renderer implementation
 
@@ -19,6 +21,8 @@
       + calendar min-content measured at drag start), transition disabled while dragging,
       touch-action none, release on up/cancel.
 - [x] 2.4 S8: `main{overflow-x:hidden}`, expanded-block overlay `overflow:hidden auto`.
+- [ ] 2.5 S9: divide drag targets, calendar-min rects and the 70% cap by the live root zoom.
+- [ ] 2.6 Accent color → oklch(58.8% 0.158 241.966) (sky-600) in the affordance rule.
 
 ## 3. Verification gates on the branch
 

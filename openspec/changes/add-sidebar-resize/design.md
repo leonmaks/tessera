@@ -27,6 +27,8 @@ width.
   and transparent at rest; hovered or dragged it becomes a 6px bright band. Accent color decision:
   **#e8590c** (saturated orange) — deliberately outside the muted sage palette so "яркий" is honest,
   with sufficient contrast on the light surfaces around both sides of the boundary.
+  **Amended by the operator (second follow-up):** the accent is **sky-600** (Tailwind CSS v4,
+  `oklch(58.8% 0.158 241.966)`); e2e pins the oklch components rather than an rgb re-serialization.
 - **S2 — Delayed smooth transition (in AND out).** The bar transitions
   `width .25s ease .5s, background-color .25s ease .5s`; because the same rule covers both states,
   appearing AND disappearing are delayed 500ms then animate smoothly, exactly as worded. The HIT
@@ -67,6 +69,15 @@ width.
   overlay (`.block-row.max` moves to `overflow:hidden auto`), so no horizontal scrollbar exists in
   the main pane region at all. Observable pinned by e2e: computed `overflowX === 'hidden'` AND
   horizontal wheel input leaves `main.scrollLeft` at zero over an unbreakable-token block.
+- **S9 — Zoom-space correctness (operator follow-up: «при зуме ин граница при клике отпрыгивает от
+  мышки в сторону и ресайзится далеко от мышки»).** The root element carries CSS `zoom`; pointer
+  events deliver `clientX` in the VISUAL viewport space while the sidebar width is a LAYOUT value
+  that renders scaled by the zoom factor. Applying `clientX` verbatim renders the boundary at
+  `clientX × zoom` — the observed jump. Decision: every drag conversion divides by the live root
+  zoom (`getComputedStyle(documentElement).zoom`): the target width is `clientX / z`, the measured
+  calendar minimum reads its rect through the same division, and the 70% cap divides too so the
+  SIDEBAR occupies 70% of the window visually at any zoom. Pinned by e2e: at zoom 1.3 the released
+  boundary sits within 2px of the released pointer.
 
 ## Out of scope
 
