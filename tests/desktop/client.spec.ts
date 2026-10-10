@@ -187,10 +187,13 @@ test('export: native Markdown destination and cancellation', async () => {
     const page = await seed(app); await typeIntoBlock(page, 'Export content');
     await expect(page.getByRole('status')).toHaveText('Все изменения сохранены');
     await app.evaluate(({ session }, output) => { session.defaultSession.once('will-download', (_event, item) => { item.setSavePath(output); }); }, output);
-    await page.getByRole('button', { name: 'Markdown' }).click();
+    // add-app-shell-nav-bar D8: page export lives in the More menu, not the article toolbar.
+    await page.getByRole('button', { name: 'Ещё' }).click();
+    await page.getByRole('menuitem', { name: 'Экспорт страницы' }).click();
     await expect.poll(() => existsSync(output) && readFileSync(output, 'utf8')).toBe('# Desktop\n\n- Export content\n');
     await app.evaluate(({ session }) => { session.defaultSession.once('will-download', (_event, item) => item.cancel()); });
-    await page.getByRole('button', { name: 'Markdown' }).click();
+    await page.getByRole('button', { name: 'Ещё' }).click();
+    await page.getByRole('menuitem', { name: 'Экспорт страницы' }).click();
     await expect(page.getByRole('status')).toHaveText('Все изменения сохранены');
     expect(readFileSync(output, 'utf8')).toBe('# Desktop\n\n- Export content\n');
   } finally { await cleanup(app); }
@@ -294,7 +297,9 @@ test('route: renderer trust at a route address keeps the close handshake and the
     await expect(page.getByRole('status')).toHaveText('Все изменения сохранены');
 
     await app.evaluate(({ session }, path) => { session.defaultSession.once('will-download', (_event, item) => { item.setSavePath(path); }); }, output);
-    await page.getByRole('button', { name: 'Markdown' }).click();
+    // add-app-shell-nav-bar D8: the export control lives in the More menu on route addresses too.
+    await page.getByRole('button', { name: 'Ещё' }).click();
+    await page.getByRole('menuitem', { name: 'Экспорт страницы' }).click();
     await expect.poll(() => existsSync(output) && readFileSync(output, 'utf8'), { message: 'выгрузка Markdown разрешена на адресе маршрута' }).toContain('Запись на маршруте');
 
     // Handshake закрытия читает ту же политику доверия: честный ответ рендерера на маршруте обязан

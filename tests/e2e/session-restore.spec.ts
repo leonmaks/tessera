@@ -204,7 +204,9 @@ test('session: long list restores scroll position', async ({ page }) => {
   await expect(lastRow).toHaveCount(1);
   await lastRow.click(); // activation scrolls the tail of the list into view
   await expect(activeEditor(page)).toHaveCount(1);
-  const scrolled = await page.evaluate(() => window.scrollY);
+  // add-app-shell-nav-bar D1: the shell locks itself to the viewport and the MAIN pane owns scrolling,
+  // so the offset this scenario measures and the session stores is the pane's, not the window's.
+  const scrolled = await page.evaluate(() => document.querySelector('main')?.scrollTop ?? -1);
   expect(scrolled, 'precondition: the list really overflows the viewport and is scrolled down').toBeGreaterThan(0);
 
   await expect.poll(() => readSessionRaw(page), { timeout: 5_000, message: `${SESSION_KEY} must be written` }).not.toBeNull();

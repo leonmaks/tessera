@@ -56,7 +56,9 @@ async function exportMarkdown(app: App, page: Page, output: string, expected: st
   await app.evaluate(({ session }, target: string) => {
     session.defaultSession.once('will-download', (_event, item) => { item.setSavePath(target); });
   }, output);
-  await page.getByRole('button', { name: 'Markdown' }).click();
+  // add-app-shell-nav-bar D8: the markdown export is offered from the More menu.
+  await page.getByRole('button', { name: 'Ещё' }).click();
+  await page.getByRole('menuitem', { name: 'Экспорт страницы' }).click();
   await expect.poll(() => (existsSync(output) ? readFileSync(output, 'utf8') : '<absent>'), { timeout: 20_000 }).toBe(expected);
 }
 

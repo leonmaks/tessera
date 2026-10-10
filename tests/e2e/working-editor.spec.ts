@@ -107,7 +107,11 @@ test('pages navigate, rename, search text, select and move blocks, and export', 
   await heading.fill(`${title} renamed`); await heading.press('Enter');
   await expect(heading).toHaveValue(`${title} renamed`);
   await expect(page.getByRole('status')).toHaveText('Все изменения сохранены');
-  const download = page.waitForEvent('download'); await page.getByRole('button', { name: 'Markdown' }).click();
+  // add-app-shell-nav-bar D8: page export lives in the More menu since the article toolbar lost the
+  // markdown button; the downloaded artifact is the same.
+  await page.getByRole('button', { name: 'Ещё' }).click();
+  const download = page.waitForEvent('download');
+  await page.getByRole('menuitem', { name: 'Экспорт страницы' }).click();
   const downloaded = await download;
   expect(downloaded.suggestedFilename()).toBe(`${title} renamed.md`);
   expect(await readFile((await downloaded.path())!, 'utf8')).toBe(`# ${title} renamed\n\n- Уникальная заметка\n`);

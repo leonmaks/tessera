@@ -141,8 +141,13 @@ test('cross-shell: identical editing, history, movement, search, collapse and ex
     expect(await scenario(desktop)).toEqual(await scenario(web));
     const output = join(dir, 'desktop.md');
     await app.evaluate(({ session }, output) => { session.defaultSession.once('will-download', (_event, item) => item.setSavePath(output)); }, output);
-    await desktop.getByRole('button', { name: 'Markdown' }).click();
-    const download = web.waitForEvent('download'); await web.getByRole('button', { name: 'Markdown' }).click();
+    // add-app-shell-nav-bar D8: export goes through the More menu in both shells; the parity
+    // comparison is between identical downloaded artifacts, exactly as before.
+    await desktop.getByRole('button', { name: 'Ещё' }).click();
+    await desktop.getByRole('menuitem', { name: 'Экспорт страницы' }).click();
+    const download = web.waitForEvent('download');
+    await web.getByRole('button', { name: 'Ещё' }).click();
+    await web.getByRole('menuitem', { name: 'Экспорт страницы' }).click();
     const downloaded = await download;
     await expect.poll(() => { try { return readFileSync(output, 'utf8'); } catch { return ''; } }).toBe(readFileSync((await downloaded.path())!, 'utf8'));
   } finally { try { await app.evaluate(({ app }) => app.exit()); } catch { /* closed */ } await browser.close(); await server.close(); }

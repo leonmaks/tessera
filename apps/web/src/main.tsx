@@ -13,6 +13,8 @@ import { SESSION_KEY, decodeSession, encodeSession, filterSession } from './sess
 import type { SessionPayload } from './session.js';
 import { SETTINGS_KEY, decodeSettings, encodeSettings, nextZoom } from './settings.js';
 import type { AppSettings } from './settings.js';
+import { LAYOUT_KEY, decodeLayout, encodeLayout } from './layout.js';
+import { ArrowLeftIcon, ArrowRightIcon, DotsIcon, MagnifierIcon, PanelLeftIcon, PanelRightIcon } from './icons.js';
 import { DEFAULT_JOURNAL_DATE_FORMAT, JOURNAL_DATE_FORMATS, formatJournalDate, isJournalDateFormat } from './journal-date-format.js';
 import type { JournalDateFormat } from './journal-date-format.js';
 import './style.css';
@@ -73,6 +75,13 @@ function App() {
     try { const value: unknown = JSON.parse(localStorage.getItem('tessera.collapsed') || '[]'); return new Set(Array.isArray(value) ? value.filter((v): v is string => typeof v === 'string') : []); } catch { return new Set(); }
   });
   const [maxBlock, setMaxBlock] = useState<string | undefined>();
+  // D4 (add-app-shell-nav-bar): the sidebar's visibility is a persisted layout preference, decoded
+  // tolerantly so a corrupted store degrades to the default (open) instead of breaking the shell.
+  const [sidebarOpen, setSidebarOpen] = useState<boolean>(() => {
+    try { const raw = localStorage.getItem(LAYOUT_KEY); return raw === null ? true : decodeLayout(JSON.parse(raw)).sidebarOpen; } catch { return true; }
+  });
+  const searchFieldRef = useRef<HTMLInputElement | null>(null);
+  const [moreOpen, setMoreOpen] = useState(false);
   // D5: set when a creation on the pages branch resolved onto a journal day (the title was already
   // held by that date) — the branch keeps its address and explains the reuse instead of crossing over.
   const [namespaceNotice, setNamespaceNotice] = useState<{ date: string } | undefined>();
@@ -88,6 +97,8 @@ function App() {
   // merely-pending draft safe to lose (the session store carries it back, design D3).
   const failedSave = useRef(false);
   const scrollRef = useRef(0);
+  // add-app-shell-nav-bar D1: the scrollable document pane; session scroll tracking and restore point here.
+  const mainPaneRef = useRef<HTMLElement | null>(null);
   const sessionActive = useRef(false);
   const sessionTimer = useRef<ReturnType<typeof setTimeout> | undefined>(undefined);
   const autosaveTask = useRef<() => Promise<void>>(async () => {});
@@ -145,6 +156,21 @@ function App() {
   const feed = journalFeed(state.pages, state.blocks);
 
   function navigateTo(target: AppRoute) { goTo(target); setSelected([]); setSearch(''); }
+  // D4 (add-app-shell-nav-bar): the visibility flip is persisted at the moment it happens, degrading
+  // silently like every other storage write in this shell.
+  function toggleSidebar() {
+    setSidebarOpen(open => {
+      const next = !open;
+      try { localStorage.setItem(LAYOUT_KEY, encodeLayout({ version: 1, sidebarOpen: next })); } catch { /* quota/private-mode paths keep the session-local default */ }
+      return next;
+    });
+  }
+  // D6: the Search control reveals a hidden sidebar first — focusing a field that is sliding out of a
+  // zero-width pane does nothing, so the focus lands after the slide has begun to open.
+  function revealSearch() {
+    if (!sidebarOpen) toggleSidebar();
+    window.setTimeout(() => searchFieldRef.current?.focus(), 240);
+  }
   // D6: a route is derived from the sort of page a command actually produced, never from the control
   // that was pressed — a create that resolved onto a journal day belongs under /journal/<date>.
   function routeOfPage(uuid: string | undefined): AppRoute | undefined {
@@ -347,11 +373,13 @@ function App() {
     // D3: keep the stored session round-trip verified on the synchronous pagehide write — a
     // quota overflow must degrade visibly (flag for diagnostics), never silently claim one-to-one.
     const flushSessionOnHide = () => { sessionFlushNow.current(); };
-    const trackScroll = () => { scrollRef.current = window.scrollY; sessionKick.current(); };
+    // D3 + add-app-shell-nav-bar D1: the main pane owns scrolling since the shell locked itself to the
+    // viewport, so the session's scroll offset tracks the pane, not the window (which never scrolls).
+    const trackScroll = () => { scrollRef.current = mainPaneRef.current?.scrollTop ?? 0; sessionKick.current(); };
     const unsubscribeRoutes = subscribeRoutes(onRoute); window.addEventListener('beforeunload', unload);
-    window.addEventListener('pagehide', flushSessionOnHide); window.addEventListener('scroll', trackScroll, { passive: true });
+    window.addEventListener('pagehide', flushSessionOnHide); mainPaneRef.current?.addEventListener('scroll', trackScroll, { passive: true });
     const poll = setInterval(() => { if (!pending.current.size) void client.reload().catch(e => setError(String(e))); }, 2000);
-    return () => { clearInterval(poll); unsubscribeRoutes(); window.removeEventListener('beforeunload', unload); window.removeEventListener('pagehide', flushSessionOnHide); window.removeEventListener('scroll', trackScroll); };
+    return () => { clearInterval(poll); unsubscribeRoutes(); window.removeEventListener('beforeunload', unload); window.removeEventListener('pagehide', flushSessionOnHide); mainPaneRef.current?.removeEventListener('scroll', trackScroll); };
   }, []);
   // D5: the renderer is the single zoom owner in both shells — Ctrl+wheel (Chromium does not
   // self-apply it as CSS zoom under this shell, measured in the red phase), the documented
@@ -443,7 +471,8 @@ function App() {
       focusBlock(first.uuid, restored.focus?.uuid === first.uuid ? restored.focus.offset : 0);
       autosave.current.kick();
     }
-    if (restored.scrollY > 0) requestAnimationFrame(() => window.scrollTo(0, restored.scrollY));
+    // add-app-shell-nav-bar D1: the offset is re-applied to the pane that actually scrolls now.
+    if (restored.scrollY > 0) requestAnimationFrame(() => { const pane = mainPaneRef.current; if (pane) pane.scrollTop = restored.scrollY; });
     writeSession(restored);
   }
   useEffect(() => { scheduleSessionPersist(); }, [page?.uuid, collapsed, selected, maxBlock, focus, dirtyCount, state.revision, error]);
@@ -547,10 +576,40 @@ function App() {
   return <div className="app" onClick={event => { routedLinkClick(event.nativeEvent); }} onKeyDown={event => {
     if ((event.ctrlKey || event.metaKey) && event.key.toLowerCase() === 's') { event.preventDefault(); void task(flush); }
     if ((event.ctrlKey || event.metaKey) && event.key.toLowerCase() === 'z' && (event.target instanceof HTMLTextAreaElement)) { event.preventDefault(); undo(event.shiftKey); }
+    if (event.key === 'Escape' && moreOpen) setMoreOpen(false);
   }}>
-    <aside className="sidebar">
+    {/* D2 (add-app-shell-nav-bar): the navigation bar spans the full application width above the left
+        sidebar; breadcrumbs and the save status sit between the pinned icon groups. */}
+    <header className="topbar">
+      <div className="nav-group">
+        <button className="nav-btn" aria-label="Показать/скрыть левый сайдбар" aria-expanded={sidebarOpen} title="Левый сайдбар" onClick={toggleSidebar}><PanelLeftIcon /></button>
+        <button className="nav-btn" aria-label="Назад" title="Назад" onClick={() => window.history.back()}><ArrowLeftIcon /></button>
+        <button className="nav-btn" aria-label="Вперёд" title="Вперёд" onClick={() => window.history.forward()}><ArrowRightIcon /></button>
+        <button className="nav-btn" aria-label="Поиск на панели" title="Поиск" onClick={revealSearch}><MagnifierIcon /></button>
+      </div>
+      <div className="breadcrumb"><a href={hrefFor(onPagesBranch ? { kind: 'pages-index' } : { kind: 'journal-feed' })}>{onPagesBranch ? 'Страницы' : 'Журнал'}</a> <span>/</span> {(page && dayAware(page)) || 'Начало'}</div>
+      <div className="save" role="status">{error ? 'Не сохранено' : busy || dirty ? 'Сохранение…' : ready ? 'Все изменения сохранены' : 'Загрузка…'}</div>
+      <div className="nav-group nav-right">
+        {/* The right sidebar is a separate cycle (operator point 6); its place in the row is already fixed. */}
+        <button className="nav-btn" aria-label="Показать/скрыть правый сайдбар" title="Правый сайдбар появится в отдельном цикле" disabled><PanelRightIcon /></button>
+        <div className="more-wrap">
+          <button className="nav-btn" aria-label="Ещё" title="Ещё" aria-haspopup="menu" aria-expanded={moreOpen} onClick={() => setMoreOpen(o => !o)}><DotsIcon /></button>
+          {moreOpen && <>
+            <div className="menu-backdrop" onClick={() => setMoreOpen(false)} />
+            <div className="menu" role="menu" aria-label="Ещё">
+              <div role="group"><button role="menuitem" onClick={() => { setMoreOpen(false); exportPage(); }}>Экспорт страницы</button></div>
+              <hr role="separator" />
+              <div role="group"><button role="menuitem" disabled title="Настройки появятся в отдельном цикле">Настройки</button></div>
+            </div>
+          </>}
+        </div>
+      </div>
+    </header>
+    <div className="shell">
+    <aside className={`sidebar ${sidebarOpen ? '' : 'closed'}`}>
+      <div className="sidebar-inner">
       <a className="brand" href={hrefFor({ kind: 'journal-feed' })}><span className="logo">▧</span> Tessera</a>
-      <label className="search">⌕ <input aria-label="Поиск" placeholder="Найти страницу или текст…" value={search} onChange={e => setSearch(e.target.value)} /></label>
+      <label className="search">⌕ <input ref={searchFieldRef} aria-label="Поиск" placeholder="Найти страницу или текст…" value={search} onChange={e => setSearch(e.target.value)} /></label>
       <div className="journal">
         <div className="section-label"><a className="section-link" href={hrefFor({ kind: 'journal-feed' })}>ЖУРНАЛ</a> <button className="today" aria-label="Открыть сегодняшний день" title="Сегодня" onClick={() => openJournal(now)}>Сегодня</button></div>
         <div className="calendar" role="group" aria-label="Календарь журнала">
@@ -577,9 +636,9 @@ function App() {
         <button aria-label="Создать страницу" title="Создать страницу" disabled={busy || !newTitle.trim()}>+</button>
       </form>
       <footer><span className="status-dot" /> Локальный граф<br /><small>Данные хранятся на этом компьютере</small></footer>
+      </div>
     </aside>
-    <main>
-      <header className="topbar"><div className="breadcrumb"><a href={hrefFor(onPagesBranch ? { kind: 'pages-index' } : { kind: 'journal-feed' })}>{onPagesBranch ? 'Страницы' : 'Журнал'}</a> <span>/</span> {(page && dayAware(page)) || 'Начало'}</div><div className="save" role="status">{error ? 'Не сохранено' : busy || dirty ? 'Сохранение…' : ready ? 'Все изменения сохранены' : 'Загрузка…'}</div></header>
+    <main ref={mainPaneRef}>
       {error && <div className="error" role="alert"><span>{error}</span><button onClick={() => { void task(async () => { await client.reload(); await flush(); setReady(true); }); }}>Повторить сохранение</button></div>}
       {namespaceNotice && <div className="namespace-notice"><span>Имя «{namespaceNotice.date}» уже занято днём журнала, поэтому обычная страница с таким заголовком не создана.</span> <a href={hrefFor({ kind: 'journal-day', date: namespaceNotice.date })}>{`/journal/${namespaceNotice.date}`}</a></div>}
       {page ? <article className="document">
@@ -588,9 +647,10 @@ function App() {
           ? <h1 className="page-title page-title--static" data-journal-date={page.journalDate}>{formatJournalDate(page.journalDate, dateFormat)}</h1>
           : <PageTitle key={page.uuid + page.content} title={page.content} onRename={title => { if (title.trim() && title !== page.content) command({ kind: 'page.rename', uuid: page.uuid, title }); }} />}
         <div className="toolbar">
+          {/* Page export moved into the More menu (add-app-shell-nav-bar D8); undo/redo stay here. */}
           <button onClick={() => undo()} disabled={busy || !state.canUndo} title="Ctrl+Z">↶ Отменить</button>
           <button onClick={() => undo(true)} disabled={busy || !state.canRedo} title="Ctrl+Shift+Z">↷ Повторить</button>
-          <span className="spacer" /><button onClick={exportPage}>↓ Markdown</button>
+          <span className="spacer" />
         </div>
         {selected.length > 0 && <div className="selection-bar"><span>Выбрано: {selected.length}</span><button onClick={() => command({ kind: 'block.indent', uuids: selected })}>Вложить</button><button onClick={() => command({ kind: 'block.outdent', uuids: selected })}>Поднять</button><select aria-label="Переместить на страницу" value="" onChange={e => { if (e.target.value) command({ kind: 'block.move', uuids: selected, target: e.target.value, placement: 'inside' }, () => setSelected([])); }}><option value="">На страницу…</option>{state.pages.filter(p => p.uuid !== page.uuid).map(p => <option key={p.uuid} value={p.uuid}>{p.content}</option>)}</select><button className="danger" onClick={() => command({ kind: 'block.delete', uuids: selected }, () => setSelected([]))}>Удалить</button><button onClick={() => setSelected([])}>×</button></div>}
         <div className="block-list" aria-label="Блоки страницы">{visible.map(({ block, depth }) => <div key={block.uuid} className={`block-row ${selected.includes(block.uuid) ? 'selected' : ''} ${maxBlock === block.uuid ? 'max' : ''}`} style={{ paddingLeft: `${depth * 26}px` }} data-testid="block-row" data-uuid={block.uuid} data-depth={depth}
@@ -623,6 +683,7 @@ function App() {
         <p className="muted"><a href={hrefFor({ kind: 'journal-feed' })}>Лента журнала</a> · <a href={hrefFor({ kind: 'pages-index' })}>Все страницы</a></p>
       </section>}
     </main>
+    </div>
   </div>;
 }
 
