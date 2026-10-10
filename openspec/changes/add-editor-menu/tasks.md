@@ -35,5 +35,6 @@
 - [x] 3.1 Focused new spec green on the shared dev server (7/7).
 - [x] 3.2 Standing guards stay green: rich editor, save-boundary, session-restore, app-shell,
       journal/navigation suites (touched suites verified 8/8; the rest via the full e2e in 3.3).
-- [ ] 3.3 Full chain: typecheck, build:web, fresh-server full e2e.
+- [x] 3.3 Full chain: typecheck, build:web, fresh-server full e2e (108 passed / 1 skipped after
+      the block-view-formatting repair; first run 105/3 exposed the role-based toolbar lookups).
 - [ ] 3.4 Commit on the branch; merge into `main` only on the operator's explicit word.
