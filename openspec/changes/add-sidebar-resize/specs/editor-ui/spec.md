@@ -3,14 +3,15 @@
 ### Requirement: The left sidebar boundary is pointer-resizable within bounded limits
 
 Hovering the right edge of the left sidebar SHALL paint a thick bright band over the boundary with
-the horizontal-resize cursor, applying and removing both smoothly after a 500ms delay. Pressing and
-dragging the boundary SHALL resize the sidebar live within the bounded range defined below.
+the horizontal-resize cursor, applying and removing both with a quick 200ms fade and no delay.
+Pressing and dragging the boundary SHALL resize the sidebar live within the bounded range defined
+below.
 
-#### Scenario: Hover paints the boundary lazily and removes it lazily
+#### Scenario: Hover paints the boundary quickly and fades it quickly
 
-- **WHEN** the pointer rests on the sidebar's right boundary past the 500ms delay
+- **WHEN** the pointer rests on the sidebar's right boundary for about 400ms
 - **THEN** the boundary shows a wide bright band and the horizontal-resize cursor
-- **AND** after the pointer leaves and the same delay passes, the band is gone again
+- **AND** after the pointer leaves and about 400ms pass, the band is gone again
 
 #### Scenario: Dragging right stops at the 70% cap
 
@@ -29,6 +30,36 @@ dragging the boundary SHALL resize the sidebar live within the bounded range def
 - **WHEN** the shell is zoomed above one and the boundary is dragged to a pointer position
 - **THEN** the released boundary sits within 2px of the released pointer, with no jump on grab or
   during the drag
+
+### Requirement: The calendar strip shows as many months as fit
+
+The journal calendar area SHALL render a strip of month boxes driven by the sidebar's width: one
+month when only one fits, current plus next when two fit, previous, current and next when three
+fit. All months share ONE header — the singular cursor label and the same previous/next buttons —
+and each box keeps its full content visible (no clipped stationary months). At the default sidebar
+width this renders exactly today's single full-width calendar.
+
+#### Scenario: One month at the default width
+
+- **WHEN** the sidebar sits at its default width
+- **THEN** exactly one calendar month renders, filling the panel content width like before the
+  strip existed
+
+#### Scenario: Two months once the width allows it
+
+- **WHEN** the sidebar is dragged wide enough for two months but not three
+- **THEN** exactly the current and the next month render side by side
+
+#### Scenario: Three months at wide widths
+
+- **WHEN** the sidebar is dragged wide enough for three months
+- **THEN** exactly the previous, current and next month render side by side
+
+#### Scenario: Navigation stays a single shared header
+
+- **WHEN** several months are visible at once
+- **THEN** there is still exactly one cursor label and exactly one pair of previous/next month
+  buttons, and they shift every visible month together
 
 ### Requirement: The main pane never scrolls horizontally
 

@@ -1,17 +1,20 @@
 import { expect, test } from '@playwright/test';
 import { awaitSaved } from '../support/save-state.js';
 
-// Red baseline for add-sidebar-resize (tasks 1.1/1.3/1.4).
+// Red baseline for add-sidebar-resize (tasks 1.1/1.3/1.4/1.5).
 //
 // Pinned contract: the right boundary of the left sidebar carries a resize affordance — hovering it
 // paints a thick bright band (operator-fixed accent: Tailwind sky-600, oklch) with the
-// horizontal-resize cursor, applied and removed smoothly with a 500ms delay — and press-and-drag
-// resizes the sidebar live: leftward down to the smallest width where the calendar (with its
-// horizontal paddings and the panel's inner padding) is fully visible without any horizontal
-// scrollbar, rightward up to 70% of the window's inner width. Under the shell's root CSS zoom the
-// boundary must stay exactly under the pointer (S9): pointer events deliver visual-space clientX
-// while the width is layout-space, so the verbatim conversion renders a ×zoom jump. The main pane
-// itself never scrolls horizontally. Today there is no handle, the accent is orange, and the drag
+// horizontal-resize cursor, applied and removed both with a quick 200ms fade and NO delay (S10,
+// operator's final word «фейд 200мс без задержки») — and press-and-drag resizes the sidebar live:
+// leftward down to the smallest width where the calendar (with its horizontal paddings and the
+// panel's inner padding) is fully visible without any horizontal scrollbar, rightward up to 70% of
+// the window's inner width. The journal calendar area itself is a capacity-driven strip (S11): as
+// many month boxes render as fit — 1, or current+next, or previous+current+next — under ONE shared
+// header. Under the shell's root CSS zoom the boundary must stay exactly under the pointer (S9):
+// pointer events deliver visual-space clientX while the width is layout-space, so the verbatim
+// conversion renders a ×zoom jump. The main pane itself never scrolls horizontally. Today the
+// hover still waits out a 500ms delay, the calendar is a single always-one node, and the drag
 // math ignores zoom — every scenario below fails on its targeted defect.
 
 // Operator-fixed accent: sky-600 (oklch lightness 58.8%, chroma 0.158, hue 241.966). Computed
@@ -55,7 +58,7 @@ const dragBoundaryTo = async (page: import('@playwright/test').Page, targetX: nu
 test.describe(() => {
   test.use({ viewport: { width: 1280, height: 720 } });
 
-  test('наведение на границу рисует яркую полосу с курсором ресайза и убирает её с задержкой', async ({ page }) => {
+  test('наведение на границу рисует яркую полосу с курсором ресайза и быстро её гасит (S10)', async ({ page }) => {
     test.setTimeout(120_000);
     await page.goto('/');
 
@@ -69,21 +72,20 @@ test.describe(() => {
     const box = await handle.boundingBox();
     if (!box) throw new Error('ручка границы не найдена');
     await page.mouse.move(box.x + box.width / 2, box.y + box.height / 2);
-    // 500мс задержка + 250мс анимация + запас
-    await page.waitForTimeout(900);
+    // Фейд 200мс БЕЗ задержки: полный цвет задолго до 400мс (раньше тут ждали 900мс из-за .5s delay).
+    await page.waitForTimeout(400);
     const hovered = await bar(page);
     expect(parseInt(hovered.width, 10), 'полоса становится толстой').toBeGreaterThanOrEqual(5);
     expectSkyAccent(hovered.color, 'подсветка sky-600');
 
-    // Уход курсора: подсветка НЕ исчезает мгновенно — только после той же задержки.
+    // И на вход, и на выход — те же 200мс без задержки: после ухода курсора за 400мс полоса
+    // уже полностью прозрачна. Переход окончен, цвет сериализуется как написано — oklch либо
+    // прозрачный rgba; промежуточные кадры не сравниваем.
     await page.mouse.move(box.x + box.width / 2 + 120, box.y + box.height / 2);
-    await page.waitForTimeout(200);
-    const justLeft = await bar(page);
-    expect(justLeft.color, 'сразу после ухода полоса ещё на месте').toBe(hovered.color);
-    await page.waitForTimeout(800);
+    await page.waitForTimeout(400);
     const cooled = await bar(page);
-    expect(cooled.color, 'после задержки полоса погасла').toBe('rgba(0, 0, 0, 0)');
-    expect(parseInt(cooled.width, 10)).toBeLessThan(4);
+    expect(cooled.color, 'после ухода курсора полоса быстро погасла').toBe('rgba(0, 0, 0, 0)');
+    expect(parseInt(cooled.width, 10), 'и снова узкая').toBeLessThan(4);
   });
 
   test('перетаскивание вправо упирается в 70% ширины окна', async ({ page }) => {
@@ -179,5 +181,85 @@ test.describe(() => {
 
     const released = await sidebarBox(page);
     expect(Math.abs(released.width - 600), 'после сброса граница ровно под курсором при зуме').toBeLessThanOrEqual(2);
+  });
+
+  test('полоса календаря показывает столько месяцев, сколько влезает (S11)', async ({ page }) => {
+    test.setTimeout(120_000);
+    await page.goto('/');
+
+    // База: на дефолтной ширине — ровно один месяц, растянутый на всю ширину контента панели,
+    // как до появления полосы (DOM-тождественность дефолта).
+    const base = await page.evaluate(() => {
+      const aside = document.querySelector('.sidebar');
+      const inner = document.querySelector('.sidebar-inner');
+      const cal = document.querySelector<HTMLElement>('.calendar');
+      if (!aside || !inner || !cal) throw new Error('сайдбар/календарь не найдены');
+      const cs = getComputedStyle(inner);
+      const acs = getComputedStyle(aside);
+      return {
+        pads: parseFloat(cs.paddingLeft) + parseFloat(cs.paddingRight),
+        border: parseFloat(acs.borderRightWidth) + parseFloat(acs.borderLeftWidth),
+        asideWidth: aside.getBoundingClientRect().width,
+        calWidth: cal.getBoundingClientRect().width,
+      };
+    });
+    expect(await page.locator('.calendar').count(), 'на дефолтной ширине ровно один месяц').toBe(1);
+    expect(
+      Math.abs(base.calWidth - (base.asideWidth - base.pads - 2)),
+      'один календарь занимает всю ширину контента панели',
+    ).toBeLessThanOrEqual(3);
+
+    // Естественная ширина одного месяца: однорамочный probe max-content на сетке
+    // (repeat(7,1fr) схлопывается свободно — только probe даёт собственную ширину),
+    // плюс собственные гориз. паддинги и рамки коробки календаря.
+    const unit = await page.evaluate(() => {
+      const cal = document.querySelector<HTMLElement>('.calendar')!;
+      const grid = cal.querySelector<HTMLElement>('.cal-grid')!;
+      const prevWidth = grid.style.width;
+      grid.style.width = 'max-content';
+      const natural = grid.getBoundingClientRect().width;
+      grid.style.width = prevWidth;
+      const cs = getComputedStyle(cal);
+      return (
+        natural +
+        parseFloat(cs.paddingLeft) + parseFloat(cs.paddingRight) +
+        parseFloat(cs.borderLeftWidth) + parseFloat(cs.borderRightWidth)
+      );
+    });
+
+    const GAP = 8;
+    const SLACK = 30;
+    const months = (): Promise<(string | null)[]> =>
+      page.evaluate(() =>
+        Array.from(document.querySelectorAll('.calendar')).map(c => c.getAttribute('data-journal-month')),
+      );
+    const dragToMonths = (k: number): Promise<void> =>
+      dragBoundaryTo(page, base.pads + base.border + k * unit + (k - 1) * GAP + SLACK);
+
+    const key = (d: Date): string => `${d.getFullYear()}-${String(d.getMonth() + 1).padStart(2, '0')}`;
+    const now = new Date();
+    const cur = key(now);
+    const next = key(new Date(now.getFullYear(), now.getMonth() + 1, 1));
+    const prev = key(new Date(now.getFullYear(), now.getMonth() - 1, 1));
+
+    await dragToMonths(2);
+    await page.waitForTimeout(80);
+    expect(await page.locator('.calendar').count(), 'когда влезает два — их ровно два').toBe(2);
+    expect(await months(), 'когда влезает два — текущий и следующий').toEqual([cur, next]);
+
+    await dragToMonths(3);
+    await page.waitForTimeout(80);
+    expect(await page.locator('.calendar').count(), 'когда влезает три — их ровно три').toBe(3);
+    expect(await months(), 'когда влезает три — предыдущий, текущий и следующий').toEqual([prev, cur, next]);
+
+    // Заголовок остаётся одним на всю полосу: единственная живая метка и единственная пара стрелок.
+    expect(await page.locator('.cal-head span[aria-live="polite"]').count(), 'метка месяца одна').toBe(1);
+    expect(await page.getByRole('button', { name: 'Предыдущий месяц' }).count(), 'стрелка назад одна').toBe(1);
+    expect(await page.getByRole('button', { name: 'Следующий месяц' }).count(), 'стрелка вперёд одна').toBe(1);
+
+    await dragToMonths(1);
+    await page.waitForTimeout(80);
+    expect(await page.locator('.calendar').count(), 'обратно к одному месяцу').toBe(1);
+    expect(await months(), 'оставшийся месяц — текущий').toEqual([cur]);
   });
 });

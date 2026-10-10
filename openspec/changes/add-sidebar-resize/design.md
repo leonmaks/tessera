@@ -79,6 +79,30 @@ width.
   SIDEBAR occupies 70% of the window visually at any zoom. Pinned by e2e: at zoom 1.3 the released
   boundary sits within 2px of the released pointer.
 
+- **S10 — Affordance timing revision (operator follow-up: «скорректируй время на появление/гашение
+  цвета», финальное слово — «фейд 200мс без задержки»).** The bar transitions
+  `width .2s ease, background-color .2s ease` in BOTH directions with NO transition delay. This
+  supersedes the original «плавно с задержкой 500мс» wording and the S2 delayed rules; the hit zone
+  and cursor behavior are unchanged.
+- **S11 — Capacity-driven calendar strip (operator follow-up: «если влезает 1 календарь — один; 2 —
+  текущий и следующий; 3 — предыдущий, текущий, следующий»; мотивация — сжимать один календарь
+  «так себе»).** The calendar area becomes a flex strip of month boxes sharing ONE header: the
+  singular `.cal-head span[aria-live="polite"]` keeps showing the base/cursor month in the exact
+  existing format and ◀/▶ stay the only navigation buttons (standing journal pins assert their
+  uniqueness and label text). Visible months by capacity k: 1 → [base]; 2 → [base, base+1];
+  3 → [base−1, base, base+1], where k = clamp(floor((avail + gap)/(unit + gap)), 1, 3), avail =
+  sidebar content width minus the panel's inner horizontal padding, gap = 8px, unit = one month's
+  intrinsic width measured ONCE after mount: the `.cal-grid` probed with a single-frame
+  `width:max-content` (the grid is `repeat(7,1fr)`, so only this probe reveals the intrinsic
+  floor; probing the flexed `.calendar` box itself would be a no-op under `flex-basis:0`) plus
+  the calendar box's own horizontal padding and borders. Every `.calendar` is an equal flex item
+  (`flex:1 1 0;min-width:0`), so at the default 268px width the strip renders EXACTLY today's
+  single full-width calendar (DOM shape preserved — all descendant locators hold), stationary
+  months are never clipped (each item ≥ its min-content by construction), and during a live drag
+  the count follows the width continuously with the base slot always visible. Each month box
+  carries `data-journal-month="YYYY-MM"` for deterministic composition assertions. The S5 left
+  minimum stays «один месяц влезает целиком» — numerically unchanged.
+
 ## Out of scope
 
 - Persistence of the chosen width across reloads (operator did not ask; layout store untouched).
