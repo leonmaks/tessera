@@ -54,7 +54,9 @@ Operator brief (2026-10-11), items mapped to round pins M1–M7:
   box instead of a bar floating above it. The editing wrap carries a `rich-block-wrap--menu`
   class exactly while `menuOpen` is true, and in that state the block identity moves to the wrap:
   the 1px sage contour and the 5px radius paint the wrap, so one outline wraps menu and text
-  together and the surface's own outline is silenced (`outline-color:transparent`) — without it
+  together and the surface's own outline is silenced (correction 2026-10-11, fourth iteration:
+  the shipped rule recolored it to the page background and kept its 1px width — no transparent
+  rule ever shipped on this branch; see M12) — without it
   the surface's sage ring would cut through the middle of the composite block. The contour line
   itself can never be covered because CSS outlines draw outside the border box while every child
   stays inside it; no `overflow:hidden` anywhere on the wrap, which would kill the sticky pin
@@ -100,6 +102,31 @@ Operator brief (2026-10-11), items mapped to round pins M1–M7:
   scenario pins the overlay geometry. Correction booked with the POST pass (round-2's compact-
   placement description was based on the outranked legacy line). Revert path: drop the M11 rules
   and restore the M10 radii line.
+- **M12 — The contour is never painted over (operator defect report 2026-10-11, fourth
+  iteration).** With the menu shown the block's contour vanished below the panel's bottom edge.
+  Root cause: M11 silenced the surface's own editing outline by recoloring it to the page
+  background while keeping its 1px width, and the surface spans the wrap's full interior (no
+  padding), so on every coincident edge — both sides beneath the menu row and the whole bottom —
+  that near-white stripe rode exactly on top of the wrap's sage outline and erased it; a
+  descendant's outline paints above its ancestor's at identical geometry. The contour survived
+  only above the surface's box — the top band ending at the panel's bottom edge, the operator's
+  observation verbatim. Fix: `.rich-block-wrap--menu .rich-block{outline:none}` — the surface
+  paints no outline at all while the wrap owns the block identity, so the wrap's 1px sage stays
+  the sole contour around menu and text. Dropping `:focus` from the selector is deliberate: the
+  rule must also silence the base M1/M2 view stripe in any instant the surface is not focused,
+  and its (0,2,0) specificity at a later source position outranks the equal-specificity
+  `.rich-block:focus` without touching anything else. The §6 pin asserting
+  `surfaceOutlineColor === BACKGROUND` cased the defect — it enshrined the recolor as the
+  contract where the delta-spec scenario said «no longer paints its own contour»; the pin now
+  asserts computed outline-style none plus the surface's flush coincidence with the wrap on
+  left/right/bottom — the collision geometry that makes any positive-width surface outline
+  lethal. Historical correction (POST round 1, verified against git bytes by the reviewer): the
+  opaque near-white recolor predates M11 — it was introduced by the second iteration's commit
+  1ee9f68 and carried through M11 verbatim; no transparent silencing rule ever shipped on this
+  branch, so the pixel loss existed latently since the second iteration under the same
+  coincident-edge geometry, hidden until the operator's observation, and the §5/§6 pin enshrined
+  it by asserting the computed color instead of the paint fact. Revert path: none for the recolor
+  — it must not return while the wrap carries the contour.
 
 Standing tests: `block-view-formatting` (bold, italic, H1 — role-based lookups, so a
 `.rich-toolbar` grep missed them and the first full e2e caught all three), `rich-save-boundary`

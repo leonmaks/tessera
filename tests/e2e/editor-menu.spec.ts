@@ -256,11 +256,15 @@ test('editor menu: the shown menu is an integral element of the edited block', a
     const menu = document.querySelector('.rich-toolbar');
     if (!wrap || !surface || !menu) return null;
     const w = wrap.getBoundingClientRect(), m = menu.getBoundingClientRect();
+    const s = surface.getBoundingClientRect();
     const style = (el: Element) => getComputedStyle(el);
     return {
       wrapOutlineWidth: style(wrap).outlineWidth,
       wrapOutlineColor: style(wrap).outlineColor,
-      surfaceOutlineColor: style(surface).outlineColor,
+      surfaceOutlineStyle: style(surface).outlineStyle,
+      surfaceLeftGap: s.left - w.left,
+      surfaceRightGap: w.right - s.right,
+      surfaceBottomGap: w.bottom - s.bottom,
       menuTopLeftRadius: parseFloat(style(menu).borderTopLeftRadius),
       menuTopRightRadius: parseFloat(style(menu).borderTopRightRadius),
       menuBottomRightRadius: parseFloat(style(menu).borderBottomRightRadius),
@@ -280,7 +284,10 @@ test('editor menu: the shown menu is an integral element of the edited block', a
   expect(state, 'обёртка прохода с МР найдена').not.toBeNull();
   expect(state!.wrapOutlineWidth, 'при открытом МР контур блока несёт обёртка').toBe('1px');
   expect(state!.wrapOutlineColor, 'контур обёртки sage rgb(89, 122, 97)').toBe(SAGE);
-  expect(state!.surfaceOutlineColor, 'поверхность не рисует второй контур сквозь блок').toBe(BACKGROUND);
+  expect(state!.surfaceOutlineStyle, 'поверхность не рисует собственный контур: перекраска в цвет фона оставила бы её полосу 1px, стирающую шалфейный контур обёртки на совпадающих гранях ниже панели и внизу блока').toBe('none');
+  expect(Math.abs(state!.surfaceLeftGap), 'поверхность прилегает к левой грани обёртки — там её контур совпал бы с контуром блока').toBeLessThanOrEqual(0.5);
+  expect(Math.abs(state!.surfaceRightGap), 'поверхность прилегает к правой грани обёртки').toBeLessThanOrEqual(0.5);
+  expect(Math.abs(state!.surfaceBottomGap), 'поверхность прилегает к нижней грани обёртки').toBeLessThanOrEqual(0.5);
   expect(state!.menuTopLeftRadius, 'верхний левый угол МР квадратный').toBe(0);
   expect(state!.menuTopRightRadius, 'верхний правый угол МР квадратный').toBe(0);
   expect(state!.menuBottomRightRadius, 'нижний правый угол МР квадратный').toBe(0);

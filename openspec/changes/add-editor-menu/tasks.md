@@ -142,3 +142,38 @@ inner top edge = 6px below the visible top). See design M11.
       resolved at booking: the design M11 overlay-cascade sentence, the proposal's third-iteration
       bullet, these ticks) and machine-hash booking of both reports.
 - [x] 6.6 Commit on the branch; archive/merge still gated on the operator's explicit word.
+
+## 7. Defect repair — the contour vanishes below the shown МР (operator observation 2026-10-11)
+
+With the menu shown (Ctrl+Shift+P) the block's contour stayed visible only down to the panel's
+bottom edge and disappeared beneath it. Root cause verified on the committed bytes before any
+edit: M11 kept the surface's own 1px editing outline alive in the page-background color, and the
+surface spans the wrap's full interior (no padding), so that near-white stripe paints over the
+wrap's sage contour on every coincident edge — both sides beneath the panel row and the whole
+bottom; a descendant's outline paints above its ancestor's at identical geometry. Only the top
+band above the surface's box survived. The §6 integral pin asserted the recolor
+(`surfaceOutlineColor === BACKGROUND`) instead of the delta-spec scenario's «no longer paints its
+own contour» — the test translation enshrined the defect.
+
+- [x] 7.1 Planning deltas first: clarified delta-spec scenario (the surface paints no outline of
+      its own — outline-style none, not a background-colored stripe), design M12, this section,
+      control-record flip to IMPLEMENTATION.
+- [x] 7.2 Red-first: the §5 integral-element pin strengthened — computed outline-style of the
+      surface while the menu is shown must be none, and the surface's border box pinned flush
+      with the wrap's on left/right/bottom (the collision geometry that makes any positive-width
+      surface outline paint over the contour). Red run recorded before any production edit:
+      1 failed / 12 passed — the strengthened pin measured surfaceOutlineStyle «solid» against
+      required «none».
+- [x] 7.3 Implementation: the recolor rule (shipped 1ee9f68 by the second iteration, carried
+      through M11 verbatim — see the correction in design M12) replaced by
+      `.rich-block-wrap--menu .rich-block{outline:none}`; production edits confined to
+      apps/web/src/style.css.
+- [x] 7.4 Focused menu spec green (13/13); standing toolbar suites stay green (13/13);
+      typecheck; build:web.
+- [x] 7.5 Full chain: fresh-server full e2e recorded (114 passed / 1 skipped); strict OpenSpec
+      validation 24 passed / 0 failed; the phase-gate cycle closed green — POST round 1 honestly
+      FAILED on a single truthfulness mustFix (the falsified recolor history, repaired inside
+      the permitted boundaries per the round-1 record in CURRENT_PHASE.md), confirming fresh
+      read-only POST round 2 over the repaired bytes (VERDICT PASS, mustFix none; advisories
+      folded into these ticks and disclosed at booking) and machine-hash booking of both reports.
+- [x] 7.6 Commit on the branch; archive/merge still gated on the operator's explicit word.

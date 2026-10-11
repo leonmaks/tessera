@@ -113,8 +113,10 @@ interacting with the menu itself SHALL never steal the edited surface's focus.
 #### Scenario: One contour wraps the menu and the text
 - **GIVEN** a block is being edited with the menu shown
 - **THEN** the block's editing container carries the 1px contour painted rgb(89, 122, 97)
-- **AND** the text surface inside it no longer paints its own contour (no double contour through
-  the block)
+- **AND** the text surface paints no outline of its own — computed outline-style none, not an
+  outline merely repainted into the background color: the surface spans the container's full
+  interior, so any positive-width outline of its own coincides with the container's border box
+  on the sides beneath the menu row and on the bottom edge, painting over the contour there
 
 #### Scenario: The menu's corners are square beneath the block's rounded corners
 - **GIVEN** a block is being edited with the menu shown

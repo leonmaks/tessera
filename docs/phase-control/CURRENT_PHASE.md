@@ -814,6 +814,41 @@ ACTIVE_PHASE: 07
 # build:web exit 0, full fresh-server e2e 114 passed / 1 skipped, strict OpenSpec validation
 # 24 passed / 0 failed. PHASE_STATUS returns to VERIFICATION for a fresh read-only POST review
 # and the machine-hashed re-booking of both gate reports over these bytes.
+# Fourth iteration flip (2026-10-11, operator defect report): with the menu shown the block's
+# contour stays visible only down to the panel's bottom edge and disappears below it. Root cause
+# verified on the committed bytes BEFORE any edit: since the second iteration (commit 1ee9f68,
+# carried through M11 verbatim — no transparent rule ever shipped on this branch) the surface's
+# own editing outline had been silenced by RECOLORING it to the page background
+# (.rich-block-wrap--menu .rich-block:focus
+# {outline-color:#fafbf8}) while keeping its 1px width — and the surface spans the wrap's full
+# interior (no padding), so on every coincident edge (both sides beneath the menu row, the whole
+# bottom) that near-white stripe paints over the wrap's sage contour: a descendant's outline
+# paints above its ancestor's at identical geometry. The contour survived only where the surface
+# box doesn't reach — the top band ending at the panel's bottom edge. The §6 integral-element pin
+# cased the violation: it asserted surfaceOutlineColor === BACKGROUND instead of the delta-spec
+# scenario's «no longer paints its own contour». This is a defect repair over the same carrier:
+# the delta-spec integral scenario is clarified (the surface paints NO outline of its own —
+# outline-style none, not one merely repainted), design M12 + tasks §7 are booked BEFORE any
+# production edit, so PHASE_STATUS returns from VERIFICATION to IMPLEMENTATION; the §6 POST PASS
+# stays booked as history of that byte state and both gate reports will be re-booked with a
+# fresh read-only review once §7 reaches its final bytes. Same in-scope paths as §5/§6.
+# §7 verification flip (2026-10-11): §7 reached its byte state under test — red baseline
+# 1 failed / 12 passed (the strengthened integral pin measured surfaceOutlineStyle «solid»
+# against required «none»: the surviving 1px background-colored stripe that painted over the
+# wrap's sage contour on the coincident edges), green 13/13 focused, 13/13 standing toolbar
+# suites, typecheck and build:web exit 0, full fresh-server e2e 114 passed / 1 skipped,
+# strict OpenSpec validation 24 passed / 0 failed. PHASE_STATUS returns to VERIFICATION for a
+# fresh read-only POST review and the machine-hashed re-booking of both gate reports over
+# these bytes.
+# POST round 1 (2026-10-11, fresh read-only): VERDICT FAIL on a single truthfulness mustFix —
+# the root-cause histories in design M12 and in the flip paragraph above attributed the opaque
+# background-recolor to M11 and claimed an iteration-2 transparent silencing that no committed
+# byte ever contained (the rule ships in 1ee9f68, the second iteration; the pixel loss was
+# latent since then). The mechanism, the fix, the strengthened pin and every machine measurement
+# were confirmed correct firsthand. Repaired inside the permitted boundaries — design M12's
+# history paragraph rewritten to the git-verified chronology, this flip paragraph's sentence
+# corrected, M10's parenthetical marked as misdescribing its own bytes; production CSS and the
+# test untouched. A confirming fresh read-only POST round 2 over the repaired bytes follows.
 PHASE_STATUS: VERIFICATION
 BASE_COMMIT: cd23c6f59553a5f0bdd56cc48f12fdd93e73b25f
 IMPLEMENTATION_MODEL: DeepSeek-V4-Flash-0731-262k

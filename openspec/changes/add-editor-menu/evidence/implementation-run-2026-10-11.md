@@ -122,3 +122,79 @@ inset is the block radius below the contour's inner edge.
   backlink-panel skip).
 - `pnpm exec openspec validate --all --strict` → **24 passed / 0 failed** (only the
   pre-existing >500-character INFO notes).
+
+# Fourth iteration — the contour is never painted over (operator defect report 2026-10-11)
+
+Operator observation: with МР shown (Ctrl+Shift+P) the block's contour stayed visible only down
+to the panel's bottom edge and disappeared beneath it. Root cause verified on the committed bytes
+before any edit: since the second iteration (commit 1ee9f68, carried through M11 verbatim — no
+transparent rule ever shipped on this branch) the surface's own 1px editing outline was silenced
+by recoloring it to the page background, and the surface spans the wrap's full interior (no
+padding), so on every coincident edge — both sides beneath the menu row and the whole bottom —
+that near-white stripe painted over the wrap's sage contour (a descendant's outline paints above
+its ancestor's at identical geometry); only the top band above the surface's box survived. The
+§5/§6 integral pin enshrined the violation by asserting the computed color
+(`surfaceOutlineColor === BACKGROUND`) instead of the delta-spec scenario's «no longer paints its
+own contour».
+
+## Deltas booked first
+
+- Delta-spec scenario «One contour wraps the menu and the text» clarified: the surface paints no
+  outline of its own (computed outline-style none — not an outline merely repainted into the
+  background color).
+- design M12; tasks §7; control-record flip to IMPLEMENTATION (then VERIFICATION after §6-style
+  measurements).
+
+## Red baseline (before any M12 production edit)
+
+- `pnpm test:e2e tests/e2e/editor-menu.spec.ts` → **1 failed / 12 passed**: the strengthened
+  integral pin measured surfaceOutlineStyle «solid» against required «none» (the surviving 1px
+  background-colored stripe). All other pins untouched and green.
+
+## Green runs (after the one-line CSS fix)
+
+- `apps/web/src/style.css`: `.rich-block-wrap--menu .rich-block:focus{outline-color:#fafbf8}` →
+  `.rich-block-wrap--menu .rich-block{outline:none}` (selector drops :focus deliberately: equal
+  (0,2,0) specificity at a later source position outranks `.rich-block:focus`, and the base
+  view-mode stripe is silenced in any instant too).
+- `pnpm test:e2e tests/e2e/editor-menu.spec.ts` → **13 passed**.
+- `pnpm test:e2e block-view-formatting + rich-save-boundary + session-restore` → **13 passed**.
+- `pnpm typecheck` → exit 0.
+- `pnpm build:web` → exit 0 (186 modules; chunk-size warning pre-existing).
+- `pnpm test:e2e` (full chain, fresh servers) → **114 passed / 1 skipped** (same pre-existing
+  backlink-panel skip).
+- `pnpm exec openspec validate --all --strict` → **24 passed / 0 failed** (only the
+  pre-existing >500-character INFO notes); re-measured again after the round-1 narrative repair.
+
+## POST round 1 (fresh read-only review) — honest FAIL, repaired
+
+Verdict FAIL, single mustFix (truthfulness): the root-cause histories written into design M12
+and the control-record flip paragraph attributed the opaque background-recolor to M11 and claimed
+an iteration-2 transparent silencing that no committed byte ever contained. The reviewer verified
+against git bytes directly (`git show 1ee9f68:apps/web/src/style.css` line 148 introduces
+`.rich-block-wrap--menu .rich-block:focus{outline-color:#fafbf8}`; 5a32aca carries it verbatim;
+fa49551 has no `rich-block-wrap--menu` rules at all): the recolor shipped with the second
+iteration, the pixel loss was latent since then under the same coincident-edge geometry, and the
+already-committed M10 sentence («silenced (`outline-color:transparent`)») misdescribed its own
+commit's bytes. Mechanism, fix, strengthened pin and every machine measurement were confirmed
+correct firsthand (validate 24/0, audit PASS recomputed independently).
+
+Repairs inside the permitted boundaries (production CSS and the test untouched): design M12's
+history paragraph rewritten as «Historical correction (POST round 1…)» to the git-verified
+chronology; M10's parenthetical corrected in place with a dated marker; the flip paragraph's
+root-cause sentence corrected; the FAIL narrated in CURRENT_PHASE.md per the
+harden-review-tier-2-eligibility precedent. Re-measured strict validation: **24 passed /
+0 failed**.
+
+## POST round 2 (confirming fresh read-only review) — PASS
+
+VERDICT PASS, mustFix none. The reviewer independently replayed the chronology from git blobs,
+re-ran strict validation (24/0) and the audit (GATE_STATUS: PASS), rebuilt the red-baseline
+arithmetic from bytes (old bytes + the new pin mechanically yield exactly 1 failed / 12 passed),
+and confirmed cascade soundness including the expanded-overlay path. Advisories, resolved at
+booking: (1) tasks §7 wording now names the true chronology («shipped 1ee9f68 by the second
+iteration, carried through M11 verbatim»); (2) M12 keeps the original sentence with the closing
+«Historical correction» paragraph carrying authority — the same disclosed pattern as M10, judged
+sufficient; (3) booking disclosures (ticks after review, both gate reports re-booked with machine
+hashes, round-1 FAIL narrated in the control record rather than archived as a separate file)
+judged sufficient.
