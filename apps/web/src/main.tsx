@@ -502,6 +502,27 @@ function App() {
     const poll = setInterval(() => { if (!pending.current.size) void client.reload().catch(e => setError(String(e))); }, 2000);
     return () => { clearInterval(poll); unsubscribeRoutes(); window.removeEventListener('beforeunload', unload); window.removeEventListener('pagehide', flushSessionOnHide); mainPaneRef.current?.removeEventListener('scroll', trackScroll); };
   }, []);
+  // add-block-structure-keys §7/D5: a primary click on any non-focusable place inside the app
+  // withdraws focus from the TipTap surface as a targetless focusout — the same event class as
+  // the window deactivation M13 exempts, so the pass survived it in a caretless limbo while the
+  // held-focus mirror kept painting focus styles on an unfocused surface. The exit attaches to
+  // the pointer instead: capture-phase pointerdown outside the edited block's wrap ends the pass
+  // through the ordinary commit-loss path BEFORE the browser moves focus. Menu row and buttons
+  // live inside the wrap and keep the pass (standing pins); an application switch involves no
+  // pointerdown at all, so the held-focus contract stays untouched.
+  useEffect(() => {
+    const onPointerDown = (event: PointerEvent) => {
+      if (event.button !== 0 || editing.current === undefined) return;
+      const surface = document.querySelector('.rich-block[contenteditable="true"]');
+      if (!(surface instanceof Element)) return;
+      const wrap = surface.closest('.rich-block-wrap');
+      if (wrap && event.target instanceof Node && wrap.contains(event.target)) return;
+      endEditing();
+      endFocus();
+    };
+    document.addEventListener('pointerdown', onPointerDown, true);
+    return () => document.removeEventListener('pointerdown', onPointerDown, true);
+  }, []);
   // S11: единица месяца и хром панели читаются один раз после монтирования (probe внутри одного
   // кадра, никогда не отрисовывается); дальше ёмкость живёт от ширины сайдбара в рендере.
   useLayoutEffect(() => {

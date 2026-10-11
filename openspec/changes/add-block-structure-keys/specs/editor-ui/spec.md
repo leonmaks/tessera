@@ -100,3 +100,30 @@ previous sibling, or the parent is a page — the key SHALL change nothing.
 - **GIVEN** an editing pass over a block whose parent is the page
 - **WHEN** Ctrl+Shift+Tab is pressed
 - **THEN** the block tree is unchanged and the pass stays on the block
+
+### Requirement: A click outside the block ends the editing pass
+While an editing pass is open, pressing the primary pointer button anywhere inside the
+application outside the edited block's wrap SHALL end the pass and return the block to reading
+mode through the ordinary commit-loss path, so an uncommitted draft travels the save queue; no
+limbo state without a caret SHALL remain. The menu row and its buttons live inside the wrap and
+keep the pass. Switching away from the application without a pointer press inside it SHALL NOT
+end the pass — the standing application-switch focus contract is untouched.
+
+#### Scenario: A click on empty page space ends the pass
+- **GIVEN** an editing pass over a block with content
+- **WHEN** the primary pointer button is pressed on a non-focusable area of the page outside the
+  block's wrap
+- **THEN** the pass ends and the block renders read-only with its content, no longer holding an
+  editing surface or a held-focus mirror
+
+#### Scenario: A click outside with the menu shown closes the menu together with the pass
+- **GIVEN** an editing pass with the editor menu shown
+- **WHEN** the primary pointer button is pressed outside the block's wrap
+- **THEN** the menu hides as the pass ends, leaving the block in reading mode
+
+#### Scenario: An uncommitted draft survives the outside click
+- **GIVEN** an editing pass over a block where text was typed without committing
+- **WHEN** the primary pointer button is pressed on a non-focusable area of the page outside the
+  block's wrap
+- **THEN** the read-only block shows the typed content — the draft committed through the save
+  queue exactly like a commit-loss exit

@@ -37,3 +37,11 @@
 
 - Живая ручная верификация оператором в работающем приложении (его наблюдение авторитетнее автотестов).
 - Архивация чейнджа и merge в main — только по явному слову оператора.
+
+## 7. Итерация 2: клик вне блока завершает проход (директива оператора 2026-10-11)
+
+- [x] 7.1 Дельта-спека: требование «A click outside the block ends the editing pass» + три сценария (пустое место страницы, показанное меню, нечитанный черновик); design D5; proposal; флип контрольной записи VERIFICATION→IMPLEMENTATION с расширением скоупа на tests/e2e/editor-menu.spec.ts — `pnpm exec openspec validate --all --strict` → 24 passed / 0 failed
+- [x] 7.2 Красные e2e-пины в tests/e2e/editor-menu.spec.ts: клик по нефокусируемому месту страницы завершает проход и переводит блок в чтение без held-focus-лимбо; то же при показанном меню (меню закрывается вместе с проходом); нечитанный черновик переживает клик без Ctrl+Enter — красное состояние 3 failed / 17 passed зафиксировано в run-doc (все 17 стоячих пинов зелёные)
+- [x] 7.3 Реализация: capture-phase pointerdown-обработчик в App (apps/web/src/main.tsx), primary button, цель вне активной обёртки блока → endEditing()+endFocus() до ухода фокуса браузера; pointerdown-выход срабатывает и с открытым меню — typecheck 0, editor-menu.spec.ts зелёный 20/20 (42.2s)
+- [x] 7.4 Регрессия: стоячие пины editor-menu (переключение приложения, кнопки меню, клик по другому элементу) неизменны; trio 10 passed / 1 skipped + editor-menu 20/20, pnpm verify — всё зелёное кроме carried red UPSTREAM_PARSER_ORACLE_MISSING, полный e2e фоном 134 passed / 1 skipped (7.0m)
+- [ ] 7.5 Флип PHASE_STATUS→VERIFICATION, свежее read-only POST-ревью, перебронирование обоих gate-отчётов, машинные хеши node .tmp/book-gate-hashes.mjs, pnpm phase:post PASS, коммиты на ветку

@@ -446,3 +446,69 @@ test('editor menu: every focused element holds its styles across a switch and re
   expect(returned.isSearch, 'фокус возвращён полю поиска').toBe(true);
   expect(returned.outline, 'фокусное кольцо поля действует после возврата').toBe(FOCUS_RING);
 });
+
+// Outside-click pass exit (operator directive 2026-10-11, add-block-structure-keys §7): a primary
+// click on any non-focusable place inside the application — empty page space included — ends the
+// editing pass and returns the block to reading mode through the ordinary commit-loss path; no
+// caretless limbo may remain. A window deactivation without a pointer press still changes nothing
+// (the held-focus pins above stay authoritative).
+async function clickEmptyPageSpace(page: Page): Promise<void> {
+  const target = await page.evaluate(() => {
+    const main = document.querySelector('main');
+    if (!main) throw new Error('нет панели страницы');
+    const box = main.getBoundingClientRect();
+    const rows = [...document.querySelectorAll('[data-testid="block-row"]')];
+    const belowRows = rows.length ? rows[rows.length - 1]!.getBoundingClientRect().bottom : box.top;
+    return {
+      x: box.left + Math.min(240, box.width / 2),
+      y: Math.min(Math.max(belowRows + 24, box.top + 24), box.bottom - 16),
+    };
+  });
+  await page.mouse.click(target.x, target.y);
+}
+
+test('editor menu: a click on empty page space ends the pass into reading mode', async ({ page }) => {
+  await createBlockWithLines(page, 3);
+  await page.locator('[data-block]').first().click();
+  await expect(page.locator('.rich-block[contenteditable="true"]')).toBeVisible();
+
+  await clickEmptyPageSpace(page);
+  await expect(page.locator('.rich-block[contenteditable="true"]'), 'клик вне блока завершает проход').toHaveCount(0);
+  await expect(page.locator('.rich-toolbar'), 'меню при этом не показано').toHaveCount(0);
+  const state = await page.evaluate(() => {
+    const surface = document.querySelector('[data-block].rich-readonly');
+    return {
+      text: surface?.textContent ?? '',
+      contour: surface ? getComputedStyle(surface).outlineColor : '',
+    };
+  });
+  expect(state.text, 'содержание блока сохранено в чтении').toContain('Строка меню 0');
+  expect(state.contour, 'блок вернулся к фоновому контуру режима чтения').toBe(BACKGROUND);
+});
+
+test('editor menu: a click outside with the shown menu closes the menu together with the pass', async ({ page }) => {
+  await createBlockWithLines(page, 3);
+  await page.locator('[data-block]').first().click();
+  await expect(page.locator('.rich-block[contenteditable="true"]')).toBeVisible();
+  await page.keyboard.press('Control+Shift+p');
+  await expect(page.locator('.rich-toolbar')).toHaveCount(1);
+
+  await clickEmptyPageSpace(page);
+  await expect(page.locator('.rich-toolbar'), 'МР закрывается вместе с проходом').toHaveCount(0);
+  await expect(page.locator('.rich-block[contenteditable="true"]'), 'проход завершён').toHaveCount(0);
+  await expect(page.locator('[data-block]').first(), 'блок остаётся на странице в чтении').toBeVisible();
+});
+
+test('editor menu: an uncommitted draft survives the outside click', async ({ page }) => {
+  await createBlockWithLines(page, 2);
+  await page.locator('[data-block]').first().click();
+  await expect(page.locator('.rich-block[contenteditable="true"]')).toBeVisible();
+  // Черновик без Ctrl+Enter: строка живёт только в очереди черновиков до выхода из прохода.
+  await page.keyboard.press('Control+End');
+  await page.keyboard.type('Черновик вне коммита');
+
+  await clickEmptyPageSpace(page);
+  await awaitSaved(page);
+  const text = await page.evaluate(() => document.querySelector('[data-block].rich-readonly')?.textContent ?? '');
+  expect(text, 'нечитанный черновик сохранён выходом по клику и показан в чтении').toContain('Черновик вне коммита');
+});

@@ -172,3 +172,90 @@ VERDICT PASS, mustFix none, four non-blocking advisories — resolved at booking
 4. apps/web/src/main.tsx Escape handling falls back to `initial` when `editorRef.current === null`
    — practically unreachable while the pass owns focus (the TipTap surface is mounted). Disclosed
    for completeness; judged outside the switch contract's letter.
+
+## Iteration 2 run — outside-click pass exit (2026-10-11)
+
+Operator directive: «При активном фокусе на блоке клик вне пределов блока (в пределах приложения)
+должен снимать фокус с блока и переводить его в режим чтения.» Booked before any production edit:
+delta-spec requirement with three scenarios, design D5, proposal bullet, tasks §7, control-record
+flip VERIFICATION→IMPLEMENTATION with the tests/e2e/editor-menu.spec.ts scope amendment (strict
+validate recomputed 24/0 after booking).
+
+### Red-first e2e pins — tests/e2e/editor-menu.spec.ts
+
+Command: `pnpm exec playwright test tests/e2e/editor-menu.spec.ts --reporter=line`
+
+```
+3 failed / 17 passed (1.5m)
+```
+
+Red exactly on the new mechanism, each at its directive assertion on both attempts: the pass
+survives a click on empty page space (contenteditable stays mounted), the shown menu survives it,
+and the uncommitted draft is lost to the void (read text projects empty). All 17 standing pins of
+the suite stayed green — the defect is precisely the targetless-focusout blind spot described in
+design D5.
+
+### Production edit and green run
+
+`apps/web/src/main.tsx` gained one App-level effect: a capture-phase `pointerdown` listener that,
+while an editing pass is open, ends the pass through the ordinary commit-loss path
+(`endEditing()` + `endFocus()`, the M8 semantics) whenever the primary button lands outside the
+edited block's `.rich-block-wrap`. The decision reads only the refs (`editing.current`) and the
+DOM (active surface lookup), so the first-render closure stays correct for the app's lifetime —
+the same []-deps pattern as the route-settle effect above it. Menu row/buttons sit inside the
+wrap and never trigger it; a window deactivation involves no pointerdown, so the held-focus
+contract and every §8/§9 pin remain untouched. Targetless focusout after our own exit no longer
+finds a live pass — the limbo class is gone at its cause.
+
+`pnpm typecheck` exit 0. Green run:
+
+```
+20 passed (42.2s)
+```
+
+All three new pins green; all 17 standing pins unchanged.
+
+### Regression and full verification (tasks §7.4)
+
+Standing suites: `pnpm exec playwright test tests/e2e/editor.spec.ts
+tests/e2e/working-editor.spec.ts --reporter=line` → 10 passed / 1 skipped (26.2s), exit 0 (the
+editor-menu suite's own 20/20 above is its trio contribution); the skip is the pre-existing
+backlink-panel pin.
+
+`pnpm verify` (382s): boundaries OK, specs OK (21 capabilities), audit GATE_STATUS: PASS, typecheck
+exit 0, full vitest 420 passed / 1 failed — again exactly the carried Phase 03 environment blocker
+UPSTREAM_PARSER_ORACLE_MISSING, with phase-quality-gate.test.ts 16/16 standalone in this run.
+Nothing attributable to the iteration is red.
+
+Full fresh-server e2e chain: `pnpm exec playwright test --reporter=line` (background, 7.0m):
+
+```
+1 skipped
+134 passed (7.0m)
+```
+
+Exit 0; the skip is the pre-existing backlink-panel pin. Three more collected tests than the
+iteration-1 chain (131) — exactly the three new outside-click pins, all green among the standing
+contracts.
+
+`pnpm build:web` exit 0 (186 modules; new JS hash index-DdtkzTRY.js — the pointerdown pass-exit
+effect entered the bundle; the CSS hash index-uATsSsVh.css is unchanged, this carrier touches no
+style; chunk-size warning pre-existing).
+
+### POST review of iteration 2 (2026-10-11)
+
+A single fresh read-only reviewer ran over the final byte state at PHASE_STATUS=VERIFICATION:
+VERDICT PASS, mustFix none, four non-blocking advisories — all carrying their resolutions:
+
+1. The active surface is looked up via `document.querySelector('.rich-block[contenteditable="true"]')`
+   rather than by the uuid from `editing.current` (main.tsx:517) — safe while at most one editing
+   pass can be mounted (guaranteed by the focus state); recorded as a future-facing observation.
+2. A null `.rich-block-wrap` ancestor would end the pass on any primary click including inside the
+   surface (main.tsx:518–519) — unreachable in the current render (the wrap always exists,
+   main.tsx:1092); defensive looseness, not a defect.
+3. Non-primary buttons (middle/right) outside the block keep the pass — the delta is deliberately
+   scoped to «primary pointer button» (specs/editor-ui/spec.md:103–104); remembered for the
+   operator's hands-on check with a right click.
+4. The gate reports still carried the iteration-1 bytes when the reviewer ran — re-booking over
+   the final bytes through node .tmp/book-gate-hashes.mjs follows the verdict (expected state, no
+   finding).

@@ -959,6 +959,35 @@ ACTIVE_PHASE: 07
 # 131 passed / 1 skipped (6.9m) with the pre-existing backlink-panel pin as the only skip, strict
 # OpenSpec validation 24 passed / 0 failed. PHASE_STATUS returns to VERIFICATION for a fresh
 # read-only POST review and the machine-hashed re-booking of both gate reports over these bytes.
+# Second iteration flip (2026-10-11, operator directive): «При активном фокусе на блоке клик вне
+# пределов блока (в пределах приложения) должен снимать фокус с блока и переводить его в режим
+# чтения.» Root cause verified on the committed bytes BEFORE any edit: a click on a non-focusable
+# place inside the app (empty page space, pane padding) withdraws focus from the TipTap surface as
+# a targetless focusout (relatedTarget null) — the same event class as the window deactivation that
+# M13 deliberately exempts — so endPassOnOutsideBlur skips it, the pass survives without a caret
+# and the held-focus mirror keeps painting focus styles on an unfocused surface. Discriminating
+# the two cases by window-event order is unreliable across real Alt+Tab and the §9 synthetic
+# harness, so the directive attaches to the primary cause instead: a capture-phase pointerdown on
+# document during an open pass whose target lies outside the edited block's wrap ends the pass
+# through the ordinary commit-loss path (endEditing + endFocus) BEFORE the browser moves focus;
+# the menu row and its buttons stay inside the wrap and keep the pass (standing pins). This is a
+# product delta over the same carrier (delta-spec requirement + design D5 + tasks §7 booked
+# BEFORE any production edit), so PHASE_STATUS returns from VERIFICATION to IMPLEMENTATION; the
+# §1–§6 POST PASS stays booked as history of that byte state and both gate reports will be
+# re-booked with a fresh read-only review once §7 reaches its final bytes. Scope amendment
+# recorded with this flip: tests/e2e/editor-menu.spec.ts joins IMPLEMENTATION_SCOPE because the
+# pass-lifetime pins live there; it had stood unmodified since the add-editor-menu archive.
+# §7 verification flip (2026-10-11): §7 reached its byte state under test — red baseline
+# 3 failed / 17 passed in tests/e2e/editor-menu.spec.ts (each new pin red on its directive
+# assertion: the pass survives a click on empty page space, the shown menu survives it, the
+# uncommitted draft is lost), green 20/20 focused after the App-level capture-pointerdown exit,
+# trio 10 passed / 1 skipped, typecheck and build:web exit 0 (new JS hash index-DdtkzTRY.js, CSS
+# unchanged), pnpm verify green on every component attributable to this carrier (audit PASS,
+# vitest 420 passed / 1 failed — exactly the carried UPSTREAM_PARSER_ORACLE_MISSING,
+# phase-quality-gate.test.ts 16/16 standalone), full fresh-server e2e 134 passed / 1 skipped
+# (7.0m) with the pre-existing backlink-panel pin as the only skip, strict OpenSpec validation
+# 24 passed / 0 failed recomputed at booking. PHASE_STATUS returns to VERIFICATION for a fresh
+# read-only POST review and the machine-hashed re-booking of both gate reports over these bytes.
 PHASE_STATUS: VERIFICATION
 BASE_COMMIT: c45daa4899ecb98bc008221b5dbce00e221ffac3
 IMPLEMENTATION_MODEL: DeepSeek-V4-Flash-0731-262k
@@ -975,7 +1004,9 @@ ARCHIVE_ALLOWED: false
 # schema or migration, no style.css change (structural keys need no CSS), no desktop shell edit. The
 # two unit suites are listed because they gain the red-first anchor/settle contract tests; the new e2e
 # suite is created by task 2.1. Standing suites are expected to pass unmodified — any edit to them
-# beyond a mechanical import/prelude fix would be a STOP and a scope re-record.
+# beyond a mechanical import/prelude fix would be a STOP and a scope re-record; the second iteration
+# re-records exactly that: tests/e2e/editor-menu.spec.ts joins the scope for the outside-click
+# pass-exit pins (tasks §7) while its standing tests stay untouched.
 IMPLEMENTATION_SCOPE:
 - apps/web/src/main.tsx
 - packages/domain/src/editor-protocol.ts
@@ -983,6 +1014,7 @@ IMPLEMENTATION_SCOPE:
 - tests/unit/editor-runtime.test.ts
 - tests/unit/editor-worker.test.ts
 - tests/e2e/block-structure-keys.spec.ts
+- tests/e2e/editor-menu.spec.ts
 - openspec/changes/add-block-structure-keys/**
 
 PROCESS_CONTROL_SCOPE:
