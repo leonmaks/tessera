@@ -1029,6 +1029,22 @@ ACTIVE_PHASE: 07
 # pin as the only skip, strict OpenSpec validation 24 passed / 0 failed recomputed at the flip.
 # PHASE_STATUS returns to VERIFICATION for a fresh read-only POST review and the machine-hashed
 # re-booking of both gate reports over these bytes.
+# «add-block-structure-keys» was archived on 2026-10-11 by explicit operator instruction
+# («Архивируй чейндж и мержи в main») after three delivered iterations over one carrier:
+# the five structural keyboard operations with their protocol/worker anchor extension (86f3f26),
+# the outside-click pass exit (09b091d), and the D6 slot-key block-geometry repair (f4733d4);
+# the branch closed with a green machine phase:post (GATE_STATUS: PASS, archiveAllowed: true)
+# over both gate reports machine-hashed a final time after the tasks §8.5 tick; see
+# openspec/changes/archive/2026-10-11-add-block-structure-keys/evidence/post-implementation-gate.json.
+# The editor-ui main spec absorbed the delta's five ADDED requirements (neighbor blocks created
+# from the editing-pass keyboard, Escape removing an empty childless block and releasing focus,
+# nesting keys moving the edited block one level, a click outside the block ending the editing
+# pass, and pass switches keeping block geometry at any nesting depth; specsUpdated: 5 added),
+# strict validation re-measured 23 passed / 0 failed after the sync. Control returns to
+# HANDOFF_REQUIRED with ACTIVE_CHANGE still naming the archived change; in this terminal state
+# `check:phase-gate` reports FAIL only because the archived change no longer lives under
+# openspec/changes/ — an expected state, not a regression. No next phase is opened
+# automatically: a new carrier requires a separate operator-directed handoff checkpoint.
 PHASE_STATUS: VERIFICATION
 BASE_COMMIT: c45daa4899ecb98bc008221b5dbce00e221ffac3
 IMPLEMENTATION_MODEL: DeepSeek-V4-Flash-0731-262k
