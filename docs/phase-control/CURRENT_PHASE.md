@@ -904,6 +904,20 @@ ACTIVE_PHASE: 07
 # rules entered the bundle), full fresh-server e2e 118 passed / 1 skipped, strict OpenSpec
 # validation 24 passed / 0 failed. PHASE_STATUS returns to VERIFICATION for a fresh read-only
 # POST review and the machine-hashed re-booking of both gate reports over these bytes.
+# «add-editor-menu» was archived on 2026-10-11 by explicit operator instruction after the
+# operator's hands-on verification of the live Alt+Tab / DevTools focus behavior confirmed the
+# §8+§9 contract: the branch reached 933c46d with a green machine phase:post (GATE_STATUS: PASS,
+# archiveAllowed: true) over the machine-hashed re-booked reports; see
+# openspec/changes/archive/2026-10-11-add-editor-menu/evidence/post-implementation-gate.json.
+# The editor-ui main spec absorbed the delta's seven ADDED requirements (the menu contour, the
+# hidden-by-default layout-independent МР toggle, the sticky top geometry, the caret-never-under
+# guard, the pass-lifetime contract, the application-switch focus contract with the §9
+# held-focus generalization, and the integral-element M10–M12 contract; specsUpdated: 7 added),
+# strict validation re-measured 24 passed / 0 failed after the sync. Control returns to
+# HANDOFF_REQUIRED with ACTIVE_CHANGE still naming the archived change; in this terminal state
+# `check:phase-gate` reports FAIL only because the archived change no longer lives under
+# openspec/changes/ — an expected state, not a regression. No next phase is opened
+# automatically: a new carrier requires a separate operator-directed handoff checkpoint.
 PHASE_STATUS: VERIFICATION
 BASE_COMMIT: cd23c6f59553a5f0bdd56cc48f12fdd93e73b25f
 IMPLEMENTATION_MODEL: DeepSeek-V4-Flash-0731-262k
