@@ -37,4 +37,47 @@
       journal/navigation suites (touched suites verified 8/8; the rest via the full e2e in 3.3).
 - [x] 3.3 Full chain: typecheck, build:web, fresh-server full e2e (108 passed / 1 skipped after
       the block-view-formatting repair; first run 105/3 exposed the role-based toolbar lookups).
-- [ ] 3.4 Commit on the branch; merge into `main` only on the operator's explicit word.
+- [x] 3.4 Commit on the branch; merge into `main` only on the operator's explicit word.
+
+## 4. Defect repair — the menu outlives its editing pass (operator observation 2026-10-11)
+
+The operator clicked into another element (page search field) while a block was edited with the
+menu shown: the contour/background reverted to view colors but the menu stayed rendered; and
+re-entering that same block reopened the menu instantly. Root cause: M2's «resets with each
+editing pass» assumed a RichBlock remount per pass, but the per-pass key lives on
+`RichBlockEditor`, so `menuOpen` survives passes; and clicking outside never ends the pass in
+renderer state (`focus` is cleared only by commit/save paths), while the CSS `:focus` contour
+reverts visually — two disjoint notions of «editing».
+
+- [x] 4.1 Red-first: extend `tests/e2e/editor-menu.spec.ts` with the menu-lifetime pins
+      (click-away closes МР and ends the pass; re-entry starts closed; menu buttons keep the
+      pass). Record the red run before any production edit.
+- [x] 4.2 Renderer: end the editing pass when blur leaves the block wrap (relatedTarget outside)
+      — settle the draft like any other pass end; ignore focus moves within the wrap so the
+      menu's own buttons keep the pass alive.
+- [x] 4.3 Renderer: close МР whenever the block is not in an editing pass, making «hidden by
+      default on every entry» structural instead of relying on a remount that does not happen.
+- [x] 4.4 Focused menu spec green; standing toolbar-driving suites (block-view-formatting,
+      rich-save-boundary, session-restore) stay green; typecheck.
+- [x] 4.5 Full chain on fresh servers: typecheck OK; build:web OK; fresh-server full e2e
+      111 passed / 1 skipped (2026-10-11); vitest 416 passed / 2 red outside this repair —
+      `UPSTREAM_PARSER_ORACLE_MISSING` (the carried Phase 03 environment blocker, red before and
+      after; `pnpm verify` exits 1 on exactly it — the established carried state, unchanged here)
+      and one 60s load timeout in `phase-quality-gate.test.ts` that passes 16/16 standalone.
+      The pre-existing phase-control drift (CURRENT_PHASE.md still naming an earlier carrier as
+      ACTIVE_CHANGE, flagging every branch commit since 3afddf5) was resolved by the
+      operator-directed handoff of 2026-10-11 that re-pointed the control record to this change
+      at BASE_COMMIT cd23c6f with a fresh PRE/POST cycle; the machine gate returns to PASS for
+      the audited tree.
+
+- [x] 4.6 Machine-validation repair inherited from the previous sync (894c3e0): the main
+      `openspec/specs/editor-ui/spec.md` carried two RFC-2119 warnings under `--strict`
+      («Settings gathers view preferences…», «The top bar hugs its content» lacked SHALL/MUST),
+      failing `openspec validate --all --strict` before this carrier's POST could book
+      openSpecVerify PASS. Both requirement sentences gained SHALL — word-level, no semantic
+      change; scope widening recorded in CURRENT_PHASE.md rather than discovered later.
+
+§4 evidence: red run 2 failed / 8 passed (both lifetime pins red on the exact operator
+observation — МР stayed after clicking the search field; the guard scenario was vacuously green
+pre-fix by design), green run 10/10; production edit confined to apps/web/src/main.tsx
+(+`onEndPass` wiring, wrap `onBlur` with relatedTarget containment, M9 reset effect).

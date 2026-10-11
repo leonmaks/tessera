@@ -758,3 +758,65 @@ PROCESS_CONTROL_SCOPE:
 # without confirmation and full state restore after close/reboot, Ctrl+wheel zoom and the settings layer
 # (all needing a desktop-cli-runtime delta), plus rich-fidelity rendering, tables and link-as-entity work.
 # The save/cancel/discard close dialog remains required by openspec/specs/desktop-cli-runtime/spec.md.
+# On 2026-10-11 the operator reported the editor-menu defect in live UI («МР остается висеть» after
+# focus leaves the block; re-entry must start with the menu closed) and, on the machine-gate drift
+# finding (check:phase-gate flagged ~90 files because the record still named add-sberos-portable-desktop
+# while every add-editor-menu commit postdated its BASE_COMMIT), chose the standard path: control hands
+# off to `add-editor-menu` as the active corrective carrier over Phase 07 (React editor/UI). The change
+# had already run red-first (tasks §1: 6 failed / 1 vacuous-green) and delivered M1–M7 on this branch
+# (fa49551/7d2e25a); the operator's defect became delta spec requirement «The menu lives only inside the
+# editing pass» + tasks §4, red run 2 failed / 8 passed captured before the repair edit. Because
+# implementation predated this record, BASE_COMMIT is the planning-set commit cd23c6f — the newest commit
+# predating the first production edit (fa49551) — and scope is measured over commits, index, worktree and
+# untracked files against exactly the paths this branch touched since it. Model note: PHASE_POLICY["07"]
+# requires implementation>=Qwen tier 2, test/fix>=DeepSeek tier 3, review>=Qwen tier 2; IMPLEMENTATION_MODEL
+# and TEST_FIX_MODEL below are the operator's recorded class assignments under the single-model operational
+# precedent (fix-interior-edit-linebreak, add-autosave-session-restore-zoom) — fresh reviewers honestly
+# attest only their own class at the tier-2 floor. add-sberos-portable-desktop keeps its two blocked
+# operator-probe groups open; nothing about its record above is rewritten, superseded only as the ACTIVE_CHANGE
+# pointer. No implementation beyond the recorded scope is authorized until this carrier records an eligible
+# PRE PASS.
+ACTIVE_CHANGE: add-editor-menu
+ACTIVE_PHASE: 07
+# Verification flip (2026-10-11): machine phase:pre printed GATE_STATUS: PASS over the booked
+# evidence/pre-implementation-gate.json (9 machine-hashed fingerprints) while this record read
+# PLANNING; the §4 defect repair had already gone red-first (2 failed / 8 passed) and green
+# (10/10 focused, 13/13 standing toolbar suites, fresh-server full e2e 111 passed / 1 skipped)
+# before this record was repointed. PHASE_STATUS advances to VERIFICATION so the POST checkpoint
+# can validate over the final byte state (task 3.4 tick and evidence transcripts included);
+# per the ordering rule, gate evidence is finalized before this status change.
+PHASE_STATUS: VERIFICATION
+BASE_COMMIT: cd23c6f59553a5f0bdd56cc48f12fdd93e73b25f
+IMPLEMENTATION_MODEL: DeepSeek-V4-Flash-0731-262k
+TEST_FIX_MODEL: DeepSeek-V4-Flash-0731-262k
+REVIEW_MODEL: Qwen3.8-Flash-Next-262k
+PRE_IMPLEMENTATION_GATE: REQUIRED
+POST_IMPLEMENTATION_GATE: REQUIRED
+NEXT_PHASE_ALLOWED: false
+ARCHIVE_ALLOWED: false
+
+# Scope for `add-editor-menu` (ACTIVE_PHASE 07), measured against BASE_COMMIT cd23c6f — exactly the files
+# this branch changed since that commit (committed in fa49551/7d2e25a/9ffcec0, plus the §4 defect-repair
+# edits in the worktree) plus this control record. Everything else is NOT in scope: no worker, domain,
+# graph-db, graph-client, editor-ui package edit; no protocol or schema change. The menu-lifetime repair
+# touches only apps/web/src/main.tsx; style.css is listed because fa49551 appended the M1/M2 contour rules
+# there; the three standing suites are listed because they gained the Ctrl+Shift+P prelude.
+# Scope widening, recorded here rather than discovered later (the add-sberos-portable-desktop precedent):
+# openspec/specs/editor-ui/** is listed because `pnpm exec openspec validate --all --strict` fails on THAT
+# main spec at HEAD^0 with two RFC-2119 warnings introduced by the previous carrier's sync commit 894c3e0
+# («Settings gathers view preferences…» and «The top bar hugs its content» carry no SHALL/MUST) — a
+# pre-existing machine-validation blocker this carrier must clear to book openSpecVerify PASS. The repair
+# is word-level (each sentence gains SHALL; zero semantic change) and stays confined to those two
+# requirement texts; any wider edit to that spec would be a STOP.
+IMPLEMENTATION_SCOPE:
+- apps/web/src/main.tsx
+- apps/web/src/style.css
+- tests/e2e/editor-menu.spec.ts
+- tests/e2e/block-view-formatting.spec.ts
+- tests/e2e/rich-save-boundary.spec.ts
+- tests/e2e/session-restore.spec.ts
+- openspec/changes/add-editor-menu/**
+
+PROCESS_CONTROL_SCOPE:
+- docs/phase-control/CURRENT_PHASE.md
+- openspec/specs/editor-ui/**

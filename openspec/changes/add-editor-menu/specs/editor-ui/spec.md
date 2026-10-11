@@ -69,3 +69,27 @@ enough to keep the caret at or below the menu's bottom edge.
 - **THEN** the text scrolls down just enough that the caret's line stays entirely below the menu's
   bottom edge
 - **AND** at no moment does the caret rest underneath the menu
+
+### Requirement: The menu lives only inside the editing pass
+An editing pass ends when the user commits it or when focus leaves the edited surface for an
+element outside that block. When a pass ends, the editor menu SHALL not remain rendered; any
+later entry into an editing pass — including re-entering the very block that was left with the
+menu shown — SHALL start with the menu closed. Focus landing within the edited block's own wrap
+(the menu's buttons) SHALL NOT end the pass.
+
+#### Scenario: Clicking another element closes the menu and ends the pass
+- **GIVEN** a block is being edited with the menu shown
+- **WHEN** focus moves to an element outside the block (for example the page search field)
+- **THEN** the menu is not rendered anymore
+- **AND** the block has left its editing pass: the surface is read-only again and its contour is
+  repainted in the page background color
+
+#### Scenario: Re-entering the same block starts with the menu closed
+- **GIVEN** an editing pass ended while the menu was shown
+- **WHEN** that same block is activated into a new editing pass
+- **THEN** no editor menu is visible for it
+
+#### Scenario: Using the menu's own buttons does not end the pass
+- **GIVEN** a block is being edited with the menu shown
+- **WHEN** one of the menu's buttons is pressed
+- **THEN** the block is still in its editing pass and the menu remains available

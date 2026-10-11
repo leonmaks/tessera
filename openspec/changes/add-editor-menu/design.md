@@ -11,7 +11,9 @@ Operator brief (2026-10-11), items mapped to round pins M1–M7:
   editor inside the same `.rich-block-wrap`; the shared `.rich-block:focus` rule repaints the
   outline to exactly rgb(89, 122, 97) — the house sage already fixed by S15. The menu mounts
   hidden: RichBlock owns a `menuOpen` state defaulting to false, reset on every new editing pass
-  (the component remounts per pass via its key).
+  (correction 2026-10-11: «remounts per pass» was wrong — the per-pass key lives on
+  `RichBlockEditor`, not RichBlock, so `menuOpen` survived passes; the reset is now structural,
+  see M9).
 - **M3 — Toggle (operator item 3).** The wrap's keydown handler matches
   `ctrlKey && shiftKey && e.code === 'KeyP'` — physical-position matching, the layout-independent
   part of the contract. A Russian layout produces «З» on that key; the delta spec pins a synthetic
@@ -39,6 +41,14 @@ Operator brief (2026-10-11), items mapped to round pins M1–M7:
   after opening too (the sticky case can cover the caret the moment the menu appears). Exact
   minimal correction rather than quantized line steps: the observable contract is «caret never
   under the menu», and one arrow-up press displaces the caret by one line anyway.
+- **M8 — Click-away ends the pass (defect report 2026-10-11).** The renderer owned two disjoint
+  notions of «editing»: the CSS `:focus` contour, which follows real DOM focus, and the
+  app-level `focus` state, which only commit/save paths clear. Clicking the page search field
+  left the block half-edited — view-mode colors with the menu still rendered. Now the wrap
+  handles blur: when the new focus target (`relatedTarget`) lands outside the wrap, the pass
+  ends the way a commit ends it — the draft settles through the serial save queue and `focus`
+  clears. Blur targets inside the wrap (the menu's buttons) are ignored, otherwise every toolbar
+  press would kill its own pass.
 
 Standing tests: `block-view-formatting` (bold, italic, H1 — role-based lookups, so a
 `.rich-toolbar` grep missed them and the first full e2e caught all three), `rich-save-boundary`

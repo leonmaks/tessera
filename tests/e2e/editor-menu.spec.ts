@@ -180,3 +180,52 @@ test('editor menu: the caret never rests beneath the pinned menu', async ({ page
   const finalScroll = await page.evaluate(() => (document.querySelector('main') as HTMLElement).scrollTop);
   expect(finalScroll, 'текст под МР доскроллирован, чтобы каретка осталась видимой').toBeLessThan(lowestScroll);
 });
+
+// Menu-lifetime pins (operator defect report 2026-10-11): the menu lives only inside the editing
+// pass. Clicking an outside element ends the pass — menu gone, block back to view colors; any
+// later entry into a pass starts with the menu closed, even a re-entry into the very block that
+// was left with the menu shown; and pressing the menu's own buttons must not end the pass.
+test('editor menu: clicking another element closes the menu and ends the pass', async ({ page }) => {
+  await createBlockWithLines(page, 5);
+  await page.locator('[data-block]').first().click();
+  await expect(page.locator('.rich-block[contenteditable="true"]')).toBeVisible();
+  await page.keyboard.press('Control+Shift+p');
+  await expect(page.locator('.rich-toolbar')).toHaveCount(1);
+
+  await page.getByRole('textbox', { name: 'Поиск' }).click();
+  await expect(page.locator('.rich-toolbar'), 'клик на другой элемент убирает МР').toHaveCount(0);
+  await expect(page.locator('.rich-block[contenteditable="true"]'), 'проход редактирования завершён').toHaveCount(0);
+
+  const contour = await page.evaluate(() => {
+    const cs = getComputedStyle(document.querySelector('[data-block].rich-readonly')!);
+    return { width: cs.outlineWidth, color: cs.outlineColor };
+  });
+  expect(contour.width, 'контур снова ровно 1px').toBe('1px');
+  expect(contour.color, 'контур снова окрашен фоном страницы').toBe(BACKGROUND);
+});
+
+test('editor menu: re-entering the same block starts with the menu closed', async ({ page }) => {
+  await createBlockWithLines(page, 3);
+  await page.locator('[data-block]').first().click();
+  await expect(page.locator('.rich-block[contenteditable="true"]')).toBeVisible();
+  await page.keyboard.press('Control+Shift+p');
+  await expect(page.locator('.rich-toolbar')).toHaveCount(1);
+
+  await page.getByRole('textbox', { name: 'Поиск' }).click();
+  await expect(page.locator('.rich-toolbar')).toHaveCount(0);
+  await page.locator('[data-block]').first().click();
+  await expect(page.locator('.rich-block[contenteditable="true"]')).toBeVisible();
+  await expect(page.locator('.rich-toolbar'), 'повторный вход в тот же блок начинается с закрытой МР').toHaveCount(0);
+});
+
+test('editor menu: using the menu buttons does not end the pass', async ({ page }) => {
+  await createBlockWithLines(page, 3);
+  await page.locator('[data-block]').first().click();
+  await expect(page.locator('.rich-block[contenteditable="true"]')).toBeVisible();
+  await page.keyboard.press('Control+Shift+p');
+  await expect(page.locator('.rich-toolbar')).toHaveCount(1);
+
+  await page.locator('.rich-toolbar button[aria-label="Жирный"]').click();
+  await expect(page.locator('.rich-toolbar'), 'нажатие кнопки МР не завершает проход').toHaveCount(1);
+  await expect(page.locator('.rich-block[contenteditable="true"]'), 'блок остаётся в режиме редактирования').toHaveCount(1);
+});

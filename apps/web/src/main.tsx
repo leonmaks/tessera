@@ -1,5 +1,5 @@
 import { useEffect, useLayoutEffect, useRef, useState, useSyncExternalStore } from 'react';
-import type { CSSProperties, KeyboardEvent as ReactKeyboardEvent } from 'react';
+import type { CSSProperties, FocusEvent as ReactFocusEvent, KeyboardEvent as ReactKeyboardEvent } from 'react';
 import { createRoot } from 'react-dom/client';
 import { createEditorClient } from '@tessera-ts/graph-client';
 import type { EditorCommand, EditorReply, EditorSnapshot } from '@tessera-ts/graph-client';
@@ -798,7 +798,7 @@ function App() {
           onDragOver={e => { e.preventDefault(); e.dataTransfer.dropEffect = 'move'; }} onDrop={e => { e.preventDefault(); const id = e.dataTransfer.getData('text/tessera-block'); if (id && id !== block.uuid) command({ kind: 'block.move', uuids: selected.includes(id) ? selected : [id], target: block.uuid, placement: e.altKey ? 'inside' : 'after' }); }}>
           <button className="fold" style={{ left: `${depth * 26 - 26}px` }} aria-label={collapsed.has(block.uuid) ? 'Развернуть блок' : 'Свернуть блок'} disabled={children(block.uuid).length === 0} onClick={() => toggle(block.uuid)}>{children(block.uuid).length > 0 ? <ChevronIcon direction={collapsed.has(block.uuid) ? 'right' : 'down'} /> : null}</button>
           <button className="bullet" draggable aria-label="Выбрать блок" title="Выбрать блок. Перетащите для перемещения; Alt — вложить." onDragStart={e => e.dataTransfer.setData('text/tessera-block', block.uuid)} onClick={e => setSelected(current => e.ctrlKey || e.metaKey || e.shiftKey ? current.includes(block.uuid) ? current.filter(id => id !== block.uuid) : [...current, block.uuid] : current.length === 1 && current[0] === block.uuid ? [] : [block.uuid])}>•</button>
-          <RichBlock block={block} draft={pending.current.get(block.uuid)} focus={focus} epoch={editorEpoch(block)} onDraft={draft} onCommit={commitRich} max={maxBlock === block.uuid} onActivate={caret => { endEditing(); focusBlock(block.uuid, caret); }} onToggleMax={() => setMaxBlock(current => current === block.uuid ? undefined : block.uuid)} />
+          <RichBlock block={block} draft={pending.current.get(block.uuid)} focus={focus} epoch={editorEpoch(block)} onDraft={draft} onCommit={commitRich} max={maxBlock === block.uuid} onActivate={caret => { endEditing(); focusBlock(block.uuid, caret); }} onToggleMax={() => setMaxBlock(current => current === block.uuid ? undefined : block.uuid)} onEndPass={() => { endEditing(); endFocus(); }} />
           {collapsed.has(block.uuid) && children(block.uuid).length > 0 && <button className="child-count" onClick={() => toggle(block.uuid)}>{children(block.uuid).length} ↳</button>}
         </div>)}</div>
         <button className="add-block" disabled={busy} onClick={() => command({ kind: 'block.insert', parent: page.uuid, content: '' })}>+ Добавить блок</button>
@@ -927,8 +927,8 @@ function caretInsideText(surface: HTMLElement, x: number, y: number): number | u
   return undefined;
 }
 
-function RichBlock({ block, draft, focus, epoch, onDraft, onCommit, max, onActivate, onToggleMax }: {
-  block: Block; draft: unknown; focus: Focus | undefined; epoch: number; onDraft: (blockId: string, document: unknown) => void; onCommit: (blockId: string, document: unknown) => void; max: boolean; onActivate: (caret?: number) => void; onToggleMax: () => void;
+function RichBlock({ block, draft, focus, epoch, onDraft, onCommit, max, onActivate, onToggleMax, onEndPass }: {
+  block: Block; draft: unknown; focus: Focus | undefined; epoch: number; onDraft: (blockId: string, document: unknown) => void; onCommit: (blockId: string, document: unknown) => void; max: boolean; onActivate: (caret?: number) => void; onToggleMax: () => void; onEndPass: () => void;
 }) {
   const editorRef = useRef<RichEditorInstance>(null);
   // add-editor-menu M2/M3: «Меню редактора» скрыто по умолчанию в каждом проходе редактирования
@@ -937,6 +937,12 @@ function RichBlock({ block, draft, focus, epoch, onDraft, onCommit, max, onActiv
   // переключает меню так же, как английская P.
   const [menuOpen, setMenuOpen] = useState(false);
   const menuRef = useRef<HTMLDivElement>(null);
+  const active = focus?.uuid === block.uuid;
+  // add-editor-menu M9: menuOpen живет в RichBlock, который НЕ пересоздается на каждый проход
+  // (ключ прохода стоит на RichBlockEditor), поэтому выход из прохода с открытым меню оставлял бы
+  // его открытым навсегда. Вне прохода меню принудительно закрыто — каждый вход начинается с
+  // выключенным меню.
+  useEffect(() => { if (!active) setMenuOpen(false); }, [active]);
   const raw = snapshotDocument(block);
   // A pending (possibly session-restored) draft outranks the committed snapshot — the user must
   // keep seeing exactly what they typed until the autosave commit replaces it.
@@ -997,7 +1003,14 @@ function RichBlock({ block, draft, focus, epoch, onDraft, onCommit, max, onActiv
       <button type="button" className="block-expand" aria-label="Развернуть блок на весь экран" title="Развернуть на весь экран" onClick={e => { e.preventDefault(); e.stopPropagation(); onToggleMax(); }}>⛶</button>
     </div>;
   }
-  return <div className="rich-block-wrap" data-max={max || undefined} onKeyDown={onMenuShortcut}>
+  // add-editor-menu M8: уход фокуса на элемент вне блока завершает проход так же, как коммит —
+  // черновик уходит в очередь сохранения, focus очищается. Фокус внутри обёртки (кнопки самого
+  // меню) проход не закрывает, иначе каждое нажатие кнопки убивало бы свой проход.
+  const endPassOnOutsideBlur = (e: ReactFocusEvent<HTMLDivElement>) => {
+    if (e.relatedTarget instanceof Node && e.currentTarget.contains(e.relatedTarget)) return;
+    onEndPass();
+  };
+  return <div className="rich-block-wrap" data-max={max || undefined} onKeyDown={onMenuShortcut} onBlur={endPassOnOutsideBlur}>
     {menuOpen && <div ref={menuRef} className="rich-toolbar" contentEditable={false} suppressContentEditableWarning>
       <button type="button" tabIndex={-1} title="Жирный" aria-label="Жирный" onClick={toolbar(ed => ed.chain().focus().toggleBold().run())}><b>B</b></button>
       <button type="button" tabIndex={-1} title="Курсив" aria-label="Курсив" onClick={toolbar(ed => ed.chain().focus().toggleItalic().run())}><i>I</i></button>

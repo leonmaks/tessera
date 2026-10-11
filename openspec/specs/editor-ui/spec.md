@@ -642,7 +642,7 @@ width this renders exactly today's single full-width calendar.
   so no visible month is left unlabelled
 
 ### Requirement: Settings gathers view preferences and storage facts
-A settings screen lives at the first-party `/settings` address and opens from the More menu's
+A settings screen lives at the first-party `/settings` address and SHALL open from the More menu's
 «Настройки» entry. It stacks the journal date format control (with the same behavior it had in the
 sidebar: choices restyle day pages through the display setting, persist locally, and never touch
 the graph) and the local-storage facts that used to sit in the sidebar footer.
@@ -662,7 +662,7 @@ the graph) and the local-storage facts that used to sit in the sidebar footer.
   компьютере» note, and the sidebar footer no longer shows them
 
 ### Requirement: The top bar hugs its content
-The navigation bar keeps a 2px vertical padding, so its rendered height follows its content — the
+The navigation bar SHALL keep a 2px vertical padding, so its rendered height follows its content — the
 buttons it wraps plus that padding and its bottom border — and the height variable the
 expanded-block overlay anchors to stays in step with the real bar height.
 
