@@ -30,8 +30,8 @@
 
 ## 6. Гейты завершения носителя
 
-- [ ] 6.1 Свежее read-only POST-ревью суб-агентом, перебронирование отчёта, машинные хеши `node .tmp/book-gate-hashes.mjs`, затем `pnpm phase:post` — PASS
-- [ ] 6.2 Коммит всех изменений на ветку add-block-structure-keys; проверка `git status` — рабочее дерево чистое
+- [x] 6.1 Свежее read-only POST-ревью суб-агентом, перебронирование отчёта, машинные хеши `node .tmp/book-gate-hashes.mjs`, затем `pnpm phase:post` — VERDICT PASS, mustFix none, четыре advisory разрешены при бронировании; оба gate-отчёта перебронированы машинными хешами (10 + 14 артефактов); `pnpm phase:post` → GATE_STATUS: PASS
+- [x] 6.2 Коммит всех изменений на ветку add-block-structure-keys; проверка `git status` — рабочее дерево чистое (86f3f26, 14 файлов, +1035/−36)
 
 ## Workflow follow-up
 
