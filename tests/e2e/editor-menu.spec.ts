@@ -512,3 +512,162 @@ test('editor menu: an uncommitted draft survives the outside click', async ({ pa
   const text = await page.evaluate(() => document.querySelector('[data-block].rich-readonly')?.textContent ?? '');
   expect(text, 'нечитанный черновик сохранён выходом по клику и показан в чтении').toContain('Черновик вне коммита');
 });
+
+// Pass-switch geometry (operator defect report 2026-10-11, add-block-structure-keys §8): ending a
+// pass with the shown menu must never leave a clipped read surface behind — the former block keeps
+// the full height of all its lines and no row of any nesting depth paints over another. The
+// forensics mechanism (design D6): the imperative panel height leaked onto the reused read-surface
+// node; the pins here assert the observable geometry, not the mechanism.
+interface RowMetric { uuid: string; depth: number; top: number; bottom: number; height: number; sh: number; ch: number }
+
+async function rowMetrics(page: Page): Promise<RowMetric[]> {
+  return page.evaluate(() => [...document.querySelectorAll('[data-testid="block-row"]')].map(row => {
+    const r = row.getBoundingClientRect();
+    const surface = row.querySelector('.rich-block');
+    return {
+      uuid: row.getAttribute('data-uuid') ?? '',
+      depth: Number(row.getAttribute('data-depth') ?? '-1'),
+      top: Math.round(r.top * 10) / 10,
+      bottom: Math.round(r.bottom * 10) / 10,
+      height: Math.round(r.height * 10) / 10,
+      sh: surface ? surface.scrollHeight : 0,
+      ch: surface ? surface.clientHeight : 0,
+    };
+  }));
+}
+
+function expectNoOverlapAndNoClipping(metrics: RowMetric[]): void {
+  for (const [i, m] of metrics.entries()) {
+    expect(m.sh, `ряд#${i}: контент не обрезан коробкой ряда`).toBeLessThanOrEqual(m.ch + 1);
+  }
+  for (let i = 1; i < metrics.length; i++) {
+    expect(metrics[i]!.top, `ряд#${i} начинается не выше низа предыдущего`).toBeGreaterThanOrEqual(metrics[i - 1]!.bottom - 0.5);
+  }
+}
+
+// Родитель в три строки с двумя вложенными (через стоящие структурные клавиши носителя).
+async function createParentWithTwoChildren(page: Page): Promise<void> {
+  await page.goto('/');
+  await page.evaluate(() => localStorage.removeItem('tessera.layout.v1'));
+  await page.getByRole('textbox', { name: 'Название новой страницы' }).fill(`Геометрия ${Date.now()}`);
+  await page.getByRole('button', { name: 'Создать страницу' }).click();
+  await page.getByRole('button', { name: '+ Добавить блок' }).click();
+  await expect(page.locator('.rich-block[contenteditable="true"]')).toBeVisible();
+  for (const line of ['Родитель строка один', 'Родитель строка два', 'Родитель строка три']) {
+    await page.keyboard.type(line);
+    await page.keyboard.press('Enter');
+  }
+  await page.keyboard.press('Control+Enter');
+  await awaitSaved(page);
+
+  await page.locator('[data-testid="block-row"]').first().locator('.rich-block').click();
+  await expect(page.locator('.rich-block[contenteditable="true"]')).toBeVisible();
+  await page.keyboard.press('Control+Shift+ArrowDown');
+  await expect.poll(async () => (await rowMetrics(page)).length, 'первый ребёнок вставлен').toBe(2);
+  await page.keyboard.type('Дитя раз');
+  await page.keyboard.press('Control+Tab');
+  // Завершение вложения сигнализирует именно ГЛУБИНА ряда (длина списка не меняется) — полл по
+  // длине проскочил бы к следующей клавише до ответа команды.
+  await expect.poll(async () => (await rowMetrics(page))[1]?.depth ?? -1, 'Дитя раз вложено в родителя').toBe(1);
+  await page.keyboard.press('Control+Shift+ArrowDown');
+  await expect.poll(async () => (await rowMetrics(page)).length, 'второй ребёнок вставлен').toBe(3);
+  await page.keyboard.type('Дитя два');
+  await page.keyboard.press('Control+Enter');
+  await awaitSaved(page);
+}
+
+test('editor menu: entering a child from a parent pass with the shown menu keeps the parent full height', async ({ page }) => {
+  await createParentWithTwoChildren(page);
+  const baseline = await rowMetrics(page);
+  expect(baseline).toHaveLength(3);
+
+  await page.locator('[data-testid="block-row"]').first().locator('.rich-block').click();
+  await expect(page.locator('.rich-block[contenteditable="true"]')).toBeVisible();
+  await page.keyboard.press('Control+Shift+p');
+  await expect(page.locator('.rich-toolbar')).toHaveCount(1);
+
+  // Клик мышкой в первого снизу вложенного блока — точный жест оператора.
+  const rows = await page.locator('[data-testid="block-row"]');
+  const lastBox = await rows.nth(2).boundingBox();
+  expect(lastBox).toBeTruthy();
+  await page.mouse.click(lastBox!.x + lastBox!.width / 2, lastBox!.y + 8);
+  await expect(page.locator('.rich-block[contenteditable="true"]'), 'проход перешёл на ребёнка').toBeVisible();
+  await awaitSaved(page);
+
+  const after = await rowMetrics(page);
+  expect(after, 'три ряда на месте').toHaveLength(3);
+  expect(Math.abs(after[0]!.height - baseline[0]!.height), 'родитель в чтении держит высоту всех своих строк').toBeLessThanOrEqual(2);
+  expectNoOverlapAndNoClipping(after);
+});
+
+test('editor menu: the outside-click exit with the shown menu keeps the same geometry', async ({ page }) => {
+  await createBlockWithLines(page, 4);
+  const beforeTop = await page.locator('[data-testid="block-row"]').first().boundingBox();
+  expect(beforeTop).toBeTruthy();
+
+  await page.locator('[data-block]').first().click();
+  await expect(page.locator('.rich-block[contenteditable="true"]')).toBeVisible();
+  await page.keyboard.press('Control+Shift+p');
+  await expect(page.locator('.rich-toolbar')).toHaveCount(1);
+
+  await clickEmptyPageSpace(page);
+  await expect(page.locator('.rich-block[contenteditable="true"]'), 'проход завершён').toHaveCount(0);
+  await awaitSaved(page);
+
+  const after = await rowMetrics(page);
+  expect(after, 'ряд многострочного блока остался').toHaveLength(1);
+  expect(Math.abs(after[0]!.height - beforeTop!.height), 'высота ряда после выхода равна высоте до входа').toBeLessThanOrEqual(2);
+  expectNoOverlapAndNoClipping(after);
+});
+
+test('editor menu: no clipped or overlapping row remains anywhere after a cross-branch switch', async ({ page }) => {
+  await createParentWithTwoChildren(page);
+  // Дядя — корневой блок над родителем: клик в него уводит проход в другую ветвь дерева.
+  await page.locator('[data-testid="block-row"]').first().locator('.rich-block').click();
+  await expect(page.locator('.rich-block[contenteditable="true"]')).toBeVisible();
+  await page.keyboard.press('Control+Shift+ArrowUp');
+  await expect.poll(async () => (await rowMetrics(page)).length, 'Дядя вставлен над родителем').toBe(4);
+  await page.keyboard.type('Дядя сбоку');
+  await page.keyboard.press('Control+Enter');
+  await awaitSaved(page);
+
+  // Панель МР открывается у родителя-предка, клик — в блок другой ветви.
+  await page.locator('[data-testid="block-row"]').nth(1).locator('.rich-block').click();
+  await expect(page.locator('.rich-block[contenteditable="true"]')).toBeVisible();
+  await page.keyboard.press('Control+Shift+p');
+  await expect(page.locator('.rich-toolbar')).toHaveCount(1);
+  const uncle = await page.locator('[data-testid="block-row"]').first().boundingBox();
+  expect(uncle).toBeTruthy();
+  await page.mouse.click(uncle!.x + uncle!.width / 2, uncle!.y + 8);
+  await expect(page.locator('.rich-block[contenteditable="true"]'), 'проход перешёл к Дяде').toBeVisible();
+  await awaitSaved(page);
+
+  const after = await rowMetrics(page);
+  expect(after, 'все четыре ряда на месте').toHaveLength(4);
+  expectNoOverlapAndNoClipping(after);
+});
+
+test('editor menu: toggling the menu inside a pass keeps the editing surface element', async ({ page }) => {
+  await createBlockWithLines(page, 2);
+  await page.locator('[data-block]').first().click();
+  await expect(page.locator('.rich-block[contenteditable="true"]')).toBeVisible();
+  await page.keyboard.press('Control+End');
+  await page.keyboard.type('Хвост каретки');
+
+  await page.evaluate(() => {
+    const surface = document.querySelector('.rich-block[contenteditable="true"]') as HTMLElement | null;
+    if (!surface) throw new Error('нет редактируемой поверхности');
+    (surface as unknown as Record<string, unknown>).__tesseraPin = 'pass';
+  });
+  await page.keyboard.press('Control+Shift+p');
+  await expect(page.locator('.rich-toolbar'), 'меню показано').toHaveCount(1);
+  await page.keyboard.press('Control+Shift+p');
+  await expect(page.locator('.rich-toolbar'), 'меню скрыто').toHaveCount(0);
+
+  const identity = await page.evaluate(() => {
+    const surface = document.querySelector('.rich-block[contenteditable="true"]') as (HTMLElement & { __tesseraPin?: string }) | null;
+    return { pin: surface?.__tesseraPin ?? null, text: surface?.textContent ?? '' };
+  });
+  expect(identity.pin, 'элемент редактора не пересоздавался toggle панели').toBe('pass');
+  expect(identity.text, 'текст с хвостом каретки на месте').toContain('Хвост каретки');
+});

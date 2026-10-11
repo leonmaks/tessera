@@ -127,3 +127,35 @@ end the pass — the standing application-switch focus contract is untouched.
   block's wrap
 - **THEN** the read-only block shows the typed content — the draft committed through the save
   queue exactly like a commit-loss exit
+
+### Requirement: Pass switches keep block geometry at any nesting depth
+When an editing pass ends — by clicking another block, by the outside-click exit, or otherwise —
+the former block's read-only surface SHALL render every visual line of its content inside its
+own row box: no imperative or leftover style may clip it, and its row SHALL occupy the full
+height of that content so that following rows (children included, at any nesting depth) never
+paint over it. Within an open pass, showing or hiding the editor menu SHALL NOT rebuild the
+editing surface — the element owning the caret keeps its DOM identity across the menu toggle.
+
+#### Scenario: Entering a child from a parent pass with the shown menu keeps the parent's height
+- **GIVEN** an editing pass over a multi-line parent block with children and the editor menu
+  shown
+- **WHEN** the primary button clicks one of its child blocks below
+- **THEN** the parent renders read-only at the full height of all its lines — its read surface
+  is not clipped to one line height
+- **AND** every child row sits entirely below the parent's painted content, covering nothing
+
+#### Scenario: The outside-click exit with the shown menu keeps the same geometry
+- **GIVEN** an editing pass over a multi-line block with the editor menu shown
+- **WHEN** the primary pointer button is pressed on empty page space outside the block's wrap
+- **THEN** the read-only block keeps the full height of all its lines after the pass ends
+
+#### Scenario: No clipped read surface remains anywhere on the page after a pass switch
+- **GIVEN** nested blocks several levels deep where an ancestor holds the editor menu shown
+- **WHEN** the primary button clicks a block in another branch of the tree
+- **THEN** every row on the page satisfies its own content height — no read surface reports
+  content taller than its visible box, and no two rows overlap vertically
+
+#### Scenario: Toggling the menu inside a pass keeps the editing surface
+- **GIVEN** an editing pass over a block with the caret placed in typed text
+- **WHEN** Ctrl+Shift+P shows the menu and then hides it again
+- **THEN** the editing surface keeps the same DOM element and the caret stays where it was

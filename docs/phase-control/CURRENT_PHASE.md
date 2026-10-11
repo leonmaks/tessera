@@ -988,6 +988,47 @@ ACTIVE_PHASE: 07
 # (7.0m) with the pre-existing backlink-panel pin as the only skip, strict OpenSpec validation
 # 24 passed / 0 failed recomputed at booking. PHASE_STATUS returns to VERIFICATION for a fresh
 # read-only POST review and the machine-hashed re-booking of both gate reports over these bytes.
+# Third iteration flip (2026-10-11, operator defect report): «Перехожу на блок, у которого есть
+# вложенные блоки. Открываю в нем панель МР. Затем перехожу на первый снизу вложенный блок (клик
+# мышкой). Вложенный блок слетает со своего места и встает под первой строкой первого блока,
+# закрывая его содержание. Проверь возможные накладки блоков друг на друга. Блоки могут быть
+# разной вложенности. Открытие панели МР, а также другие действия, могут приводить к изменениям
+# высоты, вертикальным перемещениям. Блоки должны четко отслеживать свои границы, позиции, не
+# сбиваться, не налезать на другие вне зависимости от уровня вложенности.» Root cause verified on
+# the committed bytes BEFORE any edit by an e2e forensics probe (temporary, deleted after
+# diagnosis): after switching from a parent pass with the shown menu to its bottom child, the
+# parent's read surface carries a leftover inline `height: 28px` while its scrollHeight (89px)
+# exceeds its clientHeight (36px) — the content overflows the row box and the child rows paint
+# over the parent's second and third lines. Mechanism (design D6): the M4 effect writes the panel
+# height imperatively on the toolbar DOM node (`menu.style.height`, the only inline-height writer);
+# the wrap's slot-0 children are positionally reconciled divs — the toolbar in the edit branch and
+# `.rich-block.rich-readonly` in the read branch share the element type, so React reuses the
+# toolbar node as the read surface, swapping className/children but NOT clearing the imperative
+# style that neither branch's JSX declares. The leak exists only on the «pass with OPEN menu →
+# read» transition (a menu closed before the pass ends unmounts conditionally, the slot is empty
+# and the read surface mounts fresh), which matches the operator's menu-bound reproduction; short
+# blocks hide it behind min-height. This is a defect repair + geometry contract over the same
+# carrier (delta-spec requirement «Pass switches keep block geometry at any nesting depth» with
+# four scenarios incl. the editor-element identity across the menu toggle, design D6, proposal
+# bullet, tasks §8 booked BEFORE any production edit; strict OpenSpec validation recomputed valid),
+# so PHASE_STATUS returns from VERIFICATION to IMPLEMENTATION; the §7 POST PASS stays booked as
+# history of that byte state and both gate reports will be re-booked with a fresh read-only review
+# once §8 reaches its final bytes. Scope UNCHANGED: apps/web/src/main.tsx and
+# tests/e2e/editor-menu.spec.ts are already in IMPLEMENTATION_SCOPE since iterations 1–2; style.css
+# stays untouched (no CSS rule changes — the fix is React keying of the wrap's slot children).
+# §8 verification flip (2026-10-11): §8 reached its byte state under test — red baseline
+# 3 failed / 21 passed in tests/e2e/editor-menu.spec.ts (the first measurement's two TEST-side
+# setup races — a row-length poll that cannot signal Ctrl+Tab completion — were fixed in test
+# bytes only; the recorded baseline fails each new pin exactly at its directive assertion:
+# parent height deltas 58px and 86px, clipped scrollHeight 89 > clientHeight 37), green 24/24
+# focused after the D6 slot keys, standing four-suite run 47 passed / 1 skipped (1.9m), typecheck
+# and build:web exit 0 (new JS hash index-D6KtNuCJ.js, CSS unchanged), pnpm verify green on every
+# component attributable to this carrier (audit PASS; vitest 420 passed / 1 failed — exactly the
+# carried UPSTREAM_PARSER_ORACLE_MISSING, phase-quality-gate.test.ts 16/16 standalone in that
+# run), full fresh-server e2e 138 passed / 1 skipped (7.3m) with the pre-existing backlink-panel
+# pin as the only skip, strict OpenSpec validation 24 passed / 0 failed recomputed at the flip.
+# PHASE_STATUS returns to VERIFICATION for a fresh read-only POST review and the machine-hashed
+# re-booking of both gate reports over these bytes.
 PHASE_STATUS: VERIFICATION
 BASE_COMMIT: c45daa4899ecb98bc008221b5dbce00e221ffac3
 IMPLEMENTATION_MODEL: DeepSeek-V4-Flash-0731-262k

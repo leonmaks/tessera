@@ -259,3 +259,140 @@ VERDICT PASS, mustFix none, four non-blocking advisories — all carrying their 
 4. The gate reports still carried the iteration-1 bytes when the reviewer ran — re-booking over
    the final bytes through node .tmp/book-gate-hashes.mjs follows the verdict (expected state, no
    finding).
+
+## Iteration 3 run — pass-switch geometry at any nesting depth (2026-10-11)
+
+Operator defect report: from a parent pass with the shown menu, clicking the bottom-most child
+collapses the parent's read surface under its first line — the child rows cover the remaining
+content. Booked before any production edit: delta-spec requirement «Pass switches keep block
+geometry at any nesting depth» with four scenarios, design D6, proposal bullet, tasks §8,
+control-record third-iteration flip (strict validate recomputed valid; audit GATE_STATUS: PASS at
+PHASE_STATUS=IMPLEMENTATION).
+
+### Forensics before any production edit
+
+A temporary diagnostic probe (tests/e2e/_probe-overlap.spec.ts, deleted after diagnosis — never
+committed) reproduced the operator's exact gesture and measured geometry:
+
+- Baseline (read mode): parent row height 94px (three lines), no inline styles.
+- Menu open: wrap grows by the panel row (+33px incl. margin/inset), all rows consistent.
+- After clicking the bottom child: parent row height collapses to 36px (min-height floor) while
+  its read surface holds `style="height: 28px"` INLINE (baseline had none) with scrollHeight 89 >
+  clientHeight 36 — the content paints out of the row box and the child rows cover lines 2–3.
+- Control switch without the menu: inline stays null, height 94px — the leak is menu-bound.
+
+Root cause (D6): the M4 effect writes the panel height imperatively on the toolbar DOM node
+(`menu.style.height`, the only inline-height writer in apps/web/src). The wrap's slot-0 children
+are positionally reconciled divs — the toolbar (edit branch, menu shown) and
+`.rich-block.rich-readonly` (read branch) share the element type, so React reuses the toolbar node
+as the read surface: className/children swap, but the imperative style that neither branch's JSX
+declares survives. Only the «open menu → read» transition leaks (a menu closed before the pass
+ends unmounts conditionally; short blocks hide the clip behind min-height).
+
+### Red-first e2e pins — tests/e2e/editor-menu.spec.ts
+
+Command: `pnpm exec playwright test tests/e2e/editor-menu.spec.ts --reporter=line`
+
+First measurement: 3 failed / 21 passed — but two of the three failures were TEST-side setup
+races: the nesting-completion poll awaited the ROW LENGTH (unchanged by Ctrl+Tab), letting the
+next key press land on the surface being rebuilt by the command reply. Fixed in test bytes only —
+the completion signal is the row's DEPTH (production untouched; same expect.poll discipline as
+iteration 1).
+
+Second measurement (the recorded red baseline):
+
+```
+3 failed / 21 passed (1.4m)
+```
+
+Each new pin red exactly at its directive assertion, retries included:
+
+- entering a child from a parent pass with the shown menu — «родитель в чтении держит высоту всех
+  своих строк»: |36 − 94| = 58 > 2;
+- outside-click exit with the shown menu — «высота ряда после выхода равна высоте до входа»:
+  |36 − 122| = 86 > 2;
+- cross-branch switch with the menu on an ancestor — «ряд#1: контент не обрезан коробкой ряда»:
+  scrollHeight 89 > clientHeight 37.
+
+All 20 standing pins green; the fourth new pin (editor-element identity across the menu toggle)
+measured GREEN pre-fix — a standing guard for TESSERA-CARET-JUMPS against over-eager keying, not
+a red mechanism (its scenario cannot fail while the editor keeps its uuid-keyed element).
+
+### Production edit and green run
+
+`apps/web/src/main.tsx` gained explicit distinct keys on the wrap's slot children (D6):
+`key="menu"` on the toolbar, `key="read"`/`key="expand"` on the read-branch nodes; the editor keeps
+its standing `uuid:open|epoch` key, so within-pass reconciliation (including the menu toggle) is
+untouched. The read surface now always mounts fresh — no imperative style can survive a branch
+switch. No CSS change; scope unchanged.
+
+`pnpm typecheck` exit 0. Green run:
+
+```
+24 passed (51.8s)
+```
+
+All three geometry pins green together with the identity guard and all 20 standing pins.
+
+### Regression and full verification (tasks §8.4)
+
+Standing suites, one run across the four contracts (`tests/e2e/editor.spec.ts
+tests/e2e/editor-menu.spec.ts tests/e2e/working-editor.spec.ts
+tests/e2e/block-structure-keys.spec.ts`):
+
+```
+1 skipped
+47 passed (1.9m)
+```
+
+Exit 0. The skip is the pre-existing backlink-panel pin; all structural-key pins, all editor-menu
+contracts (20 standing + 4 new) and the working-editor flows are green over the fixed bytes.
+
+`pnpm verify` (393s): boundaries OK, specs OK (21 capabilities), audit GATE_STATUS: PASS (no scope
+drift, no MODEL_SWITCH_REQUIRED), typecheck exit 0, full vitest 420 passed / 1 failed — exactly
+the carried Phase 03 environment blocker UPSTREAM_PARSER_ORACLE_MISSING (the chain stops there;
+exit 1 on exactly it), with phase-quality-gate.test.ts 16/16 standalone in this run. Nothing
+attributable to the iteration is red.
+
+`pnpm build:web` exit 0 (186 modules; new JS hash index-D6KtNuCJ.js — the slot keys entered the
+bundle; the CSS hash index-uATsSsVh.css is unchanged, this iteration touches no style;
+chunk-size warning pre-existing).
+
+Full fresh-server e2e chain: `pnpm exec playwright test --reporter=line` (background, fresh Vite
+server + fresh SQLite graph per global-setup):
+
+```
+1 skipped
+138 passed (7.3m)
+```
+
+Exit 0; the skip is the pre-existing backlink-panel pin. Four more collected tests than the
+iteration-2 chain (134+1) — exactly the four new geometry/identity pins, all green among the
+standing contracts.
+
+### POST review of iteration 3 (2026-10-11)
+
+A single fresh read-only reviewer ran over the final byte state at PHASE_STATUS=VERIFICATION:
+VERDICT PASS, mustFix none, four non-blocking advisories — all carrying their resolutions at
+booking:
+
+1. The clientHeight figure differs between the forensics probe (36) and the recorded red-baseline
+   test measurement (37) — two honest measurements in different contexts (temporary probe vs suite
+   run), no contradiction; kept as recorded, each dated to its own source.
+2. The fourth new pin (editor-element identity across the menu toggle) measured GREEN pre-fix by
+   nature — a standing guard for TESSERA-CARET-JUMPS, not a red-first mechanism; the run-doc and
+   tasks §8.2 disclose this explicitly, and the marking pattern is retained.
+3. openspec INFO lines about long requirement texts are pre-existing noise, exit 0 unaffected.
+4. The ~393s verify and 7.3m full-chain runs are accepted as historical records per the
+   add-editor-menu POST precedent, compensated by the reviewer's independent recomputation of the
+   strict validation, machine audit, typecheck AND a direct focused suite rerun (24 passed /
+   0 failed, 49.5s) over the current bytes.
+
+Reviewer's independent recomputations: git status/diff scope (exactly the eight modified paths,
+probe absent, no forbidden path touched incl. style.css/baseline/COMPATIBILITY-MATRIX/packages),
+main.tsx diff reduced to the three slot keys + the D6 comment with the editor key byte-untouched,
+editor-menu.spec.ts diff +159/−0 with all 20 standing tests intact, exactly four #### scenarios in
+the new requirement, strict validate 24/0, audit GATE_STATUS: PASS without scope-drift or
+MODEL_SWITCH_REQUIRED, typecheck 0, numeric cross-check across run-doc ↔ tasks §8 ↔ control record.
+Parity: PASS as «no parity claim produced, L5 rows unchanged». Reviewer attestation: honest tier-2
+floor, no higher class claimed.

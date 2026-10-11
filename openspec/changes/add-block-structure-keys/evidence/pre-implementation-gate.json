@@ -19,20 +19,20 @@
   ],
   "reviewedArtifacts": {
     "openspec/changes/add-block-structure-keys/.openspec.yaml": "3ae9e70fc0101b2a700cedadfa7b02caa5799fdfd1db033999469c527448c6b2",
-    "openspec/changes/add-block-structure-keys/proposal.md": "1032801328523984ca98080c341bcf233de18fc5bcf81f80cfbbbb27e3be0c31",
-    "openspec/changes/add-block-structure-keys/design.md": "bc4a7744e65d488c6433769fea96a5c3e35a7937123236e666f0622cb6e9338a",
-    "openspec/changes/add-block-structure-keys/tasks.md": "28503d9a3165651c1c53b7ff873c71e620fa4490847a61897f28f3adfd2fc674",
-    "openspec/changes/add-block-structure-keys/specs/editor-ui/spec.md": "309b9a36d50ccb338b5a6486b509084ebb1a9fb9fbb55ca631b4995251461a5a",
-    "docs/phase-control/CURRENT_PHASE.md": "353a19360b28334ed57098c40a0a97ff2316c63c9cb408e3793ef967061be085",
+    "openspec/changes/add-block-structure-keys/proposal.md": "72cffa1a5440e2dfdad27eb475d814eb023083e4477426959a70b8a081ce044b",
+    "openspec/changes/add-block-structure-keys/design.md": "748ef88db38887f124283a7986e8a7e1d1d3d5c76311502d17cd4ae641a15522",
+    "openspec/changes/add-block-structure-keys/tasks.md": "10769afdc147ec481e6d3ee756e4350b16182b991a7fecdc7d4dfbe4ef7434b5",
+    "openspec/changes/add-block-structure-keys/specs/editor-ui/spec.md": "136a28ed5db29cd80e52b883555d036a3b971f9f3bbd36365bfd5b74d5466a42",
+    "docs/phase-control/CURRENT_PHASE.md": "aa1973cf0d7b39d91d4117c54671d78792c2ffab01877f32132aadffff0accd5",
     "packages/domain/src/editor-protocol.ts": "fd39e3daf9d33458faf553979f7ba74b3a713be8be6b2d3108c4ae50824959b5",
     "packages/graph-worker/src/editor-runtime.ts": "9300573f58a7451d6eb0f430f8bd39d48d257f6a84828869915f1307bc69b7d5",
     "packages/outliner/src/index.ts": "9fd059491c0fe80d8c3c2065cc139011cd72c89c4b24fb4fc598bd92660434bc",
-    "apps/web/src/main.tsx": "5ca2bd2f38421bbf8a1d807f00054a362c6d96f6791e1efdba84df579211b7ea"
+    "apps/web/src/main.tsx": "af1d8099c9538830f54f8f4dc3751797bda1fcf0567f3f16502b95e63d2822bc"
   },
   "gateStateAtReview": {
     "openspecValidateAllStrict": "pnpm exec openspec validate --all --strict → Totals: 24 passed, 0 failed (24 items), exit 0; recomputed independently by the round-2 reviewer",
     "audit": "pnpm check:phase-gate → GATE_STATUS: PASS, exit 0; MODEL_RECOMMENDATION implementation=DeepSeek-V4-Flash-0731-262k; test/fix=DeepSeek-V4-Flash-0731-262k; review=Qwen3.8-Flash-Next-262k; recomputed independently by the round-2 reviewer",
-    "preBeforeBooking": "--pre was executed at PHASE_STATUS=PLANNING over this report's originally booked bytes and returned GATE_STATUS: PASS — that run stands as the carrier's executed PRE gate. At VERIFICATION a --pre re-execution is structurally impossible (--pre requires PLANNING, scripts/phase-quality-gate.mjs:224); this report is instead re-booked by node .tmp/book-gate-hashes.mjs over the final byte state reached through BOTH iterations (the §3–§4 production edits and the verification flip changed CURRENT_PHASE.md, editor-protocol.ts, editor-runtime.ts and main.tsx after planning; the iteration-2 pointerdown exit changed main.tsx further and amended the scope onto tests/e2e/editor-menu.spec.ts) and is validated under --post alongside the post report, per the control record's «machine-hashed re-booking of both gate reports». The narratives above describe the planning-time review honestly and are unchanged by the re-booking; planning-time state claims (e.g. «no production edit exists yet») are historical truths of their own review moment, superseded byte-wise only by the POST report."
+    "preBeforeBooking": "--pre was executed at PHASE_STATUS=PLANNING over this report's originally booked bytes and returned GATE_STATUS: PASS — that run stands as the carrier's executed PRE gate. At VERIFICATION a --pre re-execution is structurally impossible (--pre requires PLANNING, scripts/phase-quality-gate.mjs:224); this report is instead re-booked by node .tmp/book-gate-hashes.mjs over the final byte state reached through ALL THREE iterations (the §3–§4 production edits and the verification flip changed CURRENT_PHASE.md, editor-protocol.ts, editor-runtime.ts and main.tsx after planning; the iteration-2 pointerdown exit changed main.tsx further and amended the scope onto tests/e2e/editor-menu.spec.ts; the iteration-3 D6 slot keys changed main.tsx again, added the geometry requirement to the delta spec, design D6, tasks §8 and both flip paragraphs to CURRENT_PHASE.md — no scope amendment, both paths already listed) and is validated under --post alongside the post report, per the control record's «machine-hashed re-booking of both gate reports». The narratives above describe the planning-time review honestly and are unchanged by the re-booking; planning-time state claims (e.g. «no production edit exists yet») are historical truths of their own review moment, superseded byte-wise only by the POST report."
   },
   "openNiceToHaveItems": [
     "Escape on a non-empty block leaves the pass open — the delta pins only the structural no-op, deliberately; whether such an Escape should also end the pass stays with the operator.",

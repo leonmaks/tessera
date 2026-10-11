@@ -1072,9 +1072,12 @@ function RichBlock({ block, draft, focus, epoch, onDraft, onCommit, max, onActiv
     // document carries formatting; bare paragraphs stay on the shipped raw-text projection.
     const plainText = projectPlain(initial);
     const formattedDocument = richFormattedDocument(initial);
+    // add-block-structure-keys D6: ключи слотов разводят read-поверхность и панель МР по разным
+    // DOM-узлам — без них React переиспользует узел панели (тот же тип div в слоте 0) под чтение,
+    // и императивная высота панели с него не снимается, обрезая многострочный блок до одной строки.
     return <div className="rich-block-wrap">
-      <div className="rich-block rich-readonly" data-block={block.uuid} role="textbox" aria-label="Текст блока" tabIndex={0} onMouseDown={e => { if (e.button !== 0) return; onActivate(caretInsideText(e.currentTarget, e.clientX, e.clientY)); }} onFocus={() => onActivate()}>{formattedDocument ? <RichReadonlyView document={formattedDocument} /> : (plainText || ' ')}</div>
-      <button type="button" className="block-expand" aria-label="Развернуть блок на весь экран" title="Развернуть на весь экран" onClick={e => { e.preventDefault(); e.stopPropagation(); onToggleMax(); }}>⛶</button>
+      <div key="read" className="rich-block rich-readonly" data-block={block.uuid} role="textbox" aria-label="Текст блока" tabIndex={0} onMouseDown={e => { if (e.button !== 0) return; onActivate(caretInsideText(e.currentTarget, e.clientX, e.clientY)); }} onFocus={() => onActivate()}>{formattedDocument ? <RichReadonlyView document={formattedDocument} /> : (plainText || ' ')}</div>
+      <button key="expand" type="button" className="block-expand" aria-label="Развернуть блок на весь экран" title="Развернуть на весь экран" onClick={e => { e.preventDefault(); e.stopPropagation(); onToggleMax(); }}>⛶</button>
     </div>;
   }
   // add-editor-menu M8: уход фокуса на элемент вне блока завершает проход так же, как коммит —
@@ -1090,7 +1093,7 @@ function RichBlock({ block, draft, focus, epoch, onDraft, onCommit, max, onActiv
     onEndPass();
   };
   return <div className={menuOpen ? 'rich-block-wrap rich-block-wrap--menu' : 'rich-block-wrap'} data-max={max || undefined} onKeyDown={onPassKeys} onBlur={endPassOnOutsideBlur}>
-    {menuOpen && <div ref={menuRef} className="rich-toolbar" role="toolbar" aria-orientation="horizontal" contentEditable={false} suppressContentEditableWarning onMouseDown={e => e.preventDefault()}>
+    {menuOpen && <div key="menu" ref={menuRef} className="rich-toolbar" role="toolbar" aria-orientation="horizontal" contentEditable={false} suppressContentEditableWarning onMouseDown={e => e.preventDefault()}>
       <button type="button" tabIndex={-1} title="Жирный" aria-label="Жирный" onClick={toolbar(ed => ed.chain().focus().toggleBold().run())}><b>B</b></button>
       <button type="button" tabIndex={-1} title="Курсив" aria-label="Курсив" onClick={toolbar(ed => ed.chain().focus().toggleItalic().run())}><i>I</i></button>
       <button type="button" tabIndex={-1} title="Заголовок 1" aria-label="Заголовок 1" onClick={toolbar(ed => ed.chain().focus().toggleHeading({ level: 1 }).run())}>H1</button>
