@@ -158,6 +158,40 @@ Operator brief (2026-10-11), items mapped to round pins M1–M7:
   harness. Untouched: the §4 lifetime semantics for real targets, M9 reset, sticky/palette/
   geometry, caret guard. Revert path: drop the null-tolerance line and the restore effect — the
   pass then dies on deactivation again, which the operator has now forbidden.
+- **M14 — The held-focus contract is general (operator defect report + directive reminder
+  2026-10-11, sixth iteration).** The operator confirmed the §8 behavior correct with МР shown,
+  but observed that with the menu hidden switching to another application strips the focused
+  block's contour and background — and reminded that the directive was written about ALL
+  focused elements, not only blocks with the menu. Root cause verified on the committed bytes:
+  with МР shown the wrap paints contour and background unconditionally
+  (`rich-block-wrap--menu`, the M11 CSS block), so the visuals survive whatever the browser does
+  underneath; with the menu hidden both colors ride solely on live `:focus` matching
+  (`rich-block:focus` background and sage outline), and a real deactivation — another
+  application or the docked Electron developer tools, which leave the page visible — stops that
+  matching, so the sage outline falls back to the near-white view stripe and the light-sage
+  background disappears. The §8 harness pins could not catch this by either of their two
+  shapes — the first dispatched a synthetic `focusout`, which never withdraws `:focus`, and the
+  second used a real blur but ran with the menu shown, where the wrap paints contour and
+  background unconditionally — so the reviewer's «Chromium keeps matching
+  :focus» grounding held for those event shapes, not for the live feel the operator
+  observes; his observation is authoritative per standing practice. Mechanism — an app-level
+  held-focus controller installed once at renderer bootstrap, independent of React components
+  and of МР: (1) freeze — every focus loss that carries no in-application target (capture-phase
+  `focusout` with a null relatedTarget) marks the losing element with `data-focus-held` and the
+  root with `data-window-inactive`; a window `blur` additionally freezes `document.activeElement`,
+  so the contract holds whether or not the engine delivers an element-level event before
+  withdrawing `:focus`; detached elements are never frozen; (2) paint — mirrored CSS rules give
+  every element that owns focus styles the identical computed colors under `[data-focus-held]`,
+  so the switched-away frame is visually identical to the focused one; the rich surface's mirror
+  keeps `outline: none` while the wrap carries the МР contour, because the M12 invariant (the
+  surface never paints over the wrap's contour) outranks the mirror; (3) restore — on window
+  `focus` the controller refocuses the held element with `preventScroll` when it is still
+  connected and focus rests on body/documentElement/null, never stealing from a control that
+  took it, then clears both marks; any real `focusin` clears them too, so in-app navigation
+  keeps moving the styles per rule 1. Pass semantics untouched: the M13 tolerance and its
+  RichBlock-local restore stay (the two restores are idempotent); no pass ends on a targetless
+  loss. Revert path: remove the bootstrap controller and the mirrored CSS block — the pre-§9
+  behavior returns.
 
 Standing tests: `block-view-formatting` (bold, italic, H1 — role-based lookups, so a
 `.rich-toolbar` grep missed them and the first full e2e caught all three), `rich-save-boundary`

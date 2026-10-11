@@ -215,3 +215,36 @@ deactivation delivers) as an outside blur and ended the pass — a booked red-fi
       never-stolen branch and the SVG-holder edge judged acceptable and disclosed) and
       machine-hash booking of both reports.
 - [x] 8.6 Commit on the branch; archive/merge still gated on the operator's explicit word.
+
+## 9. The held-focus contract is general — menu hidden included (operator defect report 2026-10-11)
+
+With МР shown the switch contract held because the wrap paints contour and background
+unconditionally; with the menu hidden both colors rode solely on live `:focus` matching, so a
+real deactivation (another application or docked DevTools, page still visible) stripped them —
+and the directive was written about ALL focused elements. Design M14: an app-level held-focus
+controller (freeze on targetless focusout and window blur, paint via mirrored
+`[data-focus-held]` rules, restore on window focus, unfreeze on any real focusin), independent
+of React components and of МР; pass semantics untouched.
+
+- [x] 9.1 Planning deltas first: the focus requirement extended to every focusable element
+      (two new scenarios: menu-closed contour/background; any element holds its styles and
+      regains focus), design M14, proposal bullet, this section, control-record flip to
+      IMPLEMENTATION.
+- [x] 9.2 Red-first: two new pins in `tests/e2e/editor-menu.spec.ts` — with the menu hidden the
+      surface keeps its sage contour and light-sage background across a deactivation-shaped
+      targetless loss (a real `.blur()` withdraws `:focus`, unlike the §8 synthetic dispatch);
+      the sidebar search field keeps its focus ring across the switch and regains focus on
+      return. Record the red run before any production edit.
+- [x] 9.3 Implementation: `apps/web/src/main.tsx` — the held-focus bootstrap controller;
+      `apps/web/src/style.css` — the mirrored `[data-focus-held]` rules with the МР-contour
+      guard.
+- [x] 9.4 Focused menu spec green (17/17); standing toolbar suites stay green (13/13);
+      typecheck; build:web.
+- [x] 9.5 Full chain: fresh-server full e2e recorded (118 passed / 1 skipped); strict OpenSpec
+      validation 24 passed / 0 failed; the phase-gate cycle closed green — fresh read-only POST
+      pass over the final byte state (VERDICT PASS, mustFix none; four non-blocking advisories
+      resolved at booking: the §8 blind-spot attribution narrowed to its two mechanisms, the
+      style.css specificity comment corrected, the programmatic-blur-without-deactivation edge
+      and the readonly-mirror source-order dependence judged acceptable and disclosed) and
+      machine-hash booking of both reports.
+- [x] 9.6 Commit on the branch; archive/merge still gated on the operator's explicit word.

@@ -110,7 +110,11 @@ and the focus styles SHALL stay untouched — a focus loss that carries no new i
 target (a window deactivation, which is also how the Electron developer tools take focus) SHALL
 be treated as an application switch, never as the end of the editing pass. Returning to the
 application SHALL restore focus to the element that owned it before the switch whenever that
-element is still available and focus has not been taken by another control.
+element is still available and focus has not been taken by another control. The switch contract
+SHALL hold for every focusable element of the application, with the editor menu shown or hidden:
+across the whole switched-away interval the held element's focus styles SHALL keep painting
+exactly as before the switch — a real deactivation stops the browser's own :focus matching, and
+the element regains real focus on return under the same availability and not-taken conditions.
 
 #### Scenario: Navigating between elements moves the focus styles
 - **GIVEN** an element holds the focus styles (an active editing pass)
@@ -129,6 +133,20 @@ element is still available and focus has not been taken by another control.
 - **THEN** focus returns to the edited surface while it is still available and the menu stays
   shown
 - **AND** focus is never stolen from another control that holds it at that moment
+
+#### Scenario: Switching with the menu closed keeps the block's contour and background
+- **GIVEN** a block is being edited with the menu hidden
+- **WHEN** the application window is deactivated — the same targetless focus loss
+- **THEN** the block's contour stays painted rgb(89, 122, 97) and its background stays
+  rgb(242, 245, 238) through the whole switched-away interval, exactly as when the menu is shown
+
+#### Scenario: Every focused element keeps its styles and regains focus on return
+- **GIVEN** any focusable element of the application holds focus (for example the page search
+  field)
+- **WHEN** the application window is deactivated and activated again
+- **THEN** the element's focus styles stay painted unchanged through the switched-away interval
+- **AND** focus returns to that element while it is still available and has not been taken by
+  another control
 
 ### Requirement: The shown menu is an integral element of the edited block
 While shown, the menu SHALL render inside the edited block's own visual box: the block's 1px

@@ -379,3 +379,70 @@ test('editor menu: returning to the application restores focus to the edited blo
   expect(state.owner, 'фокус восстановлен на редактируемую поверхность').toBe('Rich текст блока');
   expect(state.menuShown, 'МР остаётся показанной после возврата').toBe(true);
 });
+
+test('editor menu: switching apps with the menu closed keeps the block contour and background', async ({ page }) => {
+  await createBlockWithLines(page, 3);
+  await page.locator('[data-block]').first().click();
+  await expect(page.locator('.rich-block[contenteditable="true"]')).toBeVisible();
+  await expect(page.locator('.rich-toolbar'), 'меню скрыто по умолчанию').toHaveCount(0);
+
+  // Реальная деактивация окна снимает с поверхности живой :focus (синтетический dispatchEvent
+  // focusout этого не делает, поэтому пины §8 дефект не ловили) — воспроизводим именно реальную
+  // потерю: blur() поверхности, затем blur окна; форма события та же targetless-потеря.
+  await page.evaluate(() => {
+    (document.querySelector('.rich-block[contenteditable="true"]') as HTMLElement | null)?.blur();
+    window.dispatchEvent(new Event('blur'));
+  });
+
+  const state = await page.evaluate(() => {
+    const surface = document.querySelector('.rich-block[contenteditable="true"]');
+    return {
+      passAlive: !!surface,
+      outlineColor: surface ? getComputedStyle(surface).outlineColor : '',
+      backgroundColor: surface ? getComputedStyle(surface).backgroundColor : '',
+      held: surface?.hasAttribute('data-focus-held') ?? false,
+      rootInactive: document.documentElement.hasAttribute('data-window-inactive'),
+    };
+  });
+  expect(state.passAlive, 'проход редактирования продолжается').toBe(true);
+  expect(state.outlineColor, 'контур блока остаётся шалфейным без открытой МР').toBe(SAGE);
+  expect(state.backgroundColor, 'фон блока остаётся светлым шалфеем без открытой МР').toBe('rgb(242, 245, 238)');
+  expect(state.held, 'поверхность помечена удержанным фокусом').toBe(true);
+  expect(state.rootInactive, 'корень помечен переключением приложения').toBe(true);
+});
+
+test('editor menu: every focused element holds its styles across a switch and regains focus', async ({ page }) => {
+  await createBlockWithLines(page, 2);
+  const FOCUS_RING = 'rgb(92, 128, 102)';
+  await page.getByRole('textbox', { name: 'Поиск' }).click();
+  const before = await page.evaluate(() => ({
+    isSearch: document.activeElement?.matches('.search input') ?? false,
+    outline: getComputedStyle(document.activeElement as Element).outlineColor,
+  }));
+  expect(before.isSearch, 'фокус на поле поиска страницы').toBe(true);
+  expect(before.outline, 'поле поиска несёт фокусное кольцо').toBe(FOCUS_RING);
+
+  // Та же деактивация: blur поля и blur окна — targetless-потеря без нового элемента внутри.
+  await page.evaluate(() => {
+    (document.querySelector('.search input') as HTMLElement | null)?.blur();
+    window.dispatchEvent(new Event('blur'));
+  });
+  const away = await page.evaluate(() => {
+    const input = document.querySelector('.search input');
+    return {
+      outline: input ? getComputedStyle(input).outlineColor : '',
+      held: input?.hasAttribute('data-focus-held') ?? false,
+    };
+  });
+  expect(away.outline, 'фокусное кольцо поля остаётся нарисованным в другом приложении').toBe(FOCUS_RING);
+  expect(away.held, 'поле помечено удержанным фокусом').toBe(true);
+
+  // Возврат в приложение: фокус возвращается полю, пока оно доступно и не перехвачено.
+  await page.evaluate(() => window.dispatchEvent(new Event('focus')));
+  const returned = await page.evaluate(() => ({
+    isSearch: document.activeElement?.matches('.search input') ?? false,
+    outline: getComputedStyle(document.activeElement as Element).outlineColor,
+  }));
+  expect(returned.isSearch, 'фокус возвращён полю поиска').toBe(true);
+  expect(returned.outline, 'фокусное кольцо поля действует после возврата').toBe(FOCUS_RING);
+});

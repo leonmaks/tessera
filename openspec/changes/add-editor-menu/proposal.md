@@ -42,6 +42,11 @@ never to run beneath it.
   another application — including the Electron developer tools — leaves the editing pass, the
   shown menu and every focus style untouched; returning to the application restores focus to the
   last focused element while it is still available and focus has not moved to another control.
+- Held-focus generalization (operator defect report 2026-10-11, design M14): the switch contract
+  applies to every focusable element with the menu shown or hidden — a targetless focus loss
+  keeps each focused element's styles painted unchanged across the switched-away interval and
+  real focus returns on activation, closing the menu-hidden gap where the block's contour and
+  background vanished because they rode solely on live :focus matching.
 
 ## Capabilities
 

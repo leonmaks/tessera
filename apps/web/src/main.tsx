@@ -1055,4 +1055,46 @@ function RichBlock({ block, draft, focus, epoch, onDraft, onCommit, max, onActiv
   </div>;
 }
 type RichDocumentType = import('@tessera-ts/domain').RichDocument;
+// add-editor-menu M14: общий фокусный контракт приложения — переключение на другое приложение
+// (или на панель разработчика Electron) не меняет ни фокус, ни состояния элементов, ни фокусные
+// стили — ни для одного элемента, с открытой МР или без неё. Реальная деактивация снимает с
+// элемента живой :focus (синтетический dispatchEvent этого не делает, поэтому пины §8 дефект не
+// ловили), поэтому контракт ведёт свой след: targetless-потеря (capture focusout без
+// relatedTarget либо blur окна) помечает потерянный элемент data-focus-held и корень
+// data-window-inactive, зеркальные CSS-правила держат прежние фокусные цвета, возврат
+// (window focus) возвращает реальный фокус удержанному элементу, пока он доступен и не
+// перехвачен другим контролом, а любой настоящий focusin — навигация внутри приложения — снимает
+// метки, так что фокусные стили продолжают переезжать с элемента на элемент.
+function installHeldFocusContract(): void {
+  let holder: Element | null = null;
+  document.addEventListener('focusin', e => {
+    if (holder && holder !== e.target) holder.removeAttribute('data-focus-held');
+    holder = e.target instanceof Element ? e.target : null;
+    document.documentElement.removeAttribute('data-window-inactive');
+  }, true);
+  document.addEventListener('focusout', e => {
+    if (e.relatedTarget !== null || !(e.target instanceof Element) || !e.target.isConnected) return;
+    holder = e.target;
+    holder.setAttribute('data-focus-held', '');
+    document.documentElement.setAttribute('data-window-inactive', '');
+  }, true);
+  window.addEventListener('blur', () => {
+    const active = document.activeElement;
+    if (!(active instanceof HTMLElement) || active === document.body || active === document.documentElement || !active.isConnected) return;
+    holder = active;
+    holder.setAttribute('data-focus-held', '');
+    document.documentElement.setAttribute('data-window-inactive', '');
+  });
+  window.addEventListener('focus', () => {
+    document.documentElement.removeAttribute('data-window-inactive');
+    const held = holder instanceof HTMLElement ? holder : null;
+    if (!held || !held.isConnected) return;
+    const active = document.activeElement;
+    if (active === held) { held.removeAttribute('data-focus-held'); return; }
+    if (active instanceof HTMLElement && active !== document.body && active !== document.documentElement) return;
+    held.focus({ preventScroll: true });
+    held.removeAttribute('data-focus-held');
+  });
+}
+installHeldFocusContract();
 createRoot(document.getElementById('root')!).render(<App />);

@@ -256,3 +256,80 @@ test's surfaceFocused assertion weakly discriminates the synthetic event — inf
 body-level focus drop is covered by the second new test's programmatic blur. The OS-level switch
 itself (real Alt+Tab, real DevTools toggle) stays with the operator's hands-on verification per
 the standing practice that his live observation outranks the harness.
+
+# Sixth iteration — the held-focus contract is general, menu hidden included (operator defect report 2026-10-11)
+
+The operator confirmed the §8 behavior correct with МР shown, but observed that with the menu
+hidden switching to another application stripped the focused block's contour and background —
+and reminded that the directive was written about ALL focused elements, not only blocks with
+the menu. Root cause verified on the committed bytes before any edit: the МР wrap paints
+contour and background unconditionally (`rich-block-wrap--menu`), while without the menu both
+colors rode solely on live `:focus` matching, which a real deactivation stops — the sage
+outline fell back to the near-white view stripe and the light-sage background dropped. The §8
+pins could not see this by either of their shapes — the first dispatched a synthetic focusout,
+which never withdraws `:focus`, and the second used a real blur but ran with the menu shown,
+where the wrap paints contour and background unconditionally; the operator's live observation
+is authoritative per standing practice. Deltas booked
+before any production edit: the focus requirement extended to every focusable element (+ two
+scenarios: menu-closed contour/background; any element holds its styles and regains focus),
+design M14, proposal bullet, tasks §9, control-record flip to IMPLEMENTATION.
+
+## Red baseline (before any M14 production edit)
+
+- `pnpm test:e2e tests/e2e/editor-menu.spec.ts` → **2 failed / 15 passed**, exactly the two new
+  pins, both reproducing the operator's defect through a REAL `.blur()` (which does withdraw
+  `:focus`, unlike the §8 synthetic dispatch) plus a window blur:
+  - menu-closed block: outline measured rgb(250, 251, 248) against required rgb(89, 122, 97)
+    and the light-sage background had dropped; the pass itself survived (M13 tolerance);
+  - search field: focus ring measured rgb(0, 0, 0) after the switch and nothing restored focus
+    on return.
+  All fifteen earlier pins stayed green.
+
+## Green runs (after the M14 controller + mirrored CSS)
+
+- `apps/web/src/main.tsx`: `installHeldFocusContract` installed once at renderer bootstrap,
+  independent of React components and of МР — freeze on capture-phase focusout with a null
+  relatedTarget AND on window blur (`data-focus-held` on the losing element,
+  `data-window-inactive` on the root; detached elements never frozen), restore on window focus
+  (refocuses the held element with preventScroll while it is still connected and no other
+  control holds focus), unfreeze on any real focusin so in-app navigation keeps moving the
+  focus styles.
+- `apps/web/src/style.css`: mirrored `[data-focus-held]` rules repeating every focus style
+  owner's colors (rich surface, read-only surface, plain block input, button/input/select
+  focus ring) plus the M12 guard `.rich-block-wrap--menu .rich-block[data-focus-held]
+  {outline:none}` so the mirror can never reintroduce the surface stripe over the МР contour.
+- `pnpm test:e2e tests/e2e/editor-menu.spec.ts` → **17 passed**.
+- `pnpm test:e2e block-view-formatting + rich-save-boundary + session-restore` → **13 passed**.
+- `pnpm typecheck` → exit 0.
+- `pnpm build:web` → exit 0 (186 modules; new JS hash index-DKptEpIG.js and new CSS hash
+  index-uATsSsVh.css — both M14 edits entered the bundle; chunk-size warning pre-existing).
+- `pnpm test:e2e` (full chain, fresh servers) → **118 passed / 1 skipped** (same pre-existing
+  backlink-panel skip).
+- `pnpm exec openspec validate --all --strict` → **24 passed / 0 failed** (only the
+  pre-existing >500-character INFO notes).
+
+## POST review (fresh read-only) — VERDICT PASS, mustFix none
+
+The assessor recomputed strict validation (24/0), the audit (GATE_STATUS: PASS) and typecheck
+(exit 0) itself, measured the worktree at exactly nine modified paths all inside the scope
+union, traced the controller's freeze/restore/unfreeze paths against the directive and §4 (the
+click surface→search still ends the pass; the never-steal guard matches «не был перенесен на
+другой контрол»; the double restore with the M13 effect is idempotent), computed the mirror
+cascade specificities, mechanically reasoned both new pins red on HEAD 85a3448 and green on the
+current bytes, and found no contradiction with the lifetime, integral-element or geometry
+requirements. Four non-blocking advisories, resolved at booking: (1) a programmatic `.blur()`
+on a connected element while the window stays active (the page-rename Enter/Escape path) also
+freezes held styles until the next focusin — outside the switch contract's letter, colors
+identical to the focused look, self-healing at any real focusin; recommended for a separate
+operator directive if it ever matters, disclosed here and in the gate reports; (2) the §8
+blind-spot attribution narrowed to its two distinct mechanisms (synthetic focusout for pin one;
+menu-shown unconditional wrap paint for pin two) — folded into design M14, the control-record
+flip and this preamble; (3) the style.css specificity comment corrected ((0,1,1) for the
+button/input/select mirror versus the (0,2,0) `:focus-visible` group — identical values, the
+mirror matters only once `:focus-visible` is withdrawn); (4) the `.rich-block` mirror also
+matches the read-only surface, whose correct #f4f7f0 rides on source order — correct today,
+brittle only to future rule reordering, disclosed in the gate report. Booked after this
+review: tasks §9.5–§9.6 ticked post-review under the operator tasks-status precedent
+(9.1–9.4 were already ticked at review time). The live Alt+Tab / DevTools feel stays with the
+operator's hands-on verification — the harness can reproduce the focus withdrawal with a real
+blur, but not a real OS activation change.

@@ -158,3 +158,21 @@ main{overflow-x:hidden}
 .rich-block-wrap--menu>.rich-toolbar{margin-top:5px;background:#e9eee7}
 .rich-block-wrap--menu>.rich-toolbar button{color:#38523a}
 .rich-block-wrap--menu>.rich-toolbar button:hover{background:#dfe8d9}
+
+/* add-editor-menu M14: удержанный фокус — реальная деактивация окна снимает с элемента живой
+   :focus, но переключение приложения обязано оставить его фокусные стили прежними (для любого
+   элемента, с МР или без): контроллер main.tsx держит на потерянном элементе метку
+   [data-focus-held], и зеркальные правила повторяют каждый фокусный стиль, пока метка стоит.
+   Зеркала поверхностных правил (0,2,0) на поздней позиции источника перекрывают и базовую
+   полосу, и .rich-block:focus; группа button/input/select даёт (0,1,1) — пока движок держит
+   :focus-visible, тот выигрывает по специфичности, но значения правил идентичны, а после
+   снятия :focus-visible зеркало остаётся старшей активной парой против базового
+   input,textarea{outline:none}. */
+.rich-block[data-focus-held]{background:#f2f5ee;outline:1px solid rgb(89, 122, 97)}
+.rich-readonly[data-focus-held]{background:#f4f7f0}
+.block-input[data-focus-held]{background:#f2f5ee;border-radius:5px}
+button[data-focus-held],input[data-focus-held],select[data-focus-held]{outline:2px solid #5c8066;outline-offset:2px}
+/* Инвариант M12 старше зеркала: пока обёртка несёт контур МР, поверхность по-прежнему не рисует
+   свой собственный контур — иначе зеркало вернуло бы 1px полосу поверх шалфейной линии обёртки
+   на совпадающих гранях. */
+.rich-block-wrap--menu .rich-block[data-focus-held]{outline:none}

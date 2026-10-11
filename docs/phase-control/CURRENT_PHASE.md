@@ -877,6 +877,33 @@ ACTIVE_PHASE: 07
 # 116 passed / 1 skipped, strict OpenSpec validation 24 passed / 0 failed. PHASE_STATUS
 # returns to VERIFICATION for a fresh read-only POST review and the machine-hashed
 # re-booking of both gate reports over these bytes.
+# Sixth iteration flip (2026-10-11, operator defect report + directive reminder): with МР shown
+# the switch contract holds, but with the menu hidden switching to another application strips
+# the focused block's contour and background — and the directive was written about ALL focused
+# elements, not only blocks with the menu. Root cause verified on the committed bytes BEFORE any
+# edit: the МР wrap paints contour and background unconditionally (.rich-block-wrap--menu),
+# while without the menu both colors ride solely on live :focus matching (.rich-block:focus), so
+# a real deactivation stops that matching — the sage outline falls back to the near-white view
+# stripe and the light-sage background disappears; the §8 pins could not see it by either
+# shape — the first dispatched a synthetic focusout that never withdraws :focus, the second
+# blurred for real but ran with the menu shown where the wrap paints unconditionally — while
+# the operator's live observation is authoritative per standing practice. This is a product
+# delta over the same
+# carrier (extended focus requirement + design M14 + proposal bullet + tasks §9 booked BEFORE
+# any production edit), so PHASE_STATUS returns from VERIFICATION to IMPLEMENTATION; the §8
+# POST PASS stays booked as history of that byte state and both gate reports will be re-booked
+# with a fresh read-only review once §9 reaches its final bytes. Same in-scope paths as
+# §5–§8: apps/web/src/main.tsx, apps/web/src/style.css, tests/e2e/editor-menu.spec.ts,
+# openspec/changes/add-editor-menu/**.
+# §9 verification flip (2026-10-11): §9 reached its byte state under test — red baseline
+# 2 failed / 15 passed (both new held-focus pins red on the exact operator defect: the real
+# .blur() withdrew live :focus, the menu-less surface's outline fell back to the near-white
+# view stripe rgb(250, 251, 248) and the light-sage background dropped, while the search field
+# lost its focus ring and nothing restored it), green 17/17 focused, 13/13 standing toolbar
+# suites, typecheck and build:web exit 0 (new JS and CSS hashes — the M14 controller and mirror
+# rules entered the bundle), full fresh-server e2e 118 passed / 1 skipped, strict OpenSpec
+# validation 24 passed / 0 failed. PHASE_STATUS returns to VERIFICATION for a fresh read-only
+# POST review and the machine-hashed re-booking of both gate reports over these bytes.
 PHASE_STATUS: VERIFICATION
 BASE_COMMIT: cd23c6f59553a5f0bdd56cc48f12fdd93e73b25f
 IMPLEMENTATION_MODEL: DeepSeek-V4-Flash-0731-262k
