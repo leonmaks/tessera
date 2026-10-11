@@ -112,3 +112,33 @@ for the alternatives and revert paths.
       (PASS, mustFix none) over the repaired bytes and the machine-hashed re-booking of both
       reports.
 - [x] 5.6 Commit on the branch; archive/merge still gated on the operator's explicit word.
+
+## 6. Third iteration — МР as an inset row beneath the block's corners (operator directive 2026-10-11)
+
+The operator pinned five numeric edits: panel top offset from the block's top = corner radius +
+one contour width; panel width = block width minus twice the contour width; horizontal
+centering; all four panel corners square; the block's first line shifts down by that same offset
+(on top of the standing push-down contract); the rest of the panel's behavior is unchanged.
+Planning reference frame recorded with the operator («впритык к контуру»): the block's width
+counts the visible contour, so the panel fits the interior snugly — side edges flush with the
+contour's inner edges, top edge exactly below the 5px curvature zone (5px below the contour's
+inner top edge = 6px below the visible top). See design M11.
+
+- [x] 6.1 Planning deltas first: amended delta-spec requirements (flow geometry + integral
+      element), design M11, this section.
+- [x] 6.2 Red-first: the M4/M5 geometry pins and the §5 integral-element pin rewritten to the
+      new numerics (flush fit, top inset, square corners, push-down grown by the offset). Red run
+      recorded before any production edit: 2 failed / 11 passed — geometry inset measured 0
+      against required 5, menu radii 5 against required 0; the M5 sum pin stayed green pre-fix by
+      its dynamic-inset design (degenerates to the old contract while the inset is 0).
+- [x] 6.3 Implementation: the M11 CSS block replacing the M10 radii/sibling rules (panel
+      margin-top = block radius, width stays 100% of the wrap border box, corners stay square,
+      dead sibling-zeroing pair removed); production edits confined to apps/web/src/style.css.
+- [x] 6.4 Focused menu spec green (13/13, after a test-harness-only rectOf fix); standing
+      toolbar suites stay green (13/13); typecheck; build:web.
+- [x] 6.5 Full chain: fresh-server full e2e recorded (114 passed / 1 skipped); strict OpenSpec
+      validation 24 passed / 0 failed; the phase-gate cycle closed green — fresh read-only POST
+      pass over the final byte state (VERDICT PASS, mustFix none, three procedural advisories
+      resolved at booking: the design M11 overlay-cascade sentence, the proposal's third-iteration
+      bullet, these ticks) and machine-hash booking of both reports.
+- [x] 6.6 Commit on the branch; archive/merge still gated on the operator's explicit word.

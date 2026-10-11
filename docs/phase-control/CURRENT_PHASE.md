@@ -793,7 +793,27 @@ ACTIVE_PHASE: 07
 # where that command was still red. Repaired inside the permitted boundaries per the task 4.6
 # word-level precedent (SHALL woven into the requirement text, zero semantic change; the false
 # claims rewritten) and re-measured: 24 passed / 0 failed. A confirming fresh read-only POST
-# round 2 over the repaired bytes and the machine-hashed re-booking of both gate reports follow.
+# round 2 over the repaired bytes and the machine-hashed re-booking of both gate reports follow
+# (booked at VERIFICATION, commit 1ee9f68).
+# Third iteration flip (2026-10-11, operator directive): «МР — как элемент блока» refined into
+# five numeric edits — panel top offset from the block's top = corner radius + one contour
+# width, panel width = block width minus twice the contour width, horizontal centering, all
+# four panel corners square, and the first text line shifted down by that same offset on top of
+# the standing push-down contract; the rest of the panel behavior unchanged. Reference frame
+# settled with the operator at planning («впритык к контуру»): the block's width counts the
+# visible contour, so the panel fits the interior between the contour lines with its top edge
+# exactly below the corner-curvature zone. This is a new product delta over the same carrier
+# (amended delta-spec requirements + design M11 + tasks §6 booked BEFORE any production edit),
+# so PHASE_STATUS returns from VERIFICATION to IMPLEMENTATION; the §5 POST PASS (rounds 1–2)
+# stays booked as history of that byte state and both gate reports will be re-booked with fresh
+# read-only reviews once §6 reaches its final bytes. Same in-scope paths as §5.
+# §6 verification flip (2026-10-11): §6 reached its byte state under test — red baseline
+# 2 failed / 11 passed (geometry inset measured 0 against required 5; menu radii 5 against
+# required 0; the M5 sum pin stayed green pre-fix by its dynamic-inset design), green 13/13
+# focused (after a test-harness-only rectOf fix), 13/13 standing suites, typecheck and
+# build:web exit 0, full fresh-server e2e 114 passed / 1 skipped, strict OpenSpec validation
+# 24 passed / 0 failed. PHASE_STATUS returns to VERIFICATION for a fresh read-only POST review
+# and the machine-hashed re-booking of both gate reports over these bytes.
 PHASE_STATUS: VERIFICATION
 BASE_COMMIT: cd23c6f59553a5f0bdd56cc48f12fdd93e73b25f
 IMPLEMENTATION_MODEL: DeepSeek-V4-Flash-0731-262k

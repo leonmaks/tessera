@@ -31,6 +31,12 @@ never to run beneath it.
   internal row of the block itself — the block's own contour wraps the menu and the text as one
   outline, the menu's top corners carry exactly the block's radius, the contour line is never
   covered, and pressing the menu row (or Escape) never steals the edited surface's focus.
+- Third iteration (operator directive 2026-10-11, design M11, superseding the row's geometry
+  above): the panel sits one corner radius below the contour's inner top edge — the block's outer
+  top plus the radius plus the contour width — directly beneath the rounded corners; it spans the
+  interior between the contour lines (the block's width minus the two contour widths), stays
+  horizontally centered, and all four of its corners are square; the first text line shifts down
+  by that same offset in addition to the menu height.
 
 ## Capabilities
 

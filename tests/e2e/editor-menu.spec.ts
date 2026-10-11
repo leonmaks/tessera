@@ -29,14 +29,14 @@ async function createBlockWithLines(page: Page, lines: number): Promise<void> {
   await awaitSaved(page);
 }
 
-interface Box { x: number; y: number; width: number; height: number; top: number; bottom: number }
+interface Box { x: number; y: number; width: number; height: number; top: number; bottom: number; left: number; right: number }
 
 async function rectOf(page: Page, selector: string): Promise<Box> {
   return page.evaluate(selectorText => {
     const node = document.querySelector(selectorText);
     if (!node) throw new Error(`нет узла ${selectorText}`);
     const r = node.getBoundingClientRect();
-    return { x: r.x, y: r.y, width: r.width, height: r.height, top: r.top, bottom: r.bottom };
+    return { x: r.x, y: r.y, width: r.width, height: r.height, top: r.top, bottom: r.bottom, left: r.left, right: r.right };
   }, selector);
 }
 
@@ -98,12 +98,16 @@ test('editor menu: the open menu spans the block at one line height above the fi
   await expect(page.locator('.rich-toolbar')).toHaveCount(1);
 
   const menu = await rectOf(page, '.rich-toolbar');
+  const wrapBox = await rectOf(page, '.rich-block-wrap--menu');
   const surfaceBox = await rectOf(page, '.rich-block[contenteditable="true"]');
   const geometry = await page.evaluate(() => {
     const surface = document.querySelector('.rich-block[contenteditable="true"]')!;
     return { lineHeight: parseFloat(getComputedStyle(surface).lineHeight) };
   });
-  expect(Math.abs(menu.width - surfaceBox.width), 'МР во всю ширину блока').toBeLessThanOrEqual(1);
+  expect(Math.abs(menu.top - wrapBox.top - 5), 'МР отступает от внутренней кромки верхнего контура ровно на радиус углов блока').toBeLessThanOrEqual(0.5);
+  expect(Math.abs(menu.width - wrapBox.width), 'ширина МР равна ширине блока минус две линии контура').toBeLessThanOrEqual(1);
+  expect(Math.abs(menu.left - wrapBox.left), 'левый край МР впритык к внутренней кромке контура').toBeLessThanOrEqual(0.5);
+  expect(Math.abs(wrapBox.right - menu.right), 'правый край МР впритык к внутренней кромке контура').toBeLessThanOrEqual(0.5);
   expect(Math.abs(menu.height - geometry.lineHeight), 'высота МР равна высоте одной строки блока').toBeLessThanOrEqual(1);
   expect(Math.abs(menu.bottom - surfaceBox.top), 'МР сидит непосредственно над первой строкой').toBeLessThanOrEqual(1);
 });
@@ -121,8 +125,10 @@ test('editor menu: showing the menu pushes the first line down by the menu heigh
   await page.keyboard.press('Control+Shift+p');
   await expect(page.locator('.rich-toolbar')).toHaveCount(1);
   const menu = await rectOf(page, '.rich-toolbar');
+  const wrapBox = await rectOf(page, '.rich-block-wrap--menu');
+  const inset = menu.top - wrapBox.top;
   const pushed = await firstLineTop();
-  expect(pushed - before, 'первая строка смещена вниз ровно на высоту МР').toBeCloseTo(menu.height, 0);
+  expect(pushed - before, 'первая строка смещена вниз ровно на высоту МР плюс её отступ от верха блока').toBeCloseTo(menu.height + inset, 0);
   await page.keyboard.press('Control+Shift+p');
   await expect(page.locator('.rich-toolbar')).toHaveCount(0);
   expect(await firstLineTop(), 'скрытие МР возвращает строку на место').toBeCloseTo(before, 0);
@@ -230,11 +236,13 @@ test('editor menu: using the menu buttons does not end the pass', async ({ page 
   await expect(page.locator('.rich-block[contenteditable="true"]'), 'блок остаётся в режиме редактирования').toHaveCount(1);
 });
 
-// Integral-element pins (operator directive 2026-10-11): the shown menu becomes the first
-// internal row of the edited block — one contour wraps menu and text (surface paints none), the
-// menu's top corners carry exactly the block's radius, the menu never leaves the block's border
-// box (so the outline around it stays fully visible), pressing the row itself never steals focus
-// from the surface, and Escape closes only the menu while the pass continues.
+// Integral-element pins (operator directive 2026-10-11, third-iteration numerics): the shown
+// menu becomes an inset row of the edited block — one contour wraps menu and text (surface
+// paints none), all four menu corners are square while the block keeps its 5px radius, the menu
+// starts exactly one radius below the contour's inner top edge (clear of the corner curvature)
+// and sits flush with the contour's inner side edges (width = block width minus the two contour
+// lines, never covering the outline), pressing the row itself never steals focus from the
+// surface, and Escape closes only the menu while the pass continues.
 test('editor menu: the shown menu is an integral element of the edited block', async ({ page }) => {
   await createBlockWithLines(page, 5);
   await page.locator('[data-block]').first().click();
@@ -255,7 +263,12 @@ test('editor menu: the shown menu is an integral element of the edited block', a
       surfaceOutlineColor: style(surface).outlineColor,
       menuTopLeftRadius: parseFloat(style(menu).borderTopLeftRadius),
       menuTopRightRadius: parseFloat(style(menu).borderTopRightRadius),
-      blockBottomRightRadius: parseFloat(style(surface).borderBottomRightRadius),
+      menuBottomRightRadius: parseFloat(style(menu).borderBottomRightRadius),
+      menuBottomLeftRadius: parseFloat(style(menu).borderBottomLeftRadius),
+      wrapRadius: parseFloat(style(wrap).borderTopLeftRadius),
+      topInset: m.top - w.top,
+      leftGap: m.left - w.left,
+      rightGap: w.right - m.right,
       inside: {
         top: m.top >= w.top - 0.5,
         left: m.left >= w.left - 0.5,
@@ -268,8 +281,14 @@ test('editor menu: the shown menu is an integral element of the edited block', a
   expect(state!.wrapOutlineWidth, 'при открытом МР контур блока несёт обёртка').toBe('1px');
   expect(state!.wrapOutlineColor, 'контур обёртки sage rgb(89, 122, 97)').toBe(SAGE);
   expect(state!.surfaceOutlineColor, 'поверхность не рисует второй контур сквозь блок').toBe(BACKGROUND);
-  expect(state!.menuTopLeftRadius, 'левый верхний радиус МР равен радиусу блока').toBe(state!.blockBottomRightRadius);
-  expect(state!.menuTopRightRadius, 'правый верхний радиус МР равен радиусу блока').toBe(state!.blockBottomRightRadius);
+  expect(state!.menuTopLeftRadius, 'верхний левый угол МР квадратный').toBe(0);
+  expect(state!.menuTopRightRadius, 'верхний правый угол МР квадратный').toBe(0);
+  expect(state!.menuBottomRightRadius, 'нижний правый угол МР квадратный').toBe(0);
+  expect(state!.menuBottomLeftRadius, 'нижний левый угол МР квадратный').toBe(0);
+  expect(state!.wrapRadius, 'блок при открытой МР сохраняет свой радиус 5px').toBe(5);
+  expect(Math.abs(state!.topInset - 5), 'МР начинается ровно на радиус ниже внутренней кромки контура — вне зоны скругления углов').toBeLessThanOrEqual(0.5);
+  expect(state!.leftGap, 'левый край МР впритык к внутренней кромке контура').toBeLessThanOrEqual(0.5);
+  expect(state!.rightGap, 'правый край МР впритык к внутренней кромке контура').toBeLessThanOrEqual(0.5);
   expect(state!.inside.top && state!.inside.left && state!.inside.right && state!.inside.bottom, 'МР внутри границы блока по всем сторонам').toBe(true);
 });
 

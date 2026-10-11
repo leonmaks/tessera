@@ -86,3 +86,39 @@ second-iteration bullet. Re-measured `pnpm exec openspec validate --all --strict
 **24 passed / 0 failed** (only the pre-existing >500-character INFO notes). A confirming fresh
 read-only POST round 2 over the repaired bytes and the machine-hashed re-booking of both gate
 reports follow.
+
+# Third iteration — МР as an inset row beneath the block's corners (2026-10-11)
+
+Operator directive with five numeric edits: the panel's top offset from the block's top = corner
+radius + one contour width; panel width = block width minus twice the contour width; horizontal
+centering; all four panel corners square; the first text line shifts down by that same offset on
+top of the standing push-down contract; everything else unchanged. Reference frame settled with
+the operator at planning (ask_user_question): «впритык к контуру» — the panel fits the interior
+between the contour lines, so the wrap's border box carries `width: 100%` flush and the top
+inset is the block radius below the contour's inner edge.
+
+## Red baseline (before any M11 production edit)
+
+- Delta planning booked first: amended delta-spec requirements (flow geometry + integral
+  element), design M11, tasks §6, control-record flip to IMPLEMENTATION.
+- `pnpm test:e2e tests/e2e/editor-menu.spec.ts` → **2 failed / 11 passed**, exactly the two
+  rewritten pins whose mechanisms changed: geometry (measured menu.top − wrap.top was 0, needed
+  5 — the panel sat flush against the inner contour edge at the very top) and integral-element
+  (all four menu radii were 5px, required 0). The M5 push-down pin stayed green pre-fix by
+  design: its expectation is dynamic (menu height + the measured inset), which degenerates to
+  the old height-only contract while the inset is still 0 — the same vacuously-green-at-baseline
+  pattern as the §4 button-guard pin; it becomes load-bearing the moment the inset appears.
+
+## Green runs (after the M11 CSS edit and one test-helper fix)
+
+- First green attempt 12/13: the failing case was the test harness itself — the rectOf helper
+  did not return left/right fields, so the new flush-edge assertions received NaN; the helper
+  gained the two fields. No production change was involved in that repair.
+- `pnpm test:e2e tests/e2e/editor-menu.spec.ts` → **13 passed**.
+- `pnpm test:e2e block-view-formatting + rich-save-boundary + session-restore` → **13 passed**.
+- `pnpm typecheck` → exit 0.
+- `pnpm build:web` → exit 0 (186 modules; chunk-size warning pre-existing).
+- `pnpm test:e2e` (full chain, fresh servers) → **114 passed / 1 skipped** (same pre-existing
+  backlink-panel skip).
+- `pnpm exec openspec validate --all --strict` → **24 passed / 0 failed** (only the
+  pre-existing >500-character INFO notes).

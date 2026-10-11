@@ -35,21 +35,29 @@ position of P, so the shortcut works identically on any installed keyboard layou
 - **THEN** the menu toggles exactly as with the English layout
 
 ### Requirement: The shown menu owns the top of the edited block
-When shown, the menu SHALL sit at the very top of the edited block, span the block's full text
-width, and be one text line tall — the edited block's own line height. The menu occupies flow
-space: showing it SHALL shift the block's first line down by exactly the menu height, and hiding
-it SHALL return that line to its former position.
+When shown, the menu SHALL sit inside the top of the edited block, horizontally centered: its
+top edge SHALL be offset from the block's outer top edge by exactly the block's corner radius
+plus the contour width, placing it directly beneath the block's rounded corners; its width SHALL
+equal the block's width minus the two contour widths, so its side edges touch the contour's
+inner edge without covering the contour line. The menu is one text line tall — the edited
+block's own line height — and occupies flow space: showing it SHALL shift the block's first line
+down by exactly the menu height plus the menu's top offset from the block, and hiding it SHALL
+return that line to its former position.
 
 #### Scenario: Geometry of the open menu
 - **WHEN** the menu is shown for a block being edited
-- **THEN** its horizontal extent equals the edited block's text width
+- **THEN** its top edge sits the block's corner radius plus the contour width below the block's
+  outer top edge, directly beneath the block's corner curvature
+- **AND** its width equals the block's width minus the two contour widths, its left and right
+  edges flush with the contour's inner edges — horizontally centered
 - **AND** its height differs from the edited block's computed line height by no more than 1px
 - **AND** its bottom edge sits directly above the block's first text line
 
 #### Scenario: Showing the menu pushes the first line down
 - **GIVEN** the caret sits on the first line of a block being edited
 - **WHEN** the menu is shown
-- **THEN** that line's vertical position increases by exactly the menu height
+- **THEN** that line's vertical position increases by exactly the menu height plus the menu's
+  top offset from the block
 - **AND** hiding the menu restores the line to its former position
 
 ### Requirement: Text never hides beneath the shown menu
@@ -95,11 +103,12 @@ menu shown — SHALL start with the menu closed. Focus landing within the edited
 - **THEN** the block is still in its editing pass and the menu remains available
 
 ### Requirement: The shown menu is an integral element of the edited block
-While shown, the menu SHALL render as the first internal row of the edited block's own visual
-box: the block's 1px contour wraps the menu together with the text surface as one outline, the
-menu SHALL never paint over that contour line, and the menu's two top corners SHALL carry exactly
-the block's corner radius. The menu row SHALL keep the push-down contract of the flow geometry
-requirement, and interacting with the menu itself SHALL never steal the edited surface's focus.
+While shown, the menu SHALL render inside the edited block's own visual box: the block's 1px
+contour wraps the menu together with the text surface as one outline, the menu SHALL never paint
+over that contour line — its side edges touch the contour's inner edge from inside — and all four
+of the menu's corners SHALL be square, because the panel begins exactly where the block's rounded
+corners end. The menu row SHALL keep the push-down contract of the flow geometry requirement, and
+interacting with the menu itself SHALL never steal the edited surface's focus.
 
 #### Scenario: One contour wraps the menu and the text
 - **GIVEN** a block is being edited with the menu shown
@@ -107,16 +116,20 @@ requirement, and interacting with the menu itself SHALL never steal the edited s
 - **AND** the text surface inside it no longer paints its own contour (no double contour through
   the block)
 
-#### Scenario: The menu's top corners match the block's corners
+#### Scenario: The menu's corners are square beneath the block's rounded corners
 - **GIVEN** a block is being edited with the menu shown
 - **WHEN** the computed corner radii are compared
-- **THEN** the menu's top-left and top-right radii equal the edited block's radius exactly
-  (5px each), so the block's rounded shape continues through the menu row
+- **THEN** all four of the menu's corner radii are 0 while the edited block's radius stays 5px
+- **AND** the menu's top edge lies exactly one block-radius below the contour's inner top edge,
+  clear of the block's corner-curvature zone
 
 #### Scenario: The contour line is never covered
 - **GIVEN** a block is being edited with the menu shown
 - **THEN** the menu's bounding box lies within the editing container's border box on every side,
   so the 1px contour drawn outside that box stays fully visible around the menu row too
+- **AND** the menu's left and right edges are flush with that box's edges — the horizontal
+  clearance on each side is below 1px — so the panel spans the full interior between the
+  contour lines
 
 #### Scenario: Pressing the menu row itself keeps the editing pass intact
 - **GIVEN** a block is being edited with the menu shown

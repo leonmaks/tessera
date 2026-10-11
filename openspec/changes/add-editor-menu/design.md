@@ -71,6 +71,35 @@ Operator brief (2026-10-11), items mapped to round pins M1–M7:
   The menu also gains `role="toolbar"` for assistive technology. Untouched by design: DOM shape
   (`wrap > [menu?, editor]`), the M4/M5 flow geometry pins, M6 sticky mechanics, M7 caret guard
   and the whole M8/M9 lifetime behavior.
+- **M11 — The menu is an inset row beneath the block's corners (operator directive 2026-10-11,
+  third iteration).** Five numeric edits pinned by the operator: the panel's top offset from the
+  block's top equals the corner radius plus one contour width; its width equals the block's
+  width minus twice the contour width; it stays horizontally centered; all four corners are
+  square; the first text line shifts down by the same offset the panel moved (on top of the
+  standing push-down contract); everything else stays as shipped. Reference frame settled with
+  the operator at planning («впритык к контуру»): «ширина блока» counts the visible contour, so
+  the arithmetic resolves to a snug interior fit — the wrap's border box IS the interior between
+  the two contour lines (outlines draw outside it), hence `width: 100%` makes the panel's side
+  edges touch the contour's inner edge from inside without covering it, and `margin-top: 5px`
+  (the block radius) puts its top edge exactly where the 5px corner curvature ends — 6px below
+  the visible top. Square corners follow mechanically: the panel begins beneath the curved zone,
+  so the base `border-radius: 0` stands and M10's `5px 5px 0 0` is retired. The push-down grows
+  by the inset for free — flow adds the margin above the panel slot, so the first-line Δy becomes
+  menu height + top inset, measured on the wrap's box, and hiding restores it exactly. Retired
+  with this change: M10's adjacent-sibling top-corner zeroing pair, which the round-2 review had
+  already proven inert (the surface mounts one level deeper than the wrap, so the sibling
+  selectors never matched) — and with the panel starting below the curvature the surface's top
+  corners stay 5px and legitimately visible. Untouched: palette, focus integrity (mousedown
+  prevention), Escape semantics, sticky pin M6 (when stuck, the menu still clamps to the pane's
+  visible boundary at top 0), caret guard M7, the whole M8/M9 lifetime. Deliberately untouched in
+  the expanded-block overlay: the appended M4–M6 override (`.block-row.max [data-max]>.rich-toolbar{
+  position:sticky;top:0;left:0;width:100%;margin:0}` — same specificity as the legacy compact line
+  above it, later source position wins) keeps the overlay's toolbar full-width sticky at top 0 and
+  carries a margin declaration of its own, so the new inset margin cannot reach the overlay; the
+  M10 palette continues to apply there through the descendant button/background rules. No delta
+  scenario pins the overlay geometry. Correction booked with the POST pass (round-2's compact-
+  placement description was based on the outranked legacy line). Revert path: drop the M11 rules
+  and restore the M10 radii line.
 
 Standing tests: `block-view-formatting` (bold, italic, H1 — role-based lookups, so a
 `.rich-toolbar` grep missed them and the first full e2e caught all three), `rich-save-boundary`
