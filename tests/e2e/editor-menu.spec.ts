@@ -229,3 +229,75 @@ test('editor menu: using the menu buttons does not end the pass', async ({ page 
   await expect(page.locator('.rich-toolbar'), 'нажатие кнопки МР не завершает проход').toHaveCount(1);
   await expect(page.locator('.rich-block[contenteditable="true"]'), 'блок остаётся в режиме редактирования').toHaveCount(1);
 });
+
+// Integral-element pins (operator directive 2026-10-11): the shown menu becomes the first
+// internal row of the edited block — one contour wraps menu and text (surface paints none), the
+// menu's top corners carry exactly the block's radius, the menu never leaves the block's border
+// box (so the outline around it stays fully visible), pressing the row itself never steals focus
+// from the surface, and Escape closes only the menu while the pass continues.
+test('editor menu: the shown menu is an integral element of the edited block', async ({ page }) => {
+  await createBlockWithLines(page, 5);
+  await page.locator('[data-block]').first().click();
+  await expect(page.locator('.rich-block[contenteditable="true"]')).toBeVisible();
+  await page.keyboard.press('Control+Shift+p');
+  await expect(page.locator('.rich-toolbar')).toHaveCount(1);
+
+  const state = await page.evaluate(() => {
+    const wrap = document.querySelector('.rich-block-wrap.rich-block-wrap--menu');
+    const surface = document.querySelector('.rich-block[contenteditable="true"]');
+    const menu = document.querySelector('.rich-toolbar');
+    if (!wrap || !surface || !menu) return null;
+    const w = wrap.getBoundingClientRect(), m = menu.getBoundingClientRect();
+    const style = (el: Element) => getComputedStyle(el);
+    return {
+      wrapOutlineWidth: style(wrap).outlineWidth,
+      wrapOutlineColor: style(wrap).outlineColor,
+      surfaceOutlineColor: style(surface).outlineColor,
+      menuTopLeftRadius: parseFloat(style(menu).borderTopLeftRadius),
+      menuTopRightRadius: parseFloat(style(menu).borderTopRightRadius),
+      blockBottomRightRadius: parseFloat(style(surface).borderBottomRightRadius),
+      inside: {
+        top: m.top >= w.top - 0.5,
+        left: m.left >= w.left - 0.5,
+        right: m.right <= w.right + 0.5,
+        bottom: m.bottom <= w.bottom + 0.5,
+      },
+    };
+  });
+  expect(state, 'обёртка прохода с МР найдена').not.toBeNull();
+  expect(state!.wrapOutlineWidth, 'при открытом МР контур блока несёт обёртка').toBe('1px');
+  expect(state!.wrapOutlineColor, 'контур обёртки sage rgb(89, 122, 97)').toBe(SAGE);
+  expect(state!.surfaceOutlineColor, 'поверхность не рисует второй контур сквозь блок').toBe(BACKGROUND);
+  expect(state!.menuTopLeftRadius, 'левый верхний радиус МР равен радиусу блока').toBe(state!.blockBottomRightRadius);
+  expect(state!.menuTopRightRadius, 'правый верхний радиус МР равен радиусу блока').toBe(state!.blockBottomRightRadius);
+  expect(state!.inside.top && state!.inside.left && state!.inside.right && state!.inside.bottom, 'МР внутри границы блока по всем сторонам').toBe(true);
+});
+
+test('editor menu: pressing the menu row itself keeps the editing pass intact', async ({ page }) => {
+  await createBlockWithLines(page, 3);
+  await page.locator('[data-block]').first().click();
+  await expect(page.locator('.rich-block[contenteditable="true"]')).toBeVisible();
+  await page.keyboard.press('Control+Shift+p');
+  await expect(page.locator('.rich-toolbar')).toHaveCount(1);
+
+  // The row's left padding strip — the menu's own background, not one of its buttons.
+  await page.locator('.rich-toolbar').click({ position: { x: 2, y: 14 } });
+  await expect(page.locator('.rich-toolbar'), 'нажатие фона МР не закрывает меню').toHaveCount(1);
+  await expect(page.locator('.rich-block[contenteditable="true"]'), 'проход продолжается').toHaveCount(1);
+  const focusOwner = await page.evaluate(() => document.activeElement?.getAttribute('aria-label') ?? '');
+  expect(focusOwner, 'фокус остаётся на редактируемой поверхности').toBe('Rich текст блока');
+});
+
+test('editor menu: Escape closes only the menu and the pass continues', async ({ page }) => {
+  await createBlockWithLines(page, 3);
+  await page.locator('[data-block]').first().click();
+  await expect(page.locator('.rich-block[contenteditable="true"]')).toBeVisible();
+  await page.keyboard.press('Control+Shift+p');
+  await expect(page.locator('.rich-toolbar')).toHaveCount(1);
+
+  await page.keyboard.press('Escape');
+  await expect(page.locator('.rich-toolbar'), 'Escape скрывает МР').toHaveCount(0);
+  await expect(page.locator('.rich-block[contenteditable="true"]'), 'проход не завершается').toHaveCount(1);
+  await page.keyboard.press('Control+Shift+p');
+  await expect(page.locator('.rich-toolbar'), 'Ctrl+Shift+P снова показывает МР в том же проходе').toHaveCount(1);
+});

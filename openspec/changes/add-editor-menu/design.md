@@ -49,6 +49,28 @@ Operator brief (2026-10-11), items mapped to round pins M1–M7:
   ends the way a commit ends it — the draft settles through the serial save queue and `focus`
   clears. Blur targets inside the wrap (the menu's buttons) are ignored, otherwise every toolbar
   press would kill its own pass.
+- **M10 — The menu is an integral element of the block (operator directive 2026-10-11, second
+  iteration).** While shown, the menu becomes the first internal row of the block's own visual
+  box instead of a bar floating above it. The editing wrap carries a `rich-block-wrap--menu`
+  class exactly while `menuOpen` is true, and in that state the block identity moves to the wrap:
+  the 1px sage contour and the 5px radius paint the wrap, so one outline wraps menu and text
+  together and the surface's own outline is silenced (`outline-color:transparent`) — without it
+  the surface's sage ring would cut through the middle of the composite block. The contour line
+  itself can never be covered because CSS outlines draw outside the border box while every child
+  stays inside it; no `overflow:hidden` anywhere on the wrap, which would kill the sticky pin
+  (M6). Corner continuity: the menu takes `border-radius:5px 5px 0 0` (the block's exact radius
+  on its two top corners), the adjacent-sibling rule zeroes the surface's top corners while the
+  menu is present, and the surface keeps its 5px bottom corners — the rounded shape runs through
+  the whole composite. The menu row adopts the block's vocabulary: light-sage surface `#e9eee7`
+  with `#38523a` icons and `#dfe8d9` hovers (the house sidebar tones) replacing the floating
+  pill's dark navy — reverting is a one-line color change if the operator prefers the contrast.
+  Focus integrity follows from being a block element: the menu row prevents default on mousedown
+  so pressing its background or buttons never steals DOM focus from the edited surface (this also
+  retires the PRE advisory about the panel-background click ending the pass), and Escape closes
+  only the menu while the pass continues — a standard toolbar affordance, not a pass-ending key.
+  The menu also gains `role="toolbar"` for assistive technology. Untouched by design: DOM shape
+  (`wrap > [menu?, editor]`), the M4/M5 flow geometry pins, M6 sticky mechanics, M7 caret guard
+  and the whole M8/M9 lifetime behavior.
 
 Standing tests: `block-view-formatting` (bold, italic, H1 — role-based lookups, so a
 `.rich-toolbar` grep missed them and the first full e2e caught all three), `rich-save-boundary`

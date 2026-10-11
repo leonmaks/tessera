@@ -27,6 +27,10 @@ never to run beneath it.
 - While the menu is shown, caret movement upward never lets the caret or the current line slip
   under the menu: the text scrolls down just enough (line-wise) to keep the caret below the menu's
   bottom edge.
+- Second iteration (operator directive 2026-10-11, design M10): while shown, the menu is the first
+  internal row of the block itself — the block's own contour wraps the menu and the text as one
+  outline, the menu's top corners carry exactly the block's radius, the contour line is never
+  covered, and pressing the menu row (or Escape) never steals the edited surface's focus.
 
 ## Capabilities
 

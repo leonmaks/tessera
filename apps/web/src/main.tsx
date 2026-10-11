@@ -986,7 +986,9 @@ function RichBlock({ block, draft, focus, epoch, onDraft, onCommit, max, onActiv
     if (e.ctrlKey && e.shiftKey && e.code === 'KeyP') {
       e.preventDefault();
       setMenuOpen(current => !current);
+      return;
     }
+    if (e.key === 'Escape') setMenuOpen(false);
   };
   // Only the focused block mounts a TipTap editor; every other block renders a
   // lightweight read-only surface. Clicking it activates editing on demand — measured on
@@ -1010,8 +1012,8 @@ function RichBlock({ block, draft, focus, epoch, onDraft, onCommit, max, onActiv
     if (e.relatedTarget instanceof Node && e.currentTarget.contains(e.relatedTarget)) return;
     onEndPass();
   };
-  return <div className="rich-block-wrap" data-max={max || undefined} onKeyDown={onMenuShortcut} onBlur={endPassOnOutsideBlur}>
-    {menuOpen && <div ref={menuRef} className="rich-toolbar" contentEditable={false} suppressContentEditableWarning>
+  return <div className={menuOpen ? 'rich-block-wrap rich-block-wrap--menu' : 'rich-block-wrap'} data-max={max || undefined} onKeyDown={onMenuShortcut} onBlur={endPassOnOutsideBlur}>
+    {menuOpen && <div ref={menuRef} className="rich-toolbar" role="toolbar" aria-orientation="horizontal" contentEditable={false} suppressContentEditableWarning onMouseDown={e => e.preventDefault()}>
       <button type="button" tabIndex={-1} title="Жирный" aria-label="Жирный" onClick={toolbar(ed => ed.chain().focus().toggleBold().run())}><b>B</b></button>
       <button type="button" tabIndex={-1} title="Курсив" aria-label="Курсив" onClick={toolbar(ed => ed.chain().focus().toggleItalic().run())}><i>I</i></button>
       <button type="button" tabIndex={-1} title="Заголовок 1" aria-label="Заголовок 1" onClick={toolbar(ed => ed.chain().focus().toggleHeading({ level: 1 }).run())}>H1</button>

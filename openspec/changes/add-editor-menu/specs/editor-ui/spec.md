@@ -93,3 +93,38 @@ menu shown — SHALL start with the menu closed. Focus landing within the edited
 - **GIVEN** a block is being edited with the menu shown
 - **WHEN** one of the menu's buttons is pressed
 - **THEN** the block is still in its editing pass and the menu remains available
+
+### Requirement: The shown menu is an integral element of the edited block
+While shown, the menu SHALL render as the first internal row of the edited block's own visual
+box: the block's 1px contour wraps the menu together with the text surface as one outline, the
+menu SHALL never paint over that contour line, and the menu's two top corners SHALL carry exactly
+the block's corner radius. The menu row SHALL keep the push-down contract of the flow geometry
+requirement, and interacting with the menu itself SHALL never steal the edited surface's focus.
+
+#### Scenario: One contour wraps the menu and the text
+- **GIVEN** a block is being edited with the menu shown
+- **THEN** the block's editing container carries the 1px contour painted rgb(89, 122, 97)
+- **AND** the text surface inside it no longer paints its own contour (no double contour through
+  the block)
+
+#### Scenario: The menu's top corners match the block's corners
+- **GIVEN** a block is being edited with the menu shown
+- **WHEN** the computed corner radii are compared
+- **THEN** the menu's top-left and top-right radii equal the edited block's radius exactly
+  (5px each), so the block's rounded shape continues through the menu row
+
+#### Scenario: The contour line is never covered
+- **GIVEN** a block is being edited with the menu shown
+- **THEN** the menu's bounding box lies within the editing container's border box on every side,
+  so the 1px contour drawn outside that box stays fully visible around the menu row too
+
+#### Scenario: Pressing the menu row itself keeps the editing pass intact
+- **GIVEN** a block is being edited with the menu shown
+- **WHEN** the user presses the menu row's background (not one of its buttons)
+- **THEN** the edited surface keeps DOM focus, the pass continues, and the menu stays shown
+
+#### Scenario: Escape closes only the menu
+- **GIVEN** a block is being edited with the menu shown
+- **WHEN** Escape is pressed
+- **THEN** the menu hides while the block remains in its editing pass
+- **AND** Ctrl+Shift+P shows the menu again in the same pass

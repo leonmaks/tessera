@@ -43,3 +43,46 @@ advisory 4. All commands executed on this host on 2026-10-11 against the branch 
    mustFix none, four advisories (booked verbatim in pre-implementation-gate.json
    openNiceToHaveItems).
 2. Fresh read-only confirmation pass over the scoped SHALL repair: PASS, no findings.
+
+# Second iteration — МР as an integral element of the block (2026-10-11)
+
+## Red baseline (before any §5 production edit)
+
+- `pnpm test:e2e tests/e2e/editor-menu.spec.ts` → **3 failed / 10 passed**, exactly the three new
+  pins: integral-element (`.rich-block-wrap--menu` absent — null state), menu-row press ended the
+  pass via relatedTarget-null blur, Escape inert. All ten earlier pins stayed green.
+
+## Green runs (after the M10 implementation)
+
+- `pnpm typecheck` → exit 0.
+- `pnpm test:e2e tests/e2e/editor-menu.spec.ts` → **13 passed** (first attempt 12/13 exposed the
+  TipTap mount level: the contenteditable surface is not a direct child of the wrap, so the
+  child-combinator rule missed it — replaced with a descendant `:focus` variant plus a wrap-level
+  background that hides the seam at any mount depth).
+- `pnpm test:e2e block-view-formatting + rich-save-boundary + session-restore` → **13 passed**.
+- `pnpm build:web` → exit 0.
+- `pnpm test:e2e` (full chain, fresh servers) → **114 passed / 1 skipped** (same pre-existing skip).
+
+## POST round 1 (fresh read-only review, 2026-10-11) — honest FAIL, repaired
+
+Verdict FAIL, two mustFix:
+
+1. `pnpm exec openspec validate --all --strict` red for these bytes: the ADDED requirement
+   «The shown menu is an integral element of the edited block» carried no SHALL/MUST —
+   measured **23 passed / 1 failed** (24 items), the sole failure being exactly that warning;
+   the same machine-validation class the predecessor repaired in task 4.6.
+2. Booked claims «strict OpenSpec validation green» (the «Verification flip 2» control-record
+   paragraph and the ticked tasks §5.5) were false for the tree at review time.
+
+Advisories (non-blocking, booked verbatim into the POST report's openNiceToHaveItems):
+(1) proposal.md not updated for the second iteration; (2) the toolbar row is aria-readable but
+its buttons are not arrow-key navigable (no roving tabindex); (3) Escape during active IME
+composition closes the menu.
+
+Repairs inside the permitted boundaries (task 4.6 word-level precedent): SHALL woven into the
+requirement description (zero semantic change); the control-record paragraph rewritten to the
+honest chronology; tasks §5.5 un-ticked until the cycle closes; proposal.md gained the
+second-iteration bullet. Re-measured `pnpm exec openspec validate --all --strict` →
+**24 passed / 0 failed** (only the pre-existing >500-character INFO notes). A confirming fresh
+read-only POST round 2 over the repaired bytes and the machine-hashed re-booking of both gate
+reports follow.

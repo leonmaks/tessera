@@ -778,13 +778,22 @@ PROCESS_CONTROL_SCOPE:
 # PRE PASS.
 ACTIVE_CHANGE: add-editor-menu
 ACTIVE_PHASE: 07
-# Verification flip (2026-10-11): machine phase:pre printed GATE_STATUS: PASS over the booked
-# evidence/pre-implementation-gate.json (9 machine-hashed fingerprints) while this record read
-# PLANNING; the §4 defect repair had already gone red-first (2 failed / 8 passed) and green
-# (10/10 focused, 13/13 standing toolbar suites, fresh-server full e2e 111 passed / 1 skipped)
-# before this record was repointed. PHASE_STATUS advances to VERIFICATION so the POST checkpoint
-# can validate over the final byte state (task 3.4 tick and evidence transcripts included);
-# per the ordering rule, gate evidence is finalized before this status change.
+# Second iteration flip (2026-10-11, operator directive): «МР — как элемент блока» — move the menu
+# inside the block, never cover its contour, match the top radii, propose further integration.
+# This is a new product delta over the same carrier (delta-spec requirement + design M10 +
+# tasks §5 booked BEFORE any production edit), so PHASE_STATUS returned from VERIFICATION to
+# IMPLEMENTATION; the §4 POST PASS stays booked as history of that byte state and both gate
+# reports will be re-booked with fresh read-only reviews once §5 reaches its final bytes.
+# Verification flip 2 (2026-10-11): §5 reached its byte state under test — red baseline 3 failed /
+# 10 passed, green 13/13 focused, 13/13 standing suites, full fresh-server e2e 114 passed /
+# 1 skipped; PHASE_STATUS returned to VERIFICATION. The first fresh read-only POST review of
+# these bytes honestly FAILED on two procedural must-fixes: the new §5 delta requirement carried
+# no SHALL/MUST so `pnpm exec openspec validate --all --strict` measured 23 passed / 1 failed,
+# and this paragraph plus tasks §5.5 had claimed «strict OpenSpec validation green» for bytes
+# where that command was still red. Repaired inside the permitted boundaries per the task 4.6
+# word-level precedent (SHALL woven into the requirement text, zero semantic change; the false
+# claims rewritten) and re-measured: 24 passed / 0 failed. A confirming fresh read-only POST
+# round 2 over the repaired bytes and the machine-hashed re-booking of both gate reports follow.
 PHASE_STATUS: VERIFICATION
 BASE_COMMIT: cd23c6f59553a5f0bdd56cc48f12fdd93e73b25f
 IMPLEMENTATION_MODEL: DeepSeek-V4-Flash-0731-262k

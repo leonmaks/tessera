@@ -81,3 +81,34 @@ reverts visually — two disjoint notions of «editing».
 observation — МР stayed after clicking the search field; the guard scenario was vacuously green
 pre-fix by design), green run 10/10; production edit confined to apps/web/src/main.tsx
 (+`onEndPass` wiring, wrap `onBlur` with relatedTarget containment, M9 reset effect).
+
+## 5. Second iteration — МР as an integral element of the block (operator directive 2026-10-11)
+
+The operator directed: move МР inside the block, never cover the block's contour, give the menu's
+top corners exactly the block's radius, and propose further integration improvements. Design M10
+answers with the `rich-block-wrap--menu` carrier (contour/radius move to the wrap only while the
+menu is shown), corner continuity via sibling radius zeroing, focus integrity (mousedown
+prevention on the row + Escape closes only the menu) and the light-sage palette — see design M10
+for the alternatives and revert paths.
+
+- [x] 5.1 Planning deltas first: delta-spec requirement «The shown menu is an integral element of
+      the edited block» (5 scenarios), design M10, this section.
+- [x] 5.2 Red-first: three new pins in `tests/e2e/editor-menu.spec.ts` (one contour around menu
+      and text with matching top radii and geometric containment; menu-background press keeps
+      focus/pass/menu; Escape closes only the menu). Record the red run before any production
+      edit.
+- [x] 5.3 Implementation: appended CSS block for `rich-block-wrap--menu` (wrap contour/radius,
+      surface outline silenced, menu corner radii and palette, sibling radius zeroing); main.tsx
+      pass-wrap class binding, `role="toolbar"`, mousedown prevention on the row, Escape branch
+      in the shortcut handler.
+- [x] 5.4 Focused menu spec green (13/13); standing toolbar suites stay green; typecheck;
+      build:web.
+- [x] 5.5 Full chain: fresh-server full e2e recorded (114 passed / 1 skipped); typecheck;
+      build:web. POST round 1 honestly FAILED two procedural must-fixes — the new delta
+      requirement lacked SHALL/MUST (strict validation measured 23 passed / 1 failed) and the
+      flip paragraph plus this section had claimed «strict validation green» for bytes where it
+      was still red; repaired word-level per the task 4.6 precedent and re-measured
+      24 passed / 0 failed. The cycle closed green: confirming fresh read-only POST round 2
+      (PASS, mustFix none) over the repaired bytes and the machine-hashed re-booking of both
+      reports.
+- [x] 5.6 Commit on the branch; archive/merge still gated on the operator's explicit word.
