@@ -2,7 +2,7 @@ import { randomUUID } from 'node:crypto';
 import { createGraphDatabase } from '@tessera-ts/graph-db';
 import { createOutliner, semanticReferencesAttribute } from '@tessera-ts/outliner';
 import { asUUID, documentToPlainText, editorRequestSchema, editorSnapshotSchema, parseRichDocument } from '@tessera-ts/domain';
-import type { EditorReply, EditorSnapshot } from '@tessera-ts/domain';
+import type { EditorReply, EditorSnapshot, InsertPosition } from '@tessera-ts/domain';
 import { executePageCreate } from './portable-page-runtime.js';
 import { createAuthoritativeQueryService } from './query-service.js';
 
@@ -90,9 +90,21 @@ export function createEditorRuntime(path: string) {
           await outliner.renamePage(asUUID(command.uuid), command.title); focus = command.uuid; break;
         }
         case 'block.insert': {
-          const insert = command.document === undefined
-            ? { content: command.content, position: { kind: 'last-child' as const, parent: asUUID(command.parent) } }
-            : { content: command.content, document: parseRichDocument(command.document), position: { kind: 'last-child' as const, parent: asUUID(command.parent) } };
+          // The anchor names the structural neighbor the renderer asked for; the declared parent
+          // must agree with the anchor block, so a lying payload is refused before any mutation.
+          let position: InsertPosition;
+          if (command.anchor === undefined) {
+            position = { kind: 'last-child', parent: asUUID(command.parent) };
+          } else if (command.anchor.placement === 'first-child') {
+            if (asUUID(command.anchor.block) !== asUUID(command.parent)) throw new Error('Родитель вставки не согласован с якорем first-child');
+            position = { kind: 'first-child', parent: asUUID(command.anchor.block) };
+          } else {
+            const anchorNode = (await outliner.snapshot()).block(asUUID(command.anchor.block));
+            if (anchorNode.parent !== asUUID(command.parent)) throw new Error('Родитель вставки не согласован с родителем якоря');
+            position = { kind: command.anchor.placement, block: anchorNode.uuid };
+          }
+          const richDocument = command.document === undefined ? undefined : parseRichDocument(command.document);
+          const insert = { content: command.content, position, ...(richDocument === undefined ? {} : { document: richDocument }) };
           focus = (await outliner.insertBlock(insert)).uuid; offset = command.content.length; break;
         }
         case 'block.update': await outliner.updateBlock(asUUID(command.uuid), command.content); break;

@@ -297,3 +297,54 @@ it('opens a fresh canonical day page after the previous one was removed', async 
     expect(state.pages.some(p => p.uuid === day)).toBe(false);
   } finally { await runtime.close(); }
 });
+
+// add-block-structure-keys: the block.insert anchor carries the renderer's structural neighbor
+// keys. Translation is pinned at the command boundary — the outliner primitives themselves are
+// already contracted by the outliner spec.
+it('inserts through the anchor placements after, before and first-child', async () => {
+  const { runtime, view, run } = await editor();
+  try {
+    const page = (await run({ kind: 'page.create', title: 'Порядок' })).focus!;
+    const a = (await run({ kind: 'block.insert', parent: page, content: 'А' })).focus!;
+    const b = (await run({ kind: 'block.insert', parent: page, content: 'Б' })).focus!;
+    const c = (await run({ kind: 'block.insert', parent: page, content: 'В' })).focus!;
+    const below = (await run({ kind: 'block.insert', parent: page, content: 'Ниже А', anchor: { block: a, placement: 'after' } })).focus!;
+    expect(liveOrder(view.state, page), 'after ставит блок сразу за якорем').toEqual(['А', 'Ниже А', 'Б', 'В']);
+    expect(view.state.blocks.find(x => x.uuid === below)?.content).toBe('Ниже А');
+    const above = (await run({ kind: 'block.insert', parent: page, content: 'Выше В', anchor: { block: c, placement: 'before' } })).focus!;
+    expect(liveOrder(view.state, page), 'before ставит блок непосредственно перед якорем').toEqual(['А', 'Ниже А', 'Б', 'Выше В', 'В']);
+    const firstNested = (await run({ kind: 'block.insert', parent: b, content: 'Первый вложенный', anchor: { block: b, placement: 'first-child' } })).focus!;
+    expect(liveOrder(view.state, b), 'first-child ставит блок первым ребёнком якоря').toEqual(['Первый вложенный']);
+    expect(view.state.blocks.find(x => x.uuid === firstNested)?.parent).toBe(b);
+  } finally { await runtime.close(); }
+});
+
+it('rejects an anchor whose parent disagrees with the anchor block without changing the graph', async () => {
+  const { runtime, view, run } = await editor();
+  try {
+    const page = (await run({ kind: 'page.create', title: 'Согласованность' })).focus!;
+    const a = (await run({ kind: 'block.insert', parent: page, content: 'А' })).focus!;
+    const b = (await run({ kind: 'block.insert', parent: page, content: 'Б' })).focus!;
+    const before = view.state.revision;
+    // parent names Б, but the anchor Б sits at the page level — the payload lies and must be refused.
+    await expect(run({ kind: 'block.insert', parent: b, content: 'Ложь', anchor: { block: a, placement: 'after' } })).rejects.toThrow();
+    expect((await runtime.read()).revision, 'отказ не двигает ревизию').toBe(before);
+    expect(liveOrder((await runtime.read()), page), 'структура без изменений').toEqual(['А', 'Б']);
+    // first-child requires the anchor block itself to be the declared parent.
+    await expect(run({ kind: 'block.insert', parent: page, content: 'Ложь', anchor: { block: a, placement: 'first-child' } })).rejects.toThrow();
+    expect((await runtime.read()).revision).toBe(before);
+  } finally { await runtime.close(); }
+});
+
+it('validates the anchor shape at the protocol boundary and keeps payloads without one intact', async () => {
+  const { runtime, run } = await editor();
+  try {
+    const page = (await run({ kind: 'page.create', title: 'Схема' })).focus!;
+    const error = await run({ kind: 'block.insert', parent: page, content: 'Плохо', anchor: { block: page, placement: 'inside' } })
+      .then(() => undefined, reason => reason);
+    expect(error, 'неизвестная placement отклоняется схемой').toBeDefined();
+    expect(rejectedByProtocol(error), 'это схемный отказ видимого канала').toBe(true);
+    const plain = await run({ kind: 'block.insert', parent: page, content: 'Без якоря' });
+    expect(plain.focus, 'payload без anchor исполняется как раньше').toBeTruthy();
+  } finally { await runtime.close(); }
+});

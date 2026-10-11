@@ -325,11 +325,13 @@ function App() {
     editing.current = undefined;
     await settleBlock(uuid);
   }
-  async function settleBlock(uuid: string | undefined): Promise<void> {
+  async function settleBlock(uuid: string | undefined, explicitDocument?: unknown): Promise<void> {
     if (uuid === undefined) return;
     // The draft may already be gone from `pending` because the autosave took it — the final document
     // still travels, so an erased block settles even after the background save finished (tasks 1.6).
-    const document = pending.current.get(uuid) ?? committed.current.get(uuid);
+    // An explicit document outranks both refs: the Escape path must settle a freshly inserted
+    // empty block whose content never entered `pending` or `committed` at all (add-block-structure-keys D2).
+    const document = explicitDocument ?? pending.current.get(uuid) ?? committed.current.get(uuid);
     if (document === undefined) return;
     // D8: an empty ending always travels as a settle — even when the autosave already acknowledged the
     // same empty document, because removing the leaf is the point. A non-empty ending keeps the old
@@ -420,6 +422,28 @@ function App() {
       committed.current.set(blockId, canonical);
       if (generationAtCommit === passGeneration.current) endFocus();
     });
+  }
+  // add-block-structure-keys: the five structural keys of the editing pass travel as semantic
+  // commands. The neighbor insert names its anchor explicitly — first child when the edited block
+  // already has children, otherwise the adjacent sibling; nesting and raising reuse the exact
+  // indent/outdent the selection bar sends. Escape on an empty pass sends the LIVE document
+  // explicitly through the same settle pipeline (a freshly inserted empty block has no pending or
+  // committed draft for the early-return lookup to find), so the graph worker's empty-leaf rule
+  // stays the single removal path and one undo reverses it.
+  function insertNeighbor(block: Block, below: boolean) {
+    const hasChildren = children(block.uuid).length > 0;
+    command(below
+      ? { kind: 'block.insert', parent: hasChildren ? block.uuid : block.parent, content: '', anchor: { block: block.uuid, placement: hasChildren ? 'first-child' : 'after' } }
+      : { kind: 'block.insert', parent: block.parent, content: '', anchor: { block: block.uuid, placement: 'before' } });
+  }
+  function restack(block: Block, raise: boolean) {
+    command(raise ? { kind: 'block.outdent', uuids: [block.uuid] } : { kind: 'block.indent', uuids: [block.uuid] });
+  }
+  function escapeEmptyPass(block: Block, liveDocument: unknown) {
+    const generationAtEscape = passGeneration.current;
+    const canonical = canonicalizeEditorDocument(liveDocument);
+    if (editing.current === block.uuid) editing.current = undefined;
+    void task(async () => { await settleBlock(block.uuid, canonical); if (generationAtEscape === passGeneration.current) endFocus(); });
   }
   function toIso(date: Date): string { return `${date.getFullYear()}-${String(date.getMonth() + 1).padStart(2, '0')}-${String(date.getDate()).padStart(2, '0')}`; }
   /** Signed month distance from the current month, i.e. the calendar offset that shows `iso`. */
@@ -798,7 +822,7 @@ function App() {
           onDragOver={e => { e.preventDefault(); e.dataTransfer.dropEffect = 'move'; }} onDrop={e => { e.preventDefault(); const id = e.dataTransfer.getData('text/tessera-block'); if (id && id !== block.uuid) command({ kind: 'block.move', uuids: selected.includes(id) ? selected : [id], target: block.uuid, placement: e.altKey ? 'inside' : 'after' }); }}>
           <button className="fold" style={{ left: `${depth * 26 - 26}px` }} aria-label={collapsed.has(block.uuid) ? 'Развернуть блок' : 'Свернуть блок'} disabled={children(block.uuid).length === 0} onClick={() => toggle(block.uuid)}>{children(block.uuid).length > 0 ? <ChevronIcon direction={collapsed.has(block.uuid) ? 'right' : 'down'} /> : null}</button>
           <button className="bullet" draggable aria-label="Выбрать блок" title="Выбрать блок. Перетащите для перемещения; Alt — вложить." onDragStart={e => e.dataTransfer.setData('text/tessera-block', block.uuid)} onClick={e => setSelected(current => e.ctrlKey || e.metaKey || e.shiftKey ? current.includes(block.uuid) ? current.filter(id => id !== block.uuid) : [...current, block.uuid] : current.length === 1 && current[0] === block.uuid ? [] : [block.uuid])}>•</button>
-          <RichBlock block={block} draft={pending.current.get(block.uuid)} focus={focus} epoch={editorEpoch(block)} onDraft={draft} onCommit={commitRich} max={maxBlock === block.uuid} onActivate={caret => { endEditing(); focusBlock(block.uuid, caret); }} onToggleMax={() => setMaxBlock(current => current === block.uuid ? undefined : block.uuid)} onEndPass={() => { endEditing(); endFocus(); }} />
+          <RichBlock block={block} draft={pending.current.get(block.uuid)} focus={focus} epoch={editorEpoch(block)} onDraft={draft} onCommit={commitRich} max={maxBlock === block.uuid} onActivate={caret => { endEditing(); focusBlock(block.uuid, caret); }} onToggleMax={() => setMaxBlock(current => current === block.uuid ? undefined : block.uuid)} onEndPass={() => { endEditing(); endFocus(); }} childCount={children(block.uuid).length} onInsertNeighbor={insertNeighbor} onRestack={restack} onEscapePass={escapeEmptyPass} />
           {collapsed.has(block.uuid) && children(block.uuid).length > 0 && <button className="child-count" onClick={() => toggle(block.uuid)}>{children(block.uuid).length} ↳</button>}
         </div>)}</div>
         <button className="add-block" disabled={busy} onClick={() => command({ kind: 'block.insert', parent: page.uuid, content: '' })}>+ Добавить блок</button>
@@ -927,8 +951,9 @@ function caretInsideText(surface: HTMLElement, x: number, y: number): number | u
   return undefined;
 }
 
-function RichBlock({ block, draft, focus, epoch, onDraft, onCommit, max, onActivate, onToggleMax, onEndPass }: {
+function RichBlock({ block, draft, focus, epoch, onDraft, onCommit, max, onActivate, onToggleMax, onEndPass, childCount, onInsertNeighbor, onRestack, onEscapePass }: {
   block: Block; draft: unknown; focus: Focus | undefined; epoch: number; onDraft: (blockId: string, document: unknown) => void; onCommit: (blockId: string, document: unknown) => void; max: boolean; onActivate: (caret?: number) => void; onToggleMax: () => void; onEndPass: () => void;
+  childCount: number; onInsertNeighbor: (block: Block, below: boolean) => void; onRestack: (block: Block, raise: boolean) => void; onEscapePass: (block: Block, liveDocument: unknown) => void;
 }) {
   const editorRef = useRef<RichEditorInstance>(null);
   // add-editor-menu M2/M3: «Меню редактора» скрыто по умолчанию в каждом проходе редактирования
@@ -998,13 +1023,23 @@ function RichBlock({ block, draft, focus, epoch, onDraft, onCommit, max, onActiv
     window.addEventListener('focus', restoreOnWindowFocus);
     return () => window.removeEventListener('focus', restoreOnWindowFocus);
   }, [focus?.uuid, block.uuid]);
-  const onMenuShortcut = (e: ReactKeyboardEvent<HTMLDivElement>) => {
-    if (e.ctrlKey && e.shiftKey && e.code === 'KeyP') {
-      e.preventDefault();
-      setMenuOpen(current => !current);
+  // add-editor-menu M2/M3 + add-block-structure-keys: обёртка прохода владеет и меню-шорткатом,
+  // и пятью структурными клавишами. Все совпадения идут по физическому коду клавиши (как KeyP у
+  // Ctrl+Shift+P), поэтому работают одинаково на любой раскладке; preventDefault ставится только
+  // на схваченные комбинации, чтобы не ломать обычную навигацию каретки (Ctrl+←/→).
+  // Приоритет Escape: открытая МР закрывается только меню (стоящий пин); при закрытой — пустое
+  // содержание снимает фокус и удаляет лист через тот же settle, непустое ничего структурно
+  // не меняет.
+  const onPassKeys = (e: ReactKeyboardEvent<HTMLDivElement>) => {
+    if (e.ctrlKey && e.shiftKey && e.code === 'KeyP') { e.preventDefault(); setMenuOpen(current => !current); return; }
+    if (e.key === 'Escape') {
+      if (menuOpen) { setMenuOpen(false); return; }
+      const live = editorRef.current ? canonicalizeEditorDocument(editorRef.current.getJSON() as never) : initial;
+      if (projectPlain(live).trim().length === 0) { e.preventDefault(); onEscapePass(block, live); }
       return;
     }
-    if (e.key === 'Escape') setMenuOpen(false);
+    if (e.ctrlKey && e.shiftKey && (e.code === 'ArrowDown' || e.code === 'ArrowUp')) { e.preventDefault(); onInsertNeighbor(block, e.code === 'ArrowDown'); return; }
+    if (e.ctrlKey && e.code === 'Tab') { e.preventDefault(); onRestack(block, e.shiftKey); return; }
   };
   // Only the focused block mounts a TipTap editor; every other block renders a
   // lightweight read-only surface. Clicking it activates editing on demand — measured on
@@ -1033,7 +1068,7 @@ function RichBlock({ block, draft, focus, epoch, onDraft, onCommit, max, onActiv
     if (e.currentTarget.contains(e.relatedTarget)) return;
     onEndPass();
   };
-  return <div className={menuOpen ? 'rich-block-wrap rich-block-wrap--menu' : 'rich-block-wrap'} data-max={max || undefined} onKeyDown={onMenuShortcut} onBlur={endPassOnOutsideBlur}>
+  return <div className={menuOpen ? 'rich-block-wrap rich-block-wrap--menu' : 'rich-block-wrap'} data-max={max || undefined} onKeyDown={onPassKeys} onBlur={endPassOnOutsideBlur}>
     {menuOpen && <div ref={menuRef} className="rich-toolbar" role="toolbar" aria-orientation="horizontal" contentEditable={false} suppressContentEditableWarning onMouseDown={e => e.preventDefault()}>
       <button type="button" tabIndex={-1} title="Жирный" aria-label="Жирный" onClick={toolbar(ed => ed.chain().focus().toggleBold().run())}><b>B</b></button>
       <button type="button" tabIndex={-1} title="Курсив" aria-label="Курсив" onClick={toolbar(ed => ed.chain().focus().toggleItalic().run())}><i>I</i></button>

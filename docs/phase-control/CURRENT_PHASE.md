@@ -776,7 +776,7 @@ PROCESS_CONTROL_SCOPE:
 # operator-probe groups open; nothing about its record above is rewritten, superseded only as the ACTIVE_CHANGE
 # pointer. No implementation beyond the recorded scope is authorized until this carrier records an eligible
 # PRE PASS.
-ACTIVE_CHANGE: add-editor-menu
+ACTIVE_CHANGE: add-block-structure-keys
 ACTIVE_PHASE: 07
 # Second iteration flip (2026-10-11, operator directive): «МР — как элемент блока» — move the menu
 # inside the block, never cover its contour, match the top radii, propose further integration.
@@ -918,8 +918,49 @@ ACTIVE_PHASE: 07
 # `check:phase-gate` reports FAIL only because the archived change no longer lives under
 # openspec/changes/ — an expected state, not a regression. No next phase is opened
 # automatically: a new carrier requires a separate operator-directed handoff checkpoint.
+# On 2026-10-11 the operator issued the five-item structural keyboard directive for the block
+# editing pass («Находясь в блоке редактирования: 1. Ctrl+Shift+Вниз - Создает блок ниже
+# текущего. Если текущий блок имеет вложенные, то новый создаваемый блок становится первым
+# вложенным. 2. Ctrl+Shift+Вверх - Создает блок выше текущего. В обоих случаях фокус переходит
+# на новый блок. 3. Если в текущем блоке (на котором активный фокус) нет содержания, нажатие
+# Esc снимает фокус и удаляет блок. 4. Ctrl+Tab - Делает текущий блок вложенным. 5.
+# Ctrl+Shift+Tab - Поднимает блок вверх по иерархии вложенности на один уровень.») and chose the
+# standard carrier path; branch add-block-structure-keys is cut from main at c45daa4. Control
+# hands off to `add-block-structure-keys` as the active carrier for Phase 07. Scoping recorded at
+# planning: all five operations go through semantic commands — no renderer graph writes; the
+# editor protocol gains ONLY the optional `block.insert` anchor
+# {block, placement: before|after|first-child} (internal additive extension by the journal.open
+# precedent; old payloads validate unchanged); outliner primitives, the outliner spec and SQLite
+# are untouched; Esc deletes through the existing `block.content.settle` empty-leaf semantics
+# (one undo restores), an emptied parent with children survives; Esc with the shown menu closes
+# only the menu (standing pin) and Esc on a non-empty block changes nothing structurally;
+# shortcuts are recognized by physical key codes like the pinned Ctrl+Shift+P; in web tabs the
+# browser consumes Ctrl+Tab before the page, so that pair is verified in Electron and via
+# Playwright synthetic input while the other four work everywhere. Planning artifacts (proposal,
+# editor-ui delta with three ADDED requirements, design D1–D4, red-first tasks) are complete and
+# validated before any production edit. Model policy note: the Phase 07 row requires
+# implementation>=Qwen tier 2, test>=DeepSeek tier 3, review>=Qwen tier 2; IMPLEMENTATION_MODEL
+# below is the operator's recorded class assignment under the single-model operational precedent
+# — fresh reviewers honestly attest only their own class at the tier-2 floor. No implementation
+# is authorized until this change records an eligible PRE PASS.
+# Verification flip (2026-10-11): the carrier reached its recorded final byte state under test —
+# red baselines first (unit contract 1 failed / 18 passed on Unrecognized key: "anchor"; e2e suite
+# 9 failed / 4 passed, each new mechanism red at its directive assertion, four standing pins green),
+# then after the protocol→worker→renderer implementation the focused suite measured 13 passed /
+# 0 failed (27.3s; the first fully-implemented run's 6 failures were TEST-side read races against
+# the app's async command queue, fixed by expect.poll structural polling in tests 1–5, 10 and 11
+# with production bytes untouched), standing adjacent suites 27 passed / 1 skipped (59.0s),
+# pnpm verify green on every component attributable to this carrier (boundaries OK, specs OK,
+# audit GATE_STATUS PASS without scope drift or MODEL_SWITCH_REQUIRED, typecheck 0; full vitest
+# 420 passed / 1 failed — exactly the carried Phase 03 environment blocker
+# UPSTREAM_PARSER_ORACLE_MISSING, including phase-quality-gate.test.ts 16/16 standalone in that
+# run), build:web exit 0 (new JS hash index-DrcNfIOA.js — the structural-key edits entered the
+# bundle; the CSS hash is unchanged because this carrier touches no style), full fresh-server e2e
+# 131 passed / 1 skipped (6.9m) with the pre-existing backlink-panel pin as the only skip, strict
+# OpenSpec validation 24 passed / 0 failed. PHASE_STATUS returns to VERIFICATION for a fresh
+# read-only POST review and the machine-hashed re-booking of both gate reports over these bytes.
 PHASE_STATUS: VERIFICATION
-BASE_COMMIT: cd23c6f59553a5f0bdd56cc48f12fdd93e73b25f
+BASE_COMMIT: c45daa4899ecb98bc008221b5dbce00e221ffac3
 IMPLEMENTATION_MODEL: DeepSeek-V4-Flash-0731-262k
 TEST_FIX_MODEL: DeepSeek-V4-Flash-0731-262k
 REVIEW_MODEL: Qwen3.8-Flash-Next-262k
@@ -928,27 +969,21 @@ POST_IMPLEMENTATION_GATE: REQUIRED
 NEXT_PHASE_ALLOWED: false
 ARCHIVE_ALLOWED: false
 
-# Scope for `add-editor-menu` (ACTIVE_PHASE 07), measured against BASE_COMMIT cd23c6f — exactly the files
-# this branch changed since that commit (committed in fa49551/7d2e25a/9ffcec0, plus the §4 defect-repair
-# edits in the worktree) plus this control record. Everything else is NOT in scope: no worker, domain,
-# graph-db, graph-client, editor-ui package edit; no protocol or schema change. The menu-lifetime repair
-# touches only apps/web/src/main.tsx; style.css is listed because fa49551 appended the M1/M2 contour rules
-# there; the three standing suites are listed because they gained the Ctrl+Shift+P prelude.
-# Scope widening, recorded here rather than discovered later (the add-sberos-portable-desktop precedent):
-# openspec/specs/editor-ui/** is listed because `pnpm exec openspec validate --all --strict` fails on THAT
-# main spec at HEAD^0 with two RFC-2119 warnings introduced by the previous carrier's sync commit 894c3e0
-# («Settings gathers view preferences…» and «The top bar hugs its content» carry no SHALL/MUST) — a
-# pre-existing machine-validation blocker this carrier must clear to book openSpecVerify PASS. The repair
-# is word-level (each sentence gains SHALL; zero semantic change) and stays confined to those two
-# requirement texts; any wider edit to that spec would be a STOP.
+# Scope for `add-block-structure-keys` (ACTIVE_PHASE 07), measured against BASE_COMMIT c45daa4 — the
+# protocol surface, the worker's command translation, the renderer's key wiring and this control record.
+# Everything else is NOT in scope: no outliner package edit, no graph-db/graph-client edit, no SQLite
+# schema or migration, no style.css change (structural keys need no CSS), no desktop shell edit. The
+# two unit suites are listed because they gain the red-first anchor/settle contract tests; the new e2e
+# suite is created by task 2.1. Standing suites are expected to pass unmodified — any edit to them
+# beyond a mechanical import/prelude fix would be a STOP and a scope re-record.
 IMPLEMENTATION_SCOPE:
 - apps/web/src/main.tsx
-- apps/web/src/style.css
-- tests/e2e/editor-menu.spec.ts
-- tests/e2e/block-view-formatting.spec.ts
-- tests/e2e/rich-save-boundary.spec.ts
-- tests/e2e/session-restore.spec.ts
-- openspec/changes/add-editor-menu/**
+- packages/domain/src/editor-protocol.ts
+- packages/graph-worker/src/editor-runtime.ts
+- tests/unit/editor-runtime.test.ts
+- tests/unit/editor-worker.test.ts
+- tests/e2e/block-structure-keys.spec.ts
+- openspec/changes/add-block-structure-keys/**
 
 PROCESS_CONTROL_SCOPE:
 - docs/phase-control/CURRENT_PHASE.md
