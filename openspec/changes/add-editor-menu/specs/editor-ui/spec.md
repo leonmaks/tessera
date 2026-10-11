@@ -102,6 +102,34 @@ menu shown — SHALL start with the menu closed. Focus landing within the edited
 - **WHEN** one of the menu's buttons is pressed
 - **THEN** the block is still in its editing pass and the menu remains available
 
+### Requirement: Focus survives application switches and follows in-app navigation
+While the user navigates between the application's own elements, the focus styles SHALL move off
+the previously focused element onto the newly focused one. Switching to another application SHALL
+NOT change anything inside the application: the editing pass, the shown menu, the element states
+and the focus styles SHALL stay untouched — a focus loss that carries no new in-application
+target (a window deactivation, which is also how the Electron developer tools take focus) SHALL
+be treated as an application switch, never as the end of the editing pass. Returning to the
+application SHALL restore focus to the element that owned it before the switch whenever that
+element is still available and focus has not been taken by another control.
+
+#### Scenario: Navigating between elements moves the focus styles
+- **GIVEN** an element holds the focus styles (an active editing pass)
+- **WHEN** the user navigates to another element of the application
+- **THEN** the previous element loses its focus styles and the new element gains them
+
+#### Scenario: Switching to another application changes nothing
+- **GIVEN** a block is being edited with the menu shown
+- **WHEN** the application window is deactivated — a focus loss with no in-application target,
+  whether by switching to another application or to the Electron developer tools
+- **THEN** the editing pass continues, the menu stays shown, and the block keeps its focus styles
+
+#### Scenario: Returning restores focus to the still-available element
+- **GIVEN** a pass was active before the switch and the window focus dropped while inactive
+- **WHEN** the application window is activated again
+- **THEN** focus returns to the edited surface while it is still available and the menu stays
+  shown
+- **AND** focus is never stolen from another control that holds it at that moment
+
 ### Requirement: The shown menu is an integral element of the edited block
 While shown, the menu SHALL render inside the edited block's own visual box: the block's 1px
 contour wraps the menu together with the text surface as one outline, the menu SHALL never paint

@@ -327,3 +327,55 @@ test('editor menu: Escape closes only the menu and the pass continues', async ({
   await page.keyboard.press('Control+Shift+p');
   await expect(page.locator('.rich-toolbar'), 'Ctrl+Shift+P снова показывает МР в том же проходе').toHaveCount(1);
 });
+
+test('editor menu: switching to another application leaves the pass, the menu and the contour untouched', async ({ page }) => {
+  await createBlockWithLines(page, 3);
+  await page.locator('[data-block]').first().click();
+  await expect(page.locator('.rich-block[contenteditable="true"]')).toBeVisible();
+  await page.keyboard.press('Control+Shift+p');
+  await expect(page.locator('.rich-toolbar')).toHaveCount(1);
+
+  // Реальная деактивация окна — переключение на другое приложение или панель разработчика
+  // Electron — доходит до рендерера как focusout с relatedTarget null; та же форма события
+  // воспроизведена синтетически (детерминированный пин, как для физической раскладки).
+  await page.evaluate(() => {
+    const surface = document.querySelector('.rich-block[contenteditable="true"]');
+    surface?.dispatchEvent(new FocusEvent('focusout', { relatedTarget: null, bubbles: true }));
+  });
+
+  await expect(page.locator('.rich-toolbar'), 'смена приложения не закрывает МР').toHaveCount(1);
+  await expect(page.locator('.rich-block[contenteditable="true"]'), 'проход редактирования продолжается').toHaveCount(1);
+  const state = await page.evaluate(() => {
+    const wrap = document.querySelector('.rich-block-wrap.rich-block-wrap--menu');
+    const surface = document.querySelector('.rich-block[contenteditable="true"]');
+    return {
+      outlineColor: wrap ? getComputedStyle(wrap).outlineColor : '',
+      surfaceFocused: document.activeElement === surface,
+    };
+  });
+  expect(state.outlineColor, 'контур блока остаётся шалфейным — фокусные стили без изменений').toBe(SAGE);
+  expect(state.surfaceFocused, 'фокус остаётся на редактируемой поверхности').toBe(true);
+});
+
+test('editor menu: returning to the application restores focus to the edited block', async ({ page }) => {
+  await createBlockWithLines(page, 3);
+  await page.locator('[data-block]').first().click();
+  await expect(page.locator('.rich-block[contenteditable="true"]')).toBeVisible();
+  await page.keyboard.press('Control+Shift+p');
+  await expect(page.locator('.rich-toolbar')).toHaveCount(1);
+
+  // Пока приложение неактивно, фокус мог упасть с поверхности вовсе (activeElement — body):
+  // потеря фокуса окна сама по себе проход и МР не трогает.
+  await page.evaluate(() => (document.querySelector('.rich-block[contenteditable="true"]') as HTMLElement | null)?.blur());
+  await expect(page.locator('.rich-toolbar'), 'деактивация окна не закрывает МР').toHaveCount(1);
+  await expect(page.locator('.rich-block[contenteditable="true"]'), 'проход переживает потерю фокуса окна').toHaveCount(1);
+
+  // Возврат в приложение: фокус возвращается на последний логичный элемент, пока он доступен.
+  await page.evaluate(() => window.dispatchEvent(new Event('focus')));
+  const state = await page.evaluate(() => ({
+    owner: document.activeElement?.getAttribute('aria-label') ?? '',
+    menuShown: !!document.querySelector('.rich-toolbar'),
+  }));
+  expect(state.owner, 'фокус восстановлен на редактируемую поверхность').toBe('Rich текст блока');
+  expect(state.menuShown, 'МР остаётся показанной после возврата').toBe(true);
+});

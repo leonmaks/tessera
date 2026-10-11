@@ -982,6 +982,22 @@ function RichBlock({ block, draft, focus, epoch, onDraft, onCommit, max, onActiv
     document.addEventListener('selectionchange', keepCaretBelowMenu);
     return () => document.removeEventListener('selectionchange', keepCaretBelowMenu);
   }, [menuOpen, max]);
+  // add-editor-menu M13: возврат в окно возвращает фокус на редактируемую поверхность — последний
+  // логичный элемент активного прохода, пока он доступен и фокус не перехвачен другим контролом;
+  // preventScroll не даёт возврату прыгнуть скроллом.
+  useEffect(() => {
+    if (focus?.uuid !== block.uuid) return;
+    const restoreOnWindowFocus = () => {
+      const surface = editorRef.current?.view.dom as HTMLElement | undefined;
+      if (!surface || !surface.isConnected) return;
+      const holder = document.activeElement;
+      if (holder === surface) return;
+      if (holder instanceof HTMLElement && holder !== document.body && holder !== document.documentElement) return;
+      surface.focus({ preventScroll: true });
+    };
+    window.addEventListener('focus', restoreOnWindowFocus);
+    return () => window.removeEventListener('focus', restoreOnWindowFocus);
+  }, [focus?.uuid, block.uuid]);
   const onMenuShortcut = (e: ReactKeyboardEvent<HTMLDivElement>) => {
     if (e.ctrlKey && e.shiftKey && e.code === 'KeyP') {
       e.preventDefault();
@@ -1008,8 +1024,13 @@ function RichBlock({ block, draft, focus, epoch, onDraft, onCommit, max, onActiv
   // add-editor-menu M8: уход фокуса на элемент вне блока завершает проход так же, как коммит —
   // черновик уходит в очередь сохранения, focus очищается. Фокус внутри обёртки (кнопки самого
   // меню) проход не закрывает, иначе каждое нажатие кнопки убивало бы свой проход.
+  // add-editor-menu M13: деактивация окна — переключение на другое приложение или панель
+  // разработчика Electron — доходит как focusout без relatedTarget и проход НЕ завершает:
+  // состояние блока, МР и фокусные стили остаются без изменений; проход закрывает только уход
+  // фокуса на реальный элемент вне обёртки.
   const endPassOnOutsideBlur = (e: ReactFocusEvent<HTMLDivElement>) => {
-    if (e.relatedTarget instanceof Node && e.currentTarget.contains(e.relatedTarget)) return;
+    if (!(e.relatedTarget instanceof Node)) return;
+    if (e.currentTarget.contains(e.relatedTarget)) return;
     onEndPass();
   };
   return <div className={menuOpen ? 'rich-block-wrap rich-block-wrap--menu' : 'rich-block-wrap'} data-max={max || undefined} onKeyDown={onMenuShortcut} onBlur={endPassOnOutsideBlur}>

@@ -127,6 +127,37 @@ Operator brief (2026-10-11), items mapped to round pins M1–M7:
   coincident-edge geometry, hidden until the operator's observation, and the §5/§6 pin enshrined
   it by asserting the computed color instead of the paint fact. Revert path: none for the recolor
   — it must not return while the wrap carries the contour.
+- **M13 — Focus survives application switches (operator directive 2026-10-11, fifth
+  iteration).** The operator fixed the focus contract: in-app navigation moves the focus styles;
+  switching to another application changes nothing inside this one — the pass, the shown МР and
+  the edited block's focus styles included; returning restores focus to the last logical element
+  while it is still available and no other control has taken focus; the Electron developer tools
+  are just another application. This overturns the carried iteration-1 advisory that read
+  Alt+Tab/window deactivation as pass-ending. Mechanism, on today's bytes: a window deactivation
+  reaches the renderer as a `focusout` whose `relatedTarget` is null (the exact shape observed
+  when §4 shipped — passes died on Alt+Tab), while every real in-app navigation to a focusable
+  element delivers a non-null target — and the booking-time phrasing that could read «null
+  target ⇔ window deactivation» was widened at booking per the round review: the requirement is
+  written about «a focus loss that carries no new in-application target», so ANY targetless blur
+  (a deactivated window, the DevTools focus takeover, a focus drop onto non-focusable chrome)
+  stays benign under this contract, and only a real outside element still ends the pass (the
+  §4 click-away pin guards this negative). For the rare
+  case the window focus drops outright while inactive (`document.activeElement` falls to body),
+  a window-focus listener registered while the block owns the active pass restores focus to the
+  edited surface with `preventScroll` — «последний логичный элемент... если он по-прежнему
+  доступен» — and deliberately does nothing when another element holds focus at that moment
+  («фокус не был перенесен на другой контрол»). The listener lives inside the RichBlock that
+  owns the pass, so ending the pass tears it down with the component state; `preventScroll`
+  keeps the return from jumping the page. DevTools equivalence needs no separate branch:
+  docked or undocked DevTools take the renderer's focus exactly like another application (null
+  target), so the same tolerance and the same restore cover them — the honest executable evidence
+  for the OS-level switch itself stays the synthetic null-target `focusout`/window-`focus` pins
+  (deterministic, precedented by the layout-independent shortcut pin), because the e2e harness
+  cannot reliably produce a real OS activation change; the operator verifies the live Alt+Tab /
+  DevTools feel himself, per the standing practice that his hands-on observation outranks the
+  harness. Untouched: the §4 lifetime semantics for real targets, M9 reset, sticky/palette/
+  geometry, caret guard. Revert path: drop the null-tolerance line and the restore effect — the
+  pass then dies on deactivation again, which the operator has now forbidden.
 
 Standing tests: `block-view-formatting` (bold, italic, H1 — role-based lookups, so a
 `.rich-toolbar` grep missed them and the first full e2e caught all three), `rich-save-boundary`

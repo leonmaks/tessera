@@ -177,3 +177,41 @@ own contour» — the test translation enshrined the defect.
       read-only POST round 2 over the repaired bytes (VERDICT PASS, mustFix none; advisories
       folded into these ticks and disclosed at booking) and machine-hash booking of both reports.
 - [x] 7.6 Commit on the branch; archive/merge still gated on the operator's explicit word.
+
+## 8. Focus survives application switches (operator directive 2026-10-11)
+
+The operator fixed the focus design rules: navigating between the app's elements moves the focus
+styles off the previous element onto the new one; switching to another application changes
+nothing inside the app — the МР state and the edited block's focus styles included; returning
+restores focus to the last logical element while it is still available and not taken by another
+control; the Electron developer tools count as another application. This overturns the carried
+iteration-1 advisory that read window deactivation as pass-ending: the superseded
+`endPassOnOutsideBlur` (HEAD e81e66a) treated a null relatedTarget (the event shape a
+deactivation delivers) as an outside blur and ended the pass — a booked red-first delta.
+
+- [x] 8.1 Planning deltas first: new delta-spec requirement «Focus survives application switches
+      and follows in-app navigation» (three scenarios; the navigation scenario maps onto the
+      existing entering/click-away pins), design M13, proposal bullet, this section,
+      control-record flip to IMPLEMENTATION.
+- [x] 8.2 Red-first: two new pins in `tests/e2e/editor-menu.spec.ts` — a null-target focusout
+      (the exact event shape a window deactivation or the Electron DevTools deliver) leaves the
+      pass, МР and the sage contour untouched; after a focus drop while inactive, the window
+      focus event restores focus to the edited surface with МР intact. Red run recorded before
+      any production edit: 2 failed / 13 passed — both new pins red because the superseded
+      handler ended the pass on the null-target blur (МР unmounted, toolbar count 0) and no
+      restore existed.
+- [x] 8.3 Implementation: `apps/web/src/main.tsx` — `endPassOnOutsideBlur` tolerates a null
+      relatedTarget (deactivation) and only a real outside element ends the pass; a window-focus
+      restore effect returns focus to the edited surface while the pass is active, the surface is
+      still available and no other control holds focus.
+- [x] 8.4 Focused menu spec green (15/15); standing toolbar suites stay green (13/13);
+      typecheck; build:web (new JS hash — the production edit entered the bundle).
+- [x] 8.5 Full chain: fresh-server full e2e recorded (116 passed / 1 skipped); strict OpenSpec
+      validation 24 passed / 0 failed; the phase-gate cycle closed green — fresh read-only POST
+      pass over the final byte state (VERDICT PASS, mustFix none; five non-blocking advisories
+      resolved at booking: design M13's wording widened from «deactivation only» to any
+      targetless blur per the requirement's own text, the booking-time present tense lowered to
+      past for the superseded bytes in this preamble and in the control record, the unpinned
+      never-stolen branch and the SVG-holder edge judged acceptable and disclosed) and
+      machine-hash booking of both reports.
+- [x] 8.6 Commit on the branch; archive/merge still gated on the operator's explicit word.

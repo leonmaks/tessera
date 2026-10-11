@@ -37,6 +37,11 @@ never to run beneath it.
   interior between the contour lines (the block's width minus the two contour widths), stays
   horizontally centered, and all four of its corners are square; the first text line shifts down
   by that same offset in addition to the menu height.
+- Focus contract (operator directive 2026-10-11, design M13): navigating between the application's
+  own elements moves the focus styles off the previous element onto the new one; switching to
+  another application — including the Electron developer tools — leaves the editing pass, the
+  shown menu and every focus style untouched; returning to the application restores focus to the
+  last focused element while it is still available and focus has not moved to another control.
 
 ## Capabilities
 

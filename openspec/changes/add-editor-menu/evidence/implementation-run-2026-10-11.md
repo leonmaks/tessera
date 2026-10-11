@@ -198,3 +198,61 @@ iteration, carried through M11 verbatim»); (2) M12 keeps the original sentence 
 sufficient; (3) booking disclosures (ticks after review, both gate reports re-booked with machine
 hashes, round-1 FAIL narrated in the control record rather than archived as a separate file)
 judged sufficient.
+
+# Fifth iteration — focus survives application switches (operator directive 2026-10-11)
+
+The operator fixed the focus design rules for the application and for МР: in-app navigation moves
+the focus styles; switching to another application changes nothing inside the app — the pass, МР
+and the edited block's focus styles included; returning restores focus to the last logical
+element while it is still available and not taken by another control; the Electron developer
+tools count as another application. This overturns the carried iteration-1 advisory that read
+Alt+Tab/window deactivation as pass-ending. Deltas booked before any production edit: new
+delta-spec requirement «Focus survives application switches and follows in-app navigation» (three
+scenarios), design M13, proposal bullet, tasks §8, control-record flip to IMPLEMENTATION.
+
+## Red baseline (before any M13 production edit)
+
+- `pnpm test:e2e tests/e2e/editor-menu.spec.ts` → **2 failed / 13 passed**, exactly the two new
+  pins: the superseded `endPassOnOutsideBlur` (HEAD e81e66a) ended the pass on the null-target
+  blur of a window deactivation (МР unmounted, toolbar count fell to 0), and no window-focus
+  restore existed. All thirteen earlier pins stayed green.
+
+## Green runs (after the main.tsx repair)
+
+- `apps/web/src/main.tsx`: `endPassOnOutsideBlur` tolerates a null relatedTarget (only a real
+  outside element ends the pass — the §4 click-away pin guards this negative); a window-focus
+  restore effect (registered while the block owns the active pass) refocuses the edited surface
+  with preventScroll when the holder is body/documentElement/null and never steals focus from
+  another element.
+- `pnpm test:e2e tests/e2e/editor-menu.spec.ts` → **15 passed** (two new pins green).
+- `pnpm test:e2e block-view-formatting + rich-save-boundary + session-restore` → **13 passed**.
+- `pnpm typecheck` → exit 0.
+- `pnpm build:web` → exit 0 (186 modules; new JS hash — the production edit entered the bundle;
+  chunk-size warning pre-existing).
+- `pnpm test:e2e` (full chain, fresh servers) → **116 passed / 1 skipped** (same pre-existing
+  backlink-panel skip).
+- `pnpm exec openspec validate --all --strict` → **24 passed / 0 failed** (only the
+  pre-existing >500-character INFO notes).
+
+## POST review (fresh read-only) — PASS
+
+VERDICT PASS, mustFix none. The reviewer verified the diff byte-by-byte (+23/−1 in main.tsx,
+two new tests only elsewhere), mechanically reasoned the red baseline out of the HEAD bytes
+(null target ⇒ old handler called onEndPass ⇒ toolbar count 0), recomputed strict validation
+(24/0), the audit (GATE_STATUS: PASS) and typecheck (exit 0) itself, checked the new requirement
+for contradiction against the standing lifetime requirement («focus leaves… for an element
+outside that block» — a targetless loss does not match its letter; the new bytes are closer to
+its literal text), confirmed the historical advisory citation against the booked evidence files,
+and validated the arithmetic of every recorded run. Five non-blocking advisories, resolved at
+booking: (1) design M13's mechanism wording widened from «deactivation only» to any targetless
+blur, per the requirement's own «a focus loss that carries no new in-application target»; (2) the
+booking-time present tense lowered to past for the superseded bytes (this preamble and the
+control-record flip paragraph); (3) the never-stolen AND-branch of the returning scenario stays
+without its own executable pin (any real outward focus move during an open pass ends the pass and
+tears down the listener, so the guard is reachable only in contrived states) — judged acceptable,
+disclosed here; (4) a focused non-HTMLElement holder (theoretical SVG) would be overwritten by
+the restore — no focusable SVG exists in today's UI, cosmetic, disclosed; (5) the first new
+test's surfaceFocused assertion weakly discriminates the synthetic event — informational; the
+body-level focus drop is covered by the second new test's programmatic blur. The OS-level switch
+itself (real Alt+Tab, real DevTools toggle) stays with the operator's hands-on verification per
+the standing practice that his live observation outranks the harness.

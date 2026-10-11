@@ -849,6 +849,34 @@ ACTIVE_PHASE: 07
 # history paragraph rewritten to the git-verified chronology, this flip paragraph's sentence
 # corrected, M10's parenthetical marked as misdescribing its own bytes; production CSS and the
 # test untouched. A confirming fresh read-only POST round 2 over the repaired bytes follows.
+# Fifth iteration flip (2026-10-11, operator directive «Зафиксируй следующие правила
+# проектирования»): the focus contract for the application and for МР — (1) navigating between
+# the app's own elements moves the focus styles off the previous element onto the new one; (2)
+# switching to another application must not change the in-app focus, the element states or the
+# focus styles — the МР state and the edited block's focus styles stay untouched; (3) returning
+# to the application restores focus to the last logical element while it is still available and
+# focus was not taken by another control; and for МР specifically: the switch leaves МР and the
+# block's focus styles unchanged, the return into the focused block keeps it active while
+# navigation to another element moves focus there as usual, and toggling the Electron developer
+# tools is equivalent to switching to another application. This directive OVERTURNS the carried
+# iteration-1 advisory semantics («Alt+Tab/window deactivation ends the pass — admissible but
+# un-pinned»): the operator pins the opposite. The superseded bytes (HEAD e81e66a) ended the
+# pass on ANY blur whose relatedTarget was outside the wrap, and a null relatedTarget (window
+# deactivation) fell through to the pass end (apps/web/src/main.tsx endPassOnOutsideBlur) — a
+# booked red-first delta. New product delta over the same carrier (delta-spec requirement +
+# design M13 +
+# proposal bullet + tasks §8 booked BEFORE any production edit), so PHASE_STATUS returns from
+# VERIFICATION to IMPLEMENTATION; the §7 POST PASS (rounds 1–2) stays booked as history of that
+# byte state and both gate reports will be re-booked with fresh read-only reviews once §8
+# reaches its final bytes. Production edits return to apps/web/src/main.tsx (already in scope).
+# §8 verification flip (2026-10-11): §8 reached its byte state under test — red baseline
+# 2 failed / 13 passed (both new focus pins red on the exact directive mechanism: the
+# null-relatedTarget blur of a window deactivation ended the pass and closed МР, and the
+# window-focus restore did not exist yet), green 15/15 focused (two new pins included),
+# 13/13 standing toolbar suites, typecheck and build:web exit 0, full fresh-server e2e
+# 116 passed / 1 skipped, strict OpenSpec validation 24 passed / 0 failed. PHASE_STATUS
+# returns to VERIFICATION for a fresh read-only POST review and the machine-hashed
+# re-booking of both gate reports over these bytes.
 PHASE_STATUS: VERIFICATION
 BASE_COMMIT: cd23c6f59553a5f0bdd56cc48f12fdd93e73b25f
 IMPLEMENTATION_MODEL: DeepSeek-V4-Flash-0731-262k
