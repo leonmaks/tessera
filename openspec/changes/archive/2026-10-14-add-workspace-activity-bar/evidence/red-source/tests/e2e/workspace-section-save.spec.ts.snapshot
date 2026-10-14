@@ -1,0 +1,31 @@
+import { expect, test } from '@playwright/test';
+
+test('WS11 existing page links wait for the last draft acknowledgement', async ({ page }) => {
+  await page.goto('/pages');
+  await page.getByRole('textbox', { name: 'Название новой страницы' }).fill(`Workspace RED ${Date.now()}`);
+  await page.getByRole('button', { name: 'Создать страницу' }).click();
+  await expect(page).toHaveURL(/\/pages\/[0-9a-f-]+$/);
+  const source = page.url();
+  await page.getByRole('button', { name: '+ Добавить блок', exact: true }).click();
+  const editor = page.getByRole('textbox', { name: 'Rich текст блока' });
+  await expect(editor).toBeVisible();
+  let release!: () => void;
+  const blocked = new Promise<void>(resolve => { release = resolve; });
+  let saving = false;
+  await page.route('**/local/editor', async route => {
+    const payload = route.request().postData() ?? '';
+    if (payload.includes('block.content.set')) { saving = true; await blocked; }
+    await route.continue();
+  });
+  try {
+    await editor.fill('Последний символ!');
+    await page.locator('main .breadcrumb').getByRole('link', { name: 'Страницы', exact: true }).click();
+    await expect.poll(() => saving).toBe(true);
+    expect(page.url(), 'unacknowledged draft must keep source URL and editor view').toBe(source);
+    await expect(page.locator('main')).toContainText('Последний символ!');
+    release();
+    await expect(page).toHaveURL(/\/pages$/);
+    await page.goto(source);
+    await expect(page.getByRole('textbox', { name: 'Текст блока', exact: true })).toContainText('Последний символ!');
+  } finally { release(); }
+});

@@ -43,6 +43,7 @@ const titleBox = (page: import('@playwright/test').Page) => page.getByRole('text
 
 const todayIso = (() => { const d = new Date(); return `${d.getFullYear()}-${String(d.getMonth() + 1).padStart(2, '0')}-${String(d.getDate()).padStart(2, '0')}`; })();
 const openToday = async (page: import('@playwright/test').Page) => {
+  await page.getByRole('navigation', { name: 'Разделы' }).getByRole('link', { name: 'Журнал', exact: true }).click();
   await page.getByRole('button', { name: 'Открыть сегодняшний день' }).click();
   // The shared E2E graph may restore an arbitrary day page first — wait for THIS day to land.
   await expect.poll(() => dayTitle(page).getAttribute('data-journal-date'), { timeout: 10_000 }).toBe(todayIso);
@@ -236,6 +237,7 @@ async function showMonthOf(page: import('@playwright/test').Page, iso: string): 
 }
 
 async function openDay(page: import('@playwright/test').Page, iso: string): Promise<void> {
+  await page.getByRole('navigation', { name: 'Разделы' }).getByRole('link', { name: 'Журнал', exact: true }).click();
   await showMonthOf(page, iso);
   await page.getByRole('button', { name: `Открыть журнал за ${isoToDayMonthYear(iso)}` }).click();
   await expect.poll(() => dayTitle(page).getAttribute('data-journal-date'), { timeout: 10_000 }).toBe(iso);
@@ -337,16 +339,15 @@ test('stepping the calendar away from the open day survives a background graph r
   await expect(calendarHeader(page)).toHaveText(stepped);
 
   // A write that does NOT change the open page — exactly the churn of the autosave/background reload
-  // loop. The counter proves the renderer ingested the new snapshot before the cursor is re-checked.
+  // loop. The region's revision proves the renderer ingested the snapshot before re-checking the cursor.
   const before = await stateOf(page.request);
   await runCommand(page.request, { kind: 'page.create', title: `Фоновая правка ${Date.now()}` });
   await expect.poll(async () => (await stateOf(page.request)).revision, { message: 'граф принял фоновую транзакцию' })
     .toBeGreaterThan(before.revision);
-  const counter = page.locator('.section-label').filter({ hasText: 'СТРАНИЦЫ' });
-  // add-journal-and-pages-navigation D5: счётчик секции «Страницы» считает только реальные страницы —
-  // дни журнала живут в собственном пространстве имён. Инвариант пина не изменился: счётчик отражает
-  // ровно одну принятую фоновую транзакцию, то есть рендерер уже переварил новый снимок.
-  await expect(counter).toContainText(String(before.pages.filter(entry => entry.journalDate === undefined).length + 1));
+  // Ordinary pages now belong to Knowledge Base. Observe the committed Journal context itself;
+  // checking only the host response would not prove that React consumed the background snapshot.
+  await expect.poll(async () => Number(await page.locator('.workspace-main').getAttribute('data-revision')))
+    .toBeGreaterThan(before.revision);
   await expect(page.locator('[data-journal-date]')).toHaveAttribute('data-journal-date', iso);
   await expect(calendarHeader(page), 'открытый день не возвращает курсор в свой месяц').toHaveText(stepped);
 });
@@ -457,6 +458,7 @@ test('an ordinary page without blocks survives being left', async ({ page }) => 
   await prepareEmptyDay(page.request, day);
   await page.goto('/');
   const title = `Пустая обычная ${Date.now()}`;
+  await page.getByRole('navigation', { name: 'Разделы' }).getByRole('link', { name: 'База знаний', exact: true }).click();
   await page.getByRole('textbox', { name: 'Название новой страницы' }).fill(title);
   await page.getByRole('button', { name: 'Создать страницу' }).click();
   // Переход на созданную страницу стоит команде очереди сохранений; снимок читается после того, как

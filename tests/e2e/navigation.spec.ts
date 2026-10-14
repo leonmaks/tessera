@@ -98,7 +98,7 @@ test('the journal feed lists non-empty days newest first and every day link carr
 
 test('the journal section control leads to the feed address', async ({ page }) => {
   await page.goto('/pages');
-  const section = page.getByRole('link', { name: 'ЖУРНАЛ', exact: true });
+  const section = page.getByRole('navigation', { name: 'Разделы' }).getByRole('link', { name: 'Журнал', exact: true });
   await expect(section).toHaveAttribute('href', '/journal');
   await section.click();
   await expect(page).toHaveURL(/\/journal$/);
@@ -141,10 +141,13 @@ test('history traversal restores the addressed views and settles the open editin
   const other = `Страница для истории ${Date.now()}`;
   const otherUuid = await seedPage(request, other, 'Запись страницы');
 
+  // Seed Knowledge's remembered canonical target before building the history under test.
+  await page.goto(`/pages/${otherUuid}`);
+  await expect(pageTitleBox(page)).toHaveValue(other);
   await page.goto('/journal');
   await page.locator(`.journal-feed a[href="/journal/${iso}"]`).click();
   await expect(dayHeading(page)).toHaveAttribute('data-journal-date', iso);
-  await page.locator(`nav[aria-label="Страницы"] a[href="/pages/${otherUuid}"]`).click();
+  await page.getByRole('navigation', { name: 'Разделы' }).getByRole('link', { name: 'База знаний', exact: true }).click();
   await expect(pageTitleBox(page)).toHaveValue(other);
 
   await page.goBack();

@@ -1,0 +1,14 @@
+$ node --require ./scripts/windows-user-info-shim.cjs ./node_modules/@playwright/test/cli.js test --config playwright.electron.config.ts tests/desktop/workspace-sections.spec.ts tests/desktop/session-zoom.spec.ts
+
+Running 6 tests using 1 worker
+
+(node:70516) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+(Use `node --trace-warnings ...` to show where the warning was created)
+  ok 1 tests\desktop\session-zoom.spec.ts:77:1 › session: window bounds persist through window.json and relaunch (5.9s)
+  ok 2 tests\desktop\session-zoom.spec.ts:107:1 › session: corrupt window.json falls back to defaults without dialogs (3.4s)
+  ok 3 tests\desktop\session-zoom.spec.ts:127:1 › zoom: ctrl+wheel level survives relaunch and export bytes match (8.5s)
+  ok 4 tests\desktop\workspace-sections.spec.ts:7:3 › WS18 /projects desktop serves and reloads the literal section root (5.5s)
+  ok 5 tests\desktop\workspace-sections.spec.ts:7:3 › WS18 /knowledge desktop serves and reloads the literal section root (2.5s)
+  ok 6 tests\desktop\workspace-sections.spec.ts:22:1 › desktop closes during a section transition and restores the acknowledged draft (7.8s)
+
+  6 passed (35.4s)

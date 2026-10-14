@@ -1,0 +1,76 @@
+$ node --require ./scripts/windows-user-info-shim.cjs ./node_modules/vitest/vitest.mjs run tests/unit/workspace-navigation.test.ts tests/unit/workspace-view-state.test.ts tests/unit/workspace-layout.test.ts tests/unit/app-routes.test.ts
+
+ RUN  v5.0.4 E:/dev/codex/tessera_2
+
+ ❯ tests/unit/workspace-view-state.test.ts (0 test)
+ ❯ tests/unit/workspace-navigation.test.ts (0 test)
+ ❯ tests/unit/workspace-layout.test.ts (0 test)
+ ❯ tests/unit/app-routes.test.ts (11 tests | 1 failed) 19ms
+   × WS18 admits only the two literal workspace roots 10ms
+
+⎯⎯⎯⎯⎯⎯ Failed Suites 3 ⎯⎯⎯⎯⎯⎯⎯
+
+ FAIL  tests/unit/workspace-layout.test.ts [ tests/unit/workspace-layout.test.ts ]
+Error: Cannot find module '../../apps/web/src/workspace-layout.js' imported from E:/dev/codex/tessera_2/tests/unit/workspace-layout.test.ts
+ ❯ tests/unit/workspace-layout.test.ts:2:1
+      1| import { expect, it } from 'vitest';
+      2| import { navigatorWidth, workspaceGeometry } from '../../apps/web/src/…
+       | ^
+      3|
+      4| it('WS34 computes width from the visual navigator origin at non-unit z…
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/4]⎯
+
+ FAIL  tests/unit/workspace-navigation.test.ts [ tests/unit/workspace-navigation.test.ts ]
+Error: Cannot find module '../../apps/web/src/workspace-navigation.js' imported from E:/dev/codex/tessera_2/tests/unit/workspace-navigation.test.ts
+ ❯ tests/unit/workspace-navigation.test.ts:2:1
+      1| import { expect, it, vi } from 'vitest';
+      2| import { createWorkspaceNavigation } from '../../apps/web/src/workspac…
+       | ^
+      3|
+      4| it('WS11 waits for acknowledged leave before publishing its destinatio…
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[2/4]⎯
+
+ FAIL  tests/unit/workspace-view-state.test.ts [ tests/unit/workspace-view-state.test.ts ]
+Error: Cannot find module '../../apps/web/src/workspace-view-state.js' imported from E:/dev/codex/tessera_2/tests/unit/workspace-view-state.test.ts
+ ❯ tests/unit/workspace-view-state.test.ts:2:1
+      1| import { expect, it } from 'vitest';
+      2| import { decodeWorkspaceViewState, encodeWorkspaceViewState } from '..…
+       | ^
+      3|
+      4| const valid = { version: 1, activeSection: 'knowledge', sections: { kn…
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[3/4]⎯
+
+
+⎯⎯⎯⎯⎯⎯⎯ Failed Tests 1 ⎯⎯⎯⎯⎯⎯⎯
+
+ FAIL  tests/unit/app-routes.test.ts > WS18 admits only the two literal workspace roots
+AssertionError: expected undefined to deeply equal { kind: 'projects-index' }
+
+- Expected:
+{
+  "kind": "projects-index",
+}
+
++ Received:
+undefined
+
+ ❯ tests/unit/app-routes.test.ts:18:35
+     16|
+     17| it('WS18 admits only the two literal workspace roots', () => {
+     18|   expect(parseRoute('/projects')).toEqual({ kind: 'projects-index' });
+       |                                   ^
+     19|   expect(parseRoute('/knowledge')).toEqual({ kind: 'knowledge-index' }…
+     20|   expect(parseRoute('/projects/')).toEqual({ kind: 'projects-index' });
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[4/4]⎯
+
+
+ Test Files  4 failed (4)
+      Tests  1 failed | 10 passed (11)
+   Start at  00:24:48
+   Duration  859ms (import 63%, transform 21%, worker 11%, tests 4%)
+
+[ELIFECYCLE] Test failed. See above for more details.

@@ -1,0 +1,499 @@
+(!) Your Vite config uses features that are unsupported by `configLoader: 'native'`, which is planned to become the default in a future major version of Vite:
+  - import "./scripts/editor-host" without a file extension (../../vite.config.ts:3:28). Add the file extension
+Set `VITE_CONFIG_NATIVE_IGNORE_WARNING=true` to suppress this warning.
+
+Running 15 tests using 1 worker
+
+(node:41236) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+(Use `node --trace-warnings ...` to show where the warning was created)
+  x   1 tests\e2e\workspace-sections.spec.ts:1:48 › WS01 activity bar sits below the topbar and before the navigator (6.7s)
+(node:39044) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+(Use `node --trace-warnings ...` to show where the warning was created)
+  x   2 tests\e2e\workspace-sections.spec.ts:1:48 › WS02 hover names a section without changing the route (10.1s)
+(node:66960) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+(Use `node --trace-warnings ...` to show where the warning was created)
+  x   3 tests\e2e\workspace-sections.spec.ts:1:48 › WS04 keyboard activates Knowledge Base (10.1s)
+(node:66984) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+(Use `node --trace-warnings ...` to show where the warning was created)
+  x   4 tests\e2e\workspace-sections.spec.ts:1:48 › WS05 Journal replaces the ordinary page navigator (10.2s)
+(node:59296) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+(Use `node --trace-warnings ...` to show where the warning was created)
+  x   5 tests\e2e\workspace-sections.spec.ts:1:48 › WS06 Knowledge excludes journal pages and keeps existing UUIDs (10.6s)
+(node:22244) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+(Use `node --trace-warnings ...` to show where the warning was created)
+  x   6 tests\e2e\workspace-sections.spec.ts:1:48 › WS07 unavailable Projects has no invented creation control (20.0s)
+(node:13068) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+(Use `node --trace-warnings ...` to show where the warning was created)
+  ok  7 tests\e2e\workspace-sections.spec.ts:1:48 › WS09 right panel stays disabled in every section (4.6s)
+  x   8 tests\e2e\workspace-sections.spec.ts:1:48 › WS18 /projects resolves only the literal first-party root (7.1s)
+(node:36292) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+(Use `node --trace-warnings ...` to show where the warning was created)
+  x   9 tests\e2e\workspace-sections.spec.ts:1:48 › WS18 /knowledge resolves only the literal first-party root (7.4s)
+(node:60652) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+(Use `node --trace-warnings ...` to show where the warning was created)
+  x  10 tests\e2e\workspace-sections.spec.ts:1:48 › WS19 back and forward restore the committed context (10.1s)
+(node:4200) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+(Use `node --trace-warnings ...` to show where the warning was created)
+  x  11 tests\e2e\workspace-sections.spec.ts:1:48 › WS20 modified clicks are not consumed by local routing (14.1s)
+(node:51876) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+(Use `node --trace-warnings ...` to show where the warning was created)
+  x  12 tests\e2e\workspace-sections.spec.ts:1:48 › WS22 Settings keeps Knowledge context and cold defaults to Journal (7.7s)
+(node:66180) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+(Use `node --trace-warnings ...` to show where the warning was created)
+  x  13 tests\e2e\workspace-sections.spec.ts:1:48 › WS29 hidden navigator remains hidden while sections switch (10.2s)
+(node:67168) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+(Use `node --trace-warnings ...` to show where the warning was created)
+  x  14 tests\e2e\workspace-sections.spec.ts:1:48 › WS30 search reveals the active navigator and unavailable search is disabled (10.1s)
+(node:67164) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+(Use `node --trace-warnings ...` to show where the warning was created)
+  x  15 tests\e2e\workspace-sections.spec.ts:1:48 › WS03 clicking Projects commits a coherent unavailable section (10.3s)
+
+
+  1) tests\e2e\workspace-sections.spec.ts:1:48 › WS01 activity bar sits below the topbar and before the navigator 
+
+    Error: expect(locator).toBeVisible() failed
+
+    Locator: getByRole('navigation', { name: 'Разделы' })
+    Expected: visible
+    Timeout: 5000ms
+    Error: element(s) not found
+
+    Call log:
+      - Expect "toBeVisible" getByRole('navigation', { name: 'Разделы' }) with timeout 5000ms
+      - waiting for getByRole('navigation', { name: 'Разделы' })
+
+
+       6 |   await expect(page.locator('.topbar')).toBeVisible();
+       7 |   const rail = page.getByRole('navigation', { name: 'Разделы' });
+    >  8 |   await expect(rail).toBeVisible();
+         |                      ^
+       9 |   await expect(rail.getByRole('link')).toHaveCount(3);
+      10 |   expect(await rail.getByRole('link').evaluateAll(links => links.map(link => link.getAttribute('aria-label'))))
+      11 |     .toEqual(['Журнал', 'Проекты', 'База знаний']);
+        at E:\dev\codex\tessera_2\tests\e2e\workspace-sections.spec.ts:8:22
+
+    Error Context: test-results\workspace-sections-WS01-ac-33bc6-ar-and-before-the-navigator\error-context.md
+
+    attachment #2: trace (application/zip) ─────────────────────────────────────────────────────────
+    test-results\workspace-sections-WS01-ac-33bc6-ar-and-before-the-navigator\trace.zip
+    Usage:
+
+        npx playwright show-trace test-results\workspace-sections-WS01-ac-33bc6-ar-and-before-the-navigator\trace.zip
+
+    ────────────────────────────────────────────────────────────────────────────────────────────────
+
+  2) tests\e2e\workspace-sections.spec.ts:1:48 › WS02 hover names a section without changing the route 
+
+    Test timeout of 10000ms exceeded.
+
+    Error: locator.hover: Test timeout of 10000ms exceeded.
+    Call log:
+      - waiting for getByRole('navigation', { name: 'Разделы' }).getByRole('link', { name: 'Проекты', exact: true })
+
+
+      22 |   await page.goto('/journal');
+      23 |   const link = page.getByRole('navigation', { name: 'Разделы' }).getByRole('link', { name: 'Проекты', exact: true });
+    > 24 |   await link.hover();
+         |              ^
+      25 |   await expect(page.getByRole('tooltip')).toHaveText('Проекты');
+      26 |   await expect(page).toHaveURL(/\/journal$/);
+      27 | });
+        at E:\dev\codex\tessera_2\tests\e2e\workspace-sections.spec.ts:24:14
+
+    Error Context: test-results\workspace-sections-WS02-ho-f93f4--without-changing-the-route\error-context.md
+
+    attachment #2: trace (application/zip) ─────────────────────────────────────────────────────────
+    test-results\workspace-sections-WS02-ho-f93f4--without-changing-the-route\trace.zip
+    Usage:
+
+        npx playwright show-trace test-results\workspace-sections-WS02-ho-f93f4--without-changing-the-route\trace.zip
+
+    ────────────────────────────────────────────────────────────────────────────────────────────────
+
+  3) tests\e2e\workspace-sections.spec.ts:1:48 › WS04 keyboard activates Knowledge Base ────────────
+
+    Test timeout of 10000ms exceeded.
+
+    Error: locator.focus: Test timeout of 10000ms exceeded.
+    Call log:
+      - waiting for getByRole('navigation', { name: 'Разделы' }).getByRole('link', { name: 'База знаний', exact: true })
+
+
+      30 |   await page.goto('/journal');
+      31 |   const link = page.getByRole('navigation', { name: 'Разделы' }).getByRole('link', { name: 'База знаний', exact: true });
+    > 32 |   await link.focus(); await link.press('Enter');
+         |              ^
+      33 |   await expect(page).toHaveURL(/\/knowledge$/);
+      34 |   await expect(link).toHaveAttribute('aria-current', 'page');
+      35 | });
+        at E:\dev\codex\tessera_2\tests\e2e\workspace-sections.spec.ts:32:14
+
+    Error Context: test-results\workspace-sections-WS04-keyboard-activates-Knowledge-Base\error-context.md
+
+    attachment #2: trace (application/zip) ─────────────────────────────────────────────────────────
+    test-results\workspace-sections-WS04-keyboard-activates-Knowledge-Base\trace.zip
+    Usage:
+
+        npx playwright show-trace test-results\workspace-sections-WS04-keyboard-activates-Knowledge-Base\trace.zip
+
+    ────────────────────────────────────────────────────────────────────────────────────────────────
+
+  4) tests\e2e\workspace-sections.spec.ts:1:48 › WS05 Journal replaces the ordinary page navigator ─
+
+    Test timeout of 10000ms exceeded.
+
+    Error: locator.click: Test timeout of 10000ms exceeded.
+    Call log:
+      - waiting for getByRole('navigation', { name: 'Разделы' }).getByRole('link', { name: 'Журнал', exact: true })
+
+
+      37 | test('WS05 Journal replaces the ordinary page navigator', async ({ page }) => {
+      38 |   await page.goto('/pages');
+    > 39 |   await page.getByRole('navigation', { name: 'Разделы' }).getByRole('link', { name: 'Журнал', exact: true }).click();
+         |                                                                                                              ^
+      40 |   await expect(page.getByRole('group', { name: 'Календарь журнала' })).toBeVisible();
+      41 |   await expect(page.locator('.sidebar').getByRole('navigation', { name: 'Страницы', exact: true })).toHaveCount(0);
+      42 |   await expect(page.locator('main .journal-feed')).toBeVisible();
+        at E:\dev\codex\tessera_2\tests\e2e\workspace-sections.spec.ts:39:110
+
+    Error Context: test-results\workspace-sections-WS05-Jo-2db7b-the-ordinary-page-navigator\error-context.md
+
+    attachment #2: trace (application/zip) ─────────────────────────────────────────────────────────
+    test-results\workspace-sections-WS05-Jo-2db7b-the-ordinary-page-navigator\trace.zip
+    Usage:
+
+        npx playwright show-trace test-results\workspace-sections-WS05-Jo-2db7b-the-ordinary-page-navigator\trace.zip
+
+    ────────────────────────────────────────────────────────────────────────────────────────────────
+
+  5) tests\e2e\workspace-sections.spec.ts:1:48 › WS06 Knowledge excludes journal pages and keeps existing UUIDs 
+
+    Error: expect(locator).toHaveCount(expected) failed
+
+    Locator:  locator('.sidebar .calendar')
+    Expected: 0
+    Received: 1
+    Timeout:  5000ms
+
+    Call log:
+      - Expect "toHaveCount" locator('.sidebar .calendar') with timeout 5000ms
+      - waiting for locator('.sidebar .calendar')
+        14 × locator resolved to 1 element
+           - unexpected value "1"
+
+
+      50 |   const path = new URL(page.url()).pathname;
+      51 |   await expect(page.locator(`.sidebar a[href="${path}"]`)).toBeVisible();
+    > 52 |   await expect(page.locator('.sidebar .calendar')).toHaveCount(0);
+         |                                                    ^
+      53 | });
+      54 |
+      55 | test('WS07 unavailable Projects has no invented creation control', async ({ page }) => {
+        at E:\dev\codex\tessera_2\tests\e2e\workspace-sections.spec.ts:52:52
+
+    Error Context: test-results\workspace-sections-WS06-Kn-1271a-es-and-keeps-existing-UUIDs\error-context.md
+
+    attachment #2: trace (application/zip) ─────────────────────────────────────────────────────────
+    test-results\workspace-sections-WS06-Kn-1271a-es-and-keeps-existing-UUIDs\trace.zip
+    Usage:
+
+        npx playwright show-trace test-results\workspace-sections-WS06-Kn-1271a-es-and-keeps-existing-UUIDs\trace.zip
+
+    ────────────────────────────────────────────────────────────────────────────────────────────────
+
+  6) tests\e2e\workspace-sections.spec.ts:1:48 › WS07 unavailable Projects has no invented creation control 
+
+    Test timeout of 10000ms exceeded.
+
+    Error: expect(locator).toContainText(expected) failed
+
+    Locator: locator('main')
+    Expected substring: "Раздел проектов пока недоступен"
+    Received string:    "Адрес не найденЛента журнала · Все страницы"
+    Timeout: 5000ms
+
+    Call log:
+      - Expect "toContainText" locator('main') with timeout 5000ms
+      - waiting for locator('main')
+        13 × locator resolved to <main>…</main>
+           - unexpected value "Адрес не найденЛента журнала · Все страницы"
+
+
+      55 | test('WS07 unavailable Projects has no invented creation control', async ({ page }) => {
+      56 |   await page.goto('/projects');
+    > 57 |   await expect(page.locator('main')).toContainText('Раздел проектов пока недоступен');
+         |                                      ^
+      58 |   await expect(page.locator('.sidebar .new-page')).toHaveCount(0);
+      59 |   await expect(page.locator('.sidebar .page-link')).toHaveCount(0);
+      60 | });
+        at E:\dev\codex\tessera_2\tests\e2e\workspace-sections.spec.ts:57:38
+
+    Tearing down "context" exceeded the test timeout of 10000ms.
+
+    Fixture "trace recording" timeout of 10000ms exceeded during teardown.
+
+    Error: browserContext.close: Target page, context or browser has been closed
+
+    attachment #1: trace (application/zip) ─────────────────────────────────────────────────────────
+    test-results\workspace-sections-WS07-un-c294e-o-invented-creation-control\trace.zip
+    Usage:
+
+        npx playwright show-trace test-results\workspace-sections-WS07-un-c294e-o-invented-creation-control\trace.zip
+
+    ────────────────────────────────────────────────────────────────────────────────────────────────
+
+  7) tests\e2e\workspace-sections.spec.ts:1:48 › WS18 /projects resolves only the literal first-party root 
+
+    Error: expect(locator).toHaveAccessibleName(expected) failed
+
+    Locator: getByRole('navigation', { name: 'Разделы' }).locator('[aria-current="page"]')
+    Expected: "Проекты"
+    Timeout: 5000ms
+    Error: element(s) not found
+
+    Call log:
+      - Expect "toHaveAccessibleName" getByRole('navigation', { name: 'Разделы' }).locator('[aria-current="page"]') with timeout 5000ms
+      - waiting for getByRole('navigation', { name: 'Разделы' }).locator('[aria-current="page"]')
+
+
+      74 |   test(`WS18 ${path} resolves only the literal first-party root`, async ({ page }) => {
+      75 |     await page.goto(path); await page.reload();
+    > 76 |     await expect(page.getByRole('navigation', { name: 'Разделы' }).locator('[aria-current="page"]')).toHaveAccessibleName(section);
+         |                                                                                                      ^
+      77 |     for (const refused of ['/projects/extra', '/Projects', '/knowledge?x=1', '/knowledge%2f', '//knowledge', '/foreign']) expect(parseRoute(refused)).toBeUndefined();
+      78 |   });
+      79 | }
+        at E:\dev\codex\tessera_2\tests\e2e\workspace-sections.spec.ts:76:102
+
+    Error Context: test-results\workspace-sections-WS18-pr-4b9c9-he-literal-first-party-root\error-context.md
+
+    attachment #2: trace (application/zip) ─────────────────────────────────────────────────────────
+    test-results\workspace-sections-WS18-pr-4b9c9-he-literal-first-party-root\trace.zip
+    Usage:
+
+        npx playwright show-trace test-results\workspace-sections-WS18-pr-4b9c9-he-literal-first-party-root\trace.zip
+
+    ────────────────────────────────────────────────────────────────────────────────────────────────
+
+  8) tests\e2e\workspace-sections.spec.ts:1:48 › WS18 /knowledge resolves only the literal first-party root 
+
+    Error: expect(locator).toHaveAccessibleName(expected) failed
+
+    Locator: getByRole('navigation', { name: 'Разделы' }).locator('[aria-current="page"]')
+    Expected: "База знаний"
+    Timeout: 5000ms
+    Error: element(s) not found
+
+    Call log:
+      - Expect "toHaveAccessibleName" getByRole('navigation', { name: 'Разделы' }).locator('[aria-current="page"]') with timeout 5000ms
+      - waiting for getByRole('navigation', { name: 'Разделы' }).locator('[aria-current="page"]')
+
+
+      74 |   test(`WS18 ${path} resolves only the literal first-party root`, async ({ page }) => {
+      75 |     await page.goto(path); await page.reload();
+    > 76 |     await expect(page.getByRole('navigation', { name: 'Разделы' }).locator('[aria-current="page"]')).toHaveAccessibleName(section);
+         |                                                                                                      ^
+      77 |     for (const refused of ['/projects/extra', '/Projects', '/knowledge?x=1', '/knowledge%2f', '//knowledge', '/foreign']) expect(parseRoute(refused)).toBeUndefined();
+      78 |   });
+      79 | }
+        at E:\dev\codex\tessera_2\tests\e2e\workspace-sections.spec.ts:76:102
+
+    Error Context: test-results\workspace-sections-WS18-kn-761b4-he-literal-first-party-root\error-context.md
+
+    attachment #2: trace (application/zip) ─────────────────────────────────────────────────────────
+    test-results\workspace-sections-WS18-kn-761b4-he-literal-first-party-root\trace.zip
+    Usage:
+
+        npx playwright show-trace test-results\workspace-sections-WS18-kn-761b4-he-literal-first-party-root\trace.zip
+
+    ────────────────────────────────────────────────────────────────────────────────────────────────
+
+  9) tests\e2e\workspace-sections.spec.ts:1:48 › WS19 back and forward restore the committed context 
+
+    Test timeout of 10000ms exceeded.
+
+    Error: locator.click: Test timeout of 10000ms exceeded.
+    Call log:
+      - waiting for getByRole('navigation', { name: 'Разделы' }).getByRole('link', { name: 'Проекты', exact: true })
+
+
+      82 |   await page.goto('/journal');
+      83 |   const rail = page.getByRole('navigation', { name: 'Разделы' });
+    > 84 |   await rail.getByRole('link', { name: 'Проекты', exact: true }).click();
+         |                                                                  ^
+      85 |   await expect(page).toHaveURL(/\/projects$/);
+      86 |   await rail.getByRole('link', { name: 'База знаний', exact: true }).click();
+      87 |   await expect(page).toHaveURL(/\/knowledge$/);
+        at E:\dev\codex\tessera_2\tests\e2e\workspace-sections.spec.ts:84:66
+
+    Error Context: test-results\workspace-sections-WS19-ba-2a55c-store-the-committed-context\error-context.md
+
+    attachment #2: trace (application/zip) ─────────────────────────────────────────────────────────
+    test-results\workspace-sections-WS19-ba-2a55c-store-the-committed-context\trace.zip
+    Usage:
+
+        npx playwright show-trace test-results\workspace-sections-WS19-ba-2a55c-store-the-committed-context\trace.zip
+
+    ────────────────────────────────────────────────────────────────────────────────────────────────
+
+  10) tests\e2e\workspace-sections.spec.ts:1:48 › WS20 modified clicks are not consumed by local routing 
+
+    Test timeout of 10000ms exceeded.
+
+    Error: locator.evaluate: Test timeout of 10000ms exceeded.
+    Call log:
+      - waiting for getByRole('navigation', { name: 'Разделы' }).getByRole('link', { name: 'Проекты', exact: true })
+
+
+      92 | test('WS20 modified clicks are not consumed by local routing', async ({ page }) => {
+      93 |   await page.goto('/journal');
+    > 94 |   const values = await page.getByRole('navigation', { name: 'Разделы' }).getByRole('link', { name: 'Проекты', exact: true }).evaluate(anchor => {
+         |                                                                                                                              ^
+      95 |     const observed: boolean[] = [];
+      96 |     for (const modifiers of [{ ctrlKey: true }, { metaKey: true }, { shiftKey: true }, { altKey: true }, { button: 1 }]) {
+      97 |       const event = new MouseEvent('click', { bubbles: true, cancelable: true, ...modifiers });
+        at E:\dev\codex\tessera_2\tests\e2e\workspace-sections.spec.ts:94:126
+
+    Error Context: test-results\workspace-sections-WS20-mo-77852-t-consumed-by-local-routing\error-context.md
+
+    attachment #2: trace (application/zip) ─────────────────────────────────────────────────────────
+    test-results\workspace-sections-WS20-mo-77852-t-consumed-by-local-routing\trace.zip
+    Usage:
+
+        npx playwright show-trace test-results\workspace-sections-WS20-mo-77852-t-consumed-by-local-routing\trace.zip
+
+    ────────────────────────────────────────────────────────────────────────────────────────────────
+
+  11) tests\e2e\workspace-sections.spec.ts:1:48 › WS22 Settings keeps Knowledge context and cold defaults to Journal 
+
+    Error: expect(locator).toHaveAccessibleName(expected) failed
+
+    Locator: getByRole('navigation', { name: 'Разделы' }).locator('[aria-current="page"]')
+    Expected: "База знаний"
+    Timeout: 5000ms
+    Error: element(s) not found
+
+    Call log:
+      - Expect "toHaveAccessibleName" getByRole('navigation', { name: 'Разделы' }).locator('[aria-current="page"]') with timeout 5000ms
+      - waiting for getByRole('navigation', { name: 'Разделы' }).locator('[aria-current="page"]')
+
+
+      110 |   await page.getByRole('menuitem', { name: 'Настройки', exact: true }).click();
+      111 |   await expect(page).toHaveURL(/\/settings$/);
+    > 112 |   await expect(page.getByRole('navigation', { name: 'Разделы' }).locator('[aria-current="page"]')).toHaveAccessibleName('База знаний');
+          |                                                                                                    ^
+      113 |   await page.evaluate(() => localStorage.removeItem('tessera.workspace.v1')); await page.reload();
+      114 |   await expect(page.getByRole('navigation', { name: 'Разделы' }).locator('[aria-current="page"]')).toHaveAccessibleName('Журнал');
+      115 | });
+        at E:\dev\codex\tessera_2\tests\e2e\workspace-sections.spec.ts:112:100
+
+    Error Context: test-results\workspace-sections-WS22-Se-2cfb4-nd-cold-defaults-to-Journal\error-context.md
+
+    attachment #2: trace (application/zip) ─────────────────────────────────────────────────────────
+    test-results\workspace-sections-WS22-Se-2cfb4-nd-cold-defaults-to-Journal\trace.zip
+    Usage:
+
+        npx playwright show-trace test-results\workspace-sections-WS22-Se-2cfb4-nd-cold-defaults-to-Journal\trace.zip
+
+    ────────────────────────────────────────────────────────────────────────────────────────────────
+
+  12) tests\e2e\workspace-sections.spec.ts:1:48 › WS29 hidden navigator remains hidden while sections switch 
+
+    Test timeout of 10000ms exceeded.
+
+    Error: locator.click: Test timeout of 10000ms exceeded.
+    Call log:
+      - waiting for getByRole('navigation', { name: 'Разделы' }).getByRole('link', { name: 'Проекты', exact: true })
+
+
+      118 |   await page.goto('/journal');
+      119 |   await page.getByRole('button', { name: 'Показать/скрыть левый сайдбар' }).click();
+    > 120 |   await page.getByRole('navigation', { name: 'Разделы' }).getByRole('link', { name: 'Проекты', exact: true }).click();
+          |                                                                                                               ^
+      121 |   await expect(page).toHaveURL(/\/projects$/);
+      122 |   await expect.poll(async () => (await page.locator('.sidebar').boundingBox())?.width).toBe(0);
+      123 | });
+        at E:\dev\codex\tessera_2\tests\e2e\workspace-sections.spec.ts:120:111
+
+    Error Context: test-results\workspace-sections-WS29-hi-2eb8b-idden-while-sections-switch\error-context.md
+
+    attachment #2: trace (application/zip) ─────────────────────────────────────────────────────────
+    test-results\workspace-sections-WS29-hi-2eb8b-idden-while-sections-switch\trace.zip
+    Usage:
+
+        npx playwright show-trace test-results\workspace-sections-WS29-hi-2eb8b-idden-while-sections-switch\trace.zip
+
+    ────────────────────────────────────────────────────────────────────────────────────────────────
+
+  13) tests\e2e\workspace-sections.spec.ts:1:48 › WS30 search reveals the active navigator and unavailable search is disabled 
+
+    Test timeout of 10000ms exceeded.
+
+    Error: locator.click: Test timeout of 10000ms exceeded.
+    Call log:
+      - waiting for getByRole('navigation', { name: 'Разделы' }).getByRole('link', { name: 'Проекты', exact: true })
+
+
+      128 |   await page.getByRole('button', { name: 'Поиск на панели' }).click();
+      129 |   await expect(page.getByRole('textbox', { name: 'Поиск', exact: true })).toBeFocused();
+    > 130 |   await page.getByRole('navigation', { name: 'Разделы' }).getByRole('link', { name: 'Проекты', exact: true }).click();
+          |                                                                                                               ^
+      131 |   await expect(page.getByRole('button', { name: 'Поиск на панели' })).toBeDisabled();
+      132 | });
+      133 |
+        at E:\dev\codex\tessera_2\tests\e2e\workspace-sections.spec.ts:130:111
+
+    Error Context: test-results\workspace-sections-WS30-se-3c053-vailable-search-is-disabled\error-context.md
+
+    attachment #2: trace (application/zip) ─────────────────────────────────────────────────────────
+    test-results\workspace-sections-WS30-se-3c053-vailable-search-is-disabled\trace.zip
+    Usage:
+
+        npx playwright show-trace test-results\workspace-sections-WS30-se-3c053-vailable-search-is-disabled\trace.zip
+
+    ────────────────────────────────────────────────────────────────────────────────────────────────
+
+  14) tests\e2e\workspace-sections.spec.ts:1:48 › WS03 clicking Projects commits a coherent unavailable section 
+
+    Test timeout of 10000ms exceeded.
+
+    Error: locator.click: Test timeout of 10000ms exceeded.
+    Call log:
+      - waiting for getByRole('navigation', { name: 'Разделы' }).getByRole('link', { name: 'Проекты', exact: true })
+
+
+      135 |   await page.goto('/journal');
+      136 |   const rail = page.getByRole('navigation', { name: 'Разделы' });
+    > 137 |   await rail.getByRole('link', { name: 'Проекты', exact: true }).click();
+          |                                                                  ^
+      138 |   await expect(page).toHaveURL(/\/projects$/);
+      139 |   await expect(rail.locator('[aria-current="page"]')).toHaveAccessibleName('Проекты');
+      140 |   await expect(page.locator('main')).toContainText('Раздел проектов пока недоступен');
+        at E:\dev\codex\tessera_2\tests\e2e\workspace-sections.spec.ts:137:66
+
+    Error Context: test-results\workspace-sections-WS03-cl-fbb68-oherent-unavailable-section\error-context.md
+
+    attachment #2: trace (application/zip) ─────────────────────────────────────────────────────────
+    test-results\workspace-sections-WS03-cl-fbb68-oherent-unavailable-section\trace.zip
+    Usage:
+
+        npx playwright show-trace test-results\workspace-sections-WS03-cl-fbb68-oherent-unavailable-section\trace.zip
+
+    ────────────────────────────────────────────────────────────────────────────────────────────────
+
+  14 failed
+    tests\e2e\workspace-sections.spec.ts:1:48 › WS01 activity bar sits below the topbar and before the navigator 
+    tests\e2e\workspace-sections.spec.ts:1:48 › WS02 hover names a section without changing the route 
+    tests\e2e\workspace-sections.spec.ts:1:48 › WS04 keyboard activates Knowledge Base ─────────────
+    tests\e2e\workspace-sections.spec.ts:1:48 › WS05 Journal replaces the ordinary page navigator ──
+    tests\e2e\workspace-sections.spec.ts:1:48 › WS06 Knowledge excludes journal pages and keeps existing UUIDs 
+    tests\e2e\workspace-sections.spec.ts:1:48 › WS07 unavailable Projects has no invented creation control 
+    tests\e2e\workspace-sections.spec.ts:1:48 › WS18 /projects resolves only the literal first-party root 
+    tests\e2e\workspace-sections.spec.ts:1:48 › WS18 /knowledge resolves only the literal first-party root 
+    tests\e2e\workspace-sections.spec.ts:1:48 › WS19 back and forward restore the committed context 
+    tests\e2e\workspace-sections.spec.ts:1:48 › WS20 modified clicks are not consumed by local routing 
+    tests\e2e\workspace-sections.spec.ts:1:48 › WS22 Settings keeps Knowledge context and cold defaults to Journal 
+    tests\e2e\workspace-sections.spec.ts:1:48 › WS29 hidden navigator remains hidden while sections switch 
+    tests\e2e\workspace-sections.spec.ts:1:48 › WS30 search reveals the active navigator and unavailable search is disabled 
+    tests\e2e\workspace-sections.spec.ts:1:48 › WS03 clicking Projects commits a coherent unavailable section 
+  1 passed (3.3m)

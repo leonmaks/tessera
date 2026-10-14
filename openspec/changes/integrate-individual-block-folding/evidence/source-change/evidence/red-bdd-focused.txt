@@ -1,0 +1,2553 @@
+
+> tessera@0.1.0 test:bdd C:\Users\NVISEN\.codex\worktrees\block-content-folding\tessera_2
+> node --require ./scripts/windows-user-info-shim.cjs --import tsx ./node_modules/@cucumber/cucumber/bin/cucumber.js --config cucumber.mjs "--tags" "@block-content-folding"
+
+
+Failed scenarios:
+  1) Folding a parent leaves descendants visible # tests\bdd\features\block-content-folding.feature:4
+       Then the individual folding acceptance suite passes # tests\bdd\steps\block-content-folding.steps.ts:15
+           AssertionError [ERR_ASSERTION]: 
+           Running 9 tests using 1 worker
+           
+             x  1 tests\e2e\block-content-folding.spec.ts:1:59 › short, long and multiline own content use distinct indicators without graph writes (6.8s)
+           [31mTesting stopped early after 1 maximum allowed failures.[39m
+           
+           
+             1) tests\e2e\block-content-folding.spec.ts:1:59 › short, long and multiline own content use distinct indicators without graph writes 
+           
+               Error: [2mexpect([22m[31mlocator[39m[2m).[22mtoHaveAttribute[2m([22m[32mexpected[39m[2m)[22m failed
+           
+               Locator: locator('[data-testid="block-row"][data-uuid="c6bb824c-a667-49b7-81b0-25edaec7ae0d"]').getByTestId('content-fold-toggle')
+               Expected: [32m"chevron-up"[39m
+               Timeout: 5000ms
+               Error: element(s) not found
+           
+               Call log:
+               [2m  - Expect "toHaveAttribute" with timeout 5000ms[22m
+               [2m  - waiting for locator('[data-testid="block-row"][data-uuid="c6bb824c-a667-49b7-81b0-25edaec7ae0d"]').getByTestId('content-fold-toggle')[22m
+           
+           
+                 36 |   const before = await snapshot(page);
+                 37 |   await expect(toggle(page, short!)).toHaveCount(0);
+               > 38 |   await expect(toggle(page, long!)).toHaveAttribute('data-indicator', 'chevron-up');
+                    |                                     ^
+                 39 |   await toggle(page, long!).click();
+                 40 |   await expect(toggle(page, long!)).toHaveAttribute('data-indicator', 'arrow-right');
+                 41 |   await expect(surface(page, long!)).toHaveAttribute('data-content-folded', 'true');
+                   at C:\Users\NVISEN\.codex\worktrees\block-content-folding\tessera_2\tests\e2e\block-content-folding.spec.ts:38:37
+           
+               Error Context: test-results\block-content-folding-shor-2c4b9-cators-without-graph-writes\error-context.md
+           
+               attachment #2: trace (application/zip) ─────────────────────────────────────────────────────────
+               test-results\block-content-folding-shor-2c4b9-cators-without-graph-writes\trace.zip
+               Usage:
+           
+                   pnpm exec playwright show-trace test-results\block-content-folding-shor-2c4b9-cators-without-graph-writes\trace.zip
+           
+               ────────────────────────────────────────────────────────────────────────────────────────────────
+           
+             1 failed
+               tests\e2e\block-content-folding.spec.ts:1:59 › short, long and multiline own content use distinct indicators without graph writes 
+             8 did not run
+             1 error was not a part of any test, see above for details
+           
+           (node:3740) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+           (Use `node --trace-warnings ...` to show where the warning was created)
+           (node:3740) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+           (Use `node --trace-warnings ...` to show where the warning was created)
+           
+           
+           1 !== 0
+           
+               + expected - actual
+           
+               -1
+               +0
+           
+                   at C:\Users\NVISEN\.codex\worktrees\block-content-folding\tessera_2\tests\e2e\block-content-folding.spec.ts:38:37
+               at ParityWorld.<anonymous> (C:\Users\NVISEN\.codex\worktrees\block-content-folding\tessera_2\tests\bdd\steps\block-content-folding.steps.ts:16:10)
+  2) Revealing a tree retains individual content preferences # tests\bdd\features\block-content-folding.feature:14
+       Then the individual folding acceptance suite passes # tests\bdd\steps\block-content-folding.steps.ts:15
+           AssertionError [ERR_ASSERTION]: 
+           Running 9 tests using 1 worker
+           
+             x  1 tests\e2e\block-content-folding.spec.ts:1:59 › short, long and multiline own content use distinct indicators without graph writes (6.8s)
+           [31mTesting stopped early after 1 maximum allowed failures.[39m
+           
+           
+             1) tests\e2e\block-content-folding.spec.ts:1:59 › short, long and multiline own content use distinct indicators without graph writes 
+           
+               Error: [2mexpect([22m[31mlocator[39m[2m).[22mtoHaveAttribute[2m([22m[32mexpected[39m[2m)[22m failed
+           
+               Locator: locator('[data-testid="block-row"][data-uuid="c6bb824c-a667-49b7-81b0-25edaec7ae0d"]').getByTestId('content-fold-toggle')
+               Expected: [32m"chevron-up"[39m
+               Timeout: 5000ms
+               Error: element(s) not found
+           
+               Call log:
+               [2m  - Expect "toHaveAttribute" with timeout 5000ms[22m
+               [2m  - waiting for locator('[data-testid="block-row"][data-uuid="c6bb824c-a667-49b7-81b0-25edaec7ae0d"]').getByTestId('content-fold-toggle')[22m
+           
+           
+                 36 |   const before = await snapshot(page);
+                 37 |   await expect(toggle(page, short!)).toHaveCount(0);
+               > 38 |   await expect(toggle(page, long!)).toHaveAttribute('data-indicator', 'chevron-up');
+                    |                                     ^
+                 39 |   await toggle(page, long!).click();
+                 40 |   await expect(toggle(page, long!)).toHaveAttribute('data-indicator', 'arrow-right');
+                 41 |   await expect(surface(page, long!)).toHaveAttribute('data-content-folded', 'true');
+                   at C:\Users\NVISEN\.codex\worktrees\block-content-folding\tessera_2\tests\e2e\block-content-folding.spec.ts:38:37
+           
+               Error Context: test-results\block-content-folding-shor-2c4b9-cators-without-graph-writes\error-context.md
+           
+               attachment #2: trace (application/zip) ─────────────────────────────────────────────────────────
+               test-results\block-content-folding-shor-2c4b9-cators-without-graph-writes\trace.zip
+               Usage:
+           
+                   pnpm exec playwright show-trace test-results\block-content-folding-shor-2c4b9-cators-without-graph-writes\trace.zip
+           
+               ────────────────────────────────────────────────────────────────────────────────────────────────
+           
+             1 failed
+               tests\e2e\block-content-folding.spec.ts:1:59 › short, long and multiline own content use distinct indicators without graph writes 
+             8 did not run
+             1 error was not a part of any test, see above for details
+           
+           (node:3740) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+           (Use `node --trace-warnings ...` to show where the warning was created)
+           (node:3740) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+           (Use `node --trace-warnings ...` to show where the warning was created)
+           
+           
+           1 !== 0
+           
+               + expected - actual
+           
+               -1
+               +0
+           
+                   at C:\Users\NVISEN\.codex\worktrees\block-content-folding\tessera_2\tests\e2e\block-content-folding.spec.ts:38:37
+               at ParityWorld.<anonymous> (C:\Users\NVISEN\.codex\worktrees\block-content-folding\tessera_2\tests\bdd\steps\block-content-folding.steps.ts:16:10)
+  3) Short leaf has only one presentation # tests\bdd\features\block-content-folding.feature:23
+       Then the individual folding acceptance suite passes # tests\bdd\steps\block-content-folding.steps.ts:15
+           AssertionError [ERR_ASSERTION]: 
+           Running 9 tests using 1 worker
+           
+             x  1 tests\e2e\block-content-folding.spec.ts:1:59 › short, long and multiline own content use distinct indicators without graph writes (6.8s)
+           [31mTesting stopped early after 1 maximum allowed failures.[39m
+           
+           
+             1) tests\e2e\block-content-folding.spec.ts:1:59 › short, long and multiline own content use distinct indicators without graph writes 
+           
+               Error: [2mexpect([22m[31mlocator[39m[2m).[22mtoHaveAttribute[2m([22m[32mexpected[39m[2m)[22m failed
+           
+               Locator: locator('[data-testid="block-row"][data-uuid="c6bb824c-a667-49b7-81b0-25edaec7ae0d"]').getByTestId('content-fold-toggle')
+               Expected: [32m"chevron-up"[39m
+               Timeout: 5000ms
+               Error: element(s) not found
+           
+               Call log:
+               [2m  - Expect "toHaveAttribute" with timeout 5000ms[22m
+               [2m  - waiting for locator('[data-testid="block-row"][data-uuid="c6bb824c-a667-49b7-81b0-25edaec7ae0d"]').getByTestId('content-fold-toggle')[22m
+           
+           
+                 36 |   const before = await snapshot(page);
+                 37 |   await expect(toggle(page, short!)).toHaveCount(0);
+               > 38 |   await expect(toggle(page, long!)).toHaveAttribute('data-indicator', 'chevron-up');
+                    |                                     ^
+                 39 |   await toggle(page, long!).click();
+                 40 |   await expect(toggle(page, long!)).toHaveAttribute('data-indicator', 'arrow-right');
+                 41 |   await expect(surface(page, long!)).toHaveAttribute('data-content-folded', 'true');
+                   at C:\Users\NVISEN\.codex\worktrees\block-content-folding\tessera_2\tests\e2e\block-content-folding.spec.ts:38:37
+           
+               Error Context: test-results\block-content-folding-shor-2c4b9-cators-without-graph-writes\error-context.md
+           
+               attachment #2: trace (application/zip) ─────────────────────────────────────────────────────────
+               test-results\block-content-folding-shor-2c4b9-cators-without-graph-writes\trace.zip
+               Usage:
+           
+                   pnpm exec playwright show-trace test-results\block-content-folding-shor-2c4b9-cators-without-graph-writes\trace.zip
+           
+               ────────────────────────────────────────────────────────────────────────────────────────────────
+           
+             1 failed
+               tests\e2e\block-content-folding.spec.ts:1:59 › short, long and multiline own content use distinct indicators without graph writes 
+             8 did not run
+             1 error was not a part of any test, see above for details
+           
+           (node:3740) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+           (Use `node --trace-warnings ...` to show where the warning was created)
+           (node:3740) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+           (Use `node --trace-warnings ...` to show where the warning was created)
+           
+           
+           1 !== 0
+           
+               + expected - actual
+           
+               -1
+               +0
+           
+                   at C:\Users\NVISEN\.codex\worktrees\block-content-folding\tessera_2\tests\e2e\block-content-folding.spec.ts:38:37
+               at ParityWorld.<anonymous> (C:\Users\NVISEN\.codex\worktrees\block-content-folding\tessera_2\tests\bdd\steps\block-content-folding.steps.ts:16:10)
+  4) Short parent still has no content folding control # tests\bdd\features\block-content-folding.feature:31
+       Then the individual folding acceptance suite passes # tests\bdd\steps\block-content-folding.steps.ts:15
+           AssertionError [ERR_ASSERTION]: 
+           Running 9 tests using 1 worker
+           
+             x  1 tests\e2e\block-content-folding.spec.ts:1:59 › short, long and multiline own content use distinct indicators without graph writes (6.8s)
+           [31mTesting stopped early after 1 maximum allowed failures.[39m
+           
+           
+             1) tests\e2e\block-content-folding.spec.ts:1:59 › short, long and multiline own content use distinct indicators without graph writes 
+           
+               Error: [2mexpect([22m[31mlocator[39m[2m).[22mtoHaveAttribute[2m([22m[32mexpected[39m[2m)[22m failed
+           
+               Locator: locator('[data-testid="block-row"][data-uuid="c6bb824c-a667-49b7-81b0-25edaec7ae0d"]').getByTestId('content-fold-toggle')
+               Expected: [32m"chevron-up"[39m
+               Timeout: 5000ms
+               Error: element(s) not found
+           
+               Call log:
+               [2m  - Expect "toHaveAttribute" with timeout 5000ms[22m
+               [2m  - waiting for locator('[data-testid="block-row"][data-uuid="c6bb824c-a667-49b7-81b0-25edaec7ae0d"]').getByTestId('content-fold-toggle')[22m
+           
+           
+                 36 |   const before = await snapshot(page);
+                 37 |   await expect(toggle(page, short!)).toHaveCount(0);
+               > 38 |   await expect(toggle(page, long!)).toHaveAttribute('data-indicator', 'chevron-up');
+                    |                                     ^
+                 39 |   await toggle(page, long!).click();
+                 40 |   await expect(toggle(page, long!)).toHaveAttribute('data-indicator', 'arrow-right');
+                 41 |   await expect(surface(page, long!)).toHaveAttribute('data-content-folded', 'true');
+                   at C:\Users\NVISEN\.codex\worktrees\block-content-folding\tessera_2\tests\e2e\block-content-folding.spec.ts:38:37
+           
+               Error Context: test-results\block-content-folding-shor-2c4b9-cators-without-graph-writes\error-context.md
+           
+               attachment #2: trace (application/zip) ─────────────────────────────────────────────────────────
+               test-results\block-content-folding-shor-2c4b9-cators-without-graph-writes\trace.zip
+               Usage:
+           
+                   pnpm exec playwright show-trace test-results\block-content-folding-shor-2c4b9-cators-without-graph-writes\trace.zip
+           
+               ────────────────────────────────────────────────────────────────────────────────────────────────
+           
+             1 failed
+               tests\e2e\block-content-folding.spec.ts:1:59 › short, long and multiline own content use distinct indicators without graph writes 
+             8 did not run
+             1 error was not a part of any test, see above for details
+           
+           (node:3740) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+           (Use `node --trace-warnings ...` to show where the warning was created)
+           (node:3740) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+           (Use `node --trace-warnings ...` to show where the warning was created)
+           
+           
+           1 !== 0
+           
+               + expected - actual
+           
+               -1
+               +0
+           
+                   at C:\Users\NVISEN\.codex\worktrees\block-content-folding\tessera_2\tests\e2e\block-content-folding.spec.ts:38:37
+               at ParityWorld.<anonymous> (C:\Users\NVISEN\.codex\worktrees\block-content-folding\tessera_2\tests\bdd\steps\block-content-folding.steps.ts:16:10)
+  5) Long single row is foldable # tests\bdd\features\block-content-folding.feature:40
+       Then the individual folding acceptance suite passes # tests\bdd\steps\block-content-folding.steps.ts:15
+           AssertionError [ERR_ASSERTION]: 
+           Running 9 tests using 1 worker
+           
+             x  1 tests\e2e\block-content-folding.spec.ts:1:59 › short, long and multiline own content use distinct indicators without graph writes (6.8s)
+           [31mTesting stopped early after 1 maximum allowed failures.[39m
+           
+           
+             1) tests\e2e\block-content-folding.spec.ts:1:59 › short, long and multiline own content use distinct indicators without graph writes 
+           
+               Error: [2mexpect([22m[31mlocator[39m[2m).[22mtoHaveAttribute[2m([22m[32mexpected[39m[2m)[22m failed
+           
+               Locator: locator('[data-testid="block-row"][data-uuid="c6bb824c-a667-49b7-81b0-25edaec7ae0d"]').getByTestId('content-fold-toggle')
+               Expected: [32m"chevron-up"[39m
+               Timeout: 5000ms
+               Error: element(s) not found
+           
+               Call log:
+               [2m  - Expect "toHaveAttribute" with timeout 5000ms[22m
+               [2m  - waiting for locator('[data-testid="block-row"][data-uuid="c6bb824c-a667-49b7-81b0-25edaec7ae0d"]').getByTestId('content-fold-toggle')[22m
+           
+           
+                 36 |   const before = await snapshot(page);
+                 37 |   await expect(toggle(page, short!)).toHaveCount(0);
+               > 38 |   await expect(toggle(page, long!)).toHaveAttribute('data-indicator', 'chevron-up');
+                    |                                     ^
+                 39 |   await toggle(page, long!).click();
+                 40 |   await expect(toggle(page, long!)).toHaveAttribute('data-indicator', 'arrow-right');
+                 41 |   await expect(surface(page, long!)).toHaveAttribute('data-content-folded', 'true');
+                   at C:\Users\NVISEN\.codex\worktrees\block-content-folding\tessera_2\tests\e2e\block-content-folding.spec.ts:38:37
+           
+               Error Context: test-results\block-content-folding-shor-2c4b9-cators-without-graph-writes\error-context.md
+           
+               attachment #2: trace (application/zip) ─────────────────────────────────────────────────────────
+               test-results\block-content-folding-shor-2c4b9-cators-without-graph-writes\trace.zip
+               Usage:
+           
+                   pnpm exec playwright show-trace test-results\block-content-folding-shor-2c4b9-cators-without-graph-writes\trace.zip
+           
+               ────────────────────────────────────────────────────────────────────────────────────────────────
+           
+             1 failed
+               tests\e2e\block-content-folding.spec.ts:1:59 › short, long and multiline own content use distinct indicators without graph writes 
+             8 did not run
+             1 error was not a part of any test, see above for details
+           
+           (node:3740) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+           (Use `node --trace-warnings ...` to show where the warning was created)
+           (node:3740) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+           (Use `node --trace-warnings ...` to show where the warning was created)
+           
+           
+           1 !== 0
+           
+               + expected - actual
+           
+               -1
+               +0
+           
+                   at C:\Users\NVISEN\.codex\worktrees\block-content-folding\tessera_2\tests\e2e\block-content-folding.spec.ts:38:37
+               at ParityWorld.<anonymous> (C:\Users\NVISEN\.codex\worktrees\block-content-folding\tessera_2\tests\bdd\steps\block-content-folding.steps.ts:16:10)
+  6) Multi-row content takes priority over horizontal overflow # tests\bdd\features\block-content-folding.feature:49
+       Then the individual folding acceptance suite passes # tests\bdd\steps\block-content-folding.steps.ts:15
+           AssertionError [ERR_ASSERTION]: 
+           Running 9 tests using 1 worker
+           
+             x  1 tests\e2e\block-content-folding.spec.ts:1:59 › short, long and multiline own content use distinct indicators without graph writes (6.8s)
+           [31mTesting stopped early after 1 maximum allowed failures.[39m
+           
+           
+             1) tests\e2e\block-content-folding.spec.ts:1:59 › short, long and multiline own content use distinct indicators without graph writes 
+           
+               Error: [2mexpect([22m[31mlocator[39m[2m).[22mtoHaveAttribute[2m([22m[32mexpected[39m[2m)[22m failed
+           
+               Locator: locator('[data-testid="block-row"][data-uuid="c6bb824c-a667-49b7-81b0-25edaec7ae0d"]').getByTestId('content-fold-toggle')
+               Expected: [32m"chevron-up"[39m
+               Timeout: 5000ms
+               Error: element(s) not found
+           
+               Call log:
+               [2m  - Expect "toHaveAttribute" with timeout 5000ms[22m
+               [2m  - waiting for locator('[data-testid="block-row"][data-uuid="c6bb824c-a667-49b7-81b0-25edaec7ae0d"]').getByTestId('content-fold-toggle')[22m
+           
+           
+                 36 |   const before = await snapshot(page);
+                 37 |   await expect(toggle(page, short!)).toHaveCount(0);
+               > 38 |   await expect(toggle(page, long!)).toHaveAttribute('data-indicator', 'chevron-up');
+                    |                                     ^
+                 39 |   await toggle(page, long!).click();
+                 40 |   await expect(toggle(page, long!)).toHaveAttribute('data-indicator', 'arrow-right');
+                 41 |   await expect(surface(page, long!)).toHaveAttribute('data-content-folded', 'true');
+                   at C:\Users\NVISEN\.codex\worktrees\block-content-folding\tessera_2\tests\e2e\block-content-folding.spec.ts:38:37
+           
+               Error Context: test-results\block-content-folding-shor-2c4b9-cators-without-graph-writes\error-context.md
+           
+               attachment #2: trace (application/zip) ─────────────────────────────────────────────────────────
+               test-results\block-content-folding-shor-2c4b9-cators-without-graph-writes\trace.zip
+               Usage:
+           
+                   pnpm exec playwright show-trace test-results\block-content-folding-shor-2c4b9-cators-without-graph-writes\trace.zip
+           
+               ────────────────────────────────────────────────────────────────────────────────────────────────
+           
+             1 failed
+               tests\e2e\block-content-folding.spec.ts:1:59 › short, long and multiline own content use distinct indicators without graph writes 
+             8 did not run
+             1 error was not a part of any test, see above for details
+           
+           (node:3740) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+           (Use `node --trace-warnings ...` to show where the warning was created)
+           (node:3740) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+           (Use `node --trace-warnings ...` to show where the warning was created)
+           
+           
+           1 !== 0
+           
+               + expected - actual
+           
+               -1
+               +0
+           
+                   at C:\Users\NVISEN\.codex\worktrees\block-content-folding\tessera_2\tests\e2e\block-content-folding.spec.ts:38:37
+               at ParityWorld.<anonymous> (C:\Users\NVISEN\.codex\worktrees\block-content-folding\tessera_2\tests\bdd\steps\block-content-folding.steps.ts:16:10)
+  7) Internal rich containers are content rather than graph children # tests\bdd\features\block-content-folding.feature:58
+       Then the individual folding acceptance suite passes # tests\bdd\steps\block-content-folding.steps.ts:15
+           AssertionError [ERR_ASSERTION]: 
+           Running 9 tests using 1 worker
+           
+             x  1 tests\e2e\block-content-folding.spec.ts:1:59 › short, long and multiline own content use distinct indicators without graph writes (6.8s)
+           [31mTesting stopped early after 1 maximum allowed failures.[39m
+           
+           
+             1) tests\e2e\block-content-folding.spec.ts:1:59 › short, long and multiline own content use distinct indicators without graph writes 
+           
+               Error: [2mexpect([22m[31mlocator[39m[2m).[22mtoHaveAttribute[2m([22m[32mexpected[39m[2m)[22m failed
+           
+               Locator: locator('[data-testid="block-row"][data-uuid="c6bb824c-a667-49b7-81b0-25edaec7ae0d"]').getByTestId('content-fold-toggle')
+               Expected: [32m"chevron-up"[39m
+               Timeout: 5000ms
+               Error: element(s) not found
+           
+               Call log:
+               [2m  - Expect "toHaveAttribute" with timeout 5000ms[22m
+               [2m  - waiting for locator('[data-testid="block-row"][data-uuid="c6bb824c-a667-49b7-81b0-25edaec7ae0d"]').getByTestId('content-fold-toggle')[22m
+           
+           
+                 36 |   const before = await snapshot(page);
+                 37 |   await expect(toggle(page, short!)).toHaveCount(0);
+               > 38 |   await expect(toggle(page, long!)).toHaveAttribute('data-indicator', 'chevron-up');
+                    |                                     ^
+                 39 |   await toggle(page, long!).click();
+                 40 |   await expect(toggle(page, long!)).toHaveAttribute('data-indicator', 'arrow-right');
+                 41 |   await expect(surface(page, long!)).toHaveAttribute('data-content-folded', 'true');
+                   at C:\Users\NVISEN\.codex\worktrees\block-content-folding\tessera_2\tests\e2e\block-content-folding.spec.ts:38:37
+           
+               Error Context: test-results\block-content-folding-shor-2c4b9-cators-without-graph-writes\error-context.md
+           
+               attachment #2: trace (application/zip) ─────────────────────────────────────────────────────────
+               test-results\block-content-folding-shor-2c4b9-cators-without-graph-writes\trace.zip
+               Usage:
+           
+                   pnpm exec playwright show-trace test-results\block-content-folding-shor-2c4b9-cators-without-graph-writes\trace.zip
+           
+               ────────────────────────────────────────────────────────────────────────────────────────────────
+           
+             1 failed
+               tests\e2e\block-content-folding.spec.ts:1:59 › short, long and multiline own content use distinct indicators without graph writes 
+             8 did not run
+             1 error was not a part of any test, see above for details
+           
+           (node:3740) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+           (Use `node --trace-warnings ...` to show where the warning was created)
+           (node:3740) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+           (Use `node --trace-warnings ...` to show where the warning was created)
+           
+           
+           1 !== 0
+           
+               + expected - actual
+           
+               -1
+               +0
+           
+                   at C:\Users\NVISEN\.codex\worktrees\block-content-folding\tessera_2\tests\e2e\block-content-folding.spec.ts:38:37
+               at ParityWorld.<anonymous> (C:\Users\NVISEN\.codex\worktrees\block-content-folding\tessera_2\tests\bdd\steps\block-content-folding.steps.ts:16:10)
+  8) Marked first row remains marked # tests\bdd\features\block-content-folding.feature:67
+       Then the individual folding acceptance suite passes # tests\bdd\steps\block-content-folding.steps.ts:15
+           AssertionError [ERR_ASSERTION]: 
+           Running 9 tests using 1 worker
+           
+             x  1 tests\e2e\block-content-folding.spec.ts:1:59 › short, long and multiline own content use distinct indicators without graph writes (6.8s)
+           [31mTesting stopped early after 1 maximum allowed failures.[39m
+           
+           
+             1) tests\e2e\block-content-folding.spec.ts:1:59 › short, long and multiline own content use distinct indicators without graph writes 
+           
+               Error: [2mexpect([22m[31mlocator[39m[2m).[22mtoHaveAttribute[2m([22m[32mexpected[39m[2m)[22m failed
+           
+               Locator: locator('[data-testid="block-row"][data-uuid="c6bb824c-a667-49b7-81b0-25edaec7ae0d"]').getByTestId('content-fold-toggle')
+               Expected: [32m"chevron-up"[39m
+               Timeout: 5000ms
+               Error: element(s) not found
+           
+               Call log:
+               [2m  - Expect "toHaveAttribute" with timeout 5000ms[22m
+               [2m  - waiting for locator('[data-testid="block-row"][data-uuid="c6bb824c-a667-49b7-81b0-25edaec7ae0d"]').getByTestId('content-fold-toggle')[22m
+           
+           
+                 36 |   const before = await snapshot(page);
+                 37 |   await expect(toggle(page, short!)).toHaveCount(0);
+               > 38 |   await expect(toggle(page, long!)).toHaveAttribute('data-indicator', 'chevron-up');
+                    |                                     ^
+                 39 |   await toggle(page, long!).click();
+                 40 |   await expect(toggle(page, long!)).toHaveAttribute('data-indicator', 'arrow-right');
+                 41 |   await expect(surface(page, long!)).toHaveAttribute('data-content-folded', 'true');
+                   at C:\Users\NVISEN\.codex\worktrees\block-content-folding\tessera_2\tests\e2e\block-content-folding.spec.ts:38:37
+           
+               Error Context: test-results\block-content-folding-shor-2c4b9-cators-without-graph-writes\error-context.md
+           
+               attachment #2: trace (application/zip) ─────────────────────────────────────────────────────────
+               test-results\block-content-folding-shor-2c4b9-cators-without-graph-writes\trace.zip
+               Usage:
+           
+                   pnpm exec playwright show-trace test-results\block-content-folding-shor-2c4b9-cators-without-graph-writes\trace.zip
+           
+               ────────────────────────────────────────────────────────────────────────────────────────────────
+           
+             1 failed
+               tests\e2e\block-content-folding.spec.ts:1:59 › short, long and multiline own content use distinct indicators without graph writes 
+             8 did not run
+             1 error was not a part of any test, see above for details
+           
+           (node:3740) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+           (Use `node --trace-warnings ...` to show where the warning was created)
+           (node:3740) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+           (Use `node --trace-warnings ...` to show where the warning was created)
+           
+           
+           1 !== 0
+           
+               + expected - actual
+           
+               -1
+               +0
+           
+                   at C:\Users\NVISEN\.codex\worktrees\block-content-folding\tessera_2\tests\e2e\block-content-folding.spec.ts:38:37
+               at ParityWorld.<anonymous> (C:\Users\NVISEN\.codex\worktrees\block-content-folding\tessera_2\tests\bdd\steps\block-content-folding.steps.ts:16:10)
+  9) Opaque and nontext content remain identifiable # tests\bdd\features\block-content-folding.feature:76
+       Then the individual folding acceptance suite passes # tests\bdd\steps\block-content-folding.steps.ts:15
+           AssertionError [ERR_ASSERTION]: 
+           Running 9 tests using 1 worker
+           
+             x  1 tests\e2e\block-content-folding.spec.ts:1:59 › short, long and multiline own content use distinct indicators without graph writes (6.8s)
+           [31mTesting stopped early after 1 maximum allowed failures.[39m
+           
+           
+             1) tests\e2e\block-content-folding.spec.ts:1:59 › short, long and multiline own content use distinct indicators without graph writes 
+           
+               Error: [2mexpect([22m[31mlocator[39m[2m).[22mtoHaveAttribute[2m([22m[32mexpected[39m[2m)[22m failed
+           
+               Locator: locator('[data-testid="block-row"][data-uuid="c6bb824c-a667-49b7-81b0-25edaec7ae0d"]').getByTestId('content-fold-toggle')
+               Expected: [32m"chevron-up"[39m
+               Timeout: 5000ms
+               Error: element(s) not found
+           
+               Call log:
+               [2m  - Expect "toHaveAttribute" with timeout 5000ms[22m
+               [2m  - waiting for locator('[data-testid="block-row"][data-uuid="c6bb824c-a667-49b7-81b0-25edaec7ae0d"]').getByTestId('content-fold-toggle')[22m
+           
+           
+                 36 |   const before = await snapshot(page);
+                 37 |   await expect(toggle(page, short!)).toHaveCount(0);
+               > 38 |   await expect(toggle(page, long!)).toHaveAttribute('data-indicator', 'chevron-up');
+                    |                                     ^
+                 39 |   await toggle(page, long!).click();
+                 40 |   await expect(toggle(page, long!)).toHaveAttribute('data-indicator', 'arrow-right');
+                 41 |   await expect(surface(page, long!)).toHaveAttribute('data-content-folded', 'true');
+                   at C:\Users\NVISEN\.codex\worktrees\block-content-folding\tessera_2\tests\e2e\block-content-folding.spec.ts:38:37
+           
+               Error Context: test-results\block-content-folding-shor-2c4b9-cators-without-graph-writes\error-context.md
+           
+               attachment #2: trace (application/zip) ─────────────────────────────────────────────────────────
+               test-results\block-content-folding-shor-2c4b9-cators-without-graph-writes\trace.zip
+               Usage:
+           
+                   pnpm exec playwright show-trace test-results\block-content-folding-shor-2c4b9-cators-without-graph-writes\trace.zip
+           
+               ────────────────────────────────────────────────────────────────────────────────────────────────
+           
+             1 failed
+               tests\e2e\block-content-folding.spec.ts:1:59 › short, long and multiline own content use distinct indicators without graph writes 
+             8 did not run
+             1 error was not a part of any test, see above for details
+           
+           (node:3740) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+           (Use `node --trace-warnings ...` to show where the warning was created)
+           (node:3740) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+           (Use `node --trace-warnings ...` to show where the warning was created)
+           
+           
+           1 !== 0
+           
+               + expected - actual
+           
+               -1
+               +0
+           
+                   at C:\Users\NVISEN\.codex\worktrees\block-content-folding\tessera_2\tests\e2e\block-content-folding.spec.ts:38:37
+               at ParityWorld.<anonymous> (C:\Users\NVISEN\.codex\worktrees\block-content-folding\tessera_2\tests\bdd\steps\block-content-folding.steps.ts:16:10)
+  10) Initial empty row is not silently removed # tests\bdd\features\block-content-folding.feature:85
+       Then the individual folding acceptance suite passes # tests\bdd\steps\block-content-folding.steps.ts:15
+           AssertionError [ERR_ASSERTION]: 
+           Running 9 tests using 1 worker
+           
+             x  1 tests\e2e\block-content-folding.spec.ts:1:59 › short, long and multiline own content use distinct indicators without graph writes (6.8s)
+           [31mTesting stopped early after 1 maximum allowed failures.[39m
+           
+           
+             1) tests\e2e\block-content-folding.spec.ts:1:59 › short, long and multiline own content use distinct indicators without graph writes 
+           
+               Error: [2mexpect([22m[31mlocator[39m[2m).[22mtoHaveAttribute[2m([22m[32mexpected[39m[2m)[22m failed
+           
+               Locator: locator('[data-testid="block-row"][data-uuid="c6bb824c-a667-49b7-81b0-25edaec7ae0d"]').getByTestId('content-fold-toggle')
+               Expected: [32m"chevron-up"[39m
+               Timeout: 5000ms
+               Error: element(s) not found
+           
+               Call log:
+               [2m  - Expect "toHaveAttribute" with timeout 5000ms[22m
+               [2m  - waiting for locator('[data-testid="block-row"][data-uuid="c6bb824c-a667-49b7-81b0-25edaec7ae0d"]').getByTestId('content-fold-toggle')[22m
+           
+           
+                 36 |   const before = await snapshot(page);
+                 37 |   await expect(toggle(page, short!)).toHaveCount(0);
+               > 38 |   await expect(toggle(page, long!)).toHaveAttribute('data-indicator', 'chevron-up');
+                    |                                     ^
+                 39 |   await toggle(page, long!).click();
+                 40 |   await expect(toggle(page, long!)).toHaveAttribute('data-indicator', 'arrow-right');
+                 41 |   await expect(surface(page, long!)).toHaveAttribute('data-content-folded', 'true');
+                   at C:\Users\NVISEN\.codex\worktrees\block-content-folding\tessera_2\tests\e2e\block-content-folding.spec.ts:38:37
+           
+               Error Context: test-results\block-content-folding-shor-2c4b9-cators-without-graph-writes\error-context.md
+           
+               attachment #2: trace (application/zip) ─────────────────────────────────────────────────────────
+               test-results\block-content-folding-shor-2c4b9-cators-without-graph-writes\trace.zip
+               Usage:
+           
+                   pnpm exec playwright show-trace test-results\block-content-folding-shor-2c4b9-cators-without-graph-writes\trace.zip
+           
+               ────────────────────────────────────────────────────────────────────────────────────────────────
+           
+             1 failed
+               tests\e2e\block-content-folding.spec.ts:1:59 › short, long and multiline own content use distinct indicators without graph writes 
+             8 did not run
+             1 error was not a part of any test, see above for details
+           
+           (node:3740) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+           (Use `node --trace-warnings ...` to show where the warning was created)
+           (node:3740) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+           (Use `node --trace-warnings ...` to show where the warning was created)
+           
+           
+           1 !== 0
+           
+               + expected - actual
+           
+               -1
+               +0
+           
+                   at C:\Users\NVISEN\.codex\worktrees\block-content-folding\tessera_2\tests\e2e\block-content-folding.spec.ts:38:37
+               at ParityWorld.<anonymous> (C:\Users\NVISEN\.codex\worktrees\block-content-folding\tessera_2\tests\bdd\steps\block-content-folding.steps.ts:16:10)
+  11) Markup stays inert in the compact surface # tests\bdd\features\block-content-folding.feature:94
+       Then the individual folding acceptance suite passes # tests\bdd\steps\block-content-folding.steps.ts:15
+           AssertionError [ERR_ASSERTION]: 
+           Running 9 tests using 1 worker
+           
+             x  1 tests\e2e\block-content-folding.spec.ts:1:59 › short, long and multiline own content use distinct indicators without graph writes (6.8s)
+           [31mTesting stopped early after 1 maximum allowed failures.[39m
+           
+           
+             1) tests\e2e\block-content-folding.spec.ts:1:59 › short, long and multiline own content use distinct indicators without graph writes 
+           
+               Error: [2mexpect([22m[31mlocator[39m[2m).[22mtoHaveAttribute[2m([22m[32mexpected[39m[2m)[22m failed
+           
+               Locator: locator('[data-testid="block-row"][data-uuid="c6bb824c-a667-49b7-81b0-25edaec7ae0d"]').getByTestId('content-fold-toggle')
+               Expected: [32m"chevron-up"[39m
+               Timeout: 5000ms
+               Error: element(s) not found
+           
+               Call log:
+               [2m  - Expect "toHaveAttribute" with timeout 5000ms[22m
+               [2m  - waiting for locator('[data-testid="block-row"][data-uuid="c6bb824c-a667-49b7-81b0-25edaec7ae0d"]').getByTestId('content-fold-toggle')[22m
+           
+           
+                 36 |   const before = await snapshot(page);
+                 37 |   await expect(toggle(page, short!)).toHaveCount(0);
+               > 38 |   await expect(toggle(page, long!)).toHaveAttribute('data-indicator', 'chevron-up');
+                    |                                     ^
+                 39 |   await toggle(page, long!).click();
+                 40 |   await expect(toggle(page, long!)).toHaveAttribute('data-indicator', 'arrow-right');
+                 41 |   await expect(surface(page, long!)).toHaveAttribute('data-content-folded', 'true');
+                   at C:\Users\NVISEN\.codex\worktrees\block-content-folding\tessera_2\tests\e2e\block-content-folding.spec.ts:38:37
+           
+               Error Context: test-results\block-content-folding-shor-2c4b9-cators-without-graph-writes\error-context.md
+           
+               attachment #2: trace (application/zip) ─────────────────────────────────────────────────────────
+               test-results\block-content-folding-shor-2c4b9-cators-without-graph-writes\trace.zip
+               Usage:
+           
+                   pnpm exec playwright show-trace test-results\block-content-folding-shor-2c4b9-cators-without-graph-writes\trace.zip
+           
+               ────────────────────────────────────────────────────────────────────────────────────────────────
+           
+             1 failed
+               tests\e2e\block-content-folding.spec.ts:1:59 › short, long and multiline own content use distinct indicators without graph writes 
+             8 did not run
+             1 error was not a part of any test, see above for details
+           
+           (node:3740) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+           (Use `node --trace-warnings ...` to show where the warning was created)
+           (node:3740) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+           (Use `node --trace-warnings ...` to show where the warning was created)
+           
+           
+           1 !== 0
+           
+               + expected - actual
+           
+               -1
+               +0
+           
+                   at C:\Users\NVISEN\.codex\worktrees\block-content-folding\tessera_2\tests\e2e\block-content-folding.spec.ts:38:37
+               at ParityWorld.<anonymous> (C:\Users\NVISEN\.codex\worktrees\block-content-folding\tessera_2\tests\bdd\steps\block-content-folding.steps.ts:16:10)
+  12) Pointer expansion does not open the editor # tests\bdd\features\block-content-folding.feature:102
+       Then the individual folding acceptance suite passes # tests\bdd\steps\block-content-folding.steps.ts:15
+           AssertionError [ERR_ASSERTION]: 
+           Running 9 tests using 1 worker
+           
+             x  1 tests\e2e\block-content-folding.spec.ts:1:59 › short, long and multiline own content use distinct indicators without graph writes (6.8s)
+           [31mTesting stopped early after 1 maximum allowed failures.[39m
+           
+           
+             1) tests\e2e\block-content-folding.spec.ts:1:59 › short, long and multiline own content use distinct indicators without graph writes 
+           
+               Error: [2mexpect([22m[31mlocator[39m[2m).[22mtoHaveAttribute[2m([22m[32mexpected[39m[2m)[22m failed
+           
+               Locator: locator('[data-testid="block-row"][data-uuid="c6bb824c-a667-49b7-81b0-25edaec7ae0d"]').getByTestId('content-fold-toggle')
+               Expected: [32m"chevron-up"[39m
+               Timeout: 5000ms
+               Error: element(s) not found
+           
+               Call log:
+               [2m  - Expect "toHaveAttribute" with timeout 5000ms[22m
+               [2m  - waiting for locator('[data-testid="block-row"][data-uuid="c6bb824c-a667-49b7-81b0-25edaec7ae0d"]').getByTestId('content-fold-toggle')[22m
+           
+           
+                 36 |   const before = await snapshot(page);
+                 37 |   await expect(toggle(page, short!)).toHaveCount(0);
+               > 38 |   await expect(toggle(page, long!)).toHaveAttribute('data-indicator', 'chevron-up');
+                    |                                     ^
+                 39 |   await toggle(page, long!).click();
+                 40 |   await expect(toggle(page, long!)).toHaveAttribute('data-indicator', 'arrow-right');
+                 41 |   await expect(surface(page, long!)).toHaveAttribute('data-content-folded', 'true');
+                   at C:\Users\NVISEN\.codex\worktrees\block-content-folding\tessera_2\tests\e2e\block-content-folding.spec.ts:38:37
+           
+               Error Context: test-results\block-content-folding-shor-2c4b9-cators-without-graph-writes\error-context.md
+           
+               attachment #2: trace (application/zip) ─────────────────────────────────────────────────────────
+               test-results\block-content-folding-shor-2c4b9-cators-without-graph-writes\trace.zip
+               Usage:
+           
+                   pnpm exec playwright show-trace test-results\block-content-folding-shor-2c4b9-cators-without-graph-writes\trace.zip
+           
+               ────────────────────────────────────────────────────────────────────────────────────────────────
+           
+             1 failed
+               tests\e2e\block-content-folding.spec.ts:1:59 › short, long and multiline own content use distinct indicators without graph writes 
+             8 did not run
+             1 error was not a part of any test, see above for details
+           
+           (node:3740) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+           (Use `node --trace-warnings ...` to show where the warning was created)
+           (node:3740) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+           (Use `node --trace-warnings ...` to show where the warning was created)
+           
+           
+           1 !== 0
+           
+               + expected - actual
+           
+               -1
+               +0
+           
+                   at C:\Users\NVISEN\.codex\worktrees\block-content-folding\tessera_2\tests\e2e\block-content-folding.spec.ts:38:37
+               at ParityWorld.<anonymous> (C:\Users\NVISEN\.codex\worktrees\block-content-folding\tessera_2\tests\bdd\steps\block-content-folding.steps.ts:16:10)
+  13) Keyboard activation targets the same button # tests\bdd\features\block-content-folding.feature:111
+       Then the individual folding acceptance suite passes # tests\bdd\steps\block-content-folding.steps.ts:15
+           AssertionError [ERR_ASSERTION]: 
+           Running 9 tests using 1 worker
+           
+             x  1 tests\e2e\block-content-folding.spec.ts:1:59 › short, long and multiline own content use distinct indicators without graph writes (6.8s)
+           [31mTesting stopped early after 1 maximum allowed failures.[39m
+           
+           
+             1) tests\e2e\block-content-folding.spec.ts:1:59 › short, long and multiline own content use distinct indicators without graph writes 
+           
+               Error: [2mexpect([22m[31mlocator[39m[2m).[22mtoHaveAttribute[2m([22m[32mexpected[39m[2m)[22m failed
+           
+               Locator: locator('[data-testid="block-row"][data-uuid="c6bb824c-a667-49b7-81b0-25edaec7ae0d"]').getByTestId('content-fold-toggle')
+               Expected: [32m"chevron-up"[39m
+               Timeout: 5000ms
+               Error: element(s) not found
+           
+               Call log:
+               [2m  - Expect "toHaveAttribute" with timeout 5000ms[22m
+               [2m  - waiting for locator('[data-testid="block-row"][data-uuid="c6bb824c-a667-49b7-81b0-25edaec7ae0d"]').getByTestId('content-fold-toggle')[22m
+           
+           
+                 36 |   const before = await snapshot(page);
+                 37 |   await expect(toggle(page, short!)).toHaveCount(0);
+               > 38 |   await expect(toggle(page, long!)).toHaveAttribute('data-indicator', 'chevron-up');
+                    |                                     ^
+                 39 |   await toggle(page, long!).click();
+                 40 |   await expect(toggle(page, long!)).toHaveAttribute('data-indicator', 'arrow-right');
+                 41 |   await expect(surface(page, long!)).toHaveAttribute('data-content-folded', 'true');
+                   at C:\Users\NVISEN\.codex\worktrees\block-content-folding\tessera_2\tests\e2e\block-content-folding.spec.ts:38:37
+           
+               Error Context: test-results\block-content-folding-shor-2c4b9-cators-without-graph-writes\error-context.md
+           
+               attachment #2: trace (application/zip) ─────────────────────────────────────────────────────────
+               test-results\block-content-folding-shor-2c4b9-cators-without-graph-writes\trace.zip
+               Usage:
+           
+                   pnpm exec playwright show-trace test-results\block-content-folding-shor-2c4b9-cators-without-graph-writes\trace.zip
+           
+               ────────────────────────────────────────────────────────────────────────────────────────────────
+           
+             1 failed
+               tests\e2e\block-content-folding.spec.ts:1:59 › short, long and multiline own content use distinct indicators without graph writes 
+             8 did not run
+             1 error was not a part of any test, see above for details
+           
+           (node:3740) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+           (Use `node --trace-warnings ...` to show where the warning was created)
+           (node:3740) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+           (Use `node --trace-warnings ...` to show where the warning was created)
+           
+           
+           1 !== 0
+           
+               + expected - actual
+           
+               -1
+               +0
+           
+                   at C:\Users\NVISEN\.codex\worktrees\block-content-folding\tessera_2\tests\e2e\block-content-folding.spec.ts:38:37
+               at ParityWorld.<anonymous> (C:\Users\NVISEN\.codex\worktrees\block-content-folding\tessera_2\tests\bdd\steps\block-content-folding.steps.ts:16:10)
+  14) Editing without the menu has no folding button # tests\bdd\features\block-content-folding.feature:120
+       Then the individual folding acceptance suite passes # tests\bdd\steps\block-content-folding.steps.ts:15
+           AssertionError [ERR_ASSERTION]: 
+           Running 9 tests using 1 worker
+           
+             x  1 tests\e2e\block-content-folding.spec.ts:1:59 › short, long and multiline own content use distinct indicators without graph writes (6.8s)
+           [31mTesting stopped early after 1 maximum allowed failures.[39m
+           
+           
+             1) tests\e2e\block-content-folding.spec.ts:1:59 › short, long and multiline own content use distinct indicators without graph writes 
+           
+               Error: [2mexpect([22m[31mlocator[39m[2m).[22mtoHaveAttribute[2m([22m[32mexpected[39m[2m)[22m failed
+           
+               Locator: locator('[data-testid="block-row"][data-uuid="c6bb824c-a667-49b7-81b0-25edaec7ae0d"]').getByTestId('content-fold-toggle')
+               Expected: [32m"chevron-up"[39m
+               Timeout: 5000ms
+               Error: element(s) not found
+           
+               Call log:
+               [2m  - Expect "toHaveAttribute" with timeout 5000ms[22m
+               [2m  - waiting for locator('[data-testid="block-row"][data-uuid="c6bb824c-a667-49b7-81b0-25edaec7ae0d"]').getByTestId('content-fold-toggle')[22m
+           
+           
+                 36 |   const before = await snapshot(page);
+                 37 |   await expect(toggle(page, short!)).toHaveCount(0);
+               > 38 |   await expect(toggle(page, long!)).toHaveAttribute('data-indicator', 'chevron-up');
+                    |                                     ^
+                 39 |   await toggle(page, long!).click();
+                 40 |   await expect(toggle(page, long!)).toHaveAttribute('data-indicator', 'arrow-right');
+                 41 |   await expect(surface(page, long!)).toHaveAttribute('data-content-folded', 'true');
+                   at C:\Users\NVISEN\.codex\worktrees\block-content-folding\tessera_2\tests\e2e\block-content-folding.spec.ts:38:37
+           
+               Error Context: test-results\block-content-folding-shor-2c4b9-cators-without-graph-writes\error-context.md
+           
+               attachment #2: trace (application/zip) ─────────────────────────────────────────────────────────
+               test-results\block-content-folding-shor-2c4b9-cators-without-graph-writes\trace.zip
+               Usage:
+           
+                   pnpm exec playwright show-trace test-results\block-content-folding-shor-2c4b9-cators-without-graph-writes\trace.zip
+           
+               ────────────────────────────────────────────────────────────────────────────────────────────────
+           
+             1 failed
+               tests\e2e\block-content-folding.spec.ts:1:59 › short, long and multiline own content use distinct indicators without graph writes 
+             8 did not run
+             1 error was not a part of any test, see above for details
+           
+           (node:3740) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+           (Use `node --trace-warnings ...` to show where the warning was created)
+           (node:3740) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+           (Use `node --trace-warnings ...` to show where the warning was created)
+           
+           
+           1 !== 0
+           
+               + expected - actual
+           
+               -1
+               +0
+           
+                   at C:\Users\NVISEN\.codex\worktrees\block-content-folding\tessera_2\tests\e2e\block-content-folding.spec.ts:38:37
+               at ParityWorld.<anonymous> (C:\Users\NVISEN\.codex\worktrees\block-content-folding\tessera_2\tests\bdd\steps\block-content-folding.steps.ts:16:10)
+  15) Opening the menu preserves the full editing surface # tests\bdd\features\block-content-folding.feature:129
+       Then the individual folding acceptance suite passes # tests\bdd\steps\block-content-folding.steps.ts:15
+           AssertionError [ERR_ASSERTION]: 
+           Running 9 tests using 1 worker
+           
+             x  1 tests\e2e\block-content-folding.spec.ts:1:59 › short, long and multiline own content use distinct indicators without graph writes (6.8s)
+           [31mTesting stopped early after 1 maximum allowed failures.[39m
+           
+           
+             1) tests\e2e\block-content-folding.spec.ts:1:59 › short, long and multiline own content use distinct indicators without graph writes 
+           
+               Error: [2mexpect([22m[31mlocator[39m[2m).[22mtoHaveAttribute[2m([22m[32mexpected[39m[2m)[22m failed
+           
+               Locator: locator('[data-testid="block-row"][data-uuid="c6bb824c-a667-49b7-81b0-25edaec7ae0d"]').getByTestId('content-fold-toggle')
+               Expected: [32m"chevron-up"[39m
+               Timeout: 5000ms
+               Error: element(s) not found
+           
+               Call log:
+               [2m  - Expect "toHaveAttribute" with timeout 5000ms[22m
+               [2m  - waiting for locator('[data-testid="block-row"][data-uuid="c6bb824c-a667-49b7-81b0-25edaec7ae0d"]').getByTestId('content-fold-toggle')[22m
+           
+           
+                 36 |   const before = await snapshot(page);
+                 37 |   await expect(toggle(page, short!)).toHaveCount(0);
+               > 38 |   await expect(toggle(page, long!)).toHaveAttribute('data-indicator', 'chevron-up');
+                    |                                     ^
+                 39 |   await toggle(page, long!).click();
+                 40 |   await expect(toggle(page, long!)).toHaveAttribute('data-indicator', 'arrow-right');
+                 41 |   await expect(surface(page, long!)).toHaveAttribute('data-content-folded', 'true');
+                   at C:\Users\NVISEN\.codex\worktrees\block-content-folding\tessera_2\tests\e2e\block-content-folding.spec.ts:38:37
+           
+               Error Context: test-results\block-content-folding-shor-2c4b9-cators-without-graph-writes\error-context.md
+           
+               attachment #2: trace (application/zip) ─────────────────────────────────────────────────────────
+               test-results\block-content-folding-shor-2c4b9-cators-without-graph-writes\trace.zip
+               Usage:
+           
+                   pnpm exec playwright show-trace test-results\block-content-folding-shor-2c4b9-cators-without-graph-writes\trace.zip
+           
+               ────────────────────────────────────────────────────────────────────────────────────────────────
+           
+             1 failed
+               tests\e2e\block-content-folding.spec.ts:1:59 › short, long and multiline own content use distinct indicators without graph writes 
+             8 did not run
+             1 error was not a part of any test, see above for details
+           
+           (node:3740) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+           (Use `node --trace-warnings ...` to show where the warning was created)
+           (node:3740) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+           (Use `node --trace-warnings ...` to show where the warning was created)
+           
+           
+           1 !== 0
+           
+               + expected - actual
+           
+               -1
+               +0
+           
+                   at C:\Users\NVISEN\.codex\worktrees\block-content-folding\tessera_2\tests\e2e\block-content-folding.spec.ts:38:37
+               at ParityWorld.<anonymous> (C:\Users\NVISEN\.codex\worktrees\block-content-folding\tessera_2\tests\bdd\steps\block-content-folding.steps.ts:16:10)
+  16) Closing the menu does not end the expansion override # tests\bdd\features\block-content-folding.feature:139
+       Then the individual folding acceptance suite passes # tests\bdd\steps\block-content-folding.steps.ts:15
+           AssertionError [ERR_ASSERTION]: 
+           Running 9 tests using 1 worker
+           
+             x  1 tests\e2e\block-content-folding.spec.ts:1:59 › short, long and multiline own content use distinct indicators without graph writes (6.8s)
+           [31mTesting stopped early after 1 maximum allowed failures.[39m
+           
+           
+             1) tests\e2e\block-content-folding.spec.ts:1:59 › short, long and multiline own content use distinct indicators without graph writes 
+           
+               Error: [2mexpect([22m[31mlocator[39m[2m).[22mtoHaveAttribute[2m([22m[32mexpected[39m[2m)[22m failed
+           
+               Locator: locator('[data-testid="block-row"][data-uuid="c6bb824c-a667-49b7-81b0-25edaec7ae0d"]').getByTestId('content-fold-toggle')
+               Expected: [32m"chevron-up"[39m
+               Timeout: 5000ms
+               Error: element(s) not found
+           
+               Call log:
+               [2m  - Expect "toHaveAttribute" with timeout 5000ms[22m
+               [2m  - waiting for locator('[data-testid="block-row"][data-uuid="c6bb824c-a667-49b7-81b0-25edaec7ae0d"]').getByTestId('content-fold-toggle')[22m
+           
+           
+                 36 |   const before = await snapshot(page);
+                 37 |   await expect(toggle(page, short!)).toHaveCount(0);
+               > 38 |   await expect(toggle(page, long!)).toHaveAttribute('data-indicator', 'chevron-up');
+                    |                                     ^
+                 39 |   await toggle(page, long!).click();
+                 40 |   await expect(toggle(page, long!)).toHaveAttribute('data-indicator', 'arrow-right');
+                 41 |   await expect(surface(page, long!)).toHaveAttribute('data-content-folded', 'true');
+                   at C:\Users\NVISEN\.codex\worktrees\block-content-folding\tessera_2\tests\e2e\block-content-folding.spec.ts:38:37
+           
+               Error Context: test-results\block-content-folding-shor-2c4b9-cators-without-graph-writes\error-context.md
+           
+               attachment #2: trace (application/zip) ─────────────────────────────────────────────────────────
+               test-results\block-content-folding-shor-2c4b9-cators-without-graph-writes\trace.zip
+               Usage:
+           
+                   pnpm exec playwright show-trace test-results\block-content-folding-shor-2c4b9-cators-without-graph-writes\trace.zip
+           
+               ────────────────────────────────────────────────────────────────────────────────────────────────
+           
+             1 failed
+               tests\e2e\block-content-folding.spec.ts:1:59 › short, long and multiline own content use distinct indicators without graph writes 
+             8 did not run
+             1 error was not a part of any test, see above for details
+           
+           (node:3740) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+           (Use `node --trace-warnings ...` to show where the warning was created)
+           (node:3740) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+           (Use `node --trace-warnings ...` to show where the warning was created)
+           
+           
+           1 !== 0
+           
+               + expected - actual
+           
+               -1
+               +0
+           
+                   at C:\Users\NVISEN\.codex\worktrees\block-content-folding\tessera_2\tests\e2e\block-content-folding.spec.ts:38:37
+               at ParityWorld.<anonymous> (C:\Users\NVISEN\.codex\worktrees\block-content-folding\tessera_2\tests\bdd\steps\block-content-folding.steps.ts:16:10)
+  17) Leaving editing closes the menu and restores the content control # tests\bdd\features\block-content-folding.feature:148
+       Then the individual folding acceptance suite passes # tests\bdd\steps\block-content-folding.steps.ts:15
+           AssertionError [ERR_ASSERTION]: 
+           Running 9 tests using 1 worker
+           
+             x  1 tests\e2e\block-content-folding.spec.ts:1:59 › short, long and multiline own content use distinct indicators without graph writes (6.8s)
+           [31mTesting stopped early after 1 maximum allowed failures.[39m
+           
+           
+             1) tests\e2e\block-content-folding.spec.ts:1:59 › short, long and multiline own content use distinct indicators without graph writes 
+           
+               Error: [2mexpect([22m[31mlocator[39m[2m).[22mtoHaveAttribute[2m([22m[32mexpected[39m[2m)[22m failed
+           
+               Locator: locator('[data-testid="block-row"][data-uuid="c6bb824c-a667-49b7-81b0-25edaec7ae0d"]').getByTestId('content-fold-toggle')
+               Expected: [32m"chevron-up"[39m
+               Timeout: 5000ms
+               Error: element(s) not found
+           
+               Call log:
+               [2m  - Expect "toHaveAttribute" with timeout 5000ms[22m
+               [2m  - waiting for locator('[data-testid="block-row"][data-uuid="c6bb824c-a667-49b7-81b0-25edaec7ae0d"]').getByTestId('content-fold-toggle')[22m
+           
+           
+                 36 |   const before = await snapshot(page);
+                 37 |   await expect(toggle(page, short!)).toHaveCount(0);
+               > 38 |   await expect(toggle(page, long!)).toHaveAttribute('data-indicator', 'chevron-up');
+                    |                                     ^
+                 39 |   await toggle(page, long!).click();
+                 40 |   await expect(toggle(page, long!)).toHaveAttribute('data-indicator', 'arrow-right');
+                 41 |   await expect(surface(page, long!)).toHaveAttribute('data-content-folded', 'true');
+                   at C:\Users\NVISEN\.codex\worktrees\block-content-folding\tessera_2\tests\e2e\block-content-folding.spec.ts:38:37
+           
+               Error Context: test-results\block-content-folding-shor-2c4b9-cators-without-graph-writes\error-context.md
+           
+               attachment #2: trace (application/zip) ─────────────────────────────────────────────────────────
+               test-results\block-content-folding-shor-2c4b9-cators-without-graph-writes\trace.zip
+               Usage:
+           
+                   pnpm exec playwright show-trace test-results\block-content-folding-shor-2c4b9-cators-without-graph-writes\trace.zip
+           
+               ────────────────────────────────────────────────────────────────────────────────────────────────
+           
+             1 failed
+               tests\e2e\block-content-folding.spec.ts:1:59 › short, long and multiline own content use distinct indicators without graph writes 
+             8 did not run
+             1 error was not a part of any test, see above for details
+           
+           (node:3740) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+           (Use `node --trace-warnings ...` to show where the warning was created)
+           (node:3740) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+           (Use `node --trace-warnings ...` to show where the warning was created)
+           
+           
+           1 !== 0
+           
+               + expected - actual
+           
+               -1
+               +0
+           
+                   at C:\Users\NVISEN\.codex\worktrees\block-content-folding\tessera_2\tests\e2e\block-content-folding.spec.ts:38:37
+               at ParityWorld.<anonymous> (C:\Users\NVISEN\.codex\worktrees\block-content-folding\tessera_2\tests\bdd\steps\block-content-folding.steps.ts:16:10)
+  18) One selected parent toggles only its own content # tests\bdd\features\block-content-folding.feature:157
+       Then the individual folding acceptance suite passes # tests\bdd\steps\block-content-folding.steps.ts:15
+           AssertionError [ERR_ASSERTION]: 
+           Running 9 tests using 1 worker
+           
+             x  1 tests\e2e\block-content-folding.spec.ts:1:59 › short, long and multiline own content use distinct indicators without graph writes (6.8s)
+           [31mTesting stopped early after 1 maximum allowed failures.[39m
+           
+           
+             1) tests\e2e\block-content-folding.spec.ts:1:59 › short, long and multiline own content use distinct indicators without graph writes 
+           
+               Error: [2mexpect([22m[31mlocator[39m[2m).[22mtoHaveAttribute[2m([22m[32mexpected[39m[2m)[22m failed
+           
+               Locator: locator('[data-testid="block-row"][data-uuid="c6bb824c-a667-49b7-81b0-25edaec7ae0d"]').getByTestId('content-fold-toggle')
+               Expected: [32m"chevron-up"[39m
+               Timeout: 5000ms
+               Error: element(s) not found
+           
+               Call log:
+               [2m  - Expect "toHaveAttribute" with timeout 5000ms[22m
+               [2m  - waiting for locator('[data-testid="block-row"][data-uuid="c6bb824c-a667-49b7-81b0-25edaec7ae0d"]').getByTestId('content-fold-toggle')[22m
+           
+           
+                 36 |   const before = await snapshot(page);
+                 37 |   await expect(toggle(page, short!)).toHaveCount(0);
+               > 38 |   await expect(toggle(page, long!)).toHaveAttribute('data-indicator', 'chevron-up');
+                    |                                     ^
+                 39 |   await toggle(page, long!).click();
+                 40 |   await expect(toggle(page, long!)).toHaveAttribute('data-indicator', 'arrow-right');
+                 41 |   await expect(surface(page, long!)).toHaveAttribute('data-content-folded', 'true');
+                   at C:\Users\NVISEN\.codex\worktrees\block-content-folding\tessera_2\tests\e2e\block-content-folding.spec.ts:38:37
+           
+               Error Context: test-results\block-content-folding-shor-2c4b9-cators-without-graph-writes\error-context.md
+           
+               attachment #2: trace (application/zip) ─────────────────────────────────────────────────────────
+               test-results\block-content-folding-shor-2c4b9-cators-without-graph-writes\trace.zip
+               Usage:
+           
+                   pnpm exec playwright show-trace test-results\block-content-folding-shor-2c4b9-cators-without-graph-writes\trace.zip
+           
+               ────────────────────────────────────────────────────────────────────────────────────────────────
+           
+             1 failed
+               tests\e2e\block-content-folding.spec.ts:1:59 › short, long and multiline own content use distinct indicators without graph writes 
+             8 did not run
+             1 error was not a part of any test, see above for details
+           
+           (node:3740) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+           (Use `node --trace-warnings ...` to show where the warning was created)
+           (node:3740) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+           (Use `node --trace-warnings ...` to show where the warning was created)
+           
+           
+           1 !== 0
+           
+               + expected - actual
+           
+               -1
+               +0
+           
+                   at C:\Users\NVISEN\.codex\worktrees\block-content-folding\tessera_2\tests\e2e\block-content-folding.spec.ts:38:37
+               at ParityWorld.<anonymous> (C:\Users\NVISEN\.codex\worktrees\block-content-folding\tessera_2\tests\bdd\steps\block-content-folding.steps.ts:16:10)
+  19) Editing and ambiguous selection do not receive the view shortcut # tests\bdd\features\block-content-folding.feature:166
+       Then the individual folding acceptance suite passes # tests\bdd\steps\block-content-folding.steps.ts:15
+           AssertionError [ERR_ASSERTION]: 
+           Running 9 tests using 1 worker
+           
+             x  1 tests\e2e\block-content-folding.spec.ts:1:59 › short, long and multiline own content use distinct indicators without graph writes (6.8s)
+           [31mTesting stopped early after 1 maximum allowed failures.[39m
+           
+           
+             1) tests\e2e\block-content-folding.spec.ts:1:59 › short, long and multiline own content use distinct indicators without graph writes 
+           
+               Error: [2mexpect([22m[31mlocator[39m[2m).[22mtoHaveAttribute[2m([22m[32mexpected[39m[2m)[22m failed
+           
+               Locator: locator('[data-testid="block-row"][data-uuid="c6bb824c-a667-49b7-81b0-25edaec7ae0d"]').getByTestId('content-fold-toggle')
+               Expected: [32m"chevron-up"[39m
+               Timeout: 5000ms
+               Error: element(s) not found
+           
+               Call log:
+               [2m  - Expect "toHaveAttribute" with timeout 5000ms[22m
+               [2m  - waiting for locator('[data-testid="block-row"][data-uuid="c6bb824c-a667-49b7-81b0-25edaec7ae0d"]').getByTestId('content-fold-toggle')[22m
+           
+           
+                 36 |   const before = await snapshot(page);
+                 37 |   await expect(toggle(page, short!)).toHaveCount(0);
+               > 38 |   await expect(toggle(page, long!)).toHaveAttribute('data-indicator', 'chevron-up');
+                    |                                     ^
+                 39 |   await toggle(page, long!).click();
+                 40 |   await expect(toggle(page, long!)).toHaveAttribute('data-indicator', 'arrow-right');
+                 41 |   await expect(surface(page, long!)).toHaveAttribute('data-content-folded', 'true');
+                   at C:\Users\NVISEN\.codex\worktrees\block-content-folding\tessera_2\tests\e2e\block-content-folding.spec.ts:38:37
+           
+               Error Context: test-results\block-content-folding-shor-2c4b9-cators-without-graph-writes\error-context.md
+           
+               attachment #2: trace (application/zip) ─────────────────────────────────────────────────────────
+               test-results\block-content-folding-shor-2c4b9-cators-without-graph-writes\trace.zip
+               Usage:
+           
+                   pnpm exec playwright show-trace test-results\block-content-folding-shor-2c4b9-cators-without-graph-writes\trace.zip
+           
+               ────────────────────────────────────────────────────────────────────────────────────────────────
+           
+             1 failed
+               tests\e2e\block-content-folding.spec.ts:1:59 › short, long and multiline own content use distinct indicators without graph writes 
+             8 did not run
+             1 error was not a part of any test, see above for details
+           
+           (node:3740) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+           (Use `node --trace-warnings ...` to show where the warning was created)
+           (node:3740) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+           (Use `node --trace-warnings ...` to show where the warning was created)
+           
+           
+           1 !== 0
+           
+               + expected - actual
+           
+               -1
+               +0
+           
+                   at C:\Users\NVISEN\.codex\worktrees\block-content-folding\tessera_2\tests\e2e\block-content-folding.spec.ts:38:37
+               at ParityWorld.<anonymous> (C:\Users\NVISEN\.codex\worktrees\block-content-folding\tessera_2\tests\bdd\steps\block-content-folding.steps.ts:16:10)
+  20) A folded block opens fully for editing and folds back afterwards # tests\bdd\features\block-content-folding.feature:175
+       Then the individual folding acceptance suite passes # tests\bdd\steps\block-content-folding.steps.ts:15
+           AssertionError [ERR_ASSERTION]: 
+           Running 9 tests using 1 worker
+           
+             x  1 tests\e2e\block-content-folding.spec.ts:1:59 › short, long and multiline own content use distinct indicators without graph writes (6.8s)
+           [31mTesting stopped early after 1 maximum allowed failures.[39m
+           
+           
+             1) tests\e2e\block-content-folding.spec.ts:1:59 › short, long and multiline own content use distinct indicators without graph writes 
+           
+               Error: [2mexpect([22m[31mlocator[39m[2m).[22mtoHaveAttribute[2m([22m[32mexpected[39m[2m)[22m failed
+           
+               Locator: locator('[data-testid="block-row"][data-uuid="c6bb824c-a667-49b7-81b0-25edaec7ae0d"]').getByTestId('content-fold-toggle')
+               Expected: [32m"chevron-up"[39m
+               Timeout: 5000ms
+               Error: element(s) not found
+           
+               Call log:
+               [2m  - Expect "toHaveAttribute" with timeout 5000ms[22m
+               [2m  - waiting for locator('[data-testid="block-row"][data-uuid="c6bb824c-a667-49b7-81b0-25edaec7ae0d"]').getByTestId('content-fold-toggle')[22m
+           
+           
+                 36 |   const before = await snapshot(page);
+                 37 |   await expect(toggle(page, short!)).toHaveCount(0);
+               > 38 |   await expect(toggle(page, long!)).toHaveAttribute('data-indicator', 'chevron-up');
+                    |                                     ^
+                 39 |   await toggle(page, long!).click();
+                 40 |   await expect(toggle(page, long!)).toHaveAttribute('data-indicator', 'arrow-right');
+                 41 |   await expect(surface(page, long!)).toHaveAttribute('data-content-folded', 'true');
+                   at C:\Users\NVISEN\.codex\worktrees\block-content-folding\tessera_2\tests\e2e\block-content-folding.spec.ts:38:37
+           
+               Error Context: test-results\block-content-folding-shor-2c4b9-cators-without-graph-writes\error-context.md
+           
+               attachment #2: trace (application/zip) ─────────────────────────────────────────────────────────
+               test-results\block-content-folding-shor-2c4b9-cators-without-graph-writes\trace.zip
+               Usage:
+           
+                   pnpm exec playwright show-trace test-results\block-content-folding-shor-2c4b9-cators-without-graph-writes\trace.zip
+           
+               ────────────────────────────────────────────────────────────────────────────────────────────────
+           
+             1 failed
+               tests\e2e\block-content-folding.spec.ts:1:59 › short, long and multiline own content use distinct indicators without graph writes 
+             8 did not run
+             1 error was not a part of any test, see above for details
+           
+           (node:3740) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+           (Use `node --trace-warnings ...` to show where the warning was created)
+           (node:3740) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+           (Use `node --trace-warnings ...` to show where the warning was created)
+           
+           
+           1 !== 0
+           
+               + expected - actual
+           
+               -1
+               +0
+           
+                   at C:\Users\NVISEN\.codex\worktrees\block-content-folding\tessera_2\tests\e2e\block-content-folding.spec.ts:38:37
+               at ParityWorld.<anonymous> (C:\Users\NVISEN\.codex\worktrees\block-content-folding\tessera_2\tests\bdd\steps\block-content-folding.steps.ts:16:10)
+  21) Autosave does not refold the editor # tests\bdd\features\block-content-folding.feature:185
+       Then the individual folding acceptance suite passes # tests\bdd\steps\block-content-folding.steps.ts:15
+           AssertionError [ERR_ASSERTION]: 
+           Running 9 tests using 1 worker
+           
+             x  1 tests\e2e\block-content-folding.spec.ts:1:59 › short, long and multiline own content use distinct indicators without graph writes (6.8s)
+           [31mTesting stopped early after 1 maximum allowed failures.[39m
+           
+           
+             1) tests\e2e\block-content-folding.spec.ts:1:59 › short, long and multiline own content use distinct indicators without graph writes 
+           
+               Error: [2mexpect([22m[31mlocator[39m[2m).[22mtoHaveAttribute[2m([22m[32mexpected[39m[2m)[22m failed
+           
+               Locator: locator('[data-testid="block-row"][data-uuid="c6bb824c-a667-49b7-81b0-25edaec7ae0d"]').getByTestId('content-fold-toggle')
+               Expected: [32m"chevron-up"[39m
+               Timeout: 5000ms
+               Error: element(s) not found
+           
+               Call log:
+               [2m  - Expect "toHaveAttribute" with timeout 5000ms[22m
+               [2m  - waiting for locator('[data-testid="block-row"][data-uuid="c6bb824c-a667-49b7-81b0-25edaec7ae0d"]').getByTestId('content-fold-toggle')[22m
+           
+           
+                 36 |   const before = await snapshot(page);
+                 37 |   await expect(toggle(page, short!)).toHaveCount(0);
+               > 38 |   await expect(toggle(page, long!)).toHaveAttribute('data-indicator', 'chevron-up');
+                    |                                     ^
+                 39 |   await toggle(page, long!).click();
+                 40 |   await expect(toggle(page, long!)).toHaveAttribute('data-indicator', 'arrow-right');
+                 41 |   await expect(surface(page, long!)).toHaveAttribute('data-content-folded', 'true');
+                   at C:\Users\NVISEN\.codex\worktrees\block-content-folding\tessera_2\tests\e2e\block-content-folding.spec.ts:38:37
+           
+               Error Context: test-results\block-content-folding-shor-2c4b9-cators-without-graph-writes\error-context.md
+           
+               attachment #2: trace (application/zip) ─────────────────────────────────────────────────────────
+               test-results\block-content-folding-shor-2c4b9-cators-without-graph-writes\trace.zip
+               Usage:
+           
+                   pnpm exec playwright show-trace test-results\block-content-folding-shor-2c4b9-cators-without-graph-writes\trace.zip
+           
+               ────────────────────────────────────────────────────────────────────────────────────────────────
+           
+             1 failed
+               tests\e2e\block-content-folding.spec.ts:1:59 › short, long and multiline own content use distinct indicators without graph writes 
+             8 did not run
+             1 error was not a part of any test, see above for details
+           
+           (node:3740) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+           (Use `node --trace-warnings ...` to show where the warning was created)
+           (node:3740) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+           (Use `node --trace-warnings ...` to show where the warning was created)
+           
+           
+           1 !== 0
+           
+               + expected - actual
+           
+               -1
+               +0
+           
+                   at C:\Users\NVISEN\.codex\worktrees\block-content-folding\tessera_2\tests\e2e\block-content-folding.spec.ts:38:37
+               at ParityWorld.<anonymous> (C:\Users\NVISEN\.codex\worktrees\block-content-folding\tessera_2\tests\bdd\steps\block-content-folding.steps.ts:16:10)
+  22) A rejected save retains the recoverable draft # tests\bdd\features\block-content-folding.feature:193
+       Then the individual folding acceptance suite passes # tests\bdd\steps\block-content-folding.steps.ts:15
+           AssertionError [ERR_ASSERTION]: 
+           Running 9 tests using 1 worker
+           
+             x  1 tests\e2e\block-content-folding.spec.ts:1:59 › short, long and multiline own content use distinct indicators without graph writes (6.8s)
+           [31mTesting stopped early after 1 maximum allowed failures.[39m
+           
+           
+             1) tests\e2e\block-content-folding.spec.ts:1:59 › short, long and multiline own content use distinct indicators without graph writes 
+           
+               Error: [2mexpect([22m[31mlocator[39m[2m).[22mtoHaveAttribute[2m([22m[32mexpected[39m[2m)[22m failed
+           
+               Locator: locator('[data-testid="block-row"][data-uuid="c6bb824c-a667-49b7-81b0-25edaec7ae0d"]').getByTestId('content-fold-toggle')
+               Expected: [32m"chevron-up"[39m
+               Timeout: 5000ms
+               Error: element(s) not found
+           
+               Call log:
+               [2m  - Expect "toHaveAttribute" with timeout 5000ms[22m
+               [2m  - waiting for locator('[data-testid="block-row"][data-uuid="c6bb824c-a667-49b7-81b0-25edaec7ae0d"]').getByTestId('content-fold-toggle')[22m
+           
+           
+                 36 |   const before = await snapshot(page);
+                 37 |   await expect(toggle(page, short!)).toHaveCount(0);
+               > 38 |   await expect(toggle(page, long!)).toHaveAttribute('data-indicator', 'chevron-up');
+                    |                                     ^
+                 39 |   await toggle(page, long!).click();
+                 40 |   await expect(toggle(page, long!)).toHaveAttribute('data-indicator', 'arrow-right');
+                 41 |   await expect(surface(page, long!)).toHaveAttribute('data-content-folded', 'true');
+                   at C:\Users\NVISEN\.codex\worktrees\block-content-folding\tessera_2\tests\e2e\block-content-folding.spec.ts:38:37
+           
+               Error Context: test-results\block-content-folding-shor-2c4b9-cators-without-graph-writes\error-context.md
+           
+               attachment #2: trace (application/zip) ─────────────────────────────────────────────────────────
+               test-results\block-content-folding-shor-2c4b9-cators-without-graph-writes\trace.zip
+               Usage:
+           
+                   pnpm exec playwright show-trace test-results\block-content-folding-shor-2c4b9-cators-without-graph-writes\trace.zip
+           
+               ────────────────────────────────────────────────────────────────────────────────────────────────
+           
+             1 failed
+               tests\e2e\block-content-folding.spec.ts:1:59 › short, long and multiline own content use distinct indicators without graph writes 
+             8 did not run
+             1 error was not a part of any test, see above for details
+           
+           (node:3740) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+           (Use `node --trace-warnings ...` to show where the warning was created)
+           (node:3740) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+           (Use `node --trace-warnings ...` to show where the warning was created)
+           
+           
+           1 !== 0
+           
+               + expected - actual
+           
+               -1
+               +0
+           
+                   at C:\Users\NVISEN\.codex\worktrees\block-content-folding\tessera_2\tests\e2e\block-content-folding.spec.ts:38:37
+               at ParityWorld.<anonymous> (C:\Users\NVISEN\.codex\worktrees\block-content-folding\tessera_2\tests\bdd\steps\block-content-folding.steps.ts:16:10)
+  23) Toggling never writes the graph # tests\bdd\features\block-content-folding.feature:202
+       Then the individual folding acceptance suite passes # tests\bdd\steps\block-content-folding.steps.ts:15
+           AssertionError [ERR_ASSERTION]: 
+           Running 9 tests using 1 worker
+           
+             x  1 tests\e2e\block-content-folding.spec.ts:1:59 › short, long and multiline own content use distinct indicators without graph writes (6.8s)
+           [31mTesting stopped early after 1 maximum allowed failures.[39m
+           
+           
+             1) tests\e2e\block-content-folding.spec.ts:1:59 › short, long and multiline own content use distinct indicators without graph writes 
+           
+               Error: [2mexpect([22m[31mlocator[39m[2m).[22mtoHaveAttribute[2m([22m[32mexpected[39m[2m)[22m failed
+           
+               Locator: locator('[data-testid="block-row"][data-uuid="c6bb824c-a667-49b7-81b0-25edaec7ae0d"]').getByTestId('content-fold-toggle')
+               Expected: [32m"chevron-up"[39m
+               Timeout: 5000ms
+               Error: element(s) not found
+           
+               Call log:
+               [2m  - Expect "toHaveAttribute" with timeout 5000ms[22m
+               [2m  - waiting for locator('[data-testid="block-row"][data-uuid="c6bb824c-a667-49b7-81b0-25edaec7ae0d"]').getByTestId('content-fold-toggle')[22m
+           
+           
+                 36 |   const before = await snapshot(page);
+                 37 |   await expect(toggle(page, short!)).toHaveCount(0);
+               > 38 |   await expect(toggle(page, long!)).toHaveAttribute('data-indicator', 'chevron-up');
+                    |                                     ^
+                 39 |   await toggle(page, long!).click();
+                 40 |   await expect(toggle(page, long!)).toHaveAttribute('data-indicator', 'arrow-right');
+                 41 |   await expect(surface(page, long!)).toHaveAttribute('data-content-folded', 'true');
+                   at C:\Users\NVISEN\.codex\worktrees\block-content-folding\tessera_2\tests\e2e\block-content-folding.spec.ts:38:37
+           
+               Error Context: test-results\block-content-folding-shor-2c4b9-cators-without-graph-writes\error-context.md
+           
+               attachment #2: trace (application/zip) ─────────────────────────────────────────────────────────
+               test-results\block-content-folding-shor-2c4b9-cators-without-graph-writes\trace.zip
+               Usage:
+           
+                   pnpm exec playwright show-trace test-results\block-content-folding-shor-2c4b9-cators-without-graph-writes\trace.zip
+           
+               ────────────────────────────────────────────────────────────────────────────────────────────────
+           
+             1 failed
+               tests\e2e\block-content-folding.spec.ts:1:59 › short, long and multiline own content use distinct indicators without graph writes 
+             8 did not run
+             1 error was not a part of any test, see above for details
+           
+           (node:3740) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+           (Use `node --trace-warnings ...` to show where the warning was created)
+           (node:3740) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+           (Use `node --trace-warnings ...` to show where the warning was created)
+           
+           
+           1 !== 0
+           
+               + expected - actual
+           
+               -1
+               +0
+           
+                   at C:\Users\NVISEN\.codex\worktrees\block-content-folding\tessera_2\tests\e2e\block-content-folding.spec.ts:38:37
+               at ParityWorld.<anonymous> (C:\Users\NVISEN\.codex\worktrees\block-content-folding\tessera_2\tests\bdd\steps\block-content-folding.steps.ts:16:10)
+  24) Old sessions and newly created blocks open fully # tests\bdd\features\block-content-folding.feature:211
+       Then the individual folding acceptance suite passes # tests\bdd\steps\block-content-folding.steps.ts:15
+           AssertionError [ERR_ASSERTION]: 
+           Running 9 tests using 1 worker
+           
+             x  1 tests\e2e\block-content-folding.spec.ts:1:59 › short, long and multiline own content use distinct indicators without graph writes (6.8s)
+           [31mTesting stopped early after 1 maximum allowed failures.[39m
+           
+           
+             1) tests\e2e\block-content-folding.spec.ts:1:59 › short, long and multiline own content use distinct indicators without graph writes 
+           
+               Error: [2mexpect([22m[31mlocator[39m[2m).[22mtoHaveAttribute[2m([22m[32mexpected[39m[2m)[22m failed
+           
+               Locator: locator('[data-testid="block-row"][data-uuid="c6bb824c-a667-49b7-81b0-25edaec7ae0d"]').getByTestId('content-fold-toggle')
+               Expected: [32m"chevron-up"[39m
+               Timeout: 5000ms
+               Error: element(s) not found
+           
+               Call log:
+               [2m  - Expect "toHaveAttribute" with timeout 5000ms[22m
+               [2m  - waiting for locator('[data-testid="block-row"][data-uuid="c6bb824c-a667-49b7-81b0-25edaec7ae0d"]').getByTestId('content-fold-toggle')[22m
+           
+           
+                 36 |   const before = await snapshot(page);
+                 37 |   await expect(toggle(page, short!)).toHaveCount(0);
+               > 38 |   await expect(toggle(page, long!)).toHaveAttribute('data-indicator', 'chevron-up');
+                    |                                     ^
+                 39 |   await toggle(page, long!).click();
+                 40 |   await expect(toggle(page, long!)).toHaveAttribute('data-indicator', 'arrow-right');
+                 41 |   await expect(surface(page, long!)).toHaveAttribute('data-content-folded', 'true');
+                   at C:\Users\NVISEN\.codex\worktrees\block-content-folding\tessera_2\tests\e2e\block-content-folding.spec.ts:38:37
+           
+               Error Context: test-results\block-content-folding-shor-2c4b9-cators-without-graph-writes\error-context.md
+           
+               attachment #2: trace (application/zip) ─────────────────────────────────────────────────────────
+               test-results\block-content-folding-shor-2c4b9-cators-without-graph-writes\trace.zip
+               Usage:
+           
+                   pnpm exec playwright show-trace test-results\block-content-folding-shor-2c4b9-cators-without-graph-writes\trace.zip
+           
+               ────────────────────────────────────────────────────────────────────────────────────────────────
+           
+             1 failed
+               tests\e2e\block-content-folding.spec.ts:1:59 › short, long and multiline own content use distinct indicators without graph writes 
+             8 did not run
+             1 error was not a part of any test, see above for details
+           
+           (node:3740) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+           (Use `node --trace-warnings ...` to show where the warning was created)
+           (node:3740) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+           (Use `node --trace-warnings ...` to show where the warning was created)
+           
+           
+           1 !== 0
+           
+               + expected - actual
+           
+               -1
+               +0
+           
+                   at C:\Users\NVISEN\.codex\worktrees\block-content-folding\tessera_2\tests\e2e\block-content-folding.spec.ts:38:37
+               at ParityWorld.<anonymous> (C:\Users\NVISEN\.codex\worktrees\block-content-folding\tessera_2\tests\bdd\steps\block-content-folding.steps.ts:16:10)
+  25) Reload restores live preferences independently # tests\bdd\features\block-content-folding.feature:220
+       Then the individual folding acceptance suite passes # tests\bdd\steps\block-content-folding.steps.ts:15
+           AssertionError [ERR_ASSERTION]: 
+           Running 9 tests using 1 worker
+           
+             x  1 tests\e2e\block-content-folding.spec.ts:1:59 › short, long and multiline own content use distinct indicators without graph writes (6.8s)
+           [31mTesting stopped early after 1 maximum allowed failures.[39m
+           
+           
+             1) tests\e2e\block-content-folding.spec.ts:1:59 › short, long and multiline own content use distinct indicators without graph writes 
+           
+               Error: [2mexpect([22m[31mlocator[39m[2m).[22mtoHaveAttribute[2m([22m[32mexpected[39m[2m)[22m failed
+           
+               Locator: locator('[data-testid="block-row"][data-uuid="c6bb824c-a667-49b7-81b0-25edaec7ae0d"]').getByTestId('content-fold-toggle')
+               Expected: [32m"chevron-up"[39m
+               Timeout: 5000ms
+               Error: element(s) not found
+           
+               Call log:
+               [2m  - Expect "toHaveAttribute" with timeout 5000ms[22m
+               [2m  - waiting for locator('[data-testid="block-row"][data-uuid="c6bb824c-a667-49b7-81b0-25edaec7ae0d"]').getByTestId('content-fold-toggle')[22m
+           
+           
+                 36 |   const before = await snapshot(page);
+                 37 |   await expect(toggle(page, short!)).toHaveCount(0);
+               > 38 |   await expect(toggle(page, long!)).toHaveAttribute('data-indicator', 'chevron-up');
+                    |                                     ^
+                 39 |   await toggle(page, long!).click();
+                 40 |   await expect(toggle(page, long!)).toHaveAttribute('data-indicator', 'arrow-right');
+                 41 |   await expect(surface(page, long!)).toHaveAttribute('data-content-folded', 'true');
+                   at C:\Users\NVISEN\.codex\worktrees\block-content-folding\tessera_2\tests\e2e\block-content-folding.spec.ts:38:37
+           
+               Error Context: test-results\block-content-folding-shor-2c4b9-cators-without-graph-writes\error-context.md
+           
+               attachment #2: trace (application/zip) ─────────────────────────────────────────────────────────
+               test-results\block-content-folding-shor-2c4b9-cators-without-graph-writes\trace.zip
+               Usage:
+           
+                   pnpm exec playwright show-trace test-results\block-content-folding-shor-2c4b9-cators-without-graph-writes\trace.zip
+           
+               ────────────────────────────────────────────────────────────────────────────────────────────────
+           
+             1 failed
+               tests\e2e\block-content-folding.spec.ts:1:59 › short, long and multiline own content use distinct indicators without graph writes 
+             8 did not run
+             1 error was not a part of any test, see above for details
+           
+           (node:3740) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+           (Use `node --trace-warnings ...` to show where the warning was created)
+           (node:3740) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+           (Use `node --trace-warnings ...` to show where the warning was created)
+           
+           
+           1 !== 0
+           
+               + expected - actual
+           
+               -1
+               +0
+           
+                   at C:\Users\NVISEN\.codex\worktrees\block-content-folding\tessera_2\tests\e2e\block-content-folding.spec.ts:38:37
+               at ParityWorld.<anonymous> (C:\Users\NVISEN\.codex\worktrees\block-content-folding\tessera_2\tests\bdd\steps\block-content-folding.steps.ts:16:10)
+  26) Fullscreen temporarily reveals all own content # tests\bdd\features\block-content-folding.feature:230
+       Then the individual folding acceptance suite passes # tests\bdd\steps\block-content-folding.steps.ts:15
+           AssertionError [ERR_ASSERTION]: 
+           Running 9 tests using 1 worker
+           
+             x  1 tests\e2e\block-content-folding.spec.ts:1:59 › short, long and multiline own content use distinct indicators without graph writes (6.8s)
+           [31mTesting stopped early after 1 maximum allowed failures.[39m
+           
+           
+             1) tests\e2e\block-content-folding.spec.ts:1:59 › short, long and multiline own content use distinct indicators without graph writes 
+           
+               Error: [2mexpect([22m[31mlocator[39m[2m).[22mtoHaveAttribute[2m([22m[32mexpected[39m[2m)[22m failed
+           
+               Locator: locator('[data-testid="block-row"][data-uuid="c6bb824c-a667-49b7-81b0-25edaec7ae0d"]').getByTestId('content-fold-toggle')
+               Expected: [32m"chevron-up"[39m
+               Timeout: 5000ms
+               Error: element(s) not found
+           
+               Call log:
+               [2m  - Expect "toHaveAttribute" with timeout 5000ms[22m
+               [2m  - waiting for locator('[data-testid="block-row"][data-uuid="c6bb824c-a667-49b7-81b0-25edaec7ae0d"]').getByTestId('content-fold-toggle')[22m
+           
+           
+                 36 |   const before = await snapshot(page);
+                 37 |   await expect(toggle(page, short!)).toHaveCount(0);
+               > 38 |   await expect(toggle(page, long!)).toHaveAttribute('data-indicator', 'chevron-up');
+                    |                                     ^
+                 39 |   await toggle(page, long!).click();
+                 40 |   await expect(toggle(page, long!)).toHaveAttribute('data-indicator', 'arrow-right');
+                 41 |   await expect(surface(page, long!)).toHaveAttribute('data-content-folded', 'true');
+                   at C:\Users\NVISEN\.codex\worktrees\block-content-folding\tessera_2\tests\e2e\block-content-folding.spec.ts:38:37
+           
+               Error Context: test-results\block-content-folding-shor-2c4b9-cators-without-graph-writes\error-context.md
+           
+               attachment #2: trace (application/zip) ─────────────────────────────────────────────────────────
+               test-results\block-content-folding-shor-2c4b9-cators-without-graph-writes\trace.zip
+               Usage:
+           
+                   pnpm exec playwright show-trace test-results\block-content-folding-shor-2c4b9-cators-without-graph-writes\trace.zip
+           
+               ────────────────────────────────────────────────────────────────────────────────────────────────
+           
+             1 failed
+               tests\e2e\block-content-folding.spec.ts:1:59 › short, long and multiline own content use distinct indicators without graph writes 
+             8 did not run
+             1 error was not a part of any test, see above for details
+           
+           (node:3740) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+           (Use `node --trace-warnings ...` to show where the warning was created)
+           (node:3740) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+           (Use `node --trace-warnings ...` to show where the warning was created)
+           
+           
+           1 !== 0
+           
+               + expected - actual
+           
+               -1
+               +0
+           
+                   at C:\Users\NVISEN\.codex\worktrees\block-content-folding\tessera_2\tests\e2e\block-content-folding.spec.ts:38:37
+               at ParityWorld.<anonymous> (C:\Users\NVISEN\.codex\worktrees\block-content-folding\tessera_2\tests\bdd\steps\block-content-folding.steps.ts:16:10)
+  27) Unavailable local storage does not block use # tests\bdd\features\block-content-folding.feature:239
+       Then the individual folding acceptance suite passes # tests\bdd\steps\block-content-folding.steps.ts:15
+           AssertionError [ERR_ASSERTION]: 
+           Running 9 tests using 1 worker
+           
+             x  1 tests\e2e\block-content-folding.spec.ts:1:59 › short, long and multiline own content use distinct indicators without graph writes (6.8s)
+           [31mTesting stopped early after 1 maximum allowed failures.[39m
+           
+           
+             1) tests\e2e\block-content-folding.spec.ts:1:59 › short, long and multiline own content use distinct indicators without graph writes 
+           
+               Error: [2mexpect([22m[31mlocator[39m[2m).[22mtoHaveAttribute[2m([22m[32mexpected[39m[2m)[22m failed
+           
+               Locator: locator('[data-testid="block-row"][data-uuid="c6bb824c-a667-49b7-81b0-25edaec7ae0d"]').getByTestId('content-fold-toggle')
+               Expected: [32m"chevron-up"[39m
+               Timeout: 5000ms
+               Error: element(s) not found
+           
+               Call log:
+               [2m  - Expect "toHaveAttribute" with timeout 5000ms[22m
+               [2m  - waiting for locator('[data-testid="block-row"][data-uuid="c6bb824c-a667-49b7-81b0-25edaec7ae0d"]').getByTestId('content-fold-toggle')[22m
+           
+           
+                 36 |   const before = await snapshot(page);
+                 37 |   await expect(toggle(page, short!)).toHaveCount(0);
+               > 38 |   await expect(toggle(page, long!)).toHaveAttribute('data-indicator', 'chevron-up');
+                    |                                     ^
+                 39 |   await toggle(page, long!).click();
+                 40 |   await expect(toggle(page, long!)).toHaveAttribute('data-indicator', 'arrow-right');
+                 41 |   await expect(surface(page, long!)).toHaveAttribute('data-content-folded', 'true');
+                   at C:\Users\NVISEN\.codex\worktrees\block-content-folding\tessera_2\tests\e2e\block-content-folding.spec.ts:38:37
+           
+               Error Context: test-results\block-content-folding-shor-2c4b9-cators-without-graph-writes\error-context.md
+           
+               attachment #2: trace (application/zip) ─────────────────────────────────────────────────────────
+               test-results\block-content-folding-shor-2c4b9-cators-without-graph-writes\trace.zip
+               Usage:
+           
+                   pnpm exec playwright show-trace test-results\block-content-folding-shor-2c4b9-cators-without-graph-writes\trace.zip
+           
+               ────────────────────────────────────────────────────────────────────────────────────────────────
+           
+             1 failed
+               tests\e2e\block-content-folding.spec.ts:1:59 › short, long and multiline own content use distinct indicators without graph writes 
+             8 did not run
+             1 error was not a part of any test, see above for details
+           
+           (node:3740) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+           (Use `node --trace-warnings ...` to show where the warning was created)
+           (node:3740) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+           (Use `node --trace-warnings ...` to show where the warning was created)
+           
+           
+           1 !== 0
+           
+               + expected - actual
+           
+               -1
+               +0
+           
+                   at C:\Users\NVISEN\.codex\worktrees\block-content-folding\tessera_2\tests\e2e\block-content-folding.spec.ts:38:37
+               at ParityWorld.<anonymous> (C:\Users\NVISEN\.codex\worktrees\block-content-folding\tessera_2\tests\bdd\steps\block-content-folding.steps.ts:16:10)
+  28) Invalid restored preferences fall back safely # tests\bdd\features\block-content-folding.feature:248
+       Then the individual folding acceptance suite passes # tests\bdd\steps\block-content-folding.steps.ts:15
+           AssertionError [ERR_ASSERTION]: 
+           Running 9 tests using 1 worker
+           
+             x  1 tests\e2e\block-content-folding.spec.ts:1:59 › short, long and multiline own content use distinct indicators without graph writes (6.8s)
+           [31mTesting stopped early after 1 maximum allowed failures.[39m
+           
+           
+             1) tests\e2e\block-content-folding.spec.ts:1:59 › short, long and multiline own content use distinct indicators without graph writes 
+           
+               Error: [2mexpect([22m[31mlocator[39m[2m).[22mtoHaveAttribute[2m([22m[32mexpected[39m[2m)[22m failed
+           
+               Locator: locator('[data-testid="block-row"][data-uuid="c6bb824c-a667-49b7-81b0-25edaec7ae0d"]').getByTestId('content-fold-toggle')
+               Expected: [32m"chevron-up"[39m
+               Timeout: 5000ms
+               Error: element(s) not found
+           
+               Call log:
+               [2m  - Expect "toHaveAttribute" with timeout 5000ms[22m
+               [2m  - waiting for locator('[data-testid="block-row"][data-uuid="c6bb824c-a667-49b7-81b0-25edaec7ae0d"]').getByTestId('content-fold-toggle')[22m
+           
+           
+                 36 |   const before = await snapshot(page);
+                 37 |   await expect(toggle(page, short!)).toHaveCount(0);
+               > 38 |   await expect(toggle(page, long!)).toHaveAttribute('data-indicator', 'chevron-up');
+                    |                                     ^
+                 39 |   await toggle(page, long!).click();
+                 40 |   await expect(toggle(page, long!)).toHaveAttribute('data-indicator', 'arrow-right');
+                 41 |   await expect(surface(page, long!)).toHaveAttribute('data-content-folded', 'true');
+                   at C:\Users\NVISEN\.codex\worktrees\block-content-folding\tessera_2\tests\e2e\block-content-folding.spec.ts:38:37
+           
+               Error Context: test-results\block-content-folding-shor-2c4b9-cators-without-graph-writes\error-context.md
+           
+               attachment #2: trace (application/zip) ─────────────────────────────────────────────────────────
+               test-results\block-content-folding-shor-2c4b9-cators-without-graph-writes\trace.zip
+               Usage:
+           
+                   pnpm exec playwright show-trace test-results\block-content-folding-shor-2c4b9-cators-without-graph-writes\trace.zip
+           
+               ────────────────────────────────────────────────────────────────────────────────────────────────
+           
+             1 failed
+               tests\e2e\block-content-folding.spec.ts:1:59 › short, long and multiline own content use distinct indicators without graph writes 
+             8 did not run
+             1 error was not a part of any test, see above for details
+           
+           (node:3740) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+           (Use `node --trace-warnings ...` to show where the warning was created)
+           (node:3740) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+           (Use `node --trace-warnings ...` to show where the warning was created)
+           
+           
+           1 !== 0
+           
+               + expected - actual
+           
+               -1
+               +0
+           
+                   at C:\Users\NVISEN\.codex\worktrees\block-content-folding\tessera_2\tests\e2e\block-content-folding.spec.ts:38:37
+               at ParityWorld.<anonymous> (C:\Users\NVISEN\.codex\worktrees\block-content-folding\tessera_2\tests\bdd\steps\block-content-folding.steps.ts:16:10)
+  29) A short row becomes long after a resize # tests\bdd\features\block-content-folding.feature:257
+       Then the individual folding acceptance suite passes # tests\bdd\steps\block-content-folding.steps.ts:15
+           AssertionError [ERR_ASSERTION]: 
+           Running 9 tests using 1 worker
+           
+             x  1 tests\e2e\block-content-folding.spec.ts:1:59 › short, long and multiline own content use distinct indicators without graph writes (6.8s)
+           [31mTesting stopped early after 1 maximum allowed failures.[39m
+           
+           
+             1) tests\e2e\block-content-folding.spec.ts:1:59 › short, long and multiline own content use distinct indicators without graph writes 
+           
+               Error: [2mexpect([22m[31mlocator[39m[2m).[22mtoHaveAttribute[2m([22m[32mexpected[39m[2m)[22m failed
+           
+               Locator: locator('[data-testid="block-row"][data-uuid="c6bb824c-a667-49b7-81b0-25edaec7ae0d"]').getByTestId('content-fold-toggle')
+               Expected: [32m"chevron-up"[39m
+               Timeout: 5000ms
+               Error: element(s) not found
+           
+               Call log:
+               [2m  - Expect "toHaveAttribute" with timeout 5000ms[22m
+               [2m  - waiting for locator('[data-testid="block-row"][data-uuid="c6bb824c-a667-49b7-81b0-25edaec7ae0d"]').getByTestId('content-fold-toggle')[22m
+           
+           
+                 36 |   const before = await snapshot(page);
+                 37 |   await expect(toggle(page, short!)).toHaveCount(0);
+               > 38 |   await expect(toggle(page, long!)).toHaveAttribute('data-indicator', 'chevron-up');
+                    |                                     ^
+                 39 |   await toggle(page, long!).click();
+                 40 |   await expect(toggle(page, long!)).toHaveAttribute('data-indicator', 'arrow-right');
+                 41 |   await expect(surface(page, long!)).toHaveAttribute('data-content-folded', 'true');
+                   at C:\Users\NVISEN\.codex\worktrees\block-content-folding\tessera_2\tests\e2e\block-content-folding.spec.ts:38:37
+           
+               Error Context: test-results\block-content-folding-shor-2c4b9-cators-without-graph-writes\error-context.md
+           
+               attachment #2: trace (application/zip) ─────────────────────────────────────────────────────────
+               test-results\block-content-folding-shor-2c4b9-cators-without-graph-writes\trace.zip
+               Usage:
+           
+                   pnpm exec playwright show-trace test-results\block-content-folding-shor-2c4b9-cators-without-graph-writes\trace.zip
+           
+               ────────────────────────────────────────────────────────────────────────────────────────────────
+           
+             1 failed
+               tests\e2e\block-content-folding.spec.ts:1:59 › short, long and multiline own content use distinct indicators without graph writes 
+             8 did not run
+             1 error was not a part of any test, see above for details
+           
+           (node:3740) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+           (Use `node --trace-warnings ...` to show where the warning was created)
+           (node:3740) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+           (Use `node --trace-warnings ...` to show where the warning was created)
+           
+           
+           1 !== 0
+           
+               + expected - actual
+           
+               -1
+               +0
+           
+                   at C:\Users\NVISEN\.codex\worktrees\block-content-folding\tessera_2\tests\e2e\block-content-folding.spec.ts:38:37
+               at ParityWorld.<anonymous> (C:\Users\NVISEN\.codex\worktrees\block-content-folding\tessera_2\tests\bdd\steps\block-content-folding.steps.ts:16:10)
+  30) Zoom and indentation remeasure rather than truncate by character count # tests\bdd\features\block-content-folding.feature:266
+       Then the individual folding acceptance suite passes # tests\bdd\steps\block-content-folding.steps.ts:15
+           AssertionError [ERR_ASSERTION]: 
+           Running 9 tests using 1 worker
+           
+             x  1 tests\e2e\block-content-folding.spec.ts:1:59 › short, long and multiline own content use distinct indicators without graph writes (6.8s)
+           [31mTesting stopped early after 1 maximum allowed failures.[39m
+           
+           
+             1) tests\e2e\block-content-folding.spec.ts:1:59 › short, long and multiline own content use distinct indicators without graph writes 
+           
+               Error: [2mexpect([22m[31mlocator[39m[2m).[22mtoHaveAttribute[2m([22m[32mexpected[39m[2m)[22m failed
+           
+               Locator: locator('[data-testid="block-row"][data-uuid="c6bb824c-a667-49b7-81b0-25edaec7ae0d"]').getByTestId('content-fold-toggle')
+               Expected: [32m"chevron-up"[39m
+               Timeout: 5000ms
+               Error: element(s) not found
+           
+               Call log:
+               [2m  - Expect "toHaveAttribute" with timeout 5000ms[22m
+               [2m  - waiting for locator('[data-testid="block-row"][data-uuid="c6bb824c-a667-49b7-81b0-25edaec7ae0d"]').getByTestId('content-fold-toggle')[22m
+           
+           
+                 36 |   const before = await snapshot(page);
+                 37 |   await expect(toggle(page, short!)).toHaveCount(0);
+               > 38 |   await expect(toggle(page, long!)).toHaveAttribute('data-indicator', 'chevron-up');
+                    |                                     ^
+                 39 |   await toggle(page, long!).click();
+                 40 |   await expect(toggle(page, long!)).toHaveAttribute('data-indicator', 'arrow-right');
+                 41 |   await expect(surface(page, long!)).toHaveAttribute('data-content-folded', 'true');
+                   at C:\Users\NVISEN\.codex\worktrees\block-content-folding\tessera_2\tests\e2e\block-content-folding.spec.ts:38:37
+           
+               Error Context: test-results\block-content-folding-shor-2c4b9-cators-without-graph-writes\error-context.md
+           
+               attachment #2: trace (application/zip) ─────────────────────────────────────────────────────────
+               test-results\block-content-folding-shor-2c4b9-cators-without-graph-writes\trace.zip
+               Usage:
+           
+                   pnpm exec playwright show-trace test-results\block-content-folding-shor-2c4b9-cators-without-graph-writes\trace.zip
+           
+               ────────────────────────────────────────────────────────────────────────────────────────────────
+           
+             1 failed
+               tests\e2e\block-content-folding.spec.ts:1:59 › short, long and multiline own content use distinct indicators without graph writes 
+             8 did not run
+             1 error was not a part of any test, see above for details
+           
+           (node:3740) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+           (Use `node --trace-warnings ...` to show where the warning was created)
+           (node:3740) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+           (Use `node --trace-warnings ...` to show where the warning was created)
+           
+           
+           1 !== 0
+           
+               + expected - actual
+           
+               -1
+               +0
+           
+                   at C:\Users\NVISEN\.codex\worktrees\block-content-folding\tessera_2\tests\e2e\block-content-folding.spec.ts:38:37
+               at ParityWorld.<anonymous> (C:\Users\NVISEN\.codex\worktrees\block-content-folding\tessera_2\tests\bdd\steps\block-content-folding.steps.ts:16:10)
+  31) A remote edit refreshes the existing preview # tests\bdd\features\block-content-folding.feature:275
+       Then the individual folding acceptance suite passes # tests\bdd\steps\block-content-folding.steps.ts:15
+           AssertionError [ERR_ASSERTION]: 
+           Running 9 tests using 1 worker
+           
+             x  1 tests\e2e\block-content-folding.spec.ts:1:59 › short, long and multiline own content use distinct indicators without graph writes (6.8s)
+           [31mTesting stopped early after 1 maximum allowed failures.[39m
+           
+           
+             1) tests\e2e\block-content-folding.spec.ts:1:59 › short, long and multiline own content use distinct indicators without graph writes 
+           
+               Error: [2mexpect([22m[31mlocator[39m[2m).[22mtoHaveAttribute[2m([22m[32mexpected[39m[2m)[22m failed
+           
+               Locator: locator('[data-testid="block-row"][data-uuid="c6bb824c-a667-49b7-81b0-25edaec7ae0d"]').getByTestId('content-fold-toggle')
+               Expected: [32m"chevron-up"[39m
+               Timeout: 5000ms
+               Error: element(s) not found
+           
+               Call log:
+               [2m  - Expect "toHaveAttribute" with timeout 5000ms[22m
+               [2m  - waiting for locator('[data-testid="block-row"][data-uuid="c6bb824c-a667-49b7-81b0-25edaec7ae0d"]').getByTestId('content-fold-toggle')[22m
+           
+           
+                 36 |   const before = await snapshot(page);
+                 37 |   await expect(toggle(page, short!)).toHaveCount(0);
+               > 38 |   await expect(toggle(page, long!)).toHaveAttribute('data-indicator', 'chevron-up');
+                    |                                     ^
+                 39 |   await toggle(page, long!).click();
+                 40 |   await expect(toggle(page, long!)).toHaveAttribute('data-indicator', 'arrow-right');
+                 41 |   await expect(surface(page, long!)).toHaveAttribute('data-content-folded', 'true');
+                   at C:\Users\NVISEN\.codex\worktrees\block-content-folding\tessera_2\tests\e2e\block-content-folding.spec.ts:38:37
+           
+               Error Context: test-results\block-content-folding-shor-2c4b9-cators-without-graph-writes\error-context.md
+           
+               attachment #2: trace (application/zip) ─────────────────────────────────────────────────────────
+               test-results\block-content-folding-shor-2c4b9-cators-without-graph-writes\trace.zip
+               Usage:
+           
+                   pnpm exec playwright show-trace test-results\block-content-folding-shor-2c4b9-cators-without-graph-writes\trace.zip
+           
+               ────────────────────────────────────────────────────────────────────────────────────────────────
+           
+             1 failed
+               tests\e2e\block-content-folding.spec.ts:1:59 › short, long and multiline own content use distinct indicators without graph writes 
+             8 did not run
+             1 error was not a part of any test, see above for details
+           
+           (node:3740) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+           (Use `node --trace-warnings ...` to show where the warning was created)
+           (node:3740) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+           (Use `node --trace-warnings ...` to show where the warning was created)
+           
+           
+           1 !== 0
+           
+               + expected - actual
+           
+               -1
+               +0
+           
+                   at C:\Users\NVISEN\.codex\worktrees\block-content-folding\tessera_2\tests\e2e\block-content-folding.spec.ts:38:37
+               at ParityWorld.<anonymous> (C:\Users\NVISEN\.codex\worktrees\block-content-folding\tessera_2\tests\bdd\steps\block-content-folding.steps.ts:16:10)
+  32) Long unbroken text stays reachable # tests\bdd\features\block-content-folding.feature:284
+       Then the individual folding acceptance suite passes # tests\bdd\steps\block-content-folding.steps.ts:15
+           AssertionError [ERR_ASSERTION]: 
+           Running 9 tests using 1 worker
+           
+             x  1 tests\e2e\block-content-folding.spec.ts:1:59 › short, long and multiline own content use distinct indicators without graph writes (6.8s)
+           [31mTesting stopped early after 1 maximum allowed failures.[39m
+           
+           
+             1) tests\e2e\block-content-folding.spec.ts:1:59 › short, long and multiline own content use distinct indicators without graph writes 
+           
+               Error: [2mexpect([22m[31mlocator[39m[2m).[22mtoHaveAttribute[2m([22m[32mexpected[39m[2m)[22m failed
+           
+               Locator: locator('[data-testid="block-row"][data-uuid="c6bb824c-a667-49b7-81b0-25edaec7ae0d"]').getByTestId('content-fold-toggle')
+               Expected: [32m"chevron-up"[39m
+               Timeout: 5000ms
+               Error: element(s) not found
+           
+               Call log:
+               [2m  - Expect "toHaveAttribute" with timeout 5000ms[22m
+               [2m  - waiting for locator('[data-testid="block-row"][data-uuid="c6bb824c-a667-49b7-81b0-25edaec7ae0d"]').getByTestId('content-fold-toggle')[22m
+           
+           
+                 36 |   const before = await snapshot(page);
+                 37 |   await expect(toggle(page, short!)).toHaveCount(0);
+               > 38 |   await expect(toggle(page, long!)).toHaveAttribute('data-indicator', 'chevron-up');
+                    |                                     ^
+                 39 |   await toggle(page, long!).click();
+                 40 |   await expect(toggle(page, long!)).toHaveAttribute('data-indicator', 'arrow-right');
+                 41 |   await expect(surface(page, long!)).toHaveAttribute('data-content-folded', 'true');
+                   at C:\Users\NVISEN\.codex\worktrees\block-content-folding\tessera_2\tests\e2e\block-content-folding.spec.ts:38:37
+           
+               Error Context: test-results\block-content-folding-shor-2c4b9-cators-without-graph-writes\error-context.md
+           
+               attachment #2: trace (application/zip) ─────────────────────────────────────────────────────────
+               test-results\block-content-folding-shor-2c4b9-cators-without-graph-writes\trace.zip
+               Usage:
+           
+                   pnpm exec playwright show-trace test-results\block-content-folding-shor-2c4b9-cators-without-graph-writes\trace.zip
+           
+               ────────────────────────────────────────────────────────────────────────────────────────────────
+           
+             1 failed
+               tests\e2e\block-content-folding.spec.ts:1:59 › short, long and multiline own content use distinct indicators without graph writes 
+             8 did not run
+             1 error was not a part of any test, see above for details
+           
+           (node:3740) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+           (Use `node --trace-warnings ...` to show where the warning was created)
+           (node:3740) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+           (Use `node --trace-warnings ...` to show where the warning was created)
+           
+           
+           1 !== 0
+           
+               + expected - actual
+           
+               -1
+               +0
+           
+                   at C:\Users\NVISEN\.codex\worktrees\block-content-folding\tessera_2\tests\e2e\block-content-folding.spec.ts:38:37
+               at ParityWorld.<anonymous> (C:\Users\NVISEN\.codex\worktrees\block-content-folding\tessera_2\tests\bdd\steps\block-content-folding.steps.ts:16:10)
+  33) Bold survives leaving the block # tests\bdd\features\block-content-folding.feature:293
+       Then the individual folding acceptance suite passes # tests\bdd\steps\block-content-folding.steps.ts:15
+           AssertionError [ERR_ASSERTION]: 
+           Running 9 tests using 1 worker
+           
+             x  1 tests\e2e\block-content-folding.spec.ts:1:59 › short, long and multiline own content use distinct indicators without graph writes (6.8s)
+           [31mTesting stopped early after 1 maximum allowed failures.[39m
+           
+           
+             1) tests\e2e\block-content-folding.spec.ts:1:59 › short, long and multiline own content use distinct indicators without graph writes 
+           
+               Error: [2mexpect([22m[31mlocator[39m[2m).[22mtoHaveAttribute[2m([22m[32mexpected[39m[2m)[22m failed
+           
+               Locator: locator('[data-testid="block-row"][data-uuid="c6bb824c-a667-49b7-81b0-25edaec7ae0d"]').getByTestId('content-fold-toggle')
+               Expected: [32m"chevron-up"[39m
+               Timeout: 5000ms
+               Error: element(s) not found
+           
+               Call log:
+               [2m  - Expect "toHaveAttribute" with timeout 5000ms[22m
+               [2m  - waiting for locator('[data-testid="block-row"][data-uuid="c6bb824c-a667-49b7-81b0-25edaec7ae0d"]').getByTestId('content-fold-toggle')[22m
+           
+           
+                 36 |   const before = await snapshot(page);
+                 37 |   await expect(toggle(page, short!)).toHaveCount(0);
+               > 38 |   await expect(toggle(page, long!)).toHaveAttribute('data-indicator', 'chevron-up');
+                    |                                     ^
+                 39 |   await toggle(page, long!).click();
+                 40 |   await expect(toggle(page, long!)).toHaveAttribute('data-indicator', 'arrow-right');
+                 41 |   await expect(surface(page, long!)).toHaveAttribute('data-content-folded', 'true');
+                   at C:\Users\NVISEN\.codex\worktrees\block-content-folding\tessera_2\tests\e2e\block-content-folding.spec.ts:38:37
+           
+               Error Context: test-results\block-content-folding-shor-2c4b9-cators-without-graph-writes\error-context.md
+           
+               attachment #2: trace (application/zip) ─────────────────────────────────────────────────────────
+               test-results\block-content-folding-shor-2c4b9-cators-without-graph-writes\trace.zip
+               Usage:
+           
+                   pnpm exec playwright show-trace test-results\block-content-folding-shor-2c4b9-cators-without-graph-writes\trace.zip
+           
+               ────────────────────────────────────────────────────────────────────────────────────────────────
+           
+             1 failed
+               tests\e2e\block-content-folding.spec.ts:1:59 › short, long and multiline own content use distinct indicators without graph writes 
+             8 did not run
+             1 error was not a part of any test, see above for details
+           
+           (node:3740) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+           (Use `node --trace-warnings ...` to show where the warning was created)
+           (node:3740) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+           (Use `node --trace-warnings ...` to show where the warning was created)
+           
+           
+           1 !== 0
+           
+               + expected - actual
+           
+               -1
+               +0
+           
+                   at C:\Users\NVISEN\.codex\worktrees\block-content-folding\tessera_2\tests\e2e\block-content-folding.spec.ts:38:37
+               at ParityWorld.<anonymous> (C:\Users\NVISEN\.codex\worktrees\block-content-folding\tessera_2\tests\bdd\steps\block-content-folding.steps.ts:16:10)
+  34) Line breaks survive leaving the block # tests\bdd\features\block-content-folding.feature:301
+       Then the individual folding acceptance suite passes # tests\bdd\steps\block-content-folding.steps.ts:15
+           AssertionError [ERR_ASSERTION]: 
+           Running 9 tests using 1 worker
+           
+             x  1 tests\e2e\block-content-folding.spec.ts:1:59 › short, long and multiline own content use distinct indicators without graph writes (6.8s)
+           [31mTesting stopped early after 1 maximum allowed failures.[39m
+           
+           
+             1) tests\e2e\block-content-folding.spec.ts:1:59 › short, long and multiline own content use distinct indicators without graph writes 
+           
+               Error: [2mexpect([22m[31mlocator[39m[2m).[22mtoHaveAttribute[2m([22m[32mexpected[39m[2m)[22m failed
+           
+               Locator: locator('[data-testid="block-row"][data-uuid="c6bb824c-a667-49b7-81b0-25edaec7ae0d"]').getByTestId('content-fold-toggle')
+               Expected: [32m"chevron-up"[39m
+               Timeout: 5000ms
+               Error: element(s) not found
+           
+               Call log:
+               [2m  - Expect "toHaveAttribute" with timeout 5000ms[22m
+               [2m  - waiting for locator('[data-testid="block-row"][data-uuid="c6bb824c-a667-49b7-81b0-25edaec7ae0d"]').getByTestId('content-fold-toggle')[22m
+           
+           
+                 36 |   const before = await snapshot(page);
+                 37 |   await expect(toggle(page, short!)).toHaveCount(0);
+               > 38 |   await expect(toggle(page, long!)).toHaveAttribute('data-indicator', 'chevron-up');
+                    |                                     ^
+                 39 |   await toggle(page, long!).click();
+                 40 |   await expect(toggle(page, long!)).toHaveAttribute('data-indicator', 'arrow-right');
+                 41 |   await expect(surface(page, long!)).toHaveAttribute('data-content-folded', 'true');
+                   at C:\Users\NVISEN\.codex\worktrees\block-content-folding\tessera_2\tests\e2e\block-content-folding.spec.ts:38:37
+           
+               Error Context: test-results\block-content-folding-shor-2c4b9-cators-without-graph-writes\error-context.md
+           
+               attachment #2: trace (application/zip) ─────────────────────────────────────────────────────────
+               test-results\block-content-folding-shor-2c4b9-cators-without-graph-writes\trace.zip
+               Usage:
+           
+                   pnpm exec playwright show-trace test-results\block-content-folding-shor-2c4b9-cators-without-graph-writes\trace.zip
+           
+               ────────────────────────────────────────────────────────────────────────────────────────────────
+           
+             1 failed
+               tests\e2e\block-content-folding.spec.ts:1:59 › short, long and multiline own content use distinct indicators without graph writes 
+             8 did not run
+             1 error was not a part of any test, see above for details
+           
+           (node:3740) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+           (Use `node --trace-warnings ...` to show where the warning was created)
+           (node:3740) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+           (Use `node --trace-warnings ...` to show where the warning was created)
+           
+           
+           1 !== 0
+           
+               + expected - actual
+           
+               -1
+               +0
+           
+                   at C:\Users\NVISEN\.codex\worktrees\block-content-folding\tessera_2\tests\e2e\block-content-folding.spec.ts:38:37
+               at ParityWorld.<anonymous> (C:\Users\NVISEN\.codex\worktrees\block-content-folding\tessera_2\tests\bdd\steps\block-content-folding.steps.ts:16:10)
+  35) Markup typed into a block stays literal text # tests\bdd\features\block-content-folding.feature:309
+       Then the individual folding acceptance suite passes # tests\bdd\steps\block-content-folding.steps.ts:15
+           AssertionError [ERR_ASSERTION]: 
+           Running 9 tests using 1 worker
+           
+             x  1 tests\e2e\block-content-folding.spec.ts:1:59 › short, long and multiline own content use distinct indicators without graph writes (6.8s)
+           [31mTesting stopped early after 1 maximum allowed failures.[39m
+           
+           
+             1) tests\e2e\block-content-folding.spec.ts:1:59 › short, long and multiline own content use distinct indicators without graph writes 
+           
+               Error: [2mexpect([22m[31mlocator[39m[2m).[22mtoHaveAttribute[2m([22m[32mexpected[39m[2m)[22m failed
+           
+               Locator: locator('[data-testid="block-row"][data-uuid="c6bb824c-a667-49b7-81b0-25edaec7ae0d"]').getByTestId('content-fold-toggle')
+               Expected: [32m"chevron-up"[39m
+               Timeout: 5000ms
+               Error: element(s) not found
+           
+               Call log:
+               [2m  - Expect "toHaveAttribute" with timeout 5000ms[22m
+               [2m  - waiting for locator('[data-testid="block-row"][data-uuid="c6bb824c-a667-49b7-81b0-25edaec7ae0d"]').getByTestId('content-fold-toggle')[22m
+           
+           
+                 36 |   const before = await snapshot(page);
+                 37 |   await expect(toggle(page, short!)).toHaveCount(0);
+               > 38 |   await expect(toggle(page, long!)).toHaveAttribute('data-indicator', 'chevron-up');
+                    |                                     ^
+                 39 |   await toggle(page, long!).click();
+                 40 |   await expect(toggle(page, long!)).toHaveAttribute('data-indicator', 'arrow-right');
+                 41 |   await expect(surface(page, long!)).toHaveAttribute('data-content-folded', 'true');
+                   at C:\Users\NVISEN\.codex\worktrees\block-content-folding\tessera_2\tests\e2e\block-content-folding.spec.ts:38:37
+           
+               Error Context: test-results\block-content-folding-shor-2c4b9-cators-without-graph-writes\error-context.md
+           
+               attachment #2: trace (application/zip) ─────────────────────────────────────────────────────────
+               test-results\block-content-folding-shor-2c4b9-cators-without-graph-writes\trace.zip
+               Usage:
+           
+                   pnpm exec playwright show-trace test-results\block-content-folding-shor-2c4b9-cators-without-graph-writes\trace.zip
+           
+               ────────────────────────────────────────────────────────────────────────────────────────────────
+           
+             1 failed
+               tests\e2e\block-content-folding.spec.ts:1:59 › short, long and multiline own content use distinct indicators without graph writes 
+             8 did not run
+             1 error was not a part of any test, see above for details
+           
+           (node:3740) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+           (Use `node --trace-warnings ...` to show where the warning was created)
+           (node:3740) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+           (Use `node --trace-warnings ...` to show where the warning was created)
+           
+           
+           1 !== 0
+           
+               + expected - actual
+           
+               -1
+               +0
+           
+                   at C:\Users\NVISEN\.codex\worktrees\block-content-folding\tessera_2\tests\e2e\block-content-folding.spec.ts:38:37
+               at ParityWorld.<anonymous> (C:\Users\NVISEN\.codex\worktrees\block-content-folding\tessera_2\tests\bdd\steps\block-content-folding.steps.ts:16:10)
+  36) Compact viewing never changes the rich document # tests\bdd\features\block-content-folding.feature:317
+       Then the individual folding acceptance suite passes # tests\bdd\steps\block-content-folding.steps.ts:15
+           AssertionError [ERR_ASSERTION]: 
+           Running 9 tests using 1 worker
+           
+             x  1 tests\e2e\block-content-folding.spec.ts:1:59 › short, long and multiline own content use distinct indicators without graph writes (6.8s)
+           [31mTesting stopped early after 1 maximum allowed failures.[39m
+           
+           
+             1) tests\e2e\block-content-folding.spec.ts:1:59 › short, long and multiline own content use distinct indicators without graph writes 
+           
+               Error: [2mexpect([22m[31mlocator[39m[2m).[22mtoHaveAttribute[2m([22m[32mexpected[39m[2m)[22m failed
+           
+               Locator: locator('[data-testid="block-row"][data-uuid="c6bb824c-a667-49b7-81b0-25edaec7ae0d"]').getByTestId('content-fold-toggle')
+               Expected: [32m"chevron-up"[39m
+               Timeout: 5000ms
+               Error: element(s) not found
+           
+               Call log:
+               [2m  - Expect "toHaveAttribute" with timeout 5000ms[22m
+               [2m  - waiting for locator('[data-testid="block-row"][data-uuid="c6bb824c-a667-49b7-81b0-25edaec7ae0d"]').getByTestId('content-fold-toggle')[22m
+           
+           
+                 36 |   const before = await snapshot(page);
+                 37 |   await expect(toggle(page, short!)).toHaveCount(0);
+               > 38 |   await expect(toggle(page, long!)).toHaveAttribute('data-indicator', 'chevron-up');
+                    |                                     ^
+                 39 |   await toggle(page, long!).click();
+                 40 |   await expect(toggle(page, long!)).toHaveAttribute('data-indicator', 'arrow-right');
+                 41 |   await expect(surface(page, long!)).toHaveAttribute('data-content-folded', 'true');
+                   at C:\Users\NVISEN\.codex\worktrees\block-content-folding\tessera_2\tests\e2e\block-content-folding.spec.ts:38:37
+           
+               Error Context: test-results\block-content-folding-shor-2c4b9-cators-without-graph-writes\error-context.md
+           
+               attachment #2: trace (application/zip) ─────────────────────────────────────────────────────────
+               test-results\block-content-folding-shor-2c4b9-cators-without-graph-writes\trace.zip
+               Usage:
+           
+                   pnpm exec playwright show-trace test-results\block-content-folding-shor-2c4b9-cators-without-graph-writes\trace.zip
+           
+               ────────────────────────────────────────────────────────────────────────────────────────────────
+           
+             1 failed
+               tests\e2e\block-content-folding.spec.ts:1:59 › short, long and multiline own content use distinct indicators without graph writes 
+             8 did not run
+             1 error was not a part of any test, see above for details
+           
+           (node:3740) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+           (Use `node --trace-warnings ...` to show where the warning was created)
+           (node:3740) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+           (Use `node --trace-warnings ...` to show where the warning was created)
+           
+           
+           1 !== 0
+           
+               + expected - actual
+           
+               -1
+               +0
+           
+                   at C:\Users\NVISEN\.codex\worktrees\block-content-folding\tessera_2\tests\e2e\block-content-folding.spec.ts:38:37
+               at ParityWorld.<anonymous> (C:\Users\NVISEN\.codex\worktrees\block-content-folding\tessera_2\tests\bdd\steps\block-content-folding.steps.ts:16:10)
+  37) Entering a child from a parent pass with the shown menu keeps the parent's height # tests\bdd\features\block-content-folding.feature:326
+       Then the individual folding acceptance suite passes # tests\bdd\steps\block-content-folding.steps.ts:15
+           AssertionError [ERR_ASSERTION]: 
+           Running 9 tests using 1 worker
+           
+             x  1 tests\e2e\block-content-folding.spec.ts:1:59 › short, long and multiline own content use distinct indicators without graph writes (6.8s)
+           [31mTesting stopped early after 1 maximum allowed failures.[39m
+           
+           
+             1) tests\e2e\block-content-folding.spec.ts:1:59 › short, long and multiline own content use distinct indicators without graph writes 
+           
+               Error: [2mexpect([22m[31mlocator[39m[2m).[22mtoHaveAttribute[2m([22m[32mexpected[39m[2m)[22m failed
+           
+               Locator: locator('[data-testid="block-row"][data-uuid="c6bb824c-a667-49b7-81b0-25edaec7ae0d"]').getByTestId('content-fold-toggle')
+               Expected: [32m"chevron-up"[39m
+               Timeout: 5000ms
+               Error: element(s) not found
+           
+               Call log:
+               [2m  - Expect "toHaveAttribute" with timeout 5000ms[22m
+               [2m  - waiting for locator('[data-testid="block-row"][data-uuid="c6bb824c-a667-49b7-81b0-25edaec7ae0d"]').getByTestId('content-fold-toggle')[22m
+           
+           
+                 36 |   const before = await snapshot(page);
+                 37 |   await expect(toggle(page, short!)).toHaveCount(0);
+               > 38 |   await expect(toggle(page, long!)).toHaveAttribute('data-indicator', 'chevron-up');
+                    |                                     ^
+                 39 |   await toggle(page, long!).click();
+                 40 |   await expect(toggle(page, long!)).toHaveAttribute('data-indicator', 'arrow-right');
+                 41 |   await expect(surface(page, long!)).toHaveAttribute('data-content-folded', 'true');
+                   at C:\Users\NVISEN\.codex\worktrees\block-content-folding\tessera_2\tests\e2e\block-content-folding.spec.ts:38:37
+           
+               Error Context: test-results\block-content-folding-shor-2c4b9-cators-without-graph-writes\error-context.md
+           
+               attachment #2: trace (application/zip) ─────────────────────────────────────────────────────────
+               test-results\block-content-folding-shor-2c4b9-cators-without-graph-writes\trace.zip
+               Usage:
+           
+                   pnpm exec playwright show-trace test-results\block-content-folding-shor-2c4b9-cators-without-graph-writes\trace.zip
+           
+               ────────────────────────────────────────────────────────────────────────────────────────────────
+           
+             1 failed
+               tests\e2e\block-content-folding.spec.ts:1:59 › short, long and multiline own content use distinct indicators without graph writes 
+             8 did not run
+             1 error was not a part of any test, see above for details
+           
+           (node:3740) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+           (Use `node --trace-warnings ...` to show where the warning was created)
+           (node:3740) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+           (Use `node --trace-warnings ...` to show where the warning was created)
+           
+           
+           1 !== 0
+           
+               + expected - actual
+           
+               -1
+               +0
+           
+                   at C:\Users\NVISEN\.codex\worktrees\block-content-folding\tessera_2\tests\e2e\block-content-folding.spec.ts:38:37
+               at ParityWorld.<anonymous> (C:\Users\NVISEN\.codex\worktrees\block-content-folding\tessera_2\tests\bdd\steps\block-content-folding.steps.ts:16:10)
+  38) The outside-click exit with the shown menu keeps the same geometry # tests\bdd\features\block-content-folding.feature:335
+       Then the individual folding acceptance suite passes # tests\bdd\steps\block-content-folding.steps.ts:15
+           AssertionError [ERR_ASSERTION]: 
+           Running 9 tests using 1 worker
+           
+             x  1 tests\e2e\block-content-folding.spec.ts:1:59 › short, long and multiline own content use distinct indicators without graph writes (6.8s)
+           [31mTesting stopped early after 1 maximum allowed failures.[39m
+           
+           
+             1) tests\e2e\block-content-folding.spec.ts:1:59 › short, long and multiline own content use distinct indicators without graph writes 
+           
+               Error: [2mexpect([22m[31mlocator[39m[2m).[22mtoHaveAttribute[2m([22m[32mexpected[39m[2m)[22m failed
+           
+               Locator: locator('[data-testid="block-row"][data-uuid="c6bb824c-a667-49b7-81b0-25edaec7ae0d"]').getByTestId('content-fold-toggle')
+               Expected: [32m"chevron-up"[39m
+               Timeout: 5000ms
+               Error: element(s) not found
+           
+               Call log:
+               [2m  - Expect "toHaveAttribute" with timeout 5000ms[22m
+               [2m  - waiting for locator('[data-testid="block-row"][data-uuid="c6bb824c-a667-49b7-81b0-25edaec7ae0d"]').getByTestId('content-fold-toggle')[22m
+           
+           
+                 36 |   const before = await snapshot(page);
+                 37 |   await expect(toggle(page, short!)).toHaveCount(0);
+               > 38 |   await expect(toggle(page, long!)).toHaveAttribute('data-indicator', 'chevron-up');
+                    |                                     ^
+                 39 |   await toggle(page, long!).click();
+                 40 |   await expect(toggle(page, long!)).toHaveAttribute('data-indicator', 'arrow-right');
+                 41 |   await expect(surface(page, long!)).toHaveAttribute('data-content-folded', 'true');
+                   at C:\Users\NVISEN\.codex\worktrees\block-content-folding\tessera_2\tests\e2e\block-content-folding.spec.ts:38:37
+           
+               Error Context: test-results\block-content-folding-shor-2c4b9-cators-without-graph-writes\error-context.md
+           
+               attachment #2: trace (application/zip) ─────────────────────────────────────────────────────────
+               test-results\block-content-folding-shor-2c4b9-cators-without-graph-writes\trace.zip
+               Usage:
+           
+                   pnpm exec playwright show-trace test-results\block-content-folding-shor-2c4b9-cators-without-graph-writes\trace.zip
+           
+               ────────────────────────────────────────────────────────────────────────────────────────────────
+           
+             1 failed
+               tests\e2e\block-content-folding.spec.ts:1:59 › short, long and multiline own content use distinct indicators without graph writes 
+             8 did not run
+             1 error was not a part of any test, see above for details
+           
+           (node:3740) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+           (Use `node --trace-warnings ...` to show where the warning was created)
+           (node:3740) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+           (Use `node --trace-warnings ...` to show where the warning was created)
+           
+           
+           1 !== 0
+           
+               + expected - actual
+           
+               -1
+               +0
+           
+                   at C:\Users\NVISEN\.codex\worktrees\block-content-folding\tessera_2\tests\e2e\block-content-folding.spec.ts:38:37
+               at ParityWorld.<anonymous> (C:\Users\NVISEN\.codex\worktrees\block-content-folding\tessera_2\tests\bdd\steps\block-content-folding.steps.ts:16:10)
+  39) No clipped read surface remains anywhere on the page after a pass switch # tests\bdd\features\block-content-folding.feature:343
+       Then the individual folding acceptance suite passes # tests\bdd\steps\block-content-folding.steps.ts:15
+           AssertionError [ERR_ASSERTION]: 
+           Running 9 tests using 1 worker
+           
+             x  1 tests\e2e\block-content-folding.spec.ts:1:59 › short, long and multiline own content use distinct indicators without graph writes (6.8s)
+           [31mTesting stopped early after 1 maximum allowed failures.[39m
+           
+           
+             1) tests\e2e\block-content-folding.spec.ts:1:59 › short, long and multiline own content use distinct indicators without graph writes 
+           
+               Error: [2mexpect([22m[31mlocator[39m[2m).[22mtoHaveAttribute[2m([22m[32mexpected[39m[2m)[22m failed
+           
+               Locator: locator('[data-testid="block-row"][data-uuid="c6bb824c-a667-49b7-81b0-25edaec7ae0d"]').getByTestId('content-fold-toggle')
+               Expected: [32m"chevron-up"[39m
+               Timeout: 5000ms
+               Error: element(s) not found
+           
+               Call log:
+               [2m  - Expect "toHaveAttribute" with timeout 5000ms[22m
+               [2m  - waiting for locator('[data-testid="block-row"][data-uuid="c6bb824c-a667-49b7-81b0-25edaec7ae0d"]').getByTestId('content-fold-toggle')[22m
+           
+           
+                 36 |   const before = await snapshot(page);
+                 37 |   await expect(toggle(page, short!)).toHaveCount(0);
+               > 38 |   await expect(toggle(page, long!)).toHaveAttribute('data-indicator', 'chevron-up');
+                    |                                     ^
+                 39 |   await toggle(page, long!).click();
+                 40 |   await expect(toggle(page, long!)).toHaveAttribute('data-indicator', 'arrow-right');
+                 41 |   await expect(surface(page, long!)).toHaveAttribute('data-content-folded', 'true');
+                   at C:\Users\NVISEN\.codex\worktrees\block-content-folding\tessera_2\tests\e2e\block-content-folding.spec.ts:38:37
+           
+               Error Context: test-results\block-content-folding-shor-2c4b9-cators-without-graph-writes\error-context.md
+           
+               attachment #2: trace (application/zip) ─────────────────────────────────────────────────────────
+               test-results\block-content-folding-shor-2c4b9-cators-without-graph-writes\trace.zip
+               Usage:
+           
+                   pnpm exec playwright show-trace test-results\block-content-folding-shor-2c4b9-cators-without-graph-writes\trace.zip
+           
+               ────────────────────────────────────────────────────────────────────────────────────────────────
+           
+             1 failed
+               tests\e2e\block-content-folding.spec.ts:1:59 › short, long and multiline own content use distinct indicators without graph writes 
+             8 did not run
+             1 error was not a part of any test, see above for details
+           
+           (node:3740) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+           (Use `node --trace-warnings ...` to show where the warning was created)
+           (node:3740) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+           (Use `node --trace-warnings ...` to show where the warning was created)
+           
+           
+           1 !== 0
+           
+               + expected - actual
+           
+               -1
+               +0
+           
+                   at C:\Users\NVISEN\.codex\worktrees\block-content-folding\tessera_2\tests\e2e\block-content-folding.spec.ts:38:37
+               at ParityWorld.<anonymous> (C:\Users\NVISEN\.codex\worktrees\block-content-folding\tessera_2\tests\bdd\steps\block-content-folding.steps.ts:16:10)
+  40) Toggling the menu inside a pass keeps the editing surface # tests\bdd\features\block-content-folding.feature:351
+       Then the individual folding acceptance suite passes # tests\bdd\steps\block-content-folding.steps.ts:15
+           AssertionError [ERR_ASSERTION]: 
+           Running 9 tests using 1 worker
+           
+             x  1 tests\e2e\block-content-folding.spec.ts:1:59 › short, long and multiline own content use distinct indicators without graph writes (6.8s)
+           [31mTesting stopped early after 1 maximum allowed failures.[39m
+           
+           
+             1) tests\e2e\block-content-folding.spec.ts:1:59 › short, long and multiline own content use distinct indicators without graph writes 
+           
+               Error: [2mexpect([22m[31mlocator[39m[2m).[22mtoHaveAttribute[2m([22m[32mexpected[39m[2m)[22m failed
+           
+               Locator: locator('[data-testid="block-row"][data-uuid="c6bb824c-a667-49b7-81b0-25edaec7ae0d"]').getByTestId('content-fold-toggle')
+               Expected: [32m"chevron-up"[39m
+               Timeout: 5000ms
+               Error: element(s) not found
+           
+               Call log:
+               [2m  - Expect "toHaveAttribute" with timeout 5000ms[22m
+               [2m  - waiting for locator('[data-testid="block-row"][data-uuid="c6bb824c-a667-49b7-81b0-25edaec7ae0d"]').getByTestId('content-fold-toggle')[22m
+           
+           
+                 36 |   const before = await snapshot(page);
+                 37 |   await expect(toggle(page, short!)).toHaveCount(0);
+               > 38 |   await expect(toggle(page, long!)).toHaveAttribute('data-indicator', 'chevron-up');
+                    |                                     ^
+                 39 |   await toggle(page, long!).click();
+                 40 |   await expect(toggle(page, long!)).toHaveAttribute('data-indicator', 'arrow-right');
+                 41 |   await expect(surface(page, long!)).toHaveAttribute('data-content-folded', 'true');
+                   at C:\Users\NVISEN\.codex\worktrees\block-content-folding\tessera_2\tests\e2e\block-content-folding.spec.ts:38:37
+           
+               Error Context: test-results\block-content-folding-shor-2c4b9-cators-without-graph-writes\error-context.md
+           
+               attachment #2: trace (application/zip) ─────────────────────────────────────────────────────────
+               test-results\block-content-folding-shor-2c4b9-cators-without-graph-writes\trace.zip
+               Usage:
+           
+                   pnpm exec playwright show-trace test-results\block-content-folding-shor-2c4b9-cators-without-graph-writes\trace.zip
+           
+               ────────────────────────────────────────────────────────────────────────────────────────────────
+           
+             1 failed
+               tests\e2e\block-content-folding.spec.ts:1:59 › short, long and multiline own content use distinct indicators without graph writes 
+             8 did not run
+             1 error was not a part of any test, see above for details
+           
+           (node:3740) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+           (Use `node --trace-warnings ...` to show where the warning was created)
+           (node:3740) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+           (Use `node --trace-warnings ...` to show where the warning was created)
+           
+           
+           1 !== 0
+           
+               + expected - actual
+           
+               -1
+               +0
+           
+                   at C:\Users\NVISEN\.codex\worktrees\block-content-folding\tessera_2\tests\e2e\block-content-folding.spec.ts:38:37
+               at ParityWorld.<anonymous> (C:\Users\NVISEN\.codex\worktrees\block-content-folding\tessera_2\tests\bdd\steps\block-content-folding.steps.ts:16:10)
+  41) Returning to a folded preference keeps children below the preview # tests\bdd\features\block-content-folding.feature:359
+       Then the individual folding acceptance suite passes # tests\bdd\steps\block-content-folding.steps.ts:15
+           AssertionError [ERR_ASSERTION]: 
+           Running 9 tests using 1 worker
+           
+             x  1 tests\e2e\block-content-folding.spec.ts:1:59 › short, long and multiline own content use distinct indicators without graph writes (6.8s)
+           [31mTesting stopped early after 1 maximum allowed failures.[39m
+           
+           
+             1) tests\e2e\block-content-folding.spec.ts:1:59 › short, long and multiline own content use distinct indicators without graph writes 
+           
+               Error: [2mexpect([22m[31mlocator[39m[2m).[22mtoHaveAttribute[2m([22m[32mexpected[39m[2m)[22m failed
+           
+               Locator: locator('[data-testid="block-row"][data-uuid="c6bb824c-a667-49b7-81b0-25edaec7ae0d"]').getByTestId('content-fold-toggle')
+               Expected: [32m"chevron-up"[39m
+               Timeout: 5000ms
+               Error: element(s) not found
+           
+               Call log:
+               [2m  - Expect "toHaveAttribute" with timeout 5000ms[22m
+               [2m  - waiting for locator('[data-testid="block-row"][data-uuid="c6bb824c-a667-49b7-81b0-25edaec7ae0d"]').getByTestId('content-fold-toggle')[22m
+           
+           
+                 36 |   const before = await snapshot(page);
+                 37 |   await expect(toggle(page, short!)).toHaveCount(0);
+               > 38 |   await expect(toggle(page, long!)).toHaveAttribute('data-indicator', 'chevron-up');
+                    |                                     ^
+                 39 |   await toggle(page, long!).click();
+                 40 |   await expect(toggle(page, long!)).toHaveAttribute('data-indicator', 'arrow-right');
+                 41 |   await expect(surface(page, long!)).toHaveAttribute('data-content-folded', 'true');
+                   at C:\Users\NVISEN\.codex\worktrees\block-content-folding\tessera_2\tests\e2e\block-content-folding.spec.ts:38:37
+           
+               Error Context: test-results\block-content-folding-shor-2c4b9-cators-without-graph-writes\error-context.md
+           
+               attachment #2: trace (application/zip) ─────────────────────────────────────────────────────────
+               test-results\block-content-folding-shor-2c4b9-cators-without-graph-writes\trace.zip
+               Usage:
+           
+                   pnpm exec playwright show-trace test-results\block-content-folding-shor-2c4b9-cators-without-graph-writes\trace.zip
+           
+               ────────────────────────────────────────────────────────────────────────────────────────────────
+           
+             1 failed
+               tests\e2e\block-content-folding.spec.ts:1:59 › short, long and multiline own content use distinct indicators without graph writes 
+             8 did not run
+             1 error was not a part of any test, see above for details
+           
+           (node:3740) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+           (Use `node --trace-warnings ...` to show where the warning was created)
+           (node:3740) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+           (Use `node --trace-warnings ...` to show where the warning was created)
+           
+           
+           1 !== 0
+           
+               + expected - actual
+           
+               -1
+               +0
+           
+                   at C:\Users\NVISEN\.codex\worktrees\block-content-folding\tessera_2\tests\e2e\block-content-folding.spec.ts:38:37
+               at ParityWorld.<anonymous> (C:\Users\NVISEN\.codex\worktrees\block-content-folding\tessera_2\tests\bdd\steps\block-content-folding.steps.ts:16:10)
+
+41 scenarios (41 failed)
+123 steps (82 passed, 41 failed)
+0m 11.619s (0m 11.552s executing your code)
+ ELIFECYCLE  Command failed with exit code 1.

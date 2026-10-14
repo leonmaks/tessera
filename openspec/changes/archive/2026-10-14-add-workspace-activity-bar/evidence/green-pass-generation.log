@@ -1,0 +1,102 @@
+(!) Your Vite config uses features that are unsupported by `configLoader: 'native'`, which is planned to become the default in a future major version of Vite:
+  - import "./scripts/editor-host" without a file extension (../../vite.config.ts:3:28). Add the file extension
+Set `VITE_CONFIG_NATIVE_IGNORE_WARNING=true` to suppress this warning.
+
+Running 6 tests using 1 worker
+
+(node:69928) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+(Use `node --trace-warnings ...` to show where the warning was created)
+02:04:05 [vite] (client) [Unhandled error] TypeError: Cannot read properties of undefined (reading 'generation')
+ > visibleDraft src/main.tsx:362:51
+    360 |      // A new editing pass starts from the canonical snapshot while an older pass ends.
+    361 |      // Keep that older document in the single recovery carrier until acknowledgement.
+    362 |      return ending?.document === document && ending.generation < passGeneration.current ? undefined : document;
+        |                                                     ^
+    363 |    }
+    364 |    function editorEpoch(block: Block): number {
+ > src/main.tsx:1007:201
+ > App src/main.tsx:1003:73
+ > Object.react_stack_bottom_frame ../../node_modules/.pnpm/react-dom@19.3.0_react@19.3.0/node_modules/react-dom/cjs/react-dom-client.development.js:28571:19
+ > renderWithHooks ../../node_modules/.pnpm/react-dom@19.3.0_react@19.3.0/node_modules/react-dom/cjs/react-dom-client.development.js:8030:21
+ > updateFunctionComponent ../../node_modules/.pnpm/react-dom@19.3.0_react@19.3.0/node_modules/react-dom/cjs/react-dom-client.development.js:10569:18
+ > beginWork ../../node_modules/.pnpm/react-dom@19.3.0_react@19.3.0/node_modules/react-dom/cjs/react-dom-client.development.js:12205:17
+ > runWithFiberInDEV ../../node_modules/.pnpm/react-dom@19.3.0_react@19.3.0/node_modules/react-dom/cjs/react-dom-client.development.js:1045:29
+ > performUnitOfWork ../../node_modules/.pnpm/react-dom@19.3.0_react@19.3.0/node_modules/react-dom/cjs/react-dom-client.development.js:19176:21
+
+02:04:05 [vite] (client) [console.warn] An error occurred in the <App> component.
+
+Consider adding an error boundary to your tree to customize error handling behavior.
+Visit https://react.dev/link/error-boundaries to learn more about error boundaries.
+
+  x  1 tests\e2e\block-content-folding.spec.ts:1:59 › a delayed rejected ending cannot overwrite a newer draft in the same block (7.1s)
+(node:66000) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+(Use `node --trace-warnings ...` to show where the warning was created)
+02:04:14 [vite] (client) [Unhandled error] TypeError: Cannot read properties of undefined (reading 'generation')
+ > visibleDraft src/main.tsx:362:51
+    360 |      // A new editing pass starts from the canonical snapshot while an older pass ends.
+    361 |      // Keep that older document in the single recovery carrier until acknowledgement.
+    362 |      return ending?.document === document && ending.generation < passGeneration.current ? undefined : document;
+        |                                                     ^
+    363 |    }
+    364 |    function editorEpoch(block: Block): number {
+ > src/main.tsx:1007:201
+ > App src/main.tsx:1003:73
+ > Object.react_stack_bottom_frame ../../node_modules/.pnpm/react-dom@19.3.0_react@19.3.0/node_modules/react-dom/cjs/react-dom-client.development.js:28571:19
+ > renderWithHooks ../../node_modules/.pnpm/react-dom@19.3.0_react@19.3.0/node_modules/react-dom/cjs/react-dom-client.development.js:8030:21
+ > updateFunctionComponent ../../node_modules/.pnpm/react-dom@19.3.0_react@19.3.0/node_modules/react-dom/cjs/react-dom-client.development.js:10569:18
+ > beginWork ../../node_modules/.pnpm/react-dom@19.3.0_react@19.3.0/node_modules/react-dom/cjs/react-dom-client.development.js:12205:17
+ > runWithFiberInDEV ../../node_modules/.pnpm/react-dom@19.3.0_react@19.3.0/node_modules/react-dom/cjs/react-dom-client.development.js:1045:29
+ > performUnitOfWork ../../node_modules/.pnpm/react-dom@19.3.0_react@19.3.0/node_modules/react-dom/cjs/react-dom-client.development.js:19176:21
+
+02:04:14 [vite] (client) [console.warn] An error occurred in the <App> component.
+
+Consider adding an error boundary to your tree to customize error handling behavior.
+Visit https://react.dev/link/error-boundaries to learn more about error boundaries.
+
+02:04:18 [vite] (client) page reload src/main.tsx
+  ok 2 tests\e2e\block-content-folding.spec.ts:1:59 › untouched empty confirmation removes a leaf and retains a parent with children (8.0s)
+  ok 3 tests\e2e\block-content-folding.spec.ts:1:59 › untouched folded confirmation reveals the delivered foreign document without replacing the open editor (4.3s)
+  ok 4 tests\e2e\workspace-section-save.spec.ts:1:59 › pending acknowledgement keeps the full draft in the durable session carrier (1.3s)
+  ok 5 tests\e2e\workspace-section-save.spec.ts:1:59 › composition completes before navigation commits the final input (2.0s)
+  ok 6 tests\e2e\workspace-section-save.spec.ts:1:59 › composition beginning during a held save also delays publication (2.7s)
+
+
+  1) tests\e2e\block-content-folding.spec.ts:1:59 › a delayed rejected ending cannot overwrite a newer draft in the same block 
+
+    Error: expect(locator).toHaveCount(expected) failed
+
+    Locator:  locator('[data-block]')
+    Expected: 1
+    Received: 0
+    Timeout:  5000ms
+
+    Call log:
+      - Expect "toHaveCount" locator('[data-block]') with timeout 5000ms
+      - waiting for locator('[data-block]')
+        14 × locator resolved to 0 elements
+           - unexpected value "0"
+
+
+      26 |   }
+      27 |   await page.goto(`/pages/${parent}`);
+    > 28 |   await expect(page.locator('[data-block]')).toHaveCount(ids.length);
+         |                                              ^
+      29 |   return ids;
+      30 | }
+      31 | const row = (page: Page, uuid: string) => page.locator(`[data-testid="block-row"][data-uuid="${uuid}"]`);
+        at seed (E:\dev\codex\tessera_2\tests\e2e\block-content-folding.spec.ts:28:46)
+        at E:\dev\codex\tessera_2\tests\e2e\block-content-folding.spec.ts:349:16
+
+    Error Context: test-results\block-content-folding-a-de-8f050-wer-draft-in-the-same-block\error-context.md
+
+    attachment #2: trace (application/zip) ─────────────────────────────────────────────────────────
+    test-results\block-content-folding-a-de-8f050-wer-draft-in-the-same-block\trace.zip
+    Usage:
+
+        npx playwright show-trace test-results\block-content-folding-a-de-8f050-wer-draft-in-the-same-block\trace.zip
+
+    ────────────────────────────────────────────────────────────────────────────────────────────────
+
+  1 failed
+    tests\e2e\block-content-folding.spec.ts:1:59 › a delayed rejected ending cannot overwrite a newer draft in the same block 
+  5 passed (30.1s)

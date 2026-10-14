@@ -1,0 +1,64 @@
+
+> tessera@0.1.0 test C:\Users\NVISEN\.codex\worktrees\block-content-folding\tessera_2
+> node --require ./scripts/windows-user-info-shim.cjs ./node_modules/vitest/vitest.mjs run "tests/unit/block-content-folding.test.ts"
+
+
+ RUN  v5.0.0 C:/Users/NVISEN/.codex/worktrees/block-content-folding/tessera_2
+
+ ❯ tests/unit/block-content-folding.test.ts (37 tests | 18 failed) 31ms
+   × distinguishes editing mutation key a/KeyA from navigation and controls 3ms
+   × distinguishes editing mutation key Enter/Enter from navigation and controls 0ms
+   × distinguishes editing mutation key Tab/Tab from navigation and controls 0ms
+   × distinguishes editing mutation key Backspace/Backspace from navigation and controls 0ms
+   × distinguishes editing mutation key b/KeyB from navigation and controls 0ms
+   × distinguishes editing mutation key z/KeyZ from navigation and controls 0ms
+   × distinguishes editing mutation key y/KeyY from navigation and controls 0ms
+   × distinguishes editing mutation key s/KeyS from navigation and controls 0ms
+   × distinguishes editing mutation key 1/Digit1 from navigation and controls 0ms
+   × distinguishes editing mutation key 8/Digit8 from navigation and controls 0ms
+   × distinguishes editing mutation key c/KeyC from navigation and controls 0ms
+   × distinguishes editing mutation key a/KeyA from navigation and controls 0ms
+   × distinguishes editing mutation key p/KeyP from navigation and controls 0ms
+   × distinguishes editing mutation key Home/Home from navigation and controls 0ms
+   × distinguishes editing mutation key Enter/Enter from navigation and controls 0ms
+   × distinguishes editing mutation key Tab/Tab from navigation and controls 0ms
+   × distinguishes editing mutation key ArrowDown/ArrowDown from navigation and controls 0ms
+   × distinguishes editing mutation key Escape/Escape from navigation and controls 0ms
+
+⎯⎯⎯⎯⎯⎯ Failed Tests 18 ⎯⎯⎯⎯⎯⎯⎯
+
+ FAIL  tests/unit/block-content-folding.test.ts > distinguishes editing mutation key a/KeyA from navigation and controls
+ FAIL  tests/unit/block-content-folding.test.ts > distinguishes editing mutation key Enter/Enter from navigation and controls
+ FAIL  tests/unit/block-content-folding.test.ts > distinguishes editing mutation key Tab/Tab from navigation and controls
+ FAIL  tests/unit/block-content-folding.test.ts > distinguishes editing mutation key Backspace/Backspace from navigation and controls
+ FAIL  tests/unit/block-content-folding.test.ts > distinguishes editing mutation key b/KeyB from navigation and controls
+ FAIL  tests/unit/block-content-folding.test.ts > distinguishes editing mutation key z/KeyZ from navigation and controls
+ FAIL  tests/unit/block-content-folding.test.ts > distinguishes editing mutation key y/KeyY from navigation and controls
+ FAIL  tests/unit/block-content-folding.test.ts > distinguishes editing mutation key s/KeyS from navigation and controls
+ FAIL  tests/unit/block-content-folding.test.ts > distinguishes editing mutation key 1/Digit1 from navigation and controls
+ FAIL  tests/unit/block-content-folding.test.ts > distinguishes editing mutation key 8/Digit8 from navigation and controls
+ FAIL  tests/unit/block-content-folding.test.ts > distinguishes editing mutation key c/KeyC from navigation and controls
+ FAIL  tests/unit/block-content-folding.test.ts > distinguishes editing mutation key a/KeyA from navigation and controls
+ FAIL  tests/unit/block-content-folding.test.ts > distinguishes editing mutation key p/KeyP from navigation and controls
+ FAIL  tests/unit/block-content-folding.test.ts > distinguishes editing mutation key Home/Home from navigation and controls
+ FAIL  tests/unit/block-content-folding.test.ts > distinguishes editing mutation key Enter/Enter from navigation and controls
+ FAIL  tests/unit/block-content-folding.test.ts > distinguishes editing mutation key Tab/Tab from navigation and controls
+ FAIL  tests/unit/block-content-folding.test.ts > distinguishes editing mutation key ArrowDown/ArrowDown from navigation and controls
+ FAIL  tests/unit/block-content-folding.test.ts > distinguishes editing mutation key Escape/Escape from navigation and controls
+TypeError: contentMutationKey is not a function
+ ❯ tests/unit/block-content-folding.test.ts:110:10
+    108|   ['ArrowDown', 'ArrowDown', true, true, false, false], ['Escape', 'Es…
+    109| ])('distinguishes editing mutation key %s/%s from navigation and contr…
+    110|   expect(contentMutationKey({ key, code, ctrlKey, shiftKey, altKey, me…
+       |          ^
+    111| });
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/18]⎯
+
+
+ Test Files  1 failed (1)
+      Tests  18 failed | 19 passed (37)
+   Start at  23:12:11
+   Duration  601ms (import 44%, transform 43%, tests 11%, worker 2%)
+
+ ELIFECYCLE  Test failed. See above for more details.

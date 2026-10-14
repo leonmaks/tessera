@@ -1,0 +1,81 @@
+{
+  "gateStatus": "PASS",
+  "reviewerContext": "fresh-read-only",
+  "reviewerModel": "GPT-6 (Codex, fresh read-only frontier model family)",
+  "implementationModel": "GPT-6 (Codex, frontier model family)",
+  "testFixModel": "GPT-6 (Codex, frontier model family)",
+  "changeName": "add-workspace-activity-bar",
+  "phase": "07",
+  "reviewSession": "/root/workspace_fixture_pre",
+  "reviewedAt": "2026-10-13T23:01:18.082257+00:00",
+  "preciseServingModel": "Not independently available; no precise serving identifier claimed.",
+  "reviewedArtifacts": {
+    "AGENTS.md": "89d7cf8afbbe3541d4bb03373014855955a1717d8a89b2a483bc358a109d4201",
+    "docs/IMPLEMENTATION-ROADMAP.md": "1451f2c6a954276c709307eadce77a0a63104c7aa51a4e5e01c7739949e13531",
+    "docs/PHASE-QUALITY-GATES.md": "c8a262c4fe0f153ccfc80c01e15dc755d1c7a38c843d761599a14d1488222aa2",
+    "docs/workflow-models.md": "236481daa18004f2f7bdea7a4185f58b31c73b43439ac75abdae573645412dfb",
+    "docs/phase-control/CURRENT_PHASE.md": "299f0e89c79d9732d360c6c91e3ce560cc3f39ff4457608236b6c1cb4bd0cdc0",
+    "upstream/baseline.json": "59630cd9ee34ed05ba897a41c887c8d3f40ab08e0e33e05cb3c8e3331f44a4d8",
+    "tests/unit/phase-quality-gate.test.ts": "4db722f80a1940a3aebdb6edc32ef9b6b40054cd914bb165e6d520364e089199",
+    "openspec/changes/add-workspace-activity-bar/design.md": "5d6f7c2740dc3945645244e9b37644692a44d640d8473584ed0d24034f354437",
+    "openspec/changes/add-workspace-activity-bar/proposal.md": "1823db6a9eb8a0221c06be730a43db3c69911211d317b9cdff0f269cc72f1d9c",
+    "openspec/changes/add-workspace-activity-bar/tasks.md": "fe13d3f2f8c60cff42aed5ce3c6740b285ec0a9420e55890ab6a0d638d950feb",
+    "openspec/changes/add-workspace-activity-bar/evidence/pre-before-fixture-repair.json": "e2fb16315a119a835368ba1063ab530677fd1d3b1a7406d95227e8fa9081f29a",
+    "openspec/changes/add-workspace-activity-bar/evidence/phase-pre-render-repair.log": "b726c7a3a3b185c3fd2b3951a9ebc85a9c0aa2d4c8573717a7705e2a867c7fdf",
+    "openspec/changes/add-workspace-activity-bar/evidence/verify-environment-diagnosis.log": "0e63d55acb8d6cf931eaf73c56c52431e6de13299d697caa9adfa200e854f41b",
+    "openspec/changes/add-workspace-activity-bar/evidence/verify-final2.log": "75fe45884675f463c8ca3de3529932742ff56ba0dfe6fe879798c313f51007a4",
+    "openspec/changes/add-workspace-activity-bar/evidence/screenshot-evidence-incident.md": "992de1903e018642e0cc7397a0c724e0237c9a275260f72400fcc23c83f95e42"
+  },
+  "preconditions": [
+    "Bounded supplemental PRE only: the active control and explicit design admission permit exactly adding cwd: root to the existing attrib invocation in tests/unit/phase-quality-gate.test.ts. No gate implementation, assertion, expected result, timeout, scope rule or historical evidence change is authorized.",
+    "Inspected complete fixture test. root is produced by mkdtempSync under tmpdir; the existing attrib call has no cwd. git diff for this test is empty: repair has not started. Setting cwd to that fixture confines attrib recursion to the generated fixture working directory.",
+    "Independently read attrib /?; /S is documented as processing matching files in the current folder and subfolders. This supports the working-directory diagnosis. The cancelled slow run itself is not independently reproduced and is not an acceptance result.",
+    "Read verify-environment-diagnosis.log: sandboxed isolated fixture fails at git init before any product assertion. verify-final2.log records 16 failed fixture cases, not a full verify PASS. This repair does not waive those failures; focused fixture tests and full verify must run again in a usable environment.",
+    "Previous PRE is preserved byte-for-byte in pre-before-fixture-repair.json. Read actual phase-pre-render-repair.log: GATE_STATUS PASS. This bounded report does not retroactively reapprove renderer or workspace production changes; those remain subject to fresh final POST.",
+    "Frozen base commit 21392bc4afdf76e237a80559f5a8f0eca04334ec and pinned upstream be800f171172c259d4dd942346e4d247a0783738 remain unchanged. Phase 07, honest GPT-6 family role metadata, NEXT_PHASE_ALLOWED false and ARCHIVE_ALLOWED false remain recorded.",
+    "Historical screenshot incident remains qualified: two untracked primary screenshots were overwritten; exact originals have not been recovered. Original recorded hashes and historical reports must not be rewritten. Overwritten screenshots cannot support historical acceptance.",
+    "Fresh safe machine audit and strict active OpenSpec validation passed in this reviewer context. Only this PRE report is written by reviewer; no source, fixture, control, planning, baseline or acceptance log is edited."
+  ],
+  "verification": [
+    {
+      "command": "pnpm check:phase-gate",
+      "status": "PASS",
+      "kind": "Fresh read-only safe audit; exit 0"
+    },
+    {
+      "command": "pnpm exec openspec validate add-workspace-activity-bar --strict",
+      "status": "PASS",
+      "kind": "Fresh strict validation; exit 0"
+    },
+    {
+      "command": "git -c core.fsmonitor=false diff -- tests/unit/phase-quality-gate.test.ts",
+      "status": "PASS",
+      "kind": "Read-only inspection; empty diff confirms repair has not started"
+    },
+    {
+      "command": "attrib /?",
+      "status": "PASS",
+      "kind": "Read-only local command documentation; not an execution of cleanup"
+    }
+  ],
+  "findings": [
+    {
+      "severity": "warning",
+      "status": "contained-with-evidence-limitation",
+      "summary": "Historical screenshot preservation remains incomplete; see screenshot-evidence-incident.md. This PRE does not claim restored originals."
+    }
+  ],
+  "limitations": [
+    "This is a narrow infrastructure-repair PRE, not whole-implementation acceptance or POST.",
+    "No fixture test acceptance run was performed by this reviewer: repair must first receive actual machine PRE and then run unchanged assertions.",
+    "Desktop fixture work and all final integration results require final independent POST; this report makes no desktop PASS claim.",
+    "Full verify, BDD, browser, desktop, parity, OpenSpec Verify and POST remain required. Archive and next phase remain disabled."
+  ],
+  "requiredNextSteps": [
+    "Run pnpm phase:pre and preserve its actual result before the bounded fixture repair.",
+    "Add only cwd: root to the existing attrib call; run the unchanged phase-quality-gate fixture suite and the same full verify command.",
+    "Complete all required final checks and obtain fresh read-only POST plus actual machine POST before lifecycle sync/archive."
+  ],
+  "archiveAllowed": false,
+  "nextPhaseAllowed": false
+}

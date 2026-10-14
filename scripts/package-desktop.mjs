@@ -5,7 +5,7 @@ import { readdir, readFile } from 'node:fs/promises';
 import { createReadStream } from 'node:fs';
 import { createHash } from 'node:crypto';
 import { createRequire } from 'node:module';
-const version = '44.4.0';
+const version = '44.7.0';
 const args = process.argv.slice(2);
 const flag = (name, fallback) => {
   const index = args.indexOf(`--${name}`);

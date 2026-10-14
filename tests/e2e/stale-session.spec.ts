@@ -49,6 +49,7 @@ test('session: stale stored references degrade without dialogs', async ({ page }
 
   // The app is fully usable: create a page, add a block, type, commit.
   const title = `StaleRecovery ${Date.now()}`;
+  await page.getByRole('navigation', { name: 'Разделы' }).getByRole('link', { name: 'База знаний', exact: true }).click();
   await page.getByRole('textbox', { name: 'Название новой страницы' }).fill(title);
   await page.getByRole('button', { name: 'Создать страницу' }).click();
   await page.getByRole('button', { name: 'Добавить блок' }).click();

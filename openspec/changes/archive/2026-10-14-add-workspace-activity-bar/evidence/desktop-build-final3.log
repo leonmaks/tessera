@@ -1,0 +1,26 @@
+$ node scripts/build-desktop.mjs
+vite v8.3.4 building client environment for production...
+transforming...
+✓ 194 modules transformed.
+rendering chunks...
+computing gzip size...
+dist/desktop/web/index.html                   0.34 kB │ gzip:   0.25 kB
+dist/desktop/web/assets/index-CzpemJJy.css   17.29 kB │ gzip:   4.54 kB
+dist/desktop/web/assets/index-Dc2DOYPM.js   785.16 kB │ gzip: 242.79 kB
+
+[MODULE_LEVEL_DIRECTIVE] The semantics of the module level directive "use client" in "node_modules/.pnpm/@tiptap+react@3.31.4_@float_880483af6352fe0259c6c978adb14587/node_modules/@tiptap/react/dist/index.js" may not be preserved when bundling.
+   ╭─[ node_modules/.pnpm/@tiptap+react@3.31.4_@float_880483af6352fe0259c6c978adb14587/node_modules/@tiptap/react/dist/index.js:1:1 ]
+   │
+ 1 │ "use client";
+   │ ──────┬──────  
+   │       ╰──────── module level directive may not be preserved
+   │ 
+   │ Help: For more information, see https://rolldown.rs/in-depth/directives#other-directives
+───╯
+
+[plugin builtin:vite-reporter] 
+(!) Some chunks are larger than 500 kB after minification. Consider:
+- Using dynamic import() to code-split the application
+- Use build.rolldownOptions.output.codeSplitting to improve chunking: https://rolldown.rs/reference/OutputOptions.codeSplitting
+- Adjust chunk size limit for this warning via build.chunkSizeWarningLimit.
+✓ built in 646ms

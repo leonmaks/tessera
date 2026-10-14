@@ -1,0 +1,404 @@
+(!) Your Vite config uses features that are unsupported by `configLoader: 'native'`, which is planned to become the default in a future major version of Vite:
+  - import "./scripts/editor-host" without a file extension (../../vite.config.ts:3:28). Add the file extension
+Set `VITE_CONFIG_NATIVE_IGNORE_WARNING=true` to suppress this warning.
+
+Running 15 tests using 1 worker
+
+(node:62952) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+(Use `node --trace-warnings ...` to show where the warning was created)
+  x   1 tests\e2e\workspace-section-layout.spec.ts:1:59 › WS28 widths are independent per section and reset on reload (2.6s)
+(node:21132) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+(Use `node --trace-warnings ...` to show where the warning was created)
+  x   2 tests\e2e\workspace-section-layout.spec.ts:1:59 › WS31 narrow shell uses a dismissible navigator overlay (6.7s)
+(node:27748) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+(Use `node --trace-warnings ...` to show where the warning was created)
+  x   3 tests\e2e\workspace-section-layout.spec.ts:1:59 › WS33 navigator minimum uses only its active content (1.9s)
+(node:57672) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+(Use `node --trace-warnings ...` to show where the warning was created)
+  ok  4 tests\e2e\workspace-section-layout.spec.ts:1:59 › WS34 maximum preserves the usable main area (1.9s)
+  x   5 tests\e2e\workspace-section-layout.spec.ts:1:59 › Navigator cap excludes the activity bar (10.2s)
+(node:16668) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+(Use `node --trace-warnings ...` to show where the warning was created)
+  ok  6 tests\e2e\workspace-section-layout.spec.ts:1:59 › Journal minimum includes the complete calendar (2.5s)
+  ok  7 tests\e2e\workspace-section-layout.spec.ts:1:59 › Resize pointer accounts for rail offset and zoom (1.7s)
+  x   8 tests\e2e\workspace-section-layout.spec.ts:1:59 › Resize highlight keeps the existing quick fade (7.1s)
+(node:67908) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+(Use `node --trace-warnings ...` to show where the warning was created)
+  x   9 tests\e2e\workspace-section-restore.spec.ts:1:30 › WS24 default entry restores the remembered section while explicit roots win (6.8s)
+(node:60424) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+(Use `node --trace-warnings ...` to show where the warning was created)
+  x  10 tests\e2e\workspace-section-restore.spec.ts:1:48 › WS23 section return restores its page and reading position without activating an editor (11.9s)
+(node:67460) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+(Use `node --trace-warnings ...` to show where the warning was created)
+  x  11 tests\e2e\workspace-section-save.spec.ts:1:59 › WS12 refused save retains the source draft until explicit retry (16.9s)
+(node:43024) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+(Use `node --trace-warnings ...` to show where the warning was created)
+  x  12 tests\e2e\workspace-section-save.spec.ts:1:59 › WS16 current section pointer activation retains editor DOM and caret (10.1s)
+(node:67828) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+(Use `node --trace-warnings ...` to show where the warning was created)
+  x  13 tests\e2e\workspace-section-save.spec.ts:1:59 › WS14 rapid section requests share one content operation and show the latest target (10.4s)
+(node:31732) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+(Use `node --trace-warnings ...` to show where the warning was created)
+  x  14 tests\e2e\workspace-section-save.spec.ts:1:59 › composition completes before navigation commits the final input (10.3s)
+(node:65576) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+(Use `node --trace-warnings ...` to show where the warning was created)
+  x  15 tests\e2e\workspace-section-save.spec.ts:1:59 › WS11 existing page links wait for the last draft acknowledgement (2.7s)
+
+
+  1) tests\e2e\workspace-section-layout.spec.ts:1:59 › WS28 widths are independent per section and reset on reload 
+
+    Error: expect(received).toBeCloseTo(expected, precision)
+
+    Expected: 400
+    Received: 448
+
+    Expected precision:    0
+    Expected difference: < 0.5
+    Received difference:   48
+
+      11 | test('WS28 widths are independent per section and reset on reload', async ({ page }) => {
+      12 |   await page.goto('/journal'); await drag(page, 448);
+    > 13 |   expect(await width(page)).toBeCloseTo(400, 0);
+         |                             ^
+      14 |   const rail = page.getByRole('navigation', { name: 'Разделы' });
+      15 |   await rail.getByRole('link', { name: 'База знаний', exact: true }).click();
+      16 |   await drag(page, 348); expect(await width(page)).toBeCloseTo(300, 0);
+        at E:\dev\codex\tessera_2\tests\e2e\workspace-section-layout.spec.ts:13:29
+
+    Error Context: test-results\workspace-section-layout-W-34850-section-and-reset-on-reload\error-context.md
+
+    attachment #2: trace (application/zip) ─────────────────────────────────────────────────────────
+    test-results\workspace-section-layout-W-34850-section-and-reset-on-reload\trace.zip
+    Usage:
+
+        npx playwright show-trace test-results\workspace-section-layout-W-34850-section-and-reset-on-reload\trace.zip
+
+    ────────────────────────────────────────────────────────────────────────────────────────────────
+
+  2) tests\e2e\workspace-section-layout.spec.ts:1:59 › WS31 narrow shell uses a dismissible navigator overlay 
+
+    Error: expect(locator).toBeVisible() failed
+
+    Locator: getByRole('button', { name: 'Закрыть навигатор' })
+    Expected: visible
+    Timeout: 5000ms
+    Error: element(s) not found
+
+    Call log:
+      - Expect "toBeVisible" getByRole('button', { name: 'Закрыть навигатор' }) with timeout 5000ms
+      - waiting for getByRole('button', { name: 'Закрыть навигатор' })
+
+
+      22 | test('WS31 narrow shell uses a dismissible navigator overlay', async ({ page }) => {
+      23 |   await page.setViewportSize({ width: 320, height: 700 }); await page.goto('/journal');
+    > 24 |   await expect(page.getByRole('button', { name: 'Закрыть навигатор' })).toBeVisible();
+         |                                                                         ^
+      25 |   const rail = await page.getByRole('navigation', { name: 'Разделы' }).boundingBox();
+      26 |   const main = await page.locator('main').boundingBox();
+      27 |   expect(rail!.width).toBe(48); expect(main!.x).toBe(48);
+        at E:\dev\codex\tessera_2\tests\e2e\workspace-section-layout.spec.ts:24:73
+
+    Error Context: test-results\workspace-section-layout-W-89588-smissible-navigator-overlay\error-context.md
+
+    attachment #2: trace (application/zip) ─────────────────────────────────────────────────────────
+    test-results\workspace-section-layout-W-89588-smissible-navigator-overlay\trace.zip
+    Usage:
+
+        npx playwright show-trace test-results\workspace-section-layout-W-89588-smissible-navigator-overlay\trace.zip
+
+    ────────────────────────────────────────────────────────────────────────────────────────────────
+
+  3) tests\e2e\workspace-section-layout.spec.ts:1:59 › WS33 navigator minimum uses only its active content 
+
+    Error: expect(received).toBeCloseTo(expected, precision)
+
+    Expected: 180
+    Received: 243
+
+    Expected precision:    0
+    Expected difference: < 0.5
+    Received difference:   63
+
+      32 | test('WS33 navigator minimum uses only its active content', async ({ page }) => {
+      33 |   await page.goto('/knowledge'); await drag(page, 50);
+    > 34 |   expect(await width(page)).toBeCloseTo(180, 0);
+         |                             ^
+      35 |   await expect(page.locator('.sidebar .calendar')).toHaveCount(0);
+      36 |   await page.getByRole('navigation', { name: 'Разделы' }).getByRole('link', { name: 'Журнал', exact: true }).click();
+      37 |   await drag(page, 50);
+        at E:\dev\codex\tessera_2\tests\e2e\workspace-section-layout.spec.ts:34:29
+
+    Error Context: test-results\workspace-section-layout-W-0f715-ses-only-its-active-content\error-context.md
+
+    attachment #2: trace (application/zip) ─────────────────────────────────────────────────────────
+    test-results\workspace-section-layout-W-0f715-ses-only-its-active-content\trace.zip
+    Usage:
+
+        npx playwright show-trace test-results\workspace-section-layout-W-0f715-ses-only-its-active-content\trace.zip
+
+    ────────────────────────────────────────────────────────────────────────────────────────────────
+
+  4) tests\e2e\workspace-section-layout.spec.ts:1:59 › Navigator cap excludes the activity bar ─────
+
+    Test timeout of 10000ms exceeded.
+
+    Error: locator.boundingBox: Test timeout of 10000ms exceeded.
+    Call log:
+      - waiting for getByRole('navigation', { name: 'Разделы' })
+
+
+      51 |   await page.setViewportSize({ width: 1440, height: 900 }); await page.goto('/journal'); await drag(page, 1430);
+      52 |   expect(Math.abs(await width(page) - 1008)).toBeLessThanOrEqual(2);
+    > 53 |   expect((await page.getByRole('navigation', { name: 'Разделы' }).boundingBox())!.width).toBe(48);
+         |                                                                   ^
+      54 | });
+      55 |
+      56 | test('Journal minimum includes the complete calendar', async ({ page }) => {
+        at E:\dev\codex\tessera_2\tests\e2e\workspace-section-layout.spec.ts:53:67
+
+    Error Context: test-results\workspace-section-layout-N-1c1c5-p-excludes-the-activity-bar\error-context.md
+
+    attachment #2: trace (application/zip) ─────────────────────────────────────────────────────────
+    test-results\workspace-section-layout-N-1c1c5-p-excludes-the-activity-bar\trace.zip
+    Usage:
+
+        npx playwright show-trace test-results\workspace-section-layout-N-1c1c5-p-excludes-the-activity-bar\trace.zip
+
+    ────────────────────────────────────────────────────────────────────────────────────────────────
+
+  5) tests\e2e\workspace-section-layout.spec.ts:1:59 › Resize highlight keeps the existing quick fade 
+
+    Error: expect(locator).toHaveCSS(expected) failed
+
+    Locator:  getByRole('separator', { name: 'Изменить ширину боковой панели' })
+    Expected: "col-resize"
+    Received: "ew-resize"
+    Timeout:  5000ms
+
+    Call log:
+      - Expect "toHaveCSS" getByRole('separator', { name: 'Изменить ширину боковой панели' }) with timeout 5000ms
+      - waiting for getByRole('separator', { name: 'Изменить ширину боковой панели' })
+        14 × locator resolved to <div role="separator" class="sidebar-resizer " aria-orientation="vertical" aria-label="Изменить ширину боковой панели"></div>
+           - unexpected value "ew-resize"
+
+
+      73 |   const handle = page.getByRole('separator', { name: 'Изменить ширину боковой панели' });
+      74 |   await handle.hover(); await page.waitForTimeout(400);
+    > 75 |   await expect(handle).toHaveCSS('cursor', 'col-resize');
+         |                        ^
+      76 |   const during = await handle.evaluate(element => getComputedStyle(element, '::after').backgroundColor);
+      77 |   await page.mouse.move(1000, 200); await page.waitForTimeout(400);
+      78 |   const after = await handle.evaluate(element => getComputedStyle(element, '::after').backgroundColor);
+        at E:\dev\codex\tessera_2\tests\e2e\workspace-section-layout.spec.ts:75:24
+
+    Error Context: test-results\workspace-section-layout-R-19ead-eps-the-existing-quick-fade\error-context.md
+
+    attachment #2: trace (application/zip) ─────────────────────────────────────────────────────────
+    test-results\workspace-section-layout-R-19ead-eps-the-existing-quick-fade\trace.zip
+    Usage:
+
+        npx playwright show-trace test-results\workspace-section-layout-R-19ead-eps-the-existing-quick-fade\trace.zip
+
+    ────────────────────────────────────────────────────────────────────────────────────────────────
+
+  6) tests\e2e\workspace-section-restore.spec.ts:1:30 › WS24 default entry restores the remembered section while explicit roots win 
+
+    Error: expect(locator).toHaveAccessibleName(expected) failed
+
+    Locator: getByRole('navigation', { name: 'Разделы' }).locator('[aria-current="page"]')
+    Expected: "Проекты"
+    Timeout: 5000ms
+    Error: element(s) not found
+
+    Call log:
+      - Expect "toHaveAccessibleName" getByRole('navigation', { name: 'Разделы' }).locator('[aria-current="page"]') with timeout 5000ms
+      - waiting for getByRole('navigation', { name: 'Разделы' }).locator('[aria-current="page"]')
+
+
+      3 | test('WS24 default entry restores the remembered section while explicit roots win', async ({ page }) => {
+      4 |   await page.goto('/projects');
+    > 5 |   await expect(page.getByRole('navigation', { name: 'Разделы' }).locator('[aria-current="page"]')).toHaveAccessibleName('Проекты');
+        |                                                                                                    ^
+      6 |   await page.goto('/');
+      7 |   await expect(page).toHaveURL(/\/projects$/);
+      8 |   await page.goto('/journal');
+        at E:\dev\codex\tessera_2\tests\e2e\workspace-section-restore.spec.ts:5:100
+
+    Error Context: test-results\workspace-section-restore--ab0b6-on-while-explicit-roots-win\error-context.md
+
+    attachment #2: trace (application/zip) ─────────────────────────────────────────────────────────
+    test-results\workspace-section-restore--ab0b6-on-while-explicit-roots-win\trace.zip
+    Usage:
+
+        npx playwright show-trace test-results\workspace-section-restore--ab0b6-on-while-explicit-roots-win\trace.zip
+
+    ────────────────────────────────────────────────────────────────────────────────────────────────
+
+  7) tests\e2e\workspace-section-restore.spec.ts:1:48 › WS23 section return restores its page and reading position without activating an editor 
+
+    Test timeout of 10000ms exceeded.
+
+    Error: locator.fill: Test timeout of 10000ms exceeded.
+    Call log:
+      - waiting for getByRole('textbox', { name: 'Rich текст блока' })
+
+
+      19 |   await page.getByRole('button', { name: '+ Добавить блок', exact: true }).click();
+      20 |   const editor = page.getByRole('textbox', { name: 'Rich текст блока' });
+    > 21 |   await editor.fill(Array.from({ length: 90 }, (_, i) => `Reading line ${i}`).join('\n'));
+         |                ^
+      22 |   await editor.press('Control+Enter');
+      23 |   await expect(editor).toHaveCount(0);
+      24 |   await page.locator('main').evaluate(main => { main.scrollTop = 500; });
+        at E:\dev\codex\tessera_2\tests\e2e\workspace-section-restore.spec.ts:21:16
+
+    Error Context: test-results\workspace-section-restore--42736-ithout-activating-an-editor\error-context.md
+
+    attachment #2: trace (application/zip) ─────────────────────────────────────────────────────────
+    test-results\workspace-section-restore--42736-ithout-activating-an-editor\trace.zip
+    Usage:
+
+        npx playwright show-trace test-results\workspace-section-restore--42736-ithout-activating-an-editor\trace.zip
+
+    ────────────────────────────────────────────────────────────────────────────────────────────────
+
+  8) tests\e2e\workspace-section-save.spec.ts:1:59 › WS12 refused save retains the source draft until explicit retry 
+
+    Test timeout of 10000ms exceeded while setting up "page".
+
+    Error Context: test-results\workspace-section-save-WS1-0b417--draft-until-explicit-retry\error-context.md
+
+    attachment #2: trace (application/zip) ─────────────────────────────────────────────────────────
+    test-results\workspace-section-save-WS1-0b417--draft-until-explicit-retry\trace.zip
+    Usage:
+
+        npx playwright show-trace test-results\workspace-section-save-WS1-0b417--draft-until-explicit-retry\trace.zip
+
+    ────────────────────────────────────────────────────────────────────────────────────────────────
+
+  9) tests\e2e\workspace-section-save.spec.ts:1:59 › WS16 current section pointer activation retains editor DOM and caret 
+
+    Test timeout of 10000ms exceeded.
+
+    Error: locator.click: Test timeout of 10000ms exceeded.
+    Call log:
+      - waiting for getByRole('navigation', { name: 'Разделы' }).getByRole('link', { name: 'База знаний', exact: true })
+
+
+      37 |   await editor.fill('Caret stays');
+      38 |   await editor.evaluate(element => { element.setAttribute('data-workspace-same-editor', 'yes'); });
+    > 39 |   await page.getByRole('navigation', { name: 'Разделы' }).getByRole('link', { name: 'База знаний', exact: true }).click();
+         |                                                                                                                   ^
+      40 |   expect(page.url()).toBe(source);
+      41 |   await expect(editor).toHaveAttribute('data-workspace-same-editor', 'yes');
+      42 |   await expect(editor).toBeFocused();
+        at E:\dev\codex\tessera_2\tests\e2e\workspace-section-save.spec.ts:39:115
+
+    Error Context: test-results\workspace-section-save-WS1-21c5e-etains-editor-DOM-and-caret\error-context.md
+
+    attachment #2: trace (application/zip) ─────────────────────────────────────────────────────────
+    test-results\workspace-section-save-WS1-21c5e-etains-editor-DOM-and-caret\trace.zip
+    Usage:
+
+        npx playwright show-trace test-results\workspace-section-save-WS1-21c5e-etains-editor-DOM-and-caret\trace.zip
+
+    ────────────────────────────────────────────────────────────────────────────────────────────────
+
+  10) tests\e2e\workspace-section-save.spec.ts:1:59 › WS14 rapid section requests share one content operation and show the latest target 
+
+    Test timeout of 10000ms exceeded.
+
+    Error: locator.click: Test timeout of 10000ms exceeded.
+    Call log:
+      - waiting for getByRole('navigation', { name: 'Разделы' }).getByRole('link', { name: 'Проекты', exact: true })
+
+
+      55 |     await editor.fill('Single source draft');
+      56 |     const rail = page.getByRole('navigation', { name: 'Разделы' });
+    > 57 |     await rail.getByRole('link', { name: 'Проекты', exact: true }).click();
+         |                                                                    ^
+      58 |     await rail.getByRole('link', { name: 'Журнал', exact: true }).click();
+      59 |     await expect.poll(() => writes).toBe(1);
+      60 |     release();
+        at E:\dev\codex\tessera_2\tests\e2e\workspace-section-save.spec.ts:57:68
+
+    Error Context: test-results\workspace-section-save-WS1-2e940--and-show-the-latest-target\error-context.md
+
+    attachment #2: trace (application/zip) ─────────────────────────────────────────────────────────
+    test-results\workspace-section-save-WS1-2e940--and-show-the-latest-target\trace.zip
+    Usage:
+
+        npx playwright show-trace test-results\workspace-section-save-WS1-2e940--and-show-the-latest-target\trace.zip
+
+    ────────────────────────────────────────────────────────────────────────────────────────────────
+
+  11) tests\e2e\workspace-section-save.spec.ts:1:59 › composition completes before navigation commits the final input 
+
+    Test timeout of 10000ms exceeded.
+
+    Error: locator.click: Test timeout of 10000ms exceeded.
+    Call log:
+      - waiting for getByRole('navigation', { name: 'Разделы' }).getByRole('link', { name: 'Проекты', exact: true })
+
+
+      68 |   await editor.dispatchEvent('compositionstart');
+      69 |   await editor.fill('IME draft');
+    > 70 |   await page.getByRole('navigation', { name: 'Разделы' }).getByRole('link', { name: 'Проекты', exact: true }).click();
+         |                                                                                                               ^
+      71 |   expect(page.url()).toBe(source);
+      72 |   await expect(editor).toBeVisible();
+      73 |   await editor.fill('IME final');
+        at E:\dev\codex\tessera_2\tests\e2e\workspace-section-save.spec.ts:70:111
+
+    Error Context: test-results\workspace-section-save-com-0be95-ion-commits-the-final-input\error-context.md
+
+    attachment #2: trace (application/zip) ─────────────────────────────────────────────────────────
+    test-results\workspace-section-save-com-0be95-ion-commits-the-final-input\trace.zip
+    Usage:
+
+        npx playwright show-trace test-results\workspace-section-save-com-0be95-ion-commits-the-final-input\trace.zip
+
+    ────────────────────────────────────────────────────────────────────────────────────────────────
+
+  12) tests\e2e\workspace-section-save.spec.ts:1:59 › WS11 existing page links wait for the last draft acknowledgement 
+
+    Error: unacknowledged draft must keep source URL and editor view
+
+    expect(received).toBe(expected) // Object.is equality
+
+    Expected: "http://127.0.0.1:4180/pages/6c894145-368b-4c24-99d3-f1588e9a482e"
+    Received: "http://127.0.0.1:4180/pages"
+
+       99 |     await page.locator('main .breadcrumb').getByRole('link', { name: 'Страницы', exact: true }).click();
+      100 |     await expect.poll(() => saving).toBe(true);
+    > 101 |     expect(page.url(), 'unacknowledged draft must keep source URL and editor view').toBe(source);
+          |                                                                                     ^
+      102 |     await expect(page.locator('main')).toContainText('Последний символ!');
+      103 |     release();
+      104 |     await expect(page).toHaveURL(/\/pages$/);
+        at E:\dev\codex\tessera_2\tests\e2e\workspace-section-save.spec.ts:101:85
+
+    Error Context: test-results\workspace-section-save-WS1-7bfc6--last-draft-acknowledgement\error-context.md
+
+    attachment #2: trace (application/zip) ─────────────────────────────────────────────────────────
+    test-results\workspace-section-save-WS1-7bfc6--last-draft-acknowledgement\trace.zip
+    Usage:
+
+        npx playwright show-trace test-results\workspace-section-save-WS1-7bfc6--last-draft-acknowledgement\trace.zip
+
+    ────────────────────────────────────────────────────────────────────────────────────────────────
+
+  12 failed
+    tests\e2e\workspace-section-layout.spec.ts:1:59 › WS28 widths are independent per section and reset on reload 
+    tests\e2e\workspace-section-layout.spec.ts:1:59 › WS31 narrow shell uses a dismissible navigator overlay 
+    tests\e2e\workspace-section-layout.spec.ts:1:59 › WS33 navigator minimum uses only its active content 
+    tests\e2e\workspace-section-layout.spec.ts:1:59 › Navigator cap excludes the activity bar ──────
+    tests\e2e\workspace-section-layout.spec.ts:1:59 › Resize highlight keeps the existing quick fade 
+    tests\e2e\workspace-section-restore.spec.ts:1:30 › WS24 default entry restores the remembered section while explicit roots win 
+    tests\e2e\workspace-section-restore.spec.ts:1:48 › WS23 section return restores its page and reading position without activating an editor 
+    tests\e2e\workspace-section-save.spec.ts:1:59 › WS12 refused save retains the source draft until explicit retry 
+    tests\e2e\workspace-section-save.spec.ts:1:59 › WS16 current section pointer activation retains editor DOM and caret 
+    tests\e2e\workspace-section-save.spec.ts:1:59 › WS14 rapid section requests share one content operation and show the latest target 
+    tests\e2e\workspace-section-save.spec.ts:1:59 › composition completes before navigation commits the final input 
+    tests\e2e\workspace-section-save.spec.ts:1:59 › WS11 existing page links wait for the last draft acknowledgement 
+  3 passed (2.4m)

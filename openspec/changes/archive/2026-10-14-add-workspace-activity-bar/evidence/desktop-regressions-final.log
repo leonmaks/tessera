@@ -1,0 +1,106 @@
+$ node --require ./scripts/windows-user-info-shim.cjs ./node_modules/@playwright/test/cli.js test --config playwright.electron.config.ts tests/desktop/client.spec.ts tests/desktop/cross-shell.spec.ts tests/desktop/close-autosave.spec.ts
+
+Running 18 tests using 1 worker
+
+(node:58688) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+(Use `node --trace-warnings ...` to show where the warning was created)
+  ok  1 tests\desktop\client.spec.ts:35:1 › SQLite runtime: independent editor saves and restarts (5.8s)
+  ok  2 tests\desktop\client.spec.ts:53:1 › renderer isolation: no Node, external navigation, popups or native content execution (1.6s)
+  ok  3 tests\desktop\client.spec.ts:81:1 › close: failed save keeps draft and holds the window open until a retry persists (3.1s)
+  ok  4 tests\desktop\client.spec.ts:111:1 › close: a rejected block save explains why the window stays open (1.8s)
+  ok  5 tests\desktop\client.spec.ts:154:1 › close: unacknowledged draft survives a held exit and title drafts save before exit (4.5s)
+  ok  6 tests\desktop\client.spec.ts:185:1 › export: native Markdown destination and cancellation (1.9s)
+  ok  7 tests\desktop\client.spec.ts:204:1 › startup failure: unavailable graph displays an error, never saved (975ms)
+  ok  8 tests\desktop\client.spec.ts:212:1 › startup failure: graph path cannot be created because its parent is a regular file (unwritable location) (1.2s)
+  ok  9 tests\desktop\client.spec.ts:226:1 › ownership: second process activates original instance without another writer (1.8s)
+(node:58688) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+(Use `node --trace-warnings ...` to show where the warning was created)
+  x  10 tests\desktop\client.spec.ts:242:1 › ownership: explicit existing graph reuses host and does not replace or terminate it (1.6s)
+(node:37160) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+(Use `node --trace-warnings ...` to show where the warning was created)
+  ok 11 tests\desktop\client.spec.ts:265:1 › route: a journal day address receives the editor document and its absolute assets (2.2s)
+  ok 12 tests\desktop\client.spec.ts:289:1 › route: renderer trust at a route address keeps the close handshake and the Markdown export (2.4s)
+  ok 13 tests\desktop\client.spec.ts:318:1 › route: unknown, malformed and query-carrying addresses are refused while routes get the document (1.3s)
+  ok 14 tests\desktop\client.spec.ts:342:1 › packaged: offline restart from path with spaces preserves UUIDs and revision (6.9s)
+  ok 15 tests\desktop\close-autosave.spec.ts:85:1 › close: dirty draft flushes and the app exits with no dialog consulted (3.2s)
+  ok 16 tests\desktop\close-autosave.spec.ts:114:1 › close: acknowledged content never asks anything (3.3s)
+  ok 17 tests\desktop\close-autosave.spec.ts:145:1 › close: a cleared block and its journal day are left alone and come back (3.0s)
+(!) Your Vite config uses features that are unsupported by `configLoader: 'native'`, which is planned to become the default in a future major version of Vite:
+  - import "./scripts/editor-host" without a file extension (../../vite.config.ts:3:28). Add the file extension
+Set `VITE_CONFIG_NATIVE_IGNORE_WARNING=true` to suppress this warning.
+(node:37160) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+(Use `node --trace-warnings ...` to show where the warning was created)
+cross-shell web engine channel: msedge (engine version 155.0.4283.45)
+  x  18 tests\desktop\cross-shell.spec.ts:130:1 › cross-shell: identical editing, history, movement, search, collapse and export (16.6s)
+
+
+  1) tests\desktop\client.spec.ts:242:1 › ownership: explicit existing graph reuses host and does not replace or terminate it 
+
+    Error: locator.click: Error: strict mode violation: getByRole('navigation').getByRole('link', { name: 'Existing web graph' }) resolved to 2 elements:
+        1) <a class="page-link " href="/pages/c2748a27-2f8c-40f7-8ccf-10a8050fa8fc">…</a> aka getByRole('link', { name: '▤ Existing web graph' })
+        2) <a href="/pages/c2748a27-2f8c-40f7-8ccf-10a8050fa8fc">Existing web graph</a> aka getByRole('link', { name: 'Existing web graph', exact: true })
+
+    Call log:
+      - waiting for getByRole('navigation').getByRole('link', { name: 'Existing web graph' })
+
+
+      250 |     const page = await app.firstWindow();
+      251 |     await page.getByRole('navigation', { name: 'Разделы' }).getByRole('link', { name: 'База знаний', exact: true }).click();
+    > 252 |     await page.getByRole('navigation').getByRole('link', { name: 'Existing web graph' }).click();
+          |                                                                                          ^
+      253 |     await expect(page.getByRole('textbox', { name: 'Название страницы', exact: true })).toHaveValue('Existing web graph');
+      254 |     await app.close();
+      255 |     expect((await host.request(null)).snapshot.pages).toEqual(saved.snapshot.pages);
+        at E:\dev\codex\tessera_2\tests\desktop\client.spec.ts:252:90
+
+    Error Context: test-results\client-ownership-explicit--61e35-not-replace-or-terminate-it\error-context.md
+
+    attachment #2: trace (application/zip) ─────────────────────────────────────────────────────────
+    test-results\client-ownership-explicit--61e35-not-replace-or-terminate-it\trace.zip
+    Usage:
+
+        pnpm exec playwright show-trace test-results\client-ownership-explicit--61e35-not-replace-or-terminate-it\trace.zip
+
+    ────────────────────────────────────────────────────────────────────────────────────────────────
+
+  2) tests\desktop\cross-shell.spec.ts:130:1 › cross-shell: identical editing, history, movement, search, collapse and export 
+
+    Error: expect(locator).toHaveCount(expected) failed
+
+    Locator:  getByRole('navigation').getByRole('link')
+    Expected: 1
+    Received: 4
+    Timeout:  10000ms
+
+    Call log:
+      - Expect "toHaveCount" getByRole('navigation').getByRole('link') with timeout 10000ms
+      - waiting for getByRole('navigation').getByRole('link')
+        23 × locator resolved to 4 elements
+           - unexpected value "4"
+
+
+      111 |   // Search intent: the filtered list narrows AND the located page really lands the moved block.
+      112 |   await page.getByRole('textbox', { name: 'Поиск' }).fill('again');
+    > 113 |   await expect(page.getByRole('navigation').getByRole('link')).toHaveCount(1);
+          |                                                                ^
+      114 |   await page.getByRole('navigation').getByRole('link').first().click();
+      115 |   await expect(rows(page)).toHaveCount(2);
+      116 |   await expect(block(page)).toContainText('Hello orld');
+        at scenario (E:\dev\codex\tessera_2\tests\desktop\cross-shell.spec.ts:113:64)
+        at E:\dev\codex\tessera_2\tests\desktop\cross-shell.spec.ts:144:12
+
+    Error Context: test-results\cross-shell-cross-shell-id-ffef1--search-collapse-and-export\error-context.md
+
+    attachment #2: trace (application/zip) ─────────────────────────────────────────────────────────
+    test-results\cross-shell-cross-shell-id-ffef1--search-collapse-and-export\trace.zip
+    Usage:
+
+        pnpm exec playwright show-trace test-results\cross-shell-cross-shell-id-ffef1--search-collapse-and-export\trace.zip
+
+    ────────────────────────────────────────────────────────────────────────────────────────────────
+
+  2 failed
+    tests\desktop\client.spec.ts:242:1 › ownership: explicit existing graph reuses host and does not replace or terminate it 
+    tests\desktop\cross-shell.spec.ts:130:1 › cross-shell: identical editing, history, movement, search, collapse and export 
+  16 passed (1.1m)
+[ELIFECYCLE] Command failed with exit code 1.

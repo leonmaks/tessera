@@ -1,0 +1,52 @@
+
+> tessera@0.1.0 test:e2e C:\Users\NVISEN\.codex\worktrees\block-content-folding\tessera_2
+> node --require ./scripts/windows-user-info-shim.cjs ./node_modules/@playwright/test/cli.js test "tests/e2e/block-content-folding.spec.ts" "--grep" "untouched empty confirmation" "--retries=0"
+
+
+Running 1 test using 1 worker
+
+(node:12800) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+(Use `node --trace-warnings ...` to show where the warning was created)
+(node:12800) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+(Use `node --trace-warnings ...` to show where the warning was created)
+  x  1 tests\e2e\block-content-folding.spec.ts:1:59 › untouched empty confirmation removes a leaf and retains a parent with children (7.2s)
+
+
+  1) tests\e2e\block-content-folding.spec.ts:1:59 › untouched empty confirmation removes a leaf and retains a parent with children 
+
+    Error: [2mexpect([22m[31mlocator[39m[2m).[22mtoHaveCount[2m([22m[32mexpected[39m[2m)[22m failed
+
+    Locator:  locator('[data-block="0f61190d-2c3d-40e4-90ed-690e1cf87db0"]')
+    Expected: [32m0[39m
+    Received: [31m1[39m
+    Timeout:  5000ms
+
+    Call log:
+    [2m  - Expect "toHaveCount" with timeout 5000ms[22m
+    [2m  - waiting for locator('[data-block="0f61190d-2c3d-40e4-90ed-690e1cf87db0"]')[22m
+    [2m    9 × locator resolved to 1 element[22m
+    [2m      - unexpected value "1"[22m
+
+
+      441 |   await surface(page, leaf!).click();
+      442 |   await page.locator('[contenteditable="true"]').press('Control+Enter');
+    > 443 |   await expect(surface(page, leaf!)).toHaveCount(0);
+          |                                      ^
+      444 |   await awaitSaved(page);
+      445 |   const afterLeaf = await snapshot(page);
+      446 |   expect(afterLeaf.snapshot.blocks.some(block => block.uuid === leaf)).toBe(false);
+        at C:\Users\NVISEN\.codex\worktrees\block-content-folding\tessera_2\tests\e2e\block-content-folding.spec.ts:443:38
+
+    Error Context: test-results\block-content-folding-unto-87de4-ains-a-parent-with-children\error-context.md
+
+    attachment #2: trace (application/zip) ─────────────────────────────────────────────────────────
+    test-results\block-content-folding-unto-87de4-ains-a-parent-with-children\trace.zip
+    Usage:
+
+        pnpm exec playwright show-trace test-results\block-content-folding-unto-87de4-ains-a-parent-with-children\trace.zip
+
+    ────────────────────────────────────────────────────────────────────────────────────────────────
+
+  1 failed
+    tests\e2e\block-content-folding.spec.ts:1:59 › untouched empty confirmation removes a leaf and retains a parent with children 
+ ELIFECYCLE  Command failed with exit code 1.

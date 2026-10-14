@@ -1,0 +1,53 @@
+
+> tessera@0.1.0 test:e2e C:\Users\NVISEN\.codex\worktrees\block-content-folding\tessera_2
+> node --require ./scripts/windows-user-info-shim.cjs ./node_modules/@playwright/test/cli.js test "tests/e2e/block-content-folding.spec.ts" "--max-failures=1" "--retries=0"
+
+
+Running 9 tests using 1 worker
+
+(node:46352) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+(Use `node --trace-warnings ...` to show where the warning was created)
+(node:46352) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+(Use `node --trace-warnings ...` to show where the warning was created)
+  x  1 tests\e2e\block-content-folding.spec.ts:1:59 › short, long and multiline own content use distinct indicators without graph writes (6.6s)
+[31mTesting stopped early after 1 maximum allowed failures.[39m
+
+
+  1) tests\e2e\block-content-folding.spec.ts:1:59 › short, long and multiline own content use distinct indicators without graph writes 
+
+    Error: [2mexpect([22m[31mlocator[39m[2m).[22mtoHaveAttribute[2m([22m[32mexpected[39m[2m)[22m failed
+
+    Locator: locator('[data-testid="block-row"][data-uuid="4bdd3ec3-373a-4cd8-8d68-a86440f8f898"]').getByTestId('content-fold-toggle')
+    Expected: [32m"chevron-up"[39m
+    Timeout: 5000ms
+    Error: element(s) not found
+
+    Call log:
+    [2m  - Expect "toHaveAttribute" with timeout 5000ms[22m
+    [2m  - waiting for locator('[data-testid="block-row"][data-uuid="4bdd3ec3-373a-4cd8-8d68-a86440f8f898"]').getByTestId('content-fold-toggle')[22m
+
+
+      36 |   const before = await snapshot(page);
+      37 |   await expect(toggle(page, short!)).toHaveCount(0);
+    > 38 |   await expect(toggle(page, long!)).toHaveAttribute('data-indicator', 'chevron-up');
+         |                                     ^
+      39 |   await toggle(page, long!).click();
+      40 |   await expect(toggle(page, long!)).toHaveAttribute('data-indicator', 'arrow-right');
+      41 |   await expect(surface(page, long!)).toHaveAttribute('data-content-folded', 'true');
+        at C:\Users\NVISEN\.codex\worktrees\block-content-folding\tessera_2\tests\e2e\block-content-folding.spec.ts:38:37
+
+    Error Context: test-results\block-content-folding-shor-2c4b9-cators-without-graph-writes\error-context.md
+
+    attachment #2: trace (application/zip) ─────────────────────────────────────────────────────────
+    test-results\block-content-folding-shor-2c4b9-cators-without-graph-writes\trace.zip
+    Usage:
+
+        pnpm exec playwright show-trace test-results\block-content-folding-shor-2c4b9-cators-without-graph-writes\trace.zip
+
+    ────────────────────────────────────────────────────────────────────────────────────────────────
+
+  1 failed
+    tests\e2e\block-content-folding.spec.ts:1:59 › short, long and multiline own content use distinct indicators without graph writes 
+  8 did not run
+  1 error was not a part of any test, see above for details
+ ELIFECYCLE  Command failed with exit code 1.

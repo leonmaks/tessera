@@ -1,0 +1,58 @@
+{
+  "gateStatus": "PASS",
+  "changeName": "add-individual-block-folding",
+  "phase": "07",
+  "reviewerContext": "fresh-read-only",
+  "reviewerModel": "GPT-6 (Codex, fresh read-only frontier model family)",
+  "implementationModel": "GPT-6 (Codex, frontier model family)",
+  "reviewSession": "/root/folding_pre_recheck-2026-10-12T19:06:26Z",
+  "reviewedAt": "2026-10-12T19:06:26Z",
+  "baseCommit": "21392bc4afdf76e237a80559f5a8f0eca04334ec",
+  "preconditions": [
+    "This is a distinct fresh read-only reviewer context. The reviewer made no filesystem edits and independently read current disk bytes.",
+    "The isolated worktree selects add-individual-block-folding, phase 07, PHASE_STATUS PLANNING, with HEAD and BASE_COMMIT both 21392bc4afdf76e237a80559f5a8f0eca04334ec.",
+    "Git scope inspection shows only the phase-control modification and the untracked active change directory; no production implementation has occurred.",
+    "Historical control fields and scope lists are comment-only. The sole operative scope permits UI/session/helpers and specified tests; domain, worker, graph storage, parser and rich-codec production changes remain outside scope.",
+    "The product extension TESSERA-INDIVIDUAL-BLOCK-FOLDING affects only each addressed block's own content. Tree visibility, descendants, UUIDs, ordering and children's preferences retain their existing semantics.",
+    "Design section 5 requires decoder and filter to preserve absence of optional foldedBlocks in old payloads. Only UI restoration supplies the effective empty default, preserving existing exact codec round-trip assertions.",
+    "Editing and fullscreen temporarily reveal full content without replacing the stored folding preference. The read-only folding button disappears during editing; the existing full-width sticky editor menu and editing-surface identity remain intact.",
+    "BDD scenarios and red-first unit, property, component and Playwright work are specified before related production implementation, including graph immutability, safe projections, independent tree preferences, geometry, restoration and save-failure recovery.",
+    "Existing expanded geometry regression assertions remain required. The delta explicitly qualifies full-height and formatting requirements for intentional folded previews without permitting leftover clipping or row overlap.",
+    "The upstream baseline remains PINNED at be800f171172c259d4dd942346e4d247a0783738. No upstream browser adapter is available; new browser checks establish candidate behavior only, and existing test-double parity remains compatible:false.",
+    "Strict active-change OpenSpec validation and the read-only phase audit passed. This PRE report does not claim implementation acceptance, POST approval, upstream equivalence or archive eligibility.",
+    "Production edits remain conditional on materializing this unchanged report and obtaining machine pnpm phase:pre PASS with matching fingerprints."
+  ],
+  "findings": [],
+  "reviewedArtifacts": {
+    "AGENTS.md": "dc85301cc742384d09ed2f046430095829f6f8035d9e496ff0343f4cdcb64efc",
+    "docs/IMPLEMENTATION-ROADMAP.md": "cd95c1011aa365639744184631b34ed27fdfbcafad5fe7872da15ba023d4cebf",
+    "docs/PHASE-QUALITY-GATES.md": "9326a410b388eb462eadfd31735ef4ba1ef38853498c37a79859642745604569",
+    "docs/workflow-models.md": "a6f64f3023024a99da1a894b6e8ba17138376a08b76712ce21ce0de89c9fbc62",
+    "docs/phase-control/CURRENT_PHASE.md": "4bd9a3d136c507e73bf4e14253b07205de4dae41dd529cd9b644f635d26beb6c",
+    "upstream/baseline.json": "97f75b730c406e9fb950dfa1de1a4ae0e7e53071f49bfce0fd667e15df521477",
+    "openspec/changes/add-individual-block-folding/proposal.md": "84f07fd415d37bad2c41160d13b24390e5a4d2618ba16fc325210ac5ebb45f00",
+    "openspec/changes/add-individual-block-folding/design.md": "7a453ef297efffc466db1e8c6d99fb145006ecc9fbf205ad6bf06df89a7658a0",
+    "openspec/changes/add-individual-block-folding/specs/editor-ui/spec.md": "477f9eed281a71fe14d39fc0c47457a16318a5d70c49c6af19101e6a9b2f454b",
+    "openspec/changes/add-individual-block-folding/tasks.md": "0c1ba7e939072a77e401a0f2c8781ab7228fc842abf8dd1c3b7c1642d4118d6c",
+    "openspec/specs/editor-ui/spec.md": "b275cdb3cdecea111396c60ebd79e84315698255d6101416e8b0862e73b83781",
+    "openspec/specs/render-subscriptions/spec.md": "416100c2675efb8869c229b8924376c0881172ae0cbec8a3b40099962b2dcdb0",
+    "openspec/specs/outliner/spec.md": "1e2de392e2768f3a80a9ab4b099c3601d1431ce6a3d482c87c121b07d069ea89",
+    "openspec/specs/parser-references/spec.md": "762cca837bb4b6400b3c2418639462ced3bd79a53d026c5521e4664a4c8441ff",
+    "openspec/specs/compatibility-oracle/spec.md": "54fe0add93ae83e2937874d5772b21fe7a556e5a9cf1596d9682603e6fdb16f7",
+    "openspec/changes/add-individual-block-folding/evidence/project-analysis.md": "2978225bec158bbd52496660baf374a4dd70f657cd41f1a6fd3bbdf9c9b2e9c6",
+    "openspec/changes/add-individual-block-folding/evidence/prototype-check.md": "adbe65dde5d5c0513e29db7a47343ec88f48f62505933b1371971bdcf998ab56"
+  },
+  "commands": [
+    {"command":"pnpm exec openspec validate add-individual-block-folding --strict","status":"PASS","exitCode":0,"result":"Change 'add-individual-block-folding' is valid"},
+    {"command":"pnpm check:phase-gate","status":"PASS","exitCode":0,"result":"GATE_STATUS: PASS; honest recorded GPT-6 frontier implementation, test/fix and fresh-read-only review models; no MODEL_SWITCH_REQUIRED"},
+    {"command":"git status --short","status":"PASS","exitCode":0,"result":"M docs/phase-control/CURRENT_PHASE.md; ?? openspec/changes/add-individual-block-folding/"},
+    {"command":"git diff --name-only 21392bc4afdf76e237a80559f5a8f0eca04334ec","status":"PASS","exitCode":0,"result":"docs/phase-control/CURRENT_PHASE.md"},
+    {"command":"git rev-parse HEAD","status":"PASS","exitCode":0,"result":"21392bc4afdf76e237a80559f5a8f0eca04334ec"}
+  ],
+  "limitations": [
+    "PRE planning review only; future implementation tests, full verification, OpenSpec implementation verification and independent POST review remain required.",
+    "Pinned upstream browser execution is unavailable. No L5 upstream parity or compatibility qualification is claimed.",
+    "Two read-command launches failed before execution with Windows sandbox CreateProcessSecurityEnvironment HRESULT 0x80070020; equivalent read-only commands subsequently completed using reviewed escalation."
+  ],
+  "archiveAllowed": false
+}

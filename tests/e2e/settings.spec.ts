@@ -33,6 +33,7 @@ test.describe(() => {
   test('формат дат журнала выбирается в настройках и перекрашивает день без записи в граф', async ({ page }) => {
     test.setTimeout(120_000);
     await page.goto('/');
+    await page.getByRole('navigation', { name: 'Разделы' }).getByRole('link', { name: 'Журнал', exact: true }).click();
     await page.getByRole('button', { name: 'Открыть сегодняшний день' }).click();
     await expect.poll(() => dayTitle(page).getAttribute('data-journal-date'), { timeout: 10_000 }).toBe(todayIso);
     const revisionBefore = (await readSnapshot(page.request)).snapshot.revision as number;

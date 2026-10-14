@@ -1,0 +1,13 @@
+(!) Your Vite config uses features that are unsupported by `configLoader: 'native'`, which is planned to become the default in a future major version of Vite:
+  - import "./scripts/editor-host" without a file extension (../../vite.config.ts:3:28). Add the file extension
+Set `VITE_CONFIG_NATIVE_IGNORE_WARNING=true` to suppress this warning.
+
+Running 6 tests using 1 worker
+
+(node:63840) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+(Use `node --trace-warnings ...` to show where the warning was created)
+  ok 1 tests\e2e\block-content-folding.spec.ts:1:59 › width, font, zoom and indentation remeasure own overflow and wrap unbroken text (5.0s)
+  ok 2 tests\e2e\block-content-folding.spec.ts:1:59 › restored draft opens fully and filters deleted own preferences independently of tree state (3.5s)
+  ok 3 tests\e2e\session-restore.spec.ts:1:83 › session: selection and expanded block survive reload (5.4s)
+  ok 4 tests\e2e\session-restore.spec.ts:1:83 › session: uncommitted draft returns after reload and commits itself (3.3s)
+  ok 5 tests\e2e\session-restore.spec.ts:1:83 › session: long list restores scroll position (17.9s)

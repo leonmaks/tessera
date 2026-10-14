@@ -1,0 +1,155 @@
+
+> tessera@0.1.0 test:e2e C:\Users\NVISEN\.codex\worktrees\block-content-folding\tessera_2
+> node --require ./scripts/windows-user-info-shim.cjs ./node_modules/@playwright/test/cli.js test "tests/e2e/block-content-folding.spec.ts" "--retries=0"
+
+
+Running 17 tests using 1 worker
+
+(node:57576) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+(Use `node --trace-warnings ...` to show where the warning was created)
+(node:57576) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+(Use `node --trace-warnings ...` to show where the warning was created)
+  ok  1 tests\e2e\block-content-folding.spec.ts:1:59 › short, long and multiline own content use distinct indicators without graph writes (2.8s)
+  ok  2 tests\e2e\block-content-folding.spec.ts:1:59 › parent own folding retains visible children and their state; existing tree control stays independent (1.8s)
+  ok  3 tests\e2e\block-content-folding.spec.ts:1:59 › edit override and editor menu preserve full text, caret and DOM identity (1.6s)
+  ok  4 tests\e2e\block-content-folding.spec.ts:1:59 › autosave and a rejected save retain the full recoverable editing draft (2.3s)
+  ok  5 tests\e2e\block-content-folding.spec.ts:1:59 › session restores own preferences and fullscreen override; old and invalid sessions degrade safely (1.7s)
+  ok  6 tests\e2e\block-content-folding.spec.ts:1:59 › width, font, zoom and indentation remeasure own overflow and wrap unbroken text (1.8s)
+  ok  7 tests\e2e\block-content-folding.spec.ts:1:59 › marked first row, empty first row, literal markup and internal containers use safe previews (1.6s)
+  ok  8 tests\e2e\block-content-folding.spec.ts:1:59 › view shortcut targets one selected block and ignores ambiguous selection and editing (1.6s)
+  ok  9 tests\e2e\block-content-folding.spec.ts:1:59 › remote content refreshes preview and unavailable local storage does not block toggling (3.2s)
+  ok 10 tests\e2e\block-content-folding.spec.ts:1:59 › folded parent pass ends into a child without hiding descendants or overlapping their rows (2.0s)
+  x  11 tests\e2e\block-content-folding.spec.ts:1:59 › a rejected pass-end save previews the retained draft and recovery persists it (6.5s)
+(node:52512) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+(Use `node --trace-warnings ...` to show where the warning was created)
+(node:52512) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+(Use `node --trace-warnings ...` to show where the warning was created)
+  ok 12 tests\e2e\block-content-folding.spec.ts:1:59 › restored draft opens fully and filters deleted own preferences independently of tree state (2.6s)
+  ok 13 tests\e2e\block-content-folding.spec.ts:1:59 › focused own button takes shortcut priority and retains focus through Enter and Space (1.7s)
+  ok 14 tests\e2e\block-content-folding.spec.ts:1:59 › invalid view shortcut targets leave the keyboard event uncancelled and all preferences unchanged (1.7s)
+  ok 15 tests\e2e\block-content-folding.spec.ts:1:59 › font width changes remeasure the same row and preserve preference without a button feedback loop (1.4s)
+  x  16 tests\e2e\block-content-folding.spec.ts:1:59 › empty opaque content stays identifiable and folding preserves opaque payloads byte for byte (6.6s)
+(node:50620) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+(Use `node --trace-warnings ...` to show where the warning was created)
+(node:50620) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+(Use `node --trace-warnings ...` to show where the warning was created)
+  x  17 tests\e2e\block-content-folding.spec.ts:1:59 › supported marked text and hard breaks survive edit exit, compact viewing and full recovery (2.2s)
+
+
+  1) tests\e2e\block-content-folding.spec.ts:1:59 › a rejected pass-end save previews the retained draft and recovery persists it 
+
+    Error: [2mexpect([22m[31mlocator[39m[2m).[22mtoContainText[2m([22m[32mexpected[39m[2m)[22m failed
+
+    Locator: locator('[data-block="5d913761-f80b-478a-aa8c-b56aaa5b9a9e"]')
+    Expected substring: [32m"[7mRetained [27mFirst"[39m
+    Received string:    [31m"First"[39m
+    Timeout: 5000ms
+
+    Call log:
+    [2m  - Expect "toContainText" with timeout 5000ms[22m
+    [2m  - waiting for locator('[data-block="5d913761-f80b-478a-aa8c-b56aaa5b9a9e"]')[22m
+    [2m    9 × locator resolved to <div tabindex="0" role="textbox" aria-label="Текст блока" data-content-folded="true" data-block="5d913761-f80b-478a-aa8c-b56aaa5b9a9e" id="block-content-5d913761-f80b-478a-aa8c-b56aaa5b9a9e" class="rich-block rich-readonly content-compact content-foldable">…</div>[22m
+    [2m      - unexpected value "First"[22m
+
+
+      211 |   await expect(page.getByRole('alert')).toBeVisible();
+      212 |   await expect(surface(page, id!)).toHaveAttribute('data-content-folded', 'true');
+    > 213 |   await expect(surface(page, id!)).toContainText('Retained First');
+          |                                    ^
+      214 |   expect((await snapshot(page)).snapshot.blocks.find(block => block.uuid === id)!.content).not.toContain('Retained');
+      215 |   await page.unroute('**/local/editor'); await page.getByRole('button', { name: 'Повторить сохранение', exact: true }).click();
+      216 |   await awaitSaved(page); await expect(page.getByRole('alert')).toHaveCount(0);
+        at C:\Users\NVISEN\.codex\worktrees\block-content-folding\tessera_2\tests\e2e\block-content-folding.spec.ts:213:36
+
+    Error Context: test-results\block-content-folding-a-re-28578-ft-and-recovery-persists-it\error-context.md
+
+    attachment #2: trace (application/zip) ─────────────────────────────────────────────────────────
+    test-results\block-content-folding-a-re-28578-ft-and-recovery-persists-it\trace.zip
+    Usage:
+
+        pnpm exec playwright show-trace test-results\block-content-folding-a-re-28578-ft-and-recovery-persists-it\trace.zip
+
+    ────────────────────────────────────────────────────────────────────────────────────────────────
+
+  2) tests\e2e\block-content-folding.spec.ts:1:59 › empty opaque content stays identifiable and folding preserves opaque payloads byte for byte 
+
+    Error: [2mexpect([22m[31mlocator[39m[2m).[22mtoContainText[2m([22m[32mexpected[39m[2m)[22m failed
+
+    Locator: locator('[data-block="5d1a735a-635b-41bc-b229-a3d7a0da703f"]')
+    Expected substring: [32m"Содержимое"[39m
+    Received string:    [31m" "[39m
+    Timeout: 5000ms
+
+    Call log:
+    [2m  - Expect "toContainText" with timeout 5000ms[22m
+    [2m  - waiting for locator('[data-block="5d1a735a-635b-41bc-b229-a3d7a0da703f"]')[22m
+    [2m    9 × locator resolved to <div tabindex="0" role="textbox" aria-label="Текст блока" data-content-folded="true" data-block="5d1a735a-635b-41bc-b229-a3d7a0da703f" id="block-content-5d1a735a-635b-41bc-b229-a3d7a0da703f" class="rich-block rich-readonly content-compact content-foldable">…</div>[22m
+    [2m      - unexpected value " "[22m
+
+
+      285 |   const [empty, list] = await seed(page, [doc({ type: 'futureContainer', content: [], attrs: { sentinel: 'preserved' } }), doc({ type: 'bulletList', content: [{ type: 'listItem', content: [p('Item')] }] })]);
+      286 |   const before = await snapshot(page);
+    > 287 |   await toggle(page, empty!).click(); await expect(surface(page, empty!)).toContainText('Содержимое');
+          |                                                                           ^
+      288 |   await toggle(page, list!).click(); await toggle(page, list!).click();
+      289 |   await surface(page, list!).click(); await page.locator('[contenteditable="true"]').press('Control+Enter'); await awaitSaved(page);
+      290 |   expect((await snapshot(page)).snapshot.blocks).toEqual(before.snapshot.blocks);
+        at C:\Users\NVISEN\.codex\worktrees\block-content-folding\tessera_2\tests\e2e\block-content-folding.spec.ts:287:75
+
+    Error Context: test-results\block-content-folding-empt-3e00c-aque-payloads-byte-for-byte\error-context.md
+
+    attachment #2: trace (application/zip) ─────────────────────────────────────────────────────────
+    test-results\block-content-folding-empt-3e00c-aque-payloads-byte-for-byte\trace.zip
+    Usage:
+
+        pnpm exec playwright show-trace test-results\block-content-folding-empt-3e00c-aque-payloads-byte-for-byte\trace.zip
+
+    ────────────────────────────────────────────────────────────────────────────────────────────────
+
+  3) tests\e2e\block-content-folding.spec.ts:1:59 › supported marked text and hard breaks survive edit exit, compact viewing and full recovery 
+
+    Error: [2mexpect([22m[31mreceived[39m[2m).[22mtoEqual[2m([22m[32mexpected[39m[2m) // deep equality[22m
+
+    [32m- Expected  - 1[39m
+    [31m+ Received  + 3[39m
+
+    [33m@@ -117,11 +117,13 @@[39m
+    [2m      "page": "1812e139-348e-498d-93c7-fd037c489554",[22m
+    [2m      "parent": "1812e139-348e-498d-93c7-fd037c489554",[22m
+    [2m      "uuid": "355ff6d7-8575-4919-8c9a-66d4cd4bce19",[22m
+    [2m    },[22m
+    [2m    Object {[22m
+    [32m-     "content": "",[39m
+    [31m+     "content": "<script>literal</script>[39m
+    [31m+ Second[39m
+    [31m+ Third",[39m
+    [2m      "document": Object {[22m
+    [2m        "content": Array [[22m
+    [2m          Object {[22m
+    [2m            "content": Array [[22m
+    [2m              Object {[22m
+
+      305 |   await expect(surface(page, id!)).not.toContainText('Second'); await expect(surface(page, id!).locator('script')).toHaveCount(0);
+      306 |   await toggle(page, id!).click(); await expect(surface(page, id!)).toContainText('Third');
+    > 307 |   expect((await snapshot(page)).snapshot.blocks).toEqual(before.snapshot.blocks);
+          |                                                  ^
+      308 | });
+      309 |
+        at C:\Users\NVISEN\.codex\worktrees\block-content-folding\tessera_2\tests\e2e\block-content-folding.spec.ts:307:50
+
+    Error Context: test-results\block-content-folding-supp-e9ae7-t-viewing-and-full-recovery\error-context.md
+
+    attachment #2: trace (application/zip) ─────────────────────────────────────────────────────────
+    test-results\block-content-folding-supp-e9ae7-t-viewing-and-full-recovery\trace.zip
+    Usage:
+
+        pnpm exec playwright show-trace test-results\block-content-folding-supp-e9ae7-t-viewing-and-full-recovery\trace.zip
+
+    ────────────────────────────────────────────────────────────────────────────────────────────────
+
+  3 failed
+    tests\e2e\block-content-folding.spec.ts:1:59 › a rejected pass-end save previews the retained draft and recovery persists it 
+    tests\e2e\block-content-folding.spec.ts:1:59 › empty opaque content stays identifiable and folding preserves opaque payloads byte for byte 
+    tests\e2e\block-content-folding.spec.ts:1:59 › supported marked text and hard breaks survive edit exit, compact viewing and full recovery 
+  14 passed (53.5s)
+ ELIFECYCLE  Command failed with exit code 1.

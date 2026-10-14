@@ -22,6 +22,7 @@ const block = (page: import('@playwright/test').Page, index = 0) => page.locator
 test('Escape cancels a page rename without committing it', async ({ page }) => {
   await page.goto('/');
   const title = `Cancel ${Date.now()}`;
+  await page.getByRole('navigation', { name: 'Разделы' }).getByRole('link', { name: 'База знаний', exact: true }).click();
   await page.getByRole('textbox', { name: 'Название новой страницы' }).fill(title);
   await page.getByRole('button', { name: 'Создать страницу' }).click();
   const heading = page.getByRole('textbox', { name: 'Название страницы', exact: true });
@@ -33,6 +34,7 @@ test('Escape cancels a page rename without committing it', async ({ page }) => {
 
 test('rich editor: Ctrl+Enter persists a document that survives reload', async ({ page }) => {
   await page.goto('/');
+  await page.getByRole('navigation', { name: 'Разделы' }).getByRole('link', { name: 'База знаний', exact: true }).click();
   await page.getByRole('textbox', { name: 'Название новой страницы' }).fill(`Editor ${Date.now()}`);
   await page.getByRole('button', { name: 'Создать страницу' }).click();
   await expect(page.getByRole('textbox', { name: 'Название страницы', exact: true })).toHaveValue(/Editor /);
@@ -51,6 +53,7 @@ test('rich editor: Ctrl+Enter persists a document that survives reload', async (
 
 test('edit, indent, collapse/expand, reload and history', async ({ page }) => {
   await page.goto('/');
+  await page.getByRole('navigation', { name: 'Разделы' }).getByRole('link', { name: 'База знаний', exact: true }).click();
   await page.getByRole('textbox', { name: 'Название новой страницы' }).fill(`Tree ${Date.now()}`);
   await page.getByRole('button', { name: 'Создать страницу' }).click();
   await page.getByRole('button', { name: 'Добавить блок' }).click();
@@ -88,6 +91,7 @@ test('pages navigate, rename, search text, select and move blocks, and export', 
   const title = `Pages ${Date.now()}`;
   for (const name of [title, `${title} second`]) {
     const create = page.getByRole('button', { name: 'Создать страницу' });
+    await page.getByRole('navigation', { name: 'Разделы' }).getByRole('link', { name: 'База знаний', exact: true }).click();
     await page.getByRole('textbox', { name: 'Название новой страницы' }).fill(name);
     await create.click();
     await expect(page.getByRole('textbox', { name: 'Название страницы', exact: true })).toHaveValue(name);
@@ -102,7 +106,7 @@ test('pages navigate, rename, search text, select and move blocks, and export', 
   await expect(page.locator('[data-block]')).toHaveCount(0);
   // add-journal-and-pages-navigation (2.7): the navigator carrier became a real address link, so the
   // same step clicks a link instead of a button; the clicked target and every assertion are unchanged.
-  await page.getByRole('navigation').getByRole('link', { name: title, exact: false }).first().click();
+  await page.locator('.sidebar').getByRole('navigation').getByRole('link', { name: title, exact: false }).first().click();
   await expect(block(page)).toContainText('Уникальная заметка');
   const heading = page.getByRole('textbox', { name: 'Название страницы', exact: true });
   await heading.fill(`${title} renamed`); await heading.press('Enter');
@@ -117,11 +121,12 @@ test('pages navigate, rename, search text, select and move blocks, and export', 
   expect(downloaded.suggestedFilename()).toBe(`${title} renamed.md`);
   expect(await readFile((await downloaded.path())!, 'utf8')).toBe(`# ${title} renamed\n\n- Уникальная заметка\n`);
   await page.getByRole('textbox', { name: 'Поиск' }).fill('Уникальная');
-  await expect(page.getByRole('navigation').getByRole('link')).toHaveCount(1);
+  await expect(page.locator('.sidebar').getByRole('navigation').getByRole('link')).toHaveCount(1);
 });
 
 test('multi-select deletion is reversible and the editor fits desktop and mobile', async ({ page }) => {
   await page.goto('/');
+  await page.getByRole('navigation', { name: 'Разделы' }).getByRole('link', { name: 'База знаний', exact: true }).click();
   await page.getByRole('textbox', { name: 'Название новой страницы' }).fill('Планы на неделю');
   await page.getByRole('button', { name: 'Создать страницу' }).click();
   await expect(page.getByRole('textbox', { name: 'Название страницы', exact: true })).toHaveValue('Планы на неделю');
@@ -147,6 +152,7 @@ test('multi-select deletion is reversible and the editor fits desktop and mobile
 
 test('Shift+Enter soft break and Delete edit text without freezing', async ({ page }) => {
   await page.goto('/');
+  await page.getByRole('navigation', { name: 'Разделы' }).getByRole('link', { name: 'База знаний', exact: true }).click();
   await page.getByRole('textbox', { name: 'Название новой страницы' }).fill(`Drag ${Date.now()}`);
   await page.getByRole('button', { name: 'Создать страницу' }).click();
   await page.getByRole('button', { name: 'Добавить блок' }).click();

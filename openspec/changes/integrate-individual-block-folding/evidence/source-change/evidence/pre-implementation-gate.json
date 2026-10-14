@@ -1,0 +1,121 @@
+{
+  "gateStatus": "PASS",
+  "changeName": "add-individual-block-folding",
+  "phase": "07",
+  "reviewerContext": "fresh-read-only",
+  "reviewerModel": "GPT-6 (Codex, fresh read-only frontier model family)",
+  "implementationModel": "GPT-6 (Codex, frontier model family)",
+  "reviewSession": "/root/folding_inert_pre-2026-10-12T20:12:03Z",
+  "reviewedAt": "2026-10-12T20:12:03Z",
+  "baseCommit": "21392bc4afdf76e237a80559f5a8f0eca04334ec",
+  "preconditions": [
+    "This reviewer is a distinct fresh read-only context. No source, planning or evidence files were modified, no production repair was applied, and no browser server was launched by this reviewer.",
+    "The isolated worktree selects add-individual-block-folding, phase 07, PHASE_STATUS PLANNING. HEAD and BASE_COMMIT both remain 21392bc4afdf76e237a80559f5a8f0eca04334ec.",
+    "The operative control record independently names honest GPT-6 implementation, test/fix and fresh-review identities. The safe machine audit accepts those classes without MODEL_SWITCH_REQUIRED.",
+    "Git status, tracked diff, staged diff and the safe scope audit show only the authorized UI/session/helpers, specified tests, active-change artifacts and process control. Staged scope is empty. Worker, domain, storage, parser, rich schema and editor-core production paths are unchanged.",
+    "The stable proposal and delta retain individual own-content folding only. Descendant visibility, parentage, order, UUIDs, independent content preferences and existing tree controls retain their contracts.",
+    "The design's Inert reactivation repair checkpoint explicitly authorizes a bounded RichBlock editing-pass guard in main.tsx. This is an explicit exception for the previously implemented UI path, covered by a fresh PRE; it does not authorize worker, domain, editor-core, schema or graph-command changes.",
+    "Independent source inspection confirms that RichBlockEditor invokes onDraft for automatic onUpdate transactions and also invokes onDraft immediately before its Ctrl+Enter onCommit callback. The guard must handle both paths without modifying the editor-core dependency.",
+    "The preserved final-folding-browser RED reports 17 passed and one failed with an added empty paragraph after a saved list. The subsequent permanent RED keeps full snapshot equality and demonstrates that untouched outside-click activation advanced revision 3 to 4 while appending that paragraph.",
+    "Automatic editor initialization before a user mutation must not become a pending draft. Untouched outside-click and explicit confirmation must retain the original canonical document, including its opaque payloads, and must not create a content mutation or revision.",
+    "Actual supported user mutations must remain saveable. Event capture must precede editor transactions for beforeinput, IME/input, paste, cut, drop, supported formatting shortcuts and toolbar formatting; mutation keymaps that may bypass beforeinput must not be silently lost.",
+    "The mutation guard must reset per editing pass, preserve pending or session-restored drafts, preserve the existing failure/retry channel and empty-leaf settle behavior, and must not rebuild the editor or alter caret, focus or editor-menu geometry.",
+    "The existing supported-format decision D1 remains in force. Unsupported link/code marks stay disabled, strict canonical validation stays intact, and no previous schema or compatibility contract is weakened.",
+    "The initial PRE PASS, initial independent implementation FAIL and recovery PRE PASS remain preserved unchanged as historical evidence. This report approves the new bounded repair plan; it does not retroactively accept the implementation or overturn recorded failures.",
+    "Optional foldedBlocks remains local session data independent of tree collapsed state, fullscreen and authoritative graph state.",
+    "The pinned upstream baseline remains be800f171172c259d4dd942346e4d247a0783738. Existing test-double evidence remains compatible:false and no upstream browser equivalence is claimed.",
+    "Strict active-change validation, strict global validation, architecture boundaries and the safe phase audit independently passed.",
+    "Mutable source/test targets, task bookkeeping, control, scenario mapping and run logs remain excluded from the frozen dependency map as permitted repair outputs. Stable planning, instructions, baseline, unchanged editor-core dependency and preserved historical evidence are fingerprinted.",
+    "Further production repair is conditional on materializing this unchanged report and obtaining machine pnpm phase:pre PASS with matching fingerprints."
+  ],
+  "findings": [],
+  "reviewedArtifacts": {
+    "AGENTS.md": "dc85301cc742384d09ed2f046430095829f6f8035d9e496ff0343f4cdcb64efc",
+    "docs/IMPLEMENTATION-ROADMAP.md": "cd95c1011aa365639744184631b34ed27fdfbcafad5fe7872da15ba023d4cebf",
+    "docs/PHASE-QUALITY-GATES.md": "9326a410b388eb462eadfd31735ef4ba1ef38853498c37a79859642745604569",
+    "docs/workflow-models.md": "a6f64f3023024a99da1a894b6e8ba17138376a08b76712ce21ce0de89c9fbc62",
+    "upstream/baseline.json": "97f75b730c406e9fb950dfa1de1a4ae0e7e53071f49bfce0fd667e15df521477",
+    "openspec/changes/add-individual-block-folding/proposal.md": "84f07fd415d37bad2c41160d13b24390e5a4d2618ba16fc325210ac5ebb45f00",
+    "openspec/changes/add-individual-block-folding/design.md": "2e974559357654d21ced9a781dcfc20494dbde0b9ab3ec5c71c36c5439f0e5db",
+    "openspec/changes/add-individual-block-folding/specs/editor-ui/spec.md": "367f29036e32353f3bf70e22e2faaeb370161a8f377ac810b24bceb1b8adcc3a",
+    "openspec/specs/editor-ui/spec.md": "b275cdb3cdecea111396c60ebd79e84315698255d6101416e8b0862e73b83781",
+    "openspec/specs/render-subscriptions/spec.md": "416100c2675efb8869c229b8924376c0881172ae0cbec8a3b40099962b2dcdb0",
+    "openspec/specs/outliner/spec.md": "1e2de392e2768f3a80a9ab4b099c3601d1431ce6a3d482c87c121b07d069ea89",
+    "openspec/specs/parser-references/spec.md": "762cca837bb4b6400b3c2418639462ced3bd79a53d026c5521e4664a4c8441ff",
+    "openspec/specs/compatibility-oracle/spec.md": "54fe0add93ae83e2937874d5772b21fe7a556e5a9cf1596d9682603e6fdb16f7",
+    "packages/editor-ui/src/rich-block-editor.tsx": "a68564a8fb401c449766800ee4e315ea629c7a1b3e1c23ab48c101ad7239b329",
+    "openspec/changes/archive/2026-10-08-fix-rich-save-boundary-and-layout/design.md": "a47fb97041d4dde265d019a68dc822dc706e3f37465e64ce2ee66247342a3bc2",
+    "openspec/changes/add-individual-block-folding/evidence/project-analysis.md": "2978225bec158bbd52496660baf374a4dd70f657cd41f1a6fd3bbdf9c9b2e9c6",
+    "openspec/changes/add-individual-block-folding/evidence/prototype-check.md": "adbe65dde5d5c0513e29db7a47343ec88f48f62505933b1371971bdcf998ab56",
+    "openspec/changes/add-individual-block-folding/evidence/pre-implementation-gate-initial-pass.json": "4923f14c944c83ceb871c08f1c785b6b94a534016232227c9061868dfb69553e",
+    "openspec/changes/add-individual-block-folding/evidence/post-review-initial-fail.md": "d8bcf0702130bdc2ea981c88ab1b8abcc1f8fe915439ae49b45109e621e43a15",
+    "openspec/changes/add-individual-block-folding/evidence/pre-implementation-gate-recovery-pass.json": "ac3abf0a21e5e1ada99bc39fea6680c0b4089941f279cf41946baacbfeb77f50",
+    "openspec/changes/add-individual-block-folding/evidence/final-folding-browser.txt": "63851ef6957ca0d47878688b793b43054fbd44374ac02321337ad49dea347453",
+    "openspec/changes/add-individual-block-folding/evidence/red-inert-reactivation.txt": "d088715ec8a265137966cffbad9f6112bff0bf1507ae6a889f9897a41716aa1e"
+  },
+  "commands": [
+    {
+      "command": "pnpm exec openspec validate add-individual-block-folding --strict",
+      "status": "PASS",
+      "exitCode": 0,
+      "result": "Change add-individual-block-folding is valid."
+    },
+    {
+      "command": "pnpm exec openspec validate --all --strict",
+      "status": "PASS",
+      "exitCode": 0,
+      "result": "24 passed, 0 failed."
+    },
+    {
+      "command": "pnpm check:boundaries",
+      "status": "PASS",
+      "exitCode": 0,
+      "result": "Architecture boundaries: OK."
+    },
+    {
+      "command": "pnpm check:phase-gate",
+      "status": "PASS",
+      "exitCode": 0,
+      "result": "GATE_STATUS: PASS; no MODEL_SWITCH_REQUIRED."
+    },
+    {
+      "command": "git rev-parse HEAD",
+      "status": "PASS",
+      "exitCode": 0,
+      "result": "21392bc4afdf76e237a80559f5a8f0eca04334ec"
+    },
+    {
+      "command": "git status --short; git diff --name-only 21392bc4afdf76e237a80559f5a8f0eca04334ec; git diff --name-only --cached",
+      "status": "PASS",
+      "exitCode": 0,
+      "result": "Changes fit the authorized implementation/process scope; staged scope is empty."
+    },
+    {
+      "command": "Get-FileHash -Algorithm SHA256 for every reviewedArtifacts entry",
+      "status": "PASS",
+      "exitCode": 0,
+      "result": "Independently measured current non-empty stable dependencies and preserved evidence at 2026-10-12T20:11:28Z; unchanged editor-core dependency measured at 2026-10-12T20:12:03Z."
+    }
+  ],
+  "requiredRepairAcceptance": [
+    "Preserve historical FAIL/RED/PRE reports and all byte-exact document, snapshot and revision assertions.",
+    "Untouched list reactivation must preserve full canonical snapshot and revision on outside-click exit and on explicit Ctrl+Enter confirmation.",
+    "Verify actual list text edits remain saveable and preserve descendant/tree contracts.",
+    "Verify supported mutation paths that can bypass beforeinput, including formatting/list keymaps, history undo/redo and toolbar formatting; preserve IME, paste, cut and drop behavior.",
+    "Verify non-mutating navigation, MR toggles and fullscreen controls cannot by themselves authorize persistence of initialization normalization.",
+    "Verify mutation state resets on every pass and does not suppress restored drafts or newer input; retain the existing delayed-rejection regression.",
+    "Preserve editing DOM identity, caret/focus, menu geometry, temporary full-view behavior and empty-leaf settle semantics.",
+    "Keep editor-core, domain, worker, rich schema, graph protocols and graph command semantics unchanged.",
+    "Execute focused browser regressions and every exact BDD mapping, full BDD, relevant existing browser suites, parity, typecheck, boundaries, full pnpm verify and strict OpenSpec validation after repair.",
+    "Use the installed POSIX shell through process PATH for portable-launcher verification; do not alter or exempt its tests.",
+    "Update tasks and evidence accurately, perform OpenSpec implementation verification and obtain a distinct fresh POST PASS before archive."
+  ],
+  "limitations": [
+    "This is PRE repair-planning approval only; the current implementation remains unaccepted and recorded RED behavior remains unresolved.",
+    "Browser and full verification suites were not launched by this reviewer; their retained logs were inspected rather than independently re-executed.",
+    "Final complete scenario acceptance, post-repair integration checks and fresh POST review remain outstanding.",
+    "The pinned upstream browser adapter is unavailable; no L5 upstream compatibility qualification is asserted.",
+    "This report does not itself establish machine phase:pre PASS, POST PASS or archive eligibility."
+  ],
+  "archiveAllowed": false
+}

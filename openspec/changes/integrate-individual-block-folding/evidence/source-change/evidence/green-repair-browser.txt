@@ -1,0 +1,123 @@
+
+> tessera@0.1.0 test:e2e C:\Users\NVISEN\.codex\worktrees\block-content-folding\tessera_2
+> node --require ./scripts/windows-user-info-shim.cjs ./node_modules/@playwright/test/cli.js test "tests/e2e/block-content-folding.spec.ts" "--retries=0"
+
+
+Running 18 tests using 1 worker
+
+(node:43780) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+(Use `node --trace-warnings ...` to show where the warning was created)
+(node:43780) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+(Use `node --trace-warnings ...` to show where the warning was created)
+  ok  1 tests\e2e\block-content-folding.spec.ts:1:59 › short, long and multiline own content use distinct indicators without graph writes (3.3s)
+  ok  2 tests\e2e\block-content-folding.spec.ts:1:59 › parent own folding retains visible children and their state; existing tree control stays independent (2.0s)
+  ok  3 tests\e2e\block-content-folding.spec.ts:1:59 › edit override and editor menu preserve full text, caret and DOM identity (2.0s)
+  ok  4 tests\e2e\block-content-folding.spec.ts:1:59 › autosave and a rejected save retain the full recoverable editing draft (2.4s)
+  ok  5 tests\e2e\block-content-folding.spec.ts:1:59 › session restores own preferences and fullscreen override; old and invalid sessions degrade safely (2.3s)
+  ok  6 tests\e2e\block-content-folding.spec.ts:1:59 › width, font, zoom and indentation remeasure own overflow and wrap unbroken text (2.4s)
+  ok  7 tests\e2e\block-content-folding.spec.ts:1:59 › marked first row, empty first row, literal markup and internal containers use safe previews (2.8s)
+  ok  8 tests\e2e\block-content-folding.spec.ts:1:59 › view shortcut targets one selected block and ignores ambiguous selection and editing (1.5s)
+  ok  9 tests\e2e\block-content-folding.spec.ts:1:59 › remote content refreshes preview and unavailable local storage does not block toggling (3.5s)
+  ok 10 tests\e2e\block-content-folding.spec.ts:1:59 › folded parent pass ends into a child without hiding descendants or overlapping their rows (2.4s)
+  ok 11 tests\e2e\block-content-folding.spec.ts:1:59 › a rejected pass-end save previews the retained draft and recovery persists it (1.6s)
+  ok 12 tests\e2e\block-content-folding.spec.ts:1:59 › restored draft opens fully and filters deleted own preferences independently of tree state (2.3s)
+  ok 13 tests\e2e\block-content-folding.spec.ts:1:59 › focused own button takes shortcut priority and retains focus through Enter and Space (1.2s)
+  ok 14 tests\e2e\block-content-folding.spec.ts:1:59 › invalid view shortcut targets leave the keyboard event uncancelled and all preferences unchanged (1.5s)
+  ok 15 tests\e2e\block-content-folding.spec.ts:1:59 › font width changes remeasure the same row and preserve preference without a button feedback loop (1.2s)
+  x  16 tests\e2e\block-content-folding.spec.ts:1:59 › empty opaque content stays identifiable and folding preserves opaque payloads byte for byte (1.7s)
+(node:50516) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+(Use `node --trace-warnings ...` to show where the warning was created)
+(node:50516) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+(Use `node --trace-warnings ...` to show where the warning was created)
+  x  17 tests\e2e\block-content-folding.spec.ts:1:59 › supported marked text and hard breaks survive edit exit, compact viewing and full recovery (12.0s)
+(node:57684) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+(Use `node --trace-warnings ...` to show where the warning was created)
+(node:57684) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+(Use `node --trace-warnings ...` to show where the warning was created)
+  ok 18 tests\e2e\block-content-folding.spec.ts:1:59 › a delayed rejected ending cannot overwrite a newer draft in the same block (2.6s)
+
+
+  1) tests\e2e\block-content-folding.spec.ts:1:59 › empty opaque content stays identifiable and folding preserves opaque payloads byte for byte 
+
+    Error: [2mexpect([22m[31mreceived[39m[2m).[22mtoEqual[2m([22m[32mexpected[39m[2m) // deep equality[22m
+
+    [32m- Expected  - 0[39m
+    [31m+ Received  + 4[39m
+
+    [33m@@ -879,10 +879,14 @@[39m
+    [2m                "type": "listItem",[22m
+    [2m              },[22m
+    [2m            ],[22m
+    [2m            "type": "bulletList",[22m
+    [2m          },[22m
+    [31m+         Object {[39m
+    [31m+           "content": Array [],[39m
+    [31m+           "type": "paragraph",[39m
+    [31m+         },[39m
+    [2m        ],[22m
+    [2m        "schema": 1,[22m
+    [2m        "type": "doc",[22m
+    [2m      },[22m
+    [2m      "kind": "block",[22m
+
+      312 |   await toggle(page, list!).click(); await toggle(page, list!).click();
+      313 |   await surface(page, list!).click(); await page.locator('[contenteditable="true"]').press('Control+Enter'); await awaitSaved(page);
+    > 314 |   expect((await snapshot(page)).snapshot.blocks).toEqual(before.snapshot.blocks);
+          |                                                  ^
+      315 |   await page.reload(); await expect(surface(page, empty!)).toContainText('Содержимое');
+      316 | });
+      317 |
+        at C:\Users\NVISEN\.codex\worktrees\block-content-folding\tessera_2\tests\e2e\block-content-folding.spec.ts:314:50
+
+    Error Context: test-results\block-content-folding-empt-3e00c-aque-payloads-byte-for-byte\error-context.md
+
+    attachment #2: trace (application/zip) ─────────────────────────────────────────────────────────
+    test-results\block-content-folding-empt-3e00c-aque-payloads-byte-for-byte\trace.zip
+    Usage:
+
+        pnpm exec playwright show-trace test-results\block-content-folding-empt-3e00c-aque-payloads-byte-for-byte\trace.zip
+
+    ────────────────────────────────────────────────────────────────────────────────────────────────
+
+  2) tests\e2e\block-content-folding.spec.ts:1:59 › supported marked text and hard breaks survive edit exit, compact viewing and full recovery 
+
+    Error: [2mexpect([22m[31mlocator[39m[2m).[22mtoHaveText[2m([22m[32mexpected[39m[2m)[22m failed
+
+    Locator:  getByRole('status')
+    Expected: [32m""[39m
+    Received: [31m"Сохранение…"[39m
+    Timeout:  10000ms
+
+    Call log:
+    [2m  - Expect "toHaveText" with timeout 10000ms[22m
+    [2m  - waiting for getByRole('status')[22m
+    [2m    14 × locator resolved to <div class="save" role="status">Сохранение…</div>[22m
+    [2m       - unexpected value "Сохранение…"[22m
+
+
+       at ..\support\save-state.ts:11
+
+       9 |
+      10 | export async function awaitSaved(page: Page, options?: { timeout?: number }): Promise<void> {
+    > 11 |   await expect(saveStatus(page)).toHaveText('', { timeout: options?.timeout ?? 10_000 });
+         |                                  ^
+      12 | }
+      13 |
+        at awaitSaved (C:\Users\NVISEN\.codex\worktrees\block-content-folding\tessera_2\tests\support\save-state.ts:11:34)
+        at C:\Users\NVISEN\.codex\worktrees\block-content-folding\tessera_2\tests\e2e\block-content-folding.spec.ts:327:46
+
+    Error Context: test-results\block-content-folding-supp-e9ae7-t-viewing-and-full-recovery\error-context.md
+
+    attachment #2: trace (application/zip) ─────────────────────────────────────────────────────────
+    test-results\block-content-folding-supp-e9ae7-t-viewing-and-full-recovery\trace.zip
+    Usage:
+
+        pnpm exec playwright show-trace test-results\block-content-folding-supp-e9ae7-t-viewing-and-full-recovery\trace.zip
+
+    ────────────────────────────────────────────────────────────────────────────────────────────────
+
+  2 failed
+    tests\e2e\block-content-folding.spec.ts:1:59 › empty opaque content stays identifiable and folding preserves opaque payloads byte for byte 
+    tests\e2e\block-content-folding.spec.ts:1:59 › supported marked text and hard breaks survive edit exit, compact viewing and full recovery 
+  16 passed (58.9s)
+ ELIFECYCLE  Command failed with exit code 1.

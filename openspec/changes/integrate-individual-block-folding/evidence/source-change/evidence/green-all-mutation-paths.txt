@@ -1,0 +1,46 @@
+
+> tessera@0.1.0 test:e2e C:\Users\NVISEN\.codex\worktrees\block-content-folding\tessera_2
+> node --require ./scripts/windows-user-info-shim.cjs ./node_modules/@playwright/test/cli.js test "tests/e2e/block-content-folding.spec.ts" "--grep" "pass mutation capture" "--retries=0"
+
+
+Running 1 test using 1 worker
+
+(node:54304) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+(Use `node --trace-warnings ...` to show where the warning was created)
+(node:54304) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+(Use `node --trace-warnings ...` to show where the warning was created)
+  x  1 tests\e2e\block-content-folding.spec.ts:1:59 › pass mutation capture preserves native input, clipboard, history, list keymaps and toolbar changes (4.7s)
+
+
+  1) tests\e2e\block-content-folding.spec.ts:1:59 › pass mutation capture preserves native input, clipboard, history, list keymaps and toolbar changes 
+
+    Error: locator.click: Error: strict mode violation: locator('[data-testid="block-row"][data-uuid="b56ad2d0-a383-454f-9d7b-e38f3c832b7c"]').getByRole('button', { name: 'Свернуть блок', exact: true }) resolved to 2 elements:
+        1) <button disabled class="fold" aria-label="Свернуть блок"></button> aka getByRole('button', { name: 'Свернуть блок' }).first()
+        2) <button type="button" tabindex="-1" title="Свернуть блок" aria-label="Свернуть блок">⤢</button> aka getByText('⤢')
+
+    Call log:
+    [2m  - waiting for locator('[data-testid="block-row"][data-uuid="b56ad2d0-a383-454f-9d7b-e38f3c832b7c"]').getByRole('button', { name: 'Свернуть блок', exact: true })[22m
+
+
+      428 |   await editor.press('Control+Home'); await editor.press('ArrowRight'); await editor.press('Control+Shift+P');
+      429 |   await row(page, untouched!).getByRole('button', { name: 'Развернуть блок на весь экран', exact: true }).click();
+    > 430 |   await row(page, untouched!).getByRole('button', { name: 'Свернуть блок', exact: true }).click();
+          |                                                                                           ^
+      431 |   await editor.press('Control+Shift+P'); await editor.press('Control+Enter'); await awaitSaved(page);
+      432 |   expect(await snapshot(page)).toEqual(before);
+      433 | });
+        at C:\Users\NVISEN\.codex\worktrees\block-content-folding\tessera_2\tests\e2e\block-content-folding.spec.ts:430:91
+
+    Error Context: test-results\block-content-folding-pass-8ae6e-keymaps-and-toolbar-changes\error-context.md
+
+    attachment #2: trace (application/zip) ─────────────────────────────────────────────────────────
+    test-results\block-content-folding-pass-8ae6e-keymaps-and-toolbar-changes\trace.zip
+    Usage:
+
+        pnpm exec playwright show-trace test-results\block-content-folding-pass-8ae6e-keymaps-and-toolbar-changes\trace.zip
+
+    ────────────────────────────────────────────────────────────────────────────────────────────────
+
+  1 failed
+    tests\e2e\block-content-folding.spec.ts:1:59 › pass mutation capture preserves native input, clipboard, history, list keymaps and toolbar changes 
+ ELIFECYCLE  Command failed with exit code 1.

@@ -1,0 +1,24 @@
+{
+  "gateStatus": "PASS",
+  "changeName": "update-compatible-dependencies",
+  "phase": "CONTROL",
+  "reviewerContext": "fresh-read-only",
+  "reviewSession": "/root/dependency_pre_review",
+  "reviewerModel": "GPT-6, Codex, frontier model family (developer-context attestation; no precise serving identifier claimed)",
+  "implementationModel": "GPT-6 (Codex, frontier model family)",
+  "preconditions": [
+    "BASE_COMMIT frozen at 21392bc4afdf76e237a80559f5a8f0eca04334ec; current CONTROL handoff has only the maintenance scopes executable, historical scopes commented.",
+    "Strict OpenSpec validation and safe phase audit PASS; run pnpm phase:pre before dependency/configuration edits.",
+    "Preserve product sources, public behavior, assertions, fixtures, pins and pre-existing operator skill bytes. All initial skill fingerprints match.",
+    "Retain Node >=22.20.0, Node 22 typings and strict compiler checks; obtain executable diagnostics before scoped compiler-config repair or retain highest compatible compiler.",
+    "Verify frozen installation, peers, builds, packaging/runtime agreement and all required regressions.",
+    "Baseline parity is 32 passed / 4 failed: parser oracle absent and three pinned DB oracle import-meta-resolve startup errors. Restore ignored pinned dependencies only from unchanged locks; every unresolved required failure blocks POST PASS/archive.",
+    "NEXT_PHASE_ALLOWED and ARCHIVE_ALLOWED remain false. Review is a fresh read-only context; reviewer made no edits and installed no packages."
+  ],
+  "reviewedArtifacts": {
+    "openspec/changes/update-compatible-dependencies/proposal.md": "11ea70ebb30f8097d7cbd7fd8ff566c3ea200032b2a4262abd3db9e222e575a5",
+    "openspec/changes/update-compatible-dependencies/design.md": "d65c397e746c40ce8612c9ab9d8872dea61650d8b7a4e8e5454c31575466dd59",
+    "openspec/changes/update-compatible-dependencies/.openspec.yaml": "6dfa5179b2188ca9dec24e9363ab5ac561243d4f56f81cce8b309d4ccfc6fc71",
+    "upstream/baseline.json": "59630cd9ee34ed05ba897a41c887c8d3f40ab08e0e33e05cb3c8e3331f44a4d8"
+  }
+}

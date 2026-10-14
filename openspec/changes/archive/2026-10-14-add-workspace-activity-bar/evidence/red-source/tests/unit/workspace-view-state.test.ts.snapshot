@@ -1,0 +1,22 @@
+import { expect, it } from 'vitest';
+import { decodeWorkspaceViewState, encodeWorkspaceViewState } from '../../apps/web/src/workspace-view-state.js';
+
+const valid = { version: 1, activeSection: 'knowledge', sections: { knowledge: {
+  href: '/knowledge', mainScrollY: 12, navigatorScrollY: 34, expandedNodeIds: [], selectedEntityId: null,
+} } } as const;
+
+it('WS24 round trips only presentation fields', () => {
+  const decoded = decodeWorkspaceViewState({ ...valid, drafts: ['secret'], width: 500 });
+  expect(decoded).toEqual(valid);
+  expect(JSON.parse(encodeWorkspaceViewState(decoded!))).toEqual(valid);
+});
+it('WS25 rejects unknown versions and mismatched section routes', () => {
+  for (const input of [null, [], 'x', { ...valid, version: 99 }, { ...valid, sections: { knowledge: { ...valid.sections.knowledge, href: '/projects' } } }]) {
+    expect(decodeWorkspaceViewState(input)).toBeNull();
+  }
+});
+it('WS25 rejects nonfinite or negative positions', () => {
+  for (const mainScrollY of [NaN, Infinity, -1]) {
+    expect(decodeWorkspaceViewState({ ...valid, sections: { knowledge: { ...valid.sections.knowledge, mainScrollY } } })).toBeNull();
+  }
+});

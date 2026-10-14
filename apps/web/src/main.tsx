@@ -8,7 +8,11 @@ import { documentToPlainText, hrefFor, parseRoute, plainTextToDocument, richDocu
 import type { AppRoute, RichBlockNode, RichInlineNode } from '@tessera-ts/domain';
 import { createAutosaveScheduler } from './autosave.js';
 import { canonicalizeEditorDocument } from './draft-boundary.js';
-import { currentPath, goTo, replaceRoute, routedLinkClick, subscribeRoutes } from './router.js';
+import { currentPath, goTo, replaceRoute, routedLinkClick, subscribeRoutes, configureNavigation, firstPartyLink, hasPendingNavigation, retryNavigation, isDefaultEntry, routeGeneration } from './router.js';
+import { WorkspaceActivityBar } from './workspace-activity-bar.js';
+import { WORKSPACE_SECTIONS, MainView, ProjectContent, createSectionProviderController, sectionForPath, type SectionId, type SectionContext, type SectionProvider, type SectionProjection } from './workspace-sections.js';
+import { WORKSPACE_KEY, decodeWorkspaceViewState, persistWorkspaceViewState, resolveWorkspaceTarget, type WorkspaceViewState } from './workspace-view-state.js';
+import { workspaceGeometry, navigatorWidth } from './workspace-layout.js';
 import { journalDateOf, journalFeed, ordinaryPages, sortedChildren, treeUnder } from './journal-views.js';
 import { SESSION_KEY, decodeSession, encodeSession, filterSession } from './session.js';
 import type { SessionPayload } from './session.js';
@@ -16,6 +20,9 @@ import { SETTINGS_KEY, decodeSettings, encodeSettings, nextZoom } from './settin
 import type { AppSettings } from './settings.js';
 import { LAYOUT_KEY, decodeLayout, encodeLayout } from './layout.js';
 import { ArrowLeftIcon, ArrowRightIcon, CalendarIcon, ChevronIcon, ChevronsDownDoubleIcon, DotsIcon, MagnifierIcon, PanelLeftIcon, PanelRightIcon } from './icons.js';
+import { BlockContentView } from './block-content-view.js';
+import type { ContentWriteClaim } from './block-content-folding.js';
+import { projectBlockContent, toggleContentFold, recoverRejectedContent, contentMutationKey } from './block-content-folding.js';
 import { RichReadonlyView } from './rich-readonly-view.js';
 import { DEFAULT_JOURNAL_DATE_FORMAT, JOURNAL_DATE_FORMATS, formatJournalDate, isJournalDateFormat } from './journal-date-format.js';
 import type { JournalDateFormat } from './journal-date-format.js';
@@ -55,15 +62,42 @@ function describeSaveError(raw: string): string {
 
 // D1 coalescing predicate: structurally-identical documents are "already saved" for the graph,
 // so a redundant manual Ctrl+Enter stays a no-op transaction-wise.
-const sameDocument = (a: unknown, b: unknown): boolean =>
-  a !== undefined && b !== undefined && (a === b || JSON.stringify(a) === JSON.stringify(b));
+const sameDocument = (a: unknown, b: unknown): boolean => {
+  if (a === undefined || b === undefined) return false;
+  if (a === b) return true;
+  // TipTap omits default schema/content fields; explicit commit includes schema: 1. Compare
+  // the validated domain values so an acknowledged empty leaf cannot leave a phantom draft.
+  const left = richDocumentSchema.safeParse(a);
+  const right = richDocumentSchema.safeParse(b);
+  return left.success && right.success && JSON.stringify(left.data) === JSON.stringify(right.data);
+};
 
-function App() {
+function readWorkspace(): WorkspaceViewState | null {
+  try { return decodeWorkspaceViewState(JSON.parse(localStorage.getItem(WORKSPACE_KEY) ?? 'null')); } catch { return null; }
+}
+
+function App({ providers = {} }: { providers?: Readonly<Partial<Record<SectionId, SectionProvider>>> }) {
   const state = useSyncExternalStore(client.subscribe, client.snapshot);
   // D4 (add-journal-and-pages-navigation): the address is the source of "what is open". The snapshot
   // of the store is the pathname string, so React never compares route objects.
   const path = useSyncExternalStore(subscribeRoutes, currentPath);
   const route = parseRoute(path);
+  const workspace = useRef<WorkspaceViewState | null>(readWorkspace());
+  const sectionRef = useRef<SectionId>(workspace.current?.activeSection ?? 'journal');
+  const section = sectionForPath(path, sectionRef.current);
+  sectionRef.current = section;
+  const descriptor = WORKSPACE_SECTIONS.find(entry => entry.id === section)!;
+  const SectionNavigator = descriptor.navigator;
+  const SectionMain = route?.kind === 'settings' ? MainView : descriptor.main;
+  const sidebarRef = useRef<HTMLElement | null>(null);
+  const sectionWidths = useRef<Partial<Record<SectionId, number>>>({});
+  const [viewport, setViewport] = useState({ width: window.innerWidth, zoom: initialZoom });
+  const [overlayOpen, setOverlayOpen] = useState(window.innerWidth <= 760);
+  const dragCleanup = useRef<() => void>(() => {});
+  const composing = useRef(false);
+  const compositionDone = useRef<(() => void)[]>([]);
+  const captureEditor = useRef<(() => { uuid: string; document: unknown }) | undefined>(undefined);
+  const navigationHooks = useRef({ leave: async () => {}, commit: (_target: string) => {}, error: (_error: unknown) => {} });
   const [ready, setReady] = useState(false);
   const [error, setError] = useState('');
   const [busy, setBusy] = useState(false);
@@ -81,6 +115,7 @@ function App() {
   const [collapsed, setCollapsed] = useState<Set<string>>(() => {
     try { const value: unknown = JSON.parse(localStorage.getItem('tessera.collapsed') || '[]'); return new Set(Array.isArray(value) ? value.filter((v): v is string => typeof v === 'string') : []); } catch { return new Set(); }
   });
+  const [foldedBlocks, setFoldedBlocks] = useState<Set<string>>(new Set());
   const [maxBlock, setMaxBlock] = useState<string | undefined>();
   // refine-zoom-and-journal-pages J2: which feed entries the renderer has unfolded — pure view
   // state, default collapsed for every entry, never persisted and never a graph transaction.
@@ -133,6 +168,7 @@ function App() {
   function applyZoom(direction: -1 | 0 | 1) {
     zoomRef.current = nextZoom(zoomRef.current, direction);
     document.documentElement.style.zoom = String(zoomRef.current);
+    dragCleanup.current(); setViewport({ width: window.innerWidth, zoom: zoomRef.current });
     persistSettings();
   }
   // D4/D6 (add-journal-and-pages-navigation): the address picks the open page and the two namespaces
@@ -149,6 +185,20 @@ function App() {
     : undefined;
   const dayUnderPageDate = dayUnderPageAddress?.journalDate;
   const page = addressedDay ?? addressedPage;
+  const context: SectionContext = Object.freeze({ section, path, revision: state.revision, generation: routeGeneration(), ...(page ? { pageId: page.uuid } : {}), ...(focus && state.blocks.some(block => block.uuid === focus.uuid && block.page === page?.uuid) ? { blockId: focus.uuid } : {}) });
+  const providerController = useRef(createSectionProviderController());
+  const providerKey = JSON.stringify(context);
+  const [providerResult, setProviderResult] = useState<{ key: string; projection: SectionProjection }>();
+  const providerState: SectionProjection = providerResult?.key === providerKey ? providerResult.projection : { status: providers[section] ? 'loading' : 'unavailable' };
+  useEffect(() => {
+    let live = true;
+    const controller = providerController.current;
+    const request = controller.load(context, providers[section]);
+    setProviderResult({ key: providerKey, projection: controller.snapshot()!.projection });
+    void request.then(() => { if (live) setProviderResult({ key: providerKey, projection: controller.snapshot()!.projection }); });
+    return () => { live = false; controller.cancel(); };
+  }, [section, path, state.revision, context.generation, context.pageId, context.blockId, providers[section]]);
+
   // The identity the address actually resolved to. Only that may register an empty-day candidate or
   // move the calendar cursor, so a listing screen and a failed resolve stay inert (as before, when
   // neither the pages[0] fallback nor a listing counted as an explicit resolve).
@@ -170,10 +220,11 @@ function App() {
   function toggleFeedAll() { setFeedOpen(feedAllOpen ? new Set() : new Set(feed.map(day => day.uuid))); }
   function toggleFeedEntry(uuid: string) { setFeedOpen(current => { const next = new Set(current); if (next.has(uuid)) next.delete(uuid); else next.add(uuid); return next; }); }
 
-  function navigateTo(target: AppRoute) { goTo(target); setSelected([]); setSearch(''); }
+  function navigateTo(target: AppRoute) { goTo(target); }
   // D4 (add-app-shell-nav-bar): the visibility flip is persisted at the moment it happens, degrading
   // silently like every other storage write in this shell.
   function toggleSidebar() {
+    if (geometry.overlay) { setOverlayOpen(open => !open); return; }
     setSidebarOpen(open => {
       const next = !open;
       try { localStorage.setItem(LAYOUT_KEY, encodeLayout({ version: 1, sidebarOpen: next })); } catch { /* quota/private-mode paths keep the session-local default */ }
@@ -183,7 +234,9 @@ function App() {
   // D6: the Search control reveals a hidden sidebar first — focusing a field that is sliding out of a
   // zero-width pane does nothing, so the focus lands after the slide has begun to open.
   function revealSearch() {
-    if (!sidebarOpen) toggleSidebar();
+    if (!descriptor.search) return;
+    if (geometry.overlay) setOverlayOpen(true);
+    else if (!sidebarOpen) toggleSidebar();
     window.setTimeout(() => searchFieldRef.current?.focus(), 240);
   }
   // add-sidebar-resize S3/S4/S5: the boundary width is transient view state (the operator asked for
@@ -239,11 +292,17 @@ function App() {
     const zoom = rootZoom();
     const min = measureSidebarMin();
     // The cap is visual («70% окна»): divide so the RENDERED sidebar, not its layout value, fills it.
-    const max = Math.round((window.innerWidth * 0.7) / zoom);
-    void event.currentTarget.setPointerCapture(event.pointerId);
+    const max = workspaceGeometry({ viewport: window.innerWidth, zoom, minimum: min }).maximum;
+    const origin = sidebarRef.current?.getBoundingClientRect().left ?? 48 * zoom;
+    dragCleanup.current();
+    const handle = event.currentTarget;
+    void handle.setPointerCapture(event.pointerId);
     document.body.classList.add('sidebar-resizing');
     setSidebarResizing(true);
-    const apply = (clientX: number) => setSidebarWidth(Math.max(min, Math.min(max, clientX / zoom)));
+    const apply = (clientX: number) => {
+      const width = navigatorWidth({ clientX, origin, zoom, minimum: min, maximum: max });
+      sectionWidths.current[section] = width; setSidebarWidth(width);
+    };
     const onMove = (move: PointerEvent) => apply(move.clientX);
     const finish = () => {
       window.removeEventListener('pointermove', onMove);
@@ -251,10 +310,12 @@ function App() {
       window.removeEventListener('pointercancel', finish);
       document.body.classList.remove('sidebar-resizing');
       setSidebarResizing(false);
+      if (handle.hasPointerCapture(event.pointerId)) handle.releasePointerCapture(event.pointerId);
     };
     window.addEventListener('pointermove', onMove);
     window.addEventListener('pointerup', finish);
     window.addEventListener('pointercancel', finish);
+    dragCleanup.current = finish;
   }
   // D6: a route is derived from the sort of page a command actually produced, never from the control
   // that was pressed — a create that resolved onto a journal day belongs under /journal/<date>.
@@ -298,12 +359,20 @@ function App() {
   // rich document is not, and fingerprinting that made the epoch flap on every idle re-read, which
   // swallowed keystrokes (interior-edit measured caret 5 where 6 arrows were pressed).
   const editorEpochs = useRef(new Map<string, { content: string; epoch: number }>());
-  const ownWrites = useRef(new Map<string, string>());
+  const ownWrites = useRef(new Map<string, ContentWriteClaim>());
+  const endingPasses = useRef(new Map<string, { document: unknown; generation: number }>());
+  function visibleDraft(uuid: string): unknown {
+    const document = pending.current.get(uuid);
+    const ending = endingPasses.current.get(uuid);
+    // A new editing pass starts from the canonical snapshot while an older pass ends.
+    // Keep that older document in the single recovery carrier until acknowledgement.
+    return ending && ending.document === document && ending.generation < passGeneration.current ? undefined : document;
+  }
   function editorEpoch(block: Block): number {
     const previous = editorEpochs.current.get(block.uuid);
     // The claim is spent the moment its echo shows up, so an outside change that later reproduces
     // the same text (undo of our write, then redo) is still recognised as outside and remounts.
-    const ours = ownWrites.current.get(block.uuid) === block.content;
+    const ours = ownWrites.current.get(block.uuid)?.content === block.content;
     if (ours) ownWrites.current.delete(block.uuid);
     const epoch = previous !== undefined && (previous.content === block.content || ours) ? previous.epoch : (previous?.epoch ?? 0) + 1;
     editorEpochs.current.set(block.uuid, { content: block.content, epoch });
@@ -322,8 +391,8 @@ function App() {
   async function settleEditing(): Promise<void> {
     const uuid = editing.current;
     if (uuid === undefined) return;
-    editing.current = undefined;
     await settleBlock(uuid);
+    if (editing.current === uuid) editing.current = undefined;
   }
   async function settleBlock(uuid: string | undefined, explicitDocument?: unknown): Promise<void> {
     if (uuid === undefined) return;
@@ -337,18 +406,32 @@ function App() {
     // same empty document, because removing the leaf is the point. A non-empty ending keeps the old
     // coalescing rule, so walking past a block that is already saved costs no transaction.
     const emptied = projectPlain(document).trim().length === 0;
-    pending.current.delete(uuid);
-    setDirtyCount(pending.current.size);
-    if (!emptied && sameDocument(committed.current.get(uuid), document)) return;
-    ownWrites.current.set(uuid, projectPlain(document));
+    const authoritative = client.snapshot().blocks.find(block => block.uuid === uuid);
+    const acknowledged = committed.current.get(uuid) ?? (authoritative ? snapshotDocument(authoritative) ?? plainTextToDocument(authoritative.content) : undefined);
+    if (!emptied && sameDocument(acknowledged, document)) {
+      if (sameDocument(pending.current.get(uuid), document)) pending.current.delete(uuid);
+      setDirtyCount(pending.current.size); return;
+    }
+    const writeClaim: ContentWriteClaim = { content: projectPlain(document) };
+    ownWrites.current.set(uuid, writeClaim);
+    const ending = { document, generation: passGeneration.current };
+    endingPasses.current.set(uuid, ending);
     try {
       const reply = await client.execute(emptied ? { kind: 'block.content.settle', uuid, document } : { kind: 'block.content.set', uuid, document });
+      // Explicit endings canonicalize a fresh object. Clear only acknowledged content, while
+      // retaining any different draft entered before this response arrived.
+      if (sameDocument(pending.current.get(uuid), document)) pending.current.delete(uuid);
+      setDirtyCount(pending.current.size);
       if (reply.snapshot.blocks.some(block => block.uuid === uuid)) committed.current.set(uuid, document);
       else committed.current.delete(uuid);
     } catch (error) {
-      if (!isQuietCleanupRejection(error)) throw error;
-      pending.current.set(uuid, document);
+      // A rejected pass ending must remain recoverable in a read-only preview. An in-flight
+      // earlier save cannot replace newer user input already queued for the same block.
+      recoverRejectedContent(pending.current, ownWrites.current, uuid, document, writeClaim);
       setDirtyCount(pending.current.size);
+      if (!isQuietCleanupRejection(error)) throw error;
+    } finally {
+      if (endingPasses.current.get(uuid) === ending) endingPasses.current.delete(uuid);
     }
   }
   // The uuid is captured at call time: by the time the serial action queue runs, the caret may have
@@ -364,7 +447,7 @@ function App() {
   async function commitAll(mode: 'keep' | 'leave' = 'keep') {
     if (mode === 'leave') await settleEditing();
     for (const [uuid, document] of [...pending.current]) {
-      ownWrites.current.set(uuid, projectPlain(document));
+      ownWrites.current.set(uuid, { content: projectPlain(document) });
       await client.execute({ kind: 'block.content.set', uuid, document });
       if (pending.current.get(uuid) === document) pending.current.delete(uuid);
       committed.current.set(uuid, document);
@@ -373,9 +456,9 @@ function App() {
   }
   async function flush(mode: 'keep' | 'leave' = 'keep') { await commitAll(mode); }
   function draft(blockId: string, document: unknown) { const canonical = canonicalizeEditorDocument(document); pending.current.set(blockId, canonical); setDirtyCount(pending.current.size); autosave.current.kick(); syncSessionMirror(); scheduleSessionPersist(); }
-  function task(action: () => Promise<void>) {
-    const job = actions.current.then(async () => { setBusy(true); try { await action(); setError(''); failedSave.current = false; } catch (e) { setError(describeSaveError(e instanceof Error ? e.message : 'Не удалось сохранить')); failedSave.current = true; } finally { setBusy(false); } });
-    actions.current = job; return job;
+  function task(action: () => Promise<void>, propagate = false) {
+    const job = actions.current.then(async () => { setBusy(true); try { await action(); setError(''); failedSave.current = false; } catch (e) { setError(describeSaveError(e instanceof Error ? e.message : 'Не удалось сохранить')); failedSave.current = true; if (propagate) throw e; } finally { setBusy(false); } });
+    actions.current = job.catch(() => {}); return job;
   }
   function command(command: EditorCommand, after?: (reply: EditorReply) => void, mode: 'keep' | 'leave' = 'keep') {
     // The intent watermark is taken when the gesture asks for the command, NOT when the queued action
@@ -407,18 +490,20 @@ function App() {
       // D8: an empty result bypasses the coalescing below — the settle must go out even when the
       // autosave already acknowledged the same empty document, because removing the leaf is the point.
       if (editing.current === blockId) editing.current = undefined;
-      void task(async () => { await settleBlock(blockId); if (generationAtCommit === passGeneration.current) endFocus(); });
+      void task(async () => { await settleBlock(blockId, canonical); if (generationAtCommit === passGeneration.current) endFocus(); });
       return;
     }
     if (sameDocument(committed.current.get(blockId), canonical)) {
       // Autosave (or an earlier explicit save) already acknowledged this exact content; the
       // manual path closes the editing pass without advancing the graph a second time.
-      pending.current.delete(blockId); setDirtyCount(pending.current.size); endFocus(); return;
+      if (sameDocument(pending.current.get(blockId), canonical)) pending.current.delete(blockId);
+      setDirtyCount(pending.current.size); endFocus(); return;
     }
-    ownWrites.current.set(blockId, projectPlain(canonical));
+    ownWrites.current.set(blockId, { content: projectPlain(canonical) });
     void task(async () => {
       await client.execute({ kind: 'block.content.set', uuid: blockId, document: canonical });
-      pending.current.delete(blockId); setDirtyCount(pending.current.size);
+      if (sameDocument(pending.current.get(blockId), canonical)) pending.current.delete(blockId);
+      setDirtyCount(pending.current.size);
       committed.current.set(blockId, canonical);
       if (generationAtCommit === passGeneration.current) endFocus();
     });
@@ -475,7 +560,10 @@ function App() {
     return Array.from({ length: firstWeekday + daysInMonth }, (_, i) => i < firstWeekday ? undefined : new Date(year, month, i - firstWeekday + 1));
   };
   const CAL_GAP = 8;
-  const sidebarLayoutWidth = sidebarWidth ?? SIDEBAR_DEFAULT_WIDTH;
+  const minimumWidth = section === 'journal' && stripMetrics ? Math.ceil(stripMetrics.unit + stripMetrics.chrome) : 180;
+  const geometry = workspaceGeometry({ viewport: viewport.width, zoom: viewport.zoom, minimum: minimumWidth });
+  const sidebarVisible = geometry.overlay ? overlayOpen : sidebarOpen;
+  const sidebarLayoutWidth = geometry.overlay ? Math.min(sidebarWidth ?? SIDEBAR_DEFAULT_WIDTH, geometry.overlayWidth) : Math.max(minimumWidth, Math.min(sidebarWidth ?? SIDEBAR_DEFAULT_WIDTH, geometry.maximum));
   const calCapacity = (() => {
     if (!stripMetrics) return 1;
     const avail = sidebarLayoutWidth - stripMetrics.chrome;
@@ -487,7 +575,7 @@ function App() {
     // D2/D4 (add-journal-and-pages-navigation): every address change settles the editing pass that is
     // still open, including a change that came from history and therefore has no command of its own
     // to flush through. The queued job captures the currently edited block before React re-renders.
-    const onRoute = () => { void task(async () => { await settleEditing(); }); setSelected([]); setNamespaceNotice(undefined); };
+    const detachNavigation = configureNavigation({ leave: () => navigationHooks.current.leave(), commit: target => navigationHooks.current.commit(target), error: error => navigationHooks.current.error(error) });
     // D1: only an acknowledged-save failure justifies holding the host back; continuous autosave
     // plus the D3 session store make a merely-pending draft recoverable without a native prompt.
     const unload = (event: BeforeUnloadEvent) => { if (failedSave.current && pending.current.size) { event.preventDefault(); event.returnValue = ''; } };
@@ -497,10 +585,10 @@ function App() {
     // D3 + add-app-shell-nav-bar D1: the main pane owns scrolling since the shell locked itself to the
     // viewport, so the session's scroll offset tracks the pane, not the window (which never scrolls).
     const trackScroll = () => { scrollRef.current = mainPaneRef.current?.scrollTop ?? 0; sessionKick.current(); };
-    const unsubscribeRoutes = subscribeRoutes(onRoute); window.addEventListener('beforeunload', unload);
+    window.addEventListener('beforeunload', unload);
     window.addEventListener('pagehide', flushSessionOnHide); mainPaneRef.current?.addEventListener('scroll', trackScroll, { passive: true });
     const poll = setInterval(() => { if (!pending.current.size) void client.reload().catch(e => setError(String(e))); }, 2000);
-    return () => { clearInterval(poll); unsubscribeRoutes(); window.removeEventListener('beforeunload', unload); window.removeEventListener('pagehide', flushSessionOnHide); mainPaneRef.current?.removeEventListener('scroll', trackScroll); };
+    return () => { clearInterval(poll); detachNavigation(); window.removeEventListener('beforeunload', unload); window.removeEventListener('pagehide', flushSessionOnHide); mainPaneRef.current?.removeEventListener('scroll', trackScroll); };
   }, []);
   // add-block-structure-keys §7/D5: a primary click on any non-focusable place inside the app
   // withdraws focus from the TipTap surface as a targetless focusout — the same event class as
@@ -513,6 +601,8 @@ function App() {
   useEffect(() => {
     const onPointerDown = (event: PointerEvent) => {
       if (event.button !== 0 || editing.current === undefined) return;
+      if (firstPartyLink(event) || (event.target instanceof Element && event.target.closest('[data-workspace-history]'))) { event.preventDefault(); return; }
+      if (composing.current || hasPendingNavigation()) return;
       const surface = document.querySelector('.rich-block[contenteditable="true"]');
       if (!(surface instanceof Element)) return;
       const wrap = surface.closest('.rich-block-wrap');
@@ -537,7 +627,7 @@ function App() {
       chrome: parseFloat(ics.paddingLeft) + parseFloat(ics.paddingRight) +
         parseFloat(acs.borderLeftWidth) + parseFloat(acs.borderRightWidth),
     });
-  }, []);
+  }, [section, viewport]);
   // D5: the renderer is the single zoom owner in both shells — Ctrl+wheel (Chromium does not
   // self-apply it as CSS zoom under this shell, measured in the red phase), the documented
   // keyboard accelerators, and the desktop menu intents all funnel through applyZoom.
@@ -568,6 +658,7 @@ function App() {
       version: 1,
       pageId: page?.uuid ?? null,
       collapsed: [...collapsed],
+      foldedBlocks: [...foldedBlocks],
       selected,
       maxBlock: maxBlock ?? null,
       scrollY: scrollRef.current,
@@ -607,17 +698,26 @@ function App() {
     const snap = client.snapshot();
     const live = { pages: new Set(snap.pages.map(p => p.uuid)), blocks: new Set(snap.blocks.map(b => b.uuid)) };
     sessionActive.current = true;
+    if (isDefaultEntry() && workspace.current) {
+      const remembered = workspace.current;
+      const target = parseRoute(resolveWorkspaceTarget(remembered.activeSection, remembered.sections[remembered.activeSection]?.href, snap.pages));
+      if (target) replaceRoute(target);
+    }
     if (!decoded) return;
     const restored = filterSession(decoded, live);
     // D4: the address wins over the stored session — a deep link must never be stolen by an old
     // visit. Only an address that lists pages (/, /index.html, /journal, /pages) hands the choice
     // back to the stored page, which is the desktop shell's cold start at index.html.
-    const listed = route?.kind === 'journal-feed' || route?.kind === 'pages-index';
+    const listed = isDefaultEntry() && !workspace.current;
     if (restored.pageId && listed) { const target = routeOfPage(restored.pageId); if (target) replaceRoute(target); }
+    const restoredRoute = parseRoute(currentPath());
+    const samePage = restoredRoute?.kind === 'page' ? restoredRoute.uuid === restored.pageId
+      : restoredRoute?.kind === 'journal-day' && snap.pages.some(entry => entry.uuid === restored.pageId && entry.journalDate === restoredRoute.date);
     setCollapsed(new Set(restored.collapsed));
-    setSelected(restored.selected);
-    if (restored.maxBlock) setMaxBlock(restored.maxBlock);
-    scrollRef.current = restored.scrollY;
+    setFoldedBlocks(new Set(restored.foldedBlocks ?? []));
+    if (samePage) setSelected(restored.selected);
+    if (restored.maxBlock && samePage) setMaxBlock(restored.maxBlock);
+    scrollRef.current = samePage ? restored.scrollY : 0;
     // Read side of the same boundary: a store written by older code (or by hand) must not be
     // able to hand an unparseable document to the editor mount. Editor-native heading shapes
     // are canonicalized so a store written before the draft-boundary fix still restores fully.
@@ -630,14 +730,14 @@ function App() {
       // the caret lands where the user left off only while real work is pending.
       setDirtyCount(pending.current.size);
       const first = restored.drafts[0]!;
-      focusBlock(first.uuid, restored.focus?.uuid === first.uuid ? restored.focus.offset : 0);
+      if (samePage) focusBlock(first.uuid, restored.focus?.uuid === first.uuid ? restored.focus.offset : 0);
       autosave.current.kick();
     }
     // add-app-shell-nav-bar D1: the offset is re-applied to the pane that actually scrolls now.
-    if (restored.scrollY > 0) requestAnimationFrame(() => { const pane = mainPaneRef.current; if (pane) pane.scrollTop = restored.scrollY; });
+    if (samePage && restored.scrollY > 0) requestAnimationFrame(() => { const pane = mainPaneRef.current; if (pane) pane.scrollTop = restored.scrollY; });
     writeSession(restored);
   }
-  useEffect(() => { scheduleSessionPersist(); }, [page?.uuid, collapsed, selected, maxBlock, focus, dirtyCount, state.revision, error]);
+  useEffect(() => { scheduleSessionPersist(); }, [page?.uuid, collapsed, foldedBlocks, selected, maxBlock, focus, dirtyCount, state.revision, error]);
   useEffect(() => { try { localStorage.setItem('tessera.collapsed', JSON.stringify([...collapsed])); } catch { /* view state persistence is optional */ } }, [collapsed]);
   useEffect(() => { document.title = page ? `${dayAware(page)} · Tessera` : 'Tessera'; }, [page?.content, page?.journalDate, dateFormat]);
   // D3: leaving a journal day that ended up without blocks removes it. A candidate is only ever
@@ -646,23 +746,75 @@ function App() {
   // page to remove.
   const openedPageUuid = useRef<string | undefined>(undefined);
   useEffect(() => {
-    const resolved = addressedUuid;
-    if (resolved === undefined) return;
-    const previous = openedPageUuid.current;
-    if (previous === resolved) return;
-    openedPageUuid.current = resolved;
-    if (previous === undefined) return;
-    void task(async () => {
-      // The open editing pass ends first: a day is only empty once its last leaf has been settled.
-      await settleEditing();
-      const live = client.snapshot();
-      const left = live.pages.find(entry => entry.uuid === previous);
-      if (left?.journalDate === undefined) return;
-      if (live.blocks.some(block => block.page === previous)) return;
-      try { await client.execute({ kind: 'page.delete', uuid: previous }); }
-      catch (error) { if (!isQuietCleanupRejection(error)) throw error; }
-    });
+    openedPageUuid.current = addressedUuid;
   }, [addressedUuid, state.pages]);
+  function rememberWorkspace() {
+    const previous = workspace.current ?? { version: 1 as const, activeSection: section, sections: {} };
+    const sections = { ...previous.sections };
+    if (route && route.kind !== 'settings') sections[section] = {
+      href: path, mainScrollY: mainPaneRef.current?.scrollTop ?? 0, navigatorScrollY: sidebarRef.current?.scrollTop ?? 0,
+      expandedNodeIds: section === 'journal' ? [...feedOpen] : state.blocks.filter(block => block.page === page?.uuid && !collapsed.has(block.uuid)).map(block => block.uuid),
+      selectedEntityId: page?.uuid ?? null,
+    };
+    workspace.current = { version: 1, activeSection: section, sections };
+    persistWorkspaceViewState(localStorage, workspace.current);
+  }
+  navigationHooks.current = {
+    async leave() {
+      autosave.current.cancel();
+      if (composing.current) await new Promise<void>(resolve => compositionDone.current.push(resolve));
+      const captured = captureEditor.current?.();
+      const source = captured?.uuid ?? editing.current;
+      if (captured) { pending.current.set(captured.uuid, canonicalizeEditorDocument(captured.document)); syncSessionMirror(); persistSessionImmediate(); }
+      await task(async () => {
+        if (source) await settleBlock(source);
+        // Typing may continue while an acknowledgement is in flight. In particular a new IME
+        // composition must finish before the final capture and before publishing another view.
+        do {
+          if (composing.current) await new Promise<void>(resolve => compositionDone.current.push(resolve));
+          const final = captureEditor.current?.();
+          if (final && source === final.uuid && !sameDocument(committed.current.get(source), canonicalizeEditorDocument(final.document))) {
+            const live = client.snapshot().blocks.find(block => block.uuid === source);
+            if (live && !sameDocument(snapshotDocument(live) ?? plainTextToDocument(live.content), canonicalizeEditorDocument(final.document))) pending.current.set(source, canonicalizeEditorDocument(final.document));
+          }
+          if (pending.current.size) await flush();
+        } while (composing.current || pending.current.size);
+        const previous = openedPageUuid.current;
+        const live = client.snapshot();
+        if (previous && live.pages.some(entry => entry.uuid === previous && entry.journalDate !== undefined) && !live.blocks.some(block => block.page === previous)) {
+          try { await client.execute({ kind: 'page.delete', uuid: previous }); } catch (error) { if (!isQuietCleanupRejection(error)) throw error; }
+        }
+      }, true);
+      rememberWorkspace();
+    },
+    commit(target) {
+      const nextSection = sectionForPath(target, section);
+      dragCleanup.current(); endFocus(); setMaxBlock(undefined); setSelected([]); setSearch(''); setMoreOpen(false); setNamespaceNotice(undefined); setOverlayOpen(false);
+      setSidebarWidth(sectionWidths.current[nextSection] ?? null);
+      const previous = workspace.current ?? { version: 1 as const, activeSection: nextSection, sections: {} };
+      workspace.current = { ...previous, activeSection: nextSection };
+      persistWorkspaceViewState(localStorage, workspace.current);
+      const remembered = previous.sections[nextSection];
+      if (nextSection === 'journal') setFeedOpen(new Set(remembered?.expandedNodeIds ?? []));
+      if (remembered?.href === target && nextSection === 'knowledge') {
+        const expanded = new Set(remembered.expandedNodeIds);
+        setCollapsed(new Set(client.snapshot().blocks.filter(block => block.page === remembered.selectedEntityId && !expanded.has(block.uuid)).map(block => block.uuid)));
+      }
+      requestAnimationFrame(() => {
+        if (mainPaneRef.current) mainPaneRef.current.scrollTop = remembered?.href === target ? remembered.mainScrollY : 0;
+        if (sidebarRef.current) sidebarRef.current.scrollTop = remembered?.navigatorScrollY ?? 0;
+      });
+    },
+    error(value) { setError(describeSaveError(value instanceof Error ? value.message : String(value))); failedSave.current = true; persistSessionImmediate(); },
+  };
+  useEffect(() => {
+    const resize = () => { dragCleanup.current(); setViewport({ width: window.innerWidth, zoom: rootZoom() }); setOverlayOpen(false); };
+    const escape = (event: KeyboardEvent) => { if (event.key === 'Escape' && !event.defaultPrevented && !(event.target instanceof Element && event.target.closest('.rich-block-wrap'))) setOverlayOpen(false); };
+    const start = () => { composing.current = true; autosave.current.cancel(); };
+    const end = () => { setTimeout(() => { composing.current = false; for (const resolve of compositionDone.current.splice(0)) resolve(); if (!hasPendingNavigation()) autosave.current.kick(); }, 0); };
+    window.addEventListener('resize', resize); window.addEventListener('keydown', escape); document.addEventListener('compositionstart', start, true); document.addEventListener('compositionend', end, true);
+    return () => { dragCleanup.current(); window.removeEventListener('resize', resize); window.removeEventListener('keydown', escape); document.removeEventListener('compositionstart', start, true); document.removeEventListener('compositionend', end, true); };
+  }, []);
   // D7: the month cursor follows the day the address ACTUALLY resolved to (same identity rule as D3),
   // so neither a listing screen nor the 2 s background reload can drag a cursor the user has stepped
   // somewhere else back onto the open day's month.
@@ -675,9 +827,9 @@ function App() {
     if (open.journalDate === undefined) return;
     setCalOffset(monthOffsetFromToday(open.journalDate));
   }, [addressedUuid, state.pages]);
-  autosaveTask.current = async () => { if (pending.current.size > 0) await task(flush); };
+  autosaveTask.current = async () => { if (pending.current.size > 0 && !composing.current && !hasPendingNavigation()) await task(flush); };
   sessionKick.current = scheduleSessionPersist;
-  sessionFlushNow.current = persistSessionImmediate;
+  sessionFlushNow.current = () => { persistSessionImmediate(); rememberWorkspace(); };
   useEffect(() => {
     window.tesseraDesktop?.onZoom?.(direction => applyZoom(direction));
     window.tesseraDesktop?.onClose(async action => {
@@ -694,6 +846,7 @@ function App() {
         // idle pause left no stored session at all), so the acknowledged close path is the last place
         // where "the shell restores the last opened page" can still be honoured one-to-one.
         persistSessionImmediate();
+        rememberWorkspace();
         if (renamed && page && title) await client.execute({ kind: 'page.rename', uuid: page.uuid, title });
         if (newTitle.trim()) { const reply = await client.execute({ kind: 'page.create', title: newTitle }); setNewTitle(''); const target = routeOfPage(reply.focus); if (target) goTo(target); }
         setError('');
@@ -724,31 +877,43 @@ function App() {
     let cancelled = false;
     const term = search.trim();
     if (!term) { setQueryBlocks([]); return; }
-    void client.query<{ uuid: string }[]>('search.keyword', { term }).then(hits => { if (!cancelled) setQueryBlocks(hits.map(hit => hit.uuid)); }).catch(() => { if (!cancelled) setQueryBlocks([]); });
+    void client.query<unknown>('search.keyword', { term }).then(hits => {
+      const ids = Array.isArray(hits) ? hits.flatMap((hit: unknown) => typeof hit === 'object' && hit !== null && 'uuid' in hit && typeof hit.uuid === 'string' ? [hit.uuid] : []) : [];
+      if (!cancelled) setQueryBlocks(ids);
+    }).catch(() => { if (!cancelled) setQueryBlocks([]); });
     return () => { cancelled = true; };
-  }, [search, state.revision]);
+  }, [search, state.revision, section]);
   const matchedBlockUuids = new Set<string>(queryBlocks);
   // D5: the navigator and its search cover the ordinary-page namespace only — journal days are reached
   // by the calendar and the feed, so one list no longer mixes two kinds of page.
-  const matches = realPages.filter(p => !search || p.content.toLocaleLowerCase().includes(search.toLocaleLowerCase())
+  const matches = (section === 'journal' ? journalDays : realPages).filter(p => !search || p.content.toLocaleLowerCase().includes(search.toLocaleLowerCase())
     || state.blocks.some(b => b.page === p.uuid && (b.content.toLocaleLowerCase().includes(search.toLocaleLowerCase()) || matchedBlockUuids.has(b.uuid))));
-  const onPagesBranch = route?.kind === 'pages-index' || route?.kind === 'page';
+  const onPagesBranch = section === 'knowledge';
+  const sectionTargets = Object.fromEntries(WORKSPACE_SECTIONS.map(entry => [entry.id, entry.id === section && route?.kind !== 'settings' ? path : resolveWorkspaceTarget(entry.id, workspace.current?.sections[entry.id]?.href, state.pages)])) as Record<SectionId, string>;
   // D4: one delegated handler routes exactly the unmodified left clicks on first-party hrefs; modifier
   // clicks and foreign addresses stay with the browser, which is what makes "open in new tab" work.
   return <div className="app" onClick={event => { routedLinkClick(event.nativeEvent); }} onKeyDown={event => {
     if ((event.ctrlKey || event.metaKey) && event.key.toLowerCase() === 's') { event.preventDefault(); void task(flush); }
     if ((event.ctrlKey || event.metaKey) && event.key.toLowerCase() === 'z' && (event.target instanceof HTMLTextAreaElement)) { event.preventDefault(); undo(event.shiftKey); }
+    if ((event.ctrlKey || event.metaKey) && event.shiftKey && event.code === 'Space' && !focus && selected.length === 1) {
+      const uuid = selected[0]!;
+      const control = document.querySelector<HTMLButtonElement>(`[data-content-target="${uuid}"]`);
+      if (control && !(event.target instanceof HTMLElement && (event.target.isContentEditable || event.target.matches('input,textarea,select')))) {
+        event.preventDefault(); control.click();
+      }
+    }
     if (event.key === 'Escape' && moreOpen) setMoreOpen(false);
+    else if (event.key === 'Escape' && geometry.overlay && overlayOpen) setOverlayOpen(false);
   }}>
     {/* D2/D11–D14 (add-app-shell-nav-bar): the navigation bar spans the full application width above the left
         sidebar. It carries only the pinned icon groups and transient save activity — the breadcrumbs
         live in the document header, and the idle bar says nothing about saving. */}
     <header className="topbar">
       <div className="nav-group">
-        <button className="nav-btn" aria-label="Показать/скрыть левый сайдбар" aria-expanded={sidebarOpen} title="Левый сайдбар" onClick={toggleSidebar}><PanelLeftIcon /></button>
-        <button className="nav-btn" aria-label="Назад" title="Назад" onClick={() => window.history.back()}><ArrowLeftIcon /></button>
-        <button className="nav-btn" aria-label="Вперёд" title="Вперёд" onClick={() => window.history.forward()}><ArrowRightIcon /></button>
-        <button className="nav-btn" aria-label="Поиск на панели" title="Поиск" onClick={revealSearch}><MagnifierIcon /></button>
+        <button className="nav-btn" aria-label="Показать/скрыть левый сайдбар" aria-expanded={sidebarVisible} title="Левый сайдбар" onClick={toggleSidebar}><PanelLeftIcon /></button>
+        <button className="nav-btn" data-workspace-history aria-label="Назад" title="Назад" onClick={() => window.history.back()}><ArrowLeftIcon /></button>
+        <button className="nav-btn" data-workspace-history aria-label="Вперёд" title="Вперёд" onClick={() => window.history.forward()}><ArrowRightIcon /></button>
+        <button className="nav-btn" aria-label="Поиск на панели" title="Поиск" disabled={!descriptor.search} onClick={revealSearch}><MagnifierIcon /></button>
       </div>
       <div className="save" role="status">{busy || dirty ? 'Сохранение…' : ready ? '' : 'Загрузка…'}</div>
       <div className="nav-group nav-right">
@@ -769,15 +934,18 @@ function App() {
         <button className="nav-btn" aria-label="Показать/скрыть правый сайдбар" title="Правый сайдбар появится в отдельном цикле" disabled><PanelRightIcon /></button>
       </div>
     </header>
-    <div className="shell">
+    <div className={`shell ${geometry.overlay ? 'workspace-overlay' : ''}`}>
+    <WorkspaceActivityBar active={section} targets={sectionTargets} />
     {/* add-sidebar-resize S1/S3: width lives in the --sidebar-w variable so the closed-slide rule
         keeps winning by specificity; the handle is a shell sibling (the aside's overflow would clip
         an outside-hanging child) and renders only while the sidebar is open. */}
-    <aside className={`sidebar ${sidebarOpen ? '' : 'closed'} ${sidebarResizing ? 'dragging' : ''}`} style={sidebarWidth !== null ? ({ '--sidebar-w': `${sidebarWidth}px` } as CSSProperties) : undefined}>
+    <aside ref={sidebarRef} data-section={section} data-generation={context.generation} className={`sidebar ${sidebarVisible ? '' : 'closed'} ${sidebarResizing ? 'dragging' : ''}`} style={{ '--sidebar-w': `${sidebarLayoutWidth}px` } as CSSProperties}>
+      <SectionNavigator context={context} projection={providerState}>
       <div className="sidebar-inner">
+      {geometry.overlay && <button className="overlay-close" aria-label="Закрыть навигатор" onClick={() => setOverlayOpen(false)}>×</button>}
       <a className="brand" href={hrefFor({ kind: 'journal-feed' })}><span className="logo">▧</span> Tessera</a>
-      <label className="search">⌕ <input ref={searchFieldRef} aria-label="Поиск" placeholder="Найти страницу или текст…" value={search} onChange={e => setSearch(e.target.value)} /></label>
-      <div className="journal">
+      {descriptor.search && <label className="search">⌕ <input ref={searchFieldRef} aria-label="Поиск" placeholder="Найти страницу или текст…" value={search} onChange={e => setSearch(e.target.value)} /></label>}
+      {section === 'journal' && <div className="journal">
         <div className="section-label"><a className="section-link" href={hrefFor({ kind: 'journal-feed' })}>ЖУРНАЛ</a> <button className="today" aria-label="Открыть сегодняшний день" title="Сегодня" onClick={() => openJournal(now)}>Сегодня</button></div>
         <div className="cal-head">
           <button aria-label="Предыдущий месяц" onClick={() => setCalOffset(o => o - 1)}>◀</button>
@@ -806,24 +974,28 @@ function App() {
             );
           })}
         </div>
-      </div>
-      <div className="section-label"><a className="section-link" href={hrefFor({ kind: 'pages-index' })}>СТРАНИЦЫ</a> <span>{realPages.length}</span></div>
+      </div>}
+      {section === 'journal' && search && <nav aria-label="Результаты поиска журнала">{matches.map(p => <a className="page-link" key={p.uuid} href={hrefFor({ kind: 'journal-day', date: p.journalDate! })}>{dayAware(p)}</a>)}</nav>}
+      {section === 'projects' && <ProjectContent projection={providerState} />}
+      {section === 'knowledge' && <><div className="section-label"><a className="section-link" href={hrefFor({ kind: 'pages-index' })}>СТРАНИЦЫ</a> <span>{realPages.length}</span></div>
       <nav aria-label="Страницы">{matches.map(p => <a className={`page-link ${page?.uuid === p.uuid ? 'active' : ''}`} key={p.uuid} href={hrefFor({ kind: 'page', uuid: p.uuid })}><span>▤</span>{dayAware(p)}</a>)}{search && matches.length === 0 && <p className="muted">Ничего не найдено</p>}</nav>
       <form className="new-page" onSubmit={e => { e.preventDefault(); if (newTitle.trim()) command({ kind: 'page.create', title: newTitle }, reply => { openResolved(reply.focus); setNewTitle(''); }); }}>
         <input aria-label="Название новой страницы" placeholder="Новая страница…" value={newTitle} maxLength={300} onChange={e => setNewTitle(e.target.value)} />
         <button aria-label="Создать страницу" title="Создать страницу" disabled={busy || !newTitle.trim()}>+</button>
-      </form>
+      </form></>}
       {/* S14: строки «Локальный граф»/«Данные хранятся…» переехали на экран настроек вместе с
           выбором формата дат — сайдбар их больше не показывает. */}
       </div>
+      </SectionNavigator>
     </aside>
-    {sidebarOpen && (
+    {sidebarVisible && !geometry.overlay && (
       <div className={`sidebar-resizer ${sidebarResizing ? 'dragging' : ''}`} role="separator" aria-orientation="vertical" aria-label="Изменить ширину боковой панели"
-        style={{ left: `${(sidebarWidth ?? SIDEBAR_DEFAULT_WIDTH) - 7}px` }}
+        style={{ left: `${48 + sidebarLayoutWidth - 7}px` }}
         onPointerDown={onResizerPointerDown} />
     )}
-    <main ref={mainPaneRef}>
-      {error && <div className="error" role="alert"><span>{error}</span><button onClick={() => { void task(async () => { await client.reload(); await flush(); setReady(true); }); }}>Повторить сохранение</button></div>}
+    <main ref={mainPaneRef} data-section={section} data-generation={context.generation}>
+      {error && <div className="error" role="alert"><span>{error}</span><button onClick={() => { void client.reload().then(() => hasPendingNavigation() ? retryNavigation() : task(flush)).catch(e => setError(String(e))); }}>Повторить сохранение</button></div>}
+      <SectionMain context={context} projection={providerState}>
       {namespaceNotice && <div className="namespace-notice"><span>Имя «{namespaceNotice.date}» уже занято днём журнала, поэтому обычная страница с таким заголовком не создана.</span> <a href={hrefFor({ kind: 'journal-day', date: namespaceNotice.date })}>{`/journal/${namespaceNotice.date}`}</a></div>}
       {page ? <article className="document">
         {/* D12 (add-app-shell-nav-bar, second iteration): the breadcrumbs took the eyebrow's place above
@@ -843,7 +1015,7 @@ function App() {
           onDragOver={e => { e.preventDefault(); e.dataTransfer.dropEffect = 'move'; }} onDrop={e => { e.preventDefault(); const id = e.dataTransfer.getData('text/tessera-block'); if (id && id !== block.uuid) command({ kind: 'block.move', uuids: selected.includes(id) ? selected : [id], target: block.uuid, placement: e.altKey ? 'inside' : 'after' }); }}>
           <button className="fold" style={{ left: `${depth * 26 - 26}px` }} aria-label={collapsed.has(block.uuid) ? 'Развернуть блок' : 'Свернуть блок'} disabled={children(block.uuid).length === 0} onClick={() => toggle(block.uuid)}>{children(block.uuid).length > 0 ? <ChevronIcon direction={collapsed.has(block.uuid) ? 'right' : 'down'} /> : null}</button>
           <button className="bullet" draggable aria-label="Выбрать блок" title="Выбрать блок. Перетащите для перемещения; Alt — вложить." onDragStart={e => e.dataTransfer.setData('text/tessera-block', block.uuid)} onClick={e => setSelected(current => e.ctrlKey || e.metaKey || e.shiftKey ? current.includes(block.uuid) ? current.filter(id => id !== block.uuid) : [...current, block.uuid] : current.length === 1 && current[0] === block.uuid ? [] : [block.uuid])}>•</button>
-          <RichBlock block={block} draft={pending.current.get(block.uuid)} focus={focus} epoch={editorEpoch(block)} onDraft={draft} onCommit={commitRich} max={maxBlock === block.uuid} onActivate={caret => { endEditing(); focusBlock(block.uuid, caret); }} onToggleMax={() => setMaxBlock(current => current === block.uuid ? undefined : block.uuid)} onEndPass={() => { endEditing(); endFocus(); }} childCount={children(block.uuid).length} onInsertNeighbor={insertNeighbor} onRestack={restack} onEscapePass={escapeEmptyPass} />
+          <RichBlock captureEditor={captureEditor} folded={foldedBlocks.has(block.uuid)} onToggleContent={() => setFoldedBlocks(current => toggleContentFold(current, block.uuid))} block={block} draft={visibleDraft(block.uuid)} focus={focus} epoch={editorEpoch(block)} onDraft={draft} onCommit={commitRich} max={maxBlock === block.uuid} onActivate={caret => { endEditing(); focusBlock(block.uuid, caret); }} onToggleMax={() => setMaxBlock(current => current === block.uuid ? undefined : block.uuid)} onEndPass={() => { if (!composing.current && !hasPendingNavigation()) { endEditing(); endFocus(); } }} childCount={children(block.uuid).length} onInsertNeighbor={insertNeighbor} onRestack={restack} onEscapePass={escapeEmptyPass} />
           {collapsed.has(block.uuid) && children(block.uuid).length > 0 && <button className="child-count" onClick={() => toggle(block.uuid)}>{children(block.uuid).length} ↳</button>}
         </div>)}</div>
         <button className="add-block" disabled={busy} onClick={() => command({ kind: 'block.insert', parent: page.uuid, content: '' })}>+ Добавить блок</button>
@@ -860,7 +1032,7 @@ function App() {
           </div>
           {feedOpen.has(day.uuid) && <ul className="feed-blocks">{sortedChildren(day.uuid, state.blocks.filter(block => block.page === day.uuid)).map(block => <li key={block.uuid}>{block.content.split('\n')[0]}</li>)}</ul>}
         </article>)}
-      </nav> : route?.kind === 'pages-index' ? <section className="pages-index">
+      </nav> : route?.kind === 'projects-index' ? <section className="projects-index"><h1 className="screen-title">Проекты</h1><p>Раздел проектов пока недоступен</p></section> : route?.kind === 'pages-index' || route?.kind === 'knowledge-index' ? <section className="pages-index">
         <h1 className="screen-title">Страницы</h1>
         {/* Одна вложенность: в графе нет отношения «страница-родитель», форма дерева держится под неё,
             чтобы вложенность появилась без смены разметки. */}
@@ -881,6 +1053,7 @@ function App() {
         {(route === undefined || (route.kind === 'page' && dayUnderPageAddress === undefined)) && <p>Страница по адресу <code>{path}</code> не найдена — возможно, она была удалена.</p>}
         <p className="muted"><a href={hrefFor({ kind: 'journal-feed' })}>Лента журнала</a> · <a href={hrefFor({ kind: 'pages-index' })}>Все страницы</a></p>
       </section>}
+      </SectionMain>
     </main>
     </div>
   </div>;
@@ -913,7 +1086,7 @@ const richFormattedDocument = (candidate: unknown): RichDocumentType | null => {
   const carriesFormatting = (node: RichBlockNode | RichInlineNode): boolean => {
     if (node.type === 'paragraph') {
       if (node.attrs?.align || node.attrs?.style) return true;
-      return node.content.some(child => carriesFormatting(child));
+      return (node.content ?? []).some(child => carriesFormatting(child));
     }
     if (node.type === 'hardBreak') return false;
     if (node.type === 'text') return Array.isArray(node.marks) && node.marks.length > 0;
@@ -972,11 +1145,16 @@ function caretInsideText(surface: HTMLElement, x: number, y: number): number | u
   return undefined;
 }
 
-function RichBlock({ block, draft, focus, epoch, onDraft, onCommit, max, onActivate, onToggleMax, onEndPass, childCount, onInsertNeighbor, onRestack, onEscapePass }: {
+function RichBlock({ captureEditor, folded, onToggleContent, block, draft, focus, epoch, onDraft, onCommit, max, onActivate, onToggleMax, onEndPass, childCount, onInsertNeighbor, onRestack, onEscapePass }: {
+  folded: boolean; onToggleContent: () => void;
+  captureEditor: React.MutableRefObject<(() => { uuid: string; document: unknown }) | undefined>;
   block: Block; draft: unknown; focus: Focus | undefined; epoch: number; onDraft: (blockId: string, document: unknown) => void; onCommit: (blockId: string, document: unknown) => void; max: boolean; onActivate: (caret?: number) => void; onToggleMax: () => void; onEndPass: () => void;
   childCount: number; onInsertNeighbor: (block: Block, below: boolean) => void; onRestack: (block: Block, raise: boolean) => void; onEscapePass: (block: Block, liveDocument: unknown) => void;
 }) {
   const editorRef = useRef<RichEditorInstance>(null);
+  const mutationHost = useRef<HTMLDivElement>(null);
+  const mutationIntent = useRef(false);
+  const passDocument = useRef<RichDocumentType | undefined>(undefined);
   // add-editor-menu M2/M3: «Меню редактора» скрыто по умолчанию в каждом проходе редактирования
   // и показывается Ctrl+Shift+P. Шорткат сопоставляется по физическому положению клавиши
   // (event.code), поэтому работает одинаково на любой раскладке — русская «З» на той же клавише
@@ -984,6 +1162,7 @@ function RichBlock({ block, draft, focus, epoch, onDraft, onCommit, max, onActiv
   const [menuOpen, setMenuOpen] = useState(false);
   const menuRef = useRef<HTMLDivElement>(null);
   const active = focus?.uuid === block.uuid;
+
   // add-editor-menu M9: menuOpen живет в RichBlock, который НЕ пересоздается на каждый проход
   // (ключ прохода стоит на RichBlockEditor), поэтому выход из прохода с открытым меню оставлял бы
   // его открытым навсегда. Вне прохода меню принудительно закрыто — каждый вход начинается с
@@ -993,7 +1172,25 @@ function RichBlock({ block, draft, focus, epoch, onDraft, onCommit, max, onActiv
   // A pending (possibly session-restored) draft outranks the committed snapshot — the user must
   // keep seeing exactly what they typed until the autosave commit replaces it.
   const initial: RichDocumentType = (draft as RichDocumentType) ?? (raw as RichDocumentType) ?? plainTextToDocument(block.content);
-  const toolbar = (action: (editor: RichEditorInstance) => void) => (e: React.MouseEvent) => { e.preventDefault(); const ed = editorRef.current; if (ed) { action(ed); ed.view.dom.focus(); } };
+  useEffect(() => {
+    if (!active) return;
+    const capture = () => ({ uuid: block.uuid, document: mutationIntent.current && editorRef.current ? canonicalizeEditorDocument(editorRef.current.getJSON()) : (passDocument.current ?? initial) });
+    captureEditor.current = capture;
+    return () => { if (captureEditor.current === capture) captureEditor.current = undefined; };
+  }, [active, block.uuid, initial, captureEditor]);
+  // Initialization may normalize list structure; untouched confirmation uses current canonical
+  // input (including a delivered foreign snapshot), keeping the live editor and caret unchanged.
+  if (!active) { mutationIntent.current = false; passDocument.current = undefined; }
+  else if (!mutationIntent.current || passDocument.current === undefined) passDocument.current = initial;
+  useEffect(() => {
+    const host = mutationHost.current;
+    if (!active || !host) return;
+    const markMutation = () => { mutationIntent.current = true; };
+    const events = ['beforeinput', 'input', 'compositionstart', 'paste', 'cut', 'drop'];
+    for (const name of events) host.addEventListener(name, markMutation, true);
+    return () => { for (const name of events) host.removeEventListener(name, markMutation, true); };
+  }, [active]);
+  const toolbar = (action: (editor: RichEditorInstance) => void, mutates = true) => (e: React.MouseEvent) => { e.preventDefault(); const ed = editorRef.current; if (ed) { if (mutates) mutationIntent.current = true; action(ed); ed.view.dom.focus(); } };
   // M4: высота панели равна высоте одной строки текущего блока — измеряется с самой поверхности
   // редактирования, а не фиксируется числом.
   useEffect(() => {
@@ -1075,9 +1272,9 @@ function RichBlock({ block, draft, focus, epoch, onDraft, onCommit, max, onActiv
     // add-block-structure-keys D6: ключи слотов разводят read-поверхность и панель МР по разным
     // DOM-узлам — без них React переиспользует узел панели (тот же тип div в слоте 0) под чтение,
     // и императивная высота панели с него не снимается, обрезая многострочный блок до одной строки.
-    return <div className="rich-block-wrap">
-      <div key="read" className="rich-block rich-readonly" data-block={block.uuid} role="textbox" aria-label="Текст блока" tabIndex={0} onMouseDown={e => { if (e.button !== 0) return; onActivate(caretInsideText(e.currentTarget, e.clientX, e.clientY)); }} onFocus={() => onActivate()}>{formattedDocument ? <RichReadonlyView document={formattedDocument} /> : (plainText || ' ')}</div>
-      <button key="expand" type="button" className="block-expand" aria-label="Развернуть блок на весь экран" title="Развернуть на весь экран" onClick={e => { e.preventDefault(); e.stopPropagation(); onToggleMax(); }}>⛶</button>
+    return <div className="rich-block-wrap rich-block-wrap--content-view">
+      <BlockContentView key="read" uuid={block.uuid} projection={projectBlockContent(initial, plainText)} folded={folded} max={max} onToggle={onToggleContent} full={formattedDocument ? <RichReadonlyView document={formattedDocument} /> : (plainText || ' ')} onMouseDown={e => { if (e.button !== 0) return; onActivate(caretInsideText(e.currentTarget, e.clientX, e.clientY)); }} onActivate={() => onActivate()} />
+      <button key="expand" type="button" className="block-expand" aria-label={max ? 'Выйти из полноэкранного блока' : 'Развернуть блок на весь экран'} title={max ? 'Выйти из полноэкранного блока' : 'Развернуть на весь экран'} onClick={e => { e.preventDefault(); e.stopPropagation(); onToggleMax(); }}>⛶</button>
     </div>;
   }
   // add-editor-menu M8: уход фокуса на элемент вне блока завершает проход так же, как коммит —
@@ -1092,7 +1289,7 @@ function RichBlock({ block, draft, focus, epoch, onDraft, onCommit, max, onActiv
     if (e.currentTarget.contains(e.relatedTarget)) return;
     onEndPass();
   };
-  return <div className={menuOpen ? 'rich-block-wrap rich-block-wrap--menu' : 'rich-block-wrap'} data-max={max || undefined} onKeyDown={onPassKeys} onBlur={endPassOnOutsideBlur}>
+  return <div ref={mutationHost} className={menuOpen ? 'rich-block-wrap rich-block-wrap--menu' : 'rich-block-wrap'} data-max={max || undefined} onKeyDownCapture={event => { if (contentMutationKey(event)) mutationIntent.current = true; }} onKeyDown={onPassKeys} onBlur={endPassOnOutsideBlur}>
     {menuOpen && <div key="menu" ref={menuRef} className="rich-toolbar" role="toolbar" aria-orientation="horizontal" contentEditable={false} suppressContentEditableWarning onMouseDown={e => e.preventDefault()}>
       <button type="button" tabIndex={-1} title="Жирный" aria-label="Жирный" onClick={toolbar(ed => ed.chain().focus().toggleBold().run())}><b>B</b></button>
       <button type="button" tabIndex={-1} title="Курсив" aria-label="Курсив" onClick={toolbar(ed => ed.chain().focus().toggleItalic().run())}><i>I</i></button>
@@ -1100,7 +1297,7 @@ function RichBlock({ block, draft, focus, epoch, onDraft, onCommit, max, onActiv
       <button type="button" tabIndex={-1} title="Заголовок 2" aria-label="Заголовок 2" onClick={toolbar(ed => ed.chain().focus().toggleHeading({ level: 2 }).run())}>H2</button>
       <button type="button" tabIndex={-1} title="Список" aria-label="Список" onClick={toolbar(ed => ed.chain().focus().toggleBulletList().run())}>•≡</button>
       <button type="button" tabIndex={-1} title="Очистить формат" aria-label="Очистить формат" onClick={toolbar(ed => ed.chain().focus().unsetAllMarks().run())}>⌦</button>
-      <button type="button" tabIndex={-1} title={max ? 'Свернуть блок' : 'Развернуть блок на весь экран'} aria-label={max ? 'Свернуть блок' : 'Развернуть блок на весь экран'} onClick={toolbar(() => onToggleMax())}>{max ? '⤢' : '⛶'}</button>
+      <button type="button" tabIndex={-1} title={max ? 'Свернуть блок' : 'Развернуть блок на весь экран'} aria-label={max ? 'Свернуть блок' : 'Развернуть блок на весь экран'} onClick={toolbar(() => onToggleMax(), false)}>{max ? '⤢' : '⛶'}</button>
     </div>}
     {/*
       The open editing pass owns its element: the epoch is deliberately absent from the key of the
@@ -1110,7 +1307,7 @@ function RichBlock({ block, draft, focus, epoch, onDraft, onCommit, max, onActiv
       ENTERED at. Nothing downstream of a keystroke may rebuild the surface being typed into.
     */}
     <RichBlockEditor key={block.uuid + ':' + (focus?.uuid === block.uuid ? 'open' : epoch)} blockId={block.uuid} document={safeRichDocument(initial, [raw, plainTextToDocument(block.content)])} focused={focus?.uuid === block.uuid} caret={focus?.offset} editorRef={editorRef}
-      onDraft={(blockId, document) => onDraft(blockId, document)} onCommit={commit => onCommit(block.uuid, { ...commit.document, schema: 1 })} />
+      onDraft={(blockId, document) => { if (mutationIntent.current) onDraft(blockId, document); }} onCommit={commit => onCommit(block.uuid, mutationIntent.current ? { ...commit.document, schema: 1 } : (passDocument.current ?? initial))} />
   </div>;
 }
 type RichDocumentType = import('@tessera-ts/domain').RichDocument;

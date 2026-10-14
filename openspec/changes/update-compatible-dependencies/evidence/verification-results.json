@@ -1,0 +1,85 @@
+{
+  "Pnpm": "12.11.2",
+  "Checks": [
+    {
+      "logSha256": "a1a6caab43c48e0f3af26915e6b3f9088e1e8f2455c30b6a164188379d3b1298",
+      "status": "PASS",
+      "command": "pnpm install --frozen-lockfile",
+      "log": "frozen-install-final.log",
+      "result": "26 workspace projects; lockfile unchanged"
+    },
+    {
+      "logSha256": "dc248081d61fe9b4a20b9ee0052627e1930a24887d50ea211b0b326903eb17ed",
+      "status": "PASS",
+      "command": "pnpm verify",
+      "log": "verify-compatible-final.log",
+      "result": "boundaries/specs/phase audit/typecheck; 108 files, 421 tests"
+    },
+    {
+      "logSha256": "3a03e5f66bd9922dae9863c4bdb792332cbd22e27fa7c2d22b1a92d08f87c74a",
+      "status": "PASS",
+      "command": "pnpm test --maxWorkers=2",
+      "log": "test-final-bounded-workers.log",
+      "result": "108 files, 421 tests"
+    },
+    {
+      "logSha256": "ab047534ab7bc29681c936be8c14398890cfea5e9f0db83623b65ce01dba7c8d",
+      "status": "PASS",
+      "command": "pnpm test:property",
+      "log": "property.log",
+      "result": "16 files, 33 tests"
+    },
+    {
+      "logSha256": "21bf567fe8f72a5eef6693fac32c894ed0aef80a6e760308d3c82b36f93d302c",
+      "status": "PASS",
+      "command": "pnpm test:parity",
+      "log": "parity-final.log",
+      "result": "17 files, 36 tests; unchanged pinned upstream execution contracts"
+    },
+    {
+      "logSha256": "336a54d0dc6f4ee5dc0fc0ff80b79c458bdc25c8d05ac87fb9b7cc599edd92df",
+      "status": "PASS",
+      "command": "pnpm test:bdd",
+      "log": "bdd-compatible-final.log",
+      "result": "149 scenarios, 635 steps"
+    },
+    {
+      "logSha256": "f55c908ee50c59c8ba922c8b2c126549fc3e4b16bc7cb9987e06ae29f4507597",
+      "status": "PASS",
+      "command": "pnpm test:desktop --output .tmp/dependency-desktop-compatible-results",
+      "log": "desktop-compatible-final.log",
+      "result": "25 tests; final Playwright1.63.0"
+    },
+    {
+      "logSha256": "1baa321298d53e4f40085536c68421b5bda873c477306adbe1c20bd1ddf64b64",
+      "status": "PASS",
+      "command": "pnpm exec openspec validate --all --strict",
+      "log": "openspec-compatible-final.log",
+      "result": "25 items, 0 failures"
+    },
+    {
+      "logSha256": "3ef033106c0659544fcd882cd34388ee166d5498be53572fbcd279017ff46849",
+      "status": "PASS",
+      "command": "pnpm package:desktop",
+      "log": "package-desktop-sequential.log",
+      "result": "web and desktop build plus portable Windows zip; final BDD subsequently repackaged"
+    },
+    {
+      "command": "pnpm test:e2e --output .tmp/dependency-web-compatible-results",
+      "logSha256": "fab7152696981f0d5a08b126215567e28ed0857fd5ddb4666a3498659ba29773",
+      "result": "138 tests passed,1 pre-existing fixme at tests/e2e/editor.spec.ts:121",
+      "log": "e2e-compatible-final.log",
+      "status": "PASS"
+    }
+  ],
+  "Node": "24.18.0",
+  "Audit": {
+    "Package": "braces3.0.3",
+    "DevOnly": true,
+    "Advisory": "GHSA-vfj7-8cjw-p6xm",
+    "High": 1,
+    "PatchedPublishedVersion": false
+  },
+  "Date": "2026-10-12",
+  "WebFinal": "PASS,138 passed and1 pre-existing skip; final Playwright1.63.0;8.2min"
+}

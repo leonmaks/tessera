@@ -1,0 +1,95 @@
+(!) Your Vite config uses features that are unsupported by `configLoader: 'native'`, which is planned to become the default in a future major version of Vite:
+  - import "./scripts/editor-host" without a file extension (../../vite.config.ts:3:28). Add the file extension
+Set `VITE_CONFIG_NATIVE_IGNORE_WARNING=true` to suppress this warning.
+
+Running 7 tests using 1 worker
+
+(node:63704) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+(Use `node --trace-warnings ...` to show where the warning was created)
+  ok 1 tests\e2e\block-content-folding.spec.ts:1:59 › a delayed rejected ending cannot overwrite a newer draft in the same block (3.0s)
+  ok 2 tests\e2e\journal.spec.ts:1:48 › stepping the calendar away from the open day survives a background graph revision (5.0s)
+  x  3 tests\e2e\journal.spec.ts:1:48 › Ctrl+Enter removes the emptied leaf immediately and leaving removes the empty day (14.7s)
+(node:15388) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+(Use `node --trace-warnings ...` to show where the warning was created)
+  ok 4 tests\e2e\journal.spec.ts:1:48 › an ordinary page without blocks survives being left (5.6s)
+  x  5 tests\e2e\workspace-section-layout.spec.ts:1:59 › WS32 panes scroll independently and maximized block retains its exit (7.5s)
+(node:69692) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+(Use `node --trace-warnings ...` to show where the warning was created)
+  ok 6 tests\e2e\workspace-section-save.spec.ts:1:59 › manual commit acknowledgement retains newer input before a section exit (3.0s)
+  ok 7 tests\e2e\workspace-section-save.spec.ts:1:59 › composition beginning during a held save also delays publication (3.0s)
+
+
+  1) tests\e2e\journal.spec.ts:1:48 › Ctrl+Enter removes the emptied leaf immediately and leaving removes the empty day 
+
+    Error: expect(locator).toHaveText(expected) failed
+
+    Locator:  getByRole('status')
+    Expected: ""
+    Received: "Сохранение…"
+    Timeout:  10000ms
+
+    Call log:
+      - Expect "toHaveText" getByRole('status') with timeout 10000ms
+      - waiting for getByRole('status')
+        23 × locator resolved to <div class="save" role="status">Сохранение…</div>
+           - unexpected value "Сохранение…"
+
+
+       at ..\support\save-state.ts:11
+
+       9 |
+      10 | export async function awaitSaved(page: Page, options?: { timeout?: number }): Promise<void> {
+    > 11 |   await expect(saveStatus(page)).toHaveText('', { timeout: options?.timeout ?? 10_000 });
+         |                                  ^
+      12 | }
+      13 |
+        at awaitSaved (E:\dev\codex\tessera_2\tests\support\save-state.ts:11:34)
+        at E:\dev\codex\tessera_2\tests\e2e\journal.spec.ts:430:9
+
+    Error Context: test-results\journal-Ctrl-Enter-removes-a3ee6-aving-removes-the-empty-day\error-context.md
+
+    attachment #2: trace (application/zip) ─────────────────────────────────────────────────────────
+    test-results\journal-Ctrl-Enter-removes-a3ee6-aving-removes-the-empty-day\trace.zip
+    Usage:
+
+        npx playwright show-trace test-results\journal-Ctrl-Enter-removes-a3ee6-aving-removes-the-empty-day\trace.zip
+
+    ────────────────────────────────────────────────────────────────────────────────────────────────
+
+  2) tests\e2e\workspace-section-layout.spec.ts:1:59 › WS32 panes scroll independently and maximized block retains its exit 
+
+    Error: expect(locator).toBeVisible() failed
+
+    Locator: locator('.sidebar').getByRole('link', { name: 'Independent scroll 1791934070842 24', exact: true })
+    Expected: visible
+    Timeout: 5000ms
+    Error: element(s) not found
+
+    Call log:
+      - Expect "toBeVisible" locator('.sidebar').getByRole('link', { name: 'Independent scroll 1791934070842 24', exact: true }) with timeout 5000ms
+      - waiting for locator('.sidebar').getByRole('link', { name: 'Independent scroll 1791934070842 24', exact: true })
+
+
+      63 |   for (let i = 0; i < 25; i++) await send({ kind: 'page.create', title: `${title} ${i}` });
+      64 |   await page.goto(`/pages/${created.focus}`);
+    > 65 |   await expect(page.locator('.sidebar').getByRole('link', { name: `${title} 24`, exact: true })).toBeVisible();
+         |                                                                                                  ^
+      66 |   await expect(page.getByRole('textbox', { name: 'Название страницы', exact: true })).toHaveValue(title);
+      67 |   const rail = await page.locator('.activity-bar').boundingBox();
+      68 |   await page.locator('.sidebar').evaluate(element => { element.scrollTop = 150; });
+        at E:\dev\codex\tessera_2\tests\e2e\workspace-section-layout.spec.ts:65:98
+
+    Error Context: test-results\workspace-section-layout-W-c5a55-ized-block-retains-its-exit\error-context.md
+
+    attachment #2: trace (application/zip) ─────────────────────────────────────────────────────────
+    test-results\workspace-section-layout-W-c5a55-ized-block-retains-its-exit\trace.zip
+    Usage:
+
+        npx playwright show-trace test-results\workspace-section-layout-W-c5a55-ized-block-retains-its-exit\trace.zip
+
+    ────────────────────────────────────────────────────────────────────────────────────────────────
+
+  2 failed
+    tests\e2e\journal.spec.ts:1:48 › Ctrl+Enter removes the emptied leaf immediately and leaving removes the empty day 
+    tests\e2e\workspace-section-layout.spec.ts:1:59 › WS32 panes scroll independently and maximized block retains its exit 
+  5 passed (48.9s)

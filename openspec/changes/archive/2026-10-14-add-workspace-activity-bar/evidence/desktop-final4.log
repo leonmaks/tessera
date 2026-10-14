@@ -1,0 +1,43 @@
+
+Running 28 tests using 1 worker
+
+(node:55728) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+(Use `node --trace-warnings ...` to show where the warning was created)
+  ok  1 tests\desktop\client.spec.ts:35:1 › SQLite runtime: independent editor saves and restarts (5.2s)
+  ok  2 tests\desktop\client.spec.ts:53:1 › renderer isolation: no Node, external navigation, popups or native content execution (2.2s)
+  ok  3 tests\desktop\client.spec.ts:81:1 › close: failed save keeps draft and holds the window open until a retry persists (4.1s)
+  ok  4 tests\desktop\client.spec.ts:111:1 › close: a rejected block save explains why the window stays open (4.0s)
+  ok  5 tests\desktop\client.spec.ts:154:1 › close: unacknowledged draft survives a held exit and title drafts save before exit (5.9s)
+  ok  6 tests\desktop\client.spec.ts:185:1 › export: native Markdown destination and cancellation (2.6s)
+  ok  7 tests\desktop\client.spec.ts:204:1 › startup failure: unavailable graph displays an error, never saved (1.2s)
+  ok  8 tests\desktop\client.spec.ts:212:1 › startup failure: graph path cannot be created because its parent is a regular file (unwritable location) (1.3s)
+  ok  9 tests\desktop\client.spec.ts:226:1 › ownership: second process activates original instance without another writer (3.0s)
+(node:55728) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+(Use `node --trace-warnings ...` to show where the warning was created)
+  ok 10 tests\desktop\client.spec.ts:242:1 › ownership: explicit existing graph reuses host and does not replace or terminate it (2.7s)
+  ok 11 tests\desktop\client.spec.ts:265:1 › route: a journal day address receives the editor document and its absolute assets (2.9s)
+  ok 12 tests\desktop\client.spec.ts:289:1 › route: renderer trust at a route address keeps the close handshake and the Markdown export (3.5s)
+  ok 13 tests\desktop\client.spec.ts:318:1 › route: unknown, malformed and query-carrying addresses are refused while routes get the document (1.9s)
+  ok 14 tests\desktop\client.spec.ts:342:1 › packaged: offline restart from path with spaces preserves UUIDs and revision (5.4s)
+  ok 15 tests\desktop\close-autosave.spec.ts:85:1 › close: dirty draft flushes and the app exits with no dialog consulted (3.4s)
+  ok 16 tests\desktop\close-autosave.spec.ts:114:1 › close: acknowledged content never asks anything (3.2s)
+  ok 17 tests\desktop\close-autosave.spec.ts:145:1 › close: a cleared block and its journal day are left alone and come back (3.7s)
+(!) Your Vite config uses features that are unsupported by `configLoader: 'native'`, which is planned to become the default in a future major version of Vite:
+  - import "./scripts/editor-host" without a file extension (../../vite.config.ts:3:28). Add the file extension
+Set `VITE_CONFIG_NATIVE_IGNORE_WARNING=true` to suppress this warning.
+(node:55728) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+(Use `node --trace-warnings ...` to show where the warning was created)
+cross-shell web engine channel: msedge (engine version 155.0.4283.45)
+  ok 18 tests\desktop\cross-shell.spec.ts:130:1 › cross-shell: identical editing, history, movement, search, collapse and export (12.3s)
+  ok 19 tests\desktop\devtools-entry.spec.ts:39:1 › devtools: unpackaged run exposes the entry on the DevTools accelerator (1.8s)
+  ok 20 tests\desktop\devtools-entry.spec.ts:52:1 › devtools: TESSERA_DEVTOOLS=open opens the panel unasked (2.4s)
+  ok 21 tests\desktop\devtools-entry.spec.ts:61:1 › devtools: TESSERA_DEVTOOLS=off keeps the entry out of the menu (1.6s)
+  ok 22 tests\desktop\devtools-entry.spec.ts:71:1 › devtools: unknown TESSERA_DEVTOOLS value falls back to the unpackaged default (1.3s)
+  ok 23 tests\desktop\session-zoom.spec.ts:77:1 › session: window bounds persist through window.json and relaunch (3.9s)
+  ok 24 tests\desktop\session-zoom.spec.ts:107:1 › session: corrupt window.json falls back to defaults without dialogs (2.6s)
+  ok 25 tests\desktop\session-zoom.spec.ts:127:1 › zoom: ctrl+wheel level survives relaunch and export bytes match (4.9s)
+  ok 26 tests\desktop\workspace-sections.spec.ts:7:3 › WS18 /projects desktop serves and reloads the literal section root (1.2s)
+  ok 27 tests\desktop\workspace-sections.spec.ts:7:3 › WS18 /knowledge desktop serves and reloads the literal section root (1.3s)
+  ok 28 tests\desktop\workspace-sections.spec.ts:22:1 › desktop closes during a section transition and restores the acknowledged draft (3.6s)
+
+  28 passed (1.6m)

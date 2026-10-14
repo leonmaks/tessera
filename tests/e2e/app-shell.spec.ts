@@ -17,6 +17,7 @@ const moreButton = 'Ещё';
 
 async function createPage(page: Page, title: string) {
   await page.goto('/');
+  await page.getByRole('navigation', { name: 'Разделы' }).getByRole('link', { name: 'База знаний', exact: true }).click();
   await page.getByRole('textbox', { name: 'Название новой страницы' }).fill(title);
   await page.getByRole('button', { name: 'Создать страницу' }).click();
   // A fresh page carries no blocks yet — the first one is added explicitly, like every other fixture.
@@ -77,6 +78,7 @@ test('shell: the navigation bar spans the viewport above the sidebar and carries
 
 test('shell: a journal day shows its own breadcrumbs above the title', async ({ page }) => {
   await createPage(page, `ShellDay ${Date.now()}`);
+  await page.getByRole('navigation', { name: 'Разделы' }).getByRole('link', { name: 'Журнал', exact: true }).click();
   await page.getByRole('button', { name: 'Открыть сегодняшний день' }).click();
   const day = page.locator('[data-journal-date]');
   await expect(day).toBeAttached({ timeout: 15_000 });
@@ -151,6 +153,7 @@ test('shell: the main pane and the sidebar scroll independently', async ({ page 
   // it, so every iteration returns to the original page through the shell's own back control — no
   // ambiguity in which link is which.
   for (let i = 0; i < 25; i++) {
+    await page.getByRole('navigation', { name: 'Разделы' }).getByRole('link', { name: 'База знаний', exact: true }).click();
     await page.getByRole('textbox', { name: 'Название новой страницы' }).fill(`${title} nav ${i}`);
     await page.getByRole('button', { name: 'Создать страницу' }).click();
     await expect(page.locator('.page-link', { hasText: `${title} nav ${i}` })).toBeVisible({ timeout: 15_000 });

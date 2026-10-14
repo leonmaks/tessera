@@ -14,6 +14,7 @@ async function createPageWithBlocks(page: Page, titles: string[]): Promise<void>
   await page.goto('/');
   await page.evaluate(() => localStorage.removeItem('tessera.layout.v1'));
   const title = `Структура ${Date.now()}`;
+  await page.getByRole('navigation', { name: 'Разделы' }).getByRole('link', { name: 'База знаний', exact: true }).click();
   await page.getByRole('textbox', { name: 'Название новой страницы' }).fill(title);
   await page.getByRole('button', { name: 'Создать страницу' }).click();
   for (const text of titles) {

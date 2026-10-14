@@ -1,0 +1,35 @@
+$ node --require ./scripts/windows-user-info-shim.cjs ./node_modules/vitest/vitest.mjs run tests/unit/rich-readonly-view.test.tsx
+
+ RUN  v5.0.4 E:/dev/codex/tessera_2
+
+ ❯ tests/unit/rich-readonly-view.test.tsx (9 tests | 1 failed) 25ms
+   × renders missing empty inline content inside opaque lists without changing the payload 11ms
+
+⎯⎯⎯⎯⎯⎯⎯ Failed Tests 1 ⎯⎯⎯⎯⎯⎯⎯
+
+ FAIL  tests/unit/rich-readonly-view.test.tsx > renders missing empty inline content inside opaque lists without changing the payload
+TypeError: Cannot read properties of undefined (reading 'map')
+ ❯ renderInlines apps/web/src/rich-readonly-view.tsx:106:18
+    104|
+    105| function renderInlines(content: readonly RichInlineNode[], keyPrefix: …
+    106|   return content.map((node, index) => renderInline(node, `${keyPrefix}…
+       |                  ^
+    107| }
+    108|
+ ❯ renderBlock apps/web/src/rich-readonly-view.tsx:128:86
+ ❯ apps/web/src/rich-readonly-view.tsx:124:39
+ ❯ renderBlocks apps/web/src/rich-readonly-view.tsx:124:18
+ ❯ renderBlock apps/web/src/rich-readonly-view.tsx:176:27
+ ❯ apps/web/src/rich-readonly-view.tsx:171:49
+ ❯ renderBlock apps/web/src/rich-readonly-view.tsx:171:28
+ ❯ apps/web/src/rich-readonly-view.tsx:124:39
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/1]⎯
+
+
+ Test Files  1 failed (1)
+      Tests  1 failed | 8 passed (9)
+   Start at  01:37:06
+   Duration  596ms (transform 43%, import 39%, tests 12%, worker 6%)
+
+[ELIFECYCLE] Test failed. See above for more details.

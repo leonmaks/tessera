@@ -1,0 +1,106 @@
+(!) Your Vite config uses features that are unsupported by `configLoader: 'native'`, which is planned to become the default in a future major version of Vite:
+  - import "./scripts/editor-host" without a file extension (../../vite.config.ts:3:28). Add the file extension
+Set `VITE_CONFIG_NATIVE_IGNORE_WARNING=true` to suppress this warning.
+
+Running 3 tests using 1 worker
+
+(node:69232) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+(Use `node --trace-warnings ...` to show where the warning was created)
+  x  1 tests\e2e\workspace-section-save.spec.ts:1:59 › pending acknowledgement keeps the full draft in the durable session carrier (6.1s)
+(node:55772) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+(Use `node --trace-warnings ...` to show where the warning was created)
+  x  2 tests\e2e\workspace-section-save.spec.ts:1:59 › unchanged activated canonical content exits without another graph write (3.5s)
+(node:42348) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+(Use `node --trace-warnings ...` to show where the warning was created)
+  x  3 tests\e2e\workspace-section-save.spec.ts:1:59 › Back followed by the source section keeps committed URL and UI coherent (10.2s)
+
+
+  1) tests\e2e\workspace-section-save.spec.ts:1:59 › pending acknowledgement keeps the full draft in the durable session carrier 
+
+    Error: expect(received).toContain(expected) // indexOf
+
+    Expected substring: "Must survive an interrupted acknowledgement"
+    Received string:    "[]"
+
+      27 |     await page.evaluate(() => window.dispatchEvent(new Event('pagehide')));
+      28 |     const stored = await page.evaluate(() => JSON.parse(localStorage.getItem('tessera.session.v1')!).drafts as unknown[]);
+    > 29 |     expect(JSON.stringify(stored)).toContain('Must survive an interrupted acknowledgement');
+         |                                    ^
+      30 |     expect(page.url()).toBe(source);
+      31 |   } finally { release(); }
+      32 | });
+        at E:\dev\codex\tessera_2\tests\e2e\workspace-section-save.spec.ts:29:36
+
+    Error Context: test-results\workspace-section-save-pen-ac474-the-durable-session-carrier\error-context.md
+
+    attachment #2: trace (application/zip) ─────────────────────────────────────────────────────────
+    test-results\workspace-section-save-pen-ac474-the-durable-session-carrier\trace.zip
+    Usage:
+
+        npx playwright show-trace test-results\workspace-section-save-pen-ac474-the-durable-session-carrier\trace.zip
+
+    ────────────────────────────────────────────────────────────────────────────────────────────────
+
+  2) tests\e2e\workspace-section-save.spec.ts:1:59 › unchanged activated canonical content exits without another graph write 
+
+    Error: expect(received).toBe(expected) // Object.is equality
+
+    Expected: 0
+    Received: 1
+
+      39 |   await page.getByRole('textbox', { name: 'Текст блока', exact: true }).click();
+      40 |   await page.getByRole('navigation', { name: 'Разделы' }).getByRole('link', { name: 'Проекты', exact: true }).click();
+    > 41 |   await expect(page).toHaveURL(/\/projects$/); expect(writes).toBe(0);
+         |                                                               ^
+      42 | });
+      43 |
+      44 | test('Back followed by the source section keeps committed URL and UI coherent', async ({ page }) => {
+        at E:\dev\codex\tessera_2\tests\e2e\workspace-section-save.spec.ts:41:63
+
+    Error Context: test-results\workspace-section-save-unc-8683b-without-another-graph-write\error-context.md
+
+    attachment #2: trace (application/zip) ─────────────────────────────────────────────────────────
+    test-results\workspace-section-save-unc-8683b-without-another-graph-write\trace.zip
+    Usage:
+
+        npx playwright show-trace test-results\workspace-section-save-unc-8683b-without-another-graph-write\trace.zip
+
+    ────────────────────────────────────────────────────────────────────────────────────────────────
+
+  3) tests\e2e\workspace-section-save.spec.ts:1:59 › Back followed by the source section keeps committed URL and UI coherent 
+
+    Error: expect(page).toHaveURL(expected) failed
+
+    Expected: "http://127.0.0.1:4180/pages/7f19035d-f18f-4b67-99e1-7e9020f11416"
+    Received: "http://127.0.0.1:4180/pages"
+    Timeout:  5000ms
+
+    Call log:
+      - Expect "toHaveURL" with timeout 5000ms
+        14 × locator resolved to <html lang="ru">…</html>
+           - unexpected value "http://127.0.0.1:4180/pages"
+
+
+      55 |     await page.getByRole('navigation', { name: 'Разделы' }).getByRole('link', { name: 'База знаний', exact: true }).click();
+      56 |     release(); await expect(page.getByRole('status')).toHaveText('');
+    > 57 |     await expect(page).toHaveURL(source); await expect(page.locator('main')).toContainText('Back then stay');
+         |                        ^
+      58 |   } finally { release(); }
+      59 | });
+      60 |
+        at E:\dev\codex\tessera_2\tests\e2e\workspace-section-save.spec.ts:57:24
+
+    Error Context: test-results\workspace-section-save-Bac-2046d-mmitted-URL-and-UI-coherent\error-context.md
+
+    attachment #2: trace (application/zip) ─────────────────────────────────────────────────────────
+    test-results\workspace-section-save-Bac-2046d-mmitted-URL-and-UI-coherent\trace.zip
+    Usage:
+
+        npx playwright show-trace test-results\workspace-section-save-Bac-2046d-mmitted-URL-and-UI-coherent\trace.zip
+
+    ────────────────────────────────────────────────────────────────────────────────────────────────
+
+  3 failed
+    tests\e2e\workspace-section-save.spec.ts:1:59 › pending acknowledgement keeps the full draft in the durable session carrier 
+    tests\e2e\workspace-section-save.spec.ts:1:59 › unchanged activated canonical content exits without another graph write 
+    tests\e2e\workspace-section-save.spec.ts:1:59 › Back followed by the source section keeps committed URL and UI coherent 

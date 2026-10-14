@@ -1,0 +1,72 @@
+(!) Your Vite config uses features that are unsupported by `configLoader: 'native'`, which is planned to become the default in a future major version of Vite:
+  - import "./scripts/editor-host" without a file extension (../../vite.config.ts:3:28). Add the file extension
+Set `VITE_CONFIG_NATIVE_IGNORE_WARNING=true` to suppress this warning.
+
+Running 1 test using 1 worker
+
+(node:69716) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+(Use `node --trace-warnings ...` to show where the warning was created)
+01:35:20 [vite] (client) [Unhandled error] TypeError: Cannot read properties of undefined (reading 'map')
+ > renderInlines src/rich-readonly-view.tsx:106:17
+    104 |  
+    105 |  function renderInlines(content: readonly RichInlineNode[], keyPrefix: string): ReactNode[] {
+    106 |    return content.map((node, index) => renderInline(node, `${keyPrefix}-${index}`));
+        |                   ^
+    107 |  }
+    108 |  
+ > renderBlock src/rich-readonly-view.tsx:128:85
+ > src/rich-readonly-view.tsx:124:38
+ > renderBlocks src/rich-readonly-view.tsx:124:17
+ > RichReadonlyView src/rich-readonly-view.tsx:191:12
+ > Object.react_stack_bottom_frame ../../node_modules/.pnpm/react-dom@19.3.0_react@19.3.0/node_modules/react-dom/cjs/react-dom-client.development.js:28571:19
+ > renderWithHooks ../../node_modules/.pnpm/react-dom@19.3.0_react@19.3.0/node_modules/react-dom/cjs/react-dom-client.development.js:8030:21
+ > updateFunctionComponent ../../node_modules/.pnpm/react-dom@19.3.0_react@19.3.0/node_modules/react-dom/cjs/react-dom-client.development.js:10569:18
+ > beginWork ../../node_modules/.pnpm/react-dom@19.3.0_react@19.3.0/node_modules/react-dom/cjs/react-dom-client.development.js:12205:17
+
+01:35:20 [vite] (client) [console.warn] An error occurred in the <RichReadonlyView> component.
+
+Consider adding an error boundary to your tree to customize error handling behavior.
+Visit https://react.dev/link/error-boundaries to learn more about error boundaries.
+
+  x  1 tests\e2e\block-content-folding.spec.ts:1:59 › empty opaque content stays identifiable and folding preserves opaque payloads byte for byte (16.7s)
+
+
+  1) tests\e2e\block-content-folding.spec.ts:1:59 › empty opaque content stays identifiable and folding preserves opaque payloads byte for byte 
+
+    Error: expect(locator).toHaveText(expected) failed
+
+    Locator: getByRole('status')
+    Expected: ""
+    Timeout: 10000ms
+    Error: element(s) not found
+
+    Call log:
+      - Expect "toHaveText" getByRole('status') with timeout 10000ms
+      - waiting for getByRole('status')
+        - locator resolved to <div class="save" role="status">Сохранение…</div>
+        - unexpected value "Сохранение…"
+
+
+       at ..\support\save-state.ts:11
+
+       9 |
+      10 | export async function awaitSaved(page: Page, options?: { timeout?: number }): Promise<void> {
+    > 11 |   await expect(saveStatus(page)).toHaveText('', { timeout: options?.timeout ?? 10_000 });
+         |                                  ^
+      12 | }
+      13 |
+        at awaitSaved (E:\dev\codex\tessera_2\tests\support\save-state.ts:11:34)
+        at E:\dev\codex\tessera_2\tests\e2e\block-content-folding.spec.ts:320:125
+
+    Error Context: test-results\block-content-folding-empt-3e00c-aque-payloads-byte-for-byte\error-context.md
+
+    attachment #2: trace (application/zip) ─────────────────────────────────────────────────────────
+    test-results\block-content-folding-empt-3e00c-aque-payloads-byte-for-byte\trace.zip
+    Usage:
+
+        npx playwright show-trace test-results\block-content-folding-empt-3e00c-aque-payloads-byte-for-byte\trace.zip
+
+    ────────────────────────────────────────────────────────────────────────────────────────────────
+
+  1 failed
+    tests\e2e\block-content-folding.spec.ts:1:59 › empty opaque content stays identifiable and folding preserves opaque payloads byte for byte 

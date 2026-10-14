@@ -1,0 +1,37 @@
+
+> tessera@0.1.0 test C:\Users\NVISEN\.codex\worktrees\block-content-folding\tessera_2
+> node --require ./scripts/windows-user-info-shim.cjs ./node_modules/vitest/vitest.mjs run "tests/unit/block-content-folding.test.ts"
+
+
+ RUN  v5.0.0 C:/Users/NVISEN/.codex/worktrees/block-content-folding/tessera_2
+
+ ❯ tests/unit/block-content-folding.test.ts (17 tests | 4 failed) 29ms
+   × identifies empty opaque futureContainer while retaining the empty first text row 4ms
+   × identifies empty opaque codeBlock while retaining the empty first text row 1ms
+   × identifies empty opaque bulletList while retaining the empty first text row 0ms
+   × identifies empty opaque horizontalRule while retaining the empty first text row 0ms
+
+⎯⎯⎯⎯⎯⎯⎯ Failed Tests 4 ⎯⎯⎯⎯⎯⎯⎯
+
+ FAIL  tests/unit/block-content-folding.test.ts > identifies empty opaque futureContainer while retaining the empty first text row
+ FAIL  tests/unit/block-content-folding.test.ts > identifies empty opaque codeBlock while retaining the empty first text row
+ FAIL  tests/unit/block-content-folding.test.ts > identifies empty opaque bulletList while retaining the empty first text row
+ FAIL  tests/unit/block-content-folding.test.ts > identifies empty opaque horizontalRule while retaining the empty first text row
+AssertionError: expected 0 to be greater than 0
+ ❯ tests/unit/block-content-folding.test.ts:73:50
+     71| it.each(['futureContainer', 'codeBlock', 'bulletList', 'horizontalRule…
+     72|   const input = doc({ type, content: [] });
+     73|   expect(projectBlockContent(input).text.length).toBeGreaterThan(0);
+       |                                                  ^
+     74|   expect(projectBlockContent(input).hasMore).toBe(true);
+     75|   expect(projectBlockContent(doc(p(''), p('later'))).text).toBe('');
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/4]⎯
+
+
+ Test Files  1 failed (1)
+      Tests  4 failed | 13 passed (17)
+   Start at  22:37:27
+   Duration  597ms (import 48%, transform 42%, tests 8%, worker 2%)
+
+ ELIFECYCLE  Test failed. See above for more details.

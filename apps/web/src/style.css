@@ -176,3 +176,33 @@ button[data-focus-held],input[data-focus-held],select[data-focus-held]{outline:2
    свой собственный контур — иначе зеркало вернуло бы 1px полосу поверх шалфейной линии обёртки
    на совпадающих гранях. */
 .rich-block-wrap--menu .rich-block[data-focus-held]{outline:none}
+
+/* Individual content folding: one visible rich row; children remain separate tree rows. */
+.rich-readonly{overflow-wrap:anywhere}
+.rich-readonly.content-foldable{padding-right:38px}
+.content-compact{white-space:pre;overflow:hidden}
+.content-preview-row{overflow:hidden;white-space:pre}
+.content-preview-row p,.content-preview-row h1,.content-preview-row h2,.content-preview-row h3{margin:0;white-space:pre}
+.content-width-probe{position:absolute;top:0;left:4px;width:max-content;max-width:none;min-height:0;padding:0;visibility:hidden;pointer-events:none;white-space:pre}
+.content-width-probe p,.content-width-probe h1,.content-width-probe h2,.content-width-probe h3{margin:0;white-space:pre}
+.content-fold-toggle{position:absolute;right:4px;top:5px;display:flex;align-items:center;justify-content:center;width:28px;height:28px;padding:0;color:#597a61;background:#eef3eb;border-radius:5px;z-index:5}
+.content-fold-toggle:hover{background:#dde8d8}
+.content-fold-toggle:focus-visible{outline:2px solid #597a61;outline-offset:2px}
+.content-chevron-up{display:flex;transform:rotate(180deg)}
+@media(max-width:760px){.block-row:not(.max) .rich-block-wrap--content-view>.block-expand{right:-26px}}
+@media(pointer:coarse){.content-fold-toggle{width:44px;height:44px;top:0}.rich-readonly.content-foldable{padding-right:54px;min-height:44px}}
+.activity-bar{flex:0 0 48px;width:48px;display:flex;flex-direction:column;align-items:center;gap:4px;padding:8px 0;background:#eef2ea;border-right:1px solid #dfe5db;z-index:61;overflow:visible}
+.activity-item{position:relative;width:44px;height:44px;flex:none}
+.activity-item>a{display:flex;align-items:center;justify-content:center;width:44px;height:44px;color:#77846e;border-radius:5px;position:relative}
+.activity-item>a:hover{background:#e1e8dc}.activity-item>a[aria-current=page]{color:#355c40;background:#dfe8d8}
+.activity-item>a[aria-current=page]::before{content:'';position:absolute;left:0;top:8px;bottom:8px;width:3px;background:#597a61;border-radius:2px}
+.activity-item>a:focus-visible{outline:2px solid #597a61;outline-offset:-3px}
+.activity-tooltip{position:absolute;left:48px;top:8px;z-index:90;padding:6px 9px;white-space:nowrap;background:#26332f;color:white;font-size:12px;border-radius:5px;pointer-events:none}
+.workspace-main{min-height:100%}.shell>main{min-width:0;flex:1;width:0}.shell>.sidebar{flex-shrink:0}
+.sidebar>div{min-height:100%}.projects-index{padding:20px 28px}.overlay-close{align-self:flex-end}
+.workspace-overlay>.sidebar{position:absolute;top:0;bottom:0;left:48px;z-index:60;box-shadow:4px 0 12px #26332f20}
+.workspace-overlay .sidebar-inner{padding:12px 8px}.workspace-overlay .journal-calendars{overflow-x:auto;max-width:100%}
+.workspace-overlay .calendar{min-width:190px}.workspace-overlay .sidebar.closed{box-shadow:none}
+.workspace-overlay main{overflow-x:hidden}.workspace-overlay .document,.workspace-overlay .pages-index{padding-right:12px}
+.app{display:flex}.activity-bar{max-height:none}.shell>main{height:auto}
+.block-row.max{z-index:65}

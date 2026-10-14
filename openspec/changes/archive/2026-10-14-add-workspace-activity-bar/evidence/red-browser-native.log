@@ -1,0 +1,112 @@
+$ node --require ./scripts/windows-user-info-shim.cjs ./node_modules/@playwright/test/cli.js test tests/e2e/workspace-sections.spec.ts tests/e2e/workspace-section-save.spec.ts --retries=0
+(!) Your Vite config uses features that are unsupported by `configLoader: 'native'`, which is planned to become the default in a future major version of Vite:
+  - import "./scripts/editor-host" without a file extension (../../vite.config.ts:3:28). Add the file extension
+Set `VITE_CONFIG_NATIVE_IGNORE_WARNING=true` to suppress this warning.
+
+Running 3 tests using 1 worker
+
+(node:12208) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+(Use `node --trace-warnings ...` to show where the warning was created)
+  x  1 tests\e2e\workspace-section-save.spec.ts:1:30 › WS11 existing page links wait for the last draft acknowledgement (3.9s)
+(node:66604) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+(Use `node --trace-warnings ...` to show where the warning was created)
+  x  2 tests\e2e\workspace-sections.spec.ts:1:30 › WS01 activity bar sits below the topbar and before the navigator (7.0s)
+(node:13656) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+(Use `node --trace-warnings ...` to show where the warning was created)
+  x  3 tests\e2e\workspace-sections.spec.ts:1:48 › WS03 clicking Projects commits a coherent unavailable section (43.6s)
+
+
+  1) tests\e2e\workspace-section-save.spec.ts:1:30 › WS11 existing page links wait for the last draft acknowledgement 
+
+    Error: unacknowledged draft must keep source URL and editor view
+
+    expect(received).toBe(expected) // Object.is equality
+
+    Expected: "http://127.0.0.1:4180/pages/297bb724-8e7f-4790-8772-5c540a588be3"
+    Received: "http://127.0.0.1:4180/pages"
+
+      22 |     await page.locator('main .breadcrumb').getByRole('link', { name: 'Страницы', exact: true }).click();
+      23 |     await expect.poll(() => saving).toBe(true);
+    > 24 |     expect(page.url(), 'unacknowledged draft must keep source URL and editor view').toBe(source);
+         |                                                                                     ^
+      25 |     await expect(page.locator('main')).toContainText('Последний символ!');
+      26 |     release();
+      27 |     await expect(page).toHaveURL(/\/pages$/);
+        at E:\dev\codex\tessera_2\tests\e2e\workspace-section-save.spec.ts:24:85
+
+    Error Context: test-results\workspace-section-save-WS1-7bfc6--last-draft-acknowledgement\error-context.md
+
+    attachment #2: trace (application/zip) ─────────────────────────────────────────────────────────
+    test-results\workspace-section-save-WS1-7bfc6--last-draft-acknowledgement\trace.zip
+    Usage:
+
+        pnpm exec playwright show-trace test-results\workspace-section-save-WS1-7bfc6--last-draft-acknowledgement\trace.zip
+
+    ────────────────────────────────────────────────────────────────────────────────────────────────
+
+  2) tests\e2e\workspace-sections.spec.ts:1:30 › WS01 activity bar sits below the topbar and before the navigator 
+
+    Error: expect(locator).toBeVisible() failed
+
+    Locator: getByRole('navigation', { name: 'Разделы' })
+    Expected: visible
+    Timeout: 5000ms
+    Error: element(s) not found
+
+    Call log:
+      - Expect "toBeVisible" getByRole('navigation', { name: 'Разделы' }) with timeout 5000ms
+      - waiting for getByRole('navigation', { name: 'Разделы' })
+
+
+       5 |   await expect(page.locator('.topbar')).toBeVisible();
+       6 |   const rail = page.getByRole('navigation', { name: 'Разделы' });
+    >  7 |   await expect(rail).toBeVisible();
+         |                      ^
+       8 |   await expect(rail.getByRole('link')).toHaveCount(3);
+       9 |   expect(await rail.getByRole('link').evaluateAll(links => links.map(link => link.getAttribute('aria-label'))))
+      10 |     .toEqual(['Журнал', 'Проекты', 'База знаний']);
+        at E:\dev\codex\tessera_2\tests\e2e\workspace-sections.spec.ts:7:22
+
+    Error Context: test-results\workspace-sections-WS01-ac-33bc6-ar-and-before-the-navigator\error-context.md
+
+    attachment #2: trace (application/zip) ─────────────────────────────────────────────────────────
+    test-results\workspace-sections-WS01-ac-33bc6-ar-and-before-the-navigator\trace.zip
+    Usage:
+
+        pnpm exec playwright show-trace test-results\workspace-sections-WS01-ac-33bc6-ar-and-before-the-navigator\trace.zip
+
+    ────────────────────────────────────────────────────────────────────────────────────────────────
+
+  3) tests\e2e\workspace-sections.spec.ts:1:48 › WS03 clicking Projects commits a coherent unavailable section 
+
+    Test timeout of 30000ms exceeded.
+
+    Error: locator.click: Test timeout of 30000ms exceeded.
+    Call log:
+      - waiting for getByRole('navigation', { name: 'Разделы' }).getByRole('link', { name: 'Проекты', exact: true })
+
+
+      21 |   await page.goto('/journal');
+      22 |   const rail = page.getByRole('navigation', { name: 'Разделы' });
+    > 23 |   await rail.getByRole('link', { name: 'Проекты', exact: true }).click();
+         |                                                                  ^
+      24 |   await expect(page).toHaveURL(/\/projects$/);
+      25 |   await expect(rail.locator('[aria-current="page"]')).toHaveAccessibleName('Проекты');
+      26 |   await expect(page.locator('main')).toContainText('Раздел проектов пока недоступен');
+        at E:\dev\codex\tessera_2\tests\e2e\workspace-sections.spec.ts:23:66
+
+    Error Context: test-results\workspace-sections-WS03-cl-fbb68-oherent-unavailable-section\error-context.md
+
+    attachment #2: trace (application/zip) ─────────────────────────────────────────────────────────
+    test-results\workspace-sections-WS03-cl-fbb68-oherent-unavailable-section\trace.zip
+    Usage:
+
+        pnpm exec playwright show-trace test-results\workspace-sections-WS03-cl-fbb68-oherent-unavailable-section\trace.zip
+
+    ────────────────────────────────────────────────────────────────────────────────────────────────
+
+  3 failed
+    tests\e2e\workspace-section-save.spec.ts:1:30 › WS11 existing page links wait for the last draft acknowledgement 
+    tests\e2e\workspace-sections.spec.ts:1:30 › WS01 activity bar sits below the topbar and before the navigator 
+    tests\e2e\workspace-sections.spec.ts:1:48 › WS03 clicking Projects commits a coherent unavailable section 
+[ELIFECYCLE] Command failed with exit code 1.

@@ -1,0 +1,16 @@
+(!) Your Vite config uses features that are unsupported by `configLoader: 'native'`, which is planned to become the default in a future major version of Vite:
+  - import "./scripts/editor-host" without a file extension (../../vite.config.ts:3:28). Add the file extension
+Set `VITE_CONFIG_NATIVE_IGNORE_WARNING=true` to suppress this warning.
+
+Running 6 tests using 1 worker
+
+(node:62704) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+(Use `node --trace-warnings ...` to show where the warning was created)
+  ok 1 tests\e2e\block-content-folding.spec.ts:1:59 › a delayed rejected ending cannot overwrite a newer draft in the same block (2.5s)
+  ok 2 tests\e2e\block-content-folding.spec.ts:1:59 › untouched empty confirmation removes a leaf and retains a parent with children (2.2s)
+  ok 3 tests\e2e\block-content-folding.spec.ts:1:59 › untouched folded confirmation reveals the delivered foreign document without replacing the open editor (3.6s)
+  ok 4 tests\e2e\workspace-section-save.spec.ts:1:59 › pending acknowledgement keeps the full draft in the durable session carrier (2.0s)
+  ok 5 tests\e2e\workspace-section-save.spec.ts:1:59 › composition completes before navigation commits the final input (1.8s)
+  ok 6 tests\e2e\workspace-section-save.spec.ts:1:59 › composition beginning during a held save also delays publication (2.2s)
+
+  6 passed (16.9s)

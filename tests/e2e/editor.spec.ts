@@ -3,6 +3,7 @@ import { awaitSaved } from '../support/save-state.js';
 
 test('@phase-07 Ctrl+Enter commits and Enter keeps the block', async ({ page }) => {
   await page.goto('/');
+  await page.getByRole('navigation', { name: 'Разделы' }).getByRole('link', { name: 'База знаний', exact: true }).click();
   await page.getByRole('textbox', { name: 'Название новой страницы' }).fill('Split ' + Date.now());
   await page.getByRole('button', { name: 'Создать страницу' }).click();
   await page.getByRole('button', { name: 'Добавить блок' }).click();
@@ -21,6 +22,7 @@ test('@phase-07 Ctrl+Enter commits and Enter keeps the block', async ({ page }) 
 
 test('@phase-07 collapse is renderer-local', async ({ page }) => {
   await page.goto('/');
+  await page.getByRole('navigation', { name: 'Разделы' }).getByRole('link', { name: 'База знаний', exact: true }).click();
   await page.getByRole('textbox', { name: 'Название новой страницы' }).fill('Collapse ' + Date.now());
   await page.getByRole('button', { name: 'Создать страницу' }).click();
   await page.getByRole('button', { name: 'Добавить блок' }).click();
@@ -62,6 +64,7 @@ test('leaving an emptied leaf by activating another block settles it like Ctrl+E
   test.setTimeout(180_000);
   const title = `SettleOnActivate ${Date.now()}`;
   await page.goto('/');
+  await page.getByRole('navigation', { name: 'Разделы' }).getByRole('link', { name: 'База знаний', exact: true }).click();
   await page.getByRole('textbox', { name: 'Название новой страницы' }).fill(title);
   await page.getByRole('button', { name: 'Создать страницу' }).click();
   await page.getByRole('button', { name: 'Добавить блок' }).click();
@@ -91,6 +94,7 @@ test('background autosave of an erased draft keeps the block while the edit is o
   test.setTimeout(180_000);
   const title = `KeepWhileEditing ${Date.now()}`;
   await page.goto('/');
+  await page.getByRole('navigation', { name: 'Разделы' }).getByRole('link', { name: 'База знаний', exact: true }).click();
   await page.getByRole('textbox', { name: 'Название новой страницы' }).fill(title);
   await page.getByRole('button', { name: 'Создать страницу' }).click();
   await page.getByRole('button', { name: 'Добавить блок' }).click();
@@ -122,9 +126,11 @@ test.fixme('@phase-07 backlink panel is derived from the worker semantic project
   await page.goto('/');
   const suffix = Date.now().toString();
   const create = page.getByRole('button', { name: 'Создать страницу' });
+  await page.getByRole('navigation', { name: 'Разделы' }).getByRole('link', { name: 'База знаний', exact: true }).click();
   await page.getByRole('textbox', { name: 'Название новой страницы' }).fill(`Architecture ${suffix}`);
   await create.click();
   await expect(page.getByRole('textbox', { name: 'Название страницы', exact: true })).toHaveValue(`Architecture ${suffix}`);
+  await page.getByRole('navigation', { name: 'Разделы' }).getByRole('link', { name: 'База знаний', exact: true }).click();
   await page.getByRole('textbox', { name: 'Название новой страницы' }).fill(`Notes ${suffix}`);
   await create.click();
   await page.getByRole('button', { name: 'Добавить блок' }).click();

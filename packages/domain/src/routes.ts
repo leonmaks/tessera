@@ -10,6 +10,8 @@ export type AppRoute =
   | { kind: 'journal-feed' }
   | { kind: 'journal-day'; date: string }
   | { kind: 'pages-index' }
+  | { kind: 'projects-index' }
+  | { kind: 'knowledge-index' }
   | { kind: 'page'; uuid: string }
   | { kind: 'settings' };
 
@@ -43,6 +45,8 @@ export function parseRoute(pathname: string): AppRoute | undefined {
   const path = pathname.length > 1 && pathname.endsWith('/') && !pathname.endsWith('//') ? pathname.slice(0, -1) : pathname;
   if (path === '/' || path === '/index.html' || path === '/journal') return { kind: 'journal-feed' };
   if (path === '/pages') return { kind: 'pages-index' };
+  if (path === '/projects') return { kind: 'projects-index' };
+  if (path === '/knowledge') return { kind: 'knowledge-index' };
   // add-sidebar-resize S14: the settings screen is a first-party address like the rest of the table.
   if (path === '/settings') return { kind: 'settings' };
   if (path.startsWith('/journal/')) {
@@ -61,6 +65,8 @@ export function hrefFor(route: AppRoute): string {
     case 'journal-feed': return '/journal';
     case 'journal-day': return `/journal/${route.date}`;
     case 'pages-index': return '/pages';
+    case 'projects-index': return '/projects';
+    case 'knowledge-index': return '/knowledge';
     case 'page': return `/pages/${route.uuid}`;
     case 'settings': return '/settings';
   }

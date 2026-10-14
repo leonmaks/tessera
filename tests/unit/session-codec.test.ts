@@ -196,3 +196,17 @@ describe("filterSession degrades against the live graph, never throws", () => {
     expect(filterSession(twice, live([], [])).selected).toEqual([]);
   });
 });
+
+describe('individual content preferences in version 1', () => {
+  it('round trips and filters own folds separately from the tree', () => {
+    const payload = { ...minimalPayload(), collapsed: ['parent'], foldedBlocks: ['child', 'deleted'] };
+    const decoded = decodeSession(JSON.parse(encodeSession(payload)));
+    expect(decoded).toEqual(payload);
+    expect(filterSession(decoded!, { pages: new Set(), blocks: new Set(['parent', 'child']) })).toEqual({ ...payload, foldedBlocks: ['child'] });
+  });
+  it('preserves absence for old sessions and rejects invalid own preferences', () => {
+    expect(decodeSession(minimalPayload())).toEqual(minimalPayload());
+    expect(decodeSession({ ...minimalPayload(), foldedBlocks: [1] })).toBeNull();
+    expect(decodeSession({ ...minimalPayload(), foldedBlocks: 'child' })).toBeNull();
+  });
+});

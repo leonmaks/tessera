@@ -1,0 +1,52 @@
+(!) Your Vite config uses features that are unsupported by `configLoader: 'native'`, which is planned to become the default in a future major version of Vite:
+  - import "./scripts/editor-host" without a file extension (../../vite.config.ts:3:28). Add the file extension
+Set `VITE_CONFIG_NATIVE_IGNORE_WARNING=true` to suppress this warning.
+
+Running 5 tests using 1 worker
+
+(node:42684) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+(Use `node --trace-warnings ...` to show where the warning was created)
+  ok 1 tests\e2e\workspace-section-layout.spec.ts:1:59 › WS28 widths are independent per section and reset on reload (3.0s)
+  ok 2 tests\e2e\workspace-section-layout.spec.ts:1:59 › WS31 narrow shell uses a dismissible navigator overlay (2.7s)
+  ok 3 tests\e2e\workspace-section-layout.spec.ts:1:59 › Resize highlight keeps the existing quick fade (1.9s)
+SCROLL_DIAGNOSTIC {
+  h: 683,
+  scroll: 746,
+  text: 'Reading line 0 Reading line 1 Reading line 2 Reading line 3 Reading line 4 Reading line 5 Reading line 6 Reading line 7 Reading line 8 Reading line 9 Reading line 10 Reading line 11 Reading line 12 Reading line 13 Reading line 14 Reading line 15 Reading line 16 Reading line 17 Reading line 18 Reading line 19 Reading line 20 Reading line 21 Reading line 22 Reading line 23 Reading line 24 Reading line 25 Reading line 26 Reading line 27 Reading line 28 Reading line 29 Reading line 30 Reading line 31 Reading line 32 Reading line 33 Reading line 34 Reading line 35 Reading line 36 Reading line 37 Reading line 38 Reading line 39 Reading line 40 Reading line 41 Reading line 42 Reading line 43 Reading line 44 Reading line 45 Reading line 46 Reading line 47 Reading line 48 Reading line 49 Reading line 50 Reading line 51 Reading line 52 Reading line 53 Reading line 54 Reading line 55 Reading line 56 Reading line 57 Reading line 58 Reading line 59 Reading line 60 Reading line 61 Reading line 62 Reading line 63 Reading line 64 Reading line 65 Reading line 66 Reading line 67 Reading line 68 Reading line 69 Reading line 70 Reading line 71 Reading line 72 Reading line 73 Reading line 74 Reading line 75 Reading line 76 Reading line 77 Reading line 78 Reading line 79 Reading line 80 Reading line 81 Reading line 82 Reading line 83 Reading line 84 Reading line 85 Reading line 86 Reading line 87 Reading line 88 Reading line 89',
+  html: 'Reading line 0 Reading line 1 Reading line 2 Reading line 3 Reading line 4 Reading line 5 Reading line 6 Reading line 7 Reading line 8 Reading line 9 Reading line 10 Reading line 11 Reading line 12 Reading line 13 Reading line 14 Reading line 15 Reading line 16 Reading line 17 Reading line 18 Reading line 19 Reading line 20 Reading line 21 Reading line 22 Reading line 23 Reading line 24 Reading line 25 Reading line 26 Reading line 27 Reading line 28 Reading line 29 Reading line 30 Reading line 31 Reading line 32 Reading line 33 Reading line 34 Reading line 35 Reading line 36 Reading line 37 Reading line 38 Reading line 39 Reading line 40 Reading line 41 Reading line 42 Reading line 43 Reading line 44 Reading line 45 Reading line 46 Reading line 47 Reading line 48 Reading line 49 Reading line 50 Reading line 51 Reading line 52 Reading line 53 Reading line 54 Reading line 55 Reading line 56 Reading line 57 Reading line 58 Reading line 59 Reading line 60 Reading line 61 Reading line 62 Reading line 63 Reading line 64 Reading line 65 Reading line 66 Reading line 67 Reading line 68 Reading line 69 Reading line 70 Reading line 71 Reading line 72 Reading line 73 Reading line 74 Reading line 75 Reading line 76 Reading line 77 Reading line 78 Reading line 79 Reading line 80 Reading line 81 Reading line 82 Reading line 83 Reading line 84 Reading line 85 Reading line 86 Reading line 87 Reading line 88 Reading line 89'
+}
+  x  4 tests\e2e\workspace-section-restore.spec.ts:1:48 › WS23 section return restores its page and reading position without activating an editor (1.4s)
+(node:12252) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+(Use `node --trace-warnings ...` to show where the warning was created)
+  ok 5 tests\e2e\workspace-sections.spec.ts:1:48 › WS22 Settings keeps Knowledge context and cold defaults to Journal (3.2s)
+
+
+  1) tests\e2e\workspace-section-restore.spec.ts:1:48 › WS23 section return restores its page and reading position without activating an editor 
+
+    Error: expect(received).toBeGreaterThan(expected)
+
+    Expected: > 100
+    Received:   63
+
+      25 |   const sourceScroll = await page.locator('main').evaluate(main => main.scrollTop);
+      26 |   console.log('SCROLL_DIAGNOSTIC', await page.locator('main').evaluate(main => ({ h: main.clientHeight, scroll: main.scrollHeight, text: main.querySelector('.rich-readonly')?.textContent, html: main.querySelector('.rich-readonly')?.innerHTML })));
+    > 27 |   expect(sourceScroll).toBeGreaterThan(100);
+         |                        ^
+      28 |   const rail = page.getByRole('navigation', { name: 'Разделы' });
+      29 |   await rail.getByRole('link', { name: 'Проекты', exact: true }).click();
+      30 |   await expect(page).toHaveURL(/\/projects$/);
+        at E:\dev\codex\tessera_2\tests\e2e\workspace-section-restore.spec.ts:27:24
+
+    Error Context: test-results\workspace-section-restore--42736-ithout-activating-an-editor\error-context.md
+
+    attachment #2: trace (application/zip) ─────────────────────────────────────────────────────────
+    test-results\workspace-section-restore--42736-ithout-activating-an-editor\trace.zip
+    Usage:
+
+        npx playwright show-trace test-results\workspace-section-restore--42736-ithout-activating-an-editor\trace.zip
+
+    ────────────────────────────────────────────────────────────────────────────────────────────────
+
+  1 failed
+    tests\e2e\workspace-section-restore.spec.ts:1:48 › WS23 section return restores its page and reading position without activating an editor 
+  4 passed (16.8s)

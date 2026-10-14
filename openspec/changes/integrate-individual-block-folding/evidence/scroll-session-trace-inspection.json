@@ -1,0 +1,116 @@
+{
+  "status": "INSPECTED",
+  "trace": "scroll-session-trace.zip",
+  "assertion": "Unchanged session-restore.spec.ts:218 immediate stored scrollY>0 after polling old key nonnull",
+  "observedMainScrollTop": 781,
+  "observedStoredScrollY": 0,
+  "tailClickEndedMs": 487968.537,
+  "sessionReadEndedMs": 488012.55,
+  "elapsedAfterTailClickMs": 44.013,
+  "unchangedDebounceMs": 300,
+  "baselineDebounceAndScrollHandlerByteEquivalent": true,
+  "selectedTraceCalls": [
+    {
+      "type": "before",
+      "callId": "call@12333",
+      "startTime": 487878.868,
+      "class": "Frame",
+      "method": "click",
+      "params": {
+        "selector": "internal:role=textbox[name=\"\u0422\u0435\u043a\u0441\u0442 \u0431\u043b\u043e\u043a\u0430\"i] >> internal:has-text=\"Row 30\"i",
+        "strict": true
+      },
+      "stepId": "pw:api@190"
+    },
+    {
+      "type": "after",
+      "callId": "call@12333",
+      "endTime": 487968.537
+    },
+    {
+      "type": "before",
+      "callId": "call@12339",
+      "startTime": 487990.864,
+      "class": "Frame",
+      "method": "evaluateExpression",
+      "params": {
+        "expression": "() => {\n    var _document$querySelect, _document$querySelect2;\n    return (_document$querySelect = (_document$querySelect2 = document.querySelector('main')) === null || _document$querySelect2 === void 0 ? void 0 : _document$querySelect2.scrollTop) !== null && _document$querySelect !== void 0 ? _document$querySelect : -1;\n  }",
+        "isFunction": true,
+        "arg": {
+          "value": {
+            "v": "undefined"
+          },
+          "handles": []
+        }
+      },
+      "stepId": "pw:api@193"
+    },
+    {
+      "type": "after",
+      "callId": "call@12339",
+      "endTime": 487995.297,
+      "result": {
+        "value": {
+          "n": 781
+        }
+      }
+    },
+    {
+      "type": "before",
+      "callId": "call@12341",
+      "startTime": 487999.378,
+      "class": "Frame",
+      "method": "evaluateExpression",
+      "params": {
+        "expression": "key => localStorage.getItem(key)",
+        "isFunction": true,
+        "arg": {
+          "value": {
+            "s": "tessera.session.v1"
+          },
+          "handles": []
+        }
+      },
+      "stepId": "pw:api@196"
+    },
+    {
+      "type": "after",
+      "callId": "call@12341",
+      "endTime": 488004.388,
+      "result": {
+        "value": {
+          "s": "{\"version\":1,\"pageId\":\"6a3fa598-e98e-48f2-ade8-82d4d94113bf\",\"collapsed\":[],\"foldedBlocks\":[],\"selected\":[],\"maxBlock\":null,\"scrollY\":0,\"focus\":null,\"drafts\":[]}"
+        }
+      }
+    },
+    {
+      "type": "before",
+      "callId": "call@12343",
+      "startTime": 488009.24,
+      "class": "Frame",
+      "method": "evaluateExpression",
+      "params": {
+        "expression": "key => localStorage.getItem(key)",
+        "isFunction": true,
+        "arg": {
+          "value": {
+            "s": "tessera.session.v1"
+          },
+          "handles": []
+        }
+      },
+      "stepId": "pw:api@198"
+    },
+    {
+      "type": "after",
+      "callId": "call@12343",
+      "endTime": 488012.55,
+      "result": {
+        "value": {
+          "s": "{\"version\":1,\"pageId\":\"6a3fa598-e98e-48f2-ade8-82d4d94113bf\",\"collapsed\":[],\"foldedBlocks\":[],\"selected\":[],\"maxBlock\":null,\"scrollY\":0,\"focus\":null,\"drafts\":[]}"
+        }
+      }
+    }
+  ],
+  "assessment": "Reading an existing payload before the300ms debounce completes is a timing-race hypothesis supported by trace and unchanged handlers; this is not evidence that eventual persistence fails. No production/assertion/fixture edits or timeout increases. Required full final-source qualification still pending."
+}

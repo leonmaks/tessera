@@ -1,0 +1,69 @@
+
+> tessera@0.1.0 test:e2e C:\Users\NVISEN\.codex\worktrees\block-content-folding\tessera_2
+> node --require ./scripts/windows-user-info-shim.cjs ./node_modules/@playwright/test/cli.js test "tests/e2e/block-content-folding.spec.ts" "--grep" "empty opaque" "--retries=0"
+
+
+Running 1 test using 1 worker
+
+(node:15208) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+(Use `node --trace-warnings ...` to show where the warning was created)
+(node:15208) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+(Use `node --trace-warnings ...` to show where the warning was created)
+  x  1 tests\e2e\block-content-folding.spec.ts:1:59 › empty opaque content stays identifiable and folding preserves opaque payloads byte for byte (2.3s)
+
+
+  1) tests\e2e\block-content-folding.spec.ts:1:59 › empty opaque content stays identifiable and folding preserves opaque payloads byte for byte 
+
+    Error: [2mexpect([22m[31mreceived[39m[2m).[22mtoEqual[2m([22m[32mexpected[39m[2m) // deep equality[22m
+
+    [32m- Expected  - 1[39m
+    [31m+ Received  + 5[39m
+
+    [33m@@ -22,10 +22,14 @@[39m
+    [2m                    "type": "listItem",[22m
+    [2m                  },[22m
+    [2m                ],[22m
+    [2m                "type": "bulletList",[22m
+    [2m              },[22m
+    [31m+             Object {[39m
+    [31m+               "content": Array [],[39m
+    [31m+               "type": "paragraph",[39m
+    [31m+             },[39m
+    [2m            ],[22m
+    [2m            "schema": 1,[22m
+    [2m            "type": "doc",[22m
+    [2m          },[22m
+    [2m          "kind": "block",[22m
+    [33m@@ -63,8 +67,8 @@[39m
+    [2m          "content": "Folding 7f9a7c14-1353-4a9c-ace4-bb305a098bac",[22m
+    [2m          "kind": "page",[22m
+    [2m          "uuid": "4c5af7d3-f879-4e7d-bc29-13d9ecac3f5d",[22m
+    [2m        },[22m
+    [2m      ],[22m
+    [32m-     "revision": 3,[39m
+    [31m+     "revision": 4,[39m
+    [2m    },[22m
+    [2m  }[22m
+
+      312 |   await toggle(page, list!).click(); await toggle(page, list!).click();
+      313 |   await surface(page, list!).click(); await page.getByRole('textbox', { name: 'Название страницы', exact: true }).click(); await awaitSaved(page);
+    > 314 |   expect(await snapshot(page)).toEqual(before);
+          |                                ^
+      315 |   await surface(page, list!).click(); await page.locator('[contenteditable="true"]').press('Control+Enter'); await awaitSaved(page);
+      316 |   expect(await snapshot(page)).toEqual(before);
+      317 |   await surface(page, list!).click(); const editor = page.locator('[contenteditable="true"]');
+        at C:\Users\NVISEN\.codex\worktrees\block-content-folding\tessera_2\tests\e2e\block-content-folding.spec.ts:314:32
+
+    Error Context: test-results\block-content-folding-empt-3e00c-aque-payloads-byte-for-byte\error-context.md
+
+    attachment #2: trace (application/zip) ─────────────────────────────────────────────────────────
+    test-results\block-content-folding-empt-3e00c-aque-payloads-byte-for-byte\trace.zip
+    Usage:
+
+        pnpm exec playwright show-trace test-results\block-content-folding-empt-3e00c-aque-payloads-byte-for-byte\trace.zip
+
+    ────────────────────────────────────────────────────────────────────────────────────────────────
+
+  1 failed
+    tests\e2e\block-content-folding.spec.ts:1:59 › empty opaque content stays identifiable and folding preserves opaque payloads byte for byte 
+ ELIFECYCLE  Command failed with exit code 1.

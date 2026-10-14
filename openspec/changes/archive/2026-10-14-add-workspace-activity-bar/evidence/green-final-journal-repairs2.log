@@ -1,0 +1,17 @@
+(!) Your Vite config uses features that are unsupported by `configLoader: 'native'`, which is planned to become the default in a future major version of Vite:
+  - import "./scripts/editor-host" without a file extension (../../vite.config.ts:3:28). Add the file extension
+Set `VITE_CONFIG_NATIVE_IGNORE_WARNING=true` to suppress this warning.
+
+Running 7 tests using 1 worker
+
+(node:68076) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+(Use `node --trace-warnings ...` to show where the warning was created)
+  ok 1 tests\e2e\block-content-folding.spec.ts:1:59 › a delayed rejected ending cannot overwrite a newer draft in the same block (2.9s)
+  ok 2 tests\e2e\journal.spec.ts:1:48 › stepping the calendar away from the open day survives a background graph revision (5.5s)
+  ok 3 tests\e2e\journal.spec.ts:1:48 › Ctrl+Enter removes the emptied leaf immediately and leaving removes the empty day (5.5s)
+  ok 4 tests\e2e\journal.spec.ts:1:48 › an ordinary page without blocks survives being left (4.8s)
+  ok 5 tests\e2e\workspace-section-layout.spec.ts:1:59 › WS32 panes scroll independently and maximized block retains its exit (3.2s)
+  ok 6 tests\e2e\workspace-section-save.spec.ts:1:59 › manual commit acknowledgement retains newer input before a section exit (2.7s)
+  ok 7 tests\e2e\workspace-section-save.spec.ts:1:59 › composition beginning during a held save also delays publication (2.5s)
+
+  7 passed (30.6s)

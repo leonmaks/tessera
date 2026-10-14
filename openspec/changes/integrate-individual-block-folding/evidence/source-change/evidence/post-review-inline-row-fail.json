@@ -1,0 +1,167 @@
+{
+  "gateStatus": "FAIL",
+  "changeName": "add-individual-block-folding",
+  "phase": "07",
+  "reviewerContext": "fresh-read-only",
+  "reviewerModel": "GPT-6 (Codex, fresh read-only frontier model family)",
+  "implementationModel": "GPT-6 (Codex, frontier model family)",
+  "reviewSession": "/root/folding_whitespace_final_post-2026-10-12T21:10:45Z",
+  "reviewedAt": "2026-10-12T21:10:45Z",
+  "baseCommit": "21392bc4afdf76e237a80559f5a8f0eca04334ec",
+  "preconditions": [
+    "This review ran in a distinct fresh context and inspected the isolated block-content-folding worktree. No worktree file was edited; the concurrent primary checkout was not modified.",
+    "AGENTS.md, roadmap, phase-quality gate and workflow model rules, operative phase control, active proposal/design/delta/tasks, related editor/renderer/outliner/parser/oracle specs and pinned upstream baseline were read.",
+    "The current operative change is add-individual-block-folding, phase 07, with honest GPT-6 implementation/test/review identities and frozen baseline 21392bc4afdf76e237a80559f5a8f0eca04334ec.",
+    "Safe phase audit independently passed; changed paths fit the approved UI/session/helper/test/process scope. Domain, worker, editor-core, rich schema and protocols remain unchanged.",
+    "Canonical PRE PASS and its stable planning dependency hashes remain present; historical initial, empty-confirmation and whitespace failures remain preserved.",
+    "Production source and acceptance tests were inspected independently. Implemented screenshots were inspected visually. No app browser tests, app server, graph operation, archive, sync, merge or next-phase transition was run by this reviewer.",
+    "A standalone headless Edge page used actual shipped BlockContentView server markup and actual style.css, with no app/server/graph. It exposed a valid inline attachment label spanning two compact rows.",
+    "Final-whitespace integration/browser/BDD acceptance was still being finalized by the implementer; this report does not relabel ongoing or historical runs as final acceptance.",
+    "All 33 reviewed artifact SHA-256 values were measured from non-empty files; mutable lifecycle bookkeeping and still-running final evidence are excluded."
+  ],
+  "reviewedArtifacts": {
+    "AGENTS.md": "dc85301cc742384d09ed2f046430095829f6f8035d9e496ff0343f4cdcb64efc",
+    "docs/IMPLEMENTATION-ROADMAP.md": "cd95c1011aa365639744184631b34ed27fdfbcafad5fe7872da15ba023d4cebf",
+    "docs/PHASE-QUALITY-GATES.md": "9326a410b388eb462eadfd31735ef4ba1ef38853498c37a79859642745604569",
+    "docs/workflow-models.md": "a6f64f3023024a99da1a894b6e8ba17138376a08b76712ce21ce0de89c9fbc62",
+    "upstream/baseline.json": "97f75b730c406e9fb950dfa1de1a4ae0e7e53071f49bfce0fd667e15df521477",
+    "openspec/specs/editor-ui/spec.md": "b275cdb3cdecea111396c60ebd79e84315698255d6101416e8b0862e73b83781",
+    "openspec/specs/render-subscriptions/spec.md": "416100c2675efb8869c229b8924376c0881172ae0cbec8a3b40099962b2dcdb0",
+    "openspec/specs/outliner/spec.md": "1e2de392e2768f3a80a9ab4b099c3601d1431ce6a3d482c87c121b07d069ea89",
+    "openspec/specs/parser-references/spec.md": "762cca837bb4b6400b3c2418639462ced3bd79a53d026c5521e4664a4c8441ff",
+    "openspec/specs/compatibility-oracle/spec.md": "54fe0add93ae83e2937874d5772b21fe7a556e5a9cf1596d9682603e6fdb16f7",
+    "openspec/changes/add-individual-block-folding/proposal.md": "84f07fd415d37bad2c41160d13b24390e5a4d2618ba16fc325210ac5ebb45f00",
+    "openspec/changes/add-individual-block-folding/design.md": "2e974559357654d21ced9a781dcfc20494dbde0b9ab3ec5c71c36c5439f0e5db",
+    "openspec/changes/add-individual-block-folding/specs/editor-ui/spec.md": "367f29036e32353f3bf70e22e2faaeb370161a8f377ac810b24bceb1b8adcc3a",
+    "openspec/changes/add-individual-block-folding/evidence/pre-implementation-gate.json": "37d73c721bbae1a658b7a89d81e169afa8185bdb6aaa5673d59bc80bd7efcf87",
+    "apps/web/src/main.tsx": "d365adda09bd7090cdb622770fe8f1de33052f7e4ef9f2b62fb5119ef171811d",
+    "apps/web/src/style.css": "66d1668b9d4a9dde0d40db5665e53c3cf18ed12bdfdb37261ed2cdda244264fd",
+    "apps/web/src/session.ts": "106686aa467dbc449be56c94d7f68a897ca03d6d70e7d47bcd0155503bf12574",
+    "apps/web/src/block-content-folding.ts": "7389d73489e47cf07275286aa23dc585ee77ad81d3982329c64c56683bf0af2d",
+    "apps/web/src/block-content-view.tsx": "87d5c76a408a3559c7a7d7db25888c39da91f7d6a35b4d02019a31134280f4c6",
+    "apps/web/src/rich-readonly-view.tsx": "336e236d8500bf558a9418839d2c7438d8a1957a0f2a03d1596d0ab5a11f33a7",
+    "packages/editor-ui/src/rich-block-editor.tsx": "a68564a8fb401c449766800ee4e315ea629c7a1b3e1c23ab48c101ad7239b329",
+    "tests/unit/block-content-folding.test.ts": "cbdfd6b1b3ed051a38585d8e791a0cf7c3d1ab36f8708bb937c3214610b50e32",
+    "tests/unit/block-content-view.test.tsx": "1f48b6fc32cda2acd835dcfee5d3c01d9e85ea9fd9b59e847f8a4b61f39a1bdc",
+    "tests/unit/session-codec.test.ts": "b5036f9fcc7c9fea7c3d97df77cb26a391ae0852550c633f64e5adb3f706775c",
+    "tests/property/block-content-folding-invariants.test.ts": "458cdfc19d686f545b3a816217ede9d2d617d17ccf07c3ef396fa684db1634d0",
+    "tests/property/session-zoom-invariants.test.ts": "2fb97daa9886d5e970849a12125b65953908167edf960a8bb89ca59ca2afcbd1",
+    "tests/e2e/block-content-folding.spec.ts": "bce6b0602c29a960397d4664649a681c7e08534ae99c582e9ae20019548ea66d",
+    "tests/bdd/features/block-content-folding.feature": "92cabde8b77a69c548bef3c46b006da9057bc8cd58952c2c37ae186b6d29dd86",
+    "tests/bdd/steps/block-content-folding.steps.ts": "50b8c1cbc0be72e0abadc2f1c59798dcf581dd803159ab62bdb9b6e255f47789",
+    "openspec/changes/add-individual-block-folding/evidence/scenario-map.md": "0c8ad0135f0589e588cc5a158e3d6cbf22be97aa4089f12d6ed05d2c4f2c4c82",
+    "openspec/changes/add-individual-block-folding/evidence/implemented-three-cases.png": "b61aaeb0e4cffaf58fcedb28020f5413ab6f37d32596e1e0bfe9b0fe5c77a69a",
+    "openspec/changes/add-individual-block-folding/evidence/implemented-editor-menu.png": "f4a022c50102ba9397464927463e55888364e35bf6cfb90a789202077f321c19",
+    "openspec/changes/add-individual-block-folding/evidence/post-review-whitespace-fail.json": "2d1d4da3b0ceb4252ee5bd60c81f7ba4d82a90fcbf1cc52b1323ae8d8c36c127"
+  },
+  "findings": [
+    {
+      "id": "FOLDING-INLINE-FIRST-ROW",
+      "priority": "P1",
+      "file": "apps/web/src/block-content-folding.ts",
+      "line": 54,
+      "title": "Multiline nontext inline labels render multiple compact rows",
+      "contract": "The delta safe first-row projection requires a folded surface clipped to one visual row, including structural/opaque readable text or node-label projections.",
+      "trigger": {
+        "type": "doc",
+        "schema": 1,
+        "content": [
+          {
+            "type": "paragraph",
+            "content": [
+              {
+                "type": "attachment",
+                "attrs": {
+                  "asset": "asset",
+                  "label": "First\nSecond"
+                }
+              }
+            ]
+          }
+        ]
+      },
+      "observed": "richDocumentSchema.safeParse accepts this document. projectBlockContent sets firstRow content to one text node containing First\\nSecond and text to First\\nSecond. BlockContentView renders both lines with the shipped white-space:pre selectors. Standalone Edge measured preview height 56px; first text Y=8, second text Y=36.",
+      "cause": "The nontext inline branch appends readable(inline) without selecting its first logical row. The top-level structural branch and ordinary text branch do truncate line separators, but inline attachment/opaque labels and recursive readable content do not.",
+      "requiredRepair": "Add a permanent failing unit and real-browser regression for multiline attachment/opaque inline readable projections, then project only the first logical row while preserving canonical input and all supported marks before the boundary. If the newline occurs inside a nontext inline node, following inline runs belong after that boundary and must not be appended to the preview. Preserve repeated spaces/tabs, opaque labels, full recovery and zero graph mutation. Rerun accepted final verification and obtain a distinct fresh POST review.",
+      "scope": "The frozen safe-first-row and one-row-preview requirements already cover this bounded helper/test repair; no schema/worker/editor-core change or contract weakening is permitted."
+    }
+  ],
+  "commands": [
+    {
+      "command": "pnpm typecheck",
+      "status": "PASS",
+      "exitCode": 0,
+      "execution": "independent reviewer"
+    },
+    {
+      "command": "pnpm check:boundaries",
+      "status": "PASS",
+      "exitCode": 0,
+      "result": "Architecture boundaries: OK",
+      "execution": "independent reviewer"
+    },
+    {
+      "command": "pnpm exec openspec validate --all --strict",
+      "status": "PASS",
+      "exitCode": 0,
+      "result": "24 passed, 0 failed",
+      "execution": "independent reviewer"
+    },
+    {
+      "command": "pnpm check:phase-gate",
+      "status": "PASS",
+      "exitCode": 0,
+      "result": "GATE_STATUS: PASS; no MODEL_SWITCH_REQUIRED",
+      "execution": "independent reviewer"
+    },
+    {
+      "command": "node --import tsx --input-type=module: actual projectBlockContent + BlockContentView renderToString + headless Edge page.setContent(actual style.css)",
+      "status": "FAIL",
+      "exitCode": 0,
+      "result": "Schema valid=true; compact text First\\nSecond; preview height 56; firstY 8; secondY 36; whiteSpace pre. Command executed successfully and independent behavioral assertion failed."
+    }
+  ],
+  "verification": [
+    {
+      "command": "pnpm typecheck",
+      "status": "PASS"
+    },
+    {
+      "command": "pnpm check:boundaries",
+      "status": "PASS"
+    },
+    {
+      "command": "pnpm exec openspec validate --all --strict",
+      "status": "PASS"
+    },
+    {
+      "command": "pnpm check:phase-gate",
+      "status": "PASS"
+    },
+    {
+      "command": "standalone shipped-component compact inline-label projection",
+      "status": "FAIL"
+    },
+    {
+      "command": "final accepted pnpm verify / parity / browser / BDD / OpenSpec implementation verification",
+      "status": "PENDING_FINAL_SNAPSHOT",
+      "result": "No final acceptance is asserted by this reviewer."
+    }
+  ],
+  "openSpecVerify": "FAIL",
+  "machineGate": "PASS",
+  "machineGateKind": "safe-audit-only",
+  "parity": "PENDING_FINAL_SNAPSHOT",
+  "archiveAllowed": false,
+  "postconditions": [
+    "POST FAIL is mandatory because a schema-valid rich document violates the normative compact first-row behavior.",
+    "No production or review expectation was weakened, no failure was removed, and no graph authority or previous-phase dependency was edited.",
+    "Full final gates and a distinct fresh read-only POST review remain required after the permanent regression and scoped repair.",
+    "This report approves no archive, merge, sync, next phase or transition."
+  ],
+  "limitations": [
+    "Browser integration gates were not rerun independently to avoid concurrent app-server test collisions.",
+    "Existing L5 parity evidence remains test-double compatible:false; pinned upstream browser adapter is unavailable and no upstream equivalence is asserted.",
+    "OpenSpec implementation verification cannot be PASS while the observed required behavior fails."
+  ]
+}

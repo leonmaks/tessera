@@ -1,0 +1,32 @@
+$ node --require ./scripts/windows-user-info-shim.cjs ./node_modules/vitest/vitest.mjs run tests/unit/workspace-section-context.test.ts
+
+ RUN  v5.0.4 E:/dev/codex/tessera_2
+
+ ❯ tests/unit/workspace-section-context.test.ts (4 tests | 1 failed) 31ms
+   × WS08 both project regions render the same validated canonical projection 20ms
+
+⎯⎯⎯⎯⎯⎯⎯ Failed Tests 1 ⎯⎯⎯⎯⎯⎯⎯
+
+ FAIL  tests/unit/workspace-section-context.test.ts > WS08 both project regions render the same validated canonical projection
+AssertionError: expected '<div data-section="projects" data-gen…' to contain 'Real project'
+
+Expected: "Real project"
+Received: "<div data-section="projects" data-generation="3"></div>"
+
+ ❯ tests/unit/workspace-section-context.test.ts:12:18
+     10|   for (const region of [WORKSPACE_SECTIONS[1].navigator, WORKSPACE_SEC…
+     11|     const html = renderToStaticMarkup(createElement(region, props));
+     12|     expect(html).toContain('Real project'); expect(html).toContain(pro…
+       |                  ^
+     13|     expect(html).toContain('data-generation="3"');
+     14|   }
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/1]⎯
+
+
+ Test Files  1 failed (1)
+      Tests  1 failed | 3 passed (4)
+   Start at  01:00:44
+   Duration  1.51s (import 71%, transform 19%, tests 8%, worker 2%)
+
+[ELIFECYCLE] Test failed. See above for more details.

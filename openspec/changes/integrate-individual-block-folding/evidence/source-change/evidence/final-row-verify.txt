@@ -1,0 +1,39 @@
+
+> tessera@0.1.0 verify C:\Users\NVISEN\.codex\worktrees\block-content-folding\tessera_2
+> pnpm check:boundaries && pnpm check:specs && pnpm check:phase-gate && pnpm typecheck && pnpm test
+
+
+> tessera@0.1.0 check:boundaries C:\Users\NVISEN\.codex\worktrees\block-content-folding\tessera_2
+> node scripts/check-boundaries.mjs
+
+Architecture boundaries: OK
+
+> tessera@0.1.0 check:specs C:\Users\NVISEN\.codex\worktrees\block-content-folding\tessera_2
+> node scripts/check-specs.mjs
+
+Specs: OK (21 capabilities)
+
+> tessera@0.1.0 check:phase-gate C:\Users\NVISEN\.codex\worktrees\block-content-folding\tessera_2
+> node scripts/phase-quality-gate.mjs --audit
+
+MODEL_RECOMMENDATION: implementation=GPT-6 (Codex, frontier model family); test/fix=GPT-6 (Codex, frontier model family); review=GPT-6 (Codex, fresh read-only frontier model family)
+GATE_STATUS: PASS
+
+> tessera@0.1.0 typecheck C:\Users\NVISEN\.codex\worktrees\block-content-folding\tessera_2
+> tsc -p tsconfig.json --noEmit
+
+
+> tessera@0.1.0 test C:\Users\NVISEN\.codex\worktrees\block-content-folding\tessera_2
+> node --require ./scripts/windows-user-info-shim.cjs ./node_modules/vitest/vitest.mjs run
+
+
+ RUN  v5.0.0 C:/Users/NVISEN/.codex/worktrees/block-content-folding/tessera_2
+
+(node:54100) [DEP0190] DeprecationWarning: Passing args to a child process with shell option true can lead to security vulnerabilities, as the arguments are not escaped, only concatenated.
+(Use `node --trace-deprecation ...` to show where the warning was created)
+
+ Test Files  111 passed (111)
+      Tests  472 passed (472)
+   Start at  00:16:56
+   Duration  223.40s (tests 82%, import 14%, transform 3%)
+

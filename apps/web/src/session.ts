@@ -16,6 +16,7 @@ export interface SessionPayload {
   version: 1;
   pageId: string | null;
   collapsed: string[];
+  foldedBlocks?: string[];
   selected: string[];
   maxBlock: string | null;
   scrollY: number;
@@ -40,6 +41,7 @@ export function decodeSession(raw: unknown): SessionPayload | null {
   if (value.version !== 1) return null;
   if (!(value.pageId === null || typeof value.pageId === 'string')) return null;
   if (!isStringArray(value.collapsed) || !isStringArray(value.selected)) return null;
+  if (value.foldedBlocks !== undefined && !isStringArray(value.foldedBlocks)) return null;
   if (!(value.maxBlock === null || typeof value.maxBlock === 'string')) return null;
   const scrollY = value.scrollY;
   if (typeof scrollY !== 'number' || !Number.isFinite(scrollY) || scrollY < 0) return null;
@@ -64,6 +66,7 @@ export function decodeSession(raw: unknown): SessionPayload | null {
     version: 1,
     pageId: value.pageId as string | null,
     collapsed: [...(value.collapsed as string[])],
+    ...(value.foldedBlocks !== undefined ? { foldedBlocks: [...(value.foldedBlocks as string[])] } : {}),
     selected: [...(value.selected as string[])],
     maxBlock: value.maxBlock as string | null,
     scrollY,
@@ -83,6 +86,7 @@ export function filterSession(
     version: payload.version,
     pageId: payload.pageId !== null && live.pages.has(payload.pageId) ? payload.pageId : null,
     collapsed: payload.collapsed.filter(uuid => live.blocks.has(uuid)),
+    ...(payload.foldedBlocks !== undefined ? { foldedBlocks: payload.foldedBlocks.filter(uuid => live.blocks.has(uuid)) } : {}),
     selected: payload.selected.filter(uuid => live.blocks.has(uuid)),
     maxBlock: payload.maxBlock !== null && live.blocks.has(payload.maxBlock) ? payload.maxBlock : null,
     scrollY: payload.scrollY,

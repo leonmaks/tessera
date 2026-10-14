@@ -128,6 +128,7 @@ test.describe(() => {
   test('главная панель никогда не скроллится горизонтально', async ({ page }) => {
     test.setTimeout(120_000);
     await page.goto('/');
+    await page.getByRole('navigation', { name: 'Разделы' }).getByRole('link', { name: 'База знаний', exact: true }).click();
     await page.getByRole('textbox', { name: 'Название новой страницы' }).fill(`Широкий токен ${Date.now()}`);
     await page.getByRole('button', { name: 'Создать страницу' }).click();
     await page.getByRole('button', { name: 'Добавить блок' }).click();
@@ -169,13 +170,13 @@ test.describe(() => {
     await page.mouse.down();
     await page.waitForTimeout(50);
     const grabbed = await sidebarBox(page);
-    expect(Math.abs(grabbed.width - (box.x + box.width / 2)), 'на захвате граница не отпрыгивает').toBeLessThanOrEqual(2);
+    expect(Math.abs(grabbed.x + grabbed.width - (box.x + box.width / 2)), 'на захвате граница не отпрыгивает').toBeLessThanOrEqual(2);
     await page.mouse.move(600, y, { steps: 10 });
     await page.mouse.up();
     await page.waitForTimeout(60);
 
     const released = await sidebarBox(page);
-    expect(Math.abs(released.width - 600), 'после сброса граница ровно под курсором при зуме').toBeLessThanOrEqual(2);
+    expect(Math.abs(released.x + released.width - 600), 'после сброса граница ровно под курсором при зуме').toBeLessThanOrEqual(2);
   });
 
   test('полоса календаря показывает столько месяцев, сколько влезает (S11)', async ({ page }) => {
@@ -242,7 +243,7 @@ test.describe(() => {
         Array.from(document.querySelectorAll('.calendar')).map(c => c.getAttribute('data-journal-month')),
       );
     const dragToMonths = (k: number): Promise<void> =>
-      dragBoundaryTo(page, base.pads + base.border + k * unit + (k - 1) * GAP + SLACK);
+      dragBoundaryTo(page, 48 + base.pads + base.border + k * unit + (k - 1) * GAP + SLACK);
 
     await dragToMonths(2);
     await page.waitForTimeout(80);

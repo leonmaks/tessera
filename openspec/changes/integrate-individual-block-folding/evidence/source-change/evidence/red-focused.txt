@@ -1,0 +1,173 @@
+
+> tessera@0.1.0 test C:\Users\NVISEN\.codex\worktrees\block-content-folding\tessera_2
+> node --require ./scripts/windows-user-info-shim.cjs ./node_modules/vitest/vitest.mjs run "tests/unit/block-content-folding.test.ts" "tests/unit/block-content-view.test.tsx" "tests/unit/session-codec.test.ts" "tests/property/block-content-folding-invariants.test.ts" "tests/property/session-zoom-invariants.test.ts"
+
+
+ RUN  v5.0.0 C:/Users/NVISEN/.codex/worktrees/block-content-folding/tessera_2
+
+ ❯ tests/unit/block-content-folding.test.ts (0 test)
+ ❯ tests/unit/session-codec.test.ts (18 tests | 2 failed) 38ms
+   ❯ individual content preferences in version 1 (2)
+     × round trips and filters own folds separately from the tree 15ms
+     × preserves absence for old sessions and rejects invalid own preferences 2ms
+ ❯ tests/property/block-content-folding-invariants.test.ts (0 test)
+ ❯ tests/unit/block-content-view.test.tsx (0 test)
+ ❯ tests/property/session-zoom-invariants.test.ts (10 tests | 1 failed) 205ms
+   × own fold preferences retain order and filter only deleted UUIDs 15ms
+
+⎯⎯⎯⎯⎯⎯ Failed Suites 3 ⎯⎯⎯⎯⎯⎯⎯
+
+ FAIL  tests/property/block-content-folding-invariants.test.ts [ tests/property/block-content-folding-invariants.test.ts ]
+Error: Cannot find module '../../apps/web/src/block-content-folding.js' imported from C:/Users/NVISEN/.codex/worktrees/block-content-folding/tessera_2/tests/property/block-content-folding-invariants.test.ts
+ ❯ tests/property/block-content-folding-invariants.test.ts:3:1
+      1| import { expect, it } from 'vitest';
+      2| import fc from 'fast-check';
+      3| import { projectBlockContent, contentViewMode, toggleContentFold } fro…
+       | ^
+      4|
+      5| it('arbitrary own toggles preserve children, independent preferences a…
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/6]⎯
+
+ FAIL  tests/unit/block-content-folding.test.ts [ tests/unit/block-content-folding.test.ts ]
+Error: Cannot find module '../../apps/web/src/block-content-folding.js' imported from C:/Users/NVISEN/.codex/worktrees/block-content-folding/tessera_2/tests/unit/block-content-folding.test.ts
+ ❯ tests/unit/block-content-folding.test.ts:2:1
+      1| import { describe, expect, it } from 'vitest';
+      2| import { projectBlockContent, contentViewMode, toggleContentFold } fro…
+       | ^
+      3|
+      4| const doc = (...content: unknown[]) => ({ type: 'doc', schema: 1, cont…
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[2/6]⎯
+
+ FAIL  tests/unit/block-content-view.test.tsx [ tests/unit/block-content-view.test.tsx ]
+Error: Cannot find module '../../apps/web/src/block-content-view.js' imported from C:/Users/NVISEN/.codex/worktrees/block-content-folding/tessera_2/tests/unit/block-content-view.test.tsx
+ ❯ tests/unit/block-content-view.test.tsx:3:1
+      1| import { expect, it } from 'vitest';
+      2| import { renderToString } from 'react-dom/server';
+      3| import { BlockContentView } from '../../apps/web/src/block-content-vie…
+       | ^
+      4| import { projectBlockContent } from '../../apps/web/src/block-content-…
+      5|
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[3/6]⎯
+
+
+⎯⎯⎯⎯⎯⎯⎯ Failed Tests 3 ⎯⎯⎯⎯⎯⎯⎯
+
+ FAIL  tests/property/session-zoom-invariants.test.ts > own fold preferences retain order and filter only deleted UUIDs
+Error: Property failed after 1 tests
+{ seed: -1592776736, path: "0:0", endOnFailure: true }
+Counterexample: [[]]
+Shrunk 1 time(s)
+
+Hint: Enable verbose mode in order to have the list of all failing values encountered during the run
+ ❯ buildError node_modules/.pnpm/fast-check@4.10.0/node_modules/fast-check/lib/fast-check.js:2469:16
+ ❯ throwIfFailed node_modules/.pnpm/fast-check@4.10.0/node_modules/fast-check/lib/fast-check.js:2476:8
+ ❯ reportRunDetails node_modules/.pnpm/fast-check@4.10.0/node_modules/fast-check/lib/fast-check.js:2492:14
+ ❯ Module.assert node_modules/.pnpm/fast-check@4.10.0/node_modules/fast-check/lib/fast-check.js:2662:7
+ ❯ tests/property/session-zoom-invariants.test.ts:192:6
+    190|
+    191| it('own fold preferences retain order and filter only deleted UUIDs', …
+    192|   fc.assert(fc.property(fc.array(fc.string()), values => {
+       |      ^
+    193|     const payload = { version: 1 as const, pageId: null, collapsed: ['…
+    194|     const decoded = decodeSession(JSON.parse(encodeSession(payload)))!;
+
+Caused by: AssertionError: expected { version: 1, pageId: null, …(6) } to deeply equal { version: 1, pageId: null, …(7) }
+
+- Expected
++ Received
+
+@@ -2,11 +2,10 @@
+    "collapsed": [
+      "tree",
+    ],
+    "drafts": [],
+    "focus": null,
+-   "foldedBlocks": [],
+    "maxBlock": null,
+    "pageId": null,
+    "scrollY": 0,
+    "selected": [],
+    "version": 1,
+
+ ❯ tests/property/session-zoom-invariants.test.ts:195:21
+ ❯ Property.predicate node_modules/.pnpm/fast-check@4.10.0/node_modules/fast-check/lib/fast-check.js:1355:99
+ ❯ Property.run node_modules/.pnpm/fast-check@4.10.0/node_modules/fast-check/lib/fast-check.js:1324:24
+ ❯ propertyExecution node_modules/.pnpm/fast-check@4.10.0/node_modules/fast-check/lib/fast-check.js:2549:23
+ ❯ run node_modules/.pnpm/fast-check@4.10.0/node_modules/fast-check/lib/fast-check.js:2639:91
+ ❯ runIt node_modules/.pnpm/fast-check@4.10.0/node_modules/fast-check/lib/fast-check.js:2542:15
+ ❯ check node_modules/.pnpm/fast-check@4.10.0/node_modules/fast-check/lib/fast-check.js:2655:14
+ ❯ Module.assert node_modules/.pnpm/fast-check@4.10.0/node_modules/fast-check/lib/fast-check.js:2660:14
+ ❯ tests/property/session-zoom-invariants.test.ts:192:6
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[4/6]⎯
+
+ FAIL  tests/unit/session-codec.test.ts > individual content preferences in version 1 > round trips and filters own folds separately from the tree
+AssertionError: expected { version: 1, pageId: null, …(6) } to deeply equal { version: 1, pageId: null, …(7) }
+
+- Expected
++ Received
+
+@@ -2,14 +2,10 @@
+    "collapsed": [
+      "parent",
+    ],
+    "drafts": [],
+    "focus": null,
+-   "foldedBlocks": [
+-     "child",
+-     "deleted",
+-   ],
+    "maxBlock": null,
+    "pageId": null,
+    "scrollY": 0,
+    "selected": [],
+    "version": 1,
+
+ ❯ tests/unit/session-codec.test.ts:204:21
+    202|     const payload = { ...minimalPayload(), collapsed: ['parent'], fold…
+    203|     const decoded = decodeSession(JSON.parse(encodeSession(payload)));
+    204|     expect(decoded).toEqual(payload);
+       |                     ^
+    205|     expect(filterSession(decoded!, { pages: new Set(), blocks: new Set…
+    206|   });
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[5/6]⎯
+
+ FAIL  tests/unit/session-codec.test.ts > individual content preferences in version 1 > preserves absence for old sessions and rejects invalid own preferences
+AssertionError: expected { version: 1, pageId: null, …(6) } to be null
+
+- Expected:
+null
+
++ Received:
+{
+  "collapsed": [],
+  "drafts": [],
+  "focus": null,
+  "maxBlock": null,
+  "pageId": null,
+  "scrollY": 0,
+  "selected": [],
+  "version": 1,
+}
+
+ ❯ tests/unit/session-codec.test.ts:209:71
+    207|   it('preserves absence for old sessions and rejects invalid own prefe…
+    208|     expect(decodeSession(minimalPayload())).toEqual(minimalPayload());
+    209|     expect(decodeSession({ ...minimalPayload(), foldedBlocks: [1] })).…
+       |                                                                       ^
+    210|     expect(decodeSession({ ...minimalPayload(), foldedBlocks: 'child' …
+    211|   });
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[6/6]⎯
+
+
+ Test Files  5 failed (5)
+      Tests  3 failed | 25 passed (28)
+   Start at  22:17:33
+   Duration  1.17s (transform 42%, tests 35%, import 17%, worker 6%)
+
+ ELIFECYCLE  Test failed. See above for more details.

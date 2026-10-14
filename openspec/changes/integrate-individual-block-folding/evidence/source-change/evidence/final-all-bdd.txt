@@ -1,0 +1,26 @@
+
+> tessera@0.1.0 test:bdd C:\Users\NVISEN\.codex\worktrees\block-content-folding\tessera_2
+> node --require ./scripts/windows-user-info-shim.cjs --import tsx ./node_modules/@cucumber/cucumber/bin/cucumber.js --config cucumber.mjs
+
+[plugin builtin:vite-reporter] 
+(!) Some chunks are larger than 500 kB after minification. Consider:
+- Using dynamic import() to code-split the application
+- Use build.rolldownOptions.output.codeSplitting to improve chunking: https://rolldown.rs/reference/OutputOptions.codeSplitting
+- Adjust chunk size limit for this warning via build.chunkSizeWarningLimit.
+
+Failed scenarios:
+  1) The portable launcher relocates profile and graph into the deployment folder # tests\bdd\features\desktop-cli-runtime.feature:66
+       When the Linux portable launcher starts from that folder # tests\bdd\steps\portable-desktop.steps.ts:72
+           Error: fail-first: no POSIX shell is resolvable (Git usr/bin/sh.exe or sh on PATH), so deploy/Tessera.sh cannot be exercised
+               at posixShell (C:\Users\NVISEN\.codex\worktrees\block-content-folding\tessera_2\tests\bdd\steps\portable-desktop.steps.ts:31:9)
+               at ParityWorld.<anonymous> (C:\Users\NVISEN\.codex\worktrees\block-content-folding\tessera_2\tests\bdd\steps\portable-desktop.steps.ts:74:25)
+  2) A missing runtime directory is refused with a non-zero exit # tests\bdd\features\desktop-cli-runtime.feature:78
+       When the Linux portable launcher starts from that folder # tests\bdd\steps\portable-desktop.steps.ts:72
+           Error: fail-first: no POSIX shell is resolvable (Git usr/bin/sh.exe or sh on PATH), so deploy/Tessera.sh cannot be exercised
+               at posixShell (C:\Users\NVISEN\.codex\worktrees\block-content-folding\tessera_2\tests\bdd\steps\portable-desktop.steps.ts:31:9)
+               at ParityWorld.<anonymous> (C:\Users\NVISEN\.codex\worktrees\block-content-folding\tessera_2\tests\bdd\steps\portable-desktop.steps.ts:74:25)
+
+190 scenarios (188 passed, 2 failed)
+836 steps (831 passed, 3 skipped, 2 failed)
+7m 1.103s (7m 0.751s executing your code)
+ ELIFECYCLE  Command failed with exit code 1.

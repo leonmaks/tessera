@@ -73,6 +73,7 @@ const activateAtCharacter = async (page: import('@playwright/test').Page, uuid: 
 
 async function openPage(page: import('@playwright/test').Page, title: string) {
   await page.goto('/');
+  await page.getByRole('navigation', { name: 'Разделы' }).getByRole('link', { name: 'База знаний', exact: true }).click();
   await page.getByRole('textbox', { name: 'Название новой страницы' }).fill(title);
   await page.getByRole('button', { name: 'Создать страницу' }).click();
   await page.getByRole('button', { name: 'Добавить блок' }).click();
@@ -189,6 +190,7 @@ test('caret-reset: a hard break typed inside the block keeps the caret at the ca
 // person typing — not by the 2 s reload publish, not by a save badge flip, not by another block's commit.
 async function openTodayWithBlock(page: import('@playwright/test').Page) {
   await page.goto('/');
+  await page.getByRole('navigation', { name: 'Разделы' }).getByRole('link', { name: 'Журнал', exact: true }).click();
   await page.getByRole('button', { name: 'Открыть сегодняшний день' }).click();
   const iso = (() => { const d = new Date(); return `${d.getFullYear()}-${String(d.getMonth() + 1).padStart(2, '0')}-${String(d.getDate()).padStart(2, '0')}`; })();
   await expect.poll(() => page.locator('[data-journal-date]').getAttribute('data-journal-date'), { timeout: 10_000 }).toBe(iso);

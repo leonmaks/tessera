@@ -1,0 +1,154 @@
+<div id="tessera-content-folding-prototype" class="viz-dotted-background">
+  <div class="fp-stage" aria-label="Прототип индивидуального сворачивания содержимого Tessera">
+    <div class="fp-heading"><span class="fp-brand">TESSERA</span><span>Содержимое блока</span></div>
+    <div class="fp-examples"></div>
+    <div class="fp-announcement" aria-live="polite"></div>
+  </div>
+</div>
+<style>
+  #tessera-content-folding-prototype { padding: 16px 0; }
+  #tessera-content-folding-prototype .fp-stage {
+    --fp-bg: light-dark(#f7f8fa, #202226);
+    --fp-surface: light-dark(#ffffff, #292c31);
+    --fp-text: light-dark(#252a32, #e5e7eb);
+    --fp-secondary: light-dark(#58616d, #afb6c1);
+    --fp-line: light-dark(#d9dee5, #464b54);
+    --fp-hover: light-dark(#edf0f4, #3b414b);
+    --fp-link: light-dark(#245da0, #94bcf0);
+    --fp-code: light-dark(#edf0f4, #353b43);
+    color: var(--fp-text); font-family: 'Segoe UI', system-ui, sans-serif;
+    font-size: 14px; line-height: 1.55; width: 100%; max-width: 736px; margin: 0 auto;
+    text-align: left;
+  }
+  #tessera-content-folding-prototype .fp-heading { display: flex; gap: 12px; align-items: center; padding: 0 104px 16px 4px; font-weight: 500; }
+  #tessera-content-folding-prototype .fp-brand { color: var(--fp-secondary); font-size: 12px; letter-spacing: 2px; }
+  #tessera-content-folding-prototype .fp-case { margin-bottom: 24px; }
+  #tessera-content-folding-prototype .fp-case-title { display: flex; gap: 10px; align-items: baseline; margin: 0 4px 10px; flex-wrap: wrap; }
+  #tessera-content-folding-prototype .fp-case-title h3 { font: 500 14px/1.55 'Segoe UI', system-ui, sans-serif; margin: 0; color: var(--fp-text); }
+  #tessera-content-folding-prototype .fp-detail { color: var(--fp-secondary); font-size: 12px; }
+  #tessera-content-folding-prototype .fp-pair { display: grid; grid-template-columns: minmax(0,1fr) minmax(0,1fr); gap: 14px; align-items: start; }
+  #tessera-content-folding-prototype .fp-sample { min-width: 0; background: var(--fp-bg); border: 1px solid var(--fp-line); border-radius: 9px; padding: 12px; }
+  #tessera-content-folding-prototype .fp-state { display: flex; align-items: center; justify-content: space-between; flex-wrap: wrap; gap: 4px; margin-bottom: 10px; font-size: 12px; color: var(--fp-secondary); }
+  #tessera-content-folding-prototype .fp-state strong { font-weight: 500; color: var(--fp-text); }
+  #tessera-content-folding-prototype .fp-node { min-width: 0; }
+  #tessera-content-folding-prototype .fp-own { position: relative; display: flex; align-items: flex-start; min-width: 0; padding: 8px 10px; gap: 6px; border: 1px solid var(--fp-line); border-radius: 6px; background: var(--fp-surface); }
+  #tessera-content-folding-prototype .fp-value { flex: 1; min-width: 0; overflow-wrap: anywhere; }
+  #tessera-content-folding-prototype .fp-value p { margin: 0 0 9px; }
+  #tessera-content-folding-prototype .fp-value p:last-child { margin-bottom: 0; }
+  #tessera-content-folding-prototype .fp-value ul { padding-left: 18px; margin: 9px 0 0; }
+  #tessera-content-folding-prototype .fp-value li { margin: 5px 0; }
+  #tessera-content-folding-prototype .fp-value strong { font-weight: 500; }
+  #tessera-content-folding-prototype .fp-value code { background: var(--fp-code); color: var(--fp-text); padding: 1px 4px; border-radius: 3px; font: 12px/1.55 Consolas, monospace; }
+  #tessera-content-folding-prototype .fp-preview { white-space: nowrap; overflow: hidden; text-overflow: clip; }
+  #tessera-content-folding-prototype .fp-toggle { appearance: none; flex: 0 0 28px; width: 28px; height: 28px; display: grid; place-items: center; padding: 0; margin: -3px -4px -3px 0; border: 1px solid var(--fp-line); border-radius: 5px; color: var(--fp-text); background: var(--fp-bg); }
+  #tessera-content-folding-prototype .fp-toggle:hover { background: var(--fp-hover); }
+  #tessera-content-folding-prototype .fp-toggle[hidden] { display: none; }
+  #tessera-content-folding-prototype .fp-probe strong { font-weight: 500; }
+  #tessera-content-folding-prototype .fp-toggle svg { width: 16px; height: 16px; }
+  #tessera-content-folding-prototype .fp-probe { position: absolute; inset: 0; overflow: hidden; visibility: hidden; pointer-events: none; }
+  #tessera-content-folding-prototype .fp-probe span { display: inline-block; white-space: nowrap; }
+  #tessera-content-folding-prototype .fp-children { margin: 10px 0 0 10px; border-left: 1px solid var(--fp-line); padding-left: 12px; display: grid; gap: 10px; }
+  #tessera-content-folding-prototype .fp-children[hidden] { display: none; }
+  #tessera-content-folding-prototype .fp-node-label { font-size: 12px; color: var(--fp-secondary); margin: 0 0 5px 2px; }
+  #tessera-content-folding-prototype .fp-announcement { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); }
+  @media (max-width: 580px) { #tessera-content-folding-prototype .fp-pair { grid-template-columns: minmax(0,1fr); } }
+  @media (pointer: coarse) { #tessera-content-folding-prototype .fp-toggle { width: 44px; height: 44px; flex-basis: 44px; margin-top: -8px; margin-bottom: -8px; } }
+</style>
+<script>
+(() => {
+  const root = document.getElementById('tessera-content-folding-prototype');
+  const examples = root.querySelector('.fp-examples');
+  const announcement = root.querySelector('.fp-announcement');
+  const design = { indicator: 'Стрелка вниз', spacing: 12 };
+  const cases = [
+    { id: 'short', title: 'Короткая строка', detail: 'Полностью помещается', node: { id: 'short', label: 'Статус', first: 'В работе', body: '<p>В работе</p>', tail: false } },
+    { id: 'long', title: 'Длинная строка', detail: 'Один абзац без явных переносов', node: { id: 'long', label: 'Назначение', first: 'Сервис принимает обращения клиентов, проверяет данные и передаёт подтверждённые заявки в систему обработки.', body: '<p>Сервис принимает обращения клиентов, проверяет данные и передаёт подтверждённые заявки в систему обработки.</p>', tail: false } },
+    { id: 'multi', title: 'Многострочный блок', detail: 'Абзацы и форматированный список', node: { id: 'multi', label: 'Описание процесса', first: '<strong>Обработка заявки</strong> начинается с проверки.', body: '<p><strong>Обработка заявки</strong> начинается с проверки.</p><p>После проверки сервис выполняет два шага:</p><ul><li>Сохраняет результат в <code>request.status</code>.</li><li>Отправляет уведомление <em>ответственному сотруднику</em>.</li></ul>', tail: true } },
+    { id: 'nested', title: 'Вложенные блоки', detail: 'Сворачивается текст родителя · дети видимы', node: { id: 'parent', label: 'Родитель · Платформа', first: '<strong>Платформа обработки заявок</strong>', body: '<p><strong>Платформа обработки заявок</strong></p><p>Объединяет приём обращений, проверку данных и уведомления. Каждый сервис описан отдельным вложенным блоком.</p>', tail: true, children: [
+      { id: 'owner', label: 'Дочерний блок · Владелец', first: 'Команда платформы', body: '<p>Команда платформы</p>', tail: false },
+      { id: 'service', label: 'Дочерний блок · Сервис', first: '<strong>Приём обращений</strong>', body: '<p><strong>Приём обращений</strong></p><p>Проверяет обязательные поля и формирует новую заявку.</p><p>Повторные обращения связываются с исходной заявкой.</p>', tail: true, defaultExpanded: true, children: [
+        { id: 'channel', label: 'Вложенный блок · Канал', first: 'Обращения поступают из личного кабинета клиента и корпоративного портала поддержки.', body: '<p>Обращения поступают из личного кабинета клиента и корпоративного портала поддержки.</p>', tail: false }
+      ] },
+      { id: 'notification', label: 'Дочерний блок · Уведомления', first: '<strong>Отправка уведомлений</strong>', body: '<p><strong>Отправка уведомлений</strong></p><p>Отправляет клиенту подтверждение, а сотруднику — новую задачу.</p>', tail: true }
+    ] } },
+    { id: 'short-parent-case', title: 'Короткий родитель с детьми', detail: 'Содержимое помещается · новая кнопка не нужна', node: { id: 'short-parent', label: 'Родитель · Раздел', first: '<strong>Интеграции</strong>', body: '<p><strong>Интеграции</strong></p>', tail: false, children: [
+      { id: 'transport', label: 'Дочерний блок · Протокол', first: 'HTTPS', body: '<p>HTTPS</p>', tail: false },
+      { id: 'checks', label: 'Дочерний блок · Проверки', first: '<strong>Проверка соединения</strong>', body: '<p><strong>Проверка соединения</strong></p><ul><li>Сертификат действителен.</li><li>Сервис отвечает на запрос.</li></ul>', tail: true, defaultExpanded: true },
+      { id: 'retry', label: 'Дочерний блок · Повтор', first: '<strong>Повторная отправка</strong>', body: '<p><strong>Повторная отправка</strong></p><p>При временной ошибке запрос отправляется повторно после паузы.</p>', tail: true }
+    ] } }
+  ];
+  const states = {};
+  cases.forEach(c => ['compact', 'full'].forEach(side => {
+    const visit = (node, isRoot) => { states[side + '-' + node.id] = isRoot ? side === 'full' : node.defaultExpanded === true; (node.children || []).forEach(child => visit(child, false)); };
+    visit(c.node, true);
+  }));
+  function restore(saved) {
+    if (!saved || !saved.privateContent || saved.privateContent.version !== 'content-only-v1' || !saved.privateContent.expanded) return;
+    Object.entries(saved.privateContent.expanded).forEach(([key, value]) => { if (Object.hasOwn(states, key) && typeof value === 'boolean') states[key] = value; });
+  }
+  restore(window.openai && window.openai.widgetState);
+  function nodeMarkup(node, side, isRoot) {
+    const key = side + '-' + node.id;
+    return '<div class="fp-node" data-key="' + key + '" data-tail="' + node.tail + '"><div class="fp-node-label">' + node.label + '</div><div class="fp-own"><div class="fp-value" id="fp-value-' + key + '"></div><button type="button" class="fp-toggle cursor-interaction" aria-controls="fp-value-' + key + '" hidden></button><div class="fp-probe" aria-hidden="true"><span>' + node.first + '</span></div></div>' + (node.children ? '<div class="fp-children" id="fp-children-' + key + '">' + node.children.map(child => nodeMarkup(child, side, false)).join('') + '</div>' : '') + '</div>';
+  }
+  examples.innerHTML = cases.map(c => '<section class="fp-case" aria-label="' + c.title + '"><div class="fp-case-title"><h3>' + c.title + '</h3><span class="fp-detail">' + c.detail + '</span></div><div class="fp-pair">' + ['compact', 'full'].map(side => '<div class="fp-sample" data-root="' + side + '-' + c.node.id + '"><div class="fp-state"><span>' + (side === 'compact' ? 'Исходно компактный' : 'Исходно полный') + '</span><strong></strong></div>' + nodeMarkup(c.node, side, true) + '</div>').join('') + '</div></section>').join('');
+  const lookup = {};
+  cases.forEach(c => ['compact', 'full'].forEach(side => {
+    const visit = node => { lookup[side + '-' + node.id] = node; (node.children || []).forEach(visit); };
+    visit(c.node);
+  }));
+  function render() {
+    root.querySelectorAll('.fp-own').forEach(el => { el.style.paddingLeft = design.spacing + 'px'; el.style.paddingRight = design.spacing + 'px'; });
+    root.querySelectorAll('.fp-node').forEach(element => {
+      const key = element.dataset.key, node = lookup[key];
+      const own = element.querySelector('.fp-own');
+      if (!own.getClientRects().length) return;
+      const value = own.querySelector('.fp-value');
+      const button = own.querySelector('.fp-toggle');
+      const naturalWidth = own.querySelector('.fp-probe span').getBoundingClientRect().width;
+      const availableWidth = own.clientWidth - 2 * design.spacing;
+      const collapsible = node.tail || naturalWidth > availableWidth + 1;
+      const expanded = !collapsible || states[key];
+      value.innerHTML = expanded ? node.body : node.first;
+      value.classList.toggle('fp-preview', !expanded);
+      button.hidden = !collapsible;
+      if (collapsible) {
+        const action = expanded ? 'Свернуть содержимое' : (node.tail ? 'Развернуть содержимое' : 'Показать строку полностью');
+        button.setAttribute('aria-label', action + ': ' + node.label);
+        button.setAttribute('aria-expanded', String(expanded));
+        button.setAttribute('data-tooltip', action);
+        const icon = expanded ? 'chevron-up' : (node.tail ? 'chevron-down' : 'arrow-right');
+        button.innerHTML = '<i data-lucide="' + icon + '" aria-hidden="true"></i>';
+      }
+      const sample = element.closest('.fp-sample');
+      if (sample.dataset.root === key) sample.querySelector('.fp-state strong').textContent = !collapsible ? 'Без сворачивания' : (expanded ? 'Развёрнут' : 'Свёрнут');
+    });
+    if (globalThis.lucide) lucide.createIcons({ attrs: { width: 16, height: 16 } });
+  }
+  function save() {
+    if (window.openai && window.openai.setWidgetState) window.openai.setWidgetState({ modelContent: { prototype: 'Tessera: сворачивается только содержимое блока, дети остаются видимыми', indicator: design.indicator }, privateContent: { version: 'content-only-v1', expanded: { ...states } } }).catch(() => {});
+  }
+  function toggle(button) {
+    const key = button.closest('.fp-node').dataset.key;
+    states[key] = !states[key];
+    render();
+    button.focus({ preventScroll: true });
+    announcement.textContent = lookup[key].label + ': ' + (states[key] ? 'блок развёрнут' : 'блок свёрнут') + (lookup[key].children ? ', дочерние блоки остаются видимыми' : '');
+    save();
+  }
+  root.addEventListener('click', event => { const button = event.target.closest('.fp-toggle'); if (button && root.contains(button)) toggle(button); });
+  root.addEventListener('keydown', event => {
+    if (event.ctrlKey && event.shiftKey && event.code === 'Space') {
+      const button = event.target.closest('.fp-toggle');
+      if (button && !button.hidden) { event.preventDefault(); toggle(button); }
+    }
+  });
+  window.addEventListener('openai:set_globals', event => { const globals = event.detail && event.detail.globals; if (globals && globals.widgetState) { restore(globals.widgetState); render(); } });
+  render();
+  let lastWidth = root.getBoundingClientRect().width;
+  const observer = new ResizeObserver(() => { const width = root.getBoundingClientRect().width; if (Math.abs(width - lastWidth) > 0.5) { lastWidth = width; render(); } });
+  observer.observe(root);
+  if (document.fonts && document.fonts.ready) document.fonts.ready.then(render);
+
+})();
+</script>

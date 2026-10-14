@@ -1,0 +1,99 @@
+$ node --require ./scripts/windows-user-info-shim.cjs --import tsx ./node_modules/@cucumber/cucumber/bin/cucumber.js --config cucumber.mjs --tags @workspace-sections
+
+Failed scenarios:
+  1) WS08 Project provider supplies a coherent layout # tests\bdd\features\workspace-sections.feature:60
+       When workspace action: I select Projects # tests\bdd\steps\workspace-sections.steps.ts:44
+           Error [ERR_PACKAGE_PATH_NOT_EXPORTED]: Package subpath './vitest.mjs' is not defined by "exports" in E:\dev\codex\tessera_2\node_modules\vitest\package.json
+               at exportsNotFound (node:internal/modules/esm/resolve:314:10)
+               at packageExportsResolve (node:internal/modules/esm/resolve:662:9)
+               at resolveExports (node:internal/modules/cjs/loader:707:36)
+               at Module._findPath (node:internal/modules/cjs/loader:774:31)
+               at node:internal/modules/cjs/loader:1502:27
+               at nextResolveSimple (E:\dev\codex\tessera_2\node_modules\.pnpm\tsx@4.23.15\node_modules\tsx\dist\register-B1c7OH6V.cjs:23:1010)
+               at E:\dev\codex\tessera_2\node_modules\.pnpm\tsx@4.23.15\node_modules\tsx\dist\register-B1c7OH6V.cjs:22:4512
+               at E:\dev\codex\tessera_2\node_modules\.pnpm\tsx@4.23.15\node_modules\tsx\dist\register-B1c7OH6V.cjs:22:2830
+               at resolveTsPaths (E:\dev\codex\tessera_2\node_modules\.pnpm\tsx@4.23.15\node_modules\tsx\dist\register-B1c7OH6V.cjs:23:762)
+               at E:\dev\codex\tessera_2\node_modules\.pnpm\tsx@4.23.15\node_modules\tsx\dist\register-B1c7OH6V.cjs:23:1203
+  2) WS10 Late previous-section result is ignored # tests\bdd\features\workspace-sections.feature:74
+       When workspace action: the delayed Journal response arrives # tests\bdd\steps\workspace-sections.steps.ts:44
+           Error [ERR_PACKAGE_PATH_NOT_EXPORTED]: Package subpath './vitest.mjs' is not defined by "exports" in E:\dev\codex\tessera_2\node_modules\vitest\package.json
+               at exportsNotFound (node:internal/modules/esm/resolve:314:10)
+               at packageExportsResolve (node:internal/modules/esm/resolve:662:9)
+               at resolveExports (node:internal/modules/cjs/loader:707:36)
+               at Module._findPath (node:internal/modules/cjs/loader:774:31)
+               at node:internal/modules/cjs/loader:1502:27
+               at nextResolveSimple (E:\dev\codex\tessera_2\node_modules\.pnpm\tsx@4.23.15\node_modules\tsx\dist\register-B1c7OH6V.cjs:23:1010)
+               at E:\dev\codex\tessera_2\node_modules\.pnpm\tsx@4.23.15\node_modules\tsx\dist\register-B1c7OH6V.cjs:22:4512
+               at E:\dev\codex\tessera_2\node_modules\.pnpm\tsx@4.23.15\node_modules\tsx\dist\register-B1c7OH6V.cjs:22:2830
+               at resolveTsPaths (E:\dev\codex\tessera_2\node_modules\.pnpm\tsx@4.23.15\node_modules\tsx\dist\register-B1c7OH6V.cjs:23:762)
+               at E:\dev\codex\tessera_2\node_modules\.pnpm\tsx@4.23.15\node_modules\tsx\dist\register-B1c7OH6V.cjs:23:1203
+  3) WS13 Stale save is retried from an authoritative revision # tests\bdd\features\workspace-sections.feature:98
+       When workspace action: I explicitly retry saving # tests\bdd\steps\workspace-sections.steps.ts:44
+           Error [ERR_PACKAGE_PATH_NOT_EXPORTED]: Package subpath './vitest.mjs' is not defined by "exports" in E:\dev\codex\tessera_2\node_modules\vitest\package.json
+               at exportsNotFound (node:internal/modules/esm/resolve:314:10)
+               at packageExportsResolve (node:internal/modules/esm/resolve:662:9)
+               at resolveExports (node:internal/modules/cjs/loader:707:36)
+               at Module._findPath (node:internal/modules/cjs/loader:774:31)
+               at node:internal/modules/cjs/loader:1502:27
+               at nextResolveSimple (E:\dev\codex\tessera_2\node_modules\.pnpm\tsx@4.23.15\node_modules\tsx\dist\register-B1c7OH6V.cjs:23:1010)
+               at E:\dev\codex\tessera_2\node_modules\.pnpm\tsx@4.23.15\node_modules\tsx\dist\register-B1c7OH6V.cjs:22:4512
+               at E:\dev\codex\tessera_2\node_modules\.pnpm\tsx@4.23.15\node_modules\tsx\dist\register-B1c7OH6V.cjs:22:2830
+               at resolveTsPaths (E:\dev\codex\tessera_2\node_modules\.pnpm\tsx@4.23.15\node_modules\tsx\dist\register-B1c7OH6V.cjs:23:762)
+               at E:\dev\codex\tessera_2\node_modules\.pnpm\tsx@4.23.15\node_modules\tsx\dist\register-B1c7OH6V.cjs:23:1203
+  4) WS14 Rapid choices commit once and show the latest target # tests\bdd\features\workspace-sections.feature:106
+       When workspace action: I request Projects and then Knowledge Base # tests\bdd\steps\workspace-sections.steps.ts:44
+           Error [ERR_PACKAGE_PATH_NOT_EXPORTED]: Package subpath './vitest.mjs' is not defined by "exports" in E:\dev\codex\tessera_2\node_modules\vitest\package.json
+               at exportsNotFound (node:internal/modules/esm/resolve:314:10)
+               at packageExportsResolve (node:internal/modules/esm/resolve:662:9)
+               at resolveExports (node:internal/modules/cjs/loader:707:36)
+               at Module._findPath (node:internal/modules/cjs/loader:774:31)
+               at node:internal/modules/cjs/loader:1502:27
+               at nextResolveSimple (E:\dev\codex\tessera_2\node_modules\.pnpm\tsx@4.23.15\node_modules\tsx\dist\register-B1c7OH6V.cjs:23:1010)
+               at E:\dev\codex\tessera_2\node_modules\.pnpm\tsx@4.23.15\node_modules\tsx\dist\register-B1c7OH6V.cjs:22:4512
+               at E:\dev\codex\tessera_2\node_modules\.pnpm\tsx@4.23.15\node_modules\tsx\dist\register-B1c7OH6V.cjs:22:2830
+               at resolveTsPaths (E:\dev\codex\tessera_2\node_modules\.pnpm\tsx@4.23.15\node_modules\tsx\dist\register-B1c7OH6V.cjs:23:762)
+               at E:\dev\codex\tessera_2\node_modules\.pnpm\tsx@4.23.15\node_modules\tsx\dist\register-B1c7OH6V.cjs:23:1203
+  5) WS25 Bad preferences cannot break the shell # tests\bdd\features\workspace-sections.feature:189
+       When workspace action: I start the application # tests\bdd\steps\workspace-sections.steps.ts:44
+           Error [ERR_PACKAGE_PATH_NOT_EXPORTED]: Package subpath './vitest.mjs' is not defined by "exports" in E:\dev\codex\tessera_2\node_modules\vitest\package.json
+               at exportsNotFound (node:internal/modules/esm/resolve:314:10)
+               at packageExportsResolve (node:internal/modules/esm/resolve:662:9)
+               at resolveExports (node:internal/modules/cjs/loader:707:36)
+               at Module._findPath (node:internal/modules/cjs/loader:774:31)
+               at node:internal/modules/cjs/loader:1502:27
+               at nextResolveSimple (E:\dev\codex\tessera_2\node_modules\.pnpm\tsx@4.23.15\node_modules\tsx\dist\register-B1c7OH6V.cjs:23:1010)
+               at E:\dev\codex\tessera_2\node_modules\.pnpm\tsx@4.23.15\node_modules\tsx\dist\register-B1c7OH6V.cjs:22:4512
+               at E:\dev\codex\tessera_2\node_modules\.pnpm\tsx@4.23.15\node_modules\tsx\dist\register-B1c7OH6V.cjs:22:2830
+               at resolveTsPaths (E:\dev\codex\tessera_2\node_modules\.pnpm\tsx@4.23.15\node_modules\tsx\dist\register-B1c7OH6V.cjs:23:762)
+               at E:\dev\codex\tessera_2\node_modules\.pnpm\tsx@4.23.15\node_modules\tsx\dist\register-B1c7OH6V.cjs:23:1203
+  6) WS26 Remembered deleted entity falls back safely # tests\bdd\features\workspace-sections.feature:195
+       When workspace action: I select Knowledge Base without a direct deep link # tests\bdd\steps\workspace-sections.steps.ts:44
+           Error [ERR_PACKAGE_PATH_NOT_EXPORTED]: Package subpath './vitest.mjs' is not defined by "exports" in E:\dev\codex\tessera_2\node_modules\vitest\package.json
+               at exportsNotFound (node:internal/modules/esm/resolve:314:10)
+               at packageExportsResolve (node:internal/modules/esm/resolve:662:9)
+               at resolveExports (node:internal/modules/cjs/loader:707:36)
+               at Module._findPath (node:internal/modules/cjs/loader:774:31)
+               at node:internal/modules/cjs/loader:1502:27
+               at nextResolveSimple (E:\dev\codex\tessera_2\node_modules\.pnpm\tsx@4.23.15\node_modules\tsx\dist\register-B1c7OH6V.cjs:23:1010)
+               at E:\dev\codex\tessera_2\node_modules\.pnpm\tsx@4.23.15\node_modules\tsx\dist\register-B1c7OH6V.cjs:22:4512
+               at E:\dev\codex\tessera_2\node_modules\.pnpm\tsx@4.23.15\node_modules\tsx\dist\register-B1c7OH6V.cjs:22:2830
+               at resolveTsPaths (E:\dev\codex\tessera_2\node_modules\.pnpm\tsx@4.23.15\node_modules\tsx\dist\register-B1c7OH6V.cjs:23:762)
+               at E:\dev\codex\tessera_2\node_modules\.pnpm\tsx@4.23.15\node_modules\tsx\dist\register-B1c7OH6V.cjs:23:1203
+  7) WS27 Optional storage failure is not a save acknowledgement # tests\bdd\features\workspace-sections.feature:201
+       When workspace action: I perform a clean section transition # tests\bdd\steps\workspace-sections.steps.ts:44
+           Error [ERR_PACKAGE_PATH_NOT_EXPORTED]: Package subpath './vitest.mjs' is not defined by "exports" in E:\dev\codex\tessera_2\node_modules\vitest\package.json
+               at exportsNotFound (node:internal/modules/esm/resolve:314:10)
+               at packageExportsResolve (node:internal/modules/esm/resolve:662:9)
+               at resolveExports (node:internal/modules/cjs/loader:707:36)
+               at Module._findPath (node:internal/modules/cjs/loader:774:31)
+               at node:internal/modules/cjs/loader:1502:27
+               at nextResolveSimple (E:\dev\codex\tessera_2\node_modules\.pnpm\tsx@4.23.15\node_modules\tsx\dist\register-B1c7OH6V.cjs:23:1010)
+               at E:\dev\codex\tessera_2\node_modules\.pnpm\tsx@4.23.15\node_modules\tsx\dist\register-B1c7OH6V.cjs:22:4512
+               at E:\dev\codex\tessera_2\node_modules\.pnpm\tsx@4.23.15\node_modules\tsx\dist\register-B1c7OH6V.cjs:22:2830
+               at resolveTsPaths (E:\dev\codex\tessera_2\node_modules\.pnpm\tsx@4.23.15\node_modules\tsx\dist\register-B1c7OH6V.cjs:23:762)
+               at E:\dev\codex\tessera_2\node_modules\.pnpm\tsx@4.23.15\node_modules\tsx\dist\register-B1c7OH6V.cjs:23:1203
+
+44 scenarios (37 passed, 7 failed)
+225 steps (207 passed, 11 skipped, 7 failed)
+3m 42.594s (3m 42.519s executing your code)
+[ELIFECYCLE] Command failed with exit code 1.

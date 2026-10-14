@@ -30,6 +30,7 @@ async function cleanup(app: App) {
 
 async function seed(app: App) {
   const page = await app.firstWindow();
+  await page.getByRole('navigation', { name: 'Разделы' }).getByRole('link', { name: 'База знаний', exact: true }).click();
   await page.getByRole('textbox', { name: 'Название новой страницы' }).fill('Desktop');
   await page.getByRole('button', { name: 'Создать страницу' }).click();
   await page.getByRole('button', { name: 'Добавить блок' }).click();
@@ -118,6 +119,7 @@ test('session: corrupt window.json falls back to defaults without dialogs', asyn
     expect(bounds.height).toBe(850);
     await expect(page.getByRole('alert')).toHaveCount(0);
     await awaitSaved(page, { timeout: 20_000 });
+    await page.getByRole('navigation', { name: 'Разделы' }).getByRole('link', { name: 'База знаний', exact: true }).click();
     await expect(page.getByRole('textbox', { name: 'Название новой страницы' })).toBeEditable();
   } finally { await cleanup(app); }
 });

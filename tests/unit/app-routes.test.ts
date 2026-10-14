@@ -14,6 +14,15 @@ import * as domain from '../../packages/domain/src/index.js';
 
 const uuid = '018f3c2e-7b9a-7a51-9c6f-4f7bd2f3c1aa';
 
+it('WS18 admits only the two literal workspace roots', () => {
+  expect(parseRoute('/projects')).toEqual({ kind: 'projects-index' });
+  expect(parseRoute('/knowledge')).toEqual({ kind: 'knowledge-index' });
+  expect(parseRoute('/projects/')).toEqual({ kind: 'projects-index' });
+  for (const path of ['/Projects', '/projects/extra', '/projects%2f', '/knowledge?x=1', '//knowledge']) {
+    expect(parseRoute(path)).toBeUndefined(); expect(isFirstPartyPath(path)).toBe(false);
+  }
+});
+
 it('parses the canonical journal day address and serializes exactly the same path', () => {
   expect(parseRoute('/journal/2026-10-26')).toEqual({ kind: 'journal-day', date: '2026-10-26' });
   expect(hrefFor({ kind: 'journal-day', date: '2026-10-26' })).toBe('/journal/2026-10-26');

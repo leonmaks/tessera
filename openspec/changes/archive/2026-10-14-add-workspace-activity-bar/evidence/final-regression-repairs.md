@@ -1,0 +1,31 @@
+# Final regression repairs
+
+## Fixture corrections
+
+Existing desktop ownership/corrupt-window fixtures enter Knowledge Base to inspect ordinary pages. Existing search/navigation locators are scoped to `.sidebar`, preserving exact result counts and graph assertions now that the activity bar adds a navigation landmark. The first ownership correction exposed that landmark ambiguity; the second addresses its root cause rather than broadening matching.
+
+New desktop root tests await the initial activity bar before `page.goto`, avoiding a race against Electron's startup `loadURL`. Literal roots and reloads remain asserted. Packaged tests require the newly generated portable bundle, not the previous release output. Initial desktop failures/cancelled runs remain diagnostic; the focused corrections pass.
+
+## Durable draft and repeated pass
+
+Durable retention initially changed the existing repeated-pass contract: a new editing pass inherited an older unacknowledged ending. `web-final2.log` records the unchanged assertion failure. Ephemeral ending identity/generation metadata now controls presentation only; the document stays in the same `pending`/session carrier until ack. The regression additionally asserts pagehide preserves the older document before reactivation; existing newer-draft assertions are untouched. `green-pass-generation2.log` passes six related checks. The first focused attempt caught a missing undefined guard during the edit; its failed log is diagnostic, not acceptance.
+
+The retained empty-parent Escape case found missing paragraph content in the main read-only formatting probe (`web-final3.log`). Its empty-array fallback is view-only; `green-empty-parent-render.log` passes the original parent/child assertions.
+
+## Explicit acknowledgement and rendered context
+
+The full browser run `web-final4.log` found four regressions. Journal fixtures now enter Journal before locating its calendar and observe the committed region revision instead of a removed mixed-navigator Pages counter; the calendar/date assertions remain intact. A unit RED pins the rendered revision attribute. WS32 now awaits its seeded sidebar entry and page title before scrolling; the first wait used a name without the existing decorative prefix, diagnosed from the accessibility snapshot and corrected to the exact observed name. Scroll and maximized-exit assertions are unchanged.
+
+The empty Ctrl+Enter case revealed two boundary differences: object identity and omitted schema defaults. The initial structural-equality correction was insufficient (`green-final-journal-repairs.log`, failed). The trace shows a successful `block.content.settle` with `schema:1`, followed by a rejected `block.content.set` for the deleted UUID with the same empty paragraph but omitted schema. Equality now compares validated domain values including defaults. Pending content clears only when equal to the acknowledged value. A separate held manual-commit regression reproduced unconditional deletion of differing newer input (`red-manual-newer-draft2.log`); its first variant navigated before acknowledgement and passed, so that log is diagnostic only. No domain settle rule or stored payload is changed by the equality comparison.
+
+`green-final-journal-repairs2.log` passes all seven focused checks, including the original empty-day lifecycle assertions, newer-draft preservation, composition during held save, background calendar revision and independent scrolling. `green-context-revision.log` passes all four section context tests.
+
+## Verification environment
+
+`bdd-final2.log` passes 43 of 44 scenarios after the runner repair; the retained hover example observed transparent instead of accent color. Its initial setup hovered immediately after navigation without proving the ready geometry or actual `:hover`. It now waits for the ready status and initial sidebar animation, then asserts actual hover before the unchanged 400 ms delay and exact color checks. This is a fixture-precondition correction; the failed run alone does not establish a production animation defect. Five independent browser repetitions (no retries) are recorded in `green-hover-readiness.log`, and the exact BDD example is rerun separately. The failed aggregate retains its actual status.
+
+`bdd-final.log` completed 37 scenarios successfully and failed seven unit-backed examples before assertions: `require.resolve('vitest/vitest.mjs')` requests an unexported package subpath. The installed package exports its metadata and declares `./vitest.mjs` as its CLI. The runner now resolves exported `vitest/package.json` and joins that declared bin filename. `bdd-unit-bindings-repair.log` passes all seven scenarios / 34 steps with unchanged file/name patterns. This failure is harness evidence, not behavioral RED; earlier unit-backed BDD failures with this resolver are likewise not claimed as behavioral RED. Independently executed standalone unit RED remains the TDD evidence.
+
+The final browser run `web-final5.log` completed 206 passed, one pre-existing `test.fixme` and one retained session-scroll failure. That fixture waited only for the already-existing session key, then read scrollY before its documented 300 ms debounce. The fixture now polls the same positive stored offset within the unchanged five-second timeout; its overflow precondition, stored offset assertion and post-reload row geometry remain unchanged. This is the same observation race already documented in the selection scenario in that file. No production code changed after this run.
+
+Sandboxed full verify cannot initialize temporary Git repositories used by gate tests. Unsandboxed cleanup used `attrib /s /d` with an absolute directory pattern and traversed too broadly. A cwd-only correction was insufficient and its run was cancelled. Fresh bounded PRE then admitted a relative `.\*` pattern with the generated fixture as cwd. `green-fixture-cleanup2.log` passes all 16 unchanged gate tests in 26.17 seconds. No machine gate logic, assertion, tolerance, timeout or baseline changed. Full verify supplies installed Git's POSIX tools in process-local PATH and caps Vitest concurrency at two. Failed/cancelled environment runs are not acceptance evidence.

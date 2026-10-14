@@ -1,0 +1,29 @@
+import { expect, test } from '@playwright/test';
+
+test('WS01 activity bar sits below the topbar and before the navigator', async ({ page }) => {
+  await page.goto('/journal');
+  await expect(page.locator('.topbar')).toBeVisible();
+  const rail = page.getByRole('navigation', { name: 'Разделы' });
+  await expect(rail).toBeVisible();
+  await expect(rail.getByRole('link')).toHaveCount(3);
+  expect(await rail.getByRole('link').evaluateAll(links => links.map(link => link.getAttribute('aria-label'))))
+    .toEqual(['Журнал', 'Проекты', 'База знаний']);
+  await expect(rail.getByRole('link', { name: 'Журнал', exact: true })).toHaveAttribute('aria-current', 'page');
+  const boxes = await Promise.all([rail.boundingBox(), page.locator('.topbar').boundingBox(), page.locator('.sidebar').boundingBox()]);
+  const [bar, top, navigator] = boxes;
+  if (!bar || !top || !navigator) throw new Error('Shell regions must be measurable');
+  expect(bar.width).toBeCloseTo(48, 0);
+  expect(bar.y).toBeGreaterThanOrEqual(top.y + top.height - 1);
+  expect(navigator.x).toBeCloseTo(bar.x + bar.width, 0);
+});
+
+test('WS03 clicking Projects commits a coherent unavailable section', async ({ page }) => {
+  await page.goto('/journal');
+  const rail = page.getByRole('navigation', { name: 'Разделы' });
+  await rail.getByRole('link', { name: 'Проекты', exact: true }).click();
+  await expect(page).toHaveURL(/\/projects$/);
+  await expect(rail.locator('[aria-current="page"]')).toHaveAccessibleName('Проекты');
+  await expect(page.locator('main')).toContainText('Раздел проектов пока недоступен');
+  await expect(page.locator('.sidebar')).toContainText('Раздел проектов пока недоступен');
+  await expect(page.getByRole('button', { name: 'Поиск на панели' })).toBeDisabled();
+});

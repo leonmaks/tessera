@@ -205,3 +205,26 @@ recorded as an environment blocker (`UPSTREAM_PARSER_ORACLE_MISSING`) rather tha
 environment gates — `UPSTREAM_PARSER_ORACLE_MISSING` and the desktop `cross-shell.spec.ts` chromium
 blocker — remain open after close-out and are not marked resolved; closing a change is not
 upstream-execution evidence for its phase.
+
+
+## Individual own-content folding — 2026-10-12
+
+`TESSERA-INDIVIDUAL-BLOCK-FOLDING` is an explicit local product extension, not a mapping of Logseq `:block/collapsed?`. The pinned outliner `collapse-expand-blocks-op` provenance above establishes subtree collapse only; the existing `TESSERA-LOCAL-COLLAPSE` decision and left tree controls stay unchanged. The new `apps/web/src/block-content-folding.ts` derives a safe first logical row from the validated canonical document, `block-content-view.tsx` measures actual read width and owns the right content button, and `main.tsx` supplies independent UUID preferences plus full editing/fullscreen overrides. `session.ts` extends session v1 with optional local `foldedBlocks`, preserving old-field absence.
+
+Graph writes remain semantic commands through the existing client/worker. Pure own toggles emit none. The bounded UI repairs retain rejected pass-end drafts without replacing newer input and prevent untouched editor initialization from persisting a normalized document; editor-core, canonical schema and graph command semantics remain unchanged. Supported formatting follows the archived rich-save-boundary D1 decision.
+
+Acceptance mapping is `openspec/changes/add-individual-block-folding/evidence/scenario-map.md`: 41 normative BDD scenarios address exact shipped browser checks, alongside unit/property invariants. Final candidate browser regression is 76/76 and full verification is 472/472; existing parity is 36/36. These do not constitute new L5 pinned-upstream browser equivalence: the editor adapter remains unavailable and its declared test-double `compatible:false` is untouched. See the active change's final run/verification evidence for BDD and fresh POST status.
+
+
+Final-row accepted source: full verify472, browser76 (22own), complete BDD190scenarios836steps, existing parity36, strict OpenSpec24/build PASS. Supplementary empty-confirmation, whitespace and multiline-inline fixes preserve prior worker/schema/editor-core/graph contracts. Each independent FAIL and regression-first RED is retained; cancelled final-whitespace-bdd.txt is not acceptance. New behavior remains a candidate product extension, not pinned browser L5 equivalence.
+
+
+### Individual content folding — primary transfer, 2026-10-13
+
+The source implementation is imported into the primary checkout with dependency/configuration/skill changes preserved, followed by a bounded repair restoring the unchanged standing foreign-commit confirmation contract. Historical41-case mapping remains at `openspec/changes/integrate-individual-block-folding/evidence/source-change/evidence/scenario-map.md`; current42-case mapping is that carrier's `evidence/scenario-map.md`, and updated-dependency outcomes are in `evidence/verification-summary.md`. Earlier source-worktree paths describe original provenance. No upstream source, baseline, worker/editor-core/schema, tree behavior or declared test-double qualification changes.
+
+### Workspace sections — 2026-10-14
+
+`TESSERA-WORKSPACE-SECTIONS` is a local DB-graph product extension: the activity bar selects Journal, Projects or Knowledge Base by click/keyboard; hover only describes the link. `workspace-sections.ts` defines immutable section adapters and generation cancellation, `workspace-navigation.ts` serializes acknowledged leave, `router.ts` applies that guard to first-party links/history, and `workspace-view-state.ts` stores bounded optional view preferences without entity or draft content. Existing semantic content/settle commands and the single session draft carrier remain authoritative. Projects is explicitly unavailable until its domain provider exists; no project graph model or public plugin API is claimed.
+
+`tests/parity/workspace-navigation-graph.test.ts` executes candidate and pinned upstream DB fixtures independently with matching page/block UUIDs and content, checking unchanged canonical entities after read-only view choices; candidate also checks all graph facts. Reference provenance is `upstream/baseline.json` at `be800f171172c259d4dd942346e4d247a0783738`, executed through `scripts/run-pinned-upstream.mjs` and Logseq's DB test helper/outliner. This does not claim Logseq implements Tessera section URLs. Existing editor test-double `compatible:false` qualification is unchanged. Active change evidence records actual commands, failed attempts, reviews and the two generated predecessor screenshot overwrites without relabeling historical hashes.

@@ -1,0 +1,26 @@
+$ node --require ./scripts/windows-user-info-shim.cjs ./node_modules/@playwright/test/cli.js test --config playwright.electron.config.ts
+
+Running 28 tests using 1 worker
+
+(node:64164) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+(Use `node --trace-warnings ...` to show where the warning was created)
+  ok  1 tests\desktop\client.spec.ts:35:1 › SQLite runtime: independent editor saves and restarts (5.8s)
+  ok  2 tests\desktop\client.spec.ts:53:1 › renderer isolation: no Node, external navigation, popups or native content execution (2.1s)
+  ok  3 tests\desktop\client.spec.ts:81:1 › close: failed save keeps draft and holds the window open until a retry persists (3.6s)
+  ok  4 tests\desktop\client.spec.ts:111:1 › close: a rejected block save explains why the window stays open (8.4s)
+  ok  5 tests\desktop\client.spec.ts:154:1 › close: unacknowledged draft survives a held exit and title drafts save before exit (28.4s)
+  ok  6 tests\desktop\client.spec.ts:185:1 › export: native Markdown destination and cancellation (6.9s)
+  ok  7 tests\desktop\client.spec.ts:204:1 › startup failure: unavailable graph displays an error, never saved (1.7s)
+  ok  8 tests\desktop\client.spec.ts:212:1 › startup failure: graph path cannot be created because its parent is a regular file (unwritable location) (1.7s)
+  ok  9 tests\desktop\client.spec.ts:226:1 › ownership: second process activates original instance without another writer (2.3s)
+(node:64164) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+(Use `node --trace-warnings ...` to show where the warning was created)
+  x  10 tests\desktop\client.spec.ts:242:1 › ownership: explicit existing graph reuses host and does not replace or terminate it (31.2s)
+(node:61520) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+(Use `node --trace-warnings ...` to show where the warning was created)
+  ok 11 tests\desktop\client.spec.ts:264:1 › route: a journal day address receives the editor document and its absolute assets (3.1s)
+  ok 12 tests\desktop\client.spec.ts:288:1 › route: renderer trust at a route address keeps the close handshake and the Markdown export (4.9s)
+  ok 13 tests\desktop\client.spec.ts:317:1 › route: unknown, malformed and query-carrying addresses are refused while routes get the document (2.1s)
+  x  14 tests\desktop\client.spec.ts:341:1 › packaged: offline restart from path with spaces preserves UUIDs and revision (41.1s)
+(node:59808) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+(Use `node --trace-warnings ...` to show where the warning was created)

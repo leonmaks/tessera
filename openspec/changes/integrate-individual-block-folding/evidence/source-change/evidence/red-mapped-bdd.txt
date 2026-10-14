@@ -1,0 +1,72 @@
+
+> tessera@0.1.0 test:bdd C:\Users\NVISEN\.codex\worktrees\block-content-folding\tessera_2
+> node --require ./scripts/windows-user-info-shim.cjs --import tsx ./node_modules/@cucumber/cucumber/bin/cucumber.js --config cucumber.mjs "--tags" "@block-content-folding" "--name" "Opaque and nontext content remain identifiable"
+
+
+Failed scenarios:
+  1) Opaque and nontext content remain identifiable # tests\bdd\features\block-content-folding.feature:52
+       Then individual content outcome: a readable first-row projection or an accessible node label SHALL identify its content # tests\bdd\steps\block-content-folding.steps.ts:1097
+           AssertionError [ERR_ASSERTION]: 
+           Running 1 test using 1 worker
+           
+             x  1 tests\e2e\block-content-folding.spec.ts:1:59 › empty opaque content stays identifiable and folding preserves opaque payloads byte for byte (7.3s)
+           
+           
+             1) tests\e2e\block-content-folding.spec.ts:1:59 › empty opaque content stays identifiable and folding preserves opaque payloads byte for byte 
+           
+               Error: [2mexpect([22m[31mlocator[39m[2m).[22mtoContainText[2m([22m[32mexpected[39m[2m)[22m failed
+           
+               Locator: locator('[data-block="142fdaad-1f15-422d-a862-d7e3484b49dd"]')
+               Expected substring: [32m"Содержимое"[39m
+               Received string:    [31m" "[39m
+               Timeout: 5000ms
+           
+               Call log:
+               [2m  - Expect "toContainText" with timeout 5000ms[22m
+               [2m  - waiting for locator('[data-block="142fdaad-1f15-422d-a862-d7e3484b49dd"]')[22m
+               [2m    9 × locator resolved to <div tabindex="0" role="textbox" aria-label="Текст блока" data-content-folded="true" data-block="142fdaad-1f15-422d-a862-d7e3484b49dd" id="block-content-142fdaad-1f15-422d-a862-d7e3484b49dd" class="rich-block rich-readonly content-compact content-foldable">…</div>[22m
+               [2m      - unexpected value " "[22m
+           
+           
+                 304 |   const [empty, list] = await seed(page, [doc({ type: 'futureContainer', content: [], attrs: { sentinel: 'preserved' } }), doc({ type: 'bulletList', content: [{ type: 'listItem', content: [p('Item')] }] })]);
+                 305 |   const before = await snapshot(page);
+               > 306 |   await toggle(page, empty!).click(); await expect(surface(page, empty!)).toContainText('Содержимое');
+                     |                                                                           ^
+                 307 |   await toggle(page, list!).click(); await toggle(page, list!).click();
+                 308 |   await surface(page, list!).click(); await page.locator('[contenteditable="true"]').press('Control+Enter'); await awaitSaved(page);
+                 309 |   expect((await snapshot(page)).snapshot.blocks).toEqual(before.snapshot.blocks);
+                   at C:\Users\NVISEN\.codex\worktrees\block-content-folding\tessera_2\tests\e2e\block-content-folding.spec.ts:306:75
+           
+               Error Context: test-results\block-content-folding-empt-3e00c-aque-payloads-byte-for-byte\error-context.md
+           
+               attachment #2: trace (application/zip) ─────────────────────────────────────────────────────────
+               test-results\block-content-folding-empt-3e00c-aque-payloads-byte-for-byte\trace.zip
+               Usage:
+           
+                   pnpm exec playwright show-trace test-results\block-content-folding-empt-3e00c-aque-payloads-byte-for-byte\trace.zip
+           
+               ────────────────────────────────────────────────────────────────────────────────────────────────
+           
+             1 failed
+               tests\e2e\block-content-folding.spec.ts:1:59 › empty opaque content stays identifiable and folding preserves opaque payloads byte for byte 
+           
+           (node:9364) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+           (Use `node --trace-warnings ...` to show where the warning was created)
+           (node:9364) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+           (Use `node --trace-warnings ...` to show where the warning was created)
+           
+           
+           1 !== 0
+           
+               + expected - actual
+           
+               -1
+               +0
+           
+                   at C:\Users\NVISEN\.codex\worktrees\block-content-folding\tessera_2\tests\e2e\block-content-folding.spec.ts:306:75
+               at ParityWorld.<anonymous> (C:\Users\NVISEN\.codex\worktrees\block-content-folding\tessera_2\tests\bdd\steps\block-content-folding.steps.ts:1100:51)
+
+1 scenario (1 failed)
+5 steps (3 passed, 1 skipped, 1 failed)
+0m 15.676s (0m 15.645s executing your code)
+ ELIFECYCLE  Command failed with exit code 1.

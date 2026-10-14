@@ -1,0 +1,47 @@
+(!) Your Vite config uses features that are unsupported by `configLoader: 'native'`, which is planned to become the default in a future major version of Vite:
+  - import "./scripts/editor-host" without a file extension (../../vite.config.ts:3:28). Add the file extension
+Set `VITE_CONFIG_NATIVE_IGNORE_WARNING=true` to suppress this warning.
+
+Running 37 tests using 1 worker
+
+(node:50668) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+(Use `node --trace-warnings ...` to show where the warning was created)
+  ok  1 tests\e2e\workspace-section-layout.spec.ts:1:59 › WS32 panes scroll independently and maximized block retains its exit (4.6s)
+  ok  2 tests\e2e\workspace-section-layout.spec.ts:1:59 › WS28 widths are independent per section and reset on reload (2.9s)
+  ok  3 tests\e2e\workspace-section-layout.spec.ts:1:59 › WS31 narrow shell uses a dismissible navigator overlay (1.5s)
+  ok  4 tests\e2e\workspace-section-layout.spec.ts:1:59 › WS33 navigator minimum uses only its active content (1.7s)
+  ok  5 tests\e2e\workspace-section-layout.spec.ts:1:59 › WS34 maximum preserves the usable main area (1.9s)
+  ok  6 tests\e2e\workspace-section-layout.spec.ts:1:59 › Navigator cap excludes the activity bar (1.5s)
+  ok  7 tests\e2e\workspace-section-layout.spec.ts:1:59 › Journal minimum includes the complete calendar (1.3s)
+  ok  8 tests\e2e\workspace-section-layout.spec.ts:1:59 › Resize pointer accounts for rail offset and zoom (1.2s)
+  ok  9 tests\e2e\workspace-section-layout.spec.ts:1:59 › Resize highlight keeps the existing quick fade (2.0s)
+  ok 10 tests\e2e\workspace-section-restore.spec.ts:1:30 › WS24 default entry restores the remembered section while explicit roots win (2.8s)
+  ok 11 tests\e2e\workspace-section-restore.spec.ts:1:48 › WS23 section return restores its page and reading position without activating an editor (2.1s)
+  ok 12 tests\e2e\workspace-section-save.spec.ts:1:59 › history rejection compensates the address without adding entries or losing the draft (2.4s)
+  ok 13 tests\e2e\workspace-section-save.spec.ts:1:59 › empty leaf settles on section exit while an empty parent keeps its child (2.4s)
+  ok 14 tests\e2e\workspace-section-save.spec.ts:1:59 › already acknowledged content and open editor menu do not create another write on exit (2.3s)
+  ok 15 tests\e2e\workspace-section-save.spec.ts:1:59 › WS12 refused save retains the source draft until explicit retry (2.7s)
+  ok 16 tests\e2e\workspace-section-save.spec.ts:1:59 › WS16 current section pointer activation retains editor DOM and caret (1.5s)
+  ok 17 tests\e2e\workspace-section-save.spec.ts:1:59 › WS14 rapid section requests share one content operation and show the latest target (1.5s)
+  ok 18 tests\e2e\workspace-section-save.spec.ts:1:59 › composition completes before navigation commits the final input (2.1s)
+  ok 19 tests\e2e\workspace-section-save.spec.ts:1:59 › WS11 existing page links wait for the last draft acknowledgement (3.0s)
+  ok 20 tests\e2e\workspace-sections.spec.ts:1:48 › WS15 clean navigation leaves the authoritative graph unchanged (1.4s)
+  ok 21 tests\e2e\workspace-sections.spec.ts:1:48 › WS17 old page addresses select Knowledge Base (1.2s)
+  ok 22 tests\e2e\workspace-sections.spec.ts:1:48 › WS21 explicit deep link outranks remembered Projects (2.0s)
+  ok 23 tests\e2e\workspace-sections.spec.ts:1:48 › WS01 activity bar sits below the topbar and before the navigator (1.6s)
+  ok 24 tests\e2e\workspace-sections.spec.ts:1:48 › WS02 hover names a section without changing the route (1.4s)
+  ok 25 tests\e2e\workspace-sections.spec.ts:1:48 › WS04 keyboard activates Knowledge Base (1.2s)
+  ok 26 tests\e2e\workspace-sections.spec.ts:1:48 › WS05 Journal replaces the ordinary page navigator (1.1s)
+  ok 27 tests\e2e\workspace-sections.spec.ts:1:48 › WS06 Knowledge excludes journal pages and keeps existing UUIDs (1.1s)
+  ok 28 tests\e2e\workspace-sections.spec.ts:1:48 › WS07 unavailable Projects has no invented creation control (1.1s)
+  ok 29 tests\e2e\workspace-sections.spec.ts:1:48 › WS09 right panel stays disabled in every section (2.7s)
+  ok 30 tests\e2e\workspace-sections.spec.ts:1:48 › WS18 /projects resolves only the literal first-party root (1.6s)
+  ok 31 tests\e2e\workspace-sections.spec.ts:1:48 › WS18 /knowledge resolves only the literal first-party root (1.8s)
+  ok 32 tests\e2e\workspace-sections.spec.ts:1:48 › WS19 back and forward restore the committed context (1.4s)
+  ok 33 tests\e2e\workspace-sections.spec.ts:1:48 › WS20 modified clicks are not consumed by local routing (2.2s)
+  ok 34 tests\e2e\workspace-sections.spec.ts:1:48 › WS22 Settings keeps Knowledge context and cold defaults to Journal (2.1s)
+  ok 35 tests\e2e\workspace-sections.spec.ts:1:48 › WS29 hidden navigator remains hidden while sections switch (1.7s)
+  ok 36 tests\e2e\workspace-sections.spec.ts:1:48 › WS30 search reveals the active navigator and unavailable search is disabled (2.7s)
+  ok 37 tests\e2e\workspace-sections.spec.ts:1:48 › WS03 clicking Projects commits a coherent unavailable section (1.9s)
+
+  37 passed (1.3m)

@@ -1,0 +1,101 @@
+(!) Your Vite config uses features that are unsupported by `configLoader: 'native'`, which is planned to become the default in a future major version of Vite:
+  - import "./scripts/editor-host" without a file extension (../../vite.config.ts:3:28). Add the file extension
+Set `VITE_CONFIG_NATIVE_IGNORE_WARNING=true` to suppress this warning.
+
+Running 151 tests using 1 worker
+
+(node:57792) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+(Use `node --trace-warnings ...` to show where the warning was created)
+  ok   1 tests\e2e\app-shell.spec.ts:1:59 › shell: the navigation bar spans the viewport above the sidebar and carries both groups in order (14.2s)
+  ok   2 tests\e2e\app-shell.spec.ts:1:59 › shell: a journal day shows its own breadcrumbs above the title (10.3s)
+  ok   3 tests\e2e\app-shell.spec.ts:1:59 › shell: the sidebar slides away and back, and the state survives a reload (10.9s)
+  ok   4 tests\e2e\app-shell.spec.ts:1:59 › shell: Search reveals a hidden sidebar and focuses its field (3.0s)
+  ok   5 tests\e2e\app-shell.spec.ts:1:59 › shell: back and forward traverse the addressed views (3.2s)
+  ok   6 tests\e2e\app-shell.spec.ts:1:59 › shell: the main pane and the sidebar scroll independently (21.3s)
+  ok   7 tests\e2e\app-shell.spec.ts:1:59 › shell: the More menu holds export and the live settings entry, and dismisses cleanly (4.3s)
+  ok   8 tests\e2e\app-shell.spec.ts:1:59 › shell: the navigation bar hugs its content with a 2px vertical padding (2.0s)
+  ok   9 tests\e2e\autosave.spec.ts:1:59 › autosave: paused typing commits the draft without any user action (5.2s)
+  ok  10 tests\e2e\autosave.spec.ts:1:59 › autosave: manual save after autosave coalesces into one revision (4.1s)
+  ok  11 tests\e2e\block-content-folding.spec.ts:1:59 › short, long and multiline own content use distinct indicators without graph writes (2.9s)
+  ok  12 tests\e2e\block-content-folding.spec.ts:1:59 › parent own folding retains visible children and their state; existing tree control stays independent (4.7s)
+  ok  13 tests\e2e\block-content-folding.spec.ts:1:59 › edit override and editor menu preserve full text, caret and DOM identity (2.9s)
+  ok  14 tests\e2e\block-content-folding.spec.ts:1:59 › autosave and a rejected save retain the full recoverable editing draft (4.7s)
+  ok  15 tests\e2e\block-content-folding.spec.ts:1:59 › session restores own preferences and fullscreen override; old and invalid sessions degrade safely (4.2s)
+  ok  16 tests\e2e\block-content-folding.spec.ts:1:59 › width, font, zoom and indentation remeasure own overflow and wrap unbroken text (4.0s)
+  ok  17 tests\e2e\block-content-folding.spec.ts:1:59 › marked first row, empty first row, literal markup and internal containers use safe previews (4.1s)
+  ok  18 tests\e2e\block-content-folding.spec.ts:1:59 › view shortcut targets one selected block and ignores ambiguous selection and editing (3.3s)
+  ok  19 tests\e2e\block-content-folding.spec.ts:1:59 › remote content refreshes preview and unavailable local storage does not block toggling (4.4s)
+  ok  20 tests\e2e\block-content-folding.spec.ts:1:59 › folded parent pass ends into a child without hiding descendants or overlapping their rows (4.2s)
+  ok  21 tests\e2e\block-content-folding.spec.ts:1:59 › a rejected pass-end save previews the retained draft and recovery persists it (3.2s)
+  ok  22 tests\e2e\block-content-folding.spec.ts:1:59 › restored draft opens fully and filters deleted own preferences independently of tree state (3.8s)
+  ok  23 tests\e2e\block-content-folding.spec.ts:1:59 › focused own button takes shortcut priority and retains focus through Enter and Space (3.0s)
+  ok  24 tests\e2e\block-content-folding.spec.ts:1:59 › invalid view shortcut targets leave the keyboard event uncancelled and all preferences unchanged (3.0s)
+  ok  25 tests\e2e\block-content-folding.spec.ts:1:59 › font width changes remeasure the same row and preserve preference without a button feedback loop (2.7s)
+01:28:33 [vite] (client) [Unhandled error] TypeError: Cannot read properties of undefined (reading 'map')
+ > renderInlines src/rich-readonly-view.tsx:106:17
+    104 |  
+    105 |  function renderInlines(content: readonly RichInlineNode[], keyPrefix: string): ReactNode[] {
+    106 |    return content.map((node, index) => renderInline(node, `${keyPrefix}-${index}`));
+        |                   ^
+    107 |  }
+    108 |  
+ > renderBlock src/rich-readonly-view.tsx:128:85
+ > src/rich-readonly-view.tsx:124:38
+ > renderBlocks src/rich-readonly-view.tsx:124:17
+ > RichReadonlyView src/rich-readonly-view.tsx:191:12
+ > Object.react_stack_bottom_frame ../../node_modules/.pnpm/react-dom@19.3.0_react@19.3.0/node_modules/react-dom/cjs/react-dom-client.development.js:28571:19
+ > renderWithHooks ../../node_modules/.pnpm/react-dom@19.3.0_react@19.3.0/node_modules/react-dom/cjs/react-dom-client.development.js:8030:21
+ > updateFunctionComponent ../../node_modules/.pnpm/react-dom@19.3.0_react@19.3.0/node_modules/react-dom/cjs/react-dom-client.development.js:10569:18
+ > beginWork ../../node_modules/.pnpm/react-dom@19.3.0_react@19.3.0/node_modules/react-dom/cjs/react-dom-client.development.js:12205:17
+
+01:28:33 [vite] (client) [console.warn] An error occurred in the <RichReadonlyView> component.
+
+Consider adding an error boundary to your tree to customize error handling behavior.
+Visit https://react.dev/link/error-boundaries to learn more about error boundaries.
+
+  x   26 tests\e2e\block-content-folding.spec.ts:1:59 › empty opaque content stays identifiable and folding preserves opaque payloads byte for byte (13.9s)
+Testing stopped early after 1 maximum allowed failures.
+
+
+  1) tests\e2e\block-content-folding.spec.ts:1:59 › empty opaque content stays identifiable and folding preserves opaque payloads byte for byte 
+
+    Error: expect(locator).toHaveText(expected) failed
+
+    Locator: getByRole('status')
+    Expected: ""
+    Timeout: 10000ms
+    Error: element(s) not found
+
+    Call log:
+      - Expect "toHaveText" getByRole('status') with timeout 10000ms
+      - waiting for getByRole('status')
+        3 × locator resolved to <div class="save" role="status">Сохранение…</div>
+          - unexpected value "Сохранение…"
+
+
+       at ..\support\save-state.ts:11
+
+       9 |
+      10 | export async function awaitSaved(page: Page, options?: { timeout?: number }): Promise<void> {
+    > 11 |   await expect(saveStatus(page)).toHaveText('', { timeout: options?.timeout ?? 10_000 });
+         |                                  ^
+      12 | }
+      13 |
+        at awaitSaved (E:\dev\codex\tessera_2\tests\support\save-state.ts:11:34)
+        at E:\dev\codex\tessera_2\tests\e2e\block-content-folding.spec.ts:320:125
+
+    Error Context: test-results\block-content-folding-empt-3e00c-aque-payloads-byte-for-byte\error-context.md
+
+    attachment #2: trace (application/zip) ─────────────────────────────────────────────────────────
+    test-results\block-content-folding-empt-3e00c-aque-payloads-byte-for-byte\trace.zip
+    Usage:
+
+        npx playwright show-trace test-results\block-content-folding-empt-3e00c-aque-payloads-byte-for-byte\trace.zip
+
+    ────────────────────────────────────────────────────────────────────────────────────────────────
+
+  1 failed
+    tests\e2e\block-content-folding.spec.ts:1:59 › empty opaque content stays identifiable and folding preserves opaque payloads byte for byte 
+  125 did not run
+  25 passed (2.6m)
+  1 error was not a part of any test, see above for details

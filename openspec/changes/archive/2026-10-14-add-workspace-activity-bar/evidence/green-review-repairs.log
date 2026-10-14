@@ -1,0 +1,32 @@
+(!) Your Vite config uses features that are unsupported by `configLoader: 'native'`, which is planned to become the default in a future major version of Vite:
+  - import "./scripts/editor-host" without a file extension (../../vite.config.ts:3:28). Add the file extension
+Set `VITE_CONFIG_NATIVE_IGNORE_WARNING=true` to suppress this warning.
+
+Running 22 tests using 1 worker
+
+(node:13016) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+(Use `node --trace-warnings ...` to show where the warning was created)
+  ok  1 tests\e2e\workspace-section-layout.spec.ts:1:59 › search opens the narrow overlay even when desktop visibility is hidden (4.4s)
+  ok  2 tests\e2e\workspace-section-layout.spec.ts:1:59 › WS32 panes scroll independently and maximized block retains its exit (3.0s)
+  ok  3 tests\e2e\workspace-section-layout.spec.ts:1:59 › WS28 widths are independent per section and reset on reload (4.0s)
+  ok  4 tests\e2e\workspace-section-layout.spec.ts:1:59 › WS31 narrow shell uses a dismissible navigator overlay (2.0s)
+  ok  5 tests\e2e\workspace-section-layout.spec.ts:1:59 › WS33 navigator minimum uses only its active content (2.2s)
+  ok  6 tests\e2e\workspace-section-layout.spec.ts:1:59 › WS34 maximum preserves the usable main area (1.9s)
+  ok  7 tests\e2e\workspace-section-layout.spec.ts:1:59 › Navigator cap excludes the activity bar (1.7s)
+  ok  8 tests\e2e\workspace-section-layout.spec.ts:1:59 › Journal minimum includes the complete calendar (1.5s)
+  ok  9 tests\e2e\workspace-section-layout.spec.ts:1:59 › Resize pointer accounts for rail offset and zoom (1.5s)
+  ok 10 tests\e2e\workspace-section-layout.spec.ts:1:59 › Resize highlight keeps the existing quick fade (2.2s)
+  ok 11 tests\e2e\workspace-section-save.spec.ts:1:59 › pending acknowledgement keeps the full draft in the durable session carrier (1.7s)
+  ok 12 tests\e2e\workspace-section-save.spec.ts:1:59 › unchanged activated canonical content exits without another graph write (2.6s)
+  ok 13 tests\e2e\workspace-section-save.spec.ts:1:59 › Back followed by the source section keeps committed URL and UI coherent (2.3s)
+  ok 14 tests\e2e\workspace-section-save.spec.ts:1:59 › history rejection compensates the address without adding entries or losing the draft (2.9s)
+  ok 15 tests\e2e\workspace-section-save.spec.ts:1:59 › empty leaf settles on section exit while an empty parent keeps its child (3.1s)
+  ok 16 tests\e2e\workspace-section-save.spec.ts:1:59 › already acknowledged content and open editor menu do not create another write on exit (2.6s)
+  ok 17 tests\e2e\workspace-section-save.spec.ts:1:59 › WS12 refused save retains the source draft until explicit retry (4.1s)
+  ok 18 tests\e2e\workspace-section-save.spec.ts:1:59 › WS16 current section pointer activation retains editor DOM and caret (2.4s)
+  ok 19 tests\e2e\workspace-section-save.spec.ts:1:59 › WS14 rapid section requests share one content operation and show the latest target (2.9s)
+  ok 20 tests\e2e\workspace-section-save.spec.ts:1:59 › composition completes before navigation commits the final input (3.7s)
+  ok 21 tests\e2e\workspace-section-save.spec.ts:1:59 › composition beginning during a held save also delays publication (3.5s)
+  ok 22 tests\e2e\workspace-section-save.spec.ts:1:59 › WS11 existing page links wait for the last draft acknowledgement (2.5s)
+
+  22 passed (1.1m)

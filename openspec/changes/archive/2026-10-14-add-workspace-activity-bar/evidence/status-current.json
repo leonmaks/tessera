@@ -1,0 +1,104 @@
+{
+  "changeName": "add-workspace-activity-bar",
+  "schemaName": "spec-driven",
+  "planningHome": {
+    "kind": "repo",
+    "root": "E:\\dev\\codex\\tessera_2",
+    "changesDir": "E:\\dev\\codex\\tessera_2\\openspec\\changes",
+    "defaultSchema": "spec-driven"
+  },
+  "changeRoot": "E:\\dev\\codex\\tessera_2\\openspec\\changes\\add-workspace-activity-bar",
+  "artifactPaths": {
+    "proposal": {
+      "outputPath": "proposal.md",
+      "resolvedOutputPath": "E:\\dev\\codex\\tessera_2\\openspec\\changes\\add-workspace-activity-bar\\proposal.md",
+      "existingOutputPaths": [
+        "E:\\dev\\codex\\tessera_2\\openspec\\changes\\add-workspace-activity-bar\\proposal.md"
+      ]
+    },
+    "specs": {
+      "outputPath": "specs/**/*.md",
+      "resolvedOutputPath": "E:\\dev\\codex\\tessera_2\\openspec\\changes\\add-workspace-activity-bar\\specs\\**\\*.md",
+      "existingOutputPaths": [
+        "E:\\dev\\codex\\tessera_2\\openspec\\changes\\add-workspace-activity-bar\\specs\\editor-ui\\spec.md"
+      ]
+    },
+    "design": {
+      "outputPath": "design.md",
+      "resolvedOutputPath": "E:\\dev\\codex\\tessera_2\\openspec\\changes\\add-workspace-activity-bar\\design.md",
+      "existingOutputPaths": [
+        "E:\\dev\\codex\\tessera_2\\openspec\\changes\\add-workspace-activity-bar\\design.md"
+      ]
+    },
+    "tasks": {
+      "outputPath": "tasks.md",
+      "resolvedOutputPath": "E:\\dev\\codex\\tessera_2\\openspec\\changes\\add-workspace-activity-bar\\tasks.md",
+      "existingOutputPaths": [
+        "E:\\dev\\codex\\tessera_2\\openspec\\changes\\add-workspace-activity-bar\\tasks.md"
+      ]
+    }
+  },
+  "isPlanningComplete": true,
+  "isComplete": true,
+  "applyRequires": [
+    "tasks"
+  ],
+  "nextSteps": [
+    "All planning artifacts are complete. Run openspec instructions apply --change \"add-workspace-activity-bar\" --json to inspect implementation progress."
+  ],
+  "actionContext": {
+    "mode": "repo-local",
+    "sourceOfTruth": "repo",
+    "planningArtifacts": [
+      "proposal",
+      "specs",
+      "design",
+      "tasks"
+    ],
+    "linkedContext": [],
+    "allowedEditRoots": [
+      "E:\\dev\\codex\\tessera_2"
+    ],
+    "requiresAffectedAreaSelection": false,
+    "constraints": [
+      "Repo-local change artifacts and implementation edits are scoped to this project."
+    ]
+  },
+  "artifacts": [
+    {
+      "id": "proposal",
+      "outputPath": "proposal.md",
+      "status": "done",
+      "requires": []
+    },
+    {
+      "id": "specs",
+      "outputPath": "specs/**/*.md",
+      "status": "done",
+      "requires": [
+        "proposal"
+      ]
+    },
+    {
+      "id": "design",
+      "outputPath": "design.md",
+      "status": "done",
+      "requires": [
+        "proposal"
+      ]
+    },
+    {
+      "id": "tasks",
+      "outputPath": "tasks.md",
+      "status": "done",
+      "requires": [
+        "specs",
+        "design"
+      ]
+    }
+  ],
+  "root": {
+    "path": "E:\\dev\\codex\\tessera_2",
+    "source": "nearest"
+  }
+}

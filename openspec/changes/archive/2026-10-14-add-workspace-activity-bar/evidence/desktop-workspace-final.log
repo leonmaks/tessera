@@ -1,0 +1,19 @@
+$ node --require ./scripts/windows-user-info-shim.cjs ./node_modules/@playwright/test/cli.js test --config playwright.electron.config.ts tests/desktop/workspace-sections.spec.ts tests/desktop/session-zoom.spec.ts
+
+Running 6 tests using 1 worker
+
+(node:55864) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+(Use `node --trace-warnings ...` to show where the warning was created)
+  ok 1 tests\desktop\session-zoom.spec.ts:77:1 › session: window bounds persist through window.json and relaunch (7.4s)
+  x  2 tests\desktop\session-zoom.spec.ts:107:1 › session: corrupt window.json falls back to defaults without dialogs (11.7s)
+(node:71352) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+(Use `node --trace-warnings ...` to show where the warning was created)
+  ok 3 tests\desktop\session-zoom.spec.ts:126:1 › zoom: ctrl+wheel level survives relaunch and export bytes match (8.7s)
+  x  4 tests\desktop\workspace-sections.spec.ts:7:3 › WS18 /projects desktop serves and reloads the literal section root (1.0m)
+Worker teardown timeout of 60000ms exceeded.
+
+Failed worker ran 2 tests:
+tests\desktop\session-zoom.spec.ts:126:1 › zoom: ctrl+wheel level survives relaunch and export bytes match
+tests\desktop\workspace-sections.spec.ts:7:3 › WS18 /projects desktop serves and reloads the literal section root
+(node:68748) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+(Use `node --trace-warnings ...` to show where the warning was created)

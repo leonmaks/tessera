@@ -1,0 +1,44 @@
+(!) Your Vite config uses features that are unsupported by `configLoader: 'native'`, which is planned to become the default in a future major version of Vite:
+  - import "./scripts/editor-host" without a file extension (../../vite.config.ts:3:28). Add the file extension
+Set `VITE_CONFIG_NATIVE_IGNORE_WARNING=true` to suppress this warning.
+
+Running 4 tests using 1 worker
+
+(node:65824) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+(Use `node --trace-warnings ...` to show where the warning was created)
+  ok 1 tests\e2e\workspace-section-layout.spec.ts:1:59 › viewport and zoom matrix keeps the rail visible and confines calendar overflow to its overlay (4.1s)
+  x  2 tests\e2e\workspace-section-layout.spec.ts:1:59 › cancel, viewport change and section switch end resize ownership (2.6s)
+Testing stopped early after 1 maximum allowed failures.
+
+
+  1) tests\e2e\workspace-section-layout.spec.ts:1:59 › cancel, viewport change and section switch end resize ownership 
+
+    Error: expect(received).toBe(expected) // Object.is equality
+
+    Expected: 293.640625
+    Received: 279.484375
+
+      36 |     await expect(page.locator('body')).not.toHaveClass(/sidebar-resizing/);
+      37 |     await page.mouse.up();
+    > 38 |     const before = await width(page); await page.mouse.move(650, box.y + 70); expect(await width(page)).toBe(before);
+         |                                                                                                         ^
+      39 |   }
+      40 | });
+      41 |
+        at E:\dev\codex\tessera_2\tests\e2e\workspace-section-layout.spec.ts:38:105
+
+    Error Context: test-results\workspace-section-layout-c-1ef21-switch-end-resize-ownership\error-context.md
+
+    attachment #2: trace (application/zip) ─────────────────────────────────────────────────────────
+    test-results\workspace-section-layout-c-1ef21-switch-end-resize-ownership\trace.zip
+    Usage:
+
+        npx playwright show-trace test-results\workspace-section-layout-c-1ef21-switch-end-resize-ownership\trace.zip
+
+    ────────────────────────────────────────────────────────────────────────────────────────────────
+
+  1 failed
+    tests\e2e\workspace-section-layout.spec.ts:1:59 › cancel, viewport change and section switch end resize ownership 
+  2 did not run
+  1 passed (11.3s)
+  1 error was not a part of any test, see above for details

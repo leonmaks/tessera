@@ -1,0 +1,61 @@
+$ node --require ./scripts/windows-user-info-shim.cjs --import tsx ./node_modules/@cucumber/cucumber/bin/cucumber.js --config cucumber.mjs --tags @workspace-sections
+
+Failed scenarios:
+  1) Resize highlight keeps the existing quick fade # tests\bdd\features\workspace-sections.feature:260
+       Then workspace outcome: a bright resize band and horizontal-resize cursor are visible # tests\bdd\steps\workspace-sections.steps.ts:61
+           AssertionError [ERR_ASSERTION]: 
+           Running 1 test using 1 worker
+           
+             x  1 tests\e2e\workspace-section-layout.spec.ts:1:59 › Resize highlight keeps the existing quick fade (5.2s)
+           
+           
+             1) tests\e2e\workspace-section-layout.spec.ts:1:59 › Resize highlight keeps the existing quick fade 
+           
+               Error: expect(received).toBe(expected) // Object.is equality
+           
+               Expected: "rgb(89, 122, 97)"
+               Received: "rgba(0, 0, 0, 0)"
+           
+                 146 |   await page.mouse.move(1000, 200); await page.waitForTimeout(400);
+                 147 |   const after = await handle.evaluate(element => getComputedStyle(element, '::after').backgroundColor);
+               > 148 |   expect(during).toBe('rgb(89, 122, 97)'); expect(after).toBe('rgba(0, 0, 0, 0)');
+                     |                  ^
+                 149 | });
+                 150 |
+                   at E:\dev\codex\tessera_2\tests\e2e\workspace-section-layout.spec.ts:148:18
+           
+               Error Context: test-results\workspace-section-layout-R-19ead-eps-the-existing-quick-fade\error-context.md
+           
+               attachment #2: trace (application/zip) ─────────────────────────────────────────────────────────
+               test-results\workspace-section-layout-R-19ead-eps-the-existing-quick-fade\trace.zip
+               Usage:
+           
+                   pnpm exec playwright show-trace test-results\workspace-section-layout-R-19ead-eps-the-existing-quick-fade\trace.zip
+           
+               ────────────────────────────────────────────────────────────────────────────────────────────────
+           
+             1 failed
+               tests\e2e\workspace-section-layout.spec.ts:1:59 › Resize highlight keeps the existing quick fade 
+           
+           (!) Your Vite config uses features that are unsupported by `configLoader: 'native'`, which is planned to become the default in a future major version of Vite:
+             - import "./scripts/editor-host" without a file extension (../../vite.config.ts:3:28). Add the file extension
+           Set `VITE_CONFIG_NATIVE_IGNORE_WARNING=true` to suppress this warning.
+           (node:24600) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+           (Use `node --trace-warnings ...` to show where the warning was created)
+           
+           
+           
+           1 !== 0
+           
+               + expected - actual
+           
+               -1
+               +0
+           
+                   at E:\dev\codex\tessera_2\tests\e2e\workspace-section-layout.spec.ts:148:18
+               at ParityWorld.<anonymous> (E:\dev\codex\tessera_2\tests\bdd\steps\workspace-sections.steps.ts:63:10)
+
+44 scenarios (43 passed, 1 failed)
+225 steps (222 passed, 2 skipped, 1 failed)
+5m 11.419s (5m 11.334s executing your code)
+[ELIFECYCLE] Command failed with exit code 1.

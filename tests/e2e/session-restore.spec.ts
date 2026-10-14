@@ -72,6 +72,7 @@ const dayHeading = (page: Page) => page.locator('[data-journal-date]');
 
 async function openPage(page: Page, title: string) {
   await page.goto('/');
+  await page.getByRole('navigation', { name: 'Разделы' }).getByRole('link', { name: 'База знаний', exact: true }).click();
   await page.getByRole('textbox', { name: 'Название новой страницы' }).fill(title);
   await page.getByRole('button', { name: 'Создать страницу' }).click();
   await page.getByRole('button', { name: 'Добавить блок' }).click();
@@ -213,7 +214,10 @@ test('session: long list restores scroll position', async ({ page }) => {
   const scrolled = await page.evaluate(() => document.querySelector('main')?.scrollTop ?? -1);
   expect(scrolled, 'precondition: the list really overflows the viewport and is scrolled down').toBeGreaterThan(0);
 
-  await expect.poll(() => readSessionRaw(page), { timeout: 5_000, message: `${SESSION_KEY} must be written` }).not.toBeNull();
+  // The session key already exists from page creation. Await this debounced scroll value,
+  // as the selection scenario above does, rather than accepting an earlier stored snapshot.
+  await expect.poll(async () => scrollValue((await readSession(page))?.scrollY),
+    { timeout: 5_000, message: `${SESSION_KEY} must hold the debounced scroll position` }).toBeGreaterThan(0);
   const stored = await readSession(page);
   expect(scrollValue(stored?.scrollY), 'the scroll offset is part of the session payload').toBeGreaterThan(0);
 
@@ -279,6 +283,7 @@ test('session: a removed empty journal day is not restored on reload', async ({ 
   // а не перезагрузкой документа: очистка пустого дня привязана к уходу, а не к загрузке.
   const other = (await graphSnapshot(request)).pages.find((entry) => entry.journalDate === undefined);
   expect(other, 'в графе есть обычная страница').toBeTruthy();
+  await page.getByRole('navigation', { name: 'Разделы' }).getByRole('link', { name: 'База знаний', exact: true }).click();
   await page.locator(`nav[aria-label="Страницы"] a[href="/pages/${other!.uuid}"]`).click();
   await expect(page).toHaveURL(new RegExp(`/pages/${other!.uuid}$`));
   await expect(dayHeading(page)).toHaveCount(0);

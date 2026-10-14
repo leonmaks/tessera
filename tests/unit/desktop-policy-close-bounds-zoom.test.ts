@@ -1,6 +1,15 @@
 import { expect, it } from 'vitest';
 import { trustedRenderer, markdownDownloadOptions, closeAfterFlush, sanitizeWindowBounds } from '../../packages/desktop-cli-runtime/src/desktop-policy.js';
 
+it('workspace roots use the same closed desktop trust grammar', () => {
+  for (const path of ['/projects', '/knowledge']) {
+    expect(trustedRenderer(`tessera://app${path}`, true)).toBe(true);
+    // The established desktop trust policy ignores fragments; parseRoute still accepts paths only.
+    expect(trustedRenderer(`tessera://app${path}#fragment`, true)).toBe(true);
+    for (const suffix of ['/extra', '?next=evil', '%2f']) expect(trustedRenderer(`tessera://app${path}${suffix}`, true)).toBe(false);
+  }
+});
+
 // Red baseline for add-autosave-session-restore-zoom (tasks 1.2): desktop-policy.ts gains
 // closeAfterFlush and sanitizeWindowBounds; neither exists yet, so this file MUST fail because the
 // two named exports cannot be resolved — never because an assertion was softened.

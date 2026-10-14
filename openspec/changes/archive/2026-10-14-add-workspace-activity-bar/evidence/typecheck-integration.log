@@ -1,0 +1,19 @@
+$ tsc -p tsconfig.json --noEmit
+apps/web/src/main.tsx(1114,27): error TS2448: Block-scoped variable 'initial' used before its declaration.
+apps/web/src/main.tsx(1114,27): error TS2454: Variable 'initial' is used before being assigned.
+apps/web/src/workspace-view-state.ts(34,32): error TS18048: 'value' is possibly 'undefined'.
+apps/web/src/workspace-view-state.ts(35,65): error TS18048: 'value' is possibly 'undefined'.
+apps/web/src/workspace-view-state.ts(37,5): error TS2322: Type '{ version: 1; activeSection: "journal" | "projects" | "knowledge"; sections: { journal?: { href: string; mainScrollY: number; navigatorScrollY: number; expandedNodeIds: string[]; selectedEntityId: string | null; } | undefined; projects?: { ...; } | undefined; knowledge?: { ...; } | undefined; }; }' is not assignable to type 'WorkspaceViewState'.
+  The types of 'sections.journal' are incompatible between these types.
+    Type '{ href: string; mainScrollY: number; navigatorScrollY: number; expandedNodeIds: string[]; selectedEntityId: string | null; } | undefined' is not assignable to type 'SectionViewState'.
+      Type 'undefined' is not assignable to type 'SectionViewState'.
+tests/unit/workspace-section-context.test.ts(8,38): error TS2345: Argument of type '{ pages: { uuid: string; content: string; }[]; blocks: never[]; revision: number; canUndo: boolean; canRedo: boolean; }' is not assignable to parameter of type '{ revision: number; pages: { uuid: string; kind: "page"; content: string; journalDate?: string | undefined; }[]; blocks: { uuid: string; kind: "block"; content: string; parent: string; page: string; order: string; document?: unknown; }[]; canUndo: boolean; canRedo: boolean; }'.
+  Types of property 'pages' are incompatible.
+    Type '{ uuid: string; content: string; }[]' is not assignable to type '{ uuid: string; kind: "page"; content: string; journalDate?: string | undefined; }[]'.
+      Property 'kind' is missing in type '{ uuid: string; content: string; }' but required in type '{ uuid: string; kind: "page"; content: string; journalDate?: string | undefined; }'.
+tests/unit/workspace-section-context.test.ts(9,36): error TS2345: Argument of type '{ pages: { uuid: string; content: string; }[]; blocks: never[]; revision: number; canUndo: boolean; canRedo: boolean; }' is not assignable to parameter of type '{ revision: number; pages: { uuid: string; kind: "page"; content: string; journalDate?: string | undefined; }[]; blocks: { uuid: string; kind: "block"; content: string; parent: string; page: string; order: string; document?: unknown; }[]; canUndo: boolean; canRedo: boolean; }'.
+  Types of property 'pages' are incompatible.
+    Type '{ uuid: string; content: string; }[]' is not assignable to type '{ uuid: string; kind: "page"; content: string; journalDate?: string | undefined; }[]'.
+      Property 'kind' is missing in type '{ uuid: string; content: string; }' but required in type '{ uuid: string; kind: "page"; content: string; journalDate?: string | undefined; }'.
+tests/unit/workspace-view-state.test.ts(27,76): error TS2353: Object literal may only specify known properties, and 'content' does not exist in type '{ uuid: string; journalDate?: string | undefined; }'.
+[ELIFECYCLE] Command failed with exit code 2.

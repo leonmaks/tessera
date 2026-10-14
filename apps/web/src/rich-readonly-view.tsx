@@ -102,8 +102,10 @@ function renderInline(node: RichInlineNode, key: string): ReactNode {
   return <span key={key}>{opaqueText(node)}</span>;
 }
 
-function renderInlines(content: readonly RichInlineNode[], keyPrefix: string): ReactNode[] {
-  return content.map((node, index) => renderInline(node, `${keyPrefix}-${index}`));
+function renderInlines(content: readonly RichInlineNode[] | undefined, keyPrefix: string): ReactNode[] {
+  // Opaque editor-native containers can contain empty paragraphs without content.
+  // Render them empty without normalizing or modifying the stored opaque payload.
+  return (content ?? []).map((node, index) => renderInline(node, `${keyPrefix}-${index}`));
 }
 
 /** Plain-text walk over an opaque node, mirroring domain renderOpaque (segments join on \n). */

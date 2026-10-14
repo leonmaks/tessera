@@ -1,0 +1,187 @@
+{
+  "gateStatus": "FAIL",
+  "changeName": "add-individual-block-folding",
+  "phase": "07",
+  "reviewerContext": "fresh-read-only",
+  "reviewSession": "/root/folding_repaired_post-2026-10-13-whitespace",
+  "reviewerModel": "GPT-6 (Codex, fresh read-only frontier model family)",
+  "implementationModel": "GPT-6 (Codex, frontier model family)",
+  "reviewedAt": "2026-10-12T21:03:24.6855076Z",
+  "baseCommit": "21392bc4afdf76e237a80559f5a8f0eca04334ec",
+  "preconditions": [
+    "Distinct fresh independent read-only reviewer; no prior review conclusions assumed and no production, test or planning artifact edits made.",
+    "Isolated worktree C:/Users/NVISEN/.codex/worktrees/block-content-folding/tessera_2 reviewed; primary concurrent dependency checkout was not reviewed or modified.",
+    "HEAD and frozen BASE_COMMIT remain 21392bc4afdf76e237a80559f5a8f0eca04334ec. Own-content product extension, local UUID preferences and independent tree controls remain the operative scope.",
+    "All canonical PRE reviewedArtifacts fingerprints were independently recomputed with no mismatch. Stable inert repair scope authorizes preserving canonical untouched passes and unchanged empty-leaf semantics.",
+    "Independent typecheck, architecture boundaries, strict global OpenSpec validation and safe phase audit passed with honest GPT-6 identity and no MODEL_SWITCH_REQUIRED.",
+    "Read-only review inspected source, unit/property/session tests, all folding browser checks, exact BDD scenario mapping, inherited editor contracts, both implementation screenshots and completed final verify/parity/browser/build/strict logs."
+  ],
+  "reviewedArtifacts": {
+    "AGENTS.md": "dc85301cc742384d09ed2f046430095829f6f8035d9e496ff0343f4cdcb64efc",
+    "docs/IMPLEMENTATION-ROADMAP.md": "cd95c1011aa365639744184631b34ed27fdfbcafad5fe7872da15ba023d4cebf",
+    "docs/PHASE-QUALITY-GATES.md": "9326a410b388eb462eadfd31735ef4ba1ef38853498c37a79859642745604569",
+    "docs/workflow-models.md": "a6f64f3023024a99da1a894b6e8ba17138376a08b76712ce21ce0de89c9fbc62",
+    "upstream/baseline.json": "97f75b730c406e9fb950dfa1de1a4ae0e7e53071f49bfce0fd667e15df521477",
+    "openspec/changes/add-individual-block-folding/proposal.md": "84f07fd415d37bad2c41160d13b24390e5a4d2618ba16fc325210ac5ebb45f00",
+    "openspec/changes/add-individual-block-folding/design.md": "2e974559357654d21ced9a781dcfc20494dbde0b9ab3ec5c71c36c5439f0e5db",
+    "openspec/changes/add-individual-block-folding/specs/editor-ui/spec.md": "367f29036e32353f3bf70e22e2faaeb370161a8f377ac810b24bceb1b8adcc3a",
+    "openspec/specs/editor-ui/spec.md": "b275cdb3cdecea111396c60ebd79e84315698255d6101416e8b0862e73b83781",
+    "openspec/specs/render-subscriptions/spec.md": "416100c2675efb8869c229b8924376c0881172ae0cbec8a3b40099962b2dcdb0",
+    "openspec/specs/outliner/spec.md": "1e2de392e2768f3a80a9ab4b099c3601d1431ce6a3d482c87c121b07d069ea89",
+    "openspec/specs/parser-references/spec.md": "762cca837bb4b6400b3c2418639462ced3bd79a53d026c5521e4664a4c8441ff",
+    "openspec/specs/compatibility-oracle/spec.md": "54fe0add93ae83e2937874d5772b21fe7a556e5a9cf1596d9682603e6fdb16f7",
+    "packages/editor-ui/src/rich-block-editor.tsx": "a68564a8fb401c449766800ee4e315ea629c7a1b3e1c23ab48c101ad7239b329",
+    "apps/web/src/main.tsx": "d365adda09bd7090cdb622770fe8f1de33052f7e4ef9f2b62fb5119ef171811d",
+    "apps/web/src/session.ts": "106686aa467dbc449be56c94d7f68a897ca03d6d70e7d47bcd0155503bf12574",
+    "apps/web/src/style.css": "3db4f403f241f2c021f978a41359dfe5c57949199006622c766e951fbd64f906",
+    "apps/web/src/block-content-folding.ts": "7389d73489e47cf07275286aa23dc585ee77ad81d3982329c64c56683bf0af2d",
+    "apps/web/src/block-content-view.tsx": "87d5c76a408a3559c7a7d7db25888c39da91f7d6a35b4d02019a31134280f4c6",
+    "apps/web/src/rich-readonly-view.tsx": "336e236d8500bf558a9418839d2c7438d8a1957a0f2a03d1596d0ab5a11f33a7",
+    "tests/unit/block-content-folding.test.ts": "cbdfd6b1b3ed051a38585d8e791a0cf7c3d1ab36f8708bb937c3214610b50e32",
+    "tests/unit/block-content-view.test.tsx": "1f48b6fc32cda2acd835dcfee5d3c01d9e85ea9fd9b59e847f8a4b61f39a1bdc",
+    "tests/unit/session-codec.test.ts": "b5036f9fcc7c9fea7c3d97df77cb26a391ae0852550c633f64e5adb3f706775c",
+    "tests/property/block-content-folding-invariants.test.ts": "458cdfc19d686f545b3a816217ede9d2d617d17ccf07c3ef396fa684db1634d0",
+    "tests/property/session-zoom-invariants.test.ts": "2fb97daa9886d5e970849a12125b65953908167edf960a8bb89ca59ca2afcbd1",
+    "tests/bdd/features/block-content-folding.feature": "92cabde8b77a69c548bef3c46b006da9057bc8cd58952c2c37ae186b6d29dd86",
+    "tests/bdd/steps/block-content-folding.steps.ts": "795a6724711dceedfa7b95fc0643dccf514109a0056b6b1897e735c79911d54d",
+    "tests/e2e/block-content-folding.spec.ts": "bbd66f7613caeb24997100b9120665308c20817f8cc93b3566aaa74dcc539a98",
+    "openspec/changes/add-individual-block-folding/evidence/pre-implementation-gate.json": "37d73c721bbae1a658b7a89d81e169afa8185bdb6aaa5673d59bc80bd7efcf87",
+    "openspec/changes/add-individual-block-folding/evidence/scenario-map.md": "0c8ad0135f0589e588cc5a158e3d6cbf22be97aa4089f12d6ed05d2c4f2c4c82",
+    "openspec/changes/add-individual-block-folding/evidence/empty-confirmation-repair.md": "aa81d85a8bc61e80ef2209e6fab9d36f45aafae34c7fe1c08540d85459e43ed4",
+    "openspec/changes/add-individual-block-folding/evidence/post-review-empty-confirmation-fail.json": "7bbf3f2cb6656c2a903ae2565d3fe0849092fec78a8cf741747b9154917875c5",
+    "openspec/changes/add-individual-block-folding/evidence/red-empty-confirmation.txt": "68f7bee9b2ba4ac7bbb681ee67301de08e48ba62cf17690dc3b558e7a43a7b13",
+    "openspec/changes/add-individual-block-folding/evidence/green-empty-confirmation.txt": "8831b7c7f3e1a70a7885fc71b7c494e28b6304afd34158f19fb9c955b5e97b6c",
+    "openspec/changes/add-individual-block-folding/evidence/final-folding-browser.txt": "63851ef6957ca0d47878688b793b43054fbd44374ac02321337ad49dea347453",
+    "openspec/changes/add-individual-block-folding/evidence/final-repaired-verify.txt": "73f133b5bc9e766fc7b85d7e567777422d5f034945768898c6428fb98fd53e1a",
+    "openspec/changes/add-individual-block-folding/evidence/final-repaired-parity.txt": "922f6f5908ce105d1c455d46120886116f4f1f51b24550b69e73af2418068d4f",
+    "openspec/changes/add-individual-block-folding/evidence/final-repaired-browser.txt": "6bf8d119a3646507ff7503df267c3707710931db052d398f6d54389282d11fd6",
+    "openspec/changes/add-individual-block-folding/evidence/final-repaired-openspec.txt": "2a360e7dbc1f1f90f1b16817a25b6f56dbd487c3a9453c82cb66876c9e5900f4",
+    "openspec/changes/add-individual-block-folding/evidence/final-repaired-build.txt": "d470d247b8521a75446c767c1004527005281533f40490934499e0f64789b816",
+    "openspec/changes/add-individual-block-folding/evidence/implemented-three-cases.png": "d30189c2b24b5dd9dae6c9bfe0f939e480204424056a61b43cf6ab7d6ade7643",
+    "openspec/changes/add-individual-block-folding/evidence/implemented-editor-menu.png": "6ea52ccecf2b96011cb32a99c1779dcdaca8a225a3858196bd525ccc6737d966"
+  },
+  "openSpecVerify": "FAIL",
+  "machineGate": "PASS",
+  "parity": "PASS",
+  "archiveAllowed": false,
+  "verification": [
+    {
+      "command": "pnpm check:boundaries",
+      "exitCode": 0,
+      "status": "PASS",
+      "evidence": "Independent execution: Architecture boundaries: OK."
+    },
+    {
+      "command": "pnpm typecheck",
+      "exitCode": 0,
+      "status": "PASS",
+      "evidence": "Independent execution: tsc --noEmit exit 0."
+    },
+    {
+      "command": "pnpm exec openspec validate --all --strict",
+      "exitCode": 0,
+      "status": "PASS",
+      "evidence": "Independent execution: 24 passed, 0 failed."
+    },
+    {
+      "command": "pnpm check:phase-gate",
+      "exitCode": 0,
+      "status": "PASS",
+      "evidence": "Independent safe audit: GATE_STATUS: PASS."
+    },
+    {
+      "command": "pnpm verify",
+      "status": "PASS",
+      "evidence": "Completed inspected final-repaired-verify.txt: 111 files, 466 tests; boundaries/specs/audit/typecheck PASS."
+    },
+    {
+      "command": "pnpm test:parity",
+      "status": "PASS",
+      "evidence": "Completed inspected final-repaired-parity.txt: 17 files, 36 tests."
+    },
+    {
+      "command": "pnpm test:e2e tests/e2e/block-content-folding.spec.ts tests/e2e/editor-menu.spec.ts tests/e2e/working-editor.spec.ts tests/e2e/block-structure-keys.spec.ts tests/e2e/interior-edit.spec.ts tests/e2e/caret-stability.spec.ts tests/e2e/rich-save-boundary.spec.ts --retries=0",
+      "status": "PASS",
+      "evidence": "Completed inspected final-repaired-browser.txt: 74 passed, including 20 folding checks."
+    },
+    {
+      "command": "pnpm build:web",
+      "status": "PASS",
+      "evidence": "Completed inspected final-repaired-build.txt."
+    },
+    {
+      "command": "pnpm test:bdd",
+      "status": "RUNNING",
+      "evidence": "Root full BDD run was still in progress when this confirmed source defect required a hard stop. No final acceptance is claimed."
+    },
+    {
+      "command": "Standalone installed msedge headless CSS reproduction using actual style.css and read-only full/probe markup, stdout only",
+      "exitCode": 0,
+      "status": "FAIL",
+      "evidence": "Both repeated-spaces and repeated-tabs fixtures visually wrap but shipped measurement reports false overflow; details in reproduction."
+    }
+  ],
+  "findings": [
+    {
+      "title": "Preserve whitespace in the measurement and compact first row",
+      "relatedStart": 24,
+      "relatedFile": "apps/web/src/block-content-view.tsx",
+      "recommendation": "Add a permanent shipped real-browser regression for repeated spaces and tabs before changing production CSS. Preserve full whitespace semantics while preventing first-row wrapping in both the probe and compact preview. Retain canonical byte equality and existing resize/no-button-feedback assertions, rerun required focused/full gates, and obtain a distinct fresh POST review.",
+      "relatedEnd": 25,
+      "body": "The full read surface inherits white-space:pre-wrap at style.css:83, but the probe and compact row force nowrap, which collapses repeated ordinary spaces and tabs. The probe therefore measures different text geometry from full view. A single logical row A plus 300 spaces plus B occupies two full visual rows at 400px width while the probe measures only 24px, so the shipped overflow comparison returns false and exposes no folding control. Tabs reproduce the same mismatch. Compact preview also collapses preserved spacing. This violates Content determines whether an individual folding control exists, Folded previews preserve a safe first-row projection and Content classification follows current layout and authoritative data.",
+      "priority": 2,
+      "start": 183,
+      "end": 187,
+      "file": "apps/web/src/style.css"
+    }
+  ],
+  "reproduction": {
+    "exitCode": 0,
+    "meaning": "Browser command completed successfully; behavioral result failed the normative actual-width classification.",
+    "method": "Installed Edge headless standalone page.setContent with exact unmodified apps/web/src/style.css and a 400px rich-block-wrap containing .rich-block.rich-readonly full text plus .rich-block.content-width-probe > p with identical text. No app server, graph request, source/test file or port was used.",
+    "fixtures": [
+      {
+        "probeWhiteSpace": "nowrap",
+        "available": 392,
+        "characters": 302,
+        "name": "spaces",
+        "probeWidth": 24,
+        "lineHeight": "28px",
+        "textExpression": "'A' + ' '.repeat(300) + 'B'",
+        "fullHeight": 66,
+        "shippedOverflow": false,
+        "fullWhiteSpace": "pre-wrap"
+      },
+      {
+        "probeWhiteSpace": "nowrap",
+        "available": 392,
+        "characters": 42,
+        "name": "tabs",
+        "probeWidth": 24,
+        "lineHeight": "28px",
+        "textExpression": "'A' + '\\t'.repeat(40) + 'B'",
+        "fullHeight": 66,
+        "shippedOverflow": false,
+        "fullWhiteSpace": "pre-wrap"
+      }
+    ]
+  },
+  "scorecard": {
+    "correctness": "FAIL: confirmed valid single-logical-row whitespace classification/preview defect. Empty Ctrl+Enter repair is bounded and permanent regression covers leaf removal, parent retention and preserved child payload/preferences.",
+    "coherence": "Worker/domain/schema/editor-core unchanged; own preferences local and tree-independent; rejected-draft retention and user-mutation guard match frozen scope apart from the confirmed CSS mismatch.",
+    "completeness": "All 41 normative scenarios mapped to exact shipped checks. Integration/task bookkeeping and final full BDD still pending at this hard stop."
+  },
+  "postconditions": [
+    "POST FAIL is an independent behavioral finding, not a test or tolerance adjustment. No implementation acceptance or archive eligibility is granted.",
+    "Completed integration/parity/browser logs remain honest green evidence; they do not override the missing whitespace behavior.",
+    "No source/test/planning edits, concurrent app browser server, archive, sync, merge or next phase start were performed by this reviewer.",
+    "Repair must retain the failed report, add permanent RED evidence, stay in frozen UI scope, rerun required gates and obtain distinct fresh POST."
+  ],
+  "limitations": [
+    "No new L5 pinned upstream browser execution is available; product-extension candidate evidence and compatible:false test-double parity remain accurately distinguished.",
+    "Completed full suites were inspected, not independently rerun; independent commands and standalone browser reproduction are labeled separately.",
+    "Mutable tasks/control/final closure report and running BDD log excluded from fingerprints to avoid claiming a finalized snapshot. Reviewed stable plans, final completed source/test/log artifacts and screenshots are fingerprinted.",
+    "Standalone browser reproduction directly proves the shipped CSS geometry mismatch; root will materialize the permanent actual-app regression before production repair."
+  ]
+}
+

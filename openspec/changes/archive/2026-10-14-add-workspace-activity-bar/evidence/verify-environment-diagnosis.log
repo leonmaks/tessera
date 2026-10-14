@@ -1,0 +1,31 @@
+$ node --require ./scripts/windows-user-info-shim.cjs ./node_modules/vitest/vitest.mjs run tests/unit/phase-quality-gate.test.ts --testNamePattern 'passes the locked'
+
+ RUN  v5.0.4 E:/dev/codex/tessera_2
+
+ ❯ tests/unit/phase-quality-gate.test.ts (16 tests | 1 failed | 15 skipped) 369ms
+   ❯ phase quality gate (16)
+     × passes the locked handoff audit and reports the implementation lock 366ms
+
+⎯⎯⎯⎯⎯⎯⎯ Failed Tests 1 ⎯⎯⎯⎯⎯⎯⎯
+
+ FAIL  tests/unit/phase-quality-gate.test.ts > phase quality gate > passes the locked handoff audit and reports the implementation lock
+Error: Command failed: git init -q -b main
+ ❯ initGitRepo tests/unit/phase-quality-gate.test.ts:39:5
+     37|   const control = join(root, "docs/phase-control/CURRENT_PHASE.md");
+     38|   for (let attempt = 1; ; attempt += 1) {
+     39|     execFileSync("git", ["init", "-q", "-b", "main"], { cwd: root, std…
+       |     ^
+     40|     execFileSync("git", ["add", "-A"], { cwd: root, stdio: "ignore" });
+     41|     execFileSync("git", ["-c", "user.email=test@example.com", "-c", "u…
+ ❯ createFixture tests/unit/phase-quality-gate.test.ts:29:3
+ ❯ tests/unit/phase-quality-gate.test.ts:102:18
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/1]⎯
+
+
+ Test Files  1 failed (1)
+      Tests  1 failed | 15 skipped (16)
+   Start at  01:57:46
+   Duration  819ms (tests 85%, import 9%, worker 3%, transform 2%)
+
+[ELIFECYCLE] Test failed. See above for more details.

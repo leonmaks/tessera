@@ -43,6 +43,7 @@ const caretOffset = (page: Page) => page.evaluate(() => {
 });
 
 async function scenario(page: Page) {
+  await page.getByRole('navigation', { name: 'Разделы' }).getByRole('link', { name: 'База знаний', exact: true }).click();
   await page.getByRole('textbox', { name: 'Название новой страницы' }).fill('Parity');
   await page.getByRole('button', { name: 'Создать страницу' }).click();
 
@@ -96,20 +97,21 @@ async function scenario(page: Page) {
   await expect(row(page, 1)).toHaveAttribute('data-depth', '1');
 
   // Movement intent: the nested subtree moves to another page through one semantic move.
+  await page.getByRole('navigation', { name: 'Разделы' }).getByRole('link', { name: 'База знаний', exact: true }).click();
   await page.getByRole('textbox', { name: 'Название новой страницы' }).fill('Destination');
   await page.getByRole('button', { name: 'Создать страницу' }).click();
   await expect(page.getByRole('textbox', { name: 'Название страницы', exact: true })).toHaveValue('Destination');
   // add-journal-and-pages-navigation (2.7): in both shells the navigator's address carrier is a real
   // link now; the compared intents and every assertion below are unchanged.
-  await page.getByRole('navigation').getByRole('link', { name: 'Parity' }).click();
+  await page.locator('.sidebar').getByRole('navigation').getByRole('link', { name: 'Parity' }).click();
   await page.getByRole('button', { name: 'Выбрать блок', exact: true }).first().click();
   await page.getByRole('combobox', { name: 'Переместить на страницу' }).selectOption({ label: 'Destination' });
   await expect(rows(page)).toHaveCount(0);
 
   // Search intent: the filtered list narrows AND the located page really lands the moved block.
   await page.getByRole('textbox', { name: 'Поиск' }).fill('again');
-  await expect(page.getByRole('navigation').getByRole('link')).toHaveCount(1);
-  await page.getByRole('navigation').getByRole('link').first().click();
+  await expect(page.locator('.sidebar').getByRole('navigation').getByRole('link')).toHaveCount(1);
+  await page.locator('.sidebar').getByRole('navigation').getByRole('link').first().click();
   await expect(rows(page)).toHaveCount(2);
   await expect(block(page)).toContainText('Hello orld');
 

@@ -1,0 +1,131 @@
+
+> tessera@0.1.0 test:e2e C:\Users\NVISEN\.codex\worktrees\block-content-folding\tessera_2
+> node --require ./scripts/windows-user-info-shim.cjs ./node_modules/@playwright/test/cli.js test "tests/e2e/block-content-folding.spec.ts" "--retries=0"
+
+
+Running 9 tests using 1 worker
+
+(node:61664) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+(Use `node --trace-warnings ...` to show where the warning was created)
+(node:61664) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+(Use `node --trace-warnings ...` to show where the warning was created)
+  ok 1 tests\e2e\block-content-folding.spec.ts:1:59 › short, long and multiline own content use distinct indicators without graph writes (2.0s)
+  ok 2 tests\e2e\block-content-folding.spec.ts:1:59 › parent own folding retains visible children and their state; existing tree control stays independent (1.7s)
+  x  3 tests\e2e\block-content-folding.spec.ts:1:59 › edit override and editor menu preserve full text, caret and DOM identity (30.2s)
+(node:60904) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+(Use `node --trace-warnings ...` to show where the warning was created)
+(node:60904) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+(Use `node --trace-warnings ...` to show where the warning was created)
+  ok 4 tests\e2e\block-content-folding.spec.ts:1:59 › autosave and a rejected save retain the full recoverable editing draft (3.0s)
+  x  5 tests\e2e\block-content-folding.spec.ts:1:59 › session restores own preferences and fullscreen override; old and invalid sessions degrade safely (6.8s)
+(node:50596) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+(Use `node --trace-warnings ...` to show where the warning was created)
+(node:50596) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+(Use `node --trace-warnings ...` to show where the warning was created)
+  x  6 tests\e2e\block-content-folding.spec.ts:1:59 › width, font, zoom and indentation remeasure own overflow and wrap unbroken text (30.1s)
+(node:55572) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+(Use `node --trace-warnings ...` to show where the warning was created)
+(node:55572) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+(Use `node --trace-warnings ...` to show where the warning was created)
+  ok 7 tests\e2e\block-content-folding.spec.ts:1:59 › marked first row, empty first row, literal markup and internal containers use safe previews (2.3s)
+  ok 8 tests\e2e\block-content-folding.spec.ts:1:59 › view shortcut targets one selected block and ignores ambiguous selection and editing (1.4s)
+  ok 9 tests\e2e\block-content-folding.spec.ts:1:59 › remote content refreshes preview and unavailable local storage does not block toggling (3.2s)
+
+
+  1) tests\e2e\block-content-folding.spec.ts:1:59 › edit override and editor menu preserve full text, caret and DOM identity 
+
+    [31mTest timeout of 30000ms exceeded.[39m
+
+    Error: locator.click: Test timeout of 30000ms exceeded.
+    Call log:
+    [2m  - waiting for locator('h1').first()[22m
+
+
+      86 |   expect(await edit.evaluate(() => window.getSelection()?.anchorOffset)).toBe(selection);
+      87 |   await edit.press('Control+Shift+P');
+    > 88 |   await page.locator('h1').first().click(); await awaitSaved(page);
+         |                                    ^
+      89 |   await expect(page.getByRole('toolbar')).toHaveCount(0);
+      90 |   await expect(surface(page, id!)).toHaveAttribute('data-content-folded', 'true');
+      91 | });
+        at C:\Users\NVISEN\.codex\worktrees\block-content-folding\tessera_2\tests\e2e\block-content-folding.spec.ts:88:36
+
+    Error Context: test-results\block-content-folding-edit-6a5ae-text-caret-and-DOM-identity\error-context.md
+
+    attachment #2: trace (application/zip) ─────────────────────────────────────────────────────────
+    test-results\block-content-folding-edit-6a5ae-text-caret-and-DOM-identity\trace.zip
+    Usage:
+
+        pnpm exec playwright show-trace test-results\block-content-folding-edit-6a5ae-text-caret-and-DOM-identity\trace.zip
+
+    ────────────────────────────────────────────────────────────────────────────────────────────────
+
+  2) tests\e2e\block-content-folding.spec.ts:1:59 › session restores own preferences and fullscreen override; old and invalid sessions degrade safely 
+
+    Error: [2mexpect([22m[31mlocator[39m[2m).[22mtoContainText[2m([22m[32mexpected[39m[2m)[22m failed
+
+    Locator: locator('[data-block="b767aa05-a5f9-4a0b-8408-6f1ff928d46f"]')
+    Expected substring: [32m"Second"[39m
+    Received string:    [31m"First"[39m
+    Timeout: 5000ms
+
+    Call log:
+    [2m  - Expect "toContainText" with timeout 5000ms[22m
+    [2m  - waiting for locator('[data-block="b767aa05-a5f9-4a0b-8408-6f1ff928d46f"]')[22m
+    [2m    9 × locator resolved to <div tabindex="0" role="textbox" aria-label="Текст блока" data-content-folded="true" data-block="b767aa05-a5f9-4a0b-8408-6f1ff928d46f" id="block-content-b767aa05-a5f9-4a0b-8408-6f1ff928d46f" class="rich-block rich-readonly content-compact content-foldable">…</div>[22m
+    [2m      - unexpected value "First"[22m
+
+
+      117 |   await expect(surface(page, id!)).toHaveAttribute('data-content-folded', 'true');
+      118 |   await page.evaluate(() => { const value = JSON.parse(localStorage.getItem('tessera.session.v1')!); delete value.foldedBlocks; localStorage.setItem('tessera.session.v1', JSON.stringify(value)); });
+    > 119 |   await page.reload(); await expect(surface(page, id!)).toContainText('Second');
+          |                                                         ^
+      120 |   await page.evaluate(() => { const value = JSON.parse(localStorage.getItem('tessera.session.v1')!); value.foldedBlocks = [123]; localStorage.setItem('tessera.session.v1', JSON.stringify(value)); });
+      121 |   await page.reload(); await expect(surface(page, id!)).toContainText('Second');
+      122 | });
+        at C:\Users\NVISEN\.codex\worktrees\block-content-folding\tessera_2\tests\e2e\block-content-folding.spec.ts:119:57
+
+    Error Context: test-results\block-content-folding-sess-2a756-lid-sessions-degrade-safely\error-context.md
+
+    attachment #2: trace (application/zip) ─────────────────────────────────────────────────────────
+    test-results\block-content-folding-sess-2a756-lid-sessions-degrade-safely\trace.zip
+    Usage:
+
+        pnpm exec playwright show-trace test-results\block-content-folding-sess-2a756-lid-sessions-degrade-safely\trace.zip
+
+    ────────────────────────────────────────────────────────────────────────────────────────────────
+
+  3) tests\e2e\block-content-folding.spec.ts:1:59 › width, font, zoom and indentation remeasure own overflow and wrap unbroken text 
+
+    [31mTest timeout of 30000ms exceeded.[39m
+
+    Error: locator.click: Test timeout of 30000ms exceeded.
+    Call log:
+    [2m  - waiting for locator('[data-testid="block-row"][data-uuid="825a8394-3885-4ced-bcfb-4ce27d6596e1"]').getByTestId('content-fold-toggle')[22m
+
+
+      132 |   await command(page, { kind: 'block.move', uuids: [id!], target: parent!, placement: 'inside' });
+      133 |   await page.reload(); await expect(row(page, id!)).toHaveAttribute('data-depth', '1');
+    > 134 |   await toggle(page, id!).click();
+          |                           ^
+      135 |   expect(await surface(page, id!).evaluate(element => element.scrollWidth <= element.clientWidth + 1)).toBe(true);
+      136 |   await page.setViewportSize({ width: 1500, height: 900 });
+      137 |   await expect(toggle(page, id!)).toHaveCount(0);
+        at C:\Users\NVISEN\.codex\worktrees\block-content-folding\tessera_2\tests\e2e\block-content-folding.spec.ts:134:27
+
+    Error Context: test-results\block-content-folding-widt-40436-flow-and-wrap-unbroken-text\error-context.md
+
+    attachment #2: trace (application/zip) ─────────────────────────────────────────────────────────
+    test-results\block-content-folding-widt-40436-flow-and-wrap-unbroken-text\trace.zip
+    Usage:
+
+        pnpm exec playwright show-trace test-results\block-content-folding-widt-40436-flow-and-wrap-unbroken-text\trace.zip
+
+    ────────────────────────────────────────────────────────────────────────────────────────────────
+
+  3 failed
+    tests\e2e\block-content-folding.spec.ts:1:59 › edit override and editor menu preserve full text, caret and DOM identity 
+    tests\e2e\block-content-folding.spec.ts:1:59 › session restores own preferences and fullscreen override; old and invalid sessions degrade safely 
+    tests\e2e\block-content-folding.spec.ts:1:59 › width, font, zoom and indentation remeasure own overflow and wrap unbroken text 
+  6 passed (1.5m)
+ ELIFECYCLE  Command failed with exit code 1.

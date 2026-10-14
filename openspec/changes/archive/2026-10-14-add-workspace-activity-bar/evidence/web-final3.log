@@ -1,0 +1,109 @@
+(!) Your Vite config uses features that are unsupported by `configLoader: 'native'`, which is planned to become the default in a future major version of Vite:
+  - import "./scripts/editor-host" without a file extension (../../vite.config.ts:3:28). Add the file extension
+Set `VITE_CONFIG_NATIVE_IGNORE_WARNING=true` to suppress this warning.
+
+Running 207 tests using 1 worker
+
+(node:70908) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+(Use `node --trace-warnings ...` to show where the warning was created)
+  ok   1 tests\e2e\app-shell.spec.ts:1:59 › shell: the navigation bar spans the viewport above the sidebar and carries both groups in order (2.5s)
+  ok   2 tests\e2e\app-shell.spec.ts:1:59 › shell: a journal day shows its own breadcrumbs above the title (2.4s)
+  ok   3 tests\e2e\app-shell.spec.ts:1:59 › shell: the sidebar slides away and back, and the state survives a reload (3.6s)
+  ok   4 tests\e2e\app-shell.spec.ts:1:59 › shell: Search reveals a hidden sidebar and focuses its field (2.5s)
+  ok   5 tests\e2e\app-shell.spec.ts:1:59 › shell: back and forward traverse the addressed views (2.0s)
+  ok   6 tests\e2e\app-shell.spec.ts:1:59 › shell: the main pane and the sidebar scroll independently (14.4s)
+  ok   7 tests\e2e\app-shell.spec.ts:1:59 › shell: the More menu holds export and the live settings entry, and dismisses cleanly (3.4s)
+  ok   8 tests\e2e\app-shell.spec.ts:1:59 › shell: the navigation bar hugs its content with a 2px vertical padding (1.8s)
+  ok   9 tests\e2e\autosave.spec.ts:1:59 › autosave: paused typing commits the draft without any user action (5.7s)
+  ok  10 tests\e2e\autosave.spec.ts:1:59 › autosave: manual save after autosave coalesces into one revision (2.9s)
+  ok  11 tests\e2e\block-content-folding.spec.ts:1:59 › short, long and multiline own content use distinct indicators without graph writes (2.4s)
+  ok  12 tests\e2e\block-content-folding.spec.ts:1:59 › parent own folding retains visible children and their state; existing tree control stays independent (3.4s)
+  ok  13 tests\e2e\block-content-folding.spec.ts:1:59 › edit override and editor menu preserve full text, caret and DOM identity (2.7s)
+  ok  14 tests\e2e\block-content-folding.spec.ts:1:59 › autosave and a rejected save retain the full recoverable editing draft (3.7s)
+  ok  15 tests\e2e\block-content-folding.spec.ts:1:59 › session restores own preferences and fullscreen override; old and invalid sessions degrade safely (3.1s)
+  ok  16 tests\e2e\block-content-folding.spec.ts:1:59 › width, font, zoom and indentation remeasure own overflow and wrap unbroken text (2.9s)
+  ok  17 tests\e2e\block-content-folding.spec.ts:1:59 › marked first row, empty first row, literal markup and internal containers use safe previews (3.1s)
+  ok  18 tests\e2e\block-content-folding.spec.ts:1:59 › view shortcut targets one selected block and ignores ambiguous selection and editing (2.5s)
+  ok  19 tests\e2e\block-content-folding.spec.ts:1:59 › remote content refreshes preview and unavailable local storage does not block toggling (3.7s)
+  ok  20 tests\e2e\block-content-folding.spec.ts:1:59 › folded parent pass ends into a child without hiding descendants or overlapping their rows (3.0s)
+  ok  21 tests\e2e\block-content-folding.spec.ts:1:59 › a rejected pass-end save previews the retained draft and recovery persists it (2.3s)
+  ok  22 tests\e2e\block-content-folding.spec.ts:1:59 › restored draft opens fully and filters deleted own preferences independently of tree state (2.8s)
+  ok  23 tests\e2e\block-content-folding.spec.ts:1:59 › focused own button takes shortcut priority and retains focus through Enter and Space (1.7s)
+  ok  24 tests\e2e\block-content-folding.spec.ts:1:59 › invalid view shortcut targets leave the keyboard event uncancelled and all preferences unchanged (2.5s)
+  ok  25 tests\e2e\block-content-folding.spec.ts:1:59 › font width changes remeasure the same row and preserve preference without a button feedback loop (1.8s)
+  ok  26 tests\e2e\block-content-folding.spec.ts:1:59 › empty opaque content stays identifiable and folding preserves opaque payloads byte for byte (4.1s)
+  ok  27 tests\e2e\block-content-folding.spec.ts:1:59 › supported marked text and hard breaks survive edit exit, compact viewing and full recovery (7.3s)
+  ok  28 tests\e2e\block-content-folding.spec.ts:1:59 › a delayed rejected ending cannot overwrite a newer draft in the same block (2.9s)
+  ok  29 tests\e2e\block-content-folding.spec.ts:1:59 › pass mutation capture preserves native input, clipboard, history, list keymaps and toolbar changes (6.6s)
+  ok  30 tests\e2e\block-content-folding.spec.ts:1:59 › untouched empty confirmation removes a leaf and retains a parent with children (3.6s)
+  ok  31 tests\e2e\block-content-folding.spec.ts:1:59 › spaces and tabs retain actual first-row width and compact whitespace (2.4s)
+  ok  32 tests\e2e\block-content-folding.spec.ts:1:59 › multiline inline attachment and opaque labels fold to one logical row without changing payloads (2.4s)
+  ok  33 tests\e2e\block-content-folding.spec.ts:1:59 › untouched folded confirmation reveals the delivered foreign document without replacing the open editor (4.8s)
+  ok  34 tests\e2e\block-layout.spec.ts:1:48 › expanded block stays scrollable and operable › block-layout: expanded long block scrolls to first and last line and keeps controls reachable (5.7s)
+  ok  35 tests\e2e\block-layout.spec.ts:1:48 › page column follows the window width › block-layout: wide window widens the column and nesting indentation stays visible (3.7s)
+  ok  36 tests\e2e\block-structure-keys.spec.ts:1:59 › structure keys: Ctrl+Shift+Down creates the next sibling below and takes focus (2.6s)
+  ok  37 tests\e2e\block-structure-keys.spec.ts:1:59 › structure keys: Ctrl+Shift+Down becomes the first nested block above the existing child (2.7s)
+  ok  38 tests\e2e\block-structure-keys.spec.ts:1:59 › structure keys: Ctrl+Shift+Up creates the block above and takes focus (2.5s)
+  ok  39 tests\e2e\block-structure-keys.spec.ts:1:59 › structure keys: a collapsed parent is expanded so the new first child is visible (3.1s)
+  ok  40 tests\e2e\block-structure-keys.spec.ts:1:59 › structure keys: the insertion keys ignore the character layer (2.0s)
+  ok  41 tests\e2e\block-structure-keys.spec.ts:1:59 › structure keys: Escape removes an empty childless block and one undo restores it (2.3s)
+02:08:50 [vite] (client) [Unhandled error] TypeError: Cannot read properties of undefined (reading 'some')
+ > carriesFormatting src/main.tsx:1078:26
+    1076 |      if (node.type === 'paragraph') {
+    1077 |        if (node.attrs?.align || node.attrs?.style) return true;
+    1078 |        return node.content.some(child => carriesFormatting(child));
+         |                            ^
+    1079 |      }
+    1080 |      if (node.type === 'hardBreak') return false;
+ > src/main.tsx:1084:39
+ > richFormattedDocument src/main.tsx:1084:26
+ > RichBlock src/main.tsx:1260:30
+ > Object.react_stack_bottom_frame ../../node_modules/.pnpm/react-dom@19.3.0_react@19.3.0/node_modules/react-dom/cjs/react-dom-client.development.js:28571:19
+ > renderWithHooks ../../node_modules/.pnpm/react-dom@19.3.0_react@19.3.0/node_modules/react-dom/cjs/react-dom-client.development.js:8030:21
+ > updateFunctionComponent ../../node_modules/.pnpm/react-dom@19.3.0_react@19.3.0/node_modules/react-dom/cjs/react-dom-client.development.js:10569:18
+ > beginWork ../../node_modules/.pnpm/react-dom@19.3.0_react@19.3.0/node_modules/react-dom/cjs/react-dom-client.development.js:12205:17
+ > runWithFiberInDEV ../../node_modules/.pnpm/react-dom@19.3.0_react@19.3.0/node_modules/react-dom/cjs/react-dom-client.development.js:1045:29
+
+02:08:50 [vite] (client) [console.warn] An error occurred in the <RichBlock> component.
+
+Consider adding an error boundary to your tree to customize error handling behavior.
+Visit https://react.dev/link/error-boundaries to learn more about error boundaries.
+
+  x   42 tests\e2e\block-structure-keys.spec.ts:1:59 › structure keys: Escape keeps an emptied block that still has children (3.2s)
+Testing stopped early after 1 maximum allowed failures.
+
+
+  1) tests\e2e\block-structure-keys.spec.ts:1:59 › structure keys: Escape keeps an emptied block that still has children 
+
+    Error: блок с детьми не удаляется
+
+    expect(received).toHaveLength(expected)
+
+    Expected length: 2
+    Received length: 0
+    Received array:  []
+
+      189 |
+      190 |   const after = await rows(page);
+    > 191 |   expect(after, 'блок с детьми не удаляется').toHaveLength(before.length);
+          |                                               ^
+      192 |   expect(after.find(entry => entry.uuid === before[0]!.uuid), 'Альфа осталась на странице').toBeTruthy();
+      193 |   expect(after.find(entry => entry.text === 'Гамма'), 'Гамма не тронута').toBeTruthy();
+      194 | });
+        at E:\dev\codex\tessera_2\tests\e2e\block-structure-keys.spec.ts:191:47
+
+    Error Context: test-results\block-structure-keys-struc-032c0-ock-that-still-has-children\error-context.md
+
+    attachment #2: trace (application/zip) ─────────────────────────────────────────────────────────
+    test-results\block-structure-keys-struc-032c0-ock-that-still-has-children\trace.zip
+    Usage:
+
+        npx playwright show-trace test-results\block-structure-keys-struc-032c0-ock-that-still-has-children\trace.zip
+
+    ────────────────────────────────────────────────────────────────────────────────────────────────
+
+  1 failed
+    tests\e2e\block-structure-keys.spec.ts:1:59 › structure keys: Escape keeps an emptied block that still has children 
+  165 did not run
+  41 passed (2.5m)
+  1 error was not a part of any test, see above for details

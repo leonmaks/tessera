@@ -1,0 +1,16 @@
+
+> tessera@0.1.0 test:e2e C:\Users\NVISEN\.codex\worktrees\block-content-folding\tessera_2
+> node --require ./scripts/windows-user-info-shim.cjs ./node_modules/@playwright/test/cli.js test "tests/e2e/block-content-folding.spec.ts" "--grep" "multiline inline attachment|spaces and tabs retain|untouched empty confirmation" "--retries=0"
+
+
+Running 3 tests using 1 worker
+
+(node:33544) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+(Use `node --trace-warnings ...` to show where the warning was created)
+(node:33544) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+(Use `node --trace-warnings ...` to show where the warning was created)
+  ok 1 tests\e2e\block-content-folding.spec.ts:1:59 › untouched empty confirmation removes a leaf and retains a parent with children (2.1s)
+  ok 2 tests\e2e\block-content-folding.spec.ts:1:59 › spaces and tabs retain actual first-row width and compact whitespace (1.3s)
+  ok 3 tests\e2e\block-content-folding.spec.ts:1:59 › multiline inline attachment and opaque labels fold to one logical row without changing payloads (1.2s)
+
+  3 passed (8.0s)

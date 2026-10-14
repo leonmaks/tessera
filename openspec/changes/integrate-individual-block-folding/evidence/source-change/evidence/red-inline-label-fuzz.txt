@@ -1,0 +1,54 @@
+
+> tessera@0.1.0 test C:\Users\NVISEN\.codex\worktrees\block-content-folding\tessera_2
+> node --require ./scripts/windows-user-info-shim.cjs ./node_modules/vitest/vitest.mjs run "tests/property/block-content-folding-invariants.test.ts"
+
+
+ RUN  v5.0.0 C:/Users/NVISEN/.codex/worktrees/block-content-folding/tessera_2
+
+ ❯ tests/property/block-content-folding-invariants.test.ts (3 tests | 1 failed) 66ms
+   × arbitrary inline labels yield one logical row and leave their canonical payload untouched 10ms
+
+⎯⎯⎯⎯⎯⎯⎯ Failed Tests 1 ⎯⎯⎯⎯⎯⎯⎯
+
+ FAIL  tests/property/block-content-folding-invariants.test.ts > arbitrary inline labels yield one logical row and leave their canonical payload untouched
+Error: Property failed after 1 tests
+{ seed: 777112225, path: "0:0:0", endOnFailure: true }
+Counterexample: ["\n","attachment"]
+Shrunk 2 time(s)
+
+Hint: Enable verbose mode in order to have the list of all failing values encountered during the run
+ ❯ buildError node_modules/.pnpm/fast-check@4.10.0/node_modules/fast-check/lib/fast-check.js:2469:16
+ ❯ throwIfFailed node_modules/.pnpm/fast-check@4.10.0/node_modules/fast-check/lib/fast-check.js:2476:8
+ ❯ reportRunDetails node_modules/.pnpm/fast-check@4.10.0/node_modules/fast-check/lib/fast-check.js:2492:14
+ ❯ Module.assert node_modules/.pnpm/fast-check@4.10.0/node_modules/fast-check/lib/fast-check.js:2662:7
+ ❯ tests/property/block-content-folding-invariants.test.ts:40:6
+
+
+Caused by: AssertionError: expected '\nAfter' not to match /[\n\r\u2028\u2029]/u
+
+- Expected:
+/[\n\r\u2028\u2029]/u
+
++ Received:
+"
+After"
+
+ ❯ tests/property/block-content-folding-invariants.test.ts:47:33
+ ❯ Property.predicate node_modules/.pnpm/fast-check@4.10.0/node_modules/fast-check/lib/fast-check.js:1355:99
+ ❯ Property.run node_modules/.pnpm/fast-check@4.10.0/node_modules/fast-check/lib/fast-check.js:1324:24
+ ❯ propertyExecution node_modules/.pnpm/fast-check@4.10.0/node_modules/fast-check/lib/fast-check.js:2549:23
+ ❯ run node_modules/.pnpm/fast-check@4.10.0/node_modules/fast-check/lib/fast-check.js:2639:91
+ ❯ runIt node_modules/.pnpm/fast-check@4.10.0/node_modules/fast-check/lib/fast-check.js:2542:15
+ ❯ check node_modules/.pnpm/fast-check@4.10.0/node_modules/fast-check/lib/fast-check.js:2655:14
+ ❯ Module.assert node_modules/.pnpm/fast-check@4.10.0/node_modules/fast-check/lib/fast-check.js:2660:14
+ ❯ tests/property/block-content-folding-invariants.test.ts:40:6
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/1]⎯
+
+
+ Test Files  1 failed (1)
+      Tests  1 failed | 2 passed (3)
+   Start at  00:15:20
+   Duration  538ms (import 41%, transform 38%, tests 19%, worker 2%)
+
+ ELIFECYCLE  Test failed. See above for more details.

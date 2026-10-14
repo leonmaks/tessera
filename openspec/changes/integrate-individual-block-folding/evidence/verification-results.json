@@ -1,0 +1,285 @@
+{
+  "status": "PASS",
+  "updatedPrimaryQualification": true,
+  "unchangedImportedFiles": 9,
+  "reviewedRepairExceptions": [
+    "apps/web/src/main.tsx",
+    "tests/e2e/block-content-folding.spec.ts",
+    "tests/bdd/features/block-content-folding.feature",
+    "tests/bdd/steps/block-content-folding.steps.ts"
+  ],
+  "requirements": 11,
+  "normativeScenarios": 42,
+  "unitPropertyFocused": 76,
+  "ownBrowser": 23,
+  "fullVerifyTests": 472,
+  "fullVerifyFiles": 111,
+  "parityTests": 36,
+  "parityFiles": 17,
+  "bddScenarios": 191,
+  "bddSteps": 842,
+  "fullWebBrowser": 161,
+  "existingSkippedBrowserTests": 1,
+  "existingSkip": "tests/e2e/editor.spec.ts:121 backlink UI rendering follow-up",
+  "desktopBrowser": 25,
+  "verification": [
+    {
+      "exitCode": 0,
+      "log": "openspec/changes/integrate-individual-block-folding/evidence/primary-scroll.log",
+      "environment": {
+        "TMP": "E:/dev/codex/tessera_2/.tmp/folding-transfer",
+        "gitUsrBin": "appended to PATH",
+        "TEMP": "E:/dev/codex/tessera_2/.tmp/folding-transfer",
+        "VITEST_MAX_WORKERS": "2"
+      },
+      "command": "pnpm test:e2e tests/e2e/session-restore.spec.ts --grep long list restores scroll position --retries=0",
+      "status": "PASS",
+      "finishedAt": "2026-10-12T22:44:17.5768070Z",
+      "sha256": "bbfac1b906bf475da8896fa27ecf65c56759b8ac2a8d63e400b327064d091f1e",
+      "name": "scroll",
+      "startedAt": "2026-10-12T22:44:01.7208183Z"
+    },
+    {
+      "environment": {
+        "TEMP": "E:/dev/codex/tessera_2/.tmp/folding-transfer",
+        "TMP": "E:/dev/codex/tessera_2/.tmp/folding-transfer",
+        "gitUsrBin": "appended to PATH",
+        "VITEST_MAX_WORKERS": "2"
+      },
+      "name": "marked",
+      "startedAt": "2026-10-12T22:23:00.1663709Z",
+      "sha256": "0078133c4c4b3156145bf05852839fe79623427b231f9541261d913bb9cb4b1f",
+      "command": "pnpm test:e2e tests/e2e/block-content-folding.spec.ts --grep supported marked text and hard breaks --retries=0",
+      "log": "openspec/changes/integrate-individual-block-folding/evidence/primary-marked.log",
+      "status": "PASS",
+      "exitCode": 0,
+      "finishedAt": "2026-10-12T22:23:06.0975407Z"
+    },
+    {
+      "environment": {
+        "TEMP": "E:/dev/codex/tessera_2/.tmp/folding-transfer",
+        "TMP": "E:/dev/codex/tessera_2/.tmp/folding-transfer",
+        "gitUsrBin": "appended to PATH",
+        "VITEST_MAX_WORKERS": "2"
+      },
+      "name": "focused",
+      "startedAt": "2026-10-12T22:24:14.6879030Z",
+      "sha256": "6b2c5736fb06afdd8e3123a530215ac0a6143fd53428f0550d704123ba5cba16",
+      "command": "pnpm test tests/unit/block-content-folding.test.ts tests/unit/block-content-view.test.tsx tests/unit/session-codec.test.ts tests/property/block-content-folding-invariants.test.ts tests/property/session-zoom-invariants.test.ts",
+      "log": "openspec/changes/integrate-individual-block-folding/evidence/primary-focused.log",
+      "status": "PASS",
+      "exitCode": 0,
+      "finishedAt": "2026-10-12T22:24:17.1175068Z"
+    },
+    {
+      "exitCode": 0,
+      "finishedAt": "2026-10-12T22:18:28.1209333Z",
+      "environment": {
+        "TMP": "E:/dev/codex/tessera_2/.tmp/folding-transfer",
+        "TEMP": "E:/dev/codex/tessera_2/.tmp/folding-transfer",
+        "gitUsrBin": "appended to PATH",
+        "VITEST_MAX_WORKERS": "2"
+      },
+      "startedAt": "2026-10-12T22:18:20.0842975Z",
+      "sha256": "99cf378ee25bb0b99a749346e3270ba1a53548c6269613c51c8ab352863a53a6",
+      "command": "pnpm test:e2e tests/e2e/block-content-folding.spec.ts --grep untouched folded confirmation --retries=0",
+      "log": "openspec/changes/integrate-individual-block-folding/evidence/primary-foreign.log",
+      "name": "foreign",
+      "status": "PASS"
+    },
+    {
+      "exitCode": 0,
+      "finishedAt": "2026-10-12T22:19:23.1596414Z",
+      "environment": {
+        "TMP": "E:/dev/codex/tessera_2/.tmp/folding-transfer",
+        "TEMP": "E:/dev/codex/tessera_2/.tmp/folding-transfer",
+        "gitUsrBin": "appended to PATH",
+        "VITEST_MAX_WORKERS": "2"
+      },
+      "startedAt": "2026-10-12T22:18:28.1650777Z",
+      "sha256": "7978c2c84696421ab92680659b2fba85207998c12d6234e2a92fa449787807b8",
+      "command": "pnpm test:e2e tests/e2e/caret-activation-reset.spec.ts --retries=0",
+      "log": "openspec/changes/integrate-individual-block-folding/evidence/primary-caret.log",
+      "name": "caret",
+      "status": "PASS"
+    },
+    {
+      "environment": {
+        "TEMP": "E:/dev/codex/tessera_2/.tmp/folding-transfer",
+        "TMP": "E:/dev/codex/tessera_2/.tmp/folding-transfer",
+        "gitUsrBin": "appended to PATH",
+        "VITEST_MAX_WORKERS": "2"
+      },
+      "name": "browser",
+      "startedAt": "2026-10-12T22:23:06.1296550Z",
+      "sha256": "28683f000502fd005da6247dd0218a1c3c1d63ecbb3a3d11709f625bd576baf8",
+      "command": "pnpm test:e2e tests/e2e/block-content-folding.spec.ts --retries=0",
+      "log": "openspec/changes/integrate-individual-block-folding/evidence/primary-browser.log",
+      "status": "PASS",
+      "exitCode": 0,
+      "finishedAt": "2026-10-12T22:24:14.6822300Z"
+    },
+    {
+      "environment": {
+        "TEMP": "E:/dev/codex/tessera_2/.tmp/folding-transfer",
+        "TMP": "E:/dev/codex/tessera_2/.tmp/folding-transfer",
+        "gitUsrBin": "appended to PATH",
+        "VITEST_MAX_WORKERS": "2"
+      },
+      "name": "verify",
+      "startedAt": "2026-10-12T22:24:17.1255354Z",
+      "sha256": "369ec8588c42bb110a67aded938fdc92d875ba4ac9c04586341b163f18f0c9b9",
+      "command": "pnpm verify",
+      "log": "openspec/changes/integrate-individual-block-folding/evidence/primary-verify.log",
+      "status": "PASS",
+      "exitCode": 0,
+      "finishedAt": "2026-10-12T22:25:16.6940127Z"
+    },
+    {
+      "environment": {
+        "TEMP": "E:/dev/codex/tessera_2/.tmp/folding-transfer",
+        "TMP": "E:/dev/codex/tessera_2/.tmp/folding-transfer",
+        "gitUsrBin": "appended to PATH",
+        "VITEST_MAX_WORKERS": "2"
+      },
+      "name": "parity",
+      "startedAt": "2026-10-12T22:25:16.6974514Z",
+      "sha256": "d1fab371d3d5846e07dc9d533c806d4b850f09c9bede5d6cd499fca3cfb28425",
+      "command": "pnpm test:parity",
+      "log": "openspec/changes/integrate-individual-block-folding/evidence/primary-parity.log",
+      "status": "PASS",
+      "exitCode": 0,
+      "finishedAt": "2026-10-12T22:25:33.3165409Z"
+    },
+    {
+      "finishedAt": "2026-10-12T22:32:47.3340017Z",
+      "exitCode": 0,
+      "log": "openspec/changes/integrate-individual-block-folding/evidence/primary-bdd.log",
+      "startedAt": "2026-10-12T22:25:56.7020119Z",
+      "name": "bdd",
+      "environment": {
+        "TMP": "E:/dev/codex/tessera_2/.tmp/folding-transfer",
+        "TEMP": "E:/dev/codex/tessera_2/.tmp/folding-transfer",
+        "gitUsrBin": "appended to PATH",
+        "VITEST_MAX_WORKERS": "2"
+      },
+      "command": "pnpm test:bdd",
+      "status": "PASS",
+      "sha256": "6ac8293cd4183b381bbb0dd4becb01b61b2d62f4e712e06b9169762434c87142"
+    },
+    {
+      "startedAt": "2026-10-12T22:45:23.0517236Z",
+      "exitCode": 0,
+      "log": "openspec/changes/integrate-individual-block-folding/evidence/primary-e2e.log",
+      "sha256": "52a608e0924f5682ee7318063db89cf9c3c78c86d6ede290096661a97a707c87",
+      "environment": {
+        "TMP": "E:/dev/codex/tessera_2/.tmp/folding-transfer",
+        "VITEST_MAX_WORKERS": "2",
+        "gitUsrBin": "appended to PATH",
+        "TEMP": "E:/dev/codex/tessera_2/.tmp/folding-transfer"
+      },
+      "command": "pnpm test:e2e --retries=0",
+      "name": "e2e",
+      "status": "PASS",
+      "finishedAt": "2026-10-12T22:54:23.9876776Z"
+    },
+    {
+      "startedAt": "2026-10-12T22:54:24.3181379Z",
+      "exitCode": 0,
+      "log": "openspec/changes/integrate-individual-block-folding/evidence/primary-specs.log",
+      "sha256": "bca1408adc55d6da096bb8eb3a4911d914be1fdf2297d6cfde74ba5dc5db4374",
+      "environment": {
+        "TMP": "E:/dev/codex/tessera_2/.tmp/folding-transfer",
+        "VITEST_MAX_WORKERS": "2",
+        "gitUsrBin": "appended to PATH",
+        "TEMP": "E:/dev/codex/tessera_2/.tmp/folding-transfer"
+      },
+      "command": "pnpm exec openspec validate --all --strict",
+      "name": "specs",
+      "status": "PASS",
+      "finishedAt": "2026-10-12T22:54:27.2653338Z"
+    },
+    {
+      "startedAt": "2026-10-12T22:54:27.2725070Z",
+      "exitCode": 0,
+      "log": "openspec/changes/integrate-individual-block-folding/evidence/primary-web.log",
+      "sha256": "8ed151542026d7396f5ac1a51e1f3ca67c22023764362c10fd25b6f64de9a029",
+      "environment": {
+        "TMP": "E:/dev/codex/tessera_2/.tmp/folding-transfer",
+        "VITEST_MAX_WORKERS": "2",
+        "gitUsrBin": "appended to PATH",
+        "TEMP": "E:/dev/codex/tessera_2/.tmp/folding-transfer"
+      },
+      "command": "pnpm build:web",
+      "name": "web",
+      "status": "PASS",
+      "finishedAt": "2026-10-12T22:54:28.5778032Z"
+    },
+    {
+      "startedAt": "2026-10-12T22:54:28.5820177Z",
+      "exitCode": 0,
+      "log": "openspec/changes/integrate-individual-block-folding/evidence/primary-desktop.log",
+      "sha256": "1cb8e81ce38d1ecb7d2166ca85f1a2e1031172d27f13b0e3b880e01a842811bf",
+      "environment": {
+        "TMP": "E:/dev/codex/tessera_2/.tmp/folding-transfer",
+        "VITEST_MAX_WORKERS": "2",
+        "gitUsrBin": "appended to PATH",
+        "TEMP": "E:/dev/codex/tessera_2/.tmp/folding-transfer"
+      },
+      "command": "pnpm build:desktop",
+      "name": "desktop",
+      "status": "PASS",
+      "finishedAt": "2026-10-12T22:54:30.2917314Z"
+    },
+    {
+      "startedAt": "2026-10-12T22:54:30.2957314Z",
+      "exitCode": 0,
+      "log": "openspec/changes/integrate-individual-block-folding/evidence/primary-package.log",
+      "sha256": "4f99a0fd8d0764e20d02e90fd7fb65d04976d16c23329e294da968712686a69e",
+      "environment": {
+        "TMP": "E:/dev/codex/tessera_2/.tmp/folding-transfer",
+        "VITEST_MAX_WORKERS": "2",
+        "gitUsrBin": "appended to PATH",
+        "TEMP": "E:/dev/codex/tessera_2/.tmp/folding-transfer"
+      },
+      "command": "pnpm package:desktop",
+      "name": "package",
+      "status": "PASS",
+      "finishedAt": "2026-10-12T22:54:53.9507708Z"
+    },
+    {
+      "startedAt": "2026-10-12T22:54:53.9595423Z",
+      "exitCode": 0,
+      "log": "openspec/changes/integrate-individual-block-folding/evidence/primary-desktopui.log",
+      "sha256": "2c7ea7876e831cf63057a76274fe606d3036befb58cc786e5f10ab66516743cd",
+      "environment": {
+        "TMP": "E:/dev/codex/tessera_2/.tmp/folding-transfer",
+        "VITEST_MAX_WORKERS": "2",
+        "gitUsrBin": "appended to PATH",
+        "TEMP": "E:/dev/codex/tessera_2/.tmp/folding-transfer"
+      },
+      "command": "pnpm test:desktop --retries=0",
+      "name": "desktopui",
+      "status": "PASS",
+      "finishedAt": "2026-10-12T22:56:04.7706031Z"
+    },
+    {
+      "startedAt": "2026-10-12T22:56:04.7743053Z",
+      "exitCode": 0,
+      "log": "openspec/changes/integrate-individual-block-folding/evidence/primary-audit.log",
+      "sha256": "4b6a032a9ff1d4a82ebbd2608e1bc96ad428509b27989ee092a4b24899496849",
+      "environment": {
+        "TMP": "E:/dev/codex/tessera_2/.tmp/folding-transfer",
+        "VITEST_MAX_WORKERS": "2",
+        "gitUsrBin": "appended to PATH",
+        "TEMP": "E:/dev/codex/tessera_2/.tmp/folding-transfer"
+      },
+      "command": "pnpm check:phase-gate",
+      "name": "audit",
+      "status": "PASS",
+      "finishedAt": "2026-10-12T22:56:06.0077107Z"
+    }
+  ],
+  "qualificationLimit": "Candidate product-extension acceptance; no additional L5 pinned browser equivalence; original test-double compatible:false and pinned baseline unchanged.",
+  "reviewStatus": "Fresh independent POST PASS and actual phase:post PASS; final bookkeeping recheck follows without production changes."
+}

@@ -1,0 +1,35 @@
+$ node --require ./scripts/windows-user-info-shim.cjs ./node_modules/vitest/vitest.mjs run tests/unit/workspace-section-context.test.ts tests/unit/desktop-policy-close-bounds-zoom.test.ts
+
+ RUN  v5.0.4 E:/dev/codex/tessera_2
+
+ ❯ tests/unit/desktop-policy-close-bounds-zoom.test.ts (13 tests | 1 failed) 23ms
+   × workspace roots use the same closed desktop trust grammar 12ms
+
+⎯⎯⎯⎯⎯⎯⎯ Failed Tests 1 ⎯⎯⎯⎯⎯⎯⎯
+
+ FAIL  tests/unit/desktop-policy-close-bounds-zoom.test.ts > workspace roots use the same closed desktop trust grammar
+AssertionError: expected true to be false // Object.is equality
+
+- Expected
++ Received
+
+- false
++ true
+
+ ❯ tests/unit/desktop-policy-close-bounds-zoom.test.ts:7:135
+      5|   for (const path of ['/projects', '/knowledge']) {
+      6|     expect(trustedRenderer(`tessera://app${path}`, true)).toBe(true);
+      7|     for (const suffix of ['/extra', '?next=evil', '#fragment', '%2f'])…
+       |                                                                                                                                       ^
+      8|   }
+      9| });
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/1]⎯
+
+
+ Test Files  1 failed | 1 passed (2)
+      Tests  1 failed | 16 passed (17)
+   Start at  01:03:09
+   Duration  977ms (import 71%, transform 20%, tests 6%, worker 3%)
+
+[ELIFECYCLE] Test failed. See above for more details.

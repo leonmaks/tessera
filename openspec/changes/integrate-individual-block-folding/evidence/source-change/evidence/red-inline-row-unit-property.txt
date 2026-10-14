@@ -1,0 +1,111 @@
+
+> tessera@0.1.0 test C:\Users\NVISEN\.codex\worktrees\block-content-folding\tessera_2
+> node --require ./scripts/windows-user-info-shim.cjs ./node_modules/vitest/vitest.mjs run "tests/unit/block-content-folding.test.ts" "tests/property/block-content-folding-invariants.test.ts"
+
+
+ RUN  v5.0.0 C:/Users/NVISEN/.codex/worktrees/block-content-folding/tessera_2
+
+ ❯ tests/unit/block-content-folding.test.ts (42 tests | 5 failed) 38ms
+   × nontext labels stop at the first logical separator "\n" without changing payloads 7ms
+   × nontext labels stop at the first logical separator "\r" without changing payloads 2ms
+   × nontext labels stop at the first logical separator "\r\n" without changing payloads 1ms
+   × nontext labels stop at the first logical separator " " without changing payloads 1ms
+   × nontext labels stop at the first logical separator " " without changing payloads 1ms
+
+⎯⎯⎯⎯⎯⎯⎯ Failed Tests 5 ⎯⎯⎯⎯⎯⎯⎯
+
+ FAIL  tests/unit/block-content-folding.test.ts > nontext labels stop at the first logical separator "\n" without changing payloads
+AssertionError: expected 'Before First\nSecondAfter' to be 'Before First' // Object.is equality
+
+- Expected
++ Received
+
+  Before First
++ SecondAfter
+
+ ❯ tests/unit/block-content-folding.test.ts:123:25
+    121|     const result = projectBlockContent(input);
+    122|     expect(result.valid).toBe(true);
+    123|     expect(result.text).toBe('Before First');
+       |                         ^
+    124|     expect(result.firstRow?.content).toEqual([{ type: 'text', text: 'B…
+    125|     expect(result.hasMore).toBe(true);
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/5]⎯
+
+ FAIL  tests/unit/block-content-folding.test.ts > nontext labels stop at the first logical separator "\r" without changing payloads
+AssertionError: expected 'Before First\rSecondAfter' to be 'Before First' // Object.is equality
+
+Expected: "Before First"
+Received: "Before First
+SecondAfter"
+
+ ❯ tests/unit/block-content-folding.test.ts:123:25
+    121|     const result = projectBlockContent(input);
+    122|     expect(result.valid).toBe(true);
+    123|     expect(result.text).toBe('Before First');
+       |                         ^
+    124|     expect(result.firstRow?.content).toEqual([{ type: 'text', text: 'B…
+    125|     expect(result.hasMore).toBe(true);
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[2/5]⎯
+
+ FAIL  tests/unit/block-content-folding.test.ts > nontext labels stop at the first logical separator "\r\n" without changing payloads
+AssertionError: expected 'Before First\r\nSecondAfter' to be 'Before First' // Object.is equality
+
+- Expected
++ Received
+
+- Before First
++ Before First
++ SecondAfter
+
+ ❯ tests/unit/block-content-folding.test.ts:123:25
+    121|     const result = projectBlockContent(input);
+    122|     expect(result.valid).toBe(true);
+    123|     expect(result.text).toBe('Before First');
+       |                         ^
+    124|     expect(result.firstRow?.content).toEqual([{ type: 'text', text: 'B…
+    125|     expect(result.hasMore).toBe(true);
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[3/5]⎯
+
+ FAIL  tests/unit/block-content-folding.test.ts > nontext labels stop at the first logical separator " " without changing payloads
+AssertionError: expected 'Before First\u2028SecondAfter' to be 'Before First' // Object.is equality
+
+Expected: "Before First"
+Received: "Before First SecondAfter"
+
+ ❯ tests/unit/block-content-folding.test.ts:123:25
+    121|     const result = projectBlockContent(input);
+    122|     expect(result.valid).toBe(true);
+    123|     expect(result.text).toBe('Before First');
+       |                         ^
+    124|     expect(result.firstRow?.content).toEqual([{ type: 'text', text: 'B…
+    125|     expect(result.hasMore).toBe(true);
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[4/5]⎯
+
+ FAIL  tests/unit/block-content-folding.test.ts > nontext labels stop at the first logical separator " " without changing payloads
+AssertionError: expected 'Before First\u2029SecondAfter' to be 'Before First' // Object.is equality
+
+Expected: "Before First"
+Received: "Before First SecondAfter"
+
+ ❯ tests/unit/block-content-folding.test.ts:123:25
+    121|     const result = projectBlockContent(input);
+    122|     expect(result.valid).toBe(true);
+    123|     expect(result.text).toBe('Before First');
+       |                         ^
+    124|     expect(result.firstRow?.content).toEqual([{ type: 'text', text: 'B…
+    125|     expect(result.hasMore).toBe(true);
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[5/5]⎯
+
+
+ Test Files  1 failed | 1 passed (2)
+      Tests  5 failed | 40 passed (45)
+   Start at  00:13:42
+   Duration  569ms (import 45%, transform 36%, tests 17%, worker 2%)
+
+ ELIFECYCLE  Test failed. See above for more details.

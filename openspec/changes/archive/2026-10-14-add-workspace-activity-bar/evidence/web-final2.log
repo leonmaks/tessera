@@ -1,0 +1,79 @@
+(!) Your Vite config uses features that are unsupported by `configLoader: 'native'`, which is planned to become the default in a future major version of Vite:
+  - import "./scripts/editor-host" without a file extension (../../vite.config.ts:3:28). Add the file extension
+Set `VITE_CONFIG_NATIVE_IGNORE_WARNING=true` to suppress this warning.
+
+Running 207 tests using 1 worker
+
+(node:53876) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+(Use `node --trace-warnings ...` to show where the warning was created)
+  ok   1 tests\e2e\app-shell.spec.ts:1:59 › shell: the navigation bar spans the viewport above the sidebar and carries both groups in order (2.5s)
+  ok   2 tests\e2e\app-shell.spec.ts:1:59 › shell: a journal day shows its own breadcrumbs above the title (2.0s)
+  ok   3 tests\e2e\app-shell.spec.ts:1:59 › shell: the sidebar slides away and back, and the state survives a reload (3.1s)
+  ok   4 tests\e2e\app-shell.spec.ts:1:59 › shell: Search reveals a hidden sidebar and focuses its field (2.4s)
+  ok   5 tests\e2e\app-shell.spec.ts:1:59 › shell: back and forward traverse the addressed views (1.7s)
+  ok   6 tests\e2e\app-shell.spec.ts:1:59 › shell: the main pane and the sidebar scroll independently (13.6s)
+  ok   7 tests\e2e\app-shell.spec.ts:1:59 › shell: the More menu holds export and the live settings entry, and dismisses cleanly (2.4s)
+  ok   8 tests\e2e\app-shell.spec.ts:1:59 › shell: the navigation bar hugs its content with a 2px vertical padding (1.6s)
+  ok   9 tests\e2e\autosave.spec.ts:1:59 › autosave: paused typing commits the draft without any user action (4.5s)
+  ok  10 tests\e2e\autosave.spec.ts:1:59 › autosave: manual save after autosave coalesces into one revision (2.7s)
+  ok  11 tests\e2e\block-content-folding.spec.ts:1:59 › short, long and multiline own content use distinct indicators without graph writes (2.2s)
+  ok  12 tests\e2e\block-content-folding.spec.ts:1:59 › parent own folding retains visible children and their state; existing tree control stays independent (3.3s)
+  ok  13 tests\e2e\block-content-folding.spec.ts:1:59 › edit override and editor menu preserve full text, caret and DOM identity (2.3s)
+  ok  14 tests\e2e\block-content-folding.spec.ts:1:59 › autosave and a rejected save retain the full recoverable editing draft (3.1s)
+  ok  15 tests\e2e\block-content-folding.spec.ts:1:59 › session restores own preferences and fullscreen override; old and invalid sessions degrade safely (2.8s)
+  ok  16 tests\e2e\block-content-folding.spec.ts:1:59 › width, font, zoom and indentation remeasure own overflow and wrap unbroken text (2.5s)
+  ok  17 tests\e2e\block-content-folding.spec.ts:1:59 › marked first row, empty first row, literal markup and internal containers use safe previews (3.2s)
+  ok  18 tests\e2e\block-content-folding.spec.ts:1:59 › view shortcut targets one selected block and ignores ambiguous selection and editing (2.6s)
+  ok  19 tests\e2e\block-content-folding.spec.ts:1:59 › remote content refreshes preview and unavailable local storage does not block toggling (3.6s)
+  ok  20 tests\e2e\block-content-folding.spec.ts:1:59 › folded parent pass ends into a child without hiding descendants or overlapping their rows (3.2s)
+  ok  21 tests\e2e\block-content-folding.spec.ts:1:59 › a rejected pass-end save previews the retained draft and recovery persists it (2.6s)
+  ok  22 tests\e2e\block-content-folding.spec.ts:1:59 › restored draft opens fully and filters deleted own preferences independently of tree state (2.9s)
+  ok  23 tests\e2e\block-content-folding.spec.ts:1:59 › focused own button takes shortcut priority and retains focus through Enter and Space (2.1s)
+  ok  24 tests\e2e\block-content-folding.spec.ts:1:59 › invalid view shortcut targets leave the keyboard event uncancelled and all preferences unchanged (2.2s)
+  ok  25 tests\e2e\block-content-folding.spec.ts:1:59 › font width changes remeasure the same row and preserve preference without a button feedback loop (1.8s)
+  ok  26 tests\e2e\block-content-folding.spec.ts:1:59 › empty opaque content stays identifiable and folding preserves opaque payloads byte for byte (3.7s)
+  ok  27 tests\e2e\block-content-folding.spec.ts:1:59 › supported marked text and hard breaks survive edit exit, compact viewing and full recovery (2.6s)
+  x   28 tests\e2e\block-content-folding.spec.ts:1:59 › a delayed rejected ending cannot overwrite a newer draft in the same block (7.2s)
+Testing stopped early after 1 maximum allowed failures.
+
+
+  1) tests\e2e\block-content-folding.spec.ts:1:59 › a delayed rejected ending cannot overwrite a newer draft in the same block 
+
+    Error: expect(locator).toContainText(expected) failed
+
+    Locator: locator('[contenteditable="true"]')
+    Expected substring: "Newer First"
+    Received string:    "Newer Older FirstSecond"
+    Timeout: 5000ms
+
+    Call log:
+      - Expect "toContainText" locator('[contenteditable="true"]') with timeout 5000ms
+      - waiting for locator('[contenteditable="true"]')
+        14 × locator resolved to <div tabindex="0" role="textbox" translate="no" contenteditable="true" aria-label="Rich текст блока" data-block="6d5bfc49-b237-4fbb-b947-e6af2668b33d" class="tiptap ProseMirror rich-block ProseMirror-focused">…</div>
+           - unexpected value "Newer Older FirstSecond"
+
+
+      366 |     await edit.press('Control+Home'); await page.keyboard.type('Newer ');
+      367 |     release(); await expect(page.getByRole('alert')).toBeVisible();
+    > 368 |     await expect(edit).toContainText('Newer First');
+          |                        ^
+      369 |     await page.getByRole('textbox', { name: 'Название страницы', exact: true }).click();
+      370 |     await expect(surface(page, id!)).toContainText('Newer First');
+      371 |     await expect(surface(page, id!)).not.toContainText('Older First');
+        at E:\dev\codex\tessera_2\tests\e2e\block-content-folding.spec.ts:368:24
+
+    Error Context: test-results\block-content-folding-a-de-8f050-wer-draft-in-the-same-block\error-context.md
+
+    attachment #2: trace (application/zip) ─────────────────────────────────────────────────────────
+    test-results\block-content-folding-a-de-8f050-wer-draft-in-the-same-block\trace.zip
+    Usage:
+
+        npx playwright show-trace test-results\block-content-folding-a-de-8f050-wer-draft-in-the-same-block\trace.zip
+
+    ────────────────────────────────────────────────────────────────────────────────────────────────
+
+  1 failed
+    tests\e2e\block-content-folding.spec.ts:1:59 › a delayed rejected ending cannot overwrite a newer draft in the same block 
+  179 did not run
+  27 passed (1.6m)
+  1 error was not a part of any test, see above for details

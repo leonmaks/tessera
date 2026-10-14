@@ -15,6 +15,7 @@ async function cleanup(app: Awaited<ReturnType<typeof launchApp>>) {
 }
 async function seed(app: Awaited<ReturnType<typeof launchApp>>) {
   const page = await app.firstWindow();
+  await page.getByRole('navigation', { name: 'Разделы' }).getByRole('link', { name: 'База знаний', exact: true }).click();
   await page.getByRole('textbox', { name: 'Название новой страницы' }).fill('Desktop');
   await page.getByRole('button', { name: 'Создать страницу' }).click();
   await page.getByRole('button', { name: 'Добавить блок' }).click();
@@ -37,6 +38,7 @@ test('SQLite runtime: independent editor saves and restarts', async () => {
   let app = await launch();
   try {
     let page = await app.firstWindow();
+    await page.getByRole('navigation', { name: 'Разделы' }).getByRole('link', { name: 'База знаний', exact: true }).click();
     await page.getByRole('textbox', { name: 'Название новой страницы' }).fill('Electron notes');
     await page.getByRole('button', { name: 'Создать страницу' }).click();
     await page.getByRole('button', { name: 'Добавить блок' }).click();
@@ -246,7 +248,8 @@ test('ownership: explicit existing graph reuses host and does not replace or ter
     // add-journal-and-pages-navigation (2.7): a cold start at index.html is a listing screen instead of
     // an arbitrary page, so host attachment is read by opening the existing page at its own address.
     const page = await app.firstWindow();
-    await page.getByRole('navigation').getByRole('link', { name: 'Existing web graph' }).click();
+    await page.getByRole('navigation', { name: 'Разделы' }).getByRole('link', { name: 'База знаний', exact: true }).click();
+    await page.locator('.sidebar').getByRole('navigation').getByRole('link', { name: 'Existing web graph' }).click();
     await expect(page.getByRole('textbox', { name: 'Название страницы', exact: true })).toHaveValue('Existing web graph');
     await app.close();
     expect((await host.request(null)).snapshot.pages).toEqual(saved.snapshot.pages);
@@ -263,6 +266,7 @@ test('route: a journal day address receives the editor document and its absolute
   const app = await launchApp();
   try {
     const page = await seed(app);
+    await page.getByRole('navigation', { name: 'Разделы' }).getByRole('link', { name: 'Журнал', exact: true }).click();
     await page.getByRole('button', { name: 'Открыть сегодняшний день' }).click();
     const iso = await page.locator('[data-journal-date]').getAttribute('data-journal-date');
     expect(iso).toMatch(/^\d{4}-\d{2}-\d{2}$/);
@@ -287,6 +291,7 @@ test('route: renderer trust at a route address keeps the close handshake and the
   const output = join(mkdtempSync(join(tmpdir(), 'tessera-route-export-')), 'journal.md');
   try {
     const page = await seed(app);
+    await page.getByRole('navigation', { name: 'Разделы' }).getByRole('link', { name: 'Журнал', exact: true }).click();
     await page.getByRole('button', { name: 'Открыть сегодняшний день' }).click();
     const iso = await page.locator('[data-journal-date]').getAttribute('data-journal-date');
     await page.goto(`tessera://app/journal/${iso}`);

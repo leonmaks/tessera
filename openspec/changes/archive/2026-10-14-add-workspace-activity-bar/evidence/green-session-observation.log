@@ -1,0 +1,16 @@
+(!) Your Vite config uses features that are unsupported by `configLoader: 'native'`, which is planned to become the default in a future major version of Vite:
+  - import "./scripts/editor-host" without a file extension (../../vite.config.ts:3:28). Add the file extension
+Set `VITE_CONFIG_NATIVE_IGNORE_WARNING=true` to suppress this warning.
+
+Running 6 tests using 1 worker
+
+(node:70688) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+(Use `node --trace-warnings ...` to show where the warning was created)
+  ok 1 tests\e2e\session-restore.spec.ts:1:83 › session: selection and expanded block survive reload (4.3s)
+  ok 2 tests\e2e\session-restore.spec.ts:1:83 › session: uncommitted draft returns after reload and commits itself (3.5s)
+  ok 3 tests\e2e\session-restore.spec.ts:1:83 › session: long list restores scroll position (16.1s)
+  ok 4 tests\e2e\session-restore.spec.ts:1:83 › session: a removed empty journal day is not restored on reload (3.8s)
+  ok 5 tests\e2e\workspace-section-restore.spec.ts:1:30 › WS24 default entry restores the remembered section while explicit roots win (2.5s)
+  ok 6 tests\e2e\workspace-section-restore.spec.ts:1:48 › WS23 section return restores its page and reading position without activating an editor (3.2s)
+
+  6 passed (37.7s)

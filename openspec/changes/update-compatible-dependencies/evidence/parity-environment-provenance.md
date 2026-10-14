@@ -1,0 +1,14 @@
+# Pinned parity environment provenance
+
+Initial baseline run: 32 PASS / 4 FAIL. All four failures, including parser-references, could not resolve pinned `import-meta-resolve`. Product fixtures and assertions were unchanged. The planning artifacts' missing-parser-oracle assumption was a mistaken historical interpretation: the actual baseline-parity-unsandboxed.log shows dependency startup failure, not `UPSTREAM_PARSER_ORACLE_MISSING`.
+
+The ignored pinned checkout's package environment was restored, rather than changing candidate behavior:
+
+1. `pnpm --dir .reference/logseq/deps/db install --ignore-workspace --frozen-lockfile --ignore-scripts`: PASS, 44 packages. An earlier attempt without --ignore-workspace selected the upstream root workspace and did not repair the intended DB dependency environment.
+2. In `.reference/logseq/deps/db/node_modules/better-sqlite3`, execute its published prebuild installer through the resolved `prebuild-install/bin.js` using Node `execFileSync`: PASS, native binary for pinned better-sqlite3 12.8.0. `pnpm rebuild` had selected the root workspace and had not built the intended binary.
+3. Intermediate parity: 34 PASS / 2 FAIL (DB native binary and parser's unresolved import-meta-resolve). The actual logs preserve this intermediate environment failure.
+4. The parser oracle adapter was already present in the initial executable baseline run; this implementation did not create or modify it. Its filesystem creation time is 2026-10-12 20:51:57 local and last-write time is 2026-09-16 07:39:14 local. It is a 391-byte ClojureScript adapter requiring pinned `logseq.graph-parser.mldoc` and calling `get-references` with `default-config`; it does not contain candidate output or fixed expected values. Final snapshot fingerprint is recorded in parity-environment-artifacts.json.
+5. `pnpm --dir .reference/logseq/deps/graph-parser install --ignore-workspace --frozen-lockfile --ignore-scripts`: PASS, 96 packages.
+6. `pnpm test:parity`: PASS, 17 files / 36 tests. Full final `pnpm verify` also executes these parity tests and passes.
+
+The design's unavailable-oracle scenario is conditional on that file being missing; the actual executable evidence does not satisfy that condition. Immutable PRE-reviewed planning is retained with this explicit correction rather than edited to hide the initial interpretation. The existing test invokes `scripts/run-pinned-upstream.mjs`, which executes `nbb-logseq` against the pinned graph-parser package. It still requires evidence `upstream-execution`, compatibility true and normalized candidate/upstream equality. No test-double evidence was promoted and no expected values were changed. Baseline and pinned tracked upstream source/lockfiles remain unchanged by this implementation. Historical broader parser qualification remains deferred; current green parity is only the existing executable fixture, not a claim that all parser compatibility work is complete.

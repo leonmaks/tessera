@@ -1,0 +1,180 @@
+{
+  "gateStatus": "FAIL",
+  "changeName": "add-individual-block-folding",
+  "phase": "07",
+  "reviewerContext": "fresh-read-only",
+  "reviewerModel": "GPT-6 (Codex, fresh read-only frontier model family)",
+  "implementationModel": "GPT-6 (Codex, frontier model family)",
+  "reviewSession": "/root/folding_final_post",
+  "reviewedAt": "2026-10-12T20:45:30Z",
+  "baseCommit": "21392bc4afdf76e237a80559f5a8f0eca04334ec",
+  "preconditions": [
+    "Fresh independent read-only context; this reviewer has not implemented or modified any worktree file.",
+    "Active change, frozen base and UI/session/test/process scopes were inspected in the isolated block-content-folding worktree.",
+    "Canonical PRE fingerprints independently matched non-empty stable planning, governing specifications, baseline, unchanged editor-core dependency and retained historical evidence.",
+    "User-authorized own-content folding is a candidate product extension independent of tree collapse, with no new upstream browser equivalence claim.",
+    "Control remains IMPLEMENTATION; full BDD with native tool precedence and implementation verification are pending. No final acceptance is assumed."
+  ],
+  "findings": [
+    {
+      "id": "FOLDING-EMPTY-CONFIRMATION",
+      "priority": "P1",
+      "file": "apps/web/src/main.tsx",
+      "line": 417,
+      "title": "Untouched empty confirmation bypasses semantic settle",
+      "body": "The new mutation-intent guard suppresses RichBlockEditor's Ctrl+Enter onDraft for an untouched pass. A fresh empty block has neither a pending nor a committed document: committed is filled only by successful writes or restored drafts, not by normal authoritative snapshot activation. commitRich already has the canonical empty document but calls settleBlock(blockId) without it. settleBlock resolves undefined at line 338 and returns without issuing block.content.settle, leaving the empty leaf present. This regresses the existing explicit-confirmation/empty-leaf contract, which the current design and PRE explicitly preserve. Escape already supplies the captured canonical document.",
+      "requiredRepair": "Add permanent failing real-browser checks for no-edit Ctrl+Enter on a fresh empty leaf and on an empty parent with children. Pass the captured canonical document to the existing settleBlock call, preserve worker-owned removal/parent preservation, UUIDs/order and undo semantics, and rerun focused, folding/full BDD, browser regression, parity and pnpm verify before a distinct fresh POST review."
+    }
+  ],
+  "mustFix": [
+    "FOLDING-EMPTY-CONFIRMATION must be repaired and regression-tested before POST PASS or archive."
+  ],
+  "reviewedArtifacts": {
+    "AGENTS.md": "dc85301cc742384d09ed2f046430095829f6f8035d9e496ff0343f4cdcb64efc",
+    "docs/IMPLEMENTATION-ROADMAP.md": "cd95c1011aa365639744184631b34ed27fdfbcafad5fe7872da15ba023d4cebf",
+    "docs/PHASE-QUALITY-GATES.md": "9326a410b388eb462eadfd31735ef4ba1ef38853498c37a79859642745604569",
+    "docs/workflow-models.md": "a6f64f3023024a99da1a894b6e8ba17138376a08b76712ce21ce0de89c9fbc62",
+    "upstream/baseline.json": "97f75b730c406e9fb950dfa1de1a4ae0e7e53071f49bfce0fd667e15df521477",
+    "openspec/changes/add-individual-block-folding/proposal.md": "84f07fd415d37bad2c41160d13b24390e5a4d2618ba16fc325210ac5ebb45f00",
+    "openspec/changes/add-individual-block-folding/design.md": "2e974559357654d21ced9a781dcfc20494dbde0b9ab3ec5c71c36c5439f0e5db",
+    "openspec/changes/add-individual-block-folding/specs/editor-ui/spec.md": "367f29036e32353f3bf70e22e2faaeb370161a8f377ac810b24bceb1b8adcc3a",
+    "openspec/specs/editor-ui/spec.md": "b275cdb3cdecea111396c60ebd79e84315698255d6101416e8b0862e73b83781",
+    "openspec/specs/render-subscriptions/spec.md": "416100c2675efb8869c229b8924376c0881172ae0cbec8a3b40099962b2dcdb0",
+    "openspec/specs/outliner/spec.md": "1e2de392e2768f3a80a9ab4b099c3601d1431ce6a3d482c87c121b07d069ea89",
+    "openspec/specs/parser-references/spec.md": "762cca837bb4b6400b3c2418639462ced3bd79a53d026c5521e4664a4c8441ff",
+    "openspec/specs/compatibility-oracle/spec.md": "54fe0add93ae83e2937874d5772b21fe7a556e5a9cf1596d9682603e6fdb16f7",
+    "packages/editor-ui/src/rich-block-editor.tsx": "a68564a8fb401c449766800ee4e315ea629c7a1b3e1c23ab48c101ad7239b329",
+    "openspec/changes/archive/2026-10-08-fix-rich-save-boundary-and-layout/design.md": "a47fb97041d4dde265d019a68dc822dc706e3f37465e64ce2ee66247342a3bc2",
+    "openspec/changes/add-individual-block-folding/evidence/project-analysis.md": "2978225bec158bbd52496660baf374a4dd70f657cd41f1a6fd3bbdf9c9b2e9c6",
+    "openspec/changes/add-individual-block-folding/evidence/prototype-check.md": "adbe65dde5d5c0513e29db7a47343ec88f48f62505933b1371971bdcf998ab56",
+    "openspec/changes/add-individual-block-folding/evidence/pre-implementation-gate-initial-pass.json": "4923f14c944c83ceb871c08f1c785b6b94a534016232227c9061868dfb69553e",
+    "openspec/changes/add-individual-block-folding/evidence/post-review-initial-fail.md": "d8bcf0702130bdc2ea981c88ab1b8abcc1f8fe915439ae49b45109e621e43a15",
+    "openspec/changes/add-individual-block-folding/evidence/pre-implementation-gate-recovery-pass.json": "ac3abf0a21e5e1ada99bc39fea6680c0b4089941f279cf41946baacbfeb77f50",
+    "openspec/changes/add-individual-block-folding/evidence/final-folding-browser.txt": "63851ef6957ca0d47878688b793b43054fbd44374ac02321337ad49dea347453",
+    "openspec/changes/add-individual-block-folding/evidence/red-inert-reactivation.txt": "d088715ec8a265137966cffbad9f6112bff0bf1507ae6a889f9897a41716aa1e",
+    "docs/phase-control/CURRENT_PHASE.md": "0ad5df29639ed7fec8ca2ece97c0daf965b530569ceed6dc587b9cc1031fb31a",
+    "docs/VERIFICATION-LEDGER.md": "babf2a465a6db7ff1ecd1f6cec6f3805d53ac7e4de93c55087e4e16dbec5062f",
+    "docs/source-map.md": "e3dfa34f78067e9b028029f42c5bdfd3d973419b7a5329b2754f63618bb97d9b",
+    "apps/web/src/main.tsx": "43b117b733203dfcecad0ee56e2a4ecb665771b2deee472734f4d4e1c55eb7a0",
+    "apps/web/src/style.css": "3db4f403f241f2c021f978a41359dfe5c57949199006622c766e951fbd64f906",
+    "apps/web/src/session.ts": "106686aa467dbc449be56c94d7f68a897ca03d6d70e7d47bcd0155503bf12574",
+    "apps/web/src/block-content-folding.ts": "7389d73489e47cf07275286aa23dc585ee77ad81d3982329c64c56683bf0af2d",
+    "apps/web/src/block-content-view.tsx": "87d5c76a408a3559c7a7d7db25888c39da91f7d6a35b4d02019a31134280f4c6",
+    "apps/web/src/rich-readonly-view.tsx": "336e236d8500bf558a9418839d2c7438d8a1957a0f2a03d1596d0ab5a11f33a7",
+    "tests/unit/block-content-folding.test.ts": "cbdfd6b1b3ed051a38585d8e791a0cf7c3d1ab36f8708bb937c3214610b50e32",
+    "tests/unit/block-content-view.test.tsx": "1f48b6fc32cda2acd835dcfee5d3c01d9e85ea9fd9b59e847f8a4b61f39a1bdc",
+    "tests/unit/session-codec.test.ts": "b5036f9fcc7c9fea7c3d97df77cb26a391ae0852550c633f64e5adb3f706775c",
+    "tests/property/block-content-folding-invariants.test.ts": "458cdfc19d686f545b3a816217ede9d2d617d17ccf07c3ef396fa684db1634d0",
+    "tests/property/session-zoom-invariants.test.ts": "2fb97daa9886d5e970849a12125b65953908167edf960a8bb89ca59ca2afcbd1",
+    "tests/e2e/block-content-folding.spec.ts": "f285819154af41973ca400e21dc888c4eca23f5dbf0530886ab446d05e17d4ae",
+    "tests/bdd/features/block-content-folding.feature": "92cabde8b77a69c548bef3c46b006da9057bc8cd58952c2c37ae186b6d29dd86",
+    "tests/bdd/steps/block-content-folding.steps.ts": "795a6724711dceedfa7b95fc0643dccf514109a0056b6b1897e735c79911d54d",
+    "openspec/changes/add-individual-block-folding/tasks.md": "f230903e4d7bcf5f474d5d919009608656ddee910f18792101d0b930ba8b694d",
+    "openspec/changes/add-individual-block-folding/evidence/pre-implementation-gate.json": "37d73c721bbae1a658b7a89d81e169afa8185bdb6aaa5673d59bc80bd7efcf87",
+    "openspec/changes/add-individual-block-folding/evidence/scenario-map.md": "0c8ad0135f0589e588cc5a158e3d6cbf22be97aa4089f12d6ed05d2c4f2c4c82",
+    "openspec/changes/add-individual-block-folding/evidence/final-integration-verify.txt": "060893e0c3dd618ad2e53902ecdc23b70e8636d95b70ec4907a4c40ef108584d",
+    "openspec/changes/add-individual-block-folding/evidence/final-parity.txt": "c70ad4ca96e464a0b3ffee46bd2eed3313dea6da51bd8c5cb8140e871ea30dd1",
+    "openspec/changes/add-individual-block-folding/evidence/final-browser-regressions.txt": "dee688737a2d0f4af174e5f8e84d3f1a458e878d5f361ecf6e149937249d366b",
+    "openspec/changes/add-individual-block-folding/evidence/final-folding-bdd.txt": "0153800efd54167b61dce5b501eb3370f0d1c346c98183f28700c6ce4a565f3e",
+    "openspec/changes/add-individual-block-folding/evidence/final-all-bdd.txt": "aa0985930e9704db43b2d96c4b047434867771d244ba72f65daf4ea4ea9e7625",
+    "openspec/changes/add-individual-block-folding/evidence/final-all-bdd-with-shell.txt": "f4c3f20eb26677b4ecdb746c5307218f2a60f784a3e6e97c0fa9a4b88d98ba36",
+    "openspec/changes/add-individual-block-folding/evidence/native-tool-resolution.txt": "d11a1fa1c6311914ce6f7a4f86b6d363ab82170cd43ce1d0acadd85fd43bbc5d",
+    "openspec/changes/add-individual-block-folding/evidence/final-openspec-validation.txt": "2a360e7dbc1f1f90f1b16817a25b6f56dbd487c3a9453c82cb66876c9e5900f4"
+  },
+  "verification": [
+    {
+      "command": "pnpm typecheck",
+      "status": "PASS",
+      "execution": "independent",
+      "result": "tsc --noEmit exited 0."
+    },
+    {
+      "command": "pnpm check:boundaries",
+      "status": "PASS",
+      "execution": "independent",
+      "result": "Architecture boundaries: OK."
+    },
+    {
+      "command": "pnpm exec openspec validate add-individual-block-folding --strict",
+      "status": "PASS",
+      "execution": "independent",
+      "result": "Active change is valid."
+    },
+    {
+      "command": "pnpm exec openspec validate --all --strict",
+      "status": "PASS",
+      "execution": "independent",
+      "result": "24 passed, 0 failed."
+    },
+    {
+      "command": "pnpm check:phase-gate",
+      "status": "PASS",
+      "execution": "independent safe audit",
+      "result": "GATE_STATUS: PASS; this is the safe audit, not machine phase:post."
+    },
+    {
+      "command": "pnpm verify with installed POSIX shell on process PATH",
+      "status": "PASS",
+      "execution": "retained log inspected",
+      "evidence": "openspec/changes/add-individual-block-folding/evidence/final-integration-verify.txt",
+      "result": "111 test files, 466 tests PASS; passing existing suites do not cover the newly identified untouched-empty confirmation regression."
+    },
+    {
+      "command": "pnpm test:e2e tests/e2e/block-content-folding.spec.ts tests/e2e/editor-menu.spec.ts tests/e2e/working-editor.spec.ts tests/e2e/block-structure-keys.spec.ts tests/e2e/caret-stability.spec.ts tests/e2e/interior-edit.spec.ts tests/e2e/rich-save-boundary.spec.ts --retries=0",
+      "status": "PASS",
+      "execution": "retained log inspected",
+      "evidence": "openspec/changes/add-individual-block-folding/evidence/final-browser-regressions.txt",
+      "result": "73 browser checks PASS."
+    },
+    {
+      "command": "pnpm test:bdd --tags @block-content-folding",
+      "status": "PASS",
+      "execution": "retained log inspected",
+      "evidence": "openspec/changes/add-individual-block-folding/evidence/final-folding-bdd.txt",
+      "result": "41 scenarios, 201 steps PASS."
+    },
+    {
+      "command": "pnpm test:parity",
+      "status": "PASS",
+      "execution": "retained log inspected",
+      "evidence": "openspec/changes/add-individual-block-folding/evidence/final-parity.txt",
+      "result": "17 files, 36 tests PASS; no fixture or frozen upstream baseline changes."
+    }
+  ],
+  "blockedVerification": [
+    {
+      "command": "pnpm test:bdd without POSIX shell on PATH",
+      "status": "FAIL",
+      "evidence": "openspec/changes/add-individual-block-folding/evidence/final-all-bdd.txt",
+      "result": "190 scenarios: 188 passed, 2 failed due to unresolved sh."
+    },
+    {
+      "command": "pnpm test:bdd with Git usr/bin prepended to PATH",
+      "status": "FAIL",
+      "evidence": "openspec/changes/add-individual-block-folding/evidence/final-all-bdd-with-shell.txt",
+      "result": "190 scenarios: 181 passed, 9 failed because Git tar shadowed Windows tar.exe and rejected drive-letter archive paths."
+    },
+    {
+      "command": "pnpm test:bdd with Git usr/bin appended to PATH",
+      "status": "PENDING",
+      "result": "Root rerun is still active. native-tool-resolution.txt confirms Windows System32 tar and Git sh; no PASS assumed."
+    }
+  ],
+  "parity": "PASS",
+  "openSpecVerify": "PENDING",
+  "machineGate": "PASS",
+  "archiveAllowed": false,
+  "postconditions": [
+    "Independent source review confirms UUID-local content preferences, safe React-element projection, real layout measurement, optional v1 session backward compatibility, and no graph authority or tree-collapse redesign.",
+    "Bounded rejection recovery and mutation-intent handlers cover native input, composition, clipboard, drop, keymaps and toolbar paths, but explicit untouched-empty confirmation currently violates the preserved settle contract.",
+    "No production, stable planning, historical evidence or worktree file was modified by this reviewer.",
+    "Archive and machine POST progression remain blocked. A distinct fresh read-only POST review is required after repair and final verification."
+  ],
+  "limitations": [
+    "Browser/integration/parity results were independently inspected from retained logs, not rerun by this reviewer to avoid shared server collisions.",
+    "The pinned upstream browser adapter is unavailable. Existing editor parity remains a declared test double with compatible:false; candidate extension checks do not qualify L5 upstream equivalence.",
+    "Synthetic clipboard/composition events do not establish OS clipboard/native IME qualification.",
+    "This FAIL fingerprints the current review snapshot, not future repaired artifacts. Mutable running full-BDD log was deliberately not fingerprinted.",
+    "No machine phase:post or archive has been executed by this reviewer."
+  ]
+}

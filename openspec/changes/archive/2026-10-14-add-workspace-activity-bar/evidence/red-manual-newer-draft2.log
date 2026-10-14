@@ -1,0 +1,48 @@
+(!) Your Vite config uses features that are unsupported by `configLoader: 'native'`, which is planned to become the default in a future major version of Vite:
+  - import "./scripts/editor-host" without a file extension (../../vite.config.ts:3:28). Add the file extension
+Set `VITE_CONFIG_NATIVE_IGNORE_WARNING=true` to suppress this warning.
+
+Running 1 test using 1 worker
+
+(node:26456) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+(Use `node --trace-warnings ...` to show where the warning was created)
+  x  1 tests\e2e\workspace-section-save.spec.ts:1:59 › manual commit acknowledgement retains newer input before a section exit (7.2s)
+
+
+  1) tests\e2e\workspace-section-save.spec.ts:1:59 › manual commit acknowledgement retains newer input before a section exit 
+
+    Error: expect(locator).toContainText(expected) failed
+
+    Locator: locator('main')
+    Expected substring: "Newer input must survive"
+    Received string:    "Страницы / Workspace draft 1791933999751↶ Отменить↷ Повторить•Explicit commitExplicit commit⛶+ Добавить блокEnter новая строка внутри блока · Ctrl+↵ готово · Shift ↵ мягкий переносНовые блоки — кнопка «+ Добавить блок». Выделение — точка слева. Перетаскивание — перемещение."
+    Timeout: 5000ms
+
+    Call log:
+      - Expect "toContainText" locator('main') with timeout 5000ms
+      - waiting for locator('main')
+        14 × locator resolved to <main data-generation="1" data-section="knowledge">…</main>
+           - unexpected value "Страницы / Workspace draft 1791933999751↶ Отменить↷ Повторить•Explicit commitExplicit commit⛶+ Добавить блокEnter новая строка внутри блока · Ctrl+↵ готово · Shift ↵ мягкий переносНовые блоки — кнопка «+ Добавить блок». Выделение — точка слева. Перетаскивание — перемещение."
+
+
+      45 |     await editor.fill('Newer input must survive');
+      46 |     release(); await expect(editor).toHaveCount(0);
+    > 47 |     await expect(page.locator('main')).toContainText('Newer input must survive');
+         |                                        ^
+      48 |     await page.getByRole('navigation', { name: 'Разделы' }).getByRole('link', { name: 'Проекты', exact: true }).click();
+      49 |     await expect(page).toHaveURL(/\/projects$/);
+      50 |     await page.goto(source); await expect(page.locator('main')).toContainText('Newer input must survive');
+        at E:\dev\codex\tessera_2\tests\e2e\workspace-section-save.spec.ts:47:40
+
+    Error Context: test-results\workspace-section-save-man-5aaef-input-before-a-section-exit\error-context.md
+
+    attachment #2: trace (application/zip) ─────────────────────────────────────────────────────────
+    test-results\workspace-section-save-man-5aaef-input-before-a-section-exit\trace.zip
+    Usage:
+
+        npx playwright show-trace test-results\workspace-section-save-man-5aaef-input-before-a-section-exit\trace.zip
+
+    ────────────────────────────────────────────────────────────────────────────────────────────────
+
+  1 failed
+    tests\e2e\workspace-section-save.spec.ts:1:59 › manual commit acknowledgement retains newer input before a section exit 

@@ -1,0 +1,46 @@
+
+> tessera@0.1.0 test:e2e C:\Users\NVISEN\.codex\worktrees\block-content-folding\tessera_2
+> node --require ./scripts/windows-user-info-shim.cjs ./node_modules/@playwright/test/cli.js test "tests/e2e/block-content-folding.spec.ts" "--grep" "multiline inline attachment" "--retries=0"
+
+
+Running 1 test using 1 worker
+
+(node:44388) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+(Use `node --trace-warnings ...` to show where the warning was created)
+(node:44388) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+(Use `node --trace-warnings ...` to show where the warning was created)
+  x  1 tests\e2e\block-content-folding.spec.ts:1:59 › multiline inline attachment and opaque labels fold to one logical row without changing payloads (1.6s)
+
+
+  1) tests\e2e\block-content-folding.spec.ts:1:59 › multiline inline attachment and opaque labels fold to one logical row without changing payloads 
+
+    Error: [2mexpect([22m[31mreceived[39m[2m).[22mtoBe[2m([22m[32mexpected[39m[2m) // Object.is equality[22m
+
+    [32m- Expected  - 0[39m
+    [31m+ Received  + 1[39m
+
+    [2m  Before First[22m
+    [31m+ SecondAfter[39m
+
+      494 |     await toggle(page, id).click();
+      495 |     await expect(toggle(page, id)).toHaveAttribute('data-indicator', 'chevron-down');
+    > 496 |     expect(await surface(page, id).textContent()).toBe('Before First');
+          |                                                   ^
+      497 |     const heights = await surface(page, id).evaluate(element => ({
+      498 |       height: element.getBoundingClientRect().height, line: parseFloat(getComputedStyle(element).lineHeight),
+      499 |     }));
+        at C:\Users\NVISEN\.codex\worktrees\block-content-folding\tessera_2\tests\e2e\block-content-folding.spec.ts:496:51
+
+    Error Context: test-results\block-content-folding-mult-14283-w-without-changing-payloads\error-context.md
+
+    attachment #2: trace (application/zip) ─────────────────────────────────────────────────────────
+    test-results\block-content-folding-mult-14283-w-without-changing-payloads\trace.zip
+    Usage:
+
+        pnpm exec playwright show-trace test-results\block-content-folding-mult-14283-w-without-changing-payloads\trace.zip
+
+    ────────────────────────────────────────────────────────────────────────────────────────────────
+
+  1 failed
+    tests\e2e\block-content-folding.spec.ts:1:59 › multiline inline attachment and opaque labels fold to one logical row without changing payloads 
+ ELIFECYCLE  Command failed with exit code 1.

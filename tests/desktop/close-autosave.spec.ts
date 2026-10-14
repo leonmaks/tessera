@@ -34,6 +34,7 @@ async function cleanup(app: App) {
 
 async function seed(app: App) {
   const page = await app.firstWindow();
+  await page.getByRole('navigation', { name: 'Разделы' }).getByRole('link', { name: 'База знаний', exact: true }).click();
   await page.getByRole('textbox', { name: 'Название новой страницы' }).fill('Desktop');
   await page.getByRole('button', { name: 'Создать страницу' }).click();
   await page.getByRole('button', { name: 'Добавить блок' }).click();
@@ -148,6 +149,7 @@ test('close: a cleared block and its journal day are left alone and come back', 
   let app = await launchApp(profile, { TESSERA_GRAPH_PATH: graphPath });
   try {
     const page = await app.firstWindow();
+    await page.getByRole('navigation', { name: 'Разделы' }).getByRole('link', { name: 'Журнал', exact: true }).click();
     await page.getByRole('button', { name: 'Открыть сегодняшний день' }).click();
     await expect(page.locator('[data-journal-date]')).toHaveCount(1, { timeout: 20_000 });
     // День открывается пустым (journal.open не создаёт блоков), поэтому обе строки ставятся через
@@ -176,6 +178,7 @@ test('close: a cleared block and its journal day are left alone and come back', 
 
     app = await launchApp(profile, { TESSERA_GRAPH_PATH: graphPath });
     const back = await app.firstWindow();
+    await back.getByRole('navigation', { name: 'Разделы' }).getByRole('link', { name: 'Журнал', exact: true }).click();
     await back.getByRole('button', { name: 'Открыть сегодняшний день' }).click();
     await expect(back.getByRole('textbox', { name: 'Текст блока' }).filter({ hasText: 'Свидетель выхода' }))
       .toHaveCount(1, { timeout: 20_000 });

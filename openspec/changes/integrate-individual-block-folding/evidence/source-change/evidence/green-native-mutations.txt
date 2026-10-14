@@ -1,0 +1,16 @@
+
+> tessera@0.1.0 test:e2e C:\Users\NVISEN\.codex\worktrees\block-content-folding\tessera_2
+> node --require ./scripts/windows-user-info-shim.cjs ./node_modules/@playwright/test/cli.js test "tests/e2e/block-content-folding.spec.ts" "--grep" "pass mutation capture|short, long|edit override" "--retries=0"
+
+
+Running 3 tests using 1 worker
+
+(node:51176) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+(Use `node --trace-warnings ...` to show where the warning was created)
+(node:51176) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+(Use `node --trace-warnings ...` to show where the warning was created)
+  ok 1 tests\e2e\block-content-folding.spec.ts:1:59 › short, long and multiline own content use distinct indicators without graph writes (1.9s)
+  ok 2 tests\e2e\block-content-folding.spec.ts:1:59 › edit override and editor menu preserve full text, caret and DOM identity (1.8s)
+  ok 3 tests\e2e\block-content-folding.spec.ts:1:59 › pass mutation capture preserves native input, clipboard, history, list keymaps and toolbar changes (2.7s)
+
+  3 passed (10.2s)

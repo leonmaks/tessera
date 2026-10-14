@@ -1,0 +1,46 @@
+(!) Your Vite config uses features that are unsupported by `configLoader: 'native'`, which is planned to become the default in a future major version of Vite:
+  - import "./scripts/editor-host" without a file extension (../../vite.config.ts:3:28). Add the file extension
+Set `VITE_CONFIG_NATIVE_IGNORE_WARNING=true` to suppress this warning.
+
+Running 2 tests using 1 worker
+
+(node:55516) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+(Use `node --trace-warnings ...` to show where the warning was created)
+  x  1 tests\e2e\workspace-section-layout.spec.ts:1:59 › search opens the narrow overlay even when desktop visibility is hidden (7.4s)
+(node:61964) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+(Use `node --trace-warnings ...` to show where the warning was created)
+  ok 2 tests\e2e\workspace-section-save.spec.ts:1:59 › composition beginning during a held save also delays publication (4.8s)
+
+
+  1) tests\e2e\workspace-section-layout.spec.ts:1:59 › search opens the narrow overlay even when desktop visibility is hidden 
+
+    Error: expect(received).toBeGreaterThan(expected)
+
+    Expected: > 0
+    Received:   0
+
+    Call Log:
+    - Timeout 5000ms exceeded while waiting on the predicate
+
+      14 |   await page.setViewportSize({ width: 360, height: 700 });
+      15 |   await page.getByRole('button', { name: 'Поиск на панели' }).click();
+    > 16 |   await expect.poll(() => width(page)).toBeGreaterThan(0);
+         |                                        ^
+      17 |   await expect(page.getByRole('textbox', { name: 'Поиск', exact: true })).toBeFocused();
+      18 |   await page.getByRole('button', { name: 'Закрыть навигатор' }).click();
+      19 |   await page.setViewportSize({ width: 1280, height: 720 }); await expect.poll(() => width(page)).toBe(0);
+        at E:\dev\codex\tessera_2\tests\e2e\workspace-section-layout.spec.ts:16:40
+
+    Error Context: test-results\workspace-section-layout-s-51793-esktop-visibility-is-hidden\error-context.md
+
+    attachment #2: trace (application/zip) ─────────────────────────────────────────────────────────
+    test-results\workspace-section-layout-s-51793-esktop-visibility-is-hidden\trace.zip
+    Usage:
+
+        npx playwright show-trace test-results\workspace-section-layout-s-51793-esktop-visibility-is-hidden\trace.zip
+
+    ────────────────────────────────────────────────────────────────────────────────────────────────
+
+  1 failed
+    tests\e2e\workspace-section-layout.spec.ts:1:59 › search opens the narrow overlay even when desktop visibility is hidden 
+  1 passed (20.8s)

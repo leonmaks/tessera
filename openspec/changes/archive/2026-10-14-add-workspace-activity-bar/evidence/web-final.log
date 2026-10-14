@@ -1,0 +1,39 @@
+(!) Your Vite config uses features that are unsupported by `configLoader: 'native'`, which is planned to become the default in a future major version of Vite:
+  - import "./scripts/editor-host" without a file extension (../../vite.config.ts:3:28). Add the file extension
+Set `VITE_CONFIG_NATIVE_IGNORE_WARNING=true` to suppress this warning.
+
+Running 207 tests using 1 worker
+
+(node:68412) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+(Use `node --trace-warnings ...` to show where the warning was created)
+  x    1 tests\e2e\app-shell.spec.ts:1:59 › shell: the navigation bar spans the viewport above the sidebar and carries both groups in order (30.2s)
+Testing stopped early after 1 maximum allowed failures.
+
+
+  1) tests\e2e\app-shell.spec.ts:1:59 › shell: the navigation bar spans the viewport above the sidebar and carries both groups in order 
+
+    Test timeout of 30000ms exceeded while running "beforeEach" hook.
+
+      32 | }
+      33 |
+    > 34 | test.beforeEach(async ({ page }) => {
+         |      ^
+      35 |   // Every scenario starts from a clean layout preference. This must happen exactly once per test —
+      36 |   // an init-script hook would also fire on the in-test RELOADS whose whole point is to prove that the
+      37 |   // stored preference survives them.
+        at E:\dev\codex\tessera_2\tests\e2e\app-shell.spec.ts:34:6
+
+    Error Context: test-results\app-shell-shell-the-naviga-ffeda-arries-both-groups-in-order\error-context.md
+
+    attachment #2: trace (application/zip) ─────────────────────────────────────────────────────────
+    test-results\app-shell-shell-the-naviga-ffeda-arries-both-groups-in-order\trace.zip
+    Usage:
+
+        npx playwright show-trace test-results\app-shell-shell-the-naviga-ffeda-arries-both-groups-in-order\trace.zip
+
+    ────────────────────────────────────────────────────────────────────────────────────────────────
+
+  1 failed
+    tests\e2e\app-shell.spec.ts:1:59 › shell: the navigation bar spans the viewport above the sidebar and carries both groups in order 
+  206 did not run
+  1 error was not a part of any test, see above for details

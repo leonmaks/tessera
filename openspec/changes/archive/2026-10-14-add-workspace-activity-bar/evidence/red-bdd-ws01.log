@@ -1,0 +1,29 @@
+$ node --require ./scripts/windows-user-info-shim.cjs --import tsx ./node_modules/@cucumber/cucumber/bin/cucumber.js --config cucumber.mjs --tags '@workspace-sections and @WS01'
+
+Failed scenarios:
+  1) WS01 Activity bar placement and order # tests\bdd\features\workspace-sections.feature:9
+       Then workspace outcome: the activity bar is below the full-width top bar and left of the navigator # tests\bdd\steps\workspace-sections.steps.ts:60
+           AssertionError [ERR_ASSERTION]: Error: No tests found.
+           Make sure that arguments are regular expressions matching test files.
+           You may need to escape symbols like "$" or "*" and quote the arguments.
+           
+           
+           (!) Your Vite config uses features that are unsupported by `configLoader: 'native'`, which is planned to become the default in a future major version of Vite:
+             - import "./scripts/editor-host" without a file extension (../../vite.config.ts:3:28). Add the file extension
+           Set `VITE_CONFIG_NATIVE_IGNORE_WARNING=true` to suppress this warning.
+           
+           
+           
+           1 !== 0
+           
+               + expected - actual
+           
+               -1
+               +0
+           
+               at ParityWorld.<anonymous> (E:\dev\codex\tessera_2\tests\bdd\steps\workspace-sections.steps.ts:62:10)
+
+1 scenario (1 failed)
+5 steps (3 passed, 1 skipped, 1 failed)
+0m 4.056s (0m 4.003s executing your code)
+[ELIFECYCLE] Command failed with exit code 1.

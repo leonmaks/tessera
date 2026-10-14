@@ -10,6 +10,17 @@ import { RichReadonlyView } from '../../apps/web/src/rich-readonly-view.js';
 
 const doc = (content: unknown[]) => ({ type: 'doc', schema: 1, content });
 
+it('renders missing empty inline content inside opaque lists without changing the payload', () => {
+  const document = doc([{ type: 'bulletList', content: [{ type: 'listItem', content: [
+    { type: 'paragraph' }, { type: 'paragraph', content: [{ type: 'text', text: 'Edited Item' }] },
+  ] }] }]);
+  const before = JSON.stringify(document);
+  const html = renderToString(<RichReadonlyView document={document} />);
+  expect(html).toContain('<p></p>');
+  expect(html).toContain('Edited Item');
+  expect(JSON.stringify(document)).toBe(before);
+});
+
 it('renders marks as semantic elements', () => {
   const html = renderToString(<RichReadonlyView document={doc([
     { type: 'paragraph', content: [

@@ -1,0 +1,7 @@
+# Scroll-session qualification failure and unchanged rerun
+
+The required full repaired-primary web run failed the unchanged `session: long list restores scroll position` at session-restore.spec.ts:218 before reload. Actual main.scrollTop=781 precondition passed; stored scrollY was0. Its original160PASS/oneFAIL/one unchanged skip run, error context and trace are retained as primary-e2e-scroll-fail.log/result.json, scroll-session-error-context.md and scroll-session-trace.zip.
+
+Trace inspection (`scroll-session-trace-inspection.json`) shows the session read completed44.013ms after tail-click completion, with an older focus:null/scrollY:0 payload. The test only waits for the existing session key to be nonnull. The persistence handler still uses the same300ms debounce as frozen HEAD, and the scroll tracking handler is unchanged. Reading existing storage before that timer settles is supported as the timing-race explanation; this trace does not prove a failure of eventual persistence.
+
+The exact standing case passed unchanged in isolation (primary-scroll.log/result.json), retries0. No production code, test, timeout, assertion or fixture was altered. The full unchanged retries0 web rerun then passed161 tests plus the one unchanged existing skip; the exact scroll case passed25.2s (primary-e2e.log/result.json). Prior failed/historical qualification cannot replace that final whole-suite result.

@@ -1,0 +1,917 @@
+$ node --require ./scripts/windows-user-info-shim.cjs --import tsx ./node_modules/@cucumber/cucumber/bin/cucumber.js --config cucumber.mjs --tags @workspace-sections
+
+Failed scenarios:
+  1) WS01 Activity bar placement and order # tests\bdd\features\workspace-sections.feature:9
+       Then workspace outcome: the activity bar is below the full-width top bar and left of the navigator # tests\bdd\steps\workspace-sections.steps.ts:60
+           AssertionError [ERR_ASSERTION]: 
+           Running 1 test using 1 worker
+           
+             x  1 tests\e2e\workspace-sections.spec.ts:1:30 › WS01 activity bar sits below the topbar and before the navigator (9.4s)
+           
+           
+             1) tests\e2e\workspace-sections.spec.ts:1:30 › WS01 activity bar sits below the topbar and before the navigator 
+           
+               Error: expect(locator).toBeVisible() failed
+           
+               Locator: getByRole('navigation', { name: 'Разделы' })
+               Expected: visible
+               Timeout: 5000ms
+               Error: element(s) not found
+           
+               Call log:
+                 - Expect "toBeVisible" getByRole('navigation', { name: 'Разделы' }) with timeout 5000ms
+                 - waiting for getByRole('navigation', { name: 'Разделы' })
+           
+           
+                  5 |   await expect(page.locator('.topbar')).toBeVisible();
+                  6 |   const rail = page.getByRole('navigation', { name: 'Разделы' });
+               >  7 |   await expect(rail).toBeVisible();
+                    |                      ^
+                  8 |   await expect(rail.getByRole('link')).toHaveCount(3);
+                  9 |   expect(await rail.getByRole('link').evaluateAll(links => links.map(link => link.getAttribute('aria-label'))))
+                 10 |     .toEqual(['Журнал', 'Проекты', 'База знаний']);
+                   at E:\dev\codex\tessera_2\tests\e2e\workspace-sections.spec.ts:7:22
+           
+               Error Context: test-results\workspace-sections-WS01-ac-33bc6-ar-and-before-the-navigator\error-context.md
+           
+               attachment #2: trace (application/zip) ─────────────────────────────────────────────────────────
+               test-results\workspace-sections-WS01-ac-33bc6-ar-and-before-the-navigator\trace.zip
+               Usage:
+           
+                   pnpm exec playwright show-trace test-results\workspace-sections-WS01-ac-33bc6-ar-and-before-the-navigator\trace.zip
+           
+               ────────────────────────────────────────────────────────────────────────────────────────────────
+           
+             1 failed
+               tests\e2e\workspace-sections.spec.ts:1:30 › WS01 activity bar sits below the topbar and before the navigator 
+           
+           (!) Your Vite config uses features that are unsupported by `configLoader: 'native'`, which is planned to become the default in a future major version of Vite:
+             - import "./scripts/editor-host" without a file extension (../../vite.config.ts:3:28). Add the file extension
+           Set `VITE_CONFIG_NATIVE_IGNORE_WARNING=true` to suppress this warning.
+           (node:60212) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+           (Use `node --trace-warnings ...` to show where the warning was created)
+           
+           
+           
+           1 !== 0
+           
+               + expected - actual
+           
+               -1
+               +0
+           
+                   at E:\dev\codex\tessera_2\tests\e2e\workspace-sections.spec.ts:7:22
+               at ParityWorld.<anonymous> (E:\dev\codex\tessera_2\tests\bdd\steps\workspace-sections.steps.ts:62:10)
+  2) WS02 Hover does not navigate # tests\bdd\features\workspace-sections.feature:16
+       Then workspace outcome: I see the tooltip "Проекты" # tests\bdd\steps\workspace-sections.steps.ts:60
+           AssertionError [ERR_ASSERTION]: Error: No tests found.
+           Make sure that arguments are regular expressions matching test files.
+           You may need to escape symbols like "$" or "*" and quote the arguments.
+           
+           
+           (!) Your Vite config uses features that are unsupported by `configLoader: 'native'`, which is planned to become the default in a future major version of Vite:
+             - import "./scripts/editor-host" without a file extension (../../vite.config.ts:3:28). Add the file extension
+           Set `VITE_CONFIG_NATIVE_IGNORE_WARNING=true` to suppress this warning.
+           
+           
+           
+           1 !== 0
+           
+               + expected - actual
+           
+               -1
+               +0
+           
+               at ParityWorld.<anonymous> (E:\dev\codex\tessera_2\tests\bdd\steps\workspace-sections.steps.ts:62:10)
+  3) WS03 Click switches section # tests\bdd\features\workspace-sections.feature:24
+       Then workspace outcome: Projects is the only current section # tests\bdd\steps\workspace-sections.steps.ts:60
+           AssertionError [ERR_ASSERTION]: 
+           Running 1 test using 1 worker
+           
+             x  1 tests\e2e\workspace-sections.spec.ts:1:48 › WS03 clicking Projects commits a coherent unavailable section (30.4s)
+           
+           
+             1) tests\e2e\workspace-sections.spec.ts:1:48 › WS03 clicking Projects commits a coherent unavailable section 
+           
+               Test timeout of 30000ms exceeded.
+           
+               Error: locator.click: Test timeout of 30000ms exceeded.
+               Call log:
+                 - waiting for getByRole('navigation', { name: 'Разделы' }).getByRole('link', { name: 'Проекты', exact: true })
+           
+           
+                 21 |   await page.goto('/journal');
+                 22 |   const rail = page.getByRole('navigation', { name: 'Разделы' });
+               > 23 |   await rail.getByRole('link', { name: 'Проекты', exact: true }).click();
+                    |                                                                  ^
+                 24 |   await expect(page).toHaveURL(/\/projects$/);
+                 25 |   await expect(rail.locator('[aria-current="page"]')).toHaveAccessibleName('Проекты');
+                 26 |   await expect(page.locator('main')).toContainText('Раздел проектов пока недоступен');
+                   at E:\dev\codex\tessera_2\tests\e2e\workspace-sections.spec.ts:23:66
+           
+               Error Context: test-results\workspace-sections-WS03-cl-fbb68-oherent-unavailable-section\error-context.md
+           
+               attachment #2: trace (application/zip) ─────────────────────────────────────────────────────────
+               test-results\workspace-sections-WS03-cl-fbb68-oherent-unavailable-section\trace.zip
+               Usage:
+           
+                   pnpm exec playwright show-trace test-results\workspace-sections-WS03-cl-fbb68-oherent-unavailable-section\trace.zip
+           
+               ────────────────────────────────────────────────────────────────────────────────────────────────
+           
+             1 failed
+               tests\e2e\workspace-sections.spec.ts:1:48 › WS03 clicking Projects commits a coherent unavailable section 
+           
+           (!) Your Vite config uses features that are unsupported by `configLoader: 'native'`, which is planned to become the default in a future major version of Vite:
+             - import "./scripts/editor-host" without a file extension (../../vite.config.ts:3:28). Add the file extension
+           Set `VITE_CONFIG_NATIVE_IGNORE_WARNING=true` to suppress this warning.
+           (node:57000) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+           (Use `node --trace-warnings ...` to show where the warning was created)
+           
+           
+           
+           1 !== 0
+           
+               + expected - actual
+           
+               -1
+               +0
+           
+                   at E:\dev\codex\tessera_2\tests\e2e\workspace-sections.spec.ts:23:66
+               at ParityWorld.<anonymous> (E:\dev\codex\tessera_2\tests\bdd\steps\workspace-sections.steps.ts:62:10)
+  4) WS04 Keyboard is equivalent to click # tests\bdd\features\workspace-sections.feature:31
+       Then workspace outcome: the Knowledge Base section opens # tests\bdd\steps\workspace-sections.steps.ts:60
+           AssertionError [ERR_ASSERTION]: Error: No tests found.
+           Make sure that arguments are regular expressions matching test files.
+           You may need to escape symbols like "$" or "*" and quote the arguments.
+           
+           
+           (!) Your Vite config uses features that are unsupported by `configLoader: 'native'`, which is planned to become the default in a future major version of Vite:
+             - import "./scripts/editor-host" without a file extension (../../vite.config.ts:3:28). Add the file extension
+           Set `VITE_CONFIG_NATIVE_IGNORE_WARNING=true` to suppress this warning.
+           
+           
+           
+           1 !== 0
+           
+               + expected - actual
+           
+               -1
+               +0
+           
+               at ParityWorld.<anonymous> (E:\dev\codex\tessera_2\tests\bdd\steps\workspace-sections.steps.ts:62:10)
+  5) WS05 Journal layout replaces knowledge layout # tests\bdd\features\workspace-sections.feature:38
+       Then workspace outcome: its navigator shows the journal calendar and date navigation # tests\bdd\steps\workspace-sections.steps.ts:60
+           AssertionError [ERR_ASSERTION]: Error: No tests found.
+           Make sure that arguments are regular expressions matching test files.
+           You may need to escape symbols like "$" or "*" and quote the arguments.
+           
+           
+           (!) Your Vite config uses features that are unsupported by `configLoader: 'native'`, which is planned to become the default in a future major version of Vite:
+             - import "./scripts/editor-host" without a file extension (../../vite.config.ts:3:28). Add the file extension
+           Set `VITE_CONFIG_NATIVE_IGNORE_WARNING=true` to suppress this warning.
+           
+           
+           
+           1 !== 0
+           
+               + expected - actual
+           
+               -1
+               +0
+           
+               at ParityWorld.<anonymous> (E:\dev\codex\tessera_2\tests\bdd\steps\workspace-sections.steps.ts:62:10)
+  6) WS06 Knowledge uses the existing ordinary pages # tests\bdd\features\workspace-sections.feature:46
+       Then workspace outcome: its navigator lists the ordinary pages with their original UUIDs and titles # tests\bdd\steps\workspace-sections.steps.ts:60
+           AssertionError [ERR_ASSERTION]: Error: No tests found.
+           Make sure that arguments are regular expressions matching test files.
+           You may need to escape symbols like "$" or "*" and quote the arguments.
+           
+           
+           (!) Your Vite config uses features that are unsupported by `configLoader: 'native'`, which is planned to become the default in a future major version of Vite:
+             - import "./scripts/editor-host" without a file extension (../../vite.config.ts:3:28). Add the file extension
+           Set `VITE_CONFIG_NATIVE_IGNORE_WARNING=true` to suppress this warning.
+           
+           
+           
+           1 !== 0
+           
+               + expected - actual
+           
+               -1
+               +0
+           
+               at ParityWorld.<anonymous> (E:\dev\codex\tessera_2\tests\bdd\steps\workspace-sections.steps.ts:62:10)
+  7) WS07 Project provider is unavailable # tests\bdd\features\workspace-sections.feature:53
+       Then workspace outcome: the navigator and main view show an unavailable state # tests\bdd\steps\workspace-sections.steps.ts:60
+           AssertionError [ERR_ASSERTION]: Error: No tests found.
+           Make sure that arguments are regular expressions matching test files.
+           You may need to escape symbols like "$" or "*" and quote the arguments.
+           
+           
+           (!) Your Vite config uses features that are unsupported by `configLoader: 'native'`, which is planned to become the default in a future major version of Vite:
+             - import "./scripts/editor-host" without a file extension (../../vite.config.ts:3:28). Add the file extension
+           Set `VITE_CONFIG_NATIVE_IGNORE_WARNING=true` to suppress this warning.
+           
+           
+           
+           1 !== 0
+           
+               + expected - actual
+           
+               -1
+               +0
+           
+               at ParityWorld.<anonymous> (E:\dev\codex\tessera_2\tests\bdd\steps\workspace-sections.steps.ts:62:10)
+  8) WS08 Project provider supplies a coherent layout # tests\bdd\features\workspace-sections.feature:60
+       When workspace action: I select Projects # tests\bdd\steps\workspace-sections.steps.ts:44
+           Error [ERR_PACKAGE_PATH_NOT_EXPORTED]: Package subpath './vitest.mjs' is not defined by "exports" in E:\dev\codex\tessera_2\node_modules\vitest\package.json
+               at exportsNotFound (node:internal/modules/esm/resolve:314:10)
+               at packageExportsResolve (node:internal/modules/esm/resolve:662:9)
+               at resolveExports (node:internal/modules/cjs/loader:707:36)
+               at Module._findPath (node:internal/modules/cjs/loader:774:31)
+               at node:internal/modules/cjs/loader:1502:27
+               at nextResolveSimple (E:\dev\codex\tessera_2\node_modules\.pnpm\tsx@4.23.15\node_modules\tsx\dist\register-B1c7OH6V.cjs:23:1010)
+               at E:\dev\codex\tessera_2\node_modules\.pnpm\tsx@4.23.15\node_modules\tsx\dist\register-B1c7OH6V.cjs:22:4512
+               at E:\dev\codex\tessera_2\node_modules\.pnpm\tsx@4.23.15\node_modules\tsx\dist\register-B1c7OH6V.cjs:22:2830
+               at resolveTsPaths (E:\dev\codex\tessera_2\node_modules\.pnpm\tsx@4.23.15\node_modules\tsx\dist\register-B1c7OH6V.cjs:23:762)
+               at E:\dev\codex\tessera_2\node_modules\.pnpm\tsx@4.23.15\node_modules\tsx\dist\register-B1c7OH6V.cjs:23:1203
+  9) WS09 Right panel has no implementation # tests\bdd\features\workspace-sections.feature:67
+       Then workspace outcome: the reserved right-panel toggle stays disabled # tests\bdd\steps\workspace-sections.steps.ts:60
+           AssertionError [ERR_ASSERTION]: Error: No tests found.
+           Make sure that arguments are regular expressions matching test files.
+           You may need to escape symbols like "$" or "*" and quote the arguments.
+           
+           
+           (!) Your Vite config uses features that are unsupported by `configLoader: 'native'`, which is planned to become the default in a future major version of Vite:
+             - import "./scripts/editor-host" without a file extension (../../vite.config.ts:3:28). Add the file extension
+           Set `VITE_CONFIG_NATIVE_IGNORE_WARNING=true` to suppress this warning.
+           
+           
+           
+           1 !== 0
+           
+               + expected - actual
+           
+               -1
+               +0
+           
+               at ParityWorld.<anonymous> (E:\dev\codex\tessera_2\tests\bdd\steps\workspace-sections.steps.ts:62:10)
+  10) WS10 Late previous-section result is ignored # tests\bdd\features\workspace-sections.feature:74
+       When workspace action: the delayed Journal response arrives # tests\bdd\steps\workspace-sections.steps.ts:44
+           Error [ERR_PACKAGE_PATH_NOT_EXPORTED]: Package subpath './vitest.mjs' is not defined by "exports" in E:\dev\codex\tessera_2\node_modules\vitest\package.json
+               at exportsNotFound (node:internal/modules/esm/resolve:314:10)
+               at packageExportsResolve (node:internal/modules/esm/resolve:662:9)
+               at resolveExports (node:internal/modules/cjs/loader:707:36)
+               at Module._findPath (node:internal/modules/cjs/loader:774:31)
+               at node:internal/modules/cjs/loader:1502:27
+               at nextResolveSimple (E:\dev\codex\tessera_2\node_modules\.pnpm\tsx@4.23.15\node_modules\tsx\dist\register-B1c7OH6V.cjs:23:1010)
+               at E:\dev\codex\tessera_2\node_modules\.pnpm\tsx@4.23.15\node_modules\tsx\dist\register-B1c7OH6V.cjs:22:4512
+               at E:\dev\codex\tessera_2\node_modules\.pnpm\tsx@4.23.15\node_modules\tsx\dist\register-B1c7OH6V.cjs:22:2830
+               at resolveTsPaths (E:\dev\codex\tessera_2\node_modules\.pnpm\tsx@4.23.15\node_modules\tsx\dist\register-B1c7OH6V.cjs:23:762)
+               at E:\dev\codex\tessera_2\node_modules\.pnpm\tsx@4.23.15\node_modules\tsx\dist\register-B1c7OH6V.cjs:23:1203
+  11) WS11 Immediate transition saves the last typed character # tests\bdd\features\workspace-sections.feature:81
+       Then workspace outcome: the target is not published until the complete draft is acknowledged # tests\bdd\steps\workspace-sections.steps.ts:60
+           AssertionError [ERR_ASSERTION]: 
+           Running 1 test using 1 worker
+           
+             x  1 tests\e2e\workspace-section-save.spec.ts:1:30 › WS11 existing page links wait for the last draft acknowledgement (4.0s)
+           
+           
+             1) tests\e2e\workspace-section-save.spec.ts:1:30 › WS11 existing page links wait for the last draft acknowledgement 
+           
+               Error: unacknowledged draft must keep source URL and editor view
+           
+               expect(received).toBe(expected) // Object.is equality
+           
+               Expected: "http://127.0.0.1:4180/pages/8392e453-e6ad-4424-bc2e-574a5ed9844c"
+               Received: "http://127.0.0.1:4180/pages"
+           
+                 22 |     await page.locator('main .breadcrumb').getByRole('link', { name: 'Страницы', exact: true }).click();
+                 23 |     await expect.poll(() => saving).toBe(true);
+               > 24 |     expect(page.url(), 'unacknowledged draft must keep source URL and editor view').toBe(source);
+                    |                                                                                     ^
+                 25 |     await expect(page.locator('main')).toContainText('Последний символ!');
+                 26 |     release();
+                 27 |     await expect(page).toHaveURL(/\/pages$/);
+                   at E:\dev\codex\tessera_2\tests\e2e\workspace-section-save.spec.ts:24:85
+           
+               Error Context: test-results\workspace-section-save-WS1-7bfc6--last-draft-acknowledgement\error-context.md
+           
+               attachment #2: trace (application/zip) ─────────────────────────────────────────────────────────
+               test-results\workspace-section-save-WS1-7bfc6--last-draft-acknowledgement\trace.zip
+               Usage:
+           
+                   pnpm exec playwright show-trace test-results\workspace-section-save-WS1-7bfc6--last-draft-acknowledgement\trace.zip
+           
+               ────────────────────────────────────────────────────────────────────────────────────────────────
+           
+             1 failed
+               tests\e2e\workspace-section-save.spec.ts:1:30 › WS11 existing page links wait for the last draft acknowledgement 
+           
+           (!) Your Vite config uses features that are unsupported by `configLoader: 'native'`, which is planned to become the default in a future major version of Vite:
+             - import "./scripts/editor-host" without a file extension (../../vite.config.ts:3:28). Add the file extension
+           Set `VITE_CONFIG_NATIVE_IGNORE_WARNING=true` to suppress this warning.
+           (node:5000) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+           (Use `node --trace-warnings ...` to show where the warning was created)
+           
+           
+           
+           1 !== 0
+           
+               + expected - actual
+           
+               -1
+               +0
+           
+                   at E:\dev\codex\tessera_2\tests\e2e\workspace-section-save.spec.ts:24:85
+               at ParityWorld.<anonymous> (E:\dev\codex\tessera_2\tests\bdd\steps\workspace-sections.steps.ts:62:10)
+  12) WS12 Refused save retains the source # tests\bdd\features\workspace-sections.feature:90
+       Then workspace outcome: Journal stays displayed with the complete recoverable draft # tests\bdd\steps\workspace-sections.steps.ts:60
+           AssertionError [ERR_ASSERTION]: Error: No tests found.
+           Make sure that arguments are regular expressions matching test files.
+           You may need to escape symbols like "$" or "*" and quote the arguments.
+           
+           
+           (!) Your Vite config uses features that are unsupported by `configLoader: 'native'`, which is planned to become the default in a future major version of Vite:
+             - import "./scripts/editor-host" without a file extension (../../vite.config.ts:3:28). Add the file extension
+           Set `VITE_CONFIG_NATIVE_IGNORE_WARNING=true` to suppress this warning.
+           
+           
+           
+           1 !== 0
+           
+               + expected - actual
+           
+               -1
+               +0
+           
+               at ParityWorld.<anonymous> (E:\dev\codex\tessera_2\tests\bdd\steps\workspace-sections.steps.ts:62:10)
+  13) WS13 Stale save is retried from an authoritative revision # tests\bdd\features\workspace-sections.feature:98
+       When workspace action: I explicitly retry saving # tests\bdd\steps\workspace-sections.steps.ts:44
+           Error [ERR_PACKAGE_PATH_NOT_EXPORTED]: Package subpath './vitest.mjs' is not defined by "exports" in E:\dev\codex\tessera_2\node_modules\vitest\package.json
+               at exportsNotFound (node:internal/modules/esm/resolve:314:10)
+               at packageExportsResolve (node:internal/modules/esm/resolve:662:9)
+               at resolveExports (node:internal/modules/cjs/loader:707:36)
+               at Module._findPath (node:internal/modules/cjs/loader:774:31)
+               at node:internal/modules/cjs/loader:1502:27
+               at nextResolveSimple (E:\dev\codex\tessera_2\node_modules\.pnpm\tsx@4.23.15\node_modules\tsx\dist\register-B1c7OH6V.cjs:23:1010)
+               at E:\dev\codex\tessera_2\node_modules\.pnpm\tsx@4.23.15\node_modules\tsx\dist\register-B1c7OH6V.cjs:22:4512
+               at E:\dev\codex\tessera_2\node_modules\.pnpm\tsx@4.23.15\node_modules\tsx\dist\register-B1c7OH6V.cjs:22:2830
+               at resolveTsPaths (E:\dev\codex\tessera_2\node_modules\.pnpm\tsx@4.23.15\node_modules\tsx\dist\register-B1c7OH6V.cjs:23:762)
+               at E:\dev\codex\tessera_2\node_modules\.pnpm\tsx@4.23.15\node_modules\tsx\dist\register-B1c7OH6V.cjs:23:1203
+  14) WS14 Rapid choices commit once and show the latest target # tests\bdd\features\workspace-sections.feature:106
+       When workspace action: I request Projects and then Knowledge Base # tests\bdd\steps\workspace-sections.steps.ts:44
+           Error [ERR_PACKAGE_PATH_NOT_EXPORTED]: Package subpath './vitest.mjs' is not defined by "exports" in E:\dev\codex\tessera_2\node_modules\vitest\package.json
+               at exportsNotFound (node:internal/modules/esm/resolve:314:10)
+               at packageExportsResolve (node:internal/modules/esm/resolve:662:9)
+               at resolveExports (node:internal/modules/cjs/loader:707:36)
+               at Module._findPath (node:internal/modules/cjs/loader:774:31)
+               at node:internal/modules/cjs/loader:1502:27
+               at nextResolveSimple (E:\dev\codex\tessera_2\node_modules\.pnpm\tsx@4.23.15\node_modules\tsx\dist\register-B1c7OH6V.cjs:23:1010)
+               at E:\dev\codex\tessera_2\node_modules\.pnpm\tsx@4.23.15\node_modules\tsx\dist\register-B1c7OH6V.cjs:22:4512
+               at E:\dev\codex\tessera_2\node_modules\.pnpm\tsx@4.23.15\node_modules\tsx\dist\register-B1c7OH6V.cjs:22:2830
+               at resolveTsPaths (E:\dev\codex\tessera_2\node_modules\.pnpm\tsx@4.23.15\node_modules\tsx\dist\register-B1c7OH6V.cjs:23:762)
+               at E:\dev\codex\tessera_2\node_modules\.pnpm\tsx@4.23.15\node_modules\tsx\dist\register-B1c7OH6V.cjs:23:1203
+  15) WS15 Clean navigation does not mutate graph data # tests\bdd\features\workspace-sections.feature:113
+       Then workspace outcome: the canonical snapshot and revision remain unchanged # tests\bdd\steps\workspace-sections.steps.ts:60
+           AssertionError [ERR_ASSERTION]: Error: No tests found.
+           Make sure that arguments are regular expressions matching test files.
+           You may need to escape symbols like "$" or "*" and quote the arguments.
+           
+           
+           (!) Your Vite config uses features that are unsupported by `configLoader: 'native'`, which is planned to become the default in a future major version of Vite:
+             - import "./scripts/editor-host" without a file extension (../../vite.config.ts:3:28). Add the file extension
+           Set `VITE_CONFIG_NATIVE_IGNORE_WARNING=true` to suppress this warning.
+           
+           
+           
+           1 !== 0
+           
+               + expected - actual
+           
+               -1
+               +0
+           
+               at ParityWorld.<anonymous> (E:\dev\codex\tessera_2\tests\bdd\steps\workspace-sections.steps.ts:62:10)
+  16) WS16 Current-section activation is a no-op # tests\bdd\features\workspace-sections.feature:121
+       Then workspace outcome: the editing pass and logical caret are unchanged # tests\bdd\steps\workspace-sections.steps.ts:60
+           AssertionError [ERR_ASSERTION]: Error: No tests found.
+           Make sure that arguments are regular expressions matching test files.
+           You may need to escape symbols like "$" or "*" and quote the arguments.
+           
+           
+           (!) Your Vite config uses features that are unsupported by `configLoader: 'native'`, which is planned to become the default in a future major version of Vite:
+             - import "./scripts/editor-host" without a file extension (../../vite.config.ts:3:28). Add the file extension
+           Set `VITE_CONFIG_NATIVE_IGNORE_WARNING=true` to suppress this warning.
+           
+           
+           
+           1 !== 0
+           
+               + expected - actual
+           
+               -1
+               +0
+           
+               at ParityWorld.<anonymous> (E:\dev\codex\tessera_2\tests\bdd\steps\workspace-sections.steps.ts:62:10)
+  17) WS17 Old page address selects Knowledge Base # tests\bdd\features\workspace-sections.feature:128
+       Then workspace outcome: Knowledge Base displays the same editable page P # tests\bdd\steps\workspace-sections.steps.ts:60
+           AssertionError [ERR_ASSERTION]: Error: No tests found.
+           Make sure that arguments are regular expressions matching test files.
+           You may need to escape symbols like "$" or "*" and quote the arguments.
+           
+           
+           (!) Your Vite config uses features that are unsupported by `configLoader: 'native'`, which is planned to become the default in a future major version of Vite:
+             - import "./scripts/editor-host" without a file extension (../../vite.config.ts:3:28). Add the file extension
+           Set `VITE_CONFIG_NATIVE_IGNORE_WARNING=true` to suppress this warning.
+           
+           
+           
+           1 !== 0
+           
+               + expected - actual
+           
+               -1
+               +0
+           
+               at ParityWorld.<anonymous> (E:\dev\codex\tessera_2\tests\bdd\steps\workspace-sections.steps.ts:62:10)
+  18) WS18 New section roots are resolvable in both shells # tests\bdd\features\workspace-sections.feature:142
+       Then workspace outcome: the Projects section root resolves # tests\bdd\steps\workspace-sections.steps.ts:60
+           AssertionError [ERR_ASSERTION]: Error: No tests found.
+           Make sure that arguments are regular expressions matching test files.
+           You may need to escape symbols like "$" or "*" and quote the arguments.
+           
+           
+           (!) Your Vite config uses features that are unsupported by `configLoader: 'native'`, which is planned to become the default in a future major version of Vite:
+             - import "./scripts/editor-host" without a file extension (../../vite.config.ts:3:28). Add the file extension
+           Set `VITE_CONFIG_NATIVE_IGNORE_WARNING=true` to suppress this warning.
+           
+           
+           
+           1 !== 0
+           
+               + expected - actual
+           
+               -1
+               +0
+           
+               at ParityWorld.<anonymous> (E:\dev\codex\tessera_2\tests\bdd\steps\workspace-sections.steps.ts:62:10)
+  19) WS18 New section roots are resolvable in both shells # tests\bdd\features\workspace-sections.feature:143
+       Then workspace outcome: the Knowledge Base section root resolves # tests\bdd\steps\workspace-sections.steps.ts:60
+           AssertionError [ERR_ASSERTION]: Error: No tests found.
+           Make sure that arguments are regular expressions matching test files.
+           You may need to escape symbols like "$" or "*" and quote the arguments.
+           
+           
+           (!) Your Vite config uses features that are unsupported by `configLoader: 'native'`, which is planned to become the default in a future major version of Vite:
+             - import "./scripts/editor-host" without a file extension (../../vite.config.ts:3:28). Add the file extension
+           Set `VITE_CONFIG_NATIVE_IGNORE_WARNING=true` to suppress this warning.
+           
+           
+           
+           1 !== 0
+           
+               + expected - actual
+           
+               -1
+               +0
+           
+               at ParityWorld.<anonymous> (E:\dev\codex\tessera_2\tests\bdd\steps\workspace-sections.steps.ts:62:10)
+  20) WS18 New section roots are resolvable in both shells # tests\bdd\features\workspace-sections.feature:144
+       Then workspace outcome: the Projects section root resolves # tests\bdd\steps\workspace-sections.steps.ts:60
+           AssertionError [ERR_ASSERTION]: Error: No tests found.
+           Make sure that arguments are regular expressions matching test files.
+           You may need to escape symbols like "$" or "*" and quote the arguments.
+           
+           
+           
+           
+           
+           1 !== 0
+           
+               + expected - actual
+           
+               -1
+               +0
+           
+               at ParityWorld.<anonymous> (E:\dev\codex\tessera_2\tests\bdd\steps\workspace-sections.steps.ts:62:10)
+  21) WS18 New section roots are resolvable in both shells # tests\bdd\features\workspace-sections.feature:145
+       Then workspace outcome: the Knowledge Base section root resolves # tests\bdd\steps\workspace-sections.steps.ts:60
+           AssertionError [ERR_ASSERTION]: Error: No tests found.
+           Make sure that arguments are regular expressions matching test files.
+           You may need to escape symbols like "$" or "*" and quote the arguments.
+           
+           
+           
+           
+           
+           1 !== 0
+           
+               + expected - actual
+           
+               -1
+               +0
+           
+               at ParityWorld.<anonymous> (E:\dev\codex\tessera_2\tests\bdd\steps\workspace-sections.steps.ts:62:10)
+  22) WS19 Browser history restores section and address # tests\bdd\features\workspace-sections.feature:148
+       Then workspace outcome: the visited sections and addresses appear in the original order # tests\bdd\steps\workspace-sections.steps.ts:60
+           AssertionError [ERR_ASSERTION]: Error: No tests found.
+           Make sure that arguments are regular expressions matching test files.
+           You may need to escape symbols like "$" or "*" and quote the arguments.
+           
+           
+           (!) Your Vite config uses features that are unsupported by `configLoader: 'native'`, which is planned to become the default in a future major version of Vite:
+             - import "./scripts/editor-host" without a file extension (../../vite.config.ts:3:28). Add the file extension
+           Set `VITE_CONFIG_NATIVE_IGNORE_WARNING=true` to suppress this warning.
+           
+           
+           
+           1 !== 0
+           
+               + expected - actual
+           
+               -1
+               +0
+           
+               at ParityWorld.<anonymous> (E:\dev\codex\tessera_2\tests\bdd\steps\workspace-sections.steps.ts:62:10)
+  23) WS20 Modified clicks remain native # tests\bdd\features\workspace-sections.feature:155
+       Then workspace outcome: the local router does not consume that activation # tests\bdd\steps\workspace-sections.steps.ts:60
+           AssertionError [ERR_ASSERTION]: Error: No tests found.
+           Make sure that arguments are regular expressions matching test files.
+           You may need to escape symbols like "$" or "*" and quote the arguments.
+           
+           
+           (!) Your Vite config uses features that are unsupported by `configLoader: 'native'`, which is planned to become the default in a future major version of Vite:
+             - import "./scripts/editor-host" without a file extension (../../vite.config.ts:3:28). Add the file extension
+           Set `VITE_CONFIG_NATIVE_IGNORE_WARNING=true` to suppress this warning.
+           
+           
+           
+           1 !== 0
+           
+               + expected - actual
+           
+               -1
+               +0
+           
+               at ParityWorld.<anonymous> (E:\dev\codex\tessera_2\tests\bdd\steps\workspace-sections.steps.ts:62:10)
+  24) WS21 Direct link outranks remembered context # tests\bdd\features\workspace-sections.feature:161
+       Then workspace outcome: day "2026-10-14" is displayed rather than the remembered day # tests\bdd\steps\workspace-sections.steps.ts:60
+           AssertionError [ERR_ASSERTION]: Error: No tests found.
+           Make sure that arguments are regular expressions matching test files.
+           You may need to escape symbols like "$" or "*" and quote the arguments.
+           
+           
+           (!) Your Vite config uses features that are unsupported by `configLoader: 'native'`, which is planned to become the default in a future major version of Vite:
+             - import "./scripts/editor-host" without a file extension (../../vite.config.ts:3:28). Add the file extension
+           Set `VITE_CONFIG_NATIVE_IGNORE_WARNING=true` to suppress this warning.
+           
+           
+           
+           1 !== 0
+           
+               + expected - actual
+           
+               -1
+               +0
+           
+               at ParityWorld.<anonymous> (E:\dev\codex\tessera_2\tests\bdd\steps\workspace-sections.steps.ts:62:10)
+  25) WS22 Settings preserves section context # tests\bdd\features\workspace-sections.feature:167
+       Then workspace outcome: the address is "/settings" and Knowledge Base remains the section context # tests\bdd\steps\workspace-sections.steps.ts:60
+           AssertionError [ERR_ASSERTION]: Error: No tests found.
+           Make sure that arguments are regular expressions matching test files.
+           You may need to escape symbols like "$" or "*" and quote the arguments.
+           
+           
+           (!) Your Vite config uses features that are unsupported by `configLoader: 'native'`, which is planned to become the default in a future major version of Vite:
+             - import "./scripts/editor-host" without a file extension (../../vite.config.ts:3:28). Add the file extension
+           Set `VITE_CONFIG_NATIVE_IGNORE_WARNING=true` to suppress this warning.
+           
+           
+           
+           1 !== 0
+           
+               + expected - actual
+           
+               -1
+               +0
+           
+               at ParityWorld.<anonymous> (E:\dev\codex\tessera_2\tests\bdd\steps\workspace-sections.steps.ts:62:10)
+  26) WS23 Return restores independent positions # tests\bdd\features\workspace-sections.feature:175
+       Then workspace outcome: each restores its own address, navigator expansion and scroll positions # tests\bdd\steps\workspace-sections.steps.ts:60
+           AssertionError [ERR_ASSERTION]: Error: No tests found.
+           Make sure that arguments are regular expressions matching test files.
+           You may need to escape symbols like "$" or "*" and quote the arguments.
+           
+           
+           (!) Your Vite config uses features that are unsupported by `configLoader: 'native'`, which is planned to become the default in a future major version of Vite:
+             - import "./scripts/editor-host" without a file extension (../../vite.config.ts:3:28). Add the file extension
+           Set `VITE_CONFIG_NATIVE_IGNORE_WARNING=true` to suppress this warning.
+           
+           
+           
+           1 !== 0
+           
+               + expected - actual
+           
+               -1
+               +0
+           
+               at ParityWorld.<anonymous> (E:\dev\codex\tessera_2\tests\bdd\steps\workspace-sections.steps.ts:62:10)
+  27) WS24 Restart restores view preferences # tests\bdd\features\workspace-sections.feature:182
+       Then workspace outcome: its remembered active section and valid target are restored # tests\bdd\steps\workspace-sections.steps.ts:60
+           AssertionError [ERR_ASSERTION]: Error: No tests found.
+           Make sure that arguments are regular expressions matching test files.
+           You may need to escape symbols like "$" or "*" and quote the arguments.
+           
+           
+           (!) Your Vite config uses features that are unsupported by `configLoader: 'native'`, which is planned to become the default in a future major version of Vite:
+             - import "./scripts/editor-host" without a file extension (../../vite.config.ts:3:28). Add the file extension
+           Set `VITE_CONFIG_NATIVE_IGNORE_WARNING=true` to suppress this warning.
+           
+           
+           
+           1 !== 0
+           
+               + expected - actual
+           
+               -1
+               +0
+           
+               at ParityWorld.<anonymous> (E:\dev\codex\tessera_2\tests\bdd\steps\workspace-sections.steps.ts:62:10)
+  28) WS25 Bad preferences cannot break the shell # tests\bdd\features\workspace-sections.feature:189
+       When workspace action: I start the application # tests\bdd\steps\workspace-sections.steps.ts:44
+           Error [ERR_PACKAGE_PATH_NOT_EXPORTED]: Package subpath './vitest.mjs' is not defined by "exports" in E:\dev\codex\tessera_2\node_modules\vitest\package.json
+               at exportsNotFound (node:internal/modules/esm/resolve:314:10)
+               at packageExportsResolve (node:internal/modules/esm/resolve:662:9)
+               at resolveExports (node:internal/modules/cjs/loader:707:36)
+               at Module._findPath (node:internal/modules/cjs/loader:774:31)
+               at node:internal/modules/cjs/loader:1502:27
+               at nextResolveSimple (E:\dev\codex\tessera_2\node_modules\.pnpm\tsx@4.23.15\node_modules\tsx\dist\register-B1c7OH6V.cjs:23:1010)
+               at E:\dev\codex\tessera_2\node_modules\.pnpm\tsx@4.23.15\node_modules\tsx\dist\register-B1c7OH6V.cjs:22:4512
+               at E:\dev\codex\tessera_2\node_modules\.pnpm\tsx@4.23.15\node_modules\tsx\dist\register-B1c7OH6V.cjs:22:2830
+               at resolveTsPaths (E:\dev\codex\tessera_2\node_modules\.pnpm\tsx@4.23.15\node_modules\tsx\dist\register-B1c7OH6V.cjs:23:762)
+               at E:\dev\codex\tessera_2\node_modules\.pnpm\tsx@4.23.15\node_modules\tsx\dist\register-B1c7OH6V.cjs:23:1203
+  29) WS26 Remembered deleted entity falls back safely # tests\bdd\features\workspace-sections.feature:195
+       When workspace action: I select Knowledge Base without a direct deep link # tests\bdd\steps\workspace-sections.steps.ts:44
+           Error [ERR_PACKAGE_PATH_NOT_EXPORTED]: Package subpath './vitest.mjs' is not defined by "exports" in E:\dev\codex\tessera_2\node_modules\vitest\package.json
+               at exportsNotFound (node:internal/modules/esm/resolve:314:10)
+               at packageExportsResolve (node:internal/modules/esm/resolve:662:9)
+               at resolveExports (node:internal/modules/cjs/loader:707:36)
+               at Module._findPath (node:internal/modules/cjs/loader:774:31)
+               at node:internal/modules/cjs/loader:1502:27
+               at nextResolveSimple (E:\dev\codex\tessera_2\node_modules\.pnpm\tsx@4.23.15\node_modules\tsx\dist\register-B1c7OH6V.cjs:23:1010)
+               at E:\dev\codex\tessera_2\node_modules\.pnpm\tsx@4.23.15\node_modules\tsx\dist\register-B1c7OH6V.cjs:22:4512
+               at E:\dev\codex\tessera_2\node_modules\.pnpm\tsx@4.23.15\node_modules\tsx\dist\register-B1c7OH6V.cjs:22:2830
+               at resolveTsPaths (E:\dev\codex\tessera_2\node_modules\.pnpm\tsx@4.23.15\node_modules\tsx\dist\register-B1c7OH6V.cjs:23:762)
+               at E:\dev\codex\tessera_2\node_modules\.pnpm\tsx@4.23.15\node_modules\tsx\dist\register-B1c7OH6V.cjs:23:1203
+  30) WS27 Optional storage failure is not a save acknowledgement # tests\bdd\features\workspace-sections.feature:201
+       When workspace action: I perform a clean section transition # tests\bdd\steps\workspace-sections.steps.ts:44
+           Error [ERR_PACKAGE_PATH_NOT_EXPORTED]: Package subpath './vitest.mjs' is not defined by "exports" in E:\dev\codex\tessera_2\node_modules\vitest\package.json
+               at exportsNotFound (node:internal/modules/esm/resolve:314:10)
+               at packageExportsResolve (node:internal/modules/esm/resolve:662:9)
+               at resolveExports (node:internal/modules/cjs/loader:707:36)
+               at Module._findPath (node:internal/modules/cjs/loader:774:31)
+               at node:internal/modules/cjs/loader:1502:27
+               at nextResolveSimple (E:\dev\codex\tessera_2\node_modules\.pnpm\tsx@4.23.15\node_modules\tsx\dist\register-B1c7OH6V.cjs:23:1010)
+               at E:\dev\codex\tessera_2\node_modules\.pnpm\tsx@4.23.15\node_modules\tsx\dist\register-B1c7OH6V.cjs:22:4512
+               at E:\dev\codex\tessera_2\node_modules\.pnpm\tsx@4.23.15\node_modules\tsx\dist\register-B1c7OH6V.cjs:22:2830
+               at resolveTsPaths (E:\dev\codex\tessera_2\node_modules\.pnpm\tsx@4.23.15\node_modules\tsx\dist\register-B1c7OH6V.cjs:23:762)
+               at E:\dev\codex\tessera_2\node_modules\.pnpm\tsx@4.23.15\node_modules\tsx\dist\register-B1c7OH6V.cjs:23:1203
+  31) WS28 Visibility and widths have distinct lifetimes # tests\bdd\features\workspace-sections.feature:208
+       Then workspace outcome: each keeps its width and the activity bar keeps its own width # tests\bdd\steps\workspace-sections.steps.ts:60
+           AssertionError [ERR_ASSERTION]: Error: No tests found.
+           Make sure that arguments are regular expressions matching test files.
+           You may need to escape symbols like "$" or "*" and quote the arguments.
+           
+           
+           (!) Your Vite config uses features that are unsupported by `configLoader: 'native'`, which is planned to become the default in a future major version of Vite:
+             - import "./scripts/editor-host" without a file extension (../../vite.config.ts:3:28). Add the file extension
+           Set `VITE_CONFIG_NATIVE_IGNORE_WARNING=true` to suppress this warning.
+           
+           
+           
+           1 !== 0
+           
+               + expected - actual
+           
+               -1
+               +0
+           
+               at ParityWorld.<anonymous> (E:\dev\codex\tessera_2\tests\bdd\steps\workspace-sections.steps.ts:62:10)
+  32) WS29 Hidden navigator still permits section changes # tests\bdd\features\workspace-sections.feature:216
+       Then workspace outcome: its main context opens and the activity bar remains reachable # tests\bdd\steps\workspace-sections.steps.ts:60
+           AssertionError [ERR_ASSERTION]: Error: No tests found.
+           Make sure that arguments are regular expressions matching test files.
+           You may need to escape symbols like "$" or "*" and quote the arguments.
+           
+           
+           (!) Your Vite config uses features that are unsupported by `configLoader: 'native'`, which is planned to become the default in a future major version of Vite:
+             - import "./scripts/editor-host" without a file extension (../../vite.config.ts:3:28). Add the file extension
+           Set `VITE_CONFIG_NATIVE_IGNORE_WARNING=true` to suppress this warning.
+           
+           
+           
+           1 !== 0
+           
+               + expected - actual
+           
+               -1
+               +0
+           
+               at ParityWorld.<anonymous> (E:\dev\codex\tessera_2\tests\bdd\steps\workspace-sections.steps.ts:62:10)
+  33) WS30 Search belongs to the active section # tests\bdd\features\workspace-sections.feature:223
+       Then workspace outcome: that navigator opens and its search field receives focus # tests\bdd\steps\workspace-sections.steps.ts:60
+           AssertionError [ERR_ASSERTION]: Error: No tests found.
+           Make sure that arguments are regular expressions matching test files.
+           You may need to escape symbols like "$" or "*" and quote the arguments.
+           
+           
+           (!) Your Vite config uses features that are unsupported by `configLoader: 'native'`, which is planned to become the default in a future major version of Vite:
+             - import "./scripts/editor-host" without a file extension (../../vite.config.ts:3:28). Add the file extension
+           Set `VITE_CONFIG_NATIVE_IGNORE_WARNING=true` to suppress this warning.
+           
+           
+           
+           1 !== 0
+           
+               + expected - actual
+           
+               -1
+               +0
+           
+               at ParityWorld.<anonymous> (E:\dev\codex\tessera_2\tests\bdd\steps\workspace-sections.steps.ts:62:10)
+  34) WS31 Narrow shell uses an overlay # tests\bdd\features\workspace-sections.feature:231
+       Then workspace outcome: a dismissible overlay appears without squeezing a parallel main column # tests\bdd\steps\workspace-sections.steps.ts:60
+           AssertionError [ERR_ASSERTION]: Error: No tests found.
+           Make sure that arguments are regular expressions matching test files.
+           You may need to escape symbols like "$" or "*" and quote the arguments.
+           
+           
+           (!) Your Vite config uses features that are unsupported by `configLoader: 'native'`, which is planned to become the default in a future major version of Vite:
+             - import "./scripts/editor-host" without a file extension (../../vite.config.ts:3:28). Add the file extension
+           Set `VITE_CONFIG_NATIVE_IGNORE_WARNING=true` to suppress this warning.
+           
+           
+           
+           1 !== 0
+           
+               + expected - actual
+           
+               -1
+               +0
+           
+               at ParityWorld.<anonymous> (E:\dev\codex\tessera_2\tests\bdd\steps\workspace-sections.steps.ts:62:10)
+  35) WS32 Panes retain independent scroll and maximized exit # tests\bdd\features\workspace-sections.feature:238
+       Then workspace outcome: the other pane and activity bar keep their positions # tests\bdd\steps\workspace-sections.steps.ts:60
+           AssertionError [ERR_ASSERTION]: Error: No tests found.
+           Make sure that arguments are regular expressions matching test files.
+           You may need to escape symbols like "$" or "*" and quote the arguments.
+           
+           
+           (!) Your Vite config uses features that are unsupported by `configLoader: 'native'`, which is planned to become the default in a future major version of Vite:
+             - import "./scripts/editor-host" without a file extension (../../vite.config.ts:3:28). Add the file extension
+           Set `VITE_CONFIG_NATIVE_IGNORE_WARNING=true` to suppress this warning.
+           
+           
+           
+           1 !== 0
+           
+               + expected - actual
+           
+               -1
+               +0
+           
+               at ParityWorld.<anonymous> (E:\dev\codex\tessera_2\tests\bdd\steps\workspace-sections.steps.ts:62:10)
+  36) WS33 Content minimum follows the active navigator # tests\bdd\features\workspace-sections.feature:246
+       Then workspace outcome: Journal keeps a complete calendar including its paddings # tests\bdd\steps\workspace-sections.steps.ts:60
+           AssertionError [ERR_ASSERTION]: Error: No tests found.
+           Make sure that arguments are regular expressions matching test files.
+           You may need to escape symbols like "$" or "*" and quote the arguments.
+           
+           
+           (!) Your Vite config uses features that are unsupported by `configLoader: 'native'`, which is planned to become the default in a future major version of Vite:
+             - import "./scripts/editor-host" without a file extension (../../vite.config.ts:3:28). Add the file extension
+           Set `VITE_CONFIG_NATIVE_IGNORE_WARNING=true` to suppress this warning.
+           
+           
+           
+           1 !== 0
+           
+               + expected - actual
+           
+               -1
+               +0
+           
+               at ParityWorld.<anonymous> (E:\dev\codex\tessera_2\tests\bdd\steps\workspace-sections.steps.ts:62:10)
+  37) WS34 Width clamp preserves the main area # tests\bdd\features\workspace-sections.feature:253
+       Then workspace outcome: the maximum is reduced to preserve the main area # tests\bdd\steps\workspace-sections.steps.ts:60
+           AssertionError [ERR_ASSERTION]: Error: No tests found.
+           Make sure that arguments are regular expressions matching test files.
+           You may need to escape symbols like "$" or "*" and quote the arguments.
+           
+           
+           (!) Your Vite config uses features that are unsupported by `configLoader: 'native'`, which is planned to become the default in a future major version of Vite:
+             - import "./scripts/editor-host" without a file extension (../../vite.config.ts:3:28). Add the file extension
+           Set `VITE_CONFIG_NATIVE_IGNORE_WARNING=true` to suppress this warning.
+           
+           
+           
+           1 !== 0
+           
+               + expected - actual
+           
+               -1
+               +0
+           
+               at ParityWorld.<anonymous> (E:\dev\codex\tessera_2\tests\bdd\steps\workspace-sections.steps.ts:62:10)
+  38) Resize highlight keeps the existing quick fade # tests\bdd\features\workspace-sections.feature:260
+       Then workspace outcome: a bright resize band and horizontal-resize cursor are visible # tests\bdd\steps\workspace-sections.steps.ts:60
+           AssertionError [ERR_ASSERTION]: Error: No tests found.
+           Make sure that arguments are regular expressions matching test files.
+           You may need to escape symbols like "$" or "*" and quote the arguments.
+           
+           
+           (!) Your Vite config uses features that are unsupported by `configLoader: 'native'`, which is planned to become the default in a future major version of Vite:
+             - import "./scripts/editor-host" without a file extension (../../vite.config.ts:3:28). Add the file extension
+           Set `VITE_CONFIG_NATIVE_IGNORE_WARNING=true` to suppress this warning.
+           
+           
+           
+           1 !== 0
+           
+               + expected - actual
+           
+               -1
+               +0
+           
+               at ParityWorld.<anonymous> (E:\dev\codex\tessera_2\tests\bdd\steps\workspace-sections.steps.ts:62:10)
+  39) Navigator cap excludes the activity bar # tests\bdd\features\workspace-sections.feature:268
+       Then workspace outcome: the navigator width is 70 percent of the window inner width # tests\bdd\steps\workspace-sections.steps.ts:60
+           AssertionError [ERR_ASSERTION]: Error: No tests found.
+           Make sure that arguments are regular expressions matching test files.
+           You may need to escape symbols like "$" or "*" and quote the arguments.
+           
+           
+           (!) Your Vite config uses features that are unsupported by `configLoader: 'native'`, which is planned to become the default in a future major version of Vite:
+             - import "./scripts/editor-host" without a file extension (../../vite.config.ts:3:28). Add the file extension
+           Set `VITE_CONFIG_NATIVE_IGNORE_WARNING=true` to suppress this warning.
+           
+           
+           
+           1 !== 0
+           
+               + expected - actual
+           
+               -1
+               +0
+           
+               at ParityWorld.<anonymous> (E:\dev\codex\tessera_2\tests\bdd\steps\workspace-sections.steps.ts:62:10)
+  40) Journal minimum includes the complete calendar # tests\bdd\features\workspace-sections.feature:275
+       Then workspace outcome: the complete calendar and its paddings fit # tests\bdd\steps\workspace-sections.steps.ts:60
+           AssertionError [ERR_ASSERTION]: Error: No tests found.
+           Make sure that arguments are regular expressions matching test files.
+           You may need to escape symbols like "$" or "*" and quote the arguments.
+           
+           
+           (!) Your Vite config uses features that are unsupported by `configLoader: 'native'`, which is planned to become the default in a future major version of Vite:
+             - import "./scripts/editor-host" without a file extension (../../vite.config.ts:3:28). Add the file extension
+           Set `VITE_CONFIG_NATIVE_IGNORE_WARNING=true` to suppress this warning.
+           
+           
+           
+           1 !== 0
+           
+               + expected - actual
+           
+               -1
+               +0
+           
+               at ParityWorld.<anonymous> (E:\dev\codex\tessera_2\tests\bdd\steps\workspace-sections.steps.ts:62:10)
+  41) Resize pointer accounts for rail offset and zoom # tests\bdd\features\workspace-sections.feature:282
+       Then workspace outcome: the released boundary lies within 2 visual pixels of the pointer # tests\bdd\steps\workspace-sections.steps.ts:60
+           AssertionError [ERR_ASSERTION]: Error: No tests found.
+           Make sure that arguments are regular expressions matching test files.
+           You may need to escape symbols like "$" or "*" and quote the arguments.
+           
+           
+           (!) Your Vite config uses features that are unsupported by `configLoader: 'native'`, which is planned to become the default in a future major version of Vite:
+             - import "./scripts/editor-host" without a file extension (../../vite.config.ts:3:28). Add the file extension
+           Set `VITE_CONFIG_NATIVE_IGNORE_WARNING=true` to suppress this warning.
+           
+           
+           
+           1 !== 0
+           
+               + expected - actual
+           
+               -1
+               +0
+           
+               at ParityWorld.<anonymous> (E:\dev\codex\tessera_2\tests\bdd\steps\workspace-sections.steps.ts:62:10)
+
+44 scenarios (3 passed, 41 failed)
+225 steps (135 passed, 49 skipped, 41 failed)
+2m 31.200s (2m 31.015s executing your code)
+[ELIFECYCLE] Command failed with exit code 1.

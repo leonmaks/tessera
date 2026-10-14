@@ -62,7 +62,7 @@ function removeFixture(root: string): void {
     // Node's rmSync cannot traverse the hidden/read-only .git tree that git commits
     // (EPERM with the \\?\ prefix), but attrib + rd /s /q handles it. Non-Windows uses rmSync.
     try {
-      execFileSync("attrib", ["-h", "-s", "-r", "-a", "/s", "/d", root], { stdio: "ignore" });
+      execFileSync("attrib", ["-h", "-s", "-r", "-a", "/s", "/d", ".\\*"], { cwd: root, stdio: "ignore" });
       spawnSync("cmd.exe", ["/d", "/s", "/c", "rd", "/s", "/q", root], { stdio: "ignore" });
       return;
     } catch {

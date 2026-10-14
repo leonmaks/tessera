@@ -187,3 +187,13 @@ describe("settings codec v2 invariants (add-journal-date-display-format D6)", ()
     }));
   });
 });
+
+it('own fold preferences retain order and filter only deleted UUIDs', () => {
+  fc.assert(fc.property(fc.array(fc.string()), values => {
+    const payload = { version: 1 as const, pageId: null, collapsed: ['tree'], foldedBlocks: values, selected: [], maxBlock: null, scrollY: 0, focus: null, drafts: [] };
+    const decoded = decodeSession(JSON.parse(encodeSession(payload)))!;
+    expect(decoded).toEqual(payload);
+    const live = new Set(values.filter((_, index) => index % 2 === 0));
+    expect(filterSession(decoded, { pages: new Set(), blocks: live }).foldedBlocks).toEqual(values.filter(uuid => live.has(uuid)));
+  }));
+});
