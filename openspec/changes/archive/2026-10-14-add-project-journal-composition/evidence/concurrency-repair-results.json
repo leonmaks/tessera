@@ -1,0 +1,33 @@
+{
+  "scope": "post-concurrency repair only",
+  "fullVerify": {
+    "command": "pnpm verify",
+    "exitCode": 0,
+    "tests": 517,
+    "files": 121,
+    "log": "concurrency-repair-full-verify.log",
+    "environment": {
+      "PATH_prepend": "D:/Program Files/Git/usr/bin",
+      "VITEST_MAX_WORKERS": "4"
+    }
+  },
+  "bdd": {
+    "command": "pnpm test:bdd --tags '@phase-02 or @project-journal-composition'",
+    "exitCode": 0,
+    "scenarios": 20,
+    "steps": 88,
+    "log": "concurrency-repair-bdd.log"
+  },
+  "contracts": {
+    "command": "pnpm test tests/unit/project-journal-composition.test.ts",
+    "exitCode": 0,
+    "tests": 16,
+    "log": "concurrency-repair-contracts.log"
+  },
+  "predecessorPreservation": {
+    "artifacts": 190,
+    "changed": 0
+  },
+  "originalFailures": "preserved, not renamed PASS",
+  "finalPOST": "pending fresh independent reviewer"
+}

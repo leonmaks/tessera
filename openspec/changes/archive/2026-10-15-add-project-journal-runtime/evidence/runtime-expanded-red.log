@@ -1,0 +1,380 @@
+$ node --require ./scripts/windows-user-info-shim.cjs ./node_modules/vitest/vitest.mjs run tests/unit/project-journal-runtime.test.ts tests/unit/project-journal-query.test.ts tests/unit/workspace-protocol.test.ts tests/unit/workspace-client-context.test.ts tests/unit/capture-intent-codec.test.ts tests/unit/browser-graph-adapter.test.ts tests/property/workspace-journal-invariants.test.ts tests/property/capture-intent-invariants.test.ts
+
+ RUN  v5.0.4 E:/dev/codex/tessera_2
+
+ ❯ tests/unit/capture-intent-codec.test.ts (5 tests | 5 failed) 25ms
+   × PR12 session v1 carries bounded metadata and one latest document with immutable decoded intents 16ms
+   × PR04 foreign reversed and malformed pending intent retain copyable drafts without granting live target focus or flush 2ms
+   × PR12 valid unknown body survives restored creation but absent pending preserves legacy deleted-draft filtering 2ms
+   × PR12 old ACK only clears its operation and quota or serialization failure retains intact newest input 1ms
+   × PR12 metadata bounds reject replay authorization without truncating independently valid documents 1ms
+ ❯ tests/unit/browser-graph-adapter.test.ts (3 tests | 3 failed) 166ms
+   × PR09 identical SQLite core preserves raw revision zero reports replay rollback and listener isolation 7ms
+   × PR09 prototype adoption retains exact UUID title bytes and revision floor then never reimports stale tables 92ms
+   × PR09 corrupt prototype fails without import marker overwritten rows or fake readiness 65ms
+ ❯ tests/unit/project-journal-runtime.test.ts (8 tests | 8 failed) 177ms
+   × PR02 lost ACK creation replay after restart keeps UUIDs and revision and rejects changed payload 18ms
+   × PR02 creation receipts survive undo and restart and cannot resurrect reversed content 62ms
+   × PR10 inline topic and link are one commit while collision and identical metadata commit nothing 11ms
+   × PR10 task completion receipt after restart cannot advance a daily task twice 49ms
+   × PR13 stale unlink retries one target preserves foreign links and removal of absent valid target is no-op 9ms
+   × PR06 generic rename maintains feature title and rejects a global colliding history inverse 3ms
+   × PR10 note promotion and legacy subtree promotion keep bodies descendants and rich documents 9ms
+   × PR01 invalid seeds scope and schema plans leave facts and history unchanged 14ms
+ ❯ tests/unit/project-journal-query.test.ts (6 tests | 6 failed) 281ms
+   × PR03 two journals and event reference the same owner and rich body; reads never initialize days or mutate facts 17ms
+   × PR08 tasks coalesce roles on real dates and sort timed entries before timeless UUIDs 63ms
+   × PR08 direct default group scope empty and explicit descendant rollup deduplicates shared events 11ms
+   × PR08 legacy day roots keep physical ownership and promotion moves UUIDs without event copies 95ms
+   × PR08 strict invalid foreign missing scope and bounded reads reject without partial publication or mutations 90ms
+   × PR03 damaged field layout exposes canonical raw page text instead of losing notes 3ms
+ ❯ tests/unit/workspace-client-context.test.ts (2 tests | 2 failed) 10ms
+   × PR07 late previous scope and malformed foreign version unequal tuple cannot replace last good context 7ms
+   × PR07 new HTTP workspace command publishes once and equal replay never republishes canonical graph 1ms
+ ❯ tests/unit/workspace-protocol.test.ts (3 tests | 3 failed) 10ms
+   × PR07 semantic envelope is strict immutable versioned and uses one operation identity 6ms
+   × PR07 replies require coherent canonical snapshot and valid graph operation revision focus 1ms
+   × PR07 projection schemas reject arbitrary scope UUID duplicate row and duplicate rich editable body 1ms
+ ❯ tests/property/workspace-journal-invariants.test.ts (1 test | 1 failed) 30ms
+   × PR03 PR08 membership date projections never duplicate ownership or mutate on read 27ms
+ ❯ tests/property/capture-intent-invariants.test.ts (1 test | 1 failed) 23ms
+   × PR12 arbitrary rich text survives foreign/malformed recovery once without metadata document copies 21ms
+
+⎯⎯⎯⎯⎯⎯ Failed Tests 29 ⎯⎯⎯⎯⎯⎯⎯
+
+ FAIL  tests/property/capture-intent-invariants.test.ts > PR12 arbitrary rich text survives foreign/malformed recovery once without metadata document copies
+Error: Property failed after 1 tests
+{ seed: 20310319, path: "0:0:0:0", endOnFailure: true }
+Counterexample: [" ",false]
+Shrunk 3 time(s)
+
+Hint: Enable verbose mode in order to have the list of all failing values encountered during the run
+ ❯ buildError node_modules/.pnpm/fast-check@4.10.2/node_modules/fast-check/lib/fast-check.js:2469:16
+ ❯ throwIfFailed node_modules/.pnpm/fast-check@4.10.2/node_modules/fast-check/lib/fast-check.js:2476:8
+ ❯ reportRunDetails node_modules/.pnpm/fast-check@4.10.2/node_modules/fast-check/lib/fast-check.js:2492:14
+ ❯ Module.assert node_modules/.pnpm/fast-check@4.10.2/node_modules/fast-check/lib/fast-check.js:2662:7
+ ❯ tests/property/capture-intent-invariants.test.ts:7:6
+
+
+Caused by: AssertionError: expected { …(2) } to be null
+
+- Expected:
+null
+
++ Received:
+{
+  "offset": 0,
+  "uuid": "31a3fd36-0906-418d-bc0e-f063d2c8c57e",
+}
+
+ ❯ tests/property/capture-intent-invariants.test.ts:13:93
+ ❯ Property.predicate node_modules/.pnpm/fast-check@4.10.2/node_modules/fast-check/lib/fast-check.js:1355:99
+ ❯ Property.run node_modules/.pnpm/fast-check@4.10.2/node_modules/fast-check/lib/fast-check.js:1324:24
+ ❯ propertyExecution node_modules/.pnpm/fast-check@4.10.2/node_modules/fast-check/lib/fast-check.js:2549:23
+ ❯ run node_modules/.pnpm/fast-check@4.10.2/node_modules/fast-check/lib/fast-check.js:2639:91
+ ❯ runIt node_modules/.pnpm/fast-check@4.10.2/node_modules/fast-check/lib/fast-check.js:2542:15
+ ❯ check node_modules/.pnpm/fast-check@4.10.2/node_modules/fast-check/lib/fast-check.js:2655:14
+ ❯ Module.assert node_modules/.pnpm/fast-check@4.10.2/node_modules/fast-check/lib/fast-check.js:2660:14
+ ❯ tests/property/capture-intent-invariants.test.ts:7:6
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/29]⎯
+
+ FAIL  tests/property/workspace-journal-invariants.test.ts > PR03 PR08 membership date projections never duplicate ownership or mutate on read
+Error: Property failed after 1 tests
+{ seed: 20310320, path: "0:0", endOnFailure: true }
+Counterexample: [[[false,false,false]]]
+Shrunk 1 time(s)
+
+Hint: Enable verbose mode in order to have the list of all failing values encountered during the run
+ ❯ buildError node_modules/.pnpm/fast-check@4.10.2/node_modules/fast-check/lib/fast-check.js:2469:16
+ ❯ asyncThrowIfFailed node_modules/.pnpm/fast-check@4.10.2/node_modules/fast-check/lib/fast-check.js:2481:8
+
+Caused by: Error: UNKNOWN_QUERY
+ ❯ Object.query packages/graph-worker/src/query-service.ts:41:13
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[2/29]⎯
+
+ FAIL  tests/unit/browser-graph-adapter.test.ts > PR09 identical SQLite core preserves raw revision zero reports replay rollback and listener isolation
+Error: SQL_CORE_CAPABILITY_UNAVAILABLE: setup RED
+ ❯ portable tests/unit/browser-graph-adapter.test.ts:21:23
+
+ ❯ tests/unit/browser-graph-adapter.test.ts:30:37
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[3/29]⎯
+
+ FAIL  tests/unit/browser-graph-adapter.test.ts > PR09 prototype adoption retains exact UUID title bytes and revision floor then never reimports stale tables
+Error: Cannot find module '/packages/graph-db/src/browser-graph.js' imported from E:/dev/codex/tessera_2/tests/unit/browser-graph-adapter.test.ts
+ ❯ adopted tests/unit/browser-graph-adapter.test.ts:25:19
+
+ ❯ tests/unit/browser-graph-adapter.test.ts:50:17
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[4/29]⎯
+
+ FAIL  tests/unit/browser-graph-adapter.test.ts > PR09 corrupt prototype fails without import marker overwritten rows or fake readiness
+AssertionError: expected [Function] to throw error matching /ADOPTION|UUID/ but got 'Cannot find module \'/packages/graph-…'
+
+- Expected:
+/ADOPTION|UUID/
+
++ Received:
+"Cannot find module '/packages/graph-db/src/browser-graph.js' imported from E:/dev/codex/tessera_2/tests/unit/browser-graph-adapter.test.ts"
+
+ ❯ tests/unit/browser-graph-adapter.test.ts:65:41
+     63|   seed.execute('CREATE TABLE tessera_browser_pages_v1(uuid TEXT PRIMAR…
+     64|   seed.sqlite.prepare('INSERT INTO tessera_browser_pages_v1 VALUES (?,…
+     65|   await expect(adopted(seed.port, path)).rejects.toThrow(/ADOPTION|UUI…
+       |                                         ^
+     66|   // Reopen rather than assume failed factory keeps its connection ali…
+     67|   try { seed.port.close(); } catch { /* a failed factory may already c…
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[5/29]⎯
+
+ FAIL  tests/unit/capture-intent-codec.test.ts > PR12 session v1 carries bounded metadata and one latest document with immutable decoded intents
+AssertionError: expected { version: 1, pageId: null, …(6) } to deeply equal { version: 1, pageId: null, …(7) }
+
+- Expected
++ Received
+
+@@ -21,27 +21,9 @@
+      },
+    ],
+    "focus": null,
+    "maxBlock": null,
+    "pageId": null,
+-   "pendingWorkspaceOperations": [
+-     {
+-       "command": {
+-         "body": "1eca9498-ebe8-41f3-be8c-528ef63af029",
+-         "eventKind": "note",
+-         "kind": "event.create",
+-         "notesRoot": "7b3d3daf-f0b0-44cd-9205-bfb51bad92ea",
+-         "projects": [],
+-         "recordingDate": "2031-03-19",
+-         "uuid": "260c67cd-9dfa-4cd6-b208-22ac430557ed",
+-       },
+-       "expectedRevision": 1,
+-       "graphId": "a17724d3-e0c5-4574-ab66-9c4ab56e8d8e",
+-       "kind": "workspace.command",
+-       "operationId": "12ed8674-4461-4ccd-9c28-d6e1af18f9ef",
+-       "protocolVersion": 1,
+-     },
+-   ],
+    "scrollY": 12,
+    "selected": [],
+    "version": 1,
+  }
+
+ ❯ tests/unit/capture-intent-codec.test.ts:22:19
+     20|   const intent = pending(); const input = { ...payload(), pendingWorks…
+     21|   const encoded = session.encodeSession(input); const decoded = sessio…
+     22|   expect(decoded).toEqual(input); expect((encoded.match(/Единственная …
+       |                   ^
+     23|   expect(Object.isFrozen(record(decoded).pendingWorkspaceOperations)).…
+     24|   expect(JSON.stringify(intent)).not.toContain('document'); expect(ses…
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[6/29]⎯
+
+ FAIL  tests/unit/capture-intent-codec.test.ts > PR04 foreign reversed and malformed pending intent retain copyable drafts without granting live target focus or flush
+AssertionError: expected { …(2) } to be null
+
+- Expected:
+null
+
++ Received:
+{
+  "offset": 4,
+  "uuid": "cb544a4c-8c6b-457e-bdd1-0c835cb4f4e2",
+}
+
+ ❯ tests/unit/capture-intent-codec.test.ts:30:119
+
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[7/29]⎯
+
+ FAIL  tests/unit/capture-intent-codec.test.ts > PR12 valid unknown body survives restored creation but absent pending preserves legacy deleted-draft filtering
+AssertionError: expected [] to deeply equal [ { …(2) } ]
+
+- Expected
++ Received
+
+- [
+-   {
+-     "document": {
+-       "content": [
+-         {
+-           "content": [
+-             {
+-               "text": "Ещё не подтверждено",
+-               "type": "text",
+-             },
+-           ],
+-           "type": "paragraph",
+-         },
+-       ],
+-       "schema": 1,
+-       "type": "doc",
+-     },
+-     "uuid": "1ba75d68-e910-412d-a765-7668676db19b",
+-   },
+- ]
++ []
+
+ ❯ tests/unit/capture-intent-codec.test.ts:42:86
+
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[8/29]⎯
+
+ FAIL  tests/unit/capture-intent-codec.test.ts > PR12 old ACK only clears its operation and quota or serialization failure retains intact newest input
+Error: CAPTURE_PORTS_UNAVAILABLE: setup RED
+ ❯ ports tests/unit/capture-intent-codec.test.ts:15:122
+     13| }
+     14| function ports(): Ports {
+     15|   const api = session as unknown as Partial<Ports>; if (!api.acknowled…
+       |                                                                                                                          ^
+     16|   return api as Ports;
+     17| }
+ ❯ tests/unit/capture-intent-codec.test.ts:49:15
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[9/29]⎯
+
+ FAIL  tests/unit/capture-intent-codec.test.ts > PR12 metadata bounds reject replay authorization without truncating independently valid documents
+AssertionError: expected undefined to deeply equal [ Array(1) ]
+
+- Expected:
+[
+  "41ec21d8-1b94-40e3-9b46-69c79a039d42",
+]
+
++ Received:
+undefined
+
+ ❯ tests/unit/capture-intent-codec.test.ts:64:48
+     62|     const decoded = session.decodeSession({ ...payload(), pendingWorks…
+     63|     expect(decoded).not.toBeNull(); expect(decoded!.drafts).toEqual([d…
+     64|     expect(record(decoded).recoveryDraftUuids).toEqual([draft.uuid]);
+       |                                                ^
+     65|   }
+     66| });
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[10/29]⎯
+
+ FAIL  tests/unit/project-journal-query.test.ts > PR03 two journals and event reference the same owner and rich body; reads never initialize days or mutate facts
+ FAIL  tests/unit/project-journal-query.test.ts > PR08 tasks coalesce roles on real dates and sort timed entries before timeless UUIDs
+ FAIL  tests/unit/project-journal-query.test.ts > PR08 direct default group scope empty and explicit descendant rollup deduplicates shared events
+ FAIL  tests/unit/project-journal-query.test.ts > PR08 legacy day roots keep physical ownership and promotion moves UUIDs without event copies
+ FAIL  tests/unit/project-journal-query.test.ts > PR08 strict invalid foreign missing scope and bounded reads reject without partial publication or mutations
+ FAIL  tests/unit/project-journal-runtime.test.ts > PR02 lost ACK creation replay after restart keeps UUIDs and revision and rejects changed payload
+ FAIL  tests/unit/project-journal-runtime.test.ts > PR02 creation receipts survive undo and restart and cannot resurrect reversed content
+ FAIL  tests/unit/project-journal-runtime.test.ts > PR10 inline topic and link are one commit while collision and identical metadata commit nothing
+ FAIL  tests/unit/project-journal-runtime.test.ts > PR10 task completion receipt after restart cannot advance a daily task twice
+ FAIL  tests/unit/project-journal-runtime.test.ts > PR13 stale unlink retries one target preserves foreign links and removal of absent valid target is no-op
+ FAIL  tests/unit/project-journal-runtime.test.ts > PR10 note promotion and legacy subtree promotion keep bodies descendants and rich documents
+ FAIL  tests/unit/project-journal-runtime.test.ts > PR01 invalid seeds scope and schema plans leave facts and history unchanged
+Error: UNKNOWN_QUERY
+ ❯ Object.query packages/graph-worker/src/query-service.ts:41:13
+     39|       if (name === "query.custom") { const input = datalogInput.parse(…
+     40|       if (name === "query.pull") { const input = pullInput.parse(raw);…
+     41|       throw new Error("UNKNOWN_QUERY");
+       |             ^
+     42|     }
+     43|   });
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[11/29]⎯
+
+ FAIL  tests/unit/project-journal-query.test.ts > PR03 damaged field layout exposes canonical raw page text instead of losing notes
+Error: PORTABLE_OWNER_CAPABILITY_UNAVAILABLE: setup, not behavioral RED
+ ❯ injectedOwner tests/support/project-journal-runtime.ts:84:44
+     82|     graph: GraphDatabase; uuid: { next(): string }; fingerprint(input:…
+     83|   }) => Runtime }).createPortableEditorRuntime;
+     84|   if (typeof factory !== 'function') throw new Error('PORTABLE_OWNER_C…
+       |                                            ^
+     85|   return factory({ graph, uuid: { next: id }, fingerprint: async input…
+     86| }
+ ❯ tests/unit/project-journal-query.test.ts:90:121
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[12/29]⎯
+
+ FAIL  tests/unit/project-journal-runtime.test.ts > PR06 generic rename maintains feature title and rejects a global colliding history inverse
+Error: PORTABLE_OWNER_CAPABILITY_UNAVAILABLE: setup, not behavioral RED
+ ❯ injectedOwner tests/support/project-journal-runtime.ts:84:44
+     82|     graph: GraphDatabase; uuid: { next(): string }; fingerprint(input:…
+     83|   }) => Runtime }).createPortableEditorRuntime;
+     84|   if (typeof factory !== 'function') throw new Error('PORTABLE_OWNER_C…
+       |                                            ^
+     85|   return factory({ graph, uuid: { next: id }, fingerprint: async input…
+     86| }
+ ❯ tests/unit/project-journal-runtime.test.ts:91:121
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[13/29]⎯
+
+ FAIL  tests/unit/workspace-client-context.test.ts > PR07 late previous scope and malformed foreign version unequal tuple cannot replace last good context
+Error: WORKSPACE_CONTEXT_UNAVAILABLE: setup RED
+ ❯ context tests/unit/workspace-client-context.test.ts:13:23
+     11| function context(publishSnapshot: (snapshot: EditorSnapshot) => void):…
+     12|   const factory = (clientModule as unknown as { createWorkspaceContext…
+     13|   if (!factory) throw new Error('WORKSPACE_CONTEXT_UNAVAILABLE: setup …
+       |                       ^
+     14| }
+     15|
+ ❯ tests/unit/workspace-client-context.test.ts:17:42
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[14/29]⎯
+
+ FAIL  tests/unit/workspace-client-context.test.ts > PR07 new HTTP workspace command publishes once and equal replay never republishes canonical graph
+Error: WORKSPACE_CLIENT_UNAVAILABLE: setup RED
+ ❯ tests/unit/workspace-client-context.test.ts:32:36
+     30| it('PR07 new HTTP workspace command publishes once and equal replay ne…
+     31|   const client = createEditorClient(); const api = client as unknown a…
+     32|   if (!api.executeWorkspace) throw new Error('WORKSPACE_CLIENT_UNAVAIL…
+       |                                    ^
+     33|   const request = { kind: 'workspace.command', protocolVersion: 1, gra…
+     34|     command: { kind: 'event.project.remove', uuid: id(), projectUuid: …
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[15/29]⎯
+
+ FAIL  tests/unit/workspace-protocol.test.ts > PR07 semantic envelope is strict immutable versioned and uses one operation identity
+Error: WORKSPACE_PROTOCOL_UNAVAILABLE: setup RED
+ ❯ api tests/unit/workspace-protocol.test.ts:13:108
+     11| function api(): WorkspaceParsers {
+     12|   const value = domain as unknown as Partial<WorkspaceParsers>;
+     13|   if (!value.parseWorkspaceRequest || !value.parseWorkspaceReply || !v…
+       |                                                                                                            ^
+     14|   return value as WorkspaceParsers;
+     15| }
+ ❯ tests/unit/workspace-protocol.test.ts:20:18
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[16/29]⎯
+
+ FAIL  tests/unit/workspace-protocol.test.ts > PR07 replies require coherent canonical snapshot and valid graph operation revision focus
+Error: WORKSPACE_PROTOCOL_UNAVAILABLE: setup RED
+ ❯ api tests/unit/workspace-protocol.test.ts:13:108
+     11| function api(): WorkspaceParsers {
+     12|   const value = domain as unknown as Partial<WorkspaceParsers>;
+     13|   if (!value.parseWorkspaceRequest || !value.parseWorkspaceReply || !v…
+       |                                                                                                            ^
+     14|   return value as WorkspaceParsers;
+     15| }
+ ❯ tests/unit/workspace-protocol.test.ts:34:10
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[17/29]⎯
+
+ FAIL  tests/unit/workspace-protocol.test.ts > PR07 projection schemas reject arbitrary scope UUID duplicate row and duplicate rich editable body
+Error: WORKSPACE_PROTOCOL_UNAVAILABLE: setup RED
+ ❯ api tests/unit/workspace-protocol.test.ts:13:108
+     11| function api(): WorkspaceParsers {
+     12|   const value = domain as unknown as Partial<WorkspaceParsers>;
+     13|   if (!value.parseWorkspaceRequest || !value.parseWorkspaceReply || !v…
+       |                                                                                                            ^
+     14|   return value as WorkspaceParsers;
+     15| }
+ ❯ tests/unit/workspace-protocol.test.ts:44:10
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[18/29]⎯
+
+
+ Test Files  8 failed (8)
+      Tests  29 failed (29)
+   Start at  22:41:25
+   Duration  1.14s (import 52%, tests 29%, transform 17%, worker 2%)
+
+[ELIFECYCLE] Test failed. See above for more details.

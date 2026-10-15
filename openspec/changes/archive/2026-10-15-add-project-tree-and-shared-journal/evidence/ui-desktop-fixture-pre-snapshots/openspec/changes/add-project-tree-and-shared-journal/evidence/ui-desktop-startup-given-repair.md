@@ -1,0 +1,7 @@
+# First complete desktop candidate remains FAIL
+
+Actual result:31tests/27passed/4failed plus3 teardown errors. Preserve ui-candidate-r1-desktop.log and ui-desktop-r1-failures traces. The existing cleared-block/day close assertion is a real UI regression: full navigation leave accidentally settled/deleted an empty leaf on native close. It must be repaired in main.tsx only, retaining all old desktop assertions, while still draining creation/body/metadata and IME.
+
+Three new project-journal fixtures failed before exercising any feature. Their traces show firstWindow→page.goto(tessera://app/journal or projects) before the shell's own initial load finished; goto times out, then teardown evaluate is blocked. Existing BDD desktop fixture already waits for actual .topbar before navigating, and all8 web/desktop PJ37 examples passed there. Startup navigation can abort Electron's own loadURL and its closed native startup catch shows a modal. Do not edit frozen Electron/main/runtime or increase any timeout to hide this fixture race.
+
+Repair only the three new fixture launch helpers: await a real firstWindow topbar, then return that same app and execute every original route/restart/held-close/body/metadata assertion unchanged. New helper has no sleeps, retry, forged readiness or ignored failure. Original source preserved in ui-desktop-before-startup-given.ts. Fresh read-only fixture review precedes acceptance; fresh rebuilt native execution remains required. First aggregate is never relabelled PASS.

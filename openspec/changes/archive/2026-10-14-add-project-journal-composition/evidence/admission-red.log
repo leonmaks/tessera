@@ -1,0 +1,69 @@
+$ node --require ./scripts/windows-user-info-shim.cjs ./node_modules/vitest/vitest.mjs run tests/unit/project-journal-composition.test.ts
+
+ RUN  v5.0.4 E:/dev/codex/tessera_2
+
+ ❯ tests/unit/project-journal-composition.test.ts (3 tests | 3 failed) 78ms
+   × CO08 failed undo preserves both stacks, committed facts and retryability 53ms
+   × CO08 failed redo preserves both stacks and can retry the same semantic inverse 15ms
+   × CO09 conflicting foreign content cannot be overwritten or consume undo history 8ms
+
+⎯⎯⎯⎯⎯⎯⎯ Failed Tests 3 ⎯⎯⎯⎯⎯⎯⎯
+
+ FAIL  tests/unit/project-journal-composition.test.ts > CO08 failed undo preserves both stacks, committed facts and retryability
+Error: Live block not found: 00000000-0000-4000-8000-000000000003
+ ❯ Snapshot.block packages/outliner/src/index.ts:76:110
+
+ ❯ tests/unit/project-journal-composition.test.ts:32:42
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/3]⎯
+
+ FAIL  tests/unit/project-journal-composition.test.ts > CO08 failed redo preserves both stacks and can retry the same semantic inverse
+AssertionError: expected { canUndo: true, canRedo: false } to deeply equal { canUndo: true, canRedo: true }
+
+- Expected
++ Received
+
+  {
+-   "canRedo": true,
++   "canRedo": false,
+    "canUndo": true,
+  }
+
+ ❯ tests/unit/project-journal-composition.test.ts:45:34
+
+     43|     const history = s.outliner.history(); s.reject(true);
+     44|     await expect(s.outliner.redo()).rejects.toThrow('injected before c…
+     45|     expect(s.outliner.history()).toEqual(history);
+       |                                  ^
+     46|     expect(await s.graph.scan(['*'])).toEqual(facts); expect(s.graph.r…
+     47|     s.reject(false); await s.outliner.redo();
+ Test Files  1 failed (1)
+      Tests  3 failed (3)
+   Start at  19:11:08
+   Duration  589ms (import 52%, transform 23%, tests 22%, worker 3%)
+
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[2/3]⎯
+
+ FAIL  tests/unit/project-journal-composition.test.ts > CO09 conflicting foreign content cannot be overwritten or consume undo history
+AssertionError: promise resolved "undefined" instead of rejecting
+
+- Expected:
+Error {
+  "message": "rejected promise",
+}
+
++ Received:
+undefined
+
+ ❯ tests/unit/project-journal-composition.test.ts:61:36
+     59|       assertions: [{ kind: 'fact.replace', entity: b.uuid, attribute: …
+     60|     const facts = await s.graph.scan(['*']); const revision = s.graph.…
+     61|     await expect(s.outliner.undo()).rejects.toThrow('HISTORY_CONFLICT'…
+       |                                    ^
+     62|     expect(s.outliner.history()).toEqual(history);
+     63|     expect(await s.graph.scan(['*'])).toEqual(facts); expect(s.graph.r…
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[3/3]⎯
+
+[ELIFECYCLE] Test failed. See above for more details.

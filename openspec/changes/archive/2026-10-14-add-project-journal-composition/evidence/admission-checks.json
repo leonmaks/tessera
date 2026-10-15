@@ -1,0 +1,25 @@
+{
+  "structuralUnitAdmission": {
+    "command": "pnpm test tests/unit/project-journal-composition.test.ts",
+    "exitCode": 1,
+    "tests": 3,
+    "status": "EXPECTED RED",
+    "qualification": "actual existing undo/redo/conflict behavior, not absent API"
+  },
+  "bddAdmission": {
+    "command": "pnpm test:bdd --tags '@composition-admission'",
+    "exitCode": 1,
+    "scenarios": 2,
+    "undefined": 0,
+    "status": "EXPECTED RED"
+  },
+  "strictValidation": "PASS",
+  "scopeAudit": "PASS",
+  "nativeProbe": {
+    "exitCode": 0,
+    "moveCommits": 1,
+    "editCommits": 1,
+    "status": "PASS",
+    "qualification": "native baseline only; candidate composition pending"
+  }
+}

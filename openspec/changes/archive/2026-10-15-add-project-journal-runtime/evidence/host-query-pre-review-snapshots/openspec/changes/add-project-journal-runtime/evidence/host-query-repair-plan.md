@@ -1,0 +1,7 @@
+# G03 — retained public host query behavior
+
+Frozen baseline source explicitly returned generic named-query results through EditorHost.request in both owner and remote-reuse paths. The runtime transport refactor accidentally parses that result as EditorReply. This is a regression in the retained public compatibility contract, not a new query capability. Restore the same validated generic-query passthrough without changing envelopes, authentication, query engine, legacy editor result parser or strict new workspace result validation. Existing .handle and .workspaceQuery APIs remain unchanged.
+
+Exact repair scope: packages/desktop-cli-runtime/src/editor-host.ts; append one regression to tests/unit/desktop-host.test.ts for real owner plus canonical remote reuse and no query revision; no changes to original assertions/fixtures. This is the only extra exception to the earlier readiness-only setup restriction. Original production/test sources and prior primary PRE are preserved above; all closed composition/domain artifacts and original UI feature remain unchanged. Additive BDD scenario belongs to existing PR07 transport behavior; no normative requirement or accepted decision is relaxed.
+
+Before production: actual RED, fresh read-only PRE and actual machine PRE. After production: focused old host/transport contracts, own runtime BDD, full parity and serial verify, browser/desktop checks, own Verify and fresh POST/actual machine POST. UI07 remains disabled.

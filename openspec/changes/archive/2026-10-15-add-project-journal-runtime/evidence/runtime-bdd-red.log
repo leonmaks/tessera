@@ -1,0 +1,1003 @@
+$ node --require ./scripts/windows-user-info-shim.cjs --import tsx ./node_modules/@cucumber/cucumber/bin/cucumber.js --config cucumber.mjs --tags '@project-journals and @runtime-carrier'
+
+Failed scenarios:
+  1) PR01 Canonical capture commits once # tests\bdd\features\project-journal-runtime.feature:6
+       Then all selected runtime assertions pass # tests\bdd\steps\project-journal-runtime.steps.ts:17
+           AssertionError [ERR_ASSERTION]: 
+            RUN  v5.0.4 E:/dev/codex/tessera_2
+           
+            ❯ tests/unit/project-journal-runtime.test.ts (10 tests | 1 failed | 9 skipped) 105ms
+              × PR01 invalid seeds scope and schema plans leave facts and history unchanged 102ms
+            ❯ tests/unit/project-journal-atomicity.test.ts (5 tests | 1 failed | 4 skipped) 142ms
+              × PR01 PJ18 creates one event and its owned blocks in a single acknowledged revision 141ms
+           
+            Test Files  2 failed | 6 skipped (8)
+                 Tests  2 failed | 36 skipped (38)
+              Start at  22:44:38
+              Duration  888ms (import 70%, tests 14%, transform 13%, worker 3%)
+           
+           
+           
+           ⎯⎯⎯⎯⎯⎯⎯ Failed Tests 2 ⎯⎯⎯⎯⎯⎯⎯
+           
+            FAIL  tests/unit/project-journal-atomicity.test.ts > PR01 PJ18 creates one event and its owned blocks in a single acknowledged revision
+           ZodError: [
+             {
+               "expected": "number",
+               "code": "invalid_type",
+               "path": [
+                 "revision"
+               ],
+               "message": "Invalid input: expected number, received undefined"
+             },
+             {
+               "code": "invalid_union",
+               "errors": [],
+               "note": "No matching discriminator",
+               "discriminator": "kind",
+               "options": [
+                 "page.create",
+                 "page.rename",
+                 "page.delete",
+                 "block.insert",
+                 "block.update",
+                 "block.content.set",
+                 "block.content.settle",
+                 "block.split",
+                 "block.merge",
+                 "block.delete",
+                 "block.indent",
+                 "block.outdent",
+                 "block.move",
+                 "history.undo",
+                 "history.redo",
+                 "journal.open"
+               ],
+               "path": [
+                 "command",
+                 "kind"
+               ],
+               "message": "Invalid discriminator value. Expected 'page.create' | 'page.rename' | 'page.delete' | 'block.insert' | 'block.update' | 'block.content.set' | 'block.content.settle' | 'block.split' | 'block.merge' | 'block.delete' | 'block.indent' | 'block.outdent' | 'block.move' | 'history.undo' | 'history.redo' | 'journal.open'"
+             },
+             {
+               "code": "unrecognized_keys",
+               "keys": [
+                 "kind",
+                 "protocolVersion",
+                 "graphId",
+                 "expectedRevision"
+               ],
+               "path": [],
+               "message": "Unrecognized keys: \"kind\", \"protocolVersion\", \"graphId\", \"expectedRevision\""
+             }
+           ]
+            ❯ packages/graph-worker/src/editor-runtime.ts:65:43
+                63|     execute: (raw: unknown): Promise<EditorReply> => serial(async () =…
+                64|       await maybeMigrate();
+                65|       const request = editorRequestSchema.parse(raw);
+                  |                                           ^
+                66|       const fingerprint = JSON.stringify(request);
+                67|       const previous = completed.get(request.operationId);
+           
+           ⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/2]⎯
+           
+            FAIL  tests/unit/project-journal-runtime.test.ts > PR01 invalid seeds scope and schema plans leave facts and history unchanged
+           Error: UNKNOWN_QUERY
+            ❯ Object.query packages/graph-worker/src/query-service.ts:41:13
+                39|       if (name === "query.custom") { const input = datalogInput.parse(…
+                40|       if (name === "query.pull") { const input = pullInput.parse(raw);…
+                41|       throw new Error("UNKNOWN_QUERY");
+                  |             ^
+                42|     }
+                43|   });
+           
+           ⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[2/2]⎯
+           
+           
+           
+           
+           1 !== 0
+           
+               + expected - actual
+           
+               -1
+               +0
+           
+               at ParityWorld.<anonymous> (E:\dev\codex\tessera_2\tests\bdd\steps\project-journal-runtime.steps.ts:18:41)
+  2) PR02 Lost ACK restart conflict and reversed creation # tests\bdd\features\project-journal-runtime.feature:11
+       Then all selected runtime assertions pass # tests\bdd\steps\project-journal-runtime.steps.ts:17
+           AssertionError [ERR_ASSERTION]: 
+            RUN  v5.0.4 E:/dev/codex/tessera_2
+           
+            ❯ tests/unit/project-journal-runtime.test.ts (10 tests | 3 failed | 7 skipped) 138ms
+              × PR02 lost ACK creation replay after restart keeps UUIDs and revision and rejects changed payload 14ms
+              × PR02 creation receipts survive undo and restart and cannot resurrect reversed content 7ms
+              × PR02 durable receipts are independent UUID metadata with digest only and retain spent noncreation replay 114ms
+           
+            Test Files  1 failed | 7 skipped (8)
+                 Tests  3 failed | 35 skipped (38)
+              Start at  22:44:40
+              Duration  916ms (import 73%, transform 16%, tests 8%, worker 3%)
+           
+           
+           
+           ⎯⎯⎯⎯⎯⎯⎯ Failed Tests 3 ⎯⎯⎯⎯⎯⎯⎯
+           
+            FAIL  tests/unit/project-journal-runtime.test.ts > PR02 lost ACK creation replay after restart keeps UUIDs and revision and rejects changed payload
+            FAIL  tests/unit/project-journal-runtime.test.ts > PR02 creation receipts survive undo and restart and cannot resurrect reversed content
+            FAIL  tests/unit/project-journal-runtime.test.ts > PR02 durable receipts are independent UUID metadata with digest only and retain spent noncreation replay
+           Error: UNKNOWN_QUERY
+            ❯ Object.query packages/graph-worker/src/query-service.ts:41:13
+                39|       if (name === "query.custom") { const input = datalogInput.parse(…
+                40|       if (name === "query.pull") { const input = pullInput.parse(raw);…
+                41|       throw new Error("UNKNOWN_QUERY");
+                  |             ^
+                42|     }
+                43|   });
+           
+           ⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/3]⎯
+           
+           
+           
+           
+           1 !== 0
+           
+               + expected - actual
+           
+               -1
+               +0
+           
+               at ParityWorld.<anonymous> (E:\dev\codex\tessera_2\tests\bdd\steps\project-journal-runtime.steps.ts:18:41)
+  3) PR03 Shared projections retain one identity # tests\bdd\features\project-journal-runtime.feature:16
+       Then all selected runtime assertions pass # tests\bdd\steps\project-journal-runtime.steps.ts:17
+           AssertionError [ERR_ASSERTION]: 
+            RUN  v5.0.4 E:/dev/codex/tessera_2
+           
+            ❯ tests/unit/project-journal-query.test.ts (6 tests | 2 failed | 4 skipped) 20ms
+              × PR03 two journals and event reference the same owner and rich body; reads never initialize days or mutate facts 14ms
+              × PR03 damaged field layout exposes canonical raw page text instead of losing notes 4ms
+           
+            Test Files  1 failed | 7 skipped (8)
+                 Tests  2 failed | 36 skipped (38)
+              Start at  22:44:41
+              Duration  771ms (import 81%, transform 14%, worker 3%, tests 1%)
+           
+           
+           
+           ⎯⎯⎯⎯⎯⎯⎯ Failed Tests 2 ⎯⎯⎯⎯⎯⎯⎯
+           
+            FAIL  tests/unit/project-journal-query.test.ts > PR03 two journals and event reference the same owner and rich body; reads never initialize days or mutate facts
+           Error: UNKNOWN_QUERY
+            ❯ Object.query packages/graph-worker/src/query-service.ts:41:13
+                39|       if (name === "query.custom") { const input = datalogInput.parse(…
+                40|       if (name === "query.pull") { const input = pullInput.parse(raw);…
+                41|       throw new Error("UNKNOWN_QUERY");
+                  |             ^
+                42|     }
+                43|   });
+           
+           ⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/2]⎯
+           
+            FAIL  tests/unit/project-journal-query.test.ts > PR03 damaged field layout exposes canonical raw page text instead of losing notes
+           Error: PORTABLE_OWNER_CAPABILITY_UNAVAILABLE: setup, not behavioral RED
+            ❯ injectedOwner tests/support/project-journal-runtime.ts:84:44
+                82|     graph: GraphDatabase; uuid: { next(): string }; fingerprint(input:…
+                83|   }) => Runtime }).createPortableEditorRuntime;
+                84|   if (typeof factory !== 'function') throw new Error('PORTABLE_OWNER_C…
+                  |                                            ^
+                85|   return factory({ graph, uuid: { next: id }, fingerprint: async input…
+                86| }
+            ❯ tests/unit/project-journal-query.test.ts:90:121
+           
+           ⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[2/2]⎯
+           
+           
+           
+           
+           1 !== 0
+           
+               + expected - actual
+           
+               -1
+               +0
+           
+               at ParityWorld.<anonymous> (E:\dev\codex\tessera_2\tests\bdd\steps\project-journal-runtime.steps.ts:18:41)
+  4) PR04 Foreign input remains recovery-only # tests\bdd\features\project-journal-runtime.feature:21
+       Then all selected runtime assertions pass # tests\bdd\steps\project-journal-runtime.steps.ts:17
+           AssertionError [ERR_ASSERTION]: 
+            RUN  v5.0.4 E:/dev/codex/tessera_2
+           
+            ❯ tests/unit/capture-intent-codec.test.ts (5 tests | 1 failed | 4 skipped) 15ms
+              × PR04 foreign reversed and malformed pending intent retain copyable drafts without granting live target focus or flush 13ms
+           
+            Test Files  1 failed | 7 skipped (8)
+                 Tests  1 failed | 37 skipped (38)
+              Start at  22:44:42
+              Duration  783ms (import 82%, transform 13%, worker 3%, tests 1%)
+           
+           
+           
+           ⎯⎯⎯⎯⎯⎯⎯ Failed Tests 1 ⎯⎯⎯⎯⎯⎯⎯
+           
+            FAIL  tests/unit/capture-intent-codec.test.ts > PR04 foreign reversed and malformed pending intent retain copyable drafts without granting live target focus or flush
+           AssertionError: expected { …(2) } to be null
+           
+           - Expected:
+           null
+           
+           + Received:
+           {
+             "offset": 4,
+             "uuid": "92920a19-f5e9-49fc-b8fc-470c3018f679",
+           }
+           
+            ❯ tests/unit/capture-intent-codec.test.ts:30:119
+           
+           
+           ⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/1]⎯
+           
+           
+           
+           
+           1 !== 0
+           
+               + expected - actual
+           
+               -1
+               +0
+           
+               at ParityWorld.<anonymous> (E:\dev\codex\tessera_2\tests\bdd\steps\project-journal-runtime.steps.ts:18:41)
+  5) PR05 Initialization identity survives reopen # tests\bdd\features\project-journal-runtime.feature:26
+       Then all selected runtime assertions pass # tests\bdd\steps\project-journal-runtime.steps.ts:17
+           AssertionError [ERR_ASSERTION]: 
+            RUN  v5.0.4 E:/dev/codex/tessera_2
+           
+            ❯ tests/unit/workspace-identity-runtime.test.ts (3 tests | 3 failed) 186ms
+              × PR05 PJ53 initializes once before ready without project schema and keeps identity after reopen and copy 16ms
+              × PR05 PJ54 conflicting identities fail initialization atomically and retain user facts 154ms
+              × PR05 rejects a malformed identity instead of repairing it by overwriting 14ms
+           
+            Test Files  1 failed | 7 skipped (8)
+                 Tests  3 failed | 35 skipped (38)
+              Start at  22:44:43
+              Duration  923ms (import 72%, transform 13%, tests 11%, worker 3%)
+           
+           
+           
+           ⎯⎯⎯⎯⎯⎯⎯ Failed Tests 3 ⎯⎯⎯⎯⎯⎯⎯
+           
+            FAIL  tests/unit/workspace-identity-runtime.test.ts > PR05 PJ53 initializes once before ready without project schema and keeps identity after reopen and copy
+           Error: UNKNOWN_QUERY
+            ❯ Object.query packages/graph-worker/src/query-service.ts:41:13
+                39|       if (name === "query.custom") { const input = datalogInput.parse(…
+                40|       if (name === "query.pull") { const input = pullInput.parse(raw);…
+                41|       throw new Error("UNKNOWN_QUERY");
+                  |             ^
+                42|     }
+                43|   });
+           
+           ⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/3]⎯
+           
+            FAIL  tests/unit/workspace-identity-runtime.test.ts > PR05 PJ54 conflicting identities fail initialization atomically and retain user facts
+           AssertionError: promise resolved "{ revision: 3, pages: [], …(3) }" instead of rejecting
+           
+           - Expected
+           + Received
+           
+           - Error {
+           -   "message": "rejected promise",
+           + {
+           +   "blocks": [],
+           +   "canRedo": false,
+           +   "canUndo": false,
+           +   "pages": [],
+           +   "revision": 3,
+             }
+           
+            ❯ tests/unit/workspace-identity-runtime.test.ts:39:37
+                37|   const before = await graph.scan(['*']); const revision = graph.revis…
+                38|   const runtime = createEditorRuntime(path);
+                39|   try { await expect(runtime.read()).rejects.toThrow(/IDENTITY/); } fi…
+                  |                                     ^
+                40|   const reopened = createGraphDatabase({ path, uuid: { next: id }, clo…
+                41|   try { expect(await reopened.scan(['*'])).toEqual(before); expect(reo…
+           
+           ⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[2/3]⎯
+           
+            FAIL  tests/unit/workspace-identity-runtime.test.ts > PR05 rejects a malformed identity instead of repairing it by overwriting
+           AssertionError: promise resolved "{ revision: 1, pages: [], …(3) }" instead of rejecting
+           
+           - Expected
+           + Received
+           
+           - Error {
+           -   "message": "rejected promise",
+           + {
+           +   "blocks": [],
+           +   "canRedo": false,
+           +   "canUndo": false,
+           +   "pages": [],
+           +   "revision": 1,
+             }
+           
+            ❯ tests/unit/workspace-identity-runtime.test.ts:50:37
+                48|   const before = await graph.scan(['*']); await graph.close();
+                49|   const runtime = createEditorRuntime(path);
+                50|   try { await expect(runtime.read()).rejects.toThrow(/IDENTITY/); } fi…
+                  |                                     ^
+                51|   const reopened = createGraphDatabase({ path, uuid: { next: id }, clo…
+                52|   try { expect(await reopened.scan(['*'])).toEqual(before); expect(reo…
+           
+           ⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[3/3]⎯
+           
+           
+           
+           
+           1 !== 0
+           
+               + expected - actual
+           
+               -1
+               +0
+           
+               at ParityWorld.<anonymous> (E:\dev\codex\tessera_2\tests\bdd\steps\project-journal-runtime.steps.ts:18:41)
+  6) PR06 Roots and global history constraints are protected # tests\bdd\features\project-journal-runtime.feature:31
+       Then all selected runtime assertions pass # tests\bdd\steps\project-journal-runtime.steps.ts:17
+           AssertionError [ERR_ASSERTION]: 
+            RUN  v5.0.4 E:/dev/codex/tessera_2
+           
+            ❯ tests/unit/project-journal-runtime.test.ts (10 tests | 1 failed | 9 skipped) 10ms
+              × PR06 generic rename maintains feature title and rejects a global colliding history inverse 8ms
+            ❯ tests/unit/project-journal-atomicity.test.ts (5 tests | 3 failed | 2 skipped) 266ms
+              × PR06 PJ48 generic edits cannot delete rename split merge or reparent protected field roots 261ms
+              × PR06 PJ42 global inverse validation refuses a parent cycle without consuming history or overwriting foreign facts 3ms
+              × PR06 shared ordered history reverses content before membership and preserves unrelated metadata 1ms
+           
+            Test Files  2 failed | 6 skipped (8)
+                 Tests  4 failed | 34 skipped (38)
+              Start at  22:44:45
+              Duration  1.07s (import 70%, tests 15%, transform 12%, worker 3%)
+           
+           
+           
+           ⎯⎯⎯⎯⎯⎯⎯ Failed Tests 4 ⎯⎯⎯⎯⎯⎯⎯
+           
+            FAIL  tests/unit/project-journal-atomicity.test.ts > PR06 PJ48 generic edits cannot delete rename split merge or reparent protected field roots
+           AssertionError: promise resolved "{ snapshot: { revision: 4, …(4) } }" instead of rejecting
+           
+           - Expected
+           + Received
+           
+           - Error {
+           -   "message": "rejected promise",
+           + {
+           +   "snapshot": {
+           +     "blocks": [
+           +       {
+           +         "content": "Протокол",
+           +         "document": {
+           +           "content": [
+           +             {
+           +               "content": [
+           +                 {
+           +                   "text": "Протокол",
+           +                   "type": "text",
+           +                 },
+           +               ],
+           +               "type": "paragraph",
+           +             },
+           +           ],
+           +           "schema": 1,
+           +           "type": "doc",
+           +         },
+           +         "kind": "block",
+           +         "order": "000000000000",
+           +         "page": "c1253197-5b91-4d6b-b200-005caa19541a",
+           +         "parent": "c1253197-5b91-4d6b-b200-005caa19541a",
+           +         "uuid": "35b1c5f0-d54b-4cce-b700-8c24b30c7812",
+           +       },
+           +       {
+           +         "content": "",
+           +         "document": {
+           +           "content": [
+           +             {
+           +               "content": [],
+           +               "type": "paragraph",
+           +             },
+           +           ],
+           +           "schema": 1,
+           +           "type": "doc",
+           +         },
+           +         "kind": "block",
+           +         "order": "000000000000",
+           +         "page": "c1253197-5b91-4d6b-b200-005caa19541a",
+           +         "parent": "35b1c5f0-d54b-4cce-b700-8c24b30c7812",
+           +         "uuid": "d4687ce0-0915-49a4-bb60-e5eaf5f364c3",
+           +       },
+           +     ],
+           +     "canRedo": false,
+           +     "canUndo": true,
+           +     "pages": [
+           +       {
+           +         "content": "Встреча",
+           +         "kind": "page",
+           +         "uuid": "c1253197-5b91-4d6b-b200-005caa19541a",
+           +       },
+           +     ],
+           +     "revision": 4,
+           +   },
+             }
+           
+            ❯ tests/unit/project-journal-atomicity.test.ts:35:45
+                33|       { kind: 'block.move', uuids: [fixture.minutesRoot], target: fixt…
+                34|     ]) {
+                35|       await expect(legacy(runtime, command)).rejects.toThrow();
+                  |                                             ^
+                36|       expect(await runtime.read()).toEqual(before);
+                37|     }
+           
+           ⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/4]⎯
+           
+            FAIL  tests/unit/project-journal-atomicity.test.ts > PR06 PJ42 global inverse validation refuses a parent cycle without consuming history or overwriting foreign facts
+           Error: PORTABLE_OWNER_CAPABILITY_UNAVAILABLE: setup, not behavioral RED
+            ❯ injectedOwner tests/support/project-journal-runtime.ts:84:44
+                82|     graph: GraphDatabase; uuid: { next(): string }; fingerprint(input:…
+                83|   }) => Runtime }).createPortableEditorRuntime;
+                84|   if (typeof factory !== 'function') throw new Error('PORTABLE_OWNER_C…
+                  |                                            ^
+                85|   return factory({ graph, uuid: { next: id }, fingerprint: async input…
+                86| }
+            ❯ tests/unit/project-journal-atomicity.test.ts:68:121
+           
+           ⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[2/4]⎯
+           
+            FAIL  tests/unit/project-journal-atomicity.test.ts > PR06 shared ordered history reverses content before membership and preserves unrelated metadata
+           Error: PORTABLE_OWNER_CAPABILITY_UNAVAILABLE: setup, not behavioral RED
+            ❯ injectedOwner tests/support/project-journal-runtime.ts:84:44
+                82|     graph: GraphDatabase; uuid: { next(): string }; fingerprint(input:…
+                83|   }) => Runtime }).createPortableEditorRuntime;
+                84|   if (typeof factory !== 'function') throw new Error('PORTABLE_OWNER_C…
+                  |                                            ^
+                85|   return factory({ graph, uuid: { next: id }, fingerprint: async input…
+                86| }
+            ❯ tests/unit/project-journal-atomicity.test.ts:87:121
+           
+           ⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[3/4]⎯
+           
+            FAIL  tests/unit/project-journal-runtime.test.ts > PR06 generic rename maintains feature title and rejects a global colliding history inverse
+           Error: PORTABLE_OWNER_CAPABILITY_UNAVAILABLE: setup, not behavioral RED
+            ❯ injectedOwner tests/support/project-journal-runtime.ts:84:44
+                82|     graph: GraphDatabase; uuid: { next(): string }; fingerprint(input:…
+                83|   }) => Runtime }).createPortableEditorRuntime;
+                84|   if (typeof factory !== 'function') throw new Error('PORTABLE_OWNER_C…
+                  |                                            ^
+                85|   return factory({ graph, uuid: { next: id }, fingerprint: async input…
+                86| }
+            ❯ tests/unit/project-journal-runtime.test.ts:92:121
+           
+           ⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[4/4]⎯
+           
+           
+           
+           
+           1 !== 0
+           
+               + expected - actual
+           
+               -1
+               +0
+           
+               at ParityWorld.<anonymous> (E:\dev\codex\tessera_2\tests\bdd\steps\project-journal-runtime.steps.ts:18:41)
+  7) PR07 Invalid and late frames cannot replace a context # tests\bdd\features\project-journal-runtime.feature:36
+       Then all selected runtime assertions pass # tests\bdd\steps\project-journal-runtime.steps.ts:17
+           AssertionError [ERR_ASSERTION]: 
+            RUN  v5.0.4 E:/dev/codex/tessera_2
+           
+            ❯ tests/unit/workspace-client-context.test.ts (2 tests | 2 failed) 13ms
+              × PR07 late previous scope and malformed foreign version unequal tuple cannot replace last good context 10ms
+              × PR07 new HTTP workspace command publishes once and equal replay never republishes canonical graph 1ms
+            ❯ tests/unit/project-journal-runtime.test.ts (10 tests | 1 failed | 9 skipped) 611ms
+              × PR07 Node worker and authenticated HTTP host validate workspace transport and retain one live owner 608ms
+            ❯ tests/unit/workspace-protocol.test.ts (3 tests | 3 failed) 9ms
+              × PR07 semantic envelope is strict immutable versioned and uses one operation identity 6ms
+              × PR07 replies require coherent canonical snapshot and valid graph operation revision focus 1ms
+              × PR07 projection schemas reject arbitrary scope UUID duplicate row and duplicate rich editable body 1ms
+           
+            Test Files  3 failed | 5 skipped (8)
+                 Tests  6 failed | 32 skipped (38)
+              Start at  22:44:46
+              Duration  1.24s (import 63%, tests 26%, transform 9%, worker 2%)
+           
+           
+           
+           ⎯⎯⎯⎯⎯⎯⎯ Failed Tests 6 ⎯⎯⎯⎯⎯⎯⎯
+           
+            FAIL  tests/unit/project-journal-runtime.test.ts > PR07 Node worker and authenticated HTTP host validate workspace transport and retain one live owner
+           Error: WORKSPACE_HOST_UNAVAILABLE: setup RED
+            ❯ handle tests/unit/project-journal-runtime.test.ts:143:24
+               141|   const handle = (host: typeof first) => {
+               142|     const method = (host as unknown as { handle?: (raw: unknown) => Pr…
+               143|     if (!method) throw new Error('WORKSPACE_HOST_UNAVAILABLE: setup RE…
+                  |                        ^
+               144|   };
+               145|   try {
+            ❯ tests/unit/project-journal-runtime.test.ts:147:31
+           
+           ⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/6]⎯
+           
+            FAIL  tests/unit/workspace-client-context.test.ts > PR07 late previous scope and malformed foreign version unequal tuple cannot replace last good context
+           Error: WORKSPACE_CONTEXT_UNAVAILABLE: setup RED
+            ❯ context tests/unit/workspace-client-context.test.ts:13:23
+                11| function context(publishSnapshot: (snapshot: EditorSnapshot) => void):…
+                12|   const factory = (clientModule as unknown as { createWorkspaceContext…
+                13|   if (!factory) throw new Error('WORKSPACE_CONTEXT_UNAVAILABLE: setup …
+                  |                       ^
+                14| }
+                15|
+            ❯ tests/unit/workspace-client-context.test.ts:17:42
+           
+           ⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[2/6]⎯
+           
+            FAIL  tests/unit/workspace-client-context.test.ts > PR07 new HTTP workspace command publishes once and equal replay never republishes canonical graph
+           Error: WORKSPACE_CLIENT_UNAVAILABLE: setup RED
+            ❯ tests/unit/workspace-client-context.test.ts:32:36
+                30| it('PR07 new HTTP workspace command publishes once and equal replay ne…
+                31|   const client = createEditorClient(); const api = client as unknown a…
+                32|   if (!api.executeWorkspace) throw new Error('WORKSPACE_CLIENT_UNAVAIL…
+                  |                                    ^
+                33|   const request = { kind: 'workspace.command', protocolVersion: 1, gra…
+                34|     command: { kind: 'event.project.remove', uuid: id(), projectUuid: …
+           
+           ⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[3/6]⎯
+           
+            FAIL  tests/unit/workspace-protocol.test.ts > PR07 semantic envelope is strict immutable versioned and uses one operation identity
+           Error: WORKSPACE_PROTOCOL_UNAVAILABLE: setup RED
+            ❯ api tests/unit/workspace-protocol.test.ts:13:108
+                11| function api(): WorkspaceParsers {
+                12|   const value = domain as unknown as Partial<WorkspaceParsers>;
+                13|   if (!value.parseWorkspaceRequest || !value.parseWorkspaceReply || !v…
+                  |                                                                                                            ^
+                14|   return value as WorkspaceParsers;
+                15| }
+            ❯ tests/unit/workspace-protocol.test.ts:20:18
+           
+           ⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[4/6]⎯
+           
+            FAIL  tests/unit/workspace-protocol.test.ts > PR07 replies require coherent canonical snapshot and valid graph operation revision focus
+           Error: WORKSPACE_PROTOCOL_UNAVAILABLE: setup RED
+            ❯ api tests/unit/workspace-protocol.test.ts:13:108
+                11| function api(): WorkspaceParsers {
+                12|   const value = domain as unknown as Partial<WorkspaceParsers>;
+                13|   if (!value.parseWorkspaceRequest || !value.parseWorkspaceReply || !v…
+                  |                                                                                                            ^
+                14|   return value as WorkspaceParsers;
+                15| }
+            ❯ tests/unit/workspace-protocol.test.ts:34:10
+           
+           ⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[5/6]⎯
+           
+            FAIL  tests/unit/workspace-protocol.test.ts > PR07 projection schemas reject arbitrary scope UUID duplicate row and duplicate rich editable body
+           Error: WORKSPACE_PROTOCOL_UNAVAILABLE: setup RED
+            ❯ api tests/unit/workspace-protocol.test.ts:13:108
+                11| function api(): WorkspaceParsers {
+                12|   const value = domain as unknown as Partial<WorkspaceParsers>;
+                13|   if (!value.parseWorkspaceRequest || !value.parseWorkspaceReply || !v…
+                  |                                                                                                            ^
+                14|   return value as WorkspaceParsers;
+                15| }
+            ❯ tests/unit/workspace-protocol.test.ts:44:10
+           
+           ⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[6/6]⎯
+           
+           
+           
+           
+           1 !== 0
+           
+               + expected - actual
+           
+               -1
+               +0
+           
+               at ParityWorld.<anonymous> (E:\dev\codex\tessera_2\tests\bdd\steps\project-journal-runtime.steps.ts:18:41)
+  8) PR08 Date roles limits and legacy ownership are coherent # tests\bdd\features\project-journal-runtime.feature:41
+       Then all selected runtime assertions pass # tests\bdd\steps\project-journal-runtime.steps.ts:17
+           AssertionError [ERR_ASSERTION]: 
+            RUN  v5.0.4 E:/dev/codex/tessera_2
+           
+            ❯ tests/unit/project-journal-query.test.ts (6 tests | 4 failed | 2 skipped) 172ms
+              × PR08 tasks coalesce roles on real dates and sort timed entries before timeless UUIDs 14ms
+              × PR08 direct default group scope empty and explicit descendant rollup deduplicates shared events 91ms
+              × PR08 legacy day roots keep physical ownership and promotion moves UUIDs without event copies 58ms
+              × PR08 strict invalid foreign missing scope and bounded reads reject without partial publication or mutations 8ms
+           
+            Test Files  1 failed | 7 skipped (8)
+                 Tests  4 failed | 34 skipped (38)
+              Start at  22:44:48
+              Duration  949ms (import 74%, transform 13%, tests 9%, worker 3%)
+           
+           
+           
+           ⎯⎯⎯⎯⎯⎯⎯ Failed Tests 4 ⎯⎯⎯⎯⎯⎯⎯
+           
+            FAIL  tests/unit/project-journal-query.test.ts > PR08 tasks coalesce roles on real dates and sort timed entries before timeless UUIDs
+            FAIL  tests/unit/project-journal-query.test.ts > PR08 direct default group scope empty and explicit descendant rollup deduplicates shared events
+            FAIL  tests/unit/project-journal-query.test.ts > PR08 legacy day roots keep physical ownership and promotion moves UUIDs without event copies
+            FAIL  tests/unit/project-journal-query.test.ts > PR08 strict invalid foreign missing scope and bounded reads reject without partial publication or mutations
+           Error: UNKNOWN_QUERY
+            ❯ Object.query packages/graph-worker/src/query-service.ts:41:13
+                39|       if (name === "query.custom") { const input = datalogInput.parse(…
+                40|       if (name === "query.pull") { const input = pullInput.parse(raw);…
+                41|       throw new Error("UNKNOWN_QUERY");
+                  |             ^
+                42|     }
+                43|   });
+           
+           ⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/4]⎯
+           
+           
+           
+           
+           1 !== 0
+           
+               + expected - actual
+           
+               -1
+               +0
+           
+               at ParityWorld.<anonymous> (E:\dev\codex\tessera_2\tests\bdd\steps\project-journal-runtime.steps.ts:18:41)
+  9) PR09 Browser adoption uses the authoritative SQL core # tests\bdd\features\project-journal-runtime.feature:46
+       Then all selected runtime assertions pass # tests\bdd\steps\project-journal-runtime.steps.ts:17
+           AssertionError [ERR_ASSERTION]: 
+            RUN  v5.0.4 E:/dev/codex/tessera_2
+           
+            ❯ tests/unit/browser-graph-adapter.test.ts (4 tests | 4 failed) 216ms
+              × PR09 identical SQLite core preserves raw revision zero reports replay rollback and listener isolation 8ms
+              × PR09 prototype adoption retains exact UUID title bytes and revision floor then never reimports stale tables 44ms
+              × PR09 corrupt prototype fails without import marker overwritten rows or fake readiness 25ms
+              × PR09 failed adoption transaction retains prototype and reopen retries complete import once 137ms
+           
+            Test Files  1 failed | 7 skipped (8)
+                 Tests  4 failed | 34 skipped (38)
+              Start at  22:44:50
+              Duration  1.01s (import 71%, transform 14%, tests 11%, worker 3%)
+           
+           
+           
+           ⎯⎯⎯⎯⎯⎯⎯ Failed Tests 4 ⎯⎯⎯⎯⎯⎯⎯
+           
+            FAIL  tests/unit/browser-graph-adapter.test.ts > PR09 identical SQLite core preserves raw revision zero reports replay rollback and listener isolation
+           Error: SQL_CORE_CAPABILITY_UNAVAILABLE: setup RED
+            ❯ portable tests/unit/browser-graph-adapter.test.ts:21:23
+           
+            ❯ tests/unit/browser-graph-adapter.test.ts:30:37
+           
+           ⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/4]⎯
+           
+            FAIL  tests/unit/browser-graph-adapter.test.ts > PR09 prototype adoption retains exact UUID title bytes and revision floor then never reimports stale tables
+           Error: Cannot find module '/packages/graph-db/src/browser-graph.js' imported from E:/dev/codex/tessera_2/tests/unit/browser-graph-adapter.test.ts
+            ❯ adopted tests/unit/browser-graph-adapter.test.ts:25:19
+           
+            ❯ tests/unit/browser-graph-adapter.test.ts:50:17
+           
+           ⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[2/4]⎯
+           
+            FAIL  tests/unit/browser-graph-adapter.test.ts > PR09 corrupt prototype fails without import marker overwritten rows or fake readiness
+           AssertionError: expected [Function] to throw error matching /ADOPTION|UUID/ but got 'Cannot find module \'/packages/graph-…'
+           
+           - Expected:
+           /ADOPTION|UUID/
+           
+           + Received:
+           "Cannot find module '/packages/graph-db/src/browser-graph.js' imported from E:/dev/codex/tessera_2/tests/unit/browser-graph-adapter.test.ts"
+           
+            ❯ tests/unit/browser-graph-adapter.test.ts:65:41
+                63|   seed.execute('CREATE TABLE tessera_browser_pages_v1(uuid TEXT PRIMAR…
+                64|   seed.sqlite.prepare('INSERT INTO tessera_browser_pages_v1 VALUES (?,…
+                65|   await expect(adopted(seed.port, path)).rejects.toThrow(/ADOPTION|UUI…
+                  |                                         ^
+                66|   // Reopen rather than assume failed factory keeps its connection ali…
+                67|   try { seed.port.close(); } catch { /* a failed factory may already c…
+           
+           ⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[3/4]⎯
+           
+            FAIL  tests/unit/browser-graph-adapter.test.ts > PR09 failed adoption transaction retains prototype and reopen retries complete import once
+           AssertionError: expected [Function] to throw error including 'INJECTED_SQL_FAILURE' but got 'Cannot find module \'/packages/graph-…'
+           
+           Expected: "INJECTED_SQL_FAILURE"
+           Received: "Cannot find module '/packages/graph-db/src/browser-graph.js' imported from E:/dev/codex/tessera_2/tests/unit/browser-graph-adapter.test.ts"
+           
+            ❯ tests/unit/browser-graph-adapter.test.ts:78:63
+                76|   seed.execute('CREATE TABLE tessera_browser_pages_v1(uuid TEXT PRIMAR…
+                77|   seed.sqlite.prepare('INSERT INTO tessera_browser_pages_v1 VALUES (?,…
+                78|   seed.setReject(true); await expect(adopted(seed.port, path)).rejects…
+                  |                                                               ^
+                79|   try { seed.port.close(); } catch { /* failed adapter may close its c…
+                80|   const recovered = driver(path); const graph = await adopted(recovere…
+           
+           ⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[4/4]⎯
+           
+           
+           
+           
+           1 !== 0
+           
+               + expected - actual
+           
+               -1
+               +0
+           
+               at ParityWorld.<anonymous> (E:\dev\codex\tessera_2\tests\bdd\steps\project-journal-runtime.steps.ts:18:41)
+  10) PR10 Topics and task completion commit as one operation # tests\bdd\features\project-journal-runtime.feature:51
+       Then all selected runtime assertions pass # tests\bdd\steps\project-journal-runtime.steps.ts:17
+           AssertionError [ERR_ASSERTION]: 
+            RUN  v5.0.4 E:/dev/codex/tessera_2
+           
+            ❯ tests/unit/project-journal-runtime.test.ts (10 tests | 3 failed | 7 skipped) 40ms
+              × PR10 inline topic and link are one commit while collision and identical metadata commit nothing 19ms
+              × PR10 task completion receipt after restart cannot advance a daily task twice 9ms
+              × PR10 note promotion and legacy subtree promotion keep bodies descendants and rich documents 8ms
+           
+            Test Files  1 failed | 7 skipped (8)
+                 Tests  3 failed | 35 skipped (38)
+              Start at  22:44:51
+              Duration  939ms (import 82%, transform 13%, worker 3%, tests 2%)
+           
+           
+           
+           ⎯⎯⎯⎯⎯⎯⎯ Failed Tests 3 ⎯⎯⎯⎯⎯⎯⎯
+           
+            FAIL  tests/unit/project-journal-runtime.test.ts > PR10 inline topic and link are one commit while collision and identical metadata commit nothing
+            FAIL  tests/unit/project-journal-runtime.test.ts > PR10 task completion receipt after restart cannot advance a daily task twice
+            FAIL  tests/unit/project-journal-runtime.test.ts > PR10 note promotion and legacy subtree promotion keep bodies descendants and rich documents
+           Error: UNKNOWN_QUERY
+            ❯ Object.query packages/graph-worker/src/query-service.ts:41:13
+                39|       if (name === "query.custom") { const input = datalogInput.parse(…
+                40|       if (name === "query.pull") { const input = pullInput.parse(raw);…
+                41|       throw new Error("UNKNOWN_QUERY");
+                  |             ^
+                42|     }
+                43|   });
+           
+           ⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/3]⎯
+           
+           
+           
+           
+           1 !== 0
+           
+               + expected - actual
+           
+               -1
+               +0
+           
+               at ParityWorld.<anonymous> (E:\dev\codex\tessera_2\tests\bdd\steps\project-journal-runtime.steps.ts:18:41)
+  11) PR11 Failed persistence retains facts history and queue # tests\bdd\features\project-journal-runtime.feature:56
+       Then all selected runtime assertions pass # tests\bdd\steps\project-journal-runtime.steps.ts:17
+           AssertionError [ERR_ASSERTION]: 
+            RUN  v5.0.4 E:/dev/codex/tessera_2
+           
+            ❯ tests/unit/project-journal-atomicity.test.ts (5 tests | 1 failed | 4 skipped) 15ms
+              × PR11 PJ18 precommit injected failure leaves schema content receipt revision and both stacks unchanged and retryable 13ms
+           
+            Test Files  1 failed | 7 skipped (8)
+                 Tests  1 failed | 37 skipped (38)
+              Start at  22:44:53
+              Duration  789ms (import 80%, transform 16%, worker 3%, tests 1%)
+           
+           
+           
+           ⎯⎯⎯⎯⎯⎯⎯ Failed Tests 1 ⎯⎯⎯⎯⎯⎯⎯
+           
+            FAIL  tests/unit/project-journal-atomicity.test.ts > PR11 PJ18 precommit injected failure leaves schema content receipt revision and both stacks unchanged and retryable
+           Error: PORTABLE_OWNER_CAPABILITY_UNAVAILABLE: setup, not behavioral RED
+            ❯ injectedOwner tests/support/project-journal-runtime.ts:84:44
+                82|     graph: GraphDatabase; uuid: { next(): string }; fingerprint(input:…
+                83|   }) => Runtime }).createPortableEditorRuntime;
+                84|   if (typeof factory !== 'function') throw new Error('PORTABLE_OWNER_C…
+                  |                                            ^
+                85|   return factory({ graph, uuid: { next: id }, fingerprint: async input…
+                86| }
+            ❯ tests/unit/project-journal-atomicity.test.ts:53:19
+           
+           ⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/1]⎯
+           
+           
+           
+           
+           1 !== 0
+           
+               + expected - actual
+           
+               -1
+               +0
+           
+               at ParityWorld.<anonymous> (E:\dev\codex\tessera_2\tests\bdd\steps\project-journal-runtime.steps.ts:18:41)
+  12) PR12 Old ACK and storage failure retain latest text # tests\bdd\features\project-journal-runtime.feature:61
+       Then all selected runtime assertions pass # tests\bdd\steps\project-journal-runtime.steps.ts:17
+           AssertionError [ERR_ASSERTION]: 
+            RUN  v5.0.4 E:/dev/codex/tessera_2
+           
+            ❯ tests/unit/capture-intent-codec.test.ts (5 tests | 4 failed | 1 skipped) 31ms
+              × PR12 session v1 carries bounded metadata and one latest document with immutable decoded intents 21ms
+              × PR12 valid unknown body survives restored creation but absent pending preserves legacy deleted-draft filtering 4ms
+              × PR12 old ACK only clears its operation and quota or serialization failure retains intact newest input 1ms
+              × PR12 metadata bounds reject replay authorization without truncating independently valid documents 3ms
+           
+            Test Files  1 failed | 7 skipped (8)
+                 Tests  4 failed | 34 skipped (38)
+              Start at  22:44:54
+              Duration  837ms (import 83%, transform 12%, worker 3%, tests 2%)
+           
+           
+           
+           ⎯⎯⎯⎯⎯⎯⎯ Failed Tests 4 ⎯⎯⎯⎯⎯⎯⎯
+           
+            FAIL  tests/unit/capture-intent-codec.test.ts > PR12 session v1 carries bounded metadata and one latest document with immutable decoded intents
+           AssertionError: expected { version: 1, pageId: null, …(6) } to deeply equal { version: 1, pageId: null, …(7) }
+           
+           - Expected
+           + Received
+           
+           @@ -21,27 +21,9 @@
+                 },
+               ],
+               "focus": null,
+               "maxBlock": null,
+               "pageId": null,
+           -   "pendingWorkspaceOperations": [
+           -     {
+           -       "command": {
+           -         "body": "883abf49-695d-4f7c-9fbd-3ac3d49beadb",
+           -         "eventKind": "note",
+           -         "kind": "event.create",
+           -         "notesRoot": "1cd63974-4e8a-4460-9322-cf8dfd4f5e53",
+           -         "projects": [],
+           -         "recordingDate": "2031-03-19",
+           -         "uuid": "57d0ed27-599c-42b0-a052-65c78b006726",
+           -       },
+           -       "expectedRevision": 1,
+           -       "graphId": "9793013f-4632-4ff3-b401-03f9386d47c3",
+           -       "kind": "workspace.command",
+           -       "operationId": "97f49602-be40-4b26-b7e4-be62d942c727",
+           -       "protocolVersion": 1,
+           -     },
+           -   ],
+               "scrollY": 12,
+               "selected": [],
+               "version": 1,
+             }
+           
+            ❯ tests/unit/capture-intent-codec.test.ts:22:19
+                20|   const intent = pending(); const input = { ...payload(), pendingWorks…
+                21|   const encoded = session.encodeSession(input); const decoded = sessio…
+                22|   expect(decoded).toEqual(input); expect((encoded.match(/Единственная …
+                  |                   ^
+                23|   expect(Object.isFrozen(record(decoded).pendingWorkspaceOperations)).…
+                24|   expect(JSON.stringify(intent)).not.toContain('document'); expect(ses…
+           
+           ⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/4]⎯
+           
+            FAIL  tests/unit/capture-intent-codec.test.ts > PR12 valid unknown body survives restored creation but absent pending preserves legacy deleted-draft filtering
+           AssertionError: expected [] to deeply equal [ { …(2) } ]
+           
+           - Expected
+           + Received
+           
+           - [
+           -   {
+           -     "document": {
+           -       "content": [
+           -         {
+           -           "content": [
+           -             {
+           -               "text": "Ещё не подтверждено",
+           -               "type": "text",
+           -             },
+           -           ],
+           -           "type": "paragraph",
+           -         },
+           -       ],
+           -       "schema": 1,
+           -       "type": "doc",
+           -     },
+           -     "uuid": "655ea197-8cea-499d-9eae-a9e9acb5a041",
+           -   },
+           - ]
+           + []
+           
+            ❯ tests/unit/capture-intent-codec.test.ts:42:86
+           
+           
+           ⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[2/4]⎯
+           
+            FAIL  tests/unit/capture-intent-codec.test.ts > PR12 old ACK only clears its operation and quota or serialization failure retains intact newest input
+           Error: CAPTURE_PORTS_UNAVAILABLE: setup RED
+            ❯ ports tests/unit/capture-intent-codec.test.ts:15:122
+                13| }
+                14| function ports(): Ports {
+                15|   const api = session as unknown as Partial<Ports>; if (!api.acknowled…
+                  |                                                                                                                          ^
+                16|   return api as Ports;
+                17| }
+            ❯ tests/unit/capture-intent-codec.test.ts:49:15
+           
+           ⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[3/4]⎯
+           
+            FAIL  tests/unit/capture-intent-codec.test.ts > PR12 metadata bounds reject replay authorization without truncating independently valid documents
+           AssertionError: expected undefined to deeply equal [ Array(1) ]
+           
+           - Expected:
+           [
+             "4cfaae87-5795-483b-9a00-7d7c16e3eacb",
+           ]
+           
+           + Received:
+           undefined
+           
+            ❯ tests/unit/capture-intent-codec.test.ts:64:48
+                62|     const decoded = session.decodeSession({ ...payload(), pendingWorks…
+                63|     expect(decoded).not.toBeNull(); expect(decoded!.drafts).toEqual([d…
+                64|     expect(record(decoded).recoveryDraftUuids).toEqual([draft.uuid]);
+                  |                                                ^
+                65|   }
+                66| });
+           
+           ⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[4/4]⎯
+           
+           
+           
+           
+           1 !== 0
+           
+               + expected - actual
+           
+               -1
+               +0
+           
+               at ParityWorld.<anonymous> (E:\dev\codex\tessera_2\tests\bdd\steps\project-journal-runtime.steps.ts:18:41)
+  13) PR13 Stale unlink preserves a newly added association # tests\bdd\features\project-journal-runtime.feature:66
+       Then all selected runtime assertions pass # tests\bdd\steps\project-journal-runtime.steps.ts:17
+           AssertionError [ERR_ASSERTION]: 
+            RUN  v5.0.4 E:/dev/codex/tessera_2
+           
+            ❯ tests/unit/project-journal-runtime.test.ts (10 tests | 1 failed | 9 skipped) 108ms
+              × PR13 stale unlink retries one target preserves foreign links and removal of absent valid target is no-op 106ms
+           
+            Test Files  1 failed | 7 skipped (8)
+                 Tests  1 failed | 37 skipped (38)
+              Start at  22:44:55
+              Duration  880ms (import 74%, transform 16%, tests 7%, worker 3%)
+           
+           
+           
+           ⎯⎯⎯⎯⎯⎯⎯ Failed Tests 1 ⎯⎯⎯⎯⎯⎯⎯
+           
+            FAIL  tests/unit/project-journal-runtime.test.ts > PR13 stale unlink retries one target preserves foreign links and removal of absent valid target is no-op
+           Error: UNKNOWN_QUERY
+            ❯ Object.query packages/graph-worker/src/query-service.ts:41:13
+                39|       if (name === "query.custom") { const input = datalogInput.parse(…
+                40|       if (name === "query.pull") { const input = pullInput.parse(raw);…
+                41|       throw new Error("UNKNOWN_QUERY");
+                  |             ^
+                42|     }
+                43|   });
+           
+           ⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/1]⎯
+           
+           
+           
+           
+           1 !== 0
+           
+               + expected - actual
+           
+               -1
+               +0
+           
+               at ParityWorld.<anonymous> (E:\dev\codex\tessera_2\tests\bdd\steps\project-journal-runtime.steps.ts:18:41)
+
+13 scenarios (13 failed)
+52 steps (39 passed, 13 failed)
+0m 18.448s (0m 18.402s executing your code)
+[ELIFECYCLE] Command failed with exit code 1.

@@ -1,0 +1,15 @@
+$ tsc -p tsconfig.json --noEmit
+tests/unit/capture-intent-codec.test.ts(9,16): error TS2352: Conversion of type '(payload: SessionPayload, live: { pages: ReadonlySet<string>; blocks: ReadonlySet<string>; }, context?: CaptureRestoreContext | undefined) => SessionPayload' to type '(input: SessionPayload & Extra, live: { pages: ReadonlySet<string>; blocks: ReadonlySet<string>; }, context?: { graphId: string; outcomes?: Record<...>; } | undefined) => SessionPayload & Extra' may be a mistake because neither type sufficiently overlaps with the other. If this was intentional, convert the expression to 'unknown' first.
+  Type 'SessionPayload' is not comparable to type 'SessionPayload & Extra'.
+    Type 'SessionPayload' is not comparable to type 'Extra'.
+      Types of property 'pendingWorkspaceOperations' are incompatible.
+        The type 'readonly unknown[]' is 'readonly' and cannot be assigned to the mutable type 'unknown[]'.
+tests/unit/capture-intent-codec.test.ts(35,28): error TS2379: Argument of type 'SessionPayload' is not assignable to parameter of type 'SessionPayload & Extra' with 'exactOptionalPropertyTypes: true'. Consider adding 'undefined' to the types of the target's properties.
+  Type 'SessionPayload' is not assignable to type 'Extra' with 'exactOptionalPropertyTypes: true'. Consider adding 'undefined' to the types of the target's properties.
+    Types of property 'pendingWorkspaceOperations' are incompatible.
+      The type 'readonly unknown[]' is 'readonly' and cannot be assigned to the mutable type 'unknown[]'.
+tests/unit/capture-intent-codec.test.ts(44,17): error TS2379: Argument of type '{ drafts: { uuid: `${string}-${string}-${string}-${string}-${string}`; document: RichDocument; }[]; version: 1; pageId: string | null; collapsed: string[]; foldedBlocks?: string[]; selected: string[]; ... 4 more ...; recoveryDraftUuids?: string[]; }' is not assignable to parameter of type 'SessionPayload & Extra' with 'exactOptionalPropertyTypes: true'. Consider adding 'undefined' to the types of the target's properties.
+  Type '{ drafts: { uuid: `${string}-${string}-${string}-${string}-${string}`; document: RichDocument; }[]; version: 1; pageId: string | null; collapsed: string[]; foldedBlocks?: string[]; selected: string[]; ... 4 more ...; recoveryDraftUuids?: string[]; }' is not assignable to type 'Extra' with 'exactOptionalPropertyTypes: true'. Consider adding 'undefined' to the types of the target's properties.
+    Types of property 'pendingWorkspaceOperations' are incompatible.
+      The type 'readonly unknown[]' is 'readonly' and cannot be assigned to the mutable type 'unknown[]'.
+[ELIFECYCLE] Command failed with exit code 2.

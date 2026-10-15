@@ -1,0 +1,32 @@
+{
+  "scope": "admission checks only; no production implemented",
+  "checks": [
+    {
+      "command": "pnpm exec openspec validate add-project-tree-and-shared-journal --strict",
+      "exitCode": 0,
+      "status": "PASS"
+    },
+    {
+      "command": "pnpm check:boundaries",
+      "exitCode": 0,
+      "status": "PASS"
+    },
+    {
+      "command": "pnpm check:phase-gate",
+      "exitCode": 0,
+      "status": "PASS"
+    },
+    {
+      "command": "pnpm test tests/unit/project-journal-atomicity.test.ts",
+      "exitCode": 1,
+      "status": "EXPECTED RED",
+      "reason": "Existing command schema rejects event.capture.create; 1 selected behavioral contract ran"
+    },
+    {
+      "command": "pnpm test:bdd --tags '@project-journals and @admission'",
+      "exitCode": 1,
+      "status": "EXPECTED RED",
+      "reason": "2 selected scenarios fail assertions on UNKNOWN_QUERY and rejected semantic capture; 0 undefined steps"
+    }
+  ]
+}

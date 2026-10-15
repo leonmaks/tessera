@@ -1,0 +1,51 @@
+{
+  "scope": "baseline and environment only; no candidate production changes",
+  "checks": [
+    {
+      "command": "pnpm typecheck",
+      "exitCode": 0,
+      "status": "PASS"
+    },
+    {
+      "command": "pnpm test tests/unit/outliner.test.ts tests/unit/transaction-engine.test.ts",
+      "exitCode": 0,
+      "status": "PASS",
+      "tests": 12
+    },
+    {
+      "command": "pnpm test tests/parity/outliner.test.ts tests/parity/transaction-engine.test.ts",
+      "exitCode": 0,
+      "status": "PASS",
+      "tests": 3,
+      "qualification": "test-double, compatible:false; not executable upstream evidence"
+    },
+    {
+      "command": "pnpm baseline:run",
+      "exitCode": 0,
+      "status": "PASS",
+      "qualification": "checkout pin only"
+    },
+    {
+      "command": "pnpm test tests/parity/workspace-navigation-graph.test.ts",
+      "exitCode": 1,
+      "status": "FAIL",
+      "log": "baseline-native-identity.log",
+      "cause": "sandbox blocked pnpm package-manager store lock"
+    },
+    {
+      "command": "pnpm test tests/parity/workspace-navigation-graph.test.ts",
+      "execution": "require_escalated approved, exact same command",
+      "exitCode": 0,
+      "status": "PASS",
+      "tests": 1,
+      "log": "baseline-native-identity-unsandboxed.log",
+      "qualification": "real pinned baseline UUID/content/no-mutation only; no new structural composition coverage"
+    },
+    {
+      "command": "SHA256 comparison of predecessor-artifacts.json",
+      "status": "PASS",
+      "artifacts": 190,
+      "changed": 0
+    }
+  ]
+}

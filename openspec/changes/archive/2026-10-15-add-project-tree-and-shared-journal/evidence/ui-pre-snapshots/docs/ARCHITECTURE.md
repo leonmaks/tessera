@@ -1,0 +1,122 @@
+# Target architecture
+
+```text
+┌─────────────────────────────────────────────────────────────┐
+│ React renderer / editor                                    │
+│ UI state only: route, focus, selection, panels, drag state │
+└──────────────────────────────┬──────────────────────────────┘
+                               │ typed RPC + subscriptions
+                               ▼
+┌─────────────────────────────────────────────────────────────┐
+│ Graph Client                                                │
+│ command/query facade · immutable snapshots · revision cache │
+└──────────────────────────────┬──────────────────────────────┘
+                               │
+                               ▼
+┌─────────────────────────────────────────────────────────────┐
+│ Authoritative Graph Worker                                  │
+│ command dispatcher · outliner · parser/ref derivation       │
+│ properties/classes · tasks/journals · Datalog · render delta│
+└───────────────┬──────────────────────┬──────────────────────┘
+                │ commit               │ post-commit consumers
+                ▼                      ├──────── search
+┌──────────────────────────────┐       ├──────── sync queue
+│ SQLite authoritative graph  │       ├──────── checksum
+│ entities/attrs/datoms/txs   │       └──────── mirror/export
+└──────────────────────────────┘
+```
+
+## Runtime profiles
+
+### Implemented local-hosted editor
+
+```text
+Browser React -> GraphClient -> same-origin /local/editor transport
+              -> serialized Node worker -> outliner -> filesystem SQLite
+```
+
+`scripts/editor-host.ts` adapts Vite dev/preview to the public desktop-runtime host. That host authenticates loopback requests, owns an exclusive graph lock and forwards validated commands to the sole SQLite worker. Compatible clients reuse its authenticated endpoint; legacy live PID locks fail safely. The HTTP adapter does not open SQLite or manufacture datoms. The worker validates semantic requests, rejects stale revisions and passes the request operation UUID into the graph transaction. Replies carry full snapshots; read-only polling discovers commits from other tabs. There is no parallel subscription publication for the same edit.
+
+Textarea drafts, caret, selection and collapse are non-authoritative renderer state. Pending drafts survive failed requests within the live tab; retry is explicit. This first local profile uses full snapshots and host-session undo history, not persistent history or incremental subscribed resources. The browser-only and other target profiles below remain distinct deliverables.
+
+### Browser
+
+```text
+React -> GraphClient -> WebWorker -> SQLite WASM/OPFS
+```
+
+### Desktop
+
+```text
+Electron renderer -> GraphClient -> graph-bound localhost daemon
+                  -> Node graph worker -> filesystem SQLite
+```
+
+The implemented Electron client uses a stable secure `tessera://app` origin for packaged resources and renderer-local persistence. Main proxies only the fixed semantic editor route to the authenticated loopback host; the renderer never receives its credential, a filesystem API or generic IPC. Sandboxed/context-isolated windows deny external navigation, popups, permissions and remote resource requests. A narrow validated preload handshake protects drafts during close. Main owns windows/dialogs/lifecycle, not graph state. Builds bundle the worker separately and use Electron's bundled Node SQLite. See `docs/DESKTOP.md` for launch, data and distribution details. This local editor host is not full implementation of every public CLI/daemon route in the target specification.
+
+### CLI
+
+```text
+CLI -> same graph-bound daemon -> same worker core
+```
+
+### Remote collaboration
+
+```text
+Graph worker -> sync client -> HTTP/WebSocket
+             -> graph-scoped ordered sync authority
+```
+
+## Mutating flow
+
+```text
+UI / plugin / CLI / sync semantic request
+              │
+              ▼
+        CommandEnvelope
+              │
+              ▼
+        runtime validation
+              │
+              ▼
+       domain validation
+              │
+              ▼
+     derive graph mutation
+              │
+              ▼
+        SQLite transaction
+              │
+              ▼
+           commit
+              │
+       ┌──────┴─────────┐
+       ▼                ▼
+ render delta       post-commit
+ subscriptions      search/sync/etc.
+```
+
+## Project/journal runtime extension — 2026-10-15
+
+The portable editor owner now runs the existing EAV transaction core through synchronous SQLite transaction ports: Node SQLite and worker-owned WASM/OPFS. The browser app worker is a validated transport adapter; it does not import graph-db or issue SQL. Prototype browser pages are adopted atomically, retaining their UUIDs, exact titles and stored revision floor. Old tables remain read-only. This worker capability is verified independently; the current React editor still uses the established HTTP host until the project UI carrier integrates it.
+
+Readiness initializes a durable graph UUID before clients receive the first snapshot. Workspace semantic commands use that identity, expected revision and one operation UUID on the existing serial owner queue. Same-transaction system receipts retain a payload digest and created owner UUIDs, without rich-text copies, and prevent restart replay from repeating effects or resurrecting undone creations. Feature metadata and canonical outliner changes share one commit and history lane. Candidate validation also protects generic edits and inverse history from invalid parents, cycles, field ownership or title collisions.
+
+Workspace projections execute bounded parameterized Datalog reads and return immutable graph/scope/revision metadata with a canonical snapshot at the same revision. An owner-local immutable read cache is invalidated by the actual database revision/schema version; it is not another mutable authority. Client context generations reject late or malformed replies before publication. Session v1 retains bounded pending operation metadata alongside the existing latest rich drafts; foreign, reversed or invalid intents retain copyable recovery input. Storage failure is explicit. This does not add persistent undo history or certify losslessness under every physical power-loss condition.
+
+Trusted post-commit callbacks may consume committed reports or enqueue independent work; awaiting a queued operation on the same owner from such a callback is unsupported. A listener failure does not roll back an already committed transaction.
+
+## Core invariants
+
+1. One mutable graph authority per runtime graph.
+2. UUID is public identity.
+3. One semantic command produces one logical operation id.
+4. Every successful graph commit advances revision.
+5. Parent/order define outliner structure.
+6. A subtree cannot contain structural cycles.
+7. Properties are typed schema entities.
+8. Class inheritance is a DAG.
+9. Datalog/simple-query behavior is part of compatibility.
+10. Renderer applies only monotonic revision-aware immutable deltas.
+11. Markdown/Org are compatibility formats, not the DB-first authority.
+12. Ordered sync rejects stale writes and requires pull/rebase.

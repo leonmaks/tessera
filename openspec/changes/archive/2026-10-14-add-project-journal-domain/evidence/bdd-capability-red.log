@@ -1,0 +1,523 @@
+$ node --require ./scripts/windows-user-info-shim.cjs --import tsx ./node_modules/@cucumber/cucumber/bin/cucumber.js --config cucumber.mjs --tags @project-journal-domain
+
+Failed scenarios:
+  1) Frozen domain contract is observable # tests\bdd\features\project-journal-domain.feature:12
+       Then its domain assertions pass without skipping behavior # tests\bdd\steps\project-journal-domain.steps.ts:17
+           AssertionError [ERR_ASSERTION]: 
+            RUN  v5.0.4 E:/dev/codex/tessera_2
+           
+            ❯ tests/unit/project-journal-domain.test.ts (12 tests | 1 failed | 11 skipped) 9ms
+              × PD01 cyclic, missing-parent and invalid-sibling reparent leave graph untouched 7ms
+           
+            Test Files  1 failed (1)
+                 Tests  1 failed | 11 skipped (12)
+              Start at  20:17:12
+              Duration  315ms (import 72%, transform 18%, tests 6%, worker 4%)
+           
+           
+           
+           ⎯⎯⎯⎯⎯⎯⎯ Failed Tests 1 ⎯⎯⎯⎯⎯⎯⎯
+           
+            FAIL  tests/unit/project-journal-domain.test.ts > PD01 cyclic, missing-parent and invalid-sibling reparent leave graph untouched
+           Error: DOMAIN_CAPABILITY_UNAVAILABLE: setup RED, not pre-existing behavioral evidence
+            ❯ plan tests/unit/project-journal-domain.test.ts:15:38
+                13| function plan(raw: unknown, context: Context): Plan {
+                14|   const api = domain as unknown as { planProjectJournal?: (raw: unknow…
+                15|   if (!api.planProjectJournal) throw new Error('DOMAIN_CAPABILITY_UNAV…
+                  |                                      ^
+                16|   return api.planProjectJournal(raw, context);
+                17| }
+            ❯ prepare tests/unit/project-journal-domain.test.ts:25:43
+            ❯ apply tests/unit/project-journal-domain.test.ts:27:15
+            ❯ tests/unit/project-journal-domain.test.ts:39:5
+           
+           ⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/1]⎯
+           
+           
+           
+           
+           1 !== 0
+           
+               + expected - actual
+           
+               -1
+               +0
+           
+               at ParityWorld.<anonymous> (E:\dev\codex\tessera_2\tests\bdd\steps\project-journal-domain.steps.ts:18:40)
+  2) Frozen domain contract is observable # tests\bdd\features\project-journal-domain.feature:13
+       Then its domain assertions pass without skipping behavior # tests\bdd\steps\project-journal-domain.steps.ts:17
+           AssertionError [ERR_ASSERTION]: 
+            RUN  v5.0.4 E:/dev/codex/tessera_2
+           
+            ❯ tests/unit/project-journal-domain.test.ts (12 tests | 1 failed | 11 skipped) 11ms
+              × PD02 one event owns canonical fields and unique typed multi-project references 9ms
+           
+            Test Files  1 failed (1)
+                 Tests  1 failed | 11 skipped (12)
+              Start at  20:17:12
+              Duration  372ms (import 71%, transform 19%, tests 6%, worker 3%)
+           
+           
+           
+           ⎯⎯⎯⎯⎯⎯⎯ Failed Tests 1 ⎯⎯⎯⎯⎯⎯⎯
+           
+            FAIL  tests/unit/project-journal-domain.test.ts > PD02 one event owns canonical fields and unique typed multi-project references
+           Error: DOMAIN_CAPABILITY_UNAVAILABLE: setup RED, not pre-existing behavioral evidence
+            ❯ plan tests/unit/project-journal-domain.test.ts:15:38
+                13| function plan(raw: unknown, context: Context): Plan {
+                14|   const api = domain as unknown as { planProjectJournal?: (raw: unknow…
+                15|   if (!api.planProjectJournal) throw new Error('DOMAIN_CAPABILITY_UNAV…
+                  |                                      ^
+                16|   return api.planProjectJournal(raw, context);
+                17| }
+            ❯ prepare tests/unit/project-journal-domain.test.ts:25:43
+            ❯ apply tests/unit/project-journal-domain.test.ts:27:15
+            ❯ tests/unit/project-journal-domain.test.ts:50:5
+           
+           ⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/1]⎯
+           
+           
+           
+           
+           1 !== 0
+           
+               + expected - actual
+           
+               -1
+               +0
+           
+               at ParityWorld.<anonymous> (E:\dev\codex\tessera_2\tests\bdd\steps\project-journal-domain.steps.ts:18:40)
+  3) Frozen domain contract is observable # tests\bdd\features\project-journal-domain.feature:14
+       Then its domain assertions pass without skipping behavior # tests\bdd\steps\project-journal-domain.steps.ts:17
+           AssertionError [ERR_ASSERTION]: 
+            RUN  v5.0.4 E:/dev/codex/tessera_2
+           
+            ❯ tests/unit/project-journal-domain.test.ts (12 tests | 1 failed | 11 skipped) 13ms
+              × PD03 exact reserved definitions bootstrap once and incompatible or partial definitions reject 10ms
+           
+            Test Files  1 failed (1)
+                 Tests  1 failed | 11 skipped (12)
+              Start at  20:17:13
+              Duration  426ms (import 73%, transform 18%, tests 6%, worker 3%)
+           
+           
+           
+           ⎯⎯⎯⎯⎯⎯⎯ Failed Tests 1 ⎯⎯⎯⎯⎯⎯⎯
+           
+            FAIL  tests/unit/project-journal-domain.test.ts > PD03 exact reserved definitions bootstrap once and incompatible or partial definitions reject
+           Error: DOMAIN_CAPABILITY_UNAVAILABLE: setup RED, not pre-existing behavioral evidence
+            ❯ plan tests/unit/project-journal-domain.test.ts:15:38
+                13| function plan(raw: unknown, context: Context): Plan {
+                14|   const api = domain as unknown as { planProjectJournal?: (raw: unknow…
+                15|   if (!api.planProjectJournal) throw new Error('DOMAIN_CAPABILITY_UNAV…
+                  |                                      ^
+                16|   return api.planProjectJournal(raw, context);
+                17| }
+            ❯ Object.prepare tests/unit/project-journal-domain.test.ts:25:43
+            ❯ tests/unit/project-journal-domain.test.ts:63:15
+           
+           ⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/1]⎯
+           
+           
+           
+           
+           1 !== 0
+           
+               + expected - actual
+           
+               -1
+               +0
+           
+               at ParityWorld.<anonymous> (E:\dev\codex\tessera_2\tests\bdd\steps\project-journal-domain.steps.ts:18:40)
+  4) Frozen domain contract is observable # tests\bdd\features\project-journal-domain.feature:15
+       Then its domain assertions pass without skipping behavior # tests\bdd\steps\project-journal-domain.steps.ts:17
+           AssertionError [ERR_ASSERTION]: 
+            RUN  v5.0.4 E:/dev/codex/tessera_2
+           
+            ❯ tests/unit/project-journal-domain.test.ts (12 tests | 1 failed | 11 skipped) 9ms
+              × PD04 names, positions, reparent and initiative promotion preserve content and UUIDs 8ms
+           
+            Test Files  1 failed (1)
+                 Tests  1 failed | 11 skipped (12)
+              Start at  20:17:15
+              Duration  376ms (import 72%, transform 18%, tests 6%, worker 4%)
+           
+           
+           
+           ⎯⎯⎯⎯⎯⎯⎯ Failed Tests 1 ⎯⎯⎯⎯⎯⎯⎯
+           
+            FAIL  tests/unit/project-journal-domain.test.ts > PD04 names, positions, reparent and initiative promotion preserve content and UUIDs
+           Error: DOMAIN_CAPABILITY_UNAVAILABLE: setup RED, not pre-existing behavioral evidence
+            ❯ plan tests/unit/project-journal-domain.test.ts:15:38
+                13| function plan(raw: unknown, context: Context): Plan {
+                14|   const api = domain as unknown as { planProjectJournal?: (raw: unknow…
+                15|   if (!api.planProjectJournal) throw new Error('DOMAIN_CAPABILITY_UNAV…
+                  |                                      ^
+                16|   return api.planProjectJournal(raw, context);
+                17| }
+            ❯ prepare tests/unit/project-journal-domain.test.ts:25:43
+            ❯ apply tests/unit/project-journal-domain.test.ts:27:15
+            ❯ tests/unit/project-journal-domain.test.ts:83:5
+           
+           ⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/1]⎯
+           
+           
+           
+           
+           1 !== 0
+           
+               + expected - actual
+           
+               -1
+               +0
+           
+               at ParityWorld.<anonymous> (E:\dev\codex\tessera_2\tests\bdd\steps\project-journal-domain.steps.ts:18:40)
+  5) Frozen domain contract is observable # tests\bdd\features\project-journal-domain.feature:16
+       Then its domain assertions pass without skipping behavior # tests\bdd\steps\project-journal-domain.steps.ts:17
+           AssertionError [ERR_ASSERTION]: 
+            RUN  v5.0.4 E:/dev/codex/tessera_2
+           
+            ❯ tests/unit/project-journal-domain.test.ts (12 tests | 1 failed | 11 skipped) 9ms
+              × PD05 exact unlink preserves content, other links, and repeated set is no-op 8ms
+           
+            Test Files  1 failed (1)
+                 Tests  1 failed | 11 skipped (12)
+              Start at  20:17:16
+              Duration  337ms (import 73%, transform 17%, tests 6%, worker 4%)
+           
+           
+           
+           ⎯⎯⎯⎯⎯⎯⎯ Failed Tests 1 ⎯⎯⎯⎯⎯⎯⎯
+           
+            FAIL  tests/unit/project-journal-domain.test.ts > PD05 exact unlink preserves content, other links, and repeated set is no-op
+           Error: DOMAIN_CAPABILITY_UNAVAILABLE: setup RED, not pre-existing behavioral evidence
+            ❯ plan tests/unit/project-journal-domain.test.ts:15:38
+                13| function plan(raw: unknown, context: Context): Plan {
+                14|   const api = domain as unknown as { planProjectJournal?: (raw: unknow…
+                15|   if (!api.planProjectJournal) throw new Error('DOMAIN_CAPABILITY_UNAV…
+                  |                                      ^
+                16|   return api.planProjectJournal(raw, context);
+                17| }
+            ❯ prepare tests/unit/project-journal-domain.test.ts:25:43
+            ❯ apply tests/unit/project-journal-domain.test.ts:27:15
+            ❯ tests/unit/project-journal-domain.test.ts:98:5
+           
+           ⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/1]⎯
+           
+           
+           
+           
+           1 !== 0
+           
+               + expected - actual
+           
+               -1
+               +0
+           
+               at ParityWorld.<anonymous> (E:\dev\codex\tessera_2\tests\bdd\steps\project-journal-domain.steps.ts:18:40)
+  6) Frozen domain contract is observable # tests\bdd\features\project-journal-domain.feature:17
+       Then its domain assertions pass without skipping behavior # tests\bdd\steps\project-journal-domain.steps.ts:17
+           AssertionError [ERR_ASSERTION]: 
+            RUN  v5.0.4 E:/dev/codex/tessera_2
+           
+            ❯ tests/unit/project-journal-domain.test.ts (12 tests | 1 failed | 11 skipped) 11ms
+              × PD06 real dates and literal time validate without structural or timezone changes 10ms
+           
+            Test Files  1 failed (1)
+                 Tests  1 failed | 11 skipped (12)
+              Start at  20:17:17
+              Duration  412ms (import 74%, transform 17%, tests 6%, worker 3%)
+           
+           
+           
+           ⎯⎯⎯⎯⎯⎯⎯ Failed Tests 1 ⎯⎯⎯⎯⎯⎯⎯
+           
+            FAIL  tests/unit/project-journal-domain.test.ts > PD06 real dates and literal time validate without structural or timezone changes
+           Error: DOMAIN_CAPABILITY_UNAVAILABLE: setup RED, not pre-existing behavioral evidence
+            ❯ plan tests/unit/project-journal-domain.test.ts:15:38
+                13| function plan(raw: unknown, context: Context): Plan {
+                14|   const api = domain as unknown as { planProjectJournal?: (raw: unknow…
+                15|   if (!api.planProjectJournal) throw new Error('DOMAIN_CAPABILITY_UNAV…
+                  |                                      ^
+                16|   return api.planProjectJournal(raw, context);
+                17| }
+            ❯ prepare tests/unit/project-journal-domain.test.ts:25:43
+            ❯ apply tests/unit/project-journal-domain.test.ts:27:15
+            ❯ tests/unit/project-journal-domain.test.ts:112:5
+           
+           ⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/1]⎯
+           
+           
+           
+           
+           1 !== 0
+           
+               + expected - actual
+           
+               -1
+               +0
+           
+               at ParityWorld.<anonymous> (E:\dev\codex\tessera_2\tests\bdd\steps\project-journal-domain.steps.ts:18:40)
+  7) Frozen domain contract is observable # tests\bdd\features\project-journal-domain.feature:18
+       Then its domain assertions pass without skipping behavior # tests\bdd\steps\project-journal-domain.steps.ts:17
+           AssertionError [ERR_ASSERTION]: 
+            RUN  v5.0.4 E:/dev/codex/tessera_2
+           
+            ❯ tests/unit/project-journal-domain.test.ts (12 tests | 1 failed | 11 skipped) 26ms
+              × PD07 repeated display titles use readable free stored titles and strict seeds 25ms
+           
+            Test Files  1 failed (1)
+                 Tests  1 failed | 11 skipped (12)
+              Start at  20:17:17
+              Duration  338ms (import 65%, tests 16%, transform 16%, worker 3%)
+           
+           
+           
+           ⎯⎯⎯⎯⎯⎯⎯ Failed Tests 1 ⎯⎯⎯⎯⎯⎯⎯
+           
+            FAIL  tests/unit/project-journal-domain.test.ts > PD07 repeated display titles use readable free stored titles and strict seeds
+           Error: DOMAIN_CAPABILITY_UNAVAILABLE: setup RED, not pre-existing behavioral evidence
+            ❯ plan tests/unit/project-journal-domain.test.ts:15:38
+                13| function plan(raw: unknown, context: Context): Plan {
+                14|   const api = domain as unknown as { planProjectJournal?: (raw: unknow…
+                15|   if (!api.planProjectJournal) throw new Error('DOMAIN_CAPABILITY_UNAV…
+                  |                                      ^
+                16|   return api.planProjectJournal(raw, context);
+                17| }
+            ❯ prepare tests/unit/project-journal-domain.test.ts:25:43
+            ❯ Object.apply tests/unit/project-journal-domain.test.ts:27:15
+            ❯ tests/unit/project-journal-domain.test.ts:126:5
+           
+           ⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/1]⎯
+           
+           
+           
+           
+           1 !== 0
+           
+               + expected - actual
+           
+               -1
+               +0
+           
+               at ParityWorld.<anonymous> (E:\dev\codex\tessera_2\tests\bdd\steps\project-journal-domain.steps.ts:18:40)
+  8) Frozen domain contract is observable # tests\bdd\features\project-journal-domain.feature:19
+       Then its domain assertions pass without skipping behavior # tests\bdd\steps\project-journal-domain.steps.ts:17
+           AssertionError [ERR_ASSERTION]: 
+            RUN  v5.0.4 E:/dev/codex/tessera_2
+           
+            ❯ tests/unit/project-journal-domain.test.ts (12 tests | 1 failed | 11 skipped) 33ms
+              × PD08 participants are unique live ordinary-page references, never label copies 31ms
+           
+            Test Files  1 failed (1)
+                 Tests  1 failed | 11 skipped (12)
+              Start at  20:17:18
+              Duration  357ms (import 63%, tests 18%, transform 16%, worker 3%)
+           
+           
+           
+           ⎯⎯⎯⎯⎯⎯⎯ Failed Tests 1 ⎯⎯⎯⎯⎯⎯⎯
+           
+            FAIL  tests/unit/project-journal-domain.test.ts > PD08 participants are unique live ordinary-page references, never label copies
+           Error: DOMAIN_CAPABILITY_UNAVAILABLE: setup RED, not pre-existing behavioral evidence
+            ❯ plan tests/unit/project-journal-domain.test.ts:15:38
+                13| function plan(raw: unknown, context: Context): Plan {
+                14|   const api = domain as unknown as { planProjectJournal?: (raw: unknow…
+                15|   if (!api.planProjectJournal) throw new Error('DOMAIN_CAPABILITY_UNAV…
+                  |                                      ^
+                16|   return api.planProjectJournal(raw, context);
+                17| }
+            ❯ prepare tests/unit/project-journal-domain.test.ts:25:43
+            ❯ apply tests/unit/project-journal-domain.test.ts:27:15
+            ❯ tests/unit/project-journal-domain.test.ts:139:5
+           
+           ⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/1]⎯
+           
+           
+           
+           
+           1 !== 0
+           
+               + expected - actual
+           
+               -1
+               +0
+           
+               at ParityWorld.<anonymous> (E:\dev\codex\tessera_2\tests\bdd\steps\project-journal-domain.steps.ts:18:40)
+  9) Frozen domain contract is observable # tests\bdd\features\project-journal-domain.feature:20
+       Then its domain assertions pass without skipping behavior # tests\bdd\steps\project-journal-domain.steps.ts:17
+           AssertionError [ERR_ASSERTION]: 
+            RUN  v5.0.4 E:/dev/codex/tessera_2
+           
+            ❯ tests/unit/project-journal-domain.test.ts (12 tests | 1 failed | 11 skipped) 10ms
+              × PD09 note promotion retains notes and rejects unsupported conversions 8ms
+           
+            Test Files  1 failed (1)
+                 Tests  1 failed | 11 skipped (12)
+              Start at  20:17:19
+              Duration  340ms (import 73%, transform 17%, tests 6%, worker 3%)
+           
+           
+           
+           ⎯⎯⎯⎯⎯⎯⎯ Failed Tests 1 ⎯⎯⎯⎯⎯⎯⎯
+           
+            FAIL  tests/unit/project-journal-domain.test.ts > PD09 note promotion retains notes and rejects unsupported conversions
+           Error: DOMAIN_CAPABILITY_UNAVAILABLE: setup RED, not pre-existing behavioral evidence
+            ❯ plan tests/unit/project-journal-domain.test.ts:15:38
+                13| function plan(raw: unknown, context: Context): Plan {
+                14|   const api = domain as unknown as { planProjectJournal?: (raw: unknow…
+                15|   if (!api.planProjectJournal) throw new Error('DOMAIN_CAPABILITY_UNAV…
+                  |                                      ^
+                16|   return api.planProjectJournal(raw, context);
+                17| }
+            ❯ prepare tests/unit/project-journal-domain.test.ts:25:43
+            ❯ apply tests/unit/project-journal-domain.test.ts:27:15
+            ❯ tests/unit/project-journal-domain.test.ts:148:7
+           
+           ⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/1]⎯
+           
+           
+           
+           
+           1 !== 0
+           
+               + expected - actual
+           
+               -1
+               +0
+           
+               at ParityWorld.<anonymous> (E:\dev\codex\tessera_2\tests\bdd\steps\project-journal-domain.steps.ts:18:40)
+  10) Frozen domain contract is observable # tests\bdd\features\project-journal-domain.feature:21
+       Then its domain assertions pass without skipping behavior # tests\bdd\steps\project-journal-domain.steps.ts:17
+           AssertionError [ERR_ASSERTION]: 
+            RUN  v5.0.4 E:/dev/codex/tessera_2
+           
+            ❯ tests/unit/project-journal-domain.test.ts (12 tests | 1 failed | 11 skipped) 39ms
+              × PD10 legacy promotion moves original rich subtree without copying descendants 38ms
+           
+            Test Files  1 failed (1)
+                 Tests  1 failed | 11 skipped (12)
+              Start at  20:17:20
+              Duration  359ms (import 60%, tests 21%, transform 16%, worker 3%)
+           
+           
+           
+           ⎯⎯⎯⎯⎯⎯⎯ Failed Tests 1 ⎯⎯⎯⎯⎯⎯⎯
+           
+            FAIL  tests/unit/project-journal-domain.test.ts > PD10 legacy promotion moves original rich subtree without copying descendants
+           Error: DOMAIN_CAPABILITY_UNAVAILABLE: setup RED, not pre-existing behavioral evidence
+            ❯ plan tests/unit/project-journal-domain.test.ts:15:38
+                13| function plan(raw: unknown, context: Context): Plan {
+                14|   const api = domain as unknown as { planProjectJournal?: (raw: unknow…
+                15|   if (!api.planProjectJournal) throw new Error('DOMAIN_CAPABILITY_UNAV…
+                  |                                      ^
+                16|   return api.planProjectJournal(raw, context);
+                17| }
+            ❯ prepare tests/unit/project-journal-domain.test.ts:25:43
+            ❯ Object.apply tests/unit/project-journal-domain.test.ts:27:15
+            ❯ tests/unit/project-journal-domain.test.ts:162:15
+           
+           ⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/1]⎯
+           
+           
+           
+           
+           1 !== 0
+           
+               + expected - actual
+           
+               -1
+               +0
+           
+               at ParityWorld.<anonymous> (E:\dev\codex\tessera_2\tests\bdd\steps\project-journal-domain.steps.ts:18:40)
+  11) Frozen domain contract is observable # tests\bdd\features\project-journal-domain.feature:22
+       Then its domain assertions pass without skipping behavior # tests\bdd\steps\project-journal-domain.steps.ts:17
+           AssertionError [ERR_ASSERTION]: 
+            RUN  v5.0.4 E:/dev/codex/tessera_2
+           
+            ❯ tests/unit/project-journal-domain.test.ts (12 tests | 1 failed | 11 skipped) 9ms
+              × PD11 task set cycle and completion use existing facets and preserve recording date 8ms
+           
+            Test Files  1 failed (1)
+                 Tests  1 failed | 11 skipped (12)
+              Start at  20:17:21
+              Duration  301ms (import 72%, transform 18%, tests 6%, worker 4%)
+           
+           
+           
+           ⎯⎯⎯⎯⎯⎯⎯ Failed Tests 1 ⎯⎯⎯⎯⎯⎯⎯
+           
+            FAIL  tests/unit/project-journal-domain.test.ts > PD11 task set cycle and completion use existing facets and preserve recording date
+           Error: DOMAIN_CAPABILITY_UNAVAILABLE: setup RED, not pre-existing behavioral evidence
+            ❯ plan tests/unit/project-journal-domain.test.ts:15:38
+                13| function plan(raw: unknown, context: Context): Plan {
+                14|   const api = domain as unknown as { planProjectJournal?: (raw: unknow…
+                15|   if (!api.planProjectJournal) throw new Error('DOMAIN_CAPABILITY_UNAV…
+                  |                                      ^
+                16|   return api.planProjectJournal(raw, context);
+                17| }
+            ❯ prepare tests/unit/project-journal-domain.test.ts:25:43
+            ❯ apply tests/unit/project-journal-domain.test.ts:27:15
+            ❯ tests/unit/project-journal-domain.test.ts:171:5
+           
+           ⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/1]⎯
+           
+           
+           
+           
+           1 !== 0
+           
+               + expected - actual
+           
+               -1
+               +0
+           
+               at ParityWorld.<anonymous> (E:\dev\codex\tessera_2\tests\bdd\steps\project-journal-domain.steps.ts:18:40)
+  12) Frozen domain contract is observable # tests\bdd\features\project-journal-domain.feature:23
+       Then its domain assertions pass without skipping behavior # tests\bdd\steps\project-journal-domain.steps.ts:17
+           AssertionError [ERR_ASSERTION]: 
+            RUN  v5.0.4 E:/dev/codex/tessera_2
+           
+            ❯ tests/unit/project-journal-domain.test.ts (12 tests | 1 failed | 11 skipped) 10ms
+              × PD12 inline topic and association form one immutable pure revisioned plan 8ms
+           
+            Test Files  1 failed (1)
+                 Tests  1 failed | 11 skipped (12)
+              Start at  20:17:22
+              Duration  312ms (import 72%, transform 18%, tests 6%, worker 4%)
+           
+           
+           
+           ⎯⎯⎯⎯⎯⎯⎯ Failed Tests 1 ⎯⎯⎯⎯⎯⎯⎯
+           
+            FAIL  tests/unit/project-journal-domain.test.ts > PD12 inline topic and association form one immutable pure revisioned plan
+           Error: DOMAIN_CAPABILITY_UNAVAILABLE: setup RED, not pre-existing behavioral evidence
+            ❯ plan tests/unit/project-journal-domain.test.ts:15:38
+                13| function plan(raw: unknown, context: Context): Plan {
+                14|   const api = domain as unknown as { planProjectJournal?: (raw: unknow…
+                15|   if (!api.planProjectJournal) throw new Error('DOMAIN_CAPABILITY_UNAV…
+                  |                                      ^
+                16|   return api.planProjectJournal(raw, context);
+                17| }
+            ❯ prepare tests/unit/project-journal-domain.test.ts:25:43
+            ❯ apply tests/unit/project-journal-domain.test.ts:27:15
+            ❯ tests/unit/project-journal-domain.test.ts:186:5
+           
+           ⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/1]⎯
+           
+           
+           
+           
+           1 !== 0
+           
+               + expected - actual
+           
+               -1
+               +0
+           
+               at ParityWorld.<anonymous> (E:\dev\codex\tessera_2\tests\bdd\steps\project-journal-domain.steps.ts:18:40)
+
+12 scenarios (12 failed)
+36 steps (24 passed, 12 failed)
+0m 10.901s (0m 10.849s executing your code)
+[ELIFECYCLE] Command failed with exit code 1.

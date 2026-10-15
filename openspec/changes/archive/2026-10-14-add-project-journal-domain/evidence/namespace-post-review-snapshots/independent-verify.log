@@ -1,0 +1,295 @@
+$ pnpm check:boundaries && pnpm check:specs && pnpm check:phase-gate && pnpm typecheck && pnpm test
+$ node scripts/check-boundaries.mjs
+Architecture boundaries: OK
+$ node scripts/check-specs.mjs
+Specs: OK (22 capabilities)
+$ node scripts/phase-quality-gate.mjs --audit
+MODEL_RECOMMENDATION: implementation=GPT-6 (Codex, frontier model family); test/fix=GPT-6 (Codex, frontier model family); review=GPT-6 (Codex, fresh read-only frontier model family)
+GATE_STATUS: PASS
+$ tsc -p tsconfig.json --noEmit
+$ node --require ./scripts/windows-user-info-shim.cjs ./node_modules/vitest/vitest.mjs run
+
+ RUN  v5.0.4 E:/dev/codex/tessera_2
+
+Error: ERR_PNPM_STORE_DIR_OPEN_OPERATION_LOCK
+
+  × lock the package-manager engine store
+  ╰─▶ Failed to open the store operation lock at "C:\\Users\\NVISEN\\AppData\
+      \Local\\pnpm-store-operation-locks\\all-stores.lock": Access is denied.
+      (os error 5)
+
+ ❯ tests/parity/query-engine.test.ts (1 test | 1 failed) 1430ms
+   × matches a pinned upstream Datascript query over a persisted fixture 1428ms
+Error: ERR_PNPM_STORE_DIR_OPEN_OPERATION_LOCK
+
+  × lock the package-manager engine store
+  ╰─▶ Failed to open the store operation lock at "C:\\Users\\NVISEN\\AppData\
+      \Local\\pnpm-store-operation-locks\\all-stores.lock": Access is denied.
+      (os error 5)
+
+Error: ERR_PNPM_STORE_DIR_OPEN_OPERATION_LOCK
+
+  × lock the package-manager engine store
+  ╰─▶ Failed to open the store operation lock at "C:\\Users\\NVISEN\\AppData\
+      \Local\\pnpm-store-operation-locks\\all-stores.lock": Access is denied.
+      (os error 5)
+
+ ❯ tests/parity/project-journal-composition.test.ts (1 test | 1 failed) 1541ms
+   × CO10 composed subtree movement and multi-entity edit match independently executed pinned native observables 1538ms
+Error: ERR_PNPM_STORE_DIR_OPEN_OPERATION_LOCK
+
+  × lock the package-manager engine store
+  ╰─▶ Failed to open the store operation lock at "C:\\Users\\NVISEN\\AppData\
+      \Local\\pnpm-store-operation-locks\\all-stores.lock": Access is denied.
+      (os error 5)
+
+ ❯ tests/parity/project-journal-identity.test.ts (2 tests | 2 failed) 3047ms
+   × PD02 PD05 pinned native typed-reference uniqueness and unlink baseline executes 1532ms
+   × PD02 PD05 committed pure plans match mapped pinned user UUID text and reference sets 1513ms
+Error: ERR_PNPM_STORE_DIR_OPEN_OPERATION_LOCK
+
+  × lock the package-manager engine store
+  ╰─▶ Failed to open the store operation lock at "C:\\Users\\NVISEN\\AppData\
+      \Local\\pnpm-store-operation-locks\\all-stores.lock": Access is denied.
+      (os error 5)
+
+ ❯ tests/parity/properties-classes.test.ts (1 test | 1 failed) 1473ms
+   × matches the pinned DB graph's property, task, class and journal observables 1467ms
+Error: ERR_PNPM_STORE_DIR_OPEN_OPERATION_LOCK
+
+  × lock the package-manager engine store
+  ╰─▶ Failed to open the store operation lock at "C:\\Users\\NVISEN\\AppData\
+      \Local\\pnpm-store-operation-locks\\all-stores.lock": Access is denied.
+      (os error 5)
+
+ ❯ tests/parity/workspace-navigation-graph.test.ts (1 test | 1 failed) 1407ms
+   × section navigation preserves canonical UUID/content against the pinned DB oracle 1405ms
+Error: ERR_PNPM_STORE_DIR_OPEN_OPERATION_LOCK
+
+  × lock the package-manager engine store
+  ╰─▶ Failed to open the store operation lock at "C:\\Users\\NVISEN\\AppData\
+      \Local\\pnpm-store-operation-locks\\all-stores.lock": Access is denied.
+      (os error 5)
+
+ ❯ tests/parity/tasks-journals.test.ts (1 test | 1 failed) 1537ms
+   × matches pinned DB task and canonical-journal observables 1534ms
+(node:28184) [DEP0190] DeprecationWarning: Passing args to a child process with shell option true can lead to security vulnerabilities, as the arguments are not escaped, only concatenated.
+(Use `node --trace-deprecation ...` to show where the warning was created)
+ ❯ tests/unit/editor-worker.test.ts (1 test | 1 failed) 114ms
+   × reopens acknowledged data after terminating and restarting the actual Node worker 111ms
+Error: ERR_PNPM_STORE_DIR_OPEN_OPERATION_LOCK
+
+  × lock the package-manager engine store
+  ╰─▶ Failed to open the store operation lock at "C:\\Users\\NVISEN\\AppData\
+      \Local\\pnpm-store-operation-locks\\all-stores.lock": Access is denied.
+      (os error 5)
+
+ ❯ tests/parity/parser-references.test.ts (1 test | 1 failed) 1413ms
+   × executes the same parser fixture against the pinned upstream provider 1410ms
+
+⎯⎯⎯⎯⎯⎯⎯ Failed Tests 9 ⎯⎯⎯⎯⎯⎯⎯
+
+ FAIL  tests/parity/parser-references.test.ts > executes the same parser fixture against the pinned upstream provider
+AssertionError: promise rejected "Error: Command failed: E:\Program Files\n… { …(6) }" instead of resolving
+ ❯ tests/parity/parser-references.test.ts:27:156
+
+
+Caused by: Error: Command failed: E:\Program Files\nodejs\node.exe scripts/run-pinned-upstream.mjs -- pnpm --dir deps/graph-parser exec nbb-logseq -cp src script/tessera_parser_oracle.cljs eyJjb250ZW50IjoiLSBbW0FyY2hpdGVjdHVyZV1dIGBbW05vdCBhIHBhZ2VdXWAiLCJmb3JtYXQiOiJtYXJrZG93biJ9
+Error: ERR_PNPM_STORE_DIR_OPEN_OPERATION_LOCK
+
+  × lock the package-manager engine store
+  ╰─▶ Failed to open the store operation lock at "C:\\Users\\NVISEN\\AppData\
+      \Local\\pnpm-store-operation-locks\\all-stores.lock": Access is denied.
+      (os error 5)
+
+
+ ❯ Object.execute tests/parity/parser-references.test.ts:22:18
+ ❯ runParity packages/compatibility-oracle/src/index.ts:128:66
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯
+Serialized Error: { status: 1, signal: null, output: [ null, '', 'Error: ERR_PNPM_STORE_DIR_OPEN_OPERATION_LOCK
+
+  × lock the package-manager engine store
+  ╰─▶ Failed to open the store operation lock at "C:\\Users\\NVISEN\\AppData\
+      \Local\\pnpm-store-operation-locks\\all-stores.lock": Access is denied.
+      (os error 5)
+
+' ], pid: 30288, stdout: '', stderr: 'Error: ERR_PNPM_STORE_DIR_OPEN_OPERATION_LOCK
+
+  × lock the package-manager engine store
+  ╰─▶ Failed to open the store operation lock at "C:\\Users\\NVISEN\\AppData\
+      \Local\\pnpm-store-operation-locks\\all-stores.lock": Access is denied.
+      (os error 5)
+
+' }
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/9]⎯
+
+ FAIL  tests/parity/project-journal-composition.test.ts > CO10 composed subtree movement and multi-entity edit match independently executed pinned native observables
+Error: Command failed: E:\Program Files\nodejs\node.exe scripts/run-pinned-upstream.mjs -- pnpm --dir deps/outliner exec nbb-logseq -cp test;../db/test;E:\dev\codex\tessera_2\tests\fixtures\parity\project-journal-composition -m native-oracle eyJzb3VyY2UiOnsidXVpZCI6IjAwMDAwMDAwLTAwMDAtNDAwMC04MDAwLTAwMDAwMDAwMDEwMSIsInRpdGxlIjoiU291cmNlIn0sInRhcmdldCI6eyJ1dWlkIjoiMDAwMDAwMDAtMDAwMC00MDAwLTgwMDAtMDAwMDAwMDAwMTAzIiwidGl0bGUiOiJUYXJnZXQifSwicm9vdCI6eyJ1dWlkIjoiMDAwMDAwMDAtMDAwMC00MDAwLTgwMDAtMDAwMDAwMDAwMTA1IiwidGl0bGUiOiJSb290IiwiZWRpdGVkIjoiUm9vdCBlZGl0ZWQifSwiY2hpbGQiOnsidXVpZCI6IjAwMDAwMDAwLTAwMDAtNDAwMC04MDAwLTAwMDAwMDAwMDEwNyIsInRpdGxlIjoiQ2hpbGQiLCJlZGl0ZWQiOiJDaGlsZCBlZGl0ZWQifSwic2libGluZyI6eyJ1dWlkIjoiMDAwMDAwMDAtMDAwMC00MDAwLTgwMDAtMDAwMDAwMDAwMTA5IiwidGl0bGUiOiJTaWJsaW5nIn19
+Error: ERR_PNPM_STORE_DIR_OPEN_OPERATION_LOCK
+
+  × lock the package-manager engine store
+  ╰─▶ Failed to open the store operation lock at "C:\\Users\\NVISEN\\AppData\
+      \Local\\pnpm-store-operation-locks\\all-stores.lock": Access is denied.
+      (os error 5)
+
+
+ ❯ tests/parity/project-journal-composition.test.ts:20:18
+     18|   const dir = resolve('tests/fixtures/parity/project-journal-compositi…
+     19|   const fixture = fixtureSchema.parse(JSON.parse(readFileSync(resolve(…
+     20|   const output = execFileSync(process.execPath, ['scripts/run-pinned-u…
+       |                  ^
+     21|     '-cp', ['test', '../db/test', dir].join(delimiter), '-m', 'native-…
+     22|     { encoding: 'utf8', windowsHide: true, env: { ...process.env, PATH…
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[2/9]⎯
+
+ FAIL  tests/parity/project-journal-identity.test.ts > PD02 PD05 pinned native typed-reference uniqueness and unlink baseline executes
+Error: Command failed: E:\Program Files\nodejs\node.exe scripts/run-pinned-upstream.mjs -- pnpm --dir deps/outliner exec nbb-logseq -cp test;../db/test;E:\dev\codex\tessera_2\tests\fixtures\parity\project-journal-identity -m native-oracle eyJldmVudCI6eyJ1dWlkIjoiMjUwMDAwMDAtMDAwMC00MDAwLTgwMDAtMDAwMDAwMDAwMTExIiwidGl0bGUiOiJTaGFyZWQgbm90ZSJ9LCJhIjp7InV1aWQiOiIyNTAwMDAwMC0wMDAwLTQwMDAtODAwMC0wMDAwMDAwMDAxMTIiLCJ0aXRsZSI6IlByb2plY3QgQSJ9LCJiIjp7InV1aWQiOiIyNTAwMDAwMC0wMDAwLTQwMDAtODAwMC0wMDAwMDAwMDAxMTMiLCJ0aXRsZSI6IkluaXRpYXRpdmUgQiJ9LCJib2R5Ijp7InV1aWQiOiIyNTAwMDAwMC0wMDAwLTQwMDAtODAwMC0wMDAwMDAwMDAxMTQiLCJ0aXRsZSI6Ik9yaWdpbmFsIHRleHQifSwibm90ZXNSb290IjoiMjUwMDAwMDAtMDAwMC00MDAwLTgwMDAtMDAwMDAwMDAwMTE1In0=
+Error: ERR_PNPM_STORE_DIR_OPEN_OPERATION_LOCK
+
+  × lock the package-manager engine store
+  ╰─▶ Failed to open the store operation lock at "C:\\Users\\NVISEN\\AppData\
+      \Local\\pnpm-store-operation-locks\\all-stores.lock": Access is denied.
+      (os error 5)
+
+
+ ❯ native tests/parity/project-journal-identity.test.ts:21:18
+     19| function native() {
+     20|   inspectPinnedUpstream(baseline, resolve('.reference/logseq'));
+     21|   const output = execFileSync(process.execPath, ['scripts/run-pinned-u…
+       |                  ^
+     22|     '-cp', ['test', '../db/test', dir].join(delimiter), '-m', 'native-…
+     23|     { encoding: 'utf8', windowsHide: true, env: { ...process.env, PATH…
+ ❯ tests/parity/project-journal-identity.test.ts:28:18
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[3/9]⎯
+
+ FAIL  tests/parity/project-journal-identity.test.ts > PD02 PD05 committed pure plans match mapped pinned user UUID text and reference sets
+Error: Command failed: E:\Program Files\nodejs\node.exe scripts/run-pinned-upstream.mjs -- pnpm --dir deps/outliner exec nbb-logseq -cp test;../db/test;E:\dev\codex\tessera_2\tests\fixtures\parity\project-journal-identity -m native-oracle eyJldmVudCI6eyJ1dWlkIjoiMjUwMDAwMDAtMDAwMC00MDAwLTgwMDAtMDAwMDAwMDAwMTExIiwidGl0bGUiOiJTaGFyZWQgbm90ZSJ9LCJhIjp7InV1aWQiOiIyNTAwMDAwMC0wMDAwLTQwMDAtODAwMC0wMDAwMDAwMDAxMTIiLCJ0aXRsZSI6IlByb2plY3QgQSJ9LCJiIjp7InV1aWQiOiIyNTAwMDAwMC0wMDAwLTQwMDAtODAwMC0wMDAwMDAwMDAxMTMiLCJ0aXRsZSI6IkluaXRpYXRpdmUgQiJ9LCJib2R5Ijp7InV1aWQiOiIyNTAwMDAwMC0wMDAwLTQwMDAtODAwMC0wMDAwMDAwMDAxMTQiLCJ0aXRsZSI6Ik9yaWdpbmFsIHRleHQifSwibm90ZXNSb290IjoiMjUwMDAwMDAtMDAwMC00MDAwLTgwMDAtMDAwMDAwMDAwMTE1In0=
+Error: ERR_PNPM_STORE_DIR_OPEN_OPERATION_LOCK
+
+  × lock the package-manager engine store
+  ╰─▶ Failed to open the store operation lock at "C:\\Users\\NVISEN\\AppData\
+      \Local\\pnpm-store-operation-locks\\all-stores.lock": Access is denied.
+      (os error 5)
+
+
+ ❯ native tests/parity/project-journal-identity.test.ts:21:18
+     19| function native() {
+     20|   inspectPinnedUpstream(baseline, resolve('.reference/logseq'));
+     21|   const output = execFileSync(process.execPath, ['scripts/run-pinned-u…
+       |                  ^
+     22|     '-cp', ['test', '../db/test', dir].join(delimiter), '-m', 'native-…
+     23|     { encoding: 'utf8', windowsHide: true, env: { ...process.env, PATH…
+ ❯ tests/parity/project-journal-identity.test.ts:35:21
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[4/9]⎯
+
+ FAIL  tests/parity/properties-classes.test.ts > matches the pinned DB graph's property, task, class and journal observables
+Error: Command failed: E:\Program Files\nodejs\node.exe scripts/run-pinned-upstream.mjs -- pnpm --dir deps/db exec nbb-logseq -cp test:script script/tessera_phase04_oracle.cljs
+Error: ERR_PNPM_STORE_DIR_OPEN_OPERATION_LOCK
+
+  × lock the package-manager engine store
+  ╰─▶ Failed to open the store operation lock at "C:\\Users\\NVISEN\\AppData\
+      \Local\\pnpm-store-operation-locks\\all-stores.lock": Access is denied.
+      (os error 5)
+
+
+ ❯ upstream tests/parity/properties-classes.test.ts:39:18
+
+ ❯ tests/parity/properties-classes.test.ts:44:46
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[5/9]⎯
+
+ FAIL  tests/parity/query-engine.test.ts > matches a pinned upstream Datascript query over a persisted fixture
+AssertionError: promise rejected "Error: Command failed: E:\Program Files\n… { …(6) }" instead of resolving
+ ❯ tests/parity/query-engine.test.ts:36:68
+     34| } };
+     35| it("matches a pinned upstream Datascript query over a persisted fixtur…
+     36|   await expect(runParity(baseline, scenario, candidate, reference)).re…
+       |                                                                    ^
+     37| }, 30_000);
+     38|
+
+Caused by: Error: Command failed: E:\Program Files\nodejs\node.exe scripts/run-pinned-upstream.mjs -- pnpm --dir deps/db exec nbb-logseq -cp src;../outliner/src;script script/create_graph.cljs C:\Users\NVISEN\AppData\Local\Temp\tessera-query-oracle-2nbX0R\graph.sqlite E:\dev\codex\tessera_2\tests\fixtures\parity\query\basic.edn
+Error: ERR_PNPM_STORE_DIR_OPEN_OPERATION_LOCK
+
+  × lock the package-manager engine store
+  ╰─▶ Failed to open the store operation lock at "C:\\Users\\NVISEN\\AppData\
+      \Local\\pnpm-store-operation-locks\\all-stores.lock": Access is denied.
+      (os error 5)
+
+
+ ❯ upstreamCommand tests/parity/query-engine.test.ts:21:10
+ ❯ Object.execute tests/parity/query-engine.test.ts:31:3
+ ❯ runParity packages/compatibility-oracle/src/index.ts:128:66
+ ❯ tests/parity/query-engine.test.ts:36:3
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯
+Serialized Error: { status: 1, signal: null, output: [ null, '', 'Error: ERR_PNPM_STORE_DIR_OPEN_OPERATION_LOCK
+
+  × lock the package-manager engine store
+  ╰─▶ Failed to open the store operation lock at "C:\\Users\\NVISEN\\AppData\
+      \Local\\pnpm-store-operation-locks\\all-stores.lock": Access is denied.
+      (os error 5)
+
+' ], pid: 31564, stdout: '', stderr: 'Error: ERR_PNPM_STORE_DIR_OPEN_OPERATION_LOCK
+
+  × lock the package-manager engine store
+  ╰─▶ Failed to open the store operation lock at "C:\\Users\\NVISEN\\AppData\
+      \Local\\pnpm-store-operation-locks\\all-stores.lock": Access is denied.
+      (os error 5)
+
+' }
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[6/9]⎯
+
+ FAIL  tests/parity/tasks-journals.test.ts > matches pinned DB task and canonical-journal observables
+Error: Command failed: E:\Program Files\nodejs\node.exe scripts/run-pinned-upstream.mjs -- pnpm --dir deps/db exec nbb-logseq -cp test:script script/tessera_phase04_oracle.cljs
+Error: ERR_PNPM_STORE_DIR_OPEN_OPERATION_LOCK
+
+  × lock the package-manager engine store
+  ╰─▶ Failed to open the store operation lock at "C:\\Users\\NVISEN\\AppData\
+      \Local\\pnpm-store-operation-locks\\all-stores.lock": Access is denied.
+      (os error 5)
+
+
+ ❯ upstream tests/parity/tasks-journals.test.ts:30:18
+
+ ❯ tests/parity/tasks-journals.test.ts:36:46
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[7/9]⎯
+
+ FAIL  tests/parity/workspace-navigation-graph.test.ts > section navigation preserves canonical UUID/content against the pinned DB oracle
+Error: Command failed: E:\Program Files\nodejs\node.exe scripts/run-pinned-upstream.mjs -- pnpm --dir deps/db exec nbb-logseq -cp test;script;C:\Users\NVISEN\AppData\Local\Temp\tessera-workspace-oracle-JIROmo -m workspace-oracle eyJwYWdlIjp7InV1aWQiOiIwMDAwMDAwMC0wMDAwLTQwMDAtODAwMC0wMDAwMDAwMDAxMDEiLCJ0aXRsZSI6IldvcmtzcGFjZSBwYXJpdHkifSwiYmxvY2siOnsidXVpZCI6IjAwMDAwMDAwLTAwMDAtNDAwMC04MDAwLTAwMDAwMDAwMDEwMyIsInRpdGxlIjoiQ2Fub25pY2FsIG5vdGUifX0=
+Error: ERR_PNPM_STORE_DIR_OPEN_OPERATION_LOCK
+
+  × lock the package-manager engine store
+  ╰─▶ Failed to open the store operation lock at "C:\\Users\\NVISEN\\AppData\
+      \Local\\pnpm-store-operation-locks\\all-stores.lock": Access is denied.
+      (os error 5)
+
+
+ ❯ tests/parity/workspace-navigation-graph.test.ts:33:18
+
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[8/9]⎯
+
+ FAIL  tests/unit/editor-worker.test.ts > reopens acknowledged data after terminating and restarting the actual Node worker
+SystemError: A system error occurred: uv_os_get_passwd returned ENOMEM (not enough memory)
+ ❯ node_modules/.pnpm/tsx@4.23.15/node_modules/tsx/dist/temporary-directory-Du7LpLp9.mjs:1:659
+ ❯ [eval1]:1:22
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[9/9]⎯
+
+
+ Test Files  8 failed | 116 passed (124)
+      Tests  9 failed | 529 passed (538)
+   Start at  21:15:34
+   Duration  25.54s (tests 73%, import 24%, worker 1%, transform 1%)
+
+    Isolate  124 workers spawned · ~215ms startup each (spawn + environment, per file)
+             at least ~6.44s faster with isolate: false — reuses workers across files instead of one per file
+
+[ELIFECYCLE] Test failed. See above for more details.
+[ELIFECYCLE] Command failed with exit code 1.

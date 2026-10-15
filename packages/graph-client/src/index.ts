@@ -1,5 +1,6 @@
 import type { ChildMembership, GraphId, GraphNode, Revision, UUID } from "@tessera-ts/domain";
 export * from './editor-client.js';
+export * from './workspace-context.js';
 export * from './browser-client.js';
 
 export interface RenderDeltaInput {

@@ -1,0 +1,128 @@
+{
+  "gateStatus": "FAIL",
+  "reviewerContext": "fresh-read-only",
+  "reviewerModel": "GPT-6 (Codex, fresh read-only frontier model family; precise serving identifier unavailable)",
+  "implementationModel": "GPT-6 (Codex, frontier model family)",
+  "changeName": "add-project-tree-and-shared-journal",
+  "phase": "02",
+  "reviewSession": "/root/project_journal_pre",
+  "reviewedAt": "2026-10-14T15:45:36.6759248Z",
+  "preconditions": [
+    "Selected active change and phase 02 scope read from CURRENT_PHASE.md; production restricted to outliner index.ts.",
+    "Frozen baseline ff007f57ceb98d8781077014dafb220474541412 equals HEAD; Logseq pin be800f171172c259d4dd942346e4d247a0783738 retained.",
+    "Implementation, test/fix and review identities honestly record GPT-6 Codex frontier family; precise serving identifier unavailable.",
+    "Fresh context inspected plan, relevant specs, actual runtime/outliner source, admission logs and tests without implementation edits.",
+    "Strict OpenSpec validation and safe machine audit reproduced PASS.",
+    "Admission unit and two BDD scenarios reproduced expected runtime-capability RED; checkpoint GREEN/POST eligibility remains unsatisfied.",
+    "All 190 predecessor SHA-256 entries matched; predecessor artifacts were not altered."
+  ],
+  "findings": [
+    {
+      "id": "PRE-01",
+      "severity": "blocking",
+      "title": "Runtime RED cannot become GREEN in outliner-only scope",
+      "repair": "Explicitly repair checkpoint/test ownership while preserving current assertions and logs; no test exclusion, expected-value weakening or implicit later scope."
+    },
+    {
+      "id": "PRE-02",
+      "severity": "blocking",
+      "title": "Structural interface and matching composition/history RED not admitted",
+      "repair": "Finalize trusted public interface, structural BDD/contracts and property plan; verify rollback, operationId, mixed history, retained system facts, conflict refusal and failed inverse preserving stacks."
+    },
+    {
+      "id": "PRE-03",
+      "severity": "blocking",
+      "title": "Claimed structural parity uses non-upstream test doubles",
+      "repair": "Admit exact native pinned structural oracle test/fixture/runner paths and independent normalization; keep old test-double qualification."
+    },
+    {
+      "id": "PRE-04",
+      "severity": "blocking",
+      "title": "Intermediate POST conflicts with active feature archive eligibility",
+      "repair": "Repair independently complete change lifecycle and separate handoffs so each required POST has truthful eligibility without altering the gate."
+    }
+  ],
+  "verification": [
+    {
+      "command": "pnpm exec openspec validate add-project-tree-and-shared-journal --strict",
+      "exitCode": 0,
+      "status": "PASS"
+    },
+    {
+      "command": "pnpm check:phase-gate",
+      "exitCode": 0,
+      "status": "PASS",
+      "qualification": "Safe audit only, not PRE approval"
+    },
+    {
+      "command": "pnpm test tests/unit/project-journal-atomicity.test.ts",
+      "exitCode": 1,
+      "status": "EXPECTED RED",
+      "selectedTests": 1,
+      "failedTests": 1
+    },
+    {
+      "command": "pnpm test:bdd --tags '@project-journals and @admission'",
+      "exitCode": 1,
+      "status": "EXPECTED RED",
+      "selectedScenarios": 2,
+      "failedScenarios": 2,
+      "undefinedSteps": 0
+    }
+  ],
+  "predecessorPreservation": {
+    "artifactCount": 190,
+    "mismatches": []
+  },
+  "productionAllowed": false,
+  "archiveAllowed": false,
+  "nextPhaseAllowed": false,
+  "recommendation": "The proposed prerequisite-carrier split is reasonable in principle, but is not approved scope or PRE PASS; exact repaired artifacts and a fresh PRE remain required.",
+  "reviewedArtifacts": {
+    "AGENTS.md": "89d7cf8afbbe3541d4bb03373014855955a1717d8a89b2a483bc358a109d4201",
+    "docs/IMPLEMENTATION-ROADMAP.md": "1451f2c6a954276c709307eadce77a0a63104c7aa51a4e5e01c7739949e13531",
+    "docs/PHASE-QUALITY-GATES.md": "c8a262c4fe0f153ccfc80c01e15dc755d1c7a38c843d761599a14d1488222aa2",
+    "docs/workflow-models.md": "236481daa18004f2f7bdea7a4185f58b31c73b43439ac75abdae573645412dfb",
+    "docs/phase-control/CURRENT_PHASE.md": "0721c379d7b72fd356765dbdbe9e0022ffd61487803e0c243aed5b046f0b68bc",
+    "upstream/baseline.json": "59630cd9ee34ed05ba897a41c887c8d3f40ab08e0e33e05cb3c8e3331f44a4d8",
+    "openspec/specs/outliner/spec.md": "1975361e65d7c9515d0818955a2ee1d3d9a1f5d43eb8de2cfe7cb04cff8de3e4",
+    "openspec/specs/transaction-engine/spec.md": "1158569273e63e66ae92f05b1d84b32b305817775390cc6bd09b21308738904e",
+    "openspec/specs/graph-data-model/spec.md": "6393f81c7e661e18ff976e360c1c800d89a3c387020a3e59dd9438bbdd35504e",
+    "openspec/specs/properties-classes/spec.md": "63cb4be1705dfbf183b8c88875751fb338e0782f5f3089cc3580044d72dbf6f9",
+    "openspec/specs/tasks-journals/spec.md": "06502543d664ab19d2584eb1208c5934f52dd4ee5d5b16bd4076a28f1cc7679c",
+    "openspec/specs/render-subscriptions/spec.md": "8d87839a1417ce03626fd9f670e5f9a193501ba3794ccf495500687cbde5b74f",
+    "openspec/specs/query-engine/spec.md": "056fbed7ee6a88f962c0c0a7544897eedbc31515308d5c0b7a26ac8f067af612",
+    "openspec/specs/runtime-persistence/spec.md": "2e9c6130e475c2f6c66cc1af5a61a3080a9b785762cda35781cca203df5eaec1",
+    "packages/outliner/src/index.ts": "9fd059491c0fe80d8c3c2065cc139011cd72c89c4b24fb4fc598bd92660434bc",
+    "packages/graph-worker/src/editor-runtime.ts": "b2a886397d3cce4d8b49214e001c71fdcf4236337690d97a34a60f38590f0744",
+    "packages/graph-worker/src/query-service.ts": "2b3a36ebd175dec9de30e2f6be6314e1c8bc50a6ca00135643693a1e9e0dca62",
+    "packages/domain/src/editor-protocol.ts": "b80a08906c164dbb335c0cf9518775f9fb9e16829f0feb72269097446e6d09b6",
+    "package.json": "53c1094f8975addb99a02fde922060d2d50f6b422e88100d9405c7ffc56af788",
+    "vitest.config.ts": "4f25fd77effa08e9dd4ede787e865ff5c4c6f23ed0b2cee1182ce92388a43d65",
+    "cucumber.mjs": "171e5a5b00eea27782cecdbf07d8793e672f21d0768324e8d2b1d5f42728cd13",
+    "scripts/phase-quality-gate.mjs": "15df525bed002a275eaf02124bc6958aa39619c9fe596130dc91b651d1cabe6c",
+    "tests/unit/project-journal-atomicity.test.ts": "22474b375fa58a1979ad6cefd0b1953f2cad81e0ae78543c75c46bec14f92228",
+    "tests/bdd/features/project-journals.feature": "4ce44ae6ade1af0099edfe7790fb6a46a2cdbaad41193731edf6e1fb116b1fa9",
+    "tests/bdd/steps/project-journals.steps.ts": "d04d1dcc2e41231185fb66ba3267186d9914be4e03418862007085b121d6abf4",
+    "tests/parity/outliner.test.ts": "b0aea1c0f75dbcf54f7ae83a11bc664f963ba77ab3cb9e8e6813706c499feff1",
+    "tests/parity/transaction-engine.test.ts": "36af250e530d378378413a92f8112d2db6b196661343e728484df523682e7a73",
+    "tests/parity/workspace-navigation-graph.test.ts": "fe460601f5030e311cec14c76c0f1881d39cbc598233f2250501c48427a933e9",
+    "openspec/changes/add-project-tree-and-shared-journal/proposal.md": "ab5d349ebe56d4523ba7f49254fd0aa3d5cf1ebb8223893778d6f78ac4f1c26f",
+    "openspec/changes/add-project-tree-and-shared-journal/design.md": "1ddcfcdef2a38145ab89dfa94a70d09956db1960806d5c1adf8c9ab19c8c1cc6",
+    "openspec/changes/add-project-tree-and-shared-journal/tasks.md": "d3b613b927a7f7ad53564563926d401afb368002530305e06b569d98606a0ea2",
+    "openspec/changes/add-project-tree-and-shared-journal/tdd.md": "ff19531f779b77f48685207d2a6143a28e768c06305dacd8e22eb431185d67b5",
+    "openspec/changes/add-project-tree-and-shared-journal/specs/project-journals/spec.md": "faf76f5d24e701cd0a454385481cb299871f99a7c8aef79aacd043a646967d78",
+    "openspec/changes/add-project-tree-and-shared-journal/bdd/project-journals.feature": "4ce44ae6ade1af0099edfe7790fb6a46a2cdbaad41193731edf6e1fb116b1fa9",
+    "openspec/changes/add-project-tree-and-shared-journal/planning-validation.json": "029dc7244de502d71dd2b630f5f6fd994d15a0ad2314f22ecb1dbd27230d6885",
+    "openspec/changes/add-project-tree-and-shared-journal/evidence/handoff.md": "57dc19a13c08c4f3beb6933544200a7b64c1bff806c02b3bcfd89da168972dc3",
+    "openspec/changes/add-project-tree-and-shared-journal/evidence/handoff-baseline.json": "9c6f912fbf58eb23abd50c319e315ffdaa20275e56b1c3401346611fca6c15c0",
+    "openspec/changes/add-project-tree-and-shared-journal/evidence/pre-review-request.md": "003a83a57948e2366900f0d062bfe6185cb17766902f61fb2df66acc51430358",
+    "openspec/changes/add-project-tree-and-shared-journal/evidence/admission-checks.json": "81f840cbb085cf2b6d2ed8ae061f6b6048ecaa20d25f10c7c1d45e6a7ac6b203",
+    "openspec/changes/add-project-tree-and-shared-journal/evidence/admission-atomicity-red.log": "363fb1261b4e90224f9419f1b2f52aca4ea09aaf9499f6ef8872b76a15c8dcf2",
+    "openspec/changes/add-project-tree-and-shared-journal/evidence/admission-bdd-red.log": "17daec41c7f94047e4544555cd48e4237cf83530adc35dd5e6c4f6be8c823d91",
+    "openspec/changes/add-project-tree-and-shared-journal/evidence/predecessor-artifacts.json": "11eb60e2837e6116242830dfd7bef43224baefaadc199102348b1223d58f86e4",
+    "openspec/changes/add-project-tree-and-shared-journal/evidence/predecessor-control.md": "855da4e1f9899082033f1c02eabf1233e8ea7f7b4a400cf1b4d07bead26157d6",
+    "openspec/changes/add-project-tree-and-shared-journal/evidence/plan-repair-proposal.md": "c0b22c9bc986285281d44edfa4c90117fcb49ad9245ec70c0c58a2e98500dca9",
+    "openspec/changes/add-project-tree-and-shared-journal/evidence/pre-review.md": "a9d4ee394fb0b01d288122d351294d8d2545f4937b8f47428165f05cbe97a4d4"
+  }
+}

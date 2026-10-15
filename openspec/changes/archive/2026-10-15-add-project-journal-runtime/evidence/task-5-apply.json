@@ -1,0 +1,88 @@
+{
+  "changeName": "add-project-journal-runtime",
+  "changeDir": "E:\\dev\\codex\\tessera_2\\openspec\\changes\\add-project-journal-runtime",
+  "schemaName": "spec-driven",
+  "contextFiles": {
+    "proposal": [
+      "E:\\dev\\codex\\tessera_2\\openspec\\changes\\add-project-journal-runtime\\proposal.md"
+    ],
+    "specs": [
+      "E:\\dev\\codex\\tessera_2\\openspec\\changes\\add-project-journal-runtime\\specs\\project-journal-runtime\\spec.md"
+    ],
+    "design": [
+      "E:\\dev\\codex\\tessera_2\\openspec\\changes\\add-project-journal-runtime\\design.md"
+    ],
+    "tasks": [
+      "E:\\dev\\codex\\tessera_2\\openspec\\changes\\add-project-journal-runtime\\tasks.md"
+    ]
+  },
+  "progress": {
+    "total": 10,
+    "complete": 5,
+    "remaining": 5
+  },
+  "tasks": [
+    {
+      "id": "1",
+      "description": "1.1 Freeze exact handoff/scope, preserve originals and obtain fresh planning review; write BDD/tests and honest RED, then fresh PRE/machine PRE before production. Verify: `pnpm exec openspec validate add-project-journal-runtime --strict`, `pnpm test tests/unit/workspace-identity-runtime.test.ts tests/unit/project-journal-atomicity.test.ts`, `pnpm phase:pre`.",
+      "done": true
+    },
+    {
+      "id": "2",
+      "description": "2.1 Add real-driver equivalence/rollback and adoption contracts, then extract existing EAV core into Node/OPFS ports without changing schema/transaction semantics. Verify: `pnpm test tests/unit/browser-graph-adapter.test.ts tests/unit/transaction-engine.test.ts tests/unit/graph-db-recovery.test.ts tests/unit/graph-db-migrations.test.ts tests/unit/graph-db-foundation.test.ts`, `pnpm test:parity`.",
+      "done": true
+    },
+    {
+      "id": "3",
+      "description": "2.2 Add identity/reopen/copy/conflict RED, implement real readiness initialization and only frozen old readiness setup exceptions. Verify: `pnpm test tests/unit/workspace-identity-runtime.test.ts tests/unit/editor-runtime.test.ts tests/unit/journal-runtime.test.ts tests/unit/editor-worker.test.ts tests/unit/desktop-host.test.ts`.",
+      "done": true
+    },
+    {
+      "id": "4",
+      "description": "3.1 Restore capture assertions with approved wire; add atomic/replay/reversal/restart/inline-topic/task and failure contracts before integrating closed domain/composition on sole queue. Verify: `pnpm test tests/unit/project-journal-runtime.test.ts tests/unit/project-journal-atomicity.test.ts`, `pnpm test tests/parity/project-journal-runtime.test.ts`.",
+      "done": true
+    },
+    {
+      "id": "5",
+      "description": "3.2 Add protected-root/generic-bypass/global-inverse-conflict RED and feature candidate validation without changing closed composition/domain. Verify: `pnpm test tests/unit/project-journal-atomicity.test.ts tests/unit/project-journal-runtime.test.ts`.",
+      "done": true
+    },
+    {
+      "id": "6",
+      "description": "3.3 Add coherent bounded Datalog projections, direct/rollup/date-role/legacy contracts and invariants. Verify: `pnpm test tests/unit/project-journal-query.test.ts tests/property/workspace-journal-invariants.test.ts tests/unit/editor-query.test.ts`, `pnpm test tests/parity/query-engine.test.ts`.",
+      "done": false
+    },
+    {
+      "id": "7",
+      "description": "4.1 Add strict portable protocol and Node/browser/HTTP/desktop adapters on existing trust boundaries; validate equal-revision tuples and publish once. Verify: `pnpm test tests/unit/workspace-protocol.test.ts tests/unit/workspace-client-context.test.ts tests/unit/desktop-host.test.ts`, `pnpm test:e2e tests/e2e/browser-worker.spec.ts tests/e2e/project-journal-worker.spec.ts`, `pnpm build:desktop`.",
+      "done": false
+    },
+    {
+      "id": "8",
+      "description": "4.2 Add bounded pending-intent/ACK/foreign/reversed/storage RED and codecs/ports; preserve latest rich draft once and old session roundtrips. Verify: `pnpm test tests/unit/capture-intent-codec.test.ts tests/property/capture-intent-invariants.test.ts tests/unit/session-codec.test.ts`.",
+      "done": false
+    },
+    {
+      "id": "9",
+      "description": "5.1 Bind and run own PR01–PR13 runtime-carrier contracts without undefined/zero-test substitutions, preserving all original60/71 examples as pending full UI acceptance. Verify: `pnpm test:bdd --tags '@project-journals and @runtime-carrier'`.",
+      "done": false
+    },
+    {
+      "id": "10",
+      "description": "5.2 Verify real-file/browser ownership/reopen, retained desktop behavior, full native parity, serial full verify and own OpenSpec Verify readiness for independent POST; update the admitted architecture decision only when implemented and verified. Verify: `pnpm test:parity`, `pnpm verify`, `pnpm test:desktop tests/desktop/client.spec.ts tests/desktop/cross-shell.spec.ts`, `pnpm exec openspec validate --all --strict`, `pnpm check:phase-gate`.",
+      "done": false
+    }
+  ],
+  "taskTrackingConfigured": true,
+  "state": "ready",
+  "instruction": "Read context files, work through pending tasks, mark complete as you go.\nPause if you hit blockers or need clarification.",
+  "context": "Product: TypeScript behavioral reimplementation of current Logseq DB-first behavior.\nLanguage: specifications and design notes may be written in Russian; identifiers and source code use English.\nRuntime: Node.js >=22.20.0, TypeScript 5.9 strict ESM, pnpm.\nArchitecture: the graph worker is the sole mutable graph authority. UI/CLI/plugins/sync use semantic commands.\nPersistence: SQLite is authoritative local persistence; search/client-op stores are rebuildable.\nIdentity: UUID is public identity; numeric SQLite ids are internal.\nUI: React renderer consumes immutable snapshots and revision-aware render deltas.\nTesting: Gherkin/Cucumber for BDD, Vitest for TDD, fast-check for invariants, Playwright for UI, differential tests against a pinned Logseq baseline.\nCompatibility: preserve observable Logseq behavior, query semantics, import/export semantics, plugin-facing contracts, and sync ordering. Do not transliterate upstream source.\nLegal/clean-room: source may be studied to specify behavior, but implementation must be independently authored.\n",
+  "operationGuidance": [
+    "Never bypass a failing compatibility test with a hardcoded fixture-only path.",
+    "Run the narrowest tests after each red/green cycle, then run pnpm verify before completion."
+  ],
+  "root": {
+    "path": "E:\\dev\\codex\\tessera_2",
+    "source": "nearest"
+  }
+}

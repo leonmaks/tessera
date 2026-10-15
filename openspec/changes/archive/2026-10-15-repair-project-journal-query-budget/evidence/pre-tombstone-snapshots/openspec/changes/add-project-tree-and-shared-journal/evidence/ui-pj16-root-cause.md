@@ -1,0 +1,9 @@
+# PJ16 fixture ordering and request attribution repair
+
+The fresh repaired PRE is preserved byte-exact as `ui-pre-repaired-fixture-fail.json`, SHA c64cb5f758aa08763a9bc8a242674cab2f37fb4bc1a5105bd67f0f1bb4dfd5ca. Root independently recomputed all2434 fingerprints before any source edit. Prior initial FAIL, both reviewers' markdown and snapshots remain unchanged.
+
+Root-cause analysis: releasing the first held creation before the awaited timeOrigin read allowed a correct matching ACK to clear the session intent before reload. A request array without document attribution could then accept an earlier retry as recovery. This is a scheduling flaw in the newly authored fixture, not a save contract defect; production has not been edited.
+
+The original request now remains held through actual document replacement, deliberate beforeunload acceptance and shell readiness. A finally releases the abandoned request for cleanup; an observed failed held request never receives a synthesized ACK or graph execution. Only PJ16 installs a test-only fetch header with a random per-document epoch. The payload, O/G/R and command are untouched. Actual browser request observations retain that epoch separately from payload. The final assertion requires an actual new-document request with identical persisted O/G/semantic command; previous identity/kind/sole-owner/rich-draft assertions remain intact. No sleeps, fabricated replays, coordinator bypass, changed production, old assertion removal, seed or timeout changes.
+
+Typecheck `ui-pj16-typecheck.log` actual EXIT0. Full71/421 binding dry-run is only binding evidence. Admission remains expected behavioral RED until production; fresh independent PRE and actual machine PRE remain mandatory. Closed prerequisite preservation and original feature bytes remain mandatory.

@@ -1,0 +1,195 @@
+diff --git a/tests/bdd/steps/electron-desktop.steps.ts b/tests/bdd/steps/electron-desktop.steps.ts
+index e524537..a4b3268 100644
+--- a/tests/bdd/steps/electron-desktop.steps.ts
++++ b/tests/bdd/steps/electron-desktop.steps.ts
+@@ -8,7 +8,7 @@ import { execFileSync, spawnSync } from 'node:child_process';
+ import { createRequire } from 'node:module';
+ import { startEditorHost } from '../../../packages/desktop-cli-runtime/src/editor-host.js';
+ import { closeAfterFlush, trustedRenderer } from '../../../packages/desktop-cli-runtime/src/desktop-policy.js';
+-interface DesktopWorld { host: Awaited<ReturnType<typeof startEditorHost>>; second?: Awaited<ReturnType<typeof startEditorHost>>; path: string; saved: boolean; allowed: boolean; status: number }
++interface DesktopWorld { host: Awaited<ReturnType<typeof startEditorHost>>; second?: Awaited<ReturnType<typeof startEditorHost>>; path: string; saved: boolean; allowed: boolean; status: number; readyRevision: number }
+ let built = false;
+ Given('the built Electron desktop client', { timeout: 120000 }, function () {
+   if (built) return;
+@@ -23,13 +23,13 @@ When('the native desktop scenario {string} runs', { timeout: 120000 }, function
+   assert.equal(run.status, 0, `${run.stdout}\n${run.stderr}`); this.allowed = true;
+ });
+ Then('its observable desktop contract passes', function (this: DesktopWorld) { assert.equal(this.allowed, true); });
+-Given('an isolated desktop graph host', async function (this: DesktopWorld) { this.path = join(mkdtempSync(join(tmpdir(), 'tessera-bdd-desktop-')), 'graph.sqlite'); this.host = await startEditorHost({ path: this.path }); });
+-When('a desktop page is saved and the host restarts', async function (this: DesktopWorld) { await this.host.request({ operationId: randomUUID(), revision: 0, command: { kind: 'page.create', title: 'Desktop notes' } }); await this.host.close(); this.host = await startEditorHost({ path: this.path }); });
++Given('an isolated desktop graph host', async function (this: DesktopWorld) { this.path = join(mkdtempSync(join(tmpdir(), 'tessera-bdd-desktop-')), 'graph.sqlite'); this.host = await startEditorHost({ path: this.path }); this.readyRevision = (await this.host.request(null)).snapshot.revision; assert.equal(this.readyRevision, 1); });
++When('a desktop page is saved and the host restarts', async function (this: DesktopWorld) { await this.host.request({ operationId: randomUUID(), revision: this.readyRevision, command: { kind: 'page.create', title: 'Desktop notes' } }); await this.host.close(); this.host = await startEditorHost({ path: this.path }); });
+ Then('the desktop page remains persisted', async function (this: DesktopWorld) { assert.equal((await this.host.request(null)).snapshot.pages[0]?.content, 'Desktop notes'); });
+ When('another desktop client opens the same graph', async function (this: DesktopWorld) { this.second = await startEditorHost({ path: this.path }); });
+ Then('the original writer remains the only owner', function (this: DesktopWorld) { assert.equal(this.host.owned, true); assert.equal(this.second?.owned, false); assert.equal(this.second.endpoint, this.host.endpoint); });
+ When('an unauthenticated caller requests the graph', async function (this: DesktopWorld) { this.status = (await fetch(this.host.endpoint, { method: 'POST', body: 'null' })).status; });
+-Then('the desktop request is rejected without changing revision', async function (this: DesktopWorld) { assert.equal(this.status, 403); assert.equal((await this.host.request(null)).snapshot.revision, 0); });
++Then('the desktop request is rejected without changing revision', async function (this: DesktopWorld) { assert.equal(this.status, 403); assert.equal((await this.host.request(null)).snapshot.revision, this.readyRevision); });
+ Given('a close flush outcome of {string}', function (this: DesktopWorld, saved: string) { this.saved = saved === 'true'; });
+ When('the flush outcome is evaluated for closing', function (this: DesktopWorld) { this.allowed = closeAfterFlush(this.saved); });
+ Then('desktop closing is {string}', function (this: DesktopWorld, allowed: string) { assert.equal(this.allowed, allowed === 'true'); });
+diff --git a/tests/bdd/steps/working-editor.steps.ts b/tests/bdd/steps/working-editor.steps.ts
+index f3f486c..4446d65 100644
+--- a/tests/bdd/steps/working-editor.steps.ts
++++ b/tests/bdd/steps/working-editor.steps.ts
+@@ -10,7 +10,7 @@ interface EditorWorld { runtime?: ReturnType<typeof createEditorRuntime>; path?:
+ Given('a local editor graph with a page and a block', async function (this: EditorWorld) {
+   this.path = join(mkdtempSync(join(tmpdir(), 'tessera-bdd-')), 'graph.sqlite');
+   this.runtime = createEditorRuntime(this.path);
+-  const page = await this.runtime.execute({ operationId: randomUUID(), revision: 0, command: { kind: 'page.create', title: 'Notes' } });
++  const page = await this.runtime.execute({ operationId: randomUUID(), revision: (await this.runtime.read()).revision, command: { kind: 'page.create', title: 'Notes' } });
+   const block = await this.runtime.execute({ operationId: randomUUID(), revision: page.snapshot.revision, command: { kind: 'block.insert', parent: page.focus, content: '' } });
+   assert.ok(block.focus); this.block = block.focus;
+ });
+diff --git a/tests/desktop/client.spec.ts b/tests/desktop/client.spec.ts
+index 2224846..ab0b477 100644
+--- a/tests/desktop/client.spec.ts
++++ b/tests/desktop/client.spec.ts
+@@ -242,7 +242,7 @@ test('ownership: second process activates original instance without another writ
+ test('ownership: explicit existing graph reuses host and does not replace or terminate it', async () => {
+   const profile = mkdtempSync(join(tmpdir(), 'tessera-existing-'));
+   const host = await startEditorHost({ path: join(profile, 'existing.sqlite') });
+-  const saved = await host.request({ operationId: randomUUID(), revision: 0, command: { kind: 'page.create', title: 'Existing web graph' } });
++  const saved = await host.request({ operationId: randomUUID(), revision: (await host.request(null)).snapshot.revision, command: { kind: 'page.create', title: 'Existing web graph' } });
+   const app = await launchApp(join(profile, 'desktop'), { TESSERA_GRAPH_PATH: host.path });
+   try {
+     // add-journal-and-pages-navigation (2.7): a cold start at index.html is a listing screen instead of
+diff --git a/tests/e2e/browser-worker.spec.ts b/tests/e2e/browser-worker.spec.ts
+index afc7133..b6af318 100644
+--- a/tests/e2e/browser-worker.spec.ts
++++ b/tests/e2e/browser-worker.spec.ts
+@@ -20,17 +20,21 @@ test("@phase-06 browser worker applies the shared page-create semantic command o
+   await page.goto("/");
+   const result = await page.evaluate(async () => {
+     const worker = new Worker("/src/browser-sqlite.worker.ts", { type: "module" });
+-    const request = (id: string, graphName: string, command: unknown) => new Promise<unknown>((resolve, reject) => {
++    const request = (id: string, graphName: string, payload: Record<string, unknown>) => new Promise<unknown>((resolve, reject) => {
+       const timeout = setTimeout(() => reject(new Error("browser worker timeout")), 15_000);
+       const listener = (event: MessageEvent) => { if (event.data?.id !== id) return; clearTimeout(timeout); worker.removeEventListener("message", listener); resolve(event.data); };
+       worker.addEventListener("message", listener);
+-      worker.postMessage({ id, graphName, command });
++      worker.postMessage({ id, graphName, ...payload });
+     });
+     const graphName = `semantic-${crypto.randomUUID()}`;
+-    try { return [await request("one", graphName, { kind: "page.create", title: "Notes" }), await request("two", graphName, { kind: "page.create", title: "notes" })]; }
++    try {
++      const ready = await request("ready", graphName, { query: { name: "workspace.identity", input: {} } }) as { result: { revision: number } };
++      return { readyRevision: ready.result.revision, replies: [await request("one", graphName, { command: { kind: "page.create", title: "Notes" } }), await request("two", graphName, { command: { kind: "page.create", title: "notes" } })] };
++    }
+     finally { worker.terminate(); }
+   });
+-  expect(result).toEqual([expect.objectContaining({ id: "one", ok: true, created: true, revision: 1, rawHandleExposed: false }), expect.objectContaining({ id: "two", ok: true, created: false, revision: 1, rawHandleExposed: false })]);
++  expect(result.readyRevision).toBe(1);
++  expect(result.replies).toEqual([expect.objectContaining({ id: "one", ok: true, created: true, revision: result.readyRevision + 1, rawHandleExposed: false }), expect.objectContaining({ id: "two", ok: true, created: false, revision: result.readyRevision + 1, rawHandleExposed: false })]);
+   const node = await page.evaluate(async () => {
+     const invoke = async (payload: unknown) => {
+       const response = await fetch("/local/editor", { method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify(payload) });
+diff --git a/tests/unit/desktop-host.test.ts b/tests/unit/desktop-host.test.ts
+index 7a0d9f1..7d0bce6 100644
+--- a/tests/unit/desktop-host.test.ts
++++ b/tests/unit/desktop-host.test.ts
+@@ -14,7 +14,8 @@ afterEach(async () => { for (const host of hosts.splice(0).reverse()) await host
+ it('persists through worker shutdown and reuses the canonical live host', async () => {
+   const path = graph(); const a = await start(path); const b = await start(join(path, '..', 'graph.sqlite'));
+   expect(b.owned).toBe(false); expect(b.endpoint).toBe(a.endpoint);
+-  const saved = await b.request({ operationId: randomUUID(), revision: 0, command: { kind: 'page.create', title: 'Durable' } });
++  const ready = await b.request(null);
++  const saved = await b.request({ operationId: randomUUID(), revision: ready.snapshot.revision, command: { kind: 'page.create', title: 'Durable' } });
+   await b.close(); expect((await a.request(null)).snapshot.pages).toEqual(saved.snapshot.pages);
+   await a.close(); expect(existsSync(`${path}.lock`)).toBe(false);
+   const reopened = await start(path); expect((await reopened.request(null)).snapshot.pages).toEqual(saved.snapshot.pages);
+@@ -28,15 +29,16 @@ it('recovers a dead legacy owner but preserves a replacement lock during close',
+   const path = graph(); const dead = spawnSync(process.execPath, ['-e', '']);
+   writeFileSync(`${path}.lock`, String(dead.pid));
+   const host = await start(path);
+-  expect((await host.request(null)).snapshot.revision).toBe(0);
++  const ready = await host.request(null); expect(ready.snapshot.revision).toBe(1);
+   writeFileSync(`${path}.lock`, String(process.pid));
+   await host.close(); expect(readFileSync(`${path}.lock`, 'utf8')).toBe(String(process.pid));
+ });
+ it('rejects unauthorized and malformed requests without revisions', async () => {
+   const host = await start();
++  const ready = await host.request(null); expect(ready.snapshot.revision).toBe(1);
+   expect((await fetch(host.endpoint, { method: 'POST', body: 'null' })).status).toBe(403);
+   await expect(host.request({ datoms: [] })).rejects.toThrow();
+-  expect((await host.request(null)).snapshot.revision).toBe(0);
++  expect((await host.request(null)).snapshot.revision).toBe(ready.snapshot.revision);
+ });
+ it('cleans partial startup and bounds unavailable worker requests', async () => {
+   const path = graph();
+diff --git a/tests/unit/editor-runtime.test.ts b/tests/unit/editor-runtime.test.ts
+index 7f931d6..0011404 100644
+--- a/tests/unit/editor-runtime.test.ts
++++ b/tests/unit/editor-runtime.test.ts
+@@ -35,7 +35,7 @@ it('persists real pages and block text across reopening and rejects stale/raw co
+ it('materializes semantic backlinks in the same committed block update', async () => {
+   const runtime = createEditorRuntime(':memory:');
+   try {
+-    const page = await runtime.execute({ operationId: randomUUID(), revision: 0, command: { kind: 'page.create', title: 'References' } });
++    const page = await runtime.execute({ operationId: randomUUID(), revision: (await runtime.read()).revision, command: { kind: 'page.create', title: 'References' } });
+     const block = await runtime.execute({ operationId: randomUUID(), revision: page.snapshot.revision, command: { kind: 'block.insert', parent: page.focus!, content: 'See [[Architecture]]' } });
+     expect(await runtime.backlinks('page', 'Architecture')).toEqual([block.focus]);
+     await runtime.execute({ operationId: randomUUID(), revision: block.snapshot.revision, command: { kind: 'block.update', uuid: block.focus!, content: '`[[Architecture]]`' } });
+@@ -47,7 +47,7 @@ it('serializes competing commands, preserves operation identity, and supports se
+   const runtime = createEditorRuntime(':memory:');
+   try {
+     const command = { kind: 'page.create', title: 'Page' };
+-    const request = { operationId: randomUUID(), revision: 0, command };
++    const request = { operationId: randomUUID(), revision: (await runtime.read()).revision, command };
+     const results = await Promise.allSettled([runtime.execute(request), runtime.execute({ ...request, operationId: randomUUID() })]);
+     expect(results.filter(r => r.status === 'fulfilled')).toHaveLength(1);
+     const replay = await runtime.execute(request);
+diff --git a/tests/unit/editor-worker.test.ts b/tests/unit/editor-worker.test.ts
+index 11ddcc4..203b7ff 100644
+--- a/tests/unit/editor-worker.test.ts
++++ b/tests/unit/editor-worker.test.ts
+@@ -21,7 +21,8 @@ it('reopens acknowledged data after terminating and restarting the actual Node w
+     worker.on('message', message); worker.once('error', reject); worker.postMessage({ id, payload });
+   });
+   try {
+-    const page = await request({ operationId: randomUUID(), revision: 0, command: { kind: 'page.create', title: 'Durable page' } });
++    const ready = await request(null);
++    const page = await request({ operationId: randomUUID(), revision: ready.snapshot.revision, command: { kind: 'page.create', title: 'Durable page' } });
+     const saved = await request({ operationId: randomUUID(), revision: page.snapshot.revision, command: { kind: 'block.insert', parent: page.focus, content: 'Сохранено на диске' } });
+     await worker.terminate(); worker = start();
+     const reopened = await request(null);
+diff --git a/tests/unit/journal-runtime.test.ts b/tests/unit/journal-runtime.test.ts
+index a7fe7b0..8e1a1ea 100644
+--- a/tests/unit/journal-runtime.test.ts
++++ b/tests/unit/journal-runtime.test.ts
+@@ -24,7 +24,7 @@ const rewriteStoredTitle = async (path: string, entity: string, title: string):
+ it('rejects a journal.open payload that still carries the retired display field', async () => {
+   const runtime = createEditorRuntime(':memory:');
+   try {
+-    await expect(runtime.execute({ operationId: randomUUID(), revision: 0, command: { kind: 'journal.open', date: '2026-09-14', display: '14 Sep' } })).rejects.toThrow();
++    await expect(runtime.execute({ operationId: randomUUID(), revision: (await runtime.read()).revision, command: { kind: 'journal.open', date: '2026-09-14', display: '14 Sep' } })).rejects.toThrow();
+     const state = await runtime.read();
+     expect(state.pages).toHaveLength(0);
+   } finally { await runtime.close(); }
+@@ -33,7 +33,7 @@ it('rejects a journal.open payload that still carries the retired display field'
+ it('stores the canonical ISO title on create and marks the snapshot page with journalDate', async () => {
+   const runtime = createEditorRuntime(':memory:');
+   try {
+-    const opened = await runtime.execute({ operationId: randomUUID(), revision: 0, command: { kind: 'journal.open', date: '2026-09-14' } });
++    const opened = await runtime.execute({ operationId: randomUUID(), revision: (await runtime.read()).revision, command: { kind: 'journal.open', date: '2026-09-14' } });
+     const page = opened.snapshot.pages.find((p: PageEntry) => p.uuid === opened.focus) as PageEntry | undefined;
+     expect(page?.content).toBe('2026-09-14');
+     expect(page?.journalDate).toBe('2026-09-14');
+@@ -63,7 +63,7 @@ it('repairs a legacy localized title into canonical ISO with exactly one transac
+   const path = tmpDb();
+   let runtime = createEditorRuntime(path);
+   try {
+-    const first = await runtime.execute({ operationId: randomUUID(), revision: 0, command: { kind: 'journal.open', date: '2026-09-14' } });
++    const first = await runtime.execute({ operationId: randomUUID(), revision: (await runtime.read()).revision, command: { kind: 'journal.open', date: '2026-09-14' } });
+     const page = first.focus!;
+     await runtime.close();
+     await rewriteStoredTitle(path, page, '8 октября 2026 г.');
+@@ -87,7 +87,7 @@ it('skips the legacy repair when the canonical title name is taken, keeping iden
+   const path = tmpDb();
+   let runtime = createEditorRuntime(path);
+   try {
+-    const first = await runtime.execute({ operationId: randomUUID(), revision: 0, command: { kind: 'journal.open', date: '2026-09-14' } });
++    const first = await runtime.execute({ operationId: randomUUID(), revision: (await runtime.read()).revision, command: { kind: 'journal.open', date: '2026-09-14' } });
+     const page = first.focus!;
+     await runtime.close();
+     await rewriteStoredTitle(path, page, '8 октября 2026 г.');

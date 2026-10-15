@@ -1,0 +1,5 @@
+# Fresh persisted-owner Given for native PJ37
+
+The rebuilt r2 native command really executes six tests: five PASS, native PJ37 FAIL. Every route/card/body UUID assertion passes. Exact snapshot comparison differs solely in canUndo true before process restart versus false after. Undo/history is session-local under closed composition/runtime scope; persistent history is not required or admitted. No graph/content/revision difference was observed.
+
+Keep the full existing equality assertion and every original route/reload/body assertion. Add one real close/relaunch before capturing the comparison baseline, so both compared snapshots belong to independently reopened owners of the same persisted graph. This is additional native restart coverage, not normalization or deleting history fields/assertions. Preserve old test, failed aggregate, trace and error context. No production, core history, timeout or retry change. A fresh read-only supplemental fixture review must PASS before native acceptance execution.

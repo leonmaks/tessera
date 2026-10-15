@@ -1,0 +1,129 @@
+$ node --require ./scripts/windows-user-info-shim.cjs ./node_modules/@playwright/test/cli.js test tests/e2e/event-card.spec.ts tests/e2e/project-routes.spec.ts tests/e2e/project-capture.spec.ts --grep 'selection exposes|project name input|metadata input without|PJ13/33' --retries=0
+(!) Your Vite config uses features that are unsupported by `configLoader: 'native'`, which is planned to become the default in a future major version of Vite:
+  - import "./scripts/editor-host" without a file extension (../../vite.config.ts:3:28). Add the file extension
+Set `VITE_CONFIG_NATIVE_IGNORE_WARNING=true` to suppress this warning.
+
+Running 4 tests using 1 worker
+
+(node:22312) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+(Use `node --trace-warnings ...` to show where the warning was created)
+  x  1 tests\e2e\event-card.spec.ts:1:48 › canonical field selection exposes existing semantic indent controls (30.1s)
+(node:27284) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+(Use `node --trace-warnings ...` to show where the warning was created)
+  x  2 tests\e2e\project-capture.spec.ts:1:48 › metadata input without blur is recoverable in the same carrier after deliberate reload (1.2s)
+(node:24204) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+(Use `node --trace-warnings ...` to show where the warning was created)
+  ok 3 tests\e2e\project-capture.spec.ts:1:48 › PJ13/33 held creation and application IME events drain final input before project exit (1.7s)
+  x  4 tests\e2e\project-routes.spec.ts:1:48 › project name input persists before blur and recovers through its semantic operation (833ms)
+
+
+  1) tests\e2e\event-card.spec.ts:1:48 › canonical field selection exposes existing semantic indent controls 
+
+    Test timeout of 30000ms exceeded.
+
+    Error: locator.click: Test timeout of 30000ms exceeded.
+    Call log:
+      - waiting for locator('[data-uuid="6bfaed17-04c3-4be8-83d8-79bf328d2ac7"]').getByRole('button', { name: 'Выбрать блок', exact: true })
+        - locator resolved to <button class="bullet" aria-label="Выбрать блок">•</button>
+      - attempting click action
+        2 × waiting for element to be visible, enabled and stable
+          - element is visible, enabled and stable
+          - scrolling into view if needed
+          - done scrolling
+          - <button disabled class="fold" aria-label="Свернуть блок"></button> intercepts pointer events
+        - retrying click action
+        - waiting 20ms
+        2 × waiting for element to be visible, enabled and stable
+          - element is visible, enabled and stable
+          - scrolling into view if needed
+          - done scrolling
+          - <button disabled class="fold" aria-label="Свернуть блок"></button> intercepts pointer events
+        - retrying click action
+          - waiting 100ms
+        54 × waiting for element to be visible, enabled and stable
+           - element is visible, enabled and stable
+           - scrolling into view if needed
+           - done scrolling
+           - <button disabled class="fold" aria-label="Свернуть блок"></button> intercepts pointer events
+         - retrying click action
+           - waiting 500ms
+
+
+      4 | test('canonical field selection exposes existing semantic indent controls', async({page})=>{
+      5 |   const d=new ProjectJournalDriver(page);const e=await d.capture();const second=(await d.legacy({kind:'block.insert',parent:e.notesRoot,content:'Второй'})).focus!;
+    > 6 |   await d.go(`/events/${e.uuid}`);await page.locator(`[data-uuid="${second}"]`).getByRole('button',{name:'Выбрать блок',exact:true}).click();
+        |                                                                                                                                      ^
+      7 |   await page.getByRole('button',{name:'Вложить',exact:true}).click();
+      8 |   await expect.poll(async()=>(await d.snapshot()).blocks.find(b=>b.uuid===second)?.parent).toBe(e.body);
+      9 | });
+        at E:\dev\codex\tessera_2\tests\e2e\event-card.spec.ts:6:134
+
+    Error Context: test-results\event-card-canonical-field-d2a48-ng-semantic-indent-controls\error-context.md
+
+    attachment #2: trace (application/zip) ─────────────────────────────────────────────────────────
+    test-results\event-card-canonical-field-d2a48-ng-semantic-indent-controls\trace.zip
+    Usage:
+
+        pnpm exec playwright show-trace test-results\event-card-canonical-field-d2a48-ng-semantic-indent-controls\trace.zip
+
+    ────────────────────────────────────────────────────────────────────────────────────────────────
+
+  2) tests\e2e\project-capture.spec.ts:1:48 › metadata input without blur is recoverable in the same carrier after deliberate reload 
+
+    Error: expect(received).toBe(expected) // Object.is equality
+
+    Expected: "Сохранение…"
+    Received: ""
+
+       5 |   const d = new ProjectJournalDriver(page); const e = await d.capture('note', [], 'Тело остаётся тем же'); await d.go(`/events/${e.uuid}`);
+       6 |   await page.getByRole('textbox', { name: 'Название события', exact: true }).fill('Название до потери фокуса');
+    >  7 |   expect(await page.getByRole('status').textContent()).toBe('Сохранение…');
+         |                                                        ^
+       8 |   const stored = await page.evaluate(() => localStorage.getItem('tessera.session.v1'));
+       9 |   expect(stored).toContain('Название до потери фокуса'); expect(stored).toContain('event.rename');
+      10 |   await recoveryReload(page);
+        at E:\dev\codex\tessera_2\tests\e2e\project-capture.spec.ts:7:56
+
+    Error Context: test-results\project-capture-metadata-i-87059-ier-after-deliberate-reload\error-context.md
+
+    attachment #2: trace (application/zip) ─────────────────────────────────────────────────────────
+    test-results\project-capture-metadata-i-87059-ier-after-deliberate-reload\trace.zip
+    Usage:
+
+        pnpm exec playwright show-trace test-results\project-capture-metadata-i-87059-ier-after-deliberate-reload\trace.zip
+
+    ────────────────────────────────────────────────────────────────────────────────────────────────
+
+  3) tests\e2e\project-routes.spec.ts:1:48 › project name input persists before blur and recovers through its semantic operation 
+
+    Error: expect(received).toContain(expected) // indexOf
+
+    Matcher error: received value must not be null nor undefined
+
+    Received has value: null
+
+      4 |   const d=new ProjectJournalDriver(page);const p=await d.project(`Rename draft ${Date.now()}`);await d.go(`/projects/${p}`);
+      5 |   await page.getByRole('textbox',{name:'Название проекта',exact:true}).fill('Название проекта до blur');
+    > 6 |   expect(await page.evaluate(()=>localStorage.getItem('tessera.session.v1'))).toContain('Название проекта до blur');
+        |                                                                               ^
+      7 |   await recoveryReload(page);await expect(page.getByRole('textbox',{name:'Название проекта',exact:true})).toHaveValue('Название проекта до blur');
+      8 |   expect((await d.snapshot()).pages.find(page=>page.uuid===p)?.content).toBe('Название проекта до blur');
+      9 | });
+        at E:\dev\codex\tessera_2\tests\e2e\project-routes.spec.ts:6:79
+
+    Error Context: test-results\project-routes-project-nam-67d1a-ough-its-semantic-operation\error-context.md
+
+    attachment #2: trace (application/zip) ─────────────────────────────────────────────────────────
+    test-results\project-routes-project-nam-67d1a-ough-its-semantic-operation\trace.zip
+    Usage:
+
+        pnpm exec playwright show-trace test-results\project-routes-project-nam-67d1a-ough-its-semantic-operation\trace.zip
+
+    ────────────────────────────────────────────────────────────────────────────────────────────────
+
+  3 failed
+    tests\e2e\event-card.spec.ts:1:48 › canonical field selection exposes existing semantic indent controls 
+    tests\e2e\project-capture.spec.ts:1:48 › metadata input without blur is recoverable in the same carrier after deliberate reload 
+    tests\e2e\project-routes.spec.ts:1:48 › project name input persists before blur and recovers through its semantic operation 
+  1 passed (38.3s)
+[ELIFECYCLE] Command failed with exit code 1.

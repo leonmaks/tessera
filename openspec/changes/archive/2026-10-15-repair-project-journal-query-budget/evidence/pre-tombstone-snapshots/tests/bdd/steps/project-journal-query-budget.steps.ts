@@ -1,0 +1,37 @@
+import assert from 'node:assert/strict';
+import { Before, After, Given, When, Then } from '@cucumber/cucumber';
+import { createEditorRuntime } from '../../../packages/graph-worker/src/editor-runtime.js';
+import { asUUID, projectJournalRegistry } from '@tessera-ts/domain';
+import type { EditorSnapshot } from '@tessera-ts/domain';
+import { createGraphDatabase } from '../../../packages/graph-db/src/index.js';
+import { pathFor, id, project, capture, identity, journal, rows, record, legacy, doc, run } from '../../support/project-journal-runtime.js';
+
+interface BudgetWorld { budget?: { runtime: ReturnType<typeof createEditorRuntime>;path:string;tombstone?:string; p?:string;q?:string; orphan?:string;task?:string;legacyDay?:string;legacyRoot?:string;eventIds:string[];before?:EditorSnapshot;outputs:Record<string,unknown>[];errors:unknown[] } }
+const state=(world:BudgetWorld)=>{assert.ok(world.budget);return world.budget;};
+Before({tags:'@project-journal-query-budget'},function(this:BudgetWorld){const path=pathFor();this.budget={runtime:createEditorRuntime(path),path,eventIds:[],outputs:[],errors:[]};});
+After({tags:'@project-journal-query-budget'},async function(this:BudgetWorld){await this.budget?.runtime.close();});
+Given('a real file graph with38 project nodes and36 meetings with canonical rich bodies',{timeout:60000},async function(this:BudgetWorld){
+  const s=state(this);s.p=await project(s.runtime,'P');s.q=await project(s.runtime,'Q','initiative',s.p);
+  for(let i=0;i<36;i++){await project(s.runtime,`Tree ${i}`,'project',s.p);const e=await capture(s.runtime,'meeting',[s.p]);s.eventIds.push(e.uuid);await legacy(s.runtime,{kind:'block.content.set',uuid:e.body,document:doc(`Row ${i}`)});}s.before=await s.runtime.read();
+});
+When('its project tree and general and scoped journals are queried at the unchanged limits',async function(this:BudgetWorld){const s=state(this);s.outputs.push(record(await s.runtime.query('workspace.projects.tree',{graphId:(await identity(s.runtime)).graphId})));for(const scope of [{kind:'all'},{kind:'project',uuid:s.p}])s.outputs.push(await journal(s.runtime,scope,{from:'2016-01-01',to:'2036-12-31'}));});
+Then('all38 nodes and36 unique meeting references must be returned with the full original snapshot',function(this:BudgetWorld){const s=state(this);assert.equal(rows(s.outputs[0]!.nodes).length,38);assert.equal(rows(s.outputs[0]!.nodes).find(n=>n.uuid===s.q)?.parent,s.p);for(const output of s.outputs.slice(1)){assert.equal(rows(output.rows).length,36);assert.deepEqual(new Set(rows(output.rows).map(r=>r.eventUuid)),new Set(s.eventIds));}for(const output of s.outputs)assert.deepEqual(output.snapshot,s.before);});
+Given('linked parent and child projects, an orphan note, a dated task, legacy daily content and a stored tombstoned meeting',async function(this:BudgetWorld){const s=state(this);s.p=await project(s.runtime,'P');s.q=await project(s.runtime,'Q','project',s.p);const orphan=await capture(s.runtime);s.orphan=orphan.uuid;const task=await capture(s.runtime,'task',[s.q]);s.task=task.uuid;await run(s.runtime,{kind:'event.task-set',uuid:task.uuid,scheduled:'2031-03-19',deadline:'2031-03-19'});s.legacyDay=(await legacy(s.runtime,{kind:'journal.open',date:'2031-03-19'})).focus!;s.legacyRoot=(await legacy(s.runtime,{kind:'block.insert',parent:s.legacyDay,content:'Original daily content'})).focus!;await capture(s.runtime,'note',[s.p]);await legacy(s.runtime,{kind:'history.undo'});await storedTombstone(s);s.before=await s.runtime.read();});
+When('direct, descendant, Without Project and task date queries run after a linked event creation is undone',async function(this:BudgetWorld){const s=state(this);s.outputs=[await journal(s.runtime,{kind:'project',uuid:s.p}),await journal(s.runtime,{kind:'project',uuid:s.p,includeDescendants:true}),await journal(s.runtime,{kind:'all'},{withoutProject:true}),await journal(s.runtime,{kind:'all'},{kinds:['task']}),await journal(s.runtime,{kind:'all'},{kinds:['meeting']}),await journal(s.runtime)];});
+Then('only the matching live UUIDs, coalesced task roles and original daily roots must be returned',function(this:BudgetWorld){const s=state(this);assert.deepEqual(rows(s.outputs[0]!.rows),[]);assert.deepEqual(rows(s.outputs[1]!.rows).map(r=>r.eventUuid),[s.task]);assert.deepEqual(rows(s.outputs[2]!.rows).map(r=>r.eventUuid),[s.orphan]);assert.deepEqual(rows(s.outputs[3]!.rows).map(r=>[r.eventUuid,r.roles]),[[s.task,['Recorded','Start','Due']]]);for(const output of s.outputs.slice(2))assert.ok(rows(output.days).some(day=>day.legacyDayUuid===s.legacyDay&&Array.isArray(day.legacyRoots)&&day.legacyRoots.includes(s.legacyRoot)));for(const output of s.outputs.slice(0,2))assert.ok(rows(output.days).every(day=>!day.legacyDayUuid));assert.deepEqual(rows(s.outputs[4]!.rows),[]);assert.deepEqual(new Set(rows(s.outputs[5]!.rows).map(row=>row.eventUuid)),new Set([s.task,s.orphan]));for(const output of s.outputs)assert.ok(rows(output.rows).every(row=>row.eventUuid!==s.tombstone));});
+Given('two saved events in a real file graph',async function(this:BudgetWorld){const s=state(this);await capture(s.runtime);await capture(s.runtime);s.before=await s.runtime.read();});
+When('a journal result limit or date window is exceeded',async function(this:BudgetWorld){const s=state(this);for(const limits of [{limit:1},{from:'2000-01-01',to:'2035-01-01'}])try{await journal(s.runtime,{kind:'all'},limits);}catch(error){s.errors.push(error);}});
+Then('each read must fail with its existing query limit error',function(this:BudgetWorld){const s=state(this);assert.equal(s.errors.length,2);assert.match(String(s.errors[0]),/QUERY_LIMIT/);assert.match(String(s.errors[1]),/QUERY_LIMIT date window/);});
+Then('query workload graph facts and revision must remain unchanged',async function(this:BudgetWorld){const s=state(this);assert.deepEqual(await s.runtime.read(),s.before);});
+
+async function storedTombstone(s: NonNullable<BudgetWorld['budget']>) {
+  const dead=await capture(s.runtime,'meeting',[s.p!]);s.tombstone=dead.uuid;
+  const before=await s.runtime.read();const owned=[asUUID(dead.uuid),...before.blocks.filter(block=>block.page===dead.uuid).map(block=>asUUID(block.uuid))];
+  // Stored-state fixture only: the runtime is closed before the sole fixture DB owner opens.
+  // Preserve matching metadata cells, tombstone every owned node, then close before runtime reopen.
+  await s.runtime.close();const graph=createGraphDatabase({path:s.path,uuid:{next:id},clock:{now:()=>1}});
+  try { await graph.transact({operationId:id(),source:'editor',assertions:owned.flatMap(entity=>[{kind:'fact.retract' as const,entity,attribute:':outliner/deleted',value:false},{kind:'fact.set' as const,entity,attribute:':outliner/deleted',value:true}])}); } finally { await graph.close(); }
+  s.runtime=createEditorRuntime(s.path);
+  const projection=record(await s.runtime.query('query.pull',{entity:dead.uuid,attributes:[':entity/class',':outliner/kind',':outliner/deleted',`:property/value/${projectJournalRegistry.recordingDate}`,`:property/value/${projectJournalRegistry.projects}`]}));
+  assert.deepEqual(projection[':outliner/deleted'],[true]);assert.deepEqual(projection[':entity/class'],[projectJournalRegistry.meeting]);assert.deepEqual(projection[':outliner/kind'],['page']);assert.deepEqual(projection[`:property/value/${projectJournalRegistry.recordingDate}`],['2031-03-19']);assert.deepEqual(projection[`:property/value/${projectJournalRegistry.projects}`],[s.p]);
+}

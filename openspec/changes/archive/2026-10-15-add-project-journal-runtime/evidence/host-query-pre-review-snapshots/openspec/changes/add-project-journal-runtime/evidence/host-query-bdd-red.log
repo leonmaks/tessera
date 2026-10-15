@@ -1,0 +1,30 @@
+$ node --require ./scripts/windows-user-info-shim.cjs --import tsx ./node_modules/@cucumber/cucumber/bin/cucumber.js --config cucumber.mjs --tags '@project-journals and @runtime-carrier'
+
+Undefined scenarios:
+  1) PR07 Legacy host queries retain their result shape # tests\bdd\features\project-journal-runtime.feature:84
+       Given a real editor host and a reused client with searchable content
+       When both clients search through the retained request method
+       Then both must receive the same canonical block without a graph commit
+
+16 scenarios (15 passed, 1 undefined)
+83 steps (80 passed, 3 undefined)
+0m 0.790s (0m 0.733s executing your code)
+
+You can implement missing steps with the snippets below:
+
+Given('a real editor host and a reused client with searchable content', function () {
+  // Write code here that turns the phrase above into concrete actions
+  return 'pending';
+});
+
+When('both clients search through the retained request method', function () {
+  // Write code here that turns the phrase above into concrete actions
+  return 'pending';
+});
+
+Then('both must receive the same canonical block without a graph commit', function () {
+  // Write code here that turns the phrase above into concrete actions
+  return 'pending';
+});
+
+[ELIFECYCLE] Command failed with exit code 1.

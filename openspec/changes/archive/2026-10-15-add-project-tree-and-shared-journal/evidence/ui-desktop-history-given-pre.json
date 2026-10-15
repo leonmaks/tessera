@@ -1,0 +1,319 @@
+{
+  "gateStatus": "PASS",
+  "reviewType": "supplemental-desktop-persisted-session-history-Given-PRE",
+  "reviewerContext": "fresh-read-only",
+  "reviewerModel": "GPT-6 (Codex, fresh read-only frontier model family; exact serving identifier unavailable)",
+  "implementationModel": "GPT-6 (Codex, frontier model family)",
+  "changeName": "add-project-tree-and-shared-journal",
+  "phase": "07",
+  "reviewSession": "/root/ui_desktop_history_given_pre",
+  "reviewedAt": "2026-10-15T06:12:35.0081516Z",
+  "baselineCommit": "ff007f57ceb98d8781077014dafb220474541412",
+  "upstreamCommit": "be800f171172c259d4dd942346e4d247a0783738",
+  "primaryPreReplaced": false,
+  "priorStartupFixturePreReplaced": false,
+  "productionApproved": false,
+  "testsExecuted": false,
+  "nativeAcceptanceExecuted": false,
+  "buildExecuted": false,
+  "machineGateExecuted": false,
+  "behavioralAcceptance": false,
+  "archiveAllowed": false,
+  "nextPhaseAllowed": false,
+  "delegationPerformed": false,
+  "candidateSha256": "e308e37b50361b98d013f0333197fe749828cc2a75edcda202e919a46eee48b6",
+  "beforeSourceSha256": "725859effe31e62cf079c61f34d3404720096d135f8fab39665c03d8439d80ce",
+  "primaryPreSha256": "68e92f1bb8d8abf39d3c82f8c79fc1ac13465057ba8e5473efe3b3f33323f93a",
+  "priorStartupFixturePreSha256": "86bd24aa92d954caf1755bbc404348348041c419e4393257c443cc1c3088d162",
+  "preconditions": [
+    "Fresh distinct read-only review; candidate was already present; only own new evidence and snapshots written.",
+    "Operating contract, quality/model policies, roadmap, current control and pinned upstream baseline inspected.",
+    "Umbrella implementation/return/handoff/planning and PJ37 plus closed composition/runtime/persistence contracts inspected.",
+    "Historical r2 six-test FAIL aggregate, error context and ZIP trace independently inspected; no acceptance execution performed.",
+    "Closed source shows history is owner-local; no durable undo-stack contract was found.",
+    "Every compared source artifact was nonempty, snapshotted without overwrite and SHA-256 verified."
+  ],
+  "findings": [],
+  "allowedRepairScope": [
+    "tests/desktop/project-journals.spec.ts: exactly the new history explanation comment plus one real app.close/relaunch/firstWindow/driver-rebind statement before the unchanged baseline."
+  ],
+  "staticChecks": {
+    "insertionOccurrences": 1,
+    "remainderExactlyEqualsBeforeAfterLineEndingNormalization": true,
+    "remainderCharacters": 6732,
+    "candidateCharacters": 6944,
+    "assertionsRemoved": 0,
+    "assertionsChanged": 0,
+    "historyFieldsOmitted": 0,
+    "normalizationAdded": false,
+    "addedCloseRelaunch": 1,
+    "timeoutChanges": 0,
+    "addedRetries": 0,
+    "addedSleeps": 0,
+    "fixtureTests": 3
+  },
+  "historicalNativeR2": {
+    "status": "FAIL",
+    "tests": 6,
+    "passed": 5,
+    "failed": 1,
+    "failure": "PJ37 exact snapshot equality: canUndo true expected, false received; only reported difference",
+    "qualification": "Historical preserved evidence, read only; not reviewer execution or current candidate acceptance."
+  },
+  "traceFindings": {
+    "fourLiteralRoutesReached": true,
+    "fourReloadsReached": true,
+    "routeCardAndBodyAssertionsPassed": true,
+    "realCloseAndRelaunchReached": true,
+    "finalOriginalBodyAssertionPassed": true,
+    "firstFailureCallId": "expect@73",
+    "firstFailure": "toEqual: canUndo true -> false",
+    "embeddedSourceBytes": 7012,
+    "embeddedSourceSha256": "725859effe31e62cf079c61f34d3404720096d135f8fab39665c03d8439d80ce"
+  },
+  "coverageQualification": "Baseline now compares freshly reopened owners B and C; setup owner A still performs unchanged canonical route/reload checks. Full A-to-B snapshot equality and persistent undo history are not claimed. Existing committed-data persistence and full retained desktop/cross-shell/runtime tests remain mandatory.",
+  "acceptanceConditions": [
+    "Root independently verify candidate SHA-256 and every nonempty snapshot fingerprint before fresh native acceptance.",
+    "Execute actual revised native fixture: both close/relaunch transitions and all unchanged route/reload/body/UUID/full-equality assertions must pass.",
+    "Retain original FAIL aggregate/log/context/trace and before-source; prior startup fixture PRE and primary PRE are immutable.",
+    "All retained desktop, pending close, cleared-block/day, cross-shell, broader UI, parity and verify requirements remain mandatory.",
+    "No production approval, full acceptance, primary PRE replacement, archive, next-phase or machine-gate authority is granted."
+  ],
+  "reviewedArtifactCount": 39,
+  "reviewedArtifacts": [
+    {
+      "path": "openspec/changes/add-project-tree-and-shared-journal/evidence/ui-desktop-history-given-pre-snapshots/AGENTS.md",
+      "sourcePath": "AGENTS.md",
+      "bytes": 8972,
+      "sha256": "89d7cf8afbbe3541d4bb03373014855955a1717d8a89b2a483bc358a109d4201"
+    },
+    {
+      "path": "openspec/changes/add-project-tree-and-shared-journal/evidence/ui-desktop-history-given-pre-snapshots/docs/IMPLEMENTATION-ROADMAP.md",
+      "sourcePath": "docs/IMPLEMENTATION-ROADMAP.md",
+      "bytes": 5671,
+      "sha256": "1451f2c6a954276c709307eadce77a0a63104c7aa51a4e5e01c7739949e13531"
+    },
+    {
+      "path": "openspec/changes/add-project-tree-and-shared-journal/evidence/ui-desktop-history-given-pre-snapshots/docs/PHASE-QUALITY-GATES.md",
+      "sourcePath": "docs/PHASE-QUALITY-GATES.md",
+      "bytes": 8418,
+      "sha256": "c8a262c4fe0f153ccfc80c01e15dc755d1c7a38c843d761599a14d1488222aa2"
+    },
+    {
+      "path": "openspec/changes/add-project-tree-and-shared-journal/evidence/ui-desktop-history-given-pre-snapshots/docs/workflow-models.md",
+      "sourcePath": "docs/workflow-models.md",
+      "bytes": 10337,
+      "sha256": "236481daa18004f2f7bdea7a4185f58b31c73b43439ac75abdae573645412dfb"
+    },
+    {
+      "path": "openspec/changes/add-project-tree-and-shared-journal/evidence/ui-desktop-history-given-pre-snapshots/docs/phase-control/CURRENT_PHASE.md",
+      "sourcePath": "docs/phase-control/CURRENT_PHASE.md",
+      "bytes": 5946,
+      "sha256": "162ca433d07b79539a00f2345f263a53cde4c1d0f6646d13e9335a70ac46638e"
+    },
+    {
+      "path": "openspec/changes/add-project-tree-and-shared-journal/evidence/ui-desktop-history-given-pre-snapshots/upstream/baseline.json",
+      "sourcePath": "upstream/baseline.json",
+      "bytes": 698,
+      "sha256": "59630cd9ee34ed05ba897a41c887c8d3f40ab08e0e33e05cb3c8e3331f44a4d8"
+    },
+    {
+      "path": "openspec/changes/add-project-tree-and-shared-journal/evidence/ui-desktop-history-given-pre-snapshots/openspec/specs/outliner-composition/spec.md",
+      "sourcePath": "openspec/specs/outliner-composition/spec.md",
+      "bytes": 4066,
+      "sha256": "ee63a42fec2f3eea1d33599670de5c4a3b8237fb32ac15aa6b855fca0e979966"
+    },
+    {
+      "path": "openspec/changes/add-project-tree-and-shared-journal/evidence/ui-desktop-history-given-pre-snapshots/openspec/specs/project-journal-runtime/spec.md",
+      "sourcePath": "openspec/specs/project-journal-runtime/spec.md",
+      "bytes": 8049,
+      "sha256": "734d0698e69d971eef562b92631447eb81d138f90baefbab4853a39bf2bd8abd"
+    },
+    {
+      "path": "openspec/changes/add-project-tree-and-shared-journal/evidence/ui-desktop-history-given-pre-snapshots/openspec/specs/runtime-persistence/spec.md",
+      "sourcePath": "openspec/specs/runtime-persistence/spec.md",
+      "bytes": 3248,
+      "sha256": "2e9c6130e475c2f6c66cc1af5a61a3080a9b785762cda35781cca203df5eaec1"
+    },
+    {
+      "path": "openspec/changes/add-project-tree-and-shared-journal/evidence/ui-desktop-history-given-pre-snapshots/openspec/specs/desktop-cli-runtime/spec.md",
+      "sourcePath": "openspec/specs/desktop-cli-runtime/spec.md",
+      "bytes": 14434,
+      "sha256": "22c7fe03420fc035f1887634b8867571e3c059a2a3be8be4d02321b62ede8e4c"
+    },
+    {
+      "path": "openspec/changes/add-project-tree-and-shared-journal/evidence/ui-desktop-history-given-pre-snapshots/openspec/changes/add-project-tree-and-shared-journal/specs/project-journals/spec.md",
+      "sourcePath": "openspec/changes/add-project-tree-and-shared-journal/specs/project-journals/spec.md",
+      "bytes": 30273,
+      "sha256": "faf76f5d24e701cd0a454385481cb299871f99a7c8aef79aacd043a646967d78"
+    },
+    {
+      "path": "openspec/changes/add-project-tree-and-shared-journal/evidence/ui-desktop-history-given-pre-snapshots/openspec/changes/add-project-tree-and-shared-journal/proposal.md",
+      "sourcePath": "openspec/changes/add-project-tree-and-shared-journal/proposal.md",
+      "bytes": 9261,
+      "sha256": "4ecde0b43a8285f972337783e689bdd3b82017acd896640449185870af06547f"
+    },
+    {
+      "path": "openspec/changes/add-project-tree-and-shared-journal/evidence/ui-desktop-history-given-pre-snapshots/openspec/changes/add-project-tree-and-shared-journal/design.md",
+      "sourcePath": "openspec/changes/add-project-tree-and-shared-journal/design.md",
+      "bytes": 43757,
+      "sha256": "9e6bdca97550d498b8ca7a706e3d0b5e073f0b79658f4d23b4771b1f5f5f1807"
+    },
+    {
+      "path": "openspec/changes/add-project-tree-and-shared-journal/evidence/ui-desktop-history-given-pre-snapshots/openspec/changes/add-project-tree-and-shared-journal/tasks.md",
+      "sourcePath": "openspec/changes/add-project-tree-and-shared-journal/tasks.md",
+      "bytes": 13507,
+      "sha256": "841a02e59d829fa4207781646af889bfa0636efd34a0cebbe0e834e2ecd12c68"
+    },
+    {
+      "path": "openspec/changes/add-project-tree-and-shared-journal/evidence/ui-desktop-history-given-pre-snapshots/openspec/changes/add-project-tree-and-shared-journal/tdd.md",
+      "sourcePath": "openspec/changes/add-project-tree-and-shared-journal/tdd.md",
+      "bytes": 18581,
+      "sha256": "f02105848af9940d7dc50a0e475767ab43188ef3827346a82e279cf06b7aab97"
+    },
+    {
+      "path": "openspec/changes/add-project-tree-and-shared-journal/evidence/ui-desktop-history-given-pre-snapshots/openspec/changes/add-project-tree-and-shared-journal/ui-handoff-contract.md",
+      "sourcePath": "openspec/changes/add-project-tree-and-shared-journal/ui-handoff-contract.md",
+      "bytes": 5601,
+      "sha256": "8725e510df0bbc1795f869443940f35a0de1922ac762e1b5f8117ae6e31407eb"
+    },
+    {
+      "path": "openspec/changes/add-project-tree-and-shared-journal/evidence/ui-desktop-history-given-pre-snapshots/openspec/changes/add-project-tree-and-shared-journal/ui-implementation-contract.md",
+      "sourcePath": "openspec/changes/add-project-tree-and-shared-journal/ui-implementation-contract.md",
+      "bytes": 8514,
+      "sha256": "37f04bd84faa6c293ee7f2c17d569ee21432ba85a038c1bdca4e7d0e75eed4ed"
+    },
+    {
+      "path": "openspec/changes/add-project-tree-and-shared-journal/evidence/ui-desktop-history-given-pre-snapshots/openspec/changes/add-project-tree-and-shared-journal/ui-return-contract.md",
+      "sourcePath": "openspec/changes/add-project-tree-and-shared-journal/ui-return-contract.md",
+      "bytes": 4155,
+      "sha256": "093374defd562310fda86cfd27d4af336dd12314a509d49e343b48a430ee1956"
+    },
+    {
+      "path": "openspec/changes/add-project-tree-and-shared-journal/evidence/ui-desktop-history-given-pre-snapshots/openspec/changes/archive/2026-10-14-add-project-journal-composition/design.md",
+      "sourcePath": "openspec/changes/archive/2026-10-14-add-project-journal-composition/design.md",
+      "bytes": 7889,
+      "sha256": "ba5d5781e0dfc97bf21cde8bd0a2c1fdf64f6c4adedd41c2495c2e616b2c7846"
+    },
+    {
+      "path": "openspec/changes/add-project-tree-and-shared-journal/evidence/ui-desktop-history-given-pre-snapshots/packages/outliner/src/index.ts",
+      "sourcePath": "packages/outliner/src/index.ts",
+      "bytes": 37923,
+      "sha256": "680fe34451210ce36acbcd21a6017a82a9687a2b407da1f0ab6c3a9986a8ef11"
+    },
+    {
+      "path": "openspec/changes/add-project-tree-and-shared-journal/evidence/ui-desktop-history-given-pre-snapshots/packages/graph-worker/src/editor-runtime.ts",
+      "sourcePath": "packages/graph-worker/src/editor-runtime.ts",
+      "bytes": 576,
+      "sha256": "ec8f01fb0d5dd78cb8316e93009fd7e131f8a421001a7ebe64bf20b9168bf22d"
+    },
+    {
+      "path": "openspec/changes/add-project-tree-and-shared-journal/evidence/ui-desktop-history-given-pre-snapshots/packages/graph-worker/src/portable-editor-runtime.ts",
+      "sourcePath": "packages/graph-worker/src/portable-editor-runtime.ts",
+      "bytes": 16519,
+      "sha256": "4f7f9fb4d632e55b17002ff6c6abfcca71bac9d2e7e648c54e16868519e43f43"
+    },
+    {
+      "path": "openspec/changes/add-project-tree-and-shared-journal/evidence/ui-desktop-history-given-pre-snapshots/packages/graph-worker/src/editor-node.ts",
+      "sourcePath": "packages/graph-worker/src/editor-node.ts",
+      "bytes": 1520,
+      "sha256": "3a4c32788e4e74bd544b1beef2f8f48a6c73065f7562a779e8c4eff5cab3cdbf"
+    },
+    {
+      "path": "openspec/changes/add-project-tree-and-shared-journal/evidence/ui-desktop-history-given-pre-snapshots/packages/desktop-cli-runtime/src/editor-host.ts",
+      "sourcePath": "packages/desktop-cli-runtime/src/editor-host.ts",
+      "bytes": 12990,
+      "sha256": "bbc869e2557312c57414a40a655855d8008b7b0868abbc23b378167bcd77867f"
+    },
+    {
+      "path": "openspec/changes/add-project-tree-and-shared-journal/evidence/ui-desktop-history-given-pre-snapshots/apps/desktop/src/main.ts",
+      "sourcePath": "apps/desktop/src/main.ts",
+      "bytes": 13148,
+      "sha256": "7aa23ece93799b709688447a4fd1aaead39b31c900f1208226dc1f042e79d7d2"
+    },
+    {
+      "path": "openspec/changes/add-project-tree-and-shared-journal/evidence/ui-desktop-history-given-pre-snapshots/tests/support/project-journal-ui.ts",
+      "sourcePath": "tests/support/project-journal-ui.ts",
+      "bytes": 12997,
+      "sha256": "b063fa9005dc9077eba23c3d608728bb5014d1e5a4a5e496ac226386ce67d121"
+    },
+    {
+      "path": "openspec/changes/add-project-tree-and-shared-journal/evidence/ui-desktop-history-given-pre-snapshots/tests/unit/editor-runtime.test.ts",
+      "sourcePath": "tests/unit/editor-runtime.test.ts",
+      "bytes": 23335,
+      "sha256": "8bc78b3e245b4eaa1dd2df6ef6c8220ff77a8c6659cb30f4c5e2d92ae9ead04c"
+    },
+    {
+      "path": "openspec/changes/add-project-tree-and-shared-journal/evidence/ui-desktop-history-given-pre-snapshots/tests/unit/project-journal-runtime.test.ts",
+      "sourcePath": "tests/unit/project-journal-runtime.test.ts",
+      "bytes": 16169,
+      "sha256": "5589d5e3ee1e7ace5abe9ffb6ae7d8c91e328b394da70527f1c7d85a0a47e318"
+    },
+    {
+      "path": "openspec/changes/add-project-tree-and-shared-journal/evidence/ui-desktop-history-given-pre-snapshots/tests/unit/project-journal-composition.test.ts",
+      "sourcePath": "tests/unit/project-journal-composition.test.ts",
+      "bytes": 19108,
+      "sha256": "9f66ede3be059b86bc2dba669c2a0359a628d7bd184cd629447a7b6dc1609c4a"
+    },
+    {
+      "path": "openspec/changes/add-project-tree-and-shared-journal/evidence/ui-desktop-history-given-pre-snapshots/tests/desktop/project-journals.spec.ts",
+      "sourcePath": "tests/desktop/project-journals.spec.ts",
+      "bytes": 7226,
+      "sha256": "e308e37b50361b98d013f0333197fe749828cc2a75edcda202e919a46eee48b6"
+    },
+    {
+      "path": "openspec/changes/add-project-tree-and-shared-journal/evidence/ui-desktop-history-given-pre-snapshots/openspec/changes/add-project-tree-and-shared-journal/evidence/ui-desktop-before-session-history-given.ts",
+      "sourcePath": "openspec/changes/add-project-tree-and-shared-journal/evidence/ui-desktop-before-session-history-given.ts",
+      "bytes": 7012,
+      "sha256": "725859effe31e62cf079c61f34d3404720096d135f8fab39665c03d8439d80ce"
+    },
+    {
+      "path": "openspec/changes/add-project-tree-and-shared-journal/evidence/ui-desktop-history-given-pre-snapshots/openspec/changes/add-project-tree-and-shared-journal/evidence/ui-desktop-session-history-given-repair.md",
+      "sourcePath": "openspec/changes/add-project-tree-and-shared-journal/evidence/ui-desktop-session-history-given-repair.md",
+      "bytes": 1018,
+      "sha256": "c7209b34c7454cb9249af2c5d891027e47c0d8c98485e35fd7a226d4dc459720"
+    },
+    {
+      "path": "openspec/changes/add-project-tree-and-shared-journal/evidence/ui-desktop-history-given-pre-snapshots/openspec/changes/add-project-tree-and-shared-journal/evidence/ui-candidate-r2-desktop-focused.log",
+      "sourcePath": "openspec/changes/add-project-tree-and-shared-journal/evidence/ui-candidate-r2-desktop-focused.log",
+      "bytes": 3930,
+      "sha256": "60f4a75cca5c598808e38239668f211e476ed6f777203bd4276b0ad1ea48063a"
+    },
+    {
+      "path": "openspec/changes/add-project-tree-and-shared-journal/evidence/ui-desktop-history-given-pre-snapshots/openspec/changes/add-project-tree-and-shared-journal/evidence/ui-desktop-r2-session-history-failure/error-context.md",
+      "sourcePath": "openspec/changes/add-project-tree-and-shared-journal/evidence/ui-desktop-r2-session-history-failure/error-context.md",
+      "bytes": 8614,
+      "sha256": "7398182420747ec9383334045f201f619034682e87b6c6d0275f07639ea129f4"
+    },
+    {
+      "path": "openspec/changes/add-project-tree-and-shared-journal/evidence/ui-desktop-history-given-pre-snapshots/openspec/changes/add-project-tree-and-shared-journal/evidence/ui-desktop-r2-session-history-failure/trace.zip",
+      "sourcePath": "openspec/changes/add-project-tree-and-shared-journal/evidence/ui-desktop-r2-session-history-failure/trace.zip",
+      "bytes": 12712,
+      "sha256": "b45766cd46339ccb238a5bab5cd4e6cde6e751fe6076bbe3fc591697b1b39a89"
+    },
+    {
+      "path": "openspec/changes/add-project-tree-and-shared-journal/evidence/ui-desktop-history-given-pre-snapshots/openspec/changes/add-project-tree-and-shared-journal/evidence/ui-desktop-fixture-pre-review.md",
+      "sourcePath": "openspec/changes/add-project-tree-and-shared-journal/evidence/ui-desktop-fixture-pre-review.md",
+      "bytes": 4233,
+      "sha256": "bea81178e476526f89c90fff9f9db80faf1388930d1dd1f1a8bff6e83f17bebe"
+    },
+    {
+      "path": "openspec/changes/add-project-tree-and-shared-journal/evidence/ui-desktop-history-given-pre-snapshots/openspec/changes/add-project-tree-and-shared-journal/evidence/ui-desktop-fixture-pre.json",
+      "sourcePath": "openspec/changes/add-project-tree-and-shared-journal/evidence/ui-desktop-fixture-pre.json",
+      "bytes": 19115,
+      "sha256": "86bd24aa92d954caf1755bbc404348348041c419e4393257c443cc1c3088d162"
+    },
+    {
+      "path": "openspec/changes/add-project-tree-and-shared-journal/evidence/ui-desktop-history-given-pre-snapshots/openspec/changes/add-project-tree-and-shared-journal/evidence/pre-implementation-gate.json",
+      "sourcePath": "openspec/changes/add-project-tree-and-shared-journal/evidence/pre-implementation-gate.json",
+      "bytes": 999554,
+      "sha256": "68e92f1bb8d8abf39d3c82f8c79fc1ac13465057ba8e5473efe3b3f33323f93a"
+    },
+    {
+      "path": "openspec/changes/add-project-tree-and-shared-journal/evidence/ui-desktop-history-given-pre-snapshots/openspec/changes/add-project-tree-and-shared-journal/evidence/ui-desktop-history-given-pre-review.md",
+      "sourcePath": "openspec/changes/add-project-tree-and-shared-journal/evidence/ui-desktop-history-given-pre-review.md",
+      "bytes": 4132,
+      "sha256": "740ed202b615ce1c287d9aeb4142daf80e85c6215e857b2e2eb43d6677fc0bcc"
+    }
+  ]
+}

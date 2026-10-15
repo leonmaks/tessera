@@ -1,0 +1,188 @@
+{
+  "reviewerContext": "fresh-read-only",
+  "reviewerModel": "GPT-6 (Codex, fresh read-only frontier model family; precise serving identifier unavailable)",
+  "implementationModel": "GPT-6 (Codex, frontier model family)",
+  "changeName": "add-project-journal-composition",
+  "phase": "02",
+  "reviewSession": "/root/composition_post",
+  "reviewedAt": "2026-10-14T16:40:48.773Z",
+  "gateStatus": "FAIL",
+  "preconditions": [
+    "Fresh independent read-only POST; no source, test, planning, control, baseline or predecessor mutation performed.",
+    "Frozen HEAD ff007f57ceb98d8781077014dafb220474541412 and upstream be800f171172c259d4dd942346e4d247a0783738 reviewed.",
+    "Only packages/outliner/src/index.ts is admitted production; complete current CO01-CO10 contracts and immutable PRE/plan/source copies reviewed.",
+    "Bookkeeping amendment accepted separately without overwriting original PRE.",
+    "All190 predecessor artifacts, PRE51 hashes, runtime3 sources and contract7 equalities independently matched."
+  ],
+  "reviewedArtifacts": {
+    "AGENTS.md": "89d7cf8afbbe3541d4bb03373014855955a1717d8a89b2a483bc358a109d4201",
+    "docs/IMPLEMENTATION-ROADMAP.md": "1451f2c6a954276c709307eadce77a0a63104c7aa51a4e5e01c7739949e13531",
+    "docs/PHASE-QUALITY-GATES.md": "c8a262c4fe0f153ccfc80c01e15dc755d1c7a38c843d761599a14d1488222aa2",
+    "docs/workflow-models.md": "236481daa18004f2f7bdea7a4185f58b31c73b43439ac75abdae573645412dfb",
+    "upstream/baseline.json": "59630cd9ee34ed05ba897a41c887c8d3f40ab08e0e33e05cb3c8e3331f44a4d8",
+    "openspec/specs/outliner/spec.md": "1975361e65d7c9515d0818955a2ee1d3d9a1f5d43eb8de2cfe7cb04cff8de3e4",
+    "openspec/specs/graph-data-model/spec.md": "6393f81c7e661e18ff976e360c1c800d89a3c387020a3e59dd9438bbdd35504e",
+    "openspec/specs/transaction-engine/spec.md": "1158569273e63e66ae92f05b1d84b32b305817775390cc6bd09b21308738904e",
+    "openspec/changes/add-project-journal-composition/proposal.md": "5d4bcd4aa6767aea3e8057f72f4b37d823ebda03904655bc11d2c15a45110ef0",
+    "openspec/changes/add-project-journal-composition/design.md": "b2680cbb91092a5094f6955ed0c380f2a1f5274cd34fc691f6c16c611e566755",
+    "openspec/changes/add-project-journal-composition/specs/outliner-composition/spec.md": "1f70ca43f43b1ebd19a40605f521d077de305514ea079dfe3fdb3fd6ec5051ee",
+    "openspec/changes/add-project-journal-composition/tdd.md": "3e58e7b2ed6248ddbae24542ab6580a252a3f9f5f01e19446694f11b74c9b686",
+    "openspec/changes/add-project-journal-composition/evidence/pre-implementation-gate.json": "54f0aeb5c2d1003c037d396681845753b034023e5866c46a398d3704362c3615",
+    "openspec/changes/add-project-journal-composition/evidence/pre-review.md": "516ea08037f8898ce48a065abbcc508944b89b4d00098da53863998b5970e246",
+    "openspec/changes/add-project-journal-composition/evidence/final-plan/proposal.md": "5d4bcd4aa6767aea3e8057f72f4b37d823ebda03904655bc11d2c15a45110ef0",
+    "openspec/changes/add-project-journal-composition/evidence/final-plan/design.md": "b2680cbb91092a5094f6955ed0c380f2a1f5274cd34fc691f6c16c611e566755",
+    "openspec/changes/add-project-journal-composition/evidence/final-plan/tasks.md": "07bc0a22526394d4afd923af3d1ca548339b6bd326407635c216fc14ea09fbc9",
+    "openspec/changes/add-project-journal-composition/evidence/final-plan/tdd.md": "3e58e7b2ed6248ddbae24542ab6580a252a3f9f5f01e19446694f11b74c9b686",
+    "openspec/changes/add-project-journal-composition/evidence/frozen-plan/tasks.md": "6d29cc412b790dd7b732644bcd459b73c25997954c4b90b68ccf2516a4b341d4",
+    "openspec/changes/add-project-journal-composition/evidence/pre-source/docs/phase-control/CURRENT_PHASE.md": "0b7d500c93e51c56eef253f676fc8a89bb9a28b56127c50a9dd1652cbf933d62",
+    "packages/outliner/src/index.ts": "d01459cf8f36899086927a307dd90c2a2c0d50e9eca0fcd6e97c2e8729d0f0d2",
+    "tests/unit/project-journal-composition.test.ts": "81aca4f95b65838ff6d8348d2207af7b5303c70db7513ce191e91f25c56286a2",
+    "tests/property/project-journal-composition-invariants.test.ts": "38177f5d8272d757b2f825c6468b7b7142eac04b5af49a04ebafdfee0d61e1ad",
+    "tests/bdd/features/project-journal-composition.feature": "cb32a8e7b2ac2fc9b410171d9f760884e24705830d8cc6abde5a4972aa3d0546",
+    "tests/bdd/steps/project-journal-composition.steps.ts": "0360b2b3042b2bb4b547a15776977bbe0dc4c575c340aba3ed9de879f74bbcef",
+    "tests/parity/project-journal-composition.test.ts": "ee0300eee25049013e592959e5829c8651eb230be4fde646a1cd9eb0c1eb516f",
+    "tests/fixtures/parity/project-journal-composition/fixture.json": "ae1dcfbb56ade26f3db8c28d971bd604da01d5c6891dd129a7a21e0d1dae43ad",
+    "tests/fixtures/parity/project-journal-composition/native_oracle.cljs": "50d12e6fe321271f14ca222fbd3f8eabd15f6c7bfbd45752abf69ed52618bf24",
+    "openspec/changes/add-project-journal-composition/evidence/verification-results.json": "c72a15555f88cb2d6ede79e1e8426aa04801eed2584325b669fb6fa63a522084",
+    "openspec/changes/add-project-journal-composition/evidence/openspec-verification.md": "79acc0b51614bb9e2f61907f247730107614a4f673ca18ff2cb58eb46f29f1c5",
+    "openspec/changes/add-project-journal-composition/evidence/closure-readiness.md": "50c2172185ee1832cf27d665a733d2c24fe852dc3744915703d9cab26d718036",
+    "openspec/changes/add-project-journal-composition/evidence/first-green-attempt.log": "a0a993c09d43efd490992c3b3fc47bba58fca671c72211e179df39c1edea763f",
+    "openspec/changes/add-project-journal-composition/evidence/property-green.log": "6651c0c9d20b493825f173d229c5cf45bb2122366defdb9e96f46ae588563c17",
+    "openspec/changes/add-project-journal-composition/evidence/bdd-green.log": "3ec57ad9b093cc99153c17a6110771f09bf2427a27c4059c02575801bc7a1613",
+    "openspec/changes/add-project-journal-composition/evidence/native-parity-green.log": "6b9d3faa79571380e6e6fb419cf08dbedc77e86ff165218114cb2c7187df25c7",
+    "openspec/changes/add-project-journal-composition/evidence/full-parity.log": "4b66f191c5f1cd66988fbcc5c7a01d94d252b3eb1da1695bfa8c7ef3ddfdfc8e",
+    "openspec/changes/add-project-journal-composition/evidence/full-verify.log": "06c9250590b6dbe4ef33f8dea0d7a1a865a4adab96157bb3efd61ca929b0af91",
+    "openspec/changes/add-project-journal-composition/evidence/full-verify-environment-repair.log": "f93e53e39ad33fc53083e1b354e4a5a9a3a4e49775703f47820866a9729a7cb9",
+    "openspec/changes/add-project-journal-composition/evidence/phase-pre-pass.log": "b726c7a3a3b185c3fd2b3951a9ebc85a9c0aa2d4c8573717a7705e2a867c7fdf",
+    "openspec/changes/add-project-journal-composition/evidence/admission-red.log": "b9d126e8a0c4aecaa39ef8d228dee2d5b833eb09b593e43cd501c53edccc37d8",
+    "openspec/changes/add-project-journal-composition/evidence/admission-bdd-red.log": "1a202b5ebe443313b165d3cda65b3ef5e0e7120ba06591785548789d76844e8d",
+    "openspec/changes/add-project-journal-composition/evidence/native-source-map.md": "27e6af63a2fcdfa6b85abefc9d117617b4ff7e556d035ca4d29fd92ca9dd3170",
+    "openspec/changes/add-project-tree-and-shared-journal/evidence/predecessor-artifacts.json": "11eb60e2837e6116242830dfd7bef43224baefaadc199102348b1223d58f86e4",
+    "openspec/changes/add-project-tree-and-shared-journal/evidence/pre-implementation-gate.json": "80d2a7b398d9f51eea4386aed5a33d4660370870b8a7adade580284e0e1ca53b",
+    "openspec/changes/add-project-tree-and-shared-journal/evidence/admission-atomicity-red.log": "363fb1261b4e90224f9419f1b2f52aca4ea09aaf9499f6ef8872b76a15c8dcf2",
+    "openspec/changes/add-project-tree-and-shared-journal/evidence/admission-bdd-red.log": "17daec41c7f94047e4544555cd48e4237cf83530adc35dd5e6c4f6be8c823d91",
+    "openspec/changes/add-project-journal-runtime/tdd/deferred-admission/preserved-sources.json": "94bdb209bee15adaced3015c9ba53f8ba424b899f34b7cc8049aa8adee84f7a9",
+    "openspec/changes/add-project-journal-composition/evidence/post-review.md": "43229a6d1a8e6abcb15fc68a0730d701bebea44ec90cd9cb44d72b09ce7c19fb",
+    "openspec/changes/add-project-journal-composition/evidence/pre-bookkeeping-amendment.json": "e8feef60723d253ad183c94510ae44e8580bd24310af6cb3b9779b5109d2353d"
+  },
+  "findings": [
+    {
+      "priority": "P1",
+      "classification": "state transition / concurrency / history invariant",
+      "file": "packages/outliner/src/index.ts",
+      "start": 153,
+      "end": 158,
+      "title": "Serialize separate candidate commits with authoritative checks and history registration",
+      "description": "Two independently prepared edits from the same base both pass stale checks and commit concurrently. Exact patch assertions from the second base leave duplicate content/document values; immediate undo rejects its own history entry. Reproduced on actual SQLite graph in three consecutive probes. CO05 and ordered semantic history are incomplete.",
+      "requiredRepair": "Add permanent concurrent-candidate and ordinary-operation interaction regressions before repairing one shared mutation lane that serializes recheck, transact and history movement; repeat relevant verification and obtain fresh repair PRE/POST."
+    }
+  ],
+  "verification": [
+    {
+      "command": "pnpm verify",
+      "environment": {
+        "PATH_prepend": "D:/Program Files/Git/usr/bin",
+        "VITEST_MAX_WORKERS": "4",
+        "sandbox": "approved escalation for existing pnpm store-operation lock/native execution"
+      },
+      "exitCode": 0,
+      "status": "PASS",
+      "tests": 512,
+      "files": 121,
+      "independentlyExecuted": true
+    },
+    {
+      "command": "pnpm exec openspec validate --all --strict",
+      "exitCode": 0,
+      "status": "PASS",
+      "items": 30,
+      "independentlyExecuted": true
+    },
+    {
+      "command": "pnpm check:phase-gate (within independent pnpm verify)",
+      "exitCode": 0,
+      "status": "PASS",
+      "qualification": "Safe audit only; not machine POST",
+      "independentlyExecuted": true
+    },
+    {
+      "command": "SHA-256 manifest and immutable-contract equality audit",
+      "exitCode": 0,
+      "status": "PASS",
+      "checks": {
+        "predecessor": 190,
+        "originalPRE": 51,
+        "runtimeSources": 3,
+        "contractEqualities": 7
+      },
+      "independentlyExecuted": true
+    }
+  ],
+  "failedAttempts": [
+    {
+      "command": "pnpm verify (same environment, default sandbox)",
+      "exitCode": 1,
+      "status": "FAIL",
+      "passedTests": 505,
+      "failedTests": 7,
+      "qualification": "Six native executions denied existing pnpm store-operation lock; worker process sandbox uv_os_get_passwd ENOMEM. Escalated repeat same tests/seed/runs/timeouts passed."
+    },
+    {
+      "command": "Independent real-DB overlapping candidate probe",
+      "status": "FAIL",
+      "qualification": "Behavioral finding, not environment failure; repeats3",
+      "observed": {
+        "commitResults": [
+          "fulfilled",
+          "fulfilled"
+        ],
+        "reports": [
+          {
+            "revision": 3,
+            "operationId": "00000000-0000-4000-8000-000000000005"
+          },
+          {
+            "revision": 4,
+            "operationId": "00000000-0000-4000-8000-000000000006"
+          }
+        ],
+        "contentValues": [
+          "A",
+          "C"
+        ],
+        "documentValues": 2,
+        "visibleContent": "A",
+        "undoError": "HISTORY_CONFLICT: owned facts changed outside this history"
+      }
+    }
+  ],
+  "preservation": {
+    "predecessor190": "PASS",
+    "originalPRE51": "PASS",
+    "runtimeSource3": "PASS",
+    "preContractEquality7": "PASS",
+    "umbrellaPRE": "Preserved FAIL",
+    "runtimeAdmission": "Preserved pending RED",
+    "originalImplementerVerify": "Preserved FAIL4, separate environment-repaired PASS512"
+  },
+  "controlReview": {
+    "ACTIVE_CHANGE": "add-project-journal-composition",
+    "ACTIVE_PHASE": "02",
+    "BASE_COMMIT": "ff007f57ceb98d8781077014dafb220474541412",
+    "reviewedLifecycle": "VERIFICATION, ARCHIVE_ALLOWED:false, NEXT_PHASE_ALLOWED:false",
+    "fingerprintPolicy": "Immutable pre-source control fingerprint retained; current exact scope/model/baseline read. Mutable live lifecycle fields excluded from live-file fingerprint."
+  },
+  "openSpecVerify": "FAIL",
+  "machineGate": "PASS",
+  "machineGateQualification": "Safe architecture/scope audit; actual machine POST not run or approved",
+  "parity": "PASS",
+  "parityQualification": "Existing fullparity38 evidence inspected; independent full verify includes actual native composition test. Qualified extensions/test-double labels unchanged; sequential parity does not resolve blocking overlap.",
+  "postconditions": [
+    "Independent overlapping-commit correctness failure is blocking even though all existing tests pass.",
+    "No source/test/control edits, archive, next-phase work or evidence relabelling performed.",
+    "Original PRE and bookkeeping amendment preserve their limited approvals; POST FAIL requires scoped repair and fresh review.",
+    "Whole shared-journal feature remains incomplete."
+  ],
+  "archiveAllowed": false,
+  "nextPhaseAllowed": false
+}

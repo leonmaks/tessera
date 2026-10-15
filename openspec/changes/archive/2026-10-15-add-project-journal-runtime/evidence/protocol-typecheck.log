@@ -1,0 +1,5 @@
+$ tsc -p tsconfig.json --noEmit
+packages/domain/src/workspace-protocol.ts(7,33): error TS2345: Argument of type '(value: unknown, label?: string) => UUID' is not assignable to parameter of type '(arg: string, ctx: $RefinementCtx<string>) => UUID | Promise<UUID>'.
+  Types of parameters 'label' and 'ctx' are incompatible.
+    Type '$RefinementCtx<string>' is not assignable to type 'string'.
+[ELIFECYCLE] Command failed with exit code 2.

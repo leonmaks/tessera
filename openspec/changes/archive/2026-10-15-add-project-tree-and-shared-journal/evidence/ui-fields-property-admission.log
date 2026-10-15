@@ -1,0 +1,32 @@
+$ node --require ./scripts/windows-user-info-shim.cjs ./node_modules/vitest/vitest.mjs run tests/unit/event-fields.test.tsx tests/property/project-capture-invariants.test.ts
+
+ RUN  v5.0.4 E:/dev/codex/tessera_2
+
+ ❯ tests/unit/event-fields.test.tsx (2 tests | 1 failed) 175ms
+   × PJ29 ready project shell preserves canonical Notes and Minutes field slots 122ms
+
+⎯⎯⎯⎯⎯⎯⎯ Failed Tests 1 ⎯⎯⎯⎯⎯⎯⎯
+
+ FAIL  tests/unit/event-fields.test.tsx > PJ29 ready project shell preserves canonical Notes and Minutes field slots
+AssertionError: expected '<div class="workspace-main" data-sect…' to contain 'd67054f2-c058-4d81-9842-e457323b5a09'
+
+Expected: "d67054f2-c058-4d81-9842-e457323b5a09"
+Received: "<div class="workspace-main" data-section="projects" data-generation="1" data-revision="4"><section class="projects-index"><h1 class="screen-title">Проекты</h1><ul></ul></section></div>"
+
+ ❯ tests/unit/event-fields.test.tsx:20:18
+     18|       context: { section: 'projects', path: '/projects', revision: sna…
+     19|     }));
+     20|     expect(html).toContain(e.body); expect(html).toContain(e.minutesBo…
+       |                  ^
+     21|     expect(await runtime.read()).toEqual(snapshot);
+     22|   } finally { await runtime.close(); }
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/1]⎯
+
+
+ Test Files  1 failed | 1 passed (2)
+      Tests  1 failed | 2 passed (3)
+   Start at  01:30:36
+   Duration  1.06s (import 51%, tests 31%, transform 16%, worker 2%)
+
+[ELIFECYCLE] Test failed. See above for more details.

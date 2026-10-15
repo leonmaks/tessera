@@ -128,3 +128,14 @@ it('keeps query strings, foreign origins and non-main frames refused on a route 
   expect(trustedRenderer('tessera://app:80/journal', true)).toBe(false);
   expect(trustedRenderer('tessera://app/journal/2026-10-26', false)).toBe(false);
 });
+
+it('PJ37 trusts literal project and event routes through the shared grammar', () => {
+  for (const path of [`/projects/${routedUuid}`, `/projects/${routedUuid}/journal`,
+    `/projects/${routedUuid}/journal/${routedUuid}`, `/events/${routedUuid}`]) {
+    expect(trustedRenderer(`tessera://app${path}`, true)).toBe(true);
+    expect(trustedRenderer(`tessera://app${path}?next=evil`, true)).toBe(false);
+    expect(trustedRenderer(`tessera://evil${path}`, true)).toBe(false);
+    expect(trustedRenderer(`tessera://app${path}`, false)).toBe(false);
+  }
+});
+

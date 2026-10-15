@@ -1,0 +1,42 @@
+import assert from 'node:assert/strict';
+import {readFileSync,writeFileSync,copyFileSync,mkdirSync,readdirSync} from 'node:fs';
+import {dirname} from 'node:path';
+import {createHash} from 'node:crypto';
+const evidence='openspec/changes/add-project-journal-domain/evidence/';
+const own=evidence+'namespace-post-review-snapshots/';
+const json=path=>JSON.parse(readFileSync(path,'utf8'));
+const hash=path=>createHash('sha256').update(readFileSync(path)).digest('hex');
+const prior=json(evidence+'post-initial-fail.json');
+assert.equal(hash(evidence+'post-implementation-gate.json'),hash(evidence+'post-initial-fail.json'));
+assert.equal(hash(evidence+'post-review.md'),hash(evidence+'post-initial-fail-review.md'));
+const preservation=json(own+'independent-preservation.json'); assert.equal(preservation.status,'PASS');
+const planPaths=['docs/phase-control/CURRENT_PHASE.md','docs/source-map.md','docs/VERIFICATION-LEDGER.md', ...['proposal.md','design.md','handoff-contract.md','tasks.md','specs/project-journal-domain/spec.md','evidence/openspec-verification.md','evidence/namespace-closure-readiness.md','evidence/namespace-verification-results.json'].map(p=>'openspec/changes/add-project-journal-domain/'+p)];
+const snapshotEqualities=[];
+for(const path of planPaths){const target=own+path; mkdirSync(dirname(target),{recursive:true});copyFileSync(path,target);assert.equal(hash(target),hash(path));snapshotEqualities.push({source:path,snapshot:target,sha256:hash(path),equal:true});}
+writeFileSync(own+'snapshot-equalities.json',JSON.stringify(snapshotEqualities,null,2)+'\n');
+const command=(command,log,detail)=>({command,status:'PASS',exitCode:0,independentlyExecuted:true,log:own+log,detail});
+const verification=[
+command('pnpm verify','independent-verify-serial.log','Serial unchanged-source native-access run: 538 tests / 124 files; boundaries, specs, safe phase audit and typecheck PASS; Git usr/bin PATH and VITEST_MAX_WORKERS=4.'),
+command('pnpm test tests/unit/project-journal-domain.test.ts tests/property/project-journal-invariants.test.ts','independent-focused.log','19 tests / 2 files; original seed20261014 and 50 property runs unchanged.'),
+command('pnpm test:parity','independent-parity.log','40 tests / 20 files, real pinned reference/property operations and retained property/task parity.'),
+command("pnpm test:bdd --tags '@project-journal-domain or @phase-04'",'independent-bdd.log','15 scenarios / 49 steps; no zero-selected acceptance.'),
+command('pnpm exec openspec validate --all --strict','independent-strict.log','30 passed, 0 failed.'),
+command('pnpm exec openspec list/status/instructions apply --json','independent-openspec-apply.json','Repository root confirmed; spec-driven package all_done, 6/6 tasks, readable proposal/design/specs/tasks.'),
+command('node namespace-post-review-snapshots/independent-preservation.mjs','independent-preservation.json','Composition97 / archivedPOST91 / runtime3 / namespacePRE204 / historicalPOST15 / historicalPRE25 / historicalEvidence20 unchanged; original15/2 AST assertions preserved; source patch exactly comparison-port members/check/call/helper; index one export; no-cast concrete TypeScript contract zero diagnostics.'),
+command('node --require ./scripts/windows-user-info-shim.cjs --import tsx namespace-post-review-snapshots/independent-title-probe.mjs','independent-title-probe.log','20 independent actual-lookup/delegation/invalid-port/Unicode/suffix/partition checks PASS.')];
+writeFileSync(own+'independent-verification-results.json',JSON.stringify(verification,null,2)+'\n');
+const executionAttempts=[
+{command:'pnpm verify',status:'FAIL',exitCode:1,log:own+'independent-verify.log',detail:'529 passed / 9 failed: sandbox native pnpm store-lock denied and Windows uv_os_get_passwd ENOMEM. Preserved raw run, not relabeled PASS.'},
+{command:'pnpm verify (approved native access, overlapping focused/BDD work)',status:'FAIL',exitCode:1,log:own+'independent-verify-approved.log',detail:'537 passed / one closed-composition property5000ms timeout under overlapping review checks. No assertions, timeout, seeds or source changed. Exact serial rerun independently PASS; failed aggregate retained.'}];
+const paths=new Set([...Object.keys(prior.reviewedArtifacts),...Object.keys(json(evidence+'pre-implementation-gate.json').reviewedArtifacts),evidence+'pre-implementation-gate.json',evidence+'post-initial-fail.json',evidence+'post-initial-fail-review.md',evidence+'post-review.md',evidence+'post-namespace-review.md',evidence+'phase-pre-namespace-pass.log',...planPaths.filter(p=>!p.startsWith('docs/'))]);
+for(const p of planPaths)paths.delete(p);
+paths.delete(evidence+'post-implementation-gate.json');
+const walk=dir=>{for(const item of readdirSync(dir,{withFileTypes:true})){const path=dir+item.name;if(item.isDirectory())walk(path+'/');else paths.add(path);}};walk(own);
+const reviewedArtifacts=Object.fromEntries([...paths].sort().map(path=>[path,hash(path)]));
+const report={gateStatus:'PASS',reviewerContext:'fresh-read-only',reviewerModel:'GPT-6 (Codex, fresh read-only frontier model family; precise serving identifier unavailable)',implementationModel:'GPT-6 (Codex, frontier model family)',changeName:'add-project-journal-domain',phase:'04',reviewSession:'/root/domain_namespace_post',reviewedAt:new Date().toISOString(),reviewedArtifacts,
+preconditions:['Fresh independent read-only POST; no implementation, tests, planning, control, baseline, fixtures or expectations edited; writes only authorized review evidence.','Frozen HEADff007f57ceb98d8781077014dafb220474541412/upstreambe800f171172c259d4dd942346e4d247a0783738 and exact domain production scope verified.','Fresh namespacePRE204 and actualmachinePREPASS precede tiny source repair; original capabilityRED, boundary qualification and initial independentPOSTFAIL remain preserved.','Final current-source own verification and safe audit inspected; independent fullverify/parity/BDD/strict/focused/preservation/actual-lookup checks executed; immutable planning/control snapshots equal live bytes.'],
+postconditions:['POST PASS: all12 ADDED requirements/PD01–12 scenarios and 6/6 tasks verified complete, correct and coherent within the admitted pure domain carrier.','Actual existing namespace Σ/ς and NFC/NFD equivalence respected for collision rejection and readable event suffix allocation; project/event rename/create regressions pass with explicit UUID/literal display labels.','Required trusted titles.equal solely supplies comparison; callable/result boolean checks reject invalid ports; exact schema equality and namespace partition preserved; no platform/global/fallback/Unicode exception or graph authority introduced.','Final serial fullverify538/124, focused19/2, fullparity40/20, BDD15/49, strict30 and compiler portablecontract PASS; failed environment/contention attempts retained and not relabeled.','Original15unit/2property ASTs/nativefixtures/closedcomposition97/archivedPOST91/runtime3/namespacePRE204/history preserved; prior FAIL primarycopy and post-review.md untouched.','Actual machinePOST, exact specsync/archive and final strictvalidation/audit still mandatory; runtime/Node/browser title binding, reserved generic bypass, GraphId/receipts/recovery/query/RPC/UI/umbrella remain later obligations; nextphase disabled.'],
+verification,executionAttempts,openSpecVerify:'PASS',openSpecVerifyQualification:'Independent completeness/correctness/coherence assessment of current12requirement/12scenario/6task carrier; no applicable check skipped; own advisory assessment inspected; no removals/renames.',machineGate:'PASS',machineGateQualification:'Independent safe audit inside serial pnpm verify only. Actual machinePOST not run by this reviewer.',parity:'PASS',archiveAllowed:true,nextPhaseAllowed:false,machinePostPerformed:false,findings:[],preservation,scopeLimit:'Only frozen pure domain prerequisite, subject to actual machinePOST and remaining closure guards; no runtime/UI/whole-feature acceptance.'};
+for(const[path,expected]of Object.entries(reviewedArtifacts))assert.equal(hash(path),expected,path);
+writeFileSync(evidence+'post-implementation-gate.json',JSON.stringify(report,null,2)+'\n');
+console.log(JSON.stringify({gateStatus:report.gateStatus,reviewSession:report.reviewSession,reviewedArtifacts:Object.keys(reviewedArtifacts).length,archiveAllowed:report.archiveAllowed,nextPhaseAllowed:false,machinePostPerformed:false},null,2));

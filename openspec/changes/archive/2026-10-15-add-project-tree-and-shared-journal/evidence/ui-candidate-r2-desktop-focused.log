@@ -1,0 +1,60 @@
+$ node --require ./scripts/windows-user-info-shim.cjs ./node_modules/@playwright/test/cli.js test --config playwright.electron.config.ts tests/desktop/close-autosave.spec.ts tests/desktop/project-journals.spec.ts --retries=0
+
+Running 6 tests using 1 worker
+
+(node:21872) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+(Use `node --trace-warnings ...` to show where the warning was created)
+  ok 1 tests\desktop\close-autosave.spec.ts:85:1 › close: dirty draft flushes and the app exits with no dialog consulted (1.7s)
+  ok 2 tests\desktop\close-autosave.spec.ts:114:1 › close: acknowledged content never asks anything (1.8s)
+  ok 3 tests\desktop\close-autosave.spec.ts:145:1 › close: a cleared block and its journal day are left alone and come back (1.9s)
+  ok 4 tests\desktop\project-journals.spec.ts:12:1 › Electron close waits for held metadata acknowledgement and restart retains the same event and notes (2.7s)
+  x  5 tests\desktop\project-journals.spec.ts:24:1 › PJ37 Electron literal project/event routes retain canonical UUIDs through reload and restart (2.4s)
+(node:2316) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+(Use `node --trace-warnings ...` to show where the warning was created)
+  ok 6 tests\desktop\project-journals.spec.ts:42:1 › PJ16/33 Electron close drains pending capture and restores latest text (1.9s)
+
+
+  1) tests\desktop\project-journals.spec.ts:24:1 › PJ37 Electron literal project/event routes retain canonical UUIDs through reload and restart 
+
+    Error: expect(received).toEqual(expected) // deep equality
+
+    - Expected  - 1
+    + Received  + 1
+
+    @@ -87,11 +87,11 @@
+            "parent": "97b70569-b95b-424b-87f6-b1aee429275c",
+            "uuid": "ad639d5a-0019-4808-a433-53acbc82c11a",
+          },
+        ],
+        "canRedo": false,
+    -   "canUndo": true,
+    +   "canUndo": false,
+        "pages": Array [
+          Object {
+            "content": "Desktop Project",
+            "kind": "page",
+            "uuid": "a8dac145-1a96-43af-aa8c-c7692702ed39",
+
+      36 |     }
+      37 |     const before = await d.snapshot(); await app.close(); app = await launch(); page = await app.firstWindow(); d = new ProjectJournalDriver(page);
+    > 38 |     await d.go(`tessera://app/events/${e.uuid}`); await expect(d.body(e.body)).toHaveText('Общий desktop текст'); expect(await d.snapshot()).toEqual(before);
+         |                                                                                                                                              ^
+      39 |   } finally { try { await app.evaluate(({ app }) => app.exit()); } catch { /* closed */ } }
+      40 | });
+      41 |
+        at E:\dev\codex\tessera_2\tests\desktop\project-journals.spec.ts:38:142
+
+    Error Context: test-results\project-journals-PJ37-Elec-287c1--through-reload-and-restart\error-context.md
+
+    attachment #2: trace (application/zip) ─────────────────────────────────────────────────────────
+    test-results\project-journals-PJ37-Elec-287c1--through-reload-and-restart\trace.zip
+    Usage:
+
+        pnpm exec playwright show-trace test-results\project-journals-PJ37-Elec-287c1--through-reload-and-restart\trace.zip
+
+    ────────────────────────────────────────────────────────────────────────────────────────────────
+
+  1 failed
+    tests\desktop\project-journals.spec.ts:24:1 › PJ37 Electron literal project/event routes retain canonical UUIDs through reload and restart 
+  5 passed (14.4s)
+[ELIFECYCLE] Command failed with exit code 1.

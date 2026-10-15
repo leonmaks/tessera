@@ -242,7 +242,7 @@ test('ownership: second process activates original instance without another writ
 test('ownership: explicit existing graph reuses host and does not replace or terminate it', async () => {
   const profile = mkdtempSync(join(tmpdir(), 'tessera-existing-'));
   const host = await startEditorHost({ path: join(profile, 'existing.sqlite') });
-  const saved = await host.request({ operationId: randomUUID(), revision: 0, command: { kind: 'page.create', title: 'Existing web graph' } });
+  const saved = await host.request({ operationId: randomUUID(), revision: (await host.request(null)).snapshot.revision, command: { kind: 'page.create', title: 'Existing web graph' } });
   const app = await launchApp(join(profile, 'desktop'), { TESSERA_GRAPH_PATH: host.path });
   try {
     // add-journal-and-pages-navigation (2.7): a cold start at index.html is a listing screen instead of

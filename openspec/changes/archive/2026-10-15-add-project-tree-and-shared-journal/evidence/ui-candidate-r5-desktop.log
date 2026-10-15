@@ -1,0 +1,47 @@
+$ node --require ./scripts/windows-user-info-shim.cjs ./node_modules/@playwright/test/cli.js test --config playwright.electron.config.ts --retries=0
+
+Running 31 tests using 1 worker
+
+(node:25116) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+(Use `node --trace-warnings ...` to show where the warning was created)
+  ok  1 tests\desktop\client.spec.ts:35:1 › SQLite runtime: independent editor saves and restarts (1.9s)
+  ok  2 tests\desktop\client.spec.ts:53:1 › renderer isolation: no Node, external navigation, popups or native content execution (1.0s)
+  ok  3 tests\desktop\client.spec.ts:81:1 › close: failed save keeps draft and holds the window open until a retry persists (1.9s)
+  ok  4 tests\desktop\client.spec.ts:111:1 › close: a rejected block save explains why the window stays open (1.3s)
+  ok  5 tests\desktop\client.spec.ts:154:1 › close: unacknowledged draft survives a held exit and title drafts save before exit (2.9s)
+  ok  6 tests\desktop\client.spec.ts:185:1 › export: native Markdown destination and cancellation (1.3s)
+  ok  7 tests\desktop\client.spec.ts:204:1 › startup failure: unavailable graph displays an error, never saved (708ms)
+  ok  8 tests\desktop\client.spec.ts:212:1 › startup failure: graph path cannot be created because its parent is a regular file (unwritable location) (733ms)
+  ok  9 tests\desktop\client.spec.ts:226:1 › ownership: second process activates original instance without another writer (1.2s)
+(node:25116) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+(Use `node --trace-warnings ...` to show where the warning was created)
+  ok 10 tests\desktop\client.spec.ts:242:1 › ownership: explicit existing graph reuses host and does not replace or terminate it (1.2s)
+  ok 11 tests\desktop\client.spec.ts:265:1 › route: a journal day address receives the editor document and its absolute assets (1.3s)
+  ok 12 tests\desktop\client.spec.ts:289:1 › route: renderer trust at a route address keeps the close handshake and the Markdown export (1.6s)
+  ok 13 tests\desktop\client.spec.ts:318:1 › route: unknown, malformed and query-carrying addresses are refused while routes get the document (1.1s)
+  ok 14 tests\desktop\client.spec.ts:342:1 › packaged: offline restart from path with spaces preserves UUIDs and revision (3.4s)
+  ok 15 tests\desktop\close-autosave.spec.ts:85:1 › close: dirty draft flushes and the app exits with no dialog consulted (2.2s)
+  ok 16 tests\desktop\close-autosave.spec.ts:114:1 › close: acknowledged content never asks anything (2.0s)
+  ok 17 tests\desktop\close-autosave.spec.ts:145:1 › close: a cleared block and its journal day are left alone and come back (2.2s)
+(!) Your Vite config uses features that are unsupported by `configLoader: 'native'`, which is planned to become the default in a future major version of Vite:
+  - import "./scripts/editor-host" without a file extension (../../vite.config.ts:3:28). Add the file extension
+Set `VITE_CONFIG_NATIVE_IGNORE_WARNING=true` to suppress this warning.
+(node:25116) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+(Use `node --trace-warnings ...` to show where the warning was created)
+cross-shell web engine channel: msedge (engine version 155.0.4283.45)
+  ok 18 tests\desktop\cross-shell.spec.ts:130:1 › cross-shell: identical editing, history, movement, search, collapse and export (6.7s)
+  ok 19 tests\desktop\devtools-entry.spec.ts:39:1 › devtools: unpackaged run exposes the entry on the DevTools accelerator (558ms)
+  ok 20 tests\desktop\devtools-entry.spec.ts:52:1 › devtools: TESSERA_DEVTOOLS=open opens the panel unasked (907ms)
+  ok 21 tests\desktop\devtools-entry.spec.ts:61:1 › devtools: TESSERA_DEVTOOLS=off keeps the entry out of the menu (512ms)
+  ok 22 tests\desktop\devtools-entry.spec.ts:71:1 › devtools: unknown TESSERA_DEVTOOLS value falls back to the unpackaged default (527ms)
+  ok 23 tests\desktop\project-journals.spec.ts:12:1 › Electron close waits for held metadata acknowledgement and restart retains the same event and notes (2.9s)
+  ok 24 tests\desktop\project-journals.spec.ts:24:1 › PJ37 Electron literal project/event routes retain canonical UUIDs through reload and restart (3.5s)
+  ok 25 tests\desktop\project-journals.spec.ts:44:1 › PJ16/33 Electron close drains pending capture and restores latest text (2.0s)
+  ok 26 tests\desktop\session-zoom.spec.ts:77:1 › session: window bounds persist through window.json and relaunch (2.4s)
+  ok 27 tests\desktop\session-zoom.spec.ts:107:1 › session: corrupt window.json falls back to defaults without dialogs (803ms)
+  ok 28 tests\desktop\session-zoom.spec.ts:127:1 › zoom: ctrl+wheel level survives relaunch and export bytes match (2.5s)
+  ok 29 tests\desktop\workspace-sections.spec.ts:7:3 › WS18 /projects desktop serves and reloads the literal section root (832ms)
+  ok 30 tests\desktop\workspace-sections.spec.ts:7:3 › WS18 /knowledge desktop serves and reloads the literal section root (828ms)
+  ok 31 tests\desktop\workspace-sections.spec.ts:22:1 › desktop closes during a section transition and restores the acknowledged draft (2.0s)
+
+  31 passed (56.4s)

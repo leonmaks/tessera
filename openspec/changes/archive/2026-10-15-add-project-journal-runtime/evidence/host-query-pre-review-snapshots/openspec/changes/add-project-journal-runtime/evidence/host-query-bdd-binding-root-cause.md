@@ -1,0 +1,1 @@
+The first binding authoring command used Python default cp1252 to read UTF-8 Russian steps and failed before writing those steps. The initial host-query-bdd-red.log is undefined-step failure and is not behavioral RED. Re-running the authoring with explicit UTF-8 provides the actual observable binding; preserve both logs. No production or existing assertion changes.

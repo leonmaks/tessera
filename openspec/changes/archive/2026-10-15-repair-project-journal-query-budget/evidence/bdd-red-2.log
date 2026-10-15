@@ -1,0 +1,21 @@
+$ node --require ./scripts/windows-user-info-shim.cjs --import tsx ./node_modules/@cucumber/cucumber/bin/cucumber.js --config cucumber.mjs --tags @project-journal-query-budget
+
+Failed scenarios:
+  1) QB01 A project tree and journal with36 meetings are readable # tests\bdd\features\project-journal-query-budget.feature:5
+       When its project tree and general and scoped journals are queried at the unchanged limits # tests\bdd\steps\project-journal-query-budget.steps.ts:15
+           Error: QUERY_LIMIT timeout
+               at Engine.tick (E:\dev\codex\tessera_2\packages\query-engine\src\index.ts:38:180)
+               at Engine.clause (E:\dev\codex\tessera_2\packages\query-engine\src\index.ts:34:91)
+               at Engine.evaluate (E:\dev\codex\tessera_2\packages\query-engine\src\index.ts:24:149)
+               at <anonymous> (E:\dev\codex\tessera_2\packages\query-engine\src\index.ts:28:88)
+               at <anonymous> (E:\dev\codex\tessera_2\packages\query-engine\src\index.ts:28:65)
+               at Engine.clause (E:\dev\codex\tessera_2\packages\query-engine\src\index.ts:28:34)
+               at Engine.evaluate (E:\dev\codex\tessera_2\packages\query-engine\src\index.ts:24:149)
+               at Engine.datalog (E:\dev\codex\tessera_2\packages\query-engine\src\index.ts:17:25)
+
+1 hook (1 passed)
+3 scenarios (2 passed, 1 failed)
+18 steps (15 passed, 2 skipped, 1 failed)
+0m 17.068s (0m 17.012s executing your code)
+[ELIFECYCLE] Command failed with exit code 1.
+ACTUAL_EXIT=1

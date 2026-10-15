@@ -1,0 +1,11 @@
+# Bounded UI repair after independent POST FAIL
+
+Frozen current POST1cd021e3c8d158d11b14991997b4023ae59c153ebdc9a788505b76d75fc64a56 has5490 artifacts/501 snapshots and two P2 blockers. Keep ui-final-post-gate-fail.json, narrative/probes/snapshots and primary PRE backup exact. This updates active UI planning, not public behavior or prerequisite scope.
+
+F1: Before querying scoped journal/event, use the coherent typed projects tree to resolve a live project/initiative owner. Missing/removed/group owner publishes a new validated current-G/R frame representing unavailable scope, replacing stale same-path content; never issue its scoped journal query or show capture/edit controls. Main renders explicit not-found with recovery links. Valid projects/initiatives, direct/rollup filtering, route generations, immutable cache, malformed/late/foreign failure last-good behavior remain unchanged. No error-string swallowing or arbitrary query fallback.
+
+F2: Only validated Meeting cards offer participant chips/selector. Note/Task retain all existing typed fields and clean navigation; valid meeting participant UUID editing remains. Do not relax domain PARTICIPANTS_REQUIRE_MEETING or discard existing recovery operations.
+
+Before production add real runtime-backed provider regression for cold missing paths, project.create followed by history.undo same-path removal, and group scope with descendant preferences. Add observable browser missing/group routes (no card/capture/mutation) and Meeting versus Note/Task participant controls with clean navigation. Keep original feature bytes/assertions/seeds/bounds. Only new tests in existing unit provider/event-fields and E2E routes/event-card suites.
+
+Production exception exactly apps/web/src/project-provider.ts, apps/web/src/main.tsx, apps/web/src/event-card.tsx. Other9 r2 production SHA values, all closed dependencies/effective2531 and old gate reports immutable. Runtime/domain/worker/client/editor-core/session schemas/protocols not editable. Fresh read-only repair PRE and actual pnpm phase:pre are mandatory before these3 production files change. After repair focused tests then current full BDD/web/package/native/verify/parity/strict, own OpenSpec verify, new fresh read-only POST and actual machine POST; only then sync/archive. Tasks reopened for affected UI/acceptance; no incomplete task waiver.

@@ -1,0 +1,534 @@
+$ node --require ./scripts/windows-user-info-shim.cjs ./node_modules/vitest/vitest.mjs run tests/unit/project-journal-domain.test.ts --testNamePattern 'Unicode aliases|comparison port'
+
+ RUN  v5.0.4 E:/dev/codex/tessera_2
+
+ ❯ tests/unit/project-journal-domain.test.ts (17 tests | 2 failed | 15 skipped) 57ms
+   × PD04 PD07 ordinary Unicode aliases reject project collisions and suffix canonical event titles 51ms
+   × PD12 title comparison port is required and must return a boolean 5ms
+
+⎯⎯⎯⎯⎯⎯⎯ Failed Tests 2 ⎯⎯⎯⎯⎯⎯⎯
+
+ FAIL  tests/unit/project-journal-domain.test.ts > PD04 PD07 ordinary Unicode aliases reject project collisions and suffix canonical event titles
+AssertionError: promise resolved "{ …(5) }" instead of rejecting
+
+- Expected
++ Received
+
+- Error {
+-   "message": "rejected promise",
++ {
++   "baseRevision": 1,
++   "effects": [
++     {
++       "attribute": ":entity/class",
++       "entity": "23000000-0000-4000-8000-000000000001",
++       "kind": "fact.set",
++       "value": {
++         "type": "entity",
++         "uuid": "22000000-0000-4000-8000-000000000003",
++       },
++     },
++     {
++       "attribute": ":property/value/22000000-0000-4000-8000-000000000008",
++       "entity": "23000000-0000-4000-8000-000000000001",
++       "kind": "fact.set",
++       "value": "00000000000000001.000000000000",
++     },
++   ],
++   "operationId": "23000000-0000-4000-8000-000000000902",
++   "retainedEffects": [
++     {
++       "kind": "entity.create",
++       "uuid": "22000000-0000-4000-8000-000000000007",
++     },
++     {
++       "attribute": ":property/name",
++       "entity": "22000000-0000-4000-8000-000000000007",
++       "kind": "fact.set",
++       "value": "Tessera Parent Project",
++     },
++     {
++       "attribute": ":property/type",
++       "entity": "22000000-0000-4000-8000-000000000007",
++       "kind": "fact.set",
++       "value": "node",
++     },
++     {
++       "attribute": ":property/cardinality",
++       "entity": "22000000-0000-4000-8000-000000000007",
++       "kind": "fact.set",
++       "value": "one",
++     },
++     {
++       "kind": "entity.create",
++       "uuid": "22000000-0000-4000-8000-000000000008",
++     },
++     {
++       "attribute": ":property/name",
++       "entity": "22000000-0000-4000-8000-000000000008",
++       "kind": "fact.set",
++       "value": "Tessera Project Order",
++     },
++     {
++       "attribute": ":property/type",
++       "entity": "22000000-0000-4000-8000-000000000008",
++       "kind": "fact.set",
++       "value": "text",
++     },
++     {
++       "attribute": ":property/cardinality",
++       "entity": "22000000-0000-4000-8000-000000000008",
++       "kind": "fact.set",
++       "value": "one",
++     },
++     {
++       "kind": "entity.create",
++       "uuid": "22000000-0000-4000-8000-000000000009",
++     },
++     {
++       "attribute": ":property/name",
++       "entity": "22000000-0000-4000-8000-000000000009",
++       "kind": "fact.set",
++       "value": "Tessera Event Title",
++     },
++     {
++       "attribute": ":property/type",
++       "entity": "22000000-0000-4000-8000-000000000009",
++       "kind": "fact.set",
++       "value": "text",
++     },
++     {
++       "attribute": ":property/cardinality",
++       "entity": "22000000-0000-4000-8000-000000000009",
++       "kind": "fact.set",
++       "value": "one",
++     },
++     {
++       "kind": "entity.create",
++       "uuid": "22000000-0000-4000-8000-000000000010",
++     },
++     {
++       "attribute": ":property/name",
++       "entity": "22000000-0000-4000-8000-000000000010",
++       "kind": "fact.set",
++       "value": "Tessera Recording Date",
++     },
++     {
++       "attribute": ":property/type",
++       "entity": "22000000-0000-4000-8000-000000000010",
++       "kind": "fact.set",
++       "value": "date",
++     },
++     {
++       "attribute": ":property/cardinality",
++       "entity": "22000000-0000-4000-8000-000000000010",
++       "kind": "fact.set",
++       "value": "one",
++     },
++     {
++       "kind": "entity.create",
++       "uuid": "22000000-0000-4000-8000-000000000011",
++     },
++     {
++       "attribute": ":property/name",
++       "entity": "22000000-0000-4000-8000-000000000011",
++       "kind": "fact.set",
++       "value": "Tessera Local Time",
++     },
++     {
++       "attribute": ":property/type",
++       "entity": "22000000-0000-4000-8000-000000000011",
++       "kind": "fact.set",
++       "value": "text",
++     },
++     {
++       "attribute": ":property/cardinality",
++       "entity": "22000000-0000-4000-8000-000000000011",
++       "kind": "fact.set",
++       "value": "one",
++     },
++     {
++       "kind": "entity.create",
++       "uuid": "22000000-0000-4000-8000-000000000012",
++     },
++     {
++       "attribute": ":property/name",
++       "entity": "22000000-0000-4000-8000-000000000012",
++       "kind": "fact.set",
++       "value": "Tessera Event Projects",
++     },
++     {
++       "attribute": ":property/type",
++       "entity": "22000000-0000-4000-8000-000000000012",
++       "kind": "fact.set",
++       "value": "node",
++     },
++     {
++       "attribute": ":property/cardinality",
++       "entity": "22000000-0000-4000-8000-000000000012",
++       "kind": "fact.set",
++       "value": "many",
++     },
++     {
++       "kind": "entity.create",
++       "uuid": "22000000-0000-4000-8000-000000000013",
++     },
++     {
++       "attribute": ":property/name",
++       "entity": "22000000-0000-4000-8000-000000000013",
++       "kind": "fact.set",
++       "value": "Tessera Meeting Participants",
++     },
++     {
++       "attribute": ":property/type",
++       "entity": "22000000-0000-4000-8000-000000000013",
++       "kind": "fact.set",
++       "value": "node",
++     },
++     {
++       "attribute": ":property/cardinality",
++       "entity": "22000000-0000-4000-8000-000000000013",
++       "kind": "fact.set",
++       "value": "many",
++     },
++     {
++       "kind": "entity.create",
++       "uuid": "22000000-0000-4000-8000-000000000014",
++     },
++     {
++       "attribute": ":property/name",
++       "entity": "22000000-0000-4000-8000-000000000014",
++       "kind": "fact.set",
++       "value": "Tessera Field Role",
++     },
++     {
++       "attribute": ":property/type",
++       "entity": "22000000-0000-4000-8000-000000000014",
++       "kind": "fact.set",
++       "value": "text",
++     },
++     {
++       "attribute": ":property/cardinality",
++       "entity": "22000000-0000-4000-8000-000000000014",
++       "kind": "fact.set",
++       "value": "one",
++     },
++     {
++       "kind": "entity.create",
++       "uuid": "22000000-0000-4000-8000-000000000015",
++     },
++     {
++       "attribute": ":property/name",
++       "entity": "22000000-0000-4000-8000-000000000015",
++       "kind": "fact.set",
++       "value": "Tessera Project Description",
++     },
++     {
++       "attribute": ":property/type",
++       "entity": "22000000-0000-4000-8000-000000000015",
++       "kind": "fact.set",
++       "value": "text",
++     },
++     {
++       "attribute": ":property/cardinality",
++       "entity": "22000000-0000-4000-8000-000000000015",
++       "kind": "fact.set",
++       "value": "one",
++     },
++     {
++       "kind": "entity.create",
++       "uuid": "22000000-0000-4000-8000-000000000001",
++     },
++     {
++       "attribute": ":class/name",
++       "entity": "22000000-0000-4000-8000-000000000001",
++       "kind": "fact.set",
++       "value": "Tessera Project Group",
++     },
++     {
++       "attribute": ":class/property",
++       "entity": "22000000-0000-4000-8000-000000000001",
++       "kind": "fact.set",
++       "value": {
++         "type": "entity",
++         "uuid": "22000000-0000-4000-8000-000000000007",
++       },
++     },
++     {
++       "attribute": ":class/property",
++       "entity": "22000000-0000-4000-8000-000000000001",
++       "kind": "fact.set",
++       "value": {
++         "type": "entity",
++         "uuid": "22000000-0000-4000-8000-000000000008",
++       },
++     },
++     {
++       "attribute": ":class/property",
++       "entity": "22000000-0000-4000-8000-000000000001",
++       "kind": "fact.set",
++       "value": {
++         "type": "entity",
++         "uuid": "22000000-0000-4000-8000-000000000015",
++       },
++     },
++     {
++       "kind": "entity.create",
++       "uuid": "22000000-0000-4000-8000-000000000002",
++     },
++     {
++       "attribute": ":class/name",
++       "entity": "22000000-0000-4000-8000-000000000002",
++       "kind": "fact.set",
++       "value": "Tessera Initiative",
++     },
++     {
++       "attribute": ":class/property",
++       "entity": "22000000-0000-4000-8000-000000000002",
++       "kind": "fact.set",
++       "value": {
++         "type": "entity",
++         "uuid": "22000000-0000-4000-8000-000000000007",
++       },
++     },
++     {
++       "attribute": ":class/property",
++       "entity": "22000000-0000-4000-8000-000000000002",
++       "kind": "fact.set",
++       "value": {
++         "type": "entity",
++         "uuid": "22000000-0000-4000-8000-000000000008",
++       },
++     },
++     {
++       "attribute": ":class/property",
++       "entity": "22000000-0000-4000-8000-000000000002",
++       "kind": "fact.set",
++       "value": {
++         "type": "entity",
++         "uuid": "22000000-0000-4000-8000-000000000015",
++       },
++     },
++     {
++       "kind": "entity.create",
++       "uuid": "22000000-0000-4000-8000-000000000003",
++     },
++     {
++       "attribute": ":class/name",
++       "entity": "22000000-0000-4000-8000-000000000003",
++       "kind": "fact.set",
++       "value": "Tessera Project",
++     },
++     {
++       "attribute": ":class/property",
++       "entity": "22000000-0000-4000-8000-000000000003",
++       "kind": "fact.set",
++       "value": {
++         "type": "entity",
++         "uuid": "22000000-0000-4000-8000-000000000007",
++       },
++     },
++     {
++       "attribute": ":class/property",
++       "entity": "22000000-0000-4000-8000-000000000003",
++       "kind": "fact.set",
++       "value": {
++         "type": "entity",
++         "uuid": "22000000-0000-4000-8000-000000000008",
++       },
++     },
++     {
++       "attribute": ":class/property",
++       "entity": "22000000-0000-4000-8000-000000000003",
++       "kind": "fact.set",
++       "value": {
++         "type": "entity",
++         "uuid": "22000000-0000-4000-8000-000000000015",
++       },
++     },
++     {
++       "kind": "entity.create",
++       "uuid": "22000000-0000-4000-8000-000000000004",
++     },
++     {
++       "attribute": ":class/name",
++       "entity": "22000000-0000-4000-8000-000000000004",
++       "kind": "fact.set",
++       "value": "Tessera Note",
++     },
++     {
++       "attribute": ":class/property",
++       "entity": "22000000-0000-4000-8000-000000000004",
++       "kind": "fact.set",
++       "value": {
++         "type": "entity",
++         "uuid": "22000000-0000-4000-8000-000000000009",
++       },
++     },
++     {
++       "attribute": ":class/property",
++       "entity": "22000000-0000-4000-8000-000000000004",
++       "kind": "fact.set",
++       "value": {
++         "type": "entity",
++         "uuid": "22000000-0000-4000-8000-000000000010",
++       },
++     },
++     {
++       "attribute": ":class/property",
++       "entity": "22000000-0000-4000-8000-000000000004",
++       "kind": "fact.set",
++       "value": {
++         "type": "entity",
++         "uuid": "22000000-0000-4000-8000-000000000011",
++       },
++     },
++     {
++       "attribute": ":class/property",
++       "entity": "22000000-0000-4000-8000-000000000004",
++       "kind": "fact.set",
++       "value": {
++         "type": "entity",
++         "uuid": "22000000-0000-4000-8000-000000000012",
++       },
++     },
++     {
++       "kind": "entity.create",
++       "uuid": "22000000-0000-4000-8000-000000000005",
++     },
++     {
++       "attribute": ":class/name",
++       "entity": "22000000-0000-4000-8000-000000000005",
++       "kind": "fact.set",
++       "value": "Tessera Meeting",
++     },
++     {
++       "attribute": ":class/property",
++       "entity": "22000000-0000-4000-8000-000000000005",
++       "kind": "fact.set",
++       "value": {
++         "type": "entity",
++         "uuid": "22000000-0000-4000-8000-000000000009",
++       },
++     },
++     {
++       "attribute": ":class/property",
++       "entity": "22000000-0000-4000-8000-000000000005",
++       "kind": "fact.set",
++       "value": {
++         "type": "entity",
++         "uuid": "22000000-0000-4000-8000-000000000010",
++       },
++     },
++     {
++       "attribute": ":class/property",
++       "entity": "22000000-0000-4000-8000-000000000005",
++       "kind": "fact.set",
++       "value": {
++         "type": "entity",
++         "uuid": "22000000-0000-4000-8000-000000000011",
++       },
++     },
++     {
++       "attribute": ":class/property",
++       "entity": "22000000-0000-4000-8000-000000000005",
++       "kind": "fact.set",
++       "value": {
++         "type": "entity",
++         "uuid": "22000000-0000-4000-8000-000000000012",
++       },
++     },
++     {
++       "attribute": ":class/property",
++       "entity": "22000000-0000-4000-8000-000000000005",
++       "kind": "fact.set",
++       "value": {
++         "type": "entity",
++         "uuid": "22000000-0000-4000-8000-000000000013",
++       },
++     },
++     {
++       "kind": "entity.create",
++       "uuid": "22000000-0000-4000-8000-000000000006",
++     },
++     {
++       "attribute": ":class/name",
++       "entity": "22000000-0000-4000-8000-000000000006",
++       "kind": "fact.set",
++       "value": "Tessera Task",
++     },
++     {
++       "attribute": ":class/property",
++       "entity": "22000000-0000-4000-8000-000000000006",
++       "kind": "fact.set",
++       "value": {
++         "type": "entity",
++         "uuid": "22000000-0000-4000-8000-000000000009",
++       },
++     },
++     {
++       "attribute": ":class/property",
++       "entity": "22000000-0000-4000-8000-000000000006",
++       "kind": "fact.set",
++       "value": {
++         "type": "entity",
++         "uuid": "22000000-0000-4000-8000-000000000010",
++       },
++     },
++     {
++       "attribute": ":class/property",
++       "entity": "22000000-0000-4000-8000-000000000006",
++       "kind": "fact.set",
++       "value": {
++         "type": "entity",
++         "uuid": "22000000-0000-4000-8000-000000000011",
++       },
++     },
++     {
++       "attribute": ":class/property",
++       "entity": "22000000-0000-4000-8000-000000000006",
++       "kind": "fact.set",
++       "value": {
++         "type": "entity",
++         "uuid": "22000000-0000-4000-8000-000000000012",
++       },
++     },
++   ],
++   "steps": [
++     {
++       "content": "ς",
++       "kind": "page.create",
++       "uuid": "23000000-0000-4000-8000-000000000001",
++     },
++   ],
+  }
+
+ ❯ tests/unit/project-journal-domain.test.ts:257:130
+    255|       const legacy = await executePageCreate(requested, { pages: async…
+    256|       expect(legacy).toEqual({ focus: existing.uuid, created: false })…
+    257|       await expect(s.prepare({ kind: 'project.create', operationId: s.…
+       |                                                                                                                                  ^
+    258|       await s.project(1);
+    259|       await expect(s.prepare({ kind: 'project.rename', operationId: s.…
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/2]⎯
+
+ FAIL  tests/unit/project-journal-domain.test.ts > PD12 title comparison port is required and must return a boolean
+AssertionError: expected [Function] to throw an error
+ ❯ tests/unit/project-journal-domain.test.ts:276:86
+    274|     await s.outliner.createPage('Existing'); const context = await s.c…
+    275|     const raw = { kind: 'project.create', operationId: s.op(), uuid: i…
+    276|     expect(() => plan(raw, { ...context, titles: undefined } as unknow…
+       |                                                                                      ^
+    277|     expect(() => plan(raw, { ...context, titles: { equal: () => 'incor…
+    278|   } finally { await s.graph.close(); }
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[2/2]⎯
+
+
+ Test Files  1 failed (1)
+      Tests  2 failed | 15 skipped (17)
+   Start at  20:56:12
+   Duration  568ms (import 44%, transform 37%, tests 17%, worker 2%)
+
+[ELIFECYCLE] Test failed. See above for more details.

@@ -1,0 +1,48 @@
+$ node --require ./scripts/windows-user-info-shim.cjs ./node_modules/vitest/vitest.mjs run tests/property/project-capture-invariants.test.ts
+
+ RUN  v5.0.4 E:/dev/codex/tessera_2
+
+ ❯ tests/property/project-capture-invariants.test.ts (5 tests | 1 failed) 47ms
+   × missing-owner metadata remains in the carrier as recovery-only without an active retry loop 9ms
+
+⎯⎯⎯⎯⎯⎯⎯ Failed Tests 1 ⎯⎯⎯⎯⎯⎯⎯
+
+ FAIL  tests/property/project-capture-invariants.test.ts > missing-owner metadata remains in the carrier as recovery-only without an active retry loop
+AssertionError: expected [ { kind: 'workspace.command', …(5) } ] to deeply equal []
+
+- Expected
++ Received
+
+- []
++ [
++   {
++     "command": {
++       "displayTitle": "Keep this",
++       "kind": "event.rename",
++       "uuid": "00000000-0000-4000-8000-000000000002",
++     },
++     "expectedRevision": 1,
++     "graphId": "00000000-0000-4000-8000-000000000001",
++     "kind": "workspace.command",
++     "operationId": "a82bb44b-d092-4623-97e3-59895fa43382",
++     "protocolVersion": 1,
++   },
++ ]
+
+ ❯ tests/property/project-capture-invariants.test.ts:24:84
+     22|   const request=coordinator.stage({kind:'event.rename',uuid:uuid(2),di…
+
+     23|   await expect(coordinator.drain()).rejects.toThrow('RECOVERY_ONLY_OWN…
+     24|   expect(coordinator.operations()).toEqual([request]);expect(coordinat…
+       |                                                                                    ^
+     25| });
+     26| it('only unsent scalar input coalesces to the newest immutable operati…
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/1]⎯
+
+ Test Files  1 failed (1)
+      Tests  1 failed | 4 passed (5)
+   Start at  08:25:07
+   Duration  397ms (import 55%, transform 23%, tests 20%, worker 2%)
+
+[ELIFECYCLE] Test failed. See above for more details.

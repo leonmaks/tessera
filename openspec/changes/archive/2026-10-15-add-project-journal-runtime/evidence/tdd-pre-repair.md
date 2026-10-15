@@ -1,0 +1,13 @@
+# Repair after independent PRE FAIL R01–R04
+
+Initial review preserved verbatim as pre-tdd-initial-fail.json/md with86 immutable reviewed-artifact hashes. Its findings are not dismissed; production remains untouched and control PLANNING. No actual machine PRE has run.
+
+R01: corrected only new test fixture/pull/update attributes to the existing :outliner/kind and :outliner/content. Added actual isolated outliner page visibility assertion to the conflict fixture, and actual runtime visible page assertion to the foreign title-collision fixture. User UUID/title/revision/history/no-overwrite outcomes remain unchanged. Browser UUID/title expectations now test exact actual canonical storage semantics.
+
+R02: raw adapter replay conflict still must reject without mutation; its new assertion now requires the existing 'already used with different input' message. Neither existing production nor its error contract is changed. Workspace semantic OPERATION_CONFLICT assertions remain as the additive protocol requires.
+
+R03: task2.1 now names retained graph-db-recovery, graph-db-migrations and graph-db-foundation alongside transaction-engine and new adapter tests. Existing tests are untouched.
+
+R04: owned PR01–PR13 feature now describes actual input states, commands/actions, and observable graph/query/session/context outcomes. Bindings prepare isolated storage/runtime/session/context GIVENs, perform actual semantic operations, reopen/adopt/retry/ACK/restore actions, and directly assert persisted snapshots/facts/DTO/drafts/revision/history. No spawn, Vitest runner, pattern selection or output-based BDD assertion remains. Actual Node SQLite bound to the browser-adapter port is qualified adapter evidence; real OPFS upgrade/reopen remains required by separate Playwright test. Setup/capability RED remains distinguished from existing-boundary behavior RED. Feature IDs and all original60/71 outcomes preserved. A TypeScript optional-property setup error in new bindings was repaired with property deletion; both failed and passing typecheck logs retained.
+
+Appropriate reruns:40 unit/property tests expected RED10files;13 observable BDD scenarios expected RED with zero undefined (remaining skipped steps follow failing actions, not accepted behavior); typecheck PASS. Original generic-runner BDD raw RED is preserved as superseded preparation, not closure evidence. Strict validation/safe audit and exact302/17 preservation rechecked before requesting a fresh independent PRE. No original assertions/fixtures/seeds/parity/gates/policy were weakened, no production/API source was edited, no task marked complete.

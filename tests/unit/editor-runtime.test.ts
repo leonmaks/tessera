@@ -35,7 +35,7 @@ it('persists real pages and block text across reopening and rejects stale/raw co
 it('materializes semantic backlinks in the same committed block update', async () => {
   const runtime = createEditorRuntime(':memory:');
   try {
-    const page = await runtime.execute({ operationId: randomUUID(), revision: 0, command: { kind: 'page.create', title: 'References' } });
+    const page = await runtime.execute({ operationId: randomUUID(), revision: (await runtime.read()).revision, command: { kind: 'page.create', title: 'References' } });
     const block = await runtime.execute({ operationId: randomUUID(), revision: page.snapshot.revision, command: { kind: 'block.insert', parent: page.focus!, content: 'See [[Architecture]]' } });
     expect(await runtime.backlinks('page', 'Architecture')).toEqual([block.focus]);
     await runtime.execute({ operationId: randomUUID(), revision: block.snapshot.revision, command: { kind: 'block.update', uuid: block.focus!, content: '`[[Architecture]]`' } });
@@ -47,7 +47,7 @@ it('serializes competing commands, preserves operation identity, and supports se
   const runtime = createEditorRuntime(':memory:');
   try {
     const command = { kind: 'page.create', title: 'Page' };
-    const request = { operationId: randomUUID(), revision: 0, command };
+    const request = { operationId: randomUUID(), revision: (await runtime.read()).revision, command };
     const results = await Promise.allSettled([runtime.execute(request), runtime.execute({ ...request, operationId: randomUUID() })]);
     expect(results.filter(r => r.status === 'fulfilled')).toHaveLength(1);
     const replay = await runtime.execute(request);

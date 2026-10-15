@@ -1,0 +1,32 @@
+$ node --require ./scripts/windows-user-info-shim.cjs ./node_modules/@playwright/test/cli.js test tests/e2e/project-journal-worker.spec.ts --retries=0
+(!) Your Vite config uses features that are unsupported by `configLoader: 'native'`, which is planned to become the default in a future major version of Vite:
+  - import "./scripts/editor-host" without a file extension (../../vite.config.ts:3:28). Add the file extension
+Set `VITE_CONFIG_NATIVE_IGNORE_WARNING=true` to suppress this warning.
+
+Running 1 test using 1 worker
+
+(node:12340) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+(Use `node --trace-warnings ...` to show where the warning was created)
+  x  1 tests\e2e\project-journal-worker.spec.ts:1:48 › PR09 real browser worker upgrades prototype and persists one shared event through close and reopen (1.7s)
+
+
+  1) tests\e2e\project-journal-worker.spec.ts:1:48 › PR09 real browser worker upgrades prototype and persists one shared event through close and reopen 
+
+    Error: page.evaluate: Error
+        at fixture.onerror (eval at evaluate (:311:30), <anonymous>:27:16)
+        at fixture.onerror (eval at evaluate (:311:30), <anonymous>:27:16)
+        at E:\dev\codex\tessera_2\tests\e2e\project-journal-worker.spec.ts:7:29
+
+    Error Context: test-results\project-journal-worker-PR0-43feb-nt-through-close-and-reopen\error-context.md
+
+    attachment #2: trace (application/zip) ─────────────────────────────────────────────────────────
+    test-results\project-journal-worker-PR0-43feb-nt-through-close-and-reopen\trace.zip
+    Usage:
+
+        pnpm exec playwright show-trace test-results\project-journal-worker-PR0-43feb-nt-through-close-and-reopen\trace.zip
+
+    ────────────────────────────────────────────────────────────────────────────────────────────────
+
+  1 failed
+    tests\e2e\project-journal-worker.spec.ts:1:48 › PR09 real browser worker upgrades prototype and persists one shared event through close and reopen 
+[ELIFECYCLE] Command failed with exit code 1.

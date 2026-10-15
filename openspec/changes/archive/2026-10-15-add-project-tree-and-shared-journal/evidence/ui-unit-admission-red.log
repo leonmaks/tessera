@@ -1,0 +1,171 @@
+$ node --require ./scripts/windows-user-info-shim.cjs ./node_modules/vitest/vitest.mjs run tests/unit/app-routes.test.ts tests/unit/desktop-policy-close-bounds-zoom.test.ts tests/unit/project-journal-provider.test.ts tests/unit/project-journal-view-state.test.ts
+
+ RUN  v5.0.4 E:/dev/codex/tessera_2
+
+ ❯ tests/unit/desktop-policy-close-bounds-zoom.test.ts (14 tests | 1 failed) 18ms
+   × PJ37 trusts literal project and event routes through the shared grammar 8ms
+ ❯ tests/unit/app-routes.test.ts (16 tests | 4 failed) 22ms
+   × PJ37 admits and round trips /projects/018f3c2e-7b9a-7a51-9c6f-4f7bd2f3c1aa 8ms
+   × PJ37 admits and round trips /projects/018f3c2e-7b9a-7a51-9c6f-4f7bd2f3c1aa/journal 2ms
+   × PJ37 admits and round trips /projects/018f3c2e-7b9a-7a51-9c6f-4f7bd2f3c1aa/journal/018f3c2e-7b9a-7a51-9c6f-4f7bd2f3c1aa 1ms
+   × PJ37 admits and round trips /events/018f3c2e-7b9a-7a51-9c6f-4f7bd2f3c1aa 1ms
+ ❯ tests/unit/project-journal-provider.test.ts (2 tests | 1 failed) 23ms
+   × PJ01 ready Projects mounts its coherent supplied UI, retaining flat legacy provider compatibility 20ms
+ ❯ tests/unit/project-journal-view-state.test.ts (2 tests | 1 failed) 13ms
+   × PJ40 remembers literal scoped addresses without serializing content 11ms
+
+⎯⎯⎯⎯⎯⎯⎯ Failed Tests 7 ⎯⎯⎯⎯⎯⎯⎯
+
+ FAIL  tests/unit/app-routes.test.ts > PJ37 admits and round trips /projects/018f3c2e-7b9a-7a51-9c6f-4f7bd2f3c1aa
+AssertionError: expected undefined to deeply equal { kind: 'project', …(1) }
+
+- Expected:
+{
+  "kind": "project",
+  "uuid": "018f3c2e-7b9a-7a51-9c6f-4f7bd2f3c1aa",
+}
+
++ Received:
+undefined
+
+ ❯ tests/unit/app-routes.test.ts:110:17
+    108| ])('PJ37 admits and round trips %s', (path, expected) => {
+    109|   const route = parseRoute(String(path));
+    110|   expect(route).toEqual(expected);
+       |                 ^
+    111|   expect(hrefFor(route!)).toBe(path);
+    112|   expect(parseRoute(`${path}/`)).toEqual(expected);
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/7]⎯
+
+ FAIL  tests/unit/app-routes.test.ts > PJ37 admits and round trips /projects/018f3c2e-7b9a-7a51-9c6f-4f7bd2f3c1aa/journal
+AssertionError: expected undefined to deeply equal { kind: 'project-journal', …(1) }
+
+- Expected:
+{
+  "kind": "project-journal",
+  "uuid": "018f3c2e-7b9a-7a51-9c6f-4f7bd2f3c1aa",
+}
+
++ Received:
+undefined
+
+ ❯ tests/unit/app-routes.test.ts:110:17
+    108| ])('PJ37 admits and round trips %s', (path, expected) => {
+    109|   const route = parseRoute(String(path));
+    110|   expect(route).toEqual(expected);
+       |                 ^
+    111|   expect(hrefFor(route!)).toBe(path);
+    112|   expect(parseRoute(`${path}/`)).toEqual(expected);
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[2/7]⎯
+
+ FAIL  tests/unit/app-routes.test.ts > PJ37 admits and round trips /projects/018f3c2e-7b9a-7a51-9c6f-4f7bd2f3c1aa/journal/018f3c2e-7b9a-7a51-9c6f-4f7bd2f3c1aa
+AssertionError: expected undefined to deeply equal { kind: 'project-event', …(2) }
+
+- Expected:
+{
+  "kind": "project-event",
+  "projectUuid": "018f3c2e-7b9a-7a51-9c6f-4f7bd2f3c1aa",
+  "uuid": "018f3c2e-7b9a-7a51-9c6f-4f7bd2f3c1aa",
+}
+
++ Received:
+undefined
+
+ ❯ tests/unit/app-routes.test.ts:110:17
+    108| ])('PJ37 admits and round trips %s', (path, expected) => {
+    109|   const route = parseRoute(String(path));
+    110|   expect(route).toEqual(expected);
+       |                 ^
+    111|   expect(hrefFor(route!)).toBe(path);
+    112|   expect(parseRoute(`${path}/`)).toEqual(expected);
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[3/7]⎯
+
+ FAIL  tests/unit/app-routes.test.ts > PJ37 admits and round trips /events/018f3c2e-7b9a-7a51-9c6f-4f7bd2f3c1aa
+AssertionError: expected undefined to deeply equal { kind: 'event', …(1) }
+
+- Expected:
+{
+  "kind": "event",
+  "uuid": "018f3c2e-7b9a-7a51-9c6f-4f7bd2f3c1aa",
+}
+
++ Received:
+undefined
+
+ ❯ tests/unit/app-routes.test.ts:110:17
+    108| ])('PJ37 admits and round trips %s', (path, expected) => {
+    109|   const route = parseRoute(String(path));
+    110|   expect(route).toEqual(expected);
+       |                 ^
+    111|   expect(hrefFor(route!)).toBe(path);
+    112|   expect(parseRoute(`${path}/`)).toEqual(expected);
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[4/7]⎯
+
+ FAIL  tests/unit/desktop-policy-close-bounds-zoom.test.ts > PJ37 trusts literal project and event routes through the shared grammar
+AssertionError: expected false to be true // Object.is equality
+
+- Expected
++ Received
+
+- true
++ false
+
+ ❯ tests/unit/desktop-policy-close-bounds-zoom.test.ts:135:59
+    133|   for (const path of [`/projects/${routedUuid}`, `/projects/${routedUu…
+    134|     `/projects/${routedUuid}/journal/${routedUuid}`, `/events/${routed…
+    135|     expect(trustedRenderer(`tessera://app${path}`, true)).toBe(true);
+       |                                                           ^
+    136|     expect(trustedRenderer(`tessera://app${path}?next=evil`, true)).to…
+    137|     expect(trustedRenderer(`tessera://evil${path}`, true)).toBe(false);
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[5/7]⎯
+
+ FAIL  tests/unit/project-journal-provider.test.ts > PJ01 ready Projects mounts its coherent supplied UI, retaining flat legacy provider compatibility
+AssertionError: expected '<div class="workspace-main" data-sect…' to contain 'Создать проект'
+
+Expected: "Создать проект"
+Received: "<div class="workspace-main" data-section="projects" data-generation="1" data-revision="1"><section class="projects-index"><h1 class="screen-title">Проекты</h1><ul></ul></section></div>"
+
+ ❯ tests/unit/project-journal-provider.test.ts:11:16
+      9|     context, projection: { status: 'ready', nodes: [] }, children: cre…
+     10|   }));
+     11|   expect(html).toContain('Создать проект');
+       |                ^
+     12|   expect(html).not.toContain('Раздел проектов пока недоступен');
+     13| });
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[6/7]⎯
+
+ FAIL  tests/unit/project-journal-view-state.test.ts > PJ40 remembers literal scoped addresses without serializing content
+AssertionError: expected undefined to be '/projects/00000000-0000-4000-8000-000…' // Object.is equality
+
+- Expected:
+"/projects/00000000-0000-4000-8000-000000000101/journal"
+
++ Received:
+undefined
+
+ ❯ tests/unit/project-journal-view-state.test.ts:10:43
+      8|   } }, drafts: ['must never be stored'] };
+      9|   const result = decodeWorkspaceViewState(value);
+     10|   expect(result?.sections.projects?.href).toBe(value.sections.projects…
+       |                                           ^
+     11|   expect(JSON.stringify(result)).not.toContain('must never');
+     12| });
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[7/7]⎯
+
+
+ Test Files  4 failed (4)
+      Tests  7 failed | 27 passed (34)
+   Start at  01:15:04
+   Duration  1.87s (import 75%, transform 14%, tests 8%, worker 3%)
+
+    Isolate  4 workers spawned · ~207ms startup each (spawn + environment, per file)
+             at least ~622ms faster with isolate: false — reuses workers across files instead of one per file
+
+[ELIFECYCLE] Test failed. See above for more details.

@@ -1,0 +1,44 @@
+$ node --require ./scripts/windows-user-info-shim.cjs ./node_modules/@playwright/test/cli.js test tests/e2e/event-card.spec.ts --grep 'inline topic creation follows' --retries=0
+(!) Your Vite config uses features that are unsupported by `configLoader: 'native'`, which is planned to become the default in a future major version of Vite:
+  - import "./scripts/editor-host" without a file extension (../../vite.config.ts:3:28). Add the file extension
+Set `VITE_CONFIG_NATIVE_IGNORE_WARNING=true` to suppress this warning.
+
+Running 1 test using 1 worker
+
+(node:6280) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+(Use `node --trace-warnings ...` to show where the warning was created)
+  x  1 tests\e2e\event-card.spec.ts:1:48 › inline topic creation follows a held notes save and keeps the same body and card (6.2s)
+
+
+  1) tests\e2e\event-card.spec.ts:1:48 › inline topic creation follows a held notes save and keeps the same body and card 
+
+    Error: expect(received).toBe(expected) // Object.is equality
+
+    Expected: 1
+    Received: 0
+
+    Call Log:
+    - Timeout 5000ms exceeded while waiting on the predicate
+
+       6 |   const gate=await holdRequest(page,payload=>(payload.command as {kind?:string})?.kind==='block.content.set',true);
+       7 |   try{await d.edit(e.body,'Заметки до новой темы');await page.getByRole('textbox',{name:'Название новой темы',exact:true}).fill(`Тема после save ${Date.now()}`);await expect.poll(gate.entered).toBe(true);
+    >  8 |     await page.getByRole('button',{name:'Создать и связать',exact:true}).click();gate.release();await expect.poll(async()=>(await d.event(e.uuid)).projects.length).toBe(1);
+         |                                                                                                                                                                     ^
+       9 |     expect((await d.snapshot()).blocks.find(block=>block.uuid===e.body)?.content).toBe('Заметки до новой темы');await expect(d.card(e.uuid)).toBeVisible();await expect(page).toHaveURL(new RegExp(`/events/${e.uuid}$`));
+      10 |   }finally{await gate.dispose();}
+      11 | });
+        at E:\dev\codex\tessera_2\tests\e2e\event-card.spec.ts:8:165
+
+    Error Context: test-results\event-card-inline-topic-cr-7cbe3-eeps-the-same-body-and-card\error-context.md
+
+    attachment #2: trace (application/zip) ─────────────────────────────────────────────────────────
+    test-results\event-card-inline-topic-cr-7cbe3-eeps-the-same-body-and-card\trace.zip
+    Usage:
+
+        pnpm exec playwright show-trace test-results\event-card-inline-topic-cr-7cbe3-eeps-the-same-body-and-card\trace.zip
+
+    ────────────────────────────────────────────────────────────────────────────────────────────────
+
+  1 failed
+    tests\e2e\event-card.spec.ts:1:48 › inline topic creation follows a held notes save and keeps the same body and card 
+[ELIFECYCLE] Command failed with exit code 1.

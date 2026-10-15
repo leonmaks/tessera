@@ -1,0 +1,335 @@
+$ node --require ./scripts/windows-user-info-shim.cjs ./node_modules/vitest/vitest.mjs run tests/unit/project-journal-provider.test.ts tests/unit/event-fields.test.tsx
+
+ RUN  v5.0.4 E:/dev/codex/tessera_2
+
+ ❯ tests/unit/event-fields.test.tsx (5 tests | 2 failed) 186ms
+   × participant controls match the validated event kind: note 79ms
+   × participant controls match the validated event kind: task 24ms
+ ❯ tests/unit/project-journal-provider.test.ts (7 tests | 5 failed) 179ms
+   × missing scoped owner publishes a current read-only frame: journal 30ms
+   × missing scoped owner publishes a current read-only frame: journal/event 12ms
+   × same-path removed project replaces the stale frame with its committed absence 52ms
+   × group owner cannot expose an editable descendant journal: journal 48ms
+   × group owner cannot expose an editable descendant journal: event 28ms
+
+⎯⎯⎯⎯⎯⎯⎯ Failed Tests 7 ⎯⎯⎯⎯⎯⎯⎯
+
+ FAIL  tests/unit/event-fields.test.tsx > participant controls match the validated event kind: note
+AssertionError: expected '<article class="event-card document" …' not to contain 'Добавить участника'
+
+Expected: "Добавить участника"
+Received: "<article class="event-card document" data-event="0c72955f-0196-4737-9786-6be9b2b40175"><div class="breadcrumb"><a href="/journal">Журнал</a> / <a href="/events/0c72955f-0196-4737-9786-6be9b2b40175">Заметка</a> · <a href="/pages/0c72955f-0196-4737-9786-6be9b2b40175">Страница события</a></div><div class="event-heading"><span class="event-kind">Заметка</span></div><label>Название события<input aria-label="Название события" type="text" maxLength="250" value="Заметка"/></label><div class="event-metadata"><label>Дата записи<input aria-label="Дата записи" type="date" value="2031-03-19"/></label><label>Время встречи<input aria-label="Время встречи" type="time" value=""/></label><section aria-label="Связанные проекты"><h3>Проекты и инициативы</h3><select aria-label="Добавить проект"><option value="" selected="">Связать с проектом…</option></select><form class="inline-topic"><input aria-label="Название новой темы" placeholder="Новая тема…" value=""/><select aria-label="Тип новой темы"><option value="initiative" selected="">Инициатива</option><option value="project">Проект</option></select><button disabled="">Создать и связать</button></form></section><section aria-label="Участники"><h3>Участники</h3><select aria-label="Добавить участника"><option value="" selected="">Выбрать участника…</option><option value="0c72955f-0196-4737-9786-6be9b2b40175">Заметка</option></select></section><div class="event-promote"><button>Преобразовать во встречу</button><button>Преобразовать в задачу</button></div></div><section class="universal-field" data-field-root="12c6011c-236c-4360-9dfd-7929a0537a5c"><button class="field-heading" aria-label="Развернуть поле Заметки" aria-expanded="false" aria-controls="field-12c6011c-236c-4360-9dfd-7929a0537a5c"><span>›</span><strong>Заметки</strong></button><div id="field-12c6011c-236c-4360-9dfd-7929a0537a5c" hidden=""></div></section></article>"
+
+ ❯ tests/unit/event-fields.test.tsx:18:97
+     16|     const html = renderToStaticMarkup(createElement(EventCard, { event…
+     17|       semantic: () => {}, renderField: () => null, expanded: () => fal…
+     18|     if (kind === 'meeting') expect(html).toContain('Добавить участника…
+       |                                                                                                 ^
+     19|     expect(await runtime.read()).toEqual(before);
+     20|   } finally { await runtime.close(); }
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/7]⎯
+
+ FAIL  tests/unit/event-fields.test.tsx > participant controls match the validated event kind: task
+AssertionError: expected '<article class="event-card document" …' not to contain 'Добавить участника'
+
+Expected: "Добавить участника"
+Received: "<article class="event-card document" data-event="9fb6b875-b6b6-4e0e-8220-a5c1af6ee70d"><div class="breadcrumb"><a href="/journal">Журнал</a> / <a href="/events/9fb6b875-b6b6-4e0e-8220-a5c1af6ee70d">Задача</a> · <a href="/pages/9fb6b875-b6b6-4e0e-8220-a5c1af6ee70d">Страница события</a></div><div class="event-heading"><span class="event-kind">Задача</span></div><label>Название события<input aria-label="Название события" type="text" maxLength="250" value="Задача"/></label><div class="event-metadata"><label>Дата записи<input aria-label="Дата записи" type="date" value="2031-03-19"/></label><label>Время встречи<input aria-label="Время встречи" type="time" value=""/></label><section aria-label="Связанные проекты"><h3>Проекты и инициативы</h3><select aria-label="Добавить проект"><option value="" selected="">Связать с проектом…</option></select><form class="inline-topic"><input aria-label="Название новой темы" placeholder="Новая тема…" value=""/><select aria-label="Тип новой темы"><option value="initiative" selected="">Инициатива</option><option value="project">Проект</option></select><button disabled="">Создать и связать</button></form></section><section aria-label="Участники"><h3>Участники</h3><select aria-label="Добавить участника"><option value="" selected="">Выбрать участника…</option><option value="9fb6b875-b6b6-4e0e-8220-a5c1af6ee70d">Задача</option></select></section><section class="task-fields"><label>Состояние задачи<select aria-label="Состояние задачи"><option selected="">Todo</option><option>Doing</option><option>Done</option></select></label><label>Начало задачи<input aria-label="Начало задачи" type="date" value=""/></label><label>Срок задачи<input aria-label="Срок задачи" type="date" value=""/></label><label>Приоритет задачи<input aria-label="Приоритет задачи" type="text" maxLength="250" value=""/></label><label><input type="checkbox"/>Повторять ежедневно</label><button>Завершить задачу</button></section></div><section class="universal-field" data-field-root="c0aec87a-c105-437a-aa68-2af0286cc222"><button class="field-heading" aria-label="Развернуть поле Заметки" aria-expanded="false" aria-controls="field-c0aec87a-c105-437a-aa68-2af0286cc222"><span>›</span><strong>Заметки</strong></button><div id="field-c0aec87a-c105-437a-aa68-2af0286cc222" hidden=""></div></section></article>"
+
+ ❯ tests/unit/event-fields.test.tsx:18:97
+     16|     const html = renderToStaticMarkup(createElement(EventCard, { event…
+     17|       semantic: () => {}, renderField: () => null, expanded: () => fal…
+     18|     if (kind === 'meeting') expect(html).toContain('Добавить участника…
+       |                                                                                                 ^
+     19|     expect(await runtime.read()).toEqual(before);
+     20|   } finally { await runtime.close(); }
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[2/7]⎯
+
+ FAIL  tests/unit/project-journal-provider.test.ts > missing scoped owner publishes a current read-only frame: journal
+ FAIL  tests/unit/project-journal-provider.test.ts > missing scoped owner publishes a current read-only frame: journal/event
+AssertionError: expected 'error' to be 'ready' // Object.is equality
+
+Expected: "ready"
+Received: "error"
+
+ ❯ tests/unit/project-journal-provider.test.ts:25:40
+     23|     const path = `/projects/${missing}/${suffix === 'journal' ? 'journ…
+     24|     const before = await runtime.read(); await provider.load(path, def…
+     25|     expect(provider.snapshot().status).toBe('ready');
+       |                                        ^
+     26|     expect(provider.snapshot().frame?.path).toBe(path); expect(provide…
+     27|     expect(provider.snapshot().frame?.journal).toBeUndefined(); expect…
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[3/7]⎯
+
+ FAIL  tests/unit/project-journal-provider.test.ts > same-path removed project replaces the stale frame with its committed absence
+AssertionError: expected 2 to be 3 // Object.is equality
+
+- Expected
++ Received
+
+- 3
++ 2
+
+ ❯ tests/unit/project-journal-provider.test.ts:38:99
+     36|     await provider.load(path, defaultJournalFilters()); expect(provide…
+     37|     await legacy(runtime, { kind: 'history.undo' }); const after = awa…
+     38|     expect(provider.snapshot().status).toBe('ready'); expect(provider.…
+       |                                                                                                   ^
+     39|     expect(provider.snapshot().frame?.tree.nodes.some(node => node.uui…
+     40|     expect(await runtime.read()).toEqual(after);
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[4/7]⎯
+
+ FAIL  tests/unit/project-journal-provider.test.ts > group owner cannot expose an editable descendant journal: journal
+AssertionError: expected { protocolVersion: 1, …(6) } to be undefined
+
+- Expected:
+undefined
+
++ Received:
+{
+  "days": [
+    {
+      "date": "2031-03-19",
+      "legacyRoots": [],
+    },
+  ],
+  "graphId": "5e0defcb-b15a-4c8d-a6e1-92624ea4e976",
+  "protocolVersion": 1,
+  "revision": 4,
+  "rows": [
+    {
+      "date": "2031-03-19",
+      "displayTitle": "Заметка",
+      "eventUuid": "25ac0aca-98eb-4170-aaf3-20cdfb1771b2",
+      "kind": "note",
+      "projects": [
+        "4c72e872-3268-459e-bd14-3003d9780855",
+      ],
+      "roles": [
+        "Recorded",
+      ],
+    },
+  ],
+  "scope": {
+    "from": "2016-01-01",
+    "kind": "journal",
+    "kinds": [
+      "note",
+      "meeting",
+      "task",
+    ],
+    "limit": 1000,
+    "scope": {
+      "includeDescendants": true,
+      "kind": "project",
+      "uuid": "465dfb5b-0358-40cb-8719-36767dd91509",
+    },
+    "to": "2036-12-31",
+    "withoutProject": false,
+  },
+  "snapshot": {
+    "blocks": [
+      {
+        "content": "",
+        "document": {
+          "content": [
+            {
+              "content": [],
+              "type": "paragraph",
+            },
+          ],
+          "schema": 1,
+          "type": "doc",
+        },
+        "kind": "block",
+        "order": "000000000000",
+        "page": "25ac0aca-98eb-4170-aaf3-20cdfb1771b2",
+        "parent": "1872f8c1-a32e-44c8-9568-db0c2699f58c",
+        "uuid": "13d82452-8000-4397-b530-c07c6fb57e7c",
+      },
+      {
+        "content": "Заметки",
+        "document": {
+          "content": [
+            {
+              "content": [
+                [Object],
+              ],
+              "type": "paragraph",
+            },
+          ],
+          "schema": 1,
+          "type": "doc",
+        },
+        "kind": "block",
+        "order": "000000000000",
+        "page": "25ac0aca-98eb-4170-aaf3-20cdfb1771b2",
+        "parent": "25ac0aca-98eb-4170-aaf3-20cdfb1771b2",
+        "uuid": "1872f8c1-a32e-44c8-9568-db0c2699f58c",
+      },
+    ],
+    "canRedo": false,
+    "canUndo": true,
+    "pages": [
+      {
+        "content": "Заметка",
+        "kind": "page",
+        "uuid": "25ac0aca-98eb-4170-aaf3-20cdfb1771b2",
+      },
+      {
+        "content": "Child",
+        "kind": "page",
+        "uuid": "4c72e872-3268-459e-bd14-3003d9780855",
+      },
+      {
+        "content": "Group",
+        "kind": "page",
+        "uuid": "465dfb5b-0358-40cb-8719-36767dd91509",
+      },
+    ],
+    "revision": 4,
+  },
+}
+
+ ❯ tests/unit/project-journal-provider.test.ts:51:48
+     49|     await provider.load(`/projects/${g}/journal${suffix === 'event' ? …
+     50|     expect(provider.snapshot().status).toBe('ready'); expect(provider.…
+     51|     expect(provider.snapshot().frame?.journal).toBeUndefined(); expect…
+       |                                                ^
+     52|     expect(await runtime.read()).toEqual(before);
+     53|   } finally { await runtime.close(); }
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[5/7]⎯
+
+ FAIL  tests/unit/project-journal-provider.test.ts > group owner cannot expose an editable descendant journal: event
+AssertionError: expected { protocolVersion: 1, …(6) } to be undefined
+
+- Expected:
+undefined
+
++ Received:
+{
+  "days": [
+    {
+      "date": "2031-03-19",
+      "legacyRoots": [],
+    },
+  ],
+  "graphId": "d0c7a581-56ac-4313-87cc-e9955d6bfd00",
+  "protocolVersion": 1,
+  "revision": 4,
+  "rows": [
+    {
+      "date": "2031-03-19",
+      "displayTitle": "Заметка",
+      "eventUuid": "018fa7e6-9fa2-40ad-b56a-e6e90acc117b",
+      "kind": "note",
+      "projects": [
+        "d0d9e86a-fc2f-46b9-bd84-0691a50f8351",
+      ],
+      "roles": [
+        "Recorded",
+      ],
+    },
+  ],
+  "scope": {
+    "from": "2031-03-19",
+    "kind": "journal",
+    "kinds": [
+      "note",
+      "meeting",
+      "task",
+    ],
+    "limit": 1000,
+    "scope": {
+      "includeDescendants": true,
+      "kind": "project",
+      "uuid": "f99c7636-16f4-4d04-affe-4466a0e0d736",
+    },
+    "to": "2031-03-19",
+    "withoutProject": false,
+  },
+  "snapshot": {
+    "blocks": [
+      {
+        "content": "",
+        "document": {
+          "content": [
+            {
+              "content": [],
+              "type": "paragraph",
+            },
+          ],
+          "schema": 1,
+          "type": "doc",
+        },
+        "kind": "block",
+        "order": "000000000000",
+        "page": "018fa7e6-9fa2-40ad-b56a-e6e90acc117b",
+        "parent": "57db53a9-8ae9-464d-a396-054df2171837",
+        "uuid": "0e01b022-d786-48b0-8fc9-09df17b84cec",
+      },
+      {
+        "content": "Заметки",
+        "document": {
+          "content": [
+            {
+              "content": [
+                [Object],
+              ],
+              "type": "paragraph",
+            },
+          ],
+          "schema": 1,
+          "type": "doc",
+        },
+        "kind": "block",
+        "order": "000000000000",
+        "page": "018fa7e6-9fa2-40ad-b56a-e6e90acc117b",
+        "parent": "018fa7e6-9fa2-40ad-b56a-e6e90acc117b",
+        "uuid": "57db53a9-8ae9-464d-a396-054df2171837",
+      },
+    ],
+    "canRedo": false,
+    "canUndo": true,
+    "pages": [
+      {
+        "content": "Заметка",
+        "kind": "page",
+        "uuid": "018fa7e6-9fa2-40ad-b56a-e6e90acc117b",
+      },
+      {
+        "content": "Child",
+        "kind": "page",
+        "uuid": "d0d9e86a-fc2f-46b9-bd84-0691a50f8351",
+      },
+      {
+        "content": "Group",
+        "kind": "page",
+        "uuid": "f99c7636-16f4-4d04-affe-4466a0e0d736",
+      },
+    ],
+    "revision": 4,
+  },
+}
+
+ ❯ tests/unit/project-journal-provider.test.ts:51:48
+     49|     await provider.load(`/projects/${g}/journal${suffix === 'event' ? …
+     50|     expect(provider.snapshot().status).toBe('ready'); expect(provider.…
+     51|     expect(provider.snapshot().frame?.journal).toBeUndefined(); expect…
+       |                                                ^
+     52|     expect(await runtime.read()).toEqual(before);
+     53|   } finally { await runtime.close(); }
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[6/7]⎯
+
+
+ Test Files  2 failed (2)
+      Tests  7 failed | 5 passed (12)
+   Start at  09:49:36
+   Duration  1.03s (tests 48%, import 36%, transform 14%, worker 1%)
+
+[ELIFECYCLE] Test failed. See above for more details.

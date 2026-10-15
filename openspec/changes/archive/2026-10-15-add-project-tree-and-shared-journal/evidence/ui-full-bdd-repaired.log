@@ -1,0 +1,176 @@
+$ node --require ./scripts/windows-user-info-shim.cjs --import tsx ./node_modules/@cucumber/cucumber/bin/cucumber.js --config cucumber.mjs --tags @project-journals
+
+Failed scenarios:
+  1) PJ48 Empty body settle does not delete an event # tests\bdd\features\project-journals.feature:268
+       When that editing pass ends # tests\bdd\steps\project-journals.steps.ts:355
+           Error: expect(received).toBe(expected) // Object.is equality
+           
+           Expected: false
+           Received: true
+           
+           Call Log:
+           - Timeout 5000ms exceeded while waiting on the predicate
+               at captureRawStack (E:\dev\codex\tessera_2\node_modules\.pnpm\playwright-core@1.63.0\node_modules\playwright-core\lib\coreBundle.js:8588:17)
+               at callMatcherAsStep (E:\dev\codex\tessera_2\node_modules\.pnpm\playwright@1.63.0\node_modules\playwright\lib\matchers\expect.js:13310:57)
+               at Object.toBe (E:\dev\codex\tessera_2\node_modules\.pnpm\playwright@1.63.0\node_modules\playwright\lib\matchers\expect.js:13302:23)
+               at when (E:\dev\codex\tessera_2\tests\bdd\steps\project-journals.steps.ts:232:185)
+               at async invoke (E:\dev\codex\tessera_2\tests\bdd\steps\project-journals.steps.ts:353:131)
+               at async ParityWorld.<anonymous> (E:\dev\codex\tessera_2\tests\bdd\steps\project-journals.steps.ts:355:75)
+  2) PJ37 New addresses resolve in web and desktop # tests\bdd\features\project-journals.feature:330
+       And old ordinary-page and journal-day addresses must retain their behavior # tests\bdd\steps\project-journals.steps.ts:355
+           Error: expect(page).toHaveURL(expected) failed
+           
+           Expected pattern: /\/projects\/f7f65801-d5de-4bc2-abdf-4fd331841883$/
+           Received string:  "http://127.0.0.1:58312/journal/2031-03-19"
+           Timeout: 5000ms
+           
+           Call log:
+             - Expect "toHaveURL" with timeout 5000ms
+               14 × locator resolved to <html lang="ru">…</html>
+                  - unexpected value "http://127.0.0.1:58312/journal/2031-03-19"
+           
+               at captureRawStack (E:\dev\codex\tessera_2\node_modules\.pnpm\playwright-core@1.63.0\node_modules\playwright-core\lib\coreBundle.js:8588:17)
+               at callMatcherAsStep (E:\dev\codex\tessera_2\node_modules\.pnpm\playwright@1.63.0\node_modules\playwright\lib\matchers\expect.js:13310:57)
+               at Object.toHaveURL (E:\dev\codex\tessera_2\node_modules\.pnpm\playwright@1.63.0\node_modules\playwright\lib\matchers\expect.js:13302:23)
+               at then (E:\dev\codex\tessera_2\tests\bdd\steps\project-journals.steps.ts:330:40)
+               at invoke (E:\dev\codex\tessera_2\tests\bdd\steps\project-journals.steps.ts:353:161)
+               at ParityWorld.<anonymous> (E:\dev\codex\tessera_2\tests\bdd\steps\project-journals.steps.ts:355:81)
+  3) PJ37 New addresses resolve in web and desktop # tests\bdd\features\project-journals.feature:331
+       And old ordinary-page and journal-day addresses must retain their behavior # tests\bdd\steps\project-journals.steps.ts:355
+           Error: expect(page).toHaveURL(expected) failed
+           
+           Expected pattern: /\/projects\/9ce0323c-2125-4597-9047-ee6df9c8f785\/journal$/
+           Received string:  "http://127.0.0.1:58312/journal/2031-03-19"
+           Timeout: 5000ms
+           
+           Call log:
+             - Expect "toHaveURL" with timeout 5000ms
+               14 × locator resolved to <html lang="ru">…</html>
+                  - unexpected value "http://127.0.0.1:58312/journal/2031-03-19"
+           
+               at captureRawStack (E:\dev\codex\tessera_2\node_modules\.pnpm\playwright-core@1.63.0\node_modules\playwright-core\lib\coreBundle.js:8588:17)
+               at callMatcherAsStep (E:\dev\codex\tessera_2\node_modules\.pnpm\playwright@1.63.0\node_modules\playwright\lib\matchers\expect.js:13310:57)
+               at Object.toHaveURL (E:\dev\codex\tessera_2\node_modules\.pnpm\playwright@1.63.0\node_modules\playwright\lib\matchers\expect.js:13302:23)
+               at then (E:\dev\codex\tessera_2\tests\bdd\steps\project-journals.steps.ts:330:40)
+               at invoke (E:\dev\codex\tessera_2\tests\bdd\steps\project-journals.steps.ts:353:161)
+               at ParityWorld.<anonymous> (E:\dev\codex\tessera_2\tests\bdd\steps\project-journals.steps.ts:355:81)
+  4) PJ37 New addresses resolve in web and desktop # tests\bdd\features\project-journals.feature:332
+       And old ordinary-page and journal-day addresses must retain their behavior # tests\bdd\steps\project-journals.steps.ts:355
+           Error: expect(page).toHaveURL(expected) failed
+           
+           Expected pattern: /\/projects\/72bb448c-9ca5-488f-b5ca-c7e2bef591c4\/journal\/64b1622f-8b12-4d16-be02-ae5f9eda8ff8$/
+           Received string:  "http://127.0.0.1:58312/journal/2031-03-19"
+           Timeout: 5000ms
+           
+           Call log:
+             - Expect "toHaveURL" with timeout 5000ms
+               14 × locator resolved to <html lang="ru">…</html>
+                  - unexpected value "http://127.0.0.1:58312/journal/2031-03-19"
+           
+               at captureRawStack (E:\dev\codex\tessera_2\node_modules\.pnpm\playwright-core@1.63.0\node_modules\playwright-core\lib\coreBundle.js:8588:17)
+               at callMatcherAsStep (E:\dev\codex\tessera_2\node_modules\.pnpm\playwright@1.63.0\node_modules\playwright\lib\matchers\expect.js:13310:57)
+               at Object.toHaveURL (E:\dev\codex\tessera_2\node_modules\.pnpm\playwright@1.63.0\node_modules\playwright\lib\matchers\expect.js:13302:23)
+               at then (E:\dev\codex\tessera_2\tests\bdd\steps\project-journals.steps.ts:330:40)
+               at invoke (E:\dev\codex\tessera_2\tests\bdd\steps\project-journals.steps.ts:353:161)
+               at ParityWorld.<anonymous> (E:\dev\codex\tessera_2\tests\bdd\steps\project-journals.steps.ts:355:81)
+  5) PJ37 New addresses resolve in web and desktop # tests\bdd\features\project-journals.feature:333
+       And old ordinary-page and journal-day addresses must retain their behavior # tests\bdd\steps\project-journals.steps.ts:355
+           Error: expect(page).toHaveURL(expected) failed
+           
+           Expected pattern: /\/events\/2c299e8f-f645-4169-a61c-204c9d025a39$/
+           Received string:  "http://127.0.0.1:58312/journal/2031-03-19"
+           Timeout: 5000ms
+           
+           Call log:
+             - Expect "toHaveURL" with timeout 5000ms
+               14 × locator resolved to <html lang="ru">…</html>
+                  - unexpected value "http://127.0.0.1:58312/journal/2031-03-19"
+           
+               at captureRawStack (E:\dev\codex\tessera_2\node_modules\.pnpm\playwright-core@1.63.0\node_modules\playwright-core\lib\coreBundle.js:8588:17)
+               at callMatcherAsStep (E:\dev\codex\tessera_2\node_modules\.pnpm\playwright@1.63.0\node_modules\playwright\lib\matchers\expect.js:13310:57)
+               at Object.toHaveURL (E:\dev\codex\tessera_2\node_modules\.pnpm\playwright@1.63.0\node_modules\playwright\lib\matchers\expect.js:13302:23)
+               at then (E:\dev\codex\tessera_2\tests\bdd\steps\project-journals.steps.ts:330:40)
+               at invoke (E:\dev\codex\tessera_2\tests\bdd\steps\project-journals.steps.ts:353:161)
+               at ParityWorld.<anonymous> (E:\dev\codex\tessera_2\tests\bdd\steps\project-journals.steps.ts:355:81)
+  6) PJ37 New addresses resolve in web and desktop # tests\bdd\features\project-journals.feature:334
+       And old ordinary-page and journal-day addresses must retain their behavior # tests\bdd\steps\project-journals.steps.ts:355
+           Error: expect(page).toHaveURL(expected) failed
+           
+           Expected pattern: /\/projects\/529dc50b-e2de-42df-ad55-16e0896f1baa$/
+           Received string:  "tessera://app/journal/2031-03-19"
+           Timeout: 5000ms
+           
+           Call log:
+             - Expect "toHaveURL" with timeout 5000ms
+               14 × locator resolved to <html lang="ru">…</html>
+                  - unexpected value "tessera://app/journal/2031-03-19"
+           
+               at captureRawStack (E:\dev\codex\tessera_2\node_modules\.pnpm\playwright-core@1.63.0\node_modules\playwright-core\lib\coreBundle.js:8588:17)
+               at callMatcherAsStep (E:\dev\codex\tessera_2\node_modules\.pnpm\playwright@1.63.0\node_modules\playwright\lib\matchers\expect.js:13310:57)
+               at Object.toHaveURL (E:\dev\codex\tessera_2\node_modules\.pnpm\playwright@1.63.0\node_modules\playwright\lib\matchers\expect.js:13302:23)
+               at then (E:\dev\codex\tessera_2\tests\bdd\steps\project-journals.steps.ts:330:40)
+               at invoke (E:\dev\codex\tessera_2\tests\bdd\steps\project-journals.steps.ts:353:161)
+               at ParityWorld.<anonymous> (E:\dev\codex\tessera_2\tests\bdd\steps\project-journals.steps.ts:355:81)
+  7) PJ37 New addresses resolve in web and desktop # tests\bdd\features\project-journals.feature:335
+       And old ordinary-page and journal-day addresses must retain their behavior # tests\bdd\steps\project-journals.steps.ts:355
+           Error: expect(page).toHaveURL(expected) failed
+           
+           Expected pattern: /\/projects\/d5ecfc4c-4822-41ad-b706-f1c61f7425d3\/journal$/
+           Received string:  "tessera://app/journal/2031-03-19"
+           Timeout: 5000ms
+           
+           Call log:
+             - Expect "toHaveURL" with timeout 5000ms
+               14 × locator resolved to <html lang="ru">…</html>
+                  - unexpected value "tessera://app/journal/2031-03-19"
+           
+               at captureRawStack (E:\dev\codex\tessera_2\node_modules\.pnpm\playwright-core@1.63.0\node_modules\playwright-core\lib\coreBundle.js:8588:17)
+               at callMatcherAsStep (E:\dev\codex\tessera_2\node_modules\.pnpm\playwright@1.63.0\node_modules\playwright\lib\matchers\expect.js:13310:57)
+               at Object.toHaveURL (E:\dev\codex\tessera_2\node_modules\.pnpm\playwright@1.63.0\node_modules\playwright\lib\matchers\expect.js:13302:23)
+               at then (E:\dev\codex\tessera_2\tests\bdd\steps\project-journals.steps.ts:330:40)
+               at invoke (E:\dev\codex\tessera_2\tests\bdd\steps\project-journals.steps.ts:353:161)
+               at ParityWorld.<anonymous> (E:\dev\codex\tessera_2\tests\bdd\steps\project-journals.steps.ts:355:81)
+  8) PJ37 New addresses resolve in web and desktop # tests\bdd\features\project-journals.feature:336
+       And old ordinary-page and journal-day addresses must retain their behavior # tests\bdd\steps\project-journals.steps.ts:355
+           Error: expect(page).toHaveURL(expected) failed
+           
+           Expected pattern: /\/projects\/5cbc2469-c70b-44bb-be8b-65441b0b65c4\/journal\/753bb123-a977-4c27-b012-0c4b0a91595e$/
+           Received string:  "tessera://app/journal/2031-03-19"
+           Timeout: 5000ms
+           
+           Call log:
+             - Expect "toHaveURL" with timeout 5000ms
+               14 × locator resolved to <html lang="ru">…</html>
+                  - unexpected value "tessera://app/journal/2031-03-19"
+           
+               at captureRawStack (E:\dev\codex\tessera_2\node_modules\.pnpm\playwright-core@1.63.0\node_modules\playwright-core\lib\coreBundle.js:8588:17)
+               at callMatcherAsStep (E:\dev\codex\tessera_2\node_modules\.pnpm\playwright@1.63.0\node_modules\playwright\lib\matchers\expect.js:13310:57)
+               at Object.toHaveURL (E:\dev\codex\tessera_2\node_modules\.pnpm\playwright@1.63.0\node_modules\playwright\lib\matchers\expect.js:13302:23)
+               at then (E:\dev\codex\tessera_2\tests\bdd\steps\project-journals.steps.ts:330:40)
+               at invoke (E:\dev\codex\tessera_2\tests\bdd\steps\project-journals.steps.ts:353:161)
+               at ParityWorld.<anonymous> (E:\dev\codex\tessera_2\tests\bdd\steps\project-journals.steps.ts:355:81)
+  9) PJ37 New addresses resolve in web and desktop # tests\bdd\features\project-journals.feature:337
+       And old ordinary-page and journal-day addresses must retain their behavior # tests\bdd\steps\project-journals.steps.ts:355
+           Error: expect(page).toHaveURL(expected) failed
+           
+           Expected pattern: /\/events\/cca92068-dddf-46aa-a861-5aaa0ae7a29a$/
+           Received string:  "tessera://app/journal/2031-03-19"
+           Timeout: 5000ms
+           
+           Call log:
+             - Expect "toHaveURL" with timeout 5000ms
+               14 × locator resolved to <html lang="ru">…</html>
+                  - unexpected value "tessera://app/journal/2031-03-19"
+           
+               at captureRawStack (E:\dev\codex\tessera_2\node_modules\.pnpm\playwright-core@1.63.0\node_modules\playwright-core\lib\coreBundle.js:8588:17)
+               at callMatcherAsStep (E:\dev\codex\tessera_2\node_modules\.pnpm\playwright@1.63.0\node_modules\playwright\lib\matchers\expect.js:13310:57)
+               at Object.toHaveURL (E:\dev\codex\tessera_2\node_modules\.pnpm\playwright@1.63.0\node_modules\playwright\lib\matchers\expect.js:13302:23)
+               at then (E:\dev\codex\tessera_2\tests\bdd\steps\project-journals.steps.ts:330:40)
+               at invoke (E:\dev\codex\tessera_2\tests\bdd\steps\project-journals.steps.ts:353:161)
+               at ParityWorld.<anonymous> (E:\dev\codex\tessera_2\tests\bdd\steps\project-journals.steps.ts:355:81)
+
+1 hook (1 passed)
+87 scenarios (78 passed, 9 failed)
+504 steps (493 passed, 2 skipped, 9 failed)
+2m 5.016s (2m 4.813s executing your code)
+[ELIFECYCLE] Command failed with exit code 1.

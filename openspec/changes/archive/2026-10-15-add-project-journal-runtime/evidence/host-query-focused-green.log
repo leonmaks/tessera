@@ -1,0 +1,43 @@
+$ node --require ./scripts/windows-user-info-shim.cjs ./node_modules/vitest/vitest.mjs run tests/unit/desktop-host.test.ts tests/unit/workspace-client-context.test.ts tests/unit/workspace-protocol.test.ts tests/unit/project-journal-runtime.test.ts
+
+ RUN  v5.0.4 E:/dev/codex/tessera_2
+
+ ❯ tests/unit/desktop-host.test.ts (10 tests | 1 failed) 2965ms
+   × retains generic named-query results through the public request API for owner and reused host 421ms
+
+⎯⎯⎯⎯⎯⎯⎯ Failed Tests 1 ⎯⎯⎯⎯⎯⎯⎯
+
+ FAIL  tests/unit/desktop-host.test.ts > retains generic named-query results through the public request API for owner and reused host
+AssertionError: expected [ { …(2) } ] to deeply equal [ { …(2) } ]
+
+- Expected
++ Received
+
+  [
+    {
+-     "score": 1,
++     "score": 2,
+      "uuid": "c5bc6064-b303-45fb-a63f-ebea25257c23",
+    },
+  ]
+
+ ❯ tests/unit/desktop-host.test.ts:72:20
+     70|   for (const host of [owner, remote]) {
+     71|     const result: unknown = await host.request({ kind: 'query', name: …
+     72|     expect(result).toEqual([{ uuid: block.focus, score: 1 }]);
+       |                    ^
+     73|     expect((await host.request(null)).snapshot.revision).toBe(block.sn…
+     74|   }
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/1]⎯
+
+
+ Test Files  1 failed | 3 passed (4)
+      Tests  1 failed | 25 passed (26)
+   Start at  00:23:22
+   Duration  6.85s (tests 86%, import 11%, transform 2%)
+
+    Isolate  4 workers spawned · ~183ms startup each (spawn + environment, per file)
+             at least ~550ms faster with isolate: false — reuses workers across files instead of one per file
+
+[ELIFECYCLE] Test failed. See above for more details.

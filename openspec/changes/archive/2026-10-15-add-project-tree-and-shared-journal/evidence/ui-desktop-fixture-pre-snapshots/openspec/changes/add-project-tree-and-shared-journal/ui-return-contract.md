@@ -1,0 +1,20 @@
+# Separate UI07 return after bounded runtime query repair
+
+This is a separately reviewed return checkpoint, not automatic phase progression. The operator-approved prerequisite split and original SDD/BDD/TDD remain binding. All 71 original examples and tasks 5–8 remain pending. No fixture, seed, assertion, old timeout or public protocol may be weakened.
+
+The query repair closed independently on 2026-10-15: fresh PRE/actual PRE, private one-file projection, focused12/BDD3/18, parity41/21, actual Edge WASM/OPFS3, full verify597/140, strict31, fresh POST/actual POST and implementation-only archive. Original source and reports are immutable. ui-query-repair-chain.json and ui-effective-prerequisite-preservation.json allow exactly that one source override and freeze the closed repair. The original1354 manifest and historical UI PRE are preserved unchanged; their sole expected worker delta is qualified, never relabelled as current acceptance.
+
+Current partial UI was produced only after its original actual PRE. It is frozen for this new fresh PRE. Tests PJ16/29/35 pass; PJ40 was blocked by repaired runtime query budget; PJ60 remains RED. Existing diagnostic logs show native Home reaches DOM offset0 but next ArrowRight observes offset10. One speculative keyup synchronization did not fix it. Before another caret production edit perform root-cause analysis using actual ProseMirror/DOM selection, scheduled focus callbacks and stable render ancestry; no forced text transformation or changed expected caret. Keep original failing log and permanent PJ60 regression.
+
+After fresh PRE and actual machine PRE, production is limited to the existing UI scope (main.tsx, styles, seven new UI modules, route/section/view integration); closed worker/client/session/domain composition sources are READONLY. Newly closed QB tests remain READONLY. No new authoritative UI graph cache or new persistence carrier.
+
+Remaining implementation plan:
+
+- Re-run unchanged PJ40 after dependency repair. Restore main/navigation scroll only when the addressed coherent frame has mounted; preserve range/kind/expansion per scope, malformed fallback, explicit routes and no caret steal. Original UI/geometry assertions remain mandatory.
+- Use original PJ60 plus actual selection diagnostics to repair first-ACK focus/caret without remounting the same editor. Generic legacy key behavior must pass retained tests.
+- Add smallest real UI RED for typing a title without blur then deliberate reload: same session carrier has frozen semantic rename intent; recovery preserves UUID/title/body. Typed date/time/participants/task edits likewise enter the existing intention coordinator on input and drain before navigation/native close. Scalar/full-set unexpected foreign values require explicit review, never blind overwrite; memberships retain targeted deltas and one operation identity.
+- Keep foreign/reversed/malformed pending metadata copyable and recovery-only, including metadata-only input, while using the same existing validated carrier. Storage failure exposes intact current input. Add focused regression before production if coverage is missing.
+- Complete canonical page context for structural keys/selection, Knowledge verbatim stored title, tree Journal/date/event references, general empty state and field disclosure. Add smallest relevant observable tests before each missing production behavior. No entity writes on navigation or view preferences.
+- Run focused checks after each repair; all original71 examples, full retained web E2E/editor/caret/IME/save/geometry/recovery, actual package and desktop restart/pending-close/cross-shell, OPFS, parity, full verify, own OpenSpec Verify, strict/audit and fresh POST/actual POST precede exact sync/archive. No next phase or unsolicited commit.
+
+Fresh reviewer shall assess the dependency chain and this return together, honestly record identity/session, snapshot mutable plans/control/code/tests and review evidence, and issue a new primary PRE only after preserving historical reports. Root independently verifies all fingerprints and runs actual phase:pre. Reviewer approval is not full feature acceptance.

@@ -1,0 +1,62 @@
+$ node --require ./scripts/windows-user-info-shim.cjs ./node_modules/vitest/vitest.mjs run tests/property/project-capture-invariants.test.ts tests/unit/project-journal-view-state.test.ts
+
+ RUN  v5.0.4 E:/dev/codex/tessera_2
+
+ ❯ tests/property/project-capture-invariants.test.ts (2 tests | 1 failed) 37ms
+   × distinct explicit targeted operations retain both operation identities before the queue drains 13ms
+ ❯ tests/unit/project-journal-view-state.test.ts (3 tests | 1 failed) 15ms
+   × project preferences accept only literal scopes and enforce the UTF8 byte bound 11ms
+
+⎯⎯⎯⎯⎯⎯⎯ Failed Tests 2 ⎯⎯⎯⎯⎯⎯⎯
+
+ FAIL  tests/property/project-capture-invariants.test.ts > distinct explicit targeted operations retain both operation identities before the queue drains
+AssertionError: expected [ Array(1) ] to deeply equal [ …(2) ]
+
+- Expected
++ Received
+
+  [
+-   "2a164025-6d26-4ba7-88b7-b5c8ac96ae36",
+    "9bcf6974-b35b-45b4-9a58-f386219b52da",
+  ]
+
+ ❯ tests/property/project-capture-invariants.test.ts:12:70
+
+     10|   const first=coordinator.stage({kind:'event.project.add',uuid:uuid(2)…
+     11|   const second=coordinator.stage({kind:'event.project.add',uuid:uuid(2…
+     12|   expect(coordinator.operations().map(request=>request.operationId)).t…
+       |                                                                      ^
+     13| });
+     14| it('PJ16/51/52 interleaved old ACK and foreign/reversed recovery prese…
+ Test Files  2 failed (2)
+      Tests  2 failed | 3 passed (5)
+   Start at  08:09:10
+   Duration  649ms (import 59%, transform 23%, tests 14%, worker 3%)
+
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/2]⎯
+
+ FAIL  tests/unit/project-journal-view-state.test.ts > project preferences accept only literal scopes and enforce the UTF8 byte bound
+AssertionError: expected { …(1) } to deeply equal {}
+
+- Expected
++ Received
+
+- {}
++ {
++   "editable text is not a scope": {
++     "from": "2031-03-19",
++     "includeDescendants": false,
++     "kind": "all",
++     "selectedDate": "2031-03-19",
++     "to": "2031-03-20",
++     "withoutProject": false,
++   },
++ }
+
+ ❯ tests/unit/project-journal-view-state.test.ts:7:85
+
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[2/2]⎯
+
+[ELIFECYCLE] Test failed. See above for more details.

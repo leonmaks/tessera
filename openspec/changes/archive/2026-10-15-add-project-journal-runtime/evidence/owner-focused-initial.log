@@ -1,0 +1,46 @@
+$ node --require ./scripts/windows-user-info-shim.cjs ./node_modules/vitest/vitest.mjs run tests/unit/workspace-identity-runtime.test.ts tests/unit/project-journal-atomicity.test.ts tests/unit/project-journal-runtime.test.ts tests/unit/project-journal-query.test.ts
+
+ RUN  v5.0.4 E:/dev/codex/tessera_2
+
+ ❯ tests/unit/project-journal-runtime.test.ts (10 tests | 2 failed) 3100ms
+   × PR02 creation receipts survive undo and restart and cannot resurrect reversed content 133ms
+   × PR07 Node worker and authenticated HTTP host validate workspace transport and retain one live owner 534ms
+
+⎯⎯⎯⎯⎯⎯⎯ Failed Tests 2 ⎯⎯⎯⎯⎯⎯⎯
+
+ FAIL  tests/unit/project-journal-runtime.test.ts > PR02 creation receipts survive undo and restart and cannot resurrect reversed content
+AssertionError: expected 'replayed' to be 'reversed' // Object.is equality
+
+Expected: "reversed"
+Received: "replayed"
+
+ ❯ tests/unit/project-journal-runtime.test.ts:33:60
+
+     31|     await legacy(runtime, { kind: 'history.undo' }); const reversed = …
+     32|     expect(reversed.pages.some(p => p.uuid === command.uuid)).toBe(fal…
+     33|     expect(record(await runtime.execute(request)).outcome).toBe('rever…
+       |                                                            ^
+     34|     await legacy(runtime, { kind: 'history.redo' }); expect((await run…
+     35|     await legacy(runtime, { kind: 'history.undo' }); await runtime.clo…
+ Test Files  1 failed | 3 passed (4)
+      Tests  2 failed | 22 passed (24)
+   Start at  23:22:13
+   Duration  3.78s (tests 78%, import 12%, transform 9%)
+
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/2]⎯
+
+ FAIL  tests/unit/project-journal-runtime.test.ts > PR07 Node worker and authenticated HTTP host validate workspace transport and retain one live owner
+Error: WORKSPACE_HOST_UNAVAILABLE: setup RED
+ ❯ handle tests/unit/project-journal-runtime.test.ts:144:24
+    142|   const handle = (host: typeof first) => {
+    143|     const method = (host as unknown as { handle?: (raw: unknown) => Pr…
+    144|     if (!method) throw new Error('WORKSPACE_HOST_UNAVAILABLE: setup RE…
+       |                        ^
+    145|   };
+    146|   try {
+ ❯ tests/unit/project-journal-runtime.test.ts:148:31
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[2/2]⎯
+
+[ELIFECYCLE] Test failed. See above for more details.

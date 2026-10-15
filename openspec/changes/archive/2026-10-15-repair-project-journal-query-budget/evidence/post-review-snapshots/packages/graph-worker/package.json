@@ -1,0 +1,21 @@
+{
+  "name": "@tessera-ts/graph-worker",
+  "version": "0.0.0",
+  "private": true,
+  "dependencies": {
+    "@tessera-ts/domain": "workspace:*",
+    "@tessera-ts/graph-db": "workspace:*",
+    "@tessera-ts/graph-projection": "workspace:*",
+    "@tessera-ts/outliner": "workspace:*",
+    "@tessera-ts/query-engine": "workspace:*",
+    "@tessera-ts/search": "workspace:*",
+    "zod": "4.6.6"
+  },
+  "type": "module",
+  "exports": {
+    ".": "./src/index.ts",
+    "./editor-node": "./src/editor-node.ts",
+    "./portable-page-runtime": "./src/portable-page-runtime.ts",
+    "./browser-editor-runtime": "./src/browser-editor-runtime.ts"
+  }
+}

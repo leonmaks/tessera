@@ -1,0 +1,41 @@
+$ node --require ./scripts/windows-user-info-shim.cjs --import tsx ./node_modules/@cucumber/cucumber/bin/cucumber.js --config cucumber.mjs --tags @project-journal-query-budget
+
+Ambiguous scenarios:
+  1) QB03 Query bounds still reject without partial results # tests\bdd\features\project-journal-query-budget.feature:17
+       And all graph facts and revision must remain unchanged
+           Multiple matching step definitions found:
+             • all graph facts and revision must remain unchanged # tests\bdd\steps\project-journal-query-budget.steps.ts:23
+             • ^all graph facts and revision must remain unchanged$ # tests\bdd\steps\project-journals.steps.ts:353
+
+Failed scenarios:
+  1) QB01 A project tree and journal with36 meetings are readable # tests\bdd\features\project-journal-query-budget.feature:5
+       When its project tree and general and scoped journals are queried at the unchanged limits # tests\bdd\steps\project-journal-query-budget.steps.ts:15
+           Error: QUERY_LIMIT timeout
+               at Engine.tick (E:\dev\codex\tessera_2\packages\query-engine\src\index.ts:38:180)
+               at Engine.clause (E:\dev\codex\tessera_2\packages\query-engine\src\index.ts:34:91)
+               at Engine.evaluate (E:\dev\codex\tessera_2\packages\query-engine\src\index.ts:24:149)
+               at <anonymous> (E:\dev\codex\tessera_2\packages\query-engine\src\index.ts:28:88)
+               at <anonymous> (E:\dev\codex\tessera_2\packages\query-engine\src\index.ts:28:65)
+               at Engine.clause (E:\dev\codex\tessera_2\packages\query-engine\src\index.ts:28:34)
+               at Engine.evaluate (E:\dev\codex\tessera_2\packages\query-engine\src\index.ts:24:149)
+               at Engine.datalog (E:\dev\codex\tessera_2\packages\query-engine\src\index.ts:17:25)
+       And all graph facts and revision must remain unchanged
+           Multiple matching step definitions found:
+             • all graph facts and revision must remain unchanged # tests\bdd\steps\project-journal-query-budget.steps.ts:23
+             • ^all graph facts and revision must remain unchanged$ # tests\bdd\steps\project-journals.steps.ts:353
+  2) QB02 Relevant negative and date clauses retain their meaning # tests\bdd\features\project-journal-query-budget.feature:11
+       Given linked parent and child projects, an orphan note and a dated task # tests\bdd\steps\project-journal-query-budget.steps.ts:17
+           Error: Удалять можно только страницу журнала
+               at <anonymous> (E:\dev\codex\tessera_2\packages\graph-worker\src\portable-editor-runtime.ts:176:138)
+               at process.processTicksAndRejections (node:internal/process/task_queues:104:5)
+       And all graph facts and revision must remain unchanged
+           Multiple matching step definitions found:
+             • all graph facts and revision must remain unchanged # tests\bdd\steps\project-journal-query-budget.steps.ts:23
+             • ^all graph facts and revision must remain unchanged$ # tests\bdd\steps\project-journals.steps.ts:353
+
+1 hook (1 passed)
+3 scenarios (1 ambiguous, 2 failed)
+18 steps (10 passed, 3 skipped, 3 ambiguous, 2 failed)
+0m 16.344s (0m 16.295s executing your code)
+[ELIFECYCLE] Command failed with exit code 1.
+ACTUAL_EXIT=1

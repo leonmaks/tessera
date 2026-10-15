@@ -8,7 +8,7 @@ import { execFileSync, spawnSync } from 'node:child_process';
 import { createRequire } from 'node:module';
 import { startEditorHost } from '../../../packages/desktop-cli-runtime/src/editor-host.js';
 import { closeAfterFlush, trustedRenderer } from '../../../packages/desktop-cli-runtime/src/desktop-policy.js';
-interface DesktopWorld { host: Awaited<ReturnType<typeof startEditorHost>>; second?: Awaited<ReturnType<typeof startEditorHost>>; path: string; saved: boolean; allowed: boolean; status: number }
+interface DesktopWorld { host: Awaited<ReturnType<typeof startEditorHost>>; second?: Awaited<ReturnType<typeof startEditorHost>>; path: string; saved: boolean; allowed: boolean; status: number; readyRevision: number }
 let built = false;
 Given('the built Electron desktop client', { timeout: 120000 }, function () {
   if (built) return;
@@ -23,13 +23,13 @@ When('the native desktop scenario {string} runs', { timeout: 120000 }, function 
   assert.equal(run.status, 0, `${run.stdout}\n${run.stderr}`); this.allowed = true;
 });
 Then('its observable desktop contract passes', function (this: DesktopWorld) { assert.equal(this.allowed, true); });
-Given('an isolated desktop graph host', async function (this: DesktopWorld) { this.path = join(mkdtempSync(join(tmpdir(), 'tessera-bdd-desktop-')), 'graph.sqlite'); this.host = await startEditorHost({ path: this.path }); });
-When('a desktop page is saved and the host restarts', async function (this: DesktopWorld) { await this.host.request({ operationId: randomUUID(), revision: 0, command: { kind: 'page.create', title: 'Desktop notes' } }); await this.host.close(); this.host = await startEditorHost({ path: this.path }); });
+Given('an isolated desktop graph host', async function (this: DesktopWorld) { this.path = join(mkdtempSync(join(tmpdir(), 'tessera-bdd-desktop-')), 'graph.sqlite'); this.host = await startEditorHost({ path: this.path }); this.readyRevision = (await this.host.request(null)).snapshot.revision; assert.equal(this.readyRevision, 1); });
+When('a desktop page is saved and the host restarts', async function (this: DesktopWorld) { await this.host.request({ operationId: randomUUID(), revision: this.readyRevision, command: { kind: 'page.create', title: 'Desktop notes' } }); await this.host.close(); this.host = await startEditorHost({ path: this.path }); });
 Then('the desktop page remains persisted', async function (this: DesktopWorld) { assert.equal((await this.host.request(null)).snapshot.pages[0]?.content, 'Desktop notes'); });
 When('another desktop client opens the same graph', async function (this: DesktopWorld) { this.second = await startEditorHost({ path: this.path }); });
 Then('the original writer remains the only owner', function (this: DesktopWorld) { assert.equal(this.host.owned, true); assert.equal(this.second?.owned, false); assert.equal(this.second.endpoint, this.host.endpoint); });
 When('an unauthenticated caller requests the graph', async function (this: DesktopWorld) { this.status = (await fetch(this.host.endpoint, { method: 'POST', body: 'null' })).status; });
-Then('the desktop request is rejected without changing revision', async function (this: DesktopWorld) { assert.equal(this.status, 403); assert.equal((await this.host.request(null)).snapshot.revision, 0); });
+Then('the desktop request is rejected without changing revision', async function (this: DesktopWorld) { assert.equal(this.status, 403); assert.equal((await this.host.request(null)).snapshot.revision, this.readyRevision); });
 Given('a close flush outcome of {string}', function (this: DesktopWorld, saved: string) { this.saved = saved === 'true'; });
 When('the flush outcome is evaluated for closing', function (this: DesktopWorld) { this.allowed = closeAfterFlush(this.saved); });
 Then('desktop closing is {string}', function (this: DesktopWorld, allowed: string) { assert.equal(this.allowed, allowed === 'true'); });

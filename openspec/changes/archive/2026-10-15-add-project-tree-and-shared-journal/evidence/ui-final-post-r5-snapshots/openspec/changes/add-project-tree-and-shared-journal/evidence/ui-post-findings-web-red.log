@@ -1,0 +1,278 @@
+$ node --require ./scripts/windows-user-info-shim.cjs ./node_modules/@playwright/test/cli.js test tests/e2e/project-routes.spec.ts tests/e2e/event-card.spec.ts --grep 'cold missing|same-path project undo|group .*address|forbidden participant|kind-specific' --retries=0
+(!) Your Vite config uses features that are unsupported by `configLoader: 'native'`, which is planned to become the default in a future major version of Vite:
+  - import "./scripts/editor-host" without a file extension (../../vite.config.ts:3:28). Add the file extension
+Set `VITE_CONFIG_NATIVE_IGNORE_WARNING=true` to suppress this warning.
+
+Running 8 tests using 1 worker
+
+(node:17844) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+(Use `node --trace-warnings ...` to show where the warning was created)
+  x  1 tests\e2e\event-card.spec.ts:1:48 › note offers no forbidden participant edit and leaves through clean acknowledged navigation (6.4s)
+(node:25380) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+(Use `node --trace-warnings ...` to show where the warning was created)
+  x  2 tests\e2e\event-card.spec.ts:1:48 › task offers no forbidden participant edit and leaves through clean acknowledged navigation (6.2s)
+(node:16816) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+(Use `node --trace-warnings ...` to show where the warning was created)
+  ok 3 tests\e2e\event-card.spec.ts:1:48 › meeting retains valid participant UUID editing after kind-specific controls (1.4s)
+  x  4 tests\e2e\project-routes.spec.ts:1:48 › cold missing project journal offers explicit recovery without mutation (5.8s)
+(node:26548) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+(Use `node --trace-warnings ...` to show where the warning was created)
+  x  5 tests\e2e\project-routes.spec.ts:1:48 › cold missing project event offers explicit recovery without mutation (6.1s)
+(node:23048) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+(Use `node --trace-warnings ...` to show where the warning was created)
+  x  6 tests\e2e\project-routes.spec.ts:1:48 › same-path project undo replaces the old journal with not-found and no capture controls (6.2s)
+(node:25444) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+(Use `node --trace-warnings ...` to show where the warning was created)
+  x  7 tests\e2e\project-routes.spec.ts:1:48 › group journal address cannot use descendant preferences as a project owner (6.2s)
+(node:27216) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+(Use `node --trace-warnings ...` to show where the warning was created)
+  x  8 tests\e2e\project-routes.spec.ts:1:48 › group event address cannot use descendant preferences as a project owner (6.3s)
+
+
+  1) tests\e2e\event-card.spec.ts:1:48 › note offers no forbidden participant edit and leaves through clean acknowledged navigation 
+
+    Error: expect(locator).toHaveCount(expected) failed
+
+    Locator:  getByRole('combobox', { name: 'Добавить участника', exact: true })
+    Expected: 0
+    Received: 1
+    Timeout:  5000ms
+
+    Call log:
+      - Expect "toHaveCount" getByRole('combobox', { name: 'Добавить участника', exact: true }) with timeout 5000ms
+      - waiting for getByRole('combobox', { name: 'Добавить участника', exact: true })
+        14 × locator resolved to 1 element
+           - unexpected value "1"
+
+
+      4 | for (const kind of ['note', 'task'] as const) test(`${kind} offers no forbidden participant edit and leaves through clean acknowledged navigation`, async ({ page }) => {
+      5 |   const d = new ProjectJournalDriver(page); const e = await d.capture(kind); const before = await d.snapshot(); await d.go(`/events/${e.uuid}`);
+    > 6 |   await expect(d.card(e.uuid)).toBeVisible(); await expect(page.getByRole('combobox', { name: 'Добавить участника', exact: true })).toHaveCount(0);
+        |                                                                                                                                     ^
+      7 |   await page.getByRole('navigation', { name: 'Разделы' }).getByRole('link', { name: 'Проекты', exact: true }).click();
+      8 |   await expect(page).toHaveURL(url => url.pathname === '/projects'); await expect(page.getByRole('alert')).toHaveCount(0); expect(await d.snapshot()).toEqual(before);
+      9 | });
+        at E:\dev\codex\tessera_2\tests\e2e\event-card.spec.ts:6:133
+
+    Error Context: test-results\event-card-note-offers-no--5e052-ean-acknowledged-navigation\error-context.md
+
+    attachment #2: trace (application/zip) ─────────────────────────────────────────────────────────
+    test-results\event-card-note-offers-no--5e052-ean-acknowledged-navigation\trace.zip
+    Usage:
+
+        pnpm exec playwright show-trace test-results\event-card-note-offers-no--5e052-ean-acknowledged-navigation\trace.zip
+
+    ────────────────────────────────────────────────────────────────────────────────────────────────
+
+  2) tests\e2e\event-card.spec.ts:1:48 › task offers no forbidden participant edit and leaves through clean acknowledged navigation 
+
+    Error: expect(locator).toHaveCount(expected) failed
+
+    Locator:  getByRole('combobox', { name: 'Добавить участника', exact: true })
+    Expected: 0
+    Received: 1
+    Timeout:  5000ms
+
+    Call log:
+      - Expect "toHaveCount" getByRole('combobox', { name: 'Добавить участника', exact: true }) with timeout 5000ms
+      - waiting for getByRole('combobox', { name: 'Добавить участника', exact: true })
+        14 × locator resolved to 1 element
+           - unexpected value "1"
+
+
+      4 | for (const kind of ['note', 'task'] as const) test(`${kind} offers no forbidden participant edit and leaves through clean acknowledged navigation`, async ({ page }) => {
+      5 |   const d = new ProjectJournalDriver(page); const e = await d.capture(kind); const before = await d.snapshot(); await d.go(`/events/${e.uuid}`);
+    > 6 |   await expect(d.card(e.uuid)).toBeVisible(); await expect(page.getByRole('combobox', { name: 'Добавить участника', exact: true })).toHaveCount(0);
+        |                                                                                                                                     ^
+      7 |   await page.getByRole('navigation', { name: 'Разделы' }).getByRole('link', { name: 'Проекты', exact: true }).click();
+      8 |   await expect(page).toHaveURL(url => url.pathname === '/projects'); await expect(page.getByRole('alert')).toHaveCount(0); expect(await d.snapshot()).toEqual(before);
+      9 | });
+        at E:\dev\codex\tessera_2\tests\e2e\event-card.spec.ts:6:133
+
+    Error Context: test-results\event-card-task-offers-no--e10fa-ean-acknowledged-navigation\error-context.md
+
+    attachment #2: trace (application/zip) ─────────────────────────────────────────────────────────
+    test-results\event-card-task-offers-no--e10fa-ean-acknowledged-navigation\trace.zip
+    Usage:
+
+        pnpm exec playwright show-trace test-results\event-card-task-offers-no--e10fa-ean-acknowledged-navigation\trace.zip
+
+    ────────────────────────────────────────────────────────────────────────────────────────────────
+
+  3) tests\e2e\project-routes.spec.ts:1:48 › cold missing project journal offers explicit recovery without mutation 
+
+    Error: expect(locator).toContainText(expected) failed
+
+    Locator: locator('main .not-found')
+    Expected substring: "Проект"
+    Timeout: 5000ms
+    Error: element(s) not found
+
+    Call log:
+      - Expect "toContainText" locator('main .not-found') with timeout 5000ms
+      - waiting for locator('main .not-found')
+
+
+       5 |   const d = new ProjectJournalDriver(page); const e = await d.capture(); const missing = id(); const before = await d.snapshot();
+       6 |   await d.go(`/projects/${missing}/journal${detail ? `/${e.uuid}` : ''}`);
+    >  7 |   await expect(page.locator('main .not-found')).toContainText('Проект');
+         |                                                 ^
+       8 |   await expect(page.getByRole('link', { name: 'Открыть проекты', exact: true })).toHaveAttribute('href', '/projects');
+       9 |   await expect(page.locator('main [data-event], main [data-project-journal]')).toHaveCount(0);
+      10 |   await expect(page.getByRole('button', { name: 'Новая заметка', exact: true })).toHaveCount(0);
+        at E:\dev\codex\tessera_2\tests\e2e\project-routes.spec.ts:7:49
+
+    Error Context: test-results\project-routes-cold-missin-75e60-t-recovery-without-mutation\error-context.md
+
+    attachment #2: trace (application/zip) ─────────────────────────────────────────────────────────
+    test-results\project-routes-cold-missin-75e60-t-recovery-without-mutation\trace.zip
+    Usage:
+
+        pnpm exec playwright show-trace test-results\project-routes-cold-missin-75e60-t-recovery-without-mutation\trace.zip
+
+    ────────────────────────────────────────────────────────────────────────────────────────────────
+
+  4) tests\e2e\project-routes.spec.ts:1:48 › cold missing project event offers explicit recovery without mutation 
+
+    Error: expect(locator).toContainText(expected) failed
+
+    Locator: locator('main .not-found')
+    Expected substring: "Проект"
+    Timeout: 5000ms
+    Error: element(s) not found
+
+    Call log:
+      - Expect "toContainText" locator('main .not-found') with timeout 5000ms
+      - waiting for locator('main .not-found')
+
+
+       5 |   const d = new ProjectJournalDriver(page); const e = await d.capture(); const missing = id(); const before = await d.snapshot();
+       6 |   await d.go(`/projects/${missing}/journal${detail ? `/${e.uuid}` : ''}`);
+    >  7 |   await expect(page.locator('main .not-found')).toContainText('Проект');
+         |                                                 ^
+       8 |   await expect(page.getByRole('link', { name: 'Открыть проекты', exact: true })).toHaveAttribute('href', '/projects');
+       9 |   await expect(page.locator('main [data-event], main [data-project-journal]')).toHaveCount(0);
+      10 |   await expect(page.getByRole('button', { name: 'Новая заметка', exact: true })).toHaveCount(0);
+        at E:\dev\codex\tessera_2\tests\e2e\project-routes.spec.ts:7:49
+
+    Error Context: test-results\project-routes-cold-missin-93819-t-recovery-without-mutation\error-context.md
+
+    attachment #2: trace (application/zip) ─────────────────────────────────────────────────────────
+    test-results\project-routes-cold-missin-93819-t-recovery-without-mutation\trace.zip
+    Usage:
+
+        pnpm exec playwright show-trace test-results\project-routes-cold-missin-93819-t-recovery-without-mutation\trace.zip
+
+    ────────────────────────────────────────────────────────────────────────────────────────────────
+
+  5) tests\e2e\project-routes.spec.ts:1:48 › same-path project undo replaces the old journal with not-found and no capture controls 
+
+    Error: expect(locator).toContainText(expected) failed
+
+    Locator: locator('main .not-found')
+    Expected substring: "Проект"
+    Timeout: 5000ms
+    Error: element(s) not found
+
+    Call log:
+      - Expect "toContainText" locator('main .not-found') with timeout 5000ms
+      - waiting for locator('main .not-found')
+
+
+      15 |   const d = new ProjectJournalDriver(page); const p = await d.project(`Removed scope ${Date.now()}`); await d.go(`/projects/${p}/journal`);
+      16 |   await expect(page.locator(`main [data-project-journal="${p}"]`)).toBeVisible(); await d.legacy({ kind: 'history.undo' }); const after = await d.snapshot();
+    > 17 |   await expect(page.locator('main .not-found')).toContainText('Проект'); await expect(page.locator('main [data-project-journal]')).toHaveCount(0);
+         |                                                 ^
+      18 |   await expect(page.getByRole('button', { name: 'Новая заметка', exact: true })).toHaveCount(0); expect(await d.snapshot()).toEqual(after);
+      19 | });
+      20 |
+        at E:\dev\codex\tessera_2\tests\e2e\project-routes.spec.ts:17:49
+
+    Error Context: test-results\project-routes-same-path-p-f774d-und-and-no-capture-controls\error-context.md
+
+    attachment #2: trace (application/zip) ─────────────────────────────────────────────────────────
+    test-results\project-routes-same-path-p-f774d-und-and-no-capture-controls\trace.zip
+    Usage:
+
+        pnpm exec playwright show-trace test-results\project-routes-same-path-p-f774d-und-and-no-capture-controls\trace.zip
+
+    ────────────────────────────────────────────────────────────────────────────────────────────────
+
+  6) tests\e2e\project-routes.spec.ts:1:48 › group journal address cannot use descendant preferences as a project owner 
+
+    Error: expect(locator).toContainText(expected) failed
+
+    Locator: locator('main .not-found')
+    Expected substring: "Проект"
+    Received string:    "Адрес не найденЖурнал доступен для проекта или инициативы."
+    Timeout: 5000ms
+
+    Call log:
+      - Expect "toContainText" locator('main .not-found') with timeout 5000ms
+      - waiting for locator('main .not-found')
+        12 × locator resolved to <section class="not-found">…</section>
+           - unexpected value "Адрес не найденЖурнал доступен для проекта или инициативы."
+
+
+      25 |     [g]: { kind: 'all', from: '2031-01-01', to: '2031-12-31', selectedDate: '2031-03-19', includeDescendants: true, withoutProject: false },
+      26 |   } })), { graphId, g });
+    > 27 |   await d.go(`/projects/${g}/journal${detail ? `/${e.uuid}` : ''}`); await expect(page.locator('main .not-found')).toContainText('Проект');
+         |                                                                                                                    ^
+      28 |   await expect(d.card(e.uuid)).toHaveCount(0); await expect(page.locator('main [data-project-journal]')).toHaveCount(0);
+      29 |   await expect(page.getByRole('button', { name: 'Новая заметка', exact: true })).toHaveCount(0); expect(await d.snapshot()).toEqual(before);
+      30 | });
+        at E:\dev\codex\tessera_2\tests\e2e\project-routes.spec.ts:27:116
+
+    Error Context: test-results\project-routes-group-journ-4df99-ferences-as-a-project-owner\error-context.md
+
+    attachment #2: trace (application/zip) ─────────────────────────────────────────────────────────
+    test-results\project-routes-group-journ-4df99-ferences-as-a-project-owner\trace.zip
+    Usage:
+
+        pnpm exec playwright show-trace test-results\project-routes-group-journ-4df99-ferences-as-a-project-owner\trace.zip
+
+    ────────────────────────────────────────────────────────────────────────────────────────────────
+
+  7) tests\e2e\project-routes.spec.ts:1:48 › group event address cannot use descendant preferences as a project owner 
+
+    Error: expect(locator).toContainText(expected) failed
+
+    Locator: locator('main .not-found')
+    Expected substring: "Проект"
+    Timeout: 5000ms
+    Error: element(s) not found
+
+    Call log:
+      - Expect "toContainText" locator('main .not-found') with timeout 5000ms
+      - waiting for locator('main .not-found')
+
+
+      25 |     [g]: { kind: 'all', from: '2031-01-01', to: '2031-12-31', selectedDate: '2031-03-19', includeDescendants: true, withoutProject: false },
+      26 |   } })), { graphId, g });
+    > 27 |   await d.go(`/projects/${g}/journal${detail ? `/${e.uuid}` : ''}`); await expect(page.locator('main .not-found')).toContainText('Проект');
+         |                                                                                                                    ^
+      28 |   await expect(d.card(e.uuid)).toHaveCount(0); await expect(page.locator('main [data-project-journal]')).toHaveCount(0);
+      29 |   await expect(page.getByRole('button', { name: 'Новая заметка', exact: true })).toHaveCount(0); expect(await d.snapshot()).toEqual(before);
+      30 | });
+        at E:\dev\codex\tessera_2\tests\e2e\project-routes.spec.ts:27:116
+
+    Error Context: test-results\project-routes-group-event-3d1f6-ferences-as-a-project-owner\error-context.md
+
+    attachment #2: trace (application/zip) ─────────────────────────────────────────────────────────
+    test-results\project-routes-group-event-3d1f6-ferences-as-a-project-owner\trace.zip
+    Usage:
+
+        pnpm exec playwright show-trace test-results\project-routes-group-event-3d1f6-ferences-as-a-project-owner\trace.zip
+
+    ────────────────────────────────────────────────────────────────────────────────────────────────
+
+  7 failed
+    tests\e2e\event-card.spec.ts:1:48 › note offers no forbidden participant edit and leaves through clean acknowledged navigation 
+    tests\e2e\event-card.spec.ts:1:48 › task offers no forbidden participant edit and leaves through clean acknowledged navigation 
+    tests\e2e\project-routes.spec.ts:1:48 › cold missing project journal offers explicit recovery without mutation 
+    tests\e2e\project-routes.spec.ts:1:48 › cold missing project event offers explicit recovery without mutation 
+    tests\e2e\project-routes.spec.ts:1:48 › same-path project undo replaces the old journal with not-found and no capture controls 
+    tests\e2e\project-routes.spec.ts:1:48 › group journal address cannot use descendant preferences as a project owner 
+    tests\e2e\project-routes.spec.ts:1:48 › group event address cannot use descendant preferences as a project owner 
+  1 passed (53.8s)
+[ELIFECYCLE] Command failed with exit code 1.

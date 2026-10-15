@@ -1,0 +1,43 @@
+$ node --require ./scripts/windows-user-info-shim.cjs ./node_modules/@playwright/test/cli.js test tests/e2e/project-routes.spec.ts --grep 'preserves held capture' --retries=0
+(!) Your Vite config uses features that are unsupported by `configLoader: 'native'`, which is planned to become the default in a future major version of Vite:
+  - import "./scripts/editor-host" without a file extension (../../vite.config.ts:3:28). Add the file extension
+Set `VITE_CONFIG_NATIVE_IGNORE_WARNING=true` to suppress this warning.
+
+Running 1 test using 1 worker
+
+(node:5212) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+(Use `node --trace-warnings ...` to show where the warning was created)
+  x  1 tests\e2e\project-routes.spec.ts:1:48 › removed project preserves held capture text and its intent as read-only recovery input (30.1s)
+
+
+  1) tests\e2e\project-routes.spec.ts:1:48 › removed project preserves held capture text and its intent as read-only recovery input 
+
+    Test timeout of 30000ms exceeded.
+
+    Error: page.unroute: Target page, context or browser has been closed
+
+       at ..\support\project-journal-ui.ts:119
+
+      117 |   };
+      118 |   await page.route('**/local/editor', callback);
+    > 119 |   return { entered: () => entered, release, dispose: async () => { release(); await page.unroute('**/local/editor', callback); } };
+          |                                                                                          ^
+      120 | }
+      121 | export async function unavailableProjects(page: Page) {
+      122 |   await page.route('**/local/editor', async route => {
+        at Object.dispose (E:\dev\codex\tessera_2\tests\support\project-journal-ui.ts:119:90)
+        at E:\dev\codex\tessera_2\tests\e2e\project-routes.spec.ts:20:26
+
+    Error Context: test-results\project-routes-removed-pro-c9d4b-as-read-only-recovery-input\error-context.md
+
+    attachment #2: trace (application/zip) ─────────────────────────────────────────────────────────
+    test-results\project-routes-removed-pro-c9d4b-as-read-only-recovery-input\trace.zip
+    Usage:
+
+        pnpm exec playwright show-trace test-results\project-routes-removed-pro-c9d4b-as-read-only-recovery-input\trace.zip
+
+    ────────────────────────────────────────────────────────────────────────────────────────────────
+
+  1 failed
+    tests\e2e\project-routes.spec.ts:1:48 › removed project preserves held capture text and its intent as read-only recovery input 
+[ELIFECYCLE] Command failed with exit code 1.

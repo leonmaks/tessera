@@ -1,0 +1,5 @@
+# PJ37 distinct Then/And binding repair
+
+Second full aggregate remains FAIL87/78/9. Eight failures are the same newly executable harness defect: PJ37's first Then invoked its full case handler, including navigating to the legacy day. The following And re-invoked that handler and incorrectly expected the original project/event URL while already at the day. Web and rebuilt Electron first Then already passed their actual new identities/reload checks.
+
+Move the byte-identical legacy ordinary/day navigation assertions into the literal old-address And branch. Keep new-route URL/identity/content checks in its actual Then. Every original assertion still executes, once in the specified step, against actual UI. No feature, expected value, timeout, seed, route implementation or scope change. Original bindings saved as ui-bdd-bindings-before-pj37-split.ts. No default/empty success branch. Fresh focused read-only review before accepting this repair; PJ48's separate repeated failure is being diagnosed without fixture weakening.

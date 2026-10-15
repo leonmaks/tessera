@@ -1,0 +1,147 @@
+{
+  "gateStatus": "PASS",
+  "reviewKind": "HANDOFF_REPAIR",
+  "reviewerContext": "fresh-read-only",
+  "reviewerModel": "GPT-6 (Codex, fresh read-only frontier model family; precise serving identifier unavailable)",
+  "implementationModel": "GPT-6 (Codex, frontier model family)",
+  "changeName": "add-project-journal-domain",
+  "phase": "04",
+  "reviewSession": "/root/domain_handoff_repair",
+  "preconditions": [
+    "Fresh distinct read-only HANDOFF repair review; only own new Markdown/JSON written, previous FAIL preserved.",
+    "Operator-approved composition/domain/runtime split; composition closed, domain HANDOFF_REQUIRED and production locked.",
+    "Frozen HEAD ff007f57ceb98d8781077014dafb220474541412 and upstream be800f171172c259d4dd942346e4d247a0783738 unchanged.",
+    "All four original handoff planning findings repaired in active planning scope without closed prerequisite edits.",
+    "New executable domain tests and native fixture/oracle are absent and mandatory before own production PRE."
+  ],
+  "reviewedArtifacts": {
+    "AGENTS.md": "89d7cf8afbbe3541d4bb03373014855955a1717d8a89b2a483bc358a109d4201",
+    "docs/IMPLEMENTATION-ROADMAP.md": "1451f2c6a954276c709307eadce77a0a63104c7aa51a4e5e01c7739949e13531",
+    "docs/PHASE-QUALITY-GATES.md": "c8a262c4fe0f153ccfc80c01e15dc755d1c7a38c843d761599a14d1488222aa2",
+    "docs/workflow-models.md": "236481daa18004f2f7bdea7a4185f58b31c73b43439ac75abdae573645412dfb",
+    "docs/phase-control/CURRENT_PHASE.md": "98c2ac1254e883f5cbea4e6956b1f4e655c2e9249169d0b0c1a6656e1a0a5b5b",
+    "upstream/baseline.json": "59630cd9ee34ed05ba897a41c887c8d3f40ab08e0e33e05cb3c8e3331f44a4d8",
+    "openspec/specs/properties-classes/spec.md": "63cb4be1705dfbf183b8c88875751fb338e0782f5f3089cc3580044d72dbf6f9",
+    "openspec/specs/tasks-journals/spec.md": "06502543d664ab19d2584eb1208c5934f52dd4ee5d5b16bd4076a28f1cc7679c",
+    "openspec/specs/graph-data-model/spec.md": "6393f81c7e661e18ff976e360c1c800d89a3c387020a3e59dd9438bbdd35504e",
+    "openspec/specs/transaction-engine/spec.md": "1158569273e63e66ae92f05b1d84b32b305817775390cc6bd09b21308738904e",
+    "openspec/specs/outliner-composition/spec.md": "ee63a42fec2f3eea1d33599670de5c4a3b8237fb32ac15aa6b855fca0e979966",
+    "openspec/specs/outliner/spec.md": "1975361e65d7c9515d0818955a2ee1d3d9a1f5d43eb8de2cfe7cb04cff8de3e4",
+    "openspec/specs/compatibility-oracle/spec.md": "48ac2369e50e104bf34f90993348bffe492d28685a5281aec999e8e5f9f2875d",
+    "openspec/specs/phase-quality-gates/spec.md": "f8b6ab2a8f81275ed8fe322df5f6cd3ee71700069e272a4bb4ff87a3ad3e16dd",
+    "openspec/changes/add-project-journal-domain/proposal.md": "03bc145882a27c69919a4da35dec371dcd9c6bb891255221d77364e774f2400e",
+    "openspec/changes/add-project-journal-domain/design.md": "e53302edcbb95658def86708cd86341b19c64cb3983d9e5430996bcf5a156bff",
+    "openspec/changes/add-project-journal-domain/tasks.md": "e39346a547129497a76656749ccaef5ea522f936637f46818dd287a947dff9f6",
+    "openspec/changes/add-project-journal-domain/specs/project-journal-domain/spec.md": "43f7093555bfe0ebaf6a26227bf2facb12a69ec065a051d4c815914cd3a2c113",
+    "openspec/changes/add-project-journal-domain/handoff-contract.md": "a71f85f2498a57368a4806f34254b5bd04fde4084b0ef153a15f0a1f0894da10",
+    "openspec/changes/add-project-journal-domain/evidence/handoff-review.md": "004e2222786647ada4ec31a4049369dc87a5a99538cb204c81f0fa1e4dece812",
+    "openspec/changes/add-project-journal-domain/evidence/handoff-review.json": "7da7708b6cfa85f316201af6422e116713b4f8f140a0c65a4ab7e6b912d4d2bb",
+    "openspec/changes/add-project-journal-domain/evidence/composition-preservation.json": "6769ea798ebaac9905f76e93a9937cd16c7a9f3dd6feea5d2105f7ae8b337603",
+    "openspec/changes/add-project-journal-domain/evidence/native-baseline.log": "717375df81f55d438d721dcd57d0f8b6070b8e3e9a636fcd5411b75e1c734644",
+    "openspec/changes/add-project-journal-domain/evidence/handoff-repair-review.md": "76db3779eb1ae49526203f731d94f4ec2f6cd9abb48b0fc799389cab85c10ca8",
+    "openspec/changes/add-project-journal-runtime/tdd/deferred-admission/preserved-sources.json": "94bdb209bee15adaced3015c9ba53f8ba424b899f34b7cc8049aa8adee84f7a9",
+    "openspec/changes/add-project-tree-and-shared-journal/design.md": "9e6bdca97550d498b8ca7a706e3d0b5e073f0b79658f4d23b4771b1f5f5f1807",
+    "openspec/changes/add-project-tree-and-shared-journal/tdd.md": "af5894b20df319c8aaa99c78a45cc0029aeba68d27c50d86f7a7d48d0ed4a899",
+    "openspec/changes/add-project-tree-and-shared-journal/evidence/operator-prerequisite-decision-2026-10-14.md": "428b526e3053d46c7a3006be0ceb99b4d98b0865377e4a576404570c5db9f59f",
+    "openspec/changes/archive/2026-10-14-add-project-journal-composition/evidence/post-implementation-gate.json": "175352fa8d3ebf65154447bc45a23b7286adf758ec169855bdbd216b6922ab83",
+    "openspec/changes/archive/2026-10-14-add-project-journal-composition/evidence/phase-post-pass.log": "577ba44829b141cbf9de13406696fed739e339be12a2ef921cbe08ab9db24a01",
+    "openspec/changes/archive/2026-10-14-add-project-journal-composition/evidence/sync-and-closure.md": "ab8eaef84a8d3f9e63f831e4667abba27d5bf1568ba20a3294e4788e0590e6a5",
+    "openspec/changes/archive/2026-10-14-add-project-journal-composition/evidence/archive-validation.log": "35bbec28bd89a608b86400ef7a4869e8d30b9ee8cabbb4d3617011b73438b264",
+    "openspec/changes/archive/2026-10-14-add-project-journal-composition/evidence/archive-audit.log": "4b6a032a9ff1d4a82ebbd2608e1bc96ad428509b27989ee092a4b24899496849",
+    "packages/graph-worker/src/semantic-services.ts": "64a16d20cef09014e8aec271c7756800e918e4f8bbddaf102e8d73dca04349ff",
+    "tests/parity/properties-classes.test.ts": "e8b7128c04f93a489d8bf5ae7ac030e7856c0bda22d90d7513a4f0b8261a8174",
+    "tests/parity/tasks-journals.test.ts": "76d2d30260a4e06a8f187788ed0f70721c3aa0437f9ec53ff48ea944c5aedce5",
+    "tests/fixtures/parity/project-journal-composition/fixture.json": "ae1dcfbb56ade26f3db8c28d971bd604da01d5c6891dd129a7a21e0d1dae43ad",
+    "tests/fixtures/parity/project-journal-composition/native_oracle.cljs": "50d12e6fe321271f14ca222fbd3f8eabd15f6c7bfbd45752abf69ed52618bf24"
+  },
+  "findings": [],
+  "repairedFindings": [
+    {
+      "id": 1,
+      "status": "RESOLVED",
+      "evidence": "Exact durable registry names/links and absent versus partial versus compatible definition rules frozen."
+    },
+    {
+      "id": 2,
+      "status": "RESOLVED",
+      "evidence": "Observable PD04-PD12 added, PD01-PD03 preserved, keyed PD/test/PJ ownership map qualifies later runtime/UI acceptance."
+    },
+    {
+      "id": 3,
+      "status": "RESOLVED",
+      "evidence": "Cycle uniqueness/minimum/current-state checks and missing schedule/status errors frozen; Done/calendar validation/null clears qualified additive event rules."
+    },
+    {
+      "id": 4,
+      "status": "RESOLVED",
+      "evidence": "Live composition fixture and native oracle included in matching 97-entry preservation manifest."
+    }
+  ],
+  "verification": [
+    {
+      "command": "pnpm exec openspec validate add-project-journal-domain --strict",
+      "status": "PASS",
+      "exitCode": 0,
+      "independentlyExecuted": true
+    },
+    {
+      "command": "pnpm check:phase-gate",
+      "status": "PASS",
+      "exitCode": 0,
+      "independentlyExecuted": true,
+      "qualification": "Safe audit; IMPLEMENTATION_LOCKED:true. No machine PRE/POST."
+    },
+    {
+      "command": "SHA-256 composition-preservation audit",
+      "status": "PASS",
+      "fingerprints": 97,
+      "mismatches": 0,
+      "independentlyExecuted": true
+    },
+    {
+      "command": "Archived composition POST SHA-256 audit with archive prefix resolution",
+      "status": "PASS",
+      "fingerprints": 91,
+      "mismatches": 0,
+      "independentlyExecuted": true
+    },
+    {
+      "command": "Repaired plan live/snapshot equality audit",
+      "status": "PASS",
+      "equalities": 5,
+      "mismatches": 0,
+      "independentlyExecuted": true
+    },
+    {
+      "command": "Deferred runtime source preservation audit",
+      "status": "PASS",
+      "fingerprints": 3,
+      "mismatches": 0,
+      "independentlyExecuted": true
+    },
+    {
+      "command": "Inspect native-baseline.log and retained parity implementations",
+      "status": "PASS",
+      "tests": 2,
+      "independentlyExecuted": false,
+      "qualification": "Implementer log only; not independently rerun or new domain/reference unlink/completion/cycle/clear coverage."
+    }
+  ],
+  "tddQualification": "Capability/setup RED is distinct from behavioral RED. Freeze actual meaningful assertions, executable BDD bindings, native reference fixture/commands/normalizer and honest failure classification before production PRE; missing imports or zero tests are not behavioral evidence.",
+  "requiredBeforeProductionPre": [
+    "Executable meaningful positive/negative domain assertions and BDD bindings for every PD contract plus structural property tests.",
+    "Actual new native reference fixture/oracle commands and normalizer, with candidate plans applied through closed composition and product-extension qualification.",
+    "Honest recorded RED and unchanged existing dependency/native baseline evidence, preservation recheck, fresh production PRE and actual machine PRE."
+  ],
+  "postconditions": [
+    "HANDOFF PASS admits domain planning and test preparation only; current control remains HANDOFF_REQUIRED and implementation locked.",
+    "Original handoff FAIL, baseline, deferred runtime RED and closed composition remain preserved.",
+    "No production PRE, actual machine PRE/POST, implementation, archive or runtime admission issued.",
+    "No new domain executable coverage or full verification claimed."
+  ],
+  "productionPreIssued": false,
+  "planningTestingAdmission": true,
+  "archiveAllowed": false,
+  "nextPhaseAllowed": false,
+  "reviewedAt": "2026-10-14T17:12:54.2945440Z"
+}

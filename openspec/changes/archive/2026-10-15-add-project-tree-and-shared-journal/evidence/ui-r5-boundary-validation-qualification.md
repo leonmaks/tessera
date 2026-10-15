@@ -1,0 +1,7 @@
+# Final candidate boundary and evidence ordering
+
+R4 focused web35/BDD4steps24/unit17 passed, but its final typecheck is FAILED (TS18046 at request.operationId): decoded pendingWorkspaceOperations is unknown[] at the session boundary. This is not relabelled PASS. R5 validates each raw value with existing parseWorkspaceRequest before collecting original restore IDs; malformed requests are already rejected by restore, and only validated original IDs can be quarantined. No assertion/payload/schema/baseline/gate/timeout change or any cast-to-any. ui-candidate-r5-typecheck.log is actualEXIT0.
+
+Final r5 source manifest freezes12 UI files; exactly3 differ from r2 under repair PRE7e54dcb0, other9 remain exact. Final complete acceptance uses only ui-candidate-r5-* commands. Packaging precedes full BDD, so all native PJ37 examples use the current compiled UI. Historical r3/r4 passed subsets and r3 full tests stay qualified to their own code/build; r4 type failure remains FAILED.
+
+The permanent held-capture/project-undo test now covers readonly data, deliberate deferral, navigation, stored original creation intent, reload and further journal navigation at unchanged graph revision. Successful/reversed/foreign startup receipts retain original behavior. Only failed residual original same-graph creation requests become recoverable in this window after semantic restore; no current new operation, persistent cancellation flag, blind full-set retry or graph write is added. Full final matrix and distinct fresh POST/actual gate remain mandatory.

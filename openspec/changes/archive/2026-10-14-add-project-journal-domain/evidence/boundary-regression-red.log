@@ -1,0 +1,62 @@
+$ node --require ./scripts/windows-user-info-shim.cjs ./node_modules/vitest/vitest.mjs run tests/unit/project-journal-domain.test.ts --testNamePattern 'undefined-only|user typed values'
+
+ RUN  v5.0.4 E:/dev/codex/tessera_2
+
+ ❯ tests/unit/project-journal-domain.test.ts (15 tests | 2 failed | 13 skipped) 71ms
+   × PD12 undefined-only edits reject instead of masquerading as an explicit mutation 58ms
+   × PD03 user typed values on schema entities are unrelated metadata and stay intact 12ms
+
+⎯⎯⎯⎯⎯⎯⎯ Failed Tests 2 ⎯⎯⎯⎯⎯⎯⎯
+
+ FAIL  tests/unit/project-journal-domain.test.ts > PD12 undefined-only edits reject instead of masquerading as an explicit mutation
+AssertionError: promise resolved "{ …(5) }" instead of rejecting
+
+- Expected
++ Received
+
+- Error {
+-   "message": "rejected promise",
++ {
++   "baseRevision": 1,
++   "effects": [],
++   "operationId": "23000000-0000-4000-8000-000000000901",
++   "retainedEffects": [],
++   "steps": [],
+  }
+
+ ❯ tests/unit/project-journal-domain.test.ts:228:113
+    226|   const s = setup(); try {
+    227|     await s.event('task');
+    228|     await expect(s.prepare({ kind: 'event.metadata', operationId: s.op…
+       |                                                                                                                 ^
+    229|     await expect(s.prepare({ kind: 'event.task-set', operationId: s.op…
+    230|   } finally { await s.graph.close(); }
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/2]⎯
+
+ FAIL  tests/unit/project-journal-domain.test.ts > PD03 user typed values on schema entities are unrelated metadata and stay intact
+Error: RESERVED_SCHEMA_CONFLICT
+ ❯ fail packages/domain/src/project-journals.ts:341:44
+    339| }
+    340|
+    341| function fail(code: string): never { throw new Error(code); }
+       |                                            ^
+    342| function entityUUID(value: GraphValue): UUID { if (typeof value !== 'o…
+    343| function unique(values: readonly UUID[]): UUID[] { return [...new Set(…
+ ❯ Planner.reserved packages/domain/src/project-journals.ts:151:216
+ ❯ Planner.bootstrap packages/domain/src/project-journals.ts:143:14
+ ❯ Module.planProjectJournal packages/domain/src/project-journals.ts:85:11
+ ❯ plan tests/unit/project-journal-domain.test.ts:16:14
+ ❯ prepare tests/unit/project-journal-domain.test.ts:25:43
+ ❯ Object.apply tests/unit/project-journal-domain.test.ts:27:15
+ ❯ tests/unit/project-journal-domain.test.ts:243:15
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[2/2]⎯
+
+
+ Test Files  1 failed (1)
+      Tests  2 failed | 13 skipped (15)
+   Start at  20:33:25
+   Duration  429ms (import 47%, tests 27%, transform 25%, worker 2%)
+
+[ELIFECYCLE] Test failed. See above for more details.

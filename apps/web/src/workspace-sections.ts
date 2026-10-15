@@ -41,7 +41,7 @@ function ProjectNavigator(props: RegionProps) {
   return createElement(Navigator, { ...props, children: props.children ?? createElement(ProjectContent, { projection: props.projection ?? { status: 'unavailable' } }) });
 }
 function ProjectMain(props: RegionProps) {
-  return createElement(MainView, { ...props, children: createElement('section', { className: 'projects-index' }, createElement('h1', { className: 'screen-title' }, 'Проекты'), createElement(ProjectContent, { projection: props.projection ?? { status: 'unavailable' } })) });
+  return createElement(MainView, { ...props, children: props.projection?.status === 'ready' && props.children != null ? props.children : createElement('section', { className: 'projects-index' }, createElement('h1', { className: 'screen-title' }, 'Проекты'), createElement(ProjectContent, { projection: props.projection ?? { status: 'unavailable' } })) });
 }
 export const WORKSPACE_SECTIONS = [
   { id: 'journal', label: 'Журнал', icon: 'calendar', root: '/journal', navigator: Navigator, main: MainView, search: true },
@@ -51,9 +51,9 @@ export const WORKSPACE_SECTIONS = [
 export function sectionForPath(path: string, previous: SectionId = 'journal'): SectionId {
   const route = parseRoute(path);
   switch (route?.kind) {
-    case 'journal-feed': case 'journal-day': return 'journal';
+    case 'journal-feed': case 'journal-day': case 'event': return 'journal';
     case 'knowledge-index': case 'pages-index': case 'page': return 'knowledge';
-    case 'projects-index': return 'projects';
+    case 'projects-index': case 'project': case 'project-journal': case 'project-event': return 'projects';
     default: return previous;
   }
 }

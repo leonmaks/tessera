@@ -1,0 +1,34 @@
+
+ RUN  v5.0.4 E:/dev/codex/tessera_2
+
+ ❯ tests/unit/desktop-host.test.ts (10 tests | 1 failed | 9 skipped) 501ms
+   × retains generic named-query results through the public request API for owner and reused host 500ms
+
+⎯⎯⎯⎯⎯⎯⎯ Failed Tests 1 ⎯⎯⎯⎯⎯⎯⎯
+
+ FAIL  tests/unit/desktop-host.test.ts > retains generic named-query results through the public request API for owner and reused host
+ZodError: [
+  {
+    "expected": "object",
+    "code": "invalid_type",
+    "path": [],
+    "message": "Invalid input: expected object, received array"
+  }
+]
+ ❯ Object.request packages/desktop-cli-runtime/src/editor-host.ts:74:60
+     72|   };
+     73|   const methods = (handle: (raw: unknown) => Promise<unknown>) => ({ h…
+     74|     request: async (payload: unknown) => editorReplySchema.parse(await…
+       |                                                            ^
+     75|     workspaceCommand: async (payload: unknown) => parseWorkspaceReply(…
+     76|     workspaceQuery: async (name: string, input: unknown) => { parseWor…
+ ❯ tests/unit/desktop-host.test.ts:71:29
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/1]⎯
+
+
+ Test Files  1 failed (1)
+      Tests  1 failed | 9 skipped (10)
+   Start at  00:18:36
+   Duration  857ms (tests 73%, import 22%, transform 4%, worker 1%)
+

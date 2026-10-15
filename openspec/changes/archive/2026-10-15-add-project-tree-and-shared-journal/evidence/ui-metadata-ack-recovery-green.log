@@ -1,0 +1,14 @@
+$ node --require ./scripts/windows-user-info-shim.cjs ./node_modules/@playwright/test/cli.js test tests/e2e/project-capture.spec.ts --grep metadata --retries=0
+(!) Your Vite config uses features that are unsupported by `configLoader: 'native'`, which is planned to become the default in a future major version of Vite:
+  - import "./scripts/editor-host" without a file extension (../../vite.config.ts:3:28). Add the file extension
+Set `VITE_CONFIG_NATIVE_IGNORE_WARNING=true` to suppress this warning.
+
+Running 3 tests using 1 worker
+
+(node:21472) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+(Use `node --trace-warnings ...` to show where the warning was created)
+  ok 1 tests\e2e\project-capture.spec.ts:1:48 › metadata input without blur is recoverable in the same carrier after deliberate reload (1.9s)
+  ok 2 tests\e2e\project-capture.spec.ts:1:48 › newer metadata input survives an older held acknowledgement without a self-conflict (2.8s)
+  ok 3 tests\e2e\project-capture.spec.ts:1:48 › foreign metadata stays copyable in the same carrier across repeated reloads without replay (1.6s)
+
+  3 passed (8.7s)

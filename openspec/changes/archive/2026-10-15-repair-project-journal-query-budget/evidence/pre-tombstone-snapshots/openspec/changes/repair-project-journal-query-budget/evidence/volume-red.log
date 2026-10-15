@@ -1,0 +1,31 @@
+$ node --require ./scripts/windows-user-info-shim.cjs ./node_modules/vitest/vitest.mjs run tests/unit/project-journal-query-budget.test.ts
+
+ RUN  v5.0.4 E:/dev/codex/tessera_2
+
+ ❯ tests/unit/project-journal-query-budget.test.ts (1 test | 1 failed) 17344ms
+   × QB01 concrete PJ40 workload retains full tree, journal and rich snapshot at unchanged query bounds 17342ms
+
+⎯⎯⎯⎯⎯⎯⎯ Failed Tests 1 ⎯⎯⎯⎯⎯⎯⎯
+
+ FAIL  tests/unit/project-journal-query-budget.test.ts > QB01 concrete PJ40 workload retains full tree, journal and rich snapshot at unchanged query bounds
+Error: QUERY_LIMIT timeout
+ ❯ Engine.tick packages/query-engine/src/index.ts:38:180
+
+ ❯ Engine.clause packages/query-engine/src/index.ts:34:91
+ ❯ Engine.evaluate packages/query-engine/src/index.ts:24:149
+ ❯ packages/query-engine/src/index.ts:28:88
+ ❯ packages/query-engine/src/index.ts:28:65
+ ❯ Engine.clause packages/query-engine/src/index.ts:28:34
+ ❯ Engine.evaluate packages/query-engine/src/index.ts:24:149
+ ❯ Engine.datalog packages/query-engine/src/index.ts:17:25
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/1]⎯
+
+
+ Test Files  1 failed (1)
+      Tests  1 failed (1)
+   Start at  02:52:30
+   Duration  17.79s (tests 99%, import 1%, transform 1%)
+
+[ELIFECYCLE] Test failed. See above for more details.
+ACTUAL_EXIT=1

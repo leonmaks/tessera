@@ -1,0 +1,15 @@
+$ node --require ./scripts/windows-user-info-shim.cjs ./node_modules/@playwright/test/cli.js test tests/e2e/event-card.spec.ts tests/e2e/project-journals.spec.ts --grep 'canonical field|stored ordinary|tree groups|initial empty' --retries=0
+(!) Your Vite config uses features that are unsupported by `configLoader: 'native'`, which is planned to become the default in a future major version of Vite:
+  - import "./scripts/editor-host" without a file extension (../../vite.config.ts:3:28). Add the file extension
+Set `VITE_CONFIG_NATIVE_IGNORE_WARNING=true` to suppress this warning.
+
+Running 4 tests using 1 worker
+
+(node:8160) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+(Use `node --trace-warnings ...` to show where the warning was created)
+  ok 1 tests\e2e\event-card.spec.ts:1:48 › canonical field structural keys insert a first child when the body already has descendants (1.6s)
+  ok 2 tests\e2e\event-card.spec.ts:1:48 › Knowledge shows the stored ordinary title verbatim while the card retains display title (1.0s)
+  ok 3 tests\e2e\project-journals.spec.ts:1:48 › project tree groups shared task references by their distinct journal dates (987ms)
+  ok 4 tests\e2e\project-journals.spec.ts:1:48 › general journal with canonical events does not show the initial empty-state invitation (947ms)
+
+  4 passed (6.5s)

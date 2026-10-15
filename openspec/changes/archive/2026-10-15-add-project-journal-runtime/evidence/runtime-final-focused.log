@@ -1,0 +1,13 @@
+$ node --require ./scripts/windows-user-info-shim.cjs ./node_modules/vitest/vitest.mjs run tests/unit/browser-graph-adapter.test.ts tests/unit/transaction-engine.test.ts tests/unit/graph-db-recovery.test.ts tests/unit/graph-db-migrations.test.ts tests/unit/graph-db-foundation.test.ts tests/unit/workspace-identity-runtime.test.ts tests/unit/editor-runtime.test.ts tests/unit/journal-runtime.test.ts tests/unit/editor-worker.test.ts tests/unit/desktop-host.test.ts tests/unit/project-journal-runtime.test.ts tests/unit/project-journal-atomicity.test.ts tests/unit/project-journal-query.test.ts tests/property/workspace-journal-invariants.test.ts tests/unit/editor-query.test.ts tests/unit/workspace-protocol.test.ts tests/unit/workspace-client-context.test.ts tests/unit/capture-intent-codec.test.ts tests/property/capture-intent-invariants.test.ts tests/unit/session-codec.test.ts
+
+ RUN  v5.0.4 E:/dev/codex/tessera_2
+
+
+ Test Files  20 passed (20)
+      Tests  106 passed (106)
+   Start at  00:11:12
+   Duration  4.78s (tests 77%, import 21%, transform 1%, worker 1%)
+
+    Isolate  20 workers spawned · ~159ms startup each (spawn + environment, per file)
+             at least ~638ms faster with isolate: false — reuses workers across files instead of one per file
+

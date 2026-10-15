@@ -1,7 +1,7 @@
-import { EntityNotFoundError, OutlinerCycleError, asUUID, documentToPlainText, mergeRichDocuments, parseRichDocument, plainTextToDocument, splitRichDocument, richDocumentToString } from "@tessera-ts/domain";
+import { EntityNotFoundError, OutlinerCycleError, asUUID, documentToPlainText, mergeRichDocuments, parseGraphValue, parseRichDocument, parseTransactionInput, plainTextToDocument, splitRichDocument, richDocumentToString, stableJson } from "@tessera-ts/domain";
 import { createParser } from "@tessera-ts/parser";
 import { extractReferences } from "@tessera-ts/references";
-import type { GraphValue, InsertPosition, RichDocument, UUID } from "@tessera-ts/domain";
+import type { GraphValue, InsertPosition, RichDocument, TransactionAssertion, UUID } from "@tessera-ts/domain";
 
 const kindAttribute = ":outliner/kind";
 const contentAttribute = ":outliner/content";
@@ -21,6 +21,26 @@ export interface OutlinerGraph {
 }
 export interface OutlinerOptions { readonly graph: OutlinerGraph; readonly uuid: { next(): string }; }
 
+/** Trusted worker/domain capability. Never expose assertions or candidates over RPC. */
+export type CompositionStep =
+  | { readonly kind: "page.create"; readonly uuid: UUID; readonly content: string }
+  | { readonly kind: "page.rename"; readonly uuid: UUID; readonly content: string }
+  | { readonly kind: "block.insert"; readonly uuid: UUID; readonly input: InsertBlockInput }
+  | { readonly kind: "block.move"; readonly uuid: UUID; readonly position: InsertPosition }
+  | { readonly kind: "block.update"; readonly uuid: UUID; readonly content: string }
+  | { readonly kind: "block.document.set"; readonly uuid: UUID; readonly document: RichDocument }
+  | { readonly kind: "block.delete"; readonly uuid: UUID };
+export interface OutlinerCompositionInput {
+  readonly operationId: UUID;
+  readonly steps: readonly CompositionStep[];
+  readonly effects: readonly TransactionAssertion[];
+  readonly retainedEffects?: readonly TransactionAssertion[];
+}
+export interface PreparedOutlinerOperation {
+  readonly snapshot: OutlinerSnapshot;
+  commit(): Promise<void>;
+}
+
 export interface OutlinerPage { readonly uuid: UUID; readonly kind: "page"; readonly content: string; }
 export interface OutlinerBlock { readonly uuid: UUID; readonly kind: "block"; readonly content: string; readonly document?: RichDocument; readonly parent: UUID; readonly page: UUID; readonly order: string; }
 export type OutlinerNode = OutlinerPage | OutlinerBlock;
@@ -32,6 +52,7 @@ export interface OutlinerSnapshot {
   blocks(): readonly OutlinerBlock[];
 }
 export interface OutlinerService {
+  prepareComposition(input: OutlinerCompositionInput): Promise<PreparedOutlinerOperation>;
   renamePage(uuid: UUID, content: string): Promise<void>;
   deletePage(uuid: UUID): Promise<void>;
   deleteBlocks(uuids: readonly UUID[]): Promise<void>;
@@ -56,7 +77,10 @@ export interface OutlinerService {
 
 interface StoredNode { uuid: UUID; kind: "page" | "block"; content: string; document?: string | undefined; parent?: UUID | undefined; page?: UUID | undefined; order?: string | undefined; deleted: boolean; }
 type State = Map<UUID, StoredNode>;
-interface HistoryEntry { readonly before: State; readonly after: State; }
+interface FactCell { readonly uuid: UUID; readonly attribute: string; readonly values: readonly GraphValue[]; }
+type FactCells = Map<string, FactCell>;
+interface FactPatch { readonly key: string; readonly before: FactCell; readonly after: FactCell; }
+interface HistoryEntry { readonly patches: readonly FactPatch[]; readonly created: ReadonlySet<UUID>; readonly retained: ReadonlySet<string>; }
 
 class Snapshot implements OutlinerSnapshot {
   private readonly visible: ReadonlyMap<UUID, OutlinerNode>;
@@ -81,8 +105,65 @@ class Snapshot implements OutlinerSnapshot {
 class GraphOutliner implements OutlinerService {
   private readonly undoStack: HistoryEntry[] = [];
   private readonly redoStack: HistoryEntry[] = [];
-  constructor(private readonly options: OutlinerOptions) {}
+  private historyGeneration = 0;
+  private mutationTail: Promise<unknown> = Promise.resolve();
+  constructor(private readonly options: OutlinerOptions, private staged?: State) {}
   history() { return { canUndo: this.undoStack.length > 0, canRedo: this.redoStack.length > 0 }; }
+  async prepareComposition(raw: OutlinerCompositionInput): Promise<PreparedOutlinerOperation> {
+    const input = parseComposition(raw);
+    return this.serializeMutation(async () => {
+      const base = await this.options.graph.scan(["*"]);
+      const baseCells = factCells(base);
+      const before = await this.read();
+      const generation = this.historyGeneration;
+      const allocated = new Set(base.map(entity => entity.uuid));
+      const structuralIds = input.steps.flatMap(step => step.kind === "page.create" || step.kind === "block.insert" ? [step.uuid] : []);
+      const declaredIds = [...structuralIds, ...[...input.effects, ...input.retainedEffects].flatMap(effect => effect.kind === "entity.create" ? [required(effect.uuid, "effect UUID")] : [])];
+      for (const uuid of declaredIds) { if (allocated.has(uuid)) throw new Error(`Entity UUID already exists: ${uuid}`); allocated.add(uuid); }
+      const seeds = [...structuralIds];
+      const draft = new GraphOutliner({ graph: this.options.graph, uuid: { next: () => required(seeds.shift(), "structural seed") } }, cloneState(before));
+      for (const step of input.steps) {
+        switch (step.kind) {
+          case "page.create": await draft.createPage(step.content); break;
+          case "page.rename": await draft.renamePage(step.uuid, step.content); break;
+          case "block.insert": await draft.insertBlock(step.input); break;
+          case "block.move": await draft.moveBlock(step.uuid, step.position); break;
+          case "block.update": await draft.updateBlock(step.uuid, step.content); break;
+          case "block.document.set": await draft.updateBlockDocument(step.uuid, step.document); break;
+          case "block.delete": await draft.deleteBlock(step.uuid); break;
+        }
+      }
+      const after = await draft.read();
+      const retained = new Set<string>();
+      const reversible = new Set(input.effects.flatMap(effect => effect.kind === "entity.create" ? [] : [cellKey(effect.entity, effect.attribute)]));
+      for (const effect of [...input.effects, ...input.retainedEffects]) {
+        if (effect.kind !== "entity.create" && (effect.attribute.startsWith(":outliner/") || effect.attribute === documentAttribute || effect.attribute === semanticReferencesAttribute)) throw new Error("Composition effects cannot bypass structural semantics");
+      }
+      for (const effect of input.retainedEffects) {
+        if (effect.kind === "entity.create") continue;
+        if (!/^:(property|class|workspace|receipt)\//.test(effect.attribute) || effect.attribute.startsWith(":property/value")) throw new Error("Only system schema, identity and receipt effects can be retained");
+        if (!effect.attribute.startsWith(":receipt/") && after.has(effect.entity)) throw new Error("Cannot retain system definitions on user content");
+        const key = cellKey(effect.entity, effect.attribute);
+        if (reversible.has(key)) throw new Error("Retained and reversible effects cannot share a cell");
+        retained.add(key);
+      }
+      const assertions = [...this.structuralAssertions(after, before), ...input.effects, ...input.retainedEffects];
+      const snapshot = new Snapshot(after);
+      let committed = false;
+      let pending: Promise<void> | undefined;
+      return Object.freeze({ snapshot, commit: (): Promise<void> => {
+        if (committed) return Promise.resolve();
+        if (pending) return pending;
+        pending = this.serializeMutation(async () => {
+          const current = await this.options.graph.scan(["*"]);
+          if (generation !== this.historyGeneration || stableJson(current) !== stableJson(base)) throw new Error("STALE_COMPOSITION: prepare again from current authority");
+          await this.commitAssertions(assertions, input.operationId, baseCells, retained, true);
+          committed = true;
+        }).finally(() => { pending = undefined; });
+        return pending;
+      } });
+    });
+  }
   async renamePage(uuid: UUID, content: string): Promise<void> { await this.mutate(state => { const page = this.liveNode(state, uuid); if (page.kind !== 'page') throw new Error('Not a page'); page.content = content; }); }
   async deletePage(uuid: UUID): Promise<void> { await this.mutate(state => { const page = this.liveNode(state, uuid); if (page.kind !== 'page') throw new Error('Not a page'); for (const node of state.values()) if (!node.deleted && (node.uuid === uuid || node.page === uuid)) node.deleted = true; }); }
   async deleteBlocks(uuids: readonly UUID[]): Promise<void> { await this.mutate(state => { const roots = this.roots(state, uuids); const parents = new Set(roots.map(uuid => this.liveBlock(state, uuid).parent)); for (const uuid of roots) for (const node of this.descendants(state, uuid)) node.deleted = true; for (const parent of parents) this.assignChildren(state, parent, this.children(state, parent)); }); }
@@ -138,22 +219,76 @@ class GraphOutliner implements OutlinerService {
     await this.mutate(state => { const current = this.liveBlock(state, uuid); const siblings = this.children(state, current.parent); const index = siblings.indexOf(uuid); if (index <= 0) throw new Error("Block has no previous sibling to merge with"); const previous = this.liveBlock(state, siblings[index - 1]!); const previousDoc = previous.document === undefined ? plainTextToDocument(previous.content) : parseRichDocument(JSON.parse(previous.document) as unknown); const currentDoc = current.document === undefined ? plainTextToDocument(current.content) : parseRichDocument(JSON.parse(current.document) as unknown); const merged = mergeRichDocuments(previousDoc, currentDoc); previous.content = documentToPlainText(merged); previous.document = richDocumentToString(merged); const movedChildren = this.children(state, current.uuid); const previousChildren = this.children(state, previous.uuid); for (const child of movedChildren) this.liveBlock(state, child).parent = previous.uuid; this.assignChildren(state, previous.uuid, [...previousChildren, ...movedChildren]); current.deleted = true; siblings.splice(index, 1); this.assignChildren(state, current.parent, siblings); survivor = previous.uuid; });
     return { survivor: survivor! };
   }
-  async undo(): Promise<void> { const entry = this.undoStack.pop(); if (!entry) return; await this.write(entry.before); this.redoStack.push(entry); }
-  async redo(): Promise<void> { const entry = this.redoStack.pop(); if (!entry) return; await this.write(entry.after); this.undoStack.push(entry); }
+  async undo(): Promise<void> { await this.serializeMutation(async () => { const entry = this.undoStack.at(-1); if (!entry) return; await this.applyHistory(entry, "undo"); this.undoStack.pop(); this.redoStack.push(entry); this.historyGeneration++; }); }
+  async redo(): Promise<void> { await this.serializeMutation(async () => { const entry = this.redoStack.at(-1); if (!entry) return; await this.applyHistory(entry, "redo"); this.redoStack.pop(); this.undoStack.push(entry); this.historyGeneration++; }); }
   async snapshot(): Promise<OutlinerSnapshot> { return new Snapshot(await this.read()); }
 
-  private async mutate(change: (state: State) => void): Promise<void> { const before = await this.read(); const after = cloneState(before); change(after); await this.write(after, before); this.undoStack.push({ before, after: cloneState(after) }); this.redoStack.length = 0; }
+  private async mutate(change: (state: State) => void): Promise<void> {
+    const action = async () => {
+      const before = await this.read(); const after = cloneState(before); change(after);
+      if (this.staged) { this.staged = after; return; }
+      const assertions = this.structuralAssertions(after, before);
+      if (assertions.length > 0) await this.commitAssertions(assertions, this.nextUuid(), factCells(await this.options.graph.scan(["*"])), new Set(), true);
+    };
+    if (this.staged) await action(); else await this.serializeMutation(action);
+  }
   private async write(target: State, knownCurrent?: State): Promise<void> {
-    const current = knownCurrent ?? await this.read(); const assertions: unknown[] = [];
+    await this.serializeMutation(async () => {
+      const current = await this.read();
+      if (knownCurrent && (this.structuralAssertions(current, knownCurrent).length > 0 || this.structuralAssertions(knownCurrent, current).length > 0)) throw new Error("STALE_COMPOSITION: migration input changed; read again");
+      const assertions = this.structuralAssertions(target, current);
+      if (assertions.length > 0) await this.commitAssertions(assertions, this.nextUuid(), factCells(await this.options.graph.scan(["*"])), new Set(), false);
+    });
+  }
+  private serializeMutation<T>(action: () => Promise<T>): Promise<T> {
+    const pending = this.mutationTail.then(action);
+    this.mutationTail = pending.catch(() => undefined);
+    return pending;
+  }
+  private structuralAssertions(target: State, current: State): TransactionAssertion[] {
+    const assertions: TransactionAssertion[] = [];
     for (const uuid of [...new Set([...current.keys(), ...target.keys()])].sort()) {
       const before = current.get(uuid); const after = target.get(uuid);
       if (!after) { if (before && !before.deleted) assertions.push({ kind: "fact.replace", entity: uuid, attribute: deletedAttribute, value: true }); continue; }
       if (!before) assertions.push({ kind: "entity.create", uuid });
       for (const [attribute, value] of attributes(after)) { const old = before ? attributeValue(before, attribute) : undefined; if (old === undefined) assertions.push({ kind: "fact.set", entity: uuid, attribute, value }); else if (!sameValue(old, value)) assertions.push({ kind: "fact.replace", entity: uuid, attribute, value }); }
     }
+    return assertions;
+  }
+  private async commitAssertions(input: readonly TransactionAssertion[], operationId: UUID, before: FactCells, retained: ReadonlySet<string>, history: boolean): Promise<void> {
+    const after = simulateCells(before, input);
+    const patches = cellPatches(before, after);
+    const creations = input.filter((assertion): assertion is Extract<TransactionAssertion, { kind: "entity.create" }> => assertion.kind === "entity.create");
+    const assertions: TransactionAssertion[] = [...creations, ...patches.flatMap(patch => patchAssertions(patch.before, patch.after))];
+    if (assertions.length === 0) return;
+    await this.options.graph.transact({ operationId, source: "editor", assertions });
+    const owned = patches.filter(patch => !retained.has(patch.key));
+    if (history && owned.length > 0) {
+      const created = new Set(creations.flatMap(assertion => {
+        const uuid = required(assertion.uuid, "created UUID");
+        return after.get(cellKey(uuid, kindAttribute))?.values.some(value => value === "page" || value === "block") ? [uuid] : [];
+      }));
+      this.undoStack.push({ patches: owned, created, retained: new Set(retained) }); this.redoStack.length = 0; this.historyGeneration++;
+    }
+  }
+  private async applyHistory(entry: HistoryEntry, direction: "undo" | "redo"): Promise<void> {
+    const current = factCells(await this.options.graph.scan(["*"]));
+    const owned = new Set(entry.patches.map(patch => patch.key));
+    for (const patch of entry.patches) {
+      const expected = direction === "undo" ? patch.after : patch.before;
+      if (stableJson(current.get(patch.key)?.values ?? []) !== stableJson(expected.values)) throw new Error("HISTORY_CONFLICT: owned facts changed outside this history");
+    }
+    if (direction === "undo" && entry.created.size > 0) {
+      for (const [key, cell] of current) {
+        if (owned.has(key) || entry.retained.has(key)) continue;
+        if (entry.created.has(cell.uuid) || cell.values.some(value => typeof value === "object" && value.type === "entity" && entry.created.has(value.uuid))) throw new Error("HISTORY_CONFLICT: foreign facts would be orphaned");
+      }
+    }
+    const assertions = entry.patches.flatMap(patch => direction === "undo" ? patchAssertions(patch.after, patch.before) : patchAssertions(patch.before, patch.after));
     if (assertions.length > 0) await this.options.graph.transact({ operationId: this.nextUuid(), source: "editor", assertions });
   }
   private async read(): Promise<State> {
+    if (this.staged) return cloneState(this.staged);
     const state: State = new Map();
     for (const entity of await this.options.graph.scan(outlinerPattern)) {
       const kind = firstString(entity.attributes[kindAttribute]); if (kind !== "page" && kind !== "block") continue;
@@ -193,6 +328,94 @@ function attributes(node: StoredNode): readonly [string, GraphValue][] {
   );
   if (node.document !== undefined) values.push([documentAttribute, node.document]);
   return values;
+}
+
+function cellKey(uuid: UUID, attribute: string): string { return JSON.stringify([uuid, attribute]); }
+function sortedValues(values: readonly GraphValue[]): readonly GraphValue[] {
+  return [...new Map(values.map(value => [stableJson(value), parseGraphValue(value)] as const)).entries()].sort(([a], [b]) => a.localeCompare(b)).map(([, value]) => value);
+}
+function factCells(source: readonly { readonly uuid: UUID; readonly attributes: Readonly<Record<string, readonly GraphValue[]>> }[]): FactCells {
+  const cells: FactCells = new Map();
+  for (const entity of source) for (const [attribute, values] of Object.entries(entity.attributes)) {
+    if (values.length > 0) cells.set(cellKey(entity.uuid, attribute), { uuid: entity.uuid, attribute, values: sortedValues(values) });
+  }
+  return cells;
+}
+function simulateCells(before: FactCells, assertions: readonly TransactionAssertion[]): FactCells {
+  const after = new Map(before);
+  for (const assertion of assertions) {
+    if (assertion.kind === "entity.create") continue;
+    const key = cellKey(assertion.entity, assertion.attribute);
+    const prior = after.get(key)?.values ?? [];
+    const values = assertion.kind === "fact.replace" ? [assertion.value]
+      : assertion.kind === "fact.set" ? [...prior, assertion.value]
+      : prior.filter(value => stableJson(value) !== stableJson(assertion.value));
+    if (values.length === 0) after.delete(key);
+    else after.set(key, { uuid: assertion.entity, attribute: assertion.attribute, values: sortedValues(values) });
+  }
+  return after;
+}
+function cellPatches(before: FactCells, after: FactCells): FactPatch[] {
+  const result: FactPatch[] = [];
+  for (const key of [...new Set([...before.keys(), ...after.keys()])].sort()) {
+    const previous = before.get(key), next = after.get(key);
+    const identity = required(previous ?? next, "patch identity");
+    const left = previous ?? { ...identity, values: [] }, right = next ?? { ...identity, values: [] };
+    if (stableJson(left.values) !== stableJson(right.values)) result.push({ key, before: left, after: right });
+  }
+  return result;
+}
+function patchAssertions(before: FactCell, after: FactCell): TransactionAssertion[] {
+  return [
+    ...before.values.filter(value => !after.values.some(next => stableJson(next) === stableJson(value))).map(value => ({ kind: "fact.retract" as const, entity: before.uuid, attribute: before.attribute, value })),
+    ...after.values.filter(value => !before.values.some(previous => stableJson(previous) === stableJson(value))).map(value => ({ kind: "fact.set" as const, entity: after.uuid, attribute: after.attribute, value })),
+  ];
+}
+function record(value: unknown, allowed: readonly string[]): Record<string, unknown> {
+  if (!value || typeof value !== "object" || Array.isArray(value) || Object.keys(value).some(key => !allowed.includes(key))) throw new Error("Invalid composition input");
+  return value as Record<string, unknown>;
+}
+function textValue(value: unknown): string { if (typeof value !== "string") throw new Error("Composition content must be text"); return value; }
+function compositionPosition(value: unknown): InsertPosition {
+  const input = record(value, ["kind", "block", "parent"]);
+  if (input.kind === "before" || input.kind === "after") {
+    if (input.parent !== undefined) throw new Error("Invalid sibling position");
+    return { kind: input.kind, block: asUUID(input.block) };
+  }
+  if (input.kind === "first-child" || input.kind === "last-child") {
+    if (input.block !== undefined) throw new Error("Invalid child position");
+    return { kind: input.kind, parent: asUUID(input.parent) };
+  }
+  throw new Error("Invalid semantic position; order tokens are not accepted");
+}
+function parseComposition(value: unknown): { operationId: UUID; steps: readonly CompositionStep[]; effects: readonly TransactionAssertion[]; retainedEffects: readonly TransactionAssertion[] } {
+  const input = record(value, ["operationId", "steps", "effects", "retainedEffects"]);
+  const operationId = asUUID(input.operationId);
+  if (!Array.isArray(input.steps) || !Array.isArray(input.effects) || (input.retainedEffects !== undefined && !Array.isArray(input.retainedEffects))) throw new Error("Composition steps/effects must be arrays");
+  const steps: CompositionStep[] = input.steps.map((raw: unknown): CompositionStep => {
+    const step = record(raw, ["kind", "uuid", "content", "input", "position", "document"]);
+    const uuid = asUUID(step.uuid);
+    switch (step.kind) {
+      case "page.create": case "page.rename": case "block.update":
+        record(raw, ["kind", "uuid", "content"]); return { kind: step.kind, uuid, content: textValue(step.content) };
+      case "block.insert": {
+        record(raw, ["kind", "uuid", "input"]);
+        const insert = record(step.input, ["content", "position", "document"]);
+        const document = insert.document === undefined ? undefined : parseRichDocument(insert.document);
+        return { kind: step.kind, uuid, input: { content: textValue(insert.content), position: compositionPosition(insert.position), ...(document === undefined ? {} : { document }) } };
+      }
+      case "block.move": record(raw, ["kind", "uuid", "position"]); return { kind: step.kind, uuid, position: compositionPosition(step.position) };
+      case "block.document.set": record(raw, ["kind", "uuid", "document"]); return { kind: step.kind, uuid, document: parseRichDocument(step.document) };
+      case "block.delete": record(raw, ["kind", "uuid"]); return { kind: step.kind, uuid };
+      default: throw new Error("Unsupported composition semantic step");
+    }
+  });
+  const parseEffects = (assertions: readonly unknown[]) => {
+    const parsed = parseTransactionInput({ operationId, source: "editor", assertions }).assertions;
+    if (parsed.some(effect => effect.kind === "entity.create" && effect.uuid === undefined)) throw new Error("Composition entity creation requires an explicit UUID");
+    return parsed;
+  };
+  return { operationId, steps, effects: parseEffects(input.effects), retainedEffects: parseEffects(input.retainedEffects ?? []) };
 }
 function buildBlock(stored: StoredNode): OutlinerBlock {
   const base = { uuid: stored.uuid, kind: "block" as const, content: stored.content, parent: required(stored.parent, "parent"), page: required(stored.page, "page"), order: required(stored.order, "order") };

@@ -1,0 +1,82 @@
+$ node --require ./scripts/windows-user-info-shim.cjs ./node_modules/@playwright/test/cli.js test tests/e2e/project-capture.spec.ts --grep 'newer metadata|foreign metadata' --retries=0
+(!) Your Vite config uses features that are unsupported by `configLoader: 'native'`, which is planned to become the default in a future major version of Vite:
+  - import "./scripts/editor-host" without a file extension (../../vite.config.ts:3:28). Add the file extension
+Set `VITE_CONFIG_NATIVE_IGNORE_WARNING=true` to suppress this warning.
+07:53:39 [vite] (client) Re-optimizing dependencies because vite config has changed
+
+Running 2 tests using 1 worker
+
+(node:5004) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+(Use `node --trace-warnings ...` to show where the warning was created)
+  x  1 tests\e2e\project-capture.spec.ts:1:48 › newer metadata input survives an older held acknowledgement without a self-conflict (6.4s)
+(node:25864) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+(Use `node --trace-warnings ...` to show where the warning was created)
+  x  2 tests\e2e\project-capture.spec.ts:1:48 › foreign metadata stays copyable in the same carrier across repeated reloads without replay (6.6s)
+
+
+  1) tests\e2e\project-capture.spec.ts:1:48 › newer metadata input survives an older held acknowledgement without a self-conflict 
+
+    Error: expect(received).toBe(expected) // Object.is equality
+
+    Expected: "Первое и последнее"
+    Received: "Первое"
+
+    Call Log:
+    - Timeout 5000ms exceeded while waiting on the predicate
+
+      19 |     const title=page.getByRole('textbox',{name:'Название события',exact:true});await title.fill('Первое');await expect.poll(gate.entered).toBe(true);
+      20 |     await title.fill('Первое и последнее');gate.release();
+    > 21 |     await expect.poll(async()=>(await d.event(e.uuid)).displayTitle).toBe('Первое и последнее');await expect(title).toHaveValue('Первое и последнее');
+         |                                                                      ^
+      22 |     expect((await d.snapshot()).blocks.find(b=>b.uuid===e.body)?.content).toBe('Общие заметки');
+      23 |   }finally{await gate.dispose();}
+      24 | });
+        at E:\dev\codex\tessera_2\tests\e2e\project-capture.spec.ts:21:70
+
+    Error Context: test-results\project-capture-newer-meta-49667-ent-without-a-self-conflict\error-context.md
+
+    attachment #2: trace (application/zip) ─────────────────────────────────────────────────────────
+    test-results\project-capture-newer-meta-49667-ent-without-a-self-conflict\trace.zip
+    Usage:
+
+        pnpm exec playwright show-trace test-results\project-capture-newer-meta-49667-ent-without-a-self-conflict\trace.zip
+
+    ────────────────────────────────────────────────────────────────────────────────────────────────
+
+  2) tests\e2e\project-capture.spec.ts:1:48 › foreign metadata stays copyable in the same carrier across repeated reloads without replay 
+
+    Error: expect(locator).toBeVisible() failed
+
+    Locator: getByRole('region', { name: 'Восстановление метаданных' })
+    Expected: visible
+    Timeout: 5000ms
+    Error: element(s) not found
+
+    Call log:
+      - Expect "toBeVisible" getByRole('region', { name: 'Восстановление метаданных' }) with timeout 5000ms
+      - waiting for getByRole('region', { name: 'Восстановление метаданных' })
+
+
+      29 |   await page.evaluate(request=>localStorage.setItem('tessera.session.v1',JSON.stringify({version:1,pageId:null,collapsed:[],selected:[],maxBlock:null,scrollY:0,focus:null,drafts:[],pendingWorkspaceOperations:[request]})),request);
+      30 |   for(let attempt=0;attempt<2;attempt++){
+    > 31 |     await recoveryReload(page);await expect(page.getByRole('region',{name:'Восстановление метаданных'})).toBeVisible();
+         |                                                                                                          ^
+      32 |     await expect(page.getByRole('textbox',{name:'Сохранённое изменение'})).toHaveValue(/Из другого графа/);
+      33 |     expect(await d.snapshot()).toEqual(before);
+      34 |     expect(await page.evaluate(()=>localStorage.getItem('tessera.session.v1'))).toContain('Из другого графа');
+        at E:\dev\codex\tessera_2\tests\e2e\project-capture.spec.ts:31:106
+
+    Error Context: test-results\project-capture-foreign-me-ec040-ated-reloads-without-replay\error-context.md
+
+    attachment #2: trace (application/zip) ─────────────────────────────────────────────────────────
+    test-results\project-capture-foreign-me-ec040-ated-reloads-without-replay\trace.zip
+    Usage:
+
+        pnpm exec playwright show-trace test-results\project-capture-foreign-me-ec040-ated-reloads-without-replay\trace.zip
+
+    ────────────────────────────────────────────────────────────────────────────────────────────────
+
+  2 failed
+    tests\e2e\project-capture.spec.ts:1:48 › newer metadata input survives an older held acknowledgement without a self-conflict 
+    tests\e2e\project-capture.spec.ts:1:48 › foreign metadata stays copyable in the same carrier across repeated reloads without replay 
+[ELIFECYCLE] Command failed with exit code 1.

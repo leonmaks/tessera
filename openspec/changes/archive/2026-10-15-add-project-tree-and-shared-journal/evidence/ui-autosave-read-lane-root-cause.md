@@ -1,0 +1,7 @@
+# Retained autosave coalescing regression — first full web run
+
+No assertion or timeout changes. The trace and error context are preserved in ui-autosave-first-failure. Expected one editing transaction, received revision delta2. Trace proves no duplicate content write: page.create70; test baseline snapshot70 at04:57:22.264Z; block.insert71 at04:57:22.266Z; one block.content.set72 at04:57:23.176Z; final snapshot72. Thus insertion acknowledgement had not completed before the old fixture's baseline read.
+
+New background provider reads occupied the same existing serialized client lane (tree70/event70 immediately before block.insert). The Add Block control was enabled while its addressed context reads were incomplete; the test's independent read overtook that queued UI operation. This is introduced UI scheduling/availability, not a reason to modify frozen worker/client, baseline assertions or autosave coalescing.
+
+Proposed bounded UI repair after full aggregate collection: keep Add Block disabled until current addressed feature reads are coherent/ready at the renderer revision, retaining genuinely unavailable-provider legacy fallback. This prevents queuing insertion behind an unfinished addressed context. Verify unchanged autosave suite and full web aggregate. Do not claim this proposal accepted until tests pass. Current web source remains frozen while first aggregate collects evidence.

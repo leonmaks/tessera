@@ -64,6 +64,8 @@ export function resolveWorkspaceTarget(section: SectionId, remembered: string | 
   const route = parseRoute(remembered);
   if (!route || route.kind === 'settings' || sectionForPath(remembered) !== section) return sectionRoot(section);
   if (route.kind === 'page' && !pages.some(page => page.uuid === route.uuid && page.journalDate === undefined)) return sectionRoot(section);
+  if ((route.kind === 'project' || route.kind === 'project-journal' || route.kind === 'event') && !pages.some(page => page.uuid === route.uuid)) return sectionRoot(section);
+  if (route.kind === 'project-event' && (!pages.some(page => page.uuid === route.projectUuid) || !pages.some(page => page.uuid === route.uuid))) return sectionRoot(section);
   if (route.kind === 'journal-day' && !pages.some(page => page.journalDate === route.date)) return sectionRoot(section);
   return remembered;
 }

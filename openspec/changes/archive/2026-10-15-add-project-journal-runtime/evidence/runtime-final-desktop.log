@@ -1,0 +1,31 @@
+$ node --require ./scripts/windows-user-info-shim.cjs ./node_modules/@playwright/test/cli.js test --config playwright.electron.config.ts tests/desktop/client.spec.ts tests/desktop/cross-shell.spec.ts --retries=0
+
+Running 15 tests using 1 worker
+
+(node:32752) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+(Use `node --trace-warnings ...` to show where the warning was created)
+  ok  1 tests\desktop\client.spec.ts:35:1 › SQLite runtime: independent editor saves and restarts (3.3s)
+  ok  2 tests\desktop\client.spec.ts:53:1 › renderer isolation: no Node, external navigation, popups or native content execution (1.2s)
+  ok  3 tests\desktop\client.spec.ts:81:1 › close: failed save keeps draft and holds the window open until a retry persists (2.2s)
+  ok  4 tests\desktop\client.spec.ts:111:1 › close: a rejected block save explains why the window stays open (1.6s)
+  ok  5 tests\desktop\client.spec.ts:154:1 › close: unacknowledged draft survives a held exit and title drafts save before exit (3.9s)
+  ok  6 tests\desktop\client.spec.ts:185:1 › export: native Markdown destination and cancellation (2.0s)
+  ok  7 tests\desktop\client.spec.ts:204:1 › startup failure: unavailable graph displays an error, never saved (1.2s)
+  ok  8 tests\desktop\client.spec.ts:212:1 › startup failure: graph path cannot be created because its parent is a regular file (unwritable location) (1.3s)
+  ok  9 tests\desktop\client.spec.ts:226:1 › ownership: second process activates original instance without another writer (2.3s)
+(node:32752) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+(Use `node --trace-warnings ...` to show where the warning was created)
+  ok 10 tests\desktop\client.spec.ts:242:1 › ownership: explicit existing graph reuses host and does not replace or terminate it (2.5s)
+  ok 11 tests\desktop\client.spec.ts:265:1 › route: a journal day address receives the editor document and its absolute assets (1.9s)
+  ok 12 tests\desktop\client.spec.ts:289:1 › route: renderer trust at a route address keeps the close handshake and the Markdown export (2.9s)
+  ok 13 tests\desktop\client.spec.ts:318:1 › route: unknown, malformed and query-carrying addresses are refused while routes get the document (1.6s)
+  ok 14 tests\desktop\client.spec.ts:342:1 › packaged: offline restart from path with spaces preserves UUIDs and revision (5.1s)
+(!) Your Vite config uses features that are unsupported by `configLoader: 'native'`, which is planned to become the default in a future major version of Vite:
+  - import "./scripts/editor-host" without a file extension (../../vite.config.ts:3:28). Add the file extension
+Set `VITE_CONFIG_NATIVE_IGNORE_WARNING=true` to suppress this warning.
+(node:32752) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+(Use `node --trace-warnings ...` to show where the warning was created)
+cross-shell web engine channel: msedge (engine version 155.0.4283.45)
+  ok 15 tests\desktop\cross-shell.spec.ts:130:1 › cross-shell: identical editing, history, movement, search, collapse and export (8.6s)
+
+  15 passed (43.5s)

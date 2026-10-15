@@ -1,0 +1,290 @@
+$ node --require ./scripts/windows-user-info-shim.cjs --import tsx ./node_modules/@cucumber/cucumber/bin/cucumber.js --config cucumber.mjs --tags '@project-journals and @admission'
+01:26:10 [vite] (client) Re-optimizing dependencies because vite config has changed
+(!) Failed to run dependency scan. Skipping dependency pre-bundling. Error: The following dependencies are imported but could not be resolved:
+
+  @tessera-ts/domain (imported by E:/dev/codex/tessera_2/apps/web/src/capture-intents.ts)
+  @tessera-ts/graph-client (imported by E:/dev/codex/tessera_2/apps/web/src/main.tsx)
+
+Are they installed?
+    at <anonymous> (E:\dev\codex\tessera_2\node_modules\.pnpm\vite@8.3.4_@types+node@22.2_3b6602247d0c474d88e596848361aa25\node_modules\vite\dist\node\chunks\node.js:28519:33)
+    at async <anonymous> (E:\dev\codex\tessera_2\node_modules\.pnpm\vite@8.3.4_@types+node@22.2_3b6602247d0c474d88e596848361aa25\node_modules\vite\dist\node\chunks\node.js:35839:15)
+01:26:12 [vite] (client) Pre-transform error: Failed to resolve import "@tessera-ts/graph-client" from "apps/web/src/main.tsx". Does the file exist?
+  Plugin: vite:import-analysis
+  File: E:/dev/codex/tessera_2/apps/web/src/main.tsx:4:35
+  1  |  import { useEffect, useLayoutEffect, useRef, useState, useSyncExternalStore } from "react";
+  2  |  import { createRoot } from "react-dom/client";
+  3  |  import { createEditorClient } from "@tessera-ts/graph-client";
+     |                                      ^
+  4  |  import { RichBlockEditor } from "@tessera-ts/editor-ui";
+  5  |  import { documentToPlainText, hrefFor, parseRoute, plainTextToDocument, richDocumentSchema } from "@tessera-ts/domain";
+01:26:12 [vite] (client) Pre-transform error: Failed to resolve import "@tessera-ts/domain" from "apps/web/src/router.ts". Does the file exist?
+  Plugin: vite:import-analysis
+  File: E:/dev/codex/tessera_2/apps/web/src/router.ts:1:51
+  1  |  import { hrefFor, parseRoute } from "@tessera-ts/domain";
+     |                                       ^
+  2  |  import { createWorkspaceNavigation } from "./workspace-navigation.js";
+  3  |  const listeners = new Set();
+01:26:12 [vite] (client) Pre-transform error: Failed to resolve import "@tessera-ts/domain" from "apps/web/src/workspace-sections.ts". Does the file exist?
+  Plugin: vite:import-analysis
+  File: E:/dev/codex/tessera_2/apps/web/src/workspace-sections.ts:2:27
+  1  |  import { createElement } from "react";
+  2  |  import { parseRoute } from "@tessera-ts/domain";
+     |                              ^
+  3  |  import { z } from "zod";
+  4  |  function Navigator({ context, children }) {
+01:26:12 [vite] (client) Pre-transform error: Failed to resolve import "@tessera-ts/domain" from "apps/web/src/workspace-sections.ts". Does the file exist?
+  Plugin: vite:import-analysis
+  File: E:/dev/codex/tessera_2/apps/web/src/workspace-sections.ts:2:27
+  1  |  import { createElement } from "react";
+  2  |  import { parseRoute } from "@tessera-ts/domain";
+     |                              ^
+  3  |  import { z } from "zod";
+  4  |  function Navigator({ context, children }) {
+01:26:12 [vite] (client) Pre-transform error: Failed to resolve import "@tessera-ts/domain" from "apps/web/src/workspace-sections.ts". Does the file exist?
+  Plugin: vite:import-analysis
+  File: E:/dev/codex/tessera_2/apps/web/src/workspace-sections.ts:2:27
+  1  |  import { createElement } from "react";
+  2  |  import { parseRoute } from "@tessera-ts/domain";
+     |                              ^
+  3  |  import { z } from "zod";
+  4  |  function Navigator({ context, children }) {
+01:26:12 [vite] (client) Pre-transform error: Failed to resolve import "@tessera-ts/domain" from "apps/web/src/workspace-view-state.ts". Does the file exist?
+  Plugin: vite:import-analysis
+  File: E:/dev/codex/tessera_2/apps/web/src/workspace-view-state.ts:1:27
+  1  |  import { parseRoute } from "@tessera-ts/domain";
+     |                              ^
+  2  |  import { z } from "zod";
+  3  |  import { sectionForPath, sectionRoot } from "./workspace-sections.js";
+01:26:12 [vite] (client) Pre-transform error: Failed to resolve import "@tessera-ts/domain" from "apps/web/src/block-content-folding.ts". Does the file exist?
+  Plugin: vite:import-analysis
+  File: E:/dev/codex/tessera_2/apps/web/src/block-content-folding.ts:1:35
+  1  |  import { richDocumentSchema } from "@tessera-ts/domain";
+     |                                      ^
+  2  |  function record(value) {
+  3  |  	return value !== null && typeof value === "object" && !Array.isArray(value) ? value : null;
+01:26:12 [vite] (client) Pre-transform error: Failed to resolve import "@tessera-ts/domain" from "apps/web/src/block-content-folding.ts". Does the file exist?
+  Plugin: vite:import-analysis
+  File: E:/dev/codex/tessera_2/apps/web/src/block-content-folding.ts:1:35
+  1  |  import { richDocumentSchema } from "@tessera-ts/domain";
+     |                                      ^
+  2  |  function record(value) {
+  3  |  	return value !== null && typeof value === "object" && !Array.isArray(value) ? value : null;
+01:26:12 [vite] Internal server error: Failed to resolve import "@tessera-ts/graph-client" from "apps/web/src/main.tsx". Does the file exist?
+  Plugin: vite:import-analysis
+  File: E:/dev/codex/tessera_2/apps/web/src/main.tsx:4:35
+  1  |  import { useEffect, useLayoutEffect, useRef, useState, useSyncExternalStore } from "react";
+  2  |  import { createRoot } from "react-dom/client";
+  3  |  import { createEditorClient } from "@tessera-ts/graph-client";
+     |                                      ^
+  4  |  import { RichBlockEditor } from "@tessera-ts/editor-ui";
+  5  |  import { documentToPlainText, hrefFor, parseRoute, plainTextToDocument, richDocumentSchema } from "@tessera-ts/domain";
+      at TransformPluginContext._formatLog (E:\dev\codex\tessera_2\node_modules\.pnpm\vite@8.3.4_@types+node@22.2_3b6602247d0c474d88e596848361aa25\node_modules\vite\dist\node\chunks\node.js:8766:39)
+      at TransformPluginContext.error (E:\dev\codex\tessera_2\node_modules\.pnpm\vite@8.3.4_@types+node@22.2_3b6602247d0c474d88e596848361aa25\node_modules\vite\dist\node\chunks\node.js:8763:14)
+      at normalizeUrl (E:\dev\codex\tessera_2\node_modules\.pnpm\vite@8.3.4_@types+node@22.2_3b6602247d0c474d88e596848361aa25\node_modules\vite\dist\node\chunks\node.js:26632:18)
+      at async <anonymous> (E:\dev\codex\tessera_2\node_modules\.pnpm\vite@8.3.4_@types+node@22.2_3b6602247d0c474d88e596848361aa25\node_modules\vite\dist\node\chunks\node.js:26702:30)
+      at async Promise.all (index 2)
+      at async TransformPluginContext.transform (E:\dev\codex\tessera_2\node_modules\.pnpm\vite@8.3.4_@types+node@22.2_3b6602247d0c474d88e596848361aa25\node_modules\vite\dist\node\chunks\node.js:26668:4)
+      at async EnvironmentPluginContainer.transform (E:\dev\codex\tessera_2\node_modules\.pnpm\vite@8.3.4_@types+node@22.2_3b6602247d0c474d88e596848361aa25\node_modules\vite\dist\node\chunks\node.js:8545:14)
+      at async loadAndTransform (E:\dev\codex\tessera_2\node_modules\.pnpm\vite@8.3.4_@types+node@22.2_3b6602247d0c474d88e596848361aa25\node_modules\vite\dist\node\chunks\node.js:20184:26)
+      at async viteTransformMiddleware (E:\dev\codex\tessera_2\node_modules\.pnpm\vite@8.3.4_@types+node@22.2_3b6602247d0c474d88e596848361aa25\node_modules\vite\dist\node\chunks\node.js:20404:20)
+01:26:12 [vite] (client) Pre-transform error: Failed to resolve import "@tessera-ts/domain" from "apps/web/src/capture-intents.ts". Does the file exist?
+  Plugin: vite:import-analysis
+  File: E:/dev/codex/tessera_2/apps/web/src/capture-intents.ts:1:38
+  1  |  import { parseWorkspaceRequest } from "@tessera-ts/domain";
+     |                                         ^
+  2  |  const bytes = (raw) => new TextEncoder().encode(JSON.stringify(raw)).length;
+  3  |  function validatedOperations(raw) {
+01:26:12 [vite] (client) Pre-transform error: Failed to resolve import "@tessera-ts/domain" from "apps/web/src/capture-intents.ts". Does the file exist?
+  Plugin: vite:import-analysis
+  File: E:/dev/codex/tessera_2/apps/web/src/capture-intents.ts:1:38
+  1  |  import { parseWorkspaceRequest } from "@tessera-ts/domain";
+     |                                         ^
+  2  |  const bytes = (raw) => new TextEncoder().encode(JSON.stringify(raw)).length;
+  3  |  function validatedOperations(raw) {
+01:26:12 [vite] (client) Pre-transform error: Failed to resolve import "@tessera-ts/domain" from "apps/web/src/router.ts". Does the file exist?
+  Plugin: vite:import-analysis
+  File: E:/dev/codex/tessera_2/apps/web/src/router.ts:1:51
+  1  |  import { hrefFor, parseRoute } from "@tessera-ts/domain";
+     |                                       ^
+  2  |  import { createWorkspaceNavigation } from "./workspace-navigation.js";
+  3  |  const listeners = new Set();
+01:26:12 [vite] (client) Pre-transform error: Failed to resolve import "@tessera-ts/domain" from "apps/web/src/workspace-sections.ts". Does the file exist?
+  Plugin: vite:import-analysis
+  File: E:/dev/codex/tessera_2/apps/web/src/workspace-sections.ts:2:27
+  1  |  import { createElement } from "react";
+  2  |  import { parseRoute } from "@tessera-ts/domain";
+     |                              ^
+  3  |  import { z } from "zod";
+  4  |  function Navigator({ context, children }) {
+01:26:12 [vite] (client) Pre-transform error: Failed to resolve import "@tessera-ts/domain" from "apps/web/src/workspace-sections.ts". Does the file exist?
+  Plugin: vite:import-analysis
+  File: E:/dev/codex/tessera_2/apps/web/src/workspace-sections.ts:2:27
+  1  |  import { createElement } from "react";
+  2  |  import { parseRoute } from "@tessera-ts/domain";
+     |                              ^
+  3  |  import { z } from "zod";
+  4  |  function Navigator({ context, children }) {
+01:26:12 [vite] (client) Pre-transform error: Failed to resolve import "@tessera-ts/domain" from "apps/web/src/workspace-view-state.ts". Does the file exist?
+  Plugin: vite:import-analysis
+  File: E:/dev/codex/tessera_2/apps/web/src/workspace-view-state.ts:1:27
+  1  |  import { parseRoute } from "@tessera-ts/domain";
+     |                              ^
+  2  |  import { z } from "zod";
+  3  |  import { sectionForPath, sectionRoot } from "./workspace-sections.js";
+01:26:12 [vite] (client) Pre-transform error: Failed to resolve import "@tessera-ts/domain" from "apps/web/src/block-content-folding.ts". Does the file exist?
+  Plugin: vite:import-analysis
+  File: E:/dev/codex/tessera_2/apps/web/src/block-content-folding.ts:1:35
+  1  |  import { richDocumentSchema } from "@tessera-ts/domain";
+     |                                      ^
+  2  |  function record(value) {
+  3  |  	return value !== null && typeof value === "object" && !Array.isArray(value) ? value : null;
+01:26:12 [vite] (client) dependencies optimized: @tiptap/core, @tiptap/extension-placeholder, @tiptap/pm/state, @tiptap/react, @tiptap/starter-kit, react-dom/client, react, react/jsx-dev-runtime, zod
+01:26:17 [vite] (client) Pre-transform error: Failed to resolve import "@tessera-ts/graph-client" from "apps/web/src/main.tsx". Does the file exist?
+  Plugin: vite:import-analysis
+  File: E:/dev/codex/tessera_2/apps/web/src/main.tsx:4:35
+  1  |  import { useEffect, useLayoutEffect, useRef, useState, useSyncExternalStore } from "react";
+  2  |  import { createRoot } from "react-dom/client";
+  3  |  import { createEditorClient } from "@tessera-ts/graph-client";
+     |                                      ^
+  4  |  import { RichBlockEditor } from "@tessera-ts/editor-ui";
+  5  |  import { documentToPlainText, hrefFor, parseRoute, plainTextToDocument, richDocumentSchema } from "@tessera-ts/domain";
+01:26:17 [vite] (client) Pre-transform error: Failed to resolve import "@tessera-ts/domain" from "apps/web/src/router.ts". Does the file exist?
+  Plugin: vite:import-analysis
+  File: E:/dev/codex/tessera_2/apps/web/src/router.ts:1:51
+  1  |  import { hrefFor, parseRoute } from "@tessera-ts/domain";
+     |                                       ^
+  2  |  import { createWorkspaceNavigation } from "./workspace-navigation.js";
+  3  |  const listeners = new Set();
+01:26:17 [vite] (client) Pre-transform error: Failed to resolve import "@tessera-ts/domain" from "apps/web/src/workspace-sections.ts". Does the file exist?
+  Plugin: vite:import-analysis
+  File: E:/dev/codex/tessera_2/apps/web/src/workspace-sections.ts:2:27
+  1  |  import { createElement } from "react";
+  2  |  import { parseRoute } from "@tessera-ts/domain";
+     |                              ^
+  3  |  import { z } from "zod";
+  4  |  function Navigator({ context, children }) {
+01:26:17 [vite] (client) Pre-transform error: Failed to resolve import "@tessera-ts/domain" from "apps/web/src/block-content-folding.ts". Does the file exist?
+  Plugin: vite:import-analysis
+  File: E:/dev/codex/tessera_2/apps/web/src/block-content-folding.ts:1:35
+  1  |  import { richDocumentSchema } from "@tessera-ts/domain";
+     |                                      ^
+  2  |  function record(value) {
+  3  |  	return value !== null && typeof value === "object" && !Array.isArray(value) ? value : null;
+01:26:17 [vite] (client) Pre-transform error: Failed to resolve import "@tessera-ts/domain" from "apps/web/src/workspace-view-state.ts". Does the file exist?
+  Plugin: vite:import-analysis
+  File: E:/dev/codex/tessera_2/apps/web/src/workspace-view-state.ts:1:27
+  1  |  import { parseRoute } from "@tessera-ts/domain";
+     |                              ^
+  2  |  import { z } from "zod";
+  3  |  import { sectionForPath, sectionRoot } from "./workspace-sections.js";
+01:26:17 [vite] (client) Pre-transform error: Failed to resolve import "@tessera-ts/domain" from "apps/web/src/workspace-sections.ts". Does the file exist?
+  Plugin: vite:import-analysis
+  File: E:/dev/codex/tessera_2/apps/web/src/workspace-sections.ts:2:27
+  1  |  import { createElement } from "react";
+  2  |  import { parseRoute } from "@tessera-ts/domain";
+     |                              ^
+  3  |  import { z } from "zod";
+  4  |  function Navigator({ context, children }) {
+01:26:17 [vite] Internal server error: Failed to resolve import "@tessera-ts/graph-client" from "apps/web/src/main.tsx". Does the file exist?
+  Plugin: vite:import-analysis
+  File: E:/dev/codex/tessera_2/apps/web/src/main.tsx:4:35
+  1  |  import { useEffect, useLayoutEffect, useRef, useState, useSyncExternalStore } from "react";
+  2  |  import { createRoot } from "react-dom/client";
+  3  |  import { createEditorClient } from "@tessera-ts/graph-client";
+     |                                      ^
+  4  |  import { RichBlockEditor } from "@tessera-ts/editor-ui";
+  5  |  import { documentToPlainText, hrefFor, parseRoute, plainTextToDocument, richDocumentSchema } from "@tessera-ts/domain";
+      at TransformPluginContext._formatLog (E:\dev\codex\tessera_2\node_modules\.pnpm\vite@8.3.4_@types+node@22.2_3b6602247d0c474d88e596848361aa25\node_modules\vite\dist\node\chunks\node.js:8766:39)
+      at TransformPluginContext.error (E:\dev\codex\tessera_2\node_modules\.pnpm\vite@8.3.4_@types+node@22.2_3b6602247d0c474d88e596848361aa25\node_modules\vite\dist\node\chunks\node.js:8763:14)
+      at normalizeUrl (E:\dev\codex\tessera_2\node_modules\.pnpm\vite@8.3.4_@types+node@22.2_3b6602247d0c474d88e596848361aa25\node_modules\vite\dist\node\chunks\node.js:26632:18)
+      at async <anonymous> (E:\dev\codex\tessera_2\node_modules\.pnpm\vite@8.3.4_@types+node@22.2_3b6602247d0c474d88e596848361aa25\node_modules\vite\dist\node\chunks\node.js:26702:30)
+      at async Promise.all (index 2)
+      at async TransformPluginContext.transform (E:\dev\codex\tessera_2\node_modules\.pnpm\vite@8.3.4_@types+node@22.2_3b6602247d0c474d88e596848361aa25\node_modules\vite\dist\node\chunks\node.js:26668:4)
+      at async EnvironmentPluginContainer.transform (E:\dev\codex\tessera_2\node_modules\.pnpm\vite@8.3.4_@types+node@22.2_3b6602247d0c474d88e596848361aa25\node_modules\vite\dist\node\chunks\node.js:8545:14)
+      at async loadAndTransform (E:\dev\codex\tessera_2\node_modules\.pnpm\vite@8.3.4_@types+node@22.2_3b6602247d0c474d88e596848361aa25\node_modules\vite\dist\node\chunks\node.js:20184:26)
+      at async viteTransformMiddleware (E:\dev\codex\tessera_2\node_modules\.pnpm\vite@8.3.4_@types+node@22.2_3b6602247d0c474d88e596848361aa25\node_modules\vite\dist\node\chunks\node.js:20404:20)
+01:26:17 [vite] (client) Pre-transform error: Failed to resolve import "@tessera-ts/domain" from "apps/web/src/workspace-sections.ts". Does the file exist?
+  Plugin: vite:import-analysis
+  File: E:/dev/codex/tessera_2/apps/web/src/workspace-sections.ts:2:27
+  1  |  import { createElement } from "react";
+  2  |  import { parseRoute } from "@tessera-ts/domain";
+     |                              ^
+  3  |  import { z } from "zod";
+  4  |  function Navigator({ context, children }) {
+01:26:17 [vite] (client) Pre-transform error: Failed to resolve import "@tessera-ts/domain" from "apps/web/src/workspace-view-state.ts". Does the file exist?
+  Plugin: vite:import-analysis
+  File: E:/dev/codex/tessera_2/apps/web/src/workspace-view-state.ts:1:27
+  1  |  import { parseRoute } from "@tessera-ts/domain";
+     |                              ^
+  2  |  import { z } from "zod";
+  3  |  import { sectionForPath, sectionRoot } from "./workspace-sections.js";
+01:26:17 [vite] (client) Pre-transform error: Failed to resolve import "@tessera-ts/domain" from "apps/web/src/block-content-folding.ts". Does the file exist?
+  Plugin: vite:import-analysis
+  File: E:/dev/codex/tessera_2/apps/web/src/block-content-folding.ts:1:35
+  1  |  import { richDocumentSchema } from "@tessera-ts/domain";
+     |                                      ^
+  2  |  function record(value) {
+  3  |  	return value !== null && typeof value === "object" && !Array.isArray(value) ? value : null;
+01:26:17 [vite] (client) Pre-transform error: Failed to resolve import "@tessera-ts/domain" from "apps/web/src/router.ts". Does the file exist?
+  Plugin: vite:import-analysis
+  File: E:/dev/codex/tessera_2/apps/web/src/router.ts:1:51
+  1  |  import { hrefFor, parseRoute } from "@tessera-ts/domain";
+     |                                       ^
+  2  |  import { createWorkspaceNavigation } from "./workspace-navigation.js";
+  3  |  const listeners = new Set();
+01:26:17 [vite] (client) Pre-transform error: Failed to resolve import "@tessera-ts/domain" from "apps/web/src/workspace-sections.ts". Does the file exist?
+  Plugin: vite:import-analysis
+  File: E:/dev/codex/tessera_2/apps/web/src/workspace-sections.ts:2:27
+  1  |  import { createElement } from "react";
+  2  |  import { parseRoute } from "@tessera-ts/domain";
+     |                              ^
+  3  |  import { z } from "zod";
+  4  |  function Navigator({ context, children }) {
+
+Failed scenarios:
+  1) PJ01 Empty catalog is available without mutation # tests\bdd\features\project-journals.feature:7
+       Given an open DB graph without project nodes # tests\bdd\steps\project-journals.steps.ts:237
+           Error: expect(locator).toBeVisible() failed
+           
+           Locator: locator('.topbar')
+           Expected: visible
+           Timeout: 5000ms
+           Error: element(s) not found
+           
+           Call log:
+             - Expect "toBeVisible" locator('.topbar') with timeout 5000ms
+             - waiting for locator('.topbar')
+           
+               at captureRawStack (E:\dev\codex\tessera_2\node_modules\.pnpm\playwright-core@1.63.0\node_modules\playwright-core\lib\coreBundle.js:8588:17)
+               at callMatcherAsStep (E:\dev\codex\tessera_2\node_modules\.pnpm\playwright@1.63.0\node_modules\playwright\lib\matchers\expect.js:13310:57)
+               at Object.toBeVisible (E:\dev\codex\tessera_2\node_modules\.pnpm\playwright@1.63.0\node_modules\playwright\lib\matchers\expect.js:13302:23)
+               at ProjectJournalDriver.go (E:\dev\codex\tessera_2\tests\support\project-journal-ui.ts:67:99)
+               at async open (E:\dev\codex\tessera_2\tests\bdd\steps\project-journals.steps.ts:36:55)
+               at async given (E:\dev\codex\tessera_2\tests\bdd\steps\project-journals.steps.ts:61:5)
+               at async ParityWorld.<anonymous> (E:\dev\codex\tessera_2\tests\bdd\steps\project-journals.steps.ts:237:112)
+  2) PJ14 Capture first and classify later # tests\bdd\features\project-journals.feature:116
+       Given the general journal is open at D # tests\bdd\steps\project-journals.steps.ts:237
+           Error: expect(locator).toBeVisible() failed
+           
+           Locator: locator('.topbar')
+           Expected: visible
+           Timeout: 5000ms
+           Error: element(s) not found
+           
+           Call log:
+             - Expect "toBeVisible" locator('.topbar') with timeout 5000ms
+             - waiting for locator('.topbar')
+           
+               at captureRawStack (E:\dev\codex\tessera_2\node_modules\.pnpm\playwright-core@1.63.0\node_modules\playwright-core\lib\coreBundle.js:8588:17)
+               at callMatcherAsStep (E:\dev\codex\tessera_2\node_modules\.pnpm\playwright@1.63.0\node_modules\playwright\lib\matchers\expect.js:13310:57)
+               at Object.toBeVisible (E:\dev\codex\tessera_2\node_modules\.pnpm\playwright@1.63.0\node_modules\playwright\lib\matchers\expect.js:13302:23)
+               at ProjectJournalDriver.go (E:\dev\codex\tessera_2\tests\support\project-journal-ui.ts:67:99)
+               at async open (E:\dev\codex\tessera_2\tests\bdd\steps\project-journals.steps.ts:36:55)
+               at async given (E:\dev\codex\tessera_2\tests\bdd\steps\project-journals.steps.ts:61:5)
+               at async ParityWorld.<anonymous> (E:\dev\codex\tessera_2\tests\bdd\steps\project-journals.steps.ts:237:112)
+
+1 hook (1 passed)
+2 scenarios (2 failed)
+12 steps (4 passed, 6 skipped, 2 failed)
+0m 12.157s (0m 12.113s executing your code)
+[ELIFECYCLE] Command failed with exit code 1.

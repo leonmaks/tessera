@@ -1,0 +1,13 @@
+$ node --require ./scripts/windows-user-info-shim.cjs ./node_modules/vitest/vitest.mjs run tests/unit/project-journal-provider.test.ts tests/unit/event-fields.test.tsx tests/property/project-capture-invariants.test.ts
+
+ RUN  v5.0.4 E:/dev/codex/tessera_2
+
+
+ Test Files  3 passed (3)
+      Tests  17 passed (17)
+   Start at  10:40:04
+   Duration  1.30s (import 47%, tests 43%, transform 8%, worker 2%)
+
+    Isolate  3 workers spawned · ~127ms startup each (spawn + environment, per file)
+             at least ~255ms faster with isolate: false — reuses workers across files instead of one per file
+

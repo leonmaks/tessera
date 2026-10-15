@@ -1,0 +1,152 @@
+$ node --require ./scripts/windows-user-info-shim.cjs ./node_modules/vitest/vitest.mjs run tests/unit/project-journal-domain.test.ts tests/property/project-journal-invariants.test.ts
+
+ RUN  v5.0.4 E:/dev/codex/tessera_2
+
+ ❯ tests/unit/project-journal-domain.test.ts (13 tests | 7 failed) 439ms
+   × PD01 cyclic, missing-parent and invalid-sibling reparent leave graph untouched 17ms
+   × PD02 one event owns canonical fields and unique typed multi-project references 2ms
+   × PD03 exact reserved definitions bootstrap once and incompatible or partial definitions reject 3ms
+   × PD03 compatible definitions retain unrelated metadata and missing class links append safely 2ms
+   × PD04 names, positions, reparent and initiative promotion preserve content and UUIDs 5ms
+   × PD05 exact unlink preserves content, other links, and repeated set is no-op 2ms
+   × PD12 inline topic and association form one immutable pure revisioned plan 16ms
+
+⎯⎯⎯⎯⎯⎯⎯ Failed Tests 7 ⎯⎯⎯⎯⎯⎯⎯
+
+ FAIL  tests/unit/project-journal-domain.test.ts > PD01 cyclic, missing-parent and invalid-sibling reparent leave graph untouched
+TypeError: Cannot read properties of undefined (reading 'order')
+ ❯ Planner.placement packages/domain/src/project-journals.ts:229:178
+    227|     const left = siblings[index - 1]?.order; const right = siblings[in…
+    228|     const existing = this.projects.get(id);
+    229|     if (existing?.parent === parent && (left === undefined || compare(…
+       |                                                                                                                                                                                  ^
+    230|     const token = this.context.order.between(left, right);
+    231|     if (typeof token !== 'string' || !token || (left !== undefined && …
+ ❯ Planner.createProject packages/domain/src/project-journals.ts:236:24
+ ❯ Planner.execute packages/domain/src/project-journals.ts:257:35
+ ❯ Module.planProjectJournal packages/domain/src/project-journals.ts:86:11
+ ❯ plan tests/unit/project-journal-domain.test.ts:16:14
+ ❯ prepare tests/unit/project-journal-domain.test.ts:25:43
+ ❯ apply tests/unit/project-journal-domain.test.ts:27:15
+ ❯ tests/unit/project-journal-domain.test.ts:39:5
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/7]⎯
+
+ FAIL  tests/unit/project-journal-domain.test.ts > PD02 one event owns canonical fields and unique typed multi-project references
+TypeError: Cannot read properties of undefined (reading 'order')
+ ❯ Planner.placement packages/domain/src/project-journals.ts:229:178
+    227|     const left = siblings[index - 1]?.order; const right = siblings[in…
+    228|     const existing = this.projects.get(id);
+    229|     if (existing?.parent === parent && (left === undefined || compare(…
+       |                                                                                                                                                                                  ^
+    230|     const token = this.context.order.between(left, right);
+    231|     if (typeof token !== 'string' || !token || (left !== undefined && …
+ ❯ Planner.createProject packages/domain/src/project-journals.ts:236:24
+ ❯ Planner.execute packages/domain/src/project-journals.ts:257:35
+ ❯ Module.planProjectJournal packages/domain/src/project-journals.ts:86:11
+ ❯ plan tests/unit/project-journal-domain.test.ts:16:14
+ ❯ prepare tests/unit/project-journal-domain.test.ts:25:43
+ ❯ apply tests/unit/project-journal-domain.test.ts:27:15
+ ❯ tests/unit/project-journal-domain.test.ts:50:5
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[2/7]⎯
+
+ FAIL  tests/unit/project-journal-domain.test.ts > PD03 exact reserved definitions bootstrap once and incompatible or partial definitions reject
+TypeError: Cannot read properties of undefined (reading 'order')
+ ❯ Planner.placement packages/domain/src/project-journals.ts:229:178
+    227|     const left = siblings[index - 1]?.order; const right = siblings[in…
+    228|     const existing = this.projects.get(id);
+    229|     if (existing?.parent === parent && (left === undefined || compare(…
+       |                                                                                                                                                                                  ^
+    230|     const token = this.context.order.between(left, right);
+    231|     if (typeof token !== 'string' || !token || (left !== undefined && …
+ ❯ Planner.createProject packages/domain/src/project-journals.ts:236:24
+ ❯ Planner.execute packages/domain/src/project-journals.ts:257:35
+ ❯ Module.planProjectJournal packages/domain/src/project-journals.ts:86:11
+ ❯ plan tests/unit/project-journal-domain.test.ts:16:14
+ ❯ Object.prepare tests/unit/project-journal-domain.test.ts:25:43
+ ❯ tests/unit/project-journal-domain.test.ts:63:15
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[3/7]⎯
+
+ FAIL  tests/unit/project-journal-domain.test.ts > PD03 compatible definitions retain unrelated metadata and missing class links append safely
+TypeError: Cannot read properties of undefined (reading 'order')
+ ❯ Planner.placement packages/domain/src/project-journals.ts:229:178
+    227|     const left = siblings[index - 1]?.order; const right = siblings[in…
+    228|     const existing = this.projects.get(id);
+    229|     if (existing?.parent === parent && (left === undefined || compare(…
+       |                                                                                                                                                                                  ^
+    230|     const token = this.context.order.between(left, right);
+    231|     if (typeof token !== 'string' || !token || (left !== undefined && …
+ ❯ Planner.createProject packages/domain/src/project-journals.ts:236:24
+ ❯ Planner.execute packages/domain/src/project-journals.ts:257:35
+ ❯ Module.planProjectJournal packages/domain/src/project-journals.ts:86:11
+ ❯ plan tests/unit/project-journal-domain.test.ts:16:14
+ ❯ prepare tests/unit/project-journal-domain.test.ts:25:43
+ ❯ apply tests/unit/project-journal-domain.test.ts:27:15
+ ❯ tests/unit/project-journal-domain.test.ts:83:5
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[4/7]⎯
+
+ FAIL  tests/unit/project-journal-domain.test.ts > PD04 names, positions, reparent and initiative promotion preserve content and UUIDs
+TypeError: Cannot read properties of undefined (reading 'order')
+ ❯ Planner.placement packages/domain/src/project-journals.ts:229:178
+    227|     const left = siblings[index - 1]?.order; const right = siblings[in…
+    228|     const existing = this.projects.get(id);
+    229|     if (existing?.parent === parent && (left === undefined || compare(…
+       |                                                                                                                                                                                  ^
+    230|     const token = this.context.order.between(left, right);
+    231|     if (typeof token !== 'string' || !token || (left !== undefined && …
+ ❯ Planner.createProject packages/domain/src/project-journals.ts:236:24
+ ❯ Planner.execute packages/domain/src/project-journals.ts:257:35
+ ❯ Module.planProjectJournal packages/domain/src/project-journals.ts:86:11
+ ❯ plan tests/unit/project-journal-domain.test.ts:16:14
+ ❯ prepare tests/unit/project-journal-domain.test.ts:25:43
+ ❯ apply tests/unit/project-journal-domain.test.ts:27:15
+ ❯ tests/unit/project-journal-domain.test.ts:106:5
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[5/7]⎯
+
+ FAIL  tests/unit/project-journal-domain.test.ts > PD05 exact unlink preserves content, other links, and repeated set is no-op
+TypeError: Cannot read properties of undefined (reading 'order')
+ ❯ Planner.placement packages/domain/src/project-journals.ts:229:178
+    227|     const left = siblings[index - 1]?.order; const right = siblings[in…
+    228|     const existing = this.projects.get(id);
+    229|     if (existing?.parent === parent && (left === undefined || compare(…
+       |                                                                                                                                                                                  ^
+    230|     const token = this.context.order.between(left, right);
+    231|     if (typeof token !== 'string' || !token || (left !== undefined && …
+ ❯ Planner.createProject packages/domain/src/project-journals.ts:236:24
+ ❯ Planner.execute packages/domain/src/project-journals.ts:257:35
+ ❯ Module.planProjectJournal packages/domain/src/project-journals.ts:86:11
+ ❯ plan tests/unit/project-journal-domain.test.ts:16:14
+ ❯ prepare tests/unit/project-journal-domain.test.ts:25:43
+ ❯ apply tests/unit/project-journal-domain.test.ts:27:15
+ ❯ tests/unit/project-journal-domain.test.ts:121:5
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[6/7]⎯
+
+ FAIL  tests/unit/project-journal-domain.test.ts > PD12 inline topic and association form one immutable pure revisioned plan
+TypeError: Cannot read properties of undefined (reading 'order')
+ ❯ Planner.placement packages/domain/src/project-journals.ts:229:178
+    227|     const left = siblings[index - 1]?.order; const right = siblings[in…
+    228|     const existing = this.projects.get(id);
+    229|     if (existing?.parent === parent && (left === undefined || compare(…
+       |                                                                                                                                                                                  ^
+    230|     const token = this.context.order.between(left, right);
+    231|     if (typeof token !== 'string' || !token || (left !== undefined && …
+ ❯ Planner.createProject packages/domain/src/project-journals.ts:236:24
+ ❯ Planner.execute packages/domain/src/project-journals.ts:298:40
+ ❯ Module.planProjectJournal packages/domain/src/project-journals.ts:86:11
+ ❯ plan tests/unit/project-journal-domain.test.ts:16:14
+ ❯ tests/unit/project-journal-domain.test.ts:215:15
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[7/7]⎯
+
+
+ Test Files  1 failed | 1 passed (2)
+      Tests  7 failed | 8 passed (15)
+   Start at  20:29:48
+   Duration  905ms (tests 54%, import 29%, transform 16%, worker 1%)
+
+[ELIFECYCLE] Test failed. See above for more details.

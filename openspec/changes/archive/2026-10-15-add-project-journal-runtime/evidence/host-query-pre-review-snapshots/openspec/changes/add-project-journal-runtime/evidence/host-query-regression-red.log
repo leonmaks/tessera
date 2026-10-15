@@ -1,0 +1,36 @@
+$ node --require ./scripts/windows-user-info-shim.cjs ./node_modules/vitest/vitest.mjs run tests/unit/desktop-host.test.ts -t 'retains generic named-query'
+
+ RUN  v5.0.4 E:/dev/codex/tessera_2
+
+ ❯ tests/unit/desktop-host.test.ts (10 tests | 1 failed | 9 skipped) 421ms
+   × retains generic named-query results through the public request API for owner and reused host 420ms
+
+⎯⎯⎯⎯⎯⎯⎯ Failed Tests 1 ⎯⎯⎯⎯⎯⎯⎯
+
+ FAIL  tests/unit/desktop-host.test.ts > retains generic named-query results through the public request API for owner and reused host
+ZodError: [
+  {
+    "expected": "object",
+    "code": "invalid_type",
+    "path": [],
+    "message": "Invalid input: expected object, received array"
+  }
+]
+ ❯ Object.request packages/desktop-cli-runtime/src/editor-host.ts:74:60
+     72|   };
+     73|   const methods = (handle: (raw: unknown) => Promise<unknown>) => ({ h…
+     74|     request: async (payload: unknown) => editorReplySchema.parse(await…
+       |                                                            ^
+     75|     workspaceCommand: async (payload: unknown) => parseWorkspaceReply(…
+     76|     workspaceQuery: async (name: string, input: unknown) => { parseWor…
+ ❯ tests/unit/desktop-host.test.ts:71:29
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/1]⎯
+
+
+ Test Files  1 failed (1)
+      Tests  1 failed | 9 skipped (10)
+   Start at  00:15:33
+   Duration  782ms (tests 67%, import 21%, transform 11%, worker 1%)
+
+[ELIFECYCLE] Test failed. See above for more details.

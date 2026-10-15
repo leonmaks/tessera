@@ -1,0 +1,194 @@
+{
+  "gateStatus": "FAIL",
+  "reviewerContext": "fresh-read-only",
+  "reviewerModel": "GPT-6 (Codex, fresh read-only frontier model family; precise serving identifier unavailable)",
+  "implementationModel": "GPT-6 (Codex, frontier model family)",
+  "changeName": "add-project-journal-runtime",
+  "phase": "06",
+  "reviewSession": "/root/runtime_pre",
+  "preconditions": [
+    "Active PLANNING change and baseline ff007f57ceb98d8781077014dafb220474541412 inspected; NEXT_PHASE_ALLOWED and ARCHIVE_ALLOWED remain false.",
+    "Pinned upstream be800f171172c259d4dd942346e4d247a0783738 inspected; composition/domain closed prerequisites independently fingerprinted.",
+    "Fresh reviewer context is distinct from implementation; no production, test, plan, control or gate changes by reviewer.",
+    "Frozen portable adapter repair, public browser owner factory, protocol shapes, all-effectful digest receipts, semantic membership deltas and recovery rules reviewed.",
+    "Expected RED does not itself establish the correctness of a new fixture or replace observable BDD."
+  ],
+  "reviewedArtifacts": {
+    "openspec/changes/add-project-journal-runtime/evidence/pre-implementation-review-snapshots/AGENTS.md": "89d7cf8afbbe3541d4bb03373014855955a1717d8a89b2a483bc358a109d4201",
+    "openspec/changes/add-project-journal-runtime/evidence/pre-implementation-review-snapshots/docs/IMPLEMENTATION-ROADMAP.md": "1451f2c6a954276c709307eadce77a0a63104c7aa51a4e5e01c7739949e13531",
+    "openspec/changes/add-project-journal-runtime/evidence/pre-implementation-review-snapshots/docs/PHASE-QUALITY-GATES.md": "c8a262c4fe0f153ccfc80c01e15dc755d1c7a38c843d761599a14d1488222aa2",
+    "openspec/changes/add-project-journal-runtime/evidence/pre-implementation-review-snapshots/docs/workflow-models.md": "236481daa18004f2f7bdea7a4185f58b31c73b43439ac75abdae573645412dfb",
+    "openspec/changes/add-project-journal-runtime/evidence/pre-implementation-review-snapshots/docs/phase-control/CURRENT_PHASE.md": "136f7a58b906ff965f87ce9effd2ee0864b68dca1b06af41d1b45d9cbf4ff376",
+    "openspec/changes/add-project-journal-runtime/evidence/pre-implementation-review-snapshots/upstream/baseline.json": "59630cd9ee34ed05ba897a41c887c8d3f40ab08e0e33e05cb3c8e3331f44a4d8",
+    "openspec/changes/add-project-journal-runtime/evidence/pre-implementation-review-snapshots/openspec/changes/add-project-journal-runtime/proposal.md": "00859313e592c8c93ad03a1fb1a23798297529b6b78a86bddc929d638dd30785",
+    "openspec/changes/add-project-journal-runtime/evidence/pre-implementation-review-snapshots/openspec/changes/add-project-journal-runtime/design.md": "498dd41f7b6bf384b14e487f3a65ab1da30641574c8c5ed023cc0988c2fa7e42",
+    "openspec/changes/add-project-journal-runtime/evidence/pre-implementation-review-snapshots/openspec/changes/add-project-journal-runtime/tasks.md": "8851dbcafc5739387bdc3267ca680df4e862009330e60ad565aa46cf4286fc39",
+    "openspec/changes/add-project-journal-runtime/evidence/pre-implementation-review-snapshots/openspec/changes/add-project-journal-runtime/handoff-contract.md": "c90ec3bde81e29d91c443ecedecc529c00adb71cb1f5522d748bdf67e188e9b9",
+    "openspec/changes/add-project-journal-runtime/evidence/pre-implementation-review-snapshots/openspec/changes/add-project-journal-runtime/specs/project-journal-runtime/spec.md": "53a9cc8e38a8f763edf0c28e0a9e83372398007b11d9e153ceabba8587f33bdb",
+    "openspec/changes/add-project-journal-runtime/evidence/pre-implementation-review-snapshots/openspec/changes/add-project-tree-and-shared-journal/tdd.md": "f02105848af9940d7dc50a0e475767ab43188ef3827346a82e279cf06b7aab97",
+    "openspec/changes/add-project-journal-runtime/evidence/pre-implementation-review-snapshots/packages/outliner/src/index.ts": "680fe34451210ce36acbcd21a6017a82a9687a2b407da1f0ab6c3a9986a8ef11",
+    "openspec/changes/add-project-journal-runtime/evidence/pre-implementation-review-snapshots/packages/domain/src/project-journals.ts": "e627a0ed11e4d816a771f151b6cb45a9c716691a077e2cb491f7e8ee218412b6",
+    "openspec/changes/add-project-journal-runtime/evidence/pre-implementation-review-snapshots/packages/graph-db/src/index.ts": "304dcd639f63a534ae59a4437b6436541963fd0987efdb733905e16c348f7d8d",
+    "openspec/changes/add-project-journal-runtime/evidence/pre-implementation-review-snapshots/packages/graph-db/src/contracts.ts": "b00d6fec8053eb0bfdfec199bb6dd53584538a335f0f4e29fc49f6164abee8dc",
+    "openspec/changes/add-project-journal-runtime/evidence/pre-implementation-review-snapshots/packages/graph-worker/src/editor-runtime.ts": "b2a886397d3cce4d8b49214e001c71fdcf4236337690d97a34a60f38590f0744",
+    "openspec/changes/add-project-journal-runtime/evidence/pre-implementation-review-snapshots/packages/graph-db/src/browser-opfs.ts": "449307797f469a5cd299cba527f7c4cf46cb57869abd8d022e389b83af31a08f",
+    "openspec/changes/add-project-journal-runtime/evidence/pre-implementation-review-snapshots/apps/web/src/browser-sqlite.worker.ts": "b1dda9f175821c6a89a2b062a98ce94553fcbf8095d26f1e40964abdf1328665",
+    "openspec/changes/add-project-journal-runtime/evidence/pre-implementation-review-snapshots/apps/web/src/session.ts": "106686aa467dbc449be56c94d7f68a897ca03d6d70e7d47bcd0155503bf12574",
+    "openspec/changes/add-project-journal-runtime/evidence/pre-implementation-review-snapshots/openspec/specs/graph-data-model/spec.md": "6393f81c7e661e18ff976e360c1c800d89a3c387020a3e59dd9438bbdd35504e",
+    "openspec/changes/add-project-journal-runtime/evidence/pre-implementation-review-snapshots/openspec/specs/transaction-engine/spec.md": "1158569273e63e66ae92f05b1d84b32b305817775390cc6bd09b21308738904e",
+    "openspec/changes/add-project-journal-runtime/evidence/pre-implementation-review-snapshots/openspec/specs/render-subscriptions/spec.md": "8d87839a1417ce03626fd9f670e5f9a193501ba3794ccf495500687cbde5b74f",
+    "openspec/changes/add-project-journal-runtime/evidence/pre-implementation-review-snapshots/openspec/specs/outliner-composition/spec.md": "ee63a42fec2f3eea1d33599670de5c4a3b8237fb32ac15aa6b855fca0e979966",
+    "openspec/changes/add-project-journal-runtime/evidence/pre-implementation-review-snapshots/openspec/specs/project-journal-domain/spec.md": "9c1dff5ca45bee4c774d4d644d438ea2129cd7aee2cf07a05581adbc4aafed18",
+    "openspec/changes/add-project-journal-runtime/evidence/pre-implementation-review-snapshots/openspec/specs/runtime-persistence/spec.md": "2e9c6130e475c2f6c66cc1af5a61a3080a9b785762cda35781cca203df5eaec1",
+    "openspec/changes/add-project-journal-runtime/evidence/pre-implementation-review-snapshots/openspec/specs/query-engine/spec.md": "056fbed7ee6a88f962c0c0a7544897eedbc31515308d5c0b7a26ac8f067af612",
+    "openspec/changes/add-project-journal-runtime/evidence/pre-implementation-review-snapshots/openspec/specs/tasks-journals/spec.md": "06502543d664ab19d2584eb1208c5934f52dd4ee5d5b16bd4076a28f1cc7679c",
+    "openspec/changes/add-project-journal-runtime/evidence/pre-implementation-review-snapshots/openspec/specs/compatibility-oracle/spec.md": "48ac2369e50e104bf34f90993348bffe492d28685a5281aec999e8e5f9f2875d",
+    "openspec/changes/add-project-journal-runtime/evidence/pre-implementation-review-snapshots/openspec/specs/desktop-cli-runtime/spec.md": "22c7fe03420fc035f1887634b8867571e3c059a2a3be8be4d02321b62ede8e4c",
+    "openspec/changes/add-project-journal-runtime/evidence/pre-implementation-review-snapshots/openspec/specs/properties-classes/spec.md": "63cb4be1705dfbf183b8c88875751fb338e0782f5f3089cc3580044d72dbf6f9",
+    "openspec/changes/add-project-journal-runtime/evidence/pre-implementation-review-snapshots/tests/unit/workspace-identity-runtime.test.ts": "ff2175178fee63bfdac6f55cb03ca650b702548f69064da7eccbd3e162efd8c4",
+    "openspec/changes/add-project-journal-runtime/evidence/pre-implementation-review-snapshots/tests/unit/project-journal-runtime.test.ts": "f3f7dffbe0d3482d5e7161708beba5b034e1ffd39f0e09915aba8f14fe717f3d",
+    "openspec/changes/add-project-journal-runtime/evidence/pre-implementation-review-snapshots/tests/unit/project-journal-atomicity.test.ts": "835eba2747e7939a2efe9bf6a27b4ea14d55e1ed67c8d59635add26e760e9fba",
+    "openspec/changes/add-project-journal-runtime/evidence/pre-implementation-review-snapshots/tests/unit/project-journal-query.test.ts": "e33d0c37d335941cb5861a0917abc73910816dc0305db1be16e1aec8893a7176",
+    "openspec/changes/add-project-journal-runtime/evidence/pre-implementation-review-snapshots/tests/unit/workspace-protocol.test.ts": "79f65b2a2c94ad9cc1733c521d115a031d6b5a4254ce7d54f838f810d62b7479",
+    "openspec/changes/add-project-journal-runtime/evidence/pre-implementation-review-snapshots/tests/unit/workspace-client-context.test.ts": "b23bc182b96760b8f2c831576ef89a38fc176a72cfe31b1ce16f56fffc7b7cab",
+    "openspec/changes/add-project-journal-runtime/evidence/pre-implementation-review-snapshots/tests/unit/capture-intent-codec.test.ts": "7d3b34cd5bdda68a6e21b46708fc22e150d93045fc5f4192fbd7e66debd1bbe6",
+    "openspec/changes/add-project-journal-runtime/evidence/pre-implementation-review-snapshots/tests/unit/browser-graph-adapter.test.ts": "5286814e2a1f1f502d88dd0a688af4ad3642a0bfea0199420bf2936f57b47b00",
+    "openspec/changes/add-project-journal-runtime/evidence/pre-implementation-review-snapshots/tests/property/workspace-journal-invariants.test.ts": "708a0d632e93222b316f541c7b3a995e0c86f3905601a1d987285cc7907e7904",
+    "openspec/changes/add-project-journal-runtime/evidence/pre-implementation-review-snapshots/tests/property/capture-intent-invariants.test.ts": "4b035b7ab0fc97f0a84fd030851e0117ce326335ebc6c59a3d4d65b7a709fc6c",
+    "openspec/changes/add-project-journal-runtime/evidence/pre-implementation-review-snapshots/tests/parity/project-journal-runtime.test.ts": "1ae97e3b441c50eb0bcbf14b9eedb6baba170ef73233fd3bff653360c1f642c2",
+    "openspec/changes/add-project-journal-runtime/evidence/pre-implementation-review-snapshots/tests/bdd/features/project-journal-runtime.feature": "56fdb9d8c0722d855aefef41968180ba362e9ed37791bc11aeb8d256e163cfca",
+    "openspec/changes/add-project-journal-runtime/evidence/pre-implementation-review-snapshots/tests/bdd/steps/project-journal-runtime.steps.ts": "da214b9aa9fbdbe821a86325d552a6ab46cf92229cc770326d6723d6aaaa3e5e",
+    "openspec/changes/add-project-journal-runtime/evidence/pre-implementation-review-snapshots/tests/bdd/features/project-journals.feature": "4ce44ae6ade1af0099edfe7790fb6a46a2cdbaad41193731edf6e1fb116b1fa9",
+    "openspec/changes/add-project-journal-runtime/evidence/pre-implementation-review-snapshots/tests/bdd/steps/project-journals.steps.ts": "4e65ac02e2a5eebe254e5683f4aaddacf42cf57d4667282df0d1c6cac63a7b44",
+    "openspec/changes/add-project-journal-runtime/evidence/pre-implementation-review-snapshots/tests/support/project-journal-runtime.ts": "75cda4943cdc78131aaaad00b4a664831d0bd12aa28e536ff46648896dd10522",
+    "openspec/changes/add-project-journal-runtime/evidence/pre-implementation-review-snapshots/tests/e2e/project-journal-worker.spec.ts": "1d668575a1183c58dede3b5d3bbbf9c753605529f8791947635ceb0bb03c3b4e",
+    "tests/unit/workspace-identity-runtime.test.ts": "ff2175178fee63bfdac6f55cb03ca650b702548f69064da7eccbd3e162efd8c4",
+    "tests/unit/project-journal-runtime.test.ts": "f3f7dffbe0d3482d5e7161708beba5b034e1ffd39f0e09915aba8f14fe717f3d",
+    "tests/unit/project-journal-atomicity.test.ts": "835eba2747e7939a2efe9bf6a27b4ea14d55e1ed67c8d59635add26e760e9fba",
+    "tests/unit/project-journal-query.test.ts": "e33d0c37d335941cb5861a0917abc73910816dc0305db1be16e1aec8893a7176",
+    "tests/unit/workspace-protocol.test.ts": "79f65b2a2c94ad9cc1733c521d115a031d6b5a4254ce7d54f838f810d62b7479",
+    "tests/unit/workspace-client-context.test.ts": "b23bc182b96760b8f2c831576ef89a38fc176a72cfe31b1ce16f56fffc7b7cab",
+    "tests/unit/capture-intent-codec.test.ts": "7d3b34cd5bdda68a6e21b46708fc22e150d93045fc5f4192fbd7e66debd1bbe6",
+    "tests/unit/browser-graph-adapter.test.ts": "5286814e2a1f1f502d88dd0a688af4ad3642a0bfea0199420bf2936f57b47b00",
+    "tests/property/workspace-journal-invariants.test.ts": "708a0d632e93222b316f541c7b3a995e0c86f3905601a1d987285cc7907e7904",
+    "tests/property/capture-intent-invariants.test.ts": "4b035b7ab0fc97f0a84fd030851e0117ce326335ebc6c59a3d4d65b7a709fc6c",
+    "tests/parity/project-journal-runtime.test.ts": "1ae97e3b441c50eb0bcbf14b9eedb6baba170ef73233fd3bff653360c1f642c2",
+    "tests/bdd/features/project-journal-runtime.feature": "56fdb9d8c0722d855aefef41968180ba362e9ed37791bc11aeb8d256e163cfca",
+    "tests/bdd/steps/project-journal-runtime.steps.ts": "da214b9aa9fbdbe821a86325d552a6ab46cf92229cc770326d6723d6aaaa3e5e",
+    "tests/bdd/features/project-journals.feature": "4ce44ae6ade1af0099edfe7790fb6a46a2cdbaad41193731edf6e1fb116b1fa9",
+    "tests/bdd/steps/project-journals.steps.ts": "4e65ac02e2a5eebe254e5683f4aaddacf42cf57d4667282df0d1c6cac63a7b44",
+    "tests/support/project-journal-runtime.ts": "75cda4943cdc78131aaaad00b4a664831d0bd12aa28e536ff46648896dd10522",
+    "tests/e2e/project-journal-worker.spec.ts": "1d668575a1183c58dede3b5d3bbbf9c753605529f8791947635ceb0bb03c3b4e",
+    "openspec/changes/add-project-journal-runtime/evidence/prerequisite-preservation.json": "c89ea6ca88e200b40f1da4496fb65200c960cd045fbc6b449698debc3e6753ea",
+    "openspec/changes/add-project-journal-runtime/evidence/handoff-original-sources.json": "b64ab336a037fcb10a0e8b87896712033d469372e7f5e4555f8f3c34cde570d7",
+    "openspec/changes/add-project-journal-runtime/evidence/tdd-readiness.md": "b9719fc4d0b197ec7400d99e41afd1750b2031f0e0b4a28a458e99d2cfa3265e",
+    "openspec/changes/add-project-journal-runtime/evidence/runtime-tdd-red.log": "b77fe3b2a107106122232bc390054b8a1446dfe0185faf2b2ea1089e331717a0",
+    "openspec/changes/add-project-journal-runtime/evidence/runtime-bdd-red.log": "304f8ad9ba6d6f485654fe5fdfde2765a65b0c08dc5524e61052d9c8aa1e4ac2",
+    "openspec/changes/add-project-journal-runtime/evidence/runtime-native-red.log": "cd8595cfb2415d34ca8f36d79404c79318d155783bfe807040d62a06de8eb630",
+    "openspec/changes/add-project-journal-runtime/evidence/runtime-browser-behavior-red.log": "0ad1fffd309029f81155ad57888ba36cd63430cd59dd6489d7c1f49328220caa",
+    "openspec/changes/add-project-journal-runtime/evidence/runtime-browser-fixture-red.log": "19a4fe09d77455e658379142f48e1d7ab7e069921491d5fa89b7d8e54e8e3628",
+    "openspec/changes/add-project-journal-runtime/evidence/runtime-tdd-red.exit.txt": "f1b2f662800122bed0ff255693df89c4487fbdcf453d3524a42d4ec20c3d9c04",
+    "openspec/changes/add-project-journal-runtime/evidence/runtime-bdd-red.exit.txt": "f1b2f662800122bed0ff255693df89c4487fbdcf453d3524a42d4ec20c3d9c04",
+    "openspec/changes/add-project-journal-runtime/evidence/runtime-native-red.exit.txt": "f1b2f662800122bed0ff255693df89c4487fbdcf453d3524a42d4ec20c3d9c04",
+    "openspec/changes/add-project-journal-runtime/evidence/runtime-browser-behavior-red.exit.txt": "f1b2f662800122bed0ff255693df89c4487fbdcf453d3524a42d4ec20c3d9c04",
+    "openspec/changes/add-project-journal-runtime/evidence/pre-implementation-review-logs/focused-red.log": "13f960aede716fa5f73d6c115ddfdea94d038583bc17364aa506d2ca6ef85793",
+    "openspec/changes/add-project-journal-runtime/evidence/pre-implementation-review-logs/focused-red.exit.txt": "f1b2f662800122bed0ff255693df89c4487fbdcf453d3524a42d4ec20c3d9c04",
+    "openspec/changes/add-project-journal-runtime/evidence/pre-implementation-review-logs/storage-vocabulary-probe.log": "3a66682ac06c2b845d7db157916f211b322751d620bb9695d7eb12868e8667dc",
+    "openspec/changes/add-project-journal-runtime/evidence/pre-implementation-review-logs/storage-vocabulary-probe-with-shim.log": "8209b1d942264dce76665915607a9191b547ffe3693a6a8b52173c9ffa1b45df",
+    "openspec/changes/add-project-journal-runtime/evidence/pre-implementation-review-logs/typecheck.log": "d66548006c5c7c54f315f252a8864713f539323f6c6187c23bb7db83274361fa",
+    "openspec/changes/add-project-journal-runtime/evidence/pre-implementation-review-logs/typecheck.exit.txt": "13bf7b3039c63bf5a50491fa3cfd8eb4e699d1ba1436315aef9cbe5711530354",
+    "openspec/changes/add-project-journal-runtime/evidence/pre-implementation-review-logs/strict.log": "526a7ef72f94395c3826aa8a7e4636e56e1009ac547bffd31ae725816e054597",
+    "openspec/changes/add-project-journal-runtime/evidence/pre-implementation-review-logs/strict.exit.txt": "13bf7b3039c63bf5a50491fa3cfd8eb4e699d1ba1436315aef9cbe5711530354",
+    "openspec/changes/add-project-journal-runtime/evidence/pre-implementation-review-logs/preservation.json": "6c22dc1cf2cf2c6a5d10f3f9af8c67e6496a773b14807db1f50f90f776d4b1d4"
+  },
+  "findings": [
+    {
+      "id": "R01",
+      "priority": "P1",
+      "title": "New fixture facts and adoption expectations use the wrong outliner attributes",
+      "files": [
+        "tests/unit/workspace-identity-runtime.test.ts:34",
+        "tests/unit/project-journal-runtime.test.ts:98",
+        "tests/unit/browser-graph-adapter.test.ts:52"
+      ],
+      "detail": "The existing outliner and closed planner recognize :outliner/kind and :outliner/content. :block/kind/:block/content create unrelated facts. The identity fixture is not an actual user page; the inverse collision fixture is not a live page collision; adoption pull/update expectations contradict preservation of the existing core/outliner contract. Repair only new test setup/expectations, assert the seeded page is actually visible, preserve titles/UUIDs/revision/history outcomes, rerun RED, then obtain fresh PRE."
+    },
+    {
+      "id": "R02",
+      "priority": "P1",
+      "title": "Portable adapter equivalence requires a new error string contrary to the unchanged core contract",
+      "files": [
+        "tests/unit/browser-graph-adapter.test.ts:37"
+      ],
+      "detail": "The raw GraphDatabase conflicts with operationId ... was already used with different input, which does not match /CONFLICT/. Keeping the current error semantics makes this test fail even with a correct extraction. Repair the new assertion to compare with the actual retained Node adapter result or preserve the established operationId/different-input error; retain rejection and state/revision assertions. Do not change production error text to satisfy this new test."
+    },
+    {
+      "id": "R03",
+      "priority": "P2",
+      "title": "The extraction verification plan names a nonexistent persistence suite",
+      "files": [
+        "openspec/changes/add-project-journal-runtime/tasks.md:9"
+      ],
+      "detail": "tests/unit/runtime-persistence.test.ts does not exist. A mixed Vitest run can still pass by selecting the other existing files. Name the actual retained graph-db-recovery.test.ts and graph-db-migrations.test.ts (and applicable foundation contracts), ensuring the bounded previous-phase repair is checked against real recovery/migration coverage."
+    },
+    {
+      "id": "R04",
+      "priority": "P1",
+      "title": "Runtime BDD is a test-runner wrapper rather than observable Given/When/Then behavior",
+      "files": [
+        "tests/bdd/features/project-journal-runtime.feature:7",
+        "tests/bdd/steps/project-journal-runtime.steps.ts:8"
+      ],
+      "detail": "All 13 scenarios only select a PR number, spawn Vitest by title pattern, and assert process success. Given prepares no graph/session/context state, When names no semantic operation, and Then reads no persisted fact/DTO/session outcome. This violates AGENTS.md BDD = observable behavior and the active umbrella TDD instruction that Given prepares graph, When calls real command/action and Then reads persisted facts/DTO/DOM. Keep PR01-PR13 and the original60/71 intact, but express substantive runtime state/actions/outcomes in the owned feature and bind them to real shared runtime fixtures/assertions. Existing units may share helpers; a generic suite exit code must not be the BDD behavior."
+    }
+  ],
+  "preservation": [
+    {
+      "manifest": "prerequisite-preservation.json",
+      "entries": 302,
+      "mismatches": []
+    },
+    {
+      "manifest": "handoff-original-sources.json",
+      "entries": 17,
+      "mismatches": []
+    },
+    {
+      "originalFeatureByteExact": true,
+      "declarations": 60,
+      "sourceSHA256": "4ce44ae6ade1af0099edfe7790fb6a46a2cdbaad41193731edf6e1fb116b1fa9"
+    }
+  ],
+  "commands": [
+    {
+      "command": "pnpm test [all eight new unit and two new property files]",
+      "status": "EXPECTED_RED",
+      "exitCode": 1,
+      "result": "40 failed tests in10 files; independent rerun"
+    },
+    {
+      "command": "pnpm typecheck",
+      "status": "PASS",
+      "exitCode": 0
+    },
+    {
+      "command": "pnpm exec openspec validate --all --strict",
+      "status": "PASS",
+      "exitCode": 0,
+      "result": "30 passed,0 failed"
+    },
+    {
+      "command": "Independent actual outliner/raw DB probe with repository Windows shim",
+      "status": "PASS",
+      "result": "Only canonical :outliner facts form a page; actual conflicting replay text does not match /CONFLICT/."
+    }
+  ],
+  "evidenceQualifications": [
+    "Recorded own BDD13 RED/zero undefined is runner execution evidence, not adequate observable BDD admission.",
+    "Native oracle really executes before current runtime UNKNOWN_QUERY; no native parity PASS claimed.",
+    "Real OPFS fixture seeds before app worker ignores workspace query; injected SQL/precommit failures are qualified injections.",
+    "Protocol/parser/client/portable API tests are capability/setup RED; PR01 and protected-root/identity tests also exercise existing runtime behavior."
+  ],
+  "productionAuthorized": false,
+  "requiredNextStep": "Repair new TDD/planning defects within active frozen scope, preserve original failing logs and review snapshots, rerun appropriate RED/checks, then request a new fresh PRE. Do not run phase:pre or implement production against this FAIL."
+}

@@ -1,0 +1,77 @@
+$ node --require ./scripts/windows-user-info-shim.cjs ./node_modules/@playwright/test/cli.js test tests/e2e/event-card.spec.ts tests/e2e/project-routes.spec.ts --grep 'promotion drains|move drains' --retries=0
+(!) Your Vite config uses features that are unsupported by `configLoader: 'native'`, which is planned to become the default in a future major version of Vite:
+  - import "./scripts/editor-host" without a file extension (../../vite.config.ts:3:28). Add the file extension
+Set `VITE_CONFIG_NATIVE_IGNORE_WARNING=true` to suppress this warning.
+
+Running 2 tests using 1 worker
+
+(node:27148) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+(Use `node --trace-warnings ...` to show where the warning was created)
+  x  1 tests\e2e\event-card.spec.ts:1:48 › note promotion drains pending notes before adding meeting semantics without a false stale conflict (5.8s)
+(node:24836) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+(Use `node --trace-warnings ...` to show where the warning was created)
+  x  2 tests\e2e\project-routes.spec.ts:1:48 › project move drains its pending canonical description before changing the hierarchy (6.1s)
+
+
+  1) tests\e2e\event-card.spec.ts:1:48 › note promotion drains pending notes before adding meeting semantics without a false stale conflict 
+
+    Error: expect(received).toBe(expected) // Object.is equality
+
+    Expected: "meeting"
+    Received: "note"
+
+    Call Log:
+    - Timeout 5000ms exceeded while waiting on the predicate
+
+      4 | test('note promotion drains pending notes before adding meeting semantics without a false stale conflict',async({page})=>{
+      5 |   const d=new ProjectJournalDriver(page);const e=await d.capture();await d.go(`/events/${e.uuid}`);await d.edit(e.body,'Последняя мысль до преобразования');
+    > 6 |   await page.getByRole('button',{name:'Преобразовать во встречу',exact:true}).click();await expect.poll(async()=>(await d.event(e.uuid)).eventKind).toBe('meeting');
+        |                                                                                                                                                     ^
+      7 |   expect((await d.snapshot()).blocks.find(block=>block.uuid===e.body)?.content).toBe('Последняя мысль до преобразования');
+      8 |   await expect(page.getByRole('button',{name:'Развернуть поле Протокол',exact:true})).toBeVisible();
+      9 | });
+        at E:\dev\codex\tessera_2\tests\e2e\event-card.spec.ts:6:149
+
+    Error Context: test-results\event-card-note-promotion--70d4d-hout-a-false-stale-conflict\error-context.md
+
+    attachment #2: trace (application/zip) ─────────────────────────────────────────────────────────
+    test-results\event-card-note-promotion--70d4d-hout-a-false-stale-conflict\trace.zip
+    Usage:
+
+        pnpm exec playwright show-trace test-results\event-card-note-promotion--70d4d-hout-a-false-stale-conflict\trace.zip
+
+    ────────────────────────────────────────────────────────────────────────────────────────────────
+
+  2) tests\e2e\project-routes.spec.ts:1:48 › project move drains its pending canonical description before changing the hierarchy 
+
+    Error: expect(received).toBe(expected) // Object.is equality
+
+    Expected: "bb3c97a1-349d-4696-a164-a943ec9034c4"
+    Received: undefined
+
+    Call Log:
+    - Timeout 5000ms exceeded while waiting on the predicate
+
+      4 |   const d=new ProjectJournalDriver(page);const p=await d.project(`Move draft ${Date.now()}`);const g=await d.project(`Move group ${Date.now()}`,'group');const body=(await d.legacy({kind:'block.insert',parent:p,content:'Описание'})).focus!;await d.go(`/projects/${p}`);
+      5 |   await d.edit(body,'Последнее описание');await page.getByRole('combobox',{name:'Родитель проекта',exact:true}).selectOption(g);
+    > 6 |   await expect.poll(async()=>{const frame=await d.query('workspace.projects.tree');return 'nodes'in frame?frame.nodes.find(node=>node.uuid===p)?.parent:undefined;}).toBe(g);
+        |                                                                                                                                                                      ^
+      7 |   expect((await d.snapshot()).blocks.find(block=>block.uuid===body)?.content).toBe('Последнее описание');
+      8 | });
+      9 | test('a rejected project move can be left for deliberate recovery without blocking navigation',async({page})=>{
+        at E:\dev\codex\tessera_2\tests\e2e\project-routes.spec.ts:6:166
+
+    Error Context: test-results\project-routes-project-mov-b9755-fore-changing-the-hierarchy\error-context.md
+
+    attachment #2: trace (application/zip) ─────────────────────────────────────────────────────────
+    test-results\project-routes-project-mov-b9755-fore-changing-the-hierarchy\trace.zip
+    Usage:
+
+        pnpm exec playwright show-trace test-results\project-routes-project-mov-b9755-fore-changing-the-hierarchy\trace.zip
+
+    ────────────────────────────────────────────────────────────────────────────────────────────────
+
+  2 failed
+    tests\e2e\event-card.spec.ts:1:48 › note promotion drains pending notes before adding meeting semantics without a false stale conflict 
+    tests\e2e\project-routes.spec.ts:1:48 › project move drains its pending canonical description before changing the hierarchy 
+[ELIFECYCLE] Command failed with exit code 1.

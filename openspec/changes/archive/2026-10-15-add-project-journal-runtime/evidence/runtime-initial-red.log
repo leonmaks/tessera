@@ -1,0 +1,264 @@
+$ node --require ./scripts/windows-user-info-shim.cjs ./node_modules/vitest/vitest.mjs run tests/unit/workspace-identity-runtime.test.ts tests/unit/project-journal-atomicity.test.ts
+
+ RUN  v5.0.4 E:/dev/codex/tessera_2
+
+ ❯ tests/unit/workspace-identity-runtime.test.ts (3 tests | 3 failed) 108ms
+   × PR05 PJ53 initializes once before ready without project schema and keeps identity after reopen and copy 15ms
+   × PR05 PJ54 conflicting identities fail initialization atomically and retain user facts 75ms
+   × PR05 rejects a malformed identity instead of repairing it by overwriting 16ms
+ ❯ tests/unit/project-journal-atomicity.test.ts (5 tests | 5 failed) 288ms
+   × PR01 PJ18 creates one event and its owned blocks in a single acknowledged revision 30ms
+   × PR06 PJ48 generic edits cannot delete rename split merge or reparent protected field roots 246ms
+   × PR11 PJ18 precommit injected failure leaves schema content receipt revision and both stacks unchanged and retryable 8ms
+   × PR06 PJ42 global inverse validation refuses a parent cycle without consuming history or overwriting foreign facts 1ms
+   × PR06 shared ordered history reverses content before membership and preserves unrelated metadata 1ms
+
+⎯⎯⎯⎯⎯⎯⎯ Failed Tests 8 ⎯⎯⎯⎯⎯⎯⎯
+
+ FAIL  tests/unit/project-journal-atomicity.test.ts > PR01 PJ18 creates one event and its owned blocks in a single acknowledged revision
+ZodError: [
+  {
+    "expected": "number",
+    "code": "invalid_type",
+    "path": [
+      "revision"
+    ],
+    "message": "Invalid input: expected number, received undefined"
+  },
+  {
+    "code": "invalid_union",
+    "errors": [],
+    "note": "No matching discriminator",
+    "discriminator": "kind",
+    "options": [
+      "page.create",
+      "page.rename",
+      "page.delete",
+      "block.insert",
+      "block.update",
+      "block.content.set",
+      "block.content.settle",
+      "block.split",
+      "block.merge",
+      "block.delete",
+      "block.indent",
+      "block.outdent",
+      "block.move",
+      "history.undo",
+      "history.redo",
+      "journal.open"
+    ],
+    "path": [
+      "command",
+      "kind"
+    ],
+    "message": "Invalid discriminator value. Expected 'page.create' | 'page.rename' | 'page.delete' | 'block.insert' | 'block.update' | 'block.content.set' | 'block.content.settle' | 'block.split' | 'block.merge' | 'block.delete' | 'block.indent' | 'block.outdent' | 'block.move' | 'history.undo' | 'history.redo' | 'journal.open'"
+  },
+  {
+    "code": "unrecognized_keys",
+    "keys": [
+      "kind",
+      "protocolVersion",
+      "graphId",
+      "expectedRevision"
+    ],
+    "path": [],
+    "message": "Unrecognized keys: \"kind\", \"protocolVersion\", \"graphId\", \"expectedRevision\""
+  }
+]
+ ❯ packages/graph-worker/src/editor-runtime.ts:65:43
+     63|     execute: (raw: unknown): Promise<EditorReply> => serial(async () =…
+     64|       await maybeMigrate();
+     65|       const request = editorRequestSchema.parse(raw);
+       |                                           ^
+     66|       const fingerprint = JSON.stringify(request);
+     67|       const previous = completed.get(request.operationId);
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/8]⎯
+
+ FAIL  tests/unit/project-journal-atomicity.test.ts > PR06 PJ48 generic edits cannot delete rename split merge or reparent protected field roots
+AssertionError: promise resolved "{ snapshot: { revision: 4, …(4) } }" instead of rejecting
+
+- Expected
++ Received
+
+- Error {
+-   "message": "rejected promise",
++ {
++   "snapshot": {
++     "blocks": [
++       {
++         "content": "",
++         "document": {
++           "content": [
++             {
++               "content": [],
++               "type": "paragraph",
++             },
++           ],
++           "schema": 1,
++           "type": "doc",
++         },
++         "kind": "block",
++         "order": "000000000000",
++         "page": "c908ac43-e8d5-4a77-a618-3fa873a628ac",
++         "parent": "9b1b6087-ecc1-4735-a61f-fa08494449f4",
++         "uuid": "4a29683f-6108-4c8f-93b9-300246ff7419",
++       },
++       {
++         "content": "Протокол",
++         "document": {
++           "content": [
++             {
++               "content": [
++                 {
++                   "text": "Протокол",
++                   "type": "text",
++                 },
++               ],
++               "type": "paragraph",
++             },
++           ],
++           "schema": 1,
++           "type": "doc",
++         },
++         "kind": "block",
++         "order": "000000000000",
++         "page": "c908ac43-e8d5-4a77-a618-3fa873a628ac",
++         "parent": "c908ac43-e8d5-4a77-a618-3fa873a628ac",
++         "uuid": "9b1b6087-ecc1-4735-a61f-fa08494449f4",
++       },
++     ],
++     "canRedo": false,
++     "canUndo": true,
++     "pages": [
++       {
++         "content": "Встреча",
++         "kind": "page",
++         "uuid": "c908ac43-e8d5-4a77-a618-3fa873a628ac",
++       },
++     ],
++     "revision": 4,
++   },
+  }
+
+ ❯ tests/unit/project-journal-atomicity.test.ts:35:45
+     33|       { kind: 'block.move', uuids: [fixture.minutesRoot], target: fixt…
+     34|     ]) {
+     35|       await expect(legacy(runtime, command)).rejects.toThrow();
+       |                                             ^
+     36|       expect(await runtime.read()).toEqual(before);
+     37|     }
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[2/8]⎯
+
+ FAIL  tests/unit/project-journal-atomicity.test.ts > PR11 PJ18 precommit injected failure leaves schema content receipt revision and both stacks unchanged and retryable
+Error: PORTABLE_OWNER_CAPABILITY_UNAVAILABLE: setup, not behavioral RED
+ ❯ injectedOwner tests/support/project-journal-runtime.ts:84:44
+     82|     graph: GraphDatabase; uuid: { next(): string }; fingerprint(input:…
+     83|   }) => Runtime }).createPortableEditorRuntime;
+     84|   if (typeof factory !== 'function') throw new Error('PORTABLE_OWNER_C…
+       |                                            ^
+     85|   return factory({ graph, uuid: { next: id }, fingerprint: async input…
+     86| }
+ ❯ tests/unit/project-journal-atomicity.test.ts:53:19
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[3/8]⎯
+
+ FAIL  tests/unit/project-journal-atomicity.test.ts > PR06 PJ42 global inverse validation refuses a parent cycle without consuming history or overwriting foreign facts
+Error: PORTABLE_OWNER_CAPABILITY_UNAVAILABLE: setup, not behavioral RED
+ ❯ injectedOwner tests/support/project-journal-runtime.ts:84:44
+     82|     graph: GraphDatabase; uuid: { next(): string }; fingerprint(input:…
+     83|   }) => Runtime }).createPortableEditorRuntime;
+     84|   if (typeof factory !== 'function') throw new Error('PORTABLE_OWNER_C…
+       |                                            ^
+     85|   return factory({ graph, uuid: { next: id }, fingerprint: async input…
+     86| }
+ ❯ tests/unit/project-journal-atomicity.test.ts:68:121
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[4/8]⎯
+
+ FAIL  tests/unit/project-journal-atomicity.test.ts > PR06 shared ordered history reverses content before membership and preserves unrelated metadata
+Error: PORTABLE_OWNER_CAPABILITY_UNAVAILABLE: setup, not behavioral RED
+ ❯ injectedOwner tests/support/project-journal-runtime.ts:84:44
+     82|     graph: GraphDatabase; uuid: { next(): string }; fingerprint(input:…
+     83|   }) => Runtime }).createPortableEditorRuntime;
+     84|   if (typeof factory !== 'function') throw new Error('PORTABLE_OWNER_C…
+       |                                            ^
+     85|   return factory({ graph, uuid: { next: id }, fingerprint: async input…
+     86| }
+ ❯ tests/unit/project-journal-atomicity.test.ts:87:121
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[5/8]⎯
+
+ FAIL  tests/unit/workspace-identity-runtime.test.ts > PR05 PJ53 initializes once before ready without project schema and keeps identity after reopen and copy
+Error: UNKNOWN_QUERY
+ ❯ Object.query packages/graph-worker/src/query-service.ts:41:13
+     39|       if (name === "query.custom") { const input = datalogInput.parse(…
+     40|       if (name === "query.pull") { const input = pullInput.parse(raw);…
+     41|       throw new Error("UNKNOWN_QUERY");
+       |             ^
+     42|     }
+     43|   });
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[6/8]⎯
+
+ FAIL  tests/unit/workspace-identity-runtime.test.ts > PR05 PJ54 conflicting identities fail initialization atomically and retain user facts
+AssertionError: promise resolved "{ revision: 2, pages: [], …(3) }" instead of rejecting
+
+- Expected
++ Received
+
+- Error {
+-   "message": "rejected promise",
++ {
++   "blocks": [],
++   "canRedo": false,
++   "canUndo": false,
++   "pages": [],
++   "revision": 2,
+  }
+
+ ❯ tests/unit/workspace-identity-runtime.test.ts:35:37
+     33|   const before = await graph.scan(['*']); const revision = graph.revis…
+     34|   const runtime = createEditorRuntime(path);
+     35|   try { await expect(runtime.read()).rejects.toThrow(/IDENTITY/); } fi…
+       |                                     ^
+     36|   const reopened = createGraphDatabase({ path, uuid: { next: id }, clo…
+     37|   try { expect(await reopened.scan(['*'])).toEqual(before); expect(reo…
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[7/8]⎯
+
+ FAIL  tests/unit/workspace-identity-runtime.test.ts > PR05 rejects a malformed identity instead of repairing it by overwriting
+AssertionError: promise resolved "{ revision: 1, pages: [], …(3) }" instead of rejecting
+
+- Expected
++ Received
+
+- Error {
+-   "message": "rejected promise",
++ {
++   "blocks": [],
++   "canRedo": false,
++   "canUndo": false,
++   "pages": [],
++   "revision": 1,
+  }
+
+ ❯ tests/unit/workspace-identity-runtime.test.ts:46:37
+     44|   const before = await graph.scan(['*']); await graph.close();
+     45|   const runtime = createEditorRuntime(path);
+     46|   try { await expect(runtime.read()).rejects.toThrow(/IDENTITY/); } fi…
+       |                                     ^
+     47|   const reopened = createGraphDatabase({ path, uuid: { next: id }, clo…
+     48|   try { expect(await reopened.scan(['*'])).toEqual(before); expect(reo…
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[8/8]⎯
+
+
+ Test Files  2 failed (2)
+      Tests  8 failed (8)
+   Start at  22:35:33
+   Duration  883ms (import 39%, tests 34%, transform 26%, worker 1%)
+
+[ELIFECYCLE] Test failed. See above for more details.

@@ -1,0 +1,5 @@
+$ tsc -p tsconfig.json --noEmit
+tests/bdd/steps/project-journal-runtime.steps.ts(135,95): error TS2412: Type 'undefined' is not assignable to type '{ read: () => Promise<{ revision: number; pages: { uuid: string; kind: "page"; content: string; journalDate?: string | undefined; }[]; blocks: { uuid: string; kind: "block"; content: string; parent: string; page: string; order: string; document?: unknown; }[]; canUndo: boolean; canRedo: boolean; }>; backlinks: (kind...' with 'exactOptionalPropertyTypes: true'. Consider adding 'undefined' to the type of the target.
+tests/bdd/steps/project-journal-runtime.steps.ts(184,34): error TS2412: Type 'undefined' is not assignable to type 'DatabaseSync' with 'exactOptionalPropertyTypes: true'. Consider adding 'undefined' to the type of the target.
+tests/bdd/steps/project-journal-runtime.steps.ts(189,120): error TS2412: Type 'undefined' is not assignable to type 'GraphDatabase' with 'exactOptionalPropertyTypes: true'. Consider adding 'undefined' to the type of the target.
+[ELIFECYCLE] Command failed with exit code 2.

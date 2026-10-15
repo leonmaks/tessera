@@ -11,6 +11,10 @@ export type AppRoute =
   | { kind: 'journal-day'; date: string }
   | { kind: 'pages-index' }
   | { kind: 'projects-index' }
+  | { kind: 'project'; uuid: string }
+  | { kind: 'project-journal'; uuid: string }
+  | { kind: 'project-event'; projectUuid: string; uuid: string }
+  | { kind: 'event'; uuid: string }
   | { kind: 'knowledge-index' }
   | { kind: 'page'; uuid: string }
   | { kind: 'settings' };
@@ -49,6 +53,16 @@ export function parseRoute(pathname: string): AppRoute | undefined {
   if (path === '/knowledge') return { kind: 'knowledge-index' };
   // add-sidebar-resize S14: the settings screen is a first-party address like the rest of the table.
   if (path === '/settings') return { kind: 'settings' };
+  const segments = path.split('/');
+  if (segments[1] === 'projects' && uuid.safeParse(segments[2]).success) {
+    const identifier = segments[2]!;
+    if (segments.length === 3) return { kind: 'project', uuid: identifier };
+    if (segments[3] === 'journal') {
+      if (segments.length === 4) return { kind: 'project-journal', uuid: identifier };
+      if (segments.length === 5 && uuid.safeParse(segments[4]).success) return { kind: 'project-event', projectUuid: identifier, uuid: segments[4]! };
+    }
+  }
+  if (segments[1] === 'events' && segments.length === 3 && uuid.safeParse(segments[2]).success) return { kind: 'event', uuid: segments[2]! };
   if (path.startsWith('/journal/')) {
     const date = path.slice('/journal/'.length);
     return isCanonicalDate(date) ? { kind: 'journal-day', date } : undefined;
@@ -66,6 +80,10 @@ export function hrefFor(route: AppRoute): string {
     case 'journal-day': return `/journal/${route.date}`;
     case 'pages-index': return '/pages';
     case 'projects-index': return '/projects';
+    case 'project': return `/projects/${route.uuid}`;
+    case 'project-journal': return `/projects/${route.uuid}/journal`;
+    case 'project-event': return `/projects/${route.projectUuid}/journal/${route.uuid}`;
+    case 'event': return `/events/${route.uuid}`;
     case 'knowledge-index': return '/knowledge';
     case 'page': return `/pages/${route.uuid}`;
     case 'settings': return '/settings';

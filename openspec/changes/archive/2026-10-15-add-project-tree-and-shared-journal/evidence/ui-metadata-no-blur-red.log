@@ -1,0 +1,43 @@
+$ node --require ./scripts/windows-user-info-shim.cjs ./node_modules/@playwright/test/cli.js test tests/e2e/project-capture.spec.ts --grep 'metadata input' --retries=0
+(!) Your Vite config uses features that are unsupported by `configLoader: 'native'`, which is planned to become the default in a future major version of Vite:
+  - import "./scripts/editor-host" without a file extension (../../vite.config.ts:3:28). Add the file extension
+Set `VITE_CONFIG_NATIVE_IGNORE_WARNING=true` to suppress this warning.
+07:34:04 [vite] (client) Re-optimizing dependencies because vite config has changed
+
+Running 1 test using 1 worker
+
+(node:14572) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+(Use `node --trace-warnings ...` to show where the warning was created)
+  x  1 tests\e2e\project-capture.spec.ts:1:48 › metadata input without blur is recoverable in the same carrier after deliberate reload (1.3s)
+
+
+  1) tests\e2e\project-capture.spec.ts:1:48 › metadata input without blur is recoverable in the same carrier after deliberate reload 
+
+    Error: expect(received).toContain(expected) // indexOf
+
+    Matcher error: received value must not be null nor undefined
+
+    Received has value: null
+
+       6 |   await page.getByRole('textbox', { name: 'Название события', exact: true }).fill('Название до потери фокуса');
+       7 |   const stored = await page.evaluate(() => localStorage.getItem('tessera.session.v1'));
+    >  8 |   expect(stored).toContain('Название до потери фокуса'); expect(stored).toContain('event.rename');
+         |                  ^
+       9 |   await recoveryReload(page);
+      10 |   await expect.poll(async () => (await d.event(e.uuid)).displayTitle).toBe('Название до потери фокуса');
+      11 |   expect((await d.snapshot()).blocks.find(b => b.uuid === e.body)?.content).toBe('Тело остаётся тем же');
+        at E:\dev\codex\tessera_2\tests\e2e\project-capture.spec.ts:8:18
+
+    Error Context: test-results\project-capture-metadata-i-87059-ier-after-deliberate-reload\error-context.md
+
+    attachment #2: trace (application/zip) ─────────────────────────────────────────────────────────
+    test-results\project-capture-metadata-i-87059-ier-after-deliberate-reload\trace.zip
+    Usage:
+
+        pnpm exec playwright show-trace test-results\project-capture-metadata-i-87059-ier-after-deliberate-reload\trace.zip
+
+    ────────────────────────────────────────────────────────────────────────────────────────────────
+
+  1 failed
+    tests\e2e\project-capture.spec.ts:1:48 › metadata input without blur is recoverable in the same carrier after deliberate reload 
+[ELIFECYCLE] Command failed with exit code 1.

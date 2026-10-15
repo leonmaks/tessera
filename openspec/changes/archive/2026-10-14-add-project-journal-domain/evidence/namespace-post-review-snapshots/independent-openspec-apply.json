@@ -1,0 +1,68 @@
+{
+  "changeName": "add-project-journal-domain",
+  "changeDir": "E:\\dev\\codex\\tessera_2\\openspec\\changes\\add-project-journal-domain",
+  "schemaName": "spec-driven",
+  "contextFiles": {
+    "proposal": [
+      "E:\\dev\\codex\\tessera_2\\openspec\\changes\\add-project-journal-domain\\proposal.md"
+    ],
+    "specs": [
+      "E:\\dev\\codex\\tessera_2\\openspec\\changes\\add-project-journal-domain\\specs\\project-journal-domain\\spec.md"
+    ],
+    "design": [
+      "E:\\dev\\codex\\tessera_2\\openspec\\changes\\add-project-journal-domain\\design.md"
+    ],
+    "tasks": [
+      "E:\\dev\\codex\\tessera_2\\openspec\\changes\\add-project-journal-domain\\tasks.md"
+    ]
+  },
+  "progress": {
+    "total": 6,
+    "complete": 6,
+    "remaining": 0
+  },
+  "tasks": [
+    {
+      "id": "1",
+      "description": "1.1 Complete separately reviewed domain handoff, exact registry/request/read/plan contracts, executable BDD/TDD admission and native property/reference normalization. Preserve capability RED and legacy baseline limits honestly; obtain fresh PRE and actual machine PRE before production.",
+      "done": true
+    },
+    {
+      "id": "2",
+      "description": "2.1 Implement strict input/context/registry validation, compatible atomic bootstrap, pure immutable plans, project names/hierarchy/order and initiative promotion. Verify dedicated unit contracts.",
+      "done": true
+    },
+    {
+      "id": "3",
+      "description": "2.2 Implement canonical event templates, exact shared membership replacement, dates/time/titles/participants, inline topic and supported note promotions. Verify dedicated unit contracts and domain BDD.",
+      "done": true
+    },
+    {
+      "id": "4",
+      "description": "2.3 Implement portable legacy subtree promotion and task set/cycle/complete intents using existing bindings, plus randomized hierarchy/relation invariants. Verify focused unit/property/native parity contracts.",
+      "done": true
+    },
+    {
+      "id": "5",
+      "description": "3.1 Execute focused unit/property/BDD, retained and new native parity, full parity and pnpm verify; document honest scenario mapping and limits.",
+      "done": true
+    },
+    {
+      "id": "6",
+      "description": "3.2 Freeze verification and preservation evidence and successor handoff requirements for independent review.",
+      "done": true
+    }
+  ],
+  "taskTrackingConfigured": true,
+  "state": "all_done",
+  "instruction": "All tasks are complete! This change is ready to be archived.\nConsider running tests and reviewing the changes before archiving.",
+  "context": "Product: TypeScript behavioral reimplementation of current Logseq DB-first behavior.\nLanguage: specifications and design notes may be written in Russian; identifiers and source code use English.\nRuntime: Node.js >=22.20.0, TypeScript 5.9 strict ESM, pnpm.\nArchitecture: the graph worker is the sole mutable graph authority. UI/CLI/plugins/sync use semantic commands.\nPersistence: SQLite is authoritative local persistence; search/client-op stores are rebuildable.\nIdentity: UUID is public identity; numeric SQLite ids are internal.\nUI: React renderer consumes immutable snapshots and revision-aware render deltas.\nTesting: Gherkin/Cucumber for BDD, Vitest for TDD, fast-check for invariants, Playwright for UI, differential tests against a pinned Logseq baseline.\nCompatibility: preserve observable Logseq behavior, query semantics, import/export semantics, plugin-facing contracts, and sync ordering. Do not transliterate upstream source.\nLegal/clean-room: source may be studied to specify behavior, but implementation must be independently authored.\n",
+  "operationGuidance": [
+    "Never bypass a failing compatibility test with a hardcoded fixture-only path.",
+    "Run the narrowest tests after each red/green cycle, then run pnpm verify before completion."
+  ],
+  "root": {
+    "path": "E:\\dev\\codex\\tessera_2",
+    "source": "nearest"
+  }
+}

@@ -24,7 +24,7 @@ const rewriteStoredTitle = async (path: string, entity: string, title: string): 
 it('rejects a journal.open payload that still carries the retired display field', async () => {
   const runtime = createEditorRuntime(':memory:');
   try {
-    await expect(runtime.execute({ operationId: randomUUID(), revision: 0, command: { kind: 'journal.open', date: '2026-09-14', display: '14 Sep' } })).rejects.toThrow();
+    await expect(runtime.execute({ operationId: randomUUID(), revision: (await runtime.read()).revision, command: { kind: 'journal.open', date: '2026-09-14', display: '14 Sep' } })).rejects.toThrow();
     const state = await runtime.read();
     expect(state.pages).toHaveLength(0);
   } finally { await runtime.close(); }
@@ -33,7 +33,7 @@ it('rejects a journal.open payload that still carries the retired display field'
 it('stores the canonical ISO title on create and marks the snapshot page with journalDate', async () => {
   const runtime = createEditorRuntime(':memory:');
   try {
-    const opened = await runtime.execute({ operationId: randomUUID(), revision: 0, command: { kind: 'journal.open', date: '2026-09-14' } });
+    const opened = await runtime.execute({ operationId: randomUUID(), revision: (await runtime.read()).revision, command: { kind: 'journal.open', date: '2026-09-14' } });
     const page = opened.snapshot.pages.find((p: PageEntry) => p.uuid === opened.focus) as PageEntry | undefined;
     expect(page?.content).toBe('2026-09-14');
     expect(page?.journalDate).toBe('2026-09-14');
@@ -63,7 +63,7 @@ it('repairs a legacy localized title into canonical ISO with exactly one transac
   const path = tmpDb();
   let runtime = createEditorRuntime(path);
   try {
-    const first = await runtime.execute({ operationId: randomUUID(), revision: 0, command: { kind: 'journal.open', date: '2026-09-14' } });
+    const first = await runtime.execute({ operationId: randomUUID(), revision: (await runtime.read()).revision, command: { kind: 'journal.open', date: '2026-09-14' } });
     const page = first.focus!;
     await runtime.close();
     await rewriteStoredTitle(path, page, '8 октября 2026 г.');
@@ -87,7 +87,7 @@ it('skips the legacy repair when the canonical title name is taken, keeping iden
   const path = tmpDb();
   let runtime = createEditorRuntime(path);
   try {
-    const first = await runtime.execute({ operationId: randomUUID(), revision: 0, command: { kind: 'journal.open', date: '2026-09-14' } });
+    const first = await runtime.execute({ operationId: randomUUID(), revision: (await runtime.read()).revision, command: { kind: 'journal.open', date: '2026-09-14' } });
     const page = first.focus!;
     await runtime.close();
     await rewriteStoredTitle(path, page, '8 октября 2026 г.');

@@ -21,7 +21,7 @@ export function editorHost(): Plugin {
         try {
           let size = 0; const chunks: Buffer[] = [];
           for await (const chunk of req) { const buffer = Buffer.from(chunk as Uint8Array); size += buffer.length; if (size > 1_000_000) { answer(413, { error: 'Request too large' }); return; } chunks.push(buffer); }
-          answer(200, await host.request(JSON.parse(Buffer.concat(chunks).toString('utf8'))));
+          answer(200, await host.handle(JSON.parse(Buffer.concat(chunks).toString('utf8'))));
         } catch (error) { answer(400, { error: error instanceof Error ? error.message : 'Save failed' }); }
       })();
     });

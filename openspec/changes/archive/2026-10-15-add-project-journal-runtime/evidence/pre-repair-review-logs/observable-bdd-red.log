@@ -1,0 +1,422 @@
+$ node --require ./scripts/windows-user-info-shim.cjs --import tsx ./node_modules/@cucumber/cucumber/bin/cucumber.js --config cucumber.mjs --tags '@project-journals and @runtime-carrier'
+
+Failed scenarios:
+  1) PR01 Canonical capture commits once # tests\bdd\features\project-journal-runtime.feature:6
+       When a dated note is captured with explicit event notes and body UUIDs # tests\bdd\steps\project-journal-runtime.steps.ts:72
+           ZodError: [
+             {
+               "expected": "number",
+               "code": "invalid_type",
+               "path": [
+                 "revision"
+               ],
+               "message": "Invalid input: expected number, received undefined"
+             },
+             {
+               "code": "invalid_union",
+               "errors": [],
+               "note": "No matching discriminator",
+               "discriminator": "kind",
+               "options": [
+                 "page.create",
+                 "page.rename",
+                 "page.delete",
+                 "block.insert",
+                 "block.update",
+                 "block.content.set",
+                 "block.content.settle",
+                 "block.split",
+                 "block.merge",
+                 "block.delete",
+                 "block.indent",
+                 "block.outdent",
+                 "block.move",
+                 "history.undo",
+                 "history.redo",
+                 "journal.open"
+               ],
+               "path": [
+                 "command",
+                 "kind"
+               ],
+               "message": "Invalid discriminator value. Expected 'page.create' | 'page.rename' | 'page.delete' | 'block.insert' | 'block.update' | 'block.content.set' | 'block.content.settle' | 'block.split' | 'block.merge' | 'block.delete' | 'block.indent' | 'block.outdent' | 'block.move' | 'history.undo' | 'history.redo' | 'journal.open'"
+             },
+             {
+               "code": "unrecognized_keys",
+               "keys": [
+                 "kind",
+                 "protocolVersion",
+                 "graphId",
+                 "expectedRevision"
+               ],
+               "path": [],
+               "message": "Unrecognized keys: \"kind\", \"protocolVersion\", \"graphId\", \"expectedRevision\""
+             }
+           ]
+               at <anonymous> (E:\dev\codex\tessera_2\packages\graph-worker\src\editor-runtime.ts:65:43)
+               at process.processTicksAndRejections (node:internal/process/task_queues:104:5)
+  2) PR02 Lost ACK restart conflict and reversed creation # tests\bdd\features\project-journal-runtime.feature:11
+       Given a committed capture whose acknowledgement was lost # tests\bdd\steps\project-journal-runtime.steps.ts:84
+           ZodError: [
+             {
+               "expected": "number",
+               "code": "invalid_type",
+               "path": [
+                 "revision"
+               ],
+               "message": "Invalid input: expected number, received undefined"
+             },
+             {
+               "code": "invalid_union",
+               "errors": [],
+               "note": "No matching discriminator",
+               "discriminator": "kind",
+               "options": [
+                 "page.create",
+                 "page.rename",
+                 "page.delete",
+                 "block.insert",
+                 "block.update",
+                 "block.content.set",
+                 "block.content.settle",
+                 "block.split",
+                 "block.merge",
+                 "block.delete",
+                 "block.indent",
+                 "block.outdent",
+                 "block.move",
+                 "history.undo",
+                 "history.redo",
+                 "journal.open"
+               ],
+               "path": [
+                 "command",
+                 "kind"
+               ],
+               "message": "Invalid discriminator value. Expected 'page.create' | 'page.rename' | 'page.delete' | 'block.insert' | 'block.update' | 'block.content.set' | 'block.content.settle' | 'block.split' | 'block.merge' | 'block.delete' | 'block.indent' | 'block.outdent' | 'block.move' | 'history.undo' | 'history.redo' | 'journal.open'"
+             },
+             {
+               "code": "unrecognized_keys",
+               "keys": [
+                 "kind",
+                 "protocolVersion",
+                 "graphId",
+                 "expectedRevision"
+               ],
+               "path": [],
+               "message": "Unrecognized keys: \"kind\", \"protocolVersion\", \"graphId\", \"expectedRevision\""
+             }
+           ]
+               at <anonymous> (E:\dev\codex\tessera_2\packages\graph-worker\src\editor-runtime.ts:65:43)
+               at process.processTicksAndRejections (node:internal/process/task_queues:104:5)
+  3) PR03 Shared projections retain one identity # tests\bdd\features\project-journal-runtime.feature:17
+       Given one meeting with saved notes linked to projects A and B # tests\bdd\steps\project-journal-runtime.steps.ts:99
+           ZodError: [
+             {
+               "expected": "number",
+               "code": "invalid_type",
+               "path": [
+                 "revision"
+               ],
+               "message": "Invalid input: expected number, received undefined"
+             },
+             {
+               "code": "invalid_union",
+               "errors": [],
+               "note": "No matching discriminator",
+               "discriminator": "kind",
+               "options": [
+                 "page.create",
+                 "page.rename",
+                 "page.delete",
+                 "block.insert",
+                 "block.update",
+                 "block.content.set",
+                 "block.content.settle",
+                 "block.split",
+                 "block.merge",
+                 "block.delete",
+                 "block.indent",
+                 "block.outdent",
+                 "block.move",
+                 "history.undo",
+                 "history.redo",
+                 "journal.open"
+               ],
+               "path": [
+                 "command",
+                 "kind"
+               ],
+               "message": "Invalid discriminator value. Expected 'page.create' | 'page.rename' | 'page.delete' | 'block.insert' | 'block.update' | 'block.content.set' | 'block.content.settle' | 'block.split' | 'block.merge' | 'block.delete' | 'block.indent' | 'block.outdent' | 'block.move' | 'history.undo' | 'history.redo' | 'journal.open'"
+             },
+             {
+               "code": "unrecognized_keys",
+               "keys": [
+                 "kind",
+                 "protocolVersion",
+                 "graphId",
+                 "expectedRevision"
+               ],
+               "path": [],
+               "message": "Unrecognized keys: \"kind\", \"protocolVersion\", \"graphId\", \"expectedRevision\""
+             }
+           ]
+               at <anonymous> (E:\dev\codex\tessera_2\packages\graph-worker\src\editor-runtime.ts:65:43)
+               at process.processTicksAndRejections (node:internal/process/task_queues:104:5)
+  4) PR04 Foreign input remains recovery-only # tests\bdd\features\project-journal-runtime.feature:23
+       Then the complete draft must remain copyable but cannot receive focus or automatic flush # tests\bdd\steps\project-journal-runtime.steps.ts:124
+           AssertionError [ERR_ASSERTION]: Expected values to be strictly equal:
+           + actual - expected
+           
+           + {
+           +   offset: 3,
+           +   uuid: '76c5bc95-70a1-4a7a-a906-bb9e39d1e2d9'
+           + }
+           - null
+           
+               at ParityWorld.<anonymous> (E:\dev\codex\tessera_2\tests\bdd\steps\project-journal-runtime.steps.ts:125:73)
+  5) PR05 Initialization identity survives reopen # tests\bdd\features\project-journal-runtime.feature:28
+       When runtime readiness is obtained and the file is reopened # tests\bdd\steps\project-journal-runtime.steps.ts:130
+           Error: UNKNOWN_QUERY
+               at Object.query (E:\dev\codex\tessera_2\packages\graph-worker\src\query-service.ts:41:13)
+               at process.processTicksAndRejections (node:internal/process/task_queues:104:5)
+  6) PR06 Roots and global history constraints are protected # tests\bdd\features\project-journal-runtime.feature:33
+       Given project A was moved to root and a foreign operation made B its child # tests\bdd\steps\project-journal-runtime.steps.ts:140
+           AssertionError [ERR_ASSERTION]: Portable runtime capability unavailable (setup RED)
+           + actual - expected
+           
+           + 'undefined'
+           - 'function'
+           
+               + expected - actual
+           
+               -undefined
+               +function
+           
+               at injected (E:\dev\codex\tessera_2\tests\bdd\steps\project-journal-runtime.steps.ts:57:10)
+               at readyInjected (E:\dev\codex\tessera_2\tests\bdd\steps\project-journal-runtime.steps.ts:66:108)
+               at ParityWorld.<anonymous> (E:\dev\codex\tessera_2\tests\bdd\steps\project-journal-runtime.steps.ts:141:9)
+  7) PR07 Invalid and late frames cannot replace a context # tests\bdd\features\project-journal-runtime.feature:38
+       Given a confirmed event context and a newer request for another event # tests\bdd\steps\project-journal-runtime.steps.ts:152
+           AssertionError [ERR_ASSERTION]: Workspace context capability unavailable (setup RED)
+           + actual - expected
+           
+           + 'undefined'
+           - 'function'
+           
+               + expected - actual
+           
+               -undefined
+               +function
+           
+               at ParityWorld.<anonymous> (E:\dev\codex\tessera_2\tests\bdd\steps\project-journal-runtime.steps.ts:154:10)
+  8) PR08 Date roles limits and legacy ownership are coherent # tests\bdd\features\project-journal-runtime.feature:43
+       Given a task recorded scheduled and due on the same date # tests\bdd\steps\project-journal-runtime.steps.ts:165
+           ZodError: [
+             {
+               "expected": "number",
+               "code": "invalid_type",
+               "path": [
+                 "revision"
+               ],
+               "message": "Invalid input: expected number, received undefined"
+             },
+             {
+               "code": "invalid_union",
+               "errors": [],
+               "note": "No matching discriminator",
+               "discriminator": "kind",
+               "options": [
+                 "page.create",
+                 "page.rename",
+                 "page.delete",
+                 "block.insert",
+                 "block.update",
+                 "block.content.set",
+                 "block.content.settle",
+                 "block.split",
+                 "block.merge",
+                 "block.delete",
+                 "block.indent",
+                 "block.outdent",
+                 "block.move",
+                 "history.undo",
+                 "history.redo",
+                 "journal.open"
+               ],
+               "path": [
+                 "command",
+                 "kind"
+               ],
+               "message": "Invalid discriminator value. Expected 'page.create' | 'page.rename' | 'page.delete' | 'block.insert' | 'block.update' | 'block.content.set' | 'block.content.settle' | 'block.split' | 'block.merge' | 'block.delete' | 'block.indent' | 'block.outdent' | 'block.move' | 'history.undo' | 'history.redo' | 'journal.open'"
+             },
+             {
+               "code": "unrecognized_keys",
+               "keys": [
+                 "kind",
+                 "protocolVersion",
+                 "graphId",
+                 "expectedRevision"
+               ],
+               "path": [],
+               "message": "Unrecognized keys: \"kind\", \"protocolVersion\", \"graphId\", \"expectedRevision\""
+             }
+           ]
+               at <anonymous> (E:\dev\codex\tessera_2\packages\graph-worker\src\editor-runtime.ts:65:43)
+               at process.processTicksAndRejections (node:internal/process/task_queues:104:5)
+  9) PR09 Browser adoption uses the authoritative SQL core # tests\bdd\features\project-journal-runtime.feature:48
+       When the browser adapter adopts the page and reopens its storage # tests\bdd\steps\project-journal-runtime.steps.ts:188
+           Error [ERR_MODULE_NOT_FOUND]: Cannot find module 'E:\dev\codex\tessera_2\packages\graph-db\src\browser-graph.js' imported from E:\dev\codex\tessera_2\tests\bdd\steps\project-journal-runtime.steps.ts
+               at finalizeResolution (node:internal/modules/esm/resolve:271:11)
+               at moduleResolve (node:internal/modules/esm/resolve:865:10)
+               at defaultResolve (node:internal/modules/esm/resolve:992:11)
+               at #cachedDefaultResolve (node:internal/modules/esm/loader:701:20)
+               at #resolveAndMaybeBlockOnLoaderThread (node:internal/modules/esm/loader:721:38)
+               at nextStep (node:internal/modules/customization_hooks:189:26)
+               at resolveBaseSync (file:///E:/dev/codex/tessera_2/node_modules/.pnpm/tsx@4.23.15/node_modules/tsx/dist/register-nyXW-TH3.mjs:2:11092)
+               at resolveDirectorySync (file:///E:/dev/codex/tessera_2/node_modules/.pnpm/tsx@4.23.15/node_modules/tsx/dist/register-nyXW-TH3.mjs:2:12398)
+               at resolveTsPathsSync (file:///E:/dev/codex/tessera_2/node_modules/.pnpm/tsx@4.23.15/node_modules/tsx/dist/register-nyXW-TH3.mjs:2:13605)
+               at resolve (file:///E:/dev/codex/tessera_2/node_modules/.pnpm/tsx@4.23.15/node_modules/tsx/dist/register-nyXW-TH3.mjs:2:16832)
+  10) PR10 Topics and task completion commit as one operation # tests\bdd\features\project-journal-runtime.feature:53
+       Given a saved event without the new topic # tests\bdd\steps\project-journal-runtime.steps.ts:197
+           ZodError: [
+             {
+               "expected": "number",
+               "code": "invalid_type",
+               "path": [
+                 "revision"
+               ],
+               "message": "Invalid input: expected number, received undefined"
+             },
+             {
+               "code": "invalid_union",
+               "errors": [],
+               "note": "No matching discriminator",
+               "discriminator": "kind",
+               "options": [
+                 "page.create",
+                 "page.rename",
+                 "page.delete",
+                 "block.insert",
+                 "block.update",
+                 "block.content.set",
+                 "block.content.settle",
+                 "block.split",
+                 "block.merge",
+                 "block.delete",
+                 "block.indent",
+                 "block.outdent",
+                 "block.move",
+                 "history.undo",
+                 "history.redo",
+                 "journal.open"
+               ],
+               "path": [
+                 "command",
+                 "kind"
+               ],
+               "message": "Invalid discriminator value. Expected 'page.create' | 'page.rename' | 'page.delete' | 'block.insert' | 'block.update' | 'block.content.set' | 'block.content.settle' | 'block.split' | 'block.merge' | 'block.delete' | 'block.indent' | 'block.outdent' | 'block.move' | 'history.undo' | 'history.redo' | 'journal.open'"
+             },
+             {
+               "code": "unrecognized_keys",
+               "keys": [
+                 "kind",
+                 "protocolVersion",
+                 "graphId",
+                 "expectedRevision"
+               ],
+               "path": [],
+               "message": "Unrecognized keys: \"kind\", \"protocolVersion\", \"graphId\", \"expectedRevision\""
+             }
+           ]
+               at <anonymous> (E:\dev\codex\tessera_2\packages\graph-worker\src\editor-runtime.ts:65:43)
+               at process.processTicksAndRejections (node:internal/process/task_queues:104:5)
+  11) PR11 Failed persistence retains facts history and queue # tests\bdd\features\project-journal-runtime.feature:58
+       Given a ready owner with an injected precommit storage failure # tests\bdd\steps\project-journal-runtime.steps.ts:203
+           AssertionError [ERR_ASSERTION]: Portable runtime capability unavailable (setup RED)
+           + actual - expected
+           
+           + 'undefined'
+           - 'function'
+           
+               + expected - actual
+           
+               -undefined
+               +function
+           
+               at injected (E:\dev\codex\tessera_2\tests\bdd\steps\project-journal-runtime.steps.ts:57:10)
+               at readyInjected (E:\dev\codex\tessera_2\tests\bdd\steps\project-journal-runtime.steps.ts:66:108)
+               at ParityWorld.<anonymous> (E:\dev\codex\tessera_2\tests\bdd\steps\project-journal-runtime.steps.ts:203:103)
+  12) PR12 Old ACK and storage failure retain latest text # tests\bdd\features\project-journal-runtime.feature:63
+       When the old acknowledgement arrives and session storage throws # tests\bdd\steps\project-journal-runtime.steps.ts:217
+           AssertionError [ERR_ASSERTION]: ACK codec unavailable (setup RED)
+           + actual - expected
+           
+           + 'undefined'
+           - 'function'
+           
+               + expected - actual
+           
+               -undefined
+               +function
+           
+               at ParityWorld.<anonymous> (E:\dev\codex\tessera_2\tests\bdd\steps\project-journal-runtime.steps.ts:219:10)
+  13) PR13 Stale unlink preserves a newly added association # tests\bdd\features\project-journal-runtime.feature:68
+       Given removal of A became stale after C was added to an event linked to A and B # tests\bdd\steps\project-journal-runtime.steps.ts:227
+           ZodError: [
+             {
+               "expected": "number",
+               "code": "invalid_type",
+               "path": [
+                 "revision"
+               ],
+               "message": "Invalid input: expected number, received undefined"
+             },
+             {
+               "code": "invalid_union",
+               "errors": [],
+               "note": "No matching discriminator",
+               "discriminator": "kind",
+               "options": [
+                 "page.create",
+                 "page.rename",
+                 "page.delete",
+                 "block.insert",
+                 "block.update",
+                 "block.content.set",
+                 "block.content.settle",
+                 "block.split",
+                 "block.merge",
+                 "block.delete",
+                 "block.indent",
+                 "block.outdent",
+                 "block.move",
+                 "history.undo",
+                 "history.redo",
+                 "journal.open"
+               ],
+               "path": [
+                 "command",
+                 "kind"
+               ],
+               "message": "Invalid discriminator value. Expected 'page.create' | 'page.rename' | 'page.delete' | 'block.insert' | 'block.update' | 'block.content.set' | 'block.content.settle' | 'block.split' | 'block.merge' | 'block.delete' | 'block.indent' | 'block.outdent' | 'block.move' | 'history.undo' | 'history.redo' | 'journal.open'"
+             },
+             {
+               "code": "unrecognized_keys",
+               "keys": [
+                 "kind",
+                 "protocolVersion",
+                 "graphId",
+                 "expectedRevision"
+               ],
+               "path": [],
+               "message": "Unrecognized keys: \"kind\", \"protocolVersion\", \"graphId\", \"expectedRevision\""
+             }
+           ]
+               at <anonymous> (E:\dev\codex\tessera_2\packages\graph-worker\src\editor-runtime.ts:65:43)
+               at process.processTicksAndRejections (node:internal/process/task_queues:104:5)
+
+13 scenarios (13 failed)
+68 steps (32 passed, 23 skipped, 13 failed)
+0m 0.321s (0m 0.200s executing your code)
+[ELIFECYCLE] Command failed with exit code 1.

@@ -1,0 +1,45 @@
+{
+  "prior": {
+    "artifacts": 352,
+    "changed": [
+      "tests/bdd/features/project-journal-runtime.feature",
+      "tests/bdd/steps/project-journal-runtime.steps.ts"
+    ],
+    "note": "desktop-host was fingerprinted only through prior immutable snapshots; its new regression is separately proven append-only"
+  },
+  "closed": {
+    "count": 302,
+    "exact": 301,
+    "domainIndexExactlyOneAdditiveExport": true
+  },
+  "originals": {
+    "count": 17,
+    "exact": true
+  },
+  "hostRegression": {
+    "unitAppendOnly": true,
+    "scenarioAppendOnly": true,
+    "oldBindingsByteRetained": true,
+    "onlyAddedImportAndWorldFields": true,
+    "hostProductionBeforeRepairByteExact": true
+  },
+  "ui": {
+    "declarations": 60,
+    "examples": 71,
+    "byteExact": true,
+    "acceptancePendingPhase07": true
+  },
+  "initialFail": {
+    "status": "FAIL",
+    "immutableSnapshots": 48
+  },
+  "verification": {
+    "unit": "EXPECTED_RED: 1 failed/9 skipped",
+    "bdd": "EXPECTED_RED: 16 scenarios15PASS1FAIL;99 steps97PASS1FAIL1SKIP;zero undefined",
+    "typecheck": "PASS",
+    "boundaries": "PASS",
+    "specs": "PASS",
+    "strict": "30PASS/0FAIL",
+    "audit": "PASS"
+  }
+}

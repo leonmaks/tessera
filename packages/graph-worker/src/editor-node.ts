@@ -22,6 +22,7 @@ parentPort?.on('message', async (raw: unknown) => {
 });
 
 function isQueryEnvelope(payload: unknown): payload is { readonly name: string; readonly input: unknown } {
-  return !!payload && typeof payload === 'object' && (payload as { kind?: unknown }).kind === 'query'
-    && typeof (payload as { name?: unknown }).name === 'string';
+  if (!payload || typeof payload !== 'object' || (payload as { kind?: unknown }).kind !== 'query') return false;
+  z.strictObject({ kind: z.literal('query'), name: z.string().min(1), input: z.unknown() }).parse(payload);
+  return true;
 }

@@ -1,0 +1,43 @@
+$ node --require ./scripts/windows-user-info-shim.cjs --import tsx ./node_modules/@cucumber/cucumber/bin/cucumber.js --config cucumber.mjs --name '^PJ(16|29|35|40|60) '
+
+Failed scenarios:
+  1) PJ40 Restore project view preferences safely # tests\bdd\features\project-journals.feature:354
+       Given saved project expansion, kind/date filters and scroll positions # tests\bdd\steps\project-journals.steps.ts:353
+           Error: expect(locator).toBeVisible() failed
+           
+           Locator: locator('.project-tree [data-project="ef788b4b-d01e-467b-b6b5-f1393654e2c1"]')
+           Expected: visible
+           Timeout: 5000ms
+           Error: element(s) not found
+           
+           Call log:
+             - Expect "toBeVisible" locator('.project-tree [data-project="ef788b4b-d01e-467b-b6b5-f1393654e2c1"]') with timeout 5000ms
+             - waiting for locator('.project-tree [data-project="ef788b4b-d01e-467b-b6b5-f1393654e2c1"]')
+           
+               at captureRawStack (E:\dev\codex\tessera_2\node_modules\.pnpm\playwright-core@1.63.0\node_modules\playwright-core\lib\coreBundle.js:8588:17)
+               at callMatcherAsStep (E:\dev\codex\tessera_2\node_modules\.pnpm\playwright@1.63.0\node_modules\playwright\lib\matchers\expect.js:13310:57)
+               at Object.toBeVisible (E:\dev\codex\tessera_2\node_modules\.pnpm\playwright@1.63.0\node_modules\playwright\lib\matchers\expect.js:13302:23)
+               at given (E:\dev\codex\tessera_2\tests\bdd\steps\project-journals.steps.ts:131:77)
+               at async ParityWorld.<anonymous> (E:\dev\codex\tessera_2\tests\bdd\steps\project-journals.steps.ts:353:112)
+  2) PJ60 First creation acknowledgement preserves the active editor # tests\bdd\features\project-journals.feature:442
+       Then the editor DOM, caret and latest document must remain intact # tests\bdd\steps\project-journals.steps.ts:353
+           Error: expect(received).toBe(expected) // Object.is equality
+           
+           Expected: "Al!pha beta"
+           Received: "Alpha beta!"
+           
+           Call Log:
+           - Timeout 5000ms exceeded while waiting on the predicate
+               at captureRawStack (E:\dev\codex\tessera_2\node_modules\.pnpm\playwright-core@1.63.0\node_modules\playwright-core\lib\coreBundle.js:8588:17)
+               at callMatcherAsStep (E:\dev\codex\tessera_2\node_modules\.pnpm\playwright@1.63.0\node_modules\playwright\lib\matchers\expect.js:13310:57)
+               at Object.toBe (E:\dev\codex\tessera_2\node_modules\.pnpm\playwright@1.63.0\node_modules\playwright\lib\matchers\expect.js:13302:23)
+               at ProjectJournalDriver.readyEvent (E:\dev\codex\tessera_2\tests\support\project-journal-ui.ts:100:103)
+               at then (E:\dev\codex\tessera_2\tests\bdd\steps\project-journals.steps.ts:341:261)
+               at async ParityWorld.<anonymous> (E:\dev\codex\tessera_2\tests\bdd\steps\project-journals.steps.ts:353:178)
+
+1 hook (1 passed)
+5 scenarios (3 passed, 2 failed)
+29 steps (23 passed, 4 skipped, 2 failed)
+0m 34.607s (0m 34.549s executing your code)
+[ELIFECYCLE] Command failed with exit code 1.
+ACTUAL_EXIT=1

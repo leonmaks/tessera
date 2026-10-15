@@ -1,0 +1,49 @@
+$ node --require ./scripts/windows-user-info-shim.cjs ./node_modules/@playwright/test/cli.js test tests/e2e/project-journals.spec.ts --grep 'PJ01 real ready' --retries=0
+(!) Your Vite config uses features that are unsupported by `configLoader: 'native'`, which is planned to become the default in a future major version of Vite:
+  - import "./scripts/editor-host" without a file extension (../../vite.config.ts:3:28). Add the file extension
+Set `VITE_CONFIG_NATIVE_IGNORE_WARNING=true` to suppress this warning.
+01:30:50 [vite] (client) Re-optimizing dependencies because vite config has changed
+
+Running 1 test using 1 worker
+
+(node:32236) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+(Use `node --trace-warnings ...` to show where the warning was created)
+  x  1 tests\e2e\project-journals.spec.ts:1:48 › PJ01 real ready empty catalog offers creation without a graph mutation (6.3s)
+
+
+  1) tests\e2e\project-journals.spec.ts:1:48 › PJ01 real ready empty catalog offers creation without a graph mutation 
+
+    Error: expect(locator).toBeVisible() failed
+
+    Locator: getByRole('button', { name: 'Создать проект', exact: true })
+    Expected: visible
+    Timeout: 5000ms
+    Error: element(s) not found
+
+    Call log:
+      - Expect "toBeVisible" getByRole('button', { name: 'Создать проект', exact: true }) with timeout 5000ms
+      - waiting for getByRole('button', { name: 'Создать проект', exact: true })
+
+
+      4 | test('PJ01 real ready empty catalog offers creation without a graph mutation', async ({ page }) => {
+      5 |   const d = new ProjectJournalDriver(page); const before = await d.snapshot(); await d.go('/projects');
+    > 6 |   await expect(page.getByRole('button', { name: 'Создать проект', exact: true })).toBeVisible();
+        |                                                                                   ^
+      7 |   await expect(page.locator('main')).not.toContainText('Раздел проектов пока недоступен');
+      8 |   expect(await d.snapshot()).toEqual(before);
+      9 | });
+        at E:\dev\codex\tessera_2\tests\e2e\project-journals.spec.ts:6:83
+
+    Error Context: test-results\project-journals-PJ01-real-dabd6-on-without-a-graph-mutation\error-context.md
+
+    attachment #2: trace (application/zip) ─────────────────────────────────────────────────────────
+    test-results\project-journals-PJ01-real-dabd6-on-without-a-graph-mutation\trace.zip
+    Usage:
+
+        pnpm exec playwright show-trace test-results\project-journals-PJ01-real-dabd6-on-without-a-graph-mutation\trace.zip
+
+    ────────────────────────────────────────────────────────────────────────────────────────────────
+
+  1 failed
+    tests\e2e\project-journals.spec.ts:1:48 › PJ01 real ready empty catalog offers creation without a graph mutation 
+[ELIFECYCLE] Command failed with exit code 1.

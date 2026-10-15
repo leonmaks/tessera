@@ -1,0 +1,14 @@
+$ node --require ./scripts/windows-user-info-shim.cjs ./node_modules/@playwright/test/cli.js test tests/e2e/project-capture.spec.ts --grep 'metadata input|held creation preserves' --retries=0
+(!) Your Vite config uses features that are unsupported by `configLoader: 'native'`, which is planned to become the default in a future major version of Vite:
+  - import "./scripts/editor-host" without a file extension (../../vite.config.ts:3:28). Add the file extension
+Set `VITE_CONFIG_NATIVE_IGNORE_WARNING=true` to suppress this warning.
+07:37:48 [vite] (client) Re-optimizing dependencies because vite config has changed
+
+Running 2 tests using 1 worker
+
+(node:23028) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+(Use `node --trace-warnings ...` to show where the warning was created)
+  ok 1 tests\e2e\project-capture.spec.ts:1:48 › metadata input without blur is recoverable in the same carrier after deliberate reload (1.8s)
+  ok 2 tests\e2e\project-capture.spec.ts:1:48 › PJ16/60 held creation preserves newest rich draft, exact editor DOM and interior caret (2.3s)
+
+  2 passed (6.1s)

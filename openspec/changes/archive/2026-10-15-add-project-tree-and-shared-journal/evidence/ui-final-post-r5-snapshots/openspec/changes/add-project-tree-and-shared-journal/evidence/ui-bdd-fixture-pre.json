@@ -1,0 +1,206 @@
+{
+  "gateStatus": "PASS",
+  "reviewKind": "supplemental-ui-bdd-fixture-repair-pre",
+  "reviewerContext": "fresh-read-only",
+  "reviewerModel": "GPT-6 (Codex, fresh read-only frontier model family; exact serving identifier unavailable)",
+  "implementationModel": "GPT-6 (Codex, frontier model family)",
+  "changeName": "add-project-tree-and-shared-journal",
+  "phase": "07",
+  "reviewSession": "/root/ui_bdd_fixture_review",
+  "reviewedAt": "2026-10-15T04:45:17.2055615Z",
+  "baselineCommit": "ff007f57ceb98d8781077014dafb220474541412",
+  "upstreamCommit": "be800f171172c259d4dd942346e4d247a0783738",
+  "primaryPreSha256": "68e92f1bb8d8abf39d3c82f8c79fc1ac13465057ba8e5473efe3b3f33323f93a",
+  "primaryPreReplaced": false,
+  "machineGateExecuted": false,
+  "behavioralAcceptance": false,
+  "archiveAllowed": false,
+  "nextPhaseAllowed": false,
+  "preconditions": [
+    "Fresh distinct read-only reviewer; no production/tests/control/prior-report edits; only own new review evidence and snapshots written.",
+    "Active phase07 IMPLEMENTATION primary PRE and recorded actual machine PRE PASS inspected.",
+    "AGENTS/roadmap/policies/control/baseline, active PJ53/PJ58 contract and canonical runtime contract inspected.",
+    "Original FAIL87/68/19 log and pre-fix source preserved; exactly15 arity failures independently counted.",
+    "Original feature copies byte-identical; complete unchanged/Then region byte-identical.",
+    "Session-local history confirmed against implementation and preexisting architecture; tested PJ53 When restart retained."
+  ],
+  "findings": [],
+  "allowedRepairScope": [
+    "Explicit0/1/2 Cucumber capture wrappers only",
+    "PJ58 Given waits for seeded row before malformed-reply interception",
+    "PJ53 Given reopens seeded persisted existing page before original whole-snapshot baseline"
+  ],
+  "acceptanceConditions": [
+    "Do not alter original Then assertions/features/seeds/timeouts/baseline or frozen previous-phase code.",
+    "Run complete unchanged UI BDD aggregate and required verification/parity; historical aggregate remains FAIL.",
+    "PJ39/PJ48 require bounded root-cause production repair under existing applicable UI PRE; this fixture review grants no production or public-contract change.",
+    "No phase transition, archive or next-phase authorization."
+  ],
+  "historicalAggregate": {
+    "status": "FAIL",
+    "scenarios": 87,
+    "passed": 68,
+    "failed": 19,
+    "steps": 504,
+    "passedSteps": 442,
+    "skippedSteps": 43,
+    "failedSteps": 19,
+    "arityFailures": 15
+  },
+  "reviewedArtifacts": [
+    {
+      "path": "openspec/changes/add-project-tree-and-shared-journal/evidence/ui-bdd-fixture-pre-snapshots/AGENTS.md",
+      "sourcePath": "AGENTS.md",
+      "sha256": "89d7cf8afbbe3541d4bb03373014855955a1717d8a89b2a483bc358a109d4201",
+      "bytes": 8972
+    },
+    {
+      "path": "openspec/changes/add-project-tree-and-shared-journal/evidence/ui-bdd-fixture-pre-snapshots/docs/IMPLEMENTATION-ROADMAP.md",
+      "sourcePath": "docs/IMPLEMENTATION-ROADMAP.md",
+      "sha256": "1451f2c6a954276c709307eadce77a0a63104c7aa51a4e5e01c7739949e13531",
+      "bytes": 5671
+    },
+    {
+      "path": "openspec/changes/add-project-tree-and-shared-journal/evidence/ui-bdd-fixture-pre-snapshots/docs/PHASE-QUALITY-GATES.md",
+      "sourcePath": "docs/PHASE-QUALITY-GATES.md",
+      "sha256": "c8a262c4fe0f153ccfc80c01e15dc755d1c7a38c843d761599a14d1488222aa2",
+      "bytes": 8418
+    },
+    {
+      "path": "openspec/changes/add-project-tree-and-shared-journal/evidence/ui-bdd-fixture-pre-snapshots/docs/workflow-models.md",
+      "sourcePath": "docs/workflow-models.md",
+      "sha256": "236481daa18004f2f7bdea7a4185f58b31c73b43439ac75abdae573645412dfb",
+      "bytes": 10337
+    },
+    {
+      "path": "openspec/changes/add-project-tree-and-shared-journal/evidence/ui-bdd-fixture-pre-snapshots/docs/phase-control/CURRENT_PHASE.md",
+      "sourcePath": "docs/phase-control/CURRENT_PHASE.md",
+      "sha256": "162ca433d07b79539a00f2345f263a53cde4c1d0f6646d13e9335a70ac46638e",
+      "bytes": 5946
+    },
+    {
+      "path": "openspec/changes/add-project-tree-and-shared-journal/evidence/ui-bdd-fixture-pre-snapshots/docs/ARCHITECTURE.md",
+      "sourcePath": "docs/ARCHITECTURE.md",
+      "sha256": "2a52c252d0b05e60a14972625ef8aaa82ce63b8eb22dd90335756ebd96207f4a",
+      "bytes": 8355
+    },
+    {
+      "path": "openspec/changes/add-project-tree-and-shared-journal/evidence/ui-bdd-fixture-pre-snapshots/upstream/baseline.json",
+      "sourcePath": "upstream/baseline.json",
+      "sha256": "59630cd9ee34ed05ba897a41c887c8d3f40ab08e0e33e05cb3c8e3331f44a4d8",
+      "bytes": 698
+    },
+    {
+      "path": "openspec/changes/add-project-tree-and-shared-journal/evidence/ui-bdd-fixture-pre-snapshots/openspec/specs/project-journal-runtime/spec.md",
+      "sourcePath": "openspec/specs/project-journal-runtime/spec.md",
+      "sha256": "734d0698e69d971eef562b92631447eb81d138f90baefbab4853a39bf2bd8abd",
+      "bytes": 8049
+    },
+    {
+      "path": "openspec/changes/add-project-tree-and-shared-journal/evidence/ui-bdd-fixture-pre-snapshots/openspec/changes/add-project-tree-and-shared-journal/design.md",
+      "sourcePath": "openspec/changes/add-project-tree-and-shared-journal/design.md",
+      "sha256": "9e6bdca97550d498b8ca7a706e3d0b5e073f0b79658f4d23b4771b1f5f5f1807",
+      "bytes": 43757
+    },
+    {
+      "path": "openspec/changes/add-project-tree-and-shared-journal/evidence/ui-bdd-fixture-pre-snapshots/openspec/changes/add-project-tree-and-shared-journal/specs/project-journals/spec.md",
+      "sourcePath": "openspec/changes/add-project-tree-and-shared-journal/specs/project-journals/spec.md",
+      "sha256": "faf76f5d24e701cd0a454385481cb299871f99a7c8aef79aacd043a646967d78",
+      "bytes": 30273
+    },
+    {
+      "path": "openspec/changes/add-project-tree-and-shared-journal/evidence/ui-bdd-fixture-pre-snapshots/tests/bdd/steps/project-journals.steps.ts",
+      "sourcePath": "tests/bdd/steps/project-journals.steps.ts",
+      "sha256": "7d44d9b30aeb235c0222a9e689402d9e3e299f01b658999ad483453a73781123",
+      "bytes": 49473
+    },
+    {
+      "path": "openspec/changes/add-project-tree-and-shared-journal/evidence/ui-bdd-fixture-pre-snapshots/tests/bdd/features/project-journals.feature",
+      "sourcePath": "tests/bdd/features/project-journals.feature",
+      "sha256": "4ce44ae6ade1af0099edfe7790fb6a46a2cdbaad41193731edf6e1fb116b1fa9",
+      "bytes": 20618
+    },
+    {
+      "path": "openspec/changes/add-project-tree-and-shared-journal/evidence/ui-bdd-fixture-pre-snapshots/tests/support/project-journal-ui.ts",
+      "sourcePath": "tests/support/project-journal-ui.ts",
+      "sha256": "b063fa9005dc9077eba23c3d608728bb5014d1e5a4a5e496ac226386ce67d121",
+      "bytes": 12997
+    },
+    {
+      "path": "openspec/changes/add-project-tree-and-shared-journal/evidence/ui-bdd-fixture-pre-snapshots/packages/graph-worker/src/editor-runtime.ts",
+      "sourcePath": "packages/graph-worker/src/editor-runtime.ts",
+      "sha256": "ec8f01fb0d5dd78cb8316e93009fd7e131f8a421001a7ebe64bf20b9168bf22d",
+      "bytes": 576
+    },
+    {
+      "path": "openspec/changes/add-project-tree-and-shared-journal/evidence/ui-bdd-fixture-pre-snapshots/packages/graph-worker/src/portable-editor-runtime.ts",
+      "sourcePath": "packages/graph-worker/src/portable-editor-runtime.ts",
+      "sha256": "4f7f9fb4d632e55b17002ff6c6abfcca71bac9d2e7e648c54e16868519e43f43",
+      "bytes": 16519
+    },
+    {
+      "path": "openspec/changes/add-project-tree-and-shared-journal/evidence/ui-bdd-fixture-pre-snapshots/packages/outliner/src/index.ts",
+      "sourcePath": "packages/outliner/src/index.ts",
+      "sha256": "680fe34451210ce36acbcd21a6017a82a9687a2b407da1f0ab6c3a9986a8ef11",
+      "bytes": 37923
+    },
+    {
+      "path": "openspec/changes/add-project-tree-and-shared-journal/evidence/ui-bdd-fixture-pre-snapshots/openspec/changes/add-project-tree-and-shared-journal/evidence/ui-bdd-binding-fixture-repair.md",
+      "sourcePath": "openspec/changes/add-project-tree-and-shared-journal/evidence/ui-bdd-binding-fixture-repair.md",
+      "sha256": "bc8b2852b75df559a55111593ba060200c189157b4c02b496c158c70dc5aedba",
+      "bytes": 1886
+    },
+    {
+      "path": "openspec/changes/add-project-tree-and-shared-journal/evidence/ui-bdd-fixture-pre-snapshots/openspec/changes/add-project-tree-and-shared-journal/evidence/ui-bdd-bindings-before-fixes.ts",
+      "sourcePath": "openspec/changes/add-project-tree-and-shared-journal/evidence/ui-bdd-bindings-before-fixes.ts",
+      "sha256": "bc714804d466d624d4add7cd09265d2569b6b26cc28f1127314dc060083dc16d",
+      "bytes": 48926
+    },
+    {
+      "path": "openspec/changes/add-project-tree-and-shared-journal/evidence/ui-bdd-fixture-pre-snapshots/openspec/changes/add-project-tree-and-shared-journal/evidence/ui-full-bdd-first.log",
+      "sourcePath": "openspec/changes/add-project-tree-and-shared-journal/evidence/ui-full-bdd-first.log",
+      "sha256": "300f65963306f6db20014e83c827a5525027b917c842ea753139b028de269422",
+      "bytes": 9691
+    },
+    {
+      "path": "openspec/changes/add-project-tree-and-shared-journal/evidence/ui-bdd-fixture-pre-snapshots/openspec/changes/add-project-tree-and-shared-journal/evidence/pre-implementation-gate.json",
+      "sourcePath": "openspec/changes/add-project-tree-and-shared-journal/evidence/pre-implementation-gate.json",
+      "sha256": "68e92f1bb8d8abf39d3c82f8c79fc1ac13465057ba8e5473efe3b3f33323f93a",
+      "bytes": 999554
+    },
+    {
+      "path": "openspec/changes/add-project-tree-and-shared-journal/evidence/ui-bdd-fixture-pre-snapshots/openspec/changes/add-project-tree-and-shared-journal/evidence/ui-return-machine-pre.log",
+      "sourcePath": "openspec/changes/add-project-tree-and-shared-journal/evidence/ui-return-machine-pre.log",
+      "sha256": "b726c7a3a3b185c3fd2b3951a9ebc85a9c0aa2d4c8573717a7705e2a867c7fdf",
+      "bytes": 64
+    },
+    {
+      "path": "openspec/changes/add-project-tree-and-shared-journal/evidence/ui-bdd-fixture-pre-snapshots/openspec/changes/add-project-tree-and-shared-journal/evidence/ui-original-sources/tests/bdd/features/project-journals.feature",
+      "sourcePath": "openspec/changes/add-project-tree-and-shared-journal/evidence/ui-original-sources/tests/bdd/features/project-journals.feature",
+      "sha256": "4ce44ae6ade1af0099edfe7790fb6a46a2cdbaad41193731edf6e1fb116b1fa9",
+      "bytes": 20618
+    },
+    {
+      "path": "openspec/changes/add-project-tree-and-shared-journal/evidence/ui-bdd-fixture-pre-snapshots/openspec/changes/add-project-tree-and-shared-journal/bdd/project-journals.feature",
+      "sourcePath": "openspec/changes/add-project-tree-and-shared-journal/bdd/project-journals.feature",
+      "sha256": "4ce44ae6ade1af0099edfe7790fb6a46a2cdbaad41193731edf6e1fb116b1fa9",
+      "bytes": 20618
+    },
+    {
+      "path": "openspec/changes/add-project-tree-and-shared-journal/evidence/ui-bdd-fixture-pre-snapshots/openspec/changes/add-project-tree-and-shared-journal/evidence/frozen-plan/bdd/project-journals.feature",
+      "sourcePath": "openspec/changes/add-project-tree-and-shared-journal/evidence/frozen-plan/bdd/project-journals.feature",
+      "sha256": "4ce44ae6ade1af0099edfe7790fb6a46a2cdbaad41193731edf6e1fb116b1fa9",
+      "bytes": 20618
+    },
+    {
+      "path": "openspec/changes/add-project-tree-and-shared-journal/evidence/ui-bdd-fixture-pre-snapshots/openspec/changes/add-project-tree-and-shared-journal/evidence/ui-pre-reload-snapshots/docs/ARCHITECTURE.md",
+      "sourcePath": "openspec/changes/add-project-tree-and-shared-journal/evidence/ui-pre-reload-snapshots/docs/ARCHITECTURE.md",
+      "sha256": "2a52c252d0b05e60a14972625ef8aaa82ce63b8eb22dd90335756ebd96207f4a",
+      "bytes": 8355
+    }
+  ],
+  "report": {
+    "path": "openspec/changes/add-project-tree-and-shared-journal/evidence/ui-bdd-fixture-pre-review.md",
+    "sha256": "7ff37874b9299b01216398976ad8f05461d20d449298760c0b215d16f196c89d"
+  }
+}

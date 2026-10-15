@@ -1,0 +1,55 @@
+[
+  {
+    "priorArtifactCount": 129,
+    "changedPriorArtifacts": [
+      "tests/unit/browser-graph-adapter.test.ts"
+    ],
+    "reason": "One reviewed new adapter fixture primitive repaired; every other prior fingerprint preserved."
+  },
+  {
+    "manifest": "prerequisite-preservation.json",
+    "entries": 302,
+    "mismatches": []
+  },
+  {
+    "manifest": "handoff-original-sources.json",
+    "entries": 17,
+    "originalSnapshotMismatches": [],
+    "changedLive": [
+      "packages/graph-db/src/index.ts",
+      "packages/graph-db/package.json"
+    ],
+    "reason": "Only previously PRE-admitted Node binding and additive exports differ; all original snapshots preserved."
+  },
+  {
+    "initialFailStatus": "FAIL",
+    "initialSnapshots": 48,
+    "changedInitialSnapshots": []
+  },
+  {
+    "fixtureOnlyChange": "fact.set -> fact.replace in simulated post-adoption title edit",
+    "allAssertionsBytePreserved": true
+  },
+  {
+    "originalFeatureByteExact": true,
+    "declarations": 60,
+    "examples": 71,
+    "PJ18AssertionsPreservedByUnchangedPriorFingerprints": true
+  },
+  {
+    "head": "ff007f57ceb98d8781077014dafb220474541412",
+    "controlPlanning": true,
+    "nextPhaseAllowed": false,
+    "archiveAllowed": false,
+    "furtherProductionAbsent": [
+      "packages/domain/src/workspace-protocol.ts",
+      "packages/graph-worker/src/portable-editor-runtime.ts",
+      "packages/graph-worker/src/browser-editor-runtime.ts",
+      "packages/graph-worker/src/project-journal-runtime.ts",
+      "packages/graph-worker/src/workspace-queries.ts",
+      "packages/graph-worker/src/workspace-order.ts",
+      "packages/graph-client/src/workspace-context.ts",
+      "apps/web/src/capture-intents.ts"
+    ]
+  }
+]

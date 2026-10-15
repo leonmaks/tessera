@@ -1,0 +1,15 @@
+$ node --require ./scripts/windows-user-info-shim.cjs ./node_modules/@playwright/test/cli.js test tests/e2e/event-card.spec.ts tests/e2e/project-routes.spec.ts --grep 'promotion drains|move drains|inline topic creation follows|rejected body save' --retries=0
+(!) Your Vite config uses features that are unsupported by `configLoader: 'native'`, which is planned to become the default in a future major version of Vite:
+  - import "./scripts/editor-host" without a file extension (../../vite.config.ts:3:28). Add the file extension
+Set `VITE_CONFIG_NATIVE_IGNORE_WARNING=true` to suppress this warning.
+
+Running 4 tests using 1 worker
+
+(node:27472) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+(Use `node --trace-warnings ...` to show where the warning was created)
+  ok 1 tests\e2e\event-card.spec.ts:1:48 › inline topic creation follows a held notes save and keeps the same body and card (1.9s)
+  ok 2 tests\e2e\event-card.spec.ts:1:48 › note promotion drains pending notes before adding meeting semantics without a false stale conflict (1.2s)
+  ok 3 tests\e2e\event-card.spec.ts:1:48 › scoped unlink waits for a rejected body save and explicit retry completes the original intent (1.6s)
+  ok 4 tests\e2e\project-routes.spec.ts:1:48 › project move drains its pending canonical description before changing the hierarchy (1.2s)
+
+  4 passed (7.7s)

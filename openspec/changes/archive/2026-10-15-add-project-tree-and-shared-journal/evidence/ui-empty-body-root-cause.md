@@ -1,0 +1,7 @@
+# PJ48 root cause after two full aggregate failures
+
+No worker or assertion changes. Isolated original PJ48 passed twice, but both complete runs failed. A ten-context exact edit/fill-empty/Escape loop reproduced failure at second context; a trace run reproduced at fourth. Logs and scripts ui-empty-body-loop-diagnostic/trace are retained; no timing tolerance or sleeps inserted into the operation sequence.
+
+At failing Escape, both actual DOM and PM JSON still contain the original text. No settle request was sent, no graph rejection occurred. Trace shows Playwright's real empty fill selects the DOM then sends Delete; TipTap handleDelete dispatches using an old collapsed PM selection before DOMObserver reads the new DOM range. Delete is consumed without clearing the selected text. Escape correctly sees nonempty text and leaves it. Successful iterations show empty PM paragraph by Delete keyup. Thus this is another native DOM/PM selection timing boundary, not event deletion protection or graph persistence.
+
+Bounded repair: in RichBlock capture-phase before a content-mutating key reaches TipTap, synchronize the actual in-editor DOM anchor/head into the existing PM selection command when they differ and fit current document bounds. Keep native input/content handling, semantic settle/worker rules, selection identities, timeouts and assertions unchanged. This also preserves native selected text before deletion/typing immediately after activation. Retained selection/caret/editor suites and original PJ48 remain mandatory.

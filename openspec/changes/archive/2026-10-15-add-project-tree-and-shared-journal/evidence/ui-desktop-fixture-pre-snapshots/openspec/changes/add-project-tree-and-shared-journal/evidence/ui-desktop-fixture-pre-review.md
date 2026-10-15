@@ -1,0 +1,21 @@
+# Fresh focused desktop fixture PRE — PASS
+
+Reviewer: GPT-6 (Codex, fresh read-only frontier model family; exact serving identifier unavailable). Review session: `/root/ui_desktop_fixture_pre`. This is a supplemental fixture review for phase 07, `add-project-tree-and-shared-journal`. It does not approve production, replace primary PRE, execute a machine gate, establish behavioral acceptance, or permit archive/next phase.
+
+The reviewed candidate was already present when this review began. The reviewer changed no production, test, planning, control, baseline, prior report or gate file, and ran no application, native acceptance suite or delegation. Only this new review and its JSON/snapshots were written.
+
+## Evidence and decision
+
+The preserved first complete desktop result remains **FAIL: 31 tests, 27 passed, 4 failed, plus 3 teardown errors**. All three project-journal trace ZIPs independently show launch, first-window acquisition, and immediate `page.goto` (`tessera://app/journal` twice, `tessera://app/projects` once). Each navigation fails at its unchanged 30-second timeout; the subsequent cleanup evaluate never completes. No capture, metadata edit, project creation, reload, restart or close-handshake action is reached. This supports a startup-Given race rather than a failed feature assertion in those three tests. The frozen desktop source awaits its own initial `loadURL`; its startup catch can show a modal if navigation aborts that load. The traces do not independently prove the modal cause, so that remains a source-supported explanation.
+
+`launchReadyProjectDesktop` launches Electron with the identical executable and profile environment, obtains its actual first window, waits for the existing visible `.topbar`, and returns the same application. Each of the three new fixtures uses that helper for initial launch and restart. This matches the existing real BDD desktop fixture, which waits for `.topbar` before returning its driver. The retained full BDD log reports 87/87 scenarios and 504/504 steps; the feature contains all eight PJ37 examples, including four desktop routes. This is corroborating historical evidence, not a fresh native candidate result.
+
+The source comparison removes only the helper and substitutes the three launch expressions in the preserved old fixture. After normalizing line endings, the entire remaining source is exactly equal (6,444 characters): every original route, literal UUID path construction, reload/restart operation, profile, held-request gate, close/isEnabled/window-count assertion, latest-text assertion, metadata/body/UUID snapshot assertion and cleanup body is preserved. There are no added sleeps, retries, timeout changes, forged readiness, ignored readiness failures or assertion deletions.
+
+The fourth failure, the original cleared-block/day desktop assertion (expected two blocks, observed one), is a real UI regression and remains a hard stop. This fixture verdict neither classifies it as setup nor approves its production repair. Any repair remains subject to the current primary PRE (`68e92f1bb8d8abf39d3c82f8c79fc1ac13465057ba8e5473efe3b3f33323f93a`) and the unchanged old assertion.
+
+## Admitted scope and conditions
+
+PASS applies only to the exact helper addition and three launch-expression replacements in `tests/desktop/project-journals.spec.ts`. The operating contract, quality/model policy, roadmap, current control, pinned baseline, UI handoff/implementation/return contracts, PJ16/PJ33/PJ37 specification and runtime/editor/desktop contracts were inspected. Closed runtime, Electron main, client/session/domain and predecessor fixtures remain outside this fixture repair.
+
+Root must independently verify the non-empty snapshot fingerprints and exact candidate hash before fresh rebuilt native execution. All three fixture bodies must actually execute, including restart and held metadata/capture close checks. The complete retained desktop suite, the real cleared-block/day regression, required broader UI acceptance/parity/verification and fresh POST/machine POST remain mandatory. The historical FAIL log/traces and old source must remain unchanged; this PASS must never relabel them or count unexecuted feature actions as passed.

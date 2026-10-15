@@ -1,0 +1,158 @@
+$ node --require ./scripts/windows-user-info-shim.cjs ./node_modules/@playwright/test/cli.js test tests/e2e/event-card.spec.ts tests/e2e/project-journals.spec.ts --grep 'canonical field|stored ordinary|tree groups|initial empty' --retries=0
+(!) Your Vite config uses features that are unsupported by `configLoader: 'native'`, which is planned to become the default in a future major version of Vite:
+  - import "./scripts/editor-host" without a file extension (../../vite.config.ts:3:28). Add the file extension
+Set `VITE_CONFIG_NATIVE_IGNORE_WARNING=true` to suppress this warning.
+07:43:48 [vite] (client) Re-optimizing dependencies because vite config has changed
+
+Running 4 tests using 1 worker
+
+(node:26236) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+(Use `node --trace-warnings ...` to show where the warning was created)
+  x  1 tests\e2e\event-card.spec.ts:1:48 › canonical field structural keys insert a first child when the body already has descendants (5.6s)
+(node:25156) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+(Use `node --trace-warnings ...` to show where the warning was created)
+  x  2 tests\e2e\event-card.spec.ts:1:48 › Knowledge shows the stored ordinary title verbatim while the card retains display title (6.3s)
+(node:8160) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+(Use `node --trace-warnings ...` to show where the warning was created)
+  x  3 tests\e2e\project-journals.spec.ts:1:48 › project tree groups shared task references by their distinct journal dates (6.3s)
+(node:9124) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+(Use `node --trace-warnings ...` to show where the warning was created)
+  x  4 tests\e2e\project-journals.spec.ts:1:48 › general journal with canonical events does not show the initial empty-state invitation (6.2s)
+
+
+  1) tests\e2e\event-card.spec.ts:1:48 › canonical field structural keys insert a first child when the body already has descendants 
+
+    Error: expect(received).toBe(expected) // Object.is equality
+
+    Expected: 2
+    Received: 1
+
+    Call Log:
+    - Timeout 5000ms exceeded while waiting on the predicate
+
+       6 |   const child = (await d.legacy({kind:'block.insert',parent:e.body,content:'Потомок'})).focus!;
+       7 |   await d.go(`/events/${e.uuid}`); const editor = await d.edit(e.body,'Родитель'); await editor.press('Control+Shift+ArrowDown');
+    >  8 |   await expect.poll(async () => (await d.snapshot()).blocks.filter(b => b.parent === e.body).length).toBe(2);
+         |                                                                                                      ^
+       9 |   expect((await d.snapshot()).blocks.find(b => b.uuid === child)?.parent).toBe(e.body);
+      10 | });
+      11 |
+        at E:\dev\codex\tessera_2\tests\e2e\event-card.spec.ts:8:102
+
+    Error Context: test-results\event-card-canonical-field-ffd3d-ody-already-has-descendants\error-context.md
+
+    attachment #2: trace (application/zip) ─────────────────────────────────────────────────────────
+    test-results\event-card-canonical-field-ffd3d-ody-already-has-descendants\trace.zip
+    Usage:
+
+        pnpm exec playwright show-trace test-results\event-card-canonical-field-ffd3d-ody-already-has-descendants\trace.zip
+
+    ────────────────────────────────────────────────────────────────────────────────────────────────
+
+  2) tests\e2e\event-card.spec.ts:1:48 › Knowledge shows the stored ordinary title verbatim while the card retains display title 
+
+    Error: expect(locator).toHaveText(expected) failed
+
+    Locator: locator('main [data-canonical-title]')
+    Expected: "Заметка (3)"
+    Timeout: 5000ms
+    Error: element(s) not found
+
+    Call log:
+      - Expect "toHaveText" locator('main [data-canonical-title]') with timeout 5000ms
+      - waiting for locator('main [data-canonical-title]')
+
+
+      13 |   const d = new ProjectJournalDriver(page); await d.capture(); const e = await d.capture(); const stored=(await d.snapshot()).pages.find(p=>p.uuid===e.uuid)!.content;
+      14 |   expect(stored).not.toBe((await d.event(e.uuid)).displayTitle);
+    > 15 |   await d.go(`/pages/${e.uuid}`); await expect(page.locator('main [data-canonical-title]')).toHaveText(stored);
+         |                                                                                             ^
+      16 |   await expect(page.getByRole('textbox',{name:'Название события',exact:true})).toHaveValue('Заметка');
+      17 | });
+      18 | test('PJ29/30/31 universal fields share canonical Minutes and use reference labels', async ({ page }) => {
+        at E:\dev\codex\tessera_2\tests\e2e\event-card.spec.ts:15:93
+
+    Error Context: test-results\event-card-Knowledge-shows-ed041--card-retains-display-title\error-context.md
+
+    attachment #2: trace (application/zip) ─────────────────────────────────────────────────────────
+    test-results\event-card-Knowledge-shows-ed041--card-retains-display-title\trace.zip
+    Usage:
+
+        pnpm exec playwright show-trace test-results\event-card-Knowledge-shows-ed041--card-retains-display-title\trace.zip
+
+    ────────────────────────────────────────────────────────────────────────────────────────────────
+
+  3) tests\e2e\project-journals.spec.ts:1:48 › project tree groups shared task references by their distinct journal dates 
+
+    Error: expect(locator).toBeVisible() failed
+
+    Locator: locator('.project-tree [data-journal-date="2031-03-19"] [data-event-reference="5dce1d01-172c-49ad-b018-35b9fc0b4240"]')
+    Expected: visible
+    Timeout: 5000ms
+    Error: element(s) not found
+
+    Call log:
+      - Expect "toBeVisible" locator('.project-tree [data-journal-date="2031-03-19"] [data-event-reference="5dce1d01-172c-49ad-b018-35b9fc0b4240"]') with timeout 5000ms
+      - waiting for locator('.project-tree [data-journal-date="2031-03-19"] [data-event-reference="5dce1d01-172c-49ad-b018-35b9fc0b4240"]')
+
+
+       6 |   await d.semantic({kind:'event.task-set',uuid:e.uuid,deadline:'2031-03-25'});const before=await d.snapshot();
+       7 |   await d.go(`/projects/${p}/journal`);
+    >  8 |   for(const date of [D,'2031-03-25'])await expect(page.locator(`.project-tree [data-journal-date="${date}"] [data-event-reference="${e.uuid}"]`)).toBeVisible();
+         |                                                                                                                                                   ^
+       9 |   expect(await d.snapshot()).toEqual(before);
+      10 | });
+      11 |
+        at E:\dev\codex\tessera_2\tests\e2e\project-journals.spec.ts:8:147
+
+    Error Context: test-results\project-journals-project-t-99b68-heir-distinct-journal-dates\error-context.md
+
+    attachment #2: trace (application/zip) ─────────────────────────────────────────────────────────
+    test-results\project-journals-project-t-99b68-heir-distinct-journal-dates\trace.zip
+    Usage:
+
+        pnpm exec playwright show-trace test-results\project-journals-project-t-99b68-heir-distinct-journal-dates\trace.zip
+
+    ────────────────────────────────────────────────────────────────────────────────────────────────
+
+  4) tests\e2e\project-journals.spec.ts:1:48 › general journal with canonical events does not show the initial empty-state invitation 
+
+    Error: expect(locator).toHaveCount(expected) failed
+
+    Locator:  locator('main .empty')
+    Expected: 0
+    Received: 1
+    Timeout:  5000ms
+
+    Call log:
+      - Expect "toHaveCount" locator('main .empty') with timeout 5000ms
+      - waiting for locator('main .empty')
+        14 × locator resolved to 1 element
+           - unexpected value "1"
+
+
+      12 | test('general journal with canonical events does not show the initial empty-state invitation', async ({ page }) => {
+      13 |   const d = new ProjectJournalDriver(page); const e=await d.capture();await d.go('/journal');await expect(d.row(e.uuid)).toBeVisible();
+    > 14 |   await expect(page.locator('main .empty')).toHaveCount(0);
+         |                                             ^
+      15 | });
+      16 |
+      17 | test('PJ01 real ready empty catalog offers creation without a graph mutation', async ({ page }) => {
+        at E:\dev\codex\tessera_2\tests\e2e\project-journals.spec.ts:14:45
+
+    Error Context: test-results\project-journals-general-j-f2d98-tial-empty-state-invitation\error-context.md
+
+    attachment #2: trace (application/zip) ─────────────────────────────────────────────────────────
+    test-results\project-journals-general-j-f2d98-tial-empty-state-invitation\trace.zip
+    Usage:
+
+        pnpm exec playwright show-trace test-results\project-journals-general-j-f2d98-tial-empty-state-invitation\trace.zip
+
+    ────────────────────────────────────────────────────────────────────────────────────────────────
+
+  4 failed
+    tests\e2e\event-card.spec.ts:1:48 › canonical field structural keys insert a first child when the body already has descendants 
+    tests\e2e\event-card.spec.ts:1:48 › Knowledge shows the stored ordinary title verbatim while the card retains display title 
+    tests\e2e\project-journals.spec.ts:1:48 › project tree groups shared task references by their distinct journal dates 
+    tests\e2e\project-journals.spec.ts:1:48 › general journal with canonical events does not show the initial empty-state invitation 
+[ELIFECYCLE] Command failed with exit code 1.

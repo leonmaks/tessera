@@ -1,0 +1,23 @@
+$ node --require ./scripts/windows-user-info-shim.cjs ./node_modules/vitest/vitest.mjs run tests/unit/editor-runtime.test.ts tests/unit/journal-runtime.test.ts tests/unit/editor-worker.test.ts tests/unit/desktop-host.test.ts
+
+ RUN  v5.0.4 E:/dev/codex/tessera_2
+
+ ❯ tests/unit/editor-worker.test.ts (1 test | 1 failed) 94ms
+   × reopens acknowledged data after terminating and restarting the actual Node worker 92ms
+
+⎯⎯⎯⎯⎯⎯⎯ Failed Tests 1 ⎯⎯⎯⎯⎯⎯⎯
+
+ FAIL  tests/unit/editor-worker.test.ts > reopens acknowledged data after terminating and restarting the actual Node worker
+SystemError: A system error occurred: uv_os_get_passwd returned ENOMEM (not enough memory)
+ ❯ node_modules/.pnpm/tsx@4.23.15/node_modules/tsx/dist/temporary-directory-Du7LpLp9.mjs:1:659
+ ❯ [eval1]:1:22
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/1]⎯
+
+
+ Test Files  1 failed | 3 passed (4)
+      Tests  1 failed | 33 passed (34)
+   Start at  23:35:24
+   Duration  2.69s (tests 78%, import 14%, transform 8%, worker 1%)
+
+[ELIFECYCLE] Test failed. See above for more details.

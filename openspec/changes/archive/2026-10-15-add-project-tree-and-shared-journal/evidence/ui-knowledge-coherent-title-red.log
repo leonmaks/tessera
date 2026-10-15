@@ -1,0 +1,50 @@
+$ node --require ./scripts/windows-user-info-shim.cjs ./node_modules/@playwright/test/cli.js test tests/e2e/event-card.spec.ts --grep 'stored ordinary title' --retries=0
+(!) Your Vite config uses features that are unsupported by `configLoader: 'native'`, which is planned to become the default in a future major version of Vite:
+  - import "./scripts/editor-host" without a file extension (../../vite.config.ts:3:28). Add the file extension
+Set `VITE_CONFIG_NATIVE_IGNORE_WARNING=true` to suppress this warning.
+
+Running 1 test using 1 worker
+
+(node:4820) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+(Use `node --trace-warnings ...` to show where the warning was created)
+  x  1 tests\e2e\event-card.spec.ts:1:48 › Knowledge shows the stored ordinary title verbatim while the card retains display title (8.5s)
+
+
+  1) tests\e2e\event-card.spec.ts:1:48 › Knowledge shows the stored ordinary title verbatim while the card retains display title 
+
+    Error: expect(locator).toHaveText(expected) failed
+
+    Locator:  locator('main [data-canonical-title]')
+    Expected: "Заметка (2)"
+    Received: "Внешнее название 1792044085076"
+    Timeout:  5000ms
+
+    Call log:
+      - Expect "toHaveText" locator('main [data-canonical-title]') with timeout 5000ms
+      - waiting for locator('main [data-canonical-title]')
+        14 × locator resolved to <h1 data-canonical-title="true" class="page-title page-title--static">Внешнее название 1792044085076</h1>
+           - unexpected value "Внешнее название 1792044085076"
+
+
+      71 |   try{
+      72 |     const displayTitle=`Внешнее название ${Date.now()}`;await d.semantic({kind:'event.rename',uuid:e.uuid,displayTitle});await expect.poll(gate.entered).toBe(true);
+    > 73 |     await expect(page.locator('main [data-canonical-title]')).toHaveText(stored);await expect(page.getByRole('textbox',{name:'Название события',exact:true})).toHaveValue('Заметка');
+         |                                                               ^
+      74 |     gate.release();await expect(page.locator('main [data-canonical-title]')).toHaveText(displayTitle);await expect(page.getByRole('textbox',{name:'Название события',exact:true})).toHaveValue(displayTitle);
+      75 |   }finally{await gate.dispose();}
+      76 | });
+        at E:\dev\codex\tessera_2\tests\e2e\event-card.spec.ts:73:63
+
+    Error Context: test-results\event-card-Knowledge-shows-ed041--card-retains-display-title\error-context.md
+
+    attachment #2: trace (application/zip) ─────────────────────────────────────────────────────────
+    test-results\event-card-Knowledge-shows-ed041--card-retains-display-title\trace.zip
+    Usage:
+
+        pnpm exec playwright show-trace test-results\event-card-Knowledge-shows-ed041--card-retains-display-title\trace.zip
+
+    ────────────────────────────────────────────────────────────────────────────────────────────────
+
+  1 failed
+    tests\e2e\event-card.spec.ts:1:48 › Knowledge shows the stored ordinary title verbatim while the card retains display title 
+[ELIFECYCLE] Command failed with exit code 1.

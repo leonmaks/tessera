@@ -4,7 +4,7 @@ import { createRoot } from 'react-dom/client';
 import { createEditorClient } from '@tessera-ts/graph-client';
 import type { EditorCommand, EditorReply, EditorSnapshot } from '@tessera-ts/graph-client';
 import { RichBlockEditor, type RichEditorInstance } from '@tessera-ts/editor-ui';
-import { documentToPlainText, hrefFor, parseRoute, plainTextToDocument, richDocumentSchema } from '@tessera-ts/domain';
+import { asUUID, documentToPlainText, hrefFor, parseRoute, parseWorkspaceRequest, plainTextToDocument, richDocumentSchema, stableJson } from '@tessera-ts/domain';
 import type { AppRoute, RichBlockNode, RichInlineNode } from '@tessera-ts/domain';
 import { createAutosaveScheduler } from './autosave.js';
 import { canonicalizeEditorDocument } from './draft-boundary.js';
@@ -27,6 +27,14 @@ import { RichReadonlyView } from './rich-readonly-view.js';
 import { DEFAULT_JOURNAL_DATE_FORMAT, JOURNAL_DATE_FORMATS, formatJournalDate, isJournalDateFormat } from './journal-date-format.js';
 import type { JournalDateFormat } from './journal-date-format.js';
 import './style.css';
+import { createProjectProvider } from './project-provider.js';
+import type { EventMetadata, ProjectFrame } from './project-provider.js';
+import { ProjectTree, ProjectCatalog, ProjectOverview } from './project-tree.js';
+import { JournalControls, ProjectJournal, EventRow } from './project-journal.js';
+import { EventCard } from './event-card.js';
+import { createProjectCapture } from './project-capture.js';
+import { defaultJournalFilters, readProjectJournalView, persistProjectJournalView } from './project-journal-view-state.js';
+import type { JournalFilters, ProjectJournalViewState } from './project-journal-view-state.js';
 
 const client = createEditorClient();
 type Block = EditorSnapshot['blocks'][number];
@@ -97,7 +105,7 @@ function App({ providers = {} }: { providers?: Readonly<Partial<Record<SectionId
   const composing = useRef(false);
   const compositionDone = useRef<(() => void)[]>([]);
   const captureEditor = useRef<(() => { uuid: string; document: unknown }) | undefined>(undefined);
-  const navigationHooks = useRef({ leave: async () => {}, commit: (_target: string) => {}, error: (_error: unknown) => {} });
+  const navigationHooks = useRef({ leave: async (_mode?: 'close') => {}, commit: (_target: string) => {}, error: (_error: unknown) => {} });
   const [ready, setReady] = useState(false);
   const [error, setError] = useState('');
   const [busy, setBusy] = useState(false);
@@ -150,6 +158,82 @@ function App({ providers = {} }: { providers?: Readonly<Partial<Record<SectionId
   // Mount-time listeners must reach the CURRENT render's session writers, never a stale closure.
   const sessionKick = useRef<() => void>(() => {});
   const sessionFlushNow = useRef<() => void>(() => {});
+  const [, updateFeature] = useState(0);
+  const identity = useRef<{ graphId: string } | undefined>(undefined);
+  const recoveryOnly = useRef(new Set<string>());
+  const storageFailure = useRef('');
+  const [storageError, setStorageError] = useState('');
+  const projectPreferences = useRef<ProjectJournalViewState | undefined>(undefined);
+  const provider = useRef(createProjectProvider(client));
+  const projectState = useSyncExternalStore(provider.current.subscribe, provider.current.snapshot);
+  const semanticBases = useRef(new Map<string, Record<string, unknown>>());
+  const acknowledgedMetadata = useRef(new Map<string, { observed: string[]; value: unknown }>());
+  const semanticCompletions = useRef(new Map<string,()=>void>());
+  const captures = useRef(createProjectCapture({
+    identity: () => identity.current ? { ...identity.current, revision: client.snapshot().revision } : undefined,
+    execute: request => client.executeWorkspace(request), refresh: async () => { await client.reload(); },
+    persist: () => sessionFlushNow.current(), changed: () => { updateFeature(value => value + 1); setDirtyCount(pending.current.size); },
+    error: value => { setError(describeSaveError(String(value))); failedSave.current = true; sessionFlushNow.current(); },
+    recoverBody: uuid => { recoveryOnly.current.add(uuid); updateFeature(value => value + 1); },
+    prepare: async request => {
+      const base = semanticBases.current.get(request.operationId);
+      if (['event.create','project.create','event.promote-block'].includes(request.command.kind)) return request;
+      const value = request.command.kind.startsWith('project.')
+        ? await client.workspaceQuery('workspace.projects.tree', { graphId: request.graphId })
+        : await client.workspaceQuery('workspace.event', { graphId: request.graphId, uuid: request.command.uuid });
+      const entity = 'nodes' in value ? value.nodes.find(node=>node.uuid===request.command.uuid) : 'event' in value ? value.event : undefined;
+      if (!entity) throw new Error('RECOVERY_ONLY_OWNER_MISSING: Объект удалён. Изменение доступно для копирования.');
+      // This command creates one new UUID and adds its relation; it replaces no observed value.
+      // Resolve its revision after the body drain, preserving the frozen operation and payload.
+      if(request.command.kind==='event.create-topic')return request.expectedRevision===value.revision?request:parseWorkspaceRequest({...request,expectedRevision:value.revision});
+      if (!base) return request;
+      for (const [key, expected] of Object.entries(base)) {
+        const current = request.command.kind === 'event.task-set' && 'task' in entity ? Reflect.get(entity.task ?? {}, key) : Reflect.get(entity, key);
+        if (stableJson(expected ?? null) !== stableJson(current ?? null)) {
+          const own = acknowledgedMetadata.current.get(`${request.command.kind}/${request.command.uuid}/${key}`);
+          if (Array.isArray(expected) || !own || !own.observed.includes(stableJson(expected ?? null)) || stableJson(own.value ?? null) !== stableJson(current ?? null)) throw new Error('Значение изменилось в графе. Проверьте текущие данные перед применением сохранённого изменения.');
+        }
+      }
+      return request.expectedRevision === value.revision ? request : parseWorkspaceRequest({ ...request, expectedRevision: value.revision });
+    },
+    acknowledged: request => {
+      const base = semanticBases.current.get(request.operationId);
+      for (const [key, before] of Object.entries(base ?? {})) {
+        const id = `${request.command.kind}/${request.command.uuid}/${key}`;
+        const previous = acknowledgedMetadata.current.get(id);
+        const observed = [...new Set([...(previous?.observed ?? []), stableJson(before ?? null)])].slice(-32);
+        acknowledgedMetadata.current.set(id, { observed, value: Reflect.get(request.command, key) });
+      }
+      const complete=semanticCompletions.current.get(request.operationId);semanticCompletions.current.delete(request.operationId);complete?.();
+    },
+  }));
+  const scopeProject = route?.kind === 'project-journal' ? route.uuid : route?.kind === 'project-event' ? route.projectUuid : undefined;
+  const journalScopeKey = scopeProject ?? 'general';
+  const journalFilters = projectPreferences.current?.scopes[journalScopeKey] ?? defaultJournalFilters();
+  const frame = projectState.frame?.path === path ? projectState.frame : undefined;
+  const initialSectionView = workspace.current?.sections[section];
+  const restoreScroll = useRef<{ path: string; main: number; navigator: number } | undefined>(initialSectionView?.href === path ? { path, main: initialSectionView.mainScrollY, navigator: initialSectionView.navigatorScrollY } : undefined);
+  useLayoutEffect(() => {
+    const target = restoreScroll.current;
+    if (!ready || !target || target.path !== path || (section === 'projects' && projectState.status !== 'unavailable' && (!frame || projectState.status !== 'ready'))) return;
+    if (mainPaneRef.current) mainPaneRef.current.scrollTop = target.main;
+    if (sidebarRef.current) sidebarRef.current.scrollTop = target.navigator;
+    restoreScroll.current = undefined;
+  }, [ready, path, section, frame, projectState.status]);
+  const capture = captures.current.current();
+  const projectAvailable = projectState.status === 'ready' || !!frame;
+  const contextReadsReady = projectState.status === 'unavailable' || (projectState.status === 'ready' && frame?.revision === state.revision);
+  useEffect(() => {
+    if (!ready) return;
+    const preferences = projectPreferences.current;
+    if (scopeProject && preferences && !preferences.scopes[scopeProject]) {
+      preferences.scopes[scopeProject] = journalFilters;
+      if (!preferences.expanded.includes(scopeProject)) preferences.expanded.push(scopeProject);
+      persistProjectJournalView(localStorage, preferences);
+    }
+    void provider.current.load(path, journalFilters, captures.current.current()?.touched ? captures.current.current()?.uuid : undefined);
+    return () => provider.current.cancel();
+  }, [ready, path, state.revision, stableJson(journalFilters), capture?.touched]);
   const autosave = useRef(createAutosaveScheduler({ delayMs: 700, run: () => autosaveTask.current() }));
   const zoomRef = useRef(initialZoom);
   const [dateFormat, setDateFormat] = useState<JournalDateFormat>(initialSettings?.journalDateFormat ?? DEFAULT_JOURNAL_DATE_FORMAT);
@@ -189,7 +273,11 @@ function App({ providers = {} }: { providers?: Readonly<Partial<Record<SectionId
   const providerController = useRef(createSectionProviderController());
   const providerKey = JSON.stringify(context);
   const [providerResult, setProviderResult] = useState<{ key: string; projection: SectionProjection }>();
-  const providerState: SectionProjection = providerResult?.key === providerKey ? providerResult.projection : { status: providers[section] ? 'loading' : 'unavailable' };
+  const providerState: SectionProjection = section === 'projects' && !providers.projects
+    ? frame ? { status: 'ready', nodes: frame.tree.nodes.map(node => ({ uuid: node.uuid, title: node.name })) }
+      : projectState.status === 'error' ? { status: 'error', reason: projectState.error ?? 'Ошибка загрузки проектов' }
+      : { status: projectState.status === 'unavailable' ? 'unavailable' : 'loading' }
+    : providerResult?.key === providerKey ? providerResult.projection : { status: providers[section] ? 'loading' : 'unavailable' };
   useEffect(() => {
     let live = true;
     const controller = providerController.current;
@@ -203,7 +291,8 @@ function App({ providers = {} }: { providers?: Readonly<Partial<Record<SectionId
   // move the calendar cursor, so a listing screen and a failed resolve stay inert (as before, when
   // neither the pages[0] fallback nor a listing counted as an explicit resolve).
   const addressedUuid = page?.uuid;
-  const pageBlocks = state.blocks.filter(b => b.page === page?.uuid);
+  const canonicalPage = page?.uuid ?? frame?.event?.uuid ?? (route?.kind === 'project' ? route.uuid : undefined);
+  const pageBlocks = state.blocks.filter(b => b.page === canonicalPage);
   const children = (parent: string) => sortedChildren(parent, pageBlocks);
   const visible: { block: Block; depth: number }[] = [];
   if (page) {
@@ -234,7 +323,7 @@ function App({ providers = {} }: { providers?: Readonly<Partial<Record<SectionId
   // D6: the Search control reveals a hidden sidebar first — focusing a field that is sliding out of a
   // zero-width pane does nothing, so the focus lands after the slide has begun to open.
   function revealSearch() {
-    if (!descriptor.search) return;
+    if (!(descriptor.search || (section === 'projects' && projectAvailable))) return;
     if (geometry.overlay) setOverlayOpen(true);
     else if (!sidebarOpen) toggleSidebar();
     window.setTimeout(() => searchFieldRef.current?.focus(), 240);
@@ -396,6 +485,8 @@ function App({ providers = {} }: { providers?: Readonly<Partial<Record<SectionId
   }
   async function settleBlock(uuid: string | undefined, explicitDocument?: unknown): Promise<void> {
     if (uuid === undefined) return;
+    if (recoveryOnly.current.has(uuid)) return;
+    if (!await captures.current.ensureBody(uuid)) { pending.current.delete(uuid); setDirtyCount(pending.current.size); return; }
     // The draft may already be gone from `pending` because the autosave took it — the final document
     // still travels, so an erased block settles even after the background save finished (tasks 1.6).
     // An explicit document outranks both refs: the Escape path must settle a freshly inserted
@@ -447,6 +538,8 @@ function App({ providers = {} }: { providers?: Readonly<Partial<Record<SectionId
   async function commitAll(mode: 'keep' | 'leave' = 'keep') {
     if (mode === 'leave') await settleEditing();
     for (const [uuid, document] of [...pending.current]) {
+      if (recoveryOnly.current.has(uuid)) continue;
+      if (!await captures.current.ensureBody(uuid)) { pending.current.delete(uuid); continue; }
       ownWrites.current.set(uuid, { content: projectPlain(document) });
       await client.execute({ kind: 'block.content.set', uuid, document });
       if (pending.current.get(uuid) === document) pending.current.delete(uuid);
@@ -454,8 +547,8 @@ function App({ providers = {} }: { providers?: Readonly<Partial<Record<SectionId
       setDirtyCount(pending.current.size);
     }
   }
-  async function flush(mode: 'keep' | 'leave' = 'keep') { await commitAll(mode); }
-  function draft(blockId: string, document: unknown) { const canonical = canonicalizeEditorDocument(document); pending.current.set(blockId, canonical); setDirtyCount(pending.current.size); autosave.current.kick(); syncSessionMirror(); scheduleSessionPersist(); }
+  async function flush(mode: 'keep' | 'leave' = 'keep') { await captures.current.drainCreations(); await commitAll(mode); await captures.current.drain(); }
+  function draft(blockId: string, document: unknown) { const canonical = canonicalizeEditorDocument(document); pending.current.set(blockId, canonical); setDirtyCount(pending.current.size); captures.current.touchBody(blockId); autosave.current.kick(); syncSessionMirror(); captures.current.current() ? persistSessionImmediate() : scheduleSessionPersist(); }
   function task(action: () => Promise<void>, propagate = false) {
     const job = actions.current.then(async () => { setBusy(true); try { await action(); setError(''); failedSave.current = false; } catch (e) { setError(describeSaveError(e instanceof Error ? e.message : 'Не удалось сохранить')); failedSave.current = true; if (propagate) throw e; } finally { setBusy(false); } });
     actions.current = job.catch(() => {}); return job;
@@ -501,6 +594,7 @@ function App({ providers = {} }: { providers?: Readonly<Partial<Record<SectionId
     }
     ownWrites.current.set(blockId, { content: projectPlain(canonical) });
     void task(async () => {
+      if (!await captures.current.ensureBody(blockId)) return;
       await client.execute({ kind: 'block.content.set', uuid: blockId, document: canonical });
       if (sameDocument(pending.current.get(blockId), canonical)) pending.current.delete(blockId);
       setDirtyCount(pending.current.size);
@@ -571,7 +665,12 @@ function App({ providers = {} }: { providers?: Readonly<Partial<Record<SectionId
   })();
   const calShifts = calCapacity >= 3 ? [-1, 0, 1] : calCapacity === 2 ? [0, 1] : [0];
   useEffect(() => {
-    void client.reload().then(() => { applySession(); setReady(true); }).catch(e => setError(String(e)));
+    void (async () => {
+      await client.reload();
+      try { const value = await client.workspaceIdentity(); identity.current = { graphId: value.graphId }; projectPreferences.current = readProjectJournalView(localStorage, value.graphId); }
+      catch (value) { if (!/UNKNOWN_QUERY|unsupported graph capability/i.test(String(value))) setError(String(value)); }
+      await applySession(); setReady(true);
+    })().catch(e => setError(String(e)));
     // D2/D4 (add-journal-and-pages-navigation): every address change settles the editing pass that is
     // still open, including a change that came from history and therefore has no command of its own
     // to flush through. The queued job captures the currently edited block before React re-renders.
@@ -670,11 +769,14 @@ function App({ providers = {} }: { providers?: Readonly<Partial<Record<SectionId
       // pagehide flush came back as a synchronously thrown prop at the editor mount and killed
       // the React tree on restore). Invalid drafts are skipped for storage only — pending keeps
       // them, and the next keystroke mirrors a valid snapshot again.
-      drafts: [...pending.current].filter(([, document]) => richDocumentSchema.safeParse(document).success).map(([uuid, document]) => ({ uuid, document }))
+      drafts: [...pending.current].filter(([, document]) => richDocumentSchema.safeParse(document).success).map(([uuid, document]) => ({ uuid, document })),
+      ...(captures.current.operations().length ? { pendingWorkspaceOperations: captures.current.operations() } : {}),
+      ...(recoveryOnly.current.size ? { recoveryDraftUuids: [...recoveryOnly.current] } : {}),
     };
   }
   syncSessionMirror();
-  function writeSession(payload: SessionPayload) { try { localStorage.setItem(SESSION_KEY, encodeSession(payload)); } catch { /* view state persistence is optional */ } }
+  function writeSession(payload: SessionPayload) { try { localStorage.setItem(SESSION_KEY, encodeSession(payload)); } catch { if (captures.current.operations().length || capture) sessionStorageFailed(); } }
+  function sessionStorageFailed() { storageFailure.current = 'Хранилище черновика недоступно. Последний текст остаётся здесь — сохраните или скопируйте его.'; setStorageError(storageFailure.current); }
   function persistSession() { syncSessionMirror(); writeSession(sessionMirror.current); }
   // D3: the synchronous pagehide write keeps its round-trip verified — quota overflow must
   // degrade visibly (diagnostic flag), never silently claim a one-to-one restore.
@@ -683,20 +785,20 @@ function App({ providers = {} }: { providers?: Readonly<Partial<Record<SectionId
     const encoded = encodeSession(sessionMirror.current);
     try {
       localStorage.setItem(SESSION_KEY, encoded);
-      if (localStorage.getItem(SESSION_KEY) !== encoded) Reflect.set(window, '__tesseraSessionDegraded', 'round-trip-mismatch');
-    } catch { Reflect.set(window, '__tesseraSessionDegraded', 'storage-unavailable'); }
+      if (localStorage.getItem(SESSION_KEY) !== encoded) { Reflect.set(window, '__tesseraSessionDegraded', 'round-trip-mismatch'); if (captures.current.operations().length || capture) sessionStorageFailed(); }
+    } catch { Reflect.set(window, '__tesseraSessionDegraded', 'storage-unavailable'); if (captures.current.operations().length || capture) sessionStorageFailed(); }
   }
   function scheduleSessionPersist() {
     if (!sessionActive.current) return;
     if (sessionTimer.current) clearTimeout(sessionTimer.current);
     sessionTimer.current = setTimeout(persistSession, 300);
   }
-  function applySession() {
+  async function applySession() {
     let parsed: unknown;
     try { const raw = localStorage.getItem(SESSION_KEY); parsed = raw === null ? undefined : JSON.parse(raw); } catch { parsed = undefined; }
     const decoded = parsed === undefined ? null : decodeSession(parsed);
-    const snap = client.snapshot();
-    const live = { pages: new Set(snap.pages.map(p => p.uuid)), blocks: new Set(snap.blocks.map(b => b.uuid)) };
+    let snap = client.snapshot();
+    let live = { pages: new Set(snap.pages.map(p => p.uuid)), blocks: new Set(snap.blocks.map(b => b.uuid)) };
     sessionActive.current = true;
     if (isDefaultEntry() && workspace.current) {
       const remembered = workspace.current;
@@ -704,7 +806,25 @@ function App({ providers = {} }: { providers?: Readonly<Partial<Record<SectionId
       if (target) replaceRoute(target);
     }
     if (!decoded) return;
-    const restored = filterSession(decoded, live);
+    const context = identity.current;
+    const preliminary = filterSession(decoded, live, context);
+    for (const entry of preliminary.drafts) { const canonical = canonicalizeEditorDocument(entry.document); if (richDocumentSchema.safeParse(canonical).success) pending.current.set(entry.uuid, canonical); }
+    for (const uuid of preliminary.recoveryDraftUuids ?? []) recoveryOnly.current.add(uuid);
+    const outcomes = context ? await captures.current.restore(decoded.pendingWorkspaceOperations ?? [], context.graphId) : undefined;
+    // A failed startup replay remains copyable; it must not trap every later transition.
+    const restoredOperationIds = new Set<string>();
+    for (const raw of decoded.pendingWorkspaceOperations ?? []) {
+      try { restoredOperationIds.add(parseWorkspaceRequest(raw).operationId); } catch { /* restore already rejects malformed requests */ }
+    }
+    for (const request of captures.current.operations()) {
+      if (!context || request.graphId !== context.graphId || request.command.kind !== 'event.create' || !restoredOperationIds.has(request.operationId) || captures.current.recovery().some(value => value.operationId === request.operationId)) continue;
+      captures.current.defer(request.operationId);
+      for (const uuid of [request.command.body, ...(request.command.minutesBody ? [request.command.minutesBody] : [])]) if (pending.current.has(uuid)) recoveryOnly.current.add(uuid);
+    }
+    snap = client.snapshot(); live = { pages: new Set(snap.pages.map(p => p.uuid)), blocks: new Set(snap.blocks.map(b => b.uuid)) };
+    const restored = filterSession(decoded, live, context ? { ...context, ...(outcomes ? { outcomes } : {}) } : undefined);
+    for (const uuid of restored.recoveryDraftUuids ?? []) recoveryOnly.current.add(uuid);
+    restored.pendingWorkspaceOperations = captures.current.operations();
     // D4: the address wins over the stored session — a deep link must never be stolen by an old
     // visit. Only an address that lists pages (/, /index.html, /journal, /pages) hands the choice
     // back to the stored page, which is the desktop shell's cold start at index.html.
@@ -730,7 +850,7 @@ function App({ providers = {} }: { providers?: Readonly<Partial<Record<SectionId
       // the caret lands where the user left off only while real work is pending.
       setDirtyCount(pending.current.size);
       const first = restored.drafts[0]!;
-      if (samePage) focusBlock(first.uuid, restored.focus?.uuid === first.uuid ? restored.focus.offset : 0);
+      if (samePage && !recoveryOnly.current.has(first.uuid)) focusBlock(first.uuid, restored.focus?.uuid === first.uuid ? restored.focus.offset : 0);
       autosave.current.kick();
     }
     // add-app-shell-nav-bar D1: the offset is re-applied to the pane that actually scrolls now.
@@ -760,14 +880,15 @@ function App({ providers = {} }: { providers?: Readonly<Partial<Record<SectionId
     persistWorkspaceViewState(localStorage, workspace.current);
   }
   navigationHooks.current = {
-    async leave() {
+    async leave(mode?: 'close') {
       autosave.current.cancel();
       if (composing.current) await new Promise<void>(resolve => compositionDone.current.push(resolve));
       const captured = captureEditor.current?.();
       const source = captured?.uuid ?? editing.current;
       if (captured) { pending.current.set(captured.uuid, canonicalizeEditorDocument(captured.document)); syncSessionMirror(); persistSessionImmediate(); }
       await task(async () => {
-        if (source) await settleBlock(source);
+        await captures.current.drainCreations();
+        if (source) { if (mode === 'close') await commitAll('keep'); else await settleBlock(source); }
         // Typing may continue while an acknowledgement is in flight. In particular a new IME
         // composition must finish before the final capture and before publishing another view.
         do {
@@ -777,11 +898,11 @@ function App({ providers = {} }: { providers?: Readonly<Partial<Record<SectionId
             const live = client.snapshot().blocks.find(block => block.uuid === source);
             if (live && !sameDocument(snapshotDocument(live) ?? plainTextToDocument(live.content), canonicalizeEditorDocument(final.document))) pending.current.set(source, canonicalizeEditorDocument(final.document));
           }
-          if (pending.current.size) await flush();
-        } while (composing.current || pending.current.size);
+          if ([...pending.current.keys()].some(uuid => !recoveryOnly.current.has(uuid)) || captures.current.active().length) await flush();
+        } while (composing.current || [...pending.current.keys()].some(uuid => !recoveryOnly.current.has(uuid)) || captures.current.active().length);
         const previous = openedPageUuid.current;
         const live = client.snapshot();
-        if (previous && live.pages.some(entry => entry.uuid === previous && entry.journalDate !== undefined) && !live.blocks.some(block => block.page === previous)) {
+        if (mode !== 'close' && previous && live.pages.some(entry => entry.uuid === previous && entry.journalDate !== undefined) && !live.blocks.some(block => block.page === previous)) {
           try { await client.execute({ kind: 'page.delete', uuid: previous }); } catch (error) { if (!isQuietCleanupRejection(error)) throw error; }
         }
       }, true);
@@ -789,6 +910,7 @@ function App({ providers = {} }: { providers?: Readonly<Partial<Record<SectionId
     },
     commit(target) {
       const nextSection = sectionForPath(target, section);
+      captures.current.dismiss();
       dragCleanup.current(); endFocus(); setMaxBlock(undefined); setSelected([]); setSearch(''); setMoreOpen(false); setNamespaceNotice(undefined); setOverlayOpen(false);
       setSidebarWidth(sectionWidths.current[nextSection] ?? null);
       const previous = workspace.current ?? { version: 1 as const, activeSection: nextSection, sections: {} };
@@ -800,10 +922,7 @@ function App({ providers = {} }: { providers?: Readonly<Partial<Record<SectionId
         const expanded = new Set(remembered.expandedNodeIds);
         setCollapsed(new Set(client.snapshot().blocks.filter(block => block.page === remembered.selectedEntityId && !expanded.has(block.uuid)).map(block => block.uuid)));
       }
-      requestAnimationFrame(() => {
-        if (mainPaneRef.current) mainPaneRef.current.scrollTop = remembered?.href === target ? remembered.mainScrollY : 0;
-        if (sidebarRef.current) sidebarRef.current.scrollTop = remembered?.navigatorScrollY ?? 0;
-      });
+      restoreScroll.current = { path: target, main: remembered?.href === target ? remembered.mainScrollY : 0, navigator: remembered?.navigatorScrollY ?? 0 };
     },
     error(value) { setError(describeSaveError(value instanceof Error ? value.message : String(value))); failedSave.current = true; persistSessionImmediate(); },
   };
@@ -827,7 +946,7 @@ function App({ providers = {} }: { providers?: Readonly<Partial<Record<SectionId
     if (open.journalDate === undefined) return;
     setCalOffset(monthOffsetFromToday(open.journalDate));
   }, [addressedUuid, state.pages]);
-  autosaveTask.current = async () => { if (pending.current.size > 0 && !composing.current && !hasPendingNavigation()) await task(flush); };
+  autosaveTask.current = async () => { if ((pending.current.size > 0 || captures.current.active().length > 0) && !composing.current && !hasPendingNavigation()) await task(flush); };
   sessionKick.current = scheduleSessionPersist;
   sessionFlushNow.current = () => { persistSessionImmediate(); rememberWorkspace(); };
   useEffect(() => {
@@ -838,10 +957,10 @@ function App({ providers = {} }: { providers?: Readonly<Partial<Record<SectionId
       const heading = page?.journalDate === undefined ? document.querySelector<HTMLInputElement>('.page-title') : null;
       const title = heading?.value ?? page?.content;
       const renamed = !!page && page.journalDate === undefined && title !== client.snapshot().pages.find(p => p.uuid === page.uuid)?.content;
-      const dirtyNow = pending.current.size > 0 || renamed || !!newTitle.trim();
+      const dirtyNow = [...pending.current.keys()].some(uuid => !recoveryOnly.current.has(uuid)) || captures.current.active().length > 0 || renamed || !!newTitle.trim();
       if (action === 'inspect') return { dirty: dirtyNow, saved: !dirtyNow };
       try {
-        await flush();
+        await navigationHooks.current.leave('close');
         // A desktop exit never reaches the `pagehide` writer (measured: closing the window without an
         // idle pause left no stored session at all), so the acknowledged close path is the last place
         // where "the shell restores the last opened page" can still be honoured one-to-one.
@@ -890,6 +1009,91 @@ function App({ providers = {} }: { providers?: Readonly<Partial<Record<SectionId
     || state.blocks.some(b => b.page === p.uuid && (b.content.toLocaleLowerCase().includes(search.toLocaleLowerCase()) || matchedBlockUuids.has(b.uuid))));
   const onPagesBranch = section === 'knowledge';
   const sectionTargets = Object.fromEntries(WORKSPACE_SECTIONS.map(entry => [entry.id, entry.id === section && route?.kind !== 'settings' ? path : resolveWorkspaceTarget(entry.id, workspace.current?.sections[entry.id]?.href, state.pages)])) as Record<SectionId, string>;
+  const searchAvailable = descriptor.search || (section === 'projects' && projectAvailable);
+  function saveFeaturePreferences() { if (projectPreferences.current) persistProjectJournalView(localStorage, projectPreferences.current); }
+  function featureTransition(action: () => void) {
+    void (async () => { await navigationHooks.current.leave(); endFocus(); action(); updateFeature(value => value + 1); saveFeaturePreferences(); })().catch(value => navigationHooks.current.error(value));
+  }
+  function changeJournalFilters(patch: Partial<JournalFilters>) {
+    featureTransition(() => { const preferences = projectPreferences.current;
+      if (preferences) preferences.scopes[journalScopeKey] = { ...(preferences.scopes[journalScopeKey] ?? defaultJournalFilters()), ...patch };
+    });
+  }
+  function semantic(command: Record<string, unknown>, after?: () => void, input = false) {
+    const before = frame?.event ?? captureEvent;
+    try {
+      if (capture && !capture.touched) captures.current.touch();
+      const request = captures.current.stage(command,input);
+      if (before && ['event.metadata', 'event.rename', 'event.task-set'].includes(String(command.kind))) {
+        semanticBases.current.set(request.operationId, Object.fromEntries(Object.keys(command).filter(key => key !== 'kind' && key !== 'uuid').map(key => [key, command.kind === 'event.task-set' ? Reflect.get(before.task ?? {}, key) : Reflect.get(before, key)])));
+      }
+      if (command.kind === 'project.rename') {
+        const project = frame?.tree.nodes.find(node=>node.uuid===command.uuid);
+        if (project) semanticBases.current.set(request.operationId,{name:project.name});
+      }
+      if(command.kind==='project.move'||command.kind==='project.promote'){
+        const project=frame?.tree.nodes.find(node=>node.uuid===command.uuid);
+        if(project)semanticBases.current.set(request.operationId,command.kind==='project.move'?{parent:project.parent??null}:{nodeKind:project.nodeKind});
+      }
+      if(before&&command.kind==='event.promote')semanticBases.current.set(request.operationId,{eventKind:before.eventKind});
+      if(before&&['event.task-complete','event.task-cycle'].includes(String(command.kind)))semanticBases.current.set(request.operationId,{task:before.task??null});
+      if (after || (command.kind==='event.project.remove'&&command.projectUuid===scopeProject&&route?.kind==='project-event')) semanticCompletions.current.set(request.operationId,()=>{
+        after?.();
+        if(command.kind==='event.project.remove'&&command.projectUuid===scopeProject&&route?.kind==='project-event'&&currentPath()===path&&!hasPendingNavigation())goTo({kind:'project-journal',uuid:scopeProject!});
+      });
+      const live = new Set<string>(captures.current.operations().map(operation => operation.operationId));
+      for (const operationId of semanticBases.current.keys()) if (!live.has(operationId)) semanticBases.current.delete(operationId);
+      if (input) { autosave.current.kick(); return; }
+    } catch (value) { navigationHooks.current.error(value); return; }
+    void (async () => {
+      await navigationHooks.current.leave();
+    })().catch(value => navigationHooks.current.error(value));
+  }
+  function startCapture(kind: 'note' | 'meeting' | 'task') {
+    if (frame?.scopeUnavailable) return;
+    featureTransition(() => {
+      if (captures.current.current()) captures.current.dismiss();
+      const value = captures.current.reserve(kind, journalFilters.selectedDate, scopeProject ? [scopeProject] : []);
+      focusBlock(value.body, 0);
+    });
+  }
+  function dismissCapture() { featureTransition(() => captures.current.dismiss()); }
+  function fieldOpen(root: string, role: string) { return projectPreferences.current?.fields[`${path}/${root}`] ?? role === 'notes'; }
+  function discloseField(root: string, open: boolean) { featureTransition(() => { if (projectPreferences.current) projectPreferences.current.fields[`${path}/${root}`] = open; }); }
+  const captureEvent: EventMetadata | undefined = capture ? frame?.event?.uuid === capture.uuid ? frame.event : {
+    uuid: asUUID(capture.uuid), eventKind: capture.eventKind, displayTitle: capture.eventKind === 'meeting' ? 'Встреча' : capture.eventKind === 'task' ? 'Задача' : 'Заметка',
+    recordingDate: capture.recordingDate, projects: capture.projects.map(uuid => asUUID(uuid)), participants: [], fieldStatus: 'valid',
+    fields: [{ role: 'notes', rootUuid: asUUID(capture.notesRoot), children: [asUUID(capture.body)] }, ...(capture.minutesRoot && capture.minutesBody ? [{ role: 'minutes' as const, rootUuid: asUUID(capture.minutesRoot), children: [asUUID(capture.minutesBody)] }] : [])],
+    ...(capture.eventKind === 'task' ? { task: { status: 'Todo' } } : {}),
+  } : undefined;
+  function renderCanonicalBlocks(parent: string, source: EditorSnapshot = frame?.snapshot ?? state) {
+    const blocks = source.blocks.filter(block => block.page === (captureEvent?.uuid ?? frame?.event?.uuid ?? parent) || block.uuid === parent || source.blocks.some(root => root.uuid === parent && root.page === block.page));
+    if (capture && (parent === capture.notesRoot || parent === capture.minutesRoot)) {
+      const body = parent === capture.notesRoot ? capture.body : capture.minutesBody!;
+      if (!blocks.some(block => block.uuid === body) && (!capture.confirmed || client.snapshot().blocks.some(block => block.uuid === body))) blocks.push({ kind: 'block', uuid: body, parent, page: capture.uuid, order: '', content: '' });
+    }
+    return <div className="block-list" aria-label="Блоки поля">{treeUnder(parent, blocks, collapsed).map(node => {
+      const block = blocks.find(entry => entry.uuid === node.uuid)!; const count = blocks.filter(child => child.parent === block.uuid).length;
+      return <div key={block.uuid} className={`block-row ${selected.includes(block.uuid) ? 'selected' : ''} ${maxBlock === block.uuid ? 'max' : ''}`} data-testid="block-row" data-uuid={block.uuid} data-depth={node.depth} style={{ paddingLeft: `${node.depth * 26}px` }}
+        onDragOver={event=>{event.preventDefault();event.dataTransfer.dropEffect='move';}} onDrop={event=>{event.preventDefault();const uuid=event.dataTransfer.getData('text/tessera-block');if(uuid&&uuid!==block.uuid)command({kind:'block.move',uuids:selected.includes(uuid)?selected:[uuid],target:block.uuid,placement:event.altKey?'inside':'after'});}}>
+        <button className="fold" style={{left:`${node.depth*26-26}px`}} aria-label={collapsed.has(block.uuid) ? 'Развернуть блок' : 'Свернуть блок'} disabled={!count} onClick={() => toggle(block.uuid)}>{count ? collapsed.has(block.uuid) ? '›' : '⌄' : null}</button>
+        <button className="bullet" draggable aria-label="Выбрать блок" onDragStart={event=>event.dataTransfer.setData('text/tessera-block',block.uuid)} onClick={event=>setSelected(current=>event.ctrlKey||event.metaKey||event.shiftKey?current.includes(block.uuid)?current.filter(uuid=>uuid!==block.uuid):[...current,block.uuid]:current.length===1&&current[0]===block.uuid?[]:[block.uuid])}>•</button>
+        <RichBlock captureEditor={captureEditor} folded={foldedBlocks.has(block.uuid)} onToggleContent={() => setFoldedBlocks(current => toggleContentFold(current, block.uuid))} block={block} draft={visibleDraft(block.uuid)} focus={focus} epoch={editorEpoch(block)} onDraft={draft} onCommit={commitRich} max={maxBlock === block.uuid} onActivate={caret => { endEditing(); focusBlock(block.uuid, caret); }} onToggleMax={() => setMaxBlock(current => current === block.uuid ? undefined : block.uuid)} onEndPass={() => { if (!composing.current && !hasPendingNavigation()) { endEditing(); endFocus(); } }} childCount={count} onInsertNeighbor={insertNeighbor} onRestack={restack} onEscapePass={escapeEmptyPass}/>
+      </div>;
+    })}<button className="add-block" disabled={busy || !contextReadsReady || (!!capture && !capture.confirmed)} onClick={() => command({ kind: 'block.insert', parent, content: '' })}>+ Добавить блок</button></div>;
+  }
+  function renderEvent(event: EventMetadata, provisional = false) {
+    const rawContent=(parent:string)=><div className="block-list" aria-label="Исходные блоки события">{treeUnder(parent,frame?.snapshot.blocks??state.blocks,new Set()).map(node=>{
+      const block=(frame?.snapshot.blocks??state.blocks).find(block=>block.uuid===node.uuid)!;
+      const document=visibleDraft(block.uuid)??snapshotDocument(block)??plainTextToDocument(block.content);
+      return <div className="block-row" key={block.uuid} data-uuid={block.uuid} data-depth={node.depth} style={{paddingLeft:`${node.depth*26}px`}}><div className="rich-block-wrap"><div className="rich-readonly" role="textbox" aria-readonly="true" aria-label="Текст исходного блока" contentEditable={false} data-block={block.uuid}><RichReadonlyView document={safeRichDocument(document,[snapshotDocument(block),plainTextToDocument(block.content)])}/></div></div></div>;
+    })}</div>;
+    return <EventCard key={event.uuid} event={event} nodes={frame?.tree.nodes ?? []} pages={frame?.snapshot.pages.filter(page => !page.journalDate) ?? []} semantic={semantic} renderField={root => event.fieldStatus==='raw-fallback'?rawContent(root):renderCanonicalBlocks(root)} expanded={fieldOpen} disclose={discloseField} {...(provisional ? { provisional: !capture?.confirmed, dismiss: dismissCapture } : {})}/>;
+  }
+  const featureNode = frame?.tree.nodes.find(node => node.uuid === (route?.kind === 'project' || route?.kind === 'project-journal' ? route.uuid : scopeProject));
+  const featureDetail = route?.kind === 'event' || route?.kind === 'project-event' || (route?.kind === 'page' && !!frame?.event);
+  const scopedMismatch = route?.kind === 'project-event' && frame?.event && !frame.journal?.rows.some(row => row.eventUuid === frame.event?.uuid);
+  const controls = projectAvailable && !frame?.scopeUnavailable && <JournalControls filters={journalFilters} project={scopeProject} change={changeJournalFilters} capture={startCapture}/>;
   // D4: one delegated handler routes exactly the unmodified left clicks on first-party hrefs; modifier
   // clicks and foreign addresses stay with the browser, which is what makes "open in new tab" work.
   return <div className="app" onClick={event => { routedLinkClick(event.nativeEvent); }} onKeyDown={event => {
@@ -913,9 +1117,9 @@ function App({ providers = {} }: { providers?: Readonly<Partial<Record<SectionId
         <button className="nav-btn" aria-label="Показать/скрыть левый сайдбар" aria-expanded={sidebarVisible} title="Левый сайдбар" onClick={toggleSidebar}><PanelLeftIcon /></button>
         <button className="nav-btn" data-workspace-history aria-label="Назад" title="Назад" onClick={() => window.history.back()}><ArrowLeftIcon /></button>
         <button className="nav-btn" data-workspace-history aria-label="Вперёд" title="Вперёд" onClick={() => window.history.forward()}><ArrowRightIcon /></button>
-        <button className="nav-btn" aria-label="Поиск на панели" title="Поиск" disabled={!descriptor.search} onClick={revealSearch}><MagnifierIcon /></button>
+        <button className="nav-btn" aria-label="Поиск на панели" title="Поиск" disabled={!searchAvailable} onClick={revealSearch}><MagnifierIcon /></button>
       </div>
-      <div className="save" role="status">{busy || dirty ? 'Сохранение…' : ready ? '' : 'Загрузка…'}</div>
+      <div className="save" role="status">{busy || dirty || captures.current.active().length ? 'Сохранение…' : ready ? '' : 'Загрузка…'}</div>
       <div className="nav-group nav-right">
         {/* The More menu opens first in the row; the right sidebar is a separate cycle (operator point 6)
             and stays the inert tail of the group. */}
@@ -944,7 +1148,7 @@ function App({ providers = {} }: { providers?: Readonly<Partial<Record<SectionId
       <div className="sidebar-inner">
       {geometry.overlay && <button className="overlay-close" aria-label="Закрыть навигатор" onClick={() => setOverlayOpen(false)}>×</button>}
       <a className="brand" href={hrefFor({ kind: 'journal-feed' })}><span className="logo">▧</span> Tessera</a>
-      {descriptor.search && <label className="search">⌕ <input ref={searchFieldRef} aria-label="Поиск" placeholder="Найти страницу или текст…" value={search} onChange={e => setSearch(e.target.value)} /></label>}
+      {searchAvailable && <label className="search">⌕ <input ref={searchFieldRef} aria-label="Поиск" placeholder="Найти страницу или текст…" value={search} onChange={e => setSearch(e.target.value)} /></label>}
       {section === 'journal' && <div className="journal">
         <div className="section-label"><a className="section-link" href={hrefFor({ kind: 'journal-feed' })}>ЖУРНАЛ</a> <button className="today" aria-label="Открыть сегодняшний день" title="Сегодня" onClick={() => openJournal(now)}>Сегодня</button></div>
         <div className="cal-head">
@@ -976,7 +1180,7 @@ function App({ providers = {} }: { providers?: Readonly<Partial<Record<SectionId
         </div>
       </div>}
       {section === 'journal' && search && <nav aria-label="Результаты поиска журнала">{matches.map(p => <a className="page-link" key={p.uuid} href={hrefFor({ kind: 'journal-day', date: p.journalDate! })}>{dayAware(p)}</a>)}</nav>}
-      {section === 'projects' && <ProjectContent projection={providerState} />}
+      {section === 'projects' && (frame ? <ProjectTree frame={frame} expanded={new Set(projectPreferences.current?.expanded ?? [])} search={search} toggle={uuid => featureTransition(() => { const preferences = projectPreferences.current; if (preferences) preferences.expanded = preferences.expanded.includes(uuid) ? preferences.expanded.filter(id => id !== uuid) : [...preferences.expanded, uuid]; })}/> : <ProjectContent projection={providerState} />)}
       {section === 'knowledge' && <><div className="section-label"><a className="section-link" href={hrefFor({ kind: 'pages-index' })}>СТРАНИЦЫ</a> <span>{realPages.length}</span></div>
       <nav aria-label="Страницы">{matches.map(p => <a className={`page-link ${page?.uuid === p.uuid ? 'active' : ''}`} key={p.uuid} href={hrefFor({ kind: 'page', uuid: p.uuid })}><span>▤</span>{dayAware(p)}</a>)}{search && matches.length === 0 && <p className="muted">Ничего не найдено</p>}</nav>
       <form className="new-page" onSubmit={e => { e.preventDefault(); if (newTitle.trim()) command({ kind: 'page.create', title: newTitle }, reply => { openResolved(reply.focus); setNewTitle(''); }); }}>
@@ -994,10 +1198,22 @@ function App({ providers = {} }: { providers?: Readonly<Partial<Record<SectionId
         onPointerDown={onResizerPointerDown} />
     )}
     <main ref={mainPaneRef} data-section={section} data-generation={context.generation}>
+      {storageError && <div className="error" role="alert">{storageError}</div>}
+      {(captures.current.recovery().length > 0 || (error && captures.current.operations().some(request => request.command.kind !== 'event.create'))) && <section className="draft-recovery" role="region" aria-label="Восстановление метаданных"><h2>Сохранённые изменения</h2>{captures.current.operations().filter(request => request.command.kind !== 'event.create' || captures.current.recovery().some(value=>value.operationId===request.operationId)).map(request => <div key={request.operationId}><textarea readOnly aria-label="Сохранённое изменение" value={JSON.stringify(request.command)}/>{request.command.kind!=='event.create'&&request.graphId===identity.current?.graphId && <button onClick={() => { void task(async () => { await client.reload(); semanticBases.current.delete(request.operationId); await captures.current.review(request.operationId); }); }}>Проверил: применить изменение</button>}{!captures.current.recovery().some(value=>value.operationId===request.operationId)&&<button onClick={()=>{try{captures.current.defer(request.operationId);setError('');failedSave.current=false;}catch(value){navigationHooks.current.error(value);}}}>Оставить для восстановления</button>}</div>)}</section>}
+      {projectState.error && <div className="error" role="alert"><span>{projectState.error}</span><button onClick={() => { void provider.current.load(path, journalFilters); }}>Повторить загрузку</button></div>}
+      {recoveryOnly.current.size > 0 && <section className="draft-recovery" role="region" aria-label="Восстановление черновиков"><h2>Восстановление черновиков</h2><p>Эти записи требуют вашего решения перед привязкой к графу.</p>{[...recoveryOnly.current].map(uuid => <textarea readOnly aria-label="Текст восстановленного черновика" key={uuid} value={projectPlain(pending.current.get(uuid)) || JSON.stringify(pending.current.get(uuid) ?? '')}/>)}</section>}
       {error && <div className="error" role="alert"><span>{error}</span><button onClick={() => { void client.reload().then(() => hasPendingNavigation() ? retryNavigation() : task(flush)).catch(e => setError(String(e))); }}>Повторить сохранение</button></div>}
       <SectionMain context={context} projection={providerState}>
+      {!frame?.scopeUnavailable && (featureDetail || route?.kind === 'project') && selected.length > 0 && <div className="selection-bar"><span>Выбрано: {selected.length}</span><button onClick={()=>command({kind:'block.indent',uuids:selected})}>Вложить</button><button onClick={()=>command({kind:'block.outdent',uuids:selected})}>Поднять</button><select aria-label="Переместить на страницу" value="" onChange={event=>{if(event.target.value)command({kind:'block.move',uuids:selected,target:event.target.value,placement:'inside'},()=>setSelected([]));}}><option value="">На страницу…</option>{state.pages.filter(page=>page.uuid!==canonicalPage).map(page=><option key={page.uuid} value={page.uuid}>{page.content}</option>)}</select><button onClick={()=>command({kind:'block.delete',uuids:selected},()=>setSelected([]))}>Удалить</button><button onClick={()=>setSelected([])}>×</button></div>}
       {namespaceNotice && <div className="namespace-notice"><span>Имя «{namespaceNotice.date}» уже занято днём журнала, поэтому обычная страница с таким заголовком не создана.</span> <a href={hrefFor({ kind: 'journal-day', date: namespaceNotice.date })}>{`/journal/${namespaceNotice.date}`}</a></div>}
-      {page ? <article className="document">
+      {frame?.scopeUnavailable ? <section className="not-found"><h1>Адрес не найден</h1><p>Проект или инициатива для этого журнала не найдены.</p><a href="/projects">Открыть проекты</a>{route?.kind==='project-event'&&<p><a href={`/events/${route.uuid}`}>Открыть событие</a></p>}
+        {[...pending.current].filter(([uuid])=>!recoveryOnly.current.has(uuid)).map(([uuid,document])=><label className="draft-recovery" key={uuid}>Черновик<textarea readOnly aria-label="Текст черновика недоступного журнала" value={projectPlain(document)||JSON.stringify(document)}/></label>)}
+        {captures.current.operations().filter(request=>request.command.kind==='event.create'&&!captures.current.recovery().some(value=>value.operationId===request.operationId)).map(request=><div key={request.operationId}><textarea readOnly aria-label="Создание недоступного журнала" value={JSON.stringify(request.command)}/><button onClick={()=>{try{captures.current.defer(request.operationId);if(request.command.kind==='event.create')for(const uuid of [request.command.body,...(request.command.minutesBody?[request.command.minutesBody]:[])])if(pending.current.has(uuid))recoveryOnly.current.add(uuid);setError('');failedSave.current=false;updateFeature(value=>value+1);persistSessionImmediate();}catch(value){navigationHooks.current.error(value);}}}>Оставить для восстановления</button></div>)}
+      </section> : featureDetail ? frame?.event && !scopedMismatch ? <>{route?.kind === 'page' && <h1 className="page-title page-title--static" data-canonical-title>{frame.snapshot.pages.find(value => value.uuid === frame.event?.uuid)?.content}</h1>}{renderEvent(frame.event)}</> : frame && <section className="not-found"><h1>Адрес не найден</h1>{scopedMismatch ? <><p>Событие не связано с этим проектом.</p><a href={`/events/${route?.kind === 'project-event' ? route.uuid : ''}`}>Открыть событие</a></> : <p>Событие не найдено — возможно, оно было удалено.</p>}</section>
+      : route?.kind === 'project' ? frame && (featureNode ? <ProjectOverview key={featureNode.uuid} node={featureNode} frame={frame} semantic={semantic} content={renderCanonicalBlocks(featureNode.uuid)}/> : <section className="not-found"><h1>Адрес не найден</h1><p>Проект не найден.</p></section>)
+      : route?.kind === 'project-journal' ? frame && (featureNode && featureNode.nodeKind !== 'group' ? <ProjectJournal frame={frame} project={route.uuid} rows={<>{[...new Set((frame.journal?.rows ?? []).map(row => row.date))].sort().reverse().map(date => <section className="event-day-group" key={date}><h2 data-event-date={date}>{formatJournalDate(date, dateFormat)}</h2>{frame.journal?.rows.filter(row => row.date === date && row.eventUuid !== capture?.uuid).map(row => <EventRow key={`${row.eventUuid}/${date}`} row={row} project={route.uuid}/>)}</section>)}</>}>{controls}{captureEvent && renderEvent(captureEvent, true)}</ProjectJournal> : <section className="not-found"><h1>Адрес не найден</h1><p>Журнал доступен для проекта или инициативы.</p></section>)
+      : route?.kind === 'projects-index' && frame ? <ProjectCatalog nodes={frame.tree.nodes} semantic={semantic}/>
+      : page ? <article className="document">
         {/* D12 (add-app-shell-nav-bar, second iteration): the breadcrumbs took the eyebrow's place above
             the title; the block-count span went away with the eyebrow. */}
         <div className="breadcrumb"><a href={hrefFor(onPagesBranch ? { kind: 'pages-index' } : { kind: 'journal-feed' })}>{onPagesBranch ? 'Страницы' : 'Журнал'}</a> <span>/</span> {dayAware(page)}</div>
@@ -1018,20 +1234,23 @@ function App({ providers = {} }: { providers?: Readonly<Partial<Record<SectionId
           <RichBlock captureEditor={captureEditor} folded={foldedBlocks.has(block.uuid)} onToggleContent={() => setFoldedBlocks(current => toggleContentFold(current, block.uuid))} block={block} draft={visibleDraft(block.uuid)} focus={focus} epoch={editorEpoch(block)} onDraft={draft} onCommit={commitRich} max={maxBlock === block.uuid} onActivate={caret => { endEditing(); focusBlock(block.uuid, caret); }} onToggleMax={() => setMaxBlock(current => current === block.uuid ? undefined : block.uuid)} onEndPass={() => { if (!composing.current && !hasPendingNavigation()) { endEditing(); endFocus(); } }} childCount={children(block.uuid).length} onInsertNeighbor={insertNeighbor} onRestack={restack} onEscapePass={escapeEmptyPass} />
           {collapsed.has(block.uuid) && children(block.uuid).length > 0 && <button className="child-count" onClick={() => toggle(block.uuid)}>{children(block.uuid).length} ↳</button>}
         </div>)}</div>
-        <button className="add-block" disabled={busy} onClick={() => command({ kind: 'block.insert', parent: page.uuid, content: '' })}>+ Добавить блок</button>
+        <button className="add-block" disabled={busy || !contextReadsReady} onClick={() => command({ kind: 'block.insert', parent: page.uuid, content: '' })}>+ Добавить блок</button>
         <div className="hints"><kbd>Enter</kbd> новая строка внутри блока <span>·</span> <kbd>Ctrl+↵</kbd> готово <span>·</span> <kbd>Shift ↵</kbd> мягкий перенос<br />Новые блоки — кнопка «+ Добавить блок». Выделение — точка слева. Перетаскивание — перемещение.</div>
+        {page.journalDate && <>{controls}{captureEvent && renderEvent(captureEvent, true)}<section data-event-date={page.journalDate}>{frame?.journal?.rows.filter(row => row.eventUuid !== capture?.uuid).map(row => <EventRow key={`${row.eventUuid}/${row.date}`} row={row}/>)}</section></>}
       </article> : route?.kind === 'journal-feed' ? <nav className="journal-feed" aria-label="Лента журнала">
         <h1 className="screen-title">Журнал</h1>
+        {controls}{captureEvent && renderEvent(captureEvent, true)}
         {feed.length > 0 && <button className="feed-toggle-all" aria-expanded={feedAllOpen} onClick={toggleFeedAll}><ChevronsDownDoubleIcon />{feedAllOpen ? 'Свернуть всё' : 'Раскрыть всё'}</button>}
-        {feed.length === 0 && <section className="empty"><div className="empty-mark">▧</div><h1>Место для ваших мыслей</h1><p>Создайте первую страницу слева.<br />Записывайте идеи, стройте планы и связывайте заметки.</p><p className="muted">Tessera сохраняет изменения автоматически.</p></section>}
-        {feed.map(day => <article className="feed-entry" key={day.uuid}>
+        {feed.length === 0 && !captureEvent && !frame?.journal?.rows.length && <section className="empty"><div className="empty-mark">▧</div><h1>Место для ваших мыслей</h1><p>Создайте первую страницу слева.<br />Записывайте идеи, стройте планы и связывайте заметки.</p><p className="muted">Tessera сохраняет изменения автоматически.</p></section>}
+        {[...new Set([...feed.map(day => day.date), ...(frame?.journal?.rows ?? []).filter(row => row.eventUuid !== capture?.uuid).map(row => row.date)])].sort().reverse().map(date => { const day = feed.find(entry => entry.date === date); const rows = (frame?.journal?.rows ?? []).filter(row => row.date === date && row.eventUuid !== capture?.uuid); return day ? <article className="feed-entry" key={day.uuid}>
           <div className="feed-head">
             <button className="feed-fold" aria-expanded={feedOpen.has(day.uuid)} aria-label={`${feedOpen.has(day.uuid) ? 'Свернуть' : 'Раскрыть'} страницу за ${day.date}`} onClick={() => toggleFeedEntry(day.uuid)}><ChevronIcon direction={feedOpen.has(day.uuid) ? 'down' : 'right'} /></button>
             <a className="feed-day" href={hrefFor({ kind: 'journal-day', date: day.date })}><CalendarIcon size={18} />{formatJournalDate(day.date, dateFormat)}</a>
             <span className="feed-count">блоков: {day.blocks}</span>
           </div>
           {feedOpen.has(day.uuid) && <ul className="feed-blocks">{sortedChildren(day.uuid, state.blocks.filter(block => block.page === day.uuid)).map(block => <li key={block.uuid}>{block.content.split('\n')[0]}</li>)}</ul>}
-        </article>)}
+          {rows.length > 0 && <div data-event-date={date}>{rows.map(row => <EventRow key={`${row.eventUuid}/${date}`} row={row}/>)}</div>}
+        </article> : <section className="event-day-group" key={date}><h2 data-event-date={date}>{formatJournalDate(date, dateFormat)}</h2>{rows.map(row => <EventRow key={`${row.eventUuid}/${date}`} row={row}/>)}</section>; })}
       </nav> : route?.kind === 'projects-index' ? <section className="projects-index"><h1 className="screen-title">Проекты</h1><p>Раздел проектов пока недоступен</p></section> : route?.kind === 'pages-index' || route?.kind === 'knowledge-index' ? <section className="pages-index">
         <h1 className="screen-title">Страницы</h1>
         {/* Одна вложенность: в графе нет отношения «страница-родитель», форма дерева держится под неё,
@@ -1249,6 +1468,21 @@ function RichBlock({ captureEditor, folded, onToggleContent, block, draft, focus
   // содержание снимает фокус и удаляет лист через тот же settle, непустое ничего структурно
   // не меняет.
   const onPassKeys = (e: ReactKeyboardEvent<HTMLDivElement>) => {
+    if ((e.key === 'Home' || e.key === 'End') && !e.ctrlKey && !e.metaKey && !e.altKey) {
+      const editor = editorRef.current; const selection = document.getSelection();
+      if (editor && selection?.anchorNode && editor.view.dom.contains(selection.anchorNode) && typeof selection.modify === 'function') {
+        e.preventDefault();
+        // Preserve the browser's visual line boundaries, then publish that exact position before
+        // the recent-focus observer can mistake a deliberate Home for a browser selection reset.
+        selection.modify(e.shiftKey ? 'extend' : 'move', e.key === 'Home' ? 'backward' : 'forward', 'lineboundary');
+        if (selection.anchorNode && selection.focusNode) {
+          const anchor = editor.view.posAtDOM(selection.anchorNode, selection.anchorOffset);
+          const head = editor.view.posAtDOM(selection.focusNode, selection.focusOffset);
+          editor.commands.setTextSelection({ from: anchor, to: head });
+        }
+        return;
+      }
+    }
     if (e.ctrlKey && e.shiftKey && e.code === 'KeyP') { e.preventDefault(); setMenuOpen(current => !current); return; }
     if (e.key === 'Escape') {
       if (menuOpen) { setMenuOpen(false); return; }
@@ -1289,7 +1523,15 @@ function RichBlock({ captureEditor, folded, onToggleContent, block, draft, focus
     if (e.currentTarget.contains(e.relatedTarget)) return;
     onEndPass();
   };
-  return <div ref={mutationHost} className={menuOpen ? 'rich-block-wrap rich-block-wrap--menu' : 'rich-block-wrap'} data-max={max || undefined} onKeyDownCapture={event => { if (contentMutationKey(event)) mutationIntent.current = true; }} onKeyDown={onPassKeys} onBlur={endPassOnOutsideBlur}>
+  return <div ref={mutationHost} className={menuOpen ? 'rich-block-wrap rich-block-wrap--menu' : 'rich-block-wrap'} data-max={max || undefined} onKeyDownCapture={event => {
+    if (!contentMutationKey(event)) return;
+    mutationIntent.current = true;
+    const editor = editorRef.current; const selection = document.getSelection();
+    if (!editor || !selection?.anchorNode || !selection.focusNode || !editor.view.dom.contains(selection.anchorNode) || !editor.view.dom.contains(selection.focusNode)) return;
+    const anchor = editor.view.posAtDOM(selection.anchorNode, selection.anchorOffset);
+    const head = editor.view.posAtDOM(selection.focusNode, selection.focusOffset);
+    if (Math.max(anchor, head) <= editor.state.doc.content.size && (editor.state.selection.anchor !== anchor || editor.state.selection.head !== head)) editor.commands.setTextSelection({ from: anchor, to: head });
+  }} onKeyDown={onPassKeys} onBlur={endPassOnOutsideBlur}>
     {menuOpen && <div key="menu" ref={menuRef} className="rich-toolbar" role="toolbar" aria-orientation="horizontal" contentEditable={false} suppressContentEditableWarning onMouseDown={e => e.preventDefault()}>
       <button type="button" tabIndex={-1} title="Жирный" aria-label="Жирный" onClick={toolbar(ed => ed.chain().focus().toggleBold().run())}><b>B</b></button>
       <button type="button" tabIndex={-1} title="Курсив" aria-label="Курсив" onClick={toolbar(ed => ed.chain().focus().toggleItalic().run())}><i>I</i></button>

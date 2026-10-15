@@ -1,0 +1,50 @@
+$ node --require ./scripts/windows-user-info-shim.cjs ./node_modules/@playwright/test/cli.js test tests/e2e/event-card.spec.ts --grep 'raw layout fallback' --retries=0
+(!) Your Vite config uses features that are unsupported by `configLoader: 'native'`, which is planned to become the default in a future major version of Vite:
+  - import "./scripts/editor-host" without a file extension (../../vite.config.ts:3:28). Add the file extension
+Set `VITE_CONFIG_NATIVE_IGNORE_WARNING=true` to suppress this warning.
+
+Running 1 test using 1 worker
+
+(node:27248) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+(Use `node --trace-warnings ...` to show where the warning was created)
+  x  1 tests\e2e\event-card.spec.ts:1:48 › raw layout fallback exposes every canonical block without opening protected headers for editing (6.5s)
+
+
+  1) tests\e2e\event-card.spec.ts:1:48 › raw layout fallback exposes every canonical block without opening protected headers for editing 
+
+    Error: expect(locator).toHaveCount(expected) failed
+
+    Locator:  locator('[contenteditable="true"]')
+    Expected: 0
+    Received: 1
+    Timeout:  5000ms
+
+    Call log:
+      - Expect "toHaveCount" locator('[contenteditable="true"]') with timeout 5000ms
+      - waiting for locator('[contenteditable="true"]')
+        14 × locator resolved to 1 element
+           - unexpected value "1"
+
+
+       6 |   expect((await d.event(e.uuid)).fieldStatus).toBe('raw-fallback');const before=await d.snapshot();await d.go(`/events/${e.uuid}`);
+       7 |   await expect(d.body(e.body)).toContainText('Общие заметки');await expect(d.body(extra)).toHaveText('Дополнительный материал');await expect(d.body(e.notesRoot)).toHaveText('Заметки');
+    >  8 |   await d.body(e.notesRoot).click();await expect(page.locator('[contenteditable="true"]')).toHaveCount(0);expect(await d.snapshot()).toEqual(before);
+         |                                                                                            ^
+       9 | });
+      10 |
+      11 | test('inline topic creation follows a held notes save and keeps the same body and card',async({page})=>{
+        at E:\dev\codex\tessera_2\tests\e2e\event-card.spec.ts:8:92
+
+    Error Context: test-results\event-card-raw-layout-fall-69137-otected-headers-for-editing\error-context.md
+
+    attachment #2: trace (application/zip) ─────────────────────────────────────────────────────────
+    test-results\event-card-raw-layout-fall-69137-otected-headers-for-editing\trace.zip
+    Usage:
+
+        pnpm exec playwright show-trace test-results\event-card-raw-layout-fall-69137-otected-headers-for-editing\trace.zip
+
+    ────────────────────────────────────────────────────────────────────────────────────────────────
+
+  1 failed
+    tests\e2e\event-card.spec.ts:1:48 › raw layout fallback exposes every canonical block without opening protected headers for editing 
+[ELIFECYCLE] Command failed with exit code 1.

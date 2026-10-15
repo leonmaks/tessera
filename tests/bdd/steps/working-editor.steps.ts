@@ -10,7 +10,7 @@ interface EditorWorld { runtime?: ReturnType<typeof createEditorRuntime>; path?:
 Given('a local editor graph with a page and a block', async function (this: EditorWorld) {
   this.path = join(mkdtempSync(join(tmpdir(), 'tessera-bdd-')), 'graph.sqlite');
   this.runtime = createEditorRuntime(this.path);
-  const page = await this.runtime.execute({ operationId: randomUUID(), revision: 0, command: { kind: 'page.create', title: 'Notes' } });
+  const page = await this.runtime.execute({ operationId: randomUUID(), revision: (await this.runtime.read()).revision, command: { kind: 'page.create', title: 'Notes' } });
   const block = await this.runtime.execute({ operationId: randomUUID(), revision: page.snapshot.revision, command: { kind: 'block.insert', parent: page.focus, content: '' } });
   assert.ok(block.focus); this.block = block.focus;
 });

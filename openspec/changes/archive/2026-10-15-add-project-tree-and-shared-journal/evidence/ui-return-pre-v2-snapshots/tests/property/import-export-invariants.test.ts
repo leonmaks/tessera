@@ -1,0 +1,6 @@
+import fc from "fast-check";
+import { expect, it } from "vitest";
+import { createImportExport } from "../../packages/import-export/src/index.js";
+it("canonical export/import preserves supported page-reference text", () => { const io = createImportExport(); fc.assert(fc.property(fc.stringMatching(/^[A-Za-z]{1,20}$/), title => { const doc = io.importMarkdown(`- [[${title}]]`); expect(io.importMarkdown(io.exportMarkdown(doc))).toEqual(doc); }), { numRuns: 50 }); });
+it("property key/value round-trips as portable semantics", () => { const io = createImportExport(); fc.assert(fc.property(fc.stringMatching(/^[A-Za-z]{1,12}$/), fc.stringMatching(/^[A-Za-z0-9]+$/), (key, value) => { const doc = io.importMarkdown(`- ${key}:: ${value}`); const re = io.importMarkdown(io.exportMarkdown(doc)); expect(re.blocks[0]!.properties).toEqual([{ key, rawValue: value }]); }), { numRuns: 50 }); });
+it("depth-limit failure is deterministic and never returns a partial document", () => { const io = createImportExport({ maxDepth: 2 }); let threw = false; try { io.importMarkdown("a\n  b\n    c\n      d"); } catch { threw = true; } expect(threw).toBe(true); });

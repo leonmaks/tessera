@@ -1,0 +1,90 @@
+$ node --require ./scripts/windows-user-info-shim.cjs --import tsx ./node_modules/@cucumber/cucumber/bin/cucumber.js --config cucumber.mjs --tags '@project-journals and @admission'
+
+Failed scenarios:
+  1) PJ01 Empty catalog is available without mutation # tests\bdd\features\project-journals.feature:7
+       Then its catalog must be empty and offer creation # tests\bdd\steps\project-journals.steps.ts:32
+           AssertionError [ERR_ASSERTION]: Ready project catalog rejected: Error: UNKNOWN_QUERY
+           + actual - expected
+           
+           + Error: UNKNOWN_QUERY
+           +     at Object.query (E:\dev\codex\tessera_2\packages\graph-worker\src\query-service.ts:41:13)
+           +     at process.processTicksAndRejections (node:internal/process/task_queues:104:5)
+           - undefined
+           
+               at ParityWorld.<anonymous> (E:\dev\codex\tessera_2\tests\bdd\steps\project-journals.steps.ts:33:10)
+  2) PJ14 Capture first and classify later # tests\bdd\features\project-journals.feature:116
+       Then a dated note with an automatic title must be saved # tests\bdd\steps\project-journals.steps.ts:51
+           AssertionError [ERR_ASSERTION]: Semantic capture rejected: [
+             {
+               "code": "invalid_union",
+               "errors": [],
+               "note": "No matching discriminator",
+               "discriminator": "kind",
+               "options": [
+                 "page.create",
+                 "page.rename",
+                 "page.delete",
+                 "block.insert",
+                 "block.update",
+                 "block.content.set",
+                 "block.content.settle",
+                 "block.split",
+                 "block.merge",
+                 "block.delete",
+                 "block.indent",
+                 "block.outdent",
+                 "block.move",
+                 "history.undo",
+                 "history.redo",
+                 "journal.open"
+               ],
+               "path": [
+                 "command",
+                 "kind"
+               ],
+               "message": "Invalid discriminator value. Expected 'page.create' | 'page.rename' | 'page.delete' | 'block.insert' | 'block.update' | 'block.content.set' | 'block.content.settle' | 'block.split' | 'block.merge' | 'block.delete' | 'block.indent' | 'block.outdent' | 'block.move' | 'history.undo' | 'history.redo' | 'journal.open'"
+             }
+           ]
+           + actual - expected
+           
+           + ZodError: [
+           +   {
+           +     "code": "invalid_union",
+           +     "errors": [],
+           +     "note": "No matching discriminator",
+           +     "discriminator": "kind",
+           +     "options": [
+           +       "page.create",
+           +       "page.rename",
+           +       "page.delete",
+           +       "block.insert",
+           +       "block.update",
+           +       "block.content.set",
+           +       "block.content.settle",
+           +       "block.split",
+           +       "block.merge",
+           +       "block.delete",
+           +       "block.indent",
+           +       "block.outdent",
+           +       "block.move",
+           +       "history.undo",
+           +       "history.redo",
+           +       "journal.open"
+           +     ],
+           +     "path": [
+           +       "command",
+           +       "kind"
+           +     ],
+           +     "message": "Invalid discriminator value. Expected 'page.create' | 'page.rename' | 'page.delete' | 'block.insert' | 'block.update' | 'block.content.set' | 'block.content.settle' | 'block.split' | 'block.merge' | 'block.delete' | 'block.indent' | 'block.outdent' | 'block.move' | 'history.undo' | 'history.redo' | 'journal.open'"
+           +   }
+           + ]
+           +     at <anonymous> (E:\dev\codex\tessera_2\packages\graph-worker\src\editor-runtime.ts:65:43)
+           +     at process.processTicksAndRejections (node:internal/process/task_queues:104:5)
+           - undefined
+           
+               at ParityWorld.<anonymous> (E:\dev\codex\tessera_2\tests\bdd\steps\project-journals.steps.ts:52:10)
+
+2 scenarios (2 failed)
+10 steps (6 passed, 2 skipped, 2 failed)
+0m 0.060s (0m 0.017s executing your code)
+[ELIFECYCLE] Command failed with exit code 1.

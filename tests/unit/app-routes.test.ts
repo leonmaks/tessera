@@ -98,3 +98,25 @@ it('re-exports the routing surface from the package entry', () => {
   expect(typeof domain.hrefFor).toBe('function');
   expect(typeof domain.isFirstPartyPath).toBe('function');
 });
+
+// PJ37: additive literal routes; every predecessor assertion below remains intact.
+it.each([
+  [`/projects/${uuid}`, { kind: 'project', uuid }],
+  [`/projects/${uuid}/journal`, { kind: 'project-journal', uuid }],
+  [`/projects/${uuid}/journal/${uuid}`, { kind: 'project-event', projectUuid: uuid, uuid }],
+  [`/events/${uuid}`, { kind: 'event', uuid }],
+])('PJ37 admits and round trips %s', (path, expected) => {
+  const route = parseRoute(String(path));
+  expect(route).toEqual(expected);
+  expect(hrefFor(route!)).toBe(path);
+  expect(parseRoute(`${path}/`)).toEqual(expected);
+});
+
+it('PJ37 refuses malformed spellings beside new shapes', () => {
+  for (const path of ['/projects/P', '/events/E', `/Projects/${uuid}`, `/projects/${uuid}/Journal`,
+    `/projects/${uuid}/journal/x`, `/projects/${uuid}/journal/${uuid}/extra`, `/events/${uuid}?x=1`,
+    `/events/${uuid}#x`, `/events/%30${uuid}`, `/events/${uuid}//`]) {
+    expect(parseRoute(path)).toBeUndefined(); expect(isFirstPartyPath(path)).toBe(false);
+  }
+});
+

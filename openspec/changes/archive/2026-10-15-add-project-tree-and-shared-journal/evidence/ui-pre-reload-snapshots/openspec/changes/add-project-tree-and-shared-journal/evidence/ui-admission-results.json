@@ -1,0 +1,47 @@
+{
+  "productionUntouched": true,
+  "prerequisiteFingerprintsVerified": 1354,
+  "originalFeatureByteExact": true,
+  "scenarioDeclarations": 60,
+  "examples": 71,
+  "dryRun": "71 scenarios/421 steps fully bound, SKIPPED (not acceptance)",
+  "expectedRed": [
+    {
+      "log": "ui-unit-admission-red.log",
+      "exitCode": 1,
+      "testsFailed": 7,
+      "testsPassed": 27
+    },
+    {
+      "log": "ui-fields-property-admission.log",
+      "exitCode": 1,
+      "testsFailed": 1,
+      "testsPassed": 2,
+      "propertySeed": 20261015,
+      "propertyRuns": 50
+    },
+    {
+      "log": "ui-bdd-admission-red-final.log",
+      "exitCode": 1,
+      "scenariosFailed": 2,
+      "stepsPassed": 7,
+      "undefinedSteps": 0
+    },
+    {
+      "log": "ui-web-admission-red.log",
+      "exitCode": 1,
+      "testsFailed": 1,
+      "retries": 0
+    }
+  ],
+  "setupFailureNotRed": "ui-bdd-admission-red.log",
+  "preparationTypecheck": "ui-pre-typecheck.log",
+  "pending": [
+    "actual UI production PRE",
+    "actual phase:pre",
+    "all remaining UI/acceptance tasks",
+    "full71 acceptance plus runtime carriers",
+    "fresh POST and actual phase:post",
+    "sync/archive"
+  ]
+}

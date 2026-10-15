@@ -4,8 +4,8 @@ import { createServer } from 'node:http';
 import { mkdirSync, openSync, closeSync, readFileSync, writeFileSync, unlinkSync, realpathSync, existsSync } from 'node:fs';
 import { dirname, resolve, relative, isAbsolute, basename, sep } from 'node:path';
 import { z } from 'zod';
-import { editorReplySchema, editorRequestSchema } from '@tessera-ts/domain';
-import type { EditorReply } from '@tessera-ts/domain';
+import { editorReplySchema, editorRequestSchema, parseWorkspaceRequest, parseWorkspaceReply, parseWorkspaceProjection, parseWorkspaceQuery, workspaceScope, stableJson } from '@tessera-ts/domain';
+import type { EditorReply, WorkspaceReply, WorkspaceProjection } from '@tessera-ts/domain';
 
 export function assetPath(root: string, raw: string): string {
   const decoded = decodeURIComponent(raw);
@@ -26,9 +26,33 @@ function isQueryEnvelope(payload: unknown): payload is { readonly name: string; 
   return !!payload && typeof payload === 'object' && (payload as { kind?: unknown }).kind === 'query'
     && typeof (payload as { name?: unknown }).name === 'string';
 }
+const queryEnvelopeSchema = z.strictObject({ kind: z.literal('query'), name: z.string().min(1), input: z.unknown() });
+function validatePayload(payload: unknown): unknown {
+  if (payload === null) return null;
+  if (isQueryEnvelope(payload)) {
+    const query = queryEnvelopeSchema.parse(payload); if (query.name.startsWith('workspace.')) parseWorkspaceQuery(query.name, query.input); return query;
+  }
+  return payload && typeof payload === 'object' && 'kind' in payload && payload.kind === 'workspace.command' ? parseWorkspaceRequest(payload) : editorRequestSchema.parse(payload);
+}
+function validateResponse(payload: unknown, raw: unknown): unknown {
+  if (isQueryEnvelope(payload)) {
+    if (!payload.name.startsWith('workspace.')) return raw;
+    const result = parseWorkspaceProjection(raw); const query = parseWorkspaceQuery(payload.name, payload.input);
+    if (query.name !== 'workspace.identity' && result.graphId !== query.input.graphId) throw new Error('FOREIGN_GRAPH_REPLY');
+    if (stableJson(result.scope) !== stableJson(workspaceScope(query))) throw new Error('WORKSPACE_SCOPE_MISMATCH'); return result;
+  }
+  if (payload && typeof payload === 'object' && 'kind' in payload && payload.kind === 'workspace.command') {
+    const request = parseWorkspaceRequest(payload); const reply = parseWorkspaceReply(raw);
+    if (request.graphId !== reply.graphId || request.operationId !== reply.operationId) throw new Error('WORKSPACE_REPLY_MISMATCH'); return reply;
+  }
+  return editorReplySchema.parse(raw);
+}
 export interface EditorHost {
   readonly owned: boolean; readonly endpoint: string; readonly path: string;
   request(payload: unknown): Promise<EditorReply>;
+  handle(payload: unknown): Promise<unknown>;
+  workspaceCommand(payload: unknown): Promise<WorkspaceReply>;
+  workspaceQuery(name: string, input: unknown): Promise<WorkspaceProjection>;
   close(): Promise<void>;
 }
 /** Transport/lifecycle only. The worker is the sole SQLite owner. */
@@ -39,13 +63,21 @@ export async function startEditorHost(options: { path: string; workerEntry?: URL
   const lock = `${path}.lock`, token = randomBytes(32).toString('hex');
   let lockContent = String(process.pid);
   function acquire() { const fd = openSync(lock, 'wx', 0o600); try { writeFileSync(fd, lockContent); } finally { closeSync(fd); } }
-  const remote = (endpoint: string, credential: string) => async (payload: unknown): Promise<EditorReply> => {
-    if (payload !== null && !isQueryEnvelope(payload)) editorRequestSchema.parse(payload);
-    const response = await fetch(endpoint, { method: 'POST', headers: { 'Content-Type': 'application/json', Authorization: `Bearer ${credential}` }, body: JSON.stringify(payload), signal: AbortSignal.timeout(timeoutMs), redirect: 'error' });
+  const remote = (endpoint: string, credential: string) => async (payload: unknown): Promise<unknown> => {
+    const validated = validatePayload(payload);
+    const response = await fetch(endpoint, { method: 'POST', headers: { 'Content-Type': 'application/json', Authorization: `Bearer ${credential}` }, body: JSON.stringify(validated), signal: AbortSignal.timeout(timeoutMs), redirect: 'error' });
     const raw: unknown = await response.json();
     if (!response.ok) throw new Error(raw && typeof raw === 'object' && 'error' in raw ? String(raw.error) : 'Graph host failed');
-    return isQueryEnvelope(payload) ? (raw as EditorReply) : editorReplySchema.parse(raw);
+    return validateResponse(validated, raw);
   };
+  const methods = (handle: (raw: unknown) => Promise<unknown>) => ({ handle,
+    request: async (payload: unknown) => {
+      const value = await handle(payload);
+      return isQueryEnvelope(payload) && !payload.name.startsWith('workspace.') ? value as EditorReply : editorReplySchema.parse(value);
+    },
+    workspaceCommand: async (payload: unknown) => parseWorkspaceReply(await handle(parseWorkspaceRequest(payload))),
+    workspaceQuery: async (name: string, input: unknown) => { parseWorkspaceQuery(name, input); return parseWorkspaceProjection(await handle({ kind: 'query', name, input })); }
+  });
   try { acquire(); } catch (error) {
     if ((error as NodeJS.ErrnoException).code !== 'EEXIST') throw error;
     const existing = readFileSync(lock, 'utf8');
@@ -55,8 +87,8 @@ export async function startEditorHost(options: { path: string; workerEntry?: URL
     if (!pid) throw new Error(`Invalid graph lock: ${lock}`);
     if (alive(pid)) {
       if (owner.success) {
-        const request = remote(owner.data.endpoint, owner.data.token);
-        try { await request(null); return { path, owned: false, endpoint: owner.data.endpoint, request, close: async () => {} }; } catch { /* A live PID is never stolen on timeout. */ }
+        const handle = remote(owner.data.endpoint, owner.data.token);
+        try { await handle(null); return { path, owned: false, endpoint: owner.data.endpoint, ...methods(handle), close: async () => {} }; } catch { /* A live PID is never stolen on timeout. */ }
       }
       throw new Error(`Graph is already open (locked by process ${pid}): ${path}`);
     }
@@ -140,9 +172,8 @@ export async function startEditorHost(options: { path: string; workerEntry?: URL
           let size = 0; const chunks: Buffer[] = [];
           for await (const chunk of req) { const buffer = Buffer.from(chunk as Uint8Array); size += buffer.length; if (size > 1_000_000) { answer(413, { error: 'Request too large' }); return; } chunks.push(buffer); }
           const payload: unknown = JSON.parse(Buffer.concat(chunks).toString('utf8'));
-          if (payload !== null && !isQueryEnvelope(payload)) editorRequestSchema.parse(payload);
-          const value = await call(payload);
-          answer(200, isQueryEnvelope(payload) ? value : editorReplySchema.parse(value));
+          const validated = validatePayload(payload); const value = await call(validated);
+          answer(200, validateResponse(validated, value));
         } catch (error) { answer(400, { error: error instanceof Error ? error.message : 'Graph request failed' }); }
       })();
     });
@@ -151,6 +182,6 @@ export async function startEditorHost(options: { path: string; workerEntry?: URL
     const address = server.address(); if (!address || typeof address === 'string') throw new Error('Missing graph host address');
     const endpoint = `http://127.0.0.1:${address.port}/local/editor`;
     lockContent = JSON.stringify({ pid: process.pid, token, endpoint }); writeFileSync(lock, lockContent, { mode: 0o600 });
-    return { path, endpoint, owned: true, request: remote(endpoint, token), close };
+    return { path, endpoint, owned: true, ...methods(remote(endpoint, token)), close };
   } catch (error) { await close(); throw error; }
 }

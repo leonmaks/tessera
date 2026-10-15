@@ -1,0 +1,64 @@
+import assert from 'node:assert/strict';
+import { readFileSync, writeFileSync } from 'node:fs';
+import { createHash } from 'node:crypto';
+import { execFileSync } from 'node:child_process';
+import ts from 'typescript';
+const evidence = 'openspec/changes/add-project-journal-domain/evidence/';
+const own = evidence + 'namespace-post-review-snapshots/';
+const hash = path => createHash('sha256').update(readFileSync(path)).digest('hex');
+const json = path => JSON.parse(readFileSync(path, 'utf8'));
+const verify = map => { for (const [path, expected] of Object.entries(map)) assert.equal(hash(path), expected, path); return Object.keys(map).length; };
+const composition = verify(json(evidence + 'composition-preservation.json'));
+const archivedPost = verify(Object.fromEntries(Object.entries(json('openspec/changes/archive/2026-10-14-add-project-journal-composition/evidence/post-implementation-gate.json').reviewedArtifacts).map(([path, expected]) => [path.replace('openspec/changes/add-project-journal-composition/', 'openspec/changes/archive/2026-10-14-add-project-journal-composition/'), expected])));
+const runtimeSources = verify(Object.fromEntries(Object.values(json('openspec/changes/add-project-journal-runtime/tdd/deferred-admission/preserved-sources.json')).map(x => [x.destination, x.sha256])));
+const priorPost = json(evidence + 'post-initial-fail.json');
+assert.equal(priorPost.gateStatus, 'FAIL');
+assert.equal(hash(evidence + 'post-initial-fail.json'), hash(evidence + 'post-implementation-gate.json'));
+assert.equal(hash(evidence + 'post-initial-fail-review.md'), hash(evidence + 'post-review.md'));
+const repairPre = json(evidence + 'pre-implementation-gate.json');
+assert.equal(repairPre.gateStatus, 'PASS');
+const repairPreArtifacts = verify(repairPre.reviewedArtifacts);
+const historicalPostSnapshots = verify(Object.fromEntries(Object.entries(priorPost.reviewedArtifacts).filter(([path]) => path.startsWith(evidence + 'post-review-snapshots/'))));
+const historicalPreSnapshots = verify(Object.fromEntries(Object.entries(json(evidence + 'pre-before-namespace.json').reviewedArtifacts).filter(([path]) => path.includes('/pre-review-snapshots/') || path.includes('/boundary-pre-snapshots/'))));
+const immutableHistoricalEvidence = Object.fromEntries(Object.entries(priorPost.reviewedArtifacts).filter(([path]) => path.startsWith(evidence) && !path.includes('-snapshots/') && ![evidence + 'pre-implementation-gate.json', evidence + 'openspec-verification.md'].includes(path)));
+const preservedHistoricalEvidence = verify(immutableHistoricalEvidence);
+const testBodies = text => {
+  const source = ts.createSourceFile('review.ts', text, ts.ScriptTarget.Latest, true);
+  const printer = ts.createPrinter(); const found = new Map();
+  for (const statement of source.statements) if (ts.isExpressionStatement(statement) && ts.isCallExpression(statement.expression)) {
+    const call = statement.expression;
+    if (call.expression.getText(source) === 'it' && ts.isStringLiteral(call.arguments[0])) found.set(call.arguments[0].text, printer.printNode(ts.EmitHint.Unspecified, call.arguments[1], source));
+  }
+  return found;
+};
+const contracts = [];
+for (const [kind, path, count] of [['unit','tests/unit/project-journal-domain.test.ts',15], ['property','tests/property/project-journal-invariants.test.ts',2]]) {
+  const before = testBodies(readFileSync(evidence + kind + '-before-namespace.test.ts', 'utf8'));
+  const now = testBodies(readFileSync(path, 'utf8'));
+  assert.equal(before.size, count);
+  for (const [name, body] of before) assert.equal(now.get(name), body, name);
+  contracts.push({path, originalContracts: before.size, currentContracts: now.size, originalAstBodiesUnchanged: true});
+}
+const oldParity = readFileSync(evidence + 'parity-before-namespace.test.ts','utf8');
+const parity = readFileSync('tests/parity/project-journal-identity.test.ts','utf8');
+const insertion = ", titles: { equal: (left: string, right: string) => left.localeCompare(right, undefined, { sensitivity: 'accent' }) === 0 }";
+assert.equal(parity.split(insertion).length, 2); assert.equal(parity.replace(insertion,''), oldParity);
+for (const path of ['tests/fixtures/parity/project-journal-identity/native_oracle.cljs','tests/fixtures/parity/project-journal-identity/fixture.json','tests/parity/properties-classes.test.ts','tests/parity/tasks-journals.test.ts','tests/bdd/features/project-journal-domain.feature','tests/bdd/steps/project-journal-domain.steps.ts','packages/graph-worker/src/portable-page-runtime.ts']) assert.equal(hash(path), priorPost.reviewedArtifacts[path],path);
+for (const [kind,path] of [['source','packages/domain/src/project-journals.ts'],['unit','tests/unit/project-journal-domain.test.ts'],['property','tests/property/project-journal-invariants.test.ts'],['parity','tests/parity/project-journal-identity.test.ts']]) assert.equal(hash(evidence + kind + '-before-namespace.' + (kind === 'source' ? 'ts' : 'test.ts')),priorPost.reviewedArtifacts[path]);
+assert.equal(hash(evidence + 'openspec-verification-before-namespace.md'), priorPost.reviewedArtifacts[evidence + 'post-review-snapshots/openspec/changes/add-project-journal-domain/evidence/openspec-verification.md']);
+let source = readFileSync('packages/domain/src/project-journals.ts','utf8').replace(/\r\n/g,'\n');
+source = source.replace('  readonly titles: { equal(left: string, right: string): boolean };\n','');
+source = source.replace("typeof context.order?.between !== 'function'\n      || typeof context.titles?.equal !== 'function')", "typeof context.order?.between !== 'function')");
+source = source.replace("this.sameTitle(String(this.one(entity.uuid, ':outliner/content')), title)","String(this.one(entity.uuid, ':outliner/content')).toLowerCase() === title.toLowerCase()");
+source = source.replace("  private sameTitle(left: string, right: string): boolean {\n    const equal = this.context.titles.equal(left, right);\n    if (typeof equal !== 'boolean') fail('INVALID_TITLE_COMPARISON');\n    return equal;\n  }\n",'');
+assert.equal(source,readFileSync(evidence+'source-before-namespace.ts','utf8').replace(/\r\n/g,'\n'));
+const head = execFileSync('git',['-c','core.fsmonitor=false','rev-parse','HEAD'],{encoding:'utf8'}).trim();
+assert.equal(head, 'ff007f57ceb98d8781077014dafb220474541412');
+assert.equal(json('upstream/baseline.json').commit,'be800f171172c259d4dd942346e4d247a0783738');
+const indexBefore = execFileSync('git',['-c','core.fsmonitor=false','show','HEAD:packages/domain/src/index.ts'],{encoding:'utf8'}).replace(/\r\n/g,'\n');
+assert.equal(readFileSync('packages/domain/src/index.ts','utf8').replace(/\r\n/g,'\n'),indexBefore+'export * from "./project-journals.js";\n');
+const config = ts.readConfigFile('tsconfig.json',ts.sys.readFile); const parsed = ts.parseJsonConfigFileContent(config.config,ts.sys,process.cwd());
+const program = ts.createProgram([evidence+'portable-type-contract.ts'],{...parsed.options,noEmit:true});
+const diagnostics = ts.getPreEmitDiagnostics(program); assert.equal(diagnostics.length,0,ts.formatDiagnosticsWithColorAndContext(diagnostics,{getCanonicalFileName:x=>x,getCurrentDirectory:()=>process.cwd(),getNewLine:()=> '\n'}));
+const result = {status:'PASS', composition, archivedPost, runtimeSources, repairPreArtifacts, historicalPostSnapshots, historicalPreSnapshots, preservedHistoricalEvidence, contracts, parity:'byte-identical except exactly one injected context port', sourcePatch:'exactly required titles member, callable check, sameTitle call and boolean-validation helper', nativeFixturesAndLegacyComparator:'unchanged', initialPostFailure:'byte-preserved before primary replacement', originalSourceAndAssertions:'preserved', index:'one additive export', portableTypeContract:'zero diagnostics without cast', head, upstream:json('upstream/baseline.json').commit};
+writeFileSync(own+'independent-preservation.json', JSON.stringify(result,null,2)+'\n'); console.log(JSON.stringify(result,null,2));

@@ -1,0 +1,66 @@
+[
+  {
+    "command": "pnpm verify",
+    "status": "PASS",
+    "exitCode": 0,
+    "independentlyExecuted": true,
+    "log": "openspec/changes/add-project-journal-domain/evidence/namespace-post-review-snapshots/independent-verify-serial.log",
+    "detail": "Serial unchanged-source native-access run: 538 tests / 124 files; boundaries, specs, safe phase audit and typecheck PASS; Git usr/bin PATH and VITEST_MAX_WORKERS=4."
+  },
+  {
+    "command": "pnpm test tests/unit/project-journal-domain.test.ts tests/property/project-journal-invariants.test.ts",
+    "status": "PASS",
+    "exitCode": 0,
+    "independentlyExecuted": true,
+    "log": "openspec/changes/add-project-journal-domain/evidence/namespace-post-review-snapshots/independent-focused.log",
+    "detail": "19 tests / 2 files; original seed20261014 and 50 property runs unchanged."
+  },
+  {
+    "command": "pnpm test:parity",
+    "status": "PASS",
+    "exitCode": 0,
+    "independentlyExecuted": true,
+    "log": "openspec/changes/add-project-journal-domain/evidence/namespace-post-review-snapshots/independent-parity.log",
+    "detail": "40 tests / 20 files, real pinned reference/property operations and retained property/task parity."
+  },
+  {
+    "command": "pnpm test:bdd --tags '@project-journal-domain or @phase-04'",
+    "status": "PASS",
+    "exitCode": 0,
+    "independentlyExecuted": true,
+    "log": "openspec/changes/add-project-journal-domain/evidence/namespace-post-review-snapshots/independent-bdd.log",
+    "detail": "15 scenarios / 49 steps; no zero-selected acceptance."
+  },
+  {
+    "command": "pnpm exec openspec validate --all --strict",
+    "status": "PASS",
+    "exitCode": 0,
+    "independentlyExecuted": true,
+    "log": "openspec/changes/add-project-journal-domain/evidence/namespace-post-review-snapshots/independent-strict.log",
+    "detail": "30 passed, 0 failed."
+  },
+  {
+    "command": "pnpm exec openspec list/status/instructions apply --json",
+    "status": "PASS",
+    "exitCode": 0,
+    "independentlyExecuted": true,
+    "log": "openspec/changes/add-project-journal-domain/evidence/namespace-post-review-snapshots/independent-openspec-apply.json",
+    "detail": "Repository root confirmed; spec-driven package all_done, 6/6 tasks, readable proposal/design/specs/tasks."
+  },
+  {
+    "command": "node namespace-post-review-snapshots/independent-preservation.mjs",
+    "status": "PASS",
+    "exitCode": 0,
+    "independentlyExecuted": true,
+    "log": "openspec/changes/add-project-journal-domain/evidence/namespace-post-review-snapshots/independent-preservation.json",
+    "detail": "Composition97 / archivedPOST91 / runtime3 / namespacePRE204 / historicalPOST15 / historicalPRE25 / historicalEvidence20 unchanged; original15/2 AST assertions preserved; source patch exactly comparison-port members/check/call/helper; index one export; no-cast concrete TypeScript contract zero diagnostics."
+  },
+  {
+    "command": "node --require ./scripts/windows-user-info-shim.cjs --import tsx namespace-post-review-snapshots/independent-title-probe.mjs",
+    "status": "PASS",
+    "exitCode": 0,
+    "independentlyExecuted": true,
+    "log": "openspec/changes/add-project-journal-domain/evidence/namespace-post-review-snapshots/independent-title-probe.log",
+    "detail": "20 independent actual-lookup/delegation/invalid-port/Unicode/suffix/partition checks PASS."
+  }
+]

@@ -1,0 +1,65 @@
+{
+  "scope": "composition prerequisite only",
+  "production": "packages/outliner/src/index.ts",
+  "checks": [
+    {
+      "command": "pnpm test tests/unit/project-journal-composition.test.ts tests/unit/outliner.test.ts tests/unit/editor-runtime.test.ts",
+      "status": "PASS",
+      "exitCode": 0,
+      "tests": 37,
+      "log": "first-green-attempt.log"
+    },
+    {
+      "command": "pnpm test tests/property/project-journal-composition-invariants.test.ts tests/property/outliner-invariants.test.ts",
+      "status": "PASS",
+      "exitCode": 0,
+      "tests": 4,
+      "log": "property-green.log"
+    },
+    {
+      "command": "pnpm test tests/parity/project-journal-composition.test.ts tests/parity/outliner.test.ts tests/parity/transaction-engine.test.ts",
+      "status": "PASS",
+      "exitCode": 0,
+      "tests": 4,
+      "log": "native-parity-green.log",
+      "qualification": "one real native, three preserved test-double comparisons"
+    },
+    {
+      "command": "pnpm test:bdd --tags '@phase-02 or @project-journal-composition'",
+      "status": "PASS",
+      "exitCode": 0,
+      "scenarios": 20,
+      "steps": 88,
+      "log": "bdd-green.log"
+    },
+    {
+      "command": "pnpm test:parity",
+      "status": "PASS",
+      "exitCode": 0,
+      "tests": 38,
+      "log": "full-parity.log"
+    },
+    {
+      "command": "pnpm verify",
+      "status": "FAIL",
+      "exitCode": 1,
+      "passedTests": 508,
+      "failedTests": 4,
+      "log": "full-verify.log",
+      "qualification": "property contention timeout + three POSIX shell resolution failures; raw run remains FAIL"
+    },
+    {
+      "command": "pnpm verify",
+      "environment": {
+        "PATH_prepend": "D:/Program Files/Git/usr/bin",
+        "VITEST_MAX_WORKERS": "4"
+      },
+      "status": "PASS",
+      "exitCode": 0,
+      "tests": 512,
+      "files": 121,
+      "log": "full-verify-environment-repair.log",
+      "qualification": "same tests/seed/runs/timeouts, corrected installed-shell discovery and limited resource contention"
+    }
+  ]
+}

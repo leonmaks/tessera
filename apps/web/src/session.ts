@@ -1,6 +1,9 @@
 // D3 (add-autosave-session-restore-zoom): the session snapshot is view state outside the graph.
 // This module is a pure codec — it never touches localStorage, the graph client or the DOM, so
 // every shape decision is pinned by tests/unit/session-codec.test.ts and tests/property.
+import { decodeWorkspaceOperations, restoreWorkspaceDrafts } from './capture-intents.js';
+import type { CaptureRestoreContext } from './capture-intents.js';
+export { acknowledgeWorkspaceOperation, persistSession } from './capture-intents.js';
 
 export interface SessionFocus {
   uuid: string;
@@ -22,6 +25,9 @@ export interface SessionPayload {
   scrollY: number;
   focus: SessionFocus | null;
   drafts: SessionDraft[];
+  /** Storage is an untrusted boundary; the codec validates envelopes before authorization. */
+  pendingWorkspaceOperations?: unknown[];
+  recoveryDraftUuids?: string[];
 }
 
 export const SESSION_KEY = 'tessera.session.v1';
@@ -42,6 +48,7 @@ export function decodeSession(raw: unknown): SessionPayload | null {
   if (!(value.pageId === null || typeof value.pageId === 'string')) return null;
   if (!isStringArray(value.collapsed) || !isStringArray(value.selected)) return null;
   if (value.foldedBlocks !== undefined && !isStringArray(value.foldedBlocks)) return null;
+  if (value.recoveryDraftUuids !== undefined && !isStringArray(value.recoveryDraftUuids)) return null;
   if (!(value.maxBlock === null || typeof value.maxBlock === 'string')) return null;
   const scrollY = value.scrollY;
   if (typeof scrollY !== 'number' || !Number.isFinite(scrollY) || scrollY < 0) return null;
@@ -71,7 +78,9 @@ export function decodeSession(raw: unknown): SessionPayload | null {
     maxBlock: value.maxBlock as string | null,
     scrollY,
     focus,
-    drafts
+    drafts,
+    ...(value.pendingWorkspaceOperations !== undefined ? decodeWorkspaceOperations(value.pendingWorkspaceOperations, drafts.map(draft => draft.uuid)) : {}),
+    ...(value.recoveryDraftUuids !== undefined ? { recoveryDraftUuids: [...new Set([...(value.recoveryDraftUuids as string[]), ...(value.pendingWorkspaceOperations !== undefined ? decodeWorkspaceOperations(value.pendingWorkspaceOperations, drafts.map(draft => draft.uuid)).recoveryDraftUuids ?? [] : [])])] } : {})
   };
 }
 
@@ -80,8 +89,10 @@ export function decodeSession(raw: unknown): SessionPayload | null {
 // is kept because the scroll offset does not name an entity.
 export function filterSession(
   payload: SessionPayload,
-  live: { pages: ReadonlySet<string>; blocks: ReadonlySet<string> }
+  live: { pages: ReadonlySet<string>; blocks: ReadonlySet<string> },
+  context?: CaptureRestoreContext
 ): SessionPayload {
+  const restored = restoreWorkspaceDrafts(payload, live, context);
   return {
     version: payload.version,
     pageId: payload.pageId !== null && live.pages.has(payload.pageId) ? payload.pageId : null,
@@ -90,7 +101,9 @@ export function filterSession(
     selected: payload.selected.filter(uuid => live.blocks.has(uuid)),
     maxBlock: payload.maxBlock !== null && live.blocks.has(payload.maxBlock) ? payload.maxBlock : null,
     scrollY: payload.scrollY,
-    focus: payload.focus !== null && live.blocks.has(payload.focus.uuid) ? { ...payload.focus } : null,
-    drafts: payload.drafts.filter(draft => live.blocks.has(draft.uuid)).map(draft => ({ ...draft }))
+    focus: payload.focus !== null && restored.allowedFocus.has(payload.focus.uuid) ? { ...payload.focus } : null,
+    drafts: restored.drafts,
+    ...(payload.pendingWorkspaceOperations !== undefined ? { pendingWorkspaceOperations: payload.pendingWorkspaceOperations } : {}),
+    ...(restored.recoveryDraftUuids !== undefined ? { recoveryDraftUuids: restored.recoveryDraftUuids } : {})
   };
 }

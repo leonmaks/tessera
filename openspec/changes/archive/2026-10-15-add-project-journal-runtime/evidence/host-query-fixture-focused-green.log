@@ -1,0 +1,13 @@
+$ node --require ./scripts/windows-user-info-shim.cjs ./node_modules/vitest/vitest.mjs run tests/unit/desktop-host.test.ts tests/unit/workspace-client-context.test.ts tests/unit/workspace-protocol.test.ts tests/unit/project-journal-runtime.test.ts
+
+ RUN  v5.0.4 E:/dev/codex/tessera_2
+
+
+ Test Files  4 passed (4)
+      Tests  26 passed (26)
+   Start at  00:30:39
+   Duration  5.39s (tests 87%, import 11%, transform 2%)
+
+    Isolate  4 workers spawned · ~134ms startup each (spawn + environment, per file)
+             at least ~401ms faster with isolate: false — reuses workers across files instead of one per file
+

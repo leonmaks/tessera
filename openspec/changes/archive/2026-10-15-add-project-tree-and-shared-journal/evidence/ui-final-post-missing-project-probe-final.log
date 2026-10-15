@@ -1,0 +1,43 @@
+{"path":"/projects/1ac0bebc-f847-4fdb-ab0b-667d107ff67b","status":"ready","frame":true,"framePath":"/projects/1ac0bebc-f847-4fdb-ab0b-667d107ff67b","beforeRevision":1,"afterRevision":1}
+{"path":"/projects/1ac0bebc-f847-4fdb-ab0b-667d107ff67b/journal","status":"error","frame":false,"error":"PROJECT_NOT_FOUND","beforeRevision":1,"afterRevision":1}
+{"path":"/projects/1ac0bebc-f847-4fdb-ab0b-667d107ff67b/journal/66fd02ba-33bd-4114-a359-0a73551268a4","status":"error","frame":false,"error":"PROJECT_NOT_FOUND","beforeRevision":1,"afterRevision":1}
+{"stage":"live-before-undo","status":"ready","revision":2,"projectVisible":true}
+E:\dev\codex\tessera_2\packages\graph-worker\src\portable-editor-runtime.ts:103
+      const request = editorRequestSchema.parse(raw);
+                                          ^
+
+ZodError: [
+  {
+    "code": "invalid_union",
+    "errors": [],
+    "note": "No matching discriminator",
+    "discriminator": "kind",
+    "options": [
+      "page.create",
+      "page.rename",
+      "page.delete",
+      "block.insert",
+      "block.update",
+      "block.content.set",
+      "block.content.settle",
+      "block.split",
+      "block.merge",
+      "block.delete",
+      "block.indent",
+      "block.outdent",
+      "block.move",
+      "history.undo",
+      "history.redo",
+      "journal.open"
+    ],
+    "path": [
+      "command",
+      "kind"
+    ],
+    "message": "Invalid discriminator value. Expected 'page.create' | 'page.rename' | 'page.delete' | 'block.insert' | 'block.update' | 'block.content.set' | 'block.content.settle' | 'block.split' | 'block.merge' | 'block.delete' | 'block.indent' | 'block.outdent' | 'block.move' | 'history.undo' | 'history.redo' | 'journal.open'"
+  }
+]
+    at <anonymous> (E:\dev\codex\tessera_2\packages\graph-worker\src\portable-editor-runtime.ts:103:43)
+
+Node.js v24.18.0
+ACTUAL_EXIT_CODE: 1

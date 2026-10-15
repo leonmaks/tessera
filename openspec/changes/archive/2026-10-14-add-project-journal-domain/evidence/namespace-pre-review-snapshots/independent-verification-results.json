@@ -1,0 +1,31 @@
+[
+  {
+    "command": "pnpm exec openspec validate add-project-journal-domain --strict",
+    "status": "PASS",
+    "exitCode": 0
+  },
+  {
+    "command": "pnpm check:phase-gate",
+    "status": "PASS",
+    "exitCode": 0,
+    "qualification": "safe audit only"
+  },
+  {
+    "command": "pnpm typecheck",
+    "status": "PASS",
+    "exitCode": 0
+  },
+  {
+    "command": "VITEST_MAX_WORKERS=4 pnpm test tests/unit/project-journal-domain.test.ts -t 'ordinary Unicode aliases|title comparison port'",
+    "status": "EXPECTED_RED",
+    "exitCode": 1,
+    "failed": 2,
+    "skipped": 15,
+    "qualification": "actual planner namespace collision and missing-port regression failures; later assertions short-circuited"
+  },
+  {
+    "command": "node openspec/changes/add-project-journal-domain/evidence/namespace-pre-review-snapshots/independent-preservation.mjs",
+    "status": "PASS",
+    "exitCode": 0
+  }
+]

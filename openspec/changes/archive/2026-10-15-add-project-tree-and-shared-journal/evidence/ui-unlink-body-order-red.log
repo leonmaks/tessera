@@ -1,0 +1,46 @@
+$ node --require ./scripts/windows-user-info-shim.cjs ./node_modules/@playwright/test/cli.js test tests/e2e/event-card.spec.ts --grep 'rejected body save' --retries=0
+(!) Your Vite config uses features that are unsupported by `configLoader: 'native'`, which is planned to become the default in a future major version of Vite:
+  - import "./scripts/editor-host" without a file extension (../../vite.config.ts:3:28). Add the file extension
+Set `VITE_CONFIG_NATIVE_IGNORE_WARNING=true` to suppress this warning.
+
+Running 1 test using 1 worker
+
+(node:24452) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+(Use `node --trace-warnings ...` to show where the warning was created)
+  x  1 tests\e2e\event-card.spec.ts:1:48 › scoped unlink waits for a rejected body save and explicit retry completes the original intent (1.7s)
+
+
+  1) tests\e2e\event-card.spec.ts:1:48 › scoped unlink waits for a rejected body save and explicit retry completes the original intent 
+
+    Error: expect(received).toEqual(expected) // deep equality
+
+    - Expected  - 1
+    + Received  + 0
+
+      Array [
+        "0f627229-8fa8-43ec-bccb-d55e681f8907",
+    -   "bdb9db68-1897-40b6-bf80-d2b4e1c513cb",
+      ]
+
+       6 |   await page.route('**/local/editor',async route=>{const text=route.request().postData()??'';if(reject&&text.includes('block.content.set'))await route.fulfill({status:409,contentType:'application/json',body:JSON.stringify({error:'Rejected body before unlink'})});else await route.fallback();});
+       7 |   await d.edit(e.body,'Последнее слово нельзя потерять!');await page.getByRole('button',{name:`Убрать из проекта ${aName}`,exact:true}).click();await expect(page.getByRole('alert')).toContainText('Rejected body before unlink');
+    >  8 |   expect((await d.event(e.uuid)).projects).toEqual([a,b].sort());await expect(page).toHaveURL(new RegExp(`${source}$`));await expect(d.body(e.body)).toContainText('Последнее слово нельзя потерять!');
+         |                                            ^
+       9 |   reject=false;await page.getByRole('button',{name:'Повторить сохранение',exact:true}).click();await expect(page).toHaveURL(new RegExp(`/projects/${a}/journal$`));
+      10 |   expect((await d.event(e.uuid)).projects).toEqual([b]);expect((await d.snapshot()).blocks.find(block=>block.uuid===e.body)?.content).toBe('Последнее слово нельзя потерять!');
+      11 | });
+        at E:\dev\codex\tessera_2\tests\e2e\event-card.spec.ts:8:44
+
+    Error Context: test-results\event-card-scoped-unlink-w-5b387-mpletes-the-original-intent\error-context.md
+
+    attachment #2: trace (application/zip) ─────────────────────────────────────────────────────────
+    test-results\event-card-scoped-unlink-w-5b387-mpletes-the-original-intent\trace.zip
+    Usage:
+
+        pnpm exec playwright show-trace test-results\event-card-scoped-unlink-w-5b387-mpletes-the-original-intent\trace.zip
+
+    ────────────────────────────────────────────────────────────────────────────────────────────────
+
+  1 failed
+    tests\e2e\event-card.spec.ts:1:48 › scoped unlink waits for a rejected body save and explicit retry completes the original intent 
+[ELIFECYCLE] Command failed with exit code 1.

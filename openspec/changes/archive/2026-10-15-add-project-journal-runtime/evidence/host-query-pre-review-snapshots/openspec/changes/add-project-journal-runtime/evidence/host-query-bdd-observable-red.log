@@ -1,0 +1,21 @@
+$ node --require ./scripts/windows-user-info-shim.cjs --import tsx ./node_modules/@cucumber/cucumber/bin/cucumber.js --config cucumber.mjs --tags '@project-journals and @runtime-carrier'
+
+Failed scenarios:
+  1) PR07 Legacy host queries retain their result shape # tests\bdd\features\project-journal-runtime.feature:84
+       When both clients search through the retained request method # tests\bdd\steps\project-journal-runtime.steps.ts:278
+           ZodError: [
+             {
+               "expected": "object",
+               "code": "invalid_type",
+               "path": [],
+               "message": "Invalid input: expected object, received array"
+             }
+           ]
+               at Object.request (E:\dev\codex\tessera_2\packages\desktop-cli-runtime\src\editor-host.ts:74:60)
+               at process.processTicksAndRejections (node:internal/process/task_queues:104:5)
+               at async ParityWorld.<anonymous> (E:\dev\codex\tessera_2\tests\bdd\steps\project-journal-runtime.steps.ts:280:56)
+
+16 scenarios (15 passed, 1 failed)
+99 steps (97 passed, 1 skipped, 1 failed)
+0m 1.403s (0m 1.342s executing your code)
+[ELIFECYCLE] Command failed with exit code 1.

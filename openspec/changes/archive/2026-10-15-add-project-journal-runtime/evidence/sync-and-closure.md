@@ -1,0 +1,5 @@
+# Runtime exact sync / closure
+
+Independent POST4880393c…1068 artifacts and current PRE571 simultaneous integrity pass precede actual phase-post-pass.log machinePOST PASS. New canonical project-journal-runtime main spec is title + exact delta Purpose + canonical Requirements heading + all12 exact requirement bodies/13 PR scenarios. No new public behavior or normalization is introduced during sync. Frozen base/native pin/prior failure evidence remain. This closes only prerequisite runtime; original umbrella60/71 UI scenarios remain pending with no nextphase automatic.
+
+Reports are preserved byte-exact on archive. Closure integrity maps each old active carrier-relative artifact pathname to its unchanged archived location; it does not change fingerprints or relabel missing files as present. Closed control names archived carrier for the gate's existing-root check and admits only its exact archive processpath. Actual machine POST was executed while active phase06 VERIFICATION before sync/move. Separate UI handoff still required.

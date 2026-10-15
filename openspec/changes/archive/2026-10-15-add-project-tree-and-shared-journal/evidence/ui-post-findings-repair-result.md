@@ -1,0 +1,7 @@
+# Bounded repair result pending full acceptance
+
+Fresh PRE7e54dcb0 (6008 fingerprints/520 snapshots) and actual machine PRE PASS precede exactly3 UI source deltas. Other9 r2 source hashes and effective2531 dependencies exact; old FAIL5490 remains byte-exact with every direct hash valid. Its original own OpenSpec report stays immutable; all new verification uses distinct r3 artifacts.
+
+F1 resolves typed scoped owner from current worker tree before querying journal/event. Missing/removed/group target yields coherent current scopeUnavailable frame and explicit not-found/recovery links, no selection/capture/editor controls; valid caches and stale/malformed error behavior unchanged. Drafts/creation requests remain in existing carrier and appear readonly/copyable without dismiss/delete/mutation. Actual held-creation + project undo test confirms text/intent storage and unchanged graph. F2 only Meeting cards render participant editor; Note/Task navigate cleanly while real meeting UUID assignment remains. No domain validation loosened.
+
+Focused unit12PASS, three real web files34PASS and extra held-capture preservation1PASS/no retries. The group-journal initial web failure was capitalization-only and not counted as independent product RED; substantive provider/group-event/missing/removed/participant failures remain. Initial stale snapshot port Given corrected before PRE with assertions unchanged. Full current-source acceptance and new independent POST/actual gate remain required before sync/archive.

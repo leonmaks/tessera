@@ -20,17 +20,21 @@ test("@phase-06 browser worker applies the shared page-create semantic command o
   await page.goto("/");
   const result = await page.evaluate(async () => {
     const worker = new Worker("/src/browser-sqlite.worker.ts", { type: "module" });
-    const request = (id: string, graphName: string, command: unknown) => new Promise<unknown>((resolve, reject) => {
+    const request = (id: string, graphName: string, payload: Record<string, unknown>) => new Promise<unknown>((resolve, reject) => {
       const timeout = setTimeout(() => reject(new Error("browser worker timeout")), 15_000);
       const listener = (event: MessageEvent) => { if (event.data?.id !== id) return; clearTimeout(timeout); worker.removeEventListener("message", listener); resolve(event.data); };
       worker.addEventListener("message", listener);
-      worker.postMessage({ id, graphName, command });
+      worker.postMessage({ id, graphName, ...payload });
     });
     const graphName = `semantic-${crypto.randomUUID()}`;
-    try { return [await request("one", graphName, { kind: "page.create", title: "Notes" }), await request("two", graphName, { kind: "page.create", title: "notes" })]; }
+    try {
+      const ready = await request("ready", graphName, { query: { name: "workspace.identity", input: {} } }) as { result: { revision: number } };
+      return { readyRevision: ready.result.revision, replies: [await request("one", graphName, { command: { kind: "page.create", title: "Notes" } }), await request("two", graphName, { command: { kind: "page.create", title: "notes" } })] };
+    }
     finally { worker.terminate(); }
   });
-  expect(result).toEqual([expect.objectContaining({ id: "one", ok: true, created: true, revision: 1, rawHandleExposed: false }), expect.objectContaining({ id: "two", ok: true, created: false, revision: 1, rawHandleExposed: false })]);
+  expect(result.readyRevision).toBe(1);
+  expect(result.replies).toEqual([expect.objectContaining({ id: "one", ok: true, created: true, revision: result.readyRevision + 1, rawHandleExposed: false }), expect.objectContaining({ id: "two", ok: true, created: false, revision: result.readyRevision + 1, rawHandleExposed: false })]);
   const node = await page.evaluate(async () => {
     const invoke = async (payload: unknown) => {
       const response = await fetch("/local/editor", { method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify(payload) });

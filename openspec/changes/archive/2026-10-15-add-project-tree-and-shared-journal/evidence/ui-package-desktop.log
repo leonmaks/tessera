@@ -1,0 +1,67 @@
+$ pnpm build:desktop && node scripts/package-desktop.mjs
+$ node scripts/build-desktop.mjs
+vite v8.3.4 building client environment for production...
+transforming...
+✓ 205 modules transformed.
+rendering chunks...
+computing gzip size...
+dist/desktop/web/index.html                   0.34 kB │ gzip:   0.25 kB
+dist/desktop/web/assets/index-CGYMeOg8.css   20.37 kB │ gzip:   5.23 kB
+dist/desktop/web/assets/index-bvGFmBkh.js   834.87 kB │ gzip: 256.67 kB
+
+[MODULE_LEVEL_DIRECTIVE] The semantics of the module level directive "use client" in "node_modules/.pnpm/@tiptap+react@3.31.4_@float_880483af6352fe0259c6c978adb14587/node_modules/@tiptap/react/dist/index.js" may not be preserved when bundling.
+   ╭─[ node_modules/.pnpm/@tiptap+react@3.31.4_@float_880483af6352fe0259c6c978adb14587/node_modules/@tiptap/react/dist/index.js:1:1 ]
+   │
+ 1 │ "use client";
+   │ ──────┬──────  
+   │       ╰──────── module level directive may not be preserved
+   │ 
+   │ Help: For more information, see https://rolldown.rs/in-depth/directives#other-directives
+───╯
+
+[plugin builtin:vite-reporter] 
+(!) Some chunks are larger than 500 kB after minification. Consider:
+- Using dynamic import() to code-split the application
+- Use build.rolldownOptions.output.codeSplitting to improve chunking: https://rolldown.rs/reference/OutputOptions.codeSplitting
+- Adjust chunk size limit for this warning via build.chunkSizeWarningLimit.
+✓ built in 352ms
+Packaging app for platform win32 x64 using electron v44.7.0
+tar: Cannot connect to E: resolve failed
+node:internal/errors:985
+  const err = new Error(message);
+              ^
+
+Error: Command failed: tar.exe -a -c -f E:\dev\codex\tessera_2\dist\releases\Tessera-win32-x64.zip -C E:\dev\codex\tessera_2\dist\releases Tessera-win32-x64
+tar: Cannot connect to E: resolve failed
+
+    at genericNodeError (node:internal/errors:985:15)
+    at wrappedFn (node:internal/errors:539:14)
+    at checkExecSyncError (node:child_process:925:11)
+    at execFileSync (node:child_process:961:15)
+    at file:///E:/dev/codex/tessera_2/scripts/package-desktop.mjs:42:1 {
+  status: 128,
+  signal: null,
+  output: [
+    null,
+    Buffer(0) [Uint8Array] [],
+    Buffer(41) [Uint8Array] [
+      116,  97, 114,  58,  32,  67,  97, 110, 110,
+      111, 116,  32,  99, 111, 110, 110, 101,  99,
+      116,  32, 116, 111,  32,  69,  58,  32, 114,
+      101, 115, 111, 108, 118, 101,  32, 102,  97,
+      105, 108, 101, 100,  10
+    ]
+  ],
+  pid: 9916,
+  stdout: Buffer(0) [Uint8Array] [],
+  stderr: Buffer(41) [Uint8Array] [
+    116,  97, 114,  58,  32,  67,  97, 110, 110,
+    111, 116,  32,  99, 111, 110, 110, 101,  99,
+    116,  32, 116, 111,  32,  69,  58,  32, 114,
+    101, 115, 111, 108, 118, 101,  32, 102,  97,
+    105, 108, 101, 100,  10
+  ]
+}
+
+Node.js v24.18.0
+[ELIFECYCLE] Command failed with exit code 1.

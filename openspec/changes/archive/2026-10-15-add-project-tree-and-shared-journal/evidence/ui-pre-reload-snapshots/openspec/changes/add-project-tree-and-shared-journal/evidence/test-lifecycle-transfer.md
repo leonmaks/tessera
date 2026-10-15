@@ -1,0 +1,3 @@
+# Approved test lifecycle transfer
+
+The operator approved independent prerequisites. Runtime capture admission source and PJ01/PJ14 steps/feature were moved byte-for-byte into add-project-journal-runtime/tdd/deferred-admission; the manifest records their hashes and original paths. Original RED logs and PRE FAIL remain immutable. These pending capabilities are not part of the active structural implementation and are not claimed GREEN. No existing implemented regression test or runner include/filter changed. Restore and execute these assertions at runtime handoff, and execute actual browser coverage at final UI. The complete 60/71 feature remains required by the umbrella.

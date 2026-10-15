@@ -5,3 +5,5 @@ export * from "./transactions.js";
 export * from "./editor-protocol.js";
 export * from "./routes.js";
 export * from "./rich-document.js";
+export * from "./project-journals.js";
+export * from "./workspace-protocol.js";

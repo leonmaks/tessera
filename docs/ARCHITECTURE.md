@@ -96,6 +96,24 @@ UI / plugin / CLI / sync semantic request
  subscriptions      search/sync/etc.
 ```
 
+## Project/journal runtime extension — 2026-10-15
+
+The portable editor owner now runs the existing EAV transaction core through synchronous SQLite transaction ports: Node SQLite and worker-owned WASM/OPFS. The browser app worker is a validated transport adapter; it does not import graph-db or issue SQL. Prototype browser pages are adopted atomically, retaining their UUIDs, exact titles and stored revision floor. Old tables remain read-only. This worker capability is verified independently; the current React editor, including project journals, continues to use the established HTTP host.
+
+Readiness initializes a durable graph UUID before clients receive the first snapshot. Workspace semantic commands use that identity, expected revision and one operation UUID on the existing serial owner queue. Same-transaction system receipts retain a payload digest and created owner UUIDs, without rich-text copies, and prevent restart replay from repeating effects or resurrecting undone creations. Feature metadata and canonical outliner changes share one commit and history lane. Candidate validation also protects generic edits and inverse history from invalid parents, cycles, field ownership or title collisions.
+
+Workspace projections execute bounded parameterized Datalog reads and return immutable graph/scope/revision metadata with a canonical snapshot at the same revision. An owner-local immutable read cache is invalidated by the actual database revision/schema version; it is not another mutable authority. Client context generations reject late or malformed replies before publication. Session v1 retains bounded pending operation metadata alongside the existing latest rich drafts; foreign, reversed or invalid intents retain copyable recovery input. Storage failure is explicit. This does not add persistent undo history or certify losslessness under every physical power-loss condition.
+
+Trusted post-commit callbacks may consume committed reports or enqueue independent work; awaiting a queued operation on the same owner from such a callback is unsupported. A listener failure does not roll back an already committed transaction.
+
+## Project/journal UI projections — 2026-10-15
+
+Projects, the general journal, project journals and Knowledge are route/filter projections of the same worker-owned UUID entities. A private UI provider accepts only validated immutable tree/journal/event/snapshot frames at one graph/revision and current route generation; an eight-frame cache reuses only the same known revision and scope. Late replies cannot replace a newer context. View expansion/disclosure/filter/scroll preferences contain no editable text. There is no public plugin API or separate project database.
+
+The UI capture coordinator retains semantic intentions and existing rich drafts, not graph facts. First input freezes creation seeds/operation identity in the existing session carrier; a stable provisional editor survives its acknowledgement. Transitions drain creation, canonical body and metadata in that order, including application IME completion. Close retains the existing empty-block/day contract. Targeted membership retries preserve independent foreign links; scalar/full-set conflicts require unchanged observed values or explicit review. Foreign/reversed/missing-owner intents remain copyable recovery data and do not resurrect graph entities. Optional storage failure is visible and does not establish a power-loss guarantee.
+
+Universal fields provide disclosure and typed controls; Notes/Minutes render canonical blocks using the existing rich editor. Invalid typed layouts expose all canonical content and retained drafts read-only for recovery/export, without guessing protected roles from label text. A custom-layout repair editor is outside this feature.
+
 ## Core invariants
 
 1. One mutable graph authority per runtime graph.

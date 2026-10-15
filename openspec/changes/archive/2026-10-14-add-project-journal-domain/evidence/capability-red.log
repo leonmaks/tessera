@@ -1,0 +1,279 @@
+$ node --require ./scripts/windows-user-info-shim.cjs ./node_modules/vitest/vitest.mjs run tests/unit/project-journal-domain.test.ts tests/property/project-journal-invariants.test.ts
+
+ RUN  v5.0.4 E:/dev/codex/tessera_2
+
+ ❯ tests/property/project-journal-invariants.test.ts (2 tests | 2 failed) 18ms
+   × PD05 randomized replacements are exact unique reference sets without content intents 11ms
+   × PD01 randomized ancestor cycles reject while valid leaf reparent only changes that node 6ms
+ ❯ tests/unit/project-journal-domain.test.ts (12 tests | 12 failed) 59ms
+   × PD01 cyclic, missing-parent and invalid-sibling reparent leave graph untouched 8ms
+   × PD02 one event owns canonical fields and unique typed multi-project references 2ms
+   × PD03 exact reserved definitions bootstrap once and incompatible or partial definitions reject 1ms
+   × PD04 names, positions, reparent and initiative promotion preserve content and UUIDs 1ms
+   × PD05 exact unlink preserves content, other links, and repeated set is no-op 1ms
+   × PD06 real dates and literal time validate without structural or timezone changes 1ms
+   × PD07 repeated display titles use readable free stored titles and strict seeds 20ms
+   × PD08 participants are unique live ordinary-page references, never label copies 3ms
+   × PD09 note promotion retains notes and rejects unsupported conversions 2ms
+   × PD10 legacy promotion moves original rich subtree without copying descendants 16ms
+   × PD11 task set cycle and completion use existing facets and preserve recording date 1ms
+   × PD12 inline topic and association form one immutable pure revisioned plan 1ms
+
+⎯⎯⎯⎯⎯⎯ Failed Tests 14 ⎯⎯⎯⎯⎯⎯⎯
+
+ FAIL  tests/property/project-journal-invariants.test.ts > PD05 randomized replacements are exact unique reference sets without content intents
+Error: Property failed after 1 tests
+{ seed: 20261014, path: "0:0:0", endOnFailure: true }
+Counterexample: [[],[]]
+Shrunk 2 time(s)
+
+Hint: Enable verbose mode in order to have the list of all failing values encountered during the run
+ ❯ buildError node_modules/.pnpm/fast-check@4.10.2/node_modules/fast-check/lib/fast-check.js:2469:16
+ ❯ throwIfFailed node_modules/.pnpm/fast-check@4.10.2/node_modules/fast-check/lib/fast-check.js:2476:8
+ ❯ reportRunDetails node_modules/.pnpm/fast-check@4.10.2/node_modules/fast-check/lib/fast-check.js:2492:14
+ ❯ Module.assert node_modules/.pnpm/fast-check@4.10.2/node_modules/fast-check/lib/fast-check.js:2662:7
+ ❯ tests/property/project-journal-invariants.test.ts:20:6
+     18|
+     19| it('PD05 randomized replacements are exact unique reference sets witho…
+     20|   fc.assert(fc.property(fc.array(fc.integer({ min: 1, max: 6 }), { max…
+       |      ^
+     21|     const entities = [...Array.from({ length: 6 }, (_, i) => page(i + …
+     22|       page(10, 4, { [attr(9)]: ['Note'], [attr(10)]: ['2031-03-19'], […
+
+Caused by: Error: DOMAIN_CAPABILITY_UNAVAILABLE: setup RED, not pre-existing behavioral evidence
+ ❯ plan tests/property/project-journal-invariants.test.ts:13:38
+ ❯ tests/property/project-journal-invariants.test.ts:25:20
+ ❯ Property.predicate node_modules/.pnpm/fast-check@4.10.2/node_modules/fast-check/lib/fast-check.js:1355:99
+ ❯ Property.run node_modules/.pnpm/fast-check@4.10.2/node_modules/fast-check/lib/fast-check.js:1324:24
+ ❯ propertyExecution node_modules/.pnpm/fast-check@4.10.2/node_modules/fast-check/lib/fast-check.js:2549:23
+ ❯ run node_modules/.pnpm/fast-check@4.10.2/node_modules/fast-check/lib/fast-check.js:2639:91
+ ❯ runIt node_modules/.pnpm/fast-check@4.10.2/node_modules/fast-check/lib/fast-check.js:2542:15
+ ❯ check node_modules/.pnpm/fast-check@4.10.2/node_modules/fast-check/lib/fast-check.js:2655:14
+ ❯ Module.assert node_modules/.pnpm/fast-check@4.10.2/node_modules/fast-check/lib/fast-check.js:2660:14
+ ❯ tests/property/project-journal-invariants.test.ts:20:6
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/14]⎯
+
+ FAIL  tests/property/project-journal-invariants.test.ts > PD01 randomized ancestor cycles reject while valid leaf reparent only changes that node
+Error: Property failed after 1 tests
+{ seed: 20261014, path: "0:0", endOnFailure: true }
+Counterexample: [2]
+Shrunk 1 time(s)
+
+Hint: Enable verbose mode in order to have the list of all failing values encountered during the run
+ ❯ buildError node_modules/.pnpm/fast-check@4.10.2/node_modules/fast-check/lib/fast-check.js:2469:16
+ ❯ throwIfFailed node_modules/.pnpm/fast-check@4.10.2/node_modules/fast-check/lib/fast-check.js:2476:8
+ ❯ reportRunDetails node_modules/.pnpm/fast-check@4.10.2/node_modules/fast-check/lib/fast-check.js:2492:14
+ ❯ Module.assert node_modules/.pnpm/fast-check@4.10.2/node_modules/fast-check/lib/fast-check.js:2662:7
+ ❯ tests/property/project-journal-invariants.test.ts:41:6
+     39|
+     40| it('PD01 randomized ancestor cycles reject while valid leaf reparent o…
+     41|   fc.assert(fc.property(fc.integer({ min: 2, max: 20 }), size => {
+       |      ^
+     42|     const entities = Array.from({ length: size }, (_, i) => page(i + 1…
+     43|     const before = structuredClone(entities);
+
+Caused by: AssertionError: expected [Function] to throw error matching /CYCLE/ but got 'DOMAIN_CAPABILITY_UNAVAILABLE: setup …'
+
+- Expected:
+/CYCLE/
+
++ Received:
+"DOMAIN_CAPABILITY_UNAVAILABLE: setup RED, not pre-existing behavioral evidence"
+
+ ❯ tests/property/project-journal-invariants.test.ts:44:112
+ ❯ Property.predicate node_modules/.pnpm/fast-check@4.10.2/node_modules/fast-check/lib/fast-check.js:1355:99
+ ❯ Property.run node_modules/.pnpm/fast-check@4.10.2/node_modules/fast-check/lib/fast-check.js:1324:24
+ ❯ propertyExecution node_modules/.pnpm/fast-check@4.10.2/node_modules/fast-check/lib/fast-check.js:2549:23
+ ❯ run node_modules/.pnpm/fast-check@4.10.2/node_modules/fast-check/lib/fast-check.js:2639:91
+ ❯ runIt node_modules/.pnpm/fast-check@4.10.2/node_modules/fast-check/lib/fast-check.js:2542:15
+ ❯ check node_modules/.pnpm/fast-check@4.10.2/node_modules/fast-check/lib/fast-check.js:2655:14
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[2/14]⎯
+
+ FAIL  tests/unit/project-journal-domain.test.ts > PD01 cyclic, missing-parent and invalid-sibling reparent leave graph untouched
+Error: DOMAIN_CAPABILITY_UNAVAILABLE: setup RED, not pre-existing behavioral evidence
+ ❯ plan tests/unit/project-journal-domain.test.ts:15:38
+     13| function plan(raw: unknown, context: Context): Plan {
+     14|   const api = domain as unknown as { planProjectJournal?: (raw: unknow…
+     15|   if (!api.planProjectJournal) throw new Error('DOMAIN_CAPABILITY_UNAV…
+       |                                      ^
+     16|   return api.planProjectJournal(raw, context);
+     17| }
+ ❯ prepare tests/unit/project-journal-domain.test.ts:25:43
+ ❯ apply tests/unit/project-journal-domain.test.ts:27:15
+ ❯ tests/unit/project-journal-domain.test.ts:39:5
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[3/14]⎯
+
+ FAIL  tests/unit/project-journal-domain.test.ts > PD02 one event owns canonical fields and unique typed multi-project references
+Error: DOMAIN_CAPABILITY_UNAVAILABLE: setup RED, not pre-existing behavioral evidence
+ ❯ plan tests/unit/project-journal-domain.test.ts:15:38
+     13| function plan(raw: unknown, context: Context): Plan {
+     14|   const api = domain as unknown as { planProjectJournal?: (raw: unknow…
+     15|   if (!api.planProjectJournal) throw new Error('DOMAIN_CAPABILITY_UNAV…
+       |                                      ^
+     16|   return api.planProjectJournal(raw, context);
+     17| }
+ ❯ prepare tests/unit/project-journal-domain.test.ts:25:43
+ ❯ apply tests/unit/project-journal-domain.test.ts:27:15
+ ❯ tests/unit/project-journal-domain.test.ts:50:5
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[4/14]⎯
+
+ FAIL  tests/unit/project-journal-domain.test.ts > PD03 exact reserved definitions bootstrap once and incompatible or partial definitions reject
+Error: DOMAIN_CAPABILITY_UNAVAILABLE: setup RED, not pre-existing behavioral evidence
+ ❯ plan tests/unit/project-journal-domain.test.ts:15:38
+     13| function plan(raw: unknown, context: Context): Plan {
+     14|   const api = domain as unknown as { planProjectJournal?: (raw: unknow…
+     15|   if (!api.planProjectJournal) throw new Error('DOMAIN_CAPABILITY_UNAV…
+       |                                      ^
+     16|   return api.planProjectJournal(raw, context);
+     17| }
+ ❯ Object.prepare tests/unit/project-journal-domain.test.ts:25:43
+ ❯ tests/unit/project-journal-domain.test.ts:63:15
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[5/14]⎯
+
+ FAIL  tests/unit/project-journal-domain.test.ts > PD04 names, positions, reparent and initiative promotion preserve content and UUIDs
+Error: DOMAIN_CAPABILITY_UNAVAILABLE: setup RED, not pre-existing behavioral evidence
+ ❯ plan tests/unit/project-journal-domain.test.ts:15:38
+     13| function plan(raw: unknown, context: Context): Plan {
+     14|   const api = domain as unknown as { planProjectJournal?: (raw: unknow…
+     15|   if (!api.planProjectJournal) throw new Error('DOMAIN_CAPABILITY_UNAV…
+       |                                      ^
+     16|   return api.planProjectJournal(raw, context);
+     17| }
+ ❯ prepare tests/unit/project-journal-domain.test.ts:25:43
+ ❯ apply tests/unit/project-journal-domain.test.ts:27:15
+ ❯ tests/unit/project-journal-domain.test.ts:83:5
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[6/14]⎯
+
+ FAIL  tests/unit/project-journal-domain.test.ts > PD05 exact unlink preserves content, other links, and repeated set is no-op
+Error: DOMAIN_CAPABILITY_UNAVAILABLE: setup RED, not pre-existing behavioral evidence
+ ❯ plan tests/unit/project-journal-domain.test.ts:15:38
+     13| function plan(raw: unknown, context: Context): Plan {
+     14|   const api = domain as unknown as { planProjectJournal?: (raw: unknow…
+     15|   if (!api.planProjectJournal) throw new Error('DOMAIN_CAPABILITY_UNAV…
+       |                                      ^
+     16|   return api.planProjectJournal(raw, context);
+     17| }
+ ❯ prepare tests/unit/project-journal-domain.test.ts:25:43
+ ❯ apply tests/unit/project-journal-domain.test.ts:27:15
+ ❯ tests/unit/project-journal-domain.test.ts:98:5
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[7/14]⎯
+
+ FAIL  tests/unit/project-journal-domain.test.ts > PD06 real dates and literal time validate without structural or timezone changes
+Error: DOMAIN_CAPABILITY_UNAVAILABLE: setup RED, not pre-existing behavioral evidence
+ ❯ plan tests/unit/project-journal-domain.test.ts:15:38
+     13| function plan(raw: unknown, context: Context): Plan {
+     14|   const api = domain as unknown as { planProjectJournal?: (raw: unknow…
+     15|   if (!api.planProjectJournal) throw new Error('DOMAIN_CAPABILITY_UNAV…
+       |                                      ^
+     16|   return api.planProjectJournal(raw, context);
+     17| }
+ ❯ prepare tests/unit/project-journal-domain.test.ts:25:43
+ ❯ apply tests/unit/project-journal-domain.test.ts:27:15
+ ❯ tests/unit/project-journal-domain.test.ts:112:5
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[8/14]⎯
+
+ FAIL  tests/unit/project-journal-domain.test.ts > PD07 repeated display titles use readable free stored titles and strict seeds
+Error: DOMAIN_CAPABILITY_UNAVAILABLE: setup RED, not pre-existing behavioral evidence
+ ❯ plan tests/unit/project-journal-domain.test.ts:15:38
+     13| function plan(raw: unknown, context: Context): Plan {
+     14|   const api = domain as unknown as { planProjectJournal?: (raw: unknow…
+     15|   if (!api.planProjectJournal) throw new Error('DOMAIN_CAPABILITY_UNAV…
+       |                                      ^
+     16|   return api.planProjectJournal(raw, context);
+     17| }
+ ❯ prepare tests/unit/project-journal-domain.test.ts:25:43
+ ❯ Object.apply tests/unit/project-journal-domain.test.ts:27:15
+ ❯ tests/unit/project-journal-domain.test.ts:126:5
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[9/14]⎯
+
+ FAIL  tests/unit/project-journal-domain.test.ts > PD08 participants are unique live ordinary-page references, never label copies
+Error: DOMAIN_CAPABILITY_UNAVAILABLE: setup RED, not pre-existing behavioral evidence
+ ❯ plan tests/unit/project-journal-domain.test.ts:15:38
+     13| function plan(raw: unknown, context: Context): Plan {
+     14|   const api = domain as unknown as { planProjectJournal?: (raw: unknow…
+     15|   if (!api.planProjectJournal) throw new Error('DOMAIN_CAPABILITY_UNAV…
+       |                                      ^
+     16|   return api.planProjectJournal(raw, context);
+     17| }
+ ❯ prepare tests/unit/project-journal-domain.test.ts:25:43
+ ❯ apply tests/unit/project-journal-domain.test.ts:27:15
+ ❯ tests/unit/project-journal-domain.test.ts:139:5
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[10/14]⎯
+
+ FAIL  tests/unit/project-journal-domain.test.ts > PD09 note promotion retains notes and rejects unsupported conversions
+Error: DOMAIN_CAPABILITY_UNAVAILABLE: setup RED, not pre-existing behavioral evidence
+ ❯ plan tests/unit/project-journal-domain.test.ts:15:38
+     13| function plan(raw: unknown, context: Context): Plan {
+     14|   const api = domain as unknown as { planProjectJournal?: (raw: unknow…
+     15|   if (!api.planProjectJournal) throw new Error('DOMAIN_CAPABILITY_UNAV…
+       |                                      ^
+     16|   return api.planProjectJournal(raw, context);
+     17| }
+ ❯ prepare tests/unit/project-journal-domain.test.ts:25:43
+ ❯ apply tests/unit/project-journal-domain.test.ts:27:15
+ ❯ tests/unit/project-journal-domain.test.ts:148:7
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[11/14]⎯
+
+ FAIL  tests/unit/project-journal-domain.test.ts > PD10 legacy promotion moves original rich subtree without copying descendants
+Error: DOMAIN_CAPABILITY_UNAVAILABLE: setup RED, not pre-existing behavioral evidence
+ ❯ plan tests/unit/project-journal-domain.test.ts:15:38
+     13| function plan(raw: unknown, context: Context): Plan {
+     14|   const api = domain as unknown as { planProjectJournal?: (raw: unknow…
+     15|   if (!api.planProjectJournal) throw new Error('DOMAIN_CAPABILITY_UNAV…
+       |                                      ^
+     16|   return api.planProjectJournal(raw, context);
+     17| }
+ ❯ prepare tests/unit/project-journal-domain.test.ts:25:43
+ ❯ Object.apply tests/unit/project-journal-domain.test.ts:27:15
+ ❯ tests/unit/project-journal-domain.test.ts:162:15
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[12/14]⎯
+
+ FAIL  tests/unit/project-journal-domain.test.ts > PD11 task set cycle and completion use existing facets and preserve recording date
+Error: DOMAIN_CAPABILITY_UNAVAILABLE: setup RED, not pre-existing behavioral evidence
+ ❯ plan tests/unit/project-journal-domain.test.ts:15:38
+     13| function plan(raw: unknown, context: Context): Plan {
+     14|   const api = domain as unknown as { planProjectJournal?: (raw: unknow…
+     15|   if (!api.planProjectJournal) throw new Error('DOMAIN_CAPABILITY_UNAV…
+       |                                      ^
+     16|   return api.planProjectJournal(raw, context);
+     17| }
+ ❯ prepare tests/unit/project-journal-domain.test.ts:25:43
+ ❯ apply tests/unit/project-journal-domain.test.ts:27:15
+ ❯ tests/unit/project-journal-domain.test.ts:171:5
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[13/14]⎯
+
+ FAIL  tests/unit/project-journal-domain.test.ts > PD12 inline topic and association form one immutable pure revisioned plan
+Error: DOMAIN_CAPABILITY_UNAVAILABLE: setup RED, not pre-existing behavioral evidence
+ ❯ plan tests/unit/project-journal-domain.test.ts:15:38
+     13| function plan(raw: unknown, context: Context): Plan {
+     14|   const api = domain as unknown as { planProjectJournal?: (raw: unknow…
+     15|   if (!api.planProjectJournal) throw new Error('DOMAIN_CAPABILITY_UNAV…
+       |                                      ^
+     16|   return api.planProjectJournal(raw, context);
+     17| }
+ ❯ prepare tests/unit/project-journal-domain.test.ts:25:43
+ ❯ apply tests/unit/project-journal-domain.test.ts:27:15
+ ❯ tests/unit/project-journal-domain.test.ts:186:5
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[14/14]⎯
+
+
+ Test Files  2 failed (2)
+      Tests  14 failed (14)
+   Start at  20:15:30
+   Duration  430ms (import 56%, transform 24%, tests 17%, worker 2%)
+
+[ELIFECYCLE] Test failed. See above for more details.

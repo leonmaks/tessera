@@ -1,0 +1,45 @@
+$ node --require ./scripts/windows-user-info-shim.cjs ./node_modules/@playwright/test/cli.js test tests/e2e/project-routes.spec.ts tests/e2e/event-card.spec.ts tests/e2e/project-capture.spec.ts --retries=0
+(!) Your Vite config uses features that are unsupported by `configLoader: 'native'`, which is planned to become the default in a future major version of Vite:
+  - import "./scripts/editor-host" without a file extension (../../vite.config.ts:3:28). Add the file extension
+Set `VITE_CONFIG_NATIVE_IGNORE_WARNING=true` to suppress this warning.
+
+Running 34 tests using 1 worker
+
+(node:26088) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+(Use `node --trace-warnings ...` to show where the warning was created)
+  ok  1 tests\e2e\event-card.spec.ts:1:48 › note offers no forbidden participant edit and leaves through clean acknowledged navigation (1.5s)
+  ok  2 tests\e2e\event-card.spec.ts:1:48 › task offers no forbidden participant edit and leaves through clean acknowledged navigation (1.1s)
+  ok  3 tests\e2e\event-card.spec.ts:1:48 › meeting retains valid participant UUID editing after kind-specific controls (1.1s)
+  ok  4 tests\e2e\event-card.spec.ts:1:48 › raw layout fallback exposes every canonical block without opening protected headers for editing (1.0s)
+  ok  5 tests\e2e\event-card.spec.ts:1:48 › inline topic creation follows a held notes save and keeps the same body and card (1.3s)
+  ok  6 tests\e2e\event-card.spec.ts:1:48 › note promotion drains pending notes before adding meeting semantics without a false stale conflict (1.2s)
+  ok  7 tests\e2e\event-card.spec.ts:1:48 › scoped unlink waits for a rejected body save and explicit retry completes the original intent (1.7s)
+  ok  8 tests\e2e\event-card.spec.ts:1:48 › universal card keeps tree controls and fullscreen accessible across viewport widths (1.7s)
+  ok  9 tests\e2e\event-card.spec.ts:1:48 › canonical field selection exposes existing semantic indent controls (1.1s)
+  ok 10 tests\e2e\event-card.spec.ts:1:48 › canonical field structural keys insert a first child when the body already has descendants (1.2s)
+  ok 11 tests\e2e\event-card.spec.ts:1:48 › Knowledge shows the stored ordinary title verbatim while the card retains display title (3.2s)
+  ok 12 tests\e2e\event-card.spec.ts:1:48 › PJ29/30/31 universal fields share canonical Minutes and use reference labels (2.6s)
+  ok 13 tests\e2e\event-card.spec.ts:1:48 › PJ55 inline initiative creation/link commits once and retains card context (1.1s)
+  ok 14 tests\e2e\event-card.spec.ts:1:48 › PJ09/10 scoped unlink saves latest body, returns to that journal and preserves other links (1.8s)
+  ok 15 tests\e2e\project-capture.spec.ts:1:48 › metadata whose owner disappeared stays copyable and stops automatic replay after reload (2.7s)
+  ok 16 tests\e2e\project-capture.spec.ts:1:48 › metadata input without blur is recoverable in the same carrier after deliberate reload (1.5s)
+  ok 17 tests\e2e\project-capture.spec.ts:1:48 › newer metadata input survives an older held acknowledgement without a self-conflict (3.0s)
+  ok 18 tests\e2e\project-capture.spec.ts:1:48 › foreign metadata stays copyable in the same carrier across repeated reloads without replay (1.7s)
+  ok 19 tests\e2e\project-capture.spec.ts:1:48 › PJ14/15 untouched capture is local; immediate text saves without classification (2.2s)
+  ok 20 tests\e2e\project-capture.spec.ts:1:48 › PJ16/60 held creation preserves newest rich draft, exact editor DOM and interior caret (2.4s)
+  ok 21 tests\e2e\project-capture.spec.ts:1:48 › PJ32 rejected capture retains copyable input and source until explicit retry (1.5s)
+  ok 22 tests\e2e\project-capture.spec.ts:1:48 › PJ16/17 lost durable creation response and reload reuse the frozen UUID and latest draft (2.9s)
+  ok 23 tests\e2e\project-capture.spec.ts:1:48 › PJ59 held capture plus quota failure visibly retains its latest copyable text (1.2s)
+  ok 24 tests\e2e\project-capture.spec.ts:1:48 › PJ13/33 held creation and application IME events drain final input before project exit (1.6s)
+  ok 25 tests\e2e\project-routes.spec.ts:1:48 › cold missing project journal offers explicit recovery without mutation (1.0s)
+  ok 26 tests\e2e\project-routes.spec.ts:1:48 › cold missing project event offers explicit recovery without mutation (1.0s)
+  ok 27 tests\e2e\project-routes.spec.ts:1:48 › same-path project undo replaces the old journal with not-found and no capture controls (2.9s)
+  ok 28 tests\e2e\project-routes.spec.ts:1:48 › group journal address cannot use descendant preferences as a project owner (1.3s)
+  ok 29 tests\e2e\project-routes.spec.ts:1:48 › group event address cannot use descendant preferences as a project owner (1.3s)
+  ok 30 tests\e2e\project-routes.spec.ts:1:48 › project move drains its pending canonical description before changing the hierarchy (1.6s)
+  ok 31 tests\e2e\project-routes.spec.ts:1:48 › a rejected project move can be left for deliberate recovery without blocking navigation (1.3s)
+  ok 32 tests\e2e\project-routes.spec.ts:1:48 › project name input persists before blur and recovers through its semantic operation (1.6s)
+  ok 33 tests\e2e\project-routes.spec.ts:1:48 › PJ37/38/39 direct project/event routes survive reload and scope mismatch cannot link (5.1s)
+  ok 34 tests\e2e\project-routes.spec.ts:1:48 › PJ40 project search and preferences restore without activating editors (1.9s)
+
+  34 passed (1.1m)

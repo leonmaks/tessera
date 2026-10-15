@@ -1,0 +1,35 @@
+$ node --require ./scripts/windows-user-info-shim.cjs ./node_modules/@playwright/test/cli.js test tests/e2e/event-card.spec.ts tests/e2e/project-capture.spec.ts tests/e2e/project-routes.spec.ts tests/e2e/autosave.spec.ts --retries=0
+(!) Your Vite config uses features that are unsupported by `configLoader: 'native'`, which is planned to become the default in a future major version of Vite:
+  - import "./scripts/editor-host" without a file extension (../../vite.config.ts:3:28). Add the file extension
+Set `VITE_CONFIG_NATIVE_IGNORE_WARNING=true` to suppress this warning.
+
+Running 24 tests using 1 worker
+
+(node:21236) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+(Use `node --trace-warnings ...` to show where the warning was created)
+  ok  1 tests\e2e\autosave.spec.ts:1:59 › autosave: paused typing commits the draft without any user action (4.6s)
+  ok  2 tests\e2e\autosave.spec.ts:1:59 › autosave: manual save after autosave coalesces into one revision (2.0s)
+  ok  3 tests\e2e\event-card.spec.ts:1:48 › scoped unlink waits for a rejected body save and explicit retry completes the original intent (1.5s)
+  ok  4 tests\e2e\event-card.spec.ts:1:48 › universal card keeps tree controls and fullscreen accessible across viewport widths (1.6s)
+  ok  5 tests\e2e\event-card.spec.ts:1:48 › canonical field selection exposes existing semantic indent controls (1.0s)
+  ok  6 tests\e2e\event-card.spec.ts:1:48 › canonical field structural keys insert a first child when the body already has descendants (1.2s)
+  ok  7 tests\e2e\event-card.spec.ts:1:48 › Knowledge shows the stored ordinary title verbatim while the card retains display title (1.1s)
+  ok  8 tests\e2e\event-card.spec.ts:1:48 › PJ29/30/31 universal fields share canonical Minutes and use reference labels (2.4s)
+  ok  9 tests\e2e\event-card.spec.ts:1:48 › PJ55 inline initiative creation/link commits once and retains card context (1.1s)
+  ok 10 tests\e2e\event-card.spec.ts:1:48 › PJ09/10 scoped unlink saves latest body, returns to that journal and preserves other links (1.5s)
+  ok 11 tests\e2e\project-capture.spec.ts:1:48 › metadata whose owner disappeared stays copyable and stops automatic replay after reload (2.5s)
+  ok 12 tests\e2e\project-capture.spec.ts:1:48 › metadata input without blur is recoverable in the same carrier after deliberate reload (1.4s)
+  ok 13 tests\e2e\project-capture.spec.ts:1:48 › newer metadata input survives an older held acknowledgement without a self-conflict (2.9s)
+  ok 14 tests\e2e\project-capture.spec.ts:1:48 › foreign metadata stays copyable in the same carrier across repeated reloads without replay (1.7s)
+  ok 15 tests\e2e\project-capture.spec.ts:1:48 › PJ14/15 untouched capture is local; immediate text saves without classification (2.2s)
+  ok 16 tests\e2e\project-capture.spec.ts:1:48 › PJ16/60 held creation preserves newest rich draft, exact editor DOM and interior caret (2.3s)
+  ok 17 tests\e2e\project-capture.spec.ts:1:48 › PJ32 rejected capture retains copyable input and source until explicit retry (1.4s)
+  ok 18 tests\e2e\project-capture.spec.ts:1:48 › PJ16/17 lost durable creation response and reload reuse the frozen UUID and latest draft (2.7s)
+  ok 19 tests\e2e\project-capture.spec.ts:1:48 › PJ59 held capture plus quota failure visibly retains its latest copyable text (1.1s)
+  ok 20 tests\e2e\project-capture.spec.ts:1:48 › PJ13/33 held creation and application IME events drain final input before project exit (1.5s)
+  ok 21 tests\e2e\project-routes.spec.ts:1:48 › a rejected project move can be left for deliberate recovery without blocking navigation (1.2s)
+  ok 22 tests\e2e\project-routes.spec.ts:1:48 › project name input persists before blur and recovers through its semantic operation (1.4s)
+  ok 23 tests\e2e\project-routes.spec.ts:1:48 › PJ37/38/39 direct project/event routes survive reload and scope mismatch cannot link (4.1s)
+  ok 24 tests\e2e\project-routes.spec.ts:1:48 › PJ40 project search and preferences restore without activating editors (1.7s)
+
+  24 passed (48.3s)

@@ -1,0 +1,47 @@
+$ node --require ./scripts/windows-user-info-shim.cjs ./node_modules/vitest/vitest.mjs run tests/unit/browser-graph-adapter.test.ts tests/unit/transaction-engine.test.ts tests/unit/graph-db-recovery.test.ts tests/unit/graph-db-migrations.test.ts tests/unit/graph-db-foundation.test.ts
+
+ RUN  v5.0.4 E:/dev/codex/tessera_2
+
+ ❯ tests/unit/browser-graph-adapter.test.ts (4 tests | 2 failed) 137ms
+   × PR09 prototype adoption retains exact UUID title bytes and revision floor then never reimports stale tables 71ms
+   × PR09 failed adoption transaction retains prototype and reopen retries complete import once 26ms
+
+⎯⎯⎯⎯⎯⎯⎯ Failed Tests 2 ⎯⎯⎯⎯⎯⎯⎯
+
+ FAIL  tests/unit/browser-graph-adapter.test.ts > PR09 prototype adoption retains exact UUID title bytes and revision floor then never reimports stale tables
+Error: Invalid transaction source
+
+ Test Files  1 failed | 4 passed (5)
+      Tests  2 failed | 11 passed (13)
+   Start at  23:09:07
+   Duration  607ms (import 63%, tests 21%, transform 12%, worker 3%)
+
+ ❯ parseTransactionInput packages/domain/src/transactions.ts:40:98
+     38|   if (!isRecord(input)) throw new Error("Transaction input must be an …
+     39|   const operationId = asUUID(input.operationId, "operationId") as Oper…
+     40|   if (typeof input.source !== "string" || !sources.has(input.source as…
+       |                                                                                                  ^
+     41|   if (!Array.isArray(input.assertions)) throw new Error("Transaction a…
+     42|   const assertions = input.assertions.map(parseAssertion);
+ ❯ SqliteGraphDatabase.transact packages/graph-db/src/sqlite-graph-core.ts:68:17
+ ❯ Module.createBrowserGraphDatabase packages/graph-db/src/browser-graph.ts:67:17
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/2]⎯
+
+ FAIL  tests/unit/browser-graph-adapter.test.ts > PR09 failed adoption transaction retains prototype and reopen retries complete import once
+AssertionError: expected [Function] to throw error including 'INJECTED_SQL_FAILURE' but got 'Invalid transaction source'
+
+Expected: "INJECTED_SQL_FAILURE"
+Received: "Invalid transaction source"
+
+ ❯ tests/unit/browser-graph-adapter.test.ts:78:63
+     76|   seed.execute('CREATE TABLE tessera_browser_pages_v1(uuid TEXT PRIMAR…
+     77|   seed.sqlite.prepare('INSERT INTO tessera_browser_pages_v1 VALUES (?,…
+     78|   seed.setReject(true); await expect(adopted(seed.port, path)).rejects…
+       |                                                               ^
+     79|   try { seed.port.close(); } catch { /* failed adapter may close its c…
+     80|   const recovered = driver(path); const graph = await adopted(recovere…
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[2/2]⎯
+
+[ELIFECYCLE] Test failed. See above for more details.

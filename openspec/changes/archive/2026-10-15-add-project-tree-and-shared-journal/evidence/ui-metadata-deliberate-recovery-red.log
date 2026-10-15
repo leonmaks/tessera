@@ -1,0 +1,83 @@
+$ node --require ./scripts/windows-user-info-shim.cjs ./node_modules/@playwright/test/cli.js test tests/e2e/project-capture.spec.ts tests/e2e/project-routes.spec.ts --grep 'owner disappeared|rejected project move' --retries=0
+(!) Your Vite config uses features that are unsupported by `configLoader: 'native'`, which is planned to become the default in a future major version of Vite:
+  - import "./scripts/editor-host" without a file extension (../../vite.config.ts:3:28). Add the file extension
+Set `VITE_CONFIG_NATIVE_IGNORE_WARNING=true` to suppress this warning.
+08:26:00 [vite] (client) Re-optimizing dependencies because vite config has changed
+
+Running 2 tests using 1 worker
+
+(node:27580) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+(Use `node --trace-warnings ...` to show where the warning was created)
+  x  1 tests\e2e\project-capture.spec.ts:1:48 › metadata whose owner disappeared stays copyable and stops automatic replay after reload (8.0s)
+(node:3744) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+(Use `node --trace-warnings ...` to show where the warning was created)
+  x  2 tests\e2e\project-routes.spec.ts:1:48 › a rejected project move can be left for deliberate recovery without blocking navigation (30.1s)
+
+
+  1) tests\e2e\project-capture.spec.ts:1:48 › metadata whose owner disappeared stays copyable and stops automatic replay after reload 
+
+    Error: expect(locator).toHaveText(expected) failed
+
+    Locator:  getByRole('status')
+    Expected: ""
+    Received: "Сохранение…"
+    Timeout:  5000ms
+
+    Call log:
+      - Expect "toHaveText" getByRole('status') with timeout 5000ms
+      - waiting for getByRole('status')
+        14 × locator resolved to <div class="save" role="status">Сохранение…</div>
+           - unexpected value "Сохранение…"
+
+
+      11 |   await recoveryReload(page);await expect(page.getByRole('region',{name:'Восстановление метаданных'})).toBeVisible();
+      12 |   await expect(page.getByRole('textbox',{name:'Сохранённое изменение'})).toHaveValue(/Сохранить название исчезнувшего события/);
+    > 13 |   await expect(page.getByRole('status')).toHaveText('');expect(attempts).toBe(oldAttempts);expect(await d.snapshot()).toEqual(before);
+         |                                          ^
+      14 | });
+      15 |
+      16 | test('metadata input without blur is recoverable in the same carrier after deliberate reload', async ({ page }) => {
+        at E:\dev\codex\tessera_2\tests\e2e\project-capture.spec.ts:13:42
+
+    Error Context: test-results\project-capture-metadata-w-fcf2c-tomatic-replay-after-reload\error-context.md
+
+    attachment #2: trace (application/zip) ─────────────────────────────────────────────────────────
+    test-results\project-capture-metadata-w-fcf2c-tomatic-replay-after-reload\trace.zip
+    Usage:
+
+        pnpm exec playwright show-trace test-results\project-capture-metadata-w-fcf2c-tomatic-replay-after-reload\trace.zip
+
+    ────────────────────────────────────────────────────────────────────────────────────────────────
+
+  2) tests\e2e\project-routes.spec.ts:1:48 › a rejected project move can be left for deliberate recovery without blocking navigation 
+
+    Test timeout of 30000ms exceeded.
+
+    Error: locator.click: Test timeout of 30000ms exceeded.
+    Call log:
+      - waiting for getByRole('button', { name: 'Оставить для восстановления', exact: true })
+
+
+      4 |   const d=new ProjectJournalDriver(page);const p=await d.project(`Cycle parent ${Date.now()}`);const q=await d.project(`Cycle child ${Date.now()}`,'project',p);await d.go(`/projects/${p}`);const before=await d.snapshot();
+      5 |   await page.getByRole('combobox',{name:'Родитель проекта',exact:true}).selectOption(q);await expect(page.getByRole('alert')).toContainText(/CYCLE/);
+    > 6 |   await page.getByRole('button',{name:'Оставить для восстановления',exact:true}).click();
+        |                                                                                  ^
+      7 |   await page.getByRole('navigation',{name:'Разделы'}).getByRole('link',{name:'Журнал',exact:true}).click();await expect(page).toHaveURL(url=>url.pathname==='/journal');
+      8 |   await expect(page.getByRole('textbox',{name:'Сохранённое изменение'})).toHaveValue(/project.move/);expect(await d.snapshot()).toEqual(before);
+      9 | });
+        at E:\dev\codex\tessera_2\tests\e2e\project-routes.spec.ts:6:82
+
+    Error Context: test-results\project-routes-a-rejected--d26e4-without-blocking-navigation\error-context.md
+
+    attachment #2: trace (application/zip) ─────────────────────────────────────────────────────────
+    test-results\project-routes-a-rejected--d26e4-without-blocking-navigation\trace.zip
+    Usage:
+
+        pnpm exec playwright show-trace test-results\project-routes-a-rejected--d26e4-without-blocking-navigation\trace.zip
+
+    ────────────────────────────────────────────────────────────────────────────────────────────────
+
+  2 failed
+    tests\e2e\project-capture.spec.ts:1:48 › metadata whose owner disappeared stays copyable and stops automatic replay after reload 
+    tests\e2e\project-routes.spec.ts:1:48 › a rejected project move can be left for deliberate recovery without blocking navigation 
+[ELIFECYCLE] Command failed with exit code 1.

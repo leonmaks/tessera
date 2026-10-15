@@ -21,7 +21,8 @@ it('reopens acknowledged data after terminating and restarting the actual Node w
     worker.on('message', message); worker.once('error', reject); worker.postMessage({ id, payload });
   });
   try {
-    const page = await request({ operationId: randomUUID(), revision: 0, command: { kind: 'page.create', title: 'Durable page' } });
+    const ready = await request(null);
+    const page = await request({ operationId: randomUUID(), revision: ready.snapshot.revision, command: { kind: 'page.create', title: 'Durable page' } });
     const saved = await request({ operationId: randomUUID(), revision: page.snapshot.revision, command: { kind: 'block.insert', parent: page.focus, content: 'Сохранено на диске' } });
     await worker.terminate(); worker = start();
     const reopened = await request(null);

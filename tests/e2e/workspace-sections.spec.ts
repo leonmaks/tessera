@@ -1,5 +1,6 @@
 import { expect, test } from '@playwright/test';
 import { parseRoute } from '../../packages/domain/src/routes.js';
+import { unavailableProjects } from '../support/project-journal-ui.js';
 
 test('WS15 clean navigation leaves the authoritative graph unchanged', async ({ page, request }) => {
   const snapshot = async () => (await (await request.post('/local/editor', { data: 'null', headers: { 'Content-Type': 'application/json' } })).json()).snapshot as unknown;
@@ -86,6 +87,7 @@ test('WS06 Knowledge excludes journal pages and keeps existing UUIDs', async ({ 
 });
 
 test('WS07 unavailable Projects has no invented creation control', async ({ page }) => {
+  await unavailableProjects(page);
   await page.goto('/projects');
   await expect(page.locator('main')).toContainText('Раздел проектов пока недоступен');
   await expect(page.locator('.sidebar .new-page')).toHaveCount(0);
@@ -156,6 +158,7 @@ test('WS29 hidden navigator remains hidden while sections switch', async ({ page
 });
 
 test('WS30 search reveals the active navigator and unavailable search is disabled', async ({ page }) => {
+  await unavailableProjects(page);
   await page.goto('/knowledge');
   await page.getByRole('button', { name: 'Показать/скрыть левый сайдбар' }).click();
   await page.getByRole('button', { name: 'Поиск на панели' }).click();
@@ -165,6 +168,7 @@ test('WS30 search reveals the active navigator and unavailable search is disable
 });
 
 test('WS03 clicking Projects commits a coherent unavailable section', async ({ page }) => {
+  await unavailableProjects(page);
   await page.goto('/journal');
   const rail = page.getByRole('navigation', { name: 'Разделы' });
   await rail.getByRole('link', { name: 'Проекты', exact: true }).click();

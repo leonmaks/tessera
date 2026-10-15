@@ -1,0 +1,7 @@
+# Preserve the query test budget; separate fixture construction
+
+`focused-green.log` is a preserved FAILED attempted aggregate, actualEXIT1:11 tests passed; the new QB01 case timed out at its unchanged Vitest default5000ms. After the private query no longer throws, the harness exposes that117 semantic SQLite fixture operations (~18s) were inside the same test body as the reads. The original `volume-red.log` remains genuine QUERY_LIMIT timeout, not this setup timer failure.
+
+Only the new QB01 test structure changed: identical38 project nodes/36 meetings and every canonical rich body are built in beforeAll (60000ms setup bound matching new BDD Given); the subject remains a5000ms `it` with the same exact node/parent/unique36UUID/full-snapshot/no-write assertions and unchanged100ms private Datalog budget. afterAll closes the sole fixture runtime. No fixture data, expected value, production limit, old test/timeout/seed/baseline changed. This corrects an authoring boundary, not a wider read acceptance window.
+
+`focused-query-setup-repair.log` actualEXIT0,4files12tests pass, including concrete workload and retained query/property cases. The primary PRE remains immutable with all3336 snapshot fingerprints; this subsequent test-only harness correction and failed log must be assessed explicitly in fresh POST. Production remains the single admitted private column projection. Full BDD/native/browser/verify/POST/actual gate/closure and separate UI handoff remain required.

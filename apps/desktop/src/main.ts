@@ -103,7 +103,7 @@ else {
           if (origin && origin !== 'tessera://app') return new Response('Forbidden origin', { status: 403 });
           if (request.method !== 'POST' || request.headers.get('content-type') !== 'application/json') return new Response('JSON POST required', { status: 405 });
           const text = await request.text(); if (Buffer.byteLength(text) > 1_000_000) return new Response('Too large', { status: 413 });
-          return Response.json(await host.request(JSON.parse(text)), { headers: { 'Cache-Control': 'no-store' } });
+          return Response.json(await host.handle(JSON.parse(text)), { headers: { 'Cache-Control': 'no-store' } });
         }
         if (request.method !== 'GET') return new Response('Method not allowed', { status: 405 });
         // D4: an existing file is served exactly as before; a recognised route gets the same packaged

@@ -1,0 +1,116 @@
+$ node --require ./scripts/windows-user-info-shim.cjs --import tsx ./node_modules/@cucumber/cucumber/bin/cucumber.js --config cucumber.mjs --tags @composition-admission
+
+Failed scenarios:
+  1) Rejected inverse preserves history # tests\bdd\features\project-journal-composition.feature:5
+       Then committed facts and both history stacks remain retryable # tests\bdd\steps\project-journal-composition.steps.ts:19
+           AssertionError [ERR_ASSERTION]: 
+            RUN  v5.0.4 E:/dev/codex/tessera_2
+           
+            ❯ tests/unit/project-journal-composition.test.ts (3 tests | 2 failed | 1 skipped) 73ms
+              × CO08 failed undo preserves both stacks, committed facts and retryability 55ms
+              × CO08 failed redo preserves both stacks and can retry the same semantic inverse 15ms
+           
+            Test Files  1 failed (1)
+                 Tests  2 failed | 1 skipped (3)
+              Start at  19:11:13
+              Duration  490ms (import 58%, tests 26%, transform 13%, worker 2%)
+           
+           
+           
+           ⎯⎯⎯⎯⎯⎯⎯ Failed Tests 2 ⎯⎯⎯⎯⎯⎯⎯
+           
+            FAIL  tests/unit/project-journal-composition.test.ts > CO08 failed undo preserves both stacks, committed facts and retryability
+           Error: Live block not found: 00000000-0000-4000-8000-000000000003
+            ❯ Snapshot.block packages/outliner/src/index.ts:76:110
+           
+            ❯ tests/unit/project-journal-composition.test.ts:32:42
+           
+           ⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/2]⎯
+           
+            FAIL  tests/unit/project-journal-composition.test.ts > CO08 failed redo preserves both stacks and can retry the same semantic inverse
+           AssertionError: expected { canUndo: true, canRedo: false } to deeply equal { canUndo: true, canRedo: true }
+           
+           - Expected
+           + Received
+           
+             {
+           -   "canRedo": true,
+           +   "canRedo": false,
+               "canUndo": true,
+             }
+           
+            ❯ tests/unit/project-journal-composition.test.ts:45:34
+                43|     const history = s.outliner.history(); s.reject(true);
+                44|     await expect(s.outliner.redo()).rejects.toThrow('injected before c…
+                45|     expect(s.outliner.history()).toEqual(history);
+                  |                                  ^
+                46|     expect(await s.graph.scan(['*'])).toEqual(facts); expect(s.graph.r…
+                47|     s.reject(false); await s.outliner.redo();
+           
+           ⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[2/2]⎯
+           
+           
+           
+           
+           1 !== 0
+           
+               + expected - actual
+           
+               -1
+               +0
+           
+               at ParityWorld.<anonymous> (E:\dev\codex\tessera_2\tests\bdd\steps\project-journal-composition.steps.ts:21:10)
+  2) Foreign conflict is not overwritten # tests\bdd\features\project-journal-composition.feature:11
+       Then committed facts and both history stacks remain retryable # tests\bdd\steps\project-journal-composition.steps.ts:19
+           AssertionError [ERR_ASSERTION]: 
+            RUN  v5.0.4 E:/dev/codex/tessera_2
+           
+            ❯ tests/unit/project-journal-composition.test.ts (3 tests | 1 failed | 2 skipped) 44ms
+              × CO09 conflicting foreign content cannot be overwritten or consume undo history 42ms
+           
+            Test Files  1 failed (1)
+                 Tests  1 failed | 2 skipped (3)
+              Start at  19:11:14
+              Duration  411ms (import 61%, tests 21%, transform 15%, worker 3%)
+           
+           
+           
+           ⎯⎯⎯⎯⎯⎯⎯ Failed Tests 1 ⎯⎯⎯⎯⎯⎯⎯
+           
+            FAIL  tests/unit/project-journal-composition.test.ts > CO09 conflicting foreign content cannot be overwritten or consume undo history
+           AssertionError: promise resolved "undefined" instead of rejecting
+           
+           - Expected:
+           Error {
+             "message": "rejected promise",
+           }
+           
+           + Received:
+           undefined
+           
+            ❯ tests/unit/project-journal-composition.test.ts:61:36
+                59|       assertions: [{ kind: 'fact.replace', entity: b.uuid, attribute: …
+                60|     const facts = await s.graph.scan(['*']); const revision = s.graph.…
+                61|     await expect(s.outliner.undo()).rejects.toThrow('HISTORY_CONFLICT'…
+                  |                                    ^
+                62|     expect(s.outliner.history()).toEqual(history);
+                63|     expect(await s.graph.scan(['*'])).toEqual(facts); expect(s.graph.r…
+           
+           ⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/1]⎯
+           
+           
+           
+           
+           1 !== 0
+           
+               + expected - actual
+           
+               -1
+               +0
+           
+               at ParityWorld.<anonymous> (E:\dev\codex\tessera_2\tests\bdd\steps\project-journal-composition.steps.ts:21:10)
+
+2 scenarios (2 failed)
+6 steps (4 passed, 2 failed)
+0m 2.193s (0m 2.145s executing your code)
+[ELIFECYCLE] Command failed with exit code 1.

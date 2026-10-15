@@ -1,0 +1,44 @@
+$ node --require ./scripts/windows-user-info-shim.cjs ./node_modules/vitest/vitest.mjs run tests/unit/browser-graph-adapter.test.ts tests/unit/transaction-engine.test.ts tests/unit/graph-db-recovery.test.ts tests/unit/graph-db-migrations.test.ts tests/unit/graph-db-foundation.test.ts
+
+ RUN  v5.0.4 E:/dev/codex/tessera_2
+
+ ❯ tests/unit/browser-graph-adapter.test.ts (4 tests | 1 failed) 186ms
+   × PR09 prototype adoption retains exact UUID title bytes and revision floor then never reimports stale tables 109ms
+
+⎯⎯⎯⎯⎯⎯⎯ Failed Tests 1 ⎯⎯⎯⎯⎯⎯⎯
+
+ FAIL  tests/unit/browser-graph-adapter.test.ts > PR09 prototype adoption retains exact UUID title bytes and revision floor then never reimports stale tables
+AssertionError: expected { status: 'found', entity: { …(2) } } to match object { entity: { attributes: { …(1) } } }
+(4 matching properties omitted from actual)
+
+- Expected
++ Received
+
+  {
+    "entity": {
+      "attributes": {
+        ":outliner/content": [
++         "  До перехода — без обрезки  ",
+          "Новая версия",
+        ],
+      },
+    },
+  }
+
+ ❯ tests/unit/browser-graph-adapter.test.ts:57:77
+     55|   } finally { await graph.close(); }
+
+     56|   const reopen = driver(path); const next = await adopted(reopen.port,…
+     57|   try { expect(next.revision).toBe(9); expect(await next.pull(['*'], u…
+       |                                                                             ^
+     58|   finally { await next.close(); }
+     59| });
+
+ Test Files  1 failed | 4 passed (5)
+      Tests  1 failed | 12 passed (13)
+   Start at  23:09:27
+   Duration  628ms (import 57%, tests 27%, transform 12%, worker 3%)
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/1]⎯
+
+[ELIFECYCLE] Test failed. See above for more details.

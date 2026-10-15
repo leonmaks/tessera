@@ -1,0 +1,41 @@
+$ node --require ./scripts/windows-user-info-shim.cjs --import tsx ./node_modules/@cucumber/cucumber/bin/cucumber.js --config cucumber.mjs --tags @project-journal-query-budget
+
+Failed scenarios:
+  1) QB01 A project tree and journal with36 meetings are readable # tests\bdd\features\project-journal-query-budget.feature:5
+       When its project tree and general and scoped journals are queried at the unchanged limits # tests\bdd\steps\project-journal-query-budget.steps.ts:17
+           Error: QUERY_LIMIT timeout
+               at Engine.tick (E:\dev\codex\tessera_2\packages\query-engine\src\index.ts:38:180)
+               at Engine.clause (E:\dev\codex\tessera_2\packages\query-engine\src\index.ts:34:91)
+               at Engine.evaluate (E:\dev\codex\tessera_2\packages\query-engine\src\index.ts:24:149)
+               at <anonymous> (E:\dev\codex\tessera_2\packages\query-engine\src\index.ts:28:88)
+               at <anonymous> (E:\dev\codex\tessera_2\packages\query-engine\src\index.ts:28:65)
+               at Engine.clause (E:\dev\codex\tessera_2\packages\query-engine\src\index.ts:28:34)
+               at Engine.evaluate (E:\dev\codex\tessera_2\packages\query-engine\src\index.ts:24:149)
+               at Engine.datalog (E:\dev\codex\tessera_2\packages\query-engine\src\index.ts:17:25)
+  2) QB02 Relevant negative and date clauses retain their meaning # tests\bdd\features\project-journal-query-budget.feature:11
+       Given linked parent and child projects, an orphan note, a dated task, legacy daily content and a stored tombstoned meeting # tests\bdd\steps\project-journal-query-budget.steps.ts:19
+           AssertionError [ERR_ASSERTION]: Expected values to be strictly deep-equal:
+           + actual - expected
+           
+             [
+           +   false,
+               true
+             ]
+           
+               + expected - actual
+           
+                [
+               -  false
+                  true
+                ]
+           
+               at storedTombstone (E:\dev\codex\tessera_2\tests\bdd\steps\project-journal-query-budget.steps.ts:36:10)
+               at process.processTicksAndRejections (node:internal/process/task_queues:104:5)
+               at async ParityWorld.<anonymous> (E:\dev\codex\tessera_2\tests\bdd\steps\project-journal-query-budget.steps.ts:19:778)
+
+1 hook (1 passed)
+3 scenarios (1 passed, 2 failed)
+18 steps (11 passed, 5 skipped, 2 failed)
+0m 17.307s (0m 17.251s executing your code)
+[ELIFECYCLE] Command failed with exit code 1.
+ACTUAL_EXIT=1

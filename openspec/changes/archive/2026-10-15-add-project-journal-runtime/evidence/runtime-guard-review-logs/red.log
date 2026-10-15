@@ -1,0 +1,237 @@
+$ node --require ./scripts/windows-user-info-shim.cjs ./node_modules/vitest/vitest.mjs run tests/unit/project-journal-runtime.test.ts tests/unit/project-journal-query.test.ts -t 'foreign ordinary-page title collision|stored .* hierarchy'
+
+ RUN  v5.0.4 E:/dev/codex/tessera_2
+
+ ❯ tests/unit/project-journal-runtime.test.ts (11 tests | 1 failed | 10 skipped) 139ms
+   × PR06 event rename inverse rejects a foreign ordinary-page title collision without consuming history 136ms
+ ❯ tests/unit/project-journal-query.test.ts (8 tests | 2 failed | 6 skipped) 168ms
+   × PR08 stored cycle hierarchy rejects tree and rollup without hiding or changing canonical pages 117ms
+   × PR08 stored ordinary-parent hierarchy rejects tree and rollup without hiding or changing canonical pages 49ms
+
+⎯⎯⎯⎯⎯⎯⎯ Failed Tests 3 ⎯⎯⎯⎯⎯⎯⎯
+
+ FAIL  tests/unit/project-journal-query.test.ts > PR08 stored cycle hierarchy rejects tree and rollup without hiding or changing canonical pages
+AssertionError: promise resolved "{ protocolVersion: 1, …(6) }" instead of rejecting
+
+- Expected
++ Received
+
+- Error {
+-   "message": "rejected promise",
++ {
++   "capabilities": {
++     "capture": true,
++     "createProject": true,
++     "projectJournalVersion": 1,
++   },
++   "graphId": "ff928ee3-e12e-4bfa-a0de-9c4722bdf127",
++   "nodes": [
++     {
++       "name": "A",
++       "nodeKind": "project",
++       "order": "U",
++       "parent": "8e138e74-c018-49df-8510-ae5bd1ffb83e",
++       "uuid": "20f207b0-dd22-43e6-8a3b-b55a0c9a0e22",
++     },
++     {
++       "name": "B",
++       "nodeKind": "project",
++       "order": "U",
++       "parent": "20f207b0-dd22-43e6-8a3b-b55a0c9a0e22",
++       "uuid": "8e138e74-c018-49df-8510-ae5bd1ffb83e",
++     },
++   ],
++   "protocolVersion": 1,
++   "revision": 4,
++   "scope": {
++     "kind": "projects",
++   },
++   "snapshot": {
++     "blocks": [],
++     "canRedo": false,
++     "canUndo": true,
++     "pages": [
++       {
++         "content": "A",
++         "kind": "page",
++         "uuid": "20f207b0-dd22-43e6-8a3b-b55a0c9a0e22",
++       },
++       {
++         "content": "B",
++         "kind": "page",
++         "uuid": "8e138e74-c018-49df-8510-ae5bd1ffb83e",
++       },
++     ],
++     "revision": 4,
++   },
+  }
+
+ ❯ tests/unit/project-journal-query.test.ts:111:86
+    109|     const info = await identity(runtime); const before = await runtime…
+    110|     expect(before.pages.some(p => p.uuid === a)).toBe(true); expect(be…
+    111|     await expect(runtime.query('workspace.projects.tree', { graphId: i…
+       |                                                                                      ^
+    112|     await expect(journal(runtime, { kind: 'project', uuid: a, includeD…
+    113|     expect(await runtime.read()).toEqual(before); expect(await graph.s…
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/3]⎯
+
+ FAIL  tests/unit/project-journal-query.test.ts > PR08 stored ordinary-parent hierarchy rejects tree and rollup without hiding or changing canonical pages
+AssertionError: promise resolved "{ protocolVersion: 1, …(6) }" instead of rejecting
+
+- Expected
++ Received
+
+- Error {
+-   "message": "rejected promise",
++ {
++   "capabilities": {
++     "capture": true,
++     "createProject": true,
++     "projectJournalVersion": 1,
++   },
++   "graphId": "3ca0f493-932c-40df-86b7-ae15d3e61597",
++   "nodes": [
++     {
++       "name": "B",
++       "nodeKind": "project",
++       "order": "U",
++       "parent": "5b2b7ac8-01ac-4dd4-a7d6-24c658e2166c",
++       "uuid": "569c2d12-0c33-42f2-be27-e940c6c18732",
++     },
++     {
++       "name": "A",
++       "nodeKind": "project",
++       "order": "U",
++       "parent": "c08ff3ba-93f4-4880-a057-f86fe16a7aae",
++       "uuid": "5b2b7ac8-01ac-4dd4-a7d6-24c658e2166c",
++     },
++   ],
++   "protocolVersion": 1,
++   "revision": 5,
++   "scope": {
++     "kind": "projects",
++   },
++   "snapshot": {
++     "blocks": [],
++     "canRedo": false,
++     "canUndo": true,
++     "pages": [
++       {
++         "content": "A",
++         "kind": "page",
++         "uuid": "5b2b7ac8-01ac-4dd4-a7d6-24c658e2166c",
++       },
++       {
++         "content": "B",
++         "kind": "page",
++         "uuid": "569c2d12-0c33-42f2-be27-e940c6c18732",
++       },
++       {
++         "content": "Обычная страница",
++         "kind": "page",
++         "uuid": "c08ff3ba-93f4-4880-a057-f86fe16a7aae",
++       },
++     ],
++     "revision": 5,
++   },
+  }
+
+ ❯ tests/unit/project-journal-query.test.ts:111:86
+    109|     const info = await identity(runtime); const before = await runtime…
+    110|     expect(before.pages.some(p => p.uuid === a)).toBe(true); expect(be…
+    111|     await expect(runtime.query('workspace.projects.tree', { graphId: i…
+       |                                                                                      ^
+    112|     await expect(journal(runtime, { kind: 'project', uuid: a, includeD…
+    113|     expect(await runtime.read()).toEqual(before); expect(await graph.s…
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[2/3]⎯
+
+ FAIL  tests/unit/project-journal-runtime.test.ts > PR06 event rename inverse rejects a foreign ordinary-page title collision without consuming history
+AssertionError: promise resolved "{ snapshot: { revision: 5, …(4) } }" instead of rejecting
+
+- Expected
++ Received
+
+- Error {
+-   "message": "rejected promise",
++ {
++   "snapshot": {
++     "blocks": [
++       {
++         "content": "",
++         "document": {
++           "content": [
++             {
++               "content": [],
++               "type": "paragraph",
++             },
++           ],
++           "schema": 1,
++           "type": "doc",
++         },
++         "kind": "block",
++         "order": "000000000000",
++         "page": "2da8367a-2a07-45a5-9017-84224280ac0c",
++         "parent": "ba8c1886-e28f-4e9b-8d40-bd6dd75ceaf1",
++         "uuid": "2b7c3af8-b364-4cc5-81ff-951a7e4e9420",
++       },
++       {
++         "content": "Заметки",
++         "document": {
++           "content": [
++             {
++               "content": [
++                 {
++                   "text": "Заметки",
++                   "type": "text",
++                 },
++               ],
++               "type": "paragraph",
++             },
++           ],
++           "schema": 1,
++           "type": "doc",
++         },
++         "kind": "block",
++         "order": "000000000000",
++         "page": "2da8367a-2a07-45a5-9017-84224280ac0c",
++         "parent": "2da8367a-2a07-45a5-9017-84224280ac0c",
++         "uuid": "ba8c1886-e28f-4e9b-8d40-bd6dd75ceaf1",
++       },
++     ],
++     "canRedo": true,
++     "canUndo": true,
++     "pages": [
++       {
++         "content": "Прежнее название",
++         "kind": "page",
++         "uuid": "2da8367a-2a07-45a5-9017-84224280ac0c",
++       },
++       {
++         "content": "ПРЕЖНЕЕ НАЗВАНИЕ",
++         "kind": "page",
++         "uuid": "536fc5e2-ea5c-4d42-b99d-72da9defd941",
++       },
++     ],
++     "revision": 5,
++   },
+  }
+
+ ❯ tests/unit/project-journal-runtime.test.ts:189:60
+    187|     const before = await runtime.read(); const facts = await graph.sca…
+    188|     expect(before.pages).toContainEqual({ uuid: foreign, kind: 'page',…
+    189|     await expect(legacy(runtime, { kind: 'history.undo' })).rejects.to…
+       |                                                            ^
+    190|     expect(await runtime.read()).toEqual(before); expect(await graph.s…
+    191|     expect(record((await event(runtime, e.uuid)).event).displayTitle).…
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[3/3]⎯
+
+
+ Test Files  2 failed (2)
+      Tests  3 failed | 16 skipped (19)
+   Start at  00:02:58
+   Duration  664ms (import 48%, tests 35%, transform 16%, worker 1%)
+
+[ELIFECYCLE] Test failed. See above for more details.

@@ -1,0 +1,1060 @@
+{
+  "qualification": "Inventory of explicit scenario-number branches in real Given/When/Then functions; line hints are not a substitute for concrete assertion review. Original60declarations/71examples execute unchanged through full BDD87/504. Additional runtime16 qualify their own carrier.",
+  "requirements": [
+    {
+      "requirement": "Project navigation uses live typed graph nodes",
+      "scenarios": [
+        {
+          "id": "PJ01",
+          "title": "PJ01 Empty catalog is available without mutation",
+          "bindingEntryLines": {
+            "Given": [
+              81
+            ],
+            "When": [
+              167
+            ],
+            "Then": [
+              275
+            ]
+          }
+        },
+        {
+          "id": "PJ02",
+          "title": "PJ02 Create an initiative under a group",
+          "bindingEntryLines": {
+            "Given": [
+              87
+            ],
+            "When": [
+              168
+            ],
+            "Then": [
+              276
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "requirement": "Project hierarchy preserves identity and rejects cycles",
+      "scenarios": [
+        {
+          "id": "PJ03",
+          "title": "PJ03 Promote initiative without changing identity",
+          "bindingEntryLines": {
+            "Given": [
+              88
+            ],
+            "When": [
+              169
+            ],
+            "Then": [
+              277
+            ]
+          }
+        },
+        {
+          "id": "PJ04",
+          "title": "PJ04 Name collision cannot reclassify another page",
+          "bindingEntryLines": {
+            "Given": [
+              89
+            ],
+            "When": [
+              170
+            ],
+            "Then": [
+              278
+            ]
+          }
+        },
+        {
+          "id": "PJ05",
+          "title": "PJ05 Reparent a project subtree",
+          "bindingEntryLines": {
+            "Given": [
+              90
+            ],
+            "When": [
+              171
+            ],
+            "Then": [
+              279
+            ]
+          }
+        },
+        {
+          "id": "PJ06",
+          "title": "PJ06 Reject a project hierarchy cycle",
+          "bindingEntryLines": {
+            "Given": [
+              90
+            ],
+            "When": [
+              172
+            ],
+            "Then": [
+              278
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "requirement": "A scoped journal is a reference projection",
+      "scenarios": [
+        {
+          "id": "PJ07",
+          "title": "PJ07 Opening a project journal creates no storage node",
+          "bindingEntryLines": {
+            "Given": [
+              91
+            ],
+            "When": [
+              173
+            ],
+            "Then": [
+              280
+            ]
+          }
+        },
+        {
+          "id": "PJ08",
+          "title": "PJ08 Each event kind shares identity across views",
+          "bindingEntryLines": {
+            "Given": [
+              92
+            ],
+            "When": [
+              174
+            ],
+            "Then": [
+              280
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "requirement": "Event associations are many-to-many relations",
+      "scenarios": [
+        {
+          "id": "PJ09",
+          "title": "PJ09 Associate one meeting with two projects",
+          "bindingEntryLines": {
+            "Given": [
+              93,
+              94
+            ],
+            "When": [
+              183
+            ],
+            "Then": [
+              281
+            ]
+          }
+        },
+        {
+          "id": "PJ10",
+          "title": "PJ10 Unlink one project preserves all content",
+          "bindingEntryLines": {
+            "Given": [
+              93,
+              95
+            ],
+            "When": [
+              184
+            ],
+            "Then": [
+              282
+            ]
+          }
+        },
+        {
+          "id": "PJ11",
+          "title": "PJ11 Removing the last association returns the event to the inbox",
+          "bindingEntryLines": {
+            "Given": [
+              93,
+              94
+            ],
+            "When": [
+              184
+            ],
+            "Then": [
+              282
+            ]
+          }
+        },
+        {
+          "id": "PJ12",
+          "title": "PJ12 Invalid relation target is rejected atomically",
+          "bindingEntryLines": {
+            "Given": [
+              105
+            ],
+            "When": [
+              185
+            ],
+            "Then": [
+              278
+            ]
+          }
+        },
+        {
+          "id": "PJ55",
+          "title": "PJ55 Create and associate a missing topic inline",
+          "bindingEntryLines": {
+            "Given": [
+              106
+            ],
+            "When": [
+              186
+            ],
+            "Then": [
+              283
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "requirement": "Capture starts with content rather than required classification",
+      "scenarios": [
+        {
+          "id": "PJ13",
+          "title": "PJ13 Capture inside a project prefills its association",
+          "bindingEntryLines": {
+            "Given": [
+              91
+            ],
+            "When": [
+              187,
+              189,
+              198
+            ],
+            "Then": [
+              284,
+              287,
+              288
+            ]
+          }
+        },
+        {
+          "id": "PJ14",
+          "title": "PJ14 Capture first and classify later",
+          "bindingEntryLines": {
+            "Given": [
+              81
+            ],
+            "When": [
+              187
+            ],
+            "Then": [
+              284,
+              290
+            ]
+          }
+        },
+        {
+          "id": "PJ15",
+          "title": "PJ15 Untouched provisional capture creates nothing",
+          "bindingEntryLines": {
+            "Given": [
+              81,
+              85
+            ],
+            "When": [
+              199
+            ],
+            "Then": [
+              302
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "requirement": "Pending creation retains recoverable input and replay identity",
+      "scenarios": [
+        {
+          "id": "PJ16",
+          "title": "PJ16 Draft survives held creation and reload",
+          "bindingEntryLines": {
+            "Given": [
+              81,
+              82
+            ],
+            "When": [
+              187,
+              189,
+              190,
+              191,
+              198
+            ],
+            "Then": [
+              284,
+              286,
+              291
+            ]
+          }
+        },
+        {
+          "id": "PJ17",
+          "title": "PJ17 Lost acknowledgement does not duplicate an event",
+          "bindingEntryLines": {
+            "Given": [
+              107
+            ],
+            "When": [
+              200
+            ],
+            "Then": [
+              303
+            ]
+          }
+        },
+        {
+          "id": "PJ18",
+          "title": "PJ18 Failed composite creation leaves no partial data",
+          "bindingEntryLines": {
+            "Given": [
+              81,
+              83
+            ],
+            "When": [
+              187,
+              197,
+              198
+            ],
+            "Then": [
+              304
+            ]
+          }
+        },
+        {
+          "id": "PJ19",
+          "title": "PJ19 Same displayed title does not merge events",
+          "bindingEntryLines": {
+            "Given": [
+              108
+            ],
+            "When": [
+              201
+            ],
+            "Then": [
+              305
+            ]
+          }
+        },
+        {
+          "id": "PJ52",
+          "title": "PJ52 Reversed creation cannot resurrect through old replay",
+          "bindingEntryLines": {
+            "Given": [
+              109
+            ],
+            "When": [
+              202
+            ],
+            "Then": [
+              306
+            ]
+          }
+        },
+        {
+          "id": "PJ57",
+          "title": "PJ57 Conflicting creation replay is rejected",
+          "bindingEntryLines": {
+            "Given": [
+              107
+            ],
+            "When": [
+              203
+            ],
+            "Then": [
+              278
+            ]
+          }
+        },
+        {
+          "id": "PJ59",
+          "title": "PJ59 Draft storage failure remains visible and recoverable",
+          "bindingEntryLines": {
+            "Given": [
+              81,
+              82,
+              84
+            ],
+            "When": [
+              187,
+              190,
+              197,
+              198
+            ],
+            "Then": [
+              307
+            ]
+          }
+        },
+        {
+          "id": "PJ60",
+          "title": "PJ60 First creation acknowledgement preserves the active editor",
+          "bindingEntryLines": {
+            "Given": [
+              81,
+              82,
+              86
+            ],
+            "When": [
+              267
+            ],
+            "Then": [
+              342
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "requirement": "Recording date and local time have explicit meanings",
+      "scenarios": [
+        {
+          "id": "PJ20",
+          "title": "PJ20 Invalid recording date is rejected",
+          "bindingEntryLines": {
+            "Given": [
+              110
+            ],
+            "When": [
+              204
+            ],
+            "Then": [
+              278
+            ]
+          }
+        },
+        {
+          "id": "PJ21",
+          "title": "PJ21 Host time zone cannot shift a dated event",
+          "bindingEntryLines": {
+            "Given": [
+              111
+            ],
+            "When": [
+              205
+            ],
+            "Then": [
+              308
+            ]
+          }
+        },
+        {
+          "id": "PJ56",
+          "title": "PJ56 Date correction regroups the same event",
+          "bindingEntryLines": {
+            "Given": [
+              93,
+              94
+            ],
+            "When": [
+              211
+            ],
+            "Then": [
+              309
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "requirement": "Task dates produce distinct roles for one task",
+      "scenarios": [
+        {
+          "id": "PJ22",
+          "title": "PJ22 One task is visible on recording start and due dates",
+          "bindingEntryLines": {
+            "Given": [
+              112
+            ],
+            "When": [
+              212
+            ],
+            "Then": [
+              310
+            ]
+          }
+        },
+        {
+          "id": "PJ23",
+          "title": "PJ23 Equal task dates coalesce roles",
+          "bindingEntryLines": {
+            "Given": [
+              112
+            ],
+            "When": [
+              212
+            ],
+            "Then": [
+              310
+            ]
+          }
+        },
+        {
+          "id": "PJ24",
+          "title": "PJ24 Task status changes everywhere",
+          "bindingEntryLines": {
+            "Given": [
+              93,
+              94
+            ],
+            "When": [
+              213
+            ],
+            "Then": [
+              311
+            ]
+          }
+        },
+        {
+          "id": "PJ25",
+          "title": "PJ25 Repeating task keeps existing completion semantics",
+          "bindingEntryLines": {
+            "Given": [
+              112
+            ],
+            "When": [
+              214
+            ],
+            "Then": [
+              312
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "requirement": "Existing daily content remains intact",
+      "scenarios": [
+        {
+          "id": "PJ26",
+          "title": "PJ26 Existing journal blocks are not migrated on read",
+          "bindingEntryLines": {
+            "Given": [
+              113
+            ],
+            "When": [
+              215
+            ],
+            "Then": [
+              313
+            ]
+          }
+        },
+        {
+          "id": "PJ27",
+          "title": "PJ27 Empty daily page cleanup leaves shared events",
+          "bindingEntryLines": {
+            "Given": [
+              113,
+              117
+            ],
+            "When": [
+              216
+            ],
+            "Then": [
+              314
+            ]
+          }
+        },
+        {
+          "id": "PJ28",
+          "title": "PJ28 Promote a legacy block without copying content",
+          "bindingEntryLines": {
+            "Given": [
+              113,
+              115
+            ],
+            "When": [
+              217
+            ],
+            "Then": [
+              315
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "requirement": "Universal fields edit canonical content and typed metadata",
+      "scenarios": [
+        {
+          "id": "PJ29",
+          "title": "PJ29 Collapse a universal content field",
+          "bindingEntryLines": {
+            "Given": [
+              118
+            ],
+            "When": [
+              218
+            ],
+            "Then": [
+              316
+            ]
+          }
+        },
+        {
+          "id": "PJ30",
+          "title": "PJ30 Minutes edited through B are seen through A",
+          "bindingEntryLines": {
+            "Given": [
+              93,
+              96
+            ],
+            "When": [
+              230
+            ],
+            "Then": [
+              317
+            ]
+          }
+        },
+        {
+          "id": "PJ31",
+          "title": "PJ31 Participants are unique references",
+          "bindingEntryLines": {
+            "Given": [
+              119
+            ],
+            "When": [
+              231
+            ],
+            "Then": [
+              318
+            ]
+          }
+        },
+        {
+          "id": "PJ48",
+          "title": "PJ48 Empty body settle does not delete an event",
+          "bindingEntryLines": {
+            "Given": [
+              120
+            ],
+            "When": [
+              232
+            ],
+            "Then": [
+              319
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "requirement": "Context changes use one acknowledged editing session",
+      "scenarios": [
+        {
+          "id": "PJ32",
+          "title": "PJ32 Rejected event save retains source context",
+          "bindingEntryLines": {
+            "Given": [
+              93,
+              96,
+              102
+            ],
+            "When": [
+              233
+            ],
+            "Then": [
+              320
+            ]
+          }
+        },
+        {
+          "id": "PJ33",
+          "title": "PJ33 Newer input survives an older acknowledgement",
+          "bindingEntryLines": {
+            "Given": [
+              93,
+              96,
+              103
+            ],
+            "When": [
+              234
+            ],
+            "Then": [
+              320
+            ]
+          }
+        },
+        {
+          "id": "PJ34",
+          "title": "PJ34 Stale association edit preserves its intention",
+          "bindingEntryLines": {
+            "Given": [
+              93,
+              96,
+              104
+            ],
+            "When": [
+              235
+            ],
+            "Then": [
+              321
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "requirement": "Projections are immutable revisioned reads",
+      "scenarios": [
+        {
+          "id": "PJ35",
+          "title": "PJ35 Late projection cannot replace a new context",
+          "bindingEntryLines": {
+            "Given": [
+              93,
+              94,
+              97
+            ],
+            "When": [
+              236
+            ],
+            "Then": [
+              322
+            ]
+          }
+        },
+        {
+          "id": "PJ36",
+          "title": "PJ36 Reading different views leaves the graph unchanged",
+          "bindingEntryLines": {
+            "Given": [
+              93,
+              94
+            ],
+            "When": [
+              174,
+              176
+            ],
+            "Then": [
+              280
+            ]
+          }
+        },
+        {
+          "id": "PJ49",
+          "title": "PJ49 Journal query is bounded and deterministic",
+          "bindingEntryLines": {
+            "Given": [
+              121
+            ],
+            "When": [
+              247
+            ],
+            "Then": [
+              328
+            ]
+          }
+        },
+        {
+          "id": "PJ58",
+          "title": "PJ58 Invalid projection cannot replace the last good view",
+          "bindingEntryLines": {
+            "Given": [
+              122
+            ],
+            "When": [
+              248
+            ],
+            "Then": [
+              329
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "requirement": "Project and event addresses preserve routing compatibility",
+      "scenarios": [
+        {
+          "id": "PJ37",
+          "title": "PJ37 New addresses resolve in web and desktop",
+          "bindingEntryLines": {
+            "Given": [
+              91
+            ],
+            "When": [
+              249
+            ],
+            "Then": [
+              330,
+              331
+            ]
+          }
+        },
+        {
+          "id": "PJ38",
+          "title": "PJ38 Address cannot create a missing association",
+          "bindingEntryLines": {
+            "Given": [
+              123
+            ],
+            "When": [
+              250
+            ],
+            "Then": [
+              332
+            ]
+          }
+        },
+        {
+          "id": "PJ39",
+          "title": "PJ39 History returns to the same event in its original context",
+          "bindingEntryLines": {
+            "Given": [
+              124
+            ],
+            "When": [
+              251
+            ],
+            "Then": [
+              333
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "requirement": "Project view preferences contain presentation only",
+      "scenarios": [
+        {
+          "id": "PJ40",
+          "title": "PJ40 Restore project view preferences safely",
+          "bindingEntryLines": {
+            "Given": [
+              125
+            ],
+            "When": [
+              252
+            ],
+            "Then": [
+              334
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "requirement": "Schema bootstrap is explicit atomic and collision-safe",
+      "scenarios": [
+        {
+          "id": "PJ41",
+          "title": "PJ41 Bootstrap conflict cannot alter existing schema",
+          "bindingEntryLines": {
+            "Given": [
+              140,
+              141,
+              142,
+              144
+            ],
+            "When": [
+              253
+            ],
+            "Then": [
+              278
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "requirement": "Compound commands participate in semantic undo",
+      "scenarios": [
+        {
+          "id": "PJ42",
+          "title": "PJ42 Undo respects content and relation operation order",
+          "bindingEntryLines": {
+            "Given": [
+              145
+            ],
+            "When": [
+              254
+            ],
+            "Then": [
+              335
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "requirement": "Project journal scope is explicit",
+      "scenarios": [
+        {
+          "id": "PJ43",
+          "title": "PJ43 Descendant rollup is explicit and deduplicated",
+          "bindingEntryLines": {
+            "Given": [
+              90
+            ],
+            "When": [
+              255
+            ],
+            "Then": [
+              336
+            ]
+          }
+        },
+        {
+          "id": "PJ44",
+          "title": "PJ44 Future capture needs no preparatory graph page",
+          "bindingEntryLines": {
+            "Given": [
+              146
+            ],
+            "When": [
+              187,
+              189,
+              198
+            ],
+            "Then": [
+              284,
+              287,
+              288,
+              300
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "requirement": "Missing targets never become new entities by navigation",
+      "scenarios": [
+        {
+          "id": "PJ45",
+          "title": "PJ45 Missing event stays missing",
+          "bindingEntryLines": {
+            "Given": [
+              147
+            ],
+            "When": [
+              261
+            ],
+            "Then": [
+              337
+            ]
+          }
+        },
+        {
+          "id": "PJ51",
+          "title": "PJ51 Foreign workspace intent cannot replay automatically",
+          "bindingEntryLines": {
+            "Given": [
+              109
+            ],
+            "When": [
+              202
+            ],
+            "Then": [
+              306
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "requirement": "Runtime graph identity is durable and initialized before readiness",
+      "scenarios": [
+        {
+          "id": "PJ53",
+          "title": "PJ53 Reopen preserves graph identity without view mutations",
+          "bindingEntryLines": {
+            "Given": [
+              148
+            ],
+            "When": [
+              262
+            ],
+            "Then": [
+              338
+            ]
+          }
+        },
+        {
+          "id": "PJ54",
+          "title": "PJ54 Conflicting graph identities fail before capture",
+          "bindingEntryLines": {
+            "Given": [
+              140
+            ],
+            "When": [
+              263
+            ],
+            "Then": [
+              339
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "requirement": "Generic notes can gain meeting or task semantics safely",
+      "scenarios": [
+        {
+          "id": "PJ46",
+          "title": "PJ46 Promote a generic note without losing its notes",
+          "bindingEntryLines": {
+            "Given": [
+              149
+            ],
+            "When": [
+              264
+            ],
+            "Then": [
+              340
+            ]
+          }
+        },
+        {
+          "id": "PJ47",
+          "title": "PJ47 Unsupported kind conversion preserves all data",
+          "bindingEntryLines": {
+            "Given": [
+              149
+            ],
+            "When": [
+              265
+            ],
+            "Then": [
+              278
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "requirement": "Unsupported graph modes are explicit",
+      "scenarios": [
+        {
+          "id": "PJ50",
+          "title": "PJ50 Unsupported graph mode cannot accept creation",
+          "bindingEntryLines": {
+            "Given": [
+              150
+            ],
+            "When": [
+              266
+            ],
+            "Then": [
+              341
+            ]
+          }
+        }
+      ]
+    }
+  ]
+}
