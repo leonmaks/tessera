@@ -1,0 +1,3 @@
+# Readability desktop refresh
+
+Normal Tessera was closed using Alt+F4, observed absent, then rebuilt local dist/desktop/main.mjs launched in normal user profile. Computer Use freshunique window and screenshot confirmed2026-10-14 · Tessera. Existing journal content/children displayed; footertriangle, labelsanddates now visibly same readable muted tone as wordЖурнал. Font8px retained (exact computedvalue independently covered bybrowsercontract). No note typing, seeding, deletion or graph writes. Existing sidebarvisibility and block expansion preferences retained. Local screenshot observed directly without copying user content to evidence.

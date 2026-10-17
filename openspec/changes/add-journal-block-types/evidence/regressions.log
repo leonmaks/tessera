@@ -1,0 +1,22 @@
+$ node --require ./scripts/windows-user-info-shim.cjs ./node_modules/@playwright/test/cli.js test tests/e2e/journal-block-types.spec.ts tests/e2e/basic-journal-blocks.spec.ts tests/e2e/journal-height-modes.spec.ts tests/e2e/editor-menu.spec.ts tests/e2e/browser-worker.spec.ts tests/e2e/project-journal-worker.spec.ts --retries=0
+(!) Your Vite config uses features that are unsupported by `configLoader: 'native'`, which is planned to become the default in a future major version of Vite:
+  - import "./scripts/editor-host" without a file extension (../../vite.config.ts:3:28). Add the file extension
+Set `VITE_CONFIG_NATIVE_IGNORE_WARNING=true` to suppress this warning.
+
+Running 54 tests using 1 worker
+
+(node:4864) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+(Use `node --trace-warnings ...` to show where the warning was created)
+  ok  1 tests\e2e\basic-journal-blocks.spec.ts:1:59 › descendant triangle center follows its own guide at every depth in reading editing and zoom (8.4s)
+  ok  2 tests\e2e\basic-journal-blocks.spec.ts:1:59 › OPFS timestamp projection persists authoritative block dates across replay and reopen (2.4s)
+  ok  3 tests\e2e\basic-journal-blocks.spec.ts:1:59 › block control panel stays twenty pixels below text with real timestamps and descendant actions (7.3s)
+  ok  4 tests\e2e\basic-journal-blocks.spec.ts:1:59 › chosen height and full-width square resize edge survive editing focus navigation and reload (6.9s)
+  ok  5 tests\e2e\basic-journal-blocks.spec.ts:1:59 › text-end triangle only for clipped text expands all and returns to chosen height in editing (2.8s)
+  ok  6 tests\e2e\basic-journal-blocks.spec.ts:1:59 › text-end disclosure tracks fitting content width font and editing without serializing controls (5.1s)
+  ok  7 tests\e2e\basic-journal-blocks.spec.ts:1:59 › keyboard presentation gestures inside an active rich block do not normalize its document (2.8s)
+  ok  8 tests\e2e\basic-journal-blocks.spec.ts:1:59 › restored journal selection and row drop are inert while ordinary page selection remains available (4.0s)
+  ok  9 tests\e2e\basic-journal-blocks.spec.ts:1:59 › inline event fields retain selection and their shortcut without reviving obsolete journal selection (4.5s)
+  ok 10 tests\e2e\basic-journal-blocks.spec.ts:1:59 › three text cases expose only inline clipped-text disclosure without graph commands (2.7s)
+  x  11 tests\e2e\basic-journal-blocks.spec.ts:1:59 › native descendant triangles, guides and uniform hover include leaves at every depth (7.8s)
+(node:30140) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+(Use `node --trace-warnings ...` to show where the warning was created)

@@ -1,0 +1,105 @@
+$ node --require ./scripts/windows-user-info-shim.cjs ./node_modules/vitest/vitest.mjs run tests/unit/journal-block-metadata.test.ts
+
+ RUN  v5.0.4 E:/dev/codex/tessera_2
+
+ ❯ tests/unit/journal-block-metadata.test.ts (4 tests | 4 failed) 208ms
+   × journal block metadata retains identity text children hidden bounds undo and restart 93ms
+   × optional bounds clear individually and invalid/stale/no-op edits commit nothing 63ms
+   × empty meaningful blocks survive settlement while default notes keep empty cleanup 49ms
+   × metadata is a validated semantic editor command 1ms
+
+⎯⎯⎯⎯⎯⎯⎯ Failed Tests 4 ⎯⎯⎯⎯⎯⎯⎯
+
+ FAIL  tests/unit/journal-block-metadata.test.ts > journal block metadata retains identity text children hidden bounds undo and restart
+ FAIL  tests/unit/journal-block-metadata.test.ts > optional bounds clear individually and invalid/stale/no-op edits commit nothing
+ FAIL  tests/unit/journal-block-metadata.test.ts > empty meaningful blocks survive settlement while default notes keep empty cleanup
+ZodError: [
+  {
+    "code": "invalid_union",
+    "errors": [],
+    "note": "No matching discriminator",
+    "discriminator": "kind",
+    "options": [
+      "page.create",
+      "page.rename",
+      "page.delete",
+      "block.insert",
+      "block.update",
+      "block.content.set",
+      "block.content.settle",
+      "block.split",
+      "block.merge",
+      "block.delete",
+      "block.indent",
+      "block.outdent",
+      "block.move",
+      "history.undo",
+      "history.redo",
+      "journal.open"
+    ],
+    "path": [
+      "command",
+      "kind"
+    ],
+    "message": "Invalid discriminator value. Expected 'page.create' | 'page.rename' | 'page.delete' | 'block.insert' | 'block.update' | 'block.content.set' | 'block.content.settle' | 'block.split' | 'block.merge' | 'block.delete' | 'block.indent' | 'block.outdent' | 'block.move' | 'history.undo' | 'history.redo' | 'journal.open'"
+  }
+]
+ ❯ packages/graph-worker/src/portable-editor-runtime.ts:109:43
+    107|       await maybeMigrate();
+    108|       if (raw && typeof raw === 'object' && !Array.isArray(raw) && (ra…
+    109|       const request = editorRequestSchema.parse(raw);
+       |                                           ^
+    110|       const fingerprint = JSON.stringify(request);
+    111|       const previous = completed.get(request.operationId);
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/4]⎯
+
+ FAIL  tests/unit/journal-block-metadata.test.ts > metadata is a validated semantic editor command
+ZodError: [
+  {
+    "code": "invalid_union",
+    "errors": [],
+    "note": "No matching discriminator",
+    "discriminator": "kind",
+    "options": [
+      "page.create",
+      "page.rename",
+      "page.delete",
+      "block.insert",
+      "block.update",
+      "block.content.set",
+      "block.content.settle",
+      "block.split",
+      "block.merge",
+      "block.delete",
+      "block.indent",
+      "block.outdent",
+      "block.move",
+      "history.undo",
+      "history.redo",
+      "journal.open"
+    ],
+    "path": [
+      "command",
+      "kind"
+    ],
+    "message": "Invalid discriminator value. Expected 'page.create' | 'page.rename' | 'page.delete' | 'block.insert' | 'block.update' | 'block.content.set' | 'block.content.settle' | 'block.split' | 'block.merge' | 'block.delete' | 'block.indent' | 'block.outdent' | 'block.move' | 'history.undo' | 'history.redo' | 'journal.open'"
+  }
+]
+ ❯ tests/unit/journal-block-metadata.test.ts:60:29
+     58|
+     59| it('metadata is a validated semantic editor command',()=>{
+     60|  expect(editorRequestSchema.parse({operationId:randomUUID(),revision:0…
+       |                             ^
+     61| });
+     62|
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[2/4]⎯
+
+
+ Test Files  1 failed (1)
+      Tests  4 failed (4)
+   Start at  23:32:26
+   Duration  661ms (tests 44%, import 35%, transform 20%, worker 1%)
+
+[ELIFECYCLE] Test failed. See above for more details.

@@ -1,0 +1,23 @@
+# Fresh read-only PRE review — add-journal-block-types
+
+Decision: PASS for bounded phase07 implementation after the actual machine PRE gate.
+Reviewer: GPT-6 (Codex, fresh read-only frontier model family; exact serving identifier unavailable).
+Review context: /root/block_types_pre, separate from implementation. No production, tests, control or planning artifacts were edited by this reviewer.
+
+The selected product behavior is explicit: note is the default without a write; a meeting has optional literal same-day HH:mm bounds; a task has optional real ISO date bounds. Type changes retain all inactive fields, text, rich document, descendants, UUID and structural ownership. Reserved property entities with typed cardinality-one values, runtime-validated partial patches and an authoritative merged-range check preserve the properties contract. Initial note-to-note and other effective identical edits must remain no-ops, including before schema bootstrap. Null clearing remains explicit, and both completed ranges are checked even while inactive.
+
+The proposed pure domain planner and worker-owned serialized command path fit the existing architecture. A zero-structural-step outliner composition can retain schema effects while undoing value effects as one operation/revision. Invalid target/schema/range and stale edits must leave both authority and history unchanged. Schema definition collisions fail closed. Snapshot metadata is optional and projected from worker facts; no renderer or local-storage authority is introduced. Preserving meaningful metadata on empty block settlement is an explicit bounded repair to the prior cleanup contract. The additive editor command/snapshot extension and phases04/06 file boundary decision are recorded, with the strongest available honestly identified frontier review class selected. No SQLite/outliner package edits or destructive migration are authorized.
+
+The event-page model is intentionally a separate unchanged capability. Block classification neither promotes the block into an event page nor copies content. Existing project journals, participants, task-status behavior, workspace protocol and project memberships remain unchanged. Older matching UI/runtime builds are the rollback unit; stored additive facts are retained.
+
+The footer selector follows a reserved descendant-marker slot for parents and leaves. Summary/manual top-layer popover remains DOM-contained in BasicBlockView, preserving the current edit-pass containment mechanism while escaping clipping. Temporary inputs are drafts only; a parent Promise-returning task with propagate=true flushes pending rich text before semantic metadata edits. Done, dismissal and a type change must validate/save the latest active pair atomically; rejection keeps the fields and source kind available. A type change with open draft includes both bounds and kind in one metadata operation. Retry uses reloaded authority and a partial patch, preserving unrelated inactive fields. Clean open/close, height/collapse/menu interactions must not write graph data.
+
+BDD and regression-first TDD are planned before related production code: runtime RED precedes domain/worker implementation, browser RED precedes footer implementation. Coverage includes independent optional bounds, invalid/reversed calendar/time values, schema collisions, stale rejection, no-op, undo/redo, reopen, rich/tree identity retention, randomized kind cycles, empty typed-block retention, pending text, failed save retry and geometry under zoom/narrow viewport. Existing editor/menu/height/browser-worker/project-journal regressions, full verify, parity, strict OpenSpec, desktop build and fresh POST remain mandatory. Operator extension evidence must remain qualified candidate contract/invariant evidence rather than claimed native upstream parity.
+
+Inherited alignment/readability changes are explicitly recorded at frozen base f82faac677eae32ff052349db8f6c5adbdaec195 and approved in the exact scope, with their evidence and readonly BDD files preserved. Their existing gray metadata,8px size, guide-axis triangle alignment, square block styling and mechanics remain requirements. No commit, archive, sync or next-phase transition is authorized.
+
+Checks executed independently:
+- pnpm exec openspec validate add-journal-block-types --strict — PASS.
+- pnpm check:phase-gate — PASS (safe audit; does not substitute for phase:pre).
+
+No blocking findings. Immutable snapshots fingerprint the reviewed planning, control, baseline, source and constraints, so future test/implementation/task-status changes do not falsify this review's historical input.

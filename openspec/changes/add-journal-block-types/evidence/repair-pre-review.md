@@ -1,0 +1,11 @@
+# Independent bounded repair PRE — PASS
+
+Reviewer: GPT-6 (Codex, fresh read-only frontier model family; exact serving identifier unavailable). Fresh context /root/block_types_repair_pre. No production, tests, plans or control were modified; only this review evidence was written.
+
+This is a bounded repair PRE following the independent POST FAIL, not an approval of the current implementation as complete. The failed POST remains immutable at post-failed-popup-growth.json and the original PRE is preserved at pre-before-popup-repair.json. Design POST repair and tasks 5.1/5.2 explicitly authorize content-size-aware positioning within the existing scope and frozen f82faac baseline. AGENTS, phase07 roadmap exits, policy/model control, pinned upstream and relevant editor requirements were inspected.
+
+The actual component measures height only on open/scroll/window resize, confirming the documented cause. Error insertion changes height without those events. Permanent browser regression uses the actual component, fixes only the trigger in the test DOM with 12px spare, delivers the exact runtime STALE message, verifies retained draft then full popup containment and retry. popup-growth-red.log records the genuine 728 bottom versus 720 viewport failure. No assertion weakening or production repair is present yet. Existing BDD delegates this full browser test file, so the regression is also exercised by the tagged feature.
+
+A ResizeObserver observing the popup and calling the existing place function, with disconnect during the same effect cleanup, is proportionate and remains renderer-local geometry. It does not change worker authority, protocol, persisted attributes or upstream compatibility. Existing width assignment is idempotent; observer should not introduce a size-changing loop. Keep all prior failure artifacts and perform actual machine PRE before production edit. Focused RED/green, integration54, tagged BDD, full verify/parity, strict validation, build and fresh independent POST/machine POST remain mandatory. No commit/archive/sync or next phase is authorized.
+
+Independently executed: strict active OpenSpec validation PASS; safe phase audit PASS. Review findings: none blocking the specified repair plan. Current implementation still has the known defect and is not completion-approved.

@@ -1,0 +1,13 @@
+$ node --require ./scripts/windows-user-info-shim.cjs ./node_modules/@playwright/test/cli.js test tests/e2e/basic-journal-blocks.spec.ts --grep 'block control panel stays|descendant triangle center' --retries=0
+(!) Your Vite config uses features that are unsupported by `configLoader: 'native'`, which is planned to become the default in a future major version of Vite:
+  - import "./scripts/editor-host" without a file extension (../../vite.config.ts:3:28). Add the file extension
+Set `VITE_CONFIG_NATIVE_IGNORE_WARNING=true` to suppress this warning.
+
+Running 2 tests using 1 worker
+
+(node:7988) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+(Use `node --trace-warnings ...` to show where the warning was created)
+  ok 1 tests\e2e\basic-journal-blocks.spec.ts:1:59 › descendant triangle center follows its own guide at every depth in reading editing and zoom (6.5s)
+  ok 2 tests\e2e\basic-journal-blocks.spec.ts:1:59 › block control panel stays twenty pixels below text with real timestamps and descendant actions (5.4s)
+
+  2 passed (13.9s)

@@ -1,0 +1,160 @@
+diff --git a/apps/web/src/style.css b/apps/web/src/style.css
+index 6732513..5af3288 100644
+--- a/apps/web/src/style.css
++++ b/apps/web/src/style.css
+@@ -207,9 +207,9 @@ button[data-focus-held],input[data-focus-held],select[data-focus-held]{outline:2
+ .basic-block-row:hover>.rich-block-wrap{background:radial-gradient(ellipse 110% 210px at 100% 0%,rgb(231, 236, 228) 0%,rgb(231 236 228 / 48%) 42%,transparent 90%)}
+ .basic-block-row .rich-block,.basic-block-row .rich-block-wrap--menu{outline:none!important;background:transparent}
+ .basic-block-row>.rich-block-wrap{display:flex;flex-direction:column}
+-.basic-block-controls{display:flex;align-items:center;flex-shrink:0;height:20px;min-width:0;padding:0 4px 0 8px}
+-.basic-block-timestamps{display:flex;gap:12px;margin-left:auto;min-width:0;overflow:hidden;white-space:nowrap;font-size:10px;line-height:20px;font-weight:400;letter-spacing:normal;color:var(--document-muted)}
+-.basic-descendants{margin:0;color:#64748b}
++.basic-block-controls{display:flex;align-items:center;flex-shrink:0;height:20px;min-width:0;padding:0 4px 0 2px}
++.basic-block-timestamps{display:flex;gap:12px;margin-left:auto;min-width:0;overflow:hidden;white-space:nowrap;font-size:8px;line-height:20px;font-weight:400;letter-spacing:normal;color:var(--document-muted)}
++.basic-descendants{margin:0;color:var(--document-muted)}
+ .basic-descendants>summary{display:block;list-style:none;width:12px;min-height:20px;cursor:pointer;padding:0;line-height:20px}
+ .basic-descendants>summary::-webkit-details-marker{display:none}
+ .basic-descendants>summary::before{content:"";display:inline-block;width:11px;height:11px;background:currentColor;clip-path:polygon(15% 0,85% 50%,15% 100%);transform:rotate(90deg)}
+diff --git a/docs/phase-control/CURRENT_PHASE.md b/docs/phase-control/CURRENT_PHASE.md
+index 758ffcf..9f1c7f5 100644
+--- a/docs/phase-control/CURRENT_PHASE.md
++++ b/docs/phase-control/CURRENT_PHASE.md
+@@ -1,36 +1,22 @@
+-# Phase07 basic block control panel with read-only phase01/06 metadata repair
+-ACTIVE_CHANGE: add-block-control-panel
++# Phase07 descendant marker alignment
++ACTIVE_CHANGE: align-descendant-marker-with-guide
+ ACTIVE_PHASE: 07
+ PHASE_STATUS: VERIFICATION
+-BASE_COMMIT: 03dc413384475f716e0a30f8b55c11e8945fa128
++BASE_COMMIT: f82faac677eae32ff052349db8f6c5adbdaec195
+ IMPLEMENTATION_MODEL: GPT-6 (Codex, frontier model family)
+ TEST_FIX_MODEL: GPT-6 (Codex, frontier model family)
+ REVIEW_MODEL: GPT-6 (Codex, fresh read-only frontier model family)
+-PRE_IMPLEMENTATION_GATE: openspec/changes/add-block-control-panel/evidence/pre-implementation-gate.json
+-POST_IMPLEMENTATION_GATE: openspec/changes/add-block-control-panel/evidence/post-implementation-gate.json
++PRE_IMPLEMENTATION_GATE: openspec/changes/align-descendant-marker-with-guide/evidence/pre-implementation-gate.json
++POST_IMPLEMENTATION_GATE: openspec/changes/align-descendant-marker-with-guide/evidence/post-implementation-gate.json
+ NEXT_PHASE_ALLOWED: false
+ ARCHIVE_ALLOWED: false
+ 
+ IMPLEMENTATION_SCOPE:
+-- packages/graph-db/src/contracts.ts
+-- packages/graph-db/src/sqlite-graph-core.ts
+-- packages/domain/src/editor-protocol.ts
+-- packages/graph-worker/src/portable-editor-runtime.ts
+-- apps/web/src/basic-block-view.tsx
+-- apps/web/src/block-timestamps.ts
+-- apps/web/src/main.tsx
+ - apps/web/src/style.css
+-- tests/unit/basic-block-view.test.tsx
+-- tests/unit/block-control-panel.test.tsx
+-- tests/unit/editor-runtime.test.ts
+-- tests/e2e/editor-menu.spec.ts
+ - tests/e2e/basic-journal-blocks.spec.ts
+-- tests/bdd/features/editor-menu-surface.feature
+-- tests/bdd/steps/editor-menu-surface.steps.ts
+-- tests/bdd/features/block-control-panel.feature
+-- tests/bdd/steps/block-control-panel.steps.ts
++- tests/bdd/features/descendant-marker-alignment.feature
++- tests/bdd/steps/descendant-marker-alignment.steps.ts
+ 
+ PROCESS_CONTROL_SCOPE:
+ - docs/phase-control/CURRENT_PHASE.md
+-- openspec/changes/refine-editor-menu-surface/**
+-- openspec/changes/add-block-control-panel/**
++- openspec/changes/align-descendant-marker-with-guide/**
+diff --git a/tests/e2e/basic-journal-blocks.spec.ts b/tests/e2e/basic-journal-blocks.spec.ts
+index 3b86be2..71b058b 100644
+--- a/tests/e2e/basic-journal-blocks.spec.ts
++++ b/tests/e2e/basic-journal-blocks.spec.ts
+@@ -21,6 +21,43 @@ const toggle=(page:Page,id:string)=>row(page,id).locator('.basic-text-disclosure
+ const edge=(page:Page,id:string)=>row(page,id).getByRole('button',{name:'Изменить высоту блока',exact:true});
+ const multi=()=>doc(p('Первая строка'),p('Вторая строка'),p('Последняя строка'));
+ 
++async function descendantCenter(page:Page,id:string) {
++ return row(page,id).locator('.basic-descendants > summary').evaluate(el=>{
++  const box=el.getBoundingClientRect(),scale=box.width/(el as HTMLElement).offsetWidth;
++  return box.x+parseFloat(getComputedStyle(el,'::before').width)*scale/2;
++ });
++}
++async function descendantGuideAxis(page:Page,child:string,level:number) {
++ const box=(await row(page,child).locator('.basic-level-guide').nth(level).boundingBox())!;
++ return box.x+box.width/2;
++}
++
++test('descendant triangle center follows its own guide at every depth in reading editing and zoom',async({page})=>{
++ const [root,child,grand,leaf]=await seed(page,[multi(),multi(),multi(),doc(p('Лист'))]);
++ for(const [parent,nested] of [[root!,child!],[child!,grand!],[grand!,leaf!]])await command(page,{kind:'block.move',uuids:[nested!],target:parent!,placement:'inside'});
++ await page.reload();const before=await snapshot(page);
++ await expect(row(page,leaf!).locator('.basic-descendants')).toHaveCount(0);
++ for(const zoom of [1,1.3]) {
++  await page.evaluate(zoom=>{document.documentElement.style.zoom=String(zoom);},zoom);
++  for(const [parent,nested,level] of [[root!,child!,0],[child!,grand!,1],[grand!,leaf!,2]] as const) {
++   const marker=row(page,parent).locator('.basic-descendants > summary'),footer=row(page,parent).locator('.basic-block-controls');
++   const axis=await descendantGuideAxis(page,nested,level);
++   for(const editing of [false,true]) {
++    if(editing){await surface(page,parent).click({position:{x:35,y:12}});await expect(surface(page,parent)).toHaveAttribute('contenteditable','true');await surface(page,parent).evaluate(el=>Reflect.set(window,'__guideEditor',el));await surface(page,parent).press('Control+Shift+P');await expect(row(page,parent).getByRole('toolbar')).toBeVisible();}
++    const dates=await footer.locator('.basic-block-timestamps').textContent();
++    expect(await descendantCenter(page,parent)).toBeCloseTo(axis,0);
++    await marker.press('Space');await expect(row(page,nested)).toHaveCount(0);await expect(marker).toHaveAttribute('aria-expanded','false');expect(await descendantCenter(page,parent)).toBeCloseTo(axis,0);
++    await marker.press('Enter');await expect(row(page,nested)).toBeVisible();await expect(marker).toHaveAttribute('aria-expanded','true');expect(await descendantCenter(page,parent)).toBeCloseTo(await descendantGuideAxis(page,nested,level),0);
++    expect(await footer.locator('.basic-block-timestamps').textContent()).toBe(dates);await expect(footer).toHaveCSS('height','20px');
++    if(editing){expect(await surface(page,parent).evaluate(el=>Reflect.get(window,'__guideEditor')===el)).toBe(true);await surface(page,parent).press('Control+Shift+P');await surface(page,parent).press('Control+Enter');}
++   }
++   await dragEdge(page,parent,40);expect(await descendantCenter(page,parent)).toBeCloseTo(await descendantGuideAxis(page,nested,level),0);
++  }
++  await page.locator('main').evaluate(el=>{el.scrollTop=0;});await page.screenshot({path:test.info().outputPath(`descendant-axis-${zoom}.png`),fullPage:true});
++ }
++ expect(await snapshot(page)).toEqual(before);
++});
++
+ test('OPFS timestamp projection persists authoritative block dates across replay and reopen',async({page})=>{
+  await page.goto('/');
+  const result=await page.evaluate(async()=>{
+@@ -55,6 +92,12 @@ test('block control panel stays twenty pixels below text with real timestamps an
+  const [parent,long,mult,child]=await seed(page,[doc(p('Короткая')),doc(p('Длинная строка '.repeat(45))),multi(),doc(p('Лист'))]);
+  await command(page,{kind:'block.move',uuids:[child!],target:parent!,placement:'inside'});await page.reload();
+  const before=await snapshot(page),footer=(id:string)=>row(page,id).locator('.basic-block-controls');
++ const ruleColor=await row(page,child!).locator('.basic-level-guide').last().evaluate(el=>getComputedStyle(el).borderLeftColor);
++ expect(ruleColor).toBe('rgb(228, 233, 222)');
++ const footerColor=await page.locator('.document > .breadcrumb').evaluate(el=>getComputedStyle(el).color);
++ expect(footerColor).toBe('rgb(124, 139, 113)');
++ await page.mouse.move(0,0);
++ await expect.poll(()=>edge(page,parent!).evaluate(el=>getComputedStyle(el,'::after').backgroundColor)).toBe(ruleColor);
+  const format=(value:number)=>{
+   const parts=new Intl.DateTimeFormat('sv-SE',{year:'2-digit',month:'2-digit',day:'2-digit',hour:'2-digit',minute:'2-digit',hourCycle:'h23'}).formatToParts(new Date(value));
+   const get=(type:string)=>parts.find(part=>part.type===type)!.value;
+@@ -63,8 +106,11 @@ test('block control panel stays twenty pixels below text with real timestamps an
+  const check=async(id:string)=>{
+   const block=(await snapshot(page)).snapshot.blocks.find(block=>block.uuid===id)!;
+   const f=footer(id);await expect(f).toHaveCount(1);await expect(f).toHaveCSS('height','20px');
+-  await expect(f.locator('.basic-block-timestamps')).toHaveCSS('font-size','10px');
+-  await expect(f.locator('.basic-block-timestamps')).toHaveCSS('color',await page.locator('.document > .breadcrumb').evaluate(el=>getComputedStyle(el).color));
++  const metadata=f.locator('.basic-block-timestamps');
++  for(const text of [metadata,...await metadata.locator('span,time').all()]) {
++   await expect(text).toHaveCSS('font-size','8px');await expect(text).toHaveCSS('color',footerColor);
++  }
++  if(await f.locator('.basic-descendants').count())expect(await f.locator('summary').evaluate(el=>getComputedStyle(el,'::before').backgroundColor)).toBe(footerColor);
+   await expect(f).toContainText(`Создан: ${format(block.createdAt!)}`);await expect(f).toContainText(`Изменен: ${format(block.updatedAt!)}`);
+   await expect(f.locator('time').first()).toHaveAttribute('datetime',new Date(block.createdAt!).toISOString());await expect(f.locator('time').last()).toHaveAttribute('datetime',new Date(block.updatedAt!).toISOString());
+   const fb=(await f.boundingBox())!,text=(await surface(page,id).boundingBox())!,wrap=(await view(page,id).boundingBox())!;
+@@ -73,7 +119,7 @@ test('block control panel stays twenty pixels below text with real timestamps an
+  };
+  for(const id of [parent!,long!,mult!,child!])await check(id);
+  await expect(footer(parent!).locator('.basic-descendants')).toHaveCount(1);await expect(footer(child!).locator('.basic-descendants')).toHaveCount(0);
+- const marker=()=>footer(parent!).locator('summary');await marker().click();await expect(row(page,child!)).toHaveCount(0);await marker().press('Enter');await expect(row(page,child!)).toBeVisible();await marker().press('Space');await expect(row(page,child!)).toHaveCount(0);await marker().click();await expect(row(page,child!)).toBeVisible();
++ const marker=()=>footer(parent!).locator('summary');await marker().click();await expect(row(page,child!)).toHaveCount(0);await check(parent!);await marker().press('Enter');await expect(row(page,child!)).toBeVisible();await check(parent!);await marker().press('Space');await expect(row(page,child!)).toHaveCount(0);await marker().click();await expect(row(page,child!)).toBeVisible();
+  await page.screenshot({path:test.info().outputPath('block-control-panel-reading.png'),fullPage:true});
+  await dragEdge(page,mult!,80);const chosen=(await surface(page,mult!).boundingBox())!.height;await check(mult!);
+  await surface(page,mult!).click({position:{x:30,y:12}});const editor=surface(page,mult!);await expect(editor).toHaveAttribute('contenteditable','true');await editor.evaluate(el=>Reflect.set(window,'__panelEditor',el));
+@@ -251,7 +297,8 @@ test('native descendant triangles, guides and uniform hover include leaves at ev
+     const wrap=row(page,id).locator('.rich-block-wrap'), marker=wrap.locator(':scope > .basic-block-controls > .basic-descendants > summary');
+     await expect(marker).toHaveCount(1);
+     const box=(await wrap.boundingBox())!, triangle=(await marker.boundingBox())!;
+-    expect(triangle.x).toBeGreaterThanOrEqual(box.x+8); expect(triangle.x+triangle.width).toBeLessThanOrEqual(box.x+box.width); expect(triangle.y).toBeGreaterThanOrEqual(box.y);
++    expect(triangle.x).toBeGreaterThanOrEqual(box.x); expect(triangle.x+triangle.width).toBeLessThanOrEqual(box.x+box.width); expect(triangle.y).toBeGreaterThanOrEqual(box.y);
++    expect(await descendantCenter(page,id)).toBeCloseTo(await descendantGuideAxis(page,id===parent?child!:leaf!,id===parent?0:1),0);
+     await expectDirection(id,true);
+   }
+   const leafRow=(await row(page,leaf!).boundingBox())!, leafWrap=(await row(page,leaf!).locator('.rich-block-wrap').boundingBox())!;

@@ -3,6 +3,7 @@ import { basicBlockKind, basicBlockMode, resizeBasicBlock, toggleBasicBlockHeigh
 import type { ContentProjection } from './block-content-folding.js';
 import { textEndPosition } from './basic-block-geometry.js';
 import { formatBlockTimestamp } from './block-timestamps.js';
+import {BasicBlockMetadata,type BasicBlockMetadataProps} from './basic-block-metadata.js';
 
 export interface BasicDescendants { hasChildren: boolean; expanded: boolean; onToggle: () => void; }
 export function BasicDescendantControl({ hasChildren, expanded, onToggle }: BasicDescendants): ReactNode {
@@ -12,10 +13,11 @@ export function BasicDescendantControl({ hasChildren, expanded, onToggle }: Basi
 export interface BasicEditing {
   content: ReactNode; menu: ReactNode; host: RefObject<HTMLDivElement | null>; handlers: HTMLAttributes<HTMLDivElement>;
 }
-export function BasicBlockView({ uuid, projection, state, full, descendants, editing, timestamps, onChange, onMouseDown, onActivate }: {
+export function BasicBlockView({ uuid, projection, state, full, descendants, editing, timestamps, metadata, onChange, onMouseDown, onActivate }: {
   uuid: string; projection: ContentProjection; state: BasicBlockState; full: ReactNode;
   descendants?: BasicDescendants; editing?: BasicEditing;
   timestamps?: { readonly createdAt?: number | undefined; readonly updatedAt?: number | undefined };
+  metadata?:BasicBlockMetadataProps;
   onChange: (state: BasicBlockState) => void; onMouseDown: (event: MouseEvent<HTMLDivElement>) => void; onActivate: () => void;
 }): ReactNode {
   const frame = useRef<HTMLDivElement>(null);
@@ -86,6 +88,7 @@ export function BasicBlockView({ uuid, projection, state, full, descendants, edi
     </div>
     <div className="basic-block-controls" contentEditable={false}>
       {descendants && <BasicDescendantControl {...descendants} />}
+      {metadata&&<BasicBlockMetadata {...metadata}/>}
       <span className="basic-block-timestamps"><span>Создан: {time(timestamps?.createdAt)}</span><span>Изменен: {time(timestamps?.updatedAt)}</span></span>
     </div>
     {showDisclosure && <details className="basic-text-disclosure" style={{left:position.left,top:position.top}}><summary data-direction={showRestore ? 'left' : 'right'} aria-label={label} title={label} aria-expanded={mode === 'full'} aria-controls={`block-content-${uuid}`} onMouseDown={event => { event.preventDefault(); event.stopPropagation(); }} onClick={event => { event.preventDefault(); event.stopPropagation(); setRevealed(!showRestore); }} /></details>}

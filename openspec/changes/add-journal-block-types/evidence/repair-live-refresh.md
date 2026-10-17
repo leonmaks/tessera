@@ -1,0 +1,3 @@
+# Final desktop refresh after viewport repair
+
+Rebuilt final localdesktop withobserverfix. Fresh ComputerUse state showed existing2026-10-14 journal with note selectors and no open attribute dialog/unfinishedfields; activated Tessera, closednormallyAlt+F4, observedabsent and launchedexistingElectron dist/desktop/main.mjs normalprofile. Freshunique screenshot confirms currentjournal, unchangedcontent/children anddefaultnotecontrols. No user graph/type/content edits. Final viewporterror/inputs/retry proof is in isolatedrealbrowser permanentregression and screenshot; normalprofile was not modified to create a demo.

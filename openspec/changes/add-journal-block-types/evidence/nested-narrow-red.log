@@ -1,0 +1,41 @@
+$ node --require ./scripts/windows-user-info-shim.cjs ./node_modules/@playwright/test/cli.js test tests/e2e/journal-block-types.spec.ts --grep 'narrow popover' --retries=0
+(!) Your Vite config uses features that are unsupported by `configLoader: 'native'`, which is planned to become the default in a future major version of Vite:
+  - import "./scripts/editor-host" without a file extension (../../vite.config.ts:3:28). Add the file extension
+Set `VITE_CONFIG_NATIVE_IGNORE_WARNING=true` to suppress this warning.
+
+Running 1 test using 1 worker
+
+(node:32184) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+(Use `node --trace-warnings ...` to show where the warning was created)
+  x  1 tests\e2e\journal-block-types.spec.ts:1:55 › metadata controls keep pending text editor identity footer alignment empty typed blocks and narrow popover (4.4s)
+
+
+  1) tests\e2e\journal-block-types.spec.ts:1:55 › metadata controls keep pending text editor identity footer alignment empty typed blocks and narrow popover 
+
+    Error: expect(received).toBeGreaterThanOrEqual(expected)
+
+    Expected: >= 112.1875
+    Received:    93.6875
+
+      48 |  const empty=(await send(page,{kind:'block.insert',parent:(await read(page)).snapshot.blocks.find(b=>b.uuid===parent)!.page,content:''})).focus!;await page.reload();const e=row(page,empty);await e.locator(`[data-block="${empty}"]`).click();await e.getByLabel('Тип блока',{exact:true}).selectOption('task');await expect(e.getByLabel('Тип блока',{exact:true})).toHaveValue('task');await page.locator('h1').click();await page.reload();await expect(e).toBeVisible();
+      49 |  await page.setViewportSize({width:320,height:800});await page.evaluate(()=>{document.documentElement.style.zoom='1.1';});await e.getByRole('button',{name:'Даты задачи',exact:true}).click();const box=(await e.getByRole('dialog').boundingBox())!;expect(box.x).toBeGreaterThanOrEqual(0);expect(box.x+box.width).toBeLessThanOrEqual(321);
+    > 50 |  for(const footer of await page.locator('.basic-block-controls').all())for(const item of await footer.locator('.basic-block-timestamps > span').all()){const t=(await item.boundingBox())!,f=(await footer.boundingBox())!;expect(t.x).toBeGreaterThanOrEqual(f.x);expect(t.x+t.width).toBeLessThanOrEqual(f.x+f.width+1);}
+         |                                                                                                                                                                                                                                        ^
+      51 |  await page.screenshot({path:test.info().outputPath('types-narrow-popover.png'),fullPage:true});
+      52 | });
+      53 |
+        at E:\dev\codex\tessera_2\tests\e2e\journal-block-types.spec.ts:50:232
+
+    Error Context: test-results\journal-block-types-metada-01992-d-blocks-and-narrow-popover\error-context.md
+
+    attachment #2: trace (application/zip) ─────────────────────────────────────────────────────────
+    test-results\journal-block-types-metada-01992-d-blocks-and-narrow-popover\trace.zip
+    Usage:
+
+        pnpm exec playwright show-trace test-results\journal-block-types-metada-01992-d-blocks-and-narrow-popover\trace.zip
+
+    ────────────────────────────────────────────────────────────────────────────────────────────────
+
+  1 failed
+    tests\e2e\journal-block-types.spec.ts:1:55 › metadata controls keep pending text editor identity footer alignment empty typed blocks and narrow popover 
+[ELIFECYCLE] Command failed with exit code 1.

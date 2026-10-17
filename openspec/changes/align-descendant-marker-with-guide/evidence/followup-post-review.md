@@ -1,0 +1,16 @@
+# Fresh read-only POST review: footer color and type
+
+Reviewer: GPT-6 (Codex, fresh read-only frontier model family; exact serving identifier unavailable).
+Session: 2026-10-17-/root/footer_color_post. Mandatory independent review role only; no production, test, planning or control edits performed.
+
+Result: POST PASS for align-descendant-marker-with-guide follow-up4.1-4.4, phase07. No blocking findings.
+
+Inspected AGENTS, phase07 roadmap/exit criteria, relevant base and footer/editor delta specs, frozen baseline, quality/model policy, current control/plans, complete scoped diff, BDD, browser regression and current evidence. Production delta for this follow-up is exactly two CSS rules and three properties: metadata font10 to8px, metadata color and descendant currentColor to #e4e9de. Existing2px left padding alignment change remains. Normal1px rules/guide color, breadcrumb, inline overflow disclosure, hover accent,20px footer/line-height, directions, semantics and worker authority remain unchanged. The explicit operator decision properly supersedes the older10px breadcrumb-gray footer contract.
+
+The real browser RED records expected8px/received10px before CSS. GREEN checks guide border and normal underline pseudo background against descendant pseudo fill, metadata wrapper and every label/time descendant, preserving timestamp values, persistence, geometry, pointer/keyboard toggles, menu/editor identity and immutable presentation snapshots. Nested alignment test covers three parent levels, read/edit, both directions, menu/resize and zoom1/1.3. Reviewed reading/editing screenshots independently: requested pale triangle/metadata match rules with unchanged layout. Low contrast is the expressly requested rule tone, not an unrequested design substitution.
+
+Evidence confirms2 focused cases,49 browser regressions retries0,1 BDD scenario3steps, full verify145files636tests plus architecture/specs/audit/typecheck, parity21files41tests, strict all41items and local desktop build PASS. Initial sandbox verify failed16 temporary-git fixture setups and was interrupted; unchanged focused diagnostic reproduces git init failure. Identical full verify passes with approved unsandboxed execution and established PATH/2worker environment. Failure/diagnostic logs retained and no assertion/seed/timeout/config/source repair concealed this environment issue. Whitespace-only control trailing line repair is documented with original/repaired logs.
+
+Independently reran active strict OpenSpec validation and safe machine audit: PASS. All current PRE fingerprints rechecked with no stale or empty artifacts. Historical alignment checkpoint reports/plans remain preserved. Existing parity candidate/test-double and compatible:false qualifications remain; suite PASS is not proof of upstream visual equality for operator-specific appearance. Parent-provided native refresh evidence confirms2026-10-14 UI display without content edits; exact color/type comes from browser measurements.
+
+Parent must still execute actual phase:post after this canonical report, then finish task4.4. Planning/control/task inputs are copied to immutable review-time snapshots to permit administrative completion without stale hashes. Archive eligibility does not authorize archive, sync, commit, push or next phase. No architecture decision, migration or graph contract change.

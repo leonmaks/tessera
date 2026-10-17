@@ -1,0 +1,5 @@
+# POST viewport repair evidence
+
+Independent POSTFAIL preserved post-failed-popup-growth.json/post-review.md and probe screenshots. Actual source deficiency: size growth after failed save did not run placement. Root permanent regression (same real UI/semantic flow, only triggerfixed nearbottom in test) delivers exact runtimeSTALE text; popup-growth-red.log measured728bottom against720viewport. No tolerances or error text shortened to pass.
+
+Fresh repair PRE with22fingerprints and actual repair-machine-pre.log PASS preceded production repair. Added one ResizeObserver(existingplace) for popup content-size changes; observer disconnects in existingclose/unmountcleanup. No new layout algorithm, data/API/type/authority change. popup-growth-green.log samecase1PASS; error+inputs+retry retained and popupinsideviewport. Screenshot types-stale-popover.png inspected. Repair tasks5 remain pending integration/freshPOST; originalfailedreview never edited intoPASS. Original plans/failedprobe/logs retained. Finalreview uses fresh reviewer context.

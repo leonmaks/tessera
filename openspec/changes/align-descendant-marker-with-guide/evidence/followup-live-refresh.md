@@ -1,0 +1,3 @@
+# Desktop follow-up visual verification
+
+pnpm build:desktop PASS. At refresh time Computer Use inventory showed no remaining Tessera window, so launched existing local Electron with dist/desktop/main.mjs, normal user profile, hidden command helper. Observed2026-10-14 · Tessera at tessera://app/journal/2026-10-14. The descendant footer triangle and metadata are visibly the same pale rule tone; labels/dates use smaller type. Native descendant summary was focused by click and activated with Return; existing child blocks/vertical guide became visible with triangle centered on guide. No note typing or content edits, no process termination, no user graph seeding. Browser contract independently measures exact CSS8px and rgb(228,233,222).

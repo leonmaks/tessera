@@ -1,0 +1,31 @@
+$ pnpm check:boundaries && pnpm check:specs && pnpm check:phase-gate && pnpm typecheck && pnpm test
+$ node scripts/check-boundaries.mjs
+Architecture boundaries: OK
+$ node scripts/check-specs.mjs
+Specs: OK (25 capabilities)
+$ node scripts/phase-quality-gate.mjs --audit
+MODEL_RECOMMENDATION: implementation=GPT-6 (Codex, frontier model family); test/fix=GPT-6 (Codex, frontier model family); review=GPT-6 (Codex, fresh read-only frontier model family)
+GATE_STATUS: PASS
+$ tsc -p tsconfig.json --noEmit
+$ node --require ./scripts/windows-user-info-shim.cjs ./node_modules/vitest/vitest.mjs run
+
+ RUN  v5.0.4 E:/dev/codex/tessera_2
+
+ ❯ tests/unit/phase-quality-gate.test.ts (16 tests | 16 failed) 2768ms
+   ❯ phase quality gate (16)
+     × passes the locked handoff audit and reports the implementation lock 175ms
+     × rejects PRE while the repository is awaiting handoff approval 170ms
+     × rejects missing PRE evidence 174ms
+     × rejects stale fingerprints 172ms
+     × rejects a review with an empty reviewedArtifacts map 171ms
+     × fails closed when scope checking cannot read Git metadata 172ms
+     × accepts a same-model review under the single-model policy 172ms
+     × rejects review evidence below the required review tier 172ms
+     × accepts the honestly available tier-2 review class recorded in the control record 173ms
+     × still rejects a reviewer below the tier-2 floor 175ms
+     × accepts a complete independent POST checkpoint 183ms
+     × rejects files changed outside the approved scope 169ms
+     × reports MODEL_SWITCH_REQUIRED when the recorded model is below the phase tier 173ms
+     × rejects a POST report with a failed OpenSpec Verify step 173ms
+     × blocks premature next-phase advancement 170ms
+     × emits exactly one machine-readable gate status 174ms

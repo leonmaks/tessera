@@ -1,0 +1,3 @@
+# Desktop visual verification
+
+Built localdesktopPASS. Used ComputerUse to select currentunique2026-10-14 Tessera window; normalAlt+F4, confirmedabsent, launchedexistingElectron withdist/desktop/main.mjs normaluserprofile, activatedfreshreturnedwindow andobservedscreenshot. Same2026-10-14 journal and existingrichtext/nestedchildren loaded. Everyfooter nowshows Заметка default, alignedafterreservedmarker slot; parenttriangle remainsonguideaxis, timestamps8pxgrayright, oldlayout retained. No usercontent/type/time/date edits or seedingperformed in normalprofile. Detailedmeeting/task/popover/failure/persistence interactions verified in isolatedrealbrowser/worker scenarios rather than changingusernotes.

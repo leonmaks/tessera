@@ -1,0 +1,120 @@
+{
+  "gateStatus": "PASS",
+  "reviewerContext": "fresh-read-only",
+  "reviewerModel": "GPT-6 (Codex, fresh read-only frontier model family; exact serving identifier unavailable)",
+  "implementationModel": "GPT-6 (Codex, frontier model family)",
+  "changeName": "add-journal-block-types",
+  "phase": "07",
+  "reviewSession": "2026-10-18-/root/block_types_repair_post",
+  "reviewedArtifacts": {
+    "openspec/changes/add-journal-block-types/evidence/repair-post-snapshots/AGENTS.md": "89d7cf8afbbe3541d4bb03373014855955a1717d8a89b2a483bc358a109d4201",
+    "openspec/changes/add-journal-block-types/evidence/repair-post-snapshots/docs/IMPLEMENTATION-ROADMAP.md": "1451f2c6a954276c709307eadce77a0a63104c7aa51a4e5e01c7739949e13531",
+    "openspec/changes/add-journal-block-types/evidence/repair-post-snapshots/docs/PHASE-QUALITY-GATES.md": "c8a262c4fe0f153ccfc80c01e15dc755d1c7a38c843d761599a14d1488222aa2",
+    "openspec/changes/add-journal-block-types/evidence/repair-post-snapshots/docs/workflow-models.md": "236481daa18004f2f7bdea7a4185f58b31c73b43439ac75abdae573645412dfb",
+    "openspec/changes/add-journal-block-types/evidence/repair-post-snapshots/docs/phase-control/CURRENT_PHASE.md": "cebcc01e2fd47febd0828c3e6049efbb68234cf1167c1c6e02ab9331adaf0e72",
+    "openspec/changes/add-journal-block-types/evidence/repair-post-snapshots/upstream/baseline.json": "59630cd9ee34ed05ba897a41c887c8d3f40ab08e0e33e05cb3c8e3331f44a4d8",
+    "openspec/changes/add-journal-block-types/evidence/repair-post-snapshots/openspec/changes/add-journal-block-types/proposal.md": "c1ab6eafafb1f700ebd7fb2c0b91d412c1411aca088502cc6a1e811da041ba78",
+    "openspec/changes/add-journal-block-types/evidence/repair-post-snapshots/openspec/changes/add-journal-block-types/design.md": "863d9175951ab5011f2a024c8b7289068a6837e76eddf5723c616df4f6afa563",
+    "openspec/changes/add-journal-block-types/evidence/repair-post-snapshots/openspec/changes/add-journal-block-types/tasks.md": "5e052bd81ff52baffdbe0f175bd7a88dd47accd533a1d054f2cc9526e7acad44",
+    "openspec/changes/add-journal-block-types/evidence/repair-post-snapshots/openspec/changes/add-journal-block-types/specs/editor-ui/spec.md": "4ede59383f9a989c6069e962ecbded5e456bd8d1aba8a26b7a42183434fc9809",
+    "openspec/changes/add-journal-block-types/evidence/repair-post-snapshots/openspec/changes/add-journal-block-types/specs/journal-block-types/spec.md": "9f0bdb14918fd699c45ffa1bb57b1968295d053bb0ae66428e3fe12a0915b6fa",
+    "packages/domain/src/journal-block-metadata.ts": "5f827f175b29048fe8c7c0f0a334c585abf60565096ef02f9c08a28b7c042bf4",
+    "packages/domain/src/editor-protocol.ts": "f782d260737b2089d71c38dedc702598116640d7cea6caded35c7fd4bdacff7e",
+    "packages/domain/src/index.ts": "3e469cc6b5c73d57a6b8c228348af1a1d4ee0484a7bc5f2eee1f0420c42d55c4",
+    "packages/graph-worker/src/portable-editor-runtime.ts": "7bca210c0aa45330073a17cef9a7effc2dfa70cb24c54c1814d30b4fb62ad586",
+    "apps/web/src/basic-block-metadata.tsx": "8979c9e4883f5b824ab478bf6ca104d329bc7d66556f5ebe0262d12ec59a3809",
+    "apps/web/src/basic-block-view.tsx": "72a95f0ec431c0a501a990b4ac8fee34c4b7fc3d1a51ff7d8d2dd2840aa248c7",
+    "apps/web/src/main.tsx": "ef48af2983cb9063f1f7d42f6058a527a8eb4dcee667ab6c9fbcf2a739b0b068",
+    "apps/web/src/style.css": "3987c2da3b6504acbdd96c26d116c42cf6a9a87ed1a30e0103589c85759a1772",
+    "tests/unit/journal-block-metadata.test.ts": "72d8e17df5f6abe0880c397e9e69da3d3121f8bdc95ffcba299667d42b1aa4f0",
+    "tests/property/journal-block-metadata.test.ts": "c06785d2f7e9b703c5cbc9bad89c95729ecaec4a355ea599a2622b16c267c296",
+    "tests/parity/journal-block-metadata.test.ts": "9b98733fe27f3e97f55448e8af1db938ed3601128a4322f94e53234265810d30",
+    "tests/e2e/journal-block-types.spec.ts": "9642bacfcba8f9f1373fd3f6212e95f3aca06cd2f5555a024e3f51b899367001",
+    "tests/e2e/basic-journal-blocks.spec.ts": "ede78852dc073a3d64a535fd7c2ec2d39c0fd3af677cadc699b1042e415362fc",
+    "tests/bdd/features/journal-block-types.feature": "e42048ae95394abce10c990b4398a283cb7152561bd7193c48758dc9335000f8",
+    "tests/bdd/steps/journal-block-types.steps.ts": "6cb988f6b6a29dca9b39a58ad281200c97b6c1208ab44fbf39ccce8f2832c73c",
+    "openspec/changes/add-journal-block-types/evidence/repair-post-review.md": "465ab612d5ddcdb135a8f83b5386c2acf0aedec1ef0df27f00b2705a3b568fc0",
+    "openspec/changes/add-journal-block-types/evidence/pre-implementation-gate.json": "e4ddf7f8523d75029b27e428466a4cedb9e0b8db8a973662bb1365eafdf4d563",
+    "openspec/changes/add-journal-block-types/evidence/pre-before-popup-repair.json": "b7f33a60b5fb04d29b951c7c410a1284a436d848a1f83d22e1969a0d06b1c0d4",
+    "openspec/changes/add-journal-block-types/evidence/machine-pre.log": "b726c7a3a3b185c3fd2b3951a9ebc85a9c0aa2d4c8573717a7705e2a867c7fdf",
+    "openspec/changes/add-journal-block-types/evidence/repair-machine-pre.log": "b726c7a3a3b185c3fd2b3951a9ebc85a9c0aa2d4c8573717a7705e2a867c7fdf",
+    "openspec/changes/add-journal-block-types/evidence/post-review.md": "87c8a824b894e4eaa036e9ba9dd4db31085d0690897ac1c4a640712930346520",
+    "openspec/changes/add-journal-block-types/evidence/post-failed-popup-growth.json": "0689c8888eba36dba00d662362260cfdf17667644599f01e1e5ad2fa99469cb0",
+    "openspec/changes/add-journal-block-types/evidence/popup-growth-red.log": "c3be51b991ba3ca2effb3deadea6a3c55f6441767805d079caa26be409911e36",
+    "openspec/changes/add-journal-block-types/evidence/popup-growth-green.log": "4c4be5b1e2303c2888ee5ec4498fff0a1d51bfe8055dd951c0fc30f3616f68ef",
+    "openspec/changes/add-journal-block-types/evidence/popup-growth-repair.md": "5ce1811761eb88ac56301612b6c50570da40e522dc78964da89cf8516143f38a",
+    "openspec/changes/add-journal-block-types/evidence/repair-regressions.log": "fac1c3fb5d3e832c18e0ee7bd4a9fe8b07d8ffbe5f1f8cac84f5660b20ae6b95",
+    "openspec/changes/add-journal-block-types/evidence/repair-bdd.log": "59984ca75fae0185609961482fbc695ee03abc940e15d65543d2c83d8519c4a7",
+    "openspec/changes/add-journal-block-types/evidence/bdd-browser.log": "7ac1a4f936ef9169e29a489d3833985ab2a06cc785932f6c6a7c50876842c533",
+    "openspec/changes/add-journal-block-types/evidence/repair-verify.log": "bc140574856c872ddd475d83417d50cbb1ce9023ca18dc1730f4ba79271ffe3f",
+    "openspec/changes/add-journal-block-types/evidence/repair-parity.log": "0f5f3d7fe5c9026d248929f2aec146c9a57ba526d3b3870a3b49d4d851de474f",
+    "openspec/changes/add-journal-block-types/evidence/repair-openspec-all.log": "db5dd813461cc3a9fc24e074528aa99272b492e278ab582e45fa81937ffda375",
+    "openspec/changes/add-journal-block-types/evidence/repair-build.log": "8ac014259f78df9b72ae279f70b37e2bdee78303e83c469ba52e15d5305d471c",
+    "openspec/changes/add-journal-block-types/evidence/repair-diff-check.log": "108d3f5fd87c67c38fcdc642593a3e7a234e2161c79a0078828e2b98abb3143e",
+    "openspec/changes/add-journal-block-types/evidence/repair-safe-audit.log": "4b6a032a9ff1d4a82ebbd2608e1bc96ad428509b27989ee092a4b24899496849",
+    "openspec/changes/add-journal-block-types/evidence/repair-post-audit.log": "4b6a032a9ff1d4a82ebbd2608e1bc96ad428509b27989ee092a4b24899496849",
+    "openspec/changes/add-journal-block-types/evidence/repair-post-focused.log": "2cce2e391cfbfc8c89c8fe74306f727ff90dbe5bfe740779dde553d29b0fc48b",
+    "openspec/changes/add-journal-block-types/evidence/repair-post-browser.log": "548f4225b0283d8eef6a36c9a434ab2de44bbd0d0658f0f34a323d1d5c970f82",
+    "openspec/changes/add-journal-block-types/evidence/tdd-and-visual.md": "4349d894d28775d684d974a3f6ba51e1b59ac86381db8e79a81203a4014b698e",
+    "openspec/changes/add-journal-block-types/evidence/repair-openspec-verify.md": "129df17a326ac4da5e0824d492419ba12316ce112acf3a62e9ca0158bd683206",
+    "openspec/changes/add-journal-block-types/evidence/repair-live-refresh.md": "aadcc8a03d0b0722a6fe7c1c7310020d72fd9a9e1841751d95f8f2ed30dea1e1",
+    "openspec/changes/add-journal-block-types/evidence/browser/types-stale-popover.png": "5bbd9dbd723504bab5b3388de5f3501846221d2ea750523f4cc51dcc01517846",
+    "openspec/changes/add-journal-block-types/evidence/browser/types-narrow-popover.png": "043ef2f0d9a7cc9482cb0d7a0d76885f8c3eeb38b77f4e8eacce4dfe2388c31c",
+    "openspec/changes/add-journal-block-types/evidence/browser/types-reading.png": "cb00f69202e12c856a7e5093ed0dd6416a44534d502dc8fab4ac8415e599d9ed"
+  },
+  "preconditions": [
+    "Fresh independent repair POST; initial FAIL and exact probe remain preserved.",
+    "Frozen baseline f82faac and enumerated cross-layer scope are unchanged.",
+    "Fresh repair PRE and actual machine-pre PASS precede ResizeObserver production repair; permanent real-browser RED retained."
+  ],
+  "openSpecVerify": "PASS",
+  "machineGate": "PASS",
+  "parity": "PASS",
+  "verification": [
+    {
+      "command": "pnpm check:phase-gate (independent reviewer)",
+      "status": "PASS"
+    },
+    {
+      "command": "pnpm test tests/unit/journal-block-metadata.test.ts tests/property/journal-block-metadata.test.ts tests/parity/journal-block-metadata.test.ts (independent reviewer)",
+      "status": "PASS"
+    },
+    {
+      "command": "pnpm test:e2e tests/e2e/journal-block-types.spec.ts --grep 'popover keeps invalid' --retries=0 (independent reviewer)",
+      "status": "PASS"
+    },
+    {
+      "command": "Full repaired browser regression54 cases retries0",
+      "status": "PASS"
+    },
+    {
+      "command": "pnpm test:bdd --tags @journal-block-types",
+      "status": "PASS"
+    },
+    {
+      "command": "pnpm verify",
+      "status": "PASS"
+    },
+    {
+      "command": "pnpm test:parity (operator extension honestly qualified)",
+      "status": "PASS"
+    },
+    {
+      "command": "pnpm exec openspec validate --all --strict",
+      "status": "PASS"
+    },
+    {
+      "command": "pnpm build:desktop",
+      "status": "PASS"
+    }
+  ],
+  "findings": [],
+  "postconditions": [
+    "Original popup-growth finding is fixed and independently rerun; draft/error/retry remain visible and retained.",
+    "Typed metadata, canonical identity/content/tree/inactive attributes, semantic authority and existing behavior verified.",
+    "Actual machine phase:post must pass before integration/repair tasks are marked complete.",
+    "No archive, sync, commit or next-phase action requested; control keeps archive and next phase disabled."
+  ],
+  "archiveAllowed": true,
+  "nextPhaseAllowed": false
+}

@@ -1,4 +1,5 @@
 import { z } from 'zod';
+import {journalBlockMetadataSchema,journalBlockMetadataPatchSchema} from './journal-block-metadata.js';
 
 const uuid = z.uuid();
 const content = z.string().max(200_000);
@@ -13,6 +14,7 @@ export const editorCommandSchema = z.discriminatedUnion('kind', [
   z.strictObject({ kind: z.literal('page.delete'), uuid }),
   z.strictObject({ kind: z.literal('block.insert'), parent: uuid, content, "document": editorDocumentSchema.optional(), anchor: z.strictObject({ block: uuid, placement: z.enum(['before', 'after', 'first-child']) }).optional() }),
   z.strictObject({ kind: z.literal('block.update'), uuid, content }),
+  z.strictObject({ kind: z.literal('block.metadata.set'), uuid, patch:journalBlockMetadataPatchSchema }),
   z.strictObject({ kind: z.literal('block.content.set'), uuid, "document": editorDocumentSchema }),
   z.strictObject({ kind: z.literal('block.content.settle'), uuid, "document": editorDocumentSchema }),
   z.strictObject({ kind: z.literal('block.split'), uuid, offset: z.number().int().nonnegative() }),
@@ -31,7 +33,7 @@ export const editorSnapshotSchema = z.strictObject({
   revision: z.number().int().nonnegative(),
   pages: z.array(z.strictObject({ uuid, kind: z.literal('page'), content, journalDate: z.string().regex(/^\d{4}-\d{2}-\d{2}$/).optional() })),
   blocks: z.array(z.strictObject({ uuid, kind: z.literal('block'), content, parent: uuid, page: uuid, order: z.string(), "document": editorDocumentSchema.optional(),
-    createdAt: z.number().int().nonnegative().optional(), updatedAt: z.number().int().nonnegative().optional() })),
+    createdAt: z.number().int().nonnegative().optional(), updatedAt: z.number().int().nonnegative().optional(), metadata:journalBlockMetadataSchema.optional() })),
   canUndo: z.boolean(), canRedo: z.boolean()
 });
 export type EditorSnapshot = z.infer<typeof editorSnapshotSchema>;

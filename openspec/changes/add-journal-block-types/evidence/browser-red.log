@@ -1,0 +1,48 @@
+$ node --require ./scripts/windows-user-info-shim.cjs ./node_modules/@playwright/test/cli.js test tests/e2e/journal-block-types.spec.ts --grep 'preserve text tree' --retries=0
+(!) Your Vite config uses features that are unsupported by `configLoader: 'native'`, which is planned to become the default in a future major version of Vite:
+  - import "./scripts/editor-host" without a file extension (../../vite.config.ts:3:28). Add the file extension
+Set `VITE_CONFIG_NATIVE_IGNORE_WARNING=true` to suppress this warning.
+
+Running 1 test using 1 worker
+
+(node:31892) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+(Use `node --trace-warnings ...` to show where the warning was created)
+  x  1 tests\e2e\journal-block-types.spec.ts:1:55 › block types preserve text tree hidden times and dates across type switches and reload (6.7s)
+
+
+  1) tests\e2e\journal-block-types.spec.ts:1:55 › block types preserve text tree hidden times and dates across type switches and reload 
+
+    Error: expect(locator).toHaveValue(expected) failed
+
+    Locator: locator('[data-testid=block-row][data-uuid="cfb9d6eb-c863-4af6-8ec3-bfb8fb70e766"]').getByLabel('Тип блока', { exact: true })
+    Expected: "note"
+    Timeout: 5000ms
+    Error: element(s) not found
+
+    Call log:
+      - Expect "toHaveValue" locator('[data-testid=block-row][data-uuid="cfb9d6eb-c863-4af6-8ec3-bfb8fb70e766"]').getByLabel('Тип блока', { exact: true }) with timeout 5000ms
+      - waiting for locator('[data-testid=block-row][data-uuid="cfb9d6eb-c863-4af6-8ec3-bfb8fb70e766"]').getByLabel('Тип блока', { exact: true })
+
+
+      12 | test('block types preserve text tree hidden times and dates across type switches and reload',async({page})=>{
+      13 |  const{parent,child}=await seed(page);const b=row(page,parent),type=b.getByLabel('Тип блока',{exact:true});
+    > 14 |  await expect(type).toHaveValue('note');const before=(await read(page)).snapshot;
+         |                     ^
+      15 |  await type.selectOption('meeting');await expect(type).toHaveValue('meeting');await b.getByRole('button',{name:'Время встречи',exact:true}).click();
+      16 |  const dialog=b.getByRole('dialog');await dialog.getByLabel('Время начала').fill('10:00');await dialog.getByLabel('Время завершения').fill('10:45');await dialog.getByRole('button',{name:'Готово'}).click();
+      17 |  await expect(b.getByRole('button',{name:'Время встречи',exact:true})).toHaveText('10:00 — 10:45');
+        at E:\dev\codex\tessera_2\tests\e2e\journal-block-types.spec.ts:14:21
+
+    Error Context: test-results\journal-block-types-block--57d1f-ss-type-switches-and-reload\error-context.md
+
+    attachment #2: trace (application/zip) ─────────────────────────────────────────────────────────
+    test-results\journal-block-types-block--57d1f-ss-type-switches-and-reload\trace.zip
+    Usage:
+
+        pnpm exec playwright show-trace test-results\journal-block-types-block--57d1f-ss-type-switches-and-reload\trace.zip
+
+    ────────────────────────────────────────────────────────────────────────────────────────────────
+
+  1 failed
+    tests\e2e\journal-block-types.spec.ts:1:55 › block types preserve text tree hidden times and dates across type switches and reload 
+[ELIFECYCLE] Command failed with exit code 1.

@@ -1,0 +1,44 @@
+$ node --require ./scripts/windows-user-info-shim.cjs ./node_modules/@playwright/test/cli.js test tests/e2e/journal-block-types.spec.ts --grep 'popover keeps invalid' --retries=0
+(!) Your Vite config uses features that are unsupported by `configLoader: 'native'`, which is planned to become the default in a future major version of Vite:
+  - import "./scripts/editor-host" without a file extension (../../vite.config.ts:3:28). Add the file extension
+Set `VITE_CONFIG_NATIVE_IGNORE_WARNING=true` to suppress this warning.
+
+Running 1 test using 1 worker
+
+(node:3136) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+(Use `node --trace-warnings ...` to show where the warning was created)
+  x  1 tests\e2e\journal-block-types.spec.ts:1:55 › popover keeps invalid or refused values and supports optional bounds retry dismissal and type change (7.6s)
+
+
+  1) tests\e2e\journal-block-types.spec.ts:1:55 › popover keeps invalid or refused values and supports optional bounds retry dismissal and type change 
+
+    Error: expect(received).toBeLessThanOrEqual(expected)
+
+    Expected: <= 720
+    Received:    728
+
+    Call Log:
+    - Timeout 5000ms exceeded while waiting on the predicate
+
+      35 |  await page.route('**/local/editor',async route=>{const data=route.request().postDataJSON();if(reject&&data?.command?.kind==='block.metadata.set'){reject=false;await route.fulfill({status:409,contentType:'application/json',body:JSON.stringify({error:'STALE: граф изменился в другой вкладке. Повторите сохранение.'})});}else await route.continue();});
+      36 |  await dialog.getByRole('button',{name:'Готово'}).click();await expect(dialog.getByRole('alert')).toContainText('STALE');await expect(dialog.getByLabel('Время начала')).toHaveValue('11:00');
+    > 37 |  await expect.poll(async()=>{const box=(await dialog.boundingBox())!;return box.y+box.height;}).toBeLessThanOrEqual(viewport);
+         |                                                                                                 ^
+      38 |  await page.screenshot({path:test.info().outputPath('types-stale-popover.png'),fullPage:true});
+      39 |  await button.evaluate(el=>el.removeAttribute('style'));await page.evaluate(()=>window.dispatchEvent(new Event('resize')));
+      40 |  await dialog.getByRole('button',{name:'Готово'}).click();await expect(dialog).not.toBeVisible();await expect(button).toHaveText('11:00 — 12:00');
+        at E:\dev\codex\tessera_2\tests\e2e\journal-block-types.spec.ts:37:97
+
+    Error Context: test-results\journal-block-types-popove-2694c-y-dismissal-and-type-change\error-context.md
+
+    attachment #2: trace (application/zip) ─────────────────────────────────────────────────────────
+    test-results\journal-block-types-popove-2694c-y-dismissal-and-type-change\trace.zip
+    Usage:
+
+        pnpm exec playwright show-trace test-results\journal-block-types-popove-2694c-y-dismissal-and-type-change\trace.zip
+
+    ────────────────────────────────────────────────────────────────────────────────────────────────
+
+  1 failed
+    tests\e2e\journal-block-types.spec.ts:1:55 › popover keeps invalid or refused values and supports optional bounds retry dismissal and type change 
+[ELIFECYCLE] Command failed with exit code 1.

@@ -2,6 +2,7 @@ import type { GraphDatabase, GraphEntityProjection } from '@tessera-ts/graph-db'
 import { createProjectJournalRuntime } from './project-journal-runtime.js';
 import { queryWorkspace } from './workspace-queries.js';
 import { projectJournalRegistry } from '@tessera-ts/domain';
+import {planJournalBlockMetadata,readJournalBlockMetadata,hasMeaningfulJournalBlockMetadata} from '@tessera-ts/domain';
 import { createOutliner, semanticReferencesAttribute } from '@tessera-ts/outliner';
 import { asUUID, documentToPlainText, editorRequestSchema, editorSnapshotSchema, parseRichDocument } from '@tessera-ts/domain';
 import type { EditorReply, EditorSnapshot, InsertPosition } from '@tessera-ts/domain';
@@ -66,10 +67,12 @@ export function createPortableEditorRuntime(ports: { graph: GraphDatabase; uuid:
       return journalDate === undefined ? page : { ...page, journalDate };
     });
     const times = new Map((await db.entityTimestamps()).map(value => [value.uuid as string, value]));
+    const facts=new Map((await db.scan(['*'])).map(entity=>[entity.uuid as string,entity]));
     const blocks = state.blocks().map(block => {
       const metadata = times.get(block.uuid);
       if (!metadata) throw new Error('BLOCK_TIMESTAMPS_MISSING');
-      return { ...block, createdAt: metadata.createdAt, updatedAt: metadata.updatedAt };
+      const blockMetadata=readJournalBlockMetadata(facts.get(block.uuid)?.attributes??{});
+      return { ...block, createdAt: metadata.createdAt, updatedAt: metadata.updatedAt, ...(blockMetadata?{metadata:blockMetadata}:{}) };
     });
     return editorSnapshotSchema.parse({ revision: db.revision, pages, blocks, ...outliner.history() });
   }
@@ -165,6 +168,11 @@ export function createPortableEditorRuntime(ports: { graph: GraphDatabase; uuid:
           focus = (await outliner.insertBlock(insert)).uuid; offset = command.content.length; break;
         }
         case 'block.update': await outliner.updateBlock(asUUID(command.uuid), command.content); break;
+        case 'block.metadata.set': {
+          const plan=planJournalBlockMetadata(command.uuid,command.patch,await db.scan(['*']));
+          if(plan.effects.length)await(await outliner.prepareComposition({operationId:asUUID(request.operationId),steps:[],...plan})).commit();
+          break;
+        }
         case 'block.content.set': await outliner.updateBlockDocument(asUUID(command.uuid), parseRichDocument(command.document)); break;
         case 'block.content.settle': {
           // D9/(i): a document that cannot be parsed is never treated as empty, so the block survives
@@ -173,7 +181,9 @@ export function createPortableEditorRuntime(ports: { graph: GraphDatabase; uuid:
           const state = await outliner.snapshot();
           const target = state.node(asUUID(command.uuid));
           if (target === undefined || target.kind !== 'block') break;
-          if (documentToPlainText(document).trim().length === 0 && state.children(target.uuid).length === 0) await outliner.deleteBlock(target.uuid);
+          const facts=(await db.scan(['*'])).find(entity=>entity.uuid===target.uuid);
+          const meaningful=hasMeaningfulJournalBlockMetadata(readJournalBlockMetadata(facts?.attributes??{}));
+          if (documentToPlainText(document).trim().length === 0 && state.children(target.uuid).length === 0 && !meaningful) await outliner.deleteBlock(target.uuid);
           else await outliner.updateBlockDocument(target.uuid, document);
           break;
         }

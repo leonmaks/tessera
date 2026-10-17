@@ -1,0 +1,45 @@
+$ node --require ./scripts/windows-user-info-shim.cjs ./node_modules/@playwright/test/cli.js test tests/e2e/basic-journal-blocks.spec.ts --grep 'descendant triangle center' --retries=0
+(!) Your Vite config uses features that are unsupported by `configLoader: 'native'`, which is planned to become the default in a future major version of Vite:
+  - import "./scripts/editor-host" without a file extension (../../vite.config.ts:3:28). Add the file extension
+Set `VITE_CONFIG_NATIVE_IGNORE_WARNING=true` to suppress this warning.
+
+Running 1 test using 1 worker
+
+(node:5724) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+(Use `node --trace-warnings ...` to show where the warning was created)
+  x  1 tests\e2e\basic-journal-blocks.spec.ts:1:59 › descendant triangle center follows its own guide at every depth in reading editing and zoom (2.6s)
+
+
+  1) tests\e2e\basic-journal-blocks.spec.ts:1:59 › descendant triangle center follows its own guide at every depth in reading editing and zoom 
+
+    Error: expect(received).toBeCloseTo(expected, precision)
+
+    Expected: 351.5
+    Received: 357.5
+
+    Expected precision:    0
+    Expected difference: < 0.5
+    Received difference:   6
+
+      46 |     if(editing){await surface(page,parent).click({position:{x:35,y:12}});await expect(surface(page,parent)).toHaveAttribute('contenteditable','true');await surface(page,parent).evaluate(el=>Reflect.set(window,'__guideEditor',el));await surface(page,parent).press('Control+Shift+P');await expect(row(page,parent).getByRole('toolbar')).toBeVisible();}
+      47 |     const dates=await footer.locator('.basic-block-timestamps').textContent();
+    > 48 |     expect(await descendantCenter(page,parent)).toBeCloseTo(axis,0);
+         |                                                 ^
+      49 |     await marker.press('Space');await expect(row(page,nested)).toHaveCount(0);await expect(marker).toHaveAttribute('aria-expanded','false');expect(await descendantCenter(page,parent)).toBeCloseTo(axis,0);
+      50 |     await marker.press('Enter');await expect(row(page,nested)).toBeVisible();await expect(marker).toHaveAttribute('aria-expanded','true');expect(await descendantCenter(page,parent)).toBeCloseTo(await descendantGuideAxis(page,nested,level),0);
+      51 |     expect(await footer.locator('.basic-block-timestamps').textContent()).toBe(dates);await expect(footer).toHaveCSS('height','20px');
+        at E:\dev\codex\tessera_2\tests\e2e\basic-journal-blocks.spec.ts:48:49
+
+    Error Context: test-results\basic-journal-blocks-desce-b2a0f-in-reading-editing-and-zoom\error-context.md
+
+    attachment #2: trace (application/zip) ─────────────────────────────────────────────────────────
+    test-results\basic-journal-blocks-desce-b2a0f-in-reading-editing-and-zoom\trace.zip
+    Usage:
+
+        pnpm exec playwright show-trace test-results\basic-journal-blocks-desce-b2a0f-in-reading-editing-and-zoom\trace.zip
+
+    ────────────────────────────────────────────────────────────────────────────────────────────────
+
+  1 failed
+    tests\e2e\basic-journal-blocks.spec.ts:1:59 › descendant triangle center follows its own guide at every depth in reading editing and zoom 
+[ELIFECYCLE] Command failed with exit code 1.
