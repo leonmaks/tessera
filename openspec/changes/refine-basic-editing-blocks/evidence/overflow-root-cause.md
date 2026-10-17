@@ -1,0 +1,3 @@
+# Narrow/zoom overflow regression
+
+Browser acceptance failed with main clientWidth 285 and scrollWidth 827. Geometry diagnostics identified only the invisible max-content width probe and its paragraph extending to x1050.39. The read surface wrapped correctly; visibility:hidden does not exclude the absolute probe from scrollable overflow. Put the journal probe in a zero-height, full-width, overflow-hidden measuring wrapper; its intrinsic offsetWidth is still measured unchanged. The permanent narrow/zoom assertion retains the same <=clientWidth+1 condition, now with diagnostic attachment. Existing ordinary-page measuring code is a read-only dependency and is not changed.

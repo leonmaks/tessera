@@ -1,0 +1,40 @@
+$ node --require ./scripts/windows-user-info-shim.cjs ./node_modules/vitest/vitest.mjs run tests/unit/basic-block-presentation.test.ts tests/unit/basic-block-view.test.tsx
+
+ RUN  v5.0.4 E:/dev/codex/tessera_2
+
+ ❯ tests/unit/basic-block-presentation.test.ts (0 test)
+ ❯ tests/unit/basic-block-view.test.tsx (0 test)
+
+⎯⎯⎯⎯⎯⎯ Failed Suites 2 ⎯⎯⎯⎯⎯⎯⎯
+
+ FAIL  tests/unit/basic-block-presentation.test.ts [ tests/unit/basic-block-presentation.test.ts ]
+Error: Cannot find module '../../apps/web/src/basic-block-presentation.js' imported from E:/dev/codex/tessera_2/tests/unit/basic-block-presentation.test.ts
+ ❯ tests/unit/basic-block-presentation.test.ts:3:1
+      1| import { expect, it } from 'vitest';
+      2| import fc from 'fast-check';
+      3| import { basicBlockKind, cycleBasicBlock, resizeBasicBlock, DEFAULT_BA…
+       | ^
+      4| import { projectBlockContent } from '../../apps/web/src/block-content-…
+      5|
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/2]⎯
+
+ FAIL  tests/unit/basic-block-view.test.tsx [ tests/unit/basic-block-view.test.tsx ]
+Error: Cannot find module '../../apps/web/src/basic-block-view.js' imported from E:/dev/codex/tessera_2/tests/unit/basic-block-view.test.tsx
+ ❯ tests/unit/basic-block-view.test.tsx:3:1
+      1| import { expect, it } from 'vitest';
+      2| import { renderToStaticMarkup } from 'react-dom/server';
+      3| import { BasicBlockView, BasicDescendantControl } from '../../apps/web…
+       | ^
+      4| import { projectBlockContent } from '../../apps/web/src/block-content-…
+      5| import type { BasicBlockState } from '../../apps/web/src/basic-block-p…
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[2/2]⎯
+
+
+ Test Files  2 failed (2)
+      Tests  no tests
+   Start at  08:52:13
+   Duration  606ms (worker 96%, environment 4%)
+
+[ELIFECYCLE] Test failed. See above for more details.

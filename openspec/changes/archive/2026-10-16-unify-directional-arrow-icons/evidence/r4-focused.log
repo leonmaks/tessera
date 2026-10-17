@@ -1,0 +1,72 @@
+$ node --require ./scripts/windows-user-info-shim.cjs ./node_modules/@playwright/test/cli.js test tests/e2e/directional-arrow-icons.spec.ts --retries=0
+(!) Your Vite config uses features that are unsupported by `configLoader: 'native'`, which is planned to become the default in a future major version of Vite:
+  - import "./scripts/editor-host" without a file extension (../../vite.config.ts:3:28). Add the file extension
+Set `VITE_CONFIG_NATIVE_IGNORE_WARNING=true` to suppress this warning.
+
+Running 4 tests using 1 worker
+
+(node:27268) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+(Use `node --trace-warnings ...` to show where the warning was created)
+  ok 1 tests\e2e\directional-arrow-icons.spec.ts:1:62 › navigation and calendar buttons use one geometry without graph mutations (1.7s)
+  ok 2 tests\e2e\directional-arrow-icons.spec.ts:1:62 › project tree and universal fields rotate the same SVG with keyboard disclosure (1.5s)
+  x  3 tests\e2e\directional-arrow-icons.spec.ts:1:62 › block descendant and own-content disclosure retain their SVG and documents (30.1s)
+(node:24484) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+(Use `node --trace-warnings ...` to show where the warning was created)
+  ok 4 tests\e2e\directional-arrow-icons.spec.ts:1:62 › journal entry and expand-all rotate one arrow and retain legacy feed behavior (1.9s)
+
+
+  1) tests\e2e\directional-arrow-icons.spec.ts:1:62 › block descendant and own-content disclosure retain their SVG and documents 
+
+    Test timeout of 30000ms exceeded.
+
+    Error: locator.click: Test timeout of 30000ms exceeded.
+    Call log:
+      - waiting for locator('[data-testid="block-row"][data-uuid="0a6ecfb3-89c6-4548-a942-1f52214b2388"]').locator('button.fold')
+        - locator resolved to <button class="fold" aria-label="Свернуть блок">…</button>
+      - attempting click action
+        2 × waiting for element to be visible, enabled and stable
+          - element is visible, enabled and stable
+          - scrolling into view if needed
+          - done scrolling
+          - <nav aria-label="Страницы">…</nav> from <aside class="sidebar  " data-generation="0" data-section="knowledge">…</aside> subtree intercepts pointer events
+        - retrying click action
+        - waiting 20ms
+        2 × waiting for element to be visible, enabled and stable
+          - element is visible, enabled and stable
+          - scrolling into view if needed
+          - done scrolling
+          - <nav aria-label="Страницы">…</nav> from <aside class="sidebar  " data-generation="0" data-section="knowledge">…</aside> subtree intercepts pointer events
+        - retrying click action
+          - waiting 100ms
+        54 × waiting for element to be visible, enabled and stable
+           - element is visible, enabled and stable
+           - scrolling into view if needed
+           - done scrolling
+           - <nav aria-label="Страницы">…</nav> from <aside class="sidebar  " data-generation="0" data-section="knowledge">…</aside> subtree intercepts pointer events
+         - retrying click action
+           - waiting 500ms
+
+
+      34 |   await fold.click();const counter=row.locator('.child-count');await arrow(counter,'right');await expect(counter).toHaveText('1');await expect(counter).toHaveAccessibleName('1 ↳');await counter.click();await expect(d.body(child)).toBeVisible();expect(await d.snapshot()).toEqual(before);
+      35 |   const initialViewport=page.viewportSize()!;await page.setViewportSize({width:400,height:850});const sidebar=page.getByRole('button',{name:'Показать/скрыть левый сайдбар',exact:true});if(await sidebar.getAttribute('aria-expanded')==='true')await sidebar.click();
+    > 36 |   await fold.click();await arrow(counter,'right');await counter.click();await expect(d.body(child)).toBeVisible();expect(await d.snapshot()).toEqual(before);await page.setViewportSize(initialViewport);
+         |              ^
+      37 |   const content=row.getByTestId('content-fold-toggle');const compact=(await content.getAttribute('aria-expanded'))==='false';const svg=await arrow(content,compact?'down':'up');await svg.evaluate(el=>el.setAttribute('data-arrow-probe','content'));
+      38 |   await content.click();await arrow(content,compact?'up':'down');await expect(content.locator('svg')).toHaveAttribute('data-arrow-probe','content');
+      39 |   const expand=row.locator('.block-expand');await arrow(expand,'up');await expand.locator('svg').evaluate(el=>el.setAttribute('data-arrow-probe','expand'));
+        at E:\dev\codex\tessera_2\tests\e2e\directional-arrow-icons.spec.ts:36:14
+
+    Error Context: test-results\directional-arrow-icons-bl-63198-ain-their-SVG-and-documents\error-context.md
+
+    attachment #2: trace (application/zip) ─────────────────────────────────────────────────────────
+    test-results\directional-arrow-icons-bl-63198-ain-their-SVG-and-documents\trace.zip
+    Usage:
+
+        pnpm exec playwright show-trace test-results\directional-arrow-icons-bl-63198-ain-their-SVG-and-documents\trace.zip
+
+    ────────────────────────────────────────────────────────────────────────────────────────────────
+
+  1 failed
+    tests\e2e\directional-arrow-icons.spec.ts:1:62 › block descendant and own-content disclosure retain their SVG and documents 
+  3 passed (39.1s)
+[ELIFECYCLE] Command failed with exit code 1.

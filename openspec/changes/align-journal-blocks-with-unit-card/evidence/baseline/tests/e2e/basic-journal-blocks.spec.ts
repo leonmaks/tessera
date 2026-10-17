@@ -1,0 +1,109 @@
+import { expect, test, type Page } from '@playwright/test';
+import { documentToPlainText, parseRichDocument, type EditorCommand, type EditorReply } from '@tessera-ts/domain';
+import { awaitSaved } from '../support/save-state.js';
+const p = (text: string) => ({ type: 'paragraph', content: text ? [{ type: 'text', text }] : [] });
+const doc = (...content: unknown[]) => ({ type: 'doc', schema: 1, content });
+async function snapshot(page: Page): Promise<EditorReply> { const response=await page.request.post('/local/editor',{data:null}); expect(response.ok()).toBe(true); return await response.json() as EditorReply; }
+async function command(page: Page, command: EditorCommand): Promise<EditorReply> { const before=await snapshot(page); const response=await page.request.post('/local/editor',{data:{operationId:crypto.randomUUID(),revision:before.snapshot.revision,command}}); expect(response.ok()).toBe(true); return await response.json() as EditorReply; }
+async function seed(page: Page, documents: unknown[]) {
+  await page.goto('/'); const day=(await command(page,{kind:'journal.open',date:'2026-10-14'})).focus!;
+  const ids: string[]=[];
+  for(const document of documents) ids.push((await command(page,{kind:'block.insert',parent:day,content:documentToPlainText(parseRichDocument(document)),document})).focus!);
+  await page.goto('/journal/2026-10-14');
+  for(const id of ids) await expect(surface(page,id)).toBeVisible();
+  return ids;
+}
+const row=(page:Page,id:string)=>page.locator(`[data-testid="block-row"][data-uuid="${id}"]`);
+const surface=(page:Page,id:string)=>page.locator(`[data-block="${id}"]`);
+const view=(page:Page,id:string)=>row(page,id).locator('.basic-block-view');
+const toggle=(page:Page,id:string)=>row(page,id).getByTestId('content-fold-toggle');
+const edge=(page:Page,id:string)=>row(page,id).getByRole('button',{name:'Изменить высоту блока',exact:true});
+const multi=()=>doc(p('Первая строка'),p('Вторая строка'),p('Последняя строка'));
+async function dragEdge(page:Page,id:string,distance:number) { await edge(page,id).scrollIntoViewIfNeeded(); const b=(await edge(page,id).boundingBox())!; await page.mouse.move(b.x+b.width/2,b.y+b.height/2); await page.mouse.down(); await page.mouse.move(b.x+b.width/2,b.y+b.height/2+distance,{steps:4}); await page.mouse.up(); }
+
+test('three text cases cycle one row, chosen height and full with no graph commands',async({page})=>{
+  const [short,long,mult]=await seed(page,[doc(p('Короткая строка')),doc(p('Одна длинная строка '.repeat(50))),multi()]);
+  const before=await snapshot(page), writes:unknown[]=[];
+  page.on('request',request=>{ if(request.url().endsWith('/local/editor')&&request.method()==='POST'){const raw:unknown=request.postDataJSON(); if(raw&&typeof raw==='object'&&'command'in raw)writes.push(raw);} });
+  await expect(view(page,short!)).toHaveAttribute('data-basic-kind','short'); await expect(toggle(page,short!)).toHaveCount(0); await expect(row(page,short!).locator('.block-expand')).toHaveCount(0);
+  await expect(toggle(page,long!).locator('svg')).toHaveAttribute('data-direction','right'); await expect(toggle(page,mult!).locator('svg')).toHaveAttribute('data-direction','down');
+  for(const id of [short!,long!,mult!]) { await expect(view(page,id)).toHaveAttribute('data-basic-mode','line'); expect((await surface(page,id).boundingBox())!.height).toBeLessThan(42); }
+  await toggle(page,mult!).locator('svg').evaluate(el=>el.setAttribute('data-identity','same-arrow'));
+  await toggle(page,mult!).click(); await expect(view(page,mult!)).toHaveAttribute('data-basic-mode','preview'); expect((await surface(page,mult!).boundingBox())!.height).toBeCloseTo(84,0); await expect(surface(page,mult!)).toContainText('Последняя строка');
+  await expect(surface(page,mult!).locator('p')).toHaveCount(3);
+  const paragraphs=await surface(page,mult!).locator('p').evaluateAll(nodes=>nodes.map(node=>node.getBoundingClientRect().top));expect(paragraphs[1]).toBeGreaterThan(paragraphs[0]!);expect(paragraphs[2]).toBeGreaterThan(paragraphs[1]!);
+  await toggle(page,mult!).click(); await expect(view(page,mult!)).toHaveAttribute('data-basic-mode','full'); await expect(toggle(page,mult!).locator('svg')).toHaveAttribute('data-direction','up');
+  await toggle(page,mult!).click(); await expect(view(page,mult!)).toHaveAttribute('data-basic-mode','line'); await expect(toggle(page,mult!).locator('svg')).toHaveAttribute('data-identity','same-arrow');
+  await row(page,mult!).getByRole('button',{name:'Выбрать блок',exact:true}).click(); await page.keyboard.press('Control+Shift+Space'); await expect(view(page,mult!)).toHaveAttribute('data-basic-mode','preview');
+  await page.screenshot({path:test.info().outputPath('three-basic-cases.png'),fullPage:true});
+  expect(await snapshot(page)).toEqual(before); expect(writes).toEqual([]); await expect(page.locator('[contenteditable="true"]')).toHaveCount(0);
+});
+
+test('native descendant triangles, guides and uniform hover include leaves at every depth',async({page})=>{
+  const [parent,child,leaf]=await seed(page,[multi(),multi(),doc(p('Лист'))]);
+  await command(page,{kind:'block.move',uuids:[child!],target:parent!,placement:'inside'}); await command(page,{kind:'block.move',uuids:[leaf!],target:child!,placement:'inside'}); await page.reload();
+  const before=await snapshot(page);
+  await expect(row(page,parent!).locator('summary')).toHaveCount(1); await expect(row(page,child!).locator('summary')).toHaveCount(1); await expect(row(page,leaf!).locator('summary')).toHaveCount(0);
+  await expect(row(page,leaf!)).toHaveAttribute('data-depth','2'); await expect(row(page,leaf!).locator('.basic-level-guide')).toHaveCount(2); await expect(page.locator('.basic-block-list .bullet')).toHaveCount(0);
+  for(const id of [parent!,child!,leaf!]) { await surface(page,id).hover(); await expect(row(page,id).locator('.rich-block-wrap')).toHaveCSS('background-color','rgb(238, 243, 250)'); await expect(row(page,id).locator('.rich-block-wrap')).toHaveCSS('border-bottom-width','1px'); await expect(surface(page,id)).toHaveCSS('outline-style','none'); }
+  await expect(row(page,leaf!).locator('.basic-level-guide').first()).toHaveCSS('border-left-width','1px');
+  await toggle(page,child!).click(); await toggle(page,parent!).click(); await expect(surface(page,leaf!)).toBeVisible();
+  await row(page,parent!).locator('summary').press('Enter'); await expect(row(page,child!)).toHaveCount(0); await row(page,parent!).locator('summary').press('Space'); await expect(view(page,child!)).toHaveAttribute('data-basic-mode','preview');
+  const parentBox=(await row(page,parent!).boundingBox())!, childBox=(await row(page,child!).boundingBox())!; expect(childBox.y).toBeGreaterThanOrEqual(parentBox.y+parentBox.height);
+  expect(await snapshot(page)).toEqual(before);
+});
+
+test('bottom edge sizes with pointer capture, keyboard, cancellation and chosen-height restoration',async({page})=>{
+  const [id]=await seed(page,[doc(...Array.from({length:12},(_,i)=>p(`Строка ${i}`)))]); const before=await snapshot(page);
+  await edge(page,id!).hover(); await expect(edge(page,id!)).toHaveCSS('cursor','ns-resize');
+  expect(await edge(page,id!).evaluate(el=>({height:getComputedStyle(el,'::after').height,color:getComputedStyle(el,'::after').backgroundColor}))).toEqual({height:'4px',color:'rgb(40, 90, 176)'});
+  const start=(await surface(page,id!).boundingBox())!.height; await dragEdge(page,id!,95); const chosen=(await surface(page,id!).boundingBox())!.height; expect(chosen-start).toBeCloseTo(95,0);
+  for(const mode of ['full','line','preview']) { await toggle(page,id!).click(); await expect(view(page,id!)).toHaveAttribute('data-basic-mode',mode); }
+  expect((await surface(page,id!).boundingBox())!.height).toBeCloseTo(chosen,0);
+  await row(page,id!).getByRole('button',{name:'Развернуть блок на весь экран',exact:true}).click();await expect(view(page,id!)).toHaveAttribute('data-basic-mode','full');await expect(edge(page,id!)).toHaveCount(0);await expect(surface(page,id!).locator('p')).toHaveCount(12);
+  await row(page,id!).getByRole('button',{name:'Выйти из полноэкранного блока',exact:true}).click();await expect(view(page,id!)).toHaveAttribute('data-basic-mode','preview');expect((await surface(page,id!).boundingBox())!.height).toBeCloseTo(chosen,0);
+  await edge(page,id!).focus(); await page.keyboard.press('ArrowDown'); const afterDown=(await surface(page,id!).boundingBox())!.height; expect(afterDown).toBeGreaterThan(chosen);
+  await page.keyboard.press('Shift+ArrowDown'); expect((await surface(page,id!).boundingBox())!.height-afterDown).toBeCloseTo((afterDown-chosen)*3,0);
+  await page.keyboard.press('Home'); await expect(view(page,id!)).toHaveAttribute('data-basic-mode','line'); await page.keyboard.press('End'); await expect(view(page,id!)).toHaveAttribute('data-basic-mode','full');
+  for(const event of ['pointercancel','lostpointercapture','blur']) {
+    await edge(page,id!).scrollIntoViewIfNeeded();const box=(await edge(page,id!).boundingBox())!;await page.mouse.move(box.x+20,box.y+4);await page.mouse.down();await expect(view(page,id!)).toHaveAttribute('data-basic-sizing','true');
+    if(event==='blur')await page.evaluate(()=>window.dispatchEvent(new Event('blur')));else await edge(page,id!).dispatchEvent(event,{pointerId:1});
+    await expect(view(page,id!)).not.toHaveAttribute('data-basic-sizing','true'); await page.mouse.up();
+  }
+  await dragEdge(page,id!,20); await expect(view(page,id!)).toHaveAttribute('data-basic-mode','preview'); expect(await snapshot(page)).toEqual(before);
+});
+
+test('reading resize leaves an unrelated editing pass, caret, selection and saved graph intact',async({page})=>{
+  const [editing,resizing]=await seed(page,[multi(),multi()]);
+  await row(page,resizing!).getByRole('button',{name:'Выбрать блок',exact:true}).click();
+  await surface(page,editing!).click(); const editor=page.locator('[contenteditable="true"]'); await editor.press('End');
+  const caret=await editor.evaluate(()=>window.getSelection()?.anchorOffset); await editor.evaluate(el=>Reflect.set(window,'__basicActiveEditor',el)); const before=await snapshot(page);
+  const writes:unknown[]=[];page.on('request',request=>{if(request.url().endsWith('/local/editor')){const raw:unknown=request.postDataJSON();if(raw&&typeof raw==='object'&&'command'in raw)writes.push(raw);}});
+  await dragEdge(page,resizing!,60);
+  expect(await editor.evaluate(el=>Reflect.get(window,'__basicActiveEditor')===el)).toBe(true); await expect(editor).toBeFocused(); expect(await editor.evaluate(()=>window.getSelection()?.anchorOffset)).toBe(caret);
+  await expect(row(page,resizing!)).toHaveClass(/selected/); expect(await snapshot(page)).toEqual(before); expect(writes).toEqual([]);
+});
+
+test('full editing, menu identity, autosave and rejected draft preserve rich content and prior height',async({page})=>{
+  const [id]=await seed(page,[doc({type:'paragraph',content:[{type:'text',text:'Жирная строка',marks:[{type:'bold'}]}]},p('Вторая строка'))]);
+  await dragEdge(page,id!,70); const height=(await surface(page,id!).boundingBox())!.height; await surface(page,id!).click();const editor=page.locator('[contenteditable="true"]'); await expect(editor).toContainText('Вторая строка'); await expect(toggle(page,id!)).toHaveCount(0);
+  await editor.evaluate(el=>Reflect.set(window,'__basicMenuEditor',el)); await editor.press('Control+Shift+P'); await expect(row(page,id!).getByRole('toolbar')).toBeVisible(); await expect(row(page,id!).locator('.rich-block-wrap')).toHaveCSS('outline-style','none'); await editor.press('Control+Shift+P'); expect(await editor.evaluate(el=>Reflect.get(window,'__basicMenuEditor')===el)).toBe(true);
+  await editor.press('Control+End');await page.keyboard.type(' сохранено');await awaitSaved(page);await expect(editor).toContainText('сохранено');await editor.press('Control+Enter');await awaitSaved(page);
+  await expect(view(page,id!)).toHaveAttribute('data-basic-mode','preview');expect((await surface(page,id!).boundingBox())!.height).toBeCloseTo(height,0);await expect(surface(page,id!).locator('strong')).toHaveText('Жирная строка');
+  await page.reload();await toggle(page,id!).click();await toggle(page,id!).click();await expect(surface(page,id!)).toContainText('сохранено');await expect(surface(page,id!).locator('strong')).toHaveText('Жирная строка');
+  await surface(page,id!).click();await page.route('**/local/editor',async route=>{const raw=route.request().postDataJSON() as {command?:{kind:string}}|null;if(raw?.command?.kind.startsWith('block.content.'))await route.fulfill({status:503,contentType:'application/json',body:JSON.stringify({error:'Controlled unavailable save'})});else await route.continue();});
+  await editor.press('Control+End');await page.keyboard.type(' черновик');await editor.press('Control+Enter');await expect(page.getByRole('alert')).toBeVisible();await expect(editor).toContainText('черновик');await expect(toggle(page,id!)).toHaveCount(0);
+  await page.unroute('**/local/editor');await editor.press('Control+Enter');await awaitSaved(page);await expect(surface(page,id!)).toContainText('черновик');
+});
+
+test('width and UI zoom remeasure logical overflow; large full content scrolls only the main pane',async({page})=>{
+  await page.setViewportSize({width:1500,height:850});const [width,tall,after]=await seed(page,[doc(p('Ширина '.repeat(12))),doc(...Array.from({length:80},(_,i)=>p(`Абзац ${i} ${'текст '.repeat(20)}`))),doc(p('После текста'))]);
+  await expect(toggle(page,width!)).toHaveCount(0);const sidebar=page.getByRole('button',{name:'Показать/скрыть левый сайдбар',exact:true});if(await sidebar.getAttribute('aria-expanded')==='true')await sidebar.click();await page.setViewportSize({width:400,height:850});await expect(toggle(page,width!).locator('svg')).toHaveAttribute('data-direction','right');
+  await page.keyboard.press('Control+=');await page.keyboard.press('Control+=');const start=await surface(page,width!).evaluate(el=>({css:(el as HTMLElement).offsetHeight,scale:el.getBoundingClientRect().height/(el as HTMLElement).offsetHeight}));await dragEdge(page,width!,60);expect(await surface(page,width!).evaluate(el=>(el as HTMLElement).offsetHeight)).toBeCloseTo(start.css+60/start.scale,0);
+  await toggle(page,tall!).click();await toggle(page,tall!).click();await expect(view(page,tall!)).toHaveAttribute('data-basic-mode','full');
+  const main=page.locator('main');
+  const geometry=await main.evaluate(el=>{const boundary=el.getBoundingClientRect();return {width:el.clientWidth,scroll:el.scrollWidth,outside:[...el.querySelectorAll('*')].map(node=>({tag:node.tagName,class:node.className,right:node.getBoundingClientRect().right,width:node.getBoundingClientRect().width})).filter(node=>node.right>boundary.right+1).slice(0,16)};});
+  await test.info().attach('pane-geometry',{body:JSON.stringify(geometry,null,2),contentType:'application/json'});
+  expect(await main.evaluate(el=>el.scrollHeight>el.clientHeight)).toBe(true);expect(geometry.scroll,JSON.stringify(geometry)).toBeLessThanOrEqual(geometry.width+1);await expect(surface(page,tall!)).toHaveCSS('overflow-y','visible');
+  const tallBox=(await row(page,tall!).boundingBox())!, afterBox=(await row(page,after!).boundingBox())!;expect(afterBox.y).toBeGreaterThanOrEqual(tallBox.y+tallBox.height);await surface(page,after!).scrollIntoViewIfNeeded();await expect(surface(page,after!)).toBeInViewport();
+});

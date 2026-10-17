@@ -1,7 +1,7 @@
 import { useLayoutEffect, useRef, useState, type MouseEvent, type ReactNode } from 'react';
 import { contentViewMode, type ContentProjection } from './block-content-folding.js';
 import { RichReadonlyView } from './rich-readonly-view.js';
-import { ArrowRightIcon, ChevronIcon } from './icons.js';
+import { DirectionalArrowIcon } from './icons.js';
 
 export function BlockContentView({ uuid, projection, folded, max, full, onToggle, onMouseDown, onActivate }: {
   uuid: string; projection: ContentProjection; folded: boolean; max: boolean; full: ReactNode;
@@ -38,6 +38,6 @@ export function BlockContentView({ uuid, projection, folded, max, full, onToggle
     {!projection.hasMore && projection.valid && <div ref={probe} className="rich-block content-width-probe" aria-hidden="true" inert>{preview}</div>}
     {mode.indicator && <button type="button" className="content-fold-toggle" data-testid="content-fold-toggle" data-content-target={uuid} data-indicator={mode.indicator} aria-expanded={!mode.compact} aria-controls={`block-content-${uuid}`} aria-label={label} title={`${label} (Ctrl+Shift+Space)`} onMouseDown={event => event.stopPropagation()} onClick={event => { event.preventDefault(); event.stopPropagation(); onToggle(); }} onKeyDown={event => {
       if ((event.ctrlKey || event.metaKey) && event.shiftKey && event.code === 'Space') { event.preventDefault(); event.stopPropagation(); onToggle(); }
-    }}>{mode.indicator === 'arrow-right' ? <ArrowRightIcon /> : <span className={mode.indicator === 'chevron-up' ? 'content-chevron-up' : undefined}><ChevronIcon direction="down" size={16} /></span>}</button>}
+    }}><DirectionalArrowIcon direction={mode.indicator === 'arrow-right' ? 'right' : mode.indicator === 'chevron-up' ? 'up' : 'down'} /></button>}
   </>;
 }

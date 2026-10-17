@@ -1,0 +1,69 @@
+$ node --require ./scripts/windows-user-info-shim.cjs ./node_modules/@playwright/test/cli.js test tests/e2e/directional-arrow-icons.spec.ts --retries=0
+(!) Your Vite config uses features that are unsupported by `configLoader: 'native'`, which is planned to become the default in a future major version of Vite:
+  - import "./scripts/editor-host" without a file extension (../../vite.config.ts:3:28). Add the file extension
+Set `VITE_CONFIG_NATIVE_IGNORE_WARNING=true` to suppress this warning.
+
+Running 4 tests using 1 worker
+
+(node:28060) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+(Use `node --trace-warnings ...` to show where the warning was created)
+  ok 1 tests\e2e\directional-arrow-icons.spec.ts:1:62 › navigation and calendar buttons use one geometry without graph mutations (1.9s)
+  ok 2 tests\e2e\directional-arrow-icons.spec.ts:1:62 › project tree and universal fields rotate the same SVG with keyboard disclosure (1.5s)
+  x  3 tests\e2e\directional-arrow-icons.spec.ts:1:62 › block descendant and own-content disclosure retain their SVG and documents (2.0s)
+(node:30228) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+(Use `node --trace-warnings ...` to show where the warning was created)
+  ok 4 tests\e2e\directional-arrow-icons.spec.ts:1:62 › journal entry and expand-all rotate one arrow and retain legacy feed behavior (1.8s)
+
+
+  1) tests\e2e\directional-arrow-icons.spec.ts:1:62 › block descendant and own-content disclosure retain their SVG and documents 
+
+    Error: expect(received).toEqual(expected) // deep equality
+
+    - Expected  - 3
+    + Received  + 2
+
+    @@ -1,10 +1,9 @@
+      Object {
+        "blocks": Array [
+          Object {
+    -       "content": "First
+    - Second",
+    +       "content": "First     Second",
+            "document": Object {
+              "content": Array [
+                Object {
+                  "content": Array [
+                    Object {
+    @@ -161,7 +160,7 @@
+            "content": "Arrow project a7eec638-9e48-4d86-adb2-979c2e8cca8a",
+            "kind": "page",
+            "uuid": "d9e33dda-a645-4be7-bfbb-db919e6bd4b2",
+          },
+        ],
+    -   "revision": 7,
+    +   "revision": 8,
+      }
+
+      36 |   await d.body(parent).click();await d.body(parent).press('Control+Shift+P');const toolbar=row.getByRole('toolbar');
+      37 |   const maximize=toolbar.getByRole('button',{name:'Развернуть блок на весь экран',exact:true});await arrow(maximize,'up');await maximize.locator('svg').evaluate(el=>el.setAttribute('data-arrow-probe','max'));
+    > 38 |   await maximize.click();const restore=toolbar.getByRole('button',{name:'Свернуть блок',exact:true});await arrow(restore,'down');await expect(restore.locator('svg')).toHaveAttribute('data-arrow-probe','max');await restore.click();await d.body(parent).press('Control+Enter');expect(await d.snapshot()).toEqual(before);
+         |                                                                                                                                                                                                                                                                                                              ^
+      39 | });
+      40 | test('journal entry and expand-all rotate one arrow and retain legacy feed behavior',async({page})=>{
+      41 |   const d=new ProjectJournalDriver(page);const day=await d.legacy({kind:'journal.open',date:'2032-02-03'});await d.legacy({kind:'block.insert',parent:day.focus!,content:'Arrow feed entry'});
+        at E:\dev\codex\tessera_2\tests\e2e\directional-arrow-icons.spec.ts:38:302
+
+    Error Context: test-results\directional-arrow-icons-bl-63198-ain-their-SVG-and-documents\error-context.md
+
+    attachment #2: trace (application/zip) ─────────────────────────────────────────────────────────
+    test-results\directional-arrow-icons-bl-63198-ain-their-SVG-and-documents\trace.zip
+    Usage:
+
+        pnpm exec playwright show-trace test-results\directional-arrow-icons-bl-63198-ain-their-SVG-and-documents\trace.zip
+
+    ────────────────────────────────────────────────────────────────────────────────────────────────
+
+  1 failed
+    tests\e2e\directional-arrow-icons.spec.ts:1:62 › block descendant and own-content disclosure retain their SVG and documents 
+  3 passed (10.9s)
+[ELIFECYCLE] Command failed with exit code 1.

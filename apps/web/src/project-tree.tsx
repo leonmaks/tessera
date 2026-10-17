@@ -1,5 +1,6 @@
 import { useEffect, useState } from 'react';
 import type { ReactNode } from 'react';
+import { DirectionalArrowIcon } from './icons.js';
 import type { ProjectFrame, ProjectNode } from './project-provider.js';
 
 export type SemanticAction = (command: Record<string, unknown>, after?: () => void, input?: boolean) => void;
@@ -14,7 +15,7 @@ export function ProjectTree({ frame, expanded, toggle, search }: {
   }
   const render = (parent?: string): ReactNode => <ul>{nodes.filter(n => n.parent === parent && (!search || matches.has(n.uuid))).sort((a,b) => a.order.localeCompare(b.order)).map(node => <li key={node.uuid} data-project={node.uuid}>
     <div className="project-node">
-      <button aria-label={`${expanded.has(node.uuid) ? 'Свернуть' : 'Развернуть'} ${node.name}`} aria-expanded={expanded.has(node.uuid)} onClick={() => toggle(node.uuid)}>{expanded.has(node.uuid) ? '⌄' : '›'}</button>
+      <button aria-label={`${expanded.has(node.uuid) ? 'Свернуть' : 'Развернуть'} ${node.name}`} aria-expanded={expanded.has(node.uuid)} onClick={() => toggle(node.uuid)}><DirectionalArrowIcon direction={expanded.has(node.uuid) ? 'down' : 'right'} /></button>
       <a href={`/projects/${node.uuid}`}>{node.name}</a><span className="project-kind">{typeLabel[node.nodeKind]}</span>
     </div>
     {node.nodeKind !== 'group' && <a className="project-journal-link" href={`/projects/${node.uuid}/journal`}>Журнал</a>}

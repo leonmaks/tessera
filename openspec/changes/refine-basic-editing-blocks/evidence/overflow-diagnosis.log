@@ -1,0 +1,43 @@
+$ node --require ./scripts/windows-user-info-shim.cjs ./node_modules/@playwright/test/cli.js test tests/e2e/basic-journal-blocks.spec.ts --retries=0 --grep 'width and UI zoom'
+(!) Your Vite config uses features that are unsupported by `configLoader: 'native'`, which is planned to become the default in a future major version of Vite:
+  - import "./scripts/editor-host" without a file extension (../../vite.config.ts:3:28). Add the file extension
+Set `VITE_CONFIG_NATIVE_IGNORE_WARNING=true` to suppress this warning.
+
+Running 1 test using 1 worker
+
+(node:20292) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+(Use `node --trace-warnings ...` to show where the warning was created)
+  x  1 tests\e2e\basic-journal-blocks.spec.ts:1:59 › width and UI zoom remeasure logical overflow; large full content scrolls only the main pane (12.0s)
+
+
+  1) tests\e2e\basic-journal-blocks.spec.ts:1:59 › width and UI zoom remeasure logical overflow; large full content scrolls only the main pane 
+
+    Error: {"width":285,"scroll":827,"outside":[{"tag":"DIV","class":"rich-block content-width-probe","right":1050.390625,"width":935.21875},{"tag":"P","class":"","right":1050.390625,"width":935.21875}]}
+
+    expect(received).toBeLessThanOrEqual(expected)
+
+    Expected: <= 286
+    Received:    827
+
+      101 |   const geometry=await main.evaluate(el=>{const boundary=el.getBoundingClientRect();return {width:el.clientWidth,scroll:el.scrollWidth,outside:[...el.querySelectorAll('*')].map(node=>({tag:node.tagName,class:node.className,right:node.getBoundingClientRect().right,width:node.getBoundingClientRect().width})).filter(node=>node.right>boundary.right+1).slice(0,16)};});
+      102 |   await test.info().attach('pane-geometry',{body:JSON.stringify(geometry,null,2),contentType:'application/json'});
+    > 103 |   expect(await main.evaluate(el=>el.scrollHeight>el.clientHeight)).toBe(true);expect(geometry.scroll,JSON.stringify(geometry)).toBeLessThanOrEqual(geometry.width+1);await expect(surface(page,tall!)).toHaveCSS('overflow-y','visible');
+          |                                                                                                                                ^
+      104 |   const tallBox=(await row(page,tall!).boundingBox())!, afterBox=(await row(page,after!).boundingBox())!;expect(afterBox.y).toBeGreaterThanOrEqual(tallBox.y+tallBox.height);await surface(page,after!).scrollIntoViewIfNeeded();await expect(surface(page,after!)).toBeInViewport();
+      105 | });
+      106 |
+        at E:\dev\codex\tessera_2\tests\e2e\basic-journal-blocks.spec.ts:103:128
+
+    Error Context: test-results\basic-journal-blocks-width-d4ab5--scrolls-only-the-main-pane\error-context.md
+
+    attachment #3: trace (application/zip) ─────────────────────────────────────────────────────────
+    test-results\basic-journal-blocks-width-d4ab5--scrolls-only-the-main-pane\trace.zip
+    Usage:
+
+        pnpm exec playwright show-trace test-results\basic-journal-blocks-width-d4ab5--scrolls-only-the-main-pane\trace.zip
+
+    ────────────────────────────────────────────────────────────────────────────────────────────────
+
+  1 failed
+    tests\e2e\basic-journal-blocks.spec.ts:1:59 › width and UI zoom remeasure logical overflow; large full content scrolls only the main pane 
+[ELIFECYCLE] Command failed with exit code 1.

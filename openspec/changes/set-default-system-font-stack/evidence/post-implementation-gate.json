@@ -1,0 +1,134 @@
+{
+  "gateStatus": "PASS",
+  "reviewerContext": "fresh-read-only",
+  "reviewerModel": "GPT-6 (Codex, fresh read-only frontier model family; exact serving model ID unavailable)",
+  "implementationModel": "GPT-6 (Codex, frontier model family)",
+  "testFixModel": "GPT-6 (Codex, frontier model family)",
+  "changeName": "set-default-system-font-stack",
+  "phase": "07",
+  "reviewSession": "/root/font_post 2026-10-17T08:06:33.572Z",
+  "preconditions": [
+    "Distinct fresh read-only POST reviewer; only own review/audit evidence writes.",
+    "Active VERIFICATION change and fixed baseline; prior actual machine PRE passed.",
+    "All 8384 preserved paths and all 20 PRE fingerprints independently verified.",
+    "Approved planning unchanged; exact one-declaration production delta.",
+    "Required validation logs complete; tasks 1.1/1.2 complete, task 1.3 awaits this review and actual machine POST."
+  ],
+  "reviewedArtifacts": {
+    "AGENTS.md": "89d7cf8afbbe3541d4bb03373014855955a1717d8a89b2a483bc358a109d4201",
+    "docs/IMPLEMENTATION-ROADMAP.md": "1451f2c6a954276c709307eadce77a0a63104c7aa51a4e5e01c7739949e13531",
+    "docs/PHASE-QUALITY-GATES.md": "c8a262c4fe0f153ccfc80c01e15dc755d1c7a38c843d761599a14d1488222aa2",
+    "docs/workflow-models.md": "236481daa18004f2f7bdea7a4185f58b31c73b43439ac75abdae573645412dfb",
+    "upstream/baseline.json": "59630cd9ee34ed05ba897a41c887c8d3f40ab08e0e33e05cb3c8e3331f44a4d8",
+    "openspec/specs/editor-ui/spec.md": "7f52b481185b4ed3f14babc79cdb4d2651feb250ca9784f6a6ba154e9adb2ded",
+    "openspec/changes/set-default-system-font-stack/evidence/preserved.json": "454196b0e6827713e3e362dd60c7f8e7b0ee47b9924a2ecad095cdb1f0b63d0d",
+    "openspec/changes/set-default-system-font-stack/evidence/pre-preservation-audit.json": "346694785a3d49394d919e28949b91793a823568a0c001777777c90dd15bedfc",
+    "openspec/changes/set-default-system-font-stack/evidence/font-before.json": "c8e09e96b2036b1671e44c458ea0d989fbabcb84b99f82599486ba456f4a3b6f",
+    "openspec/changes/set-default-system-font-stack/evidence/inspect-font.mjs": "34090f085d9a9a934644204d8bda242408d58d3356e0923d1f2989dfe1b25e72",
+    "openspec/changes/set-default-system-font-stack/evidence/baseline/apps/web/src/style.css": "e64f0c610cdf5659e208bc037a2aa1591dde035f879614b2e1d2f5845ef779ac",
+    "openspec/changes/set-default-system-font-stack/evidence/baseline/docs/phase-control/CURRENT_PHASE.md": "1610890688a29f18e2b32b39462469344206e3430cc1ff8939824f16244597a9",
+    "openspec/changes/set-default-system-font-stack/evidence/pre-review.md": "99ba4b6629dd65d6aa0130e045c573d7470535276bd02d41f667efc86e2b2fc3",
+    "openspec/changes/retain-journal-block-height-and-inline-disclosure/evidence/machine-post.log": "577ba44829b141cbf9de13406696fed739e339be12a2ef921cbe08ab9db24a01",
+    "openspec/changes/set-default-system-font-stack/evidence/pre-snapshots/docs/phase-control/CURRENT_PHASE.md": "2d83783386b59c23248e002ba3830ac44bb042c77706c71961881e91774d51a6",
+    "openspec/changes/set-default-system-font-stack/evidence/pre-snapshots/openspec/changes/set-default-system-font-stack/.openspec.yaml": "4c39792c289debca8ac94a151082057ea2a2931a0cf9910b40c425e493bd3ab9",
+    "openspec/changes/set-default-system-font-stack/evidence/pre-snapshots/openspec/changes/set-default-system-font-stack/proposal.md": "975b8dc7a8ced9eac13f7ce0d08608616d4f9ff67a26350bc40233efee382a82",
+    "openspec/changes/set-default-system-font-stack/evidence/pre-snapshots/openspec/changes/set-default-system-font-stack/design.md": "f0788d55f5c606858ba942a00d03a2fa98e6b793ac96b3f68b1ab613513d2e6c",
+    "openspec/changes/set-default-system-font-stack/evidence/pre-snapshots/openspec/changes/set-default-system-font-stack/tasks.md": "ea01b727887fb31385887d688cec445c4047e71218925bb059e08371c78c648c",
+    "openspec/changes/set-default-system-font-stack/evidence/pre-snapshots/openspec/changes/set-default-system-font-stack/specs/editor-ui/spec.md": "963d6bffbe100a9e4bbf99d3c817eab6df527d575b59b1b0fc2840dfe3b3fb11",
+    "apps/web/src/style.css": "ee21b1c82ba6c54ab216b4730bdbb99fdd2d199e705350364ac6ecf5980e7eb9",
+    "openspec/changes/set-default-system-font-stack/.openspec.yaml": "4c39792c289debca8ac94a151082057ea2a2931a0cf9910b40c425e493bd3ab9",
+    "openspec/changes/set-default-system-font-stack/proposal.md": "975b8dc7a8ced9eac13f7ce0d08608616d4f9ff67a26350bc40233efee382a82",
+    "openspec/changes/set-default-system-font-stack/design.md": "f0788d55f5c606858ba942a00d03a2fa98e6b793ac96b3f68b1ab613513d2e6c",
+    "openspec/changes/set-default-system-font-stack/specs/editor-ui/spec.md": "963d6bffbe100a9e4bbf99d3c817eab6df527d575b59b1b0fc2840dfe3b3fb11",
+    "tests/e2e/basic-journal-blocks.spec.ts": "b109db9b42c8d9bc6357cf667cb99e084e513f3a6f54f87026b8702cd2cd26c0",
+    "tests/parity/editor-ui.test.ts": "d61606a09205fae368adc7eef2cc20ca45b9fb25cd06004e6c924d9e5b5842b3",
+    "openspec/changes/set-default-system-font-stack/evidence/pre-implementation-gate.json": "4cd5a597807d0bccb07afdd404c8c67ea704b0bc6160ce9629999a795c2b64a8",
+    "openspec/changes/set-default-system-font-stack/evidence/machine-pre.log": "b726c7a3a3b185c3fd2b3951a9ebc85a9c0aa2d4c8573717a7705e2a867c7fdf",
+    "openspec/changes/set-default-system-font-stack/evidence/post-reviewed-control.md": "103714a68b5e1c2a4c2b573c6d418660c129bdea779ae071f0e9fd144df0f908",
+    "openspec/changes/set-default-system-font-stack/evidence/post-reviewed-tasks.md": "d11219a63205824331aab8fbf9ecc3d550e671d82eef2c60306d8abbf985a471",
+    "openspec/changes/set-default-system-font-stack/evidence/post-reviewed-openspec-verify.md": "979dc6b55ca9e2826893469e05640191c1045952985910d400bbd923a2b1ef21",
+    "openspec/changes/set-default-system-font-stack/evidence/apply-before-post.json": "5fa459d47b950fc89b462c894a00b2cc31876d913033165100c87eb0539333f9",
+    "openspec/changes/set-default-system-font-stack/evidence/font-after.json": "1b5512ba5ab4996028d6e9631f2ee5269c70e95ade59c35b95cfa498fa182d68",
+    "openspec/changes/set-default-system-font-stack/evidence/check-preservation.mjs": "92fd361347a8da7590521cb9c545357d69077e69eec436467fd2a019e3ad1327",
+    "openspec/changes/set-default-system-font-stack/evidence/preservation-result.json": "1d114d7cd8e61cb1c7f53ceacbc059cfa975d0aa841359bc12ddce477e6ce08c",
+    "openspec/changes/set-default-system-font-stack/evidence/three-basic-cases.png": "af82785788c27e5fc31dff97cfe93457dcce2c0b202d8ab4e721cc3a00894b4b",
+    "openspec/changes/set-default-system-font-stack/evidence/post-review.md": "7c2641e7b5e6138d97604cd39c172165d1eb537544557f330f16330927902d5e",
+    "openspec/changes/set-default-system-font-stack/evidence/post-record.mjs": "29cc43c4929574beca4dddbb378d6d569990f5d6d759122c9e8c3bcdbf51b5b6",
+    "openspec/changes/set-default-system-font-stack/evidence/post-audit.mjs": "2a2a9c0182ada91be76c7108cc0786e4282129f31d027a2cbe414cb6f8a27501",
+    "openspec/changes/set-default-system-font-stack/evidence/post-integrity.json": "3a756f53dc87471a31ab875b217966508ba3b9ea2702f135610df6e5b5cc3997",
+    "openspec/changes/set-default-system-font-stack/evidence/post-safe-audit.log": "4b6a032a9ff1d4a82ebbd2608e1bc96ad428509b27989ee092a4b24899496849",
+    "openspec/changes/set-default-system-font-stack/evidence/post-strict.log": "d0e392c8c9122c49c85a6c10374bdfae9411c9e9b62d3bda506742607eacd818",
+    "openspec/changes/set-default-system-font-stack/evidence/verify.log": "ebb6d65e75973c41163697c75f198a1aad4458cc7a27824736d7000871861ba7",
+    "openspec/changes/set-default-system-font-stack/evidence/parity.log": "b9b97b1a67065e24feccc609b8115552eba28a70d45e93436fe97d93b687b9cc",
+    "openspec/changes/set-default-system-font-stack/evidence/browser.log": "c99c114d9bfc01edda5efbd6ce56fbe82f01b6b382ab2ca3ecf3d0732c304334",
+    "openspec/changes/set-default-system-font-stack/evidence/strict-all.log": "ca124393d513bedbce54d874a8dc877d1e52b621b5390d90f6b9e697ce6dd128",
+    "openspec/changes/set-default-system-font-stack/evidence/build.log": "75e3755cfc6b57c45b4b2435a03a0fc437f864d4a3b97fcca5f8c37b324b6564"
+  },
+  "verification": [
+    {
+      "command": "pnpm test:e2e tests/e2e/basic-journal-blocks.spec.ts --retries=0",
+      "status": "PASS",
+      "evidence": "openspec/changes/set-default-system-font-stack/evidence/browser.log",
+      "notes": "12 tests passed; existing geometry, identity and editing regressions"
+    },
+    {
+      "command": "pnpm verify",
+      "status": "PASS",
+      "evidence": "openspec/changes/set-default-system-font-stack/evidence/verify.log",
+      "notes": "143 files / 626 tests passed, specs, boundaries, typecheck and phase audit"
+    },
+    {
+      "command": "pnpm test:parity",
+      "status": "PASS",
+      "evidence": "openspec/changes/set-default-system-font-stack/evidence/parity.log",
+      "notes": "21 files / 41 tests passed; provenance unchanged"
+    },
+    {
+      "command": "pnpm exec openspec validate --all --strict",
+      "status": "PASS",
+      "evidence": "openspec/changes/set-default-system-font-stack/evidence/strict-all.log",
+      "notes": "34 items passed"
+    },
+    {
+      "command": "pnpm build:desktop",
+      "status": "PASS",
+      "evidence": "openspec/changes/set-default-system-font-stack/evidence/build.log",
+      "notes": "Desktop build completed; existing bundler advisories only"
+    },
+    {
+      "command": "pnpm check:phase-gate",
+      "status": "PASS",
+      "evidence": "openspec/changes/set-default-system-font-stack/evidence/post-safe-audit.log",
+      "notes": "Independent fresh read-only safe audit"
+    },
+    {
+      "command": "pnpm exec openspec validate set-default-system-font-stack --strict",
+      "status": "PASS",
+      "evidence": "openspec/changes/set-default-system-font-stack/evidence/post-strict.log",
+      "notes": "Independent active validation"
+    },
+    {
+      "command": "node openspec/changes/set-default-system-font-stack/evidence/post-audit.mjs",
+      "status": "PASS",
+      "evidence": "openspec/changes/set-default-system-font-stack/evidence/post-integrity.json",
+      "notes": "Independent 8384 preserved paths, 20 PRE hashes, exact source replacement and computed style audit"
+    }
+  ],
+  "openSpecVerify": "PASS",
+  "machineGate": "PASS",
+  "machineGateMeaning": "Independent safe audit passed. Actual machine POST is run only after this finalized report exists.",
+  "parity": "PASS",
+  "parityMeaning": "Existing pinned corpus passed with unchanged provenance; user-defined typography and test-double fixtures are not claimed as upstream execution.",
+  "findings": [],
+  "postconditions": [
+    "The exact requested font fallback order is the sole production change; preserved dependencies remain byte-identical.",
+    "Browser inheritance and unchanged code monospace verified; existing journal geometry and editing checks pass.",
+    "Complete required validation, independent safe audit and strict validation pass.",
+    "Frozen administrative snapshots permit only task 1.3 completion after actual machine POST PASS.",
+    "No commit, sync, archive or next phase authorized."
+  ],
+  "archiveAllowed": true,
+  "archiveAuthorization": false,
+  "nextPhaseAllowed": false,
+  "notes": "archiveAllowed is the schema-required eligibility field; current control and operator scope still forbid archive."
+}

@@ -1,0 +1,13 @@
+import {readFileSync,writeFileSync,existsSync} from 'node:fs';
+import {createHash} from 'node:crypto';
+const e='openspec/changes/apply-upper-brush-block-hover/evidence/';
+const hash=p=>createHash('sha256').update(readFileSync(p)).digest('hex');
+const files=JSON.parse(readFileSync(e+'preserved.json','utf8')).files;
+const drift=Object.entries(files).filter(([p,h])=>!existsSync(p)||hash(p)!==h).map(([p])=>p);
+const baseline=['apps/web/src/style.css','tests/e2e/basic-journal-blocks.spec.ts'].map(p=>({path:p,unchanged:hash(p)===hash(e+'baseline/'+p),sha256:hash(p)}));
+const original='C:/Users/NVISEN/.codex/visualizations/2026/10/13/01a1345c-59ef-7d82-967a-b272cb5a76af/tessera-block-gradients.html';
+const referenceMatchesOriginal=hash(original)===hash(e+'reference-mock.html');
+const result={reviewSession:'/root/brush_pre',date:new Date().toISOString(),preservedCount:Object.keys(files).length,drift,baseline,referenceMatchesOriginal,status:!drift.length&&baseline.every(b=>b.unchanged)&&referenceMatchesOriginal?'PASS':'FAIL'};
+writeFileSync(e+'pre-preservation-audit.json',JSON.stringify(result,null,2)+'\n');
+console.log(JSON.stringify(result,null,2));
+if(result.status!=='PASS')process.exitCode=1;

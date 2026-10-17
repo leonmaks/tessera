@@ -1,0 +1,15 @@
+import {readFileSync,writeFileSync,existsSync} from 'node:fs';
+import {join} from 'node:path';
+import {createHash} from 'node:crypto';
+const e='openspec/changes/grow-journal-blocks-during-input/evidence/modes-v2';
+const path=join(process.env.APPDATA,'Tessera/graphs/default/graph.sqlite.lock');
+if(!existsSync(path))throw Error('No running default graph owner');
+const owner=JSON.parse(readFileSync(path,'utf8'));
+const response=await fetch(owner.endpoint,{method:'POST',headers:{'Content-Type':'application/json',Authorization:`Bearer ${owner.token}`},body:'null',signal:AbortSignal.timeout(10000)});
+if(!response.ok)throw Error(`Owner read status ${response.status}`);
+const raw=await response.json(),state=raw.snapshot;
+const day=state.pages.find(p=>p.journalDate==='2026-10-14');
+const blocks=state.blocks.filter(b=>b.page===day?.uuid);
+const result={date:'2026-10-14',revision:state.revision,day:day?.uuid,blocks:blocks.length,contentHash:createHash('sha256').update(JSON.stringify(blocks)).digest('hex')};
+const target=e+'/live-'+(process.argv[2]==='after'?'after':'before')+'.json';
+writeFileSync(target,JSON.stringify(result,null,2)+'\n');console.log(result);

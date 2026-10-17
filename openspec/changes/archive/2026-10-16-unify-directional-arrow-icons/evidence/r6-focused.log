@@ -1,0 +1,15 @@
+$ node --require ./scripts/windows-user-info-shim.cjs ./node_modules/@playwright/test/cli.js test tests/e2e/directional-arrow-icons.spec.ts --retries=0
+(!) Your Vite config uses features that are unsupported by `configLoader: 'native'`, which is planned to become the default in a future major version of Vite:
+  - import "./scripts/editor-host" without a file extension (../../vite.config.ts:3:28). Add the file extension
+Set `VITE_CONFIG_NATIVE_IGNORE_WARNING=true` to suppress this warning.
+
+Running 4 tests using 1 worker
+
+(node:3632) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+(Use `node --trace-warnings ...` to show where the warning was created)
+  ok 1 tests\e2e\directional-arrow-icons.spec.ts:1:62 › navigation and calendar buttons use one geometry without graph mutations (1.8s)
+  ok 2 tests\e2e\directional-arrow-icons.spec.ts:1:62 › project tree and universal fields rotate the same SVG with keyboard disclosure (1.5s)
+  ok 3 tests\e2e\directional-arrow-icons.spec.ts:1:62 › block descendant and own-content disclosure retain their SVG and documents (2.2s)
+  ok 4 tests\e2e\directional-arrow-icons.spec.ts:1:62 › journal entry and expand-all rotate one arrow and retain legacy feed behavior (1.4s)
+
+  4 passed (9.4s)

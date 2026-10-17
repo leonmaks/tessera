@@ -1,0 +1,27 @@
+$ node --require ./scripts/windows-user-info-shim.cjs ./node_modules/vitest/vitest.mjs run tests/unit/basic-block-view.test.tsx tests/unit/basic-block-presentation.test.ts
+
+ RUN  v5.0.4 E:/dev/codex/tessera_2
+
+ ❯ tests/unit/basic-block-view.test.tsx (6 tests | 1 failed) 28ms
+   × places the parent marker inside the block surface and reserves no marker for leaves 10ms
+
+⎯⎯⎯⎯⎯⎯⎯ Failed Tests 1 ⎯⎯⎯⎯⎯⎯⎯
+
+ FAIL  tests/unit/basic-block-view.test.tsx > places the parent marker inside the block surface and reserves no marker for leaves
+AssertionError: expected '<div class="rich-block-wrap rich-bloc…' to contain '<details class="basic-descendants"'
+
+Expected: "<details class="basic-descendants""
+Received: "<div class="rich-block-wrap rich-block-wrap--content-view basic-block-view" data-basic-kind="multiline" data-basic-mode="line"><div id="block-content-example" class="rich-block rich-readonly basic-read content-compact content-foldable" style="height:38px" data-block="example" data-content-folded="true" role="textbox" aria-label="Текст блока" tabindex="0"><div class="content-preview-row"><p><strong>&lt;script&gt;First&lt;/script&gt;</strong></p></div></div><button type="button" class="content-fold-toggle" data-testid="content-fold-toggle" data-content-target="example" data-indicator="chevron-down" aria-expanded="false" aria-controls="block-content-example" aria-label="Показать выбранную высоту блока" title="Показать выбранную высоту блока (Ctrl+Shift+Space)"><svg aria-hidden="true" focusable="false" version="1.1" viewBox="0 0 192 512" fill="currentColor" width="16" height="16" class="h-4 w-4 directional-arrow" data-direction="down" style="display:inline-block;margin-left:2px;flex-shrink:0;transform:rotate(90deg)"><path d="M0 384.662V127.338c0-17.818 21.543-26.741 34.142-14.142l128.662 128.662c7.81 7.81 7.81 20.474 0 28.284L34.142 398.804C21.543 411.404 0 402.48 0 384.662z" fill-rule="evenodd"></path></svg></button><button type="button" class="block-expand" aria-label="Развернуть блок на весь экран"><svg aria-hidden="true" focusable="false" version="1.1" viewBox="0 0 192 512" fill="currentColor" width="16" height="16" class="h-4 w-4 directional-arrow" data-direction="up" style="display:inline-block;margin-left:2px;flex-shrink:0;transform:rotate(270deg)"><path d="M0 384.662V127.338c0-17.818 21.543-26.741 34.142-14.142l128.662 128.662c7.81 7.81 7.81 20.474 0 28.284L34.142 398.804C21.543 411.404 0 402.48 0 384.662z" fill-rule="evenodd"></path></svg></button><button type="button" class="basic-resize-edge" data-basic-resize="example" aria-label="Изменить высоту блока" aria-describedby="resize-help-example"></button><span class="basic-resize-help" id="resize-help-example">Вверх/вниз — высота, Shift — три строки, Home — одна строка, End — весь текст.</span></div>"
+
+ ❯ tests/unit/basic-block-view.test.tsx:44:18
+
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/1]⎯
+
+
+ Test Files  1 failed | 1 passed (2)
+      Tests  1 failed | 9 passed (10)
+   Start at  09:38:05
+   Duration  393ms (import 65%, transform 18%, tests 14%, worker 2%)
+
+[ELIFECYCLE] Test failed. See above for more details.

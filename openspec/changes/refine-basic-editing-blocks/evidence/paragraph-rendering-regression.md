@@ -1,0 +1,3 @@
+# Visual review regression
+
+The three-case screenshot exposed paragraph flattening in preview: the legacy plain-text rendering path uses the domain's semantic PARAGRAPH_SEPARATOR, which CSS pre-wrap does not render as separate paragraph elements. Added a permanent browser RED (paragraphs-red.log: expected 3 paragraphs, found 0) and vertical position assertions before fixing production. The new journal presentation now renders every validated canonical rich document through RichReadonlyView, including bare paragraphs; malformed fallback remains readable without clipping. Existing ordinary-page text-node/caret contracts remain untouched. No canonical document, separator, parser, snapshot or persistence code was changed.

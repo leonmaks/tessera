@@ -1,0 +1,51 @@
+$ node --require ./scripts/windows-user-info-shim.cjs ./node_modules/@playwright/test/cli.js test tests/e2e/basic-journal-blocks.spec.ts --grep 'inline event fields' --retries=0
+(!) Your Vite config uses features that are unsupported by `configLoader: 'native'`, which is planned to become the default in a future major version of Vite:
+  - import "./scripts/editor-host" without a file extension (../../vite.config.ts:3:28). Add the file extension
+Set `VITE_CONFIG_NATIVE_IGNORE_WARNING=true` to suppress this warning.
+
+Running 1 test using 1 worker
+
+(node:36140) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+(Use `node --trace-warnings ...` to show where the warning was created)
+  x  1 tests\e2e\basic-journal-blocks.spec.ts:1:59 › inline event fields retain selection and their shortcut without reviving obsolete journal selection (7.0s)
+
+
+  1) tests\e2e\basic-journal-blocks.spec.ts:1:59 › inline event fields retain selection and their shortcut without reviving obsolete journal selection 
+
+    Error: expect(received).toBe(expected) // Object.is equality
+
+    - Expected  - 2
+    + Received  + 1
+
+    - Первая строка события
+    - Вторая строка события
+    + Первая строка события     Вторая строка события
+
+    Call Log:
+    - Timeout 5000ms exceeded while waiting on the predicate
+
+       at ..\support\project-journal-ui.ts:100
+
+       98 |   }
+       99 |   async readyEvent(body: string, text: string) {
+    > 100 |     await expect.poll(async () => (await this.snapshot()).blocks.find(b => b.uuid === body)?.content).toBe(text);
+          |                                                                                                       ^
+      101 |     const block = (await this.snapshot()).blocks.find(b => b.uuid === body)!;
+      102 |     return { uuid: block.page, body };
+      103 |   }
+        at ProjectJournalDriver.readyEvent (E:\dev\codex\tessera_2\tests\support\project-journal-ui.ts:100:103)
+        at E:\dev\codex\tessera_2\tests\e2e\basic-journal-blocks.spec.ts:55:16
+
+    Error Context: test-results\basic-journal-blocks-inlin-22c8f--obsolete-journal-selection\error-context.md
+
+    attachment #2: trace (application/zip) ─────────────────────────────────────────────────────────
+    test-results\basic-journal-blocks-inlin-22c8f--obsolete-journal-selection\trace.zip
+    Usage:
+
+        pnpm exec playwright show-trace test-results\basic-journal-blocks-inlin-22c8f--obsolete-journal-selection\trace.zip
+
+    ────────────────────────────────────────────────────────────────────────────────────────────────
+
+  1 failed
+    tests\e2e\basic-journal-blocks.spec.ts:1:59 › inline event fields retain selection and their shortcut without reviving obsolete journal selection 
+[ELIFECYCLE] Command failed with exit code 1.

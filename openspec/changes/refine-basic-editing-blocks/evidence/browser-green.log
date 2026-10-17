@@ -1,0 +1,17 @@
+$ node --require ./scripts/windows-user-info-shim.cjs ./node_modules/@playwright/test/cli.js test tests/e2e/basic-journal-blocks.spec.ts --retries=0
+(!) Your Vite config uses features that are unsupported by `configLoader: 'native'`, which is planned to become the default in a future major version of Vite:
+  - import "./scripts/editor-host" without a file extension (../../vite.config.ts:3:28). Add the file extension
+Set `VITE_CONFIG_NATIVE_IGNORE_WARNING=true` to suppress this warning.
+
+Running 6 tests using 1 worker
+
+(node:2640) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+(Use `node --trace-warnings ...` to show where the warning was created)
+  ok 1 tests\e2e\basic-journal-blocks.spec.ts:1:59 › three text cases cycle one row, chosen height and full with no graph commands (3.7s)
+  ok 2 tests\e2e\basic-journal-blocks.spec.ts:1:59 › native descendant triangles, guides and uniform hover include leaves at every depth (3.5s)
+  ok 3 tests\e2e\basic-journal-blocks.spec.ts:1:59 › bottom edge sizes with pointer capture, keyboard, cancellation and chosen-height restoration (3.4s)
+  ok 4 tests\e2e\basic-journal-blocks.spec.ts:1:59 › reading resize leaves an unrelated editing pass, caret, selection and saved graph intact (3.1s)
+  ok 5 tests\e2e\basic-journal-blocks.spec.ts:1:59 › full editing, menu identity, autosave and rejected draft preserve rich content and prior height (5.6s)
+  ok 6 tests\e2e\basic-journal-blocks.spec.ts:1:59 › width and UI zoom remeasure logical overflow; large full content scrolls only the main pane (4.5s)
+
+  6 passed (26.7s)

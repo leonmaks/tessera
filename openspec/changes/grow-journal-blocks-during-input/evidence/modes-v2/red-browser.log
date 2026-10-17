@@ -1,0 +1,44 @@
+$ node --require ./scripts/windows-user-info-shim.cjs ./node_modules/@playwright/test/cli.js test tests/e2e/journal-height-modes.spec.ts --grep 'automatic input' --retries=0
+(!) Your Vite config uses features that are unsupported by `configLoader: 'native'`, which is planned to become the default in a future major version of Vite:
+  - import "./scripts/editor-host" without a file extension (../../vite.config.ts:3:28). Add the file extension
+Set `VITE_CONFIG_NATIVE_IGNORE_WARNING=true` to suppress this warning.
+
+Running 1 test using 1 worker
+
+(node:26232) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+(Use `node --trace-warnings ...` to show where the warning was created)
+  x  1 tests\e2e\journal-height-modes.spec.ts:1:55 › automatic input grows on Enter wrapping rich paste and composition, shrinks and reopens full (11.1s)
+
+
+  1) tests\e2e\journal-height-modes.spec.ts:1:55 › automatic input grows on Enter wrapping rich paste and composition, shrinks and reopens full 
+
+    Error: expect(received).toBeGreaterThan(expected)
+
+    Expected: > 58
+    Received:   38
+
+    Call Log:
+    - Timeout 5000ms exceeded while waiting on the predicate
+
+      19 |  const [id]=await seed(page,[doc(p(''))]);const before=await snapshot(page);const one=await height(page,id!);
+      20 |  await surface(page,id!).click();const editor=row(page,id!).locator('[contenteditable=true]');await editor.evaluate(el=>Reflect.set(window,'__modeEditor',el));
+    > 21 |  await page.keyboard.type('Первая');await editor.press('Enter');await expect.poll(()=>height(page,id!)).toBeGreaterThan(one+20);
+         |                                                                                                         ^
+      22 |  await page.keyboard.type('Вторая');await editor.press('Shift+Enter');await page.keyboard.type('Третья');await fits(page,id!);
+      23 |  await page.keyboard.insertText(' Автоматический перенос текста.'.repeat(30));await fits(page,id!);expect(await height(page,id!)).toBeGreaterThan(one*4);
+      24 |  await editor.evaluate(el=>{const clipboard=new DataTransfer();clipboard.setData('text/html','<p><strong>Вставленный жирный текст</strong></p><p>Следующий абзац</p>');el.dispatchEvent(new ClipboardEvent('paste',{clipboardData:clipboard,bubbles:true,cancelable:true}));});
+        at E:\dev\codex\tessera_2\tests\e2e\journal-height-modes.spec.ts:21:105
+
+    Error Context: test-results\journal-height-modes-autom-038d4-on-shrinks-and-reopens-full\error-context.md
+
+    attachment #2: trace (application/zip) ─────────────────────────────────────────────────────────
+    test-results\journal-height-modes-autom-038d4-on-shrinks-and-reopens-full\trace.zip
+    Usage:
+
+        pnpm exec playwright show-trace test-results\journal-height-modes-autom-038d4-on-shrinks-and-reopens-full\trace.zip
+
+    ────────────────────────────────────────────────────────────────────────────────────────────────
+
+  1 failed
+    tests\e2e\journal-height-modes.spec.ts:1:55 › automatic input grows on Enter wrapping rich paste and composition, shrinks and reopens full 
+[ELIFECYCLE] Command failed with exit code 1.

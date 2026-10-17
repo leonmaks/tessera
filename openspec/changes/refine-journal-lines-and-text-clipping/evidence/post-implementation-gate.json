@@ -1,0 +1,153 @@
+{
+  "gateStatus": "PASS",
+  "reviewerContext": "fresh-read-only",
+  "reviewerModel": "GPT-6 (Codex, fresh read-only frontier model family; exact model ID unavailable)",
+  "implementationModel": "GPT-6 (Codex, frontier model family)",
+  "testFixModel": "GPT-6 (Codex, frontier model family)",
+  "changeName": "refine-journal-lines-and-text-clipping",
+  "phase": "07",
+  "reviewSession": "/root/line_midpoint_post 2026-10-17T08:54:00.792Z",
+  "preconditions": [
+    "Distinct fresh read-only POST context; writes limited to own review evidence.",
+    "Approved active Phase07 renderer scope and operator decision reviewed; production/test sources frozen.",
+    "All PRE fingerprints and8416 preservation hashes independently match; baseline and upstream unchanged.",
+    "Required actual focused, browser, full verification, parity, strict OpenSpec and desktop-build evidence reviewed.",
+    "Only final administrative POST task remains; immutable control/tasks/verification snapshots fingerprinted."
+  ],
+  "reviewedArtifacts": {
+    "AGENTS.md": "89d7cf8afbbe3541d4bb03373014855955a1717d8a89b2a483bc358a109d4201",
+    "docs/IMPLEMENTATION-ROADMAP.md": "1451f2c6a954276c709307eadce77a0a63104c7aa51a4e5e01c7739949e13531",
+    "docs/PHASE-QUALITY-GATES.md": "c8a262c4fe0f153ccfc80c01e15dc755d1c7a38c843d761599a14d1488222aa2",
+    "docs/workflow-models.md": "236481daa18004f2f7bdea7a4185f58b31c73b43439ac75abdae573645412dfb",
+    "upstream/baseline.json": "59630cd9ee34ed05ba897a41c887c8d3f40ab08e0e33e05cb3c8e3331f44a4d8",
+    "openspec/specs/editor-ui/spec.md": "7f52b481185b4ed3f14babc79cdb4d2651feb250ca9784f6a6ba154e9adb2ded",
+    "openspec/specs/render-subscriptions/spec.md": "8d87839a1417ce03626fd9f670e5f9a193501ba3794ccf495500687cbde5b74f",
+    "openspec/changes/refine-journal-lines-and-text-clipping/.openspec.yaml": "4c39792c289debca8ac94a151082057ea2a2931a0cf9910b40c425e493bd3ab9",
+    "openspec/changes/refine-journal-lines-and-text-clipping/proposal.md": "fa217e3c9749e8d8ac02960ff6e07f8bb82e87b0b91a095de6906a50fc7266b0",
+    "openspec/changes/refine-journal-lines-and-text-clipping/design.md": "d830893a20fef313a39b60205f7738ce1aa465c06aefeaf34946679dc349505b",
+    "openspec/changes/refine-journal-lines-and-text-clipping/specs/editor-ui/spec.md": "fc5847263b85b403b7570f37254ebd89b720ed7e3618f36bfc3b8a36d85dc2ce",
+    "apps/web/src/style.css": "2e6ef0c69158ac99d3355f948c7eaecab55b5bf35f4da5604366d4a2d64d8351",
+    "apps/web/src/basic-block-geometry.ts": "45f7f3b76c3a9d726524816efd3d5e4ab19515e18ef3639208da5ded938c077f",
+    "apps/web/src/basic-block-view.tsx": "48c3ddbec1b42406ae05bb87b1c07a66d375cc02d977f51056dfe097c3ce417b",
+    "tests/unit/basic-block-geometry.test.ts": "45fa920624165b5f2672896586029d27054881e241e851f1f10f387d3ff2cb6a",
+    "tests/e2e/basic-journal-blocks.spec.ts": "bcd8862782886575989e623e35ee3fb39f6e8fdc81a7d30ff2e146e94e1864cb",
+    "tests/bdd/features/journal-line-clipping.feature": "155bf99c52853862fa253b01062a48100899bedf35deee31ae1fac2ef14e18ec",
+    "tests/bdd/steps/journal-line-clipping.steps.ts": "0c81ae35c25166d1e1e8b005369da54f5e31c1fdc4817fd8fc3e9d02f6d2004c",
+    "openspec/changes/refine-journal-lines-and-text-clipping/evidence/apply-after-focused.json": "2b6ba9d5dabaa35f6e8bb6212e255cfd499490109564fc483147eb8a30c9651c",
+    "openspec/changes/refine-journal-lines-and-text-clipping/evidence/apply-after-red.json": "e7f69a7223a1b6119abee2234ab7f115ffef197502a2a044f68ada30d69bd74a",
+    "openspec/changes/refine-journal-lines-and-text-clipping/evidence/apply-before-post.json": "e195bd0f995bad9eab1c6231ff9c789059d197f96baf07c86a4d8ab9281bf368",
+    "openspec/changes/refine-journal-lines-and-text-clipping/evidence/apply-initial.json": "d99d166dae49d6d98a07946dc030e52893309cd49d773792259b435fefe9ad07",
+    "openspec/changes/refine-journal-lines-and-text-clipping/evidence/baseline/apps/web/src/basic-block-geometry.ts": "8b7adcfa9c45a605c03ba0a6f5b8e4184eaa667a33129d38ac28b675eae7090b",
+    "openspec/changes/refine-journal-lines-and-text-clipping/evidence/baseline/apps/web/src/basic-block-view.tsx": "1fb24c3da1734cf5f488f11041e6ceb805b2902aa7e5c2404319c18a6e07f0f3",
+    "openspec/changes/refine-journal-lines-and-text-clipping/evidence/baseline/apps/web/src/style.css": "ee21b1c82ba6c54ab216b4730bdbb99fdd2d199e705350364ac6ecf5980e7eb9",
+    "openspec/changes/refine-journal-lines-and-text-clipping/evidence/baseline/docs/phase-control/CURRENT_PHASE.md": "103714a68b5e1c2a4c2b573c6d418660c129bdea779ae071f0e9fd144df0f908",
+    "openspec/changes/refine-journal-lines-and-text-clipping/evidence/baseline/tests/e2e/basic-journal-blocks.spec.ts": "b109db9b42c8d9bc6357cf667cb99e084e513f3a6f54f87026b8702cd2cd26c0",
+    "openspec/changes/refine-journal-lines-and-text-clipping/evidence/bdd-final.log": "b111b63ca6e410078f7819c1f560f26902650a221c051835cb1a7aa59296aaed",
+    "openspec/changes/refine-journal-lines-and-text-clipping/evidence/bdd-first.log": "155facfd2158592a7042b3b8f101be9b9e9f61900213bee1ff2b85aa8f43cff2",
+    "openspec/changes/refine-journal-lines-and-text-clipping/evidence/bdd-second.log": "28b6f89a7e4450e92eba3430e9d8efa518c58a9659ecc38b9e8806167c58f26b",
+    "openspec/changes/refine-journal-lines-and-text-clipping/evidence/browser-first.log": "a9fd5ebfa281a68a42fcaff131b5d24b5f9832e37e68a048932158dbecb9ab76",
+    "openspec/changes/refine-journal-lines-and-text-clipping/evidence/browser-red.log": "8242f713b2f744b5d37ba5fa85aed28347dc7cce08219cc3cab167913343511a",
+    "openspec/changes/refine-journal-lines-and-text-clipping/evidence/build.log": "c96be8c1ef82bd343a074f30c2ab2e638b5661f4010f5ed4ae6c55696faf48f6",
+    "openspec/changes/refine-journal-lines-and-text-clipping/evidence/check-preservation.mjs": "2a03901079c28dccd71a36cc355439b9558350ed8489c8d810122ba68ccca0f1",
+    "openspec/changes/refine-journal-lines-and-text-clipping/evidence/live-observation.md": "beac267716c070c06d7cdf08bf8a6b76858e39230bb79a572855da1df521182e",
+    "openspec/changes/refine-journal-lines-and-text-clipping/evidence/machine-pre.log": "b726c7a3a3b185c3fd2b3951a9ebc85a9c0aa2d4c8573717a7705e2a867c7fdf",
+    "openspec/changes/refine-journal-lines-and-text-clipping/evidence/parity.log": "e541de2047330dd1a153b9fa488fa802092dc11a747bf494672cb14e45530779",
+    "openspec/changes/refine-journal-lines-and-text-clipping/evidence/post-review-integrity.json": "a116c794beac08e355ed19f774fbfebcfa989321857eb22b9f50f28b3c6c5df2",
+    "openspec/changes/refine-journal-lines-and-text-clipping/evidence/post-review-record.mjs": "1fb8bc3ac0b6c532708bb4a04a4d81a3ceb97c1e9ddad28c4a38f9d8555e7240",
+    "openspec/changes/refine-journal-lines-and-text-clipping/evidence/post-review.md": "5175e0de4883e345dd1ea91d9dbd8fbbfdebcc440675c82393c15a37d4c7f73f",
+    "openspec/changes/refine-journal-lines-and-text-clipping/evidence/post-reviewed-control.md": "93c5ab2f1b60b81abb5d82521af01b366cc8f707ffcef6e28775462e368bddff",
+    "openspec/changes/refine-journal-lines-and-text-clipping/evidence/post-reviewed-openspec-verify.md": "bca36776ed4a00906c37446be6eaab2b05153ec98d9172136a78b93d2593d827",
+    "openspec/changes/refine-journal-lines-and-text-clipping/evidence/post-reviewed-tasks.md": "023da928a9f7b05a047458634900a20008849e023ea87709eb384f875eeedb32",
+    "openspec/changes/refine-journal-lines-and-text-clipping/evidence/post-safe-audit.log": "4b6a032a9ff1d4a82ebbd2608e1bc96ad428509b27989ee092a4b24899496849",
+    "openspec/changes/refine-journal-lines-and-text-clipping/evidence/pre-implementation-gate.json": "92ccb214f998ff42edf646a035d7934a77bd1eea62b62e50ff098280b269fb40",
+    "openspec/changes/refine-journal-lines-and-text-clipping/evidence/pre-preservation-audit.json": "7d3e105f0094d76056e3ca219503f1d4773f43a8f4e697ce2ac3229934dd218e",
+    "openspec/changes/refine-journal-lines-and-text-clipping/evidence/pre-review.md": "f689ce66d4e2fb6bb588830c2ca4a7d23d6ff9e9cac783999c86c042eb6ec496",
+    "openspec/changes/refine-journal-lines-and-text-clipping/evidence/pre-snapshots/docs/phase-control/CURRENT_PHASE.md": "8a45a55af02837abfa6d4d9aca2bcbc14c675cfcd08049420044b2bac85e1560",
+    "openspec/changes/refine-journal-lines-and-text-clipping/evidence/pre-snapshots/openspec/changes/refine-journal-lines-and-text-clipping/.openspec.yaml": "4c39792c289debca8ac94a151082057ea2a2931a0cf9910b40c425e493bd3ab9",
+    "openspec/changes/refine-journal-lines-and-text-clipping/evidence/pre-snapshots/openspec/changes/refine-journal-lines-and-text-clipping/design.md": "d830893a20fef313a39b60205f7738ce1aa465c06aefeaf34946679dc349505b",
+    "openspec/changes/refine-journal-lines-and-text-clipping/evidence/pre-snapshots/openspec/changes/refine-journal-lines-and-text-clipping/proposal.md": "fa217e3c9749e8d8ac02960ff6e07f8bb82e87b0b91a095de6906a50fc7266b0",
+    "openspec/changes/refine-journal-lines-and-text-clipping/evidence/pre-snapshots/openspec/changes/refine-journal-lines-and-text-clipping/specs/editor-ui/spec.md": "fc5847263b85b403b7570f37254ebd89b720ed7e3618f36bfc3b8a36d85dc2ce",
+    "openspec/changes/refine-journal-lines-and-text-clipping/evidence/pre-snapshots/openspec/changes/refine-journal-lines-and-text-clipping/tasks.md": "93459c0495aefb2750381093d7f890965752af7633d86773c99e0ee25ff72c0f",
+    "openspec/changes/refine-journal-lines-and-text-clipping/evidence/preservation-result.json": "b68be5703d2e79a987da89aee483d2ee504aa05c1b0777f41c0430ffb0494b66",
+    "openspec/changes/refine-journal-lines-and-text-clipping/evidence/preserved.json": "b1ad5ca75b1578755bb88dbf55747862886e20face25babf193f45c57d3e4c43",
+    "openspec/changes/refine-journal-lines-and-text-clipping/evidence/regressions.log": "ef1478dc928f07035687703e7967a8fac5b3a921cd60a131d9c6e3532a7cd526",
+    "openspec/changes/refine-journal-lines-and-text-clipping/evidence/safe-final.log": "4b6a032a9ff1d4a82ebbd2608e1bc96ad428509b27989ee092a4b24899496849",
+    "openspec/changes/refine-journal-lines-and-text-clipping/evidence/strict-all.log": "1ee9193a1795a10296a6aecfe1507a383a261f09e7890306ad34b9edc5597bfe",
+    "openspec/changes/refine-journal-lines-and-text-clipping/evidence/tdd.md": "9221a14700ccd3dce5601235e18e28680a83ed69a3590571019646e993b1b5c5",
+    "openspec/changes/refine-journal-lines-and-text-clipping/evidence/test-coordinate-diagnosis.md": "0c33072688ac6134e8948bd20b8f5e85217fc16c5f8395ab78abb514a4e13dde",
+    "openspec/changes/refine-journal-lines-and-text-clipping/evidence/typecheck-first.log": "d66548006c5c7c54f315f252a8864713f539323f6c6187c23bb7db83274361fa",
+    "openspec/changes/refine-journal-lines-and-text-clipping/evidence/unit-first.log": "130a5af5aa1cd54514ce100b650f259dc24936d16c04183e00e2296441b2f034",
+    "openspec/changes/refine-journal-lines-and-text-clipping/evidence/unit-red.log": "ff8ae3be75763ed0e45191712748575f57d0e1f77be04c28b0719a8da9cc213e",
+    "openspec/changes/refine-journal-lines-and-text-clipping/evidence/verify.log": "3c1b0208cf7bec8c091a41cd552dbe032104f8ab20a7e51c5aca396481821579"
+  },
+  "verification": [
+    {
+      "command": "pnpm test tests/unit/basic-block-geometry.test.ts",
+      "status": "PASS",
+      "evidence": "openspec/changes/refine-journal-lines-and-text-clipping/evidence/unit-first.log",
+      "notes": "3 tests, including150 property cases"
+    },
+    {
+      "command": "pnpm test:bdd --tags @journal-line-clipping",
+      "status": "PASS",
+      "evidence": "openspec/changes/refine-journal-lines-and-text-clipping/evidence/bdd-final.log",
+      "notes": "1 scenario/3steps; child15browser cases/retries0/no skips"
+    },
+    {
+      "command": "pnpm test:e2e tests/e2e/block-content-folding.spec.ts tests/e2e/day-page-layout.spec.ts tests/e2e/browser-worker.spec.ts --retries=0",
+      "status": "PASS",
+      "evidence": "openspec/changes/refine-journal-lines-and-text-clipping/evidence/regressions.log",
+      "notes": "29 tests"
+    },
+    {
+      "command": "pnpm verify",
+      "status": "PASS",
+      "evidence": "openspec/changes/refine-journal-lines-and-text-clipping/evidence/verify.log",
+      "notes": "144files/629tests; boundaries/specs/safe audit/typecheck"
+    },
+    {
+      "command": "pnpm test:parity",
+      "status": "PASS",
+      "evidence": "openspec/changes/refine-journal-lines-and-text-clipping/evidence/parity.log",
+      "notes": "21files/41tests; honest fixture/upstream provenance retained"
+    },
+    {
+      "command": "pnpm exec openspec validate --all --strict",
+      "status": "PASS",
+      "evidence": "openspec/changes/refine-journal-lines-and-text-clipping/evidence/strict-all.log",
+      "notes": "35 items"
+    },
+    {
+      "command": "pnpm build:desktop",
+      "status": "PASS",
+      "evidence": "openspec/changes/refine-journal-lines-and-text-clipping/evidence/build.log",
+      "notes": "desktop build"
+    },
+    {
+      "command": "pnpm check:phase-gate",
+      "status": "PASS",
+      "evidence": "openspec/changes/refine-journal-lines-and-text-clipping/evidence/post-safe-audit.log",
+      "notes": "independent safe audit"
+    },
+    {
+      "command": "node openspec/changes/refine-journal-lines-and-text-clipping/evidence/check-preservation.mjs",
+      "status": "PASS",
+      "evidence": "openspec/changes/refine-journal-lines-and-text-clipping/evidence/preservation-result.json",
+      "notes": "8416 preserved paths; reviewer independently recomputed"
+    }
+  ],
+  "openSpecVerify": "PASS",
+  "machineGate": "PASS",
+  "parity": "PASS",
+  "findings": [],
+  "postconditions": [
+    "All3requirements/4scenarios implemented within exact three production paths.",
+    "Single rendered-line midpoint decision controls marker and paint clipping without document/editor/graph mutations.",
+    "All required checks pass; two harness coordinate failures received documented root-cause repairs without production edits or relaxed checks.",
+    "No architecture, public compatibility or model escalation conflict remains.",
+    "Actual phase:post must pass after this report; parent may then complete administrative task1.4.",
+    "No actual commit, sync, archive or next phase authorized; control flags remain false."
+  ],
+  "archiveAllowed": true,
+  "nextPhaseAllowed": false
+}

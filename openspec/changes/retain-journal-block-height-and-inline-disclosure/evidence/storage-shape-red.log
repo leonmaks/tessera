@@ -1,0 +1,30 @@
+$ node --require ./scripts/windows-user-info-shim.cjs ./node_modules/vitest/vitest.mjs run tests/unit/basic-block-presentation.test.ts
+
+ RUN  v5.0.4 E:/dev/codex/tessera_2
+
+ ❯ tests/unit/basic-block-presentation.test.ts (6 tests | 1 failed) 65ms
+   × persists only validated graph-scoped presentation and survives broken storage 15ms
+
+⎯⎯⎯⎯⎯⎯⎯ Failed Tests 1 ⎯⎯⎯⎯⎯⎯⎯
+
+ FAIL  tests/unit/basic-block-presentation.test.ts > persists only validated graph-scoped presentation and survives broken storage
+AssertionError: expected 1 to be +0 // Object.is equality
+
+- Expected
++ Received
+
+- 0
++ 1
+
+ ❯ tests/unit/basic-block-presentation.test.ts:26:80
+
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/1]⎯
+
+
+ Test Files  1 failed (1)
+      Tests  1 failed | 5 passed (6)
+   Start at  10:45:28
+   Duration  711ms (import 60%, transform 22%, tests 15%, worker 2%)
+
+[ELIFECYCLE] Test failed. See above for more details.

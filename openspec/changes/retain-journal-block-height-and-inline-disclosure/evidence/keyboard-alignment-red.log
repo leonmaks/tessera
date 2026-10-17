@@ -1,0 +1,66 @@
+$ node --require ./scripts/windows-user-info-shim.cjs ./node_modules/@playwright/test/cli.js test tests/e2e/basic-journal-blocks.spec.ts --grep 'keyboard presentation gestures' --retries=0
+(!) Your Vite config uses features that are unsupported by `configLoader: 'native'`, which is planned to become the default in a future major version of Vite:
+  - import "./scripts/editor-host" without a file extension (../../vite.config.ts:3:28). Add the file extension
+Set `VITE_CONFIG_NATIVE_IGNORE_WARNING=true` to suppress this warning.
+
+Running 1 test using 1 worker
+
+(node:19984) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+(Use `node --trace-warnings ...` to show where the warning was created)
+  x  1 tests\e2e\basic-journal-blocks.spec.ts:1:59 › keyboard presentation gestures inside an active rich block do not normalize its document (2.7s)
+
+
+  1) tests\e2e\basic-journal-blocks.spec.ts:1:59 › keyboard presentation gestures inside an active rich block do not normalize its document 
+
+    Error: expect(received).toEqual(expected) // deep equality
+
+    - Expected  - 4
+    + Received  + 1
+
+    @@ -39,13 +39,10 @@
+                      },
+                    ],
+                    "type": "bulletList",
+                  },
+                  Object {
+    -               "attrs": Object {
+    -                 "align": "center",
+    -               },
+                    "content": Array [
+                      Object {
+                        "text": "Последняя строка",
+                        "type": "text",
+                      },
+    @@ -71,8 +68,8 @@
+              "journalDate": "2026-10-14",
+              "kind": "page",
+              "uuid": "5f4db6c2-761a-41bc-86fe-4c12168e4a58",
+            },
+          ],
+    -     "revision": 3,
+    +     "revision": 4,
+        },
+      }
+
+      100 |   await edge(page,id!).focus();await page.keyboard.press('Enter');await page.keyboard.press('ArrowDown');await page.keyboard.press('End');
+      101 |   await editor.press('Control+Enter');await awaitSaved(page);
+    > 102 |   expect(await snapshot(page)).toEqual(before);
+          |                                ^
+      103 | });
+      104 |
+      105 | test('restored journal selection and row drop are inert while ordinary page selection remains available',async({page})=>{
+        at E:\dev\codex\tessera_2\tests\e2e\basic-journal-blocks.spec.ts:102:32
+
+    Error Context: test-results\basic-journal-blocks-keybo-9b0b4--not-normalize-its-document\error-context.md
+
+    attachment #2: trace (application/zip) ─────────────────────────────────────────────────────────
+    test-results\basic-journal-blocks-keybo-9b0b4--not-normalize-its-document\trace.zip
+    Usage:
+
+        pnpm exec playwright show-trace test-results\basic-journal-blocks-keybo-9b0b4--not-normalize-its-document\trace.zip
+
+    ────────────────────────────────────────────────────────────────────────────────────────────────
+
+  1 failed
+    tests\e2e\basic-journal-blocks.spec.ts:1:59 › keyboard presentation gestures inside an active rich block do not normalize its document 
+[ELIFECYCLE] Command failed with exit code 1.

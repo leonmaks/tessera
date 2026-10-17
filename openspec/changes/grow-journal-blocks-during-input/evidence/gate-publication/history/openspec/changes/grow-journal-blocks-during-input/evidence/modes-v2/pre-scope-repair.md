@@ -1,0 +1,1 @@
+Fresh PRE identified old BDD source directly typed legacy three-state BasicBlockState. Plan/control scope now includes both legacy BDD files, adapting old three-cycle to two mode toggles while preserving height invariant. No production/tests changed; eight baseline files frozen,8502 other hashes retained. Repeat fresh PRE against revised artifacts.

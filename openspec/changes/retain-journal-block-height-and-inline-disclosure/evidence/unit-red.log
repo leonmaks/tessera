@@ -1,0 +1,61 @@
+$ node --require ./scripts/windows-user-info-shim.cjs ./node_modules/vitest/vitest.mjs run tests/unit/basic-block-presentation.test.ts
+
+ RUN  v5.0.4 E:/dev/codex/tessera_2
+
+ ❯ tests/unit/basic-block-presentation.test.ts (6 tests | 2 failed) 29ms
+   × double-click height toggle never overwrites the chosen height 8ms
+   × persists only validated graph-scoped presentation and survives broken storage 0ms
+
+⎯⎯⎯⎯⎯⎯⎯ Failed Tests 2 ⎯⎯⎯⎯⎯⎯⎯
+
+ FAIL  tests/unit/basic-block-presentation.test.ts > double-click height toggle never overwrites the chosen height
+Error: Property failed after 1 tests
+{ seed: 20261017, path: "0:0", endOnFailure: true }
+Counterexample: [38]
+Shrunk 1 time(s)
+
+Hint: Enable verbose mode in order to have the list of all failing values encountered during the run
+ ❯ buildError node_modules/.pnpm/fast-check@4.10.2/node_modules/fast-check/lib/fast-check.js:2469:16
+ ❯ throwIfFailed node_modules/.pnpm/fast-check@4.10.2/node_modules/fast-check/lib/fast-check.js:2476:8
+ ❯ reportRunDetails node_modules/.pnpm/fast-check@4.10.2/node_modules/fast-check/lib/fast-check.js:2492:14
+ ❯ Module.assert node_modules/.pnpm/fast-check@4.10.2/node_modules/fast-check/lib/fast-check.js:2662:7
+ ❯ tests/unit/basic-block-presentation.test.ts:9:6
+      7| const projection = (text: string) => projectBlockContent({ type: 'doc'…
+      8| it('double-click height toggle never overwrites the chosen height', ()…
+      9|   fc.assert(fc.property(fc.integer({ min: 38, max: 6000 }), height => {
+       |      ^
+     10|     const preview = { mode: 'preview' as const, height };
+     11|     expect(toggleBasicBlockHeight(preview)).toEqual({ mode: 'line', he…
+
+Caused by: TypeError: toggleBasicBlockHeight is not a function
+ ❯ tests/unit/basic-block-presentation.test.ts:11:12
+ ❯ Property.predicate node_modules/.pnpm/fast-check@4.10.2/node_modules/fast-check/lib/fast-check.js:1355:99
+ ❯ Property.run node_modules/.pnpm/fast-check@4.10.2/node_modules/fast-check/lib/fast-check.js:1324:24
+ ❯ propertyExecution node_modules/.pnpm/fast-check@4.10.2/node_modules/fast-check/lib/fast-check.js:2549:23
+ ❯ run node_modules/.pnpm/fast-check@4.10.2/node_modules/fast-check/lib/fast-check.js:2639:91
+ ❯ runIt node_modules/.pnpm/fast-check@4.10.2/node_modules/fast-check/lib/fast-check.js:2542:15
+ ❯ check node_modules/.pnpm/fast-check@4.10.2/node_modules/fast-check/lib/fast-check.js:2655:14
+ ❯ Module.assert node_modules/.pnpm/fast-check@4.10.2/node_modules/fast-check/lib/fast-check.js:2660:14
+ ❯ tests/unit/basic-block-presentation.test.ts:9:6
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/2]⎯
+
+ FAIL  tests/unit/basic-block-presentation.test.ts > persists only validated graph-scoped presentation and survives broken storage
+TypeError: persistBasicBlockViews is not a function
+ ❯ tests/unit/basic-block-presentation.test.ts:21:3
+     19|   const uuid = '11111111-1111-4111-8111-111111111111';
+     20|   const views = new Map([[uuid, { mode: 'preview' as const, height: 17…
+     21|   persistBasicBlockViews(storage, 'graph-a', views);
+       |   ^
+     22|   expect(readBasicBlockViews(storage, 'graph-a')).toEqual(views);
+     23|   expect(readBasicBlockViews(storage, 'graph-b').size).toBe(0);
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[2/2]⎯
+
+
+ Test Files  1 failed (1)
+      Tests  2 failed | 4 passed (6)
+   Start at  10:40:01
+   Duration  603ms (import 61%, transform 28%, tests 9%, worker 2%)
+
+[ELIFECYCLE] Test failed. See above for more details.

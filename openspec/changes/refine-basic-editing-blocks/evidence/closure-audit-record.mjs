@@ -1,0 +1,16 @@
+import assert from 'node:assert/strict';
+import { createHash } from 'node:crypto';
+import { existsSync, readFileSync, writeFileSync } from 'node:fs';
+const e='openspec/changes/refine-basic-editing-blocks/evidence';
+const read=p=>readFileSync(p,'utf8');
+const hash=p=>createHash('sha256').update(readFileSync(p)).digest('hex');
+const scan=JSON.parse(read(`${e}/closure-audit-scan.json`).replace(/^\uFEFF/u,''));
+assert.equal(scan.status,'PASS');
+assert.match(read(`${e}/closure-machine.log`),/GATE_STATUS: PASS/);
+for(const [p,h] of Object.entries(scan.reviewedArtifacts))assert.equal(hash(p),h,`Drift after closure scan: ${p}`);
+const reviewedArtifacts={...scan.reviewedArtifacts};
+for(const name of ['closure-audit-scan.json','closure-machine.log','closure-audit.md','closure-audit-record.mjs'])reviewedArtifacts[`${e}/${name}`]=hash(`${e}/${name}`);
+const result={status:'PASS',gateStatus:'PASS',reviewerContext:'fresh-read-only',reviewerModel:'GPT-6 (Codex, fresh read-only frontier model family; exact serving identifier unavailable)',reviewSession:'/root/basic_blocks_closure',reviewedAt:new Date().toISOString(),changeName:'refine-basic-editing-blocks',phase:'07',scope:'Bounded final bookkeeping closure after independent technical POST and actual machinePOST; no archive/phase transition approval',postFingerprintsVerified:101,preservation:scan.preservation,originalAssertionsRetained:15,candidatePathsUnchanged:9,taskChange:scan.taskChange,tasksComplete:9,tasksTotal:9,closureStatus:'RESOLVED',historicalTechnicalPendingFields:'Preserved honestly as-of the technical review; superseded for bookkeeping only by final report and this closure audit',actualMachinePost:'PASS',finalStrictSpecValidation:{passed:31,failed:0},independentSafeMachineAudit:'PASS',chronology:scan.chronology,chronologyQualification:scan.chronologyQualification,operationalArchiveAllowed:false,nextPhaseAllowed:false,limitations:['Acceptance test logs inspected without rerunning UI/unit/parity/desktop acceptance.','Exact serving model identifier unavailable.','Filesystem timestamps corroborate retained sequence but are not cryptographic execution attestations.','Evidence/fixtures remain uncommitted; no commit, canonical sync or archive authorized.'],reviewedArtifacts};
+assert.ok(!existsSync(`${e}/closure-audit.json`),'Refusing to overwrite closure report');
+writeFileSync(`${e}/closure-audit.json`,JSON.stringify(result,null,2)+'\n');
+console.log(JSON.stringify({status:result.status,reviewedArtifacts:Object.keys(reviewedArtifacts).length,postFingerprintsVerified:101,tasksComplete:9,archiveAllowed:false,nextPhaseAllowed:false}));

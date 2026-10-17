@@ -1,0 +1,17 @@
+# Evidence publication repair — explicit active-change decision
+
+## Trigger and root cause
+Fresh modes-v2 independent POST reviewed product implementation PASS, but actual phase:post FAIL because phase-quality-gate.mjs:225–230 reads canonical evidence/pre-implementation-gate.json and evidence/post-implementation-gate.json, ignoring configured alternate control paths. The earlier actual phase:pre command checked canonical input-only PRE, not revised modes-v2 PRE. Revised independent PRE genuinely preceded production; its30 fingerprints, genuine RED sequence, passed tests and independent86-fingerprint POST remain historical evidence. Do not relabel the earlier command as revised machine approval or hide the failed transition.
+
+## Exact repair scope and constraints
+Evidence/control publication only inside current active change and CURRENT_PHASE. No production, tests, gate script, baseline, prior phase or user data changes. Freeze all11 implementation/test paths as-built and all referenced historical artifacts before changing any planning/control alias. BASE_COMMIT and8502 preserved paths remain unchanged. Technical source verification stays valid because implementation is frozen. This is the necessary repair of the failed gate in the already authorized implementation, not a new product phase or release gate change.
+
+## Procedure and renewed exit criteria
+1. Preserve canonical old PRE, revised independent PRE/POST and every referenced artifact byte-for-byte under history with SHA256 manifest. Keep original modes-v2 signed reports and transition FAIL log; history map resolves any subsequently superseded planning/control path without changing a signed report.
+2. Fresh independent read-only PRE reviews this publication repair and frozen as-built state. It issues a new control-only PRE under gate-publication, disclosing that source implementation already exists and independently predating PRE is modes-v2. It authorizes only canonical evidence publication and revalidation, not retrospective source implementation.
+3. Publish that fresh PRE byte-for-byte at canonical evidence/pre-implementation-gate.json; set control fields to actual canonical locations. With PLANNING, run actual phase:pre to validate the newly published report. This is current as-built/control revalidation after the routing failure, never a claim that a revised actual machine PRE ran before production.
+4. Set VERIFICATION, confirm frozen11 implementation paths,8502 preservation hashes, original PRE and original POST history hashes and all required passing logs. Fresh independent POST repeats the source/evidence/canonical-routing review and publishes new canonical POST, then runs actual phase:post. No repeat broad tests needed while source/tests remain frozen; add checks if review uncovers a product issue.
+5. Only after actual POST PASS complete task1.4 and final OpenSpec verification. Archive/sync/commit/next phase remain disabled. Any further failure stops progression and is recorded without editing historical results to PASS.
+
+## Observable repair acceptance
+The actual canonical PRE/POST files must match the fresh reviewed reports byte-for-byte, and actual gate commands must validate those reports with current unchanged implementation scope. Historical source and review provenance remains independently hash-checkable. App stays open on2026-10-14 and graph revision/content hash stays unchanged.

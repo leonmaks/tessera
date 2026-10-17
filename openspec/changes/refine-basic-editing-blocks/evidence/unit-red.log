@@ -1,0 +1,48 @@
+$ node --require ./scripts/windows-user-info-shim.cjs ./node_modules/vitest/vitest.mjs run -- tests/unit/basic-block-presentation.test.ts tests/unit/basic-block-view.test.tsx
+
+ RUN  v5.0.4 E:/dev/codex/tessera_2
+
+(node:11584) [DEP0190] DeprecationWarning: Passing args to a child process with shell option true can lead to security vulnerabilities, as the arguments are not escaped, only concatenated.
+(Use `node --trace-deprecation ...` to show where the warning was created)
+ ❯ tests/unit/portable-launchers.test.ts (6 tests | 3 failed) 3488ms
+   × the Linux launcher points the runtime at the profile and graph inside the deployment folder 75ms
+   × the Linux launcher leaves an explicitly chosen data location alone 60ms
+   × the Linux launcher refuses a deployment folder with no runtime, naming the path 48ms
+ ❯ tests/unit/project-journal-runtime.test.ts (11 tests | 1 failed) 3315ms
+   × PR07 Node worker and authenticated HTTP host validate workspace transport and retain one live owner 797ms
+ ❯ tests/unit/desktop-host.test.ts (10 tests | 4 failed) 4203ms
+   × persists through worker shutdown and reuses the canonical live host 1620ms
+   × recovers a dead legacy owner but preserves a replacement lock during close 634ms
+   × rejects unauthorized and malformed requests without revisions 709ms
+   × retains generic named-query results through the public request API for owner and reused host 709ms
+ ❯ tests/unit/phase-quality-gate.test.ts (16 tests | 16 failed) 5851ms
+   ❯ phase quality gate (16)
+     × passes the locked handoff audit and reports the implementation lock 364ms
+     × rejects PRE while the repository is awaiting handoff approval 462ms
+     × rejects missing PRE evidence 604ms
+     × rejects stale fingerprints 539ms
+     × rejects a review with an empty reviewedArtifacts map 659ms
+     × fails closed when scope checking cannot read Git metadata 263ms
+     × accepts a same-model review under the single-model policy 310ms
+     × rejects review evidence below the required review tier 291ms
+     × accepts the honestly available tier-2 review class recorded in the control record 298ms
+     × still rejects a reviewer below the tier-2 floor 284ms
+     × accepts a complete independent POST checkpoint 262ms
+     × rejects files changed outside the approved scope 315ms
+     × reports MODEL_SWITCH_REQUIRED when the recorded model is below the phase tier 290ms
+     × rejects a POST report with a failed OpenSpec Verify step 267ms
+     × blocks premature next-phase advancement 251ms
+     × emits exactly one machine-readable gate status 387ms
+ ❯ tests/property/project-journal-composition-invariants.test.ts (1 test | 1 failed) 5667ms
+   × compound history roundtrips random content metadata and subtree moves without changing UUIDs 5665ms
+ ❯ tests/property/workspace-journal-invariants.test.ts (1 test | 1 failed) 6467ms
+   × PR03 PR08 membership date projections never duplicate ownership or mutate on read 6464ms
+ ❯ tests/property/remote-api-http.test.ts (1 test | 1 failed) 57ms
+   × never reaches graph authority and never returns 200 for a malformed/raw/oversized request 55ms
+ ❯ tests/unit/basic-block-view.test.tsx (0 test)
+ ❯ tests/unit/remote-api-http.test.ts (4 tests | 4 failed) 70ms
+   × serves the versioned HTTP route and delegates a valid semantic operation to dispatch 50ms
+   × rejects a raw datom mutation over HTTP before graph authority 8ms
+   × fails closed with 413 for an oversized HTTP body before dispatch 5ms
+   × serves the OpenAPI document and pins no raw datom write path 5ms
+ ❯ tests/unit/basic-block-presentation.test.ts (0 test)

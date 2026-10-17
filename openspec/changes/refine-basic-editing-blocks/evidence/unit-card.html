@@ -1,0 +1,196 @@
+<!doctype html>
+<html lang="ru">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <meta name="color-scheme" content="light dark">
+  <title>Юнит — точки взаимодействия</title>
+  <style>
+    :root {color-scheme:light dark;}
+    body {margin:0; padding:32px 20px; background:light-dark(#f0f3f8,#171c24);}
+    #unit-card-preview {max-width:960px; margin:0 auto;}
+    #unit-interaction-card summary {cursor:pointer;}
+    @media(max-width:480px) {body{padding:12px 8px;}}
+  </style>
+</head>
+<body>
+<div id="unit-card-preview">
+  <article id="unit-interaction-card" aria-label="Точки взаимодействия Юнита"></article>
+</div>
+<style>
+#unit-card-preview { padding:16px 8px; }
+#unit-interaction-card {
+  --uc-bg:light-dark(#fff,#20242c); --uc-text:light-dark(#202b3c,#edf1f8);
+  --uc-secondary:light-dark(#58677a,#b4bfd0); --uc-line:light-dark(#e4e9f0,#3d4655);
+  --uc-soft:light-dark(#f6f8fb,#282e39); --uc-hover:light-dark(#eef3fa,#323c4d);
+  --uc-blue:light-dark(#285ab0,#b0caff); --uc-blue-bg:light-dark(#edf3ff,#2c3b57);
+  --uc-green:light-dark(#24714b,#a6e4c0); --uc-green-bg:light-dark(#edf8f1,#253e33);
+  --uc-amber:light-dark(#805910,#efd08f); --uc-amber-bg:light-dark(#fcf5e5,#443b27);
+  --uc-page:light-dark(#f0f3f8,#171c24);
+  background:var(--uc-bg); color:var(--uc-text); border:1px solid var(--uc-line);
+  border-radius:16px; overflow:hidden; font:14px/1.45 "Segoe UI",Arial,sans-serif;
+  box-shadow:0 6px 24px light-dark(#2635520b,#00000024);
+}
+#unit-interaction-card * { box-sizing:border-box; }
+#unit-interaction-card .uc-header { padding:24px 24px 21px; border-bottom:1px solid var(--uc-line); }
+#unit-interaction-card .uc-eyebrow { display:flex; gap:8px; align-items:center; color:var(--uc-secondary); font-size:12px; margin-bottom:8px; }
+#unit-interaction-card .uc-demo { background:var(--uc-soft); padding:2px 7px; border-radius:4px; }
+#unit-interaction-card .uc-heading { display:flex; justify-content:space-between; gap:16px; flex-wrap:wrap; align-items:center; }
+#unit-interaction-card h2 { font-size:23px; line-height:1.25; font-weight:500; margin:0; letter-spacing:-.3px; }
+#unit-interaction-card .uc-total { display:flex; align-items:baseline; gap:7px; white-space:nowrap; color:var(--uc-secondary); }
+#unit-interaction-card .uc-total strong { font-size:27px; font-weight:500; color:var(--uc-text); font-variant-numeric:tabular-nums; }
+#unit-interaction-card .uc-meta { margin-top:8px; color:var(--uc-secondary); font-size:12px; }
+#unit-interaction-card .uc-body { padding:8px 16px 12px; }
+#unit-interaction-card details { margin:0; }
+#unit-interaction-card summary { padding:11px 8px; border-radius:7px; color:var(--uc-secondary); }
+#unit-interaction-card summary:hover { background:var(--uc-hover); }
+#unit-interaction-card summary::marker { font-size:11px; }
+#unit-interaction-card .uc-summary { display:inline-grid; width:calc(100% - 20px); grid-template-columns:minmax(0,1fr) auto; align-items:center; gap:12px; vertical-align:middle; color:var(--uc-text); }
+#unit-interaction-card .uc-node-line { display:flex; align-items:baseline; gap:8px; flex-wrap:wrap; }
+#unit-interaction-card .uc-kind { color:var(--uc-secondary); font-size:11px; }
+#unit-interaction-card .uc-node-name { font-weight:500; overflow-wrap:anywhere; }
+#unit-interaction-card .uc-architect { display:block; margin-top:4px; color:var(--uc-secondary); font-size:12px; overflow-wrap:anywhere; }
+#unit-interaction-card .uc-count { color:var(--uc-secondary); padding:3px 8px; background:var(--uc-soft); border-radius:5px; font-size:12px; white-space:nowrap; font-variant-numeric:tabular-nums; }
+#unit-interaction-card .uc-branch { margin:0 0 5px 14px; padding-left:14px; border-left:1px solid var(--uc-line); }
+#unit-interaction-card .uc-tribe { border-bottom:1px solid var(--uc-line); }
+#unit-interaction-card .uc-tribe:last-child { border-bottom:0; }
+#unit-interaction-card .uc-tribe > summary { padding:16px 8px; }
+#unit-interaction-card .uc-tribe > summary .uc-node-name { font-size:16px; }
+#unit-interaction-card .uc-tribe > summary .uc-count { color:var(--uc-text); }
+#unit-interaction-card .uc-tribe > .uc-branch { margin-left:0; padding-left:0; border-left:0; }
+#unit-interaction-card .uc-leaf { padding:12px 8px; border-bottom:1px solid var(--uc-line); }
+#unit-interaction-card .uc-leaf:last-child { border-bottom:0; }
+#unit-interaction-card .uc-leaf-head { display:flex; align-items:center; justify-content:space-between; gap:10px; flex-wrap:wrap; }
+#unit-interaction-card .uc-point-name { overflow-wrap:anywhere; min-width:0; }
+#unit-interaction-card .uc-guid { display:block; color:var(--uc-secondary); font:11px/1.5 Consolas,"Courier New",monospace; margin-top:6px; overflow-wrap:anywhere; }
+#unit-interaction-card .uc-status { border-radius:5px; padding:3px 7px; font-size:11px; white-space:nowrap; }
+#unit-interaction-card .uc-production { color:var(--uc-green); background:var(--uc-green-bg); }
+#unit-interaction-card .uc-design { color:var(--uc-blue); background:var(--uc-blue-bg); }
+#unit-interaction-card .uc-test { color:var(--uc-amber); background:var(--uc-amber-bg); }
+#unit-interaction-card .uc-retired, #unit-interaction-card .uc-unknown { color:var(--uc-secondary); background:var(--uc-soft); }
+#unit-interaction-card .uc-footer { display:flex; flex-wrap:wrap; gap:6px 16px; padding:12px 24px; color:var(--uc-secondary); background:var(--uc-soft); border-top:1px solid var(--uc-line); font-size:11px; }
+#unit-interaction-card .uc-error { padding:24px; color:var(--uc-text); }
+@media(max-width:480px) {
+  #unit-card-preview { padding:8px 0; }
+  #unit-interaction-card .uc-header { padding:18px 16px; }
+  #unit-interaction-card h2 { font-size:20px; }
+  #unit-interaction-card .uc-body { padding:4px 6px 8px; }
+  #unit-interaction-card summary { padding:12px 4px; }
+  #unit-interaction-card .uc-summary { gap:6px; }
+  #unit-interaction-card .uc-node-line { gap:5px; }
+  #unit-interaction-card .uc-branch { margin-left:7px; padding-left:7px; }
+  #unit-interaction-card .uc-tribe > summary { padding:14px 4px; }
+  #unit-interaction-card .uc-tribe > summary .uc-node-name { font-size:14px; }
+  #unit-interaction-card .uc-leaf { padding:11px 4px; }
+  #unit-interaction-card .uc-count { padding:3px 6px; }
+  #unit-interaction-card .uc-footer { padding:12px 16px; }
+}
+@media(pointer:coarse) { #unit-interaction-card summary { min-height:44px; } }
+</style>
+<script>
+(() => {
+  'use strict';
+  const card = document.getElementById('unit-interaction-card');
+  const e = value => String(value ?? '').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+
+  // Плоская таблица. Замените rows своими строками.
+  // unit = Юнит, tribe = трайб, system = АС, subsystem = ФП (null), module = модуль (null),
+  // point = ТчВ, guid = GUID ТчВ, status = статус ЖЦ, architect = архитектор АС.
+  // architectScope — дополнительная метка «АС» / «ФП»: имя на нижних уровнях дублируется.
+  const unit = 'Розничный бизнес';
+  const daily = {unit,tribe:'Ежедневные финансы'};
+  const transfers = {...daily,system:'Платёжная платформа',subsystem:'Переводы',module:'Мгновенные переводы',architect:'Михаил Орлов',architectScope:'ФП'};
+  const bills = {...daily,system:'Платёжная платформа',subsystem:'Оплата услуг',module:null,architect:'Анна Смирнова',architectScope:'АС'};
+  const notifications = {...daily,system:'Сервис уведомлений',subsystem:null,module:'Push-уведомления',architect:'Елена Волкова',architectScope:'АС'};
+  const loans = {unit,tribe:'Кредитование',system:'Кредитный конвейер',subsystem:'Скоринг',module:null,architect:'Дмитрий Соколов',architectScope:'АС'};
+  const savings = {unit,tribe:'Сбережения',system:'Депозитная платформа',subsystem:null,module:null,architect:'Ольга Белова',architectScope:'АС'};
+  const rows = [
+    {...transfers,point:'Создание перевода',guid:'8f314d70-42c6-4ad0-a194-5822bb630d91',status:'В эксплуатации'},
+    {...transfers,point:'Проверка статуса перевода',guid:'b5e76432-715a-491e-b47f-0fb32d64b0e3',status:'Проектирование'},
+    {...transfers,point:'Отмена перевода',guid:'db870c21-e40b-428b-9b2e-551fcfe601ba',status:'Тестирование'},
+    {...bills,point:'Создание платежа',guid:'7f0c43a6-193a-4ead-8a81-2c49744a6f0e',status:'В эксплуатации'},
+    {...bills,point:'Получение квитанции',guid:'6c821b50-8a2f-4e3f-b563-e562b113062a',status:'В эксплуатации'},
+    {...notifications,point:'Отправка уведомления',guid:'0863d5f7-8fbc-450b-9ccb-9f3ed2a23d21',status:'В эксплуатации'},
+    {...notifications,point:'Проверка доставки',guid:'ed62a9c5-1b52-428e-93ab-a177476e157a',status:'Выведена'},
+    {...notifications,module:null,point:'Отправка SMS',guid:'6aeb6bf7-b7a6-45c7-8f69-d7202b431f59',status:'В эксплуатации'},
+    {...loans,point:'Запуск скоринга',guid:'478dfa63-a411-4989-b314-e8d0ece29a03',status:'В эксплуатации'},
+    {...loans,point:'Получение решения',guid:'27afd57a-a8f1-4286-8904-f31525ea5242',status:'В эксплуатации'},
+    {...loans,module:'Проверка данных',point:'Проверка анкеты',guid:'aebee1f4-a0ed-4fa6-953c-ff520d4d4ef8',status:'Тестирование'},
+    {...savings,point:'Открытие вклада',guid:'41925337-a9ab-4ef5-9a06-aeeb6fdc596e',status:'В эксплуатации'},
+    {...savings,point:'Расчёт доходности',guid:'3cf0a388-5e23-45a5-9938-ae301e12124d',status:'Проектирование'}
+  ];
+
+  // Полный путь является ключом группы: одинаковые названия в разных АС не сливаются.
+  function groupRows(input, unitName) {
+    const root = {type:'Юнит',name:unitName,key:JSON.stringify(['Юнит',unitName]),children:[],guids:new Set(),architects:new Set()};
+    const nodes = new Map([[root.key,root]]);
+    input.filter(r=>r.unit===unitName).forEach(row=>{
+      if(!row.tribe || !row.system || !row.guid || !row.point) throw new Error('В строке отсутствует трайб, АС, ТчВ или GUID.');
+      const path = [['Юнит',unitName]];
+      let parent = root;
+      root.guids.add(row.guid);
+      for(const [type,name] of [['Трайб',row.tribe],['АС',row.system],['ФП',row.subsystem],['Модуль',row.module]]) {
+        if(name==null || String(name).trim()==='') continue;
+        path.push([type,name]);
+        const key = JSON.stringify(path);
+        if(!nodes.has(key)) {
+          const child={type,name,key,children:[],guids:new Set(),architects:new Set()};
+          nodes.set(key,child); parent.children.push(child);
+        }
+        parent=nodes.get(key);
+        parent.guids.add(row.guid);
+        if(type===row.architectScope && row.architect) parent.architects.add(row.architect);
+      }
+      if(!parent.children.some(c=>c.type==='ТчВ' && c.guid===row.guid)) parent.children.push({type:'ТчВ',name:row.point,guid:row.guid,status:row.status || 'Не указан'});
+    });
+    return {root,nodes};
+  }
+  const {root,nodes} = groupRows(rows,unit);
+  const firstTribe=root.children[0];
+  const firstSystem=firstTribe?.children.find(n=>n.type==='АС');
+  const firstSubsystem=firstSystem?.children.find(n=>n.type==='ФП');
+  const firstModule=firstSubsystem?.children.find(n=>n.type==='Модуль');
+  let opened = new Set([firstTribe,firstSystem,firstSubsystem,firstModule].filter(Boolean).map(n=>n.key));
+  const storageKey='unit-interaction-card-v1:'+unit;
+  function restore(state) {
+    if(Array.isArray(state)) opened=new Set(state.filter(key=>nodes.has(key)));
+  }
+  if(window.openai) restore(window.openai.widgetState?.privateContent?.opened);
+  else try { const s=localStorage.getItem(storageKey); if(s) restore(JSON.parse(s)); } catch (_) {}
+  const tones={'В эксплуатации':'production','Проектирование':'design','Тестирование':'test','Выведена':'retired'};
+  function renderNode(n) {
+    if(n.type==='ТчВ') return `<div class="uc-leaf"><div class="uc-leaf-head"><span class="uc-point-name">${e(n.name)}</span><span class="uc-status uc-${tones[n.status] || 'unknown'}" aria-label="Статус ЖЦ: ${e(n.status)}">${e(n.status)}</span></div><span class="uc-guid" aria-label="GUID ТчВ">${e(n.guid)}</span></div>`;
+    const architects=[...n.architects];
+    const owner=architects.length ? `<span class="uc-architect">Архитектор: ${e(architects.join(' · '))}</span>` : '';
+    const extra=n.type==='Трайб'?`<span class="uc-architect">АС: ${n.children.filter(c=>c.type==='АС').length}</span>`:'';
+    return `<details class="${n.type==='Трайб'?'uc-tribe':'uc-group'}" data-key="${e(n.key)}" ${opened.has(n.key)?'open':''}><summary><span class="uc-summary"><span><span class="uc-node-line"><span class="uc-kind">${n.type}</span><span class="uc-node-name">${e(n.name)}</span></span>${owner}${extra}</span><span class="uc-count" aria-label="Всего точек взаимодействия: ${n.guids.size}">${n.guids.size} ТчВ</span></span></summary><div class="uc-branch">${n.children.map(renderNode).join('')}</div></details>`;
+  }
+  function save() {
+    const expanded=[...opened];
+    if(window.openai?.setWidgetState) window.openai.setWidgetState({modelContent:{unit,expandedGroups:expanded},privateContent:{opened:expanded}}).catch(()=>{});
+    else try {localStorage.setItem(storageKey,JSON.stringify(expanded));} catch (_) {}
+  }
+  function render() {
+    const systems=[...nodes.values()].filter(n=>n.type==='АС').length;
+    card.innerHTML=`<header class="uc-header"><div class="uc-eyebrow"><span>ЮНИТ</span><span class="uc-demo">Демонстрационные данные</span></div><div class="uc-heading"><h2>${e(root.name)}</h2><div class="uc-total"><strong>${root.guids.size}</strong><span>ТчВ всего</span></div></div><div class="uc-meta">Трайбов: ${root.children.length} · АС: ${systems}</div></header><div class="uc-body">${root.children.map(renderNode).join('')}</div><footer class="uc-footer"><span>ТчВ · точка взаимодействия</span><span>ЖЦ · жизненный цикл</span><span>Счётчики учитывают все вложенные ТчВ</span></footer>`;
+    card.querySelectorAll('details').forEach(detail=>{
+      let touched=false;
+      detail.querySelector('summary').addEventListener('click',()=>{touched=true;});
+      detail.addEventListener('toggle',()=>{
+        if(!touched) return;
+        touched=false;
+        if(detail.open) opened.add(detail.dataset.key); else opened.delete(detail.dataset.key);
+        save();
+      });
+    });
+  }
+  render();
+  window.addEventListener('openai:set_globals',event=>{
+    const saved=event.detail?.globals?.widgetState?.privateContent?.opened;
+    if(Array.isArray(saved)) {restore(saved);render();}
+  });
+})();
+</script>
+
+</body>
+</html>

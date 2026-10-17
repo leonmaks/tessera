@@ -1,0 +1,50 @@
+$ node --require ./scripts/windows-user-info-shim.cjs ./node_modules/@playwright/test/cli.js test tests/e2e/basic-journal-blocks.spec.ts --retries=0 --grep 'three text cases'
+(!) Your Vite config uses features that are unsupported by `configLoader: 'native'`, which is planned to become the default in a future major version of Vite:
+  - import "./scripts/editor-host" without a file extension (../../vite.config.ts:3:28). Add the file extension
+Set `VITE_CONFIG_NATIVE_IGNORE_WARNING=true` to suppress this warning.
+
+Running 1 test using 1 worker
+
+(node:25912) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+(Use `node --trace-warnings ...` to show where the warning was created)
+  x  1 tests\e2e\basic-journal-blocks.spec.ts:1:59 › three text cases cycle one row, chosen height and full with no graph commands (8.0s)
+
+
+  1) tests\e2e\basic-journal-blocks.spec.ts:1:59 › three text cases cycle one row, chosen height and full with no graph commands 
+
+    Error: expect(locator).toHaveCount(expected) failed
+
+    Locator:  locator('[data-block="d3e8c164-75c4-4ae5-9ed0-e71317c7f6f1"]').locator('p')
+    Expected: 3
+    Received: 0
+    Timeout:  5000ms
+
+    Call log:
+      - Expect "toHaveCount" locator('[data-block="d3e8c164-75c4-4ae5-9ed0-e71317c7f6f1"]').locator('p') with timeout 5000ms
+      - waiting for locator('[data-block="d3e8c164-75c4-4ae5-9ed0-e71317c7f6f1"]').locator('p')
+        14 × locator resolved to 0 elements
+           - unexpected value "0"
+
+
+      31 |   await toggle(page,mult!).locator('svg').evaluate(el=>el.setAttribute('data-identity','same-arrow'));
+      32 |   await toggle(page,mult!).click(); await expect(view(page,mult!)).toHaveAttribute('data-basic-mode','preview'); expect((await surface(page,mult!).boundingBox())!.height).toBeCloseTo(84,0); await expect(surface(page,mult!)).toContainText('Последняя строка');
+    > 33 |   await expect(surface(page,mult!).locator('p')).toHaveCount(3);
+         |                                                  ^
+      34 |   const paragraphs=await surface(page,mult!).locator('p').evaluateAll(nodes=>nodes.map(node=>node.getBoundingClientRect().top));expect(paragraphs[1]).toBeGreaterThan(paragraphs[0]!);expect(paragraphs[2]).toBeGreaterThan(paragraphs[1]!);
+      35 |   await toggle(page,mult!).click(); await expect(view(page,mult!)).toHaveAttribute('data-basic-mode','full'); await expect(toggle(page,mult!).locator('svg')).toHaveAttribute('data-direction','up');
+      36 |   await toggle(page,mult!).click(); await expect(view(page,mult!)).toHaveAttribute('data-basic-mode','line'); await expect(toggle(page,mult!).locator('svg')).toHaveAttribute('data-identity','same-arrow');
+        at E:\dev\codex\tessera_2\tests\e2e\basic-journal-blocks.spec.ts:33:50
+
+    Error Context: test-results\basic-journal-blocks-three-89de2-full-with-no-graph-commands\error-context.md
+
+    attachment #2: trace (application/zip) ─────────────────────────────────────────────────────────
+    test-results\basic-journal-blocks-three-89de2-full-with-no-graph-commands\trace.zip
+    Usage:
+
+        pnpm exec playwright show-trace test-results\basic-journal-blocks-three-89de2-full-with-no-graph-commands\trace.zip
+
+    ────────────────────────────────────────────────────────────────────────────────────────────────
+
+  1 failed
+    tests\e2e\basic-journal-blocks.spec.ts:1:59 › three text cases cycle one row, chosen height and full with no graph commands 
+[ELIFECYCLE] Command failed with exit code 1.

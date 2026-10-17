@@ -1,0 +1,51 @@
+$ node --require ./scripts/windows-user-info-shim.cjs ./node_modules/@playwright/test/cli.js test tests/e2e/directional-arrow-icons.spec.ts --grep 'block descendant' --retries=0
+(!) Your Vite config uses features that are unsupported by `configLoader: 'native'`, which is planned to become the default in a future major version of Vite:
+  - import "./scripts/editor-host" without a file extension (../../vite.config.ts:3:28). Add the file extension
+Set `VITE_CONFIG_NATIVE_IGNORE_WARNING=true` to suppress this warning.
+
+Running 1 test using 1 worker
+
+(node:27144) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+(Use `node --trace-warnings ...` to show where the warning was created)
+  x  1 tests\e2e\directional-arrow-icons.spec.ts:1:62 › block descendant and own-content disclosure retain their SVG and documents (7.1s)
+
+
+  1) tests\e2e\directional-arrow-icons.spec.ts:1:62 › block descendant and own-content disclosure retain their SVG and documents 
+
+    Error: expect(locator).toHaveCount(expected) failed
+
+    Locator:  locator('[data-testid="block-row"][data-uuid="afbe7130-9083-46ec-8333-15097ea2e982"]').getByRole('toolbar').getByRole('button', { name: 'Развернуть блок на весь экран', exact: true }).locator('svg')
+    Expected: 1
+    Received: 0
+    Timeout:  5000ms
+
+    Call log:
+      - Expect "toHaveCount" locator('[data-testid="block-row"][data-uuid="afbe7130-9083-46ec-8333-15097ea2e982"]').getByRole('toolbar').getByRole('button', { name: 'Развернуть блок на весь экран', exact: true }).locator('svg') with timeout 5000ms
+      - waiting for locator('[data-testid="block-row"][data-uuid="afbe7130-9083-46ec-8333-15097ea2e982"]').getByRole('toolbar').getByRole('button', { name: 'Развернуть блок на весь экран', exact: true }).locator('svg')
+        14 × locator resolved to 0 elements
+           - unexpected value "0"
+
+
+      3 | const path='M0 384.662V127.338c0-17.818 21.543-26.741 34.142-14.142l128.662 128.662c7.81 7.81 7.81 20.474 0 28.284L34.142 398.804C21.543 411.404 0 402.48 0 384.662z';
+      4 | async function arrow(button:Locator,direction:string){
+    > 5 |   const svg=button.locator('svg');await expect(svg).toHaveCount(1);await expect(svg).toHaveAttribute('data-direction',direction);
+        |                                                     ^
+      6 |   await expect(svg).toHaveAttribute('viewBox','0 0 192 512');await expect(svg.locator('path')).toHaveCount(1);await expect(svg.locator('path')).toHaveAttribute('d',path);
+      7 |   await expect(svg).toHaveAttribute('aria-hidden','true');await expect(svg).toHaveAttribute('fill','currentColor');return svg;
+      8 | }
+        at arrow (E:\dev\codex\tessera_2\tests\e2e\directional-arrow-icons.spec.ts:5:53)
+        at E:\dev\codex\tessera_2\tests\e2e\directional-arrow-icons.spec.ts:35:102
+
+    Error Context: test-results\directional-arrow-icons-bl-63198-ain-their-SVG-and-documents\error-context.md
+
+    attachment #2: trace (application/zip) ─────────────────────────────────────────────────────────
+    test-results\directional-arrow-icons-bl-63198-ain-their-SVG-and-documents\trace.zip
+    Usage:
+
+        pnpm exec playwright show-trace test-results\directional-arrow-icons-bl-63198-ain-their-SVG-and-documents\trace.zip
+
+    ────────────────────────────────────────────────────────────────────────────────────────────────
+
+  1 failed
+    tests\e2e\directional-arrow-icons.spec.ts:1:62 › block descendant and own-content disclosure retain their SVG and documents 
+[ELIFECYCLE] Command failed with exit code 1.

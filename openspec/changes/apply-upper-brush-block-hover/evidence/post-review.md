@@ -1,0 +1,13 @@
+# POST review — PASS
+
+Fresh reviewer: /root/brush_post. Honest identity: GPT-6 (Codex, frontier model family; exact serving model ID unavailable). This context made no production, test, planning, control or previous-evidence edits; writes are limited to its own active-change review evidence.
+
+The source delta is exactly four approved stylesheet line replacements relative to the frozen entry stylesheet. It changes basic journal frame/content corners to zero, replaces flat hover with the selected upper-right radial gradient (110% by210px,10% peak,4.8% intermediate at42%,transparent90%), and makes the lower rule span the full width with square ends. Transparent border, dimensions, sizing hit zone,500ms delay,160ms transitions, controls, event handlers, tree/graph semantics, saved heights and ordinary-page selectors are retained. Existing test changes replace only superseded visual expectations and the matching descriptive title. No assertions for unchanged behavior were removed.
+
+Independent reconstruction and preservation audit confirms exact production scope,8,459 untouched frozen paths and all PRE fingerprints intact. The existing tagged BDD scenario runs and requires all15 Playwright behavior cases with retries0/no skips. Expected RED captured two visual mismatches before the CSS edit, while the existing chosen-height triangle case passed. Current BDD and29 ordinary content/worker/layout regressions pass. Full verify144files/629tests, parity21files/41tests, strict all36items and desktop build pass. Existing parity test-double/compatible:false provenance is preserved; user-selected styling is not represented as upstream execution.
+
+I inspected all three after screenshots and computed before/after evidence for1/5/30lines:732px width and39/151/851px heights stay identical, idle has no gradient, hover uses the selected brush, corners/rule ends are square and the lower rule spans full width. The separately recorded live user-journal observation reports normal semantic close/start, refreshed appearance, retained tree/height and no user-content edits. The synthetic CSS inspection is only presentation evidence, complemented by real editor tests and that live observation.
+
+Independent active strict validation and safe machine audit pass. OpenSpec Verify records no unresolved implementation issue. Task1.4 remains administrative until this POST and actual pnpm phase:post pass; reviewed task/control/Verify snapshots are frozen to preserve the review while that authorized completion is recorded. No commit, sync, archive or next phase is authorized. archiveAllowed in JSON denotes schema-required eligibility only.
+
+Findings: none.

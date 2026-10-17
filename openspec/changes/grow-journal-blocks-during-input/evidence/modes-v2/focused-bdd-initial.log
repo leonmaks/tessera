@@ -1,0 +1,87 @@
+$ node --require ./scripts/windows-user-info-shim.cjs --import tsx ./node_modules/@cucumber/cucumber/bin/cucumber.js --config cucumber.mjs --tags @journal-height-modes
+
+Failed scenarios:
+  1) Existing hierarchy clipping saving and other editors remain usable # tests\bdd\features\journal-height-modes.feature:18
+       Then the existing fifteen browser contracts remain satisfied # tests\bdd\steps\journal-height-modes.steps.ts:15
+           AssertionError [ERR_ASSERTION]: 
+           Running 15 tests using 1 worker
+           
+             x   1 tests\e2e\basic-journal-blocks.spec.ts:1:59 › chosen height and full-width square resize edge survive editing focus navigation and reload (10.7s)
+             ok  2 tests\e2e\basic-journal-blocks.spec.ts:1:59 › text-end triangle only for clipped text expands all and returns to chosen height in editing (2.7s)
+             ok  3 tests\e2e\basic-journal-blocks.spec.ts:1:59 › text-end disclosure tracks fitting content width font and editing without serializing controls (4.7s)
+             ok  4 tests\e2e\basic-journal-blocks.spec.ts:1:59 › keyboard presentation gestures inside an active rich block do not normalize its document (2.2s)
+             ok  5 tests\e2e\basic-journal-blocks.spec.ts:1:59 › restored journal selection and row drop are inert while ordinary page selection remains available (3.5s)
+             ok  6 tests\e2e\basic-journal-blocks.spec.ts:1:59 › inline event fields retain selection and their shortcut without reviving obsolete journal selection (4.1s)
+             ok  7 tests\e2e\basic-journal-blocks.spec.ts:1:59 › three text cases expose only inline clipped-text disclosure without graph commands (2.2s)
+             ok  8 tests\e2e\basic-journal-blocks.spec.ts:1:59 › native descendant triangles, guides and uniform hover include leaves at every depth (3.8s)
+             ok  9 tests\e2e\basic-journal-blocks.spec.ts:1:59 › bottom edge sizes with pointer capture, keyboard, cancellation and chosen-height restoration (4.0s)
+             ok 10 tests\e2e\basic-journal-blocks.spec.ts:1:59 › reading resize leaves an unrelated editing pass, caret and saved graph intact without block selection (2.2s)
+             ok 11 tests\e2e\basic-journal-blocks.spec.ts:1:59 › full editing, menu identity, autosave and rejected draft preserve rich content and prior height (4.9s)
+             ok 12 tests\e2e\basic-journal-blocks.spec.ts:1:59 › width and UI zoom remeasure logical overflow; large full content scrolls only the main pane (3.2s)
+             ok 13 tests\e2e\basic-journal-blocks.spec.ts:1:59 › midpoint switches the last painted text line and marker together in reading editing and zoom (10.1s)
+             ok 14 tests\e2e\basic-journal-blocks.spec.ts:1:59 › journal straight rules match header, delay hover and bottom-align descendant control (6.6s)
+             ok 15 tests\e2e\basic-journal-blocks.spec.ts:1:59 › wrapped text midpoint uses painted line bounds after width and font changes (3.8s)
+           
+           
+             1) tests\e2e\basic-journal-blocks.spec.ts:1:59 › chosen height and full-width square resize edge survive editing focus navigation and reload 
+           
+               Error: expect(locator).toHaveAttribute(expected) failed
+           
+               Locator:  locator('[data-testid="block-row"][data-uuid="ce7ea536-76fe-4f37-88bf-03568be61a40"]').locator('.basic-block-view')
+               Expected: "line"
+               Received: "full"
+               Timeout:  5000ms
+           
+               Call log:
+                 - Expect "toHaveAttribute" locator('[data-testid="block-row"][data-uuid="ce7ea536-76fe-4f37-88bf-03568be61a40"]').locator('.basic-block-view') with timeout 5000ms
+                 - waiting for locator('[data-testid="block-row"][data-uuid="ce7ea536-76fe-4f37-88bf-03568be61a40"]').locator('.basic-block-view')
+                   14 × locator resolved to <div data-basic-mode="full" data-basic-kind="multiline" data-basic-height-mode="auto" class="rich-block-wrap basic-block-view">…</div>
+                      - unexpected value "full"
+           
+           
+                 39 |     expect((await surface(page,id!).boundingBox())!.height).toBeCloseTo(chosen,0);
+                 40 |   }
+               > 41 |   await edge(page,id!).dblclick();await expect(view(page,id!)).toHaveAttribute('data-basic-mode','line');
+                    |                                                                ^
+                 42 |   await edge(page,id!).dblclick();await expect(view(page,id!)).toHaveAttribute('data-basic-mode','preview');
+                 43 |   expect((await surface(page,id!).boundingBox())!.height).toBeCloseTo(chosen,0);
+                 44 |   await page.getByRole('link',{name:'Проекты',exact:true}).click();await page.getByRole('link',{name:'Журнал',exact:true}).first().click();
+                   at E:\dev\codex\tessera_2\tests\e2e\basic-journal-blocks.spec.ts:41:64
+           
+               Error Context: test-results\basic-journal-blocks-chose-237f4-focus-navigation-and-reload\error-context.md
+           
+               attachment #2: trace (application/zip) ─────────────────────────────────────────────────────────
+               test-results\basic-journal-blocks-chose-237f4-focus-navigation-and-reload\trace.zip
+               Usage:
+           
+                   pnpm exec playwright show-trace test-results\basic-journal-blocks-chose-237f4-focus-navigation-and-reload\trace.zip
+           
+               ────────────────────────────────────────────────────────────────────────────────────────────────
+           
+             1 failed
+               tests\e2e\basic-journal-blocks.spec.ts:1:59 › chosen height and full-width square resize edge survive editing focus navigation and reload 
+             14 passed (1.2m)
+           (!) Your Vite config uses features that are unsupported by `configLoader: 'native'`, which is planned to become the default in a future major version of Vite:
+             - import "./scripts/editor-host" without a file extension (../../vite.config.ts:3:28). Add the file extension
+           Set `VITE_CONFIG_NATIVE_IGNORE_WARNING=true` to suppress this warning.
+           (node:38284) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+           (Use `node --trace-warnings ...` to show where the warning was created)
+           (node:25332) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+           (Use `node --trace-warnings ...` to show where the warning was created)
+           
+           
+           1 !== 0
+           
+               + expected - actual
+           
+               -1
+               +0
+           
+                   at E:\dev\codex\tessera_2\tests\e2e\basic-journal-blocks.spec.ts:41:64
+               at ParityWorld.run (E:\dev\codex\tessera_2\tests\bdd\steps\journal-height-modes.steps.ts:12:9)
+
+1 hook (1 passed)
+4 scenarios (3 passed, 1 failed)
+12 steps (11 passed, 1 failed)
+1m 38.356s (1m 38.315s executing your code)
+[ELIFECYCLE] Command failed with exit code 1.

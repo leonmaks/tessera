@@ -1,0 +1,41 @@
+{
+  "status": "PASS",
+  "pathResolutionOnly": {
+    "from": "openspec/changes/unify-directional-arrow-icons/",
+    "to": "openspec/changes/archive/2026-10-16-unify-directional-arrow-icons/"
+  },
+  "reports": [
+    {
+      "report": "pre-before-child-count-repair.json",
+      "fingerprints": 31,
+      "drift": 0
+    },
+    {
+      "report": "post-before-child-count-repair.json",
+      "fingerprints": 57,
+      "drift": 0
+    },
+    {
+      "report": "pre-before-counter-layout-repair.json",
+      "fingerprints": 99,
+      "drift": 0
+    },
+    {
+      "report": "layout-repair-pre.json",
+      "fingerprints": 127,
+      "drift": 0
+    },
+    {
+      "report": "post-r6.json",
+      "fingerprints": 167,
+      "drift": 0
+    }
+  ],
+  "preservedDependencies": 8024,
+  "soleAuthorizedException": "openspec/specs/editor-ui/spec.md",
+  "canonicalExactDeltaAndOtherContentPreserved": true,
+  "finalSourceAndTestManifestsExact": true,
+  "archiveCommand": "pnpm exec openspec archive unify-directional-arrow-icons --yes --skip-specs",
+  "archiveExit": 0,
+  "selfTaskQualification": "Only3.3 archive/postclosure itself was unchecked at8/9; all implementation/test/review gates passed before archive."
+}

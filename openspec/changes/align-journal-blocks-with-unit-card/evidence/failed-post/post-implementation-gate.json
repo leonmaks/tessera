@@ -1,0 +1,188 @@
+{
+  "gateStatus": "FAIL",
+  "reviewerContext": "fresh-read-only",
+  "reviewerModel": "GPT-6 (Codex, fresh read-only frontier model family; exact serving ID unavailable)",
+  "implementationModel": "GPT-6 (Codex, frontier model family)",
+  "testFixModel": "GPT-6 (Codex, frontier model family)",
+  "changeName": "align-journal-blocks-with-unit-card",
+  "phase": "07",
+  "reviewSession": "/root/unit_card_align_post 2026-10-17T06:52:06.990Z",
+  "preconditions": [
+    "Fresh independent reviewer context; no production or test edits.",
+    "Accepted scope removes canonical journal-day basic-block selection only; event fields remain unchanged.",
+    "Actual PRE PASS, immutable source baselines and final verification evidence inspected.",
+    "All 8,287 preserved files and PRE fingerprints independently verified."
+  ],
+  "reviewedArtifacts": {
+    "AGENTS.md": "89d7cf8afbbe3541d4bb03373014855955a1717d8a89b2a483bc358a109d4201",
+    "docs/IMPLEMENTATION-ROADMAP.md": "1451f2c6a954276c709307eadce77a0a63104c7aa51a4e5e01c7739949e13531",
+    "docs/PHASE-QUALITY-GATES.md": "c8a262c4fe0f153ccfc80c01e15dc755d1c7a38c843d761599a14d1488222aa2",
+    "docs/workflow-models.md": "236481daa18004f2f7bdea7a4185f58b31c73b43439ac75abdae573645412dfb",
+    "docs/phase-control/CURRENT_PHASE.md": "164f8971dfabb763d462bdcb25bd3f9d023a275bf7777c7604dfdb92b6e28700",
+    "upstream/baseline.json": "59630cd9ee34ed05ba897a41c887c8d3f40ab08e0e33e05cb3c8e3331f44a4d8",
+    "scripts/phase-quality-gate.mjs": "15df525bed002a275eaf02124bc6958aa39619c9fe596130dc91b651d1cabe6c",
+    "openspec/specs/editor-ui/spec.md": "7f52b481185b4ed3f14babc79cdb4d2651feb250ca9784f6a6ba154e9adb2ded",
+    "openspec/specs/render-subscriptions/spec.md": "8d87839a1417ce03626fd9f670e5f9a193501ba3794ccf495500687cbde5b74f",
+    "openspec/changes/align-journal-blocks-with-unit-card/.openspec.yaml": "4c39792c289debca8ac94a151082057ea2a2931a0cf9910b40c425e493bd3ab9",
+    "openspec/changes/align-journal-blocks-with-unit-card/proposal.md": "d0920383be80df1711d1db39b6d1022a4411d47841c885baa917e00356175b3c",
+    "openspec/changes/align-journal-blocks-with-unit-card/design.md": "524f408277caa7aed36cec675c53fefc06674b9cc062de20a58d2bfb2a957bc9",
+    "openspec/changes/align-journal-blocks-with-unit-card/tasks.md": "f291a0b2b1f9528896ddd3f30e28ecb9343636e92fd227a92a1667eeb30a0668",
+    "openspec/changes/align-journal-blocks-with-unit-card/specs/editor-ui/spec.md": "540c49850a20cddf1ed03dc3b8ab1161cc58c7beec85ca0f0c35bbd4b2c9d044",
+    "apps/web/src/main.tsx": "3e25446afbac4febef49686275af0cf98d3a4a020bc7b97fecd8104eb41ea619",
+    "apps/web/src/style.css": "d2dd8711b475a371761e45ac98e8211d4f16822773563e4ed9f0efaeee409cac",
+    "apps/web/src/basic-block-view.tsx": "235e56293ae8a0fe0ebbd48ca57a34200bb648b463d12401cd50f35dd2b583e9",
+    "tests/unit/basic-block-view.test.tsx": "9b7d364bf8a23a24b7959e15c162588e64d68281a4ff32da634a4fde5d4aa13f",
+    "tests/e2e/basic-journal-blocks.spec.ts": "d89b95e7a9e393209b9e733693eb4df970d89aa24c11b207d92b90ad1bac5729",
+    "tests/bdd/features/unit-card-journal.feature": "1efb94abacf814855716f1d002ba09f3edb2b9a12f915cee3d3f6790954a5ca6",
+    "tests/bdd/steps/unit-card-journal.steps.ts": "34f7e5841ed6c416b3aad1811faab287533176d6876b6062b6eb94584b2b84b4",
+    "openspec/changes/align-journal-blocks-with-unit-card/evidence/apply-final.json": "c03aa9ed16ce5cb9d6bca86ca8e76831a98497c19df335dd5349922406d70147",
+    "openspec/changes/align-journal-blocks-with-unit-card/evidence/baseline/apps/web/src/basic-block-view.tsx": "ac72598b8d16c8a99b9da5e9b99867c5f0147d50591004cc201d29be826c8e8b",
+    "openspec/changes/align-journal-blocks-with-unit-card/evidence/baseline/apps/web/src/main.tsx": "6d4fc1e53dc97504b54df93ac52b0d64adcd9d97410cccb3a688d6ac4a587653",
+    "openspec/changes/align-journal-blocks-with-unit-card/evidence/baseline/apps/web/src/style.css": "d496e6e77b0605826deb4601cdbec5f031d5343c86a258a01f182cc6149ba196",
+    "openspec/changes/align-journal-blocks-with-unit-card/evidence/baseline/docs/phase-control/CURRENT_PHASE.md": "8cd060cc881d3706855e3323d3f65a01ddd3ca8941f6c585ba60bb107cd99f17",
+    "openspec/changes/align-journal-blocks-with-unit-card/evidence/baseline/tests/e2e/basic-journal-blocks.spec.ts": "32cb0d33a6df3f25d4825b8e1e5b68ea8818ff9de6520980a9a8d881e397d8b4",
+    "openspec/changes/align-journal-blocks-with-unit-card/evidence/baseline/tests/unit/basic-block-view.test.tsx": "f31de7fd127162c19efdd4ff6600cc1c12b9e2c92d4a9ae4c563d4f8bdf5737f",
+    "openspec/changes/align-journal-blocks-with-unit-card/evidence/bdd-final.log": "fea21ab02467d7efd14e28b5ded5ea0f6338d99aacb37381e6600411f15ddf69",
+    "openspec/changes/align-journal-blocks-with-unit-card/evidence/bdd.log": "b19ad76b4ea9efd27270b9eb23a2eb2cd0bd0ff3b47ff69394c1ece3ee95ea98",
+    "openspec/changes/align-journal-blocks-with-unit-card/evidence/browser-green.log": "5684d3ba000fbf84013949787d15d4fc608c982ddd9152c9706e719132f286eb",
+    "openspec/changes/align-journal-blocks-with-unit-card/evidence/browser-red.log": "7eee2aef4610448fac2ef37efa292f01c748bab2d54459143c7e07dcc7da1083",
+    "openspec/changes/align-journal-blocks-with-unit-card/evidence/build-desktop.log": "b8b7c3b03a588ca393b1fed358ce36afad8315ba259aa0b31a5255c7af5a42b5",
+    "openspec/changes/align-journal-blocks-with-unit-card/evidence/build-final.log": "18dc2ccb212ee1d50b6d4f0e389e2815adb8e82198acb779889040706e3d37b5",
+    "openspec/changes/align-journal-blocks-with-unit-card/evidence/check-live-desktop.mjs": "d3d6bdd79837096b5b34e437c61bb6160756e6629e5df1ec1838d5d6b1c49fa5",
+    "openspec/changes/align-journal-blocks-with-unit-card/evidence/check-preservation.mjs": "3c0368c91c625b95ee6e15229d9d1e4f69fc523b6b787560cef176b3ac5d5909",
+    "openspec/changes/align-journal-blocks-with-unit-card/evidence/live-desktop-result.json": "5d2387341c28b24e3cf5ed450e66eff3bc210fbdd8f8ae3172f7e6783879c4fe",
+    "openspec/changes/align-journal-blocks-with-unit-card/evidence/live-desktop.log": "b07ec4ce564c63d4b65dd8fa751bad681f76002690b41398a34e1b5253926f71",
+    "openspec/changes/align-journal-blocks-with-unit-card/evidence/live-unit-card-blocks.png": "8da83a544cf0c77fffc47567cbac9283d93b28c51c2fb0236100eef3bceb985f",
+    "openspec/changes/align-journal-blocks-with-unit-card/evidence/machine-pre.log": "b726c7a3a3b185c3fd2b3951a9ebc85a9c0aa2d4c8573717a7705e2a867c7fdf",
+    "openspec/changes/align-journal-blocks-with-unit-card/evidence/openspec-verify.md": "8032fb860e09581a6be04f3e2ae9382087ab50c035cefab75e68de6d1469c635",
+    "openspec/changes/align-journal-blocks-with-unit-card/evidence/parity.log": "e8f54683c4f0cf95ce06c167575c3fb21d53269cbce45f8272203e3199e11209",
+    "openspec/changes/align-journal-blocks-with-unit-card/evidence/post-review-integrity.json": "a3304bece2c20631063c730b752acd60e413f7f9122d071e1ef4a1b90cf83800",
+    "openspec/changes/align-journal-blocks-with-unit-card/evidence/post-review.md": "976aa9d1c8a4b2798b1fb73dafb14afdf63c8ff552fe1a347c82afd994788370",
+    "openspec/changes/align-journal-blocks-with-unit-card/evidence/pre-implementation-gate.json": "d6f145cb607515684881c8b7f61d3d3a892ccb6b138da4adaa863ae8c3d57ec9",
+    "openspec/changes/align-journal-blocks-with-unit-card/evidence/pre-preservation-audit.json": "ad92cd846d9b546d3544f5b0225c0f4f0d9be3ee140a379e599e351bbcde0517",
+    "openspec/changes/align-journal-blocks-with-unit-card/evidence/pre-review.md": "f83f65323199afde8ffccbb07eab0c12b63a45143e5f578cd2fc329fd844e030",
+    "openspec/changes/align-journal-blocks-with-unit-card/evidence/pre-snapshots/docs/phase-control/CURRENT_PHASE.md": "71baa606c1d9ca399c9a09d1c7bbfd930f7738d0b50281289da8ab7750de8622",
+    "openspec/changes/align-journal-blocks-with-unit-card/evidence/pre-snapshots/openspec/changes/align-journal-blocks-with-unit-card/.openspec.yaml": "4c39792c289debca8ac94a151082057ea2a2931a0cf9910b40c425e493bd3ab9",
+    "openspec/changes/align-journal-blocks-with-unit-card/evidence/pre-snapshots/openspec/changes/align-journal-blocks-with-unit-card/design.md": "524f408277caa7aed36cec675c53fefc06674b9cc062de20a58d2bfb2a957bc9",
+    "openspec/changes/align-journal-blocks-with-unit-card/evidence/pre-snapshots/openspec/changes/align-journal-blocks-with-unit-card/proposal.md": "d0920383be80df1711d1db39b6d1022a4411d47841c885baa917e00356175b3c",
+    "openspec/changes/align-journal-blocks-with-unit-card/evidence/pre-snapshots/openspec/changes/align-journal-blocks-with-unit-card/specs/editor-ui/spec.md": "540c49850a20cddf1ed03dc3b8ab1161cc58c7beec85ca0f0c35bbd4b2c9d044",
+    "openspec/changes/align-journal-blocks-with-unit-card/evidence/pre-snapshots/openspec/changes/align-journal-blocks-with-unit-card/tasks.md": "e2d65a0517bcd114e9bc3434108b72d85efdbcfcfd71832ecbfa68d0f8504d76",
+    "openspec/changes/align-journal-blocks-with-unit-card/evidence/preservation-result.json": "9a440e151ec4aea0a2df0b31fb694889f1ab29b3d77db256373eaca61e779682",
+    "openspec/changes/align-journal-blocks-with-unit-card/evidence/preserved.json": "6f01b24de4da463a9de7d1e11084c8f4418469215c24ab7f3a603d6b77c82388",
+    "openspec/changes/align-journal-blocks-with-unit-card/evidence/reference.json": "b366704aae6f7c8fca8d81569570218d348f76db444459f1d7fc4a7d1ba89fe3",
+    "openspec/changes/align-journal-blocks-with-unit-card/evidence/regressions.log": "a3d97bdf4bff0bc9511dc9638aa7583e867d95a53499bfc3f99a95228f9b3da1",
+    "openspec/changes/align-journal-blocks-with-unit-card/evidence/status-final.json": "b94d6d8236170eaee3865f661269b72836bb9ca45027dc415f12737dd1f4b463",
+    "openspec/changes/align-journal-blocks-with-unit-card/evidence/strict-all.log": "2c0f08d709c0fa99827d8f7ffc2e053bec85271c13aec1f1f9889c744b370e8b",
+    "openspec/changes/align-journal-blocks-with-unit-card/evidence/tdd.md": "be425241b99571075cddf1a7e0c37ff0968802d795799a1d1cf06b960e40ac41",
+    "openspec/changes/align-journal-blocks-with-unit-card/evidence/unit-card.html": "4b28baef256c8945c89cf7a2db6da72f408637e1d27b7195dd4bbe2b3e1df2f9",
+    "openspec/changes/align-journal-blocks-with-unit-card/evidence/unit-final.log": "5dae88175e068f5145773c9fee64c22b2a8dfa10871409180c57856c1c33c1ef",
+    "openspec/changes/align-journal-blocks-with-unit-card/evidence/unit-green.log": "e1ff2f07d9edf24e6526328553a8190ff9d3d6347ef7a43bb30830f9ec285fdc",
+    "openspec/changes/align-journal-blocks-with-unit-card/evidence/unit-red.log": "2b92d4aa4110805cec421b46627a0f2438152c1966fe4171a5acef9bdb3cc3b7",
+    "openspec/changes/align-journal-blocks-with-unit-card/evidence/verify-first.log": "4e34688a5d41e9f3d25ea2124dc348997b9956c400773c28763999f93ee719d7",
+    "openspec/changes/align-journal-blocks-with-unit-card/evidence/verify.log": "f95f82be08b17c701603cbae832d6f2884432654a568b32edcd44e7ec5b2cfbc"
+  },
+  "verification": [
+    {
+      "command": "pnpm test tests/unit/basic-block-view.test.tsx tests/unit/basic-block-presentation.test.ts",
+      "status": "PASS",
+      "evidence": "openspec/changes/align-journal-blocks-with-unit-card/evidence/unit-final.log",
+      "tests": 10,
+      "independentlyExecuted": false
+    },
+    {
+      "command": "pnpm test:e2e tests/e2e/basic-journal-blocks.spec.ts --retries=0",
+      "status": "PASS",
+      "evidence": "openspec/changes/align-journal-blocks-with-unit-card/evidence/browser-green.log",
+      "tests": 7,
+      "independentlyExecuted": false
+    },
+    {
+      "command": "pnpm test:bdd --tags @unit-card-journal",
+      "status": "PASS",
+      "evidence": "openspec/changes/align-journal-blocks-with-unit-card/evidence/bdd-final.log",
+      "tests": 1,
+      "independentlyExecuted": false
+    },
+    {
+      "command": "pnpm test:e2e tests/e2e/day-page-layout.spec.ts tests/e2e/block-content-folding.spec.ts tests/e2e/directional-arrow-icons.spec.ts tests/e2e/browser-worker.spec.ts --retries=0",
+      "status": "PASS",
+      "evidence": "openspec/changes/align-journal-blocks-with-unit-card/evidence/regressions.log",
+      "tests": 33,
+      "independentlyExecuted": false
+    },
+    {
+      "command": "pnpm test:parity",
+      "status": "PASS",
+      "evidence": "openspec/changes/align-journal-blocks-with-unit-card/evidence/parity.log",
+      "tests": 41,
+      "independentlyExecuted": false
+    },
+    {
+      "command": "pnpm verify",
+      "status": "PASS",
+      "evidence": "openspec/changes/align-journal-blocks-with-unit-card/evidence/verify.log",
+      "tests": 625,
+      "independentlyExecuted": false
+    },
+    {
+      "command": "pnpm build:desktop",
+      "status": "PASS",
+      "evidence": "openspec/changes/align-journal-blocks-with-unit-card/evidence/build-final.log",
+      "independentlyExecuted": false
+    },
+    {
+      "command": "read-only current-build actual-day Electron inspection",
+      "status": "PASS",
+      "evidence": "openspec/changes/align-journal-blocks-with-unit-card/evidence/live-desktop-result.json",
+      "independentlyExecuted": false
+    },
+    {
+      "command": "pnpm exec openspec validate --all --strict",
+      "status": "PASS",
+      "evidence": "openspec/changes/align-journal-blocks-with-unit-card/evidence/strict-all.log",
+      "tests": 32,
+      "independentlyExecuted": true
+    },
+    {
+      "command": "pnpm check:phase-gate",
+      "status": "PASS",
+      "independentlyExecuted": true,
+      "evidence": "openspec/changes/align-journal-blocks-with-unit-card/evidence/post-review.md"
+    },
+    {
+      "command": "Independent original preservation, PRE hash, planning drift and current build integrity audit",
+      "status": "PASS",
+      "independentlyExecuted": true,
+      "evidence": "openspec/changes/align-journal-blocks-with-unit-card/evidence/post-review-integrity.json"
+    }
+  ],
+  "parity": "PASS",
+  "parityQualification": "Existing pinned corpus unchanged and passing; accepted Unit Card visuals are an operator extension, not upstream UI parity.",
+  "openSpecVerify": "FAIL",
+  "openSpecVerifyReason": "Implementer verification misses the inline event-field selection/shortcut regression; its unchanged-event-fields conclusion is contradicted by source.",
+  "machineGate": "PASS",
+  "machineGateScope": "Independently executed safe audit only; actual POST must not proceed on this FAIL.",
+  "archiveAllowed": false,
+  "operationalArchiveAllowed": false,
+  "nextPhaseAllowed": false,
+  "findings": [
+    {
+      "priority": 2,
+      "title": "Preserve selection behavior for inline event fields on a day page",
+      "file": "apps/web/src/main.tsx",
+      "line": 1107,
+      "relatedLine": 1234,
+      "description": "Whole-page journalDate guards disable selected event-field CtrlShiftSpace and the existing selection bar while renderEvent(captureEvent,true) still renders selectable canonical field blocks inline on that day. Scope requires those event-field behaviors unchanged.",
+      "requiredRepair": "Guard by actual basic-day target/surface, add inline event-field regression, rerun validation and obtain fresh POST."
+    }
+  ],
+  "postconditions": [
+    "POST FAIL; one blocking P2 finding.",
+    "No production/test edits, archive, commit, sync, task/control edit or next-phase progression by reviewer.",
+    "Required targeted scoped repair and regression before a fresh review."
+  ],
+  "limitations": [
+    "UI/unit/BDD/parity/full verify/Electron logs inspected; expensive acceptance execution not repeated.",
+    "Exact serving model identifier unavailable."
+  ]
+}

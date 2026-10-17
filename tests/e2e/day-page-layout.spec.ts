@@ -8,6 +8,9 @@ import { randomUUID } from 'node:crypto';
 // 28px content boundary; and a parent block's fold chevron is a 22px control hanging in the left
 // margin strictly BEFORE its bullet. Today the document pads 58/20/90, bullets sit behind a flow
 // fold (19px) and text glyphs, so every geometry assertion below fails on the measurement.
+// TESSERA-BASIC-JOURNAL-BLOCKS (operator, 2026-10-17): journal gutter now uses Unit Card's native
+// parent marker and no bullet. The original gutter assertions below stay intact on ORDINARY pages;
+// journal no-bullet/native-parent coverage lives in basic-journal-blocks.spec.ts. Header cases stay.
 
 type GraphState = { revision: number; pages: { uuid: string; content: string; journalDate?: string }[]; blocks: { uuid: string; page: string; content: string }[] };
 
@@ -39,6 +42,18 @@ async function seedDayWithParentAndChild(request: APIRequestContext): Promise<vo
 
 const firstRow = (page: Page) => page.locator('[data-testid="block-row"]').first();
 
+async function seedOrdinaryWithParentAndChild(request: APIRequestContext): Promise<string> {
+  const title = `Ordinary gutter ${randomUUID()}`;
+  await graphCommand(request, { kind: 'page.create', title });
+  const pageUuid = (await graphSnapshot(request)).pages.find(page => page.content === title && !page.journalDate)!.uuid;
+  const parentReply = await (await request.post('/local/editor', {
+    headers: { 'Content-Type': 'application/json' },
+    data: JSON.stringify({ operationId: randomUUID(), revision: (await graphSnapshot(request)).revision, command: { kind: 'block.insert', parent: pageUuid, content: 'Родитель' } }),
+  })).json() as { focus: string };
+  await graphCommand(request, { kind: 'block.insert', parent: parentReply.focus, content: 'Ребёнок' });
+  return pageUuid;
+}
+
 test('страница дня: паддинги 28 слева и 20 с остальных сторон', async ({ page, request }) => {
   test.setTimeout(120_000);
   await seedDayWithParentAndChild(request);
@@ -65,10 +80,10 @@ test('страница дня: иконка календаря перед дат
   await expect(title.locator('svg')).toBeVisible();
 });
 
-test('страница дня: bullet верхнего блока стоит на границе 28px', async ({ page, request }) => {
+test('обычная страница: bullet верхнего блока стоит на границе 28px', async ({ page, request }) => {
   test.setTimeout(120_000);
-  await seedDayWithParentAndChild(request);
-  await page.goto(`/journal/${ISO}`);
+  const pageUuid = await seedOrdinaryWithParentAndChild(request);
+  await page.goto(`/pages/${pageUuid}`);
   await expect(page.locator('.document')).toBeVisible({ timeout: 15_000 });
 
   await expect(firstRow(page)).toBeVisible();
@@ -81,10 +96,10 @@ test('страница дня: bullet верхнего блока стоит н�
   expect(Math.abs(geometry.bulletX - (geometry.docX + 28)), 'левый край bullet = граница контента 28px').toBeLessThanOrEqual(1);
 });
 
-test('страница дня: шеврон блока — 22px и строго левее своего bullet', async ({ page, request }) => {
+test('обычная страница: шеврон блока — 22px и строго левее своего bullet', async ({ page, request }) => {
   test.setTimeout(120_000);
-  await seedDayWithParentAndChild(request);
-  await page.goto(`/journal/${ISO}`);
+  const pageUuid = await seedOrdinaryWithParentAndChild(request);
+  await page.goto(`/pages/${pageUuid}`);
   await expect(page.locator('.document')).toBeVisible({ timeout: 15_000 });
 
   const fold = firstRow(page).locator('button.fold');

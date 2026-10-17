@@ -1,0 +1,44 @@
+$ node --require ./scripts/windows-user-info-shim.cjs ./node_modules/@playwright/test/cli.js test tests/e2e/basic-journal-blocks.spec.ts --grep midpoint --retries=0
+(!) Your Vite config uses features that are unsupported by `configLoader: 'native'`, which is planned to become the default in a future major version of Vite:
+  - import "./scripts/editor-host" without a file extension (../../vite.config.ts:3:28). Add the file extension
+Set `VITE_CONFIG_NATIVE_IGNORE_WARNING=true` to suppress this warning.
+
+Running 1 test using 1 worker
+
+(node:18660) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+(Use `node --trace-warnings ...` to show where the warning was created)
+  x  1 tests\e2e\basic-journal-blocks.spec.ts:1:59 › midpoint switches the last painted text line and marker together in reading editing and zoom (9.2s)
+
+
+  1) tests\e2e\basic-journal-blocks.spec.ts:1:59 › midpoint switches the last painted text line and marker together in reading editing and zoom 
+
+    Error: expect(received).toBeGreaterThanOrEqual(expected)
+
+    Expected: >= 301
+    Received:    284.5
+
+    Call Log:
+    - Timeout 5000ms exceeded while waiting on the predicate
+
+      271 |     await dragEdge(page,id!,bottom-(await surface(page,id!).boundingBox())!.y-(await surface(page,id!).boundingBox())!.height);
+      272 |     const expected=offset>=0?target:lines[1]!;
+    > 273 |     await expect.poll(async()=>{const marker=(await toggle(page,id!).boundingBox())!;return marker.y+marker.height/2;}).toBeGreaterThanOrEqual(expected.top-zoom);
+          |                                                                                                                         ^
+      274 |     const marker=(await toggle(page,id!).boundingBox())!;expect(marker.y+marker.height/2).toBeLessThan(expected.bottom+zoom);
+      275 |     expect(marker.x-expected.right).toBeGreaterThanOrEqual(0);expect(marker.x-expected.right).toBeLessThan(8*zoom);
+      276 |     if(offset<0){
+        at E:\dev\codex\tessera_2\tests\e2e\basic-journal-blocks.spec.ts:273:121
+
+    Error Context: test-results\basic-journal-blocks-midpo-d4056-in-reading-editing-and-zoom\error-context.md
+
+    attachment #2: trace (application/zip) ─────────────────────────────────────────────────────────
+    test-results\basic-journal-blocks-midpo-d4056-in-reading-editing-and-zoom\trace.zip
+    Usage:
+
+        pnpm exec playwright show-trace test-results\basic-journal-blocks-midpo-d4056-in-reading-editing-and-zoom\trace.zip
+
+    ────────────────────────────────────────────────────────────────────────────────────────────────
+
+  1 failed
+    tests\e2e\basic-journal-blocks.spec.ts:1:59 › midpoint switches the last painted text line and marker together in reading editing and zoom 
+[ELIFECYCLE] Command failed with exit code 1.

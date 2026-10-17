@@ -1,0 +1,15 @@
+# Regression-first evidence
+- PRE reviewer and actual phase:pre PASS before source edits.
+- unit-red.log:3failures, missing visual-line behavior before implementation.
+- browser-red.log: genuine premature marker jump (expected retained third line top301, actual marker center284.5) before implementation.
+- unit-first.log:3PASS including150 randomized threshold invariants after geometry implementation.
+- typecheck-first.log:PASS.
+- browser-first.log:2PASS, midpoint read/edit zoom plus shared rule/hover/descendant behavior.
+- bdd-first.log:13PASS/2FAIL due absolute coordinates captured before shared journal scrolling. test-coordinate-diagnosis.md records root cause; source unchanged.
+- bdd-second.log:14PASS/1FAIL due one remaining x coordinate comparison. Reviewer independently diagnosed same mismatch; source unchanged.
+- bdd-final.log:PASS, wrapper requires15browser PASS/retries0/no skips. Includes wrapped text with width/font changes, mixed inline marks, repeated midpoint crossings, paint hit testing, saved heights, rich documents and graph invariance.
+- Existing two immediate-hover assertions now poll the requested delayed transition. Original assertions are frozen in baseline; no other existing assertion or tolerance weakened.
+- regressions.log:29PASS ordinary rich-content folding, layout and worker checks.
+- verify.log:144files/629testsPASS, boundaries/specs/safe gate/typecheckPASS.
+- build.log:desktop buildPASS. strict-all.log:35OpenSpec itemsPASS.
+- Live window2026-10-14 inspected via Computer Use; no content entered or altered.

@@ -1,0 +1,104 @@
+<div id="tessera-gradient-study">
+  <style>
+    #tessera-gradient-study{--tg-paper:light-dark(#fafbf8,#181d1b);--tg-text:light-dark(#344030,#dce5d9);--tg-muted:light-dark(#788473,#a1af9d);--tg-rule:light-dark(#e4e9de,#364334);--tg-blue:light-dark(#719dcc,#83b2e2);--tg-edge:light-dark(#285ab0,#8bb7f4);--tg-tint:color-mix(in srgb,var(--tg-blue) 12%,transparent);color:var(--tg-text);font-family:-apple-system-body,ui-sans-serif,-apple-system,system-ui,"Segoe UI",Helvetica,"Apple Color Emoji",Arial,sans-serif,"Segoe UI Emoji","Segoe UI Symbol";font-size:16px;line-height:1.75}
+    #tessera-gradient-study *{box-sizing:border-box}
+    #tessera-gradient-study .tg-document{background:var(--tg-paper);padding:24px 28px 32px;min-width:0}
+    #tessera-gradient-study .tg-heading{padding-bottom:18px;border-bottom:1px solid var(--tg-rule);margin-bottom:24px}
+    #tessera-gradient-study .tg-caption{font-size:12px;color:var(--tg-muted);margin-bottom:4px}
+    #tessera-gradient-study .tg-title{font-size:20px;font-weight:500;margin:0}
+    #tessera-gradient-study .tg-height{font-size:12px;font-weight:400;color:var(--tg-muted);margin:20px 0 8px}
+    #tessera-gradient-study .tg-block{position:relative;isolation:isolate;border-radius:0;padding:5px 4px;min-width:0;background:var(--tg-paper)}
+    #tessera-gradient-study .tg-block::before{content:"";position:absolute;inset:0;z-index:-1;opacity:0;transition:opacity 160ms ease;pointer-events:none}
+    #tessera-gradient-study[data-pinned=true] .tg-block::before,#tessera-gradient-study .tg-block:hover::before{opacity:1}
+    #tessera-gradient-study .tg-diagonal .tg-block::before{background:linear-gradient(220deg,var(--tg-tint) 0%,color-mix(in srgb,var(--tg-tint) 48%,transparent) 44%,transparent 88%)}
+    #tessera-gradient-study .tg-corner .tg-block::before{background:radial-gradient(ellipse farthest-corner at 100% 0%,var(--tg-tint) 0%,color-mix(in srgb,var(--tg-tint) 50%,transparent) 32%,color-mix(in srgb,var(--tg-tint) 12%,transparent) 64%,transparent 88%)}
+    #tessera-gradient-study .tg-brush .tg-block::before{background:radial-gradient(ellipse 110% 210px at 100% 0%,var(--tg-tint) 0%,color-mix(in srgb,var(--tg-tint) 48%,transparent) 42%,transparent 90%)}
+    #tessera-gradient-study .tg-line{margin:0;min-height:28px;overflow-wrap:anywhere}
+    #tessera-gradient-study .tg-line strong{font-weight:500}
+    #tessera-gradient-study .tg-edge{position:absolute;left:0;right:0;bottom:-4px;height:8px;cursor:ns-resize}
+    #tessera-gradient-study .tg-edge::before{content:"";position:absolute;left:0;right:0;bottom:3px;height:1px;background:var(--tg-rule)}
+    #tessera-gradient-study .tg-edge::after{content:"";position:absolute;left:0;right:0;bottom:3px;height:3px;background:var(--tg-edge);opacity:0;transition:opacity 160ms ease}
+    #tessera-gradient-study .tg-edge:hover::after{opacity:1;transition-delay:500ms}
+    #tessera-gradient-study .tg-group{min-width:0}
+    @media(max-width:480px){#tessera-gradient-study .tg-document{padding:20px 14px 28px}}
+    @media(prefers-reduced-motion:reduce){#tessera-gradient-study .tg-block::before,#tessera-gradient-study .tg-edge::after{transition-duration:0s}}
+  </style>
+  <div class="viz-carousel viz-dotted-background" aria-label="Градиенты подсветки блока Tessera" data-previous-label="Предыдущий градиент" data-next-label="Следующий градиент">
+    <section data-variant="Плавная диагональ" aria-label="Плавная диагональ">
+      <div class="tg-document tg-diagonal">
+        <div class="tg-heading"><div class="tg-caption">Tessera · подсветка блока</div><h2 class="tg-title">Плавная диагональ</h2><div class="tg-caption">Справа сверху → влево и вниз · на всю высоту</div></div>
+        <div class="tg-group" data-blocks></div>
+      </div>
+    </section>
+    <section data-variant="Угловое свечение" aria-label="Угловое свечение" hidden>
+      <div class="tg-document tg-corner">
+        <div class="tg-heading"><div class="tg-caption">Tessera · подсветка блока</div><h2 class="tg-title">Угловое свечение</h2><div class="tg-caption">Мягкое пятно справа сверху · расходится по дуге</div></div>
+        <div class="tg-group" data-blocks></div>
+      </div>
+    </section>
+    <section data-variant="Верхний мазок" aria-label="Верхний мазок" hidden>
+      <div class="tg-document tg-brush">
+        <div class="tg-heading"><div class="tg-caption">Tessera · подсветка блока</div><h2 class="tg-title">Верхний мазок</h2><div class="tg-caption">Короткое свечение сверху · нижняя часть остаётся чистой</div></div>
+        <div class="tg-group" data-blocks></div>
+      </div>
+    </section>
+  </div>
+  <script>
+    (()=>{
+      const root=document.getElementById('tessera-gradient-study');
+      const short=['Уточнить повестку встречи.'];
+      const medium=['Обсудили единый журнал проекта.','Встречи связаны с общей темой.','Заметки сохраняются сразу.','Протокол подготовим после встречи.','Следующий шаг — проверить интерфейс.'];
+      const long=[
+        'Обсуждение интерфейса Tessera',
+        'Начать записывать сейчас.',
+        'Разобрать заметки позже.',
+        'Сохранять текст во время работы.',
+        'Журнал объединяет события дня.',
+        'В нём есть встречи и заметки.',
+        'Планы работы связаны с задачами.',
+        'У события один постоянный UUID.',
+        'Оно может относиться к двум проектам.',
+        'В общем журнале видны все события.',
+        'В проекте — только связанные с ним.',
+        'Оба представления показывают оригинал.',
+        'Правки видны в каждом представлении.',
+        'Блок — основной элемент редактора.',
+        'Короткой заметке хватает строки.',
+        'Длинную можно растянуть по высоте.',
+        'Выбранная высота запоминается.',
+        'Подчёркивание идёт на всю ширину.',
+        'Углы подсветки остаются прямыми.',
+        'Заливка сверху немного заметнее.',
+        'Свет постепенно уходит вниз и влево.',
+        'Текст остаётся главным на странице.',
+        'Вложенные блоки раскрываются отдельно.',
+        'Строка и треугольник меняются вместе.',
+        'Протокол готовится в отдельном блоке.',
+        'Участники связаны со встречей.',
+        'Материалы доступны из проекта.',
+        'Следующее обсуждение — по результатам.',
+        'Нужно выбрать характер подсветки.',
+        'Затем проверим его в приложении.'
+      ];
+      for(const group of root.querySelectorAll('[data-blocks]')){
+        for(const [label,lines] of [['1 строка',short],['5 строк',medium],['30 строк',long]]){
+          const title=document.createElement('h3');title.className='tg-height';title.textContent=label;group.append(title);
+          const block=document.createElement('div');block.className='tg-block';block.setAttribute('aria-label',label);
+          for(const [index,text] of lines.entries()){
+            const line=document.createElement('p');line.className='tg-line';
+            if(lines===long&&index===0){const strong=document.createElement('strong');strong.textContent=text;line.append(strong);}else line.textContent=text;
+            block.append(line);
+          }
+          const edge=document.createElement('div');edge.className='tg-edge';edge.setAttribute('aria-hidden','true');block.append(edge);group.append(block);
+        }
+      }
+      const state={intensity:12,pinned:true};
+      function restore(saved){const value=saved?.modelContent;if(!value)return;if(Number.isFinite(value.intensity))state.intensity=Math.max(4,Math.min(22,value.intensity));if(typeof value.pinned==='boolean')state.pinned=value.pinned;}
+      function render(){root.style.setProperty('--tg-tint',`color-mix(in srgb,var(--tg-blue) ${state.intensity}%,transparent)`);root.dataset.pinned=String(state.pinned);}
+      function changed(){render();if(window.openai?.setWidgetState)window.openai.setWidgetState({modelContent:{intensity:state.intensity,pinned:state.pinned},privateContent:null}).catch(()=>{});}
+      restore(window.openai?.widgetState);render();
+      window.addEventListener('openai:set_globals',event=>{restore(event.detail?.globals?.widgetState);render();});
+      if(globalThis.Tweak){const tweak=new Tweak({container:root,onChange:changed});tweak.addSlider(state,'intensity',{label:'Интенсивность заливки',min:4,max:22,unit:'%'});tweak.addToggle(state,'pinned',{label:'Показывать подсветку постоянно'});}
+    })();
+  </script>
+</div>

@@ -1,0 +1,9 @@
+# Acceptance scheduling diagnosis
+
+The first full verify ran while the long Edge regression suite was active. It spawned 143 isolated file workers and timed out in six existing runtime/property/upstream tests plus a 60s query fixture hook; 617 assertions passed. Dedicated unchanged parity had already passed 41/41, and the unchanged affected property/runtime checks passed in isolation before production. No assertion/schema mismatch was reported. The first desktop interaction/check also ran during the Edge menu suite and opened foreground Electron windows, which stole keyboard focus from live caret/menu cases. This was an orchestration mistake, not grounds to edit those tests or their expected values.
+
+Stop progression and rerun acceptance sequentially: no other browser/desktop interaction while Edge regressions run; then the full exact `pnpm verify` with the supported process-only VITEST_MAX_WORKERS=2 limit (confirmed in installed Vitest). Keep existing seeds, retries=0, timeout budgets and all assertions unchanged. Preserve both original failures. No production repair is justified by resource timeouts or foreground focus interference. This root-cause analysis precedes rerunning; all final results must be current green evidence, never relabeled initial failures.
+
+The live desktop helper's first attempt failed before launch because bare Node does not resolve workspace TypeScript aliases; the actual PASS uses the existing tsx loader (`--import tsx`) with no helper source or product changes.
+
+The completed initial Edge log further identifies an output-directory collision: both Playwright configurations use test-results, and the desktop runner cleared an active Edge trace directory, producing ENOENT during case teardown. The other failure was a save-status timeout during the overloaded full Vitest run. The 67 other browser regressions passed. Sequential rerun is mandatory; do not attribute those two failures to product assertions or waive them.

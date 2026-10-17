@@ -1,0 +1,28 @@
+import { createHash } from 'node:crypto';
+import { copyFileSync, existsSync, mkdirSync, readFileSync, writeFileSync } from 'node:fs';
+import { dirname } from 'node:path';
+const active='openspec/changes/refine-basic-editing-blocks';
+const evidence=`${active}/evidence`;
+const hash=path=>createHash('sha256').update(readFileSync(path)).digest('hex');
+if(hash(`${evidence}/pre-implementation-gate.json`)!==hash(`${evidence}/pre-implementation-gate-original.json`))throw new Error('Original primary PRE no longer matches preserved original; refusing replacement');
+const audit=JSON.parse(readFileSync(`${evidence}/r1-pre-review-preservation.json`,'utf8'));
+if(audit.status!=='PASS')throw new Error('Independent preservation audit must pass');
+const frozen=['docs/phase-control/CURRENT_PHASE.md',`${active}/proposal.md`,`${active}/design.md`,`${active}/tasks.md`,`${active}/specs/editor-ui/spec.md`,'apps/web/src/main.tsx','apps/web/src/style.css','apps/web/src/basic-block-presentation.ts','apps/web/src/basic-block-view.tsx','tests/unit/basic-block-presentation.test.ts','tests/unit/basic-block-view.test.tsx','tests/e2e/basic-journal-blocks.spec.ts','tests/bdd/features/basic-journal-blocks.feature','tests/bdd/steps/basic-journal-blocks.steps.ts','tests/e2e/day-page-layout.spec.ts','openspec/specs/editor-ui/spec.md'];
+const reviewedArtifacts={};
+for(const path of frozen){const target=`${evidence}/r1-pre-review-snapshots/${path}`;if(existsSync(target))throw new Error(`Refusing to replace frozen snapshot ${target}`);mkdirSync(dirname(target),{recursive:true});copyFileSync(path,target);reviewedArtifacts[target]=hash(target);}
+for(const path of ['AGENTS.md','docs/IMPLEMENTATION-ROADMAP.md','docs/PHASE-QUALITY-GATES.md','docs/workflow-models.md','upstream/baseline.json','scripts/phase-quality-gate.mjs',`${evidence}/scope-repair-r1.md`,`${evidence}/scope-exception-r1.json`,`${evidence}/preserved-dependencies.json`,`${evidence}/day-page-layout-original.spec.ts`,`${evidence}/pre-implementation-gate-original.json`,`${evidence}/pre-review.md`,`${evidence}/machine-pre.log`,`${evidence}/post-review-candidate-start.json`,`${evidence}/r1-pre-review.md`,`${evidence}/r1-pre-review-audit.mjs`,`${evidence}/r1-pre-review-record.mjs`,`${evidence}/r1-pre-review-validation.log`,`${evidence}/r1-pre-review-phase-audit.log`,`${evidence}/r1-pre-review-preservation.json`])reviewedArtifacts[path]=hash(path);
+const report={gateStatus:'PASS',reviewerContext:'fresh-read-only',reviewerModel:'GPT-6 (Codex, fresh read-only frontier model family; exact serving identifier unavailable)',implementationModel:'GPT-6 (Codex, frontier model family)',testFixModel:'GPT-6 (Codex, frontier model family)',changeName:'refine-basic-editing-blocks',phase:'07',reviewSession:'basic-blocks-r1-pre-fresh-read-only-2026-10-17-root-basic_blocks_r1_pre',reviewedAt:new Date().toISOString(),baseCommit:'d5fa807e6acd4f8f804c4cee58ecfe2897fe7f51',supplements:`${evidence}/pre-implementation-gate-original.json`,scopeRepair:'R1',preconditions:[
+'Distinct fresh read-only supplemental R1 reviewer; honest GPT-6 Codex frontier-family identity with exact serving identifier unavailable.',
+'Active Phase07 refine-basic-editing-blocks PLANNING; original behavioral/handoff approval remains independently preserved and fingerprint-valid; archive and next phase remain false.',
+'Only newly editable existing path is tests/e2e/day-page-layout.spec.ts; first two journal tests byte-exact; last two gutter cases retarget only to isolated ordinary-page semantic fixture with all original assertions/values/tolerances/helper behavior intact.',
+'Original no-bullet/native-triangle journal exception already approved; journal browser coverage remains required; no behavior/contract widening or further production edits authorized.',
+'Complete pre-edit preservation PASS for 8168 entries; original manifest immutable; test and original copy match manifest/exception; after edit exactly 8167 other entries remain byte-exact.',
+'Nine existing production/new-test candidate hashes unchanged from independent POST-start freeze; current candidate and updated plans/control frozen in reviewer-owned snapshots.',
+'Frozen base, upstream pin, original PRE artifacts and current canonical spec unchanged; no tracked/untracked inventory omissions.',
+'Strict OpenSpec validation and safe audit independently PASS; machine pnpm phase:pre PASS required before unmodified old-test genuine RED and subsequent authorized test edit.',
+'Both layout suites without retries, full pnpm verify rerun, all other acceptance evidence, assertion-preservation proof, unchanged-production proof and fresh POST remain required; no archive/next phase authorization.'
+],reviewedArtifacts,verification:[{command:'pnpm exec openspec validate refine-basic-editing-blocks --strict',status:'PASS'},{command:'pnpm check:phase-gate',status:'PASS'},{command:`node ${evidence}/r1-pre-review-audit.mjs`,status:'PASS',manifestFiles:8168}],limitations:['Supplemental R1 planning/scope repair only; no additional production edit authorized.','No UI, parity or Electron execution claimed by this reviewer; final acceptance remains pending.','Exact serving model identifier unavailable; honest model-family identity recorded.']};
+const body=JSON.stringify(report,null,2)+'\n';
+writeFileSync(`${evidence}/r1-pre-implementation-gate.json`,body,{flag:'wx'});
+writeFileSync(`${evidence}/pre-implementation-gate.json`,body);
+console.log(JSON.stringify({gateStatus:report.gateStatus,scopeRepair:report.scopeRepair,reviewedArtifacts:Object.keys(reviewedArtifacts).length,primary:`${evidence}/pre-implementation-gate.json`,supplemental:`${evidence}/r1-pre-implementation-gate.json`}));

@@ -1,0 +1,256 @@
+$ node --require ./scripts/windows-user-info-shim.cjs ./node_modules/vitest/vitest.mjs run tests/unit/phase-quality-gate.test.ts
+
+ RUN  v5.0.4 E:/dev/codex/tessera_2
+
+ ❯ tests/unit/phase-quality-gate.test.ts (16 tests | 16 failed) 3208ms
+   ❯ phase quality gate (16)
+     × passes the locked handoff audit and reports the implementation lock 256ms
+     × rejects PRE while the repository is awaiting handoff approval 199ms
+     × rejects missing PRE evidence 199ms
+     × rejects stale fingerprints 186ms
+     × rejects a review with an empty reviewedArtifacts map 201ms
+     × fails closed when scope checking cannot read Git metadata 189ms
+     × accepts a same-model review under the single-model policy 189ms
+     × rejects review evidence below the required review tier 187ms
+     × accepts the honestly available tier-2 review class recorded in the control record 205ms
+     × still rejects a reviewer below the tier-2 floor 217ms
+     × accepts a complete independent POST checkpoint 202ms
+     × rejects files changed outside the approved scope 191ms
+     × reports MODEL_SWITCH_REQUIRED when the recorded model is below the phase tier 188ms
+     × rejects a POST report with a failed OpenSpec Verify step 191ms
+     × blocks premature next-phase advancement 200ms
+     × emits exactly one machine-readable gate status 205ms
+
+⎯⎯⎯⎯⎯⎯ Failed Tests 16 ⎯⎯⎯⎯⎯⎯⎯
+
+ FAIL  tests/unit/phase-quality-gate.test.ts > phase quality gate > passes the locked handoff audit and reports the implementation lock
+Error: Command failed: git init -q -b main
+ ❯ initGitRepo tests/unit/phase-quality-gate.test.ts:39:5
+     37|   const control = join(root, "docs/phase-control/CURRENT_PHASE.md");
+     38|   for (let attempt = 1; ; attempt += 1) {
+     39|     execFileSync("git", ["init", "-q", "-b", "main"], { cwd: root, std…
+       |     ^
+     40|     execFileSync("git", ["add", "-A"], { cwd: root, stdio: "ignore" });
+     41|     execFileSync("git", ["-c", "user.email=test@example.com", "-c", "u…
+ ❯ createFixture tests/unit/phase-quality-gate.test.ts:29:3
+ ❯ tests/unit/phase-quality-gate.test.ts:102:18
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/16]⎯
+
+ FAIL  tests/unit/phase-quality-gate.test.ts > phase quality gate > rejects PRE while the repository is awaiting handoff approval
+Error: Command failed: git init -q -b main
+ ❯ initGitRepo tests/unit/phase-quality-gate.test.ts:39:5
+     37|   const control = join(root, "docs/phase-control/CURRENT_PHASE.md");
+     38|   for (let attempt = 1; ; attempt += 1) {
+     39|     execFileSync("git", ["init", "-q", "-b", "main"], { cwd: root, std…
+       |     ^
+     40|     execFileSync("git", ["add", "-A"], { cwd: root, stdio: "ignore" });
+     41|     execFileSync("git", ["-c", "user.email=test@example.com", "-c", "u…
+ ❯ createFixture tests/unit/phase-quality-gate.test.ts:29:3
+ ❯ tests/unit/phase-quality-gate.test.ts:114:18
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[2/16]⎯
+
+ FAIL  tests/unit/phase-quality-gate.test.ts > phase quality gate > rejects missing PRE evidence
+Error: Command failed: git init -q -b main
+ ❯ initGitRepo tests/unit/phase-quality-gate.test.ts:39:5
+     37|   const control = join(root, "docs/phase-control/CURRENT_PHASE.md");
+     38|   for (let attempt = 1; ; attempt += 1) {
+     39|     execFileSync("git", ["init", "-q", "-b", "main"], { cwd: root, std…
+       |     ^
+     40|     execFileSync("git", ["add", "-A"], { cwd: root, stdio: "ignore" });
+     41|     execFileSync("git", ["-c", "user.email=test@example.com", "-c", "u…
+ ❯ createFixture tests/unit/phase-quality-gate.test.ts:29:3
+ ❯ tests/unit/phase-quality-gate.test.ts:127:18
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[3/16]⎯
+
+ FAIL  tests/unit/phase-quality-gate.test.ts > phase quality gate > rejects stale fingerprints
+Error: Command failed: git init -q -b main
+ ❯ initGitRepo tests/unit/phase-quality-gate.test.ts:39:5
+     37|   const control = join(root, "docs/phase-control/CURRENT_PHASE.md");
+     38|   for (let attempt = 1; ; attempt += 1) {
+     39|     execFileSync("git", ["init", "-q", "-b", "main"], { cwd: root, std…
+       |     ^
+     40|     execFileSync("git", ["add", "-A"], { cwd: root, stdio: "ignore" });
+     41|     execFileSync("git", ["-c", "user.email=test@example.com", "-c", "u…
+ ❯ createFixture tests/unit/phase-quality-gate.test.ts:29:3
+ ❯ tests/unit/phase-quality-gate.test.ts:138:18
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[4/16]⎯
+
+ FAIL  tests/unit/phase-quality-gate.test.ts > phase quality gate > rejects a review with an empty reviewedArtifacts map
+Error: Command failed: git init -q -b main
+ ❯ initGitRepo tests/unit/phase-quality-gate.test.ts:39:5
+     37|   const control = join(root, "docs/phase-control/CURRENT_PHASE.md");
+     38|   for (let attempt = 1; ; attempt += 1) {
+     39|     execFileSync("git", ["init", "-q", "-b", "main"], { cwd: root, std…
+       |     ^
+     40|     execFileSync("git", ["add", "-A"], { cwd: root, stdio: "ignore" });
+     41|     execFileSync("git", ["-c", "user.email=test@example.com", "-c", "u…
+ ❯ createFixture tests/unit/phase-quality-gate.test.ts:29:3
+ ❯ tests/unit/phase-quality-gate.test.ts:150:18
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[5/16]⎯
+
+ FAIL  tests/unit/phase-quality-gate.test.ts > phase quality gate > fails closed when scope checking cannot read Git metadata
+Error: Command failed: git init -q -b main
+ ❯ initGitRepo tests/unit/phase-quality-gate.test.ts:39:5
+     37|   const control = join(root, "docs/phase-control/CURRENT_PHASE.md");
+     38|   for (let attempt = 1; ; attempt += 1) {
+     39|     execFileSync("git", ["init", "-q", "-b", "main"], { cwd: root, std…
+       |     ^
+     40|     execFileSync("git", ["add", "-A"], { cwd: root, stdio: "ignore" });
+     41|     execFileSync("git", ["-c", "user.email=test@example.com", "-c", "u…
+ ❯ createFixture tests/unit/phase-quality-gate.test.ts:29:3
+ ❯ tests/unit/phase-quality-gate.test.ts:162:18
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[6/16]⎯
+
+ FAIL  tests/unit/phase-quality-gate.test.ts > phase quality gate > accepts a same-model review under the single-model policy
+Error: Command failed: git init -q -b main
+ ❯ initGitRepo tests/unit/phase-quality-gate.test.ts:39:5
+     37|   const control = join(root, "docs/phase-control/CURRENT_PHASE.md");
+     38|   for (let attempt = 1; ; attempt += 1) {
+     39|     execFileSync("git", ["init", "-q", "-b", "main"], { cwd: root, std…
+       |     ^
+     40|     execFileSync("git", ["add", "-A"], { cwd: root, stdio: "ignore" });
+     41|     execFileSync("git", ["-c", "user.email=test@example.com", "-c", "u…
+ ❯ createFixture tests/unit/phase-quality-gate.test.ts:29:3
+ ❯ tests/unit/phase-quality-gate.test.ts:176:18
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[7/16]⎯
+
+ FAIL  tests/unit/phase-quality-gate.test.ts > phase quality gate > rejects review evidence below the required review tier
+Error: Command failed: git init -q -b main
+ ❯ initGitRepo tests/unit/phase-quality-gate.test.ts:39:5
+     37|   const control = join(root, "docs/phase-control/CURRENT_PHASE.md");
+     38|   for (let attempt = 1; ; attempt += 1) {
+     39|     execFileSync("git", ["init", "-q", "-b", "main"], { cwd: root, std…
+       |     ^
+     40|     execFileSync("git", ["add", "-A"], { cwd: root, stdio: "ignore" });
+     41|     execFileSync("git", ["-c", "user.email=test@example.com", "-c", "u…
+ ❯ createFixture tests/unit/phase-quality-gate.test.ts:29:3
+ ❯ tests/unit/phase-quality-gate.test.ts:192:18
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[8/16]⎯
+
+ FAIL  tests/unit/phase-quality-gate.test.ts > phase quality gate > accepts the honestly available tier-2 review class recorded in the control record
+Error: Command failed: git init -q -b main
+ ❯ initGitRepo tests/unit/phase-quality-gate.test.ts:39:5
+     37|   const control = join(root, "docs/phase-control/CURRENT_PHASE.md");
+     38|   for (let attempt = 1; ; attempt += 1) {
+     39|     execFileSync("git", ["init", "-q", "-b", "main"], { cwd: root, std…
+       |     ^
+     40|     execFileSync("git", ["add", "-A"], { cwd: root, stdio: "ignore" });
+     41|     execFileSync("git", ["-c", "user.email=test@example.com", "-c", "u…
+ ❯ createFixture tests/unit/phase-quality-gate.test.ts:29:3
+ ❯ tests/unit/phase-quality-gate.test.ts:204:18
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[9/16]⎯
+
+ FAIL  tests/unit/phase-quality-gate.test.ts > phase quality gate > still rejects a reviewer below the tier-2 floor
+Error: Command failed: git init -q -b main
+ ❯ initGitRepo tests/unit/phase-quality-gate.test.ts:39:5
+     37|   const control = join(root, "docs/phase-control/CURRENT_PHASE.md");
+     38|   for (let attempt = 1; ; attempt += 1) {
+     39|     execFileSync("git", ["init", "-q", "-b", "main"], { cwd: root, std…
+       |     ^
+     40|     execFileSync("git", ["add", "-A"], { cwd: root, stdio: "ignore" });
+     41|     execFileSync("git", ["-c", "user.email=test@example.com", "-c", "u…
+ ❯ createFixture tests/unit/phase-quality-gate.test.ts:29:3
+ ❯ tests/unit/phase-quality-gate.test.ts:219:18
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[10/16]⎯
+
+ FAIL  tests/unit/phase-quality-gate.test.ts > phase quality gate > accepts a complete independent POST checkpoint
+Error: Command failed: git init -q -b main
+ ❯ initGitRepo tests/unit/phase-quality-gate.test.ts:39:5
+     37|   const control = join(root, "docs/phase-control/CURRENT_PHASE.md");
+     38|   for (let attempt = 1; ; attempt += 1) {
+     39|     execFileSync("git", ["init", "-q", "-b", "main"], { cwd: root, std…
+       |     ^
+     40|     execFileSync("git", ["add", "-A"], { cwd: root, stdio: "ignore" });
+     41|     execFileSync("git", ["-c", "user.email=test@example.com", "-c", "u…
+ ❯ createFixture tests/unit/phase-quality-gate.test.ts:29:3
+ ❯ tests/unit/phase-quality-gate.test.ts:233:18
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[11/16]⎯
+
+ FAIL  tests/unit/phase-quality-gate.test.ts > phase quality gate > rejects files changed outside the approved scope
+Error: Command failed: git init -q -b main
+ ❯ initGitRepo tests/unit/phase-quality-gate.test.ts:39:5
+     37|   const control = join(root, "docs/phase-control/CURRENT_PHASE.md");
+     38|   for (let attempt = 1; ; attempt += 1) {
+     39|     execFileSync("git", ["init", "-q", "-b", "main"], { cwd: root, std…
+       |     ^
+     40|     execFileSync("git", ["add", "-A"], { cwd: root, stdio: "ignore" });
+     41|     execFileSync("git", ["-c", "user.email=test@example.com", "-c", "u…
+ ❯ createFixture tests/unit/phase-quality-gate.test.ts:29:3
+ ❯ tests/unit/phase-quality-gate.test.ts:246:18
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[12/16]⎯
+
+ FAIL  tests/unit/phase-quality-gate.test.ts > phase quality gate > reports MODEL_SWITCH_REQUIRED when the recorded model is below the phase tier
+Error: Command failed: git init -q -b main
+ ❯ initGitRepo tests/unit/phase-quality-gate.test.ts:39:5
+     37|   const control = join(root, "docs/phase-control/CURRENT_PHASE.md");
+     38|   for (let attempt = 1; ; attempt += 1) {
+     39|     execFileSync("git", ["init", "-q", "-b", "main"], { cwd: root, std…
+       |     ^
+     40|     execFileSync("git", ["add", "-A"], { cwd: root, stdio: "ignore" });
+     41|     execFileSync("git", ["-c", "user.email=test@example.com", "-c", "u…
+ ❯ createFixture tests/unit/phase-quality-gate.test.ts:29:3
+ ❯ tests/unit/phase-quality-gate.test.ts:267:18
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[13/16]⎯
+
+ FAIL  tests/unit/phase-quality-gate.test.ts > phase quality gate > rejects a POST report with a failed OpenSpec Verify step
+Error: Command failed: git init -q -b main
+ ❯ initGitRepo tests/unit/phase-quality-gate.test.ts:39:5
+     37|   const control = join(root, "docs/phase-control/CURRENT_PHASE.md");
+     38|   for (let attempt = 1; ; attempt += 1) {
+     39|     execFileSync("git", ["init", "-q", "-b", "main"], { cwd: root, std…
+       |     ^
+     40|     execFileSync("git", ["add", "-A"], { cwd: root, stdio: "ignore" });
+     41|     execFileSync("git", ["-c", "user.email=test@example.com", "-c", "u…
+ ❯ createFixture tests/unit/phase-quality-gate.test.ts:29:3
+ ❯ tests/unit/phase-quality-gate.test.ts:280:18
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[14/16]⎯
+
+ FAIL  tests/unit/phase-quality-gate.test.ts > phase quality gate > blocks premature next-phase advancement
+Error: Command failed: git init -q -b main
+ ❯ initGitRepo tests/unit/phase-quality-gate.test.ts:39:5
+     37|   const control = join(root, "docs/phase-control/CURRENT_PHASE.md");
+     38|   for (let attempt = 1; ; attempt += 1) {
+     39|     execFileSync("git", ["init", "-q", "-b", "main"], { cwd: root, std…
+       |     ^
+     40|     execFileSync("git", ["add", "-A"], { cwd: root, stdio: "ignore" });
+     41|     execFileSync("git", ["-c", "user.email=test@example.com", "-c", "u…
+ ❯ createFixture tests/unit/phase-quality-gate.test.ts:29:3
+ ❯ tests/unit/phase-quality-gate.test.ts:293:18
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[15/16]⎯
+
+ FAIL  tests/unit/phase-quality-gate.test.ts > phase quality gate > emits exactly one machine-readable gate status
+Error: Command failed: git init -q -b main
+ ❯ initGitRepo tests/unit/phase-quality-gate.test.ts:39:5
+     37|   const control = join(root, "docs/phase-control/CURRENT_PHASE.md");
+     38|   for (let attempt = 1; ; attempt += 1) {
+     39|     execFileSync("git", ["init", "-q", "-b", "main"], { cwd: root, std…
+       |     ^
+     40|     execFileSync("git", ["add", "-A"], { cwd: root, stdio: "ignore" });
+     41|     execFileSync("git", ["-c", "user.email=test@example.com", "-c", "u…
+ ❯ createFixture tests/unit/phase-quality-gate.test.ts:29:3
+ ❯ tests/unit/phase-quality-gate.test.ts:306:18
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[16/16]⎯
+
+
+ Test Files  1 failed (1)
+      Tests  16 failed (16)
+   Start at  08:52:21
+   Duration  3.51s (tests 99%, import 1%)
+
+[ELIFECYCLE] Test failed. See above for more details.

@@ -1,0 +1,17 @@
+# PRE review — PASS
+
+Reviewer: GPT-6 (Codex, frontier model family; exact serving model ID unavailable). Fresh read-only review context `/root/journal_height_pre`, 2026-10-17. Reviewer did not implement or alter production, tests, planning, control, prior evidence, or baseline files. Review writes are limited to this change's own evidence.
+
+The bounded Phase 07 handoff is approved for `retain-journal-block-height-and-inline-disclosure`. No blocking findings.
+
+The operator decision is explicitly recorded: equal corners and inset blue edge in read/edit, stable remembered height through editing/navigation/reload, bottom-edge double-click line/remembered toggle, removal of journal right controls, measured pale native Unit Card disclosure after clipped visible text, natural full height and a left restore marker after the final text while editing. This replaces only the identified journal presentation behavior. Ordinary-page and inline-event behavior, semantic content commands, graph-worker authority, keyboard editing and rich-document persistence remain required regressions. Native markers are already excluded from the canonical shared SVG requirement.
+
+The plan confines mutable changes to four renderer files, one optional DOM geometry helper, three existing test files and two new BDD files. Canonical graph identity already exists in the startup path before ready rendering. Validated versioned graph-scoped preferences may store presentation values only; unavailable storage must preserve editing. No graph schema, RPC, domain authority, sync, or upstream-baseline change is required. Existing RichBlock mutation, save/rejection, focus and key handlers must stay attached to the unified frame, and the active editor must retain DOM identity through resize/disclosure/menu changes.
+
+Before implementation, observable BDD and genuine failing unit/storage/browser regressions are required. The design specifies property transition checks and browser geometry checks rather than character-count overflow approximations. Verification must demonstrate caret/editor identity, zero graph writes for presentation gestures, persistence and graph isolation, text-end placement under width/font/zoom changes, rich and very tall content, hierarchy, saves, rejected drafts, ordinary/event regressions, browser-worker integration, parity and full verification. Existing obsolete journal assertions may be replaced only as authorized by this explicit product decision; their originals are preserved. This PRE is not evidence of implementation correctness or upstream visual parity.
+
+Preservation audit verified all 8,334 frozen files with zero differences. All seven implementation/test baseline copies match their current sources. BASE_COMMIT remains `d5fa807e6acd4f8f804c4cee58ecfe2897fe7f51`; upstream remains pinned to `be800f171172c259d4dd942346e4d247a0783738`. Broad carried process-scope paths are read-only dependencies, not permission to change them.
+
+Executed: strict active OpenSpec validation PASS; `pnpm check:phase-gate` PASS; preservation audit PASS. The machine PRE transition must pass after this report is finalized before any implementation. Planning/control snapshots capture the reviewed state so ordinary task/status progress cannot silently replace review inputs. Behavioral/scope changes still require a fresh review.
+
+No commit, sync, archive or next phase is authorized. All specified exit checks, preservation verification, OpenSpec Verify, fresh POST and machine POST remain outstanding.

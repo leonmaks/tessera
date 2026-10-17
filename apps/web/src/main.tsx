@@ -1,4 +1,4 @@
-import { useEffect, useLayoutEffect, useRef, useState, useSyncExternalStore } from 'react';
+import { useEffect, useLayoutEffect, useMemo, useRef, useState, useSyncExternalStore } from 'react';
 import type { CSSProperties, FocusEvent as ReactFocusEvent, KeyboardEvent as ReactKeyboardEvent } from 'react';
 import { createRoot } from 'react-dom/client';
 import { createEditorClient } from '@tessera-ts/graph-client';
@@ -19,8 +19,10 @@ import type { SessionPayload } from './session.js';
 import { SETTINGS_KEY, decodeSettings, encodeSettings, nextZoom } from './settings.js';
 import type { AppSettings } from './settings.js';
 import { LAYOUT_KEY, decodeLayout, encodeLayout } from './layout.js';
-import { ArrowLeftIcon, ArrowRightIcon, CalendarIcon, ChevronIcon, ChevronsDownDoubleIcon, DotsIcon, MagnifierIcon, PanelLeftIcon, PanelRightIcon } from './icons.js';
+import { DirectionalArrowIcon, CalendarIcon, DotsIcon, MagnifierIcon, PanelLeftIcon, PanelRightIcon } from './icons.js';
 import { BlockContentView } from './block-content-view.js';
+import { BasicBlockView, type BasicDescendants } from './basic-block-view.js';
+import { DEFAULT_BASIC_BLOCK_STATE, readBasicBlockViews, persistBasicBlockViews, type BasicBlockState } from './basic-block-presentation.js';
 import type { ContentWriteClaim } from './block-content-folding.js';
 import { projectBlockContent, toggleContentFold, recoverRejectedContent, contentMutationKey } from './block-content-folding.js';
 import { RichReadonlyView } from './rich-readonly-view.js';
@@ -119,11 +121,13 @@ function App({ providers = {} }: { providers?: Readonly<Partial<Record<SectionId
   const stripRef = useRef<HTMLDivElement | null>(null);
   const [stripMetrics, setStripMetrics] = useState<{ unit: number; chrome: number } | null>(null);
   const [focus, setFocus] = useState<Focus>();
-  const [selected, setSelected] = useState<string[]>([]);
+  const [selectedIds, setSelected] = useState<string[]>([]);
   const [collapsed, setCollapsed] = useState<Set<string>>(() => {
     try { const value: unknown = JSON.parse(localStorage.getItem('tessera.collapsed') || '[]'); return new Set(Array.isArray(value) ? value.filter((v): v is string => typeof v === 'string') : []); } catch { return new Set(); }
   });
   const [foldedBlocks, setFoldedBlocks] = useState<Set<string>>(new Set());
+  const [basicBlockViews, setBasicBlockViews] = useState<ReadonlyMap<string, BasicBlockState>>(new Map());
+  useEffect(() => { if (ready && identity.current) persistBasicBlockViews(localStorage, identity.current.graphId, basicBlockViews); }, [ready, basicBlockViews]);
   const [maxBlock, setMaxBlock] = useState<string | undefined>();
   // refine-zoom-and-journal-pages J2: which feed entries the renderer has unfolded — pure view
   // state, default collapsed for every entry, never persisted and never a graph transaction.
@@ -269,6 +273,10 @@ function App({ providers = {} }: { providers?: Readonly<Partial<Record<SectionId
     : undefined;
   const dayUnderPageDate = dayUnderPageAddress?.journalDate;
   const page = addressedDay ?? addressedPage;
+  const selectionBlocks = frame?.snapshot.blocks ?? state.blocks;
+  const selected = useMemo(() => page?.journalDate
+    ? selectedIds.filter(uuid => capture && (uuid === capture.body || uuid === capture.minutesBody || selectionBlocks.some(block => block.uuid === uuid && block.page === capture.uuid)))
+    : selectedIds, [selectedIds, page?.journalDate, selectionBlocks, capture?.uuid, capture?.body, capture?.minutesBody]);
   const context: SectionContext = Object.freeze({ section, path, revision: state.revision, generation: routeGeneration(), ...(page ? { pageId: page.uuid } : {}), ...(focus && state.blocks.some(block => block.uuid === focus.uuid && block.page === page?.uuid) ? { blockId: focus.uuid } : {}) });
   const providerController = useRef(createSectionProviderController());
   const providerKey = JSON.stringify(context);
@@ -667,7 +675,7 @@ function App({ providers = {} }: { providers?: Readonly<Partial<Record<SectionId
   useEffect(() => {
     void (async () => {
       await client.reload();
-      try { const value = await client.workspaceIdentity(); identity.current = { graphId: value.graphId }; projectPreferences.current = readProjectJournalView(localStorage, value.graphId); }
+      try { const value = await client.workspaceIdentity(); identity.current = { graphId: value.graphId }; projectPreferences.current = readProjectJournalView(localStorage, value.graphId); setBasicBlockViews(readBasicBlockViews(localStorage, value.graphId)); }
       catch (value) { if (!/UNKNOWN_QUERY|unsupported graph capability/i.test(String(value))) setError(String(value)); }
       await applySession(); setReady(true);
     })().catch(e => setError(String(e)));
@@ -700,6 +708,8 @@ function App({ providers = {} }: { providers?: Readonly<Partial<Record<SectionId
   useEffect(() => {
     const onPointerDown = (event: PointerEvent) => {
       if (event.button !== 0 || editing.current === undefined) return;
+      // A presentation-only resize must not settle an unrelated active draft or move its caret.
+      if (event.target instanceof Element && event.target.closest('[data-basic-resize]')) return;
       if (firstPartyLink(event) || (event.target instanceof Element && event.target.closest('[data-workspace-history]'))) { event.preventDefault(); return; }
       if (composing.current || hasPendingNavigation()) return;
       const surface = document.querySelector('.rich-block[contenteditable="true"]');
@@ -1076,7 +1086,7 @@ function App({ providers = {} }: { providers?: Readonly<Partial<Record<SectionId
       const block = blocks.find(entry => entry.uuid === node.uuid)!; const count = blocks.filter(child => child.parent === block.uuid).length;
       return <div key={block.uuid} className={`block-row ${selected.includes(block.uuid) ? 'selected' : ''} ${maxBlock === block.uuid ? 'max' : ''}`} data-testid="block-row" data-uuid={block.uuid} data-depth={node.depth} style={{ paddingLeft: `${node.depth * 26}px` }}
         onDragOver={event=>{event.preventDefault();event.dataTransfer.dropEffect='move';}} onDrop={event=>{event.preventDefault();const uuid=event.dataTransfer.getData('text/tessera-block');if(uuid&&uuid!==block.uuid)command({kind:'block.move',uuids:selected.includes(uuid)?selected:[uuid],target:block.uuid,placement:event.altKey?'inside':'after'});}}>
-        <button className="fold" style={{left:`${node.depth*26-26}px`}} aria-label={collapsed.has(block.uuid) ? 'Развернуть блок' : 'Свернуть блок'} disabled={!count} onClick={() => toggle(block.uuid)}>{count ? collapsed.has(block.uuid) ? '›' : '⌄' : null}</button>
+        <button className="fold" style={{left:`${node.depth*26-26}px`}} aria-label={collapsed.has(block.uuid) ? 'Развернуть блок' : 'Свернуть блок'} disabled={!count} onClick={() => toggle(block.uuid)}>{count ? <DirectionalArrowIcon direction={collapsed.has(block.uuid) ? 'right' : 'down'} size={22} /> : null}</button>
         <button className="bullet" draggable aria-label="Выбрать блок" onDragStart={event=>event.dataTransfer.setData('text/tessera-block',block.uuid)} onClick={event=>setSelected(current=>event.ctrlKey||event.metaKey||event.shiftKey?current.includes(block.uuid)?current.filter(uuid=>uuid!==block.uuid):[...current,block.uuid]:current.length===1&&current[0]===block.uuid?[]:[block.uuid])}>•</button>
         <RichBlock captureEditor={captureEditor} folded={foldedBlocks.has(block.uuid)} onToggleContent={() => setFoldedBlocks(current => toggleContentFold(current, block.uuid))} block={block} draft={visibleDraft(block.uuid)} focus={focus} epoch={editorEpoch(block)} onDraft={draft} onCommit={commitRich} max={maxBlock === block.uuid} onActivate={caret => { endEditing(); focusBlock(block.uuid, caret); }} onToggleMax={() => setMaxBlock(current => current === block.uuid ? undefined : block.uuid)} onEndPass={() => { if (!composing.current && !hasPendingNavigation()) { endEditing(); endFocus(); } }} childCount={count} onInsertNeighbor={insertNeighbor} onRestack={restack} onEscapePass={escapeEmptyPass}/>
       </div>;
@@ -1115,8 +1125,8 @@ function App({ providers = {} }: { providers?: Readonly<Partial<Record<SectionId
     <header className="topbar">
       <div className="nav-group">
         <button className="nav-btn" aria-label="Показать/скрыть левый сайдбар" aria-expanded={sidebarVisible} title="Левый сайдбар" onClick={toggleSidebar}><PanelLeftIcon /></button>
-        <button className="nav-btn" data-workspace-history aria-label="Назад" title="Назад" onClick={() => window.history.back()}><ArrowLeftIcon /></button>
-        <button className="nav-btn" data-workspace-history aria-label="Вперёд" title="Вперёд" onClick={() => window.history.forward()}><ArrowRightIcon /></button>
+        <button className="nav-btn" data-workspace-history aria-label="Назад" title="Назад" onClick={() => window.history.back()}><DirectionalArrowIcon direction="left" /></button>
+        <button className="nav-btn" data-workspace-history aria-label="Вперёд" title="Вперёд" onClick={() => window.history.forward()}><DirectionalArrowIcon /></button>
         <button className="nav-btn" aria-label="Поиск на панели" title="Поиск" disabled={!searchAvailable} onClick={revealSearch}><MagnifierIcon /></button>
       </div>
       <div className="save" role="status">{busy || dirty || captures.current.active().length ? 'Сохранение…' : ready ? '' : 'Загрузка…'}</div>
@@ -1152,9 +1162,9 @@ function App({ providers = {} }: { providers?: Readonly<Partial<Record<SectionId
       {section === 'journal' && <div className="journal">
         <div className="section-label"><a className="section-link" href={hrefFor({ kind: 'journal-feed' })}>ЖУРНАЛ</a> <button className="today" aria-label="Открыть сегодняшний день" title="Сегодня" onClick={() => openJournal(now)}>Сегодня</button></div>
         <div className="cal-head">
-          <button aria-label="Предыдущий месяц" onClick={() => setCalOffset(o => o - 1)}>◀</button>
+          <button aria-label="Предыдущий месяц" onClick={() => setCalOffset(o => o - 1)}><DirectionalArrowIcon direction="left" /></button>
           <span aria-live="polite">{calCursor.toLocaleDateString('ru-RU', { month: 'long', year: 'numeric' })}</span>
-          <button aria-label="Следующий месяц" onClick={() => setCalOffset(o => o + 1)}>▶</button>
+          <button aria-label="Следующий месяц" onClick={() => setCalOffset(o => o + 1)}><DirectionalArrowIcon /></button>
         </div>
         {/* S11 (слово оператора: «если влезает 1 календарь — один; 2 — текущий и следующий;
             3 — предыдущий, текущий, следующий»): заголовок один на всю полосу, коробки месяцев
@@ -1227,24 +1237,24 @@ function App({ providers = {} }: { providers?: Readonly<Partial<Record<SectionId
           <span className="spacer" />
         </div>
         {selected.length > 0 && <div className="selection-bar"><span>Выбрано: {selected.length}</span><button onClick={() => command({ kind: 'block.indent', uuids: selected })}>Вложить</button><button onClick={() => command({ kind: 'block.outdent', uuids: selected })}>Поднять</button><select aria-label="Переместить на страницу" value="" onChange={e => { if (e.target.value) command({ kind: 'block.move', uuids: selected, target: e.target.value, placement: 'inside' }, () => setSelected([])); }}><option value="">На страницу…</option>{state.pages.filter(p => p.uuid !== page.uuid).map(p => <option key={p.uuid} value={p.uuid}>{p.content}</option>)}</select><button className="danger" onClick={() => command({ kind: 'block.delete', uuids: selected }, () => setSelected([]))}>Удалить</button><button onClick={() => setSelected([])}>×</button></div>}
-        <div className="block-list" aria-label="Блоки страницы">{visible.map(({ block, depth }) => <div key={block.uuid} className={`block-row ${selected.includes(block.uuid) ? 'selected' : ''} ${maxBlock === block.uuid ? 'max' : ''}`} style={{ paddingLeft: `${depth * 26}px` }} data-testid="block-row" data-uuid={block.uuid} data-depth={depth}
-          onDragOver={e => { e.preventDefault(); e.dataTransfer.dropEffect = 'move'; }} onDrop={e => { e.preventDefault(); const id = e.dataTransfer.getData('text/tessera-block'); if (id && id !== block.uuid) command({ kind: 'block.move', uuids: selected.includes(id) ? selected : [id], target: block.uuid, placement: e.altKey ? 'inside' : 'after' }); }}>
-          <button className="fold" style={{ left: `${depth * 26 - 26}px` }} aria-label={collapsed.has(block.uuid) ? 'Развернуть блок' : 'Свернуть блок'} disabled={children(block.uuid).length === 0} onClick={() => toggle(block.uuid)}>{children(block.uuid).length > 0 ? <ChevronIcon direction={collapsed.has(block.uuid) ? 'right' : 'down'} /> : null}</button>
-          <button className="bullet" draggable aria-label="Выбрать блок" title="Выбрать блок. Перетащите для перемещения; Alt — вложить." onDragStart={e => e.dataTransfer.setData('text/tessera-block', block.uuid)} onClick={e => setSelected(current => e.ctrlKey || e.metaKey || e.shiftKey ? current.includes(block.uuid) ? current.filter(id => id !== block.uuid) : [...current, block.uuid] : current.length === 1 && current[0] === block.uuid ? [] : [block.uuid])}>•</button>
-          <RichBlock captureEditor={captureEditor} folded={foldedBlocks.has(block.uuid)} onToggleContent={() => setFoldedBlocks(current => toggleContentFold(current, block.uuid))} block={block} draft={visibleDraft(block.uuid)} focus={focus} epoch={editorEpoch(block)} onDraft={draft} onCommit={commitRich} max={maxBlock === block.uuid} onActivate={caret => { endEditing(); focusBlock(block.uuid, caret); }} onToggleMax={() => setMaxBlock(current => current === block.uuid ? undefined : block.uuid)} onEndPass={() => { if (!composing.current && !hasPendingNavigation()) { endEditing(); endFocus(); } }} childCount={children(block.uuid).length} onInsertNeighbor={insertNeighbor} onRestack={restack} onEscapePass={escapeEmptyPass} />
-          {collapsed.has(block.uuid) && children(block.uuid).length > 0 && <button className="child-count" onClick={() => toggle(block.uuid)}>{children(block.uuid).length} ↳</button>}
+        <div className={`block-list${page.journalDate ? ' basic-block-list' : ''}`} aria-label="Блоки страницы">{visible.map(({ block, depth }) => <div key={block.uuid} className={`block-row ${page.journalDate ? 'basic-block-row' : ''} ${!page.journalDate && selected.includes(block.uuid) ? 'selected' : ''} ${!page.journalDate && maxBlock === block.uuid ? 'max' : ''}`} style={{ paddingLeft: `${depth * 26}px` }} data-testid="block-row" data-uuid={block.uuid} data-depth={depth}
+          onDragOver={page.journalDate ? undefined : e => { e.preventDefault(); e.dataTransfer.dropEffect = 'move'; }} onDrop={page.journalDate ? undefined : e => { e.preventDefault(); const id = e.dataTransfer.getData('text/tessera-block'); if (id && id !== block.uuid) command({ kind: 'block.move', uuids: selected.includes(id) ? selected : [id], target: block.uuid, placement: e.altKey ? 'inside' : 'after' }); }}>
+          {page.journalDate ? Array.from({ length: depth }, (_, level) => <span key={level} className="basic-level-guide" aria-hidden="true" style={{ left: `${level * 26 + 7}px` }} />) : <button className="fold" style={{ left: `${depth * 26 - 26}px` }} aria-label={collapsed.has(block.uuid) ? 'Развернуть блок' : 'Свернуть блок'} disabled={children(block.uuid).length === 0} onClick={() => toggle(block.uuid)}>{children(block.uuid).length > 0 ? <DirectionalArrowIcon direction={collapsed.has(block.uuid) ? 'right' : 'down'} size={22} /> : null}</button>}
+          {!page.journalDate && <button className="bullet" draggable aria-label="Выбрать блок" title="Выбрать блок. Перетащите для перемещения; Alt — вложить." onDragStart={e => e.dataTransfer.setData('text/tessera-block', block.uuid)} onClick={e => setSelected(current => e.ctrlKey || e.metaKey || e.shiftKey ? current.includes(block.uuid) ? current.filter(id => id !== block.uuid) : [...current, block.uuid] : current.length === 1 && current[0] === block.uuid ? [] : [block.uuid])}>•</button>}
+          <RichBlock {...(page.journalDate ? { basicDescendants: { hasChildren: children(block.uuid).length > 0, expanded: !collapsed.has(block.uuid), onToggle: () => toggle(block.uuid) }, basicView: basicBlockViews.get(block.uuid) ?? DEFAULT_BASIC_BLOCK_STATE, onBasicView: (view: BasicBlockState) => setBasicBlockViews(current => new Map(current).set(block.uuid, view)) } : {})} captureEditor={captureEditor} folded={foldedBlocks.has(block.uuid)} onToggleContent={() => setFoldedBlocks(current => toggleContentFold(current, block.uuid))} block={block} draft={visibleDraft(block.uuid)} focus={focus} epoch={editorEpoch(block)} onDraft={draft} onCommit={commitRich} max={maxBlock === block.uuid} onActivate={caret => { endEditing(); focusBlock(block.uuid, caret); }} onToggleMax={() => setMaxBlock(current => current === block.uuid ? undefined : block.uuid)} onEndPass={() => { if (!composing.current && !hasPendingNavigation()) { endEditing(); endFocus(); } }} childCount={children(block.uuid).length} onInsertNeighbor={insertNeighbor} onRestack={restack} onEscapePass={escapeEmptyPass} />
+          {!page.journalDate && collapsed.has(block.uuid) && children(block.uuid).length > 0 && <button className="child-count" style={{ marginLeft: 28 }} aria-label={`${children(block.uuid).length} ↳`} onClick={() => toggle(block.uuid)}>{children(block.uuid).length} <DirectionalArrowIcon /></button>}
         </div>)}</div>
         <button className="add-block" disabled={busy || !contextReadsReady} onClick={() => command({ kind: 'block.insert', parent: page.uuid, content: '' })}>+ Добавить блок</button>
-        <div className="hints"><kbd>Enter</kbd> новая строка внутри блока <span>·</span> <kbd>Ctrl+↵</kbd> готово <span>·</span> <kbd>Shift ↵</kbd> мягкий перенос<br />Новые блоки — кнопка «+ Добавить блок». Выделение — точка слева. Перетаскивание — перемещение.</div>
+        <div className="hints"><kbd>Enter</kbd> новая строка внутри блока <span>·</span> <kbd>Ctrl+↵</kbd> готово <span>·</span> <kbd>Shift ↵</kbd> мягкий перенос<br />Новые блоки — кнопка «+ Добавить блок».{!page.journalDate && ' Выделение — точка слева. Перетаскивание — перемещение.'}</div>
         {page.journalDate && <>{controls}{captureEvent && renderEvent(captureEvent, true)}<section data-event-date={page.journalDate}>{frame?.journal?.rows.filter(row => row.eventUuid !== capture?.uuid).map(row => <EventRow key={`${row.eventUuid}/${row.date}`} row={row}/>)}</section></>}
       </article> : route?.kind === 'journal-feed' ? <nav className="journal-feed" aria-label="Лента журнала">
         <h1 className="screen-title">Журнал</h1>
         {controls}{captureEvent && renderEvent(captureEvent, true)}
-        {feed.length > 0 && <button className="feed-toggle-all" aria-expanded={feedAllOpen} onClick={toggleFeedAll}><ChevronsDownDoubleIcon />{feedAllOpen ? 'Свернуть всё' : 'Раскрыть всё'}</button>}
+        {feed.length > 0 && <button className="feed-toggle-all" aria-expanded={feedAllOpen} onClick={toggleFeedAll}><DirectionalArrowIcon direction={feedAllOpen ? 'up' : 'down'} size={40} />{feedAllOpen ? 'Свернуть всё' : 'Раскрыть всё'}</button>}
         {feed.length === 0 && !captureEvent && !frame?.journal?.rows.length && <section className="empty"><div className="empty-mark">▧</div><h1>Место для ваших мыслей</h1><p>Создайте первую страницу слева.<br />Записывайте идеи, стройте планы и связывайте заметки.</p><p className="muted">Tessera сохраняет изменения автоматически.</p></section>}
         {[...new Set([...feed.map(day => day.date), ...(frame?.journal?.rows ?? []).filter(row => row.eventUuid !== capture?.uuid).map(row => row.date)])].sort().reverse().map(date => { const day = feed.find(entry => entry.date === date); const rows = (frame?.journal?.rows ?? []).filter(row => row.date === date && row.eventUuid !== capture?.uuid); return day ? <article className="feed-entry" key={day.uuid}>
           <div className="feed-head">
-            <button className="feed-fold" aria-expanded={feedOpen.has(day.uuid)} aria-label={`${feedOpen.has(day.uuid) ? 'Свернуть' : 'Раскрыть'} страницу за ${day.date}`} onClick={() => toggleFeedEntry(day.uuid)}><ChevronIcon direction={feedOpen.has(day.uuid) ? 'down' : 'right'} /></button>
+            <button className="feed-fold" aria-expanded={feedOpen.has(day.uuid)} aria-label={`${feedOpen.has(day.uuid) ? 'Свернуть' : 'Раскрыть'} страницу за ${day.date}`} onClick={() => toggleFeedEntry(day.uuid)}><DirectionalArrowIcon direction={feedOpen.has(day.uuid) ? 'down' : 'right'} size={22} /></button>
             <a className="feed-day" href={hrefFor({ kind: 'journal-day', date: day.date })}><CalendarIcon size={18} />{formatJournalDate(day.date, dateFormat)}</a>
             <span className="feed-count">блоков: {day.blocks}</span>
           </div>
@@ -1364,7 +1374,8 @@ function caretInsideText(surface: HTMLElement, x: number, y: number): number | u
   return undefined;
 }
 
-function RichBlock({ captureEditor, folded, onToggleContent, block, draft, focus, epoch, onDraft, onCommit, max, onActivate, onToggleMax, onEndPass, childCount, onInsertNeighbor, onRestack, onEscapePass }: {
+function RichBlock({ basicView, onBasicView, basicDescendants, captureEditor, folded, onToggleContent, block, draft, focus, epoch, onDraft, onCommit, max, onActivate, onToggleMax, onEndPass, childCount, onInsertNeighbor, onRestack, onEscapePass }: {
+  basicView?: BasicBlockState; onBasicView?: (state: BasicBlockState) => void; basicDescendants?: BasicDescendants;
   folded: boolean; onToggleContent: () => void;
   captureEditor: React.MutableRefObject<(() => { uuid: string; document: unknown }) | undefined>;
   block: Block; draft: unknown; focus: Focus | undefined; epoch: number; onDraft: (blockId: string, document: unknown) => void; onCommit: (blockId: string, document: unknown) => void; max: boolean; onActivate: (caret?: number) => void; onToggleMax: () => void; onEndPass: () => void;
@@ -1503,12 +1514,18 @@ function RichBlock({ captureEditor, folded, onToggleContent, block, draft, focus
     // document carries formatting; bare paragraphs stay on the shipped raw-text projection.
     const plainText = projectPlain(initial);
     const formattedDocument = richFormattedDocument(initial);
+    if (basicView && onBasicView) {
+      const projection = projectBlockContent(initial, plainText || block.content);
+      // Canonical paragraph separators are semantic, not browser line breaks. Render paragraphs
+      // as elements in this new presentation, including documents without inline formatting.
+      return <BasicBlockView uuid={block.uuid} projection={projection} state={basicView} {...(basicDescendants ? { descendants: basicDescendants } : {})} onChange={onBasicView} full={projection.valid ? <RichReadonlyView document={initial} /> : (plainText || block.content || ' ')} onMouseDown={e => { if (e.button !== 0) return; onActivate(caretInsideText(e.currentTarget, e.clientX, e.clientY)); }} onActivate={() => onActivate()} />;
+    }
     // add-block-structure-keys D6: ключи слотов разводят read-поверхность и панель МР по разным
     // DOM-узлам — без них React переиспользует узел панели (тот же тип div в слоте 0) под чтение,
     // и императивная высота панели с него не снимается, обрезая многострочный блок до одной строки.
     return <div className="rich-block-wrap rich-block-wrap--content-view">
       <BlockContentView key="read" uuid={block.uuid} projection={projectBlockContent(initial, plainText)} folded={folded} max={max} onToggle={onToggleContent} full={formattedDocument ? <RichReadonlyView document={formattedDocument} /> : (plainText || ' ')} onMouseDown={e => { if (e.button !== 0) return; onActivate(caretInsideText(e.currentTarget, e.clientX, e.clientY)); }} onActivate={() => onActivate()} />
-      <button key="expand" type="button" className="block-expand" aria-label={max ? 'Выйти из полноэкранного блока' : 'Развернуть блок на весь экран'} title={max ? 'Выйти из полноэкранного блока' : 'Развернуть на весь экран'} onClick={e => { e.preventDefault(); e.stopPropagation(); onToggleMax(); }}>⛶</button>
+      <button key="expand" type="button" className="block-expand" aria-label={max ? 'Выйти из полноэкранного блока' : 'Развернуть блок на весь экран'} title={max ? 'Выйти из полноэкранного блока' : 'Развернуть на весь экран'} onClick={e => { e.preventDefault(); e.stopPropagation(); onToggleMax(); }}><DirectionalArrowIcon direction={max ? 'down' : 'up'} /></button>
     </div>;
   }
   // add-editor-menu M8: уход фокуса на элемент вне блока завершает проход так же, как коммит —
@@ -1523,7 +1540,9 @@ function RichBlock({ captureEditor, folded, onToggleContent, block, draft, focus
     if (e.currentTarget.contains(e.relatedTarget)) return;
     onEndPass();
   };
-  return <div ref={mutationHost} className={menuOpen ? 'rich-block-wrap rich-block-wrap--menu' : 'rich-block-wrap'} data-max={max || undefined} onKeyDownCapture={event => {
+  const passHandlers = { onKeyDownCapture: (event: ReactKeyboardEvent<HTMLDivElement>) => {
+    // Presentation controls are outside the editable document and never create a content intention.
+    if (basicView && (!(event.target instanceof Node) || !editorRef.current?.view.dom.contains(event.target))) return;
     if (!contentMutationKey(event)) return;
     mutationIntent.current = true;
     const editor = editorRef.current; const selection = document.getSelection();
@@ -1531,26 +1550,21 @@ function RichBlock({ captureEditor, folded, onToggleContent, block, draft, focus
     const anchor = editor.view.posAtDOM(selection.anchorNode, selection.anchorOffset);
     const head = editor.view.posAtDOM(selection.focusNode, selection.focusOffset);
     if (Math.max(anchor, head) <= editor.state.doc.content.size && (editor.state.selection.anchor !== anchor || editor.state.selection.head !== head)) editor.commands.setTextSelection({ from: anchor, to: head });
-  }} onKeyDown={onPassKeys} onBlur={endPassOnOutsideBlur}>
-    {menuOpen && <div key="menu" ref={menuRef} className="rich-toolbar" role="toolbar" aria-orientation="horizontal" contentEditable={false} suppressContentEditableWarning onMouseDown={e => e.preventDefault()}>
+  }, onKeyDown: onPassKeys, onBlur: endPassOnOutsideBlur };
+  const editorMenu = menuOpen ? <div key="menu" ref={menuRef} className="rich-toolbar" role="toolbar" aria-orientation="horizontal" contentEditable={false} suppressContentEditableWarning onMouseDown={e => e.preventDefault()}>
       <button type="button" tabIndex={-1} title="Жирный" aria-label="Жирный" onClick={toolbar(ed => ed.chain().focus().toggleBold().run())}><b>B</b></button>
       <button type="button" tabIndex={-1} title="Курсив" aria-label="Курсив" onClick={toolbar(ed => ed.chain().focus().toggleItalic().run())}><i>I</i></button>
       <button type="button" tabIndex={-1} title="Заголовок 1" aria-label="Заголовок 1" onClick={toolbar(ed => ed.chain().focus().toggleHeading({ level: 1 }).run())}>H1</button>
       <button type="button" tabIndex={-1} title="Заголовок 2" aria-label="Заголовок 2" onClick={toolbar(ed => ed.chain().focus().toggleHeading({ level: 2 }).run())}>H2</button>
       <button type="button" tabIndex={-1} title="Список" aria-label="Список" onClick={toolbar(ed => ed.chain().focus().toggleBulletList().run())}>•≡</button>
       <button type="button" tabIndex={-1} title="Очистить формат" aria-label="Очистить формат" onClick={toolbar(ed => ed.chain().focus().unsetAllMarks().run())}>⌦</button>
-      <button type="button" tabIndex={-1} title={max ? 'Свернуть блок' : 'Развернуть блок на весь экран'} aria-label={max ? 'Свернуть блок' : 'Развернуть блок на весь экран'} onClick={toolbar(() => onToggleMax(), false)}>{max ? '⤢' : '⛶'}</button>
-    </div>}
-    {/*
-      The open editing pass owns its element: the epoch is deliberately absent from the key of the
-      block being edited (TESSERA-CARET-JUMPS-TO-START). A foreign commit — another tab, another
-      client, a sync apply — raises the epoch under a pass that is still open, and replacing the
-      contenteditable then both throws away the caret and restores it at the offset the pass was
-      ENTERED at. Nothing downstream of a keystroke may rebuild the surface being typed into.
-    */}
-    <RichBlockEditor key={block.uuid + ':' + (focus?.uuid === block.uuid ? 'open' : epoch)} blockId={block.uuid} document={safeRichDocument(initial, [raw, plainTextToDocument(block.content)])} focused={focus?.uuid === block.uuid} caret={focus?.offset} editorRef={editorRef}
-      onDraft={(blockId, document) => { if (mutationIntent.current) onDraft(blockId, document); }} onCommit={commit => onCommit(block.uuid, mutationIntent.current ? { ...commit.document, schema: 1 } : (passDocument.current ?? initial))} />
-  </div>;
+      {!basicView && <button type="button" tabIndex={-1} title={max ? 'Свернуть блок' : 'Развернуть блок на весь экран'} aria-label={max ? 'Свернуть блок' : 'Развернуть блок на весь экран'} onClick={toolbar(() => onToggleMax(), false)}><DirectionalArrowIcon direction={max ? 'down' : 'up'} /></button>}
+    </div> : null;
+  // Stable editor key preserves the active DOM and caret through presentation changes.
+  const editorBody = <RichBlockEditor key={block.uuid + ':' + (focus?.uuid === block.uuid ? 'open' : epoch)} blockId={block.uuid} document={safeRichDocument(initial, [raw, plainTextToDocument(block.content)])} focused={focus?.uuid === block.uuid} caret={focus?.offset} editorRef={editorRef}
+      onDraft={(blockId, document) => { if (mutationIntent.current) onDraft(blockId, document); }} onCommit={commit => onCommit(block.uuid, mutationIntent.current ? { ...commit.document, schema: 1 } : (passDocument.current ?? initial))} />;
+  if (basicView && onBasicView) return <BasicBlockView uuid={block.uuid} projection={projectBlockContent(initial, projectPlain(initial) || block.content)} state={basicView} full={<RichReadonlyView document={initial} />} {...(basicDescendants ? { descendants: basicDescendants } : {})} editing={{ content: editorBody, menu: editorMenu, host: mutationHost, handlers: passHandlers }} onChange={onBasicView} onMouseDown={() => {}} onActivate={() => {}} />;
+  return <div ref={mutationHost} className={menuOpen ? 'rich-block-wrap rich-block-wrap--menu' : 'rich-block-wrap'} data-max={max || undefined} {...passHandlers}>{editorMenu}{editorBody}</div>;
 }
 type RichDocumentType = import('@tessera-ts/domain').RichDocument;
 // add-editor-menu M14: общий фокусный контракт приложения — переключение на другое приложение

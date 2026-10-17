@@ -1,0 +1,20 @@
+import assert from 'node:assert/strict';
+import { readFileSync, writeFileSync } from 'node:fs';
+import { createHash } from 'node:crypto';
+import ts from 'typescript';
+const root='openspec/changes/refine-basic-editing-blocks/evidence';
+const hash=p=>createHash('sha256').update(readFileSync(p)).digest('hex');
+const manifest=JSON.parse(readFileSync(root+'/preserved-dependencies.json','utf8'));
+const exception=JSON.parse(readFileSync(root+'/scope-exception-r1.json','utf8'));
+assert.equal(exception.path,'tests/e2e/day-page-layout.spec.ts');
+assert.equal(hash(exception.snapshot),exception.originalSha256);assert.equal(manifest.files[exception.path],exception.originalSha256);
+const unchanged=Object.entries(manifest.files).filter(([path])=>path!==exception.path);
+for(const [path,expected] of unchanged)assert.equal(hash(path),expected,`Preserved dependency drift: ${path}`);
+const original=readFileSync(exception.snapshot,'utf8'),current=readFileSync(exception.path,'utf8');
+const first="test('страница дня: паддинги",oldThird="test('страница дня: bullet",newThird="test('обычная страница: bullet";
+assert.equal(current.slice(current.indexOf(first),current.indexOf(newThird)),original.slice(original.indexOf(first),original.indexOf(oldThird)),'First two journal tests must remain byte-exact');
+function assertions(source){const file=ts.createSourceFile('case.ts',source,ts.ScriptTarget.Latest,true);const result=[];const walk=node=>{if(ts.isExpressionStatement(node)&&/^\s*(?:await\s+)?expect\(/u.test(node.getText(file)))result.push(node.getText(file));ts.forEachChild(node,walk);};walk(file);return result;}
+assert.deepEqual(assertions(current),assertions(original),'Every original assertion and matcher/tolerance must survive verbatim');
+for(const path of ['apps/web/src/main.tsx','apps/web/src/style.css','apps/web/src/basic-block-presentation.ts','apps/web/src/basic-block-view.tsx','tests/unit/basic-block-presentation.test.ts','tests/unit/basic-block-view.test.tsx','tests/e2e/basic-journal-blocks.spec.ts','tests/bdd/features/basic-journal-blocks.feature','tests/bdd/steps/basic-journal-blocks.steps.ts'])assert.equal(hash(path),hash(root+'/r1-pre-review-snapshots/'+path),`Frozen candidate changed: ${path}`);
+const result={status:'PASS',unchangedOriginalFiles:unchanged.length,authorizedException:{path:exception.path,originalSha256:exception.originalSha256,currentSha256:hash(exception.path),originalAssertionsRetained:assertions(original).length,firstTwoJournalTests:'byte-exact'},frozenCandidatePaths:9};
+writeFileSync(root+'/preservation-r1-result.json',JSON.stringify(result,null,2));console.log(JSON.stringify(result));

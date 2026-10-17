@@ -1,0 +1,11 @@
+$ node --require ./scripts/windows-user-info-shim.cjs ./node_modules/@playwright/test/cli.js test --config playwright.electron.config.ts tests/desktop/project-journals.spec.ts --retries=0
+
+Running 3 tests using 1 worker
+
+(node:29180) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+(Use `node --trace-warnings ...` to show where the warning was created)
+  ok 1 tests\desktop\project-journals.spec.ts:12:1 › Electron close waits for held metadata acknowledgement and restart retains the same event and notes (4.3s)
+  ok 2 tests\desktop\project-journals.spec.ts:24:1 › PJ37 Electron literal project/event routes retain canonical UUIDs through reload and restart (6.7s)
+  ok 3 tests\desktop\project-journals.spec.ts:44:1 › PJ16/33 Electron close drains pending capture and restores latest text (3.6s)
+
+  3 passed (17.0s)

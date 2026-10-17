@@ -1,0 +1,7 @@
+# TDD record
+
+Before production edits: fresh revised PRE and actual phase:pre PASS. New BDD and permanent unit/property/component/browser regressions authored. Unit RED:8failed/5passed, covering two modes, derived natural editing geometry and v2 migration. Browser genuine RED: Enter on empty38px block remains38px, expected greater58px. Initial browser launch failed due environment; retained separately in red-browser-environment.log, rerun with normal browser permissions produced the behavioral RED in red-browser.log. No source edits preceded it.
+
+Legacy assertions explicitly superseded: automatic double-click while editing resolves full natural height; toggle from automatic temporary full selects fixed, not old line; temporary disclosure clears on unmount/subtree collapse as designed. Opaque keyboard presentation fixture now first fixes height, so its explicit full-editing restore control remains meaningful. Existing15test count and graph/content/geometry assertions remain intact.
+
+First BDD:3newscenarios PASS, legacy14PASS/1FAIL because one remaining active-edit toggle expected old line instead of automatic full; that expectation was corrected per approved behavior. Added hover regression exposed CSS specificity overriding fixed-stroke blue (red-stroke-hover.log): base fixed selector outranked hover selector. Scoped selector repair preserves500ms delay/160ms fade and immediate focus/drag feedback. No tolerances/seeds changed.

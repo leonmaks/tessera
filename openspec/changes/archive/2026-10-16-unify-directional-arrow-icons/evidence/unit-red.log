@@ -1,0 +1,57 @@
+$ node --require ./scripts/windows-user-info-shim.cjs ./node_modules/vitest/vitest.mjs run tests/unit/directional-arrow-icons.test.tsx
+
+ RUN  v5.0.4 E:/dev/codex/tessera_2
+
+ ❯ tests/unit/directional-arrow-icons.test.tsx (5 tests | 5 failed) 34ms
+   × uses the supplied filled path for right with rotation 0 10ms
+   × uses the supplied filled path for down with rotation 90 1ms
+   × uses the supplied filled path for left with rotation 180 1ms
+   × uses the supplied filled path for up with rotation 270 1ms
+   × universal disclosure keeps the same path and accessible semantics in both states 20ms
+
+⎯⎯⎯⎯⎯⎯⎯ Failed Tests 5 ⎯⎯⎯⎯⎯⎯⎯
+
+ FAIL  tests/unit/directional-arrow-icons.test.tsx > uses the supplied filled path for right with rotation 0
+ FAIL  tests/unit/directional-arrow-icons.test.tsx > uses the supplied filled path for down with rotation 90
+ FAIL  tests/unit/directional-arrow-icons.test.tsx > uses the supplied filled path for left with rotation 180
+ FAIL  tests/unit/directional-arrow-icons.test.tsx > uses the supplied filled path for up with rotation 270
+Error: Element type is invalid: expected a string (for built-in components) or a class/function (for composite components) but got: undefined. You likely forgot to export your component from the file it's defined in, or you might have mixed up default and named imports.
+ ❯ renderElement node_modules/.pnpm/react-dom@19.3.0_react@19.3.0/node_modules/react-dom/cjs/react-dom-server-legacy.node.development.js:6446:15
+ ❯ retryNode node_modules/.pnpm/react-dom@19.3.0_react@19.3.0/node_modules/react-dom/cjs/react-dom-server-legacy.node.development.js:6783:21
+ ❯ performWork node_modules/.pnpm/react-dom@19.3.0_react@19.3.0/node_modules/react-dom/cjs/react-dom-server-legacy.node.development.js:7919:19
+ ❯ startWork node_modules/.pnpm/react-dom@19.3.0_react@19.3.0/node_modules/react-dom/cjs/react-dom-server-legacy.node.development.js:8807:7
+ ❯ renderToStringImpl node_modules/.pnpm/react-dom@19.3.0_react@19.3.0/node_modules/react-dom/cjs/react-dom-server-legacy.node.development.js:8933:7
+ ❯ process.env.NODE_ENV.exports.renderToStaticMarkup node_modules/.pnpm/react-dom@19.3.0_react@19.3.0/node_modules/react-dom/cjs/react-dom-server-legacy.node.development.js:10426:14
+ ❯ tests/unit/directional-arrow-icons.test.tsx:9:14
+
+      7| const path = 'M0 384.662V127.338c0-17.818 21.543-26.741 34.142-14.142l…
+      8| it.each([['right',0],['down',90],['left',180],['up',270]] as const)('u…
+      9|   const html=renderToStaticMarkup(createElement(DirectionalArrowIcon,{…
+       |              ^
+     10|   expect(html).toContain(`d="${path}"`); expect(html.match(/<path /g))…
+     11|   expect(html).toContain('viewBox="0 0 192 512"');expect(html).toConta…
+ Test Files  1 failed (1)
+      Tests  5 failed (5)
+   Start at  01:02:50
+   Duration  463ms (import 39%, transform 34%, tests 22%, worker 5%)
+
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/5]⎯
+
+ FAIL  tests/unit/directional-arrow-icons.test.tsx > universal disclosure keeps the same path and accessible semantics in both states
+AssertionError: expected '<section class="universal-field" data…' to contain 'd="M0 384.662V127.338c0-17.818 21.543…'
+
+Expected: "d="M0 384.662V127.338c0-17.818 21.543-26.741 34.142-14.142l128.662 128.662c7.81 7.81 7.81 20.474 0 28.284L34.142 398.804C21.543 411.404 0 402.48 0 384.662z""
+Received: "<section class="universal-field" data-field-root="notes"><button class="field-heading" aria-label="Развернуть поле Notes" aria-expanded="false" aria-controls="field-notes"><span>›</span><strong>Notes</strong></button><div id="field-notes" hidden="">Content</div></section>"
+
+ ❯ tests/unit/directional-arrow-icons.test.tsx:18:18
+     16|   for(const expanded of [false,true]){
+     17|     const html=renderToStaticMarkup(createElement(UniversalField,{fiel…
+     18|     expect(html).toContain(`d="${path}"`);expect(html).toContain(`rota…
+       |                  ^
+     19|     expect(html).toContain(`aria-expanded="${expanded}"`);expect(html)…
+     20|   }
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[2/5]⎯
+
+[ELIFECYCLE] Test failed. See above for more details.

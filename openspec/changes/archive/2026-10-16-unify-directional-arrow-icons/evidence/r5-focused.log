@@ -1,0 +1,57 @@
+$ node --require ./scripts/windows-user-info-shim.cjs ./node_modules/@playwright/test/cli.js test tests/e2e/directional-arrow-icons.spec.ts --retries=0
+(!) Your Vite config uses features that are unsupported by `configLoader: 'native'`, which is planned to become the default in a future major version of Vite:
+  - import "./scripts/editor-host" without a file extension (../../vite.config.ts:3:28). Add the file extension
+Set `VITE_CONFIG_NATIVE_IGNORE_WARNING=true` to suppress this warning.
+
+Running 4 tests using 1 worker
+
+(node:29196) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+(Use `node --trace-warnings ...` to show where the warning was created)
+  x  1 tests\e2e\directional-arrow-icons.spec.ts:1:62 › navigation and calendar buttons use one geometry without graph mutations (5.9s)
+(node:25284) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+(Use `node --trace-warnings ...` to show where the warning was created)
+  ok 2 tests\e2e\directional-arrow-icons.spec.ts:1:62 › project tree and universal fields rotate the same SVG with keyboard disclosure (1.9s)
+  ok 3 tests\e2e\directional-arrow-icons.spec.ts:1:62 › block descendant and own-content disclosure retain their SVG and documents (2.4s)
+  ok 4 tests\e2e\directional-arrow-icons.spec.ts:1:62 › journal entry and expand-all rotate one arrow and retain legacy feed behavior (1.4s)
+
+
+  1) tests\e2e\directional-arrow-icons.spec.ts:1:62 › navigation and calendar buttons use one geometry without graph mutations 
+
+    Error: expect(locator).toBeVisible() failed
+
+    Locator: locator('.topbar')
+    Expected: visible
+    Timeout: 5000ms
+    Error: element(s) not found
+
+    Call log:
+      - Expect "toBeVisible" locator('.topbar') with timeout 5000ms
+      - waiting for locator('.topbar')
+
+
+       at ..\support\project-journal-ui.ts:74
+
+      72 |   async go(path: string) {
+      73 |     await this.page.goto(path.startsWith('/') && this.page.url().startsWith('tessera://') ? `tessera://app${path}` : path);
+    > 74 |     await expect(this.page.locator('.topbar')).toBeVisible();
+         |                                                ^
+      75 |   }
+      76 |   async follow(path: string) {
+      77 |     // A real native anchor, including the application's delegated save-before-transition.
+        at ProjectJournalDriver.go (E:\dev\codex\tessera_2\tests\support\project-journal-ui.ts:74:48)
+        at E:\dev\codex\tessera_2\tests\e2e\directional-arrow-icons.spec.ts:11:42
+
+    Error Context: test-results\directional-arrow-icons-na-49976-try-without-graph-mutations\error-context.md
+
+    attachment #2: trace (application/zip) ─────────────────────────────────────────────────────────
+    test-results\directional-arrow-icons-na-49976-try-without-graph-mutations\trace.zip
+    Usage:
+
+        pnpm exec playwright show-trace test-results\directional-arrow-icons-na-49976-try-without-graph-mutations\trace.zip
+
+    ────────────────────────────────────────────────────────────────────────────────────────────────
+
+  1 failed
+    tests\e2e\directional-arrow-icons.spec.ts:1:62 › navigation and calendar buttons use one geometry without graph mutations 
+  3 passed (16.1s)
+[ELIFECYCLE] Command failed with exit code 1.

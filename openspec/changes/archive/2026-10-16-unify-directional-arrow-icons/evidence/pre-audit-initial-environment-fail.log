@@ -1,0 +1,6 @@
+Command: pnpm check:phase-gate
+Per-process GIT_CONFIG_COUNT=1 set only core.longpaths=true and displaced inherited safe.directory.
+FAIL docs/phase-control/CURRENT_PHASE.md: scope drift could not be checked (Git metadata unavailable)
+GATE_STATUS: FAIL
+Exit: 1
+Diagnostic: child git detected dubious ownership because repository owner NVISEN differs from CodexSandboxOffline. No production, plan, fixture, baseline or gate edit was used to repair this environment issue.

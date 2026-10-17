@@ -1,0 +1,5 @@
+# Live observation
+
+Rebuilt desktop closed via normal Alt+F4 (semantic save/close gate), then launched through normal dist/desktop/main.mjs Electron entry. Unique old window1122800 replaced by new window19340274, both titled2026-10-14 · Tessera. Computer Use displayed the rebuilt application: same nested blocks and preserved manual heights, short neutral strokes centered on fixed underlines, square full-width lower rules and prior upper brush. No user text entered/changed. Window left open on2026-10-14 in reading mode. Desktop screenshot was inspected inline without resaving Computer Use payload.
+
+Read-only existing local editor API before/after refresh returned identical date/page,6blocks,revision120 and SHA256 of canonical day blocks16105c4cd9fb33f2e7700645a892f6ac3c71c8a887e87ba7292debb6bac42924. live-before.json/live-after.json contain hashes/metadata only. No content or access token was printed by the inspection script. Application build and user graph are separate from disposable browser fixture graphs.

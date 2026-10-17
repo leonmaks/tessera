@@ -1,0 +1,58 @@
+{
+  "changeName": "apply-upper-brush-block-hover",
+  "changeDir": "E:\\dev\\codex\\tessera_2\\openspec\\changes\\apply-upper-brush-block-hover",
+  "schemaName": "spec-driven",
+  "contextFiles": {
+    "proposal": [
+      "E:\\dev\\codex\\tessera_2\\openspec\\changes\\apply-upper-brush-block-hover\\proposal.md"
+    ],
+    "specs": [
+      "E:\\dev\\codex\\tessera_2\\openspec\\changes\\apply-upper-brush-block-hover\\specs\\editor-ui\\spec.md"
+    ],
+    "design": [
+      "E:\\dev\\codex\\tessera_2\\openspec\\changes\\apply-upper-brush-block-hover\\design.md"
+    ],
+    "tasks": [
+      "E:\\dev\\codex\\tessera_2\\openspec\\changes\\apply-upper-brush-block-hover\\tasks.md"
+    ]
+  },
+  "progress": {
+    "total": 4,
+    "complete": 1,
+    "remaining": 3
+  },
+  "tasks": [
+    {
+      "id": "1",
+      "description": "1.1 Obtain independent PRE and actual pnpm phase:pre; update existing browser expectations and capture RED (pnpm test:e2e tests/e2e/basic-journal-blocks.spec.ts --grep 'chosen height' --retries=0).",
+      "done": true
+    },
+    {
+      "id": "2",
+      "description": "1.2 Apply scoped CSS and inspect1/5/30line surfaces; pass existing behavior checks (pnpm test:bdd --tags @journal-line-clipping).",
+      "done": false
+    },
+    {
+      "id": "3",
+      "description": "1.3 Complete regressions/full checks (pnpm verify; pnpm test:parity; pnpm test:e2e tests/e2e/block-content-folding.spec.ts tests/e2e/day-page-layout.spec.ts tests/e2e/browser-worker.spec.ts --retries=0; pnpm exec openspec validate --all --strict; pnpm build:desktop).",
+      "done": false
+    },
+    {
+      "id": "4",
+      "description": "1.4 Complete preservation, OpenSpec Verify, independent POST and actual pnpm phase:post; refresh existing journal.",
+      "done": false
+    }
+  ],
+  "taskTrackingConfigured": true,
+  "state": "ready",
+  "instruction": "Read context files, work through pending tasks, mark complete as you go.\nPause if you hit blockers or need clarification.",
+  "context": "Product: TypeScript behavioral reimplementation of current Logseq DB-first behavior.\nLanguage: specifications and design notes may be written in Russian; identifiers and source code use English.\nRuntime: Node.js >=22.20.0, TypeScript 5.9 strict ESM, pnpm.\nArchitecture: the graph worker is the sole mutable graph authority. UI/CLI/plugins/sync use semantic commands.\nPersistence: SQLite is authoritative local persistence; search/client-op stores are rebuildable.\nIdentity: UUID is public identity; numeric SQLite ids are internal.\nUI: React renderer consumes immutable snapshots and revision-aware render deltas.\nTesting: Gherkin/Cucumber for BDD, Vitest for TDD, fast-check for invariants, Playwright for UI, differential tests against a pinned Logseq baseline.\nCompatibility: preserve observable Logseq behavior, query semantics, import/export semantics, plugin-facing contracts, and sync ordering. Do not transliterate upstream source.\nLegal/clean-room: source may be studied to specify behavior, but implementation must be independently authored.\n",
+  "operationGuidance": [
+    "Never bypass a failing compatibility test with a hardcoded fixture-only path.",
+    "Run the narrowest tests after each red/green cycle, then run pnpm verify before completion."
+  ],
+  "root": {
+    "path": "E:\\dev\\codex\\tessera_2",
+    "source": "nearest"
+  }
+}

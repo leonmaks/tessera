@@ -1,0 +1,9 @@
+# Bounded closure protocol
+
+Task3.3 includes OpenSpec Verify, fresh POST and actual machinePOST itself. It cannot honestly be checked before that actual gate, while phase policy requires implementation verification before POST. Distinguish the two states explicitly:
+
+1. After every implementation/test prerequisite (including R1) passes, OpenSpec Verify checks all requirements, scenarios, design, source patterns and all checklist items. Its technical implementation/behavior result may PASS while task completeness is honestly8/9 with only self-referential processclosure3.3 pending. This is not full task completion or archive readiness. The advisory report lists that procedural blocker.
+2. Fresh read-only POST may issue technical eligibility with openSpecVerify PASS referring explicitly to this completed behavioral verification, separate pendingTask3.3/closureStatus, and operationalArchiveAllowed false. The machine gate's required archiveAllowed=true is technical POST eligibility only; it does not override operational control or openspec/config.yaml's committed-fixture/evidence archive prerequisite. No archive is performed.
+3. Run actual pnpm phase:post. Only after its PASS may task3.3 be checked and final OpenSpec task-completeness verification recorded as9/9. Preserve the pre-POST report. A distinct fresh read-only closure audit then checks the actual gate, unchanged candidate, final tasks/report and preservation. Any failure still stops progression.
+
+This is a process distinction for the existing self-reference, not a bypass, an unperformed-check PASS, a source/test scope change, a claim of initial failures passing, or permission to enter another phase. NEXT_PHASE_ALLOWED and operational ARCHIVE_ALLOWED remain false. Implementation is not reported complete to the user until this protocol finishes.

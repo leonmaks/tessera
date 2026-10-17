@@ -1,0 +1,1 @@
+Operator selected short stroke and automatic/fixed semantics on 2026-10-17. Old PRE is historical and superseded. No prior production/test edits. Baseline copies preserve old assertions. Scope includes CSS/component tests for explicitly authorized presentation repair.
