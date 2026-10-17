@@ -1,0 +1,147 @@
+{
+  "gateStatus": "PASS",
+  "reviewerContext": "fresh-read-only",
+  "reviewerModel": "GPT-6 (Codex, fresh read-only frontier model family; exact serving identifier unavailable)",
+  "implementationModel": "GPT-6 (Codex, frontier model family)",
+  "changeName": "refine-editor-menu-surface",
+  "phase": "07",
+  "reviewSession": "2026-10-17-/root/mr_followup_post",
+  "reviewedArtifacts": {
+    "AGENTS.md": "89d7cf8afbbe3541d4bb03373014855955a1717d8a89b2a483bc358a109d4201",
+    "docs/IMPLEMENTATION-ROADMAP.md": "1451f2c6a954276c709307eadce77a0a63104c7aa51a4e5e01c7739949e13531",
+    "docs/PHASE-QUALITY-GATES.md": "c8a262c4fe0f153ccfc80c01e15dc755d1c7a38c843d761599a14d1488222aa2",
+    "docs/workflow-models.md": "236481daa18004f2f7bdea7a4185f58b31c73b43439ac75abdae573645412dfb",
+    "upstream/baseline.json": "59630cd9ee34ed05ba897a41c887c8d3f40ab08e0e33e05cb3c8e3331f44a4d8",
+    "openspec/specs/editor-ui/spec.md": "7f52b481185b4ed3f14babc79cdb4d2651feb250ca9784f6a6ba154e9adb2ded",
+    "openspec/specs/tasks-journals/spec.md": "06502543d664ab19d2584eb1208c5934f52dd4ee5d5b16bd4076a28f1cc7679c",
+    "package.json": "53c1094f8975addb99a02fde922060d2d50f6b422e88100d9405c7ffc56af788",
+    "scripts/phase-quality-gate.mjs": "15df525bed002a275eaf02124bc6958aa39619c9fe596130dc91b651d1cabe6c",
+    "apps/web/src/style.css": "acf13b5378552a75ca50baeed9f1a6261b9704f872ffb9e38a5cbe587b6d6f97",
+    "apps/web/src/basic-block-view.tsx": "a773c94f22d244b13b8416b192c9d287521a967db1602a956abac39c4e960f29",
+    "tests/e2e/editor-menu.spec.ts": "c318d1069de95eeed6b993fd1356f2f36cf5eb372675ffc48b3bec63de5b1a2a",
+    "tests/e2e/basic-journal-blocks.spec.ts": "786d4f619569e7af044065bdd8c4be2e19552b737cf8d794b2d8eb59b43839e0",
+    "tests/bdd/features/editor-menu-surface.feature": "45ac2fc0f0d3a2020b261efcb2000e08867d8fdc90054398abb628f606f426b6",
+    "tests/bdd/steps/editor-menu-surface.steps.ts": "41efb7a7db6129cc60d682709e50743b23cd7b908918fb1329b89a84094e71b6",
+    "openspec/changes/refine-editor-menu-surface/evidence/pre-implementation-gate.json": "6f69e28c60d64cdee958005fe545ee9fc86f93e16afc1801f19db96cc2ab98e9",
+    "openspec/changes/refine-editor-menu-surface/evidence/checkpoint-1/post-implementation-gate.json": "6de369a6f9d46575bfba1ecea9fc5fb8ed0031296afa72e898dd9a6840ddc4d1",
+    "openspec/changes/refine-editor-menu-surface/evidence/checkpoint-1/machine-post.log": "577ba44829b141cbf9de13406696fed739e339be12a2ef921cbe08ab9db24a01",
+    "openspec/changes/refine-editor-menu-surface/evidence/followup-machine-pre.log": "b726c7a3a3b185c3fd2b3951a9ebc85a9c0aa2d4c8573717a7705e2a867c7fdf",
+    "openspec/changes/refine-editor-menu-surface/evidence/followup-typecheck-before-css.log": "d66548006c5c7c54f315f252a8864713f539323f6c6187c23bb7db83274361fa",
+    "openspec/changes/refine-editor-menu-surface/evidence/followup-browser-red.log": "fb32437a91e5cc9ee16277b618a09158222651869833e2d47368803d1877ad7d",
+    "openspec/changes/refine-editor-menu-surface/evidence/followup-browser-green.log": "08355f4cf8d9c00bfe2ab615c12fb97d46deed4829cc0c7d5ee296374c50a5e3",
+    "openspec/changes/refine-editor-menu-surface/evidence/followup-browser-sandbox-launch-failure.log": "95b0f1e279373b534b9675af58a4275fbeb9196cf7d60c61f5635440ee1931a1",
+    "openspec/changes/refine-editor-menu-surface/evidence/followup-tdd.md": "a4b047eaf7c8ba0251b1f4ab43bd84bee7ff317b5e50aef9418705fa0784437a",
+    "openspec/changes/refine-editor-menu-surface/evidence/followup-regressions.log": "1c9968d8a27d084997b7fe92b94b3015b02022803326006c9a9b9a5182296c32",
+    "openspec/changes/refine-editor-menu-surface/evidence/followup-bdd.log": "d1e03af386aa81a9e7c2a5b881a7fe0a8b9d8352a78621009b82e287694cb100",
+    "openspec/changes/refine-editor-menu-surface/evidence/bdd-ordinary.log": "6a08f6fe2dc88c969e6228038c8db0dedd3bb1f38389e426b02bd1eaa5d71024",
+    "openspec/changes/refine-editor-menu-surface/evidence/bdd-journal.log": "8aaff3b4c4d5e129cac96ae03c27b0b682e5345528a2272fa5629acefd52ca21",
+    "openspec/changes/refine-editor-menu-surface/evidence/followup-bdd-descendants.log": "394cab6c14c81a8fabfaf474f4dc6eb143c9477beb12c34bc935bb9181cb2558",
+    "openspec/changes/refine-editor-menu-surface/evidence/followup-verify.log": "4166c32c998d372c405c8227d4baa3451026f034bfa5c1a60b88f58f92c4b0b3",
+    "openspec/changes/refine-editor-menu-surface/evidence/followup-environment-analysis.md": "deedd5068062337463cbb241f361e71b7db712225ac5f7af97fd65434771b44e",
+    "openspec/changes/refine-editor-menu-surface/evidence/followup-environment-recheck.log": "abe6d2d03ea5a257ee48faf44b8fc42d59fc6db055e36126a55162c2079c9999",
+    "openspec/changes/refine-editor-menu-surface/evidence/followup-verify-final.log": "57fc9cfa17543e5cf1acc88fad53800847f7c1f9830604b94be8105e4539ccb2",
+    "openspec/changes/refine-editor-menu-surface/evidence/followup-parity.log": "cf86bd2add94a009d7abd82366c08cd35cd219a294c8f18ed9c8c65b0e2c02d8",
+    "openspec/changes/refine-editor-menu-surface/evidence/followup-openspec-all.log": "c9ce07377bc2901d66b885fa95112f1b912debd9ce1629ff3fa0c0bebb568e54",
+    "openspec/changes/refine-editor-menu-surface/evidence/followup-build.log": "6f39dcd4834acde1cf91c0a0a32e0a2c3dfa985579f99af1c53d497db34f91d4",
+    "openspec/changes/refine-editor-menu-surface/evidence/followup-diff-check.log": "1a0d0ceeb4494e495004f21873ff1a3768f4e63986a6ab09c0b1f54cdc5e1310",
+    "openspec/changes/refine-editor-menu-surface/evidence/followup-safe-audit.log": "4b6a032a9ff1d4a82ebbd2608e1bc96ad428509b27989ee092a4b24899496849",
+    "openspec/changes/refine-editor-menu-surface/evidence/followup-post-review-audit.log": "4b6a032a9ff1d4a82ebbd2608e1bc96ad428509b27989ee092a4b24899496849",
+    "openspec/changes/refine-editor-menu-surface/evidence/followup-post-review.md": "62b1fa94bc24c36fbc4831dcff508504fb671550f3bdb7a8dba157d1d4826b68",
+    "openspec/changes/refine-editor-menu-surface/evidence/browser/descendants-hidden-down.png": "1afbd0d127fe8451421977db02132b87779af1b9ecb3b04000564ed134024058",
+    "openspec/changes/refine-editor-menu-surface/evidence/browser/descendants-visible-up.png": "7a7f0406d45769a8b4836a0c4af9b21451a83b091ff14bbd70262d067a38c9f5",
+    "openspec/changes/refine-editor-menu-surface/evidence/browser/descendants-editing-up.png": "e2ced649784360afafab8ee79fdfe0e344ab345803283f92c62eda56e2fe80ec",
+    "openspec/changes/refine-editor-menu-surface/evidence/followup-post-review-snapshots/docs/phase-control/CURRENT_PHASE.md": "a47a202cac9335a3a9e27b10185e7b3a846cc831fb5baaad6784342877b52a83",
+    "openspec/changes/refine-editor-menu-surface/evidence/followup-post-review-snapshots/openspec/changes/refine-editor-menu-surface/.openspec.yaml": "4c39792c289debca8ac94a151082057ea2a2931a0cf9910b40c425e493bd3ab9",
+    "openspec/changes/refine-editor-menu-surface/evidence/followup-post-review-snapshots/openspec/changes/refine-editor-menu-surface/proposal.md": "8faf92c237caf057c175fa29fda5d0f763e8c62e225f24dc04556ab3a625d21a",
+    "openspec/changes/refine-editor-menu-surface/evidence/followup-post-review-snapshots/openspec/changes/refine-editor-menu-surface/design.md": "85254b310415d071bc76f8c94e24de0306e0857ecac37759538c5027e7c7b0ab",
+    "openspec/changes/refine-editor-menu-surface/evidence/followup-post-review-snapshots/openspec/changes/refine-editor-menu-surface/tasks.md": "e468ccbf02f31d7ee368817b4cd2e9e8ad9b9509878b3909c833bae67d1efd4c",
+    "openspec/changes/refine-editor-menu-surface/evidence/followup-post-review-snapshots/openspec/changes/refine-editor-menu-surface/specs/editor-ui/spec.md": "11f3cd17af0d98ec00638dfd413c628e95b5c29da5fd5db76aad7b781d1ab9fe",
+    "openspec/changes/refine-editor-menu-surface/evidence/followup-post-review-snapshots/openspec/changes/refine-editor-menu-surface/evidence/followup-openspec-verify.md": "63e2036ebd6949eebb87c24c439da08bbd86623ba4046a954f5928ceb8172a1e"
+  },
+  "preconditions": [
+    "Active phase07 follow-up scope, unchanged frozen baseline, explicit product decisions and honest model roles inspected.",
+    "Fresh PRE and actual machine PRE PASS precede genuine behavioral RED and minimal stylesheet delta.",
+    "Source/tests frozen; this context writes only reviewer-owned evidence and canonical POST.",
+    "Current verification, qualified parity, OpenSpec Verify and independent safe audit PASS; original environmental failures remain preserved."
+  ],
+  "verification": [
+    {
+      "evidence": "openspec/changes/refine-editor-menu-surface/evidence/followup-typecheck-before-css.log",
+      "command": "pnpm typecheck (before CSS)",
+      "status": "PASS",
+      "result": "PASS"
+    },
+    {
+      "evidence": "openspec/changes/refine-editor-menu-surface/evidence/followup-browser-green.log",
+      "command": "pnpm test:e2e tests/e2e/editor-menu.spec.ts tests/e2e/basic-journal-blocks.spec.ts --retries=0 --grep \"the open menu spans|MR surface:|native descendant triangles\"",
+      "status": "PASS",
+      "result": "3 passed"
+    },
+    {
+      "evidence": "openspec/changes/refine-editor-menu-surface/evidence/followup-regressions.log",
+      "command": "pnpm test:e2e tests/e2e/editor-menu.spec.ts tests/e2e/basic-journal-blocks.spec.ts tests/e2e/journal-height-modes.spec.ts tests/e2e/browser-worker.spec.ts --retries=0",
+      "status": "PASS",
+      "result": "46 passed"
+    },
+    {
+      "evidence": "openspec/changes/refine-editor-menu-surface/evidence/followup-bdd.log",
+      "command": "pnpm test:bdd --tags @editor-menu-surface",
+      "status": "PASS",
+      "result": "3 scenarios,9 steps passed"
+    },
+    {
+      "evidence": "openspec/changes/refine-editor-menu-surface/evidence/followup-verify-final.log",
+      "command": "pnpm verify (process PATH adds installed Git usr/bin; VITEST_MAX_WORKERS=2)",
+      "status": "PASS",
+      "result": "144 files631 tests PASS; boundaries/specs/audit/typecheck PASS"
+    },
+    {
+      "evidence": "openspec/changes/refine-editor-menu-surface/evidence/followup-parity.log",
+      "command": "pnpm test:parity (same process environment)",
+      "status": "PASS",
+      "result": "21 files41 tests PASS; test-double/compatible:false provenance retained"
+    },
+    {
+      "evidence": "openspec/changes/refine-editor-menu-surface/evidence/followup-openspec-all.log",
+      "command": "pnpm exec openspec validate --all --strict",
+      "status": "PASS",
+      "result": "39 passed,0 failed"
+    },
+    {
+      "evidence": "openspec/changes/refine-editor-menu-surface/evidence/followup-build.log",
+      "command": "pnpm build:desktop",
+      "status": "PASS",
+      "result": "Local build PASS"
+    },
+    {
+      "evidence": "openspec/changes/refine-editor-menu-surface/evidence/followup-diff-check.log",
+      "command": "git diff --check (scoped CRLF-aware source check)",
+      "status": "PASS",
+      "result": "PASS; line-ending warnings only"
+    },
+    {
+      "evidence": "openspec/changes/refine-editor-menu-surface/evidence/followup-post-review-audit.log",
+      "command": "pnpm check:phase-gate (independent reviewer; Git longpaths=true/fsmonitor=false)",
+      "status": "PASS",
+      "result": "GATE_STATUS: PASS"
+    }
+  ],
+  "openSpecVerify": "PASS",
+  "machineGate": "PASS",
+  "parity": "PASS",
+  "archiveAllowed": true,
+  "nextPhaseAllowed": false,
+  "postconditions": [
+    "Exact menu rule color and one-pixel thickness are verified in ordinary/nested journal real editors; prior sage surface/flush top/sticky/height/focus contracts remain green.",
+    "One decorative descendant triangle rotates down hidden/up revealed at all journal depths, preserving native accessible pointer/keyboard behavior, leaf absence, editor identity and graph snapshot.",
+    "Production changes are CSS-only inside approved scope; no authority, UUID, persistence, runtime or architecture changes.",
+    "No unresolved required failure. Initial missing-shell and property-timeout failures are preserved with process-only environment repair and fresh complete verify PASS; no expected value, timeout, fixture, seed or baseline was changed.",
+    "Parity PASS is qualified harness/provenance evidence, not upstream execution or upstream visual equality for operator-designed styles.",
+    "Actual machine POST remains parent final transition; immutable snapshots record task8 pending. Archive eligibility grants no archive/sync/commit/push/next-phase authorization."
+  ],
+  "findings": [],
+  "resolvedFindings": [
+    "Inadmissible PLAN control status repaired to PLANNING before fresh PRE; original failure retained.",
+    "Initial verify environment lacked installed Git shell on PATH and overloaded unchanged property timeouts. Process-local PATH plus lower concurrency restored full unchanged suite; original failure and independent diagnosis retained."
+  ]
+}

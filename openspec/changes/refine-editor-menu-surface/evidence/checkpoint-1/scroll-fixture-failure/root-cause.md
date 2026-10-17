@@ -1,0 +1,3 @@
+# Test scroll coordinate repair
+The first full regression invocation passed45 cases and failed the new nested-journal sticky assertion. Isolated focused execution passed. Earlier cases populated the same date, so activating the nested block had already scrolled the main pane. The fixture set scrollTop to viewport-space w.y+200, discarding the current content-space offset and moving the target back below the pane top (observed delta644px).
+Repair only the fixture conversion: add current scrollTop plus block viewport top minus pane viewport top plus200. Keep identical zero-offset sticky assertion, exact colors/border, height, focus and graph checks. No source change, timeout/tolerance alteration or baseline/fixture-content deletion. Original log/context/trace retained.

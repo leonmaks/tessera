@@ -30,7 +30,8 @@ export type EditorCommand = z.infer<typeof editorCommandSchema>;
 export const editorSnapshotSchema = z.strictObject({
   revision: z.number().int().nonnegative(),
   pages: z.array(z.strictObject({ uuid, kind: z.literal('page'), content, journalDate: z.string().regex(/^\d{4}-\d{2}-\d{2}$/).optional() })),
-  blocks: z.array(z.strictObject({ uuid, kind: z.literal('block'), content, parent: uuid, page: uuid, order: z.string(), "document": editorDocumentSchema.optional() })),
+  blocks: z.array(z.strictObject({ uuid, kind: z.literal('block'), content, parent: uuid, page: uuid, order: z.string(), "document": editorDocumentSchema.optional(),
+    createdAt: z.number().int().nonnegative().optional(), updatedAt: z.number().int().nonnegative().optional() })),
   canUndo: z.boolean(), canRedo: z.boolean()
 });
 export type EditorSnapshot = z.infer<typeof editorSnapshotSchema>;

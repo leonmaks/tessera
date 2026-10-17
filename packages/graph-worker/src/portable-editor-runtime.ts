@@ -65,7 +65,13 @@ export function createPortableEditorRuntime(ports: { graph: GraphDatabase; uuid:
       const journalDate = dates.get(page.uuid);
       return journalDate === undefined ? page : { ...page, journalDate };
     });
-    return editorSnapshotSchema.parse({ revision: db.revision, pages, blocks: state.blocks(), ...outliner.history() });
+    const times = new Map((await db.entityTimestamps()).map(value => [value.uuid as string, value]));
+    const blocks = state.blocks().map(block => {
+      const metadata = times.get(block.uuid);
+      if (!metadata) throw new Error('BLOCK_TIMESTAMPS_MISSING');
+      return { ...block, createdAt: metadata.createdAt, updatedAt: metadata.updatedAt };
+    });
+    return editorSnapshotSchema.parse({ revision: db.revision, pages, blocks, ...outliner.history() });
   }
   feature = createProjectJournalRuntime({ graph: db, outliner, uuid, fingerprint: ports.fingerprint, snapshot, setOperationId: id => { operationId = id; } });
   return {

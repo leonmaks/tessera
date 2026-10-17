@@ -1,0 +1,131 @@
+$ node --require ./scripts/windows-user-info-shim.cjs ./node_modules/@playwright/test/cli.js test tests/e2e/editor-menu.spec.ts tests/e2e/basic-journal-blocks.spec.ts --retries=0 --grep 'the open menu spans|MR surface:|native descendant triangles'
+(!) Your Vite config uses features that are unsupported by `configLoader: 'native'`, which is planned to become the default in a future major version of Vite:
+  - import "./scripts/editor-host" without a file extension (../../vite.config.ts:3:28). Add the file extension
+Set `VITE_CONFIG_NATIVE_IGNORE_WARNING=true` to suppress this warning.
+
+Running 3 tests using 1 worker
+
+(node:14372) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+(Use `node --trace-warnings ...` to show where the warning was created)
+  x  1 tests\e2e\basic-journal-blocks.spec.ts:1:59 › native descendant triangles, guides and uniform hover include leaves at every depth (2ms)
+(node:27628) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+(Use `node --trace-warnings ...` to show where the warning was created)
+  x  2 tests\e2e\editor-menu.spec.ts:1:59 › MR surface: nested journal menu has a flush sage surface and retains sticky editing (2ms)
+(node:29880) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+(Use `node --trace-warnings ...` to show where the warning was created)
+  x  3 tests\e2e\editor-menu.spec.ts:1:59 › editor menu: the open menu spans the block at one line height above the first line (2ms)
+
+
+  1) tests\e2e\basic-journal-blocks.spec.ts:1:59 › native descendant triangles, guides and uniform hover include leaves at every depth 
+
+    Error: browserType.launch: Target page, context or browser has been closed
+    Browser logs:
+
+    <launching> C:\Program Files (x86)\Microsoft\Edge\Application\msedge.exe --disable-field-trial-config --disable-background-networking --disable-background-timer-throttling --disable-backgrounding-occluded-windows --disable-back-forward-cache --disable-breakpad --disable-client-side-phishing-detection --disable-component-extensions-with-background-pages --disable-component-update --no-default-browser-check --disable-default-apps --disable-dev-shm-usage --disable-edgeupdater --disable-extensions --disable-features=AvoidUnnecessaryBeforeUnloadCheckSync,DestroyProfileOnBrowserClose,DialMediaRouteProvider,GlobalMediaControls,HttpsUpgrades,LensOverlay,MediaRouter,PaintHolding,ThirdPartyStoragePartitioning,BlockOriginHeaderModificationOnRedirect,Translate,AutoDeElevate,OptimizationHints,msForceBrowserSignIn,msEdgeUpdateLaunchServicesPreferredVersion --enable-features=CDPScreenshotNewSurface --allow-pre-commit-input --disable-hang-monitor --disable-ipc-flooding-protection --disable-popup-blocking --disable-prompt-on-repost --disable-renderer-backgrounding --disable-updater-scheduler --force-color-profile=srgb --metrics-recording-only --no-first-run --password-store=basic --use-mock-keychain --no-service-autorun --export-tagged-pdf --disable-search-engine-choice-screen --unsafely-disable-devtools-self-xss-warnings --edge-skip-compat-layer-relaunch --disable-infobars --disable-search-engine-choice-screen --disable-sync --enable-unsafe-swiftshader --headless --hide-scrollbars --mute-audio --blink-settings=primaryHoverType=2,availableHoverTypes=2,primaryPointerType=4,availablePointerTypes=4 --no-sandbox --user-data-dir=C:\Users\NVISEN\AppData\Local\Packages\sandbox.{2b72bc3c-1307-49f7-98b0-495ccd1d144b}\AC\Temp\playwright_chromiumdev_profile-os6R6H --remote-debugging-pipe --no-startup-window
+    <launched> pid=1744
+    [pid=1744][err] [1017/163828.697:ERROR:third_party\crashpad\crashpad\util\win\registration_protocol_win.cc:136] TransactNamedPipe: The pipe has been ended. (0x6D)
+    [pid=1744][err] [1744:34600:1017/163829.355:ERROR:chrome\browser\edge_dual_engine\dual_engine_sitelist_win.cc:1054] The temporary parsed site list JSON data failed to replace the permanent file. path = C:\Users\NVISEN\AppData\Local\Packages\sandbox.{2b72bc3c-1307-49f7-98b0-495ccd1d144b}\AC\Temp\playwright_chromiumdev_profile-os6R6H\Default\DualEngine\SiteList-Enterprise.json temp_path = C:\Users\NVISEN\AppData\Local\Packages\sandbox.{2b72bc3c-1307-49f7-98b0-495ccd1d144b}\AC\Temp\playwright_chromiumdev_profile-os6R6H\Default\DualEngine\b5403f26-aae6-4ff0-aa70-000dca00c075.tmp error = -5
+    [pid=1744][err] [1744:34600:1017/163829.364:ERROR:chrome\browser\edge_dual_engine\dual_engine_sitelist_win.cc:1054] The temporary parsed site list JSON data failed to replace the permanent file. path = C:\Users\NVISEN\AppData\Local\Packages\sandbox.{2b72bc3c-1307-49f7-98b0-495ccd1d144b}\AC\Temp\playwright_chromiumdev_profile-os6R6H\Default\DualEngine\SiteList-Consumer.json temp_path = C:\Users\NVISEN\AppData\Local\Packages\sandbox.{2b72bc3c-1307-49f7-98b0-495ccd1d144b}\AC\Temp\playwright_chromiumdev_profile-os6R6H\Default\DualEngine\9e0af433-9ad8-469c-a799-ea2b70c3dcef.tmp error = -5
+    Call log:
+      - <launching> C:\Program Files (x86)\Microsoft\Edge\Application\msedge.exe --disable-field-trial-config --disable-background-networking --disable-background-timer-throttling --disable-backgrounding-occluded-windows --disable-back-forward-cache --disable-breakpad --disable-client-side-phishing-detection --disable-component-extensions-with-background-pages --disable-component-update --no-default-browser-check --disable-default-apps --disable-dev-shm-usage --disable-edgeupdater --disable-extensions --disable-features=AvoidUnnecessaryBeforeUnloadCheckSync,DestroyProfileOnBrowserClose,DialMediaRouteProvider,GlobalMediaControls,HttpsUpgrades,LensOverlay,MediaRouter,PaintHolding,ThirdPartyStoragePartitioning,BlockOriginHeaderModificationOnRedirect,Translate,AutoDeElevate,OptimizationHints,msForceBrowserSignIn,msEdgeUpdateLaunchServicesPreferredVersion --enable-features=CDPScreenshotNewSurface --allow-pre-commit-input --disable-hang-monitor --disable-ipc-flooding-protection --disable-popup-blocking --disable-prompt-on-repost --disable-renderer-backgrounding --disable-updater-scheduler --force-color-profile=srgb --metrics-recording-only --no-first-run --password-store=basic --use-mock-keychain --no-service-autorun --export-tagged-pdf --disable-search-engine-choice-screen --unsafely-disable-devtools-self-xss-warnings --edge-skip-compat-layer-relaunch --disable-infobars --disable-search-engine-choice-screen --disable-sync --enable-unsafe-swiftshader --headless --hide-scrollbars --mute-audio --blink-settings=primaryHoverType=2,availableHoverTypes=2,primaryPointerType=4,availablePointerTypes=4 --no-sandbox --user-data-dir=C:\Users\NVISEN\AppData\Local\Packages\sandbox.{2b72bc3c-1307-49f7-98b0-495ccd1d144b}\AC\Temp\playwright_chromiumdev_profile-os6R6H --remote-debugging-pipe --no-startup-window
+      - <launched> pid=1744
+      - [pid=1744][err] [1017/163828.697:ERROR:third_party\crashpad\crashpad\util\win\registration_protocol_win.cc:136] TransactNamedPipe: The pipe has been ended. (0x6D)
+      - [pid=1744][err] [1744:34600:1017/163829.355:ERROR:chrome\browser\edge_dual_engine\dual_engine_sitelist_win.cc:1054] The temporary parsed site list JSON data failed to replace the permanent file. path = C:\Users\NVISEN\AppData\Local\Packages\sandbox.{2b72bc3c-1307-49f7-98b0-495ccd1d144b}\AC\Temp\playwright_chromiumdev_profile-os6R6H\Default\DualEngine\SiteList-Enterprise.json temp_path = C:\Users\NVISEN\AppData\Local\Packages\sandbox.{2b72bc3c-1307-49f7-98b0-495ccd1d144b}\AC\Temp\playwright_chromiumdev_profile-os6R6H\Default\DualEngine\b5403f26-aae6-4ff0-aa70-000dca00c075.tmp error = -5
+      - [pid=1744][err] [1744:34600:1017/163829.364:ERROR:chrome\browser\edge_dual_engine\dual_engine_sitelist_win.cc:1054] The temporary parsed site list JSON data failed to replace the permanent file. path = C:\Users\NVISEN\AppData\Local\Packages\sandbox.{2b72bc3c-1307-49f7-98b0-495ccd1d144b}\AC\Temp\playwright_chromiumdev_profile-os6R6H\Default\DualEngine\SiteList-Consumer.json temp_path = C:\Users\NVISEN\AppData\Local\Packages\sandbox.{2b72bc3c-1307-49f7-98b0-495ccd1d144b}\AC\Temp\playwright_chromiumdev_profile-os6R6H\Default\DualEngine\9e0af433-9ad8-469c-a799-ea2b70c3dcef.tmp error = -5
+      - [pid=1744] <gracefully close start>
+      - [pid=1744] <kill>
+      - [pid=1744] <will force kill>
+      - [pid=1744] taskkill stderr: ERROR: The user name or password is incorrect.
+      - [pid=1744] <process did exit: exitCode=0, signal=null>
+      - [pid=1744] starting temporary directories cleanup
+      - [pid=1744] finished temporary directories cleanup
+      - [pid=1744] <gracefully close end>
+
+
+    Error Context: test-results\basic-journal-blocks-nativ-2cffc-clude-leaves-at-every-depth\error-context.md
+
+    attachment #2: trace (application/zip) ─────────────────────────────────────────────────────────
+    test-results\basic-journal-blocks-nativ-2cffc-clude-leaves-at-every-depth\trace.zip
+    Usage:
+
+        pnpm exec playwright show-trace test-results\basic-journal-blocks-nativ-2cffc-clude-leaves-at-every-depth\trace.zip
+
+    ────────────────────────────────────────────────────────────────────────────────────────────────
+
+  2) tests\e2e\editor-menu.spec.ts:1:59 › MR surface: nested journal menu has a flush sage surface and retains sticky editing 
+
+    Error: browserType.launch: Target page, context or browser has been closed
+    Browser logs:
+
+    <launching> C:\Program Files (x86)\Microsoft\Edge\Application\msedge.exe --disable-field-trial-config --disable-background-networking --disable-background-timer-throttling --disable-backgrounding-occluded-windows --disable-back-forward-cache --disable-breakpad --disable-client-side-phishing-detection --disable-component-extensions-with-background-pages --disable-component-update --no-default-browser-check --disable-default-apps --disable-dev-shm-usage --disable-edgeupdater --disable-extensions --disable-features=AvoidUnnecessaryBeforeUnloadCheckSync,DestroyProfileOnBrowserClose,DialMediaRouteProvider,GlobalMediaControls,HttpsUpgrades,LensOverlay,MediaRouter,PaintHolding,ThirdPartyStoragePartitioning,BlockOriginHeaderModificationOnRedirect,Translate,AutoDeElevate,OptimizationHints,msForceBrowserSignIn,msEdgeUpdateLaunchServicesPreferredVersion --enable-features=CDPScreenshotNewSurface --allow-pre-commit-input --disable-hang-monitor --disable-ipc-flooding-protection --disable-popup-blocking --disable-prompt-on-repost --disable-renderer-backgrounding --disable-updater-scheduler --force-color-profile=srgb --metrics-recording-only --no-first-run --password-store=basic --use-mock-keychain --no-service-autorun --export-tagged-pdf --disable-search-engine-choice-screen --unsafely-disable-devtools-self-xss-warnings --edge-skip-compat-layer-relaunch --disable-infobars --disable-search-engine-choice-screen --disable-sync --enable-unsafe-swiftshader --headless --hide-scrollbars --mute-audio --blink-settings=primaryHoverType=2,availableHoverTypes=2,primaryPointerType=4,availablePointerTypes=4 --no-sandbox --user-data-dir=C:\Users\NVISEN\AppData\Local\Packages\sandbox.{2b72bc3c-1307-49f7-98b0-495ccd1d144b}\AC\Temp\playwright_chromiumdev_profile-GYRWrv --remote-debugging-pipe --no-startup-window
+    <launched> pid=928
+    [pid=928][err] [1017/163834.732:ERROR:third_party\crashpad\crashpad\util\win\registration_protocol_win.cc:136] TransactNamedPipe: The pipe has been ended. (0x6D)
+    [pid=928][err] [928:29508:1017/163834.964:ERROR:chrome\browser\edge_dual_engine\dual_engine_sitelist_win.cc:1054] The temporary parsed site list JSON data failed to replace the permanent file. path = C:\Users\NVISEN\AppData\Local\Packages\sandbox.{2b72bc3c-1307-49f7-98b0-495ccd1d144b}\AC\Temp\playwright_chromiumdev_profile-GYRWrv\Default\DualEngine\SiteList-Enterprise.json temp_path = C:\Users\NVISEN\AppData\Local\Packages\sandbox.{2b72bc3c-1307-49f7-98b0-495ccd1d144b}\AC\Temp\playwright_chromiumdev_profile-GYRWrv\Default\DualEngine\607b7b54-de98-4474-9e7d-5c3d4473106e.tmp error = -5
+    [pid=928][err] [928:29508:1017/163834.975:ERROR:chrome\browser\edge_dual_engine\dual_engine_sitelist_win.cc:1054] The temporary parsed site list JSON data failed to replace the permanent file. path = C:\Users\NVISEN\AppData\Local\Packages\sandbox.{2b72bc3c-1307-49f7-98b0-495ccd1d144b}\AC\Temp\playwright_chromiumdev_profile-GYRWrv\Default\DualEngine\SiteList-Consumer.json temp_path = C:\Users\NVISEN\AppData\Local\Packages\sandbox.{2b72bc3c-1307-49f7-98b0-495ccd1d144b}\AC\Temp\playwright_chromiumdev_profile-GYRWrv\Default\DualEngine\3cfd38d8-1c2c-429c-baaf-f9076e5bb76b.tmp error = -5
+    Call log:
+      - <launching> C:\Program Files (x86)\Microsoft\Edge\Application\msedge.exe --disable-field-trial-config --disable-background-networking --disable-background-timer-throttling --disable-backgrounding-occluded-windows --disable-back-forward-cache --disable-breakpad --disable-client-side-phishing-detection --disable-component-extensions-with-background-pages --disable-component-update --no-default-browser-check --disable-default-apps --disable-dev-shm-usage --disable-edgeupdater --disable-extensions --disable-features=AvoidUnnecessaryBeforeUnloadCheckSync,DestroyProfileOnBrowserClose,DialMediaRouteProvider,GlobalMediaControls,HttpsUpgrades,LensOverlay,MediaRouter,PaintHolding,ThirdPartyStoragePartitioning,BlockOriginHeaderModificationOnRedirect,Translate,AutoDeElevate,OptimizationHints,msForceBrowserSignIn,msEdgeUpdateLaunchServicesPreferredVersion --enable-features=CDPScreenshotNewSurface --allow-pre-commit-input --disable-hang-monitor --disable-ipc-flooding-protection --disable-popup-blocking --disable-prompt-on-repost --disable-renderer-backgrounding --disable-updater-scheduler --force-color-profile=srgb --metrics-recording-only --no-first-run --password-store=basic --use-mock-keychain --no-service-autorun --export-tagged-pdf --disable-search-engine-choice-screen --unsafely-disable-devtools-self-xss-warnings --edge-skip-compat-layer-relaunch --disable-infobars --disable-search-engine-choice-screen --disable-sync --enable-unsafe-swiftshader --headless --hide-scrollbars --mute-audio --blink-settings=primaryHoverType=2,availableHoverTypes=2,primaryPointerType=4,availablePointerTypes=4 --no-sandbox --user-data-dir=C:\Users\NVISEN\AppData\Local\Packages\sandbox.{2b72bc3c-1307-49f7-98b0-495ccd1d144b}\AC\Temp\playwright_chromiumdev_profile-GYRWrv --remote-debugging-pipe --no-startup-window
+      - <launched> pid=928
+      - [pid=928][err] [1017/163834.732:ERROR:third_party\crashpad\crashpad\util\win\registration_protocol_win.cc:136] TransactNamedPipe: The pipe has been ended. (0x6D)
+      - [pid=928][err] [928:29508:1017/163834.964:ERROR:chrome\browser\edge_dual_engine\dual_engine_sitelist_win.cc:1054] The temporary parsed site list JSON data failed to replace the permanent file. path = C:\Users\NVISEN\AppData\Local\Packages\sandbox.{2b72bc3c-1307-49f7-98b0-495ccd1d144b}\AC\Temp\playwright_chromiumdev_profile-GYRWrv\Default\DualEngine\SiteList-Enterprise.json temp_path = C:\Users\NVISEN\AppData\Local\Packages\sandbox.{2b72bc3c-1307-49f7-98b0-495ccd1d144b}\AC\Temp\playwright_chromiumdev_profile-GYRWrv\Default\DualEngine\607b7b54-de98-4474-9e7d-5c3d4473106e.tmp error = -5
+      - [pid=928][err] [928:29508:1017/163834.975:ERROR:chrome\browser\edge_dual_engine\dual_engine_sitelist_win.cc:1054] The temporary parsed site list JSON data failed to replace the permanent file. path = C:\Users\NVISEN\AppData\Local\Packages\sandbox.{2b72bc3c-1307-49f7-98b0-495ccd1d144b}\AC\Temp\playwright_chromiumdev_profile-GYRWrv\Default\DualEngine\SiteList-Consumer.json temp_path = C:\Users\NVISEN\AppData\Local\Packages\sandbox.{2b72bc3c-1307-49f7-98b0-495ccd1d144b}\AC\Temp\playwright_chromiumdev_profile-GYRWrv\Default\DualEngine\3cfd38d8-1c2c-429c-baaf-f9076e5bb76b.tmp error = -5
+      - [pid=928] <gracefully close start>
+      - [pid=928] <kill>
+      - [pid=928] <will force kill>
+      - [pid=928] taskkill stderr: ERROR: The user name or password is incorrect.
+      - [pid=928] <process did exit: exitCode=0, signal=null>
+      - [pid=928] starting temporary directories cleanup
+      - [pid=928] finished temporary directories cleanup
+      - [pid=928] <gracefully close end>
+
+
+    Error Context: test-results\editor-menu-MR-surface-nes-320b3--and-retains-sticky-editing\error-context.md
+
+    attachment #2: trace (application/zip) ─────────────────────────────────────────────────────────
+    test-results\editor-menu-MR-surface-nes-320b3--and-retains-sticky-editing\trace.zip
+    Usage:
+
+        pnpm exec playwright show-trace test-results\editor-menu-MR-surface-nes-320b3--and-retains-sticky-editing\trace.zip
+
+    ────────────────────────────────────────────────────────────────────────────────────────────────
+
+  3) tests\e2e\editor-menu.spec.ts:1:59 › editor menu: the open menu spans the block at one line height above the first line 
+
+    Error: browserType.launch: Target page, context or browser has been closed
+    Browser logs:
+
+    <launching> C:\Program Files (x86)\Microsoft\Edge\Application\msedge.exe --disable-field-trial-config --disable-background-networking --disable-background-timer-throttling --disable-backgrounding-occluded-windows --disable-back-forward-cache --disable-breakpad --disable-client-side-phishing-detection --disable-component-extensions-with-background-pages --disable-component-update --no-default-browser-check --disable-default-apps --disable-dev-shm-usage --disable-edgeupdater --disable-extensions --disable-features=AvoidUnnecessaryBeforeUnloadCheckSync,DestroyProfileOnBrowserClose,DialMediaRouteProvider,GlobalMediaControls,HttpsUpgrades,LensOverlay,MediaRouter,PaintHolding,ThirdPartyStoragePartitioning,BlockOriginHeaderModificationOnRedirect,Translate,AutoDeElevate,OptimizationHints,msForceBrowserSignIn,msEdgeUpdateLaunchServicesPreferredVersion --enable-features=CDPScreenshotNewSurface --allow-pre-commit-input --disable-hang-monitor --disable-ipc-flooding-protection --disable-popup-blocking --disable-prompt-on-repost --disable-renderer-backgrounding --disable-updater-scheduler --force-color-profile=srgb --metrics-recording-only --no-first-run --password-store=basic --use-mock-keychain --no-service-autorun --export-tagged-pdf --disable-search-engine-choice-screen --unsafely-disable-devtools-self-xss-warnings --edge-skip-compat-layer-relaunch --disable-infobars --disable-search-engine-choice-screen --disable-sync --enable-unsafe-swiftshader --headless --hide-scrollbars --mute-audio --blink-settings=primaryHoverType=2,availableHoverTypes=2,primaryPointerType=4,availablePointerTypes=4 --no-sandbox --user-data-dir=C:\Users\NVISEN\AppData\Local\Packages\sandbox.{2b72bc3c-1307-49f7-98b0-495ccd1d144b}\AC\Temp\playwright_chromiumdev_profile-ghQJja --remote-debugging-pipe --no-startup-window
+    <launched> pid=40932
+    [pid=40932][err] [1017/163843.061:ERROR:third_party\crashpad\crashpad\util\win\registration_protocol_win.cc:136] TransactNamedPipe: The pipe has been ended. (0x6D)
+    [pid=40932][err] [40932:31740:1017/163843.346:ERROR:chrome\browser\edge_dual_engine\dual_engine_sitelist_win.cc:1054] The temporary parsed site list JSON data failed to replace the permanent file. path = C:\Users\NVISEN\AppData\Local\Packages\sandbox.{2b72bc3c-1307-49f7-98b0-495ccd1d144b}\AC\Temp\playwright_chromiumdev_profile-ghQJja\Default\DualEngine\SiteList-Enterprise.json temp_path = C:\Users\NVISEN\AppData\Local\Packages\sandbox.{2b72bc3c-1307-49f7-98b0-495ccd1d144b}\AC\Temp\playwright_chromiumdev_profile-ghQJja\Default\DualEngine\d705d306-c2da-4c30-818d-fa4bec6ffebb.tmp error = -5
+    [pid=40932][err] [40932:31740:1017/163843.357:ERROR:chrome\browser\edge_dual_engine\dual_engine_sitelist_win.cc:1054] The temporary parsed site list JSON data failed to replace the permanent file. path = C:\Users\NVISEN\AppData\Local\Packages\sandbox.{2b72bc3c-1307-49f7-98b0-495ccd1d144b}\AC\Temp\playwright_chromiumdev_profile-ghQJja\Default\DualEngine\SiteList-Consumer.json temp_path = C:\Users\NVISEN\AppData\Local\Packages\sandbox.{2b72bc3c-1307-49f7-98b0-495ccd1d144b}\AC\Temp\playwright_chromiumdev_profile-ghQJja\Default\DualEngine\4d5f5248-bcb7-4cfd-b05d-4fd5a701d8e2.tmp error = -5
+    Call log:
+      - <launching> C:\Program Files (x86)\Microsoft\Edge\Application\msedge.exe --disable-field-trial-config --disable-background-networking --disable-background-timer-throttling --disable-backgrounding-occluded-windows --disable-back-forward-cache --disable-breakpad --disable-client-side-phishing-detection --disable-component-extensions-with-background-pages --disable-component-update --no-default-browser-check --disable-default-apps --disable-dev-shm-usage --disable-edgeupdater --disable-extensions --disable-features=AvoidUnnecessaryBeforeUnloadCheckSync,DestroyProfileOnBrowserClose,DialMediaRouteProvider,GlobalMediaControls,HttpsUpgrades,LensOverlay,MediaRouter,PaintHolding,ThirdPartyStoragePartitioning,BlockOriginHeaderModificationOnRedirect,Translate,AutoDeElevate,OptimizationHints,msForceBrowserSignIn,msEdgeUpdateLaunchServicesPreferredVersion --enable-features=CDPScreenshotNewSurface --allow-pre-commit-input --disable-hang-monitor --disable-ipc-flooding-protection --disable-popup-blocking --disable-prompt-on-repost --disable-renderer-backgrounding --disable-updater-scheduler --force-color-profile=srgb --metrics-recording-only --no-first-run --password-store=basic --use-mock-keychain --no-service-autorun --export-tagged-pdf --disable-search-engine-choice-screen --unsafely-disable-devtools-self-xss-warnings --edge-skip-compat-layer-relaunch --disable-infobars --disable-search-engine-choice-screen --disable-sync --enable-unsafe-swiftshader --headless --hide-scrollbars --mute-audio --blink-settings=primaryHoverType=2,availableHoverTypes=2,primaryPointerType=4,availablePointerTypes=4 --no-sandbox --user-data-dir=C:\Users\NVISEN\AppData\Local\Packages\sandbox.{2b72bc3c-1307-49f7-98b0-495ccd1d144b}\AC\Temp\playwright_chromiumdev_profile-ghQJja --remote-debugging-pipe --no-startup-window
+      - <launched> pid=40932
+      - [pid=40932][err] [1017/163843.061:ERROR:third_party\crashpad\crashpad\util\win\registration_protocol_win.cc:136] TransactNamedPipe: The pipe has been ended. (0x6D)
+      - [pid=40932][err] [40932:31740:1017/163843.346:ERROR:chrome\browser\edge_dual_engine\dual_engine_sitelist_win.cc:1054] The temporary parsed site list JSON data failed to replace the permanent file. path = C:\Users\NVISEN\AppData\Local\Packages\sandbox.{2b72bc3c-1307-49f7-98b0-495ccd1d144b}\AC\Temp\playwright_chromiumdev_profile-ghQJja\Default\DualEngine\SiteList-Enterprise.json temp_path = C:\Users\NVISEN\AppData\Local\Packages\sandbox.{2b72bc3c-1307-49f7-98b0-495ccd1d144b}\AC\Temp\playwright_chromiumdev_profile-ghQJja\Default\DualEngine\d705d306-c2da-4c30-818d-fa4bec6ffebb.tmp error = -5
+      - [pid=40932][err] [40932:31740:1017/163843.357:ERROR:chrome\browser\edge_dual_engine\dual_engine_sitelist_win.cc:1054] The temporary parsed site list JSON data failed to replace the permanent file. path = C:\Users\NVISEN\AppData\Local\Packages\sandbox.{2b72bc3c-1307-49f7-98b0-495ccd1d144b}\AC\Temp\playwright_chromiumdev_profile-ghQJja\Default\DualEngine\SiteList-Consumer.json temp_path = C:\Users\NVISEN\AppData\Local\Packages\sandbox.{2b72bc3c-1307-49f7-98b0-495ccd1d144b}\AC\Temp\playwright_chromiumdev_profile-ghQJja\Default\DualEngine\4d5f5248-bcb7-4cfd-b05d-4fd5a701d8e2.tmp error = -5
+      - [pid=40932] <gracefully close start>
+      - [pid=40932] <kill>
+      - [pid=40932] <will force kill>
+      - [pid=40932] taskkill stderr: ERROR: The user name or password is incorrect.
+      - [pid=40932] <process did exit: exitCode=0, signal=null>
+      - [pid=40932] starting temporary directories cleanup
+      - [pid=40932] finished temporary directories cleanup
+      - [pid=40932] <gracefully close end>
+
+
+    Error Context: test-results\editor-menu-editor-menu-th-3e45c-height-above-the-first-line\error-context.md
+
+    attachment #2: trace (application/zip) ─────────────────────────────────────────────────────────
+    test-results\editor-menu-editor-menu-th-3e45c-height-above-the-first-line\trace.zip
+    Usage:
+
+        pnpm exec playwright show-trace test-results\editor-menu-editor-menu-th-3e45c-height-above-the-first-line\trace.zip
+
+    ────────────────────────────────────────────────────────────────────────────────────────────────
+
+  3 failed
+    tests\e2e\basic-journal-blocks.spec.ts:1:59 › native descendant triangles, guides and uniform hover include leaves at every depth 
+    tests\e2e\editor-menu.spec.ts:1:59 › MR surface: nested journal menu has a flush sage surface and retains sticky editing 
+    tests\e2e\editor-menu.spec.ts:1:59 › editor menu: the open menu spans the block at one line height above the first line 
+[ELIFECYCLE] Command failed with exit code 1.

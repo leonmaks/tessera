@@ -1,0 +1,51 @@
+$ node --require ./scripts/windows-user-info-shim.cjs ./node_modules/@playwright/test/cli.js test tests/e2e/basic-journal-blocks.spec.ts --grep 'block control panel' --retries=0
+(!) Your Vite config uses features that are unsupported by `configLoader: 'native'`, which is planned to become the default in a future major version of Vite:
+  - import "./scripts/editor-host" without a file extension (../../vite.config.ts:3:28). Add the file extension
+Set `VITE_CONFIG_NATIVE_IGNORE_WARNING=true` to suppress this warning.
+
+Running 1 test using 1 worker
+
+(node:18116) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+(Use `node --trace-warnings ...` to show where the warning was created)
+  x  1 tests\e2e\basic-journal-blocks.spec.ts:1:59 › block control panel stays twenty pixels below text with real timestamps and descendant actions (7.4s)
+
+
+  1) tests\e2e\basic-journal-blocks.spec.ts:1:59 › block control panel stays twenty pixels below text with real timestamps and descendant actions 
+
+    Error: expect(locator).toHaveCount(expected) failed
+
+    Locator:  locator('[data-testid="block-row"][data-uuid="bf8899f3-ff6d-4f89-9db4-a789336c8132"]').locator('.basic-block-controls')
+    Expected: 1
+    Received: 0
+    Timeout:  5000ms
+
+    Call log:
+      - Expect "toHaveCount" locator('[data-testid="block-row"][data-uuid="bf8899f3-ff6d-4f89-9db4-a789336c8132"]').locator('.basic-block-controls') with timeout 5000ms
+      - waiting for locator('[data-testid="block-row"][data-uuid="bf8899f3-ff6d-4f89-9db4-a789336c8132"]').locator('.basic-block-controls')
+        14 × locator resolved to 0 elements
+           - unexpected value "0"
+
+
+      34 |  const check=async(id:string)=>{
+      35 |   const block=(await snapshot(page)).snapshot.blocks.find(block=>block.uuid===id)!;
+    > 36 |   const f=footer(id);await expect(f).toHaveCount(1);await expect(f).toHaveCSS('height','20px');
+         |                                      ^
+      37 |   await expect(f.locator('.basic-block-timestamps')).toHaveCSS('font-size','10px');
+      38 |   await expect(f.locator('.basic-block-timestamps')).toHaveCSS('color',await page.locator('.document > .breadcrumb').evaluate(el=>getComputedStyle(el).color));
+      39 |   await expect(f).toContainText(`Создан: ${format(block.createdAt!)}`);await expect(f).toContainText(`Изменен: ${format(block.updatedAt!)}`);
+        at check (E:\dev\codex\tessera_2\tests\e2e\basic-journal-blocks.spec.ts:36:38)
+        at E:\dev\codex\tessera_2\tests\e2e\basic-journal-blocks.spec.ts:45:47
+
+    Error Context: test-results\basic-journal-blocks-block-41935-amps-and-descendant-actions\error-context.md
+
+    attachment #2: trace (application/zip) ─────────────────────────────────────────────────────────
+    test-results\basic-journal-blocks-block-41935-amps-and-descendant-actions\trace.zip
+    Usage:
+
+        pnpm exec playwright show-trace test-results\basic-journal-blocks-block-41935-amps-and-descendant-actions\trace.zip
+
+    ────────────────────────────────────────────────────────────────────────────────────────────────
+
+  1 failed
+    tests\e2e\basic-journal-blocks.spec.ts:1:59 › block control panel stays twenty pixels below text with real timestamps and descendant actions 
+[ELIFECYCLE] Command failed with exit code 1.

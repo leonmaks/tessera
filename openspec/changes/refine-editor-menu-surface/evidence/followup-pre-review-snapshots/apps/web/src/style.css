@@ -1,0 +1,238 @@
+@font-face{font-family:Inter;src:url("./assets/fonts/InterVariable.woff2") format("woff2");font-style:normal;font-weight:100 900;font-display:block}
+@font-face{font-family:Inter;src:url("./assets/fonts/InterVariable-Italic.woff2") format("woff2");font-style:italic;font-weight:100 900;font-display:block}
+:root{font-family:Inter;--resize-accent:rgb(89, 122, 97);color:#26332f;background:#fafbf8;font-synthesis:none;color-scheme:light;--editor-side:20px;--topbar-height:68px}*{box-sizing:border-box}body{margin:0}button,input,textarea,select{font:inherit}button{cursor:pointer;border:0;background:transparent;color:inherit}button:disabled{cursor:default;opacity:.35}button:not(:disabled):hover{background:#e9eee7}input,textarea{outline:none}button:focus-visible,input:focus-visible,select:focus-visible{outline:2px solid #5c8066;outline-offset:2px}.app{display:flex;min-height:100vh}.sidebar{width:268px;flex-shrink:0;background:#f0f3ed;border-right:1px solid #dfe5db;padding:30px 20px;display:flex;flex-direction:column;height:100vh;position:sticky;top:0}.brand{display:flex;align-items:center;gap:10px;font-size:25px;font-weight:650;letter-spacing:-1px;color:inherit;text-decoration:none}.logo{font-size:35px;color:#597a61}.search{display:flex;align-items:center;gap:8px;background:#e6ebe2;border:1px solid #dce4d7;padding:9px 11px;border-radius:8px;margin:30px 0}.search input{border:0;background:transparent;width:100%;font-size:12px}.section-label{font-size:10px;letter-spacing:1.6px;color:#81907b;margin:3px 8px 12px;display:flex;justify-content:space-between}nav{overflow-y:auto;flex:1}.page-link{display:flex;align-items:center;gap:11px;width:100%;text-align:left;padding:10px 12px;border-radius:7px;margin:3px 0;font-size:14px;overflow-wrap:anywhere}.page-link span{color:#8c9b83}.page-link.active{background:#dfe8d9;color:#38523a;font-weight:600}.new-page{display:flex;gap:6px;border-top:1px solid #dce4d7;padding-top:14px;margin-top:20px}.new-page input{border:0;background:transparent;min-width:0;flex:1;padding:8px;font-size:13px}.new-page button{font-size:24px;border-radius:6px;width:32px}footer{color:#63715e;font-size:12px;padding:22px 8px 0;line-height:1.8}footer small{font-size:10px;color:#8d9787}.status-dot{display:inline-block;width:6px;height:6px;border-radius:50%;background:#8da37c;margin-right:6px}main{min-width:0;flex:1}.topbar{height:68px;border-bottom:1px solid #e8ece3;display:flex;justify-content:space-between;align-items:center;padding:0 34px;gap:15px;font-size:12px}.breadcrumb{color:#8b9585}.breadcrumb span{margin:0 12px;color:#c4ccbd}.save{color:#7d8a73;text-align:right}.document{padding:58px var(--editor-side) 90px}.eyebrow{font-size:10px;color:#7c8b71;letter-spacing:1.6px}.eyebrow span{letter-spacing:0;margin-left:14px;color:#a2aa9a}.page-title{display:block;width:100%;font-size:38px;letter-spacing:-1px;font-weight:650;border:0;background:transparent;color:#28362c;padding:15px 0 20px;margin:0}.toolbar{display:flex;align-items:center;gap:8px;border-bottom:1px solid #e4e9de;padding-bottom:17px;margin-bottom:27px}.toolbar button{font-size:12px;color:#7d8874;padding:7px;border-radius:5px}.spacer{flex:1}.block-row{display:flex;align-items:flex-start;position:relative;border-radius:5px;min-height:36px}.block-row.selected{background:#e4eddf}.block-input{width:100%;min-height:36px;resize:none;border:0;overflow:hidden;background:transparent;color:#344030;line-height:1.75;padding:5px 4px;font-size:14px;flex:1}.block-input:focus{background:#f2f5ee;border-radius:5px}.block-input::placeholder{color:#b0b8a8}.fold{width:19px;flex-shrink:0;padding:9px 0;color:#91a184}.bullet{width:21px;flex-shrink:0;color:#849478;line-height:36px;font-size:18px;border-radius:4px;padding:0;cursor:grab}.child-count{font-size:11px;padding:10px 7px;color:#829075;white-space:nowrap}.add-block{font-size:13px;color:#91a084;border-radius:5px;margin-top:15px;padding:10px 13px}.hints{font-size:11px;color:#9da794;line-height:2.4;border-top:1px solid #e8ece3;margin-top:55px;padding-top:17px}.hints span{margin:0 7px}kbd{font-family:inherit;border:1px solid #dfe5d8;border-radius:4px;padding:2px 4px;font-size:10px}.selection-bar{display:flex;align-items:center;flex-wrap:wrap;gap:8px;font-size:12px;background:#e5eddf;padding:10px;margin-bottom:15px;border-radius:6px}.selection-bar button,.selection-bar select{font-size:12px;padding:5px;border-radius:4px}.selection-bar select{max-width:180px;border:1px solid #c9d5c2;background:#f8faf5}.danger{color:#a7493b}.error{background:#fff1e9;color:#9a4537;padding:14px 25px;font-size:13px;display:flex;justify-content:space-between;gap:12px}.error button{font-weight:600;white-space:nowrap}.empty{text-align:center;margin:15vh auto;padding:20px;color:#53644b}.empty-mark{font-size:72px;color:#a2b292}.empty h1{font-size:30px;font-weight:550;letter-spacing:-.8px}.empty p{font-size:15px;line-height:1.8;color:#8a9582}.muted{font-size:12px;color:#8a9582;padding:0 8px}.journal{margin-bottom:22px}.calendar{background:#e7ece4;border:1px solid #dce4d7;border-radius:9px;padding:10px;user-select:none}.cal-head{display:flex;align-items:center;justify-content:space-between;font-size:12px;color:#4c5a4a;margin-bottom:8px}.cal-head button{font-size:12px;border-radius:5px;padding:3px 7px;color:#71906a}.cal-grid{display:grid;grid-template-columns:repeat(7,1fr);gap:2px}.cal-dow{font-size:9px;color:#94a08b;text-align:center;padding:3px 0}.cal-day{font-size:11px;height:26px;border-radius:5px;text-align:center;margin:0}.cal-day:hover{background:#d7e1d0}.cal-day.is-today{background:#597a61;color:#fff;font-weight:600}.cal-day.is-active{outline:2px solid #2f4633;outline-offset:-2px;font-weight:700}.today{font-size:10px;letter-spacing:.4px;color:#66805f;border:1px solid #c6d4c0;border-radius:5px;padding:2px 7px}@media(max-width:760px){.sidebar{width:200px;padding:20px 12px}.document{padding:32px 20px}.page-title{font-size:29px}.topbar{padding:0 18px}.breadcrumb{display:none}}@media(max-width:480px){.app{display:block}.sidebar{position:relative;width:100%;height:auto;padding:15px}nav{max-height:150px}.search{margin:15px 0}.sidebar footer{display:none}.topbar{height:40px}.new-page{margin-top:8px}.document{padding:25px 15px}.selection-bar{gap:4px}}.journal-format{display:flex;flex-direction:column;gap:5px;font-size:10px;letter-spacing:1.6px;color:#81907b;margin:10px 8px 0}.journal-format select{border:1px solid #c9d5c2;background:#f8faf5;border-radius:6px;padding:5px 7px;font-size:12px;letter-spacing:normal;color:#4c5a4a}.page-title--static{cursor:default}
+/* add-journal-and-pages-navigation D5/D6/D7: маршрутные экраны — первосторонние ссылки, лента журнала, навигатор реальных страниц и объяснение неразрешённого адреса. */
+.section-link,.breadcrumb a,.feed-day,.pages-tree a,.page-link{text-decoration:none;color:inherit}
+.section-link{font:inherit;color:#81907b}.breadcrumb a{border-bottom:1px solid #cfd8c8}
+.journal-feed,.pages-index{padding:48px var(--editor-side) 90px;max-width:880px;display:block}
+.screen-title{font-size:30px;letter-spacing:-.8px;font-weight:650;margin:0 0 22px}
+.feed-entry{border-top:1px solid #e4e9de;padding:16px 0}
+.feed-day{display:inline-block;font-size:19px;font-weight:600;color:#2f4633}
+.feed-count{font-size:11px;color:#a2aa9a;margin-left:14px}
+.feed-blocks{list-style:none;margin:8px 0 0;padding:0;font-size:14px;line-height:1.8;color:#5b6a55;overflow-wrap:anywhere}
+.pages-tree ul{list-style:none;margin:0;padding-left:18px}
+.pages-tree a{display:inline-block;padding:7px 9px;border-radius:6px;font-size:14px;overflow-wrap:anywhere}
+.pages-tree a:hover{background:#e9eee7}
+.not-found{padding:58px var(--editor-side);max-width:720px;font-size:15px;line-height:1.8;color:#53644b}
+.not-found h1{font-size:28px;font-weight:550;letter-spacing:-.8px;margin:0 0 14px}
+.not-found code{font-size:13px;background:#eef2ea;padding:2px 5px;border-radius:4px}
+.not-found a,.namespace-notice a{color:#2f6c3f}
+.namespace-notice{background:#eef4e6;border:1px solid #d3e0c8;color:#3f5a37;padding:13px 25px;font-size:13px}
+/* Замер при интеграции D5/D7: при окне 1280×720 флекс-колонка сайдбара сжимала список страниц до 19px,
+   и ссылки уезжали из бокса навигатора под футер — клик попадал в <footer>. Панель прокручивается целая,
+   список получает минимальную высоту: левый навигатор реальных страниц остаётся кликабельным. */
+.sidebar{overflow-y:auto}
+.sidebar>nav{flex:1 1 auto;min-height:180px}
+.rich-block-wrap{flex:1;min-width:0;position:relative}.rich-block{min-height:36px;line-height:1.75;padding:5px 4px;font-size:14px;color:#344030;outline:none;border-radius:5px}.rich-block:focus{background:#f2f5ee}.rich-block p{margin:0}.rich-block p.is-editor-empty:first-child::before{content:attr(data-placeholder);color:#b0b8a8;float:left;height:0;pointer-events:none}.rich-block h1{font-size:1.8em;margin:.4em 0}.rich-block h2{font-size:1.5em;margin:.4em 0}.rich-block h3{font-size:1.25em;margin:.4em 0}.rich-block ul,.rich-block ol{margin:.25em 0;padding-left:1.4em}.rich-block blockquote{border-left:3px solid #cdd8c8;margin:.25em 0;padding-left:12px;color:#5c6b56}.rich-block code{background:#eef2ea;padding:1px 5px;border-radius:3px;font-size:0.9em}.rich-toolbar{display:flex;gap:3px;position:absolute;top:-38px;left:0;background:#26332f;border-radius:7px;padding:4px;z-index:20;box-shadow:0 4px 12px rgba(0,0,0,.14)}.rich-toolbar button{color:#eef2ea;font-size:12px;min-width:26px;padding:5px 7px;border-radius:5px}.rich-toolbar button:hover{background:#3b4a44}
+.rich-readonly{cursor:text}.rich-readonly:focus{background:#f4f7f0}.block-expand{position:absolute;top:6px;right:-26px;font-size:15px;color:#9fb09a;opacity:0;border-radius:5px;padding:2px 5px;z-index:6}.block-row:hover .block-expand{opacity:1}.block-row.max{position:fixed;inset:var(--topbar-height) 0 0 0;z-index:50;margin:0;padding:34px !important;background:#fafbf8;align-items:flex-start;overflow-y:auto;overscroll-behavior:contain}.block-row.max .rich-block-wrap{flex:0 1 auto;margin:auto;width:100%}.block-row.max [data-max]>.rich-toolbar{position:sticky;top:8px;left:auto;width:max-content;margin:0 auto 10px}.block-row.max .block-expand{right:8px}
+@media(max-width:760px){.block-expand{right:-4px}}
+/* add-app-shell-nav-bar D1/D2/D5/D8: оболочка запирается в высоту окна, панель навигации перекрывает
+   всю ширину над сайдбаром, каждая колонка прокручивается сама. Правила идут ПОСЛЕ базовых и мобильных
+   блоков, поэтому переопределяют их при равной специфике на любой ширине окна. */
+body{overflow:hidden}
+html{overflow:hidden}
+.app{flex-direction:column;height:100vh}
+.shell{display:flex;flex:1;min-height:0}
+main{overflow-y:auto;height:100%}
+/* D11: панель без фиксированной высоты — её размер дают кнопки плюс 8px вертикального паддинга. */
+.topbar{height:auto;padding:8px 16px;justify-content:flex-start}
+:root{--topbar-height:48px}
+.save{margin-left:auto;text-align:right;white-space:nowrap}
+.nav-group{display:flex;align-items:center;gap:4px}
+.nav-right{margin-left:14px}
+.nav-btn{width:32px;height:32px;display:inline-flex;align-items:center;justify-content:center;border-radius:6px;color:#66755f}
+/* D12: breadcrumbs переехали из панели в шапку документа, на место бровки «СТРАНИЦА». */
+.breadcrumb{min-width:0}
+.document .breadcrumb{font-size:10px;color:#7c8b71;letter-spacing:1.6px;margin:0 0 6px;overflow:visible;white-space:normal}
+.document .breadcrumb span{margin:0 8px}
+.sidebar{position:static;height:auto;padding:0;transition:width .22s ease;overflow:hidden}
+.sidebar:not(.closed){overflow-y:auto}
+.sidebar.closed{width:0;border-right-width:0}
+.sidebar-inner{width:268px;min-height:100%;padding:30px 20px;display:flex;flex-direction:column}
+.sidebar nav{overflow:visible;max-height:none}
+.more-wrap{position:relative;display:inline-flex}
+.menu-backdrop{position:fixed;inset:0;z-index:70}
+.menu{position:absolute;right:0;top:38px;z-index:80;min-width:210px;background:#fff;border:1px solid #dfe5db;border-radius:8px;box-shadow:0 10px 28px rgba(40,60,45,.14);padding:6px}
+.menu button{display:block;width:100%;text-align:left;padding:8px 10px;border-radius:6px;font-size:13px;color:#3c4a40}
+.menu hr{border:0;border-top:1px solid #e4e9de;margin:6px 4px}
+@media(prefers-reduced-motion:reduce){.sidebar{transition:none}}
+@media(max-width:760px){.sidebar{width:200px}.sidebar-inner{width:200px;padding:20px 12px}}
+/* На узком экране сама панель навигации обязана помещаться в ширину: компактнее кнопки и отступы —
+   иначе именно шапка, а не контент, раздувает documentElement.scrollWidth. */
+@media(max-width:480px){:root{--topbar-height:44px}.topbar{padding:8px 10px;gap:8px}.nav-group{gap:2px}.nav-btn{width:28px;height:28px}.nav-right{margin-left:8px}.save{font-size:11px}.sidebar{width:190px}.sidebar-inner{width:190px;padding:15px 10px}}
+/* refine-zoom-and-journal-pages Z2: проценты от ICB движок сам делит на зум (замер: computed
+   553.85px = 720/1.3), а единицы vh — нет (936px в окне 720). Замок оболочки переезжает с vh на
+   процентную цепочку; #root — недостающее звено между body и .app. */
+html,body,#root{height:100%}
+.app{height:100%;min-height:0}
+.empty{margin:96px auto 24px}
+/* J1: лента журнала владеет панелью целиком — паддинги оператора, без потолка ширины, по высоте. */
+.journal-feed{padding:20px 20px 20px 28px;max-width:none;min-height:100%}
+.feed-head{display:flex;align-items:center;gap:8px}
+.feed-fold{width:22px;height:22px;display:inline-flex;align-items:center;justify-content:center;color:#91a184;padding:0;border-radius:5px;flex-shrink:0}
+.feed-day{display:inline-flex;align-items:center;gap:8px}
+.feed-toggle-all{display:inline-flex;align-items:center;gap:12px;font-size:14px;color:#2f4633;padding:6px 12px 6px 6px;border-radius:7px;margin:0 0 12px}
+/* G1: холст страницы — паддинги оператора (левый 28, остальные 20); обычные страницы делят ту же
+   геометрию намеренно — одна сетка желоба вместо развилки по namespace. */
+.document{padding:20px 20px 20px 28px}
+.page-title--static{display:flex;align-items:center;gap:12px}
+/* G2/G3: шеврон блока уходит из потока в левое поле строки — bullet становится первым элементом
+   потока и его левый край падает точно на границу контента 28px; inline left сдвигает шеврон под
+   собственную строку на любой глубине вложенности. */
+.fold{position:absolute;top:7px;width:22px;height:22px;padding:0;display:inline-flex;align-items:center;justify-content:center;color:#91a184}
+/* R1-паритет: raw-проекция блока хранит переводы строк текстом — как ProseMirror, показываем их
+   разрывами; без этого прочитанный многострочный блок схлопывается в одну строку с пробелами. */
+.rich-readonly{white-space:pre-wrap}
+/* add-sidebar-resize S1–S4: ручка границы живёт в .shell (overflow aside обрезал бы ребёнка за его
+   краем), ширина панели едет через --sidebar-w, чтобы правило .closed{width:0} продолжало побеждать
+   по специфичности. Полоса-подсветка появляется и гаснет плавно с задержкой 500мс в ОБЕ стороны;
+   акцент зафиксирован оператором — sky-600 (tailwindcss). Зона захвата и курсор — без задержки.
+   На время перетаскивания анимация ширины выключена, иначе панель отстаёт от указателя. */
+.shell{position:relative}
+.sidebar{width:var(--sidebar-w,268px)}
+.sidebar-inner{width:100%}
+.sidebar.dragging{transition:none}
+.sidebar-resizer{position:absolute;top:0;bottom:0;width:14px;z-index:40;cursor:ew-resize;touch-action:none}
+.sidebar-resizer::after{content:'';position:absolute;left:50%;top:0;bottom:0;width:2px;transform:translateX(-50%);border-radius:2px;background:rgba(0,0,0,0);transition:width .2s ease,background-color .2s ease}
+.sidebar-resizer:hover::after,.sidebar-resizer.dragging::after{width:3px;background:var(--resize-accent)}
+.sidebar-resizer[data-collapsed=true]::after{left:0;transform:none}
+body.sidebar-resizing{cursor:ew-resize !important;user-select:none}
+/* S8 (слово оператора): горизонтального скролла в главной панели нет от слова совсем — контент,
+   который шире панели, обрезается; то же правило для развёрнутого блока поверх панели. */
+main{overflow-x:hidden}
+.block-row.max{overflow:hidden auto}
+/* S11 (слово оператора: «если влезает 1 календарь — один; 2 — текущий и следующий;
+   3 — предыдущий, текущий, следующий»): равные коробки месяцев с общим зазором; на дефолтной
+   ширине полоса даёт ровно один бокс во всю ширину контента — прежний вид календаря. */
+.journal-calendars{display:flex;gap:8px;align-items:flex-start}
+.journal-calendars .calendar{flex:1 1 0;min-width:0}
+/* S13 (слово оператора: «сделай заголовки к каждому месяцу — сейчас надписан только текущий»):
+   у каждого бокса свой видимый заголовок месяца; живая метка курсора в шапке остаётся для AT и
+   стоячих пинов тем же узлом с тем же текстом, но прячется визуально, чтобы базовый месяц не
+   подписывался дважды. */
+.cal-head > span{position:absolute;width:1px;height:1px;margin:-1px;padding:0;overflow:hidden;clip-path:inset(50%);white-space:nowrap}
+.cal-month-name{font-size:12px;color:#4c5a4a;font-weight:550;text-align:center;margin-bottom:8px;overflow-wrap:anywhere}
+/* S14: «Настройки» в меню «Ещё» — живая ссылка, стилистически как пункт меню-кнопка. */
+.menu a[role="menuitem"]{display:block;width:100%;text-align:left;padding:8px 10px;border-radius:6px;font-size:13px;color:#3c4a40;text-decoration:none}
+.menu a[role="menuitem"]:hover{background:#e9eee7}
+/* S14 (слово оператора: «ей пока нет — создай её, пока там просто складываем, затем упорядочим»):
+   минимальный экран настроек из формата дат журнала и фактов локального хранения. */
+.settings{padding:48px var(--editor-side) 90px;max-width:720px}
+.settings .journal-format{margin-top:6px}
+.settings .settings-storage{margin-top:34px}
+/* S16 (слово оператора: «уменьши вертикальный паддинг topbar py=2px»): панель прижимается к
+   кнопкам — 2px сверху и снизу вместо 8px; переменная высоты следует за фактической высотой
+   (32px кнопки + 4px паддинг + 1px нижняя рамка = 37px, на узком экране 28+4+1 = 33px), чтобы
+   оверлей развёрнутого блока, отсчитывающий inset от неё, по-прежнему начинался ниже панели. */
+.topbar{padding:2px 16px}
+:root{--topbar-height:37px}
+@media(max-width:480px){.topbar{padding:2px 10px}:root{--topbar-height:33px}}
+/* add-editor-menu M1/M2 (слово оператора, «Меню редактора»): контур блока всегда 1px; в режиме
+   просмотра он окрашен фоном страницы и потому невидим, но резервирует геометрию — вход в
+   редактирование ничего не сдвигает. В проходе редактирования контур перекрашивается в фирменный
+   шалфейный акцент S15. */
+.rich-block,.rich-readonly{outline:1px solid #fafbf8}
+.rich-block:focus{outline:1px solid rgb(89, 122, 97)}
+/* M4–M6: МР — липкая полоса во всю ширину блока, прибитая к верху блока и к границе видимости
+   панели, когда блок уехал за неё; высоту задаёт мера строки текущего блока (JS). Прежняя
+   плавающая плашка-абсолют над блоком и её компактный вариант в развёрнутом блоке отставлены. */
+.rich-toolbar{position:sticky;top:0;left:0;width:100%;border-radius:0;padding:0 4px;box-shadow:none;align-items:center}
+.block-row.max [data-max]>.rich-toolbar{position:sticky;top:0;left:0;width:100%;margin:0}
+/* МР начинается у верхней внутренней кромки блока без зазора под скругления.
+   Нижняя линия входит в измеренную высоту строки благодаря общему border-box. */
+/* M12 (четвёртая итерация, отчёт оператора: «контур остаётся только до нижней границы панели»):
+   собственный контур поверхности при открытой МР не перекрашивается в цвет фона, а снимается
+   вовсе (outline:none). Перекраска оставляла полосу 1px, которая на совпадающих гранях — борта
+   ниже панели и весь низ блока, поверхность заполняет обёртку без паддингов — рисовалась поверх
+   шалфейного контура обёртки и стирала его (контур потомка красится позже контура предка при
+   одинаковой геометрии). Селектор без :focus гасит и базовую полосу просмотра в любой момент;
+   специфичность (0,2,0) на поздней позиции источника перекрывает равную .rich-block:focus. */
+.rich-block-wrap--menu{outline:1px solid rgb(89,122,97);border-radius:5px;background:#f2f5ee}
+.rich-block-wrap--menu .rich-block{outline:none}
+.rich-block-wrap--menu>.rich-toolbar{margin-top:0;background:rgb(231,236,228);border-bottom:1px solid var(--resize-accent)}
+.rich-block-wrap--menu>.rich-toolbar button{color:#38523a}
+.rich-block-wrap--menu>.rich-toolbar button:hover{background:#dfe8d9}
+
+/* add-editor-menu M14: удержанный фокус — реальная деактивация окна снимает с элемента живой
+   :focus, но переключение приложения обязано оставить его фокусные стили прежними (для любого
+   элемента, с МР или без): контроллер main.tsx держит на потерянном элементе метку
+   [data-focus-held], и зеркальные правила повторяют каждый фокусный стиль, пока метка стоит.
+   Зеркала поверхностных правил (0,2,0) на поздней позиции источника перекрывают и базовую
+   полосу, и .rich-block:focus; группа button/input/select даёт (0,1,1) — пока движок держит
+   :focus-visible, тот выигрывает по специфичности, но значения правил идентичны, а после
+   снятия :focus-visible зеркало остаётся старшей активной парой против базового
+   input,textarea{outline:none}. */
+.rich-block[data-focus-held]{background:#f2f5ee;outline:1px solid rgb(89, 122, 97)}
+.rich-readonly[data-focus-held]{background:#f4f7f0}
+.block-input[data-focus-held]{background:#f2f5ee;border-radius:5px}
+button[data-focus-held],input[data-focus-held],select[data-focus-held]{outline:2px solid #5c8066;outline-offset:2px}
+/* Инвариант M12 старше зеркала: пока обёртка несёт контур МР, поверхность по-прежнему не рисует
+   свой собственный контур — иначе зеркало вернуло бы 1px полосу поверх шалфейной линии обёртки
+   на совпадающих гранях. */
+.rich-block-wrap--menu .rich-block[data-focus-held]{outline:none}
+
+/* Individual content folding: one visible rich row; children remain separate tree rows. */
+.rich-readonly{overflow-wrap:anywhere}
+.rich-readonly.content-foldable{padding-right:38px}
+.content-compact{white-space:pre;overflow:hidden}
+.content-preview-row{overflow:hidden;white-space:pre}
+.content-preview-row p,.content-preview-row h1,.content-preview-row h2,.content-preview-row h3{margin:0;white-space:pre}
+.content-width-probe{position:absolute;top:0;left:4px;width:max-content;max-width:none;min-height:0;padding:0;visibility:hidden;pointer-events:none;white-space:pre}
+.content-width-probe p,.content-width-probe h1,.content-width-probe h2,.content-width-probe h3{margin:0;white-space:pre}
+.content-fold-toggle{position:absolute;right:4px;top:5px;display:flex;align-items:center;justify-content:center;width:28px;height:28px;padding:0;color:#597a61;background:#eef3eb;border-radius:5px;z-index:5}
+.content-fold-toggle:hover{background:#dde8d8}
+.content-fold-toggle:focus-visible{outline:2px solid #597a61;outline-offset:2px}
+.content-chevron-up{display:flex;transform:rotate(180deg)}
+@media(max-width:760px){.block-row:not(.max) .rich-block-wrap--content-view>.block-expand{right:-26px}}
+@media(pointer:coarse){.content-fold-toggle{width:44px;height:44px;top:0}.rich-readonly.content-foldable{padding-right:54px;min-height:44px}}
+.activity-bar{flex:0 0 48px;width:48px;display:flex;flex-direction:column;align-items:center;gap:4px;padding:8px 0;background:#eef2ea;border-right:1px solid #dfe5db;z-index:61;overflow:visible}
+.activity-item{position:relative;width:44px;height:44px;flex:none}
+.activity-item>a{display:flex;align-items:center;justify-content:center;width:44px;height:44px;color:#77846e;border-radius:5px;position:relative}
+.activity-item>a:hover{background:#e1e8dc}.activity-item>a[aria-current=page]{color:#355c40;background:#dfe8d8}
+.activity-item>a[aria-current=page]::before{content:'';position:absolute;left:0;top:8px;bottom:8px;width:3px;background:#597a61;border-radius:2px}
+.activity-item>a:focus-visible{outline:2px solid #597a61;outline-offset:-3px}
+.activity-tooltip{position:absolute;left:48px;top:8px;z-index:90;padding:6px 9px;white-space:nowrap;background:#26332f;color:white;font-size:12px;border-radius:5px;pointer-events:none}
+.workspace-main{min-height:100%}.shell>main{min-width:0;flex:1;width:0}.shell>.sidebar{flex-shrink:0}
+.sidebar>div{min-height:100%}.projects-index{padding:20px 28px}.overlay-close{align-self:flex-end}
+.workspace-overlay>.sidebar{position:absolute;top:0;bottom:0;left:48px;z-index:60;box-shadow:4px 0 12px #26332f20}
+.workspace-overlay .sidebar-inner{padding:12px 8px}.workspace-overlay .journal-calendars{overflow-x:auto;max-width:100%}
+.workspace-overlay .calendar{min-width:190px}.workspace-overlay .sidebar.closed{box-shadow:none}
+.workspace-overlay main{overflow-x:hidden}.workspace-overlay .document,.workspace-overlay .pages-index{padding-right:12px}
+.app{display:flex}.activity-bar{max-height:none}.shell>main{height:auto}
+.block-row.max{z-index:65}
+/* Basic journal blocks: Unit Card marker/hover, one underline and a full-width sizing edge. */
+.basic-block-row{border-radius:0;min-height:0;margin-bottom:4px}
+.basic-block-row>.rich-block-wrap{border:0;border-bottom:1px solid transparent;border-radius:0;background:transparent;min-width:0}
+.basic-block-row:hover>.rich-block-wrap{background:radial-gradient(ellipse 110% 210px at 100% 0%,rgb(231, 236, 228) 0%,rgb(231 236 228 / 48%) 42%,transparent 90%)}
+.basic-block-row .rich-block,.basic-block-row .rich-block-wrap--menu{outline:none!important;background:transparent}
+.basic-block-row>.rich-block-wrap:has(>.basic-descendants){display:grid;grid-template-columns:20px minmax(0,1fr)}
+.basic-block-row>.rich-block-wrap>.basic-descendants{grid-column:1;grid-row:1;margin:0 0 4px 8px;align-self:end}
+.basic-block-row>.rich-block-wrap:has(>.basic-descendants)>.basic-content-slot{grid-column:2;grid-row:1;min-width:0}
+.basic-block-row>.rich-block-wrap--menu:has(>.basic-descendants)>.rich-toolbar{grid-column:1/-1;grid-row:1}
+.basic-block-row>.rich-block-wrap--menu:has(>.basic-descendants)>.basic-descendants,.basic-block-row>.rich-block-wrap--menu:has(>.basic-descendants)>.basic-content-slot{grid-row:2}
+.basic-descendants{margin:0;color:#64748b}
+.basic-descendants>summary{display:list-item;list-style-position:inside;width:12px;min-height:28px;cursor:pointer;padding:0;line-height:28px}
+.basic-descendants>summary::marker{font-size:11px}
+.basic-descendants>summary:focus-visible{outline:2px solid #285ab0;outline-offset:1px;border-radius:3px}
+.basic-level-guide{position:absolute;top:0;bottom:-4px;border-left:1px solid #e4e9de;pointer-events:none}
+.basic-content-slot{min-width:0}
+.basic-content-slot .rich-block{height:var(--basic-height);overflow:hidden;max-width:100%;border-radius:0;padding-right:18px;overflow-wrap:anywhere;clip-path:inset(0 0 var(--basic-clip-bottom,0px) 0)}
+.basic-block-view[data-basic-mode=full] .basic-content-slot .rich-block{overflow:visible;white-space:pre-wrap;clip-path:none}
+.basic-text-disclosure{position:absolute;color:#94a3b8;margin:0;z-index:7;height:16px;width:12px}
+.basic-text-disclosure>summary{display:list-item;list-style-position:inside;width:12px;height:16px;line-height:16px;cursor:pointer;padding:0;color:#94a3b8}
+.basic-text-disclosure>summary::marker{font-size:11px}
+.basic-text-disclosure>summary[data-direction=left]{transform:rotate(180deg)}
+.basic-text-disclosure>summary:focus-visible{outline:2px solid #285ab0;outline-offset:1px;border-radius:3px}
+.basic-resize-edge{position:absolute;left:0;right:0;bottom:-4px;height:8px;width:100%;padding:0;z-index:9;cursor:ns-resize;touch-action:none;border-radius:0}
+.basic-resize-edge::after{content:'';position:absolute;left:0;right:0;bottom:3px;height:1px;border-radius:0;background:#e4e9de;pointer-events:none;transition:background-color 160ms ease,height 160ms ease}
+.basic-block-view[data-basic-height-mode=fixed]>.basic-resize-edge::before{content:'';position:absolute;left:calc(50% - 12px);bottom:3px;width:24px;height:3px;background:#949e8e;pointer-events:none;z-index:1;transition:background-color 160ms ease}
+.basic-block-view>.basic-resize-edge:hover{background:transparent}
+.basic-resize-edge:hover::after{height:3px;background:var(--resize-accent);transition-delay:500ms}
+.basic-block-view[data-basic-height-mode=fixed]>.basic-resize-edge:hover::before{background:var(--resize-accent);transition-delay:500ms}
+.basic-block-view[data-basic-height-mode=fixed]>.basic-resize-edge:focus-visible::before,.basic-block-view[data-basic-height-mode=fixed][data-basic-sizing=true]>.basic-resize-edge::before{background:var(--resize-accent);transition-delay:0s;transition-duration:0s}
+.basic-resize-edge:focus-visible::after,.basic-block-view[data-basic-sizing=true]>.basic-resize-edge::after{height:3px;background:var(--resize-accent);transition-delay:0s;transition-duration:0s}
+.basic-resize-edge:focus-visible{outline:none}
+.basic-resize-help{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap}
+body.basic-block-resizing,body.basic-block-resizing *{cursor:ns-resize!important;user-select:none!important}
+.basic-block-row.max>.basic-level-guide{display:none}
+.project-tree{overflow:visible}.project-tree ul{list-style:none;padding:0 0 0 12px;margin:8px 0}.project-tree>ul{padding:0}.project-node{display:flex;align-items:center;gap:5px;min-height:36px}.project-node a{overflow-wrap:anywhere;color:inherit;text-decoration:none;flex:1}.project-node button{width:22px;flex-shrink:0}.project-kind{font-size:11px;color:#81907b}.project-journal-link{display:block;margin-left:27px;font-size:12px;color:#597a61;padding:5px 0}.project-tree h3{font-size:12px;margin-top:20px}.project-create,.project-actions,.journal-controls,.event-metadata{display:flex;gap:12px;flex-wrap:wrap}.project-create label,.journal-controls label,.event-card label{display:flex;flex-direction:column;gap:5px;font-size:12px;color:#63715e}.project-create input,.project-create select,.journal-controls input,.journal-controls select,.event-card input,.event-card select,.project-actions select{border:1px solid #dce4d7;border-radius:6px;background:#fafbf8;padding:7px;min-width:0;max-width:100%}.project-create button,.capture-actions button,.project-actions button,.event-card .event-heading button,.event-card .event-metadata button,.event-card .field-heading,.draft-recovery button{border-radius:5px;padding:7px 10px}.journal-controls{padding:14px 0;border-bottom:1px solid #e4e9de;margin-bottom:16px}.journal-controls label:has(input[type=checkbox]),.task-fields label:has(input[type=checkbox]){flex-direction:row;align-items:center}.capture-actions{display:flex;flex-wrap:wrap;gap:8px;align-items:flex-end;width:100%}.project-journal{padding:20px 28px 90px}.event-day-group{border-bottom:1px solid #e4e9de;padding:12px 0}.event-day-group h2{font-size:18px;font-weight:550}.event-row{display:flex;align-items:center;gap:10px;min-height:46px;padding:8px 0;flex-wrap:wrap}.event-row a{color:#38523a;flex:1;overflow-wrap:anywhere;min-width:80px}.event-kind,.event-roles{font-size:11px;color:#81907b}.event-heading{display:flex;gap:10px;align-items:center;margin-bottom:12px}.event-heading button{margin-left:auto}.event-card.document{padding:24px 28px 90px}.project-journal>.event-card.document,.journal-feed>.event-card.document,.document>.event-card.document{padding:24px 0}.workspace-main>[data-canonical-title]{margin-left:28px;width:calc(100% - 56px)}.event-card>.breadcrumb{margin-bottom:12px;overflow-wrap:anywhere}.event-card>label{margin-bottom:16px}.event-card>label input{font-size:22px;font-weight:550}.event-metadata>section{width:100%}.event-metadata h3{font-size:12px;font-weight:550}.reference-chip{display:inline-flex;align-items:center;margin:3px 5px 3px 0;border-radius:5px;background:#e8eee3;font-size:12px;padding-left:7px}.reference-chip{max-width:100%;flex-wrap:wrap}.reference-chip a{color:inherit;overflow-wrap:anywhere;min-width:0}.inline-topic,.task-fields{display:flex;flex-wrap:wrap;gap:8px;margin:10px 0}.universal-field{border-top:1px solid #e4e9de;padding:8px 0;margin-top:16px}.field-heading{display:flex;gap:10px;align-items:center;width:100%;text-align:left;min-height:36px}.field-summary{overflow:hidden;text-overflow:ellipsis;white-space:nowrap;font-size:12px;color:#81907b}.universal-field>[hidden]{display:none}.universal-field .block-list{padding-top:10px}.draft-recovery{padding:18px 28px;background:#fff8e9}.draft-recovery textarea{display:block;width:100%;min-height:80px;border:1px solid #dccfad;background:#fffdf8;padding:10px}.project-overview .block-list{margin-top:25px}.project-actions{align-items:center}

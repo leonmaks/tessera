@@ -1,0 +1,110 @@
+$ node --require ./scripts/windows-user-info-shim.cjs ./node_modules/vitest/vitest.mjs run tests/unit/block-control-panel.test.tsx
+
+ RUN  v5.0.4 E:/dev/codex/tessera_2
+
+ ❯ tests/unit/block-control-panel.test.tsx (4 tests | 4 failed) 60ms
+   × authoritative timestamps survive retraction replay failure unrelated edits and reopen without writes 19ms
+   × snapshot timestamps are worker-owned and creation survives content undo with a new modification time 33ms
+   × snapshot validates optional safe timestamp metadata and continues to accept legacy blocks 1ms
+   × timestamp formatter uses local YY.MM.DD HH:mm with padding and no invented legacy dates 5ms
+
+⎯⎯⎯⎯⎯⎯⎯ Failed Tests 4 ⎯⎯⎯⎯⎯⎯⎯
+
+ FAIL  tests/unit/block-control-panel.test.tsx > authoritative timestamps survive retraction replay failure unrelated edits and reopen without writes
+AssertionError: authoritative timestamp read capability: expected undefined to be type of 'function'
+
+Expected: "function"
+Received: "undefined"
+
+ ❯ times tests/unit/block-control-panel.test.tsx:13:58
+     11| async function times(graph: GraphDatabase): Promise<readonly Times[]> {
+     12|   const read=(graph as GraphDatabase & {entityTimestamps?:()=>Promise<…
+     13|   expect(read,'authoritative timestamp read capability').toBeTypeOf('f…
+       |                                                          ^
+     14|   if(!read) throw new Error('timestamp projection unavailable');
+     15|   return read.call(graph);
+ ❯ tests/unit/block-control-panel.test.tsx:23:18
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/4]⎯
+
+ FAIL  tests/unit/block-control-panel.test.tsx > snapshot timestamps are worker-owned and creation survives content undo with a new modification time
+AssertionError: expected { …(7) } to match object { createdAt: 2000, updatedAt: 2000 }
+(10 matching properties omitted from actual)
+
+- Expected
++ Received
+
+  {
+-   "createdAt": 2000,
+-   "updatedAt": 2000,
++   "content": "A",
++   "document": {
++     "content": [
++       {
++         "content": [
++           {
++             "text": "A",
++             "type": "text",
++           },
++         ],
++         "type": "paragraph",
++       },
++     ],
++     "schema": 1,
++     "type": "doc",
++   },
++   "kind": "block",
++   "order": "000000000000",
++   "page": "d40cd349-a47c-4674-a72f-4642dddb8bd1",
++   "parent": "d40cd349-a47c-4674-a72f-4642dddb8bd1",
++   "uuid": "a6830a86-2af1-4adf-b374-4621e408e91a",
+  }
+
+ ❯ tests/unit/block-control-panel.test.tsx:43:61
+     41|     const page=(await run({kind:'page.create',title:'Metadata'})).focu…
+     42|     now=2000;const inserted=await run({kind:'block.insert',parent:page…
+     43|     expect(inserted.snapshot.blocks.find(b=>b.uuid===uuid)).toMatchObj…
+       |                                                             ^
+     44|     now=4000;const changed=await run({kind:'block.update',uuid,content…
+     45|     expect(changed.snapshot.blocks.find(b=>b.uuid===uuid)).toMatchObje…
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[2/4]⎯
+
+ FAIL  tests/unit/block-control-panel.test.tsx > snapshot validates optional safe timestamp metadata and continues to accept legacy blocks
+AssertionError: expected false to be true // Object.is equality
+
+- Expected
++ Received
+
+- true
++ false
+
+ ❯ tests/unit/block-control-panel.test.tsx:56:112
+     54|   const snapshot={revision:1,pages:[{uuid:page,kind:'page',content:'P'…
+     55|   expect(editorSnapshotSchema.safeParse(snapshot).success).toBe(true);
+     56|   expect(editorSnapshotSchema.safeParse({...snapshot,blocks:[{...block…
+       |                                                                                                                ^
+     57|   for(const value of [-1,1.5,NaN,Infinity,Number.MAX_SAFE_INTEGER+1,'2…
+     58|     expect(editorSnapshotSchema.safeParse({...snapshot,blocks:[{...blo…
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[3/4]⎯
+
+ FAIL  tests/unit/block-control-panel.test.tsx > timestamp formatter uses local YY.MM.DD HH:mm with padding and no invented legacy dates
+Error: Cannot find module '/apps/web/src/block-timestamps.js' imported from E:/dev/codex/tessera_2/tests/unit/block-control-panel.test.tsx
+ ❯ tests/unit/block-control-panel.test.tsx:64:32
+     62| it('timestamp formatter uses local YY.MM.DD HH:mm with padding and no …
+     63|   const path='../../apps/web/src/block-timestamps.js';
+     64|   const {formatBlockTimestamp}=await import(path) as {formatBlockTimes…
+       |                                ^
+     65|   expect(formatBlockTimestamp(new Date(2026,0,2,3,4).getTime())).toBe(…
+     66|   expect(formatBlockTimestamp(new Date(2000,11,31,23,59).getTime())).t…
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[4/4]⎯
+
+
+ Test Files  1 failed (1)
+      Tests  4 failed (4)
+   Start at  21:33:03
+   Duration  469ms (import 41%, transform 35%, tests 22%, worker 2%)
+
+[ELIFECYCLE] Test failed. See above for more details.

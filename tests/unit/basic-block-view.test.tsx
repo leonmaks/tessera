@@ -40,7 +40,8 @@ it('places the parent marker inside the block surface and reserves no marker for
   const withChildren = (hasChildren: boolean) => renderToStaticMarkup(<BasicBlockView uuid="example" projection={projection} state={{ mode: 'auto', height: 84 }} full="COMPLETE DOCUMENT" descendants={{ hasChildren, expanded: true, onToggle() {} }} onChange={() => {}} onMouseDown={() => {}} onActivate={() => {}} />);
   const parent = withChildren(true), leaf = withChildren(false);
   expect(parent).toContain('<details class="basic-descendants"');
-  expect(parent.indexOf('basic-descendants')).toBeLessThan(parent.indexOf('id="block-content-example"'));
+  expect(parent.indexOf('basic-descendants')).toBeGreaterThan(parent.indexOf('basic-block-controls'));
+  expect(parent.indexOf('basic-block-controls')).toBeGreaterThan(parent.indexOf('id="block-content-example"'));
   for (const html of [parent, leaf]) {
     expect(html).not.toContain('basic-tree-gutter'); expect(html).not.toContain('basic-block-handle'); expect(html).not.toContain('Выбрать блок');
   }

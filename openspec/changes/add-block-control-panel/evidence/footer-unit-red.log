@@ -1,0 +1,27 @@
+$ node --require ./scripts/windows-user-info-shim.cjs ./node_modules/vitest/vitest.mjs run tests/unit/block-control-panel.test.tsx
+
+ RUN  v5.0.4 E:/dev/codex/tessera_2
+
+ ❯ tests/unit/block-control-panel.test.tsx (5 tests | 1 failed) 171ms
+   × footer puts committed labels and only the parent triangle below the text in reading and editing 14ms
+
+⎯⎯⎯⎯⎯⎯⎯ Failed Tests 1 ⎯⎯⎯⎯⎯⎯⎯
+
+ FAIL  tests/unit/block-control-panel.test.tsx > footer puts committed labels and only the parent triangle below the text in reading and editing
+AssertionError: expected '<div class="rich-block-wrap basic-blo…' to contain 'class="basic-block-controls"'
+
+Expected: "class="basic-block-controls""
+Received: "<div class="rich-block-wrap basic-block-view" data-basic-kind="short" data-basic-mode="line" data-basic-height-mode="auto"><details class="basic-descendants" open=""><summary aria-label="Свернуть блок" aria-expanded="true"></summary></details><div id="block-content-example" class="basic-content-slot" style="--basic-clip-bottom:0px;--basic-height:38px"><div class="rich-block rich-readonly basic-read" data-block="example" data-content-folded="true" role="textbox" aria-label="Текст блока" tabindex="0">TEXT</div></div><button type="button" class="basic-resize-edge" data-basic-resize="example" aria-label="Изменить высоту блока" aria-describedby="resize-help-example"></button><span class="basic-resize-help" id="resize-help-example">Автоматическая высота: одна строка при чтении, весь текст при редактировании. Двойной клик или Enter — автоматическая / фиксированная высота. Вверх/вниз — высота, Shift — три строки, Home — автоматическая, End — весь текст.</span></div>"
+
+ ❯ tests/unit/block-control-panel.test.tsx:79:18
+
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/1]⎯
+
+
+ Test Files  1 failed (1)
+      Tests  1 failed | 4 passed (5)
+   Start at  21:35:10
+   Duration  553ms (tests 42%, import 34%, transform 22%, worker 2%)
+
+[ELIFECYCLE] Test failed. See above for more details.

@@ -25,6 +25,12 @@ export interface GraphEntityProjection {
   readonly attributes: Readonly<Record<string, readonly GraphValue[]>>;
 }
 
+export interface EntityTimestamps {
+  readonly uuid: UUID;
+  readonly createdAt: number;
+  readonly updatedAt: number;
+}
+
 export interface ListenerFailure { readonly operationId: OperationId; readonly listenerIndex: number; readonly message: string; }
 export interface GraphMigration { readonly version: number; readonly name: string; apply(): void; }
 export interface GraphDatabaseOptions { readonly path: string; readonly clock: Clock; readonly uuid: UUIDGenerator; }
@@ -38,6 +44,8 @@ export interface GraphDatabase {
   transact(input: unknown): Promise<TxReport>;
   pull(pattern: unknown, entity: unknown): Promise<PullResult>;
   scan(pattern: unknown): Promise<readonly GraphEntityProjection[]>;
+  /** Durable entity times, projected without adding graph facts or advancing revision. */
+  entityTimestamps(): Promise<readonly EntityTimestamps[]>;
   subscribePostCommit(listener: (report: TxReport) => void | Promise<void>): () => void;
   applyMigrations(migrations: readonly GraphMigration[]): void;
   close(): Promise<void>;

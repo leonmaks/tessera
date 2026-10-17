@@ -1,0 +1,15 @@
+$ node --require ./scripts/windows-user-info-shim.cjs ./node_modules/vitest/vitest.mjs run -- tests/unit/portable-launchers.test.ts tests/property/project-journal-composition-invariants.test.ts tests/property/workspace-journal-invariants.test.ts
+
+ RUN  v5.0.4 E:/dev/codex/tessera_2
+
+(node:24368) [DEP0190] DeprecationWarning: Passing args to a child process with shell option true can lead to security vulnerabilities, as the arguments are not escaped, only concatenated.
+(Use `node --trace-deprecation ...` to show where the warning was created)
+
+ Test Files  144 passed (144)
+      Tests  631 passed (631)
+   Start at  16:44:22
+   Duration  71.40s (tests 85%, import 14%, worker 1%, transform 1%)
+
+    Isolate  144 workers spawned · ~171ms startup each (spawn + environment, per file)
+             at least ~12.16s faster with isolate: false — reuses workers across files instead of one per file
+

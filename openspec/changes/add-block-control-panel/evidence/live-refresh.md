@@ -1,0 +1,3 @@
+# Live desktop observation
+
+After all automated verification and desktop build, the existing Tessera window was closed through normal Alt+F4, closure confirmed, and the fresh local build opened using the same normal profile. After startup completed,2026-10-14 visibly showed the requested bottom panels with persisted dates, gray labels on the right and the existing up triangle on the left of the expanded parent. No user text, formatting or graph command was entered during this observation. Exact graph immutability is established by isolated automated checks, not inferred from this visual observation.

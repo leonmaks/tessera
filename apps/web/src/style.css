@@ -43,7 +43,8 @@ main{overflow-y:auto;height:100%}
 .nav-btn{width:32px;height:32px;display:inline-flex;align-items:center;justify-content:center;border-radius:6px;color:#66755f}
 /* D12: breadcrumbs переехали из панели в шапку документа, на место бровки «СТРАНИЦА». */
 .breadcrumb{min-width:0}
-.document .breadcrumb{font-size:10px;color:#7c8b71;letter-spacing:1.6px;margin:0 0 6px;overflow:visible;white-space:normal}
+:root{--document-muted:#7c8b71}
+.document .breadcrumb{font-size:10px;color:var(--document-muted);letter-spacing:1.6px;margin:0 0 6px;overflow:visible;white-space:normal}
 .document .breadcrumb span{margin:0 8px}
 .sidebar{position:static;height:auto;padding:0;transition:width .22s ease;overflow:hidden}
 .sidebar:not(.closed){overflow-y:auto}
@@ -138,17 +139,8 @@ main{overflow-x:hidden}
    плавающая плашка-абсолют над блоком и её компактный вариант в развёрнутом блоке отставлены. */
 .rich-toolbar{position:sticky;top:0;left:0;width:100%;border-radius:0;padding:0 4px;box-shadow:none;align-items:center}
 .block-row.max [data-max]>.rich-toolbar{position:sticky;top:0;left:0;width:100%;margin:0}
-/* M11 (третья итерация, слово оператора): МР — вложенный ряд под скруглёнными углами блока.
-   Отступ сверху = радиус блока от внутренней кромки контура (= радиус + 1px от видимого верха,
-   ровно конец зоны скругления углов); ширина = ширине блока минус две линии контура — border-box
-   обёртки и есть интерьер между линиями (outline рисуется вне него), поэтому базовые width:100%
-   дают борта впритык к контуру изнутри без перекрытия линии. Все четыре угла панели квадратные:
-   панель начинается ниже кривизны, базовый border-radius:0 правила M4–M6 действует. Сдвиг первой
-   строки вниз на тот же отступ даёт поток (margin над слотом липкой панели). Мёртвая пара
-   соседних селекторов M10 (обнуление верхних углов поверхности) удалена — поверхность
-   монтируется уровнем глубже, селекторы никогда не совпадали (ревью раунда 2); с панелью ниже
-   кривизны её собственные верхние углы 5px видимы законно. overflow:hidden по-прежнему запрещён
-   (липкий пин M6). Палитра М10 продолжается. */
+/* МР начинается у верхней внутренней кромки блока без зазора под скругления.
+   Нижняя линия входит в измеренную высоту строки благодаря общему border-box. */
 /* M12 (четвёртая итерация, отчёт оператора: «контур остаётся только до нижней границы панели»):
    собственный контур поверхности при открытой МР не перекрашивается в цвет фона, а снимается
    вовсе (outline:none). Перекраска оставляла полосу 1px, которая на совпадающих гранях — борта
@@ -158,7 +150,7 @@ main{overflow-x:hidden}
    специфичность (0,2,0) на поздней позиции источника перекрывает равную .rich-block:focus. */
 .rich-block-wrap--menu{outline:1px solid rgb(89,122,97);border-radius:5px;background:#f2f5ee}
 .rich-block-wrap--menu .rich-block{outline:none}
-.rich-block-wrap--menu>.rich-toolbar{margin-top:5px;background:#e9eee7}
+.rich-block-wrap--menu>.rich-toolbar{margin-top:0;background:rgb(231,236,228);border-bottom:1px solid rgb(220,228,215)}
 .rich-block-wrap--menu>.rich-toolbar button{color:#38523a}
 .rich-block-wrap--menu>.rich-toolbar button:hover{background:#dfe8d9}
 
@@ -214,15 +206,14 @@ button[data-focus-held],input[data-focus-held],select[data-focus-held]{outline:2
 .basic-block-row>.rich-block-wrap{border:0;border-bottom:1px solid transparent;border-radius:0;background:transparent;min-width:0}
 .basic-block-row:hover>.rich-block-wrap{background:radial-gradient(ellipse 110% 210px at 100% 0%,rgb(231, 236, 228) 0%,rgb(231 236 228 / 48%) 42%,transparent 90%)}
 .basic-block-row .rich-block,.basic-block-row .rich-block-wrap--menu{outline:none!important;background:transparent}
-.basic-block-row .rich-block-wrap--menu>.rich-toolbar{background:#eef3fa}
-.basic-block-row>.rich-block-wrap:has(>.basic-descendants){display:grid;grid-template-columns:20px minmax(0,1fr)}
-.basic-block-row>.rich-block-wrap>.basic-descendants{grid-column:1;grid-row:1;margin:0 0 4px 8px;align-self:end}
-.basic-block-row>.rich-block-wrap:has(>.basic-descendants)>.basic-content-slot{grid-column:2;grid-row:1;min-width:0}
-.basic-block-row>.rich-block-wrap--menu:has(>.basic-descendants)>.rich-toolbar{grid-column:1/-1;grid-row:1}
-.basic-block-row>.rich-block-wrap--menu:has(>.basic-descendants)>.basic-descendants,.basic-block-row>.rich-block-wrap--menu:has(>.basic-descendants)>.basic-content-slot{grid-row:2}
+.basic-block-row>.rich-block-wrap{display:flex;flex-direction:column}
+.basic-block-controls{display:flex;align-items:center;flex-shrink:0;height:20px;min-width:0;padding:0 4px 0 8px}
+.basic-block-timestamps{display:flex;gap:12px;margin-left:auto;min-width:0;overflow:hidden;white-space:nowrap;font-size:10px;line-height:20px;font-weight:400;letter-spacing:normal;color:var(--document-muted)}
 .basic-descendants{margin:0;color:#64748b}
-.basic-descendants>summary{display:list-item;list-style-position:inside;width:12px;min-height:28px;cursor:pointer;padding:0;line-height:28px}
-.basic-descendants>summary::marker{font-size:11px}
+.basic-descendants>summary{display:block;list-style:none;width:12px;min-height:20px;cursor:pointer;padding:0;line-height:20px}
+.basic-descendants>summary::-webkit-details-marker{display:none}
+.basic-descendants>summary::before{content:"";display:inline-block;width:11px;height:11px;background:currentColor;clip-path:polygon(15% 0,85% 50%,15% 100%);transform:rotate(90deg)}
+.basic-descendants[open]>summary::before{transform:rotate(270deg)}
 .basic-descendants>summary:focus-visible{outline:2px solid #285ab0;outline-offset:1px;border-radius:3px}
 .basic-level-guide{position:absolute;top:0;bottom:-4px;border-left:1px solid #e4e9de;pointer-events:none}
 .basic-content-slot{min-width:0}

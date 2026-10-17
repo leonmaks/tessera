@@ -1,0 +1,11 @@
+# TDD and visual evidence
+
+Fresh PRE and actual machine PRE passed before new tests/production. unit-red.log records4 genuine failures: absent metadata read, absent worker timestamps, schema rejection of additive metadata and missing formatter. metadata-green.log then records32 passing contracts across graph foundation, shared browser adapter, worker/runtime/client and the four new contracts.
+
+Next, footer-unit-red.log and footer-browser-red.log record missing-footer failures before any footer UI code. The same expectations passed after implementation (footer-unit-green.log10tests and footer-browser-green.log1real browser test). No expectation or tolerance was weakened.
+
+The existing runtime undo equality assertion was updated per PRE: exact equality for every previous block field, immutable creation and nondecreasing modification separately; controlled-clock new regression pins actual advanced modification time on undo. Existing descendant hierarchy assertions now point through the requested footer. The old content-row marker clearance assertion is replaced by exact20px footer/marker containment after resizing, since the operator explicitly moved that control. No unrelated tests or reference fixtures were changed.
+
+Viewed block-control-panel-reading.png and block-control-panel-editing.png: one20px row beneath text at every depth, unchanged small triangle on left, font10 gray labels on right. Short/long/multiline content and fixed-height stroke are retained. Real-editor checks cover Ctrl+Shift+P menu geometry, unchanged editor DOM, preferred height through double-click, pointer/Enter/Space descendants, full snapshot equality after view changes, persisted creation plus advancing modification after content commit and reload. Footer time values are compared against the semantic HTTP snapshot using independent Intl formatting and ISO datetime attributes.
+
+No user notes are edited by automated fixtures; browser tests own isolated temporary graphs. A local screenshot-copy destination was initially created as a file named browser; it was preserved as initial-capture.png, then the correct browser directory was created and original screenshots copied. This did not affect tests or source.

@@ -1,6 +1,6 @@
 import { asUUID, parseGraphValue, parseTransactionInput, stableJson, stableTransactionFingerprint } from "@tessera-ts/domain";
 import type { GraphValue, TransactionAssertion, TransactionInput, UUID } from "@tessera-ts/domain";
-import type { Datom, GraphDatabase, GraphDatabaseOptions, GraphEntityProjection, GraphMigration, ListenerFailure, PullResult, TxReport } from "./contracts.js";
+import type { Datom, EntityTimestamps, GraphDatabase, GraphDatabaseOptions, GraphEntityProjection, GraphMigration, ListenerFailure, PullResult, TxReport } from "./contracts.js";
 
 const baseSchema = `
 CREATE TABLE IF NOT EXISTS graph_meta (key TEXT PRIMARY KEY, value TEXT NOT NULL);
@@ -101,6 +101,23 @@ class SqliteGraphDatabase implements GraphDatabase {
     const requested = parsePattern(pattern);
     const entities = this.db.prepare("SELECT id, uuid FROM graph_entities_v1 ORDER BY uuid ASC").all() as unknown as EntityRow[];
     return freeze(entities.map(entity => this.project(entity.id, entity.uuid!, requested)));
+  }
+
+  async entityTimestamps(): Promise<readonly EntityTimestamps[]> {
+    this.assertOpen();
+    // Select the latest committed transaction by identity, including retractions. Wall-clock
+    // ordering alone is insufficient after a clock adjustment. Both SQLite adapters use this read.
+    const rows = this.db.prepare(`SELECT e.uuid, e.created_at AS createdAt,
+      MAX(e.created_at, COALESCE(t.committed_at, e.created_at)) AS updatedAt
+      FROM graph_entities_v1 e
+      LEFT JOIN (SELECT entity_id, MAX(tx_id) AS tx_id FROM graph_datoms_v1 GROUP BY entity_id) latest ON latest.entity_id = e.id
+      LEFT JOIN graph_transactions_v1 t ON t.id = latest.tx_id ORDER BY e.uuid ASC`).all() as readonly Record<string, unknown>[];
+    return freeze(rows.map(row => {
+      const { createdAt, updatedAt } = row;
+      if (typeof createdAt !== 'number' || !Number.isSafeInteger(createdAt) || createdAt < 0
+        || typeof updatedAt !== 'number' || !Number.isSafeInteger(updatedAt) || updatedAt < 0) throw new Error('INVALID_ENTITY_TIMESTAMPS');
+      return { uuid: asUUID(row.uuid), createdAt, updatedAt };
+    }));
   }
 
   subscribePostCommit(listener: (report: TxReport) => void | Promise<void>): () => void { this.listeners.add(listener); return () => this.listeners.delete(listener); }

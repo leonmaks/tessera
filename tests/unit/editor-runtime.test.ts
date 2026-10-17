@@ -79,7 +79,14 @@ it('renames pages, moves complete subtrees and deletes multi-selection atomicall
     expect(deleted.snapshot.revision).toBe(move.snapshot.revision + 1);
     expect(deleted.snapshot.blocks).toHaveLength(0);
     const undone = await run({ kind: 'history.undo' });
-    expect(undone.snapshot.blocks).toEqual(move.snapshot.blocks);
+    // Undo restores every prior graph/content field. Its new commit advances modification time.
+    const contentOnly = (blocks: typeof move.snapshot.blocks) => blocks.map(({ createdAt: _created, updatedAt: _updated, ...block }) => block);
+    expect(contentOnly(undone.snapshot.blocks)).toEqual(contentOnly(move.snapshot.blocks));
+    for (const block of undone.snapshot.blocks) {
+      const previous = move.snapshot.blocks.find(item => item.uuid === block.uuid)!;
+      expect(block.createdAt).toBe(previous.createdAt);
+      expect(block.updatedAt).toBeGreaterThanOrEqual(previous.updatedAt!);
+    }
   } finally { await runtime.close(); }
 });
 

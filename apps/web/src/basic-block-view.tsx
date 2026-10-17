@@ -2,6 +2,7 @@ import { useEffect, useLayoutEffect, useRef, useState, type CSSProperties, type 
 import { basicBlockKind, basicBlockMode, resizeBasicBlock, toggleBasicBlockHeight, type BasicBlockState } from './basic-block-presentation.js';
 import type { ContentProjection } from './block-content-folding.js';
 import { textEndPosition } from './basic-block-geometry.js';
+import { formatBlockTimestamp } from './block-timestamps.js';
 
 export interface BasicDescendants { hasChildren: boolean; expanded: boolean; onToggle: () => void; }
 export function BasicDescendantControl({ hasChildren, expanded, onToggle }: BasicDescendants): ReactNode {
@@ -11,9 +12,10 @@ export function BasicDescendantControl({ hasChildren, expanded, onToggle }: Basi
 export interface BasicEditing {
   content: ReactNode; menu: ReactNode; host: RefObject<HTMLDivElement | null>; handlers: HTMLAttributes<HTMLDivElement>;
 }
-export function BasicBlockView({ uuid, projection, state, full, descendants, editing, onChange, onMouseDown, onActivate }: {
+export function BasicBlockView({ uuid, projection, state, full, descendants, editing, timestamps, onChange, onMouseDown, onActivate }: {
   uuid: string; projection: ContentProjection; state: BasicBlockState; full: ReactNode;
   descendants?: BasicDescendants; editing?: BasicEditing;
+  timestamps?: { readonly createdAt?: number | undefined; readonly updatedAt?: number | undefined };
   onChange: (state: BasicBlockState) => void; onMouseDown: (event: MouseEvent<HTMLDivElement>) => void; onActivate: () => void;
 }): ReactNode {
   const frame = useRef<HTMLDivElement>(null);
@@ -73,11 +75,18 @@ export function BasicBlockView({ uuid, projection, state, full, descendants, edi
   const change = (next: BasicBlockState) => { setRevealed(false); onChange(next); };
   const toggleHeight = () => change(toggleBasicBlockHeight(state));
   const label = showRestore ? 'Вернуть выбранную высоту блока' : 'Показать полный текст блока';
+  const time = (value: number | undefined) => {
+    const formatted = formatBlockTimestamp(value);
+    return value === undefined || formatted === '—' ? '—' : <time dateTime={new Date(value).toISOString()}>{formatted}</time>;
+  };
   return <div {...editing?.handlers} ref={node => { frame.current = node; if (editing) editing.host.current = node; }} className={`rich-block-wrap basic-block-view${editing?.menu ? ' rich-block-wrap--menu' : ''}`} data-basic-kind={kind} data-basic-mode={mode} data-basic-height-mode={state.mode} data-basic-sizing={sizing || undefined}>
     {editing?.menu}
-    {descendants && <BasicDescendantControl {...descendants} />}
     <div id={`block-content-${uuid}`} className="basic-content-slot" style={{ '--basic-clip-bottom': `${position.clipBottom}px`, '--basic-height': mode === 'full' ? 'auto' : `${mode === 'line' ? line : Math.max(line, state.height)}px` } as CSSProperties}>
       {editing ? editing.content : <div className="rich-block rich-readonly basic-read" data-block={uuid} data-content-folded={mode === 'line'} role="textbox" aria-label="Текст блока" tabIndex={0} onMouseDown={onMouseDown} onFocus={onActivate}>{full}</div>}
+    </div>
+    <div className="basic-block-controls" contentEditable={false}>
+      {descendants && <BasicDescendantControl {...descendants} />}
+      <span className="basic-block-timestamps"><span>Создан: {time(timestamps?.createdAt)}</span><span>Изменен: {time(timestamps?.updatedAt)}</span></span>
     </div>
     {showDisclosure && <details className="basic-text-disclosure" style={{left:position.left,top:position.top}}><summary data-direction={showRestore ? 'left' : 'right'} aria-label={label} title={label} aria-expanded={mode === 'full'} aria-controls={`block-content-${uuid}`} onMouseDown={event => { event.preventDefault(); event.stopPropagation(); }} onClick={event => { event.preventDefault(); event.stopPropagation(); setRevealed(!showRestore); }} /></details>}
     {projection.valid && <button type="button" className="basic-resize-edge" data-basic-resize={uuid} aria-label="Изменить высоту блока" aria-describedby={`resize-help-${uuid}`} onMouseDown={event => { event.preventDefault(); event.stopPropagation(); }} onDoubleClick={event => { event.preventDefault(); event.stopPropagation(); toggleHeight(); }} onPointerDown={event => {

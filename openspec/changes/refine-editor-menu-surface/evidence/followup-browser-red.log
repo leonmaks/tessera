@@ -1,0 +1,136 @@
+$ node --require ./scripts/windows-user-info-shim.cjs ./node_modules/@playwright/test/cli.js test tests/e2e/editor-menu.spec.ts tests/e2e/basic-journal-blocks.spec.ts --retries=0 --grep 'the open menu spans|MR surface:|native descendant triangles'
+(!) Your Vite config uses features that are unsupported by `configLoader: 'native'`, which is planned to become the default in a future major version of Vite:
+  - import "./scripts/editor-host" without a file extension (../../vite.config.ts:3:28). Add the file extension
+Set `VITE_CONFIG_NATIVE_IGNORE_WARNING=true` to suppress this warning.
+
+Running 3 tests using 1 worker
+
+(node:31460) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+(Use `node --trace-warnings ...` to show where the warning was created)
+  x  1 tests\e2e\basic-journal-blocks.spec.ts:1:59 › native descendant triangles, guides and uniform hover include leaves at every depth (7.5s)
+(node:34168) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+(Use `node --trace-warnings ...` to show where the warning was created)
+  x  2 tests\e2e\editor-menu.spec.ts:1:59 › MR surface: nested journal menu has a flush sage surface and retains sticky editing (7.1s)
+(node:40904) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+(Use `node --trace-warnings ...` to show where the warning was created)
+  x  3 tests\e2e\editor-menu.spec.ts:1:59 › editor menu: the open menu spans the block at one line height above the first line (7.3s)
+
+
+  1) tests\e2e\basic-journal-blocks.spec.ts:1:59 › native descendant triangles, guides and uniform hover include leaves at every depth 
+
+    Error: expect(received).toEqual(expected) // deep equality
+
+    - Expected  - 4
+    + Received  + 4
+
+      Object {
+    -   "height": "11px",
+    -   "paint": "\"\"",
+    -   "vertical": -1,
+    -   "width": "11px",
+    +   "height": "auto",
+    +   "paint": "none",
+    +   "vertical": 0,
+    +   "width": "auto",
+      }
+
+    Call Log:
+    - Timeout 5000ms exceeded while waiting on the predicate
+
+      177 |       const style=getComputedStyle(el,'::before'), matrix=new DOMMatrixReadOnly(style.transform);
+      178 |       return {paint:style.content,width:style.width,height:style.height,vertical:Math.round(matrix.b)};
+    > 179 |     })).toEqual({paint:'""',width:'11px',height:'11px',vertical:expanded?-1:1});
+          |         ^
+      180 |     await expect(marker(id)).toHaveCSS('list-style-type','none');
+      181 |   };
+      182 |   await expect(page.locator('.basic-block-list .basic-tree-gutter,.basic-block-list .basic-block-handle')).toHaveCount(0);
+        at expectDirection (E:\dev\codex\tessera_2\tests\e2e\basic-journal-blocks.spec.ts:179:9)
+        at E:\dev\codex\tessera_2\tests\e2e\basic-journal-blocks.spec.ts:189:5
+
+    Error Context: test-results\basic-journal-blocks-nativ-2cffc-clude-leaves-at-every-depth\error-context.md
+
+    attachment #2: trace (application/zip) ─────────────────────────────────────────────────────────
+    test-results\basic-journal-blocks-nativ-2cffc-clude-leaves-at-every-depth\trace.zip
+    Usage:
+
+        pnpm exec playwright show-trace test-results\basic-journal-blocks-nativ-2cffc-clude-leaves-at-every-depth\trace.zip
+
+    ────────────────────────────────────────────────────────────────────────────────────────────────
+
+  2) tests\e2e\editor-menu.spec.ts:1:59 › MR surface: nested journal menu has a flush sage surface and retains sticky editing 
+
+    Error: expect(locator).toHaveCSS(expected) failed
+
+    Locator:  locator('[data-testid=block-row][data-uuid="9b6fdfbb-2b3d-4862-8de1-d1cbb2f66d35"]').getByRole('toolbar')
+    Expected: "rgb(220, 228, 215)"
+    Received: "rgb(89, 122, 97)"
+    Timeout:  5000ms
+
+    Call log:
+      - Expect "toHaveCSS" locator('[data-testid=block-row][data-uuid="9b6fdfbb-2b3d-4862-8de1-d1cbb2f66d35"]').getByRole('toolbar') with timeout 5000ms
+      - waiting for locator('[data-testid=block-row][data-uuid="9b6fdfbb-2b3d-4862-8de1-d1cbb2f66d35"]').getByRole('toolbar')
+        14 × locator resolved to <div role="toolbar" class="rich-toolbar" contenteditable="false" aria-orientation="horizontal">…</div>
+           - unexpected value "rgb(89, 122, 97)"
+
+
+      36 | async function expectMenuSurface(menu: import('@playwright/test').Locator): Promise<void> {
+      37 |   await expect(menu).toHaveCSS('background-color', 'rgb(231, 236, 228)');
+    > 38 |   await expect(menu).toHaveCSS('border-bottom-color', 'rgb(220, 228, 215)');
+         |                      ^
+      39 |   await expect(menu).toHaveCSS('border-bottom-width', '1px');
+      40 |   await expect(menu).toHaveCSS('border-bottom-style', 'solid');
+      41 |   await expect(menu).toHaveCSS('margin-top', '0px');
+        at expectMenuSurface (E:\dev\codex\tessera_2\tests\e2e\editor-menu.spec.ts:38:22)
+        at E:\dev\codex\tessera_2\tests\e2e\editor-menu.spec.ts:67:76
+
+    Error Context: test-results\editor-menu-MR-surface-nes-320b3--and-retains-sticky-editing\error-context.md
+
+    attachment #2: trace (application/zip) ─────────────────────────────────────────────────────────
+    test-results\editor-menu-MR-surface-nes-320b3--and-retains-sticky-editing\trace.zip
+    Usage:
+
+        pnpm exec playwright show-trace test-results\editor-menu-MR-surface-nes-320b3--and-retains-sticky-editing\trace.zip
+
+    ────────────────────────────────────────────────────────────────────────────────────────────────
+
+  3) tests\e2e\editor-menu.spec.ts:1:59 › editor menu: the open menu spans the block at one line height above the first line 
+
+    Error: expect(locator).toHaveCSS(expected) failed
+
+    Locator:  locator('.rich-toolbar')
+    Expected: "rgb(220, 228, 215)"
+    Received: "rgb(89, 122, 97)"
+    Timeout:  5000ms
+
+    Call log:
+      - Expect "toHaveCSS" locator('.rich-toolbar') with timeout 5000ms
+      - waiting for locator('.rich-toolbar')
+        14 × locator resolved to <div role="toolbar" class="rich-toolbar" contenteditable="false" aria-orientation="horizontal">…</div>
+           - unexpected value "rgb(89, 122, 97)"
+
+
+      36 | async function expectMenuSurface(menu: import('@playwright/test').Locator): Promise<void> {
+      37 |   await expect(menu).toHaveCSS('background-color', 'rgb(231, 236, 228)');
+    > 38 |   await expect(menu).toHaveCSS('border-bottom-color', 'rgb(220, 228, 215)');
+         |                      ^
+      39 |   await expect(menu).toHaveCSS('border-bottom-width', '1px');
+      40 |   await expect(menu).toHaveCSS('border-bottom-style', 'solid');
+      41 |   await expect(menu).toHaveCSS('margin-top', '0px');
+        at expectMenuSurface (E:\dev\codex\tessera_2\tests\e2e\editor-menu.spec.ts:38:22)
+        at E:\dev\codex\tessera_2\tests\e2e\editor-menu.spec.ts:160:3
+
+    Error Context: test-results\editor-menu-editor-menu-th-3e45c-height-above-the-first-line\error-context.md
+
+    attachment #2: trace (application/zip) ─────────────────────────────────────────────────────────
+    test-results\editor-menu-editor-menu-th-3e45c-height-above-the-first-line\trace.zip
+    Usage:
+
+        pnpm exec playwright show-trace test-results\editor-menu-editor-menu-th-3e45c-height-above-the-first-line\trace.zip
+
+    ────────────────────────────────────────────────────────────────────────────────────────────────
+
+  3 failed
+    tests\e2e\basic-journal-blocks.spec.ts:1:59 › native descendant triangles, guides and uniform hover include leaves at every depth 
+    tests\e2e\editor-menu.spec.ts:1:59 › MR surface: nested journal menu has a flush sage surface and retains sticky editing 
+    tests\e2e\editor-menu.spec.ts:1:59 › editor menu: the open menu spans the block at one line height above the first line 
+[ELIFECYCLE] Command failed with exit code 1.

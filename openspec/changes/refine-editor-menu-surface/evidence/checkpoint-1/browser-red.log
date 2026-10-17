@@ -1,0 +1,83 @@
+$ node --require ./scripts/windows-user-info-shim.cjs ./node_modules/@playwright/test/cli.js test tests/e2e/editor-menu.spec.ts --retries=0 --grep 'the open menu spans|MR surface:'
+(!) Your Vite config uses features that are unsupported by `configLoader: 'native'`, which is planned to become the default in a future major version of Vite:
+  - import "./scripts/editor-host" without a file extension (../../vite.config.ts:3:28). Add the file extension
+Set `VITE_CONFIG_NATIVE_IGNORE_WARNING=true` to suppress this warning.
+
+Running 2 tests using 1 worker
+
+(node:29080) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+(Use `node --trace-warnings ...` to show where the warning was created)
+  x  1 tests\e2e\editor-menu.spec.ts:1:59 › MR surface: nested journal menu has a flush sage surface and retains sticky editing (7.4s)
+(node:33816) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+(Use `node --trace-warnings ...` to show where the warning was created)
+  x  2 tests\e2e\editor-menu.spec.ts:1:59 › editor menu: the open menu spans the block at one line height above the first line (1.9s)
+
+
+  1) tests\e2e\editor-menu.spec.ts:1:59 › MR surface: nested journal menu has a flush sage surface and retains sticky editing 
+
+    Error: expect(locator).toHaveCSS(expected) failed
+
+    Locator:  locator('[data-testid=block-row][data-uuid="b8ec0b2e-17e9-45fe-a2df-8888a0bf5ce1"]').getByRole('toolbar')
+    Expected: "rgb(231, 236, 228)"
+    Received: "rgb(238, 243, 250)"
+    Timeout:  5000ms
+
+    Call log:
+      - Expect "toHaveCSS" locator('[data-testid=block-row][data-uuid="b8ec0b2e-17e9-45fe-a2df-8888a0bf5ce1"]').getByRole('toolbar') with timeout 5000ms
+      - waiting for locator('[data-testid=block-row][data-uuid="b8ec0b2e-17e9-45fe-a2df-8888a0bf5ce1"]').getByRole('toolbar')
+        14 × locator resolved to <div role="toolbar" class="rich-toolbar" contenteditable="false" aria-orientation="horizontal">…</div>
+           - unexpected value "rgb(238, 243, 250)"
+
+
+      35 |
+      36 | async function expectMenuSurface(menu: import('@playwright/test').Locator): Promise<void> {
+    > 37 |   await expect(menu).toHaveCSS('background-color', 'rgb(231, 236, 228)');
+         |                      ^
+      38 |   await expect(menu).toHaveCSS('border-bottom-color', SAGE);
+      39 |   await expect(menu).toHaveCSS('border-bottom-width', '1px');
+      40 |   await expect(menu).toHaveCSS('border-bottom-style', 'solid');
+        at expectMenuSurface (E:\dev\codex\tessera_2\tests\e2e\editor-menu.spec.ts:37:22)
+        at E:\dev\codex\tessera_2\tests\e2e\editor-menu.spec.ts:67:82
+
+    Error Context: test-results\editor-menu-MR-surface-nes-320b3--and-retains-sticky-editing\error-context.md
+
+    attachment #2: trace (application/zip) ─────────────────────────────────────────────────────────
+    test-results\editor-menu-MR-surface-nes-320b3--and-retains-sticky-editing\trace.zip
+    Usage:
+
+        pnpm exec playwright show-trace test-results\editor-menu-MR-surface-nes-320b3--and-retains-sticky-editing\trace.zip
+
+    ────────────────────────────────────────────────────────────────────────────────────────────────
+
+  2) tests\e2e\editor-menu.spec.ts:1:59 › editor menu: the open menu spans the block at one line height above the first line 
+
+    Error: МР начинается у внутренней верхней кромки без зазора
+
+    expect(received).toBeLessThanOrEqual(expected)
+
+    Expected: <= 0.5
+    Received:    5
+
+      157 |     return { lineHeight: parseFloat(getComputedStyle(surface).lineHeight) };
+      158 |   });
+    > 159 |   expect(Math.abs(menu.top - wrapBox.top), 'МР начинается у внутренней верхней кромки без зазора').toBeLessThanOrEqual(0.5);
+          |                                                                                                    ^
+      160 |   await expectMenuSurface(page.locator('.rich-toolbar'));
+      161 |   expect(Math.abs(menu.width - wrapBox.width), 'ширина МР равна ширине блока минус две линии контура').toBeLessThanOrEqual(1);
+      162 |   expect(Math.abs(menu.left - wrapBox.left), 'левый край МР впритык к внутренней кромке контура').toBeLessThanOrEqual(0.5);
+        at E:\dev\codex\tessera_2\tests\e2e\editor-menu.spec.ts:159:100
+
+    Error Context: test-results\editor-menu-editor-menu-th-3e45c-height-above-the-first-line\error-context.md
+
+    attachment #2: trace (application/zip) ─────────────────────────────────────────────────────────
+    test-results\editor-menu-editor-menu-th-3e45c-height-above-the-first-line\trace.zip
+    Usage:
+
+        pnpm exec playwright show-trace test-results\editor-menu-editor-menu-th-3e45c-height-above-the-first-line\trace.zip
+
+    ────────────────────────────────────────────────────────────────────────────────────────────────
+
+  2 failed
+    tests\e2e\editor-menu.spec.ts:1:59 › MR surface: nested journal menu has a flush sage surface and retains sticky editing 
+    tests\e2e\editor-menu.spec.ts:1:59 › editor menu: the open menu spans the block at one line height above the first line 
+[ELIFECYCLE] Command failed with exit code 1.

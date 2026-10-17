@@ -1,5 +1,6 @@
 import { expect, test, type Page } from '@playwright/test';
 import { awaitSaved } from '../support/save-state.js';
+import type { EditorCommand, EditorReply } from '@tessera-ts/domain';
 
 // add-editor-menu: the operator's «Меню редактора» (МР) contract. A viewing block keeps an
 // invisible 1px contour and no menu; an editing pass repaints the contour rgb(89, 122, 97) with
@@ -31,6 +32,56 @@ async function createBlockWithLines(page: Page, lines: number): Promise<void> {
 }
 
 interface Box { x: number; y: number; width: number; height: number; top: number; bottom: number; left: number; right: number }
+
+async function expectMenuSurface(menu: import('@playwright/test').Locator): Promise<void> {
+  await expect(menu).toHaveCSS('background-color', 'rgb(231, 236, 228)');
+  await expect(menu).toHaveCSS('border-bottom-color', 'rgb(220, 228, 215)');
+  await expect(menu).toHaveCSS('border-bottom-width', '1px');
+  await expect(menu).toHaveCSS('border-bottom-style', 'solid');
+  await expect(menu).toHaveCSS('margin-top', '0px');
+}
+
+test('MR surface: nested journal menu has a flush sage surface and retains sticky editing', async ({ page }) => {
+  await page.goto('/journal/2026-10-14');
+  const snapshot = async (): Promise<EditorReply> => {
+    const response = await page.request.post('/local/editor', { data: null });
+    expect(response.ok()).toBe(true); return await response.json() as EditorReply;
+  };
+  const send = async (command: EditorCommand): Promise<EditorReply> => {
+    const before = await snapshot();
+    const response = await page.request.post('/local/editor', { data: { operationId: crypto.randomUUID(), revision: before.snapshot.revision, command } });
+    expect(response.ok()).toBe(true); return await response.json() as EditorReply;
+  };
+  const day = (await send({ kind: 'journal.open', date: '2026-10-14' })).focus!;
+  const parent = (await send({ kind: 'block.insert', parent: day, content: 'Родитель МР' })).focus!;
+  const paragraphs = Array.from({ length: 40 }, (_, i) => `Строка вложенного блока ${i}`);
+  const document = { type: 'doc', schema: 1, content: paragraphs.map(text => ({ type: 'paragraph', content: [{ type: 'text', text }] })) };
+  const id = (await send({ kind: 'block.insert', parent, content: paragraphs.join('\n'), document })).focus!;
+  await page.reload();
+  const row = page.locator(`[data-testid=block-row][data-uuid="${id}"]`);
+  await expect(row).toHaveAttribute('data-depth', '1');
+  const surface = row.locator('.rich-block'); await surface.click({ position: { x: 40, y: 12 } });
+  const editor = row.locator('[contenteditable=true]'); await expect(editor).toBeFocused();
+  await editor.evaluate(el => Reflect.set(window, '__mrSurfaceEditor', el));
+  const before = await snapshot(); await editor.press('Control+Shift+p');
+  const menu = row.getByRole('toolbar'); await expect(menu).toBeVisible(); await expectMenuSurface(menu);
+  const wrap = row.locator('.rich-block-wrap--menu');
+  const m = (await menu.boundingBox())!, w = (await wrap.boundingBox())!, s = (await surface.boundingBox())!;
+  expect(Math.abs(m.y - w.y)).toBeLessThanOrEqual(.5);
+  expect(Math.abs(m.width - w.width)).toBeLessThanOrEqual(1);
+  expect(m.height).toBeCloseTo(await surface.evaluate(el => parseFloat(getComputedStyle(el).lineHeight)), 0);
+  expect(Math.abs(m.y + m.height - s.y)).toBeLessThanOrEqual(1);
+  await expect(wrap).toHaveAttribute('data-basic-height-mode', 'auto');
+  await page.locator('main').evaluate((el, top) => { el.scrollTop += top - el.getBoundingClientRect().top + 200; }, w.y);
+  await expect.poll(async () => (await menu.boundingBox())!.y - (await page.locator('main').boundingBox())!.y).toBeCloseTo(0, 0);
+  await expectMenuSurface(menu);
+  await page.screenshot({ path: test.info().outputPath('editor-menu-journal-sage.png') });
+  await editor.press('Control+End'); await expect(editor).toBeFocused();
+  expect(await editor.evaluate(el => Reflect.get(window, '__mrSurfaceEditor') === el)).toBe(true);
+  await editor.press('Escape'); await expect(menu).toHaveCount(0); await expect(editor).toBeFocused();
+  await expect(wrap).toHaveCount(0);
+  expect(await snapshot()).toEqual(before);
+});
 
 async function rectOf(page: Page, selector: string): Promise<Box> {
   return page.evaluate(selectorText => {
@@ -105,7 +156,8 @@ test('editor menu: the open menu spans the block at one line height above the fi
     const surface = document.querySelector('.rich-block[contenteditable="true"]')!;
     return { lineHeight: parseFloat(getComputedStyle(surface).lineHeight) };
   });
-  expect(Math.abs(menu.top - wrapBox.top - 5), 'МР отступает от внутренней кромки верхнего контура ровно на радиус углов блока').toBeLessThanOrEqual(0.5);
+  expect(Math.abs(menu.top - wrapBox.top), 'МР начинается у внутренней верхней кромки без зазора').toBeLessThanOrEqual(0.5);
+  await expectMenuSurface(page.locator('.rich-toolbar'));
   expect(Math.abs(menu.width - wrapBox.width), 'ширина МР равна ширине блока минус две линии контура').toBeLessThanOrEqual(1);
   expect(Math.abs(menu.left - wrapBox.left), 'левый край МР впритык к внутренней кромке контура').toBeLessThanOrEqual(0.5);
   expect(Math.abs(wrapBox.right - menu.right), 'правый край МР впритык к внутренней кромке контура').toBeLessThanOrEqual(0.5);
@@ -237,10 +289,9 @@ test('editor menu: using the menu buttons does not end the pass', async ({ page 
   await expect(page.locator('.rich-block[contenteditable="true"]'), 'блок остаётся в режиме редактирования').toHaveCount(1);
 });
 
-// Integral-element pins (operator directive 2026-10-11, third-iteration numerics): the shown
-// menu becomes an inset row of the edited block — one contour wraps menu and text (surface
-// paints none), all four menu corners are square while the block keeps its 5px radius, the menu
-// starts exactly one radius below the contour's inner top edge (clear of the corner curvature)
+// Integral-element pins: one contour wraps menu and text (surface paints none).
+// The 2026-10-17 product decision removes the obsolete top gap; all four menu corners
+// remain square while the ordinary block keeps its 5px radius. The menu starts at the inner top
 // and sits flush with the contour's inner side edges (width = block width minus the two contour
 // lines, never covering the outline), pressing the row itself never steals focus from the
 // surface, and Escape closes only the menu while the pass continues.
@@ -294,7 +345,7 @@ test('editor menu: the shown menu is an integral element of the edited block', a
   expect(state!.menuBottomRightRadius, 'нижний правый угол МР квадратный').toBe(0);
   expect(state!.menuBottomLeftRadius, 'нижний левый угол МР квадратный').toBe(0);
   expect(state!.wrapRadius, 'блок при открытой МР сохраняет свой радиус 5px').toBe(5);
-  expect(Math.abs(state!.topInset - 5), 'МР начинается ровно на радиус ниже внутренней кромки контура — вне зоны скругления углов').toBeLessThanOrEqual(0.5);
+  expect(Math.abs(state!.topInset), 'МР начинается у внутренней верхней кромки без зазора').toBeLessThanOrEqual(0.5);
   expect(state!.leftGap, 'левый край МР впритык к внутренней кромке контура').toBeLessThanOrEqual(0.5);
   expect(state!.rightGap, 'правый край МР впритык к внутренней кромке контура').toBeLessThanOrEqual(0.5);
   expect(state!.inside.top && state!.inside.left && state!.inside.right && state!.inside.bottom, 'МР внутри границы блока по всем сторонам').toBe(true);

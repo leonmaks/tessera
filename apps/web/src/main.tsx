@@ -1524,7 +1524,7 @@ function RichBlock({ basicView, onBasicView, basicDescendants, captureEditor, fo
       const projection = projectBlockContent(initial, plainText || block.content);
       // Canonical paragraph separators are semantic, not browser line breaks. Render paragraphs
       // as elements in this new presentation, including documents without inline formatting.
-      return <BasicBlockView uuid={block.uuid} projection={projection} state={basicView} {...(basicDescendants ? { descendants: basicDescendants } : {})} onChange={onBasicView} full={projection.valid ? <RichReadonlyView document={initial} /> : (plainText || block.content || ' ')} onMouseDown={e => { if (e.button !== 0) return; onActivate(caretInsideText(e.currentTarget, e.clientX, e.clientY)); }} onActivate={() => onActivate()} />;
+      return <BasicBlockView uuid={block.uuid} timestamps={block} projection={projection} state={basicView} {...(basicDescendants ? { descendants: basicDescendants } : {})} onChange={onBasicView} full={projection.valid ? <RichReadonlyView document={initial} /> : (plainText || block.content || ' ')} onMouseDown={e => { if (e.button !== 0) return; onActivate(caretInsideText(e.currentTarget, e.clientX, e.clientY)); }} onActivate={() => onActivate()} />;
     }
     // add-block-structure-keys D6: ключи слотов разводят read-поверхность и панель МР по разным
     // DOM-узлам — без них React переиспользует узел панели (тот же тип div в слоте 0) под чтение,
@@ -1569,7 +1569,7 @@ function RichBlock({ basicView, onBasicView, basicDescendants, captureEditor, fo
   // Stable editor key preserves the active DOM and caret through presentation changes.
   const editorBody = <RichBlockEditor key={block.uuid + ':' + (focus?.uuid === block.uuid ? 'open' : epoch)} blockId={block.uuid} document={safeRichDocument(initial, [raw, plainTextToDocument(block.content)])} focused={focus?.uuid === block.uuid} caret={focus?.offset} editorRef={editorRef}
       onDraft={(blockId, document) => { if (mutationIntent.current) onDraft(blockId, document); }} onCommit={commit => onCommit(block.uuid, mutationIntent.current ? { ...commit.document, schema: 1 } : (passDocument.current ?? initial))} />;
-  if (basicView && onBasicView) return <BasicBlockView uuid={block.uuid} projection={projectBlockContent(initial, projectPlain(initial) || block.content)} state={basicView} full={<RichReadonlyView document={initial} />} {...(basicDescendants ? { descendants: basicDescendants } : {})} editing={{ content: editorBody, menu: editorMenu, host: mutationHost, handlers: passHandlers }} onChange={onBasicView} onMouseDown={() => {}} onActivate={() => {}} />;
+  if (basicView && onBasicView) return <BasicBlockView uuid={block.uuid} timestamps={block} projection={projectBlockContent(initial, projectPlain(initial) || block.content)} state={basicView} full={<RichReadonlyView document={initial} />} {...(basicDescendants ? { descendants: basicDescendants } : {})} editing={{ content: editorBody, menu: editorMenu, host: mutationHost, handlers: passHandlers }} onChange={onBasicView} onMouseDown={() => {}} onActivate={() => {}} />;
   return <div ref={mutationHost} className={menuOpen ? 'rich-block-wrap rich-block-wrap--menu' : 'rich-block-wrap'} data-max={max || undefined} {...passHandlers}>{editorMenu}{editorBody}</div>;
 }
 type RichDocumentType = import('@tessera-ts/domain').RichDocument;

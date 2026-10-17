@@ -20,7 +20,73 @@ const view=(page:Page,id:string)=>row(page,id).locator('.basic-block-view');
 const toggle=(page:Page,id:string)=>row(page,id).locator('.basic-text-disclosure > summary');
 const edge=(page:Page,id:string)=>row(page,id).getByRole('button',{name:'Изменить высоту блока',exact:true});
 const multi=()=>doc(p('Первая строка'),p('Вторая строка'),p('Последняя строка'));
+
+test('OPFS timestamp projection persists authoritative block dates across replay and reopen',async({page})=>{
+ await page.goto('/');
+ const result=await page.evaluate(async()=>{
+  const worker=new Worker('/src/browser-sqlite.worker.ts',{type:'module'}),graphName=`timestamps-${crypto.randomUUID()}`;
+  const invoke=(payload:Record<string,unknown>)=>new Promise<EditorReply>((resolve,reject)=>{
+   const id=crypto.randomUUID(),timeout=setTimeout(()=>reject(new Error('timestamp worker timeout')),15000);
+   const listen=(event:MessageEvent)=>{if(event.data?.id!==id)return;clearTimeout(timeout);worker.removeEventListener('message',listen);if(!event.data.ok)reject(new Error(String(event.data.error)));else resolve(event.data.result as EditorReply);};
+   worker.addEventListener('message',listen);worker.postMessage({id,graphName,...payload});
+  });
+  const read=()=>invoke({query:{name:'workspace.identity',input:{}}});
+  try {
+   let state=await read();
+   const page=await invoke({command:{operationId:crypto.randomUUID(),revision:state.snapshot.revision,command:{kind:'page.create',title:'OPFS metadata'}}});state=page;
+   const inserted=await invoke({command:{operationId:crypto.randomUUID(),revision:state.snapshot.revision,command:{kind:'block.insert',parent:page.focus!,content:'Before'}}});
+   const uuid=inserted.focus!,created=inserted.snapshot.blocks.find(block=>block.uuid===uuid)!;
+   const request={operationId:crypto.randomUUID(),revision:inserted.snapshot.revision,command:{kind:'block.update',uuid,content:'After'}};
+   const edited=await invoke({command:request}),replayed=await invoke({command:request}),observed=await read();
+   await invoke({close:true});const reopened=await read();
+   return {created,edited:edited.snapshot.blocks.find(block=>block.uuid===uuid)!,replayed:replayed.snapshot,observed:observed.snapshot,reopened:reopened.snapshot};
+  } finally {await invoke({close:true});worker.terminate();}
+ });
+ expect(Number.isSafeInteger(result.created.createdAt)).toBe(true);expect(result.created.createdAt).toBeGreaterThan(0);expect(result.created.updatedAt).toBeGreaterThanOrEqual(result.created.createdAt!);
+ expect(result.edited).toMatchObject({uuid:result.created.uuid,content:'After',createdAt:result.created.createdAt});expect(result.edited.updatedAt).toBeGreaterThanOrEqual(result.created.updatedAt!);
+ expect(result.replayed).toEqual(result.observed);
+ expect(result.reopened.pages).toEqual(result.observed.pages);expect(result.reopened.blocks).toEqual(result.observed.blocks);expect(result.reopened.revision).toBe(result.observed.revision);
+ expect(result.observed.canUndo).toBe(true);expect(result.reopened.canUndo).toBe(false);expect(result.reopened.canRedo).toBe(false);
+});
+
 async function dragEdge(page:Page,id:string,distance:number) { await edge(page,id).scrollIntoViewIfNeeded(); const b=(await edge(page,id).boundingBox())!; await page.mouse.move(b.x+b.width/2,b.y+b.height/2); await page.mouse.down(); await page.mouse.move(b.x+b.width/2,b.y+b.height/2+distance,{steps:4}); await page.mouse.up(); }
+
+test('block control panel stays twenty pixels below text with real timestamps and descendant actions',async({page})=>{
+ const [parent,long,mult,child]=await seed(page,[doc(p('Короткая')),doc(p('Длинная строка '.repeat(45))),multi(),doc(p('Лист'))]);
+ await command(page,{kind:'block.move',uuids:[child!],target:parent!,placement:'inside'});await page.reload();
+ const before=await snapshot(page),footer=(id:string)=>row(page,id).locator('.basic-block-controls');
+ const format=(value:number)=>{
+  const parts=new Intl.DateTimeFormat('sv-SE',{year:'2-digit',month:'2-digit',day:'2-digit',hour:'2-digit',minute:'2-digit',hourCycle:'h23'}).formatToParts(new Date(value));
+  const get=(type:string)=>parts.find(part=>part.type===type)!.value;
+  return `${get('year')}.${get('month')}.${get('day')} ${get('hour')}:${get('minute')}`;
+ };
+ const check=async(id:string)=>{
+  const block=(await snapshot(page)).snapshot.blocks.find(block=>block.uuid===id)!;
+  const f=footer(id);await expect(f).toHaveCount(1);await expect(f).toHaveCSS('height','20px');
+  await expect(f.locator('.basic-block-timestamps')).toHaveCSS('font-size','10px');
+  await expect(f.locator('.basic-block-timestamps')).toHaveCSS('color',await page.locator('.document > .breadcrumb').evaluate(el=>getComputedStyle(el).color));
+  await expect(f).toContainText(`Создан: ${format(block.createdAt!)}`);await expect(f).toContainText(`Изменен: ${format(block.updatedAt!)}`);
+  await expect(f.locator('time').first()).toHaveAttribute('datetime',new Date(block.createdAt!).toISOString());await expect(f.locator('time').last()).toHaveAttribute('datetime',new Date(block.updatedAt!).toISOString());
+  const fb=(await f.boundingBox())!,text=(await surface(page,id).boundingBox())!,wrap=(await view(page,id).boundingBox())!;
+  expect(fb.y).toBeCloseTo(text.y+text.height,0);expect(fb.x).toBeCloseTo(wrap.x,0);expect(fb.width).toBeCloseTo(wrap.width,0);expect(text.x).toBeCloseTo(wrap.x,0);
+  const labels=(await f.locator('.basic-block-timestamps').boundingBox())!;expect(fb.x+fb.width-labels.x-labels.width).toBeLessThanOrEqual(5);
+ };
+ for(const id of [parent!,long!,mult!,child!])await check(id);
+ await expect(footer(parent!).locator('.basic-descendants')).toHaveCount(1);await expect(footer(child!).locator('.basic-descendants')).toHaveCount(0);
+ const marker=()=>footer(parent!).locator('summary');await marker().click();await expect(row(page,child!)).toHaveCount(0);await marker().press('Enter');await expect(row(page,child!)).toBeVisible();await marker().press('Space');await expect(row(page,child!)).toHaveCount(0);await marker().click();await expect(row(page,child!)).toBeVisible();
+ await page.screenshot({path:test.info().outputPath('block-control-panel-reading.png'),fullPage:true});
+ await dragEdge(page,mult!,80);const chosen=(await surface(page,mult!).boundingBox())!.height;await check(mult!);
+ await surface(page,mult!).click({position:{x:30,y:12}});const editor=surface(page,mult!);await expect(editor).toHaveAttribute('contenteditable','true');await editor.evaluate(el=>Reflect.set(window,'__panelEditor',el));
+ await editor.press('Control+Shift+P');await expect(row(page,mult!).getByRole('toolbar')).toBeVisible();await check(mult!);
+ expect(await editor.evaluate(el=>Reflect.get(window,'__panelEditor')===el)).toBe(true);
+ await editor.press('Control+Shift+P');await edge(page,mult!).dblclick();await expect(view(page,mult!)).toHaveAttribute('data-basic-height-mode','auto');await edge(page,mult!).dblclick();await expect(view(page,mult!)).toHaveAttribute('data-basic-height-mode','fixed');expect((await surface(page,mult!).boundingBox())!.height).toBeCloseTo(chosen,0);await check(mult!);
+ await page.screenshot({path:test.info().outputPath('block-control-panel-editing.png'),fullPage:true});
+ await editor.press('Control+Enter');expect(await snapshot(page)).toEqual(before);
+ await surface(page,mult!).click({position:{x:30,y:12}});await surface(page,mult!).fill('Сохранённое изменение');await surface(page,mult!).press('Control+Enter');await awaitSaved(page);
+ const saved=(await snapshot(page)).snapshot.blocks.find(block=>block.uuid===mult!)!,original=before.snapshot.blocks.find(block=>block.uuid===mult!)!;
+ expect(saved.createdAt).toBe(original.createdAt);expect(saved.updatedAt).toBeGreaterThan(original.updatedAt!);await check(mult!);
+ await page.reload();await check(mult!);expect((await snapshot(page)).snapshot.blocks.find(block=>block.uuid===mult!)).toEqual(saved);
+});
 
 test('chosen height and full-width square resize edge survive editing focus navigation and reload',async({page})=>{
   const [id,other]=await seed(page,[doc(...Array.from({length:15},(_,i)=>p(`Строка ${i}`))),doc(p('Другой блок'))]);
@@ -170,13 +236,23 @@ test('native descendant triangles, guides and uniform hover include leaves at ev
   const [parent,child,leaf]=await seed(page,[multi(),multi(),doc(p('Лист'))]);
   await command(page,{kind:'block.move',uuids:[child!],target:parent!,placement:'inside'}); await command(page,{kind:'block.move',uuids:[leaf!],target:child!,placement:'inside'}); await page.reload();
   const before=await snapshot(page);
+  const marker=(id:string)=>row(page,id).locator('.basic-descendants > summary');
+  const expectDirection=async(id:string,expanded:boolean)=>{
+    await expect(marker(id)).toHaveAttribute('aria-expanded',String(expanded));
+    await expect.poll(()=>marker(id).evaluate(el=>{
+      const style=getComputedStyle(el,'::before'), matrix=new DOMMatrixReadOnly(style.transform);
+      return {paint:style.content,width:style.width,height:style.height,vertical:Math.round(matrix.b)};
+    })).toEqual({paint:'""',width:'11px',height:'11px',vertical:expanded?-1:1});
+    await expect(marker(id)).toHaveCSS('list-style-type','none');
+  };
   await expect(page.locator('.basic-block-list .basic-tree-gutter,.basic-block-list .basic-block-handle')).toHaveCount(0);
   await expect(page.locator('.basic-block-list').getByRole('button',{name:'Выбрать блок',exact:true})).toHaveCount(0);
   for(const id of [parent!,child!]) {
-    const wrap=row(page,id).locator('.rich-block-wrap'), marker=wrap.locator(':scope > .basic-descendants > summary');
+    const wrap=row(page,id).locator('.rich-block-wrap'), marker=wrap.locator(':scope > .basic-block-controls > .basic-descendants > summary');
     await expect(marker).toHaveCount(1);
     const box=(await wrap.boundingBox())!, triangle=(await marker.boundingBox())!;
     expect(triangle.x).toBeGreaterThanOrEqual(box.x+8); expect(triangle.x+triangle.width).toBeLessThanOrEqual(box.x+box.width); expect(triangle.y).toBeGreaterThanOrEqual(box.y);
+    await expectDirection(id,true);
   }
   const leafRow=(await row(page,leaf!).boundingBox())!, leafWrap=(await row(page,leaf!).locator('.rich-block-wrap').boundingBox())!;
   expect(leafWrap.x).toBeCloseTo(leafRow.x+52,0); expect((await surface(page,leaf!).boundingBox())!.x).toBeCloseTo(leafWrap.x,0);
@@ -185,17 +261,24 @@ test('native descendant triangles, guides and uniform hover include leaves at ev
   for(const id of [parent!,child!,leaf!]) { await surface(page,id).hover(); await expect(row(page,id).locator('.rich-block-wrap')).toHaveCSS('background-image',/radial-gradient/); await expect(row(page,id).locator('.rich-block-wrap')).toHaveCSS('background-color','rgba(0, 0, 0, 0)'); await expect(row(page,id).locator('.rich-block-wrap')).toHaveCSS('border-bottom-width','1px'); await expect(surface(page,id)).toHaveCSS('outline-style','none'); }
   await expect(row(page,leaf!).locator('.basic-level-guide').first()).toHaveCSS('border-left-width','1px');
   await toggle(page,child!).click(); await toggle(page,parent!).click(); await expect(surface(page,leaf!)).toBeVisible();
-  await row(page,parent!).locator('.basic-descendants > summary').press('Enter'); await expect(row(page,child!)).toHaveCount(0); await row(page,parent!).locator('.basic-descendants > summary').press('Space'); await expect(view(page,child!)).toHaveAttribute('data-basic-mode','line');
+  await marker(parent!).press('Enter'); await expect(row(page,child!)).toHaveCount(0); await expectDirection(parent!,false);
+  await page.screenshot({path:test.info().outputPath('descendants-hidden-down.png'),fullPage:true});
+  await marker(parent!).press('Space'); await expect(view(page,child!)).toHaveAttribute('data-basic-mode','line'); await expectDirection(parent!,true);
   const parentBox=(await row(page,parent!).boundingBox())!, childBox=(await row(page,child!).boundingBox())!; expect(childBox.y).toBeGreaterThanOrEqual(parentBox.y+parentBox.height);
-  await row(page,parent!).locator('.basic-descendants > summary').click(); await expect(row(page,child!)).toHaveCount(0); await expect(page.locator('[contenteditable="true"]')).toHaveCount(0);
-  await row(page,parent!).locator('.basic-descendants > summary').click(); await expect(row(page,child!)).toBeVisible();
+  const shape=await marker(parent!).evaluate(el=>getComputedStyle(el,'::before').clipPath);
+  expect(shape).not.toBe('none');
+  await marker(parent!).click(); await expect(row(page,child!)).toHaveCount(0); await expectDirection(parent!,false); await expect(page.locator('[contenteditable="true"]')).toHaveCount(0);
+  expect(await marker(parent!).evaluate(el=>getComputedStyle(el,'::before').clipPath)).toBe(shape);
+  await marker(parent!).click(); await expect(row(page,child!)).toBeVisible(); await expectDirection(parent!,true);
+  await page.screenshot({path:test.info().outputPath('descendants-visible-up.png'),fullPage:true});
   await surface(page,parent!).click(); const editor=page.locator('[contenteditable="true"]');
-  await expect(row(page,parent!).locator('.rich-block-wrap > .basic-descendants > summary')).toHaveCount(1);
+  await expect(row(page,parent!).locator('.rich-block-wrap > .basic-block-controls > .basic-descendants > summary')).toHaveCount(1);
   await editor.evaluate(el=>Reflect.set(window,'__unitCardEditor',el)); await editor.press('Control+Shift+P');
   const toolbar=row(page,parent!).getByRole('toolbar'); await expect(toolbar).toBeVisible();
   expect((await row(page,parent!).locator('.basic-descendants > summary').boundingBox())!.y).toBeGreaterThanOrEqual((await toolbar.boundingBox())!.y+(await toolbar.boundingBox())!.height);
-  await row(page,parent!).locator('.basic-descendants > summary').click(); await expect(row(page,child!)).toHaveCount(0);
-  await row(page,parent!).locator('.basic-descendants > summary').press('Enter'); await expect(row(page,child!)).toBeVisible();
+  await marker(parent!).click(); await expect(row(page,child!)).toHaveCount(0); await expectDirection(parent!,false);
+  await marker(parent!).press('Enter'); await expect(row(page,child!)).toBeVisible(); await expectDirection(parent!,true);
+  await page.screenshot({path:test.info().outputPath('descendants-editing-up.png'),fullPage:true});
   await editor.press('Control+Shift+P'); expect(await editor.evaluate(el=>Reflect.get(window,'__unitCardEditor')===el)).toBe(true);
   await editor.press('Control+Enter'); await expect(view(page,parent!)).toBeVisible();
   expect(await snapshot(page)).toEqual(before);
@@ -303,8 +386,8 @@ test('journal straight rules match header, delay hover and bottom-align descenda
   if(editing)await surface(page,parent!).click({position:{x:40,y:15}});
   await edge(page,parent!).hover();await expect.poll(underline).toEqual({color:'rgb(89, 122, 97)',height:'3px',left:'0px',right:'0px'});
   await dragEdge(page,parent!,100);
-  const frame=(await view(page,parent!).boundingBox())!,marker=(await row(page,parent!).locator('.basic-descendants > summary').boundingBox())!;
-  expect(frame.y+frame.height-(marker.y+marker.height)).toBeGreaterThanOrEqual(3);expect(frame.y+frame.height-(marker.y+marker.height)).toBeLessThan(7);
+  const panel=(await row(page,parent!).locator('.basic-block-controls').boundingBox())!,marker=(await row(page,parent!).locator('.basic-descendants > summary').boundingBox())!;
+  expect(panel.height).toBe(20);expect(marker.y).toBeCloseTo(panel.y,0);expect(marker.y+marker.height).toBeCloseTo(panel.y+panel.height,0);
   if(editing)await surface(page,parent!).press('Control+Enter');
  }
  await row(page,parent!).locator('.basic-descendants > summary').click();await expect(row(page,child!)).toHaveCount(0);

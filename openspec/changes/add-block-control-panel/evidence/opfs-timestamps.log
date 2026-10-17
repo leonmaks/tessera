@@ -1,0 +1,55 @@
+$ node --require ./scripts/windows-user-info-shim.cjs ./node_modules/@playwright/test/cli.js test tests/e2e/basic-journal-blocks.spec.ts --grep 'OPFS timestamp projection' --retries=0
+(!) Your Vite config uses features that are unsupported by `configLoader: 'native'`, which is planned to become the default in a future major version of Vite:
+  - import "./scripts/editor-host" without a file extension (../../vite.config.ts:3:28). Add the file extension
+Set `VITE_CONFIG_NATIVE_IGNORE_WARNING=true` to suppress this warning.
+
+Running 1 test using 1 worker
+
+(node:21256) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+(Use `node --trace-warnings ...` to show where the warning was created)
+  x  1 tests\e2e\basic-journal-blocks.spec.ts:1:59 › OPFS timestamp projection persists authoritative block dates across replay and reopen (1.8s)
+
+
+  1) tests\e2e\basic-journal-blocks.spec.ts:1:59 › OPFS timestamp projection persists authoritative block dates across replay and reopen 
+
+    Error: expect(received).toEqual(expected) // deep equality
+
+    - Expected  - 1
+    + Received  + 1
+
+    @@ -25,11 +25,11 @@
+            "updatedAt": 1792262429780,
+            "uuid": "2cece634-aeb9-4725-9729-bc015255017c",
+          },
+        ],
+        "canRedo": false,
+    -   "canUndo": true,
+    +   "canUndo": false,
+        "pages": Array [
+          Object {
+            "content": "OPFS metadata",
+            "kind": "page",
+            "uuid": "73d450ba-7516-46b1-ae11-1b552eed4469",
+
+      45 |  expect(Number.isSafeInteger(result.created.createdAt)).toBe(true);expect(result.created.createdAt).toBeGreaterThan(0);expect(result.created.updatedAt).toBeGreaterThanOrEqual(result.created.createdAt!);
+      46 |  expect(result.edited).toMatchObject({uuid:result.created.uuid,content:'After',createdAt:result.created.createdAt});expect(result.edited.updatedAt).toBeGreaterThanOrEqual(result.created.updatedAt!);
+    > 47 |  expect(result.replayed).toEqual(result.observed);expect(result.reopened).toEqual(result.observed);
+         |                                                                           ^
+      48 | });
+      49 |
+      50 | async function dragEdge(page:Page,id:string,distance:number) { await edge(page,id).scrollIntoViewIfNeeded(); const b=(await edge(page,id).boundingBox())!; await page.mouse.move(b.x+b.width/2,b.y+b.height/2); await page.mouse.down(); await page.mouse.move(b.x+b.width/2,b.y+b.height/2+distance,{steps:4}); await page.mouse.up(); }
+        at E:\dev\codex\tessera_2\tests\e2e\basic-journal-blocks.spec.ts:47:75
+
+    Error Context: test-results\basic-journal-blocks-OPFS--bb5b3-es-across-replay-and-reopen\error-context.md
+
+    attachment #2: trace (application/zip) ─────────────────────────────────────────────────────────
+    test-results\basic-journal-blocks-OPFS--bb5b3-es-across-replay-and-reopen\trace.zip
+    Usage:
+
+        pnpm exec playwright show-trace test-results\basic-journal-blocks-OPFS--bb5b3-es-across-replay-and-reopen\trace.zip
+
+    ────────────────────────────────────────────────────────────────────────────────────────────────
+
+  1 failed
+    tests\e2e\basic-journal-blocks.spec.ts:1:59 › OPFS timestamp projection persists authoritative block dates across replay and reopen 
+[ELIFECYCLE] Command failed with exit code 1.

@@ -1,0 +1,70 @@
+{
+  "changeName": "add-block-control-panel",
+  "changeDir": "E:\\dev\\codex\\tessera_2\\openspec\\changes\\add-block-control-panel",
+  "schemaName": "spec-driven",
+  "contextFiles": {
+    "proposal": [
+      "E:\\dev\\codex\\tessera_2\\openspec\\changes\\add-block-control-panel\\proposal.md"
+    ],
+    "specs": [
+      "E:\\dev\\codex\\tessera_2\\openspec\\changes\\add-block-control-panel\\specs\\editor-ui\\spec.md",
+      "E:\\dev\\codex\\tessera_2\\openspec\\changes\\add-block-control-panel\\specs\\render-subscriptions\\spec.md",
+      "E:\\dev\\codex\\tessera_2\\openspec\\changes\\add-block-control-panel\\specs\\transaction-engine\\spec.md"
+    ],
+    "design": [
+      "E:\\dev\\codex\\tessera_2\\openspec\\changes\\add-block-control-panel\\design.md"
+    ],
+    "tasks": [
+      "E:\\dev\\codex\\tessera_2\\openspec\\changes\\add-block-control-panel\\tasks.md"
+    ]
+  },
+  "progress": {
+    "total": 6,
+    "complete": 6,
+    "remaining": 0
+  },
+  "tasks": [
+    {
+      "id": "1",
+      "description": "1.1 Validate plans and explicit cross-phase read-only metadata scope using `pnpm exec openspec validate add-block-control-panel --strict`, obtain fresh PRE and `pnpm phase:pre` PASS.",
+      "done": true
+    },
+    {
+      "id": "2",
+      "description": "2.1 Add metadata BDD and smallest failing persisted/replay/no-write/formatter/schema contracts; record RED with `pnpm test tests/unit/block-control-panel.test.tsx` before production.",
+      "done": true
+    },
+    {
+      "id": "3",
+      "description": "2.2 Implement shared read-only timestamp projection, optional validated block fields and worker assembly; verify GREEN with `pnpm test tests/unit/block-control-panel.test.tsx` plus existing graph/browser adapter/runtime/client contracts.",
+      "done": true
+    },
+    {
+      "id": "4",
+      "description": "3.1 Add footer BDD and failing real-editor layout/metadata/height/descendant regression with `pnpm test:e2e tests/e2e/basic-journal-blocks.spec.ts --grep 'block control panel' --retries=0` before UI production.",
+      "done": true
+    },
+    {
+      "id": "5",
+      "description": "3.2 Render20px footer, format real dates and relocate marker; update only superseded hierarchy assertions; verify focused GREEN and screenshots with the same browser command.",
+      "done": true
+    },
+    {
+      "id": "6",
+      "description": "4.1 Pass `pnpm test:e2e tests/e2e/editor-menu.spec.ts tests/e2e/basic-journal-blocks.spec.ts tests/e2e/journal-height-modes.spec.ts tests/e2e/browser-worker.spec.ts --retries=0`, `pnpm test:bdd --tags @block-control-panel`, `pnpm verify`, `pnpm test:parity`, `pnpm exec openspec validate --all --strict`, `pnpm build:desktop`; write OpenSpec Verify and obtain fresh POST plus `pnpm phase:post` PASS. Preserve honest parity/environment qualifications; no archive or next phase.",
+      "done": true
+    }
+  ],
+  "taskTrackingConfigured": true,
+  "state": "all_done",
+  "instruction": "All tasks are complete! This change is ready to be archived.\nConsider running tests and reviewing the changes before archiving.",
+  "context": "Product: TypeScript behavioral reimplementation of current Logseq DB-first behavior.\nLanguage: specifications and design notes may be written in Russian; identifiers and source code use English.\nRuntime: Node.js >=22.20.0, TypeScript 5.9 strict ESM, pnpm.\nArchitecture: the graph worker is the sole mutable graph authority. UI/CLI/plugins/sync use semantic commands.\nPersistence: SQLite is authoritative local persistence; search/client-op stores are rebuildable.\nIdentity: UUID is public identity; numeric SQLite ids are internal.\nUI: React renderer consumes immutable snapshots and revision-aware render deltas.\nTesting: Gherkin/Cucumber for BDD, Vitest for TDD, fast-check for invariants, Playwright for UI, differential tests against a pinned Logseq baseline.\nCompatibility: preserve observable Logseq behavior, query semantics, import/export semantics, plugin-facing contracts, and sync ordering. Do not transliterate upstream source.\nLegal/clean-room: source may be studied to specify behavior, but implementation must be independently authored.\n",
+  "operationGuidance": [
+    "Never bypass a failing compatibility test with a hardcoded fixture-only path.",
+    "Run the narrowest tests after each red/green cycle, then run pnpm verify before completion."
+  ],
+  "root": {
+    "path": "E:\\dev\\codex\\tessera_2",
+    "source": "nearest"
+  }
+}
