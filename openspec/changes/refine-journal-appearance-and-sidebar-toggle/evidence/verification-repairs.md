@@ -1,0 +1,4 @@
+# Verification repair notes
+- Initial full verify stopped at TypeScript in new test: the rich document fixture local variable shadowed DOM document inside Playwright evaluate callback typing. Renamed fixture variable to richDocument; production behavior unchanged; focused typecheck PASS. Original failed log preserved.
+- Source diff whitespace check must use core.whitespace=cr-at-eol because existing sources use CRLF. With CR-aware check no trailing whitespace errors remain; line endings were not rewritten during browser runs.
+- The closed divider brush is anchored exactly at the activity-bar boundary while its hit region lies entirely in main-pane space. This final source adjustment caused one Vite reload during the first regression invocation; all observed contracts remain independently checked, and final BDD reruns execute frozen source.

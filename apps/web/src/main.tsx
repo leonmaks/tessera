@@ -386,6 +386,7 @@ function App({ providers = {} }: { providers?: Readonly<Partial<Record<SectionId
   function onResizerPointerDown(event: React.PointerEvent<HTMLDivElement>) {
     if (event.button !== 0) return;
     event.preventDefault();
+    if (!sidebarOpen) return;
     const zoom = rootZoom();
     const min = measureSidebarMin();
     // The cap is visual («70% окна»): divide so the RENDERED sidebar, not its layout value, fills it.
@@ -1202,9 +1203,14 @@ function App({ providers = {} }: { providers?: Readonly<Partial<Record<SectionId
       </div>
       </SectionNavigator>
     </aside>
-    {sidebarVisible && !geometry.overlay && (
+    {!geometry.overlay && (
       <div className={`sidebar-resizer ${sidebarResizing ? 'dragging' : ''}`} role="separator" aria-orientation="vertical" aria-label="Изменить ширину боковой панели"
-        style={{ left: `${48 + sidebarLayoutWidth - 7}px` }}
+        data-collapsed={!sidebarVisible}
+        tabIndex={0} aria-valuemin={0} aria-valuemax={Math.round(geometry.maximum)} aria-valuenow={sidebarVisible ? Math.round(sidebarLayoutWidth) : 0}
+        aria-description="Двойной клик, Enter или Пробел — свернуть или восстановить боковую панель"
+        style={{ left: `${sidebarVisible ? 48 + sidebarLayoutWidth - 7 : 48}px` }}
+        onDoubleClick={() => { dragCleanup.current(); toggleSidebar(); }}
+        onKeyDown={event => { if (event.key === 'Enter' || event.key === ' ') { event.preventDefault(); dragCleanup.current(); toggleSidebar(); } }}
         onPointerDown={onResizerPointerDown} />
     )}
     <main ref={mainPaneRef} data-section={section} data-generation={context.generation}>

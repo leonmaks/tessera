@@ -1,0 +1,12 @@
+$ pnpm check:boundaries && pnpm check:specs && pnpm check:phase-gate && pnpm typecheck && pnpm test
+$ node scripts/check-boundaries.mjs
+Architecture boundaries: OK
+$ node scripts/check-specs.mjs
+Specs: OK (25 capabilities)
+$ node scripts/phase-quality-gate.mjs --audit
+MODEL_RECOMMENDATION: implementation=GPT-6 (Codex, frontier model family); test/fix=GPT-6 (Codex, frontier model family); review=GPT-6 (Codex, fresh read-only frontier model family)
+GATE_STATUS: PASS
+$ tsc -p tsconfig.json --noEmit
+tests/e2e/journal-appearance-sidebar.spec.ts(13,175): error TS2339: Property 'fonts' does not exist on type '{ type: string; schema: number; content: { type: string; content: { marks?: { type: string; }[]; type: string; text: string; }[]; }[]; }'.
+[ELIFECYCLE] Command failed with exit code 2.
+[ELIFECYCLE] Command failed with exit code 2.

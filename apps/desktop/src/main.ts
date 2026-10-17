@@ -112,7 +112,7 @@ else {
         const target = resolveShellRequest(join(root, 'web'), url.pathname);
         if (!target) return Response.json({ error: `Unknown address: ${url.pathname}` }, { status: 404 });
         const path = target.kind === 'route' ? join(root, 'web', 'index.html') : target.path;
-        const type = target.kind === 'route' ? 'text/html' : (({ '.html': 'text/html', '.js': 'text/javascript', '.css': 'text/css', '.svg': 'image/svg+xml' } as Record<string, string>)[extname(path)] ?? 'application/octet-stream');
+        const type = target.kind === 'route' ? 'text/html' : (({ '.html': 'text/html', '.js': 'text/javascript', '.css': 'text/css', '.svg': 'image/svg+xml', '.woff2': 'font/woff2' } as Record<string, string>)[extname(path)] ?? 'application/octet-stream');
         return new Response(await readFile(path), { headers: { 'Content-Type': type, 'Content-Security-Policy': csp, 'X-Content-Type-Options': 'nosniff' } });
       } catch (error) { return Response.json({ error: String(error) }, { status: 400 }); }
     });

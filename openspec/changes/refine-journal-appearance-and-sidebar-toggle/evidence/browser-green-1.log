@@ -1,0 +1,16 @@
+$ node --require ./scripts/windows-user-info-shim.cjs ./node_modules/@playwright/test/cli.js test tests/e2e/journal-appearance-sidebar.spec.ts --retries=0
+(!) Your Vite config uses features that are unsupported by `configLoader: 'native'`, which is planned to become the default in a future major version of Vite:
+  - import "./scripts/editor-host" without a file extension (../../vite.config.ts:3:28). Add the file extension
+Set `VITE_CONFIG_NATIVE_IGNORE_WARNING=true` to suppress this warning.
+
+Running 5 tests using 1 worker
+
+(node:13604) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+(Use `node --trace-warnings ...` to show where the warning was created)
+  ok 1 tests\e2e\journal-appearance-sidebar.spec.ts:1:55 › appearance: pale upper brush, 14px blocks and shared delayed edge accent (7.6s)
+  ok 2 tests\e2e\journal-appearance-sidebar.spec.ts:1:55 › typography: offline local normal and italic Inter actually renders Cyrillic (4.2s)
+  ok 3 tests\e2e\journal-appearance-sidebar.spec.ts:1:55 › navigation: double-click restores chosen width and persists visibility without graph writes (3.0s)
+  ok 4 tests\e2e\journal-appearance-sidebar.spec.ts:1:55 › navigation: section widths, zoom, keyboard and blocked optional storage (3.7s)
+  ok 5 tests\e2e\journal-appearance-sidebar.spec.ts:1:55 › navigation: narrow overlay retains existing controls and omits divider (2.2s)
+
+  5 passed (22.7s)

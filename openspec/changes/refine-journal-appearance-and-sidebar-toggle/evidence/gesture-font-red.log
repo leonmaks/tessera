@@ -1,0 +1,83 @@
+$ node --require ./scripts/windows-user-info-shim.cjs ./node_modules/@playwright/test/cli.js test tests/e2e/journal-appearance-sidebar.spec.ts --retries=0 --grep 'double-click restores|typography:'
+(!) Your Vite config uses features that are unsupported by `configLoader: 'native'`, which is planned to become the default in a future major version of Vite:
+  - import "./scripts/editor-host" without a file extension (../../vite.config.ts:3:28). Add the file extension
+Set `VITE_CONFIG_NATIVE_IGNORE_WARNING=true` to suppress this warning.
+
+Running 2 tests using 1 worker
+
+(node:40636) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+(Use `node --trace-warnings ...` to show where the warning was created)
+  x  1 tests\e2e\journal-appearance-sidebar.spec.ts:1:55 › typography: offline local normal and italic Inter actually renders Cyrillic (7.0s)
+(node:25104) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+(Use `node --trace-warnings ...` to show where the warning was created)
+  x  2 tests\e2e\journal-appearance-sidebar.spec.ts:1:55 › navigation: double-click restores chosen width and persists visibility without graph writes (6.7s)
+
+
+  1) tests\e2e\journal-appearance-sidebar.spec.ts:1:55 › typography: offline local normal and italic Inter actually renders Cyrillic 
+
+    Error: expect(locator).toHaveCSS(expected) failed
+
+    Locator:  locator('[data-testid=block-row][data-uuid="d21b5088-f6c5-42d4-a62e-a18a0549ef2c"]').locator('.rich-block')
+    Expected: "Inter"
+    Received: "-apple-system-body, ui-sans-serif, -apple-system, system-ui, \"Segoe UI\", Helvetica, \"Apple Color Emoji\", Arial, sans-serif, \"Segoe UI Emoji\", \"Segoe UI Symbol\""
+    Timeout:  5000ms
+
+    Call log:
+      - Expect "toHaveCSS" locator('[data-testid=block-row][data-uuid="d21b5088-f6c5-42d4-a62e-a18a0549ef2c"]').locator('.rich-block') with timeout 5000ms
+      - waiting for locator('[data-testid=block-row][data-uuid="d21b5088-f6c5-42d4-a62e-a18a0549ef2c"]').locator('.rich-block')
+        14 × locator resolved to <div tabindex="0" role="textbox" aria-label="Текст блока" data-content-folded="true" class="rich-block rich-readonly basic-read" data-block="d21b5088-f6c5-42d4-a62e-a18a0549ef2c">…</div>
+           - unexpected value "-apple-system-body, ui-sans-serif, -apple-system, system-ui, "Segoe UI", Helvetica, "Apple Color Emoji", Arial, sans-serif, "Segoe UI Emoji", "Segoe UI Symbol""
+
+
+      34 |  await page.route('**/*',route=>new URL(route.request().url()).hostname==='127.0.0.1'?route.continue():route.abort());
+      35 |  for(const italic of [false,true]){
+    > 36 |   const row=await seed(page,1,italic),surface=row.locator('.rich-block');await expect(surface).toHaveCSS('font-family','Inter');
+         |                                                                                                ^
+      37 |   const selector=`[data-uuid="${await row.getAttribute('data-uuid')}"] .rich-block ${italic?'em':'p'}`;
+      38 |   const session=await context.newCDPSession(page);await session.send('DOM.enable');await session.send('CSS.enable');
+      39 |   const {root}=await session.send('DOM.getDocument');const {nodeId}=await session.send('DOM.querySelector',{nodeId:root.nodeId,selector});expect(nodeId).toBeGreaterThan(0);
+        at E:\dev\codex\tessera_2\tests\e2e\journal-appearance-sidebar.spec.ts:36:96
+
+    Error Context: test-results\journal-appearance-sidebar-24782-r-actually-renders-Cyrillic\error-context.md
+
+    attachment #2: trace (application/zip) ─────────────────────────────────────────────────────────
+    test-results\journal-appearance-sidebar-24782-r-actually-renders-Cyrillic\trace.zip
+    Usage:
+
+        pnpm exec playwright show-trace test-results\journal-appearance-sidebar-24782-r-actually-renders-Cyrillic\trace.zip
+
+    ────────────────────────────────────────────────────────────────────────────────────────────────
+
+  2) tests\e2e\journal-appearance-sidebar.spec.ts:1:55 › navigation: double-click restores chosen width and persists visibility without graph writes 
+
+    Error: expect(received).toBe(expected) // Object.is equality
+
+    Expected: 0
+    Received: 402
+
+    Call Log:
+    - Timeout 5000ms exceeded while waiting on the predicate
+
+      49 |  await page.goto('/journal/2026-10-14');await expect(separator(page)).toBeVisible();await resize(page,450);const width=await sidebarWidth(page),before=await snapshot(page),url=page.url();
+      50 |  await separator(page).click();await settled(page);expect(await sidebarWidth(page)).toBe(width);
+    > 51 |  await separator(page).dblclick();await expect.poll(()=>sidebarWidth(page)).toBe(0);await expect(separator(page)).toBeVisible();
+         |                                                                             ^
+      52 |  const hit=(await separator(page).boundingBox())!,rail=(await page.locator('.activity-bar').boundingBox())!;expect(hit.x).toBeGreaterThanOrEqual(rail.x+rail.width-1);
+      53 |  await separator(page).dblclick();await settled(page);expect(await sidebarWidth(page)).toBeCloseTo(width,0);expect(page.url()).toBe(url);
+      54 |  await separator(page).dblclick();await page.reload();await expect.poll(()=>sidebarWidth(page)).toBe(0);await separator(page).dblclick();await expect.poll(()=>sidebarWidth(page)).toBeGreaterThan(0);expect(await snapshot(page)).toEqual(before);
+        at E:\dev\codex\tessera_2\tests\e2e\journal-appearance-sidebar.spec.ts:51:77
+
+    Error Context: test-results\journal-appearance-sidebar-8f3f8-bility-without-graph-writes\error-context.md
+
+    attachment #2: trace (application/zip) ─────────────────────────────────────────────────────────
+    test-results\journal-appearance-sidebar-8f3f8-bility-without-graph-writes\trace.zip
+    Usage:
+
+        pnpm exec playwright show-trace test-results\journal-appearance-sidebar-8f3f8-bility-without-graph-writes\trace.zip
+
+    ────────────────────────────────────────────────────────────────────────────────────────────────
+
+  2 failed
+    tests\e2e\journal-appearance-sidebar.spec.ts:1:55 › typography: offline local normal and italic Inter actually renders Cyrillic 
+    tests\e2e\journal-appearance-sidebar.spec.ts:1:55 › navigation: double-click restores chosen width and persists visibility without graph writes 
+[ELIFECYCLE] Command failed with exit code 1.

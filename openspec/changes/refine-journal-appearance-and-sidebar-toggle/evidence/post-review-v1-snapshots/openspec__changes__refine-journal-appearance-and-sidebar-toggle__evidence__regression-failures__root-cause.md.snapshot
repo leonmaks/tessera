@@ -1,0 +1,3 @@
+# Startup failure root cause
+Frozen trace regression-failures/sidebar-startup-trace.zip records browser net::ERR_NO_BUFFER_SPACE loading /src/autosave.ts, response status -1, before React navigation rendered. This explains missing Knowledge link and no page snapshot. All other module requests returned200. This is a browser/host transport resource failure, not an accepted product pass. Rerun full frozen suite alone after other heavy checks finish; preserve original failure without relaxing assertions/timeouts.
+Menu30 trace records page navigation during toolbar assertion matching logged source HMR. Rerun frozen suite alone; no production fix justified by these transport/reload failures.

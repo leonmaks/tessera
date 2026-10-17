@@ -33,7 +33,7 @@ test('chosen height and full-width square resize edge survive editing focus navi
   for(const active of [true,false,true]) {
     if(active)await surface(page,id!).click({position:{x:20,y:15}});else await surface(page,other!).click();
     await edge(page,id!).hover();
-    await expect.poll(()=>edge(page,id!).evaluate(el=>({height:getComputedStyle(el,'::after').height,left:getComputedStyle(el,'::after').left,right:getComputedStyle(el,'::after').right,color:getComputedStyle(el,'::after').backgroundColor}))).toEqual({height:'3px',left:'0px',right:'0px',color:'rgb(40, 90, 176)'});
+    await expect.poll(()=>edge(page,id!).evaluate(el=>({height:getComputedStyle(el,'::after').height,left:getComputedStyle(el,'::after').left,right:getComputedStyle(el,'::after').right,color:getComputedStyle(el,'::after').backgroundColor}))).toEqual({height:'3px',left:'0px',right:'0px',color:'rgb(89, 122, 97)'});
     const corners=await view(page,id!).evaluate(el=>{const c=getComputedStyle(el);return [c.borderTopLeftRadius,c.borderTopRightRadius,c.borderBottomLeftRadius,c.borderBottomRightRadius];});
     expect(corners).toEqual(['0px','0px','0px','0px']);
     expect((await surface(page,id!).boundingBox())!.height).toBeCloseTo(chosen,0);
@@ -204,7 +204,7 @@ test('native descendant triangles, guides and uniform hover include leaves at ev
 test('bottom edge sizes with pointer capture, keyboard, cancellation and chosen-height restoration',async({page})=>{
   const [id]=await seed(page,[doc(...Array.from({length:12},(_,i)=>p(`Строка ${i}`)))]); const before=await snapshot(page);
   await edge(page,id!).hover(); await expect(edge(page,id!)).toHaveCSS('cursor','ns-resize');
-  await expect.poll(()=>edge(page,id!).evaluate(el=>({height:getComputedStyle(el,'::after').height,color:getComputedStyle(el,'::after').backgroundColor}))).toEqual({height:'3px',color:'rgb(40, 90, 176)'});
+  await expect.poll(()=>edge(page,id!).evaluate(el=>({height:getComputedStyle(el,'::after').height,color:getComputedStyle(el,'::after').backgroundColor}))).toEqual({height:'3px',color:'rgb(89, 122, 97)'});
   const start=(await surface(page,id!).boundingBox())!.height; await dragEdge(page,id!,95); const chosen=(await surface(page,id!).boundingBox())!.height; expect(chosen-start).toBeCloseTo(95,0);
   await toggle(page,id!).click();await expect(view(page,id!)).toHaveAttribute('data-basic-mode','full');
   await edge(page,id!).dblclick();await expect(view(page,id!)).toHaveAttribute('data-basic-mode','line');
@@ -301,7 +301,7 @@ test('journal straight rules match header, delay hover and bottom-align descenda
  await page.mouse.move(10,10);await page.waitForTimeout(500);expect((await underline()).color).toBe(rule);
  for(const editing of [false,true]){
   if(editing)await surface(page,parent!).click({position:{x:40,y:15}});
-  await edge(page,parent!).hover();await expect.poll(underline).toEqual({color:'rgb(40, 90, 176)',height:'3px',left:'0px',right:'0px'});
+  await edge(page,parent!).hover();await expect.poll(underline).toEqual({color:'rgb(89, 122, 97)',height:'3px',left:'0px',right:'0px'});
   await dragEdge(page,parent!,100);
   const frame=(await view(page,parent!).boundingBox())!,marker=(await row(page,parent!).locator('.basic-descendants > summary').boundingBox())!;
   expect(frame.y+frame.height-(marker.y+marker.height)).toBeGreaterThanOrEqual(3);expect(frame.y+frame.height-(marker.y+marker.height)).toBeLessThan(7);

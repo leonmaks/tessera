@@ -38,7 +38,7 @@ test('fixed drag height and neutral stroke persist through input double-click fo
  await drag(page,id!,100);const chosen=await height(page,id!);await page.mouse.move(10,10);await expect(view(page,id!)).toHaveAttribute('data-basic-height-mode','fixed');
  const stroke=()=>edge(page,id!).evaluate(el=>{const c=getComputedStyle(el,'::before');return {content:c.content,width:c.width,height:c.height,color:c.backgroundColor,left:c.left};});
  await expect.poll(stroke).toMatchObject({content:'""',width:'24px',height:'3px',color:'rgb(148, 158, 142)'});
- await edge(page,id!).hover();await expect.poll(stroke).toMatchObject({color:'rgb(40, 90, 176)'});await page.mouse.move(10,10);await expect.poll(stroke).toMatchObject({color:'rgb(148, 158, 142)'});
+ await edge(page,id!).hover();await expect.poll(stroke).toMatchObject({color:'rgb(89, 122, 97)'});await page.mouse.move(10,10);await expect.poll(stroke).toMatchObject({color:'rgb(148, 158, 142)'});
  const center=await edge(page,id!).evaluate(el=>Math.abs(parseFloat(getComputedStyle(el,'::before').left)+12-el.clientWidth/2));expect(center).toBeLessThan(1);
  await surface(page,id!).click({position:{x:20,y:12}});const editor=row(page,id!).locator('[contenteditable=true]');await editor.evaluate(el=>Reflect.set(window,'__fixedEditor',el));await editor.press('Control+End');await page.keyboard.insertText(' Добавлено '.repeat(40));await awaitSaved(page);expect(await height(page,id!)).toBe(chosen);
  const caret=await editor.evaluate(()=>window.getSelection()?.anchorOffset);

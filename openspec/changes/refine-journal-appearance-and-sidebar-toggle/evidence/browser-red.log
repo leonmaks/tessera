@@ -1,0 +1,53 @@
+$ node --require ./scripts/windows-user-info-shim.cjs ./node_modules/@playwright/test/cli.js test tests/e2e/journal-appearance-sidebar.spec.ts --retries=0 --max-failures=1
+(!) Your Vite config uses features that are unsupported by `configLoader: 'native'`, which is planned to become the default in a future major version of Vite:
+  - import "./scripts/editor-host" without a file extension (../../vite.config.ts:3:28). Add the file extension
+Set `VITE_CONFIG_NATIVE_IGNORE_WARNING=true` to suppress this warning.
+
+Running 5 tests using 1 worker
+
+(node:37524) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+(Use `node --trace-warnings ...` to show where the warning was created)
+  x  1 tests\e2e\journal-appearance-sidebar.spec.ts:1:55 › appearance: pale upper brush, 14px blocks and shared delayed edge accent (7.0s)
+Testing stopped early after 1 maximum allowed failures.
+
+
+  1) tests\e2e\journal-appearance-sidebar.spec.ts:1:55 › appearance: pale upper brush, 14px blocks and shared delayed edge accent 
+
+    Error: expect(locator).toHaveCSS(expected) failed
+
+    Locator:  locator('[data-testid=block-row][data-uuid="4ee5f829-87ec-4556-9036-a1fec29451c9"]').locator('.rich-block')
+    Expected: "14px"
+    Received: "16px"
+    Timeout:  5000ms
+
+    Call log:
+      - Expect "toHaveCSS" locator('[data-testid=block-row][data-uuid="4ee5f829-87ec-4556-9036-a1fec29451c9"]').locator('.rich-block') with timeout 5000ms
+      - waiting for locator('[data-testid=block-row][data-uuid="4ee5f829-87ec-4556-9036-a1fec29451c9"]').locator('.rich-block')
+        14 × locator resolved to <div tabindex="0" role="textbox" aria-label="Текст блока" data-content-folded="true" class="rich-block rich-readonly basic-read" data-block="4ee5f829-87ec-4556-9036-a1fec29451c9">…</div>
+           - unexpected value "16px"
+
+
+      18 |  for(const lines of [1,5,30]){
+      19 |   const row=await seed(page,lines),surface=row.locator('.rich-block'),edge=row.locator('.basic-resize-edge');const before=await snapshot(page);
+    > 20 |   await expect(surface).toHaveCSS('font-size','14px');await expect(surface).toHaveCSS('font-family','Inter');
+         |                         ^
+      21 |   const h=await surface.evaluate(el=>el.getBoundingClientRect().height);await surface.hover();
+      22 |   await expect(row.locator('.basic-block-view')).toHaveCSS('border-radius','0px');
+      23 |   const brush=await row.locator('.basic-block-view').evaluate(el=>getComputedStyle(el).backgroundImage);expect(brush).toContain('radial-gradient');expect(brush).toContain('rgb(231, 236, 228)');expect(brush).toContain('210px');
+        at E:\dev\codex\tessera_2\tests\e2e\journal-appearance-sidebar.spec.ts:20:25
+
+    Error Context: test-results\journal-appearance-sidebar-d2642--shared-delayed-edge-accent\error-context.md
+
+    attachment #2: trace (application/zip) ─────────────────────────────────────────────────────────
+    test-results\journal-appearance-sidebar-d2642--shared-delayed-edge-accent\trace.zip
+    Usage:
+
+        pnpm exec playwright show-trace test-results\journal-appearance-sidebar-d2642--shared-delayed-edge-accent\trace.zip
+
+    ────────────────────────────────────────────────────────────────────────────────────────────────
+
+  1 failed
+    tests\e2e\journal-appearance-sidebar.spec.ts:1:55 › appearance: pale upper brush, 14px blocks and shared delayed edge accent 
+  4 did not run
+  1 error was not a part of any test, see above for details
+[ELIFECYCLE] Command failed with exit code 1.
