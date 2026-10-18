@@ -1,0 +1,12 @@
+$ tsc -p tsconfig.json --noEmit
+apps/web/src/meeting-time-picker.tsx(4,18): error TS2307: Cannot find module 'antd/locale/ru_RU' or its corresponding type declarations.
+apps/web/src/meeting-time-picker.tsx(6,31): error TS2307: Cannot find module 'dayjs/plugin/customParseFormat' or its corresponding type declarations.
+apps/web/src/meeting-time-picker.tsx(32,18): error TS2375: Type '{ value: Dayjs | null; placeholder: string; "aria-label": string | undefined; onChange: (date: Dayjs | null) => void; format: string; use12Hours: boolean; needConfirm: boolean; ... 8 more ...; suffixIcon: Element; }' is not assignable to type 'Omit<TimePickerProps, "ref">' with 'exactOptionalPropertyTypes: true'. Consider adding 'undefined' to the types of the target's properties.
+  Types of property 'disabled' are incompatible.
+    Type 'boolean | undefined' is not assignable to type 'boolean'.
+      Type 'undefined' is not assignable to type 'boolean'.
+apps/web/src/meeting-time-picker.tsx(32,180): error TS2375: Type '{ id: { start: string; end: string; }; allowEmpty: [true, true]; order: false; separator: Element; value: [Dayjs | null, Dayjs | null]; placeholder: [string, string]; ... 13 more ...; suffixIcon: Element; }' is not assignable to type 'TimeRangePickerProps' with 'exactOptionalPropertyTypes: true'. Consider adding 'undefined' to the types of the target's properties.
+  Types of property 'disabled' are incompatible.
+    Type 'boolean | undefined' is not assignable to type 'boolean | [boolean, boolean]'.
+      Type 'undefined' is not assignable to type 'boolean | [boolean, boolean]'.
+[ELIFECYCLE] Command failed with exit code 2.

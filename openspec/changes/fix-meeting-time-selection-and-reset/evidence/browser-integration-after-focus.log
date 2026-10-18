@@ -1,0 +1,36 @@
+$ node --require ./scripts/windows-user-info-shim.cjs ./node_modules/@playwright/test/cli.js test tests/e2e/meeting-time-corrections.spec.ts tests/e2e/meeting-time-picker.spec.ts tests/e2e/meeting-time-range.spec.ts tests/e2e/journal-block-types.spec.ts tests/e2e/time-input-24.spec.ts tests/e2e/meeting-popover-interactions.spec.ts --retries=0
+(!) Your Vite config uses features that are unsupported by `configLoader: 'native'`, which is planned to become the default in a future major version of Vite:
+  - import "./scripts/editor-host" without a file extension (../../vite.config.ts:3:28). Add the file extension
+Set `VITE_CONFIG_NATIVE_IGNORE_WARNING=true` to suppress this warning.
+
+Running 25 tests using 1 worker
+
+(node:10316) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+(Use `node --trace-warnings ...` to show where the warning was created)
+  ok  1 tests\e2e\journal-block-types.spec.ts:1:55 › block types preserve text tree hidden times and dates across type switches and reload (5.6s)
+  ok  2 tests\e2e\journal-block-types.spec.ts:1:55 › popover keeps invalid or refused values and supports optional bounds retry dismissal and type change (5.5s)
+  ok  3 tests\e2e\journal-block-types.spec.ts:1:55 › metadata controls keep pending text editor identity footer alignment empty typed blocks and narrow popover (6.7s)
+  ok  4 tests\e2e\journal-block-types.spec.ts:1:55 › browser worker persists block types and inactive attributes through OPFS reopen (2.6s)
+  ok  5 tests\e2e\meeting-popover-interactions.spec.ts:1:68 › MP01 all four outer padding sides drag without changing the draft or graph (3.5s)
+  ok  6 tests\e2e\meeting-popover-interactions.spec.ts:1:68 › MP02 Close retains invalid raw draft separately by kind and block without saving (7.1s)
+  ok  7 tests\e2e\meeting-popover-interactions.spec.ts:1:68 › MP03 duration is an upward overlay with no geometry jump and independent dismissal (5.9s)
+  ok  8 tests\e2e\meeting-popover-interactions.spec.ts:1:68 › MP04 cached range and single popup reopening positions08 with visible cursor09 and no assigned value (5.6s)
+  ok  9 tests\e2e\meeting-time-corrections.spec.ts:1:55 › MT01 minute-first selects09:30 in range and single event without passive selection (5.4s)
+  ok 10 tests\e2e\meeting-time-corrections.spec.ts:1:55 › MT02 saved02:00–02:30 follows05:00 and later arbitrary/overnight start edits (6.6s)
+  ok 11 tests\e2e\meeting-time-corrections.spec.ts:1:55 › MT03 footer reset is atomic retryable clears offsets/cache and preserves content dates tree undo (7.3s)
+  ok 12 tests\e2e\meeting-time-corrections.spec.ts:1:55 › MT04 rejected form error stays inside Close/reopen; correction and closed type failure remain recoverable (4.8s)
+  ok 13 tests\e2e\meeting-time-picker.spec.ts:1:55 › first opening alone loads native; delayed module preserves typed input and cannot reopen a closed dialog (5.5s)
+  ok 14 tests\e2e\meeting-time-picker.spec.ts:1:55 › real native columns and keyboard preserve independently optional HH24 bounds without reordering (8.4s)
+  ok 15 tests\e2e\meeting-time-picker.spec.ts:1:55 › failed module load keeps draft and explicit retry recovers native picker (3.7s)
+  ok 16 tests\e2e\meeting-time-picker.spec.ts:1:55 › single event time loads on focus and quick selection uses existing optional semantic save (7.0s)
+  ok 17 tests\e2e\meeting-time-picker.spec.ts:1:55 › sage Inter popup stays within top layer at narrow zoom and column clicks do not dismiss it (4.7s)
+  ok 18 tests\e2e\meeting-time-picker.spec.ts:1:55 › native listbox keyboard navigates without editing until activation and clear preserves other endpoint (4.7s)
+  ok 19 tests\e2e\meeting-time-range.spec.ts:1:55 › MR01 title drag retains draft/revision and manual placement survives lists resize zoom and reopen (5.6s)
+  ok 20 tests\e2e\meeting-time-range.spec.ts:1:55 › MR02 initial09 cursor with08 at top and only four quick minutes without losing arbitrary keyboard minutes (4.8s)
+  ok 21 tests\e2e\meeting-time-range.spec.ts:1:55 › MR03 MR04 MR06 presets manual input protection clearing and invalid duration are exact (6.4s)
+  ok 22 tests\e2e\meeting-time-range.spec.ts:1:55 › MR05 MR07 both midnight directions persist offsets content children hidden dates and derived duration (10.3s)
+  ok 23 tests\e2e\meeting-time-range.spec.ts:1:55 › MR04 fallback calculates during delayed import and rejected save retains the whole range (5.2s)
+  ok 24 tests\e2e\time-input-24.spec.ts:1:58 › en-US journal meeting bounds stay24-hour and preserve invalid drafts optional clear and hidden dates (12.1s)
+  ok 25 tests\e2e\time-input-24.spec.ts:1:58 › en-US event time rejects partial drafts and renders canonical time in shared journal rows after reload (12.7s)
+
+  25 passed (2.7m)

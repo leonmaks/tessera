@@ -1,0 +1,50 @@
+$ node --require ./scripts/windows-user-info-shim.cjs ./node_modules/@playwright/test/cli.js test tests/e2e/time-input-24.spec.ts --retries=0
+(!) Your Vite config uses features that are unsupported by `configLoader: 'native'`, which is planned to become the default in a future major version of Vite:
+  - import "./scripts/editor-host" without a file extension (../../vite.config.ts:3:28). Add the file extension
+Set `VITE_CONFIG_NATIVE_IGNORE_WARNING=true` to suppress this warning.
+
+Running 2 tests using 1 worker
+
+(node:25992) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+(Use `node --trace-warnings ...` to show where the warning was created)
+  ok 1 tests\e2e\time-input-24.spec.ts:1:58 › en-US journal meeting bounds stay24-hour and preserve invalid drafts optional clear and hidden dates (4.0s)
+  x  2 tests\e2e\time-input-24.spec.ts:1:58 › en-US event time rejects partial drafts and renders canonical time in shared journal rows after reload (13.7s)
+
+
+  1) tests\e2e\time-input-24.spec.ts:1:58 › en-US event time rejects partial drafts and renders canonical time in shared journal rows after reload 
+
+    Error: expect(locator).toContainText(expected) failed
+
+    Locator: locator('main [data-event-row="16b1d2af-acb6-4b43-87fc-5477effa65c6"]')
+    Expected substring: "23:59"
+    Timeout: 5000ms
+    Error: element(s) not found
+
+    Call log:
+      - Expect "toContainText" locator('main [data-event-row="16b1d2af-acb6-4b43-87fc-5477effa65c6"]') with timeout 5000ms
+      - waiting for locator('main [data-event-row="16b1d2af-acb6-4b43-87fc-5477effa65c6"]')
+
+
+      36 |  await input.fill('');await expect.poll(async()=>(await d.event(event.uuid)).localTime).toBeUndefined();await input.fill('23:59');await expect.poll(async()=>(await d.event(event.uuid)).localTime).toBe('23:59');
+      37 |  await page.reload();await expect(input).toHaveValue('23:59');await explicitTime(input);await expect(d.card(event.uuid).getByRole('alert')).toHaveCount(0);await expect(d.card(event.uuid).getByLabel('Дата записи',{exact:true})).toHaveAttribute('type','date');
+    > 38 |  for(const path of [`/journal/${D}`,`/projects/${project}/journal`]){await d.go(path);if(path.includes('/projects/')){await page.getByLabel('С даты',{exact:true}).fill(D);await page.getByLabel('По дату',{exact:true}).fill(D);}await expect(d.row(event.uuid)).toContainText('23:59');await expect(d.row(event.uuid)).not.toContainText(/AM|PM/);}
+         |                                                                                                                                                                                                                                                                   ^
+      39 |  const after=await d.snapshot();expect(after.pages).toEqual(before.pages);expect(after.blocks).toEqual(before.blocks);
+      40 |  await d.go(`/events/${event.uuid}`);await page.screenshot({path:test.info().outputPath('event-time-24.png')});
+      41 | });
+        at E:\dev\codex\tessera_2\tests\e2e\time-input-24.spec.ts:38:259
+
+    Error Context: test-results\time-input-24-en-US-event--ebae3-d-journal-rows-after-reload\error-context.md
+
+    attachment #2: trace (application/zip) ─────────────────────────────────────────────────────────
+    test-results\time-input-24-en-US-event--ebae3-d-journal-rows-after-reload\trace.zip
+    Usage:
+
+        pnpm exec playwright show-trace test-results\time-input-24-en-US-event--ebae3-d-journal-rows-after-reload\trace.zip
+
+    ────────────────────────────────────────────────────────────────────────────────────────────────
+
+  1 failed
+    tests\e2e\time-input-24.spec.ts:1:58 › en-US event time rejects partial drafts and renders canonical time in shared journal rows after reload 
+  1 passed (20.3s)
+[ELIFECYCLE] Command failed with exit code 1.

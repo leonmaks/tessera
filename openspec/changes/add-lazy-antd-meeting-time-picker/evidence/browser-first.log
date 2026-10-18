@@ -1,0 +1,88 @@
+$ node --require ./scripts/windows-user-info-shim.cjs ./node_modules/@playwright/test/cli.js test tests/e2e/antd-meeting-time.spec.ts --retries=0
+(!) Your Vite config uses features that are unsupported by `configLoader: 'native'`, which is planned to become the default in a future major version of Vite:
+  - import "./scripts/editor-host" without a file extension (../../vite.config.ts:3:28). Add the file extension
+Set `VITE_CONFIG_NATIVE_IGNORE_WARNING=true` to suppress this warning.
+01:52:00 [vite] (client) Re-optimizing dependencies because lockfile has changed
+
+Running 5 tests using 1 worker
+
+(node:30168) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+(Use `node --trace-warnings ...` to show where the warning was created)
+  ok 1 tests\e2e\antd-meeting-time.spec.ts:1:55 › first opening alone loads Ant; delayed module preserves typed input and cannot reopen a closed dialog (4.6s)
+  ok 2 tests\e2e\antd-meeting-time.spec.ts:1:55 › real Ant columns and keyboard preserve independently optional HH24 bounds without reordering (5.8s)
+  x  3 tests\e2e\antd-meeting-time.spec.ts:1:55 › failed module load keeps draft and explicit retry recovers actual picker (6.8s)
+(node:27148) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+(Use `node --trace-warnings ...` to show where the warning was created)
+  x  4 tests\e2e\antd-meeting-time.spec.ts:1:55 › single event time loads on focus and quick selection uses existing optional semantic save (8.2s)
+(node:21248) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+(Use `node --trace-warnings ...` to show where the warning was created)
+  ok 5 tests\e2e\antd-meeting-time.spec.ts:1:55 › sage Inter popup stays within top layer at narrow zoom and column clicks do not dismiss it (3.3s)
+
+
+  1) tests\e2e\antd-meeting-time.spec.ts:1:55 › failed module load keeps draft and explicit retry recovers actual picker 
+
+    Error: expect(locator).toBeVisible() failed
+
+    Locator: locator('[data-testid=block-row][data-uuid="bc45a4e2-272d-4f1b-b5cf-64efd1c0da6f"]').getByRole('dialog').locator('.ant-picker-range')
+    Expected: visible
+    Timeout: 5000ms
+    Error: element(s) not found
+
+    Call log:
+      - Expect "toBeVisible" locator('[data-testid=block-row][data-uuid="bc45a4e2-272d-4f1b-b5cf-64efd1c0da6f"]').getByRole('dialog').locator('.ant-picker-range') with timeout 5000ms
+      - waiting for locator('[data-testid=block-row][data-uuid="bc45a4e2-272d-4f1b-b5cf-64efd1c0da6f"]').getByRole('dialog').locator('.ant-picker-range')
+
+
+      39 |  const {d,block}=await seed(page);let fail=true;await page.route(moduleUrl,async route=>{if(fail){fail=false;await route.fulfill({status:503,contentType:'text/javascript',body:'unavailable'});}else await route.continue();});
+      40 |  await d.go('/journal/2026-10-14');const before=await d.snapshot();await block.getByRole('button',{name:'Время встречи',exact:true}).click();const dialog=block.getByRole('dialog');await expect(dialog.getByRole('button',{name:'Повторить загрузку'})).toBeVisible();await dialog.getByLabel('Время начала').fill('13:05');expect(await d.snapshot()).toEqual(before);
+    > 41 |  await dialog.getByRole('button',{name:'Повторить загрузку'}).click();await expect(dialog.locator('.ant-picker-range')).toBeVisible();await expect(dialog.getByLabel('Время начала')).toHaveValue('13:05');expect(await d.snapshot()).toEqual(before);
+         |                                                                                                                         ^
+      42 | });
+      43 | test('single event time loads on focus and quick selection uses existing optional semantic save',async({page})=>{
+      44 |  const d=new ProjectJournalDriver(page),event=await d.capture('meeting');let requests=0;page.on('request',request=>{if(request.url().includes('/src/meeting-time-picker.tsx'))requests++;});await d.go(`/events/${event.uuid}`);const input=d.card(event.uuid).getByLabel('Время встречи',{exact:true});expect(requests).toBe(0);await input.focus();await expect(d.card(event.uuid).locator('.ant-picker')).toBeVisible();expect(requests).toBe(1);await input.fill('13:05');await expect.poll(async()=>(await d.event(event.uuid)).localTime).toBe('13:05');await input.click();
+        at E:\dev\codex\tessera_2\tests\e2e\antd-meeting-time.spec.ts:41:121
+
+    Error Context: test-results\antd-meeting-time-failed-m-c4612-etry-recovers-actual-picker\error-context.md
+
+    attachment #2: trace (application/zip) ─────────────────────────────────────────────────────────
+    test-results\antd-meeting-time-failed-m-c4612-etry-recovers-actual-picker\trace.zip
+    Usage:
+
+        pnpm exec playwright show-trace test-results\antd-meeting-time-failed-m-c4612-etry-recovers-actual-picker\trace.zip
+
+    ────────────────────────────────────────────────────────────────────────────────────────────────
+
+  2) tests\e2e\antd-meeting-time.spec.ts:1:55 › single event time loads on focus and quick selection uses existing optional semantic save 
+
+    Error: expect(received).toBe(expected) // Object.is equality
+
+    Expected: "23:59"
+    Received: "13:05"
+
+    Call Log:
+    - Timeout 5000ms exceeded while waiting on the predicate
+
+      43 | test('single event time loads on focus and quick selection uses existing optional semantic save',async({page})=>{
+      44 |  const d=new ProjectJournalDriver(page),event=await d.capture('meeting');let requests=0;page.on('request',request=>{if(request.url().includes('/src/meeting-time-picker.tsx'))requests++;});await d.go(`/events/${event.uuid}`);const input=d.card(event.uuid).getByLabel('Время встречи',{exact:true});expect(requests).toBe(0);await input.focus();await expect(d.card(event.uuid).locator('.ant-picker')).toBeVisible();expect(requests).toBe(1);await input.fill('13:05');await expect.poll(async()=>(await d.event(event.uuid)).localTime).toBe('13:05');await input.click();
+    > 45 |  const popup=d.card(event.uuid).locator('.tessera-time-popup:visible');await popup.locator('[data-type=hour] [data-value="23"]').click();await popup.locator('[data-type=minute] [data-value="59"]').click();await expect.poll(async()=>(await d.event(event.uuid)).localTime).toBe('23:59');await input.fill('');await expect.poll(async()=>(await d.event(event.uuid)).localTime).toBeUndefined();await expect(d.card(event.uuid).getByLabel('Время завершения')).toHaveCount(0);
+         |                                                                                                                                                                                                                                                                                ^
+      46 | });
+      47 | test('sage Inter popup stays within top layer at narrow zoom and column clicks do not dismiss it',async({page})=>{
+      48 |  const {d,block}=await seed(page);await d.go('/journal/2026-10-14');await page.setViewportSize({width:320,height:800});await page.evaluate(()=>{document.documentElement.style.zoom='1.1';});await block.getByRole('button',{name:'Время встречи',exact:true}).click();const dialog=block.getByRole('dialog');await expect(dialog.locator('.ant-picker-range')).toBeVisible();await dialog.getByLabel('Время начала').click();const popup=dialog.locator('.tessera-time-popup:visible');await expect(popup).toBeVisible();
+        at E:\dev\codex\tessera_2\tests\e2e\antd-meeting-time.spec.ts:45:272
+
+    Error Context: test-results\antd-meeting-time-single-e-5ae8d-ting-optional-semantic-save\error-context.md
+
+    attachment #2: trace (application/zip) ─────────────────────────────────────────────────────────
+    test-results\antd-meeting-time-single-e-5ae8d-ting-optional-semantic-save\trace.zip
+    Usage:
+
+        pnpm exec playwright show-trace test-results\antd-meeting-time-single-e-5ae8d-ting-optional-semantic-save\trace.zip
+
+    ────────────────────────────────────────────────────────────────────────────────────────────────
+
+  2 failed
+    tests\e2e\antd-meeting-time.spec.ts:1:55 › failed module load keeps draft and explicit retry recovers actual picker 
+    tests\e2e\antd-meeting-time.spec.ts:1:55 › single event time loads on focus and quick selection uses existing optional semantic save 
+  3 passed (34.2s)
+[ELIFECYCLE] Command failed with exit code 1.

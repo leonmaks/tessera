@@ -1,0 +1,204 @@
+diff --git a/apps/web/src/basic-block-metadata.tsx b/apps/web/src/basic-block-metadata.tsx
+index 28ba75a..4f3b2ff 100644
+--- a/apps/web/src/basic-block-metadata.tsx
++++ b/apps/web/src/basic-block-metadata.tsx
+@@ -1,6 +1,7 @@
+ import {useEffect,useLayoutEffect,useRef,useState} from 'react';
+ import {journalBlockMetadataSchema} from '@tessera-ts/domain';
+ import type {JournalBlockMetadata,JournalBlockMetadataPatch} from '@tessera-ts/domain';
++import {LazyMeetingTime} from './lazy-meeting-time.js';
+ 
+ export interface BasicBlockMetadataProps {value:JournalBlockMetadata;onChange:(patch:JournalBlockMetadataPatch)=>Promise<void>;}
+ const dateText=(value:string|undefined)=>value?`${value.slice(8)}.${value.slice(5,7)}.${value.slice(0,4)}`:'…';
+@@ -27,15 +28,17 @@ export function BasicBlockMetadata({value,onChange}:BasicBlockMetadataProps){
+   if(!open)return;const popup=popover.current,button=trigger.current;if(!popup||!button)return;
+   const place=()=>{
+    const rect=button.getBoundingClientRect(),zoom=Number.parseFloat(getComputedStyle(document.documentElement).zoom)||1;
+-   const width=Math.min(300,window.innerWidth/zoom-16);popup.style.width=`${width}px`;
++   const width=Math.min(300,window.innerWidth/zoom-16);popup.style.width=`${width}px`;popup.style.maxHeight=`${window.innerHeight/zoom-16}px`;
+    const height=popup.getBoundingClientRect().height||180;
+    popup.style.left=`${Math.max(8,Math.min(rect.left/zoom,window.innerWidth/zoom-width-8))}px`;
+-   popup.style.top=`${Math.max(8,(rect.bottom+height+10>window.innerHeight?rect.top-height-6:rect.bottom+6)/zoom)}px`;
++   const top=(rect.bottom+height+10>window.innerHeight?rect.top-height-6:rect.bottom+6)/zoom;
++   popup.style.top=`${Math.max(8,Math.min(top,window.innerHeight/zoom-height/zoom-8))}px`;
+   };
+   popup.showPopover();place();popup.querySelector('input')?.focus();
+   const observer=new ResizeObserver(place);observer.observe(popup);
++  const zoomObserver=new MutationObserver(place);zoomObserver.observe(document.documentElement,{attributes:true,attributeFilter:['style']});
+   window.addEventListener('resize',place);document.addEventListener('scroll',place,true);
+-  return()=>{observer.disconnect();if(popup.matches(':popover-open'))popup.hidePopover();window.removeEventListener('resize',place);document.removeEventListener('scroll',place,true);};
++  return()=>{observer.disconnect();zoomObserver.disconnect();if(popup.matches(':popover-open'))popup.hidePopover();window.removeEventListener('resize',place);document.removeEventListener('scroll',place,true);};
+  },[open]);
+  useEffect(()=>{
+   if(!open)return;
+@@ -51,8 +54,7 @@ export function BasicBlockMetadata({value,onChange}:BasicBlockMetadataProps){
+   {value.kind!=='note'&&<><button type="button" ref={trigger} className="basic-metadata-summary" aria-label={meeting?'Время встречи':'Даты задачи'} aria-expanded={open} disabled={busy} onClick={()=>{if(open){void submit();return;}setDraft(pair(value));setError('');setOpen(true);}}>{summary}</button>
+    <div ref={popover} popover="manual" role="dialog" aria-label={meeting?'Время встречи':'Даты задачи'} className="basic-metadata-popover">
+     <div className="basic-metadata-heading">{meeting?'Время встречи':'Даты задачи'}</div>
+-    <label>{meeting?'Время начала':'С даты'}<input type={meeting?'time':'date'} value={draft.start} disabled={busy} onChange={event=>setDraft(d=>({...d,start:event.target.value}))}/></label>
+-    <label>{meeting?'Время завершения':'По дату'}<input type={meeting?'time':'date'} value={draft.end} disabled={busy} onChange={event=>setDraft(d=>({...d,end:event.target.value}))}/></label>
++    {meeting?<LazyMeetingTime active={open} value={[draft.start,draft.end]} disabled={busy} onChange={(index,text)=>setDraft(d=>({...d,[index===0?'start':'end']:text}))}/>:<><label>С даты<input type="date" value={draft.start} disabled={busy} onChange={event=>setDraft(d=>({...d,start:event.target.value}))}/></label><label>По дату<input type="date" value={draft.end} disabled={busy} onChange={event=>setDraft(d=>({...d,end:event.target.value}))}/></label></>}
+     {error&&<div role="alert" className="basic-metadata-error">{error}</div>}
+     <button type="button" className="basic-metadata-done" disabled={busy} onClick={()=>void submit()}>{busy?'Сохранение…':'Готово'}</button>
+    </div>
+diff --git a/apps/web/src/event-card.tsx b/apps/web/src/event-card.tsx
+index 190e397..2185f1a 100644
+--- a/apps/web/src/event-card.tsx
++++ b/apps/web/src/event-card.tsx
+@@ -3,11 +3,19 @@ import type { ReactNode } from 'react';
+ import type { EventMetadata, ProjectNode } from './project-provider.js';
+ import type { SemanticAction } from './project-tree.js';
+ import { UniversalField } from './universal-field.js';
++import { isOptionalTime24, TIME_24_HINT } from './time-input-24.js';
++import { LazyMeetingTime } from './lazy-meeting-time.js';
+ 
+ function TextValue({ label, value, type='text', save }: { label:string; value:string; type?:string; save(value:string):void }) {
+   const [draft,setDraft]=useState(value);const [dirty,setDirty]=useState(false);
++  const [timeActive,setTimeActive]=useState(false);
+   useEffect(()=>{if(value===draft)setDirty(false);else if(!dirty)setDraft(value);},[value,dirty,draft]);
+-  return <label>{label}<input aria-label={label} type={type} value={draft} maxLength={type==='text'?250:undefined} onChange={e=>{setDirty(true);setDraft(e.target.value);save(e.target.value);}} onBlur={()=>{if(draft===value)setDirty(false);}} onKeyDown={e=>{if(e.key==='Enter')e.currentTarget.blur();}}/></label>;
++  const time=type==='time';
++  const props={ 'aria-label':label, value:draft,
++    onChange:(e:React.ChangeEvent<HTMLInputElement>)=>{setDirty(true);setDraft(e.target.value);if(!time||isOptionalTime24(e.target.value))save(e.target.value);},
++    onBlur:()=>{if(draft===value)setDirty(false);},onKeyDown:(e:React.KeyboardEvent<HTMLInputElement>)=>{if(e.key==='Enter')e.currentTarget.blur();} };
++  if(time)return <div className="event-time-field"><span>{label}</span><LazyMeetingTime single label={label} active={timeActive} onActivate={()=>setTimeActive(true)} value={[draft,'']} onBlur={props.onBlur} onChange={(_index,text)=>{setDirty(true);setDraft(text);if(isOptionalTime24(text))save(text);}}/>{!isOptionalTime24(draft)&&<span role="alert">{TIME_24_HINT}</span>}</div>;
++  return <label>{label}<input {...props} type={type} maxLength={type==='text'?250:undefined}/></label>;
+ }
+ export function EventCard({ event, nodes, pages, semantic, renderField, expanded, disclose, provisional, dismiss }: {
+   event: EventMetadata; nodes: readonly ProjectNode[]; pages: readonly {uuid:string;content:string}[];
+diff --git a/apps/web/src/style.css b/apps/web/src/style.css
+index feb632d..fccab1f 100644
+--- a/apps/web/src/style.css
++++ b/apps/web/src/style.css
+@@ -215,7 +215,7 @@ button[data-focus-held],input[data-focus-held],select[data-focus-held]{outline:2
+ .basic-metadata-popover{position:fixed;inset:auto;margin:0;box-sizing:border-box;max-width:calc(100% - 16px);padding:14px;background:#fafbf8;color:#29372b;border:1px solid #dce4d7;border-radius:4px;box-shadow:0 8px 24px #29372b22;font-size:12px}
+ .basic-metadata-heading{font-weight:550;margin-bottom:12px}
+ .basic-metadata-popover>label{display:flex;justify-content:space-between;align-items:center;gap:12px;margin:8px 0}
+-.basic-metadata-popover input{font:inherit;min-width:0;width:132px;height:28px;color:inherit;background:#f1f4ee;border:1px solid #dce4d7;border-radius:3px;padding:3px 6px}
++.basic-metadata-popover > label > input,.basic-metadata-popover .tessera-time-control > label > input{font:inherit;min-width:0;width:132px;height:28px;color:inherit;background:#f1f4ee;border:1px solid #dce4d7;border-radius:3px;padding:3px 6px}
+ .basic-metadata-done{display:block;margin:12px 0 0 auto;padding:5px 10px;background:#e7ece4;color:#38523a;border-radius:3px;font:inherit}
+ .basic-metadata-error{color:#a53c32;font-size:11px;white-space:normal}
+ @media(max-width:600px){.basic-block-controls{height:auto;min-height:20px;flex-wrap:wrap}.basic-block-metadata{flex-wrap:wrap;max-width:calc(100% - 20px)}.basic-block-controls>.basic-block-timestamps{flex-basis:100%;justify-content:flex-end;flex-wrap:wrap;gap:0 8px;white-space:normal}}
+@@ -228,6 +228,41 @@ button[data-focus-held],input[data-focus-held],select[data-focus-held]{outline:2
+ .basic-descendants>summary:focus-visible{outline:2px solid #285ab0;outline-offset:1px;border-radius:3px}
+ .basic-level-guide{position:absolute;top:0;bottom:-4px;border-left:1px solid #e4e9de;pointer-events:none}
+ .basic-content-slot{min-width:0}
++.basic-metadata-popover{overflow:auto;overscroll-behavior:contain;scrollbar-width:thin;scrollbar-color:#bdcbb7 transparent}
++.tessera-time-control{min-width:0}
++.tessera-time-control>label{display:flex;justify-content:space-between;align-items:center;gap:12px;margin:8px 0}
++.tessera-time-picker{position:relative;min-width:0}
++.tessera-time-fields{display:grid;grid-template-columns:minmax(0,1fr) 14px minmax(0,1fr);gap:6px;align-items:end}
++.tessera-time-picker[data-single=true] .tessera-time-fields{grid-template-columns:minmax(0,1fr)}
++.tessera-time-picker .tessera-time-field{display:flex;flex-direction:column;gap:5px;min-width:0;margin:0;color:#63715e;font:inherit}
++.tessera-time-label{font-size:10px;color:var(--document-muted);white-space:nowrap}
++.tessera-time-input-wrap{position:relative;display:block;border:1px solid #dce4d7;border-radius:3px;background:#f1f4ee;min-width:0}
++.tessera-time-field:focus-within .tessera-time-input-wrap,.tessera-time-field[data-active=true] .tessera-time-input-wrap{border-color:#597a61}
++.tessera-time-picker .tessera-time-input{box-sizing:border-box;width:100%;min-width:0;height:28px;padding:4px 25px 4px 7px;border:0;border-radius:3px;outline:none;background:transparent;color:#29372b;font:inherit;line-height:18px}
++.tessera-time-input::placeholder{color:var(--document-muted)}
++.tessera-time-input[aria-invalid=true]{text-decoration:underline wavy #a53c32;text-underline-offset:3px}
++.tessera-time-picker .tessera-time-clear{position:absolute;right:3px;top:3px;width:20px;height:22px;padding:0;border:0;border-radius:2px;background:transparent;color:var(--document-muted);font:inherit;font-size:15px;line-height:22px;text-align:center}
++.tessera-time-clear:hover{background:#e7ece4}
++.tessera-time-separator{height:30px;display:flex;align-items:center;justify-content:center;color:var(--document-muted)}
++.tessera-time-popup{box-sizing:border-box;width:100%;margin-top:10px;padding-top:8px;border-top:1px solid #dce4d7;color:#29372b;font-family:Inter;font-size:12px}
++.tessera-time-popup[popover]{position:fixed;inset:auto;margin:0;padding:10px;border:1px solid #dce4d7;border-radius:4px;background:#fafbf8;box-shadow:0 8px 24px #29372b22;overflow:auto}
++.tessera-time-popup[popover]:not(:popover-open){display:none}
++.tessera-time-columns{position:relative;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px;min-width:0}
++.tessera-time-columns::after{content:'';position:absolute;left:50%;top:20px;bottom:0;border-left:1px solid #dce4d7;pointer-events:none}
++.tessera-time-column{min-width:0;margin:0;padding:0}
++.tessera-time-column-label{margin-bottom:5px;font-size:10px;color:var(--document-muted)}
++.tessera-time-options{height:168px;overflow-y:auto;overscroll-behavior:contain;scrollbar-width:thin;scrollbar-color:#bdcbb7 transparent}
++.tessera-time-options::-webkit-scrollbar{width:5px}
++.tessera-time-options::-webkit-scrollbar-thumb{background:#bdcbb7;border-radius:3px}
++.tessera-time-options::-webkit-scrollbar-button{display:none;width:0;height:0}
++.tessera-time-picker .tessera-time-option{box-sizing:border-box;display:block;width:100%;height:28px;margin:0;padding:0 8px;border:0;border-radius:2px;background:transparent;color:#63715e;font:inherit;line-height:28px;text-align:left}
++.tessera-time-picker .tessera-time-option:hover{background:#eef2ea}
++.tessera-time-picker .tessera-time-option[aria-selected=true]{background:#e7ece4;color:#38523a;font-weight:550}
++.tessera-time-picker .tessera-time-option:focus-visible,.tessera-time-clear:focus-visible{outline:2px solid #597a61;outline-offset:-2px}
++.tessera-time-loading,.tessera-time-load-error{display:block;margin:6px 0;color:var(--document-muted);font-size:11px;white-space:normal}
++.tessera-time-load-error button{font:inherit;color:#597a61;text-decoration:underline;margin-left:6px}
++.event-time-field{display:flex;flex-direction:column;gap:5px;min-width:0;font-size:12px}
++.event-time-field>.tessera-time-control{width:180px;max-width:100%}
+ .basic-content-slot .rich-block{height:var(--basic-height);overflow:hidden;max-width:100%;border-radius:0;padding-right:18px;overflow-wrap:anywhere;clip-path:inset(0 0 var(--basic-clip-bottom,0px) 0)}
+ .basic-block-view[data-basic-mode=full] .basic-content-slot .rich-block{overflow:visible;white-space:pre-wrap;clip-path:none}
+ .basic-text-disclosure{position:absolute;color:#94a3b8;margin:0;z-index:7;height:16px;width:12px}
+@@ -247,4 +282,4 @@ button[data-focus-held],input[data-focus-held],select[data-focus-held]{outline:2
+ .basic-resize-help{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap}
+ body.basic-block-resizing,body.basic-block-resizing *{cursor:ns-resize!important;user-select:none!important}
+ .basic-block-row.max>.basic-level-guide{display:none}
+-.project-tree{overflow:visible}.project-tree ul{list-style:none;padding:0 0 0 12px;margin:8px 0}.project-tree>ul{padding:0}.project-node{display:flex;align-items:center;gap:5px;min-height:36px}.project-node a{overflow-wrap:anywhere;color:inherit;text-decoration:none;flex:1}.project-node button{width:22px;flex-shrink:0}.project-kind{font-size:11px;color:#81907b}.project-journal-link{display:block;margin-left:27px;font-size:12px;color:#597a61;padding:5px 0}.project-tree h3{font-size:12px;margin-top:20px}.project-create,.project-actions,.journal-controls,.event-metadata{display:flex;gap:12px;flex-wrap:wrap}.project-create label,.journal-controls label,.event-card label{display:flex;flex-direction:column;gap:5px;font-size:12px;color:#63715e}.project-create input,.project-create select,.journal-controls input,.journal-controls select,.event-card input,.event-card select,.project-actions select{border:1px solid #dce4d7;border-radius:6px;background:#fafbf8;padding:7px;min-width:0;max-width:100%}.project-create button,.capture-actions button,.project-actions button,.event-card .event-heading button,.event-card .event-metadata button,.event-card .field-heading,.draft-recovery button{border-radius:5px;padding:7px 10px}.journal-controls{padding:14px 0;border-bottom:1px solid #e4e9de;margin-bottom:16px}.journal-controls label:has(input[type=checkbox]),.task-fields label:has(input[type=checkbox]){flex-direction:row;align-items:center}.capture-actions{display:flex;flex-wrap:wrap;gap:8px;align-items:flex-end;width:100%}.project-journal{padding:20px 28px 90px}.event-day-group{border-bottom:1px solid #e4e9de;padding:12px 0}.event-day-group h2{font-size:18px;font-weight:550}.event-row{display:flex;align-items:center;gap:10px;min-height:46px;padding:8px 0;flex-wrap:wrap}.event-row a{color:#38523a;flex:1;overflow-wrap:anywhere;min-width:80px}.event-kind,.event-roles{font-size:11px;color:#81907b}.event-heading{display:flex;gap:10px;align-items:center;margin-bottom:12px}.event-heading button{margin-left:auto}.event-card.document{padding:24px 28px 90px}.project-journal>.event-card.document,.journal-feed>.event-card.document,.document>.event-card.document{padding:24px 0}.workspace-main>[data-canonical-title]{margin-left:28px;width:calc(100% - 56px)}.event-card>.breadcrumb{margin-bottom:12px;overflow-wrap:anywhere}.event-card>label{margin-bottom:16px}.event-card>label input{font-size:22px;font-weight:550}.event-metadata>section{width:100%}.event-metadata h3{font-size:12px;font-weight:550}.reference-chip{display:inline-flex;align-items:center;margin:3px 5px 3px 0;border-radius:5px;background:#e8eee3;font-size:12px;padding-left:7px}.reference-chip{max-width:100%;flex-wrap:wrap}.reference-chip a{color:inherit;overflow-wrap:anywhere;min-width:0}.inline-topic,.task-fields{display:flex;flex-wrap:wrap;gap:8px;margin:10px 0}.universal-field{border-top:1px solid #e4e9de;padding:8px 0;margin-top:16px}.field-heading{display:flex;gap:10px;align-items:center;width:100%;text-align:left;min-height:36px}.field-summary{overflow:hidden;text-overflow:ellipsis;white-space:nowrap;font-size:12px;color:#81907b}.universal-field>[hidden]{display:none}.universal-field .block-list{padding-top:10px}.draft-recovery{padding:18px 28px;background:#fff8e9}.draft-recovery textarea{display:block;width:100%;min-height:80px;border:1px solid #dccfad;background:#fffdf8;padding:10px}.project-overview .block-list{margin-top:25px}.project-actions{align-items:center}
++.project-tree{overflow:visible}.project-tree ul{list-style:none;padding:0 0 0 12px;margin:8px 0}.project-tree>ul{padding:0}.project-node{display:flex;align-items:center;gap:5px;min-height:36px}.project-node a{overflow-wrap:anywhere;color:inherit;text-decoration:none;flex:1}.project-node button{width:22px;flex-shrink:0}.project-kind{font-size:11px;color:#81907b}.project-journal-link{display:block;margin-left:27px;font-size:12px;color:#597a61;padding:5px 0}.project-tree h3{font-size:12px;margin-top:20px}.project-create,.project-actions,.journal-controls,.event-metadata{display:flex;gap:12px;flex-wrap:wrap}.project-create label,.journal-controls label,.event-card label{display:flex;flex-direction:column;gap:5px;font-size:12px;color:#63715e}.project-create input,.project-create select,.journal-controls input,.journal-controls select,.event-card input,.event-card select,.project-actions select{border:1px solid #dce4d7;border-radius:6px;background:#fafbf8;padding:7px;min-width:0;max-width:100%}.project-create button,.capture-actions button,.project-actions button,.event-card .event-heading button,.event-card .event-metadata button,.event-card .field-heading,.draft-recovery button{border-radius:5px;padding:7px 10px}.journal-controls{padding:14px 0;border-bottom:1px solid #e4e9de;margin-bottom:16px}.journal-controls label:has(input[type=checkbox]),.task-fields label:has(input[type=checkbox]){flex-direction:row;align-items:center}.capture-actions{display:flex;flex-wrap:wrap;gap:8px;align-items:flex-end;width:100%}.project-journal{padding:20px 28px 90px}.event-day-group{border-bottom:1px solid #e4e9de;padding:12px 0}.event-day-group h2{font-size:18px;font-weight:550}.event-row{display:flex;align-items:center;gap:10px;min-height:46px;padding:8px 0;flex-wrap:wrap}.event-row a{color:#38523a;flex:1;overflow-wrap:anywhere;min-width:80px}.event-kind,.event-roles{font-size:11px;color:#81907b}.event-heading{display:flex;gap:10px;align-items:center;margin-bottom:12px}.event-heading button{margin-left:auto}.event-card.document{padding:24px 28px 90px}.project-journal>.event-card.document,.journal-feed>.event-card.document,.document>.event-card.document{padding:24px 0}.workspace-main>[data-canonical-title]{margin-left:28px;width:calc(100% - 56px)}.event-card>.breadcrumb{margin-bottom:12px;overflow-wrap:anywhere}.event-card>label{margin-bottom:16px}.event-card>label input{font-size:22px;font-weight:550}.event-metadata>section{width:100%}.event-metadata h3{font-size:12px;font-weight:550}.reference-chip{display:inline-flex;align-items:center;margin:3px 5px 3px 0;border-radius:5px;background:#e8eee3;font-size:12px;padding-left:7px}.reference-chip{max-width:100%;flex-wrap:wrap}.reference-chip a{color:inherit;overflow-wrap:anywhere;min-width:0}.inline-topic,.task-fields{display:flex;flex-wrap:wrap;gap:8px;margin:10px 0}.universal-field{border-top:1px solid #e4e9de;padding:8px 0;margin-top:16px}.field-heading{display:flex;gap:10px;align-items:center;width:100%;text-align:left;min-height:36px}.field-summary{overflow:hidden;text-overflow:ellipsis;white-space:nowrap;font-size:12px;color:#81907b}.universal-field>[hidden]{display:none}.universal-field .block-list{padding-top:10px}.draft-recovery{padding:18px 28px;background:#fff8e9}.draft-recovery textarea{display:block;width:100%;min-height:80px;border:1px solid #dccfad;background:#fffdf8;padding:10px}.project-overview .block-list{margin-top:25px}.project-actions{align-items:center}
+diff --git a/docs/phase-control/CURRENT_PHASE.md b/docs/phase-control/CURRENT_PHASE.md
+index 6a4f5d1..33a0f3d 100644
+--- a/docs/phase-control/CURRENT_PHASE.md
++++ b/docs/phase-control/CURRENT_PHASE.md
+@@ -1,36 +1,48 @@
+-# Phase07 journal block types
+-ACTIVE_CHANGE: add-journal-block-types
++# Phase07 first-party meeting time selection
++ACTIVE_CHANGE: replace-antd-meeting-time-picker
+ ACTIVE_PHASE: 07
+ PHASE_STATUS: VERIFICATION
+-BASE_COMMIT: f82faac677eae32ff052349db8f6c5adbdaec195
++BASE_COMMIT: 6f5e3c5f1f3a5f82430010fe93ff1260b051dc8d
+ IMPLEMENTATION_MODEL: GPT-6 (Codex, frontier model family)
+ TEST_FIX_MODEL: GPT-6 (Codex, frontier model family)
+ REVIEW_MODEL: GPT-6 (Codex, fresh read-only frontier model family)
+-PRE_IMPLEMENTATION_GATE: openspec/changes/add-journal-block-types/evidence/pre-implementation-gate.json
+-POST_IMPLEMENTATION_GATE: openspec/changes/add-journal-block-types/evidence/post-implementation-gate.json
++PRE_IMPLEMENTATION_GATE: openspec/changes/replace-antd-meeting-time-picker/evidence/pre-implementation-gate.json
++POST_IMPLEMENTATION_GATE: openspec/changes/replace-antd-meeting-time-picker/evidence/post-implementation-gate.json
+ NEXT_PHASE_ALLOWED: false
+ ARCHIVE_ALLOWED: false
+ 
+ IMPLEMENTATION_SCOPE:
+-- packages/domain/src/journal-block-metadata.ts
+-- packages/domain/src/editor-protocol.ts
+-- packages/domain/src/index.ts
+-- packages/graph-worker/src/portable-editor-runtime.ts
++- apps/web/src/time-input-24.tsx
+ - apps/web/src/basic-block-metadata.tsx
+-- apps/web/src/basic-block-view.tsx
+-- apps/web/src/main.tsx
++- apps/web/src/event-card.tsx
++- tests/unit/time-input-24.test.tsx
++- tests/property/time-input-24.test.ts
++- tests/e2e/time-input-24.spec.ts
++- tests/bdd/features/time-input-24.feature
++- tests/bdd/steps/time-input-24.steps.ts
++
++- apps/web/src/lazy-meeting-time.tsx
++- apps/web/src/meeting-time-loader.ts
++- apps/web/src/meeting-time-picker.tsx
+ - apps/web/src/style.css
+-- tests/unit/journal-block-metadata.test.ts
+-- tests/property/journal-block-metadata.test.ts
+-- tests/parity/journal-block-metadata.test.ts
++- package.json
++- pnpm-lock.yaml
++- THIRD_PARTY_NOTICES.md
++- tests/unit/meeting-time-loader.test.ts
++- tests/unit/lazy-meeting-time.test.tsx
++- tests/e2e/antd-meeting-time.spec.ts
+ - tests/e2e/journal-block-types.spec.ts
+-- tests/bdd/features/journal-block-types.feature
+-- tests/bdd/steps/journal-block-types.steps.ts
+-- tests/e2e/basic-journal-blocks.spec.ts
+-- tests/bdd/features/descendant-marker-alignment.feature
+-- tests/bdd/steps/descendant-marker-alignment.steps.ts
+-
++- tests/bdd/features/antd-meeting-time.feature
++- tests/bdd/steps/antd-meeting-time.steps.ts
++- apps/web/src/meeting-time-values.ts
++- tests/unit/meeting-time-values.test.ts
++- tests/property/meeting-time-values.test.ts
++- tests/e2e/meeting-time-picker.spec.ts
++- tests/bdd/features/meeting-time-picker.feature
++- tests/bdd/steps/meeting-time-picker.steps.ts
+ PROCESS_CONTROL_SCOPE:
+ - docs/phase-control/CURRENT_PHASE.md
+-- openspec/changes/add-journal-block-types/**
+-- openspec/changes/align-descendant-marker-with-guide/**
++- openspec/changes/use-24-hour-time-inputs/**
++
++- openspec/changes/add-lazy-antd-meeting-time-picker/**
++- openspec/changes/replace-antd-meeting-time-picker/**

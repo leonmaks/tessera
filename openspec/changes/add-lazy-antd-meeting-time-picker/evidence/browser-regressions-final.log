@@ -1,0 +1,87 @@
+$ node --require ./scripts/windows-user-info-shim.cjs ./node_modules/@playwright/test/cli.js test tests/e2e/antd-meeting-time.spec.ts tests/e2e/time-input-24.spec.ts tests/e2e/journal-block-types.spec.ts tests/e2e/event-card.spec.ts tests/e2e/project-journals.spec.ts tests/e2e/journal-height-modes.spec.ts --retries=0
+(!) Your Vite config uses features that are unsupported by `configLoader: 'native'`, which is planned to become the default in a future major version of Vite:
+  - import "./scripts/editor-host" without a file extension (../../vite.config.ts:3:28). Add the file extension
+Set `VITE_CONFIG_NATIVE_IGNORE_WARNING=true` to suppress this warning.
+
+Running 37 tests using 1 worker
+
+(node:34732) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+(Use `node --trace-warnings ...` to show where the warning was created)
+  ok  1 tests\e2e\antd-meeting-time.spec.ts:1:55 › first opening alone loads Ant; delayed module preserves typed input and cannot reopen a closed dialog (4.4s)
+  x   2 tests\e2e\antd-meeting-time.spec.ts:1:55 › real Ant columns and keyboard preserve independently optional HH24 bounds without reordering (11.3s)
+(node:25668) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+(Use `node --trace-warnings ...` to show where the warning was created)
+  ok  3 tests\e2e\antd-meeting-time.spec.ts:1:55 › failed module load keeps draft and explicit retry recovers actual picker (3.4s)
+  ok  4 tests\e2e\antd-meeting-time.spec.ts:1:55 › single event time loads on focus and quick selection uses existing optional semantic save (6.1s)
+  ok  5 tests\e2e\antd-meeting-time.spec.ts:1:55 › sage Inter popup stays within top layer at narrow zoom and column clicks do not dismiss it (3.3s)
+  ok  6 tests\e2e\event-card.spec.ts:1:48 › note offers no forbidden participant edit and leaves through clean acknowledged navigation (1.2s)
+  ok  7 tests\e2e\event-card.spec.ts:1:48 › task offers no forbidden participant edit and leaves through clean acknowledged navigation (1.3s)
+  ok  8 tests\e2e\event-card.spec.ts:1:48 › meeting retains valid participant UUID editing after kind-specific controls (1.5s)
+  ok  9 tests\e2e\event-card.spec.ts:1:48 › raw layout fallback exposes every canonical block without opening protected headers for editing (1.4s)
+  ok 10 tests\e2e\event-card.spec.ts:1:48 › inline topic creation follows a held notes save and keeps the same body and card (1.5s)
+  ok 11 tests\e2e\event-card.spec.ts:1:48 › note promotion drains pending notes before adding meeting semantics without a false stale conflict (1.4s)
+  ok 12 tests\e2e\event-card.spec.ts:1:48 › scoped unlink waits for a rejected body save and explicit retry completes the original intent (2.1s)
+  ok 13 tests\e2e\event-card.spec.ts:1:48 › universal card keeps tree controls and fullscreen accessible across viewport widths (2.0s)
+  ok 14 tests\e2e\event-card.spec.ts:1:48 › canonical field selection exposes existing semantic indent controls (1.4s)
+  ok 15 tests\e2e\event-card.spec.ts:1:48 › canonical field structural keys insert a first child when the body already has descendants (1.6s)
+  ok 16 tests\e2e\event-card.spec.ts:1:48 › Knowledge shows the stored ordinary title verbatim while the card retains display title (3.5s)
+  ok 17 tests\e2e\event-card.spec.ts:1:48 › PJ29/30/31 universal fields share canonical Minutes and use reference labels (3.3s)
+  ok 18 tests\e2e\event-card.spec.ts:1:48 › PJ55 inline initiative creation/link commits once and retains card context (1.3s)
+  ok 19 tests\e2e\event-card.spec.ts:1:48 › PJ09/10 scoped unlink saves latest body, returns to that journal and preserves other links (2.1s)
+  ok 20 tests\e2e\journal-block-types.spec.ts:1:55 › block types preserve text tree hidden times and dates across type switches and reload (4.6s)
+  ok 21 tests\e2e\journal-block-types.spec.ts:1:55 › popover keeps invalid or refused values and supports optional bounds retry dismissal and type change (6.0s)
+  ok 22 tests\e2e\journal-block-types.spec.ts:1:55 › metadata controls keep pending text editor identity footer alignment empty typed blocks and narrow popover (6.6s)
+  ok 23 tests\e2e\journal-block-types.spec.ts:1:55 › browser worker persists block types and inactive attributes through OPFS reopen (1.9s)
+  ok 24 tests\e2e\journal-height-modes.spec.ts:1:55 › automatic input grows on Enter wrapping rich paste and composition, shrinks and reopens full (4.1s)
+  ok 25 tests\e2e\journal-height-modes.spec.ts:1:55 › fixed drag height and neutral stroke persist through input double-click focus and reload (6.8s)
+  ok 26 tests\e2e\journal-height-modes.spec.ts:1:55 › disclosure and keyboard sizing preserve graph and preferred fixed height after editing exit (2.8s)
+  ok 27 tests\e2e\journal-height-modes.spec.ts:1:55 › automatic tall editing exceeds saved height cap and scrolls only the main pane (2.9s)
+  ok 28 tests\e2e\project-journals.spec.ts:1:48 › project tree groups shared task references by their distinct journal dates (1.4s)
+  ok 29 tests\e2e\project-journals.spec.ts:1:48 › general journal with canonical events does not show the initial empty-state invitation (1.3s)
+  ok 30 tests\e2e\project-journals.spec.ts:1:48 › PJ01 real ready empty catalog offers creation without a graph mutation (890ms)
+  ok 31 tests\e2e\project-journals.spec.ts:1:48 › PJ02/03/05 tree controls preserve canonical project identity and expose a virtual journal (2.4s)
+  ok 32 tests\e2e\project-journals.spec.ts:1:48 › PJ08 meeting one UUID and body in general/A/B/Knowledge (3.4s)
+  ok 33 tests\e2e\project-journals.spec.ts:1:48 › PJ08 task one UUID and body in general/A/B/Knowledge (3.4s)
+  ok 34 tests\e2e\project-journals.spec.ts:1:48 › PJ08 note one UUID and body in general/A/B/Knowledge (3.6s)
+  ok 35 tests\e2e\project-journals.spec.ts:1:48 › PJ22/23/43/44 task roles and direct/descendant filters are read-only and future capture creates no day (4.1s)
+  ok 36 tests\e2e\time-input-24.spec.ts:1:58 › en-US journal meeting bounds stay24-hour and preserve invalid drafts optional clear and hidden dates (8.9s)
+  ok 37 tests\e2e\time-input-24.spec.ts:1:58 › en-US event time rejects partial drafts and renders canonical time in shared journal rows after reload (11.6s)
+
+
+  1) tests\e2e\antd-meeting-time.spec.ts:1:55 › real Ant columns and keyboard preserve independently optional HH24 bounds without reordering 
+
+    Error: expect(locator).toHaveText(expected) failed
+
+    Locator: locator('[data-testid=block-row][data-uuid="a971b30b-64ab-4944-a210-d2326e1316a1"]').getByRole('button', { name: 'Время встречи', exact: true })
+    Expected: "13:05 — 23:59"
+    Timeout: 5000ms
+    Error: element(s) not found
+
+    Call log:
+      - Expect "toHaveText" locator('[data-testid=block-row][data-uuid="a971b30b-64ab-4944-a210-d2326e1316a1"]').getByRole('button', { name: 'Время встречи', exact: true }) with timeout 5000ms
+      - waiting for locator('[data-testid=block-row][data-uuid="a971b30b-64ab-4944-a210-d2326e1316a1"]').getByRole('button', { name: 'Время встречи', exact: true })
+
+
+      33 |   await start.fill(a!);await end.fill(b!);await dialog.getByRole('button',{name:'Готово'}).click();await expect(summary).toHaveText(label!);await summary.click();await expect(start).toHaveValue(a!);await expect(end).toHaveValue(b!);
+      34 |  }
+    > 35 |  await start.fill('13:05');await end.fill('23:59');await dialog.getByRole('button',{name:'Готово'}).click();await block.getByLabel('Тип блока',{exact:true}).selectOption('note');await block.getByLabel('Тип блока',{exact:true}).selectOption('task');await block.getByLabel('Тип блока',{exact:true}).selectOption('meeting');await page.reload();await expect(summary).toHaveText('13:05 — 23:59');
+         |                                                                                                                                                                                                                                                                                                                                                                            ^
+      36 |  const after=await d.snapshot(),old=before.blocks.find(b=>b.uuid===id)!,saved=after.blocks.find(b=>b.uuid===id)!;for(const key of ['uuid','document','content','parent','page','order']as const)expect(saved[key]).toEqual(old[key]);expect(after.blocks.filter(b=>b.uuid!==id)).toEqual(before.blocks.filter(b=>b.uuid!==id));expect(saved.metadata?.taskTo).toBe('2026-10-16');
+      37 | });
+      38 | test('failed module load keeps draft and explicit retry recovers actual picker',async({page})=>{
+        at E:\dev\codex\tessera_2\tests\e2e\antd-meeting-time.spec.ts:35:364
+
+    Error Context: test-results\antd-meeting-time-real-Ant-43b0e-4-bounds-without-reordering\error-context.md
+
+    attachment #2: trace (application/zip) ─────────────────────────────────────────────────────────
+    test-results\antd-meeting-time-real-Ant-43b0e-4-bounds-without-reordering\trace.zip
+    Usage:
+
+        pnpm exec playwright show-trace test-results\antd-meeting-time-real-Ant-43b0e-4-bounds-without-reordering\trace.zip
+
+    ────────────────────────────────────────────────────────────────────────────────────────────────
+
+  1 failed
+    tests\e2e\antd-meeting-time.spec.ts:1:55 › real Ant columns and keyboard preserve independently optional HH24 bounds without reordering 
+  36 passed (2.3m)
+[ELIFECYCLE] Command failed with exit code 1.

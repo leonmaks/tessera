@@ -13,7 +13,7 @@ test('block types preserve text tree hidden times and dates across type switches
  const{parent,child}=await seed(page);const b=row(page,parent),type=b.getByLabel('Тип блока',{exact:true});
  await expect(type).toHaveValue('note');const before=(await read(page)).snapshot;
  await type.selectOption('meeting');await expect(type).toHaveValue('meeting');await b.getByRole('button',{name:'Время встречи',exact:true}).click();
- const dialog=b.getByRole('dialog');await dialog.getByLabel('Время начала').fill('10:00');await dialog.getByLabel('Время завершения').fill('10:45');await dialog.getByRole('button',{name:'Готово'}).click();
+ const dialog=b.getByRole('dialog');await dialog.getByLabel('Начало',{exact:true}).fill('10:00');await dialog.getByLabel('Завершение',{exact:true}).fill('10:45');await dialog.getByRole('button',{name:'Готово'}).click();
  await expect(b.getByRole('button',{name:'Время встречи',exact:true})).toHaveText('10:00 — 10:45');
  await type.selectOption('task');await expect(type).toHaveValue('task');await b.getByRole('button',{name:'Даты задачи',exact:true}).click();await dialog.getByLabel('С даты',{exact:true}).fill('2026-10-14');await dialog.getByLabel('По дату',{exact:true}).fill('2026-10-16');await dialog.getByRole('button',{name:'Готово'}).click();
  await type.selectOption('note');await expect(type).toHaveValue('note');await expect(b.getByRole('button',{name:'Время встречи',exact:true})).toHaveCount(0);
@@ -27,28 +27,28 @@ test('block types preserve text tree hidden times and dates across type switches
 test('popover keeps invalid or refused values and supports optional bounds retry dismissal and type change',async({page})=>{
  const{parent}=await seed(page);const b=row(page,parent),type=b.getByLabel('Тип блока',{exact:true});await type.selectOption('meeting');await expect(type).toHaveValue('meeting');
  const button=b.getByRole('button',{name:'Время встречи',exact:true});await expect(button).toHaveText('Указать время');await button.click();const dialog=b.getByRole('dialog');
- const before=(await read(page)).snapshot.revision;await dialog.getByLabel('Время начала').fill('11:00');await dialog.getByLabel('Время завершения').fill('10:00');await dialog.getByRole('button',{name:'Готово'}).click();await expect(dialog.getByRole('alert')).toContainText('раньше');expect((await read(page)).snapshot.revision).toBe(before);
- await dialog.getByLabel('Время завершения').fill('12:00');let reject=true;
+ const before=(await read(page)).snapshot.revision;await dialog.getByLabel('Начало',{exact:true}).fill('11:00');await dialog.getByLabel('Завершение',{exact:true}).fill('10:00');await dialog.getByRole('button',{name:'Готово'}).click();await expect(dialog.getByRole('alert')).toContainText('раньше');expect((await read(page)).snapshot.revision).toBe(before);
+ await dialog.getByLabel('Завершение',{exact:true}).fill('12:00');let reject=true;
  const height=(await dialog.boundingBox())!.height,viewport=page.viewportSize()!.height;
  await button.evaluate((el,height)=>{el.style.position='fixed';el.style.left='150px';el.style.bottom=`${height+12}px`;},height);
  await page.evaluate(()=>window.dispatchEvent(new Event('resize')));
  await page.route('**/local/editor',async route=>{const data=route.request().postDataJSON();if(reject&&data?.command?.kind==='block.metadata.set'){reject=false;await route.fulfill({status:409,contentType:'application/json',body:JSON.stringify({error:'STALE: граф изменился в другой вкладке. Повторите сохранение.'})});}else await route.continue();});
- await dialog.getByRole('button',{name:'Готово'}).click();await expect(dialog.getByRole('alert')).toContainText('STALE');await expect(dialog.getByLabel('Время начала')).toHaveValue('11:00');
+ await dialog.getByRole('button',{name:'Готово'}).click();await expect(dialog.getByRole('alert')).toContainText('STALE');await expect(dialog.getByLabel('Начало',{exact:true})).toHaveValue('11:00');
  await expect.poll(async()=>{const box=(await dialog.boundingBox())!;return box.y+box.height;}).toBeLessThanOrEqual(viewport);
  await page.screenshot({path:test.info().outputPath('types-stale-popover.png'),fullPage:true});
  await button.evaluate(el=>el.removeAttribute('style'));await page.evaluate(()=>window.dispatchEvent(new Event('resize')));
  await dialog.getByRole('button',{name:'Готово'}).click();await expect(dialog).not.toBeVisible();await expect(button).toHaveText('11:00 — 12:00');
- await button.click();await dialog.getByLabel('Время начала').fill('');await dialog.getByLabel('Время завершения').press('Escape');await expect(button).toHaveText('… — 12:00');
- const clean=(await read(page)).snapshot.revision;await button.click();await dialog.getByLabel('Время начала').press('Escape');expect((await read(page)).snapshot.revision).toBe(clean);
- await button.click();await dialog.getByLabel('Время начала').fill('09:30');await type.selectOption('task');await expect(type).toHaveValue('task');await type.selectOption('meeting');await expect(button).toHaveText('09:30 — 12:00');
- await button.click();await dialog.getByLabel('Время завершения').fill('12:30');await page.locator('h1').click();await expect(dialog).not.toBeVisible();await expect(button).toHaveText('09:30 — 12:30');
- await button.click();await dialog.getByLabel('Время начала').fill('13:00');await type.selectOption('task');await expect(type).toHaveValue('meeting');await expect(dialog.getByRole('alert')).toContainText('раньше');await dialog.getByLabel('Время начала').fill('09:30');await dialog.getByRole('button',{name:'Готово'}).click();
+ await button.click();await dialog.getByLabel('Начало',{exact:true}).fill('');await dialog.getByLabel('Завершение',{exact:true}).press('Escape');await expect(button).toHaveText('… — 12:00');
+ const clean=(await read(page)).snapshot.revision;await button.click();await dialog.getByLabel('Начало',{exact:true}).press('Escape');expect((await read(page)).snapshot.revision).toBe(clean);
+ await button.click();await dialog.getByLabel('Начало',{exact:true}).fill('09:30');await type.selectOption('task');await expect(type).toHaveValue('task');await type.selectOption('meeting');await expect(button).toHaveText('09:30 — 10:00');
+ await button.click();await dialog.getByLabel('Завершение',{exact:true}).fill('12:30');await page.locator('h1').click();await expect(dialog).not.toBeVisible();await expect(button).toHaveText('09:30 — 12:30');
+ await button.click();await dialog.getByLabel('Начало',{exact:true}).fill('13:00');await dialog.getByLabel('Завершение',{exact:true}).fill('12:30');await type.selectOption('task');await expect(type).toHaveValue('meeting');await expect(dialog.getByRole('alert')).toContainText('раньше');await dialog.getByLabel('Начало',{exact:true}).fill('09:30');await dialog.getByRole('button',{name:'Готово'}).click();
 });
 
 test('metadata controls keep pending text editor identity footer alignment empty typed blocks and narrow popover',async({page})=>{
  const{parent,child}=await seed(page);const b=row(page,parent),surface=b.locator(`[data-block="${parent}"]`);await surface.click();await surface.fill('Последний несохранённый текст');await surface.evaluate(el=>Reflect.set(window,'__typeEditor',el));
  const type=b.getByLabel('Тип блока',{exact:true});await type.selectOption('meeting');await expect(type).toHaveValue('meeting');expect(await surface.evaluate(el=>Reflect.get(window,'__typeEditor')===el)).toBe(true);
- await b.getByRole('button',{name:'Время встречи',exact:true}).click();const dialog=b.getByRole('dialog');await dialog.getByLabel('Время начала').fill('09:00');await dialog.getByRole('button',{name:'Готово'}).click();
+ await b.getByRole('button',{name:'Время встречи',exact:true}).click();const dialog=b.getByRole('dialog');await dialog.getByLabel('Начало',{exact:true}).fill('09:00');await dialog.getByRole('button',{name:'Готово'}).click();
  expect((await read(page)).snapshot.blocks.find(b=>b.uuid===parent)?.content).toBe('Последний несохранённый текст');
  const x=(await type.boundingBox())!.x,childX=(await row(page,child).getByLabel('Тип блока',{exact:true}).boundingBox())!.x;expect(childX-x).toBeCloseTo(26,0);
  const empty=(await send(page,{kind:'block.insert',parent:(await read(page)).snapshot.blocks.find(b=>b.uuid===parent)!.page,content:''})).focus!;await page.reload();const e=row(page,empty);await e.locator(`[data-block="${empty}"]`).click();await e.getByLabel('Тип блока',{exact:true}).selectOption('task');await expect(e.getByLabel('Тип блока',{exact:true})).toHaveValue('task');await page.locator('h1').click();await page.reload();await expect(e).toBeVisible();

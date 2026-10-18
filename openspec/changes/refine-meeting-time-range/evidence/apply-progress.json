@@ -1,0 +1,63 @@
+{
+  "changeName": "refine-meeting-time-range",
+  "changeDir": "E:\\dev\\codex\\tessera_2\\openspec\\changes\\refine-meeting-time-range",
+  "schemaName": "spec-driven",
+  "contextFiles": {
+    "proposal": [
+      "E:\\dev\\codex\\tessera_2\\openspec\\changes\\refine-meeting-time-range\\proposal.md"
+    ],
+    "specs": [
+      "E:\\dev\\codex\\tessera_2\\openspec\\changes\\refine-meeting-time-range\\specs\\editor-ui\\spec.md"
+    ],
+    "design": [
+      "E:\\dev\\codex\\tessera_2\\openspec\\changes\\refine-meeting-time-range\\design.md"
+    ],
+    "tasks": [
+      "E:\\dev\\codex\\tessera_2\\openspec\\changes\\refine-meeting-time-range\\tasks.md"
+    ]
+  },
+  "progress": {
+    "total": 5,
+    "complete": 5,
+    "remaining": 0
+  },
+  "tasks": [
+    {
+      "id": "1",
+      "description": "1.1 Freeze inherited state, SDD/BDD/TDD and exact scope; validate with `pnpm exec openspec validate refine-meeting-time-range --strict`; obtain fresh PRE and run `pnpm phase:pre`.",
+      "done": true
+    },
+    {
+      "id": "2",
+      "description": "2.1 Add MR01–MR07 BDD/browser scenarios and smallest failing range/placement/overnight unit/property tests; capture RED with `pnpm test tests/unit/meeting-range-draft.test.ts tests/unit/popover-position.test.ts tests/property/meeting-range-draft.test.ts tests/unit/journal-block-overnight.test.ts tests/property/journal-block-overnight.test.ts` and `pnpm test:e2e tests/e2e/meeting-time-range.spec.ts --retries=0` before production edits.",
+      "done": true
+    },
+    {
+      "id": "3",
+      "description": "2.2 Implement duration/placement helpers, typed overnight offsets and atomic semantic persistence, draggable range window, compact labels, quarter-hour options and footer; pass focused tests above plus `pnpm typecheck`, adapt existing tests only for explicit new behaviors, preserve invalid/delayed capture and semantic save contracts.",
+      "done": true
+    },
+    {
+      "id": "4",
+      "description": "3.1 Run `pnpm test:e2e tests/e2e/meeting-time-range.spec.ts tests/e2e/meeting-time-picker.spec.ts tests/e2e/time-input-24.spec.ts tests/e2e/journal-block-types.spec.ts tests/e2e/event-card.spec.ts tests/e2e/project-journals.spec.ts tests/e2e/journal-height-modes.spec.ts --retries=0`, `node --require ./scripts/windows-user-info-shim.cjs --import tsx ./node_modules/@cucumber/cucumber/bin/cucumber.js --config openspec/changes/refine-meeting-time-range/evidence/bdd-config.mjs`, `pnpm test:parity`, `pnpm verify`, `pnpm exec openspec validate --all --strict`, `pnpm build:desktop`; inspect real built offline desktop screenshots and lazy/no-library bundle evidence.",
+      "done": true
+    },
+    {
+      "id": "5",
+      "description": "3.2 Complete OpenSpec Verify, fresh POST and actual `pnpm phase:post`; safely refresh the normal journal2026-10-14, record completion and `pnpm check:phase-gate`; leave archive/next phase disabled.",
+      "done": true
+    }
+  ],
+  "taskTrackingConfigured": true,
+  "state": "all_done",
+  "instruction": "All tasks are complete! This change is ready to be archived.\nConsider running tests and reviewing the changes before archiving.",
+  "context": "Product: TypeScript behavioral reimplementation of current Logseq DB-first behavior.\nLanguage: specifications and design notes may be written in Russian; identifiers and source code use English.\nRuntime: Node.js >=22.20.0, TypeScript 5.9 strict ESM, pnpm.\nArchitecture: the graph worker is the sole mutable graph authority. UI/CLI/plugins/sync use semantic commands.\nPersistence: SQLite is authoritative local persistence; search/client-op stores are rebuildable.\nIdentity: UUID is public identity; numeric SQLite ids are internal.\nUI: React renderer consumes immutable snapshots and revision-aware render deltas.\nTesting: Gherkin/Cucumber for BDD, Vitest for TDD, fast-check for invariants, Playwright for UI, differential tests against a pinned Logseq baseline.\nCompatibility: preserve observable Logseq behavior, query semantics, import/export semantics, plugin-facing contracts, and sync ordering. Do not transliterate upstream source.\nLegal/clean-room: source may be studied to specify behavior, but implementation must be independently authored.\n",
+  "operationGuidance": [
+    "Never bypass a failing compatibility test with a hardcoded fixture-only path.",
+    "Run the narrowest tests after each red/green cycle, then run pnpm verify before completion."
+  ],
+  "root": {
+    "path": "E:\\dev\\codex\\tessera_2",
+    "source": "nearest"
+  }
+}

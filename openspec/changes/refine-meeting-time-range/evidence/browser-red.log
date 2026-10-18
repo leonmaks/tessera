@@ -1,0 +1,46 @@
+$ node --require ./scripts/windows-user-info-shim.cjs ./node_modules/@playwright/test/cli.js test tests/e2e/meeting-time-range.spec.ts --retries=0 --max-failures=1
+(!) Your Vite config uses features that are unsupported by `configLoader: 'native'`, which is planned to become the default in a future major version of Vite:
+  - import "./scripts/editor-host" without a file extension (../../vite.config.ts:3:28). Add the file extension
+Set `VITE_CONFIG_NATIVE_IGNORE_WARNING=true` to suppress this warning.
+
+Running 5 tests using 1 worker
+
+(node:5756) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+(Use `node --trace-warnings ...` to show where the warning was created)
+  x  1 tests\e2e\meeting-time-range.spec.ts:1:55 › MR01 title drag retains draft/revision and manual placement survives lists resize zoom and reopen (30.2s)
+Testing stopped early after 1 maximum allowed failures.
+
+
+  1) tests\e2e\meeting-time-range.spec.ts:1:55 › MR01 title drag retains draft/revision and manual placement survives lists resize zoom and reopen 
+
+    Test timeout of 30000ms exceeded.
+
+    Error: locator.fill: Test timeout of 30000ms exceeded.
+    Call log:
+      - waiting for locator('[data-testid=block-row][data-uuid="4b7e2f3f-0392-4cec-b899-a408f8a9624d"]').getByRole('dialog').getByLabel('Начало', { exact: true })
+
+
+      3 | async function seed(page:Page){const d=new ProjectJournalDriver(page);await d.go('/');const day=(await d.legacy({kind:'journal.open',date:'2026-10-14'})).focus!,id=(await d.legacy({kind:'block.insert',parent:day,content:'Диапазон без потери текста'})).focus!;await d.legacy({kind:'block.insert',parent:id,content:'Потомок'});await d.legacy({kind:'block.metadata.set',uuid:id,patch:{kind:'meeting',taskFrom:'2026-10-14',taskTo:'2026-10-16'}});await d.go('/journal/2026-10-14');const block=page.locator(`[data-testid=block-row][data-uuid="${id}"]`),summary=block.getByRole('button',{name:'Время встречи',exact:true}),dialog=block.getByRole('dialog');return{d,id,block,summary,dialog,start:dialog.getByLabel('Начало',{exact:true}),end:dialog.getByLabel('Завершение',{exact:true}),duration:dialog.getByLabel('Длительность',{exact:true})};}
+      4 | test('MR01 title drag retains draft/revision and manual placement survives lists resize zoom and reopen',async({page})=>{
+    > 5 |  await page.setViewportSize({width:1400,height:1000});const{d,summary,dialog,start}=await seed(page);await summary.click();await expect(dialog.locator('.tessera-time-fields')).toBeVisible();await start.fill('10:17');const snapshot=await d.snapshot(),before=(await dialog.boundingBox())!,heading=dialog.getByText('Время встречи',{exact:true}),handle=(await heading.boundingBox())!;
+        |                                                                                                                                                                                                           ^
+      6 |  await page.mouse.move(handle.x+handle.width/2,handle.y+handle.height/2);await page.mouse.down();await page.mouse.move(handle.x+handle.width/2+100,handle.y+handle.height/2-70,{steps:8});await page.mouse.up();const moved=(await dialog.boundingBox())!;expect(moved.x-before.x).toBeCloseTo(100,0);expect(moved.y-before.y).toBeCloseTo(-70,0);await expect(start).toHaveValue('10:17');expect(await d.snapshot()).toEqual(snapshot);
+      7 |  await dialog.getByRole('button',{name:'Выбрать длительность',exact:true}).click();await expect(dialog.getByRole('listbox',{name:'Длительность в минутах'})).toBeVisible();expect((await dialog.boundingBox())!.x).toBeCloseTo(moved.x,0);await page.setViewportSize({width:520,height:420});await page.evaluate(()=>{document.documentElement.style.zoom='1.4';});await expect.poll(async()=>{const b=(await dialog.boundingBox())!;return b.x+b.width;}).toBeLessThanOrEqual(521);await expect.poll(async()=>{const b=(await dialog.boundingBox())!;return b.y+b.height;}).toBeLessThanOrEqual(421);await dialog.getByRole('button',{name:'Готово'}).scrollIntoViewIfNeeded();await dialog.getByRole('button',{name:'Готово'}).click();await expect(summary).toHaveText('10:17 — 10:47');await page.setViewportSize({width:1400,height:1000});await page.evaluate(()=>{document.documentElement.style.zoom='1';});await summary.click();expect((await dialog.boundingBox())!.x).toBeCloseTo(before.x,0);
+      8 | });
+        at E:\dev\codex\tessera_2\tests\e2e\meeting-time-range.spec.ts:5:203
+
+    Error Context: test-results\meeting-time-range-MR01-ti-832b9-ists-resize-zoom-and-reopen\error-context.md
+
+    attachment #2: trace (application/zip) ─────────────────────────────────────────────────────────
+    test-results\meeting-time-range-MR01-ti-832b9-ists-resize-zoom-and-reopen\trace.zip
+    Usage:
+
+        pnpm exec playwright show-trace test-results\meeting-time-range-MR01-ti-832b9-ists-resize-zoom-and-reopen\trace.zip
+
+    ────────────────────────────────────────────────────────────────────────────────────────────────
+
+  1 failed
+    tests\e2e\meeting-time-range.spec.ts:1:55 › MR01 title drag retains draft/revision and manual placement survives lists resize zoom and reopen 
+  4 did not run
+  1 error was not a part of any test, see above for details
+[ELIFECYCLE] Command failed with exit code 1.

@@ -1,0 +1,11 @@
+# Operator-authorized product-contract repairs
+All are planned before production and under the new PRE scope; older change artifacts and parity tests are immutable.
+- Existing range unit: saved10–11 now moves to09–10, then auto end10:30 for duration90. Invalid opposite/clear and explicit duration/end protection assertions remain.
+- Existing range property: retains the same arbitrary input generator/numRuns and invalid-raw assertion; valid canonical clocks now assert derived end/offset. New seeded200-case property explicitly covers arbitrary saved pairs/new starts including zero and overnight.
+- HH24 browser: saved13:05–23:59 has654-minute duration, so editing start00:00 now derives10:54; save/reload assertions match that duration. Editing start13:05 returns23:59. Invalid times/optional clear/hidden metadata invariants remain.
+- Block type browser: with only end12:00, defaultduration30 plus new start09:30 derives10:00. For rejected type-change coverage after13:00, explicitly edit end12:30 to construct a reversed same-day pair; the failure invariant stays required.
+- Native picker browser: explicitly clear both bounds before constructing reversed08:00–07:00 so an earlier overnight offset cannot make it a valid next-day range. Existing keyboard start edits now assert corresponding auto ends23:35/00:35/00:45; clearing start preserves00:45. All snapshot/optional/HH24/identity checks remain.
+- Range browser: corrected start10:00/duration45 gives10:45 even after manual end11:00. Invalid duration still preserves both drafts; correction to30 produces10:30, and clearing start leaves that end. Overlay/drag/overnight/retry tests remain.
+- Only evidence destinations change in existing BDD step writers; unique active filenames prevent overwriting historical outputs. No expected parity output, seed, tolerance, timeout or baseline is changed.
+
+The first integration run passed23/25 including all four new corrections. Two planned expectation replacements initially missed LF-only lines because the mechanical replacement included CRLF. The retained failing log shows exactly the already-planned23:35 and10:54 outputs versus the unchanged stale assertions. Corrected those specific assertions (and added the00:35 intermediate check), with no further production edit. Original browser RED captures all four reported defects; focused16 tests pass.

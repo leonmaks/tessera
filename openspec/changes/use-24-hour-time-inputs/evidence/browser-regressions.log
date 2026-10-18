@@ -1,0 +1,37 @@
+$ node --require ./scripts/windows-user-info-shim.cjs ./node_modules/@playwright/test/cli.js test tests/e2e/journal-block-types.spec.ts tests/e2e/event-card.spec.ts tests/e2e/project-journals.spec.ts --retries=0
+(!) Your Vite config uses features that are unsupported by `configLoader: 'native'`, which is planned to become the default in a future major version of Vite:
+  - import "./scripts/editor-host" without a file extension (../../vite.config.ts:3:28). Add the file extension
+Set `VITE_CONFIG_NATIVE_IGNORE_WARNING=true` to suppress this warning.
+
+Running 26 tests using 1 worker
+
+(node:33736) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+(Use `node --trace-warnings ...` to show where the warning was created)
+  ok  1 tests\e2e\event-card.spec.ts:1:48 › note offers no forbidden participant edit and leaves through clean acknowledged navigation (1.7s)
+  ok  2 tests\e2e\event-card.spec.ts:1:48 › task offers no forbidden participant edit and leaves through clean acknowledged navigation (1.3s)
+  ok  3 tests\e2e\event-card.spec.ts:1:48 › meeting retains valid participant UUID editing after kind-specific controls (1.4s)
+  ok  4 tests\e2e\event-card.spec.ts:1:48 › raw layout fallback exposes every canonical block without opening protected headers for editing (1.4s)
+  ok  5 tests\e2e\event-card.spec.ts:1:48 › inline topic creation follows a held notes save and keeps the same body and card (1.5s)
+  ok  6 tests\e2e\event-card.spec.ts:1:48 › note promotion drains pending notes before adding meeting semantics without a false stale conflict (1.7s)
+  ok  7 tests\e2e\event-card.spec.ts:1:48 › scoped unlink waits for a rejected body save and explicit retry completes the original intent (2.0s)
+  ok  8 tests\e2e\event-card.spec.ts:1:48 › universal card keeps tree controls and fullscreen accessible across viewport widths (2.0s)
+  ok  9 tests\e2e\event-card.spec.ts:1:48 › canonical field selection exposes existing semantic indent controls (1.5s)
+  ok 10 tests\e2e\event-card.spec.ts:1:48 › canonical field structural keys insert a first child when the body already has descendants (1.7s)
+  ok 11 tests\e2e\event-card.spec.ts:1:48 › Knowledge shows the stored ordinary title verbatim while the card retains display title (3.5s)
+  ok 12 tests\e2e\event-card.spec.ts:1:48 › PJ29/30/31 universal fields share canonical Minutes and use reference labels (3.4s)
+  ok 13 tests\e2e\event-card.spec.ts:1:48 › PJ55 inline initiative creation/link commits once and retains card context (1.6s)
+  ok 14 tests\e2e\event-card.spec.ts:1:48 › PJ09/10 scoped unlink saves latest body, returns to that journal and preserves other links (3.0s)
+  ok 15 tests\e2e\journal-block-types.spec.ts:1:55 › block types preserve text tree hidden times and dates across type switches and reload (4.7s)
+  ok 16 tests\e2e\journal-block-types.spec.ts:1:55 › popover keeps invalid or refused values and supports optional bounds retry dismissal and type change (4.9s)
+  ok 17 tests\e2e\journal-block-types.spec.ts:1:55 › metadata controls keep pending text editor identity footer alignment empty typed blocks and narrow popover (6.9s)
+  ok 18 tests\e2e\journal-block-types.spec.ts:1:55 › browser worker persists block types and inactive attributes through OPFS reopen (3.3s)
+  ok 19 tests\e2e\project-journals.spec.ts:1:48 › project tree groups shared task references by their distinct journal dates (2.9s)
+  ok 20 tests\e2e\project-journals.spec.ts:1:48 › general journal with canonical events does not show the initial empty-state invitation (2.2s)
+  ok 21 tests\e2e\project-journals.spec.ts:1:48 › PJ01 real ready empty catalog offers creation without a graph mutation (1.4s)
+  ok 22 tests\e2e\project-journals.spec.ts:1:48 › PJ02/03/05 tree controls preserve canonical project identity and expose a virtual journal (3.1s)
+  ok 23 tests\e2e\project-journals.spec.ts:1:48 › PJ08 meeting one UUID and body in general/A/B/Knowledge (4.9s)
+  ok 24 tests\e2e\project-journals.spec.ts:1:48 › PJ08 task one UUID and body in general/A/B/Knowledge (5.2s)
+  ok 25 tests\e2e\project-journals.spec.ts:1:48 › PJ08 note one UUID and body in general/A/B/Knowledge (5.4s)
+  ok 26 tests\e2e\project-journals.spec.ts:1:48 › PJ22/23/43/44 task roles and direct/descendant filters are read-only and future capture creates no day (5.8s)
+
+  26 passed (1.4m)

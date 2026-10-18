@@ -1,0 +1,41 @@
+$ node --require ./scripts/windows-user-info-shim.cjs ./node_modules/vitest/vitest.mjs run tests/unit/meeting-range-draft.test.ts tests/unit/popover-position.test.ts tests/property/meeting-range-draft.test.ts tests/unit/journal-block-overnight.test.ts tests/property/journal-block-overnight.test.ts tests/unit/journal-block-metadata.test.ts tests/property/journal-block-metadata.test.ts
+
+ RUN  v5.0.4 E:/dev/codex/tessera_2
+
+ ❯ tests/unit/journal-block-overnight.test.ts (2 tests | 1 failed) 340ms
+   × commits overnight clocks and offsets atomically with undo replay identity and persistent restart 328ms
+
+⎯⎯⎯⎯⎯⎯⎯ Failed Tests 1 ⎯⎯⎯⎯⎯⎯⎯
+
+ FAIL  tests/unit/journal-block-overnight.test.ts > commits overnight clocks and offsets atomically with undo replay identity and persistent restart
+AssertionError: expected { revision: 11, …(4) } to deeply equal { revision: 11, …(4) }
+
+- Expected
++ Received
+
+@@ -57,11 +57,11 @@
+        "updatedAt": 1792299774170,
+        "uuid": "c9a0848b-0eda-4ed8-a79b-5eeb65a50580",
+      },
+    ],
+    "canRedo": false,
+-   "canUndo": true,
++   "canUndo": false,
+    "pages": [
+      {
+        "content": "2026-10-14",
+        "journalDate": "2026-10-14",
+        "kind": "page",
+
+ ❯ tests/unit/journal-block-overnight.test.ts:20:87
+
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/1]⎯
+
+
+ Test Files  1 failed | 6 passed (7)
+      Tests  1 failed | 15 passed (16)
+   Start at  08:02:53
+   Duration  1.36s (import 42%, tests 41%, transform 15%, worker 2%)
+
+[ELIFECYCLE] Test failed. See above for more details.

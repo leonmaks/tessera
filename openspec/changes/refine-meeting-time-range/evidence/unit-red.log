@@ -1,0 +1,134 @@
+$ node --require ./scripts/windows-user-info-shim.cjs ./node_modules/vitest/vitest.mjs run tests/unit/meeting-range-draft.test.ts tests/unit/popover-position.test.ts tests/property/meeting-range-draft.test.ts tests/unit/journal-block-overnight.test.ts tests/property/journal-block-overnight.test.ts
+
+ RUN  v5.0.4 E:/dev/codex/tessera_2
+
+ ❯ tests/unit/meeting-range-draft.test.ts (0 test)
+ ❯ tests/unit/popover-position.test.ts (0 test)
+ ❯ tests/property/meeting-range-draft.test.ts (0 test)
+ ❯ tests/property/journal-block-overnight.test.ts (1 test | 1 failed) 19ms
+   × validates each positive sub-day range in either journal-relative midnight direction 18ms
+ ❯ tests/unit/journal-block-overnight.test.ts (2 tests | 2 failed) 130ms
+   × validates typed overnight offsets, rejecting unmarked reversal, malformed or dangling offsets and full days 9ms
+   × commits overnight clocks and offsets atomically with undo replay identity and persistent restart 120ms
+
+⎯⎯⎯⎯⎯⎯ Failed Suites 3 ⎯⎯⎯⎯⎯⎯⎯
+
+ FAIL  tests/property/meeting-range-draft.test.ts [ tests/property/meeting-range-draft.test.ts ]
+Error: Cannot find module '../../apps/web/src/meeting-range-draft.js' imported from E:/dev/codex/tessera_2/tests/property/meeting-range-draft.test.ts
+ ❯ tests/property/meeting-range-draft.test.ts:2:1
+      1| import {expect,it} from 'vitest';import fc from 'fast-check';
+      2| import {createMeetingRange,editMeetingTime,editMeetingDuration} from '…
+       | ^
+      3| const clock=(n:number)=>`${String(Math.floor(n/60)).padStart(2,'0')}:$…
+      4| const minutes=(s:string)=>Number(s.slice(0,2))*60+Number(s.slice(3));
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/6]⎯
+
+ FAIL  tests/unit/meeting-range-draft.test.ts [ tests/unit/meeting-range-draft.test.ts ]
+Error: Cannot find module '../../apps/web/src/meeting-range-draft.js' imported from E:/dev/codex/tessera_2/tests/unit/meeting-range-draft.test.ts
+ ❯ tests/unit/meeting-range-draft.test.ts:2:1
+      1| import {expect,it} from 'vitest';
+      2| import {createMeetingRange,editMeetingTime,editMeetingDuration,duratio…
+       | ^
+      3| it('uses30 by default and derives real saved duration without editing …
+      4|  expect(createMeetingRange().duration).toBe('30');expect(createMeeting…
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[2/6]⎯
+
+ FAIL  tests/unit/popover-position.test.ts [ tests/unit/popover-position.test.ts ]
+Error: Cannot find module '../../apps/web/src/popover-position.js' imported from E:/dev/codex/tessera_2/tests/unit/popover-position.test.ts
+ ❯ tests/unit/popover-position.test.ts:1:34
+      1| import {expect,it} from 'vitest';import {clampPopoverPosition} from '.…
+       |                                  ^
+      2| it('keeps a moved popup in viewport CSS pixels including short/zoomed …
+      3|  expect(clampPopoverPosition({left:100,top:80},300,250,1000,800)).toEq…
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[3/6]⎯
+
+
+⎯⎯⎯⎯⎯⎯⎯ Failed Tests 3 ⎯⎯⎯⎯⎯⎯⎯
+
+ FAIL  tests/property/journal-block-overnight.test.ts > validates each positive sub-day range in either journal-relative midnight direction
+Error: Property failed after 1 tests
+{ seed: -1805681005, path: "0:0:0:0", endOnFailure: true }
+Counterexample: [0,1,false]
+Shrunk 3 time(s)
+
+Hint: Enable verbose mode in order to have the list of all failing values encountered during the run
+ ❯ buildError node_modules/.pnpm/fast-check@4.10.2/node_modules/fast-check/lib/fast-check.js:2469:16
+ ❯ throwIfFailed node_modules/.pnpm/fast-check@4.10.2/node_modules/fast-check/lib/fast-check.js:2476:8
+ ❯ reportRunDetails node_modules/.pnpm/fast-check@4.10.2/node_modules/fast-check/lib/fast-check.js:2492:14
+ ❯ Module.assert node_modules/.pnpm/fast-check@4.10.2/node_modules/fast-check/lib/fast-check.js:2662:7
+ ❯ tests/property/journal-block-overnight.test.ts:4:5
+      2| const clock=(n:number)=>`${String(Math.floor(n/60)).padStart(2,'0')}:$…
+      3| it('validates each positive sub-day range in either journal-relative m…
+      4|  fc.assert(fc.property(fc.integer({min:0,max:1439}),fc.integer({min:1,…
+       |     ^
+      5|  const a=start?anchor:anchor-d,b=start?anchor+d:anchor,offset=(n:numbe…
+      6|  expect(journalBlockMetadataSchema.safeParse({kind:'meeting',meetingSt…
+
+Caused by: AssertionError: expected false to be true // Object.is equality
+
+- Expected
++ Received
+
+- true
++ false
+
+ ❯ tests/property/journal-block-overnight.test.ts:6:175
+ ❯ Property.predicate node_modules/.pnpm/fast-check@4.10.2/node_modules/fast-check/lib/fast-check.js:1355:99
+ ❯ Property.run node_modules/.pnpm/fast-check@4.10.2/node_modules/fast-check/lib/fast-check.js:1324:24
+ ❯ propertyExecution node_modules/.pnpm/fast-check@4.10.2/node_modules/fast-check/lib/fast-check.js:2549:23
+ ❯ run node_modules/.pnpm/fast-check@4.10.2/node_modules/fast-check/lib/fast-check.js:2639:91
+ ❯ runIt node_modules/.pnpm/fast-check@4.10.2/node_modules/fast-check/lib/fast-check.js:2542:15
+ ❯ check node_modules/.pnpm/fast-check@4.10.2/node_modules/fast-check/lib/fast-check.js:2655:14
+ ❯ Module.assert node_modules/.pnpm/fast-check@4.10.2/node_modules/fast-check/lib/fast-check.js:2660:14
+ ❯ tests/property/journal-block-overnight.test.ts:4:5
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[4/6]⎯
+
+ FAIL  tests/unit/journal-block-overnight.test.ts > validates typed overnight offsets, rejecting unmarked reversal, malformed or dangling offsets and full days
+AssertionError: expected false to be true // Object.is equality
+
+- Expected
++ Received
+
+- true
++ false
+
+ ❯ tests/unit/journal-block-overnight.test.ts:5:198
+
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[5/6]⎯
+
+ FAIL  tests/unit/journal-block-overnight.test.ts > commits overnight clocks and offsets atomically with undo replay identity and persistent restart
+ZodError: [
+  {
+    "code": "unrecognized_keys",
+    "keys": [
+      "meetingEndDayOffset"
+    ],
+    "path": [
+      "command",
+      "patch"
+    ],
+    "message": "Unrecognized key: \"meetingEndDayOffset\""
+  }
+]
+ ❯ packages/graph-worker/src/portable-editor-runtime.ts:112:43
+    110|       await maybeMigrate();
+    111|       if (raw && typeof raw === 'object' && !Array.isArray(raw) && (ra…
+    112|       const request = editorRequestSchema.parse(raw);
+       |                                           ^
+    113|       const fingerprint = JSON.stringify(request);
+    114|       const previous = completed.get(request.operationId);
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[6/6]⎯
+
+
+ Test Files  5 failed (5)
+      Tests  3 failed (3)
+   Start at  07:59:52
+   Duration  821ms (import 50%, transform 30%, tests 16%, worker 4%)
+
+[ELIFECYCLE] Test failed. See above for more details.

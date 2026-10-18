@@ -1,0 +1,14 @@
+
+Running 4 tests using 1 worker
+
+  ok 1 tests\e2e\meeting-time-corrections.spec.ts:1:55 › MT01 minute-first selects09:30 in range and single event without passive selection (5.7s)
+  ok 2 tests\e2e\meeting-time-corrections.spec.ts:1:55 › MT02 saved02:00–02:30 follows05:00 and later arbitrary/overnight start edits (4.9s)
+  ok 3 tests\e2e\meeting-time-corrections.spec.ts:1:55 › MT03 footer reset is atomic retryable clears offsets/cache and preserves content dates tree undo (6.3s)
+  ok 4 tests\e2e\meeting-time-corrections.spec.ts:1:55 › MT04 rejected form error stays inside Close/reopen; correction and closed type failure remain recoverable (3.7s)
+
+  4 passed (24.8s)
+(!) Your Vite config uses features that are unsupported by `configLoader: 'native'`, which is planned to become the default in a future major version of Vite:
+  - import "./scripts/editor-host" without a file extension (../../vite.config.ts:3:28). Add the file extension
+Set `VITE_CONFIG_NATIVE_IGNORE_WARNING=true` to suppress this warning.
+(node:23748) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+(Use `node --trace-warnings ...` to show where the warning was created)

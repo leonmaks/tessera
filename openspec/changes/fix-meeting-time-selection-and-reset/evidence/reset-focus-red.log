@@ -1,0 +1,50 @@
+$ node --require ./scripts/windows-user-info-shim.cjs ./node_modules/@playwright/test/cli.js test tests/e2e/meeting-time-corrections.spec.ts --grep MT03 --retries=0
+(!) Your Vite config uses features that are unsupported by `configLoader: 'native'`, which is planned to become the default in a future major version of Vite:
+  - import "./scripts/editor-host" without a file extension (../../vite.config.ts:3:28). Add the file extension
+Set `VITE_CONFIG_NATIVE_IGNORE_WARNING=true` to suppress this warning.
+
+Running 1 test using 1 worker
+
+(node:29080) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+(Use `node --trace-warnings ...` to show where the warning was created)
+  x  1 tests\e2e\meeting-time-corrections.spec.ts:1:55 › MT03 footer reset is atomic retryable clears offsets/cache and preserves content dates tree undo (9.3s)
+
+
+  1) tests\e2e\meeting-time-corrections.spec.ts:1:55 › MT03 footer reset is atomic retryable clears offsets/cache and preserves content dates tree undo 
+
+    Error: expect(locator).toBeFocused() failed
+
+    Locator:  locator('[data-testid=block-row][data-uuid="c2dc81e8-d30d-444f-b75b-759a9565302f"]').getByRole('button', { name: 'Время встречи', exact: true })
+    Expected: focused
+    Received: inactive
+    Timeout:  5000ms
+
+    Call log:
+      - Expect "toBeFocused" locator('[data-testid=block-row][data-uuid="c2dc81e8-d30d-444f-b75b-759a9565302f"]').getByRole('button', { name: 'Время встречи', exact: true }) with timeout 5000ms
+      - waiting for locator('[data-testid=block-row][data-uuid="c2dc81e8-d30d-444f-b75b-759a9565302f"]').getByRole('button', { name: 'Время встречи', exact: true })
+        14 × locator resolved to <button type="button" aria-expanded="false" aria-label="Время встречи" class="basic-metadata-summary">Указать время</button>
+           - unexpected value "inactive"
+
+
+      21 |  const{d,id,block,summary,dialog,reset,start,end,duration,open,close,done}=await seed(page,'overnight'),before=await d.snapshot();await open();await start.fill('13:');await duration.fill('0');await done.click();await expect(dialog.getByRole('alert')).toBeVisible();await close.click();
+      22 |  let reject=true;await page.route('**/local/editor',async route=>{const body=route.request().postDataJSON();if(reject&&body?.command?.kind==='block.metadata.set'&&body.command.patch?.meetingStart===null){reject=false;expect(body.command.patch).toEqual({meetingStart:null,meetingEnd:null,meetingStartDayOffset:null,meetingEndDayOffset:null});await route.fulfill({status:409,contentType:'application/json',body:JSON.stringify({error:'STALE: повторите сброс'})});}else await route.continue();});
+    > 23 |  await reset.click();await expect(block.locator('.basic-block-metadata > [role=alert]')).toContainText('STALE');await expect(summary).toContainText('23:45');expect(await d.snapshot()).toEqual(before);await open();await expect(start).toHaveValue('13:');await expect(duration).toHaveValue('0');await close.click();await reset.focus();await reset.press('Enter');await expect(summary).toHaveText('Указать время');await expect(summary).toBeFocused();await expect(reset).toHaveCount(0);await expect(block.locator('.basic-block-metadata > [role=alert]')).toHaveCount(0);
+         |                                                                                                                                                                                                                                                                                                                                                                                                                                                ^
+      24 |  const after=await d.snapshot(),saved=after.blocks.find(b=>b.uuid===id)!,old=before.blocks.find(b=>b.uuid===id)!;expect(after.revision).toBe(before.revision+1);expect(saved.metadata).toEqual({kind:'meeting',taskFrom:'2026-10-14',taskTo:'2026-10-16'});for(const key of ['uuid','content','document','parent','page','order']as const)expect(saved[key]).toEqual(old[key]);expect(after.blocks.filter(b=>b.uuid!==id)).toEqual(before.blocks.filter(b=>b.uuid!==id));
+      25 |  await page.reload();await open();await expect(start).toHaveValue('');await expect(end).toHaveValue('');await expect(duration).toHaveValue('30');await expect(dialog.getByRole('alert')).toHaveCount(0);await close.click();await d.legacy({kind:'history.undo'});await expect(summary).toContainText('следующий день');expect((await d.snapshot()).blocks.find(b=>b.uuid===id)?.metadata).toEqual(old.metadata);
+      26 | });
+        at E:\dev\codex\tessera_2\tests\e2e\meeting-time-corrections.spec.ts:23:432
+
+    Error Context: test-results\meeting-time-corrections-M-97c3e-ves-content-dates-tree-undo\error-context.md
+
+    attachment #2: trace (application/zip) ─────────────────────────────────────────────────────────
+    test-results\meeting-time-corrections-M-97c3e-ves-content-dates-tree-undo\trace.zip
+    Usage:
+
+        pnpm exec playwright show-trace test-results\meeting-time-corrections-M-97c3e-ves-content-dates-tree-undo\trace.zip
+
+    ────────────────────────────────────────────────────────────────────────────────────────────────
+
+  1 failed
+    tests\e2e\meeting-time-corrections.spec.ts:1:55 › MT03 footer reset is atomic retryable clears offsets/cache and preserves content dates tree undo 
+[ELIFECYCLE] Command failed with exit code 1.

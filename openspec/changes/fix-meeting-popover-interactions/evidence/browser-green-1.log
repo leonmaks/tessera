@@ -1,0 +1,52 @@
+$ node --require ./scripts/windows-user-info-shim.cjs ./node_modules/@playwright/test/cli.js test tests/e2e/meeting-popover-interactions.spec.ts --retries=0
+(!) Your Vite config uses features that are unsupported by `configLoader: 'native'`, which is planned to become the default in a future major version of Vite:
+  - import "./scripts/editor-host" without a file extension (../../vite.config.ts:3:28). Add the file extension
+Set `VITE_CONFIG_NATIVE_IGNORE_WARNING=true` to suppress this warning.
+
+Running 4 tests using 1 worker
+
+(node:5876) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+(Use `node --trace-warnings ...` to show where the warning was created)
+  ok 1 tests\e2e\meeting-popover-interactions.spec.ts:1:68 › MP01 all four outer padding sides drag without changing the draft or graph (3.2s)
+  ok 2 tests\e2e\meeting-popover-interactions.spec.ts:1:68 › MP02 Close retains invalid raw draft separately by kind and block without saving (4.1s)
+  x  3 tests\e2e\meeting-popover-interactions.spec.ts:1:68 › MP03 duration is an upward overlay with no geometry jump and independent dismissal (3.0s)
+(node:16600) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+(Use `node --trace-warnings ...` to show where the warning was created)
+  ok 4 tests\e2e\meeting-popover-interactions.spec.ts:1:68 › MP04 cached range and single popup reopening positions08 with visible cursor09 and no assigned value (3.9s)
+
+
+  1) tests\e2e\meeting-popover-interactions.spec.ts:1:68 › MP03 duration is an upward overlay with no geometry jump and independent dismissal 
+
+    Error: locator.click: Error: strict mode violation: getByRole('button', { name: 'Время встречи', exact: true }) resolved to 4 elements:
+        1) <button type="button" aria-expanded="false" aria-label="Время встречи" class="basic-metadata-summary">Указать время</button> aka getByRole('button', { name: 'Время встречи' }).first()
+        2) <button type="button" aria-expanded="false" aria-label="Время встречи" class="basic-metadata-summary">10:00 — 11:00</button> aka getByText(':00 — 11:00')
+        3) <button type="button" aria-expanded="false" aria-label="Время встречи" class="basic-metadata-summary">Указать время</button> aka getByRole('button', { name: 'Время встречи' }).nth(2)
+        4) <button type="button" aria-expanded="false" aria-label="Время встречи" class="basic-metadata-summary">Указать время</button> aka getByRole('button', { name: 'Время встречи' }).nth(3)
+
+    Call log:
+      - waiting for getByRole('button', { name: 'Время встречи', exact: true })
+
+
+      32 |  await list.getByRole('option',{name:'30',exact:true}).focus();await page.keyboard.press('Escape');await expect(list).not.toBeVisible();await expect(dialog).toBeVisible();await expect(toggle).toBeFocused();expect(await Promise.all([dialog,footer,fields,duration].map(box))).toEqual(stable);
+      33 |  await toggle.press('ArrowDown');await expect(list).toBeVisible();await page.keyboard.press('End');await page.keyboard.press('Enter');await expect(duration).toHaveValue('120');expect(await Promise.all([dialog,footer,fields,duration].map(box))).toEqual(stable);
+    > 34 |  for(const [width,height,zoom] of [[320,800,1.1],[520,420,1.4]]){await page.setViewportSize({width:width!,height:height!});await page.evaluate(z=>{document.documentElement.style.zoom=String(z);},zoom);await toggle.scrollIntoViewIfNeeded();const parent=await box(dialog);await toggle.click();await expect(list).toBeVisible();const bounds=await box(list);expect(bounds.x).toBeGreaterThanOrEqual(0);expect(bounds.y).toBeGreaterThanOrEqual(0);expect(bounds.x+bounds.width).toBeLessThanOrEqual(width!+1);expect(bounds.y+bounds.height).toBeLessThanOrEqual(height!+1);expect(await box(dialog)).toEqual(parent);await dialog.getByRole('button',{name:'Закрыть',exact:true}).click();await expect(list).not.toBeVisible();await expect(dialog).not.toBeVisible();await page.setViewportSize({width:1400,height:1000});await page.evaluate(()=>{document.documentElement.style.zoom='1';});await page.getByRole('button',{name:'Время встречи',exact:true}).click();}
+         |                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                       ^
+      35 |  expect(await d.snapshot()).toEqual(before);
+      36 | });
+      37 | test('MP04 cached range and single popup reopening positions08 with visible cursor09 and no assigned value',async({page})=>{
+        at E:\dev\codex\tessera_2\tests\e2e\meeting-popover-interactions.spec.ts:34:935
+
+    Error Context: test-results\meeting-popover-interactio-4ea87-p-and-independent-dismissal\error-context.md
+
+    attachment #2: trace (application/zip) ─────────────────────────────────────────────────────────
+    test-results\meeting-popover-interactio-4ea87-p-and-independent-dismissal\trace.zip
+    Usage:
+
+        pnpm exec playwright show-trace test-results\meeting-popover-interactio-4ea87-p-and-independent-dismissal\trace.zip
+
+    ────────────────────────────────────────────────────────────────────────────────────────────────
+
+  1 failed
+    tests\e2e\meeting-popover-interactions.spec.ts:1:68 › MP03 duration is an upward overlay with no geometry jump and independent dismissal 
+  3 passed (18.2s)
+[ELIFECYCLE] Command failed with exit code 1.

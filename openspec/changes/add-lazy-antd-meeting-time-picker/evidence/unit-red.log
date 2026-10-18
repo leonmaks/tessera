@@ -1,0 +1,26 @@
+$ node --require ./scripts/windows-user-info-shim.cjs ./node_modules/vitest/vitest.mjs run tests/unit/meeting-time-loader.test.ts
+
+ RUN  v5.0.4 E:/dev/codex/tessera_2
+
+ ❯ tests/unit/meeting-time-loader.test.ts (0 test)
+
+⎯⎯⎯⎯⎯⎯ Failed Suites 1 ⎯⎯⎯⎯⎯⎯⎯
+
+ FAIL  tests/unit/meeting-time-loader.test.ts [ tests/unit/meeting-time-loader.test.ts ]
+Error: Cannot find module '../../apps/web/src/meeting-time-loader.js' imported from E:/dev/codex/tessera_2/tests/unit/meeting-time-loader.test.ts
+ ❯ tests/unit/meeting-time-loader.test.ts:2:1
+      1| import {expect,it,vi} from 'vitest';
+      2| import {createMeetingTimeLoader} from '../../apps/web/src/meeting-time…
+       | ^
+      3|
+      4| it('does not load before request and shares concurrent and successful …
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/1]⎯
+
+
+ Test Files  1 failed (1)
+      Tests  no tests
+   Start at  01:49:03
+   Duration  286ms (worker 97%, environment 3%)
+
+[ELIFECYCLE] Test failed. See above for more details.

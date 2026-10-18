@@ -1,0 +1,49 @@
+$ node --require ./scripts/windows-user-info-shim.cjs ./node_modules/vitest/vitest.mjs run tests/unit/time-input-24.test.tsx tests/property/time-input-24.test.ts
+
+ RUN  v5.0.4 E:/dev/codex/tessera_2
+
+ ❯ tests/property/time-input-24.test.ts (1 test | 1 failed) 11ms
+   × accepts every canonical minute and only empty or exact24-hour HH:mm drafts 10ms
+ ❯ tests/unit/time-input-24.test.tsx (3 tests | 2 failed) 22ms
+   × meeting popover renders explicit24-hour text inputs while task dates stay native 12ms
+   × event card uses the same explicit time control and retains the recording date control 7ms
+
+⎯⎯⎯⎯⎯⎯⎯ Failed Tests 3 ⎯⎯⎯⎯⎯⎯⎯
+
+ FAIL  tests/property/time-input-24.test.ts > accepts every canonical minute and only empty or exact24-hour HH:mm drafts
+Error: Cannot find module '/apps/web/src/time-input-24.js' imported from E:/dev/codex/tessera_2/tests/property/time-input-24.test.ts
+ ❯ tests/property/time-input-24.test.ts:6:27
+      4| it('accepts every canonical minute and only empty or exact24-hour HH:m…
+      5|  const modulePath='../../apps/web/src/time-input-24.js';
+      6|  const {isOptionalTime24}=await import(modulePath) as {isOptionalTime2…
+       |                           ^
+      7|  expect(isOptionalTime24('')).toBe(true);
+      8|  for(let hour=0;hour<24;hour++)for(let minute=0;minute<60;minute++){
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/3]⎯
+
+ FAIL  tests/unit/time-input-24.test.tsx > meeting popover renders explicit24-hour text inputs while task dates stay native
+AssertionError: Target cannot be null or undefined.
+ ❯ tests/unit/time-input-24.test.tsx:11:37
+
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[2/3]⎯
+
+ FAIL  tests/unit/time-input-24.test.tsx > event card uses the same explicit time control and retains the recording date control
+AssertionError: expected '<article class="event-card document" …' not to contain 'type="time"'
+
+Expected: "type="time""
+Received: "<article class="event-card document" data-event="24000000-0000-4000-8000-000000000001"><div class="breadcrumb"><a href="/journal">Журнал</a> / <a href="/events/24000000-0000-4000-8000-000000000001">Meeting</a> · <a href="/pages/24000000-0000-4000-8000-000000000001">Страница события</a></div><div class="event-heading"><span class="event-kind">Встреча</span></div><label>Название события<input aria-label="Название события" type="text" maxLength="250" value="Meeting"/></label><div class="event-metadata"><label>Дата записи<input aria-label="Дата записи" type="date" value="2026-10-14"/></label><label>Время встречи<input aria-label="Время встречи" type="time" value="13:05"/></label><section aria-label="Связанные проекты"><h3>Проекты и инициативы</h3><select aria-label="Добавить проект"><option value="" selected="">Связать с проектом…</option></select><form class="inline-topic"><input aria-label="Название новой темы" placeholder="Новая тема…" value=""/><select aria-label="Тип новой темы"><option value="initiative" selected="">Инициатива</option><option value="project">Проект</option></select><button disabled="">Создать и связать</button></form></section><section aria-label="Участники"><h3>Участники</h3><select aria-label="Добавить участника"><option value="" selected="">Выбрать участника…</option></select></section></div></article>"
+
+ ❯ tests/unit/time-input-24.test.tsx:16:19
+
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[3/3]⎯
+
+
+ Test Files  2 failed (2)
+      Tests  3 failed | 1 passed (4)
+   Start at  00:15:52
+   Duration  527ms (import 66%, transform 26%, tests 6%, worker 2%)
+
+[ELIFECYCLE] Test failed. See above for more details.

@@ -1,0 +1,48 @@
+$ node --require ./scripts/windows-user-info-shim.cjs ./node_modules/@playwright/test/cli.js test tests/e2e/meeting-time-picker.spec.ts --grep 'sage Inter' --retries=0
+(!) Your Vite config uses features that are unsupported by `configLoader: 'native'`, which is planned to become the default in a future major version of Vite:
+  - import "./scripts/editor-host" without a file extension (../../vite.config.ts:3:28). Add the file extension
+Set `VITE_CONFIG_NATIVE_IGNORE_WARNING=true` to suppress this warning.
+
+Running 1 test using 1 worker
+
+(node:26380) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+(Use `node --trace-warnings ...` to show where the warning was created)
+  x  1 tests\e2e\meeting-time-picker.spec.ts:1:55 › sage Inter popup stays within top layer at narrow zoom and column clicks do not dismiss it (7.3s)
+
+
+  1) tests\e2e\meeting-time-picker.spec.ts:1:55 › sage Inter popup stays within top layer at narrow zoom and column clicks do not dismiss it 
+
+    Error: expect(locator).toBeVisible() failed
+
+    Locator: locator('[data-testid=block-row][data-uuid="9957de63-2601-4ae3-90f8-b7eeb5038a04"]').getByRole('dialog').locator('.tessera-time-fields')
+    Expected: visible
+    Timeout: 5000ms
+    Error: element(s) not found
+
+    Call log:
+      - Expect "toBeVisible" locator('[data-testid=block-row][data-uuid="9957de63-2601-4ae3-90f8-b7eeb5038a04"]').getByRole('dialog').locator('.tessera-time-fields') with timeout 5000ms
+      - waiting for locator('[data-testid=block-row][data-uuid="9957de63-2601-4ae3-90f8-b7eeb5038a04"]').getByRole('dialog').locator('.tessera-time-fields')
+
+
+      47 | });
+      48 | test('sage Inter popup stays within top layer at narrow zoom and column clicks do not dismiss it',async({page})=>{
+    > 49 |  const {d,block}=await seed(page);await d.go('/journal/2026-10-14');await page.setViewportSize({width:320,height:800});await page.evaluate(()=>{document.documentElement.style.zoom='1.1';});await block.getByRole('button',{name:'Время встречи',exact:true}).click();const dialog=block.getByRole('dialog');await expect(dialog.locator('.tessera-time-fields')).toBeVisible();await dialog.getByLabel('Время начала').click();const popup=dialog.locator('.tessera-time-popup:visible');await expect(popup).toBeVisible();
+         |                                                                                                                                                                                                                                                                                                                                                                    ^
+      50 |  for(const item of [dialog,popup]){const box=(await item.boundingBox())!;expect(box.x).toBeGreaterThanOrEqual(0);expect(box.x+box.width).toBeLessThanOrEqual(321);expect(box.y).toBeGreaterThanOrEqual(0);expect(box.y+box.height).toBeLessThanOrEqual(801);}
+      51 |  const hours=popup.getByRole('listbox',{name:'Часы начала',exact:true}),minutes=popup.getByRole('listbox',{name:'Минуты начала',exact:true});const a=(await hours.boundingBox())!,b=(await minutes.boundingBox())!,panel=(await popup.locator('.tessera-time-columns').boundingBox())!;expect(a.width).toBeCloseTo(b.width,0);expect(a.x-panel.x).toBeCloseTo(0,0);expect(b.x+b.width-(panel.x+panel.width)).toBeCloseTo(0,0);expect(a.height).toBeLessThanOrEqual(186);await expect(hours.getByRole('option')).toHaveCount(24);await expect(minutes.getByRole('option')).toHaveCount(60);
+      52 |  expect(await popup.evaluate(el=>!!el.closest(':popover-open'))).toBe(true);expect(await dialog.locator('.tessera-time-picker').evaluate(el=>getComputedStyle(el).fontFamily)).toContain('Inter');const before=await d.snapshot();await popup.locator('[data-type=minute] [data-value="15"]').click();await expect(dialog).toBeVisible();expect(await d.snapshot()).toEqual(before);await page.screenshot({path:'openspec/changes/replace-antd-meeting-time-picker/evidence/native-narrow.png'});
+        at E:\dev\codex\tessera_2\tests\e2e\meeting-time-picker.spec.ts:49:356
+
+    Error Context: test-results\meeting-time-picker-sage-I-52b04-mn-clicks-do-not-dismiss-it\error-context.md
+
+    attachment #2: trace (application/zip) ─────────────────────────────────────────────────────────
+    test-results\meeting-time-picker-sage-I-52b04-mn-clicks-do-not-dismiss-it\trace.zip
+    Usage:
+
+        pnpm exec playwright show-trace test-results\meeting-time-picker-sage-I-52b04-mn-clicks-do-not-dismiss-it\trace.zip
+
+    ────────────────────────────────────────────────────────────────────────────────────────────────
+
+  1 failed
+    tests\e2e\meeting-time-picker.spec.ts:1:55 › sage Inter popup stays within top layer at narrow zoom and column clicks do not dismiss it 
+[ELIFECYCLE] Command failed with exit code 1.

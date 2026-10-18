@@ -1,0 +1,6 @@
+# Reset focus repair
+Early independent POST inspection found that resetTime focused its still-disabled summary inside try, before finally cleared busy. The new keyboard reset regression genuinely failed (reset-focus-red.log): summary text was reset correctly, but focus was inactive after the focused cross disappeared.
+
+Within the existing four-file scope and SDD Decision3, an ACK-only ref now requests summary focus from a layout effect after open=false and busy=false have actually committed. Failed reset still preserves graph/draft and does not set this flag. Added a permanent focus assertion after Enter-activated reset; no production arithmetic/schema or other behavior changed. The initial review does not approve the repaired version; a distinct fresh read-only POST pass will review final source/evidence. All original logs retained.
+
+The first four-case run after that patch timed out on the earlier summary-content assertion while the semantic operation was still pending (summary remained disabled/busy), before reaching the focus assertion. An unchanged isolated MT03 run passed including exact focus and atomic revision/undo/cache checks (reset-focus-green.log); no second production patch or timeout change was made. Final integrated runs use the already-planned controlled E: TEMP/TMP and worker1, preserving that intermediate failure log.

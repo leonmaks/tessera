@@ -1,0 +1,16 @@
+$ node --require ./scripts/windows-user-info-shim.cjs ./node_modules/@playwright/test/cli.js test tests/e2e/meeting-time-range.spec.ts --retries=0
+(!) Your Vite config uses features that are unsupported by `configLoader: 'native'`, which is planned to become the default in a future major version of Vite:
+  - import "./scripts/editor-host" without a file extension (../../vite.config.ts:3:28). Add the file extension
+Set `VITE_CONFIG_NATIVE_IGNORE_WARNING=true` to suppress this warning.
+
+Running 5 tests using 1 worker
+
+(node:6808) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+(Use `node --trace-warnings ...` to show where the warning was created)
+  ok 1 tests\e2e\meeting-time-range.spec.ts:1:55 › MR01 title drag retains draft/revision and manual placement survives lists resize zoom and reopen (3.1s)
+  ok 2 tests\e2e\meeting-time-range.spec.ts:1:55 › MR02 initial09 cursor with08 at top and only four quick minutes without losing arbitrary keyboard minutes (1.8s)
+  ok 3 tests\e2e\meeting-time-range.spec.ts:1:55 › MR03 MR04 MR06 presets manual input protection clearing and invalid duration are exact (2.4s)
+  ok 4 tests\e2e\meeting-time-range.spec.ts:1:55 › MR05 MR07 both midnight directions persist offsets content children hidden dates and derived duration (4.5s)
+  ok 5 tests\e2e\meeting-time-range.spec.ts:1:55 › MR04 fallback calculates during delayed import and rejected save retains the whole range (2.1s)
+
+  5 passed (16.1s)

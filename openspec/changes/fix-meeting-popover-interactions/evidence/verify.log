@@ -1,0 +1,54 @@
+$ pnpm check:boundaries && pnpm check:specs && pnpm check:phase-gate && pnpm typecheck && pnpm test
+$ node scripts/check-boundaries.mjs
+Architecture boundaries: OK
+$ node scripts/check-specs.mjs
+Specs: OK (25 capabilities)
+$ node scripts/phase-quality-gate.mjs --audit
+MODEL_RECOMMENDATION: implementation=GPT-6 (Codex, frontier model family); test/fix=GPT-6 (Codex, frontier model family); review=GPT-6 (Codex, fresh read-only frontier model family)
+GATE_STATUS: PASS
+$ tsc -p tsconfig.json --noEmit
+$ node --require ./scripts/windows-user-info-shim.cjs ./node_modules/vitest/vitest.mjs run
+
+ RUN  v5.0.4 E:/dev/codex/tessera_2
+
+ ❯ tests/property/project-journal-composition-invariants.test.ts (1 test | 1 failed) 5109ms
+   × compound history roundtrips random content metadata and subtree moves without changing UUIDs 5106ms
+(node:30404) [DEP0190] DeprecationWarning: Passing args to a child process with shell option true can lead to security vulnerabilities, as the arguments are not escaped, only concatenated.
+(Use `node --trace-deprecation ...` to show where the warning was created)
+ ❯ tests/property/workspace-journal-invariants.test.ts (1 test | 1 failed) 5606ms
+   × PR03 PR08 membership date projections never duplicate ownership or mutate on read 5603ms
+
+⎯⎯⎯⎯⎯⎯⎯ Failed Tests 2 ⎯⎯⎯⎯⎯⎯⎯
+
+ FAIL  tests/property/project-journal-composition-invariants.test.ts > compound history roundtrips random content metadata and subtree moves without changing UUIDs
+Error: Test timed out in 5000ms.
+If this is a long-running test, pass a timeout value as the last argument or configure it globally with "testTimeout".
+ ❯ tests/property/project-journal-composition-invariants.test.ts:7:1
+
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/2]⎯
+
+ FAIL  tests/property/workspace-journal-invariants.test.ts > PR03 PR08 membership date projections never duplicate ownership or mutate on read
+Error: Test timed out in 5000ms.
+If this is a long-running test, pass a timeout value as the last argument or configure it globally with "testTimeout".
+ ❯ tests/property/workspace-journal-invariants.test.ts:6:1
+      4| import { pathFor, run, capture, project, journal, rows, record } from …
+      5|
+      6| it('PR03 PR08 membership date projections never duplicate ownership or…
+       | ^
+      7|   await fc.assert(fc.asyncProperty(fc.array(fc.tuple(fc.boolean(), fc.…
+      8|     const runtime = createEditorRuntime(pathFor());
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[2/2]⎯
+
+
+ Test Files  2 failed | 158 passed (160)
+      Tests  2 failed | 666 passed (668)
+   Start at  10:45:00
+   Duration  117.57s (tests 83%, import 16%, worker 1%, transform 1%)
+
+    Isolate  160 workers spawned · ~260ms startup each (spawn + environment, per file)
+             at least ~20.51s faster with isolate: false — reuses workers across files instead of one per file
+
+[ELIFECYCLE] Test failed. See above for more details.
+[ELIFECYCLE] Command failed with exit code 1.

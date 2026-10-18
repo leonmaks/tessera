@@ -1,0 +1,16 @@
+
+Running 6 tests using 1 worker
+
+  ok 1 tests\e2e\meeting-time-picker.spec.ts:1:55 › first opening alone loads native; delayed module preserves typed input and cannot reopen a closed dialog (3.6s)
+  ok 2 tests\e2e\meeting-time-picker.spec.ts:1:55 › real native columns and keyboard preserve independently optional HH24 bounds without reordering (4.5s)
+  ok 3 tests\e2e\meeting-time-picker.spec.ts:1:55 › failed module load keeps draft and explicit retry recovers native picker (2.1s)
+  ok 4 tests\e2e\meeting-time-picker.spec.ts:1:55 › single event time loads on focus and quick selection uses existing optional semantic save (5.6s)
+  ok 5 tests\e2e\meeting-time-picker.spec.ts:1:55 › sage Inter popup stays within top layer at narrow zoom and column clicks do not dismiss it (2.5s)
+  ok 6 tests\e2e\meeting-time-picker.spec.ts:1:55 › native listbox keyboard navigates without editing until activation and clear preserves other endpoint (2.2s)
+
+  6 passed (22.9s)
+(!) Your Vite config uses features that are unsupported by `configLoader: 'native'`, which is planned to become the default in a future major version of Vite:
+  - import "./scripts/editor-host" without a file extension (../../vite.config.ts:3:28). Add the file extension
+Set `VITE_CONFIG_NATIVE_IGNORE_WARNING=true` to suppress this warning.
+(node:4072) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+(Use `node --trace-warnings ...` to show where the warning was created)

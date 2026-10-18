@@ -1,0 +1,3 @@
+# Integration repairs
+
+The first native browser run passes5 of6 cases, including inherited lazy/retry/HH24/type retention, event autosave/no layout shift and new keyboard/independent clear. The stronger short-viewport/1.4zoom scenario finds actual popup overflow: CSS zoom changes can leave its CSS content box unchanged, so ResizeObserver alone does not reliably recalculate placement. An anchor also can lie outside the viewport after a resize. Repair both native popup placement paths by observing root style changes while open and clamping the top to both viewport edges, with viewport/zoom max-height and internal scrolling. Preserve the failing geometry assertion/threshold and raw browser-first.log. No baseline/expected-value relaxation.

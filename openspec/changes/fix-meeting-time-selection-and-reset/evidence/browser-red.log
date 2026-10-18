@@ -1,0 +1,160 @@
+$ node --require ./scripts/windows-user-info-shim.cjs ./node_modules/@playwright/test/cli.js test tests/e2e/meeting-time-corrections.spec.ts --retries=0
+(!) Your Vite config uses features that are unsupported by `configLoader: 'native'`, which is planned to become the default in a future major version of Vite:
+  - import "./scripts/editor-host" without a file extension (../../vite.config.ts:3:28). Add the file extension
+Set `VITE_CONFIG_NATIVE_IGNORE_WARNING=true` to suppress this warning.
+
+Running 4 tests using 1 worker
+
+(node:21736) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+(Use `node --trace-warnings ...` to show where the warning was created)
+  x  1 tests\e2e\meeting-time-corrections.spec.ts:1:55 › MT01 minute-first selects09:30 in range and single event without passive selection (7.4s)
+(node:31708) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+(Use `node --trace-warnings ...` to show where the warning was created)
+  x  2 tests\e2e\meeting-time-corrections.spec.ts:1:55 › MT02 saved02:00–02:30 follows05:00 and later arbitrary/overnight start edits (7.0s)
+(node:18004) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+(Use `node --trace-warnings ...` to show where the warning was created)
+  x  3 tests\e2e\meeting-time-corrections.spec.ts:1:55 › MT03 footer reset is atomic retryable clears offsets/cache and preserves content dates tree undo (30.1s)
+(node:25700) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+(Use `node --trace-warnings ...` to show where the warning was created)
+  x  4 tests\e2e\meeting-time-corrections.spec.ts:1:55 › MT04 rejected form error stays inside Close/reopen; correction and closed type failure remain recoverable (7.3s)
+
+
+  1) tests\e2e\meeting-time-corrections.spec.ts:1:55 › MT01 minute-first selects09:30 in range and single event without passive selection 
+
+    Error: expect(locator).toHaveValue(expected) failed
+
+    Locator:  locator('[data-testid=block-row][data-uuid="e2dfbe3a-c28d-4680-8c66-03e299d8ba0a"]').getByRole('dialog').getByLabel('Начало', { exact: true })
+    Expected: "09:30"
+    Received: "00:30"
+    Timeout:  5000ms
+
+    Call log:
+      - Expect "toHaveValue" locator('[data-testid=block-row][data-uuid="e2dfbe3a-c28d-4680-8c66-03e299d8ba0a"]').getByRole('dialog').getByLabel('Начало', { exact: true }) with timeout 5000ms
+      - waiting for locator('[data-testid=block-row][data-uuid="e2dfbe3a-c28d-4680-8c66-03e299d8ba0a"]').getByRole('dialog').getByLabel('Начало', { exact: true })
+        14 × locator resolved to <input type="text" maxlength="5" value="00:30" aria-label="Начало" inputmode="numeric" placeholder="ЧЧ:ММ" aria-invalid="false" class="tessera-time-input" pattern="([01][0-9]|2[0-3]):[0-5][0-9]" title="Время в формате ЧЧ:ММ (00:00–23:59)"/>
+           - unexpected value "00:30"
+
+
+      10 | test('MT01 minute-first selects09:30 in range and single event without passive selection',async({page})=>{
+      11 |  const{d,summary,dialog,start,end,open,done}=await seed(page,'empty'),before=await d.snapshot();await open();await expect(start).toHaveValue('');await expect(dialog.getByRole('listbox',{name:'Часы начала',exact:true}).getByRole('option',{name:'09',exact:true})).toHaveAttribute('data-cursor','true');
+    > 12 |  await dialog.getByRole('listbox',{name:'Минуты начала',exact:true}).getByRole('option',{name:'30',exact:true}).click();await expect(start).toHaveValue('09:30');await expect(end).toHaveValue('10:00');await expect(dialog.getByRole('listbox',{name:'Часы начала',exact:true}).getByRole('option',{name:'09',exact:true})).toHaveAttribute('aria-selected','true');expect(await d.snapshot()).toEqual(before);
+         |                                                                                                                                             ^
+      13 |  await start.fill('13:');await dialog.getByRole('listbox',{name:'Минуты начала',exact:true}).getByRole('option',{name:'45',exact:true}).click();await expect(start).toHaveValue('13:45');await expect(end).toHaveValue('14:15');await done.click();await expect(summary).toHaveText('13:45 — 14:15');
+      14 |  const event=await d.capture('meeting');await d.go(`/events/${event.uuid}`);const input=d.card(event.uuid).getByLabel('Время встречи',{exact:true});await input.focus();await expect(input).toHaveValue('');await d.card(event.uuid).getByRole('listbox',{name:'Минуты встречи',exact:true}).getByRole('option',{name:'30',exact:true}).click();await expect(input).toHaveValue('09:30');await expect.poll(async()=>(await d.event(event.uuid)).localTime).toBe('09:30');
+      15 | });
+        at E:\dev\codex\tessera_2\tests\e2e\meeting-time-corrections.spec.ts:12:141
+
+    Error Context: test-results\meeting-time-corrections-M-27188-t-without-passive-selection\error-context.md
+
+    attachment #2: trace (application/zip) ─────────────────────────────────────────────────────────
+    test-results\meeting-time-corrections-M-27188-t-without-passive-selection\trace.zip
+    Usage:
+
+        pnpm exec playwright show-trace test-results\meeting-time-corrections-M-27188-t-without-passive-selection\trace.zip
+
+    ────────────────────────────────────────────────────────────────────────────────────────────────
+
+  2) tests\e2e\meeting-time-corrections.spec.ts:1:55 › MT02 saved02:00–02:30 follows05:00 and later arbitrary/overnight start edits 
+
+    Error: expect(locator).toHaveValue(expected) failed
+
+    Locator:  locator('[data-testid=block-row][data-uuid="58431c3f-c793-46ae-949a-fc772cd760a0"]').getByRole('dialog').getByLabel('Завершение', { exact: true })
+    Expected: "05:30"
+    Received: "02:30"
+    Timeout:  5000ms
+
+    Call log:
+      - Expect "toHaveValue" locator('[data-testid=block-row][data-uuid="58431c3f-c793-46ae-949a-fc772cd760a0"]').getByRole('dialog').getByLabel('Завершение', { exact: true }) with timeout 5000ms
+      - waiting for locator('[data-testid=block-row][data-uuid="58431c3f-c793-46ae-949a-fc772cd760a0"]').getByRole('dialog').getByLabel('Завершение', { exact: true })
+        14 × locator resolved to <input type="text" maxlength="5" value="02:30" inputmode="numeric" placeholder="ЧЧ:ММ" aria-invalid="false" aria-label="Завершение" class="tessera-time-input" pattern="([01][0-9]|2[0-3]):[0-5][0-9]" title="Время в формате ЧЧ:ММ (00:00–23:59)"/>
+           - unexpected value "02:30"
+
+
+      15 | });
+      16 | test('MT02 saved02:00–02:30 follows05:00 and later arbitrary/overnight start edits',async({page})=>{
+    > 17 |  const{d,summary,dialog,start,end,duration,open,done}=await seed(page),before=await d.snapshot();await open();await expect(duration).toHaveValue('30');await dialog.getByRole('listbox',{name:'Часы начала',exact:true}).getByRole('option',{name:'05',exact:true}).click();await expect(start).toHaveValue('05:00');await expect(end).toHaveValue('05:30');await expect(dialog.getByRole('alert')).toHaveCount(0);expect(await d.snapshot()).toEqual(before);await done.click();await expect(summary).toHaveText('05:00 — 05:30');
+         |                                                                                                                                                                                                                                                                                                                                        ^
+      18 |  await page.reload();await open();await start.fill('09:17');await expect(end).toHaveValue('09:47');await start.fill('23:45');await expect(end).toHaveValue('00:15');await expect(dialog.getByText('следующий день',{exact:true})).toBeVisible();await done.click();await page.reload();await open();await expect(duration).toHaveValue('30');await start.fill('08:00');await expect(end).toHaveValue('08:30');await expect(dialog.getByText('следующий день',{exact:true})).toHaveCount(0);
+      19 | });
+      20 | test('MT03 footer reset is atomic retryable clears offsets/cache and preserves content dates tree undo',async({page})=>{
+        at E:\dev\codex\tessera_2\tests\e2e\meeting-time-corrections.spec.ts:17:328
+
+    Error Context: test-results\meeting-time-corrections-M-2b840-trary-overnight-start-edits\error-context.md
+
+    attachment #2: trace (application/zip) ─────────────────────────────────────────────────────────
+    test-results\meeting-time-corrections-M-2b840-trary-overnight-start-edits\trace.zip
+    Usage:
+
+        pnpm exec playwright show-trace test-results\meeting-time-corrections-M-2b840-trary-overnight-start-edits\trace.zip
+
+    ────────────────────────────────────────────────────────────────────────────────────────────────
+
+  3) tests\e2e\meeting-time-corrections.spec.ts:1:55 › MT03 footer reset is atomic retryable clears offsets/cache and preserves content dates tree undo 
+
+    Test timeout of 30000ms exceeded.
+
+    Error: locator.click: Test timeout of 30000ms exceeded.
+    Call log:
+      - waiting for locator('[data-testid=block-row][data-uuid="0da888af-e252-492f-88a2-135327dd6d08"]').getByRole('button', { name: 'Сбросить время встречи', exact: true })
+
+
+      21 |  const{d,id,block,summary,dialog,reset,start,end,duration,open,close,done}=await seed(page,'overnight'),before=await d.snapshot();await open();await start.fill('13:');await duration.fill('0');await done.click();await expect(dialog.getByRole('alert')).toBeVisible();await close.click();
+      22 |  let reject=true;await page.route('**/local/editor',async route=>{const body=route.request().postDataJSON();if(reject&&body?.command?.kind==='block.metadata.set'&&body.command.patch?.meetingStart===null){reject=false;expect(body.command.patch).toEqual({meetingStart:null,meetingEnd:null,meetingStartDayOffset:null,meetingEndDayOffset:null});await route.fulfill({status:409,contentType:'application/json',body:JSON.stringify({error:'STALE: повторите сброс'})});}else await route.continue();});
+    > 23 |  await reset.click();await expect(block.locator('.basic-block-metadata > [role=alert]')).toContainText('STALE');await expect(summary).toContainText('23:45');expect(await d.snapshot()).toEqual(before);await open();await expect(start).toHaveValue('13:');await expect(duration).toHaveValue('0');await close.click();await reset.click();await expect(summary).toHaveText('Указать время');await expect(reset).toHaveCount(0);await expect(block.locator('.basic-block-metadata > [role=alert]')).toHaveCount(0);
+         |              ^
+      24 |  const after=await d.snapshot(),saved=after.blocks.find(b=>b.uuid===id)!,old=before.blocks.find(b=>b.uuid===id)!;expect(after.revision).toBe(before.revision+1);expect(saved.metadata).toEqual({kind:'meeting',taskFrom:'2026-10-14',taskTo:'2026-10-16'});for(const key of ['uuid','content','document','parent','page','order']as const)expect(saved[key]).toEqual(old[key]);expect(after.blocks.filter(b=>b.uuid!==id)).toEqual(before.blocks.filter(b=>b.uuid!==id));
+      25 |  await page.reload();await open();await expect(start).toHaveValue('');await expect(end).toHaveValue('');await expect(duration).toHaveValue('30');await expect(dialog.getByRole('alert')).toHaveCount(0);await close.click();await d.legacy({kind:'history.undo'});await expect(summary).toContainText('следующий день');expect((await d.snapshot()).blocks.find(b=>b.uuid===id)?.metadata).toEqual(old.metadata);
+      26 | });
+        at E:\dev\codex\tessera_2\tests\e2e\meeting-time-corrections.spec.ts:23:14
+
+    Error Context: test-results\meeting-time-corrections-M-97c3e-ves-content-dates-tree-undo\error-context.md
+
+    attachment #2: trace (application/zip) ─────────────────────────────────────────────────────────
+    test-results\meeting-time-corrections-M-97c3e-ves-content-dates-tree-undo\trace.zip
+    Usage:
+
+        pnpm exec playwright show-trace test-results\meeting-time-corrections-M-97c3e-ves-content-dates-tree-undo\trace.zip
+
+    ────────────────────────────────────────────────────────────────────────────────────────────────
+
+  4) tests\e2e\meeting-time-corrections.spec.ts:1:55 › MT04 rejected form error stays inside Close/reopen; correction and closed type failure remain recoverable 
+
+    Error: expect(locator).toHaveCount(expected) failed
+
+    Locator:  locator('[data-testid=block-row][data-uuid="8b806c93-ce46-4f17-a716-813cb64c294f"]').locator('.basic-block-metadata > [role=alert]')
+    Expected: 0
+    Received: 1
+    Timeout:  5000ms
+
+    Call log:
+      - Expect "toHaveCount" locator('[data-testid=block-row][data-uuid="8b806c93-ce46-4f17-a716-813cb64c294f"]').locator('.basic-block-metadata > [role=alert]') with timeout 5000ms
+      - waiting for locator('[data-testid=block-row][data-uuid="8b806c93-ce46-4f17-a716-813cb64c294f"]').locator('.basic-block-metadata > [role=alert]')
+        14 × locator resolved to 1 element
+           - unexpected value "1"
+
+
+      26 | });
+      27 | test('MT04 rejected form error stays inside Close/reopen; correction and closed type failure remain recoverable',async({page})=>{
+    > 28 |  const{d,id,block,summary,dialog,start,end,open,close,done}=await seed(page);await d.legacy({kind:'block.metadata.set',uuid:id,patch:{meetingStart:'09:45',meetingEnd:'10:45'}});const before=await d.snapshot();await open();await end.fill('09:00');await done.click();await expect(dialog.getByRole('alert')).toContainText('раньше');expect(await d.snapshot()).toEqual(before);await close.click();await expect(summary).toHaveText('09:45 — 10:45');await expect(block.locator('.basic-block-metadata > [role=alert]')).toHaveCount(0);
+         |                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                               ^
+      29 |  await open();await expect(start).toHaveValue('09:45');await expect(end).toHaveValue('09:00');await expect(dialog.getByRole('alert')).toContainText('раньше');await end.fill('11:00');await expect(dialog.getByRole('alert')).toHaveCount(0);await done.click();await expect(summary).toHaveText('09:45 — 11:00');
+      30 |  let reject=true;await page.route('**/local/editor',async route=>{const body=route.request().postDataJSON();if(reject&&body?.command?.patch?.kind==='note'){reject=false;await route.fulfill({status:409,contentType:'application/json',body:JSON.stringify({error:'STALE: повторите тип'})});}else await route.continue();});const type=block.getByLabel('Тип блока',{exact:true});await type.selectOption('note');await expect(block.locator('.basic-block-metadata > [role=alert]')).toContainText('STALE');await expect(type).toHaveValue('meeting');await type.selectOption('note');await expect(type).toHaveValue('note');await expect(block.locator('.basic-block-metadata > [role=alert]')).toHaveCount(0);
+      31 | });
+        at E:\dev\codex\tessera_2\tests\e2e\meeting-time-corrections.spec.ts:28:511
+
+    Error Context: test-results\meeting-time-corrections-M-a588d--failure-remain-recoverable\error-context.md
+
+    attachment #2: trace (application/zip) ─────────────────────────────────────────────────────────
+    test-results\meeting-time-corrections-M-a588d--failure-remain-recoverable\trace.zip
+    Usage:
+
+        pnpm exec playwright show-trace test-results\meeting-time-corrections-M-a588d--failure-remain-recoverable\trace.zip
+
+    ────────────────────────────────────────────────────────────────────────────────────────────────
+
+  4 failed
+    tests\e2e\meeting-time-corrections.spec.ts:1:55 › MT01 minute-first selects09:30 in range and single event without passive selection 
+    tests\e2e\meeting-time-corrections.spec.ts:1:55 › MT02 saved02:00–02:30 follows05:00 and later arbitrary/overnight start edits 
+    tests\e2e\meeting-time-corrections.spec.ts:1:55 › MT03 footer reset is atomic retryable clears offsets/cache and preserves content dates tree undo 
+    tests\e2e\meeting-time-corrections.spec.ts:1:55 › MT04 rejected form error stays inside Close/reopen; correction and closed type failure remain recoverable 
+[ELIFECYCLE] Command failed with exit code 1.

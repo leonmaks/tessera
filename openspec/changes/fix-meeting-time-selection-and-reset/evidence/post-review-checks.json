@@ -1,0 +1,59 @@
+{
+  "reviewSession": "2026-10-18-/root/time_corrections_post2",
+  "reviewerContext": "fresh-read-only",
+  "preFingerprintCount": 175,
+  "preMismatches": [],
+  "historicalFingerprintCount": 448,
+  "historicalMismatches": [],
+  "preSnapshotCount": 47,
+  "effectiveProductionChanges": [
+    "apps/web/src/basic-block-metadata.tsx",
+    "apps/web/src/meeting-range-draft.ts",
+    "apps/web/src/meeting-time-values.ts",
+    "apps/web/src/style.css"
+  ],
+  "effectiveExistingSourceTestChanges": [
+    "apps/web/src/basic-block-metadata.tsx",
+    "apps/web/src/meeting-range-draft.ts",
+    "apps/web/src/meeting-time-values.ts",
+    "apps/web/src/style.css",
+    "tests/bdd/steps/meeting-time-picker.steps.ts",
+    "tests/bdd/steps/meeting-time-range.steps.ts",
+    "tests/bdd/steps/time-input-24.steps.ts",
+    "tests/e2e/journal-block-types.spec.ts",
+    "tests/e2e/meeting-time-picker.spec.ts",
+    "tests/e2e/meeting-time-range.spec.ts",
+    "tests/e2e/time-input-24.spec.ts",
+    "tests/property/meeting-range-draft.test.ts",
+    "tests/unit/meeting-range-draft.test.ts",
+    "tests/bdd/steps/meeting-popover-interactions.steps.ts"
+  ],
+  "commands": [
+    {
+      "command": "pnpm check:boundaries",
+      "status": "PASS",
+      "exitCode": 0,
+      "output": "Architecture boundaries: OK\n$ node scripts/check-boundaries.mjs\n"
+    },
+    {
+      "command": "pnpm exec openspec validate fix-meeting-time-selection-and-reset --strict",
+      "status": "PASS",
+      "exitCode": 0,
+      "output": "Change 'fix-meeting-time-selection-and-reset' is valid\n"
+    },
+    {
+      "command": "pnpm check:phase-gate",
+      "status": "PASS",
+      "exitCode": 0,
+      "output": "MODEL_RECOMMENDATION: implementation=GPT-6 (Codex, frontier model family); test/fix=GPT-6 (Codex, frontier model family); review=GPT-6 (Codex, fresh read-only frontier model family)\nGATE_STATUS: PASS\n$ node scripts/phase-quality-gate.mjs --audit\n"
+    },
+    {
+      "command": "git -c core.fsmonitor=false -c core.longpaths=true diff --check",
+      "status": "PASS",
+      "exitCode": 0,
+      "output": "warning: in the working copy of 'apps/web/src/basic-block-metadata.tsx', LF will be replaced by CRLF the next time Git touches it\nwarning: in the working copy of 'apps/web/src/event-card.tsx', LF will be replaced by CRLF the next time Git touches it\nwarning: in the working copy of 'docs/phase-control/CURRENT_PHASE.md', LF will be replaced by CRLF the next time Git touches it\nwarning: in the working copy of 'packages/domain/src/journal-block-metadata.ts', LF will be replaced by CRLF the next time Git touches it\nwarning: in the working copy of 'tests/e2e/journal-block-types.spec.ts', LF will be replaced by CRLF the next time Git touches it\n"
+    }
+  ],
+  "configuredGitInventory": " M apps/web/src/basic-block-metadata.tsx\n M apps/web/src/event-card.tsx\n M apps/web/src/style.css\n M docs/phase-control/CURRENT_PHASE.md\n M packages/domain/src/journal-block-metadata.ts\n M tests/e2e/journal-block-types.spec.ts\n?? apps/web/src/lazy-meeting-time.tsx\n?? apps/web/src/meeting-range-draft.ts\n?? apps/web/src/meeting-time-loader.ts\n?? apps/web/src/meeting-time-picker.tsx\n?? apps/web/src/meeting-time-values.ts\n?? apps/web/src/popover-position.ts\n?? apps/web/src/time-input-24.tsx\n?? openspec/changes/add-lazy-antd-meeting-time-picker/\n?? openspec/changes/fix-meeting-popover-interactions/\n?? openspec/changes/fix-meeting-time-selection-and-reset/\n?? openspec/changes/refine-meeting-time-range/\n?? openspec/changes/replace-antd-meeting-time-picker/\n?? openspec/changes/use-24-hour-time-inputs/\n?? tests/bdd/features/meeting-popover-interactions.feature\n?? tests/bdd/features/meeting-time-corrections.feature\n?? tests/bdd/features/meeting-time-picker.feature\n?? tests/bdd/features/meeting-time-range.feature\n?? tests/bdd/features/time-input-24.feature\n?? tests/bdd/steps/meeting-popover-interactions.steps.ts\n?? tests/bdd/steps/meeting-time-corrections.steps.ts\n?? tests/bdd/steps/meeting-time-picker.steps.ts\n?? tests/bdd/steps/meeting-time-range.steps.ts\n?? tests/bdd/steps/time-input-24.steps.ts\n?? tests/e2e/meeting-popover-interactions.spec.ts\n?? tests/e2e/meeting-time-corrections.spec.ts\n?? tests/e2e/meeting-time-picker.spec.ts\n?? tests/e2e/meeting-time-range.spec.ts\n?? tests/e2e/time-input-24.spec.ts\n?? tests/property/journal-block-overnight.test.ts\n?? tests/property/meeting-range-draft.test.ts\n?? tests/property/meeting-time-corrections.test.ts\n?? tests/property/meeting-time-values.test.ts\n?? tests/property/time-input-24.test.ts\n?? tests/unit/journal-block-overnight.test.ts\n?? tests/unit/lazy-meeting-time.test.tsx\n?? tests/unit/meeting-popover-interactions.test.tsx\n?? tests/unit/meeting-range-draft.test.ts\n?? tests/unit/meeting-time-corrections.test.tsx\n?? tests/unit/meeting-time-loader.test.ts\n?? tests/unit/meeting-time-values.test.ts\n?? tests/unit/popover-position.test.ts\n?? tests/unit/time-input-24.test.tsx\n",
+  "findings": []
+}

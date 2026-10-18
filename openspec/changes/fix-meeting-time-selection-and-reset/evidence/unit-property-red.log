@@ -1,0 +1,129 @@
+$ node --require ./scripts/windows-user-info-shim.cjs ./node_modules/vitest/vitest.mjs run tests/unit/meeting-time-corrections.test.tsx tests/property/meeting-time-corrections.test.ts
+
+ RUN  v5.0.4 E:/dev/codex/tessera_2
+
+ ❯ tests/property/meeting-time-corrections.test.ts (2 tests | 2 failed) 18ms
+   × MT02 arbitrary saved valid end is shifted with the start and keeps exact elapsed duration 16ms
+   × MT01 every minute-first activation retains09 and a canonical clock 1ms
+ ❯ tests/unit/meeting-time-corrections.test.tsx (3 tests | 3 failed) 33ms
+   × MT01 minute-first uses09 while a valid hour remains literal 9ms
+   × MT02 saved end follows an explicit start including zero-duration and overnight 6ms
+   × MT03 saved meeting exposes a reset cross, empty meeting and task do not 17ms
+
+⎯⎯⎯⎯⎯⎯⎯ Failed Tests 5 ⎯⎯⎯⎯⎯⎯⎯
+
+ FAIL  tests/property/meeting-time-corrections.test.ts > MT02 arbitrary saved valid end is shifted with the start and keeps exact elapsed duration
+Error: Property failed after 1 tests
+{ seed: 20261018, path: "0:0:0:0", endOnFailure: true }
+Counterexample: [0,0,0]
+Shrunk 3 time(s)
+
+Hint: Enable verbose mode in order to have the list of all failing values encountered during the run
+ ❯ buildError node_modules/.pnpm/fast-check@4.10.2/node_modules/fast-check/lib/fast-check.js:2469:16
+ ❯ throwIfFailed node_modules/.pnpm/fast-check@4.10.2/node_modules/fast-check/lib/fast-check.js:2476:8
+ ❯ reportRunDetails node_modules/.pnpm/fast-check@4.10.2/node_modules/fast-check/lib/fast-check.js:2492:14
+ ❯ Module.assert node_modules/.pnpm/fast-check@4.10.2/node_modules/fast-check/lib/fast-check.js:2662:7
+ ❯ tests/property/meeting-time-corrections.test.ts:7:5
+      5| const minutes=(s:string)=>Number(s.slice(0,2))*60+Number(s.slice(3));
+      6| it('MT02 arbitrary saved valid end is shifted with the start and keeps…
+      7|  fc.assert(fc.property(fc.integer({min:0,max:1439}),fc.integer({min:0,…
+       |     ^
+      8|   const total=oldStart+duration,d=editMeetingTime(createMeetingRange(c…
+      9|   expect(d.start.text).toBe(clock(newStart));expect(minutes(d.end.text…
+
+Caused by: AssertionError: expected 'manual' to be 'auto' // Object.is equality
+
+Expected: "auto"
+Received: "manual"
+
+ ❯ tests/property/meeting-time-corrections.test.ts:9:140
+ ❯ Property.predicate node_modules/.pnpm/fast-check@4.10.2/node_modules/fast-check/lib/fast-check.js:1355:99
+ ❯ Property.run node_modules/.pnpm/fast-check@4.10.2/node_modules/fast-check/lib/fast-check.js:1324:24
+ ❯ propertyExecution node_modules/.pnpm/fast-check@4.10.2/node_modules/fast-check/lib/fast-check.js:2549:23
+ ❯ run node_modules/.pnpm/fast-check@4.10.2/node_modules/fast-check/lib/fast-check.js:2639:91
+ ❯ runIt node_modules/.pnpm/fast-check@4.10.2/node_modules/fast-check/lib/fast-check.js:2542:15
+ ❯ check node_modules/.pnpm/fast-check@4.10.2/node_modules/fast-check/lib/fast-check.js:2655:14
+ ❯ Module.assert node_modules/.pnpm/fast-check@4.10.2/node_modules/fast-check/lib/fast-check.js:2660:14
+ ❯ tests/property/meeting-time-corrections.test.ts:7:5
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/5]⎯
+
+ FAIL  tests/property/meeting-time-corrections.test.ts > MT01 every minute-first activation retains09 and a canonical clock
+AssertionError: expected '00:00' to be '09:00' // Object.is equality
+
+Expected: "09:00"
+Received: "00:00"
+
+ ❯ tests/property/meeting-time-corrections.test.ts:13:61
+     11| });
+     12| it('MT01 every minute-first activation retains09 and a canonical clock…
+     13|  for(let m=0;m<60;m++)expect(chooseTimePart('','minute',m)).toBe(`09:$…
+       |                                                             ^
+     14| });
+     15|
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[2/5]⎯
+
+ FAIL  tests/unit/meeting-time-corrections.test.tsx > MT01 minute-first uses09 while a valid hour remains literal
+AssertionError: expected '00:30' to be '09:30' // Object.is equality
+
+Expected: "09:30"
+Received: "00:30"
+
+ ❯ tests/unit/meeting-time-corrections.test.tsx:6:41
+      4| import {createMeetingRange,editMeetingTime} from '../../apps/web/src/m…
+      5| it('MT01 minute-first uses09 while a valid hour remains literal',()=>{
+      6|  expect(chooseTimePart('','minute',30)).toBe('09:30');expect(chooseTim…
+       |                                         ^
+      7| });
+      8| it('MT02 saved end follows an explicit start including zero-duration a…
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[3/5]⎯
+
+ FAIL  tests/unit/meeting-time-corrections.test.tsx > MT02 saved end follows an explicit start including zero-duration and overnight
+AssertionError: expected { text: '02:30', dayOffset: +0, …(1) } to match object { text: '05:30', dayOffset: +0, …(1) }
+
+- Expected
++ Received
+
+  {
+    "dayOffset": 0,
+-   "source": "auto",
+-   "text": "05:30",
++   "source": "manual",
++   "text": "02:30",
+  }
+
+ ❯ tests/unit/meeting-time-corrections.test.tsx:9:77
+      7| });
+      8| it('MT02 saved end follows an explicit start including zero-duration a…
+      9|  expect(editMeetingTime(createMeetingRange('02:00','02:30'),0,'05:00')…
+       |                                                                             ^
+     10|  expect(editMeetingTime(createMeetingRange('09:00','09:00'),0,'10:00')…
+     11|  expect(editMeetingTime(createMeetingRange('02:00','02:30'),0,'23:45')…
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[4/5]⎯
+
+ FAIL  tests/unit/meeting-time-corrections.test.tsx > MT03 saved meeting exposes a reset cross, empty meeting and task do not
+AssertionError: expected '<div class="basic-block-metadata"><se…' to contain 'aria-label="Сбросить время встречи"'
+
+Expected: "aria-label="Сбросить время встречи""
+Received: "<div class="basic-block-metadata"><select aria-label="Тип блока"><option value="note">Заметка</option><option value="meeting" selected="">Встреча</option><option value="task">Задача</option></select><button type="button" class="basic-metadata-summary" aria-label="Время встречи" aria-expanded="false">09:45 — …</button><div popover="manual" role="dialog" aria-label="Время встречи" class="basic-metadata-popover"><div class="basic-metadata-heading" title="Перетащите, чтобы переместить окно">Время встречи</div><div class="tessera-time-control"><label>Начало<input aria-label="Начало" type="text" inputMode="numeric" placeholder="ЧЧ:ММ" maxLength="5" pattern="([01][0-9]|2[0-3]):[0-5][0-9]" title="Время в формате ЧЧ:ММ (00:00–23:59)" aria-invalid="false" value=""/></label><label>Завершение<input aria-label="Завершение" type="text" inputMode="numeric" placeholder="ЧЧ:ММ" maxLength="5" pattern="([01][0-9]|2[0-3]):[0-5][0-9]" title="Время в формате ЧЧ:ММ (00:00–23:59)" aria-invalid="false" value=""/></label></div><div class="basic-metadata-footer"><button type="button" class="basic-metadata-close">Закрыть</button><div class="basic-duration"><label><span class="basic-duration-input"><input type="number" aria-label="Длительность" min="1" max="1439" step="1" value="30"/><span>мин</span><button type="button" aria-label="Выбрать длительность" aria-haspopup="listbox" aria-expanded="false"><svg aria-hidden="true" focusable="false" version="1.1" viewBox="0 0 192 512" fill="currentColor" width="8" height="8" class="h-4 w-4 directional-arrow" data-direction="down" style="display:inline-block;margin-left:2px;flex-shrink:0;transform:rotate(90deg)"><path d="M0 384.662V127.338c0-17.818 21.543-26.741 34.142-14.142l128.662 128.662c7.81 7.81 7.81 20.474 0 28.284L34.142 398.804C21.543 411.404 0 402.48 0 384.662z" fill-rule="evenodd"></path></svg></button></span></label></div><button type="button" class="basic-metadata-done">Готово</button></div></div></div>"
+
+ ❯ tests/unit/meeting-time-corrections.test.tsx:16:56
+     14| it('MT03 saved meeting exposes a reset cross, empty meeting and task d…
+     15|  const render=(value:Parameters<typeof BasicBlockMetadata>[0]['value']…
+     16|  expect(render({kind:'meeting',meetingStart:'09:45'})).toContain('aria…
+       |                                                        ^
+     17|  expect(render({kind:'meeting'})).not.toContain('aria-label="Сбросить …
+     18| });
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[5/5]⎯
+
+
+ Test Files  2 failed (2)
+      Tests  5 failed (5)
+   Start at  13:07:11
+   Duration  704ms (import 52%, transform 37%, tests 9%, worker 3%)
+
+[ELIFECYCLE] Test failed. See above for more details.

@@ -1,0 +1,40 @@
+$ node --require ./scripts/windows-user-info-shim.cjs ./node_modules/vitest/vitest.mjs run tests/unit/meeting-time-values.test.ts tests/property/meeting-time-values.test.ts
+
+ RUN  v5.0.4 E:/dev/codex/tessera_2
+
+ ❯ tests/unit/meeting-time-values.test.ts (0 test)
+ ❯ tests/property/meeting-time-values.test.ts (0 test)
+
+⎯⎯⎯⎯⎯⎯ Failed Suites 2 ⎯⎯⎯⎯⎯⎯⎯
+
+ FAIL  tests/property/meeting-time-values.test.ts [ tests/property/meeting-time-values.test.ts ]
+Error: Cannot find module '../../apps/web/src/meeting-time-values.js' imported from E:/dev/codex/tessera_2/tests/property/meeting-time-values.test.ts
+ ❯ tests/property/meeting-time-values.test.ts:3:1
+      1| import {expect,it} from 'vitest';
+      2| import fc from 'fast-check';
+      3| import {chooseTimePart} from '../../apps/web/src/meeting-time-values.j…
+       | ^
+      4| import {isOptionalTime24} from '../../apps/web/src/time-input-24.js';
+      5| const pad=(value:number)=>String(value).padStart(2,'0');
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/2]⎯
+
+ FAIL  tests/unit/meeting-time-values.test.ts [ tests/unit/meeting-time-values.test.ts ]
+Error: Cannot find module '../../apps/web/src/meeting-time-values.js' imported from E:/dev/codex/tessera_2/tests/unit/meeting-time-values.test.ts
+ ❯ tests/unit/meeting-time-values.test.ts:3:1
+      1| import {expect,it} from 'vitest';
+      2| import {readFileSync} from 'node:fs';
+      3| import {chooseTimePart,timePart} from '../../apps/web/src/meeting-time…
+       | ^
+      4| it('selects only the requested part and keeps a valid companion includ…
+      5|  expect(chooseTimePart('13:05','hour',23)).toBe('23:05');expect(choose…
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[2/2]⎯
+
+
+ Test Files  2 failed (2)
+      Tests  no tests
+   Start at  02:26:27
+   Duration  277ms (worker 96%, environment 4%)
+
+[ELIFECYCLE] Test failed. See above for more details.

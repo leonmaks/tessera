@@ -1,0 +1,68 @@
+$ node --require ./scripts/windows-user-info-shim.cjs ./node_modules/@playwright/test/cli.js test tests/e2e/meeting-popover-interactions.spec.ts --retries=0
+(!) Your Vite config uses features that are unsupported by `configLoader: 'native'`, which is planned to become the default in a future major version of Vite:
+  - import "./scripts/editor-host" without a file extension (../../vite.config.ts:3:28). Add the file extension
+Set `VITE_CONFIG_NATIVE_IGNORE_WARNING=true` to suppress this warning.
+
+Running 4 tests using 1 worker
+
+(node:20832) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+(Use `node --trace-warnings ...` to show where the warning was created)
+10:40:17 [vite] (client) [Unhandled error] NotFoundError: Failed to execute 'setPointerCapture' on 'Element': No active pointer with the given id is found.
+ > onPointerDown src/basic-block-metadata.tsx:97:33
+    95 |      const rect=popup.getBoundingClientRect(),zoom=Number.parseFloat(getComputedStyle(document.documentElement).zoom)||1;
+    96 |      if(popup.scrollHeight>popup.clientHeight&&event.clientX>=rect.left+(popup.clientLeft+popup.clientWidth)*zoom)return;
+    97 |      event.preventDefault();popup.setPointerCapture(event.pointerId);drag.current={pointerId:event.pointerId,x:event.c...
+       |                                   ^
+    98 |     }} onPointerMove={event=>{const d=drag.current;if(!d||d.pointerId!==event.pointerId)return;manualPosition.current=...
+    99 |      <div className="basic-metadata-heading" title="Перетащите, чтобы переместить окно">{meeting?'Время встречи':'Даты...
+ > executeDispatch ../../node_modules/.pnpm/react-dom@19.3.0_react@19.3.0/node_modules/react-dom/cjs/react-dom-client.development.js:20804:8
+ > runWithFiberInDEV ../../node_modules/.pnpm/react-dom@19.3.0_react@19.3.0/node_modules/react-dom/cjs/react-dom-client.development.js:1045:29
+ > processDispatchQueue ../../node_modules/.pnpm/react-dom@19.3.0_react@19.3.0/node_modules/react-dom/cjs/react-dom-client.development.js:20854:18
+ > ../../node_modules/.pnpm/react-dom@19.3.0_react@19.3.0/node_modules/react-dom/cjs/react-dom-client.development.js:21423:8
+ > batchedUpdates$1 ../../node_modules/.pnpm/react-dom@19.3.0_react@19.3.0/node_modules/react-dom/cjs/react-dom-client.development.js:3437:39
+ > dispatchEventForPluginEventSystem ../../node_modules/.pnpm/react-dom@19.3.0_react@19.3.0/node_modules/react-dom/cjs/react-dom-client.development.js:21008:6
+ > dispatchEvent ../../node_modules/.pnpm/react-dom@19.3.0_react@19.3.0/node_modules/react-dom/cjs/react-dom-client.development.js:26142:10
+ > dispatchDiscreteEvent ../../node_modules/.pnpm/react-dom@19.3.0_react@19.3.0/node_modules/react-dom/cjs/react-dom-client.development.js:26110:10
+
+  ok 1 tests\e2e\meeting-popover-interactions.spec.ts:1:68 › MP01 all four outer padding sides drag without changing the draft or graph (2.9s)
+  ok 2 tests\e2e\meeting-popover-interactions.spec.ts:1:68 › MP02 Close retains invalid raw draft separately by kind and block without saving (4.4s)
+  x  3 tests\e2e\meeting-popover-interactions.spec.ts:1:68 › MP03 duration is an upward overlay with no geometry jump and independent dismissal (2.4s)
+(node:11252) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+(Use `node --trace-warnings ...` to show where the warning was created)
+  ok 4 tests\e2e\meeting-popover-interactions.spec.ts:1:68 › MP04 cached range and single popup reopening positions08 with visible cursor09 and no assigned value (3.9s)
+
+
+  1) tests\e2e\meeting-popover-interactions.spec.ts:1:68 › MP03 duration is an upward overlay with no geometry jump and independent dismissal 
+
+    Error: expect(received).toBeCloseTo(expected, precision)
+
+    Expected: 0
+    Received: -4
+
+    Expected precision:    0
+    Expected difference: < 0.5
+    Received difference:   4
+
+      33 |  await list.getByRole('option',{name:'30',exact:true}).focus();await page.keyboard.press('Escape');await expect(list).not.toBeVisible();await expect(dialog).toBeVisible();await expect(toggle).toBeFocused();expect(await Promise.all([dialog,footer,fields,duration].map(box))).toEqual(stable);
+      34 |  await toggle.press('ArrowDown');await expect(list).toBeVisible();await page.keyboard.press('End');await page.keyboard.press('Enter');await expect(duration).toHaveValue('120');expect(await Promise.all([dialog,footer,fields,duration].map(box))).toEqual(stable);
+    > 35 |  const p=await box(dialog);await page.mouse.move(p.x+4,p.y+4);await page.mouse.down();await page.mouse.move(p.x+64,p.y+4,{steps:5});await page.mouse.up();await toggle.click();expect((await box(list)).x-(await box(duration)).x).toBeCloseTo(0,0);await duration.click();await expect(list).not.toBeVisible();await expect(dialog).toBeVisible();
+         |                                                                                                                                                                                                                                    ^
+      36 |  for(const [width,height,zoom] of [[320,800,1.1],[520,420,1.4]]){await page.setViewportSize({width:width!,height:height!});await page.evaluate(z=>{document.documentElement.style.zoom=String(z);},zoom);await toggle.scrollIntoViewIfNeeded();const parent=await box(dialog);await toggle.click();await expect(list).toBeVisible();const bounds=await box(list);expect(bounds.x).toBeGreaterThanOrEqual(0);expect(bounds.y).toBeGreaterThanOrEqual(0);expect(bounds.x+bounds.width).toBeLessThanOrEqual(width!+1);expect(bounds.y+bounds.height).toBeLessThanOrEqual(height!+1);expect(await box(dialog)).toEqual(parent);await dialog.getByRole('button',{name:'Закрыть',exact:true}).click();await expect(list).not.toBeVisible();await expect(dialog).not.toBeVisible();await page.setViewportSize({width:1400,height:1000});await page.evaluate(()=>{document.documentElement.style.zoom='1';});await summary.click();}
+      37 |  expect(await d.snapshot()).toEqual(before);
+      38 | });
+        at E:\dev\codex\tessera_2\tests\e2e\meeting-popover-interactions.spec.ts:35:228
+
+    Error Context: test-results\meeting-popover-interactio-4ea87-p-and-independent-dismissal\error-context.md
+
+    attachment #2: trace (application/zip) ─────────────────────────────────────────────────────────
+    test-results\meeting-popover-interactio-4ea87-p-and-independent-dismissal\trace.zip
+    Usage:
+
+        pnpm exec playwright show-trace test-results\meeting-popover-interactio-4ea87-p-and-independent-dismissal\trace.zip
+
+    ────────────────────────────────────────────────────────────────────────────────────────────────
+
+  1 failed
+    tests\e2e\meeting-popover-interactions.spec.ts:1:68 › MP03 duration is an upward overlay with no geometry jump and independent dismissal 
+  3 passed (17.6s)
+[ELIFECYCLE] Command failed with exit code 1.

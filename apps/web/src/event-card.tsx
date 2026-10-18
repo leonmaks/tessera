@@ -3,11 +3,19 @@ import type { ReactNode } from 'react';
 import type { EventMetadata, ProjectNode } from './project-provider.js';
 import type { SemanticAction } from './project-tree.js';
 import { UniversalField } from './universal-field.js';
+import { isOptionalTime24, TIME_24_HINT } from './time-input-24.js';
+import { LazyMeetingTime } from './lazy-meeting-time.js';
 
 function TextValue({ label, value, type='text', save }: { label:string; value:string; type?:string; save(value:string):void }) {
   const [draft,setDraft]=useState(value);const [dirty,setDirty]=useState(false);
+  const [timeActive,setTimeActive]=useState(false);
   useEffect(()=>{if(value===draft)setDirty(false);else if(!dirty)setDraft(value);},[value,dirty,draft]);
-  return <label>{label}<input aria-label={label} type={type} value={draft} maxLength={type==='text'?250:undefined} onChange={e=>{setDirty(true);setDraft(e.target.value);save(e.target.value);}} onBlur={()=>{if(draft===value)setDirty(false);}} onKeyDown={e=>{if(e.key==='Enter')e.currentTarget.blur();}}/></label>;
+  const time=type==='time';
+  const props={ 'aria-label':label, value:draft,
+    onChange:(e:React.ChangeEvent<HTMLInputElement>)=>{setDirty(true);setDraft(e.target.value);if(!time||isOptionalTime24(e.target.value))save(e.target.value);},
+    onBlur:()=>{if(draft===value)setDirty(false);},onKeyDown:(e:React.KeyboardEvent<HTMLInputElement>)=>{if(e.key==='Enter')e.currentTarget.blur();} };
+  if(time)return <div className="event-time-field"><span>{label}</span><LazyMeetingTime single label={label} active={timeActive} onActivate={()=>setTimeActive(true)} value={[draft,'']} onBlur={props.onBlur} onChange={(_index,text)=>{setDirty(true);setDraft(text);if(isOptionalTime24(text))save(text);}}/>{!isOptionalTime24(draft)&&<span role="alert">{TIME_24_HINT}</span>}</div>;
+  return <label>{label}<input {...props} type={type} maxLength={type==='text'?250:undefined}/></label>;
 }
 export function EventCard({ event, nodes, pages, semantic, renderField, expanded, disclose, provisional, dismiss }: {
   event: EventMetadata; nodes: readonly ProjectNode[]; pages: readonly {uuid:string;content:string}[];

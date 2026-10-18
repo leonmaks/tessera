@@ -9,16 +9,19 @@ const calendarDate=z.string().refine(value=>{
 },'Неверная календарная дата');
 const localTime=z.string().regex(/^([01]\d|2[0-3]):[0-5]\d$/,'Время должно быть в формате ЧЧ:ММ');
 const kind=z.enum(['note','meeting','task']);
-export const journalBlockMetadataSchema=z.strictObject({kind,meetingStart:localTime.optional(),meetingEnd:localTime.optional(),taskFrom:calendarDate.optional(),taskTo:calendarDate.optional()}).superRefine((value,ctx)=>{
- if(value.meetingStart&&value.meetingEnd&&value.meetingEnd<value.meetingStart)ctx.addIssue({code:'custom',message:'Время завершения раньше начала',path:['meetingEnd']});
+const dayOffset=z.number().int().min(-1).max(1);
+const clockMinutes=(time:string)=>Number(time.slice(0,2))*60+Number(time.slice(3));
+export const journalBlockMetadataSchema=z.strictObject({kind,meetingStart:localTime.optional(),meetingEnd:localTime.optional(),meetingStartDayOffset:dayOffset.optional(),meetingEndDayOffset:dayOffset.optional(),taskFrom:calendarDate.optional(),taskTo:calendarDate.optional()}).superRefine((value,ctx)=>{
+ for(const [time,offset]of [['meetingStart','meetingStartDayOffset'],['meetingEnd','meetingEndDayOffset']]as const)if(value[offset]&&!value[time])ctx.addIssue({code:'custom',message:'Смещение дня требует времени',path:[offset]});
+ if(value.meetingStart&&value.meetingEnd){const duration=clockMinutes(value.meetingEnd)+(value.meetingEndDayOffset??0)*1440-clockMinutes(value.meetingStart)-(value.meetingStartDayOffset??0)*1440;if(duration<0)ctx.addIssue({code:'custom',message:'Время завершения раньше начала',path:['meetingEnd']});if(duration>=1440)ctx.addIssue({code:'custom',message:'Длительность встречи должна быть меньше суток',path:['meetingEnd']});}
  if(value.taskFrom&&value.taskTo&&value.taskTo<value.taskFrom)ctx.addIssue({code:'custom',message:'Дата «по» раньше даты «с»',path:['taskTo']});
 });
-export const journalBlockMetadataPatchSchema=z.strictObject({kind:kind.optional(),meetingStart:localTime.nullable().optional(),meetingEnd:localTime.nullable().optional(),taskFrom:calendarDate.nullable().optional(),taskTo:calendarDate.nullable().optional()}).refine(value=>Object.values(value).some(v=>v!==undefined),'Пустое изменение атрибутов');
+export const journalBlockMetadataPatchSchema=z.strictObject({kind:kind.optional(),meetingStart:localTime.nullable().optional(),meetingEnd:localTime.nullable().optional(),meetingStartDayOffset:dayOffset.nullable().optional(),meetingEndDayOffset:dayOffset.nullable().optional(),taskFrom:calendarDate.nullable().optional(),taskTo:calendarDate.nullable().optional()}).refine(value=>Object.values(value).some(v=>v!==undefined),'Пустое изменение атрибутов');
 export type JournalBlockMetadata=z.infer<typeof journalBlockMetadataSchema>;
 export type JournalBlockMetadataPatch=z.infer<typeof journalBlockMetadataPatchSchema>;
 const binding=(n:number)=>asUUID(`23000000-0000-4000-8000-${String(n).padStart(12,'0')}`);
-export const journalBlockMetadataRegistry=Object.freeze({kind:binding(1),meetingStart:binding(2),meetingEnd:binding(3),taskFrom:binding(4),taskTo:binding(5)});
-const definitions=[['kind','Tessera Block Kind','text'],['meetingStart','Tessera Block Meeting Start','text'],['meetingEnd','Tessera Block Meeting End','text'],['taskFrom','Tessera Block Task From','date'],['taskTo','Tessera Block Task To','date']] as const;
+export const journalBlockMetadataRegistry=Object.freeze({kind:binding(1),meetingStart:binding(2),meetingEnd:binding(3),taskFrom:binding(4),taskTo:binding(5),meetingStartDayOffset:binding(6),meetingEndDayOffset:binding(7)});
+const definitions=[['kind','Tessera Block Kind','text'],['meetingStart','Tessera Block Meeting Start','text'],['meetingEnd','Tessera Block Meeting End','text'],['taskFrom','Tessera Block Task From','date'],['taskTo','Tessera Block Task To','date'],['meetingStartDayOffset','Tessera Block Meeting Start Day Offset','number'],['meetingEndDayOffset','Tessera Block Meeting End Day Offset','number']] as const;
 type Attributes=Readonly<Record<string,readonly GraphValue[]>>;
 export const journalBlockMetadataAttribute=(key:keyof typeof journalBlockMetadataRegistry)=>`:property/value/${journalBlockMetadataRegistry[key]}`;
 export function readJournalBlockMetadata(attributes:Attributes):JournalBlockMetadata|undefined{

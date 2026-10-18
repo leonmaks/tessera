@@ -1,0 +1,52 @@
+$ node --require ./scripts/windows-user-info-shim.cjs ./node_modules/vitest/vitest.mjs run tests/unit/meeting-popover-interactions.test.tsx
+
+ RUN  v5.0.4 E:/dev/codex/tessera_2
+
+ ❯ tests/unit/meeting-popover-interactions.test.tsx (2 tests | 2 failed) 45ms
+   × MP02 exposes non-saving Close and an accessible duration without a visible caption 34ms
+   × MP04 empty hours have a visible navigation cursor09 without selecting a time 7ms
+
+⎯⎯⎯⎯⎯⎯⎯ Failed Tests 2 ⎯⎯⎯⎯⎯⎯⎯
+
+ FAIL  tests/unit/meeting-popover-interactions.test.tsx > MP02 exposes non-saving Close and an accessible duration without a visible caption
+AssertionError: expected '<div class="basic-block-metadata"><se…' to contain '>Закрыть</button>'
+
+Expected: ">Закрыть</button>"
+Received: "<div class="basic-block-metadata"><select aria-label="Тип блока"><option value="note">Заметка</option><option value="meeting" selected="">Встреча</option><option value="task">Задача</option></select><button type="button" class="basic-metadata-summary" aria-label="Время встречи" aria-expanded="false">Указать время</button><div popover="manual" role="dialog" aria-label="Время встречи" class="basic-metadata-popover"><div class="basic-metadata-heading" title="Перетащите, чтобы переместить окно">Время встречи</div><div class="tessera-time-control"><label>Начало<input aria-label="Начало" type="text" inputMode="numeric" placeholder="ЧЧ:ММ" maxLength="5" pattern="([01][0-9]|2[0-3]):[0-5][0-9]" title="Время в формате ЧЧ:ММ (00:00–23:59)" aria-invalid="false" value=""/></label><label>Завершение<input aria-label="Завершение" type="text" inputMode="numeric" placeholder="ЧЧ:ММ" maxLength="5" pattern="([01][0-9]|2[0-3]):[0-5][0-9]" title="Время в формате ЧЧ:ММ (00:00–23:59)" aria-invalid="false" value=""/></label></div><div class="basic-metadata-footer"><div class="basic-duration"><label>Длительность<span class="basic-duration-input"><input type="number" aria-label="Длительность" min="1" max="1439" step="1" value="30"/><span>мин</span><button type="button" aria-label="Выбрать длительность" aria-haspopup="listbox" aria-expanded="false"><svg aria-hidden="true" focusable="false" version="1.1" viewBox="0 0 192 512" fill="currentColor" width="8" height="8" class="h-4 w-4 directional-arrow" data-direction="down" style="display:inline-block;margin-left:2px;flex-shrink:0;transform:rotate(90deg)"><path d="M0 384.662V127.338c0-17.818 21.543-26.741 34.142-14.142l128.662 128.662c7.81 7.81 7.81 20.474 0 28.284L34.142 398.804C21.543 411.404 0 402.48 0 384.662z" fill-rule="evenodd"></path></svg></button></span></label></div><button type="button" class="basic-metadata-done">Готово</button></div></div></div>"
+
+ ❯ tests/unit/meeting-popover-interactions.test.tsx:7:15
+      5| it('MP02 exposes non-saving Close and an accessible duration without a…
+      6|  const html=renderToStaticMarkup(<BasicBlockMetadata value={{kind:'mee…
+      7|  expect(html).toContain('>Закрыть</button>');expect(html).toContain('a…
+       |               ^
+      8| });
+      9| it('MP04 empty hours have a visible navigation cursor09 without select…
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/2]⎯
+
+ FAIL  tests/unit/meeting-popover-interactions.test.tsx > MP04 empty hours have a visible navigation cursor09 without selecting a time
+AssertionError: expected '<div class="tessera-time-picker" data…' to match /aria-selected="false"[^>]*data…/button>
+
+- Expected:
+/aria-selected="false"[^>]*data-value="9"[^>]*data-cursor="true"[^>]*>09<\/button>/
+
++ Received:
+"<div class=\"tessera-time-picker\" data-single=\"false\"><div class=\"tessera-time-fields\"><label class=\"tessera-time-field\" data-active=\"true\"><span class=\"tessera-time-label\">Начало</span><span class=\"tessera-time-input-wrap\"><input class=\"tessera-time-input\" aria-label=\"Начало\" type=\"text\" inputMode=\"numeric\" placeholder=\"ЧЧ:ММ\" maxLength=\"5\" pattern=\"([01][0-9]|2[0-3]):[0-5][0-9]\" title=\"Время в формате ЧЧ:ММ (00:00–23:59)\" aria-invalid=\"false\" value=\"\"/></span></label><span class=\"tessera-time-separator\"><svg aria-hidden=\"true\" focusable=\"false\" version=\"1.1\" viewBox=\"0 0 192 512\" fill=\"currentColor\" width=\"10\" height=\"10\" class=\"h-4 w-4 directional-arrow\" data-direction=\"right\" style=\"display:inline-block;margin-left:2px;flex-shrink:0;transform:rotate(0deg)\"><path d=\"M0 384.662V127.338c0-17.818 21.543-26.741 34.142-14.142l128.662 128.662c7.81 7.81 7.81 20.474 0 28.284L34.142 398.804C21.543 411.404 0 402.48 0 384.662z\" fill-rule=\"evenodd\"></path></svg></span><label class=\"tessera-time-field\" data-active=\"false\"><span class=\"tessera-time-label\">Завершение</span><span class=\"tessera-time-input-wrap\"><input class=\"tessera-time-input\" aria-label=\"Завершение\" type=\"text\" inputMode=\"numeric\" placeholder=\"ЧЧ:ММ\" maxLength=\"5\" pattern=\"([01][0-9]|2[0-3]):[0-5][0-9]\" title=\"Время в формате ЧЧ:ММ (00:00–23:59)\" aria-invalid=\"false\" value=\"\"/></span></label></div><div class=\"tessera-time-popup\"><div class=\"tessera-time-columns\"><section class=\"tessera-time-column\"><div id=\"_R_6_\" class=\"tessera-time-column-label\">Часы</div><div class=\"tessera-time-options\" data-type=\"hour\" role=\"listbox\" aria-label=\"Часы начала\" aria-disabled=\"false\"><button type=\"button\" role=\"option\" aria-selected=\"false\" class=\"tessera-time-option\" data-value=\"0\" tabindex=\"-1\">00</button><button type=\"button\" role=\"option\" aria-selected=\"false\" class=\"tessera-time-option\" data-value=\"1\" tabindex=\"-1\">01</button><button type=\"button\" role=\"option\" aria-selected=\"false\" class=\"tessera-time-option\" data-value=\"2\" tabindex=\"-1\">02</button><button type=\"button\" role=\"option\" aria-selected=\"false\" class=\"tessera-time-option\" data-value=\"3\" tabindex=\"-1\">03</button><button type=\"button\" role=\"option\" aria-selected=\"false\" class=\"tessera-time-option\" data-value=\"4\" tabindex=\"-1\">04</button><button type=\"button\" role=\"option\" aria-selected=\"false\" class=\"tessera-time-option\" data-value=\"5\" tabindex=\"-1\">05</button><button type=\"button\" role=\"option\" aria-selected=\"false\" class=\"tessera-time-option\" data-value=\"6\" tabindex=\"-1\">06</button><button type=\"button\" role=\"option\" aria-selected=\"false\" class=\"tessera-time-option\" data-value=\"7\" tabindex=\"-1\">07</button><button type=\"button\" role=\"option\" aria-selected=\"false\" class=\"tessera-time-option\" data-value=\"8\" tabindex=\"-1\">08</button><button type=\"button\" role=\"option\" aria-selected=\"false\" class=\"tessera-time-option\" data-value=\"9\" tabindex=\"0\">09</button><button type=\"button\" role=\"option\" aria-selected=\"false\" class=\"tessera-time-option\" data-value=\"10\" tabindex=\"-1\">10</button><button type=\"button\" role=\"option\" aria-selected=\"false\" class=\"tessera-time-option\" data-value=\"11\" tabindex=\"-1\">11</button><button type=\"button\" role=\"option\" aria-selected=\"false\" class=\"tessera-time-option\" data-value=\"12\" tabindex=\"-1\">12</button><button type=\"button\" role=\"option\" aria-selected=\"false\" class=\"tessera-time-option\" data-value=\"13\" tabindex=\"-1\">13</button><button type=\"button\" role=\"option\" aria-selected=\"false\" class=\"tessera-time-option\" data-value=\"14\" tabindex=\"-1\">14</button><button type=\"button\" role=\"option\" aria-selected=\"false\" class=\"tessera-time-option\" data-value=\"15\" tabindex=\"-1\">15</button><button type=\"button\" role=\"option\" aria-selected=\"false\" class=\"tessera-time-option\" data-value=\"16\" tabindex=\"-1\">16</button><button type=\"button\" role=\"option\" aria-selected=\"false\" class=\"tessera-time-option\" data-value=\"17\" tabindex=\"-1\">17</button><button type=\"button\" role=\"option\" aria-selected=\"false\" class=\"tessera-time-option\" data-value=\"18\" tabindex=\"-1\">18</button><button type=\"button\" role=\"option\" aria-selected=\"false\" class=\"tessera-time-option\" data-value=\"19\" tabindex=\"-1\">19</button><button type=\"button\" role=\"option\" aria-selected=\"false\" class=\"tessera-time-option\" data-value=\"20\" tabindex=\"-1\">20</button><button type=\"button\" role=\"option\" aria-selected=\"false\" class=\"tessera-time-option\" data-value=\"21\" tabindex=\"-1\">21</button><button type=\"button\" role=\"option\" aria-selected=\"false\" class=\"tessera-time-option\" data-value=\"22\" tabindex=\"-1\">22</button><button type=\"button\" role=\"option\" aria-selected=\"false\" class=\"tessera-time-option\" data-value=\"23\" tabindex=\"-1\">23</button></div></section><section class=\"tessera-time-column\"><div id=\"_R_a_\" class=\"tessera-time-column-label\">Минуты</div><div class=\"tessera-time-options\" data-type=\"minute\" role=\"listbox\" aria-label=\"Минуты начала\" aria-disabled=\"false\"><button type=\"button\" role=\"option\" aria-selected=\"false\" class=\"tessera-time-option\" data-value=\"0\" tabindex=\"0\">00</button><button type=\"button\" role=\"option\" aria-selected=\"false\" class=\"tessera-time-option\" data-value=\"15\" tabindex=\"-1\">15</button><button type=\"button\" role=\"option\" aria-selected=\"false\" class=\"tessera-time-option\" data-value=\"30\" tabindex=\"-1\">30</button><button type=\"button\" role=\"option\" aria-selected=\"false\" class=\"tessera-time-option\" data-value=\"45\" tabindex=\"-1\">45</button></div></section></div></div></div>"
+
+ ❯ tests/unit/meeting-popover-interactions.test.tsx:11:15
+      9| it('MP04 empty hours have a visible navigation cursor09 without select…
+     10|  const html=renderToStaticMarkup(<MeetingTimePicker value={['','']} on…
+     11|  expect(html).toMatch(/aria-selected="false"[^>]*data-value="9"[^>]*da…
+       |               ^
+     12|  expect(html.match(/value=""/g)).toHaveLength(2);
+     13| });
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[2/2]⎯
+
+
+ Test Files  1 failed (1)
+      Tests  2 failed (2)
+   Start at  10:37:25
+   Duration  766ms (import 58%, transform 31%, tests 9%, worker 2%)
+
+[ELIFECYCLE] Test failed. See above for more details.

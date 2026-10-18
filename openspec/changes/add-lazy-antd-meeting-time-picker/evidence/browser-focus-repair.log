@@ -1,0 +1,18 @@
+$ node --require ./scripts/windows-user-info-shim.cjs ./node_modules/@playwright/test/cli.js test tests/e2e/antd-meeting-time.spec.ts tests/e2e/time-input-24.spec.ts --retries=0
+(!) Your Vite config uses features that are unsupported by `configLoader: 'native'`, which is planned to become the default in a future major version of Vite:
+  - import "./scripts/editor-host" without a file extension (../../vite.config.ts:3:28). Add the file extension
+Set `VITE_CONFIG_NATIVE_IGNORE_WARNING=true` to suppress this warning.
+
+Running 7 tests using 1 worker
+
+(node:31916) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+(Use `node --trace-warnings ...` to show where the warning was created)
+  ok 1 tests\e2e\antd-meeting-time.spec.ts:1:55 › first opening alone loads Ant; delayed module preserves typed input and cannot reopen a closed dialog (4.5s)
+  ok 2 tests\e2e\antd-meeting-time.spec.ts:1:55 › real Ant columns and keyboard preserve independently optional HH24 bounds without reordering (5.6s)
+  ok 3 tests\e2e\antd-meeting-time.spec.ts:1:55 › failed module load keeps draft and explicit retry recovers actual picker (2.8s)
+  ok 4 tests\e2e\antd-meeting-time.spec.ts:1:55 › single event time loads on focus and quick selection uses existing optional semantic save (6.2s)
+  ok 5 tests\e2e\antd-meeting-time.spec.ts:1:55 › sage Inter popup stays within top layer at narrow zoom and column clicks do not dismiss it (3.0s)
+  ok 6 tests\e2e\time-input-24.spec.ts:1:58 › en-US journal meeting bounds stay24-hour and preserve invalid drafts optional clear and hidden dates (6.0s)
+  ok 7 tests\e2e\time-input-24.spec.ts:1:58 › en-US event time rejects partial drafts and renders canonical time in shared journal rows after reload (10.1s)
+
+  7 passed (40.9s)

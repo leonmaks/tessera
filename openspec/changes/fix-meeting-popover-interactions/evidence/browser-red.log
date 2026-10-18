@@ -1,0 +1,48 @@
+$ node --require ./scripts/windows-user-info-shim.cjs ./node_modules/@playwright/test/cli.js test tests/e2e/meeting-popover-interactions.spec.ts --retries=0 --max-failures=1
+(!) Your Vite config uses features that are unsupported by `configLoader: 'native'`, which is planned to become the default in a future major version of Vite:
+  - import "./scripts/editor-host" without a file extension (../../vite.config.ts:3:28). Add the file extension
+Set `VITE_CONFIG_NATIVE_IGNORE_WARNING=true` to suppress this warning.
+
+Running 4 tests using 1 worker
+
+(node:22480) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+(Use `node --trace-warnings ...` to show where the warning was created)
+  x  1 tests\e2e\meeting-popover-interactions.spec.ts:1:68 › MP01 all four outer padding sides drag without changing the draft or graph (3.0s)
+Testing stopped early after 1 maximum allowed failures.
+
+
+  1) tests\e2e\meeting-popover-interactions.spec.ts:1:68 › MP01 all four outer padding sides drag without changing the draft or graph 
+
+    Error: expect(received).toBeCloseTo(expected, precision)
+
+    Expected: 24
+    Received: 0
+
+    Expected precision:    0
+    Expected difference: < 0.5
+    Received difference:   24
+
+      13 |  await page.setViewportSize({width:1400,height:1000});const{d,dialog,start}=await seed(page);await start.fill('10:17');const before=await d.snapshot();
+      14 |  for(const side of ['left','right','top','bottom']){const b=await box(dialog),x=side==='left'?b.x+4:side==='right'?b.x+b.width-4:b.x+b.width/2,y=side==='top'?b.y+4:side==='bottom'?b.y+b.height-4:b.y+b.height/2;
+    > 15 |   await page.mouse.move(x,y);await page.mouse.down();await page.mouse.move(x+24,y-12,{steps:5});await page.mouse.up();const moved=await box(dialog);expect(moved.x-b.x).toBeCloseTo(24,0);expect(moved.y-b.y).toBeCloseTo(-12,0);
+         |                                                                                                                                                                         ^
+      16 |  }
+      17 |  const placed=await box(dialog);await start.click();await start.fill('13:');expect(await box(dialog)).toEqual(placed);await expect(start).toHaveValue('13:');expect(await d.snapshot()).toEqual(before);
+      18 | });
+        at E:\dev\codex\tessera_2\tests\e2e\meeting-popover-interactions.spec.ts:15:169
+
+    Error Context: test-results\meeting-popover-interactio-b4670-changing-the-draft-or-graph\error-context.md
+
+    attachment #2: trace (application/zip) ─────────────────────────────────────────────────────────
+    test-results\meeting-popover-interactio-b4670-changing-the-draft-or-graph\trace.zip
+    Usage:
+
+        pnpm exec playwright show-trace test-results\meeting-popover-interactio-b4670-changing-the-draft-or-graph\trace.zip
+
+    ────────────────────────────────────────────────────────────────────────────────────────────────
+
+  1 failed
+    tests\e2e\meeting-popover-interactions.spec.ts:1:68 › MP01 all four outer padding sides drag without changing the draft or graph 
+  3 did not run
+  1 error was not a part of any test, see above for details
+[ELIFECYCLE] Command failed with exit code 1.

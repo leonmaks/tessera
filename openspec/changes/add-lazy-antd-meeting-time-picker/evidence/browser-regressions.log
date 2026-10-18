@@ -1,0 +1,119 @@
+$ node --require ./scripts/windows-user-info-shim.cjs ./node_modules/@playwright/test/cli.js test tests/e2e/antd-meeting-time.spec.ts tests/e2e/time-input-24.spec.ts tests/e2e/journal-block-types.spec.ts tests/e2e/event-card.spec.ts tests/e2e/project-journals.spec.ts tests/e2e/journal-height-modes.spec.ts --retries=0
+(!) Your Vite config uses features that are unsupported by `configLoader: 'native'`, which is planned to become the default in a future major version of Vite:
+  - import "./scripts/editor-host" without a file extension (../../vite.config.ts:3:28). Add the file extension
+Set `VITE_CONFIG_NATIVE_IGNORE_WARNING=true` to suppress this warning.
+
+Running 37 tests using 1 worker
+
+(node:8080) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+(Use `node --trace-warnings ...` to show where the warning was created)
+  ok  1 tests\e2e\antd-meeting-time.spec.ts:1:55 › first opening alone loads Ant; delayed module preserves typed input and cannot reopen a closed dialog (5.1s)
+  ok  2 tests\e2e\antd-meeting-time.spec.ts:1:55 › real Ant columns and keyboard preserve independently optional HH24 bounds without reordering (6.7s)
+  ok  3 tests\e2e\antd-meeting-time.spec.ts:1:55 › failed module load keeps draft and explicit retry recovers actual picker (3.3s)
+  x   4 tests\e2e\antd-meeting-time.spec.ts:1:55 › single event time loads on focus and quick selection uses existing optional semantic save (11.5s)
+(node:16864) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+(Use `node --trace-warnings ...` to show where the warning was created)
+  ok  5 tests\e2e\antd-meeting-time.spec.ts:1:55 › sage Inter popup stays within top layer at narrow zoom and column clicks do not dismiss it (4.2s)
+  ok  6 tests\e2e\event-card.spec.ts:1:48 › note offers no forbidden participant edit and leaves through clean acknowledged navigation (1.3s)
+  ok  7 tests\e2e\event-card.spec.ts:1:48 › task offers no forbidden participant edit and leaves through clean acknowledged navigation (1.3s)
+  ok  8 tests\e2e\event-card.spec.ts:1:48 › meeting retains valid participant UUID editing after kind-specific controls (1.4s)
+  ok  9 tests\e2e\event-card.spec.ts:1:48 › raw layout fallback exposes every canonical block without opening protected headers for editing (1.2s)
+  ok 10 tests\e2e\event-card.spec.ts:1:48 › inline topic creation follows a held notes save and keeps the same body and card (1.6s)
+  ok 11 tests\e2e\event-card.spec.ts:1:48 › note promotion drains pending notes before adding meeting semantics without a false stale conflict (1.5s)
+  ok 12 tests\e2e\event-card.spec.ts:1:48 › scoped unlink waits for a rejected body save and explicit retry completes the original intent (2.2s)
+  ok 13 tests\e2e\event-card.spec.ts:1:48 › universal card keeps tree controls and fullscreen accessible across viewport widths (2.3s)
+  ok 14 tests\e2e\event-card.spec.ts:1:48 › canonical field selection exposes existing semantic indent controls (1.6s)
+  ok 15 tests\e2e\event-card.spec.ts:1:48 › canonical field structural keys insert a first child when the body already has descendants (1.8s)
+  ok 16 tests\e2e\event-card.spec.ts:1:48 › Knowledge shows the stored ordinary title verbatim while the card retains display title (3.5s)
+  ok 17 tests\e2e\event-card.spec.ts:1:48 › PJ29/30/31 universal fields share canonical Minutes and use reference labels (3.5s)
+  ok 18 tests\e2e\event-card.spec.ts:1:48 › PJ55 inline initiative creation/link commits once and retains card context (1.5s)
+  ok 19 tests\e2e\event-card.spec.ts:1:48 › PJ09/10 scoped unlink saves latest body, returns to that journal and preserves other links (2.9s)
+  ok 20 tests\e2e\journal-block-types.spec.ts:1:55 › block types preserve text tree hidden times and dates across type switches and reload (5.2s)
+  ok 21 tests\e2e\journal-block-types.spec.ts:1:55 › popover keeps invalid or refused values and supports optional bounds retry dismissal and type change (6.3s)
+  ok 22 tests\e2e\journal-block-types.spec.ts:1:55 › metadata controls keep pending text editor identity footer alignment empty typed blocks and narrow popover (7.4s)
+  ok 23 tests\e2e\journal-block-types.spec.ts:1:55 › browser worker persists block types and inactive attributes through OPFS reopen (2.1s)
+  ok 24 tests\e2e\journal-height-modes.spec.ts:1:55 › automatic input grows on Enter wrapping rich paste and composition, shrinks and reopens full (4.5s)
+  ok 25 tests\e2e\journal-height-modes.spec.ts:1:55 › fixed drag height and neutral stroke persist through input double-click focus and reload (6.5s)
+  ok 26 tests\e2e\journal-height-modes.spec.ts:1:55 › disclosure and keyboard sizing preserve graph and preferred fixed height after editing exit (2.9s)
+  ok 27 tests\e2e\journal-height-modes.spec.ts:1:55 › automatic tall editing exceeds saved height cap and scrolls only the main pane (2.8s)
+  ok 28 tests\e2e\project-journals.spec.ts:1:48 › project tree groups shared task references by their distinct journal dates (1.4s)
+  ok 29 tests\e2e\project-journals.spec.ts:1:48 › general journal with canonical events does not show the initial empty-state invitation (1.2s)
+  ok 30 tests\e2e\project-journals.spec.ts:1:48 › PJ01 real ready empty catalog offers creation without a graph mutation (935ms)
+  ok 31 tests\e2e\project-journals.spec.ts:1:48 › PJ02/03/05 tree controls preserve canonical project identity and expose a virtual journal (2.6s)
+  ok 32 tests\e2e\project-journals.spec.ts:1:48 › PJ08 meeting one UUID and body in general/A/B/Knowledge (3.3s)
+  ok 33 tests\e2e\project-journals.spec.ts:1:48 › PJ08 task one UUID and body in general/A/B/Knowledge (3.4s)
+  ok 34 tests\e2e\project-journals.spec.ts:1:48 › PJ08 note one UUID and body in general/A/B/Knowledge (3.4s)
+  ok 35 tests\e2e\project-journals.spec.ts:1:48 › PJ22/23/43/44 task roles and direct/descendant filters are read-only and future capture creates no day (3.9s)
+01:58:56 [vite] (client) page reload src/meeting-time-picker.tsx
+01:58:58 [vite] (client) hmr update /src/style.css
+  ok 36 tests\e2e\time-input-24.spec.ts:1:58 › en-US journal meeting bounds stay24-hour and preserve invalid drafts optional clear and hidden dates (10.1s)
+  x  37 tests\e2e\time-input-24.spec.ts:1:58 › en-US event time rejects partial drafts and renders canonical time in shared journal rows after reload (9.0s)
+
+
+  1) tests\e2e\antd-meeting-time.spec.ts:1:55 › single event time loads on focus and quick selection uses existing optional semantic save 
+
+    Error: expect(locator).toBeVisible() failed
+
+    Locator: locator('[data-event="5f001102-643c-4a84-bf89-feadb863bd34"]').locator('.tessera-time-popup:visible')
+    Expected: visible
+    Timeout: 5000ms
+    Error: element(s) not found
+
+    Call log:
+      - Expect "toBeVisible" locator('[data-event="5f001102-643c-4a84-bf89-feadb863bd34"]').locator('.tessera-time-popup:visible') with timeout 5000ms
+      - waiting for locator('[data-event="5f001102-643c-4a84-bf89-feadb863bd34"]').locator('.tessera-time-popup:visible')
+
+
+      44 |  const d=new ProjectJournalDriver(page),event=await d.capture('meeting');let requests=0;page.on('request',request=>{if(request.url().includes('/src/meeting-time-picker.tsx'))requests++;});await d.go(`/events/${event.uuid}`);const input=d.card(event.uuid).getByLabel('Время встречи',{exact:true});expect(requests).toBe(0);await input.focus();await expect(d.card(event.uuid).locator('.ant-picker')).toBeVisible();expect(requests).toBe(1);await input.fill('13:05');await expect.poll(async()=>(await d.event(event.uuid)).localTime).toBe('13:05');await input.click();
+      45 |  const popup=d.card(event.uuid).locator('.tessera-time-popup:visible');await popup.locator('[data-type=hour] [data-value="23"]').click();await popup.locator('[data-type=minute] [data-value="59"]').click();await expect.poll(async()=>(await d.event(event.uuid)).localTime).toBe('23:59');await input.fill('');await expect.poll(async()=>(await d.event(event.uuid)).localTime).toBeUndefined();await expect(d.card(event.uuid).getByLabel('Время завершения')).toHaveCount(0);
+    > 46 |  await d.card(event.uuid).getByRole('link',{name:'Журнал',exact:true}).click();await d.row(event.uuid).getByRole('link').click();await input.focus();await expect(popup).toBeVisible();await expect(input).toBeFocused();expect(requests).toBe(1);
+         |                                                                                                                                                                          ^
+      47 | });
+      48 | test('sage Inter popup stays within top layer at narrow zoom and column clicks do not dismiss it',async({page})=>{
+      49 |  const {d,block}=await seed(page);await d.go('/journal/2026-10-14');await page.setViewportSize({width:320,height:800});await page.evaluate(()=>{document.documentElement.style.zoom='1.1';});await block.getByRole('button',{name:'Время встречи',exact:true}).click();const dialog=block.getByRole('dialog');await expect(dialog.locator('.ant-picker-range')).toBeVisible();await dialog.getByLabel('Время начала').click();const popup=dialog.locator('.tessera-time-popup:visible');await expect(popup).toBeVisible();
+        at E:\dev\codex\tessera_2\tests\e2e\antd-meeting-time.spec.ts:46:170
+
+    Error Context: test-results\antd-meeting-time-single-e-5ae8d-ting-optional-semantic-save\error-context.md
+
+    attachment #2: trace (application/zip) ─────────────────────────────────────────────────────────
+    test-results\antd-meeting-time-single-e-5ae8d-ting-optional-semantic-save\trace.zip
+    Usage:
+
+        pnpm exec playwright show-trace test-results\antd-meeting-time-single-e-5ae8d-ting-optional-semantic-save\trace.zip
+
+    ────────────────────────────────────────────────────────────────────────────────────────────────
+
+  2) tests\e2e\time-input-24.spec.ts:1:58 › en-US event time rejects partial drafts and renders canonical time in shared journal rows after reload 
+
+    Error: expect(received).toBe(expected) // Object.is equality
+
+    Expected: "23:59"
+    Received: "13:05"
+
+    Call Log:
+    - Timeout 5000ms exceeded while waiting on the predicate
+
+      28 |  const d=new ProjectJournalDriver(page);const project=await d.project(`24-hour ${Date.now()}`),event=await d.capture('meeting',[project]);await d.go(`/events/${event.uuid}`);
+      29 |  const input=d.card(event.uuid).getByLabel('Время встречи',{exact:true});await explicitTime(input);await expect(input).toHaveValue('');
+    > 30 |  for(const time of ['00:00','13:05','23:59']){await input.fill(time);await expect.poll(async()=>(await d.event(event.uuid)).localTime).toBe(time);await expect(input).toHaveValue(time);}
+         |                                                                                                                                        ^
+      31 |  await input.fill('13:05');await expect.poll(async()=>(await d.event(event.uuid)).localTime).toBe('13:05');const before=await d.snapshot();
+      32 |  for(const invalid of ['1','13:','24:00','12:60']){
+      33 |   await input.fill(invalid);await input.press('Tab');await expect(input).toHaveValue(invalid);await expect(input).toHaveAttribute('aria-invalid','true');await expect(d.card(event.uuid).getByRole('alert')).toContainText('ЧЧ:ММ');expect(await d.snapshot()).toEqual(before);
+        at E:\dev\codex\tessera_2\tests\e2e\time-input-24.spec.ts:30:136
+
+    Error Context: test-results\time-input-24-en-US-event--ebae3-d-journal-rows-after-reload\error-context.md
+
+    attachment #2: trace (application/zip) ─────────────────────────────────────────────────────────
+    test-results\time-input-24-en-US-event--ebae3-d-journal-rows-after-reload\trace.zip
+    Usage:
+
+        pnpm exec playwright show-trace test-results\time-input-24-en-US-event--ebae3-d-journal-rows-after-reload\trace.zip
+
+    ────────────────────────────────────────────────────────────────────────────────────────────────
+
+  2 failed
+    tests\e2e\antd-meeting-time.spec.ts:1:55 › single event time loads on focus and quick selection uses existing optional semantic save 
+    tests\e2e\time-input-24.spec.ts:1:58 › en-US event time rejects partial drafts and renders canonical time in shared journal rows after reload 
+  35 passed (2.3m)
+[ELIFECYCLE] Command failed with exit code 1.

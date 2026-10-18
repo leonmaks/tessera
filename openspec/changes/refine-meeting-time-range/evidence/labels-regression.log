@@ -1,0 +1,23 @@
+$ node --require ./scripts/windows-user-info-shim.cjs ./node_modules/@playwright/test/cli.js test tests/e2e/meeting-time-picker.spec.ts tests/e2e/time-input-24.spec.ts tests/e2e/journal-block-types.spec.ts --retries=0
+(!) Your Vite config uses features that are unsupported by `configLoader: 'native'`, which is planned to become the default in a future major version of Vite:
+  - import "./scripts/editor-host" without a file extension (../../vite.config.ts:3:28). Add the file extension
+Set `VITE_CONFIG_NATIVE_IGNORE_WARNING=true` to suppress this warning.
+
+Running 12 tests using 1 worker
+
+(node:9884) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+(Use `node --trace-warnings ...` to show where the warning was created)
+  ok  1 tests\e2e\journal-block-types.spec.ts:1:55 › block types preserve text tree hidden times and dates across type switches and reload (3.3s)
+  ok  2 tests\e2e\journal-block-types.spec.ts:1:55 › popover keeps invalid or refused values and supports optional bounds retry dismissal and type change (3.2s)
+  ok  3 tests\e2e\journal-block-types.spec.ts:1:55 › metadata controls keep pending text editor identity footer alignment empty typed blocks and narrow popover (4.1s)
+  ok  4 tests\e2e\journal-block-types.spec.ts:1:55 › browser worker persists block types and inactive attributes through OPFS reopen (1.7s)
+  ok  5 tests\e2e\meeting-time-picker.spec.ts:1:55 › first opening alone loads native; delayed module preserves typed input and cannot reopen a closed dialog (3.1s)
+  ok  6 tests\e2e\meeting-time-picker.spec.ts:1:55 › real native columns and keyboard preserve independently optional HH24 bounds without reordering (4.2s)
+  ok  7 tests\e2e\meeting-time-picker.spec.ts:1:55 › failed module load keeps draft and explicit retry recovers native picker (2.0s)
+  ok  8 tests\e2e\meeting-time-picker.spec.ts:1:55 › single event time loads on focus and quick selection uses existing optional semantic save (5.7s)
+  ok  9 tests\e2e\meeting-time-picker.spec.ts:1:55 › sage Inter popup stays within top layer at narrow zoom and column clicks do not dismiss it (2.4s)
+  ok 10 tests\e2e\meeting-time-picker.spec.ts:1:55 › native listbox keyboard navigates without editing until activation and clear preserves other endpoint (2.3s)
+  ok 11 tests\e2e\time-input-24.spec.ts:1:58 › en-US journal meeting bounds stay24-hour and preserve invalid drafts optional clear and hidden dates (4.9s)
+  ok 12 tests\e2e\time-input-24.spec.ts:1:58 › en-US event time rejects partial drafts and renders canonical time in shared journal rows after reload (9.6s)
+
+  12 passed (49.3s)

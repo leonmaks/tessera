@@ -1,0 +1,29 @@
+# PRE review — PASS
+
+Reviewer: GPT-6 (Codex, fresh read-only frontier model family; exact serving identifier unavailable). Session: `2026-10-18-/root/time_corrections_pre`. This is a distinct review context; it has changed only this active change's reviewer evidence and immutable review snapshots. No production, test, planning, control or previous-change artifact was edited.
+
+The selected change is `fix-meeting-time-selection-and-reset`, Phase07, with frozen base `6f5e3c5f1f3a5f82430010fe93ff1260b051dc8d`. Archive and next-phase authorization remain false. There are no blocking findings.
+
+## Contract and scope
+
+The proposal, design, delta scenarios MT01–MT04 and task plan cover all four operator requests: explicit minute-first selection supplies09 while passive cursor/navigation assigns nothing; a valid start edit recalculates a valid or empty end from displayed duration, including a previously saved/manual end; the footer cross clears both clocks and offsets through one existing semantic metadata operation; closing a rejected form hides its form validation error beside the valid saved summary while retaining the raw form draft.
+
+The prior `refine-meeting-time-range` MR04 and `replace-antd-meeting-time-picker` missing-companion00 rules conflict with the newly requested start/minute behavior. The active design explicitly records the operator's replacement product decision. It confines the repair to current first-party product expectations and preserves historical contracts/evidence and all upstream parity assertions. Invalid manual opposite text remains protected; direct duration/end edits retain their protection rules. The unchanged derived zero-duration case and manually invalid duration are distinguished. Overnight calculations retain the existing typed offset bounds and worker validation.
+
+Editable production scope is exactly `meeting-time-values.ts`, `meeting-range-draft.ts`, `basic-block-metadata.tsx` and `style.css` under `apps/web/src/`. The broader machine-control lists admit inherited dirty work, not new authority to edit it. The design narrows this increment's allowed current test repairs and new five-file regression suite; existing BDD step edits are evidence-destination-only with unique names. Other inherited source/tests, all previous change roots, domain/schema/worker/protocol/dependencies remain read-only. Test expectation repairs must be individually explained and keep equivalent invalid-submit/optional-clear/stale-retry/content/identity coverage.
+
+## Architecture and failure semantics
+
+The reset design uses the existing async typed metadata boundary, nulls all four time fields in one patch, guards repeated activation, disables summary/type/reset while pending, and deletes only the meeting cache after ACK. Reject preserves saved values and draft/cache and exposes an actionable retryable action error. Reset bypasses invalid retained form validation, preserves kind/hidden task dates/text/tree/UUIDs and remains undoable through the existing worker operation. The worker remains the sole graph authority.
+
+Form validation and open-form save failures remain scoped to the open form; Close retains their raw state privately. Editing clears stale form errors. Closed type/reset failures use a separate visible action error. This separation does not permit hiding failed semantic commands. The plan requires tests for pending/reset ACK, rejection/retry, cached invalid drafts, reopening, one revision, undo/reload, inactive metadata and real browser use.
+
+## Evidence and execution
+
+Read AGENTS, roadmap, phase quality gates/model policy/control, main editor-ui and project-journal-domain specs, all relevant prior meeting deltas, the baseline pin, active planning/evidence, current helpers/metadata/picker and affected tests. Read the archived2026-10-08 operator review decision at its real archive path; the policy's older unarchived link is stale but the decision is present and consistent. The recorded honest GPT-6 family is eligible; no claimed exact serving ID or other model identity is invented.
+
+Independently recomputed all155 fingerprints in the previous popover POST report:155 match, zero missing or stale. The inherited source/tests therefore still equal that reviewed state before this increment. Git inventory with `core.fsmonitor=false` and `core.longpaths=true` matches inherited dirty scope plus active planning/control. An initial plain status emitted Windows fsmonitor/long-path diagnostics; the configured inventory confirmed no missing historical paths. No baseline, seed, tolerance, parity fixture or historical artifact was changed.
+
+Independently ran `pnpm exec openspec validate fix-meeting-time-selection-and-reset --strict` and `pnpm check:phase-gate`: both PASS. PRE appropriately does not claim production tests or browser execution. The implementation must first add executable BDD and genuine failing regression tests, then the four-file change, focused checks, affected browser suites/new isolated BDD, pinned parity, full verify, all strict specs, desktop build/bundle/offline visual evidence, OpenSpec Verify and a fresh POST. Prior one-worker/E:-TEMP diagnosis can be reused without changing tests/seeds/tolerances.
+
+The JSON report fingerprints actual immutable contracts/planning and prior evidence directly. Mutable control/tasks/progress and source/tests that implementation will legitimately change are represented by immutable PRE snapshots, with a source-to-snapshot manifest. A substantive planning/scope decision change requires a fresh review; changing task completion or phase status alone does not rewrite this historical review. The implementer must still run the actual `pnpm phase:pre` transition before production implementation. This PRE does not authorize archive, next phase, or a public compatibility repair.

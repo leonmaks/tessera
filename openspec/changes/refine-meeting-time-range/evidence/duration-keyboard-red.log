@@ -1,0 +1,43 @@
+$ node --require ./scripts/windows-user-info-shim.cjs ./node_modules/@playwright/test/cli.js test tests/e2e/meeting-time-range.spec.ts --grep 'MR03 MR04' --retries=0
+(!) Your Vite config uses features that are unsupported by `configLoader: 'native'`, which is planned to become the default in a future major version of Vite:
+  - import "./scripts/editor-host" without a file extension (../../vite.config.ts:3:28). Add the file extension
+Set `VITE_CONFIG_NATIVE_IGNORE_WARNING=true` to suppress this warning.
+
+Running 1 test using 1 worker
+
+(node:11128) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+(Use `node --trace-warnings ...` to show where the warning was created)
+  x  1 tests\e2e\meeting-time-range.spec.ts:1:55 › MR03 MR04 MR06 presets manual input protection clearing and invalid duration are exact (30.1s)
+
+
+  1) tests\e2e\meeting-time-range.spec.ts:1:55 › MR03 MR04 MR06 presets manual input protection clearing and invalid duration are exact 
+
+    Test timeout of 30000ms exceeded.
+
+    Error: locator.click: Test timeout of 30000ms exceeded.
+    Call log:
+      - waiting for locator('[data-testid=block-row][data-uuid="1088b50e-cc07-403b-b894-7325436b39a0"]').getByRole('dialog').getByRole('button', { name: 'Выбрать длительность', exact: true })
+
+
+      13 | });
+      14 | test('MR03 MR04 MR06 presets manual input protection clearing and invalid duration are exact',async({page})=>{
+    > 15 |  const{d,summary,dialog,start,end,duration}=await seed(page);await summary.click();await expect(duration).toHaveValue('30');await dialog.getByRole('button',{name:'Выбрать длительность',exact:true}).click();const list=dialog.getByRole('listbox',{name:'Длительность в минутах'});await expect(list.getByRole('option')).toHaveText(['10','15','30','45','60','90','120']);await list.getByRole('option',{name:'30',exact:true}).focus();await page.keyboard.press('End');await expect(list.getByRole('option',{name:'120',exact:true})).toBeFocused();await expect(duration).toHaveValue('30');await page.keyboard.press('Escape');await expect(dialog).toBeVisible();await expect(list).not.toBeVisible();await dialog.getByRole('button',{name:'Выбрать длительность',exact:true}).click();await list.getByRole('option',{name:'45',exact:true}).click();await start.fill('10:00');await expect(end).toHaveValue('10:45');await duration.fill('60');await expect(end).toHaveValue('11:00');await end.fill('11:15');await duration.fill('90');await expect(start).toHaveValue('10:00');await expect(end).toHaveValue('11:15');
+         |                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                          ^
+      16 |  await start.fill('');await end.fill('');await duration.fill('37');await end.fill('11:00');await expect(start).toHaveValue('10:23');await start.fill('13:');await duration.fill('45');await expect(start).toHaveValue('13:');await expect(end).toHaveValue('11:00');await start.fill('10:00');const before=await d.snapshot();
+      17 |  await duration.fill('0');await dialog.getByRole('button',{name:'Готово'}).click();await expect(dialog.getByRole('alert')).toContainText('Длительность');await expect(start).toHaveValue('10:00');await expect(end).toHaveValue('11:00');expect(await d.snapshot()).toEqual(before);await duration.fill('');await end.press('Escape');await expect(dialog).toBeVisible();await duration.fill('30');await start.fill('');await dialog.getByRole('button',{name:'Готово'}).click();await expect(summary).toHaveText('… — 11:00');
+      18 | });
+        at E:\dev\codex\tessera_2\tests\e2e\meeting-time-range.spec.ts:15:762
+
+    Error Context: test-results\meeting-time-range-MR03-MR-5a133--invalid-duration-are-exact\error-context.md
+
+    attachment #2: trace (application/zip) ─────────────────────────────────────────────────────────
+    test-results\meeting-time-range-MR03-MR-5a133--invalid-duration-are-exact\trace.zip
+    Usage:
+
+        pnpm exec playwright show-trace test-results\meeting-time-range-MR03-MR-5a133--invalid-duration-are-exact\trace.zip
+
+    ────────────────────────────────────────────────────────────────────────────────────────────────
+
+  1 failed
+    tests\e2e\meeting-time-range.spec.ts:1:55 › MR03 MR04 MR06 presets manual input protection clearing and invalid duration are exact 
+[ELIFECYCLE] Command failed with exit code 1.

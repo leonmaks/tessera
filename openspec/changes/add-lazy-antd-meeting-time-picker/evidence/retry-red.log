@@ -1,0 +1,23 @@
+$ node --require ./scripts/windows-user-info-shim.cjs ./node_modules/vitest/vitest.mjs run tests/unit/meeting-time-loader.test.ts
+
+ RUN  v5.0.4 E:/dev/codex/tessera_2
+
+ ❯ tests/unit/meeting-time-loader.test.ts (3 tests | 1 failed) 8ms
+   × retries only the same local picker entry with a fresh URL, never an arbitrary dependency or remote origin 2ms
+
+⎯⎯⎯⎯⎯⎯⎯ Failed Tests 1 ⎯⎯⎯⎯⎯⎯⎯
+
+ FAIL  tests/unit/meeting-time-loader.test.ts > retries only the same local picker entry with a fresh URL, never an arbitrary dependency or remote origin
+TypeError: retryModuleUrl is not a function
+ ❯ tests/unit/meeting-time-loader.test.ts:18:9
+
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/1]⎯
+
+
+ Test Files  1 failed (1)
+      Tests  1 failed | 2 passed (3)
+   Start at  01:54:34
+   Duration  239ms (transform 46%, import 31%, tests 13%, worker 9%, environment 1%)
+
+[ELIFECYCLE] Test failed. See above for more details.

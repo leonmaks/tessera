@@ -1,0 +1,91 @@
+$ node --require ./scripts/windows-user-info-shim.cjs ./node_modules/@playwright/test/cli.js test tests/e2e/time-input-24.spec.ts --retries=0
+(!) Your Vite config uses features that are unsupported by `configLoader: 'native'`, which is planned to become the default in a future major version of Vite:
+  - import "./scripts/editor-host" without a file extension (../../vite.config.ts:3:28). Add the file extension
+Set `VITE_CONFIG_NATIVE_IGNORE_WARNING=true` to suppress this warning.
+
+Running 2 tests using 1 worker
+
+(node:25088) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+(Use `node --trace-warnings ...` to show where the warning was created)
+  x  1 tests\e2e\time-input-24.spec.ts:1:58 › en-US journal meeting bounds stay24-hour and preserve invalid drafts optional clear and hidden dates (7.3s)
+(node:21116) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+(Use `node --trace-warnings ...` to show where the warning was created)
+  x  2 tests\e2e\time-input-24.spec.ts:1:58 › en-US event time rejects partial drafts and renders canonical time in shared journal rows after reload (6.2s)
+
+
+  1) tests\e2e\time-input-24.spec.ts:1:58 › en-US journal meeting bounds stay24-hour and preserve invalid drafts optional clear and hidden dates 
+
+    Error: expect(locator).toHaveAttribute(expected) failed
+
+    Locator:  locator('[data-testid=block-row][data-uuid="f3ae10c7-bed8-43dd-81eb-a57c685eea3d"]').getByRole('dialog').getByLabel('Время начала')
+    Expected: "text"
+    Received: "time"
+    Timeout:  5000ms
+
+    Call log:
+      - Expect "toHaveAttribute" locator('[data-testid=block-row][data-uuid="f3ae10c7-bed8-43dd-81eb-a57c685eea3d"]').getByRole('dialog').getByLabel('Время начала') with timeout 5000ms
+      - waiting for locator('[data-testid=block-row][data-uuid="f3ae10c7-bed8-43dd-81eb-a57c685eea3d"]').getByRole('dialog').getByLabel('Время начала')
+        14 × locator resolved to <input type="time" value="13:05"/>
+           - unexpected value "time"
+
+
+      3 | test.use({locale:'en-US'});
+      4 | async function explicitTime(input:Locator){
+    > 5 |  await expect(input).toHaveAttribute('type','text');await expect(input).toHaveAttribute('inputmode','numeric');await expect(input).toHaveAttribute('placeholder','ЧЧ:ММ');
+        |                      ^
+      6 |  expect(await input.evaluate((node:HTMLInputElement)=>node.shadowRoot?.textContent??'')).not.toMatch(/AM|PM/);
+      7 | }
+      8 | test('en-US journal meeting bounds stay24-hour and preserve invalid drafts optional clear and hidden dates',async({page})=>{
+        at explicitTime (E:\dev\codex\tessera_2\tests\e2e\time-input-24.spec.ts:5:22)
+        at E:\dev\codex\tessera_2\tests\e2e\time-input-24.spec.ts:14:118
+
+    Error Context: test-results\time-input-24-en-US-journa-7b46e-onal-clear-and-hidden-dates\error-context.md
+
+    attachment #2: trace (application/zip) ─────────────────────────────────────────────────────────
+    test-results\time-input-24-en-US-journa-7b46e-onal-clear-and-hidden-dates\trace.zip
+    Usage:
+
+        pnpm exec playwright show-trace test-results\time-input-24-en-US-journa-7b46e-onal-clear-and-hidden-dates\trace.zip
+
+    ────────────────────────────────────────────────────────────────────────────────────────────────
+
+  2) tests\e2e\time-input-24.spec.ts:1:58 › en-US event time rejects partial drafts and renders canonical time in shared journal rows after reload 
+
+    Error: expect(locator).toHaveAttribute(expected) failed
+
+    Locator:  locator('[data-event="faadfe10-7856-4123-9bff-2879db013e20"]').getByLabel('Время встречи', { exact: true })
+    Expected: "text"
+    Received: "time"
+    Timeout:  5000ms
+
+    Call log:
+      - Expect "toHaveAttribute" locator('[data-event="faadfe10-7856-4123-9bff-2879db013e20"]').getByLabel('Время встречи', { exact: true }) with timeout 5000ms
+      - waiting for locator('[data-event="faadfe10-7856-4123-9bff-2879db013e20"]').getByLabel('Время встречи', { exact: true })
+        13 × locator resolved to <input value="" type="time" aria-label="Время встречи"/>
+           - unexpected value "time"
+
+
+      3 | test.use({locale:'en-US'});
+      4 | async function explicitTime(input:Locator){
+    > 5 |  await expect(input).toHaveAttribute('type','text');await expect(input).toHaveAttribute('inputmode','numeric');await expect(input).toHaveAttribute('placeholder','ЧЧ:ММ');
+        |                      ^
+      6 |  expect(await input.evaluate((node:HTMLInputElement)=>node.shadowRoot?.textContent??'')).not.toMatch(/AM|PM/);
+      7 | }
+      8 | test('en-US journal meeting bounds stay24-hour and preserve invalid drafts optional clear and hidden dates',async({page})=>{
+        at explicitTime (E:\dev\codex\tessera_2\tests\e2e\time-input-24.spec.ts:5:22)
+        at E:\dev\codex\tessera_2\tests\e2e\time-input-24.spec.ts:30:80
+
+    Error Context: test-results\time-input-24-en-US-event--ebae3-d-journal-rows-after-reload\error-context.md
+
+    attachment #2: trace (application/zip) ─────────────────────────────────────────────────────────
+    test-results\time-input-24-en-US-event--ebae3-d-journal-rows-after-reload\trace.zip
+    Usage:
+
+        pnpm exec playwright show-trace test-results\time-input-24-en-US-event--ebae3-d-journal-rows-after-reload\trace.zip
+
+    ────────────────────────────────────────────────────────────────────────────────────────────────
+
+  2 failed
+    tests\e2e\time-input-24.spec.ts:1:58 › en-US journal meeting bounds stay24-hour and preserve invalid drafts optional clear and hidden dates 
+    tests\e2e\time-input-24.spec.ts:1:58 › en-US event time rejects partial drafts and renders canonical time in shared journal rows after reload 
+[ELIFECYCLE] Command failed with exit code 1.

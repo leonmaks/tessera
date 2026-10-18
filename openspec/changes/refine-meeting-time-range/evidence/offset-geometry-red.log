@@ -1,0 +1,45 @@
+$ node --require ./scripts/windows-user-info-shim.cjs ./node_modules/@playwright/test/cli.js test tests/e2e/meeting-time-range.spec.ts --grep 'MR05 MR07' --retries=0
+(!) Your Vite config uses features that are unsupported by `configLoader: 'native'`, which is planned to become the default in a future major version of Vite:
+  - import "./scripts/editor-host" without a file extension (../../vite.config.ts:3:28). Add the file extension
+Set `VITE_CONFIG_NATIVE_IGNORE_WARNING=true` to suppress this warning.
+
+Running 1 test using 1 worker
+
+(node:22656) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+(Use `node --trace-warnings ...` to show where the warning was created)
+  x  1 tests\e2e\meeting-time-range.spec.ts:1:55 › MR05 MR07 both midnight directions persist offsets content children hidden dates and derived duration (2.2s)
+
+
+  1) tests\e2e\meeting-time-range.spec.ts:1:55 › MR05 MR07 both midnight directions persist offsets content children hidden dates and derived duration 
+
+    Error: expect(received).toBeCloseTo(expected, precision)
+
+    Expected: 353
+    Received: 370
+
+    Expected precision:    0
+    Expected difference: < 0.5
+    Received difference:   17
+
+      18 | });
+      19 | test('MR05 MR07 both midnight directions persist offsets content children hidden dates and derived duration',async({page})=>{
+    > 20 |  const{d,id,block,summary,dialog,start,end,duration}=await seed(page);const before=await d.snapshot();await summary.click();await start.fill('23:45');await expect(end).toHaveValue('00:15');await expect(dialog.getByText('следующий день',{exact:true})).toBeVisible();expect((await start.boundingBox())!.y).toBeCloseTo((await end.boundingBox())!.y,0);await dialog.getByRole('button',{name:'Готово'}).click();await expect(summary).toContainText('следующий день');await page.reload();await summary.click();await expect(duration).toHaveValue('30');await expect(end).toHaveValue('00:15');await dialog.getByRole('button',{name:'Готово'}).click();
+         |                                                                                                                                                                                                                                                                                                                 ^
+      21 |  for(const kind of ['task','note','meeting'])await block.getByLabel('Тип блока',{exact:true}).selectOption(kind);await summary.click();await expect(dialog.getByText('следующий день',{exact:true})).toBeVisible();await start.fill('');await end.fill('');await end.fill('00:15');await expect(start).toHaveValue('23:45');await expect(dialog.getByText('предыдущий день',{exact:true})).toBeVisible();await dialog.getByRole('button',{name:'Готово'}).click();await page.reload();await expect(summary).toContainText('предыдущий день');
+      22 |  const after=await d.snapshot(),saved=after.blocks.find(b=>b.uuid===id)!,old=before.blocks.find(b=>b.uuid===id)!;expect(saved.metadata).toMatchObject({kind:'meeting',meetingStart:'23:45',meetingEnd:'00:15',meetingStartDayOffset:-1,taskFrom:'2026-10-14',taskTo:'2026-10-16'});expect(saved.metadata).not.toHaveProperty('meetingEndDayOffset');for(const key of ['uuid','content','document','parent','page','order']as const)expect(saved[key]).toEqual(old[key]);expect(after.blocks.filter(b=>b.uuid!==id)).toEqual(before.blocks.filter(b=>b.uuid!==id));await summary.click();await page.screenshot({path:test.info().outputPath('overnight-range.png')});
+      23 | });
+        at E:\dev\codex\tessera_2\tests\e2e\meeting-time-range.spec.ts:20:305
+
+    Error Context: test-results\meeting-time-range-MR05-MR-e5df4--dates-and-derived-duration\error-context.md
+
+    attachment #2: trace (application/zip) ─────────────────────────────────────────────────────────
+    test-results\meeting-time-range-MR05-MR-e5df4--dates-and-derived-duration\trace.zip
+    Usage:
+
+        pnpm exec playwright show-trace test-results\meeting-time-range-MR05-MR-e5df4--dates-and-derived-duration\trace.zip
+
+    ────────────────────────────────────────────────────────────────────────────────────────────────
+
+  1 failed
+    tests\e2e\meeting-time-range.spec.ts:1:55 › MR05 MR07 both midnight directions persist offsets content children hidden dates and derived duration 
+[ELIFECYCLE] Command failed with exit code 1.

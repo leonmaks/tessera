@@ -1,0 +1,6 @@
+# Regression-first implementation
+PRE PASS and actual machine PRE preceded test/source changes. Two smallest SSR tests failed for absent Close and visible09 cursor. Browser RED reproduced no movement from left padding. Production edits are limited to the three approved UI files.
+
+Initial browser fixture corrections did not change production or relax behavior: MP03 reopened a page-global repeated button (now scoped to the seeded UUID); measured overlay alignment against the input text box instead of its actual wrapper (the 4px border/padding difference was diagnosed and anchor measurement corrected); attempted a synthetic pointerdown with a nonexistent capture pointer (replaced with a real mouse-down before cancellation); and clicked inside DurationControl when intending to test outside dismissal (now clicks the time field outside that control). Original failure logs retained.
+
+The additional Escape RED reproduced premature parent save/dismiss after keyboard focus left the inner duration control. The parent now checks the actual open nested popover and yields Escape to its document listener, which closes only the list and restores its trigger regardless of focus. No graph/domain/arithmetic changes. Older test writers redirect only evidence destinations; no assertions were changed.

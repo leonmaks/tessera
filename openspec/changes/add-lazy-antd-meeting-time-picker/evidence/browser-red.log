@@ -1,0 +1,48 @@
+$ node --require ./scripts/windows-user-info-shim.cjs ./node_modules/@playwright/test/cli.js test tests/e2e/antd-meeting-time.spec.ts --grep 'real Ant columns' --retries=0
+(!) Your Vite config uses features that are unsupported by `configLoader: 'native'`, which is planned to become the default in a future major version of Vite:
+  - import "./scripts/editor-host" without a file extension (../../vite.config.ts:3:28). Add the file extension
+Set `VITE_CONFIG_NATIVE_IGNORE_WARNING=true` to suppress this warning.
+
+Running 1 test using 1 worker
+
+(node:30312) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+(Use `node --trace-warnings ...` to show where the warning was created)
+  x  1 tests\e2e\antd-meeting-time.spec.ts:1:55 › real Ant columns and keyboard preserve independently optional HH24 bounds without reordering (7.4s)
+
+
+  1) tests\e2e\antd-meeting-time.spec.ts:1:55 › real Ant columns and keyboard preserve independently optional HH24 bounds without reordering 
+
+    Error: expect(locator).toBeVisible() failed
+
+    Locator: locator('[data-testid=block-row][data-uuid="3116a29d-0f3d-4efd-8ced-9a36ab6e1f1c"]').getByRole('dialog').locator('.ant-picker-range')
+    Expected: visible
+    Timeout: 5000ms
+    Error: element(s) not found
+
+    Call log:
+      - Expect "toBeVisible" locator('[data-testid=block-row][data-uuid="3116a29d-0f3d-4efd-8ced-9a36ab6e1f1c"]').getByRole('dialog').locator('.ant-picker-range') with timeout 5000ms
+      - waiting for locator('[data-testid=block-row][data-uuid="3116a29d-0f3d-4efd-8ced-9a36ab6e1f1c"]').getByRole('dialog').locator('.ant-picker-range')
+
+
+      24 | });
+      25 | test('real Ant columns and keyboard preserve independently optional HH24 bounds without reordering',async({page})=>{
+    > 26 |  const {d,id,block}=await seed(page);await d.go('/journal/2026-10-14');const summary=block.getByRole('button',{name:'Время встречи',exact:true});await summary.click();const dialog=block.getByRole('dialog');await expect(dialog.locator('.ant-picker-range')).toBeVisible();
+         |                                                                                                                                                                                                                                                                 ^
+      27 |  const start=dialog.getByLabel('Время начала'),end=dialog.getByLabel('Время завершения');await start.fill('13:05');await end.fill('14:10');await end.click();
+      28 |  const popup=dialog.locator('.tessera-time-popup:visible');await expect(popup).toBeVisible();await expect(popup.locator('[data-type=hour] li')).toHaveCount(24);await expect(popup.locator('[data-type=minute] li')).toHaveCount(60);await expect(popup.locator('[data-type=second]')).toHaveCount(0);
+      29 |  await popup.locator('[data-type=hour] [data-value="23"]').click();await popup.locator('[data-type=minute] [data-value="59"]').click();await expect(end).toHaveValue('23:59');
+        at E:\dev\codex\tessera_2\tests\e2e\antd-meeting-time.spec.ts:26:257
+
+    Error Context: test-results\antd-meeting-time-real-Ant-43b0e-4-bounds-without-reordering\error-context.md
+
+    attachment #2: trace (application/zip) ─────────────────────────────────────────────────────────
+    test-results\antd-meeting-time-real-Ant-43b0e-4-bounds-without-reordering\trace.zip
+    Usage:
+
+        pnpm exec playwright show-trace test-results\antd-meeting-time-real-Ant-43b0e-4-bounds-without-reordering\trace.zip
+
+    ────────────────────────────────────────────────────────────────────────────────────────────────
+
+  1 failed
+    tests\e2e\antd-meeting-time.spec.ts:1:55 › real Ant columns and keyboard preserve independently optional HH24 bounds without reordering 
+[ELIFECYCLE] Command failed with exit code 1.

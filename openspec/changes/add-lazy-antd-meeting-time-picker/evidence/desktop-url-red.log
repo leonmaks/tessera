@@ -1,0 +1,30 @@
+$ node --require ./scripts/windows-user-info-shim.cjs ./node_modules/vitest/vitest.mjs run tests/unit/meeting-time-loader.test.ts
+
+ RUN  v5.0.4 E:/dev/codex/tessera_2
+
+ ❯ tests/unit/meeting-time-loader.test.ts (3 tests | 1 failed) 12ms
+   × retries only the same local picker entry with a fresh URL, never an arbitrary dependency or remote origin 6ms
+
+⎯⎯⎯⎯⎯⎯⎯ Failed Tests 1 ⎯⎯⎯⎯⎯⎯⎯
+
+ FAIL  tests/unit/meeting-time-loader.test.ts > retries only the same local picker entry with a fresh URL, never an arbitrary dependency or remote origin
+AssertionError: expected undefined to be 'tessera://app/assets/meeting-time-pic…' // Object.is equality
+
+- Expected:
+"tessera://app/assets/meeting-time-picker-AbC-1.js?tessera-retry=3"
+
++ Received:
+undefined
+
+ ❯ tests/unit/meeting-time-loader.test.ts:20:174
+
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/1]⎯
+
+
+ Test Files  1 failed (1)
+      Tests  1 failed | 2 passed (3)
+   Start at  02:03:00
+   Duration  272ms (transform 43%, import 30%, tests 17%, worker 9%)
+
+[ELIFECYCLE] Test failed. See above for more details.
