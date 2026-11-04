@@ -1,0 +1,69 @@
+
+ RUN  v5.0.4 E:/dev/codex/tessera_2
+
+ ❯ tests/unit/block-move-shortcuts.test.ts (2 tests | 1 failed) 10ms
+   × UM01/03 all four Alt arrows move blocks while Shift remains creation only 7ms
+ ❯ tests/property/block-move-shortcuts.test.ts (1 test | 1 failed) 18ms
+   × UM03 arbitrary produced characters retain Alt movement and reject retired horizontal Shift gestures 16ms
+
+⎯⎯⎯⎯⎯⎯⎯ Failed Tests 2 ⎯⎯⎯⎯⎯⎯⎯
+
+ FAIL  tests/property/block-move-shortcuts.test.ts > UM03 arbitrary produced characters retain Alt movement and reject retired horizontal Shift gestures
+Error: Property failed after 1 tests
+{ seed: 20261018, path: "0:0:1", endOnFailure: true }
+Counterexample: ["",2]
+Shrunk 2 time(s)
+
+Hint: Enable verbose mode in order to have the list of all failing values encountered during the run
+ ❯ buildError node_modules/.pnpm/fast-check@4.10.2/node_modules/fast-check/lib/fast-check.js:2469:16
+ ❯ throwIfFailed node_modules/.pnpm/fast-check@4.10.2/node_modules/fast-check/lib/fast-check.js:2476:8
+ ❯ reportRunDetails node_modules/.pnpm/fast-check@4.10.2/node_modules/fast-check/lib/fast-check.js:2492:14
+ ❯ Module.assert node_modules/.pnpm/fast-check@4.10.2/node_modules/fast-check/lib/fast-check.js:2662:7
+ ❯ tests/property/block-move-shortcuts.test.ts:5:5
+      3| it('UM03 arbitrary produced characters retain Alt movement and reject …
+      4|  const cases=[['ArrowDown','moveDown','after'],['ArrowUp','moveUp','be…
+      5|  fc.assert(fc.property(fc.string(),fc.integer({min:0,max:3}),(key,inde…
+       |     ^
+      6|   const [code,move,shift]=cases[index]!,event={code,key,altKey:true,sh…
+      7|   expect(resolveBlockShortcut(event)).toBe(move);expect(resolveBlockSh…
+
+Caused by: AssertionError: expected undefined to be 'indent' // Object.is equality
+
+- Expected:
+"indent"
+
++ Received:
+undefined
+
+ ❯ tests/property/block-move-shortcuts.test.ts:7:39
+ ❯ Property.predicate node_modules/.pnpm/fast-check@4.10.2/node_modules/fast-check/lib/fast-check.js:1355:99
+ ❯ Property.run node_modules/.pnpm/fast-check@4.10.2/node_modules/fast-check/lib/fast-check.js:1324:24
+ ❯ propertyExecution node_modules/.pnpm/fast-check@4.10.2/node_modules/fast-check/lib/fast-check.js:2549:23
+ ❯ run node_modules/.pnpm/fast-check@4.10.2/node_modules/fast-check/lib/fast-check.js:2639:91
+ ❯ runIt node_modules/.pnpm/fast-check@4.10.2/node_modules/fast-check/lib/fast-check.js:2542:15
+ ❯ check node_modules/.pnpm/fast-check@4.10.2/node_modules/fast-check/lib/fast-check.js:2655:14
+ ❯ Module.assert node_modules/.pnpm/fast-check@4.10.2/node_modules/fast-check/lib/fast-check.js:2660:14
+ ❯ tests/property/block-move-shortcuts.test.ts:5:5
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/2]⎯
+
+ FAIL  tests/unit/block-move-shortcuts.test.ts > UM01/03 all four Alt arrows move blocks while Shift remains creation only
+AssertionError: expected undefined to be 'indent' // Object.is equality
+
+- Expected:
+"indent"
+
++ Received:
+undefined
+
+ ❯ tests/unit/block-move-shortcuts.test.ts:5:172
+
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[2/2]⎯
+
+
+ Test Files  2 failed (2)
+      Tests  2 failed | 1 passed (3)
+   Start at  23:58:45
+   Duration  593ms (import 47%, transform 26%, tests 17%, worker 9%)
+

@@ -1,0 +1,104 @@
+$ node --require ./scripts/windows-user-info-shim.cjs ./node_modules/vitest/vitest.mjs run -- tests/unit/block-actions.test.ts tests/unit/block-actions-menu.test.tsx tests/property/block-actions.test.ts
+
+ RUN  v5.0.4 E:/dev/codex/tessera_2
+
+(node:21108) [DEP0190] DeprecationWarning: Passing args to a child process with shell option true can lead to security vulnerabilities, as the arguments are not escaped, only concatenated.
+(Use `node --trace-deprecation ...` to show where the warning was created)
+ ❯ tests/unit/portable-launchers.test.ts (6 tests | 3 failed) 4862ms
+   × the Linux launcher points the runtime at the profile and graph inside the deployment folder 108ms
+   × the Linux launcher leaves an explicitly chosen data location alone 61ms
+   × the Linux launcher refuses a deployment folder with no runtime, naming the path 71ms
+ ❯ tests/unit/project-journal-runtime.test.ts (11 tests | 1 failed) 4674ms
+   × PR07 Node worker and authenticated HTTP host validate workspace transport and retain one live owner 1060ms
+ ❯ tests/unit/phase-quality-gate.test.ts (16 tests | 16 failed) 6822ms
+   ❯ phase quality gate (16)
+     × passes the locked handoff audit and reports the implementation lock 589ms
+     × rejects PRE while the repository is awaiting handoff approval 694ms
+     × rejects missing PRE evidence 519ms
+     × rejects stale fingerprints 643ms
+     × rejects a review with an empty reviewedArtifacts map 442ms
+     × fails closed when scope checking cannot read Git metadata 336ms
+     × accepts a same-model review under the single-model policy 352ms
+     × rejects review evidence below the required review tier 360ms
+     × accepts the honestly available tier-2 review class recorded in the control record 331ms
+     × still rejects a reviewer below the tier-2 floor 336ms
+     × accepts a complete independent POST checkpoint 368ms
+     × rejects files changed outside the approved scope 409ms
+     × reports MODEL_SWITCH_REQUIRED when the recorded model is below the phase tier 385ms
+     × rejects a POST report with a failed OpenSpec Verify step 373ms
+     × blocks premature next-phase advancement 319ms
+     × emits exactly one machine-readable gate status 357ms
+ ❯ tests/unit/desktop-host.test.ts (10 tests | 4 failed) 5874ms
+   × persists through worker shutdown and reuses the canonical live host 2295ms
+   × recovers a dead legacy owner but preserves a replacement lock during close 1080ms
+   × rejects unauthorized and malformed requests without revisions 873ms
+   × retains generic named-query results through the public request API for owner and reused host 935ms
+ ❯ tests/property/project-journal-composition-invariants.test.ts (1 test | 1 failed) 7858ms
+   × compound history roundtrips random content metadata and subtree moves without changing UUIDs 7854ms
+ ❯ tests/property/workspace-journal-invariants.test.ts (1 test | 1 failed) 9207ms
+   × PR03 PR08 membership date projections never duplicate ownership or mutate on read 9204ms
+ ❯ tests/property/remote-api-http.test.ts (1 test | 1 failed) 111ms
+   × never reaches graph authority and never returns 200 for a malformed/raw/oversized request 108ms
+ ❯ tests/unit/block-actions.test.ts (0 test)
+ ❯ tests/unit/remote-api-http.test.ts (4 tests | 4 failed) 76ms
+   × serves the versioned HTTP route and delegates a valid semantic operation to dispatch 58ms
+   × rejects a raw datom mutation over HTTP before graph authority 6ms
+   × fails closed with 413 for an oversized HTTP body before dispatch 4ms
+   × serves the OpenAPI document and pins no raw datom write path 5ms
+ ❯ tests/property/block-actions.test.ts (0 test)
+ ❯ tests/unit/block-actions-menu.test.tsx (1 test | 1 failed) 43ms
+   × BA01 basic footer renders supplied action before Created without adding selection gutter 40ms
+Error:   × resolve pnpm@10.33.0
+  ╰─▶ Failed to fetch metadata from https://registry.npmjs.org/pnpm: error
+      sending request: client error (Connect): dns error: No such host is
+      known. (os error 11001)
+
+ ❯ tests/parity/query-engine.test.ts (1 test | 1 failed) 71554ms
+   × matches a pinned upstream Datascript query over a persisted fixture 71551ms
+Error:   × resolve pnpm@10.33.0
+  ╰─▶ Failed to fetch metadata from https://registry.npmjs.org/pnpm: error
+      sending request: client error (Connect): dns error: No such host is
+      known. (os error 11001)
+
+ ❯ tests/parity/project-journal-composition.test.ts (1 test | 1 failed) 71657ms
+   × CO10 composed subtree movement and multi-entity edit match independently executed pinned native observables 71654ms
+Error:   × resolve pnpm@10.33.0
+  ╰─▶ Failed to fetch metadata from https://registry.npmjs.org/pnpm: error
+      sending request: client error (Connect): dns error: No such host is
+      known. (os error 11001)
+
+Error:   × resolve pnpm@10.33.0
+  ╰─▶ Failed to fetch metadata from https://registry.npmjs.org/pnpm: error
+      sending request: client error (Connect): dns error: No such host is
+      known. (os error 11001)
+
+ ❯ tests/parity/parser-references.test.ts (1 test | 1 failed) 71454ms
+   × executes the same parser fixture against the pinned upstream provider 71452ms
+Error:   × resolve pnpm@10.33.0
+  ╰─▶ Failed to fetch metadata from https://registry.npmjs.org/pnpm: error
+      sending request: client error (Connect): dns error: No such host is
+      known. (os error 11001)
+
+ ❯ tests/parity/tasks-journals.test.ts (1 test | 1 failed) 71723ms
+   × matches pinned DB task and canonical-journal observables 71720ms
+Error:   × resolve pnpm@10.33.0
+  ╰─▶ Failed to fetch metadata from https://registry.npmjs.org/pnpm: error
+      sending request: client error (Connect): dns error: No such host is
+      known. (os error 11001)
+
+Error:   × resolve pnpm@10.33.0
+  ╰─▶ Failed to fetch metadata from https://registry.npmjs.org/pnpm: error
+      sending request: client error (Connect): dns error: No such host is
+      known. (os error 11001)
+
+ ❯ tests/parity/workspace-navigation-graph.test.ts (1 test | 1 failed) 71650ms
+   × section navigation preserves canonical UUID/content against the pinned DB oracle 71647ms
+ ❯ tests/parity/properties-classes.test.ts (1 test | 1 failed) 71792ms
+   × matches the pinned DB graph's property, task, class and journal observables 71786ms
+Error:   × resolve pnpm@10.33.0
+  ╰─▶ Failed to fetch metadata from https://registry.npmjs.org/pnpm: error
+      sending request: client error (Connect): dns error: No such host is
+      known. (os error 11001)
+
+ ❯ tests/parity/project-journal-runtime.test.ts (1 test | 1 failed) 71936ms
+   × PR03 real runtime matches mapped pinned native UUID text page and typed project reference sets 71933ms

@@ -1,0 +1,5 @@
+# Desktop startup timeout: root cause after two failed attempts
+
+Both failed attempts used the new test harness, not a failing assertion of section behavior. R2 browser debug output proves Electron launched and firstWindow resolved, then application startup loadURL was aborted by the test's immediate page.goto('tessera://app/journal'). The native shell still owns its initial navigation at firstWindow, which does not assert DOM readiness. The established desktop fixtures await `.topbar` before navigating. The new fixture omitted that prerequisite.
+
+Repair the new test by awaiting the first `.topbar` after each launch before navigation. Keep production desktop source read-only, all content/caret/restart expectations unchanged, and rerun from a fresh temporary profile. R1 also overlapped browser/desktop runners sharing Playwright output directory; subsequent desktop runs use an isolated output directory and are serialized with browser runs. No user profile or normal app process is terminated.

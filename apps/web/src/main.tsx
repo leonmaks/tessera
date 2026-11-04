@@ -3,7 +3,7 @@ import type { CSSProperties, FocusEvent as ReactFocusEvent, KeyboardEvent as Rea
 import { createRoot } from 'react-dom/client';
 import { createEditorClient } from '@tessera-ts/graph-client';
 import type { EditorCommand, EditorReply, EditorSnapshot } from '@tessera-ts/graph-client';
-import { RichBlockEditor, type RichEditorInstance } from '@tessera-ts/editor-ui';
+import { RichBlockEditor, type RichEditorInstance,insertRichSection,unwrapRichSection,sectionAtSelection,sectionInsertionReason,sectionDocumentFromEditor,rowStyleContext,captureRowStyleIntent } from '@tessera-ts/editor-ui';
 import { asUUID, documentToPlainText, hrefFor, parseRoute, parseWorkspaceRequest, plainTextToDocument, richDocumentSchema, stableJson } from '@tessera-ts/domain';
 import type { AppRoute, RichBlockNode, RichInlineNode } from '@tessera-ts/domain';
 import { createAutosaveScheduler } from './autosave.js';
@@ -22,6 +22,10 @@ import { LAYOUT_KEY, decodeLayout, encodeLayout } from './layout.js';
 import { DirectionalArrowIcon, CalendarIcon, DotsIcon, MagnifierIcon, PanelLeftIcon, PanelRightIcon } from './icons.js';
 import { BlockContentView } from './block-content-view.js';
 import { BasicBlockView, type BasicDescendants } from './basic-block-view.js';
+import {blockActionState,planBlockAction,resolveBlockShortcut,isBlockNavigation,planBlockNavigation,blockNavigationPath,type BlockAction} from './block-actions.js';
+import {KeyboardShortcutsDialog} from './keyboard-shortcuts-dialog.js';
+import type {ShortcutContext,ShortcutScope} from './keyboard-shortcuts.js';
+import {BlockActionScope,type BlockActionOptions} from './block-actions-menu.js';
 import { DEFAULT_BASIC_BLOCK_STATE, readBasicBlockViews, persistBasicBlockViews, type BasicBlockState } from './basic-block-presentation.js';
 import type { ContentWriteClaim } from './block-content-folding.js';
 import { projectBlockContent, toggleContentFold, recoverRejectedContent, contentMutationKey } from './block-content-folding.js';
@@ -139,6 +143,8 @@ function App({ providers = {} }: { providers?: Readonly<Partial<Record<SectionId
   });
   const searchFieldRef = useRef<HTMLInputElement | null>(null);
   const [moreOpen, setMoreOpen] = useState(false);
+  const [shortcutContext,setShortcutContext]=useState<ShortcutContext>();
+  const shortcutOrigin=useRef<{context:ShortcutContext;element:HTMLElement|null;range:Range|null;backward:boolean}|undefined>(undefined);
   // D5: set when a creation on the pages branch resolved onto a journal day (the title was already
   // held by that date) — the branch keeps its address and explains the reuse instead of crossing over.
   const [namespaceNotice, setNamespaceNotice] = useState<{ date: string } | undefined>();
@@ -611,21 +617,40 @@ function App({ providers = {} }: { providers?: Readonly<Partial<Record<SectionId
       if (generationAtCommit === passGeneration.current) endFocus();
     });
   }
-  // add-block-structure-keys: the five structural keys of the editing pass travel as semantic
-  // commands. The neighbor insert names its anchor explicitly — first child when the edited block
-  // already has children, otherwise the adjacent sibling; nesting and raising reuse the exact
-  // indent/outdent the selection bar sends. Escape on an empty pass sends the LIVE document
-  // explicitly through the same settle pipeline (a freshly inserted empty block has no pending or
-  // committed draft for the early-return lookup to find), so the graph worker's empty-leaf rule
-  // stays the single removal path and one undo reverses it.
-  function insertNeighbor(block: Block, below: boolean) {
-    const hasChildren = children(block.uuid).length > 0;
-    command(below
-      ? { kind: 'block.insert', parent: hasChildren ? block.uuid : block.parent, content: '', anchor: { block: block.uuid, placement: hasChildren ? 'first-child' : 'after' } }
-      : { kind: 'block.insert', parent: block.parent, content: '', anchor: { block: block.uuid, placement: 'before' } });
-  }
-  function restack(block: Block, raise: boolean) {
-    command(raise ? { kind: 'block.outdent', uuids: [block.uuid] } : { kind: 'block.indent', uuids: [block.uuid] });
+  // Block actions share the serialized flush and semantic history boundary.
+  function blockActions(block:Block,root:string,source:EditorSnapshot=state):BlockActionOptions{
+    // The root is already explicit; the queued action validates it against the latest worker
+    // snapshot. A background project projection or autosave must not swallow a user's gesture.
+    return {...blockActionState(source.blocks,block.uuid,root),canUndo:source.canUndo,disabled:!ready||!!(capture&&!capture.confirmed),onAction:(action:BlockAction)=>{
+      const intentAtIssue=caretIntent.current;
+      const work=task(async()=>{
+        if(isBlockNavigation(action)){
+          if(composing.current||hasPendingNavigation()||intentAtIssue!==caretIntent.current||currentPath()!==path)return;
+          const planned=planBlockNavigation(action,client.snapshot().blocks,block.uuid,root);if(!planned)return;
+          await flush('leave');
+          const ancestors=blockNavigationPath(client.snapshot().blocks,planned.uuid,root);
+          if(!ancestors||intentAtIssue!==caretIntent.current||currentPath()!==path||hasPendingNavigation())return;
+          setCollapsed(current=>{const next=new Set(current);for(const uuid of ancestors)next.delete(uuid);return next;});
+          setMaxBlock(current=>current?planned.uuid:undefined);focusBlock(planned.uuid,0);
+          const placed=caretIntent.current;requestAnimationFrame(()=>{if(placed===caretIntent.current)document.querySelector<HTMLElement>(`[data-testid="block-row"][data-uuid="${planned.uuid}"]`)?.scrollIntoView({block:'nearest'});});
+          return;
+        }
+        await flush('keep');
+        const before=client.snapshot(),planned=planBlockAction(action,before.blocks,block.uuid,root);if(!planned)return;
+        const reply=await client.execute(planned);
+        if(action==='delete'){
+          const live=new Set(reply.snapshot.blocks.map(b=>b.uuid)),removed=new Set(before.blocks.filter(b=>!live.has(b.uuid)).map(b=>b.uuid));
+          for(const uuid of removed){pending.current.delete(uuid);committed.current.delete(uuid);ownWrites.current.delete(uuid);endingPasses.current.delete(uuid);}
+          setDirtyCount(pending.current.size);
+          if(editing.current&&removed.has(editing.current)){editing.current=undefined;captureEditor.current=undefined;}
+          if(intentAtIssue===caretIntent.current){const old=treeUnder(root,before.blocks,collapsed),next=treeUnder(root,reply.snapshot.blocks,collapsed),index=old.findIndex(b=>b.uuid===block.uuid),neighbor=next[Math.min(Math.max(index,0),next.length-1)];if(neighbor)focusBlock(neighbor.uuid);else{endFocus();requestAnimationFrame(()=>document.querySelector<HTMLButtonElement>('.document>.add-block,.block-list>.add-block')?.focus());}}
+        }else if(reply.focus&&intentAtIssue===caretIntent.current&&reply.snapshot.blocks.some(b=>b.uuid===reply.focus)){
+          const target=reply.snapshot.blocks.find(b=>b.uuid===reply.focus)!;setCollapsed(current=>{const next=new Set(current);let parent=target.parent;for(let i=0;i<reply.snapshot.blocks.length;i++){next.delete(parent);const ancestor=reply.snapshot.blocks.find(b=>b.uuid===parent);if(!ancestor)break;parent=ancestor.parent;}return next;});focusBlock(reply.focus,reply.offset);
+        }
+        if(action==='undo')setSelected([]);
+      },true);
+      return work.catch((error:unknown)=>{if(isBlockNavigation(action)&&(intentAtIssue!==caretIntent.current||currentPath()!==path||hasPendingNavigation()))return;throw error;});
+    }};
   }
   function escapeEmptyPass(block: Block, liveDocument: unknown) {
     const generationAtEscape = passGeneration.current;
@@ -711,6 +736,10 @@ function App({ providers = {} }: { providers?: Readonly<Partial<Record<SectionId
       if (event.button !== 0 || editing.current === undefined) return;
       // A presentation-only resize must not settle an unrelated active draft or move its caret.
       if (event.target instanceof Element && event.target.closest('[data-basic-resize]')) return;
+      if (event.target instanceof Element && event.target.closest('[data-shortcut-help]')) return;
+      // A menu in another block must open before any automatic editor collapses. Otherwise
+      // pointerdown moves that menu's trigger away before pointerup and the click is lost.
+      if (event.target instanceof Element && event.target.closest('.block-actions-trigger,.block-actions-menu')) return;
       if (firstPartyLink(event) || (event.target instanceof Element && event.target.closest('[data-workspace-history]'))) { event.preventDefault(); return; }
       if (composing.current || hasPendingNavigation()) return;
       const surface = document.querySelector('.rich-block[contenteditable="true"]');
@@ -1089,7 +1118,7 @@ function App({ providers = {} }: { providers?: Readonly<Partial<Record<SectionId
         onDragOver={event=>{event.preventDefault();event.dataTransfer.dropEffect='move';}} onDrop={event=>{event.preventDefault();const uuid=event.dataTransfer.getData('text/tessera-block');if(uuid&&uuid!==block.uuid)command({kind:'block.move',uuids:selected.includes(uuid)?selected:[uuid],target:block.uuid,placement:event.altKey?'inside':'after'});}}>
         <button className="fold" style={{left:`${node.depth*26-26}px`}} aria-label={collapsed.has(block.uuid) ? 'Развернуть блок' : 'Свернуть блок'} disabled={!count} onClick={() => toggle(block.uuid)}>{count ? <DirectionalArrowIcon direction={collapsed.has(block.uuid) ? 'right' : 'down'} size={22} /> : null}</button>
         <button className="bullet" draggable aria-label="Выбрать блок" onDragStart={event=>event.dataTransfer.setData('text/tessera-block',block.uuid)} onClick={event=>setSelected(current=>event.ctrlKey||event.metaKey||event.shiftKey?current.includes(block.uuid)?current.filter(uuid=>uuid!==block.uuid):[...current,block.uuid]:current.length===1&&current[0]===block.uuid?[]:[block.uuid])}>•</button>
-        <RichBlock captureEditor={captureEditor} folded={foldedBlocks.has(block.uuid)} onToggleContent={() => setFoldedBlocks(current => toggleContentFold(current, block.uuid))} block={block} draft={visibleDraft(block.uuid)} focus={focus} epoch={editorEpoch(block)} onDraft={draft} onCommit={commitRich} max={maxBlock === block.uuid} onActivate={caret => { endEditing(); focusBlock(block.uuid, caret); }} onToggleMax={() => setMaxBlock(current => current === block.uuid ? undefined : block.uuid)} onEndPass={() => { if (!composing.current && !hasPendingNavigation()) { endEditing(); endFocus(); } }} childCount={count} onInsertNeighbor={insertNeighbor} onRestack={restack} onEscapePass={escapeEmptyPass}/>
+        <RichBlock actions={blockActions(block,parent,source)} captureEditor={captureEditor} folded={foldedBlocks.has(block.uuid)} onToggleContent={() => setFoldedBlocks(current => toggleContentFold(current, block.uuid))} block={block} draft={visibleDraft(block.uuid)} focus={focus} epoch={editorEpoch(block)} onDraft={draft} onCommit={commitRich} max={maxBlock === block.uuid} onActivate={caret => { endEditing(); focusBlock(block.uuid, caret); }} onToggleMax={() => setMaxBlock(current => current === block.uuid ? undefined : block.uuid)} onEndPass={() => { if (!composing.current && !hasPendingNavigation()) { endEditing(); endFocus(); } }} childCount={count} onEscapePass={escapeEmptyPass}/>
       </div>;
     })}<button className="add-block" disabled={busy || !contextReadsReady || (!!capture && !capture.confirmed)} onClick={() => command({ kind: 'block.insert', parent, content: '' })}>+ Добавить блок</button></div>;
   }
@@ -1107,9 +1136,28 @@ function App({ providers = {} }: { providers?: Readonly<Partial<Record<SectionId
   const controls = projectAvailable && !frame?.scopeUnavailable && <JournalControls filters={journalFilters} project={scopeProject} change={changeJournalFilters} capture={startCapture}/>;
   // D4: one delegated handler routes exactly the unmodified left clicks on first-party hrefs; modifier
   // clicks and foreign addresses stay with the browser, which is what makes "open in new tab" work.
+  const captureShortcutOrigin=()=>{
+    const active=document.activeElement instanceof HTMLElement?document.activeElement:null;
+    const editor=document.querySelector<HTMLElement>('.rich-block[contenteditable="true"]');
+    const selection=document.getSelection(),range=selection?.rangeCount?selection.getRangeAt(0).cloneRange():null;
+    const anchor=selection?.anchorNode instanceof Element?selection.anchorNode:selection?.anchorNode?.parentElement;
+    let detail:ShortcutScope|undefined;
+    if(active?.closest('[data-basic-resize]'))detail='resize';
+    else if(active?.closest('.block-actions-menu'))detail='menu';
+    else if(active?.closest('.tessera-time-options'))detail='time';
+    else if(editor&&anchor&&editor.contains(anchor)){if(anchor.closest('table'))detail='table';else if(anchor.closest('pre'))detail='code';else if(anchor.closest('li'))detail='list';}
+    const screen=route?.kind==='settings'?'Настройки':route?.kind.startsWith('project')?'Проекты':page?.journalDate||route?.kind.startsWith('journal')?'Журнал':section==='knowledge'?'База знаний':'Страница';
+    const backward=!!range&&!range.collapsed&&selection?.anchorNode===range.endContainer&&selection.anchorOffset===range.endOffset;
+    shortcutOrigin.current={context:{screen,blocks:!!document.querySelector('main [data-block]'),editing:!!editor,...(detail?{detail}:{})},element:active??editor,range:active===editor&&editor&&range&&editor.contains(range.commonAncestorContainer)?range:null,backward};
+  };
+  const closeShortcutHelp=()=>{
+    setShortcutContext(undefined);
+    const origin=shortcutOrigin.current;
+    requestAnimationFrame(()=>{const element=origin?.element?.isConnected?origin.element:document.querySelector<HTMLElement>('[data-shortcut-help-trigger]');element?.focus({preventScroll:true});if(origin?.range?.startContainer.isConnected&&origin.range.endContainer.isConnected){const selection=document.getSelection();selection?.removeAllRanges();selection?.addRange(origin.range);if(origin.backward)selection?.setBaseAndExtent(origin.range.endContainer,origin.range.endOffset,origin.range.startContainer,origin.range.startOffset);}});
+  };
   return <div className="app" onClick={event => { routedLinkClick(event.nativeEvent); }} onKeyDown={event => {
     if ((event.ctrlKey || event.metaKey) && event.key.toLowerCase() === 's') { event.preventDefault(); void task(flush); }
-    if ((event.ctrlKey || event.metaKey) && event.key.toLowerCase() === 'z' && (event.target instanceof HTMLTextAreaElement)) { event.preventDefault(); undo(event.shiftKey); }
+    if (resolveBlockShortcut(event.nativeEvent)==='undo' && !(event.target instanceof Element && event.target.closest('input,textarea,select,[role=dialog]'))) { event.preventDefault(); undo(); }
     if ((event.ctrlKey || event.metaKey) && event.shiftKey && event.code === 'Space' && !focus && selected.length === 1) {
       const uuid = selected[0]!;
       const control = document.querySelector<HTMLButtonElement>(`[data-content-target="${uuid}"]`);
@@ -1135,20 +1183,22 @@ function App({ providers = {} }: { providers?: Readonly<Partial<Record<SectionId
         {/* The More menu opens first in the row; the right sidebar is a separate cycle (operator point 6)
             and stays the inert tail of the group. */}
         <div className="more-wrap">
-          <button className="nav-btn" aria-label="Ещё" title="Ещё" aria-haspopup="menu" aria-expanded={moreOpen} onClick={() => setMoreOpen(o => !o)}><DotsIcon /></button>
+          <button className="nav-btn" data-shortcut-help data-shortcut-help-trigger aria-label="Ещё" title="Ещё" aria-haspopup="menu" aria-expanded={moreOpen} onMouseDown={event=>{if(!moreOpen)captureShortcutOrigin();event.preventDefault();}} onClick={() => {if(!moreOpen)captureShortcutOrigin();setMoreOpen(o => !o);}}><DotsIcon /></button>
           {moreOpen && <>
             <div className="menu-backdrop" onClick={() => setMoreOpen(false)} />
             <div className="menu" role="menu" aria-label="Ещё">
               <div role="group"><button role="menuitem" onClick={() => { setMoreOpen(false); exportPage(); }}>Экспорт страницы</button></div>
               <hr role="separator" />
               {/* S14: «Настройки» — живой первосторонний переход на /settings вместо инертной заглушки. */}
-              <div role="group"><a role="menuitem" href={hrefFor({ kind: 'settings' })}>Настройки</a></div>
+              <div role="group"><a role="menuitem" href={hrefFor({ kind: 'settings' })}>Настройки</a>
+              <button role="menuitem" data-shortcut-help onMouseDown={event=>event.preventDefault()} onClick={()=>{if(!shortcutOrigin.current)captureShortcutOrigin();setMoreOpen(false);setShortcutContext(shortcutOrigin.current!.context);}}>Сочетания клавиш</button></div>
             </div>
           </>}
         </div>
         <button className="nav-btn" aria-label="Показать/скрыть правый сайдбар" title="Правый сайдбар появится в отдельном цикле" disabled><PanelRightIcon /></button>
       </div>
     </header>
+    {shortcutContext&&<KeyboardShortcutsDialog context={shortcutContext} onClose={closeShortcutHelp}/>}
     <div className={`shell ${geometry.overlay ? 'workspace-overlay' : ''}`}>
     <WorkspaceActivityBar active={section} targets={sectionTargets} />
     {/* add-sidebar-resize S1/S3: width lives in the --sidebar-w variable so the closed-slide rule
@@ -1247,11 +1297,11 @@ function App({ providers = {} }: { providers?: Readonly<Partial<Record<SectionId
           onDragOver={page.journalDate ? undefined : e => { e.preventDefault(); e.dataTransfer.dropEffect = 'move'; }} onDrop={page.journalDate ? undefined : e => { e.preventDefault(); const id = e.dataTransfer.getData('text/tessera-block'); if (id && id !== block.uuid) command({ kind: 'block.move', uuids: selected.includes(id) ? selected : [id], target: block.uuid, placement: e.altKey ? 'inside' : 'after' }); }}>
           {page.journalDate ? Array.from({ length: depth }, (_, level) => <span key={level} className="basic-level-guide" aria-hidden="true" style={{ left: `${level * 26 + 7}px` }} />) : <button className="fold" style={{ left: `${depth * 26 - 26}px` }} aria-label={collapsed.has(block.uuid) ? 'Развернуть блок' : 'Свернуть блок'} disabled={children(block.uuid).length === 0} onClick={() => toggle(block.uuid)}>{children(block.uuid).length > 0 ? <DirectionalArrowIcon direction={collapsed.has(block.uuid) ? 'right' : 'down'} size={22} /> : null}</button>}
           {!page.journalDate && <button className="bullet" draggable aria-label="Выбрать блок" title="Выбрать блок. Перетащите для перемещения; Alt — вложить." onDragStart={e => e.dataTransfer.setData('text/tessera-block', block.uuid)} onClick={e => setSelected(current => e.ctrlKey || e.metaKey || e.shiftKey ? current.includes(block.uuid) ? current.filter(id => id !== block.uuid) : [...current, block.uuid] : current.length === 1 && current[0] === block.uuid ? [] : [block.uuid])}>•</button>}
-          <RichBlock {...(page.journalDate ? { onMetadata: (patch: import('@tessera-ts/domain').JournalBlockMetadataPatch) => task(async () => { await flush('keep'); await client.execute({ kind: 'block.metadata.set', uuid: block.uuid, patch }); }, true), basicDescendants: { hasChildren: children(block.uuid).length > 0, expanded: !collapsed.has(block.uuid), onToggle: () => toggle(block.uuid) }, basicView: basicBlockViews.get(block.uuid) ?? DEFAULT_BASIC_BLOCK_STATE, onBasicView: (view: BasicBlockState) => setBasicBlockViews(current => new Map(current).set(block.uuid, view)) } : {})} captureEditor={captureEditor} folded={foldedBlocks.has(block.uuid)} onToggleContent={() => setFoldedBlocks(current => toggleContentFold(current, block.uuid))} block={block} draft={visibleDraft(block.uuid)} focus={focus} epoch={editorEpoch(block)} onDraft={draft} onCommit={commitRich} max={maxBlock === block.uuid} onActivate={caret => { endEditing(); focusBlock(block.uuid, caret); }} onToggleMax={() => setMaxBlock(current => current === block.uuid ? undefined : block.uuid)} onEndPass={() => { if (!composing.current && !hasPendingNavigation()) { endEditing(); endFocus(); } }} childCount={children(block.uuid).length} onInsertNeighbor={insertNeighbor} onRestack={restack} onEscapePass={escapeEmptyPass} />
+          <RichBlock actions={blockActions(block,page.uuid)} {...(page.journalDate ? { onMetadata: (patch: import('@tessera-ts/domain').JournalBlockMetadataPatch) => task(async () => { await flush('keep'); await client.execute({ kind: 'block.metadata.set', uuid: block.uuid, patch }); }, true), basicDescendants: { hasChildren: children(block.uuid).length > 0, expanded: !collapsed.has(block.uuid), onToggle: () => toggle(block.uuid) }, basicView: basicBlockViews.get(block.uuid) ?? DEFAULT_BASIC_BLOCK_STATE, onBasicView: (view: BasicBlockState) => setBasicBlockViews(current => new Map(current).set(block.uuid, view)) } : {})} captureEditor={captureEditor} folded={foldedBlocks.has(block.uuid)} onToggleContent={() => setFoldedBlocks(current => toggleContentFold(current, block.uuid))} block={block} draft={visibleDraft(block.uuid)} focus={focus} epoch={editorEpoch(block)} onDraft={draft} onCommit={commitRich} max={maxBlock === block.uuid} onActivate={caret => { endEditing(); focusBlock(block.uuid, caret); }} onToggleMax={() => setMaxBlock(current => current === block.uuid ? undefined : block.uuid)} onEndPass={() => { if (!composing.current && !hasPendingNavigation()) { endEditing(); endFocus(); } }} childCount={children(block.uuid).length} onEscapePass={escapeEmptyPass} />
           {!page.journalDate && collapsed.has(block.uuid) && children(block.uuid).length > 0 && <button className="child-count" style={{ marginLeft: 28 }} aria-label={`${children(block.uuid).length} ↳`} onClick={() => toggle(block.uuid)}>{children(block.uuid).length} <DirectionalArrowIcon /></button>}
         </div>)}</div>
         <button className="add-block" disabled={busy || !contextReadsReady} onClick={() => command({ kind: 'block.insert', parent: page.uuid, content: '' })}>+ Добавить блок</button>
-        <div className="hints"><kbd>Enter</kbd> новая строка внутри блока <span>·</span> <kbd>Ctrl+↵</kbd> готово <span>·</span> <kbd>Shift ↵</kbd> мягкий перенос<br />Новые блоки — кнопка «+ Добавить блок».{!page.journalDate && ' Выделение — точка слева. Перетаскивание — перемещение.'}</div>
+        <div className="hints"><kbd>Enter</kbd> новая строка внутри блока <span>·</span> <kbd>Ctrl+↵</kbd> готово <span>·</span> <kbd>Shift ↵</kbd> мягкий перенос<br />Новый блок — Alt+Shift+↓. Вложенность — Alt+→ / ←. Меню — Shift+F10 или ПКМ по нижней панели.{!page.journalDate && ' Выделение — точка слева. Перетаскивание — перемещение.'}<br />Переход — Ctrl+PgUp / Ctrl+PgDown. С вложениями — Ctrl+Shift+PgUp / Ctrl+Shift+PgDown.</div>
         {page.journalDate && <>{controls}{captureEvent && renderEvent(captureEvent, true)}<section data-event-date={page.journalDate}>{frame?.journal?.rows.filter(row => row.eventUuid !== capture?.uuid).map(row => <EventRow key={`${row.eventUuid}/${row.date}`} row={row}/>)}</section></>}
       </article> : route?.kind === 'journal-feed' ? <nav className="journal-feed" aria-label="Лента журнала">
         <h1 className="screen-title">Журнал</h1>
@@ -1354,6 +1404,9 @@ const safeRichDocument = (candidate: unknown, fallbacks: unknown[]): RichDocumen
 // offset — the same space a command reply and the session store address. Chromium names the hit test
 // caretRangeFromPoint, Firefox caretPositionFromPoint; when neither resolves, no position is claimed
 // rather than inventing the start of the block.
+function RichBlock(props:Parameters<typeof RichBlockContent>[0]&{actions:BlockActionOptions}){
+  return <BlockActionScope uuid={props.block.uuid} options={props.actions}>{footer=><RichBlockContent {...props} actionFooter={footer}/>}</BlockActionScope>;
+}
 type PointCaret = { readonly node: Node; readonly offset: number };
 interface PointCaretHost {
   caretRangeFromPoint?(x: number, y: number): { readonly startContainer: Node; readonly startOffset: number } | null;
@@ -1380,13 +1433,13 @@ function caretInsideText(surface: HTMLElement, x: number, y: number): number | u
   return undefined;
 }
 
-function RichBlock({ basicView, onBasicView, basicDescendants, onMetadata, captureEditor, folded, onToggleContent, block, draft, focus, epoch, onDraft, onCommit, max, onActivate, onToggleMax, onEndPass, childCount, onInsertNeighbor, onRestack, onEscapePass }: {
-  basicView?: BasicBlockState; onBasicView?: (state: BasicBlockState) => void; basicDescendants?: BasicDescendants;
+function RichBlockContent({ actionFooter, basicView, onBasicView, basicDescendants, onMetadata, captureEditor, folded, onToggleContent, block, draft, focus, epoch, onDraft, onCommit, max, onActivate, onToggleMax, onEndPass, childCount, onEscapePass }: {
+  actionFooter?: React.ReactNode; basicView?: BasicBlockState; onBasicView?: (state: BasicBlockState) => void; basicDescendants?: BasicDescendants;
   onMetadata?:(patch:import('@tessera-ts/domain').JournalBlockMetadataPatch)=>Promise<void>;
   folded: boolean; onToggleContent: () => void;
   captureEditor: React.MutableRefObject<(() => { uuid: string; document: unknown }) | undefined>;
   block: Block; draft: unknown; focus: Focus | undefined; epoch: number; onDraft: (blockId: string, document: unknown) => void; onCommit: (blockId: string, document: unknown) => void; max: boolean; onActivate: (caret?: number) => void; onToggleMax: () => void; onEndPass: () => void;
-  childCount: number; onInsertNeighbor: (block: Block, below: boolean) => void; onRestack: (block: Block, raise: boolean) => void; onEscapePass: (block: Block, liveDocument: unknown) => void;
+  childCount: number; onEscapePass: (block: Block, liveDocument: unknown) => void;
 }) {
   const editorRef = useRef<RichEditorInstance>(null);
   const mutationHost = useRef<HTMLDivElement>(null);
@@ -1399,6 +1452,9 @@ function RichBlock({ basicView, onBasicView, basicDescendants, onMetadata, captu
   const [menuOpen, setMenuOpen] = useState(false);
   const menuRef = useRef<HTMLDivElement>(null);
   const active = focus?.uuid === block.uuid;
+  const [,refreshMenu] = useState(0);
+  const styleIntent=useRef<ReturnType<typeof captureRowStyleIntent>|undefined>(undefined);
+  useEffect(()=>{const editor=editorRef.current;if(!active||!editor)return;const sync=()=>refreshMenu(v=>v+1);editor.on('selectionUpdate',sync);editor.on('transaction',sync);sync();return()=>{editor.off('selectionUpdate',sync);editor.off('transaction',sync);styleIntent.current?.release();styleIntent.current=undefined;};},[active,menuOpen,block.uuid]);
 
   // add-editor-menu M9: menuOpen живет в RichBlock, который НЕ пересоздается на каждый проход
   // (ключ прохода стоит на RichBlockEditor), поэтому выход из прохода с открытым меню оставлял бы
@@ -1411,7 +1467,7 @@ function RichBlock({ basicView, onBasicView, basicDescendants, onMetadata, captu
   const initial: RichDocumentType = (draft as RichDocumentType) ?? (raw as RichDocumentType) ?? plainTextToDocument(block.content);
   useEffect(() => {
     if (!active) return;
-    const capture = () => ({ uuid: block.uuid, document: mutationIntent.current && editorRef.current ? canonicalizeEditorDocument(editorRef.current.getJSON()) : (passDocument.current ?? initial) });
+    const capture = () => ({ uuid: block.uuid, document: mutationIntent.current && editorRef.current ? canonicalizeEditorDocument(sectionDocumentFromEditor(editorRef.current.getJSON())) : (passDocument.current ?? initial) });
     captureEditor.current = capture;
     return () => { if (captureEditor.current === capture) captureEditor.current = undefined; };
   }, [active, block.uuid, initial, captureEditor]);
@@ -1427,7 +1483,7 @@ function RichBlock({ basicView, onBasicView, basicDescendants, onMetadata, captu
     for (const name of events) host.addEventListener(name, markMutation, true);
     return () => { for (const name of events) host.removeEventListener(name, markMutation, true); };
   }, [active]);
-  const toolbar = (action: (editor: RichEditorInstance) => void, mutates = true) => (e: React.MouseEvent) => { e.preventDefault(); const ed = editorRef.current; if (ed) { if (mutates) mutationIntent.current = true; action(ed); ed.view.dom.focus(); } };
+  const toolbar = (action: (editor: RichEditorInstance) => void, mutates = true) => (e: React.MouseEvent) => { e.preventDefault(); const ed = editorRef.current; if (ed) { if (mutates) mutationIntent.current = true; action(ed); ed.view.focus(); } };
   // M4: высота панели равна высоте одной строки текущего блока — измеряется с самой поверхности
   // редактирования, а не фиксируется числом.
   useEffect(() => {
@@ -1486,6 +1542,7 @@ function RichBlock({ basicView, onBasicView, basicDescendants, onMetadata, captu
   // содержание снимает фокус и удаляет лист через тот же settle, непустое ничего структурно
   // не меняет.
   const onPassKeys = (e: ReactKeyboardEvent<HTMLDivElement>) => {
+    if(e.target instanceof Element&&e.target.closest('button,select')){if(e.key==='Escape'&&menuOpen){e.preventDefault();setMenuOpen(false);editorRef.current?.view.focus();}return;}
     if ((e.key === 'Home' || e.key === 'End') && !e.ctrlKey && !e.metaKey && !e.altKey) {
       const editor = editorRef.current; const selection = document.getSelection();
       if (editor && selection?.anchorNode && editor.view.dom.contains(selection.anchorNode) && typeof selection.modify === 'function') {
@@ -1504,12 +1561,12 @@ function RichBlock({ basicView, onBasicView, basicDescendants, onMetadata, captu
     if (e.ctrlKey && e.shiftKey && e.code === 'KeyP') { e.preventDefault(); setMenuOpen(current => !current); return; }
     if (e.key === 'Escape') {
       if (menuOpen) { setMenuOpen(false); return; }
-      const live = editorRef.current ? canonicalizeEditorDocument(editorRef.current.getJSON() as never) : initial;
+      const live = editorRef.current ? canonicalizeEditorDocument(sectionDocumentFromEditor(editorRef.current.getJSON())) : initial;
       if (projectPlain(live).trim().length === 0) { e.preventDefault(); onEscapePass(block, live); }
       return;
     }
-    if (e.ctrlKey && e.shiftKey && (e.code === 'ArrowDown' || e.code === 'ArrowUp')) { e.preventDefault(); onInsertNeighbor(block, e.code === 'ArrowDown'); return; }
-    if (e.ctrlKey && e.code === 'Tab') { e.preventDefault(); onRestack(block, e.shiftKey); return; }
+
+
   };
   // Only the focused block mounts a TipTap editor; every other block renders a
   // lightweight read-only surface. Clicking it activates editing on demand — measured on
@@ -1525,14 +1582,14 @@ function RichBlock({ basicView, onBasicView, basicDescendants, onMetadata, captu
       const projection = projectBlockContent(initial, plainText || block.content);
       // Canonical paragraph separators are semantic, not browser line breaks. Render paragraphs
       // as elements in this new presentation, including documents without inline formatting.
-      return <BasicBlockView uuid={block.uuid} timestamps={block} {...(onMetadata ? { metadata: { value: block.metadata ?? {kind: 'note' as const}, onChange: onMetadata } } : {})} projection={projection} state={basicView} {...(basicDescendants ? { descendants: basicDescendants } : {})} onChange={onBasicView} full={projection.valid ? <RichReadonlyView document={initial} /> : (plainText || block.content || ' ')} onMouseDown={e => { if (e.button !== 0) return; onActivate(caretInsideText(e.currentTarget, e.clientX, e.clientY)); }} onActivate={() => onActivate()} />;
+      return <BasicBlockView actionFooter={actionFooter} uuid={block.uuid} timestamps={block} {...(onMetadata ? { metadata: { value: block.metadata ?? {kind: 'note' as const}, onChange: onMetadata } } : {})} projection={projection} state={basicView} {...(basicDescendants ? { descendants: basicDescendants } : {})} onChange={onBasicView} full={projection.valid ? <RichReadonlyView document={initial} /> : (plainText || block.content || ' ')} onMouseDown={e => { if (e.button !== 0) return; onActivate(caretInsideText(e.currentTarget, e.clientX, e.clientY)); }} onActivate={() => onActivate()} />;
     }
     // add-block-structure-keys D6: ключи слотов разводят read-поверхность и панель МР по разным
     // DOM-узлам — без них React переиспользует узел панели (тот же тип div в слоте 0) под чтение,
     // и императивная высота панели с него не снимается, обрезая многострочный блок до одной строки.
     return <div className="rich-block-wrap rich-block-wrap--content-view">
       <BlockContentView key="read" uuid={block.uuid} projection={projectBlockContent(initial, plainText)} folded={folded} max={max} onToggle={onToggleContent} full={formattedDocument ? <RichReadonlyView document={formattedDocument} /> : (plainText || ' ')} onMouseDown={e => { if (e.button !== 0) return; onActivate(caretInsideText(e.currentTarget, e.clientX, e.clientY)); }} onActivate={() => onActivate()} />
-      <button key="expand" type="button" className="block-expand" aria-label={max ? 'Выйти из полноэкранного блока' : 'Развернуть блок на весь экран'} title={max ? 'Выйти из полноэкранного блока' : 'Развернуть на весь экран'} onClick={e => { e.preventDefault(); e.stopPropagation(); onToggleMax(); }}><DirectionalArrowIcon direction={max ? 'down' : 'up'} /></button>
+      {actionFooter && <div className="block-action-footer">{actionFooter}</div>}<button key="expand" type="button" className="block-expand" aria-label={max ? 'Выйти из полноэкранного блока' : 'Развернуть блок на весь экран'} title={max ? 'Выйти из полноэкранного блока' : 'Развернуть на весь экран'} onClick={e => { e.preventDefault(); e.stopPropagation(); onToggleMax(); }}><DirectionalArrowIcon direction={max ? 'down' : 'up'} /></button>
     </div>;
   }
   // add-editor-menu M8: уход фокуса на элемент вне блока завершает проход так же, как коммит —
@@ -1545,9 +1602,12 @@ function RichBlock({ basicView, onBasicView, basicDescendants, onMetadata, captu
   const endPassOnOutsideBlur = (e: ReactFocusEvent<HTMLDivElement>) => {
     if (!(e.relatedTarget instanceof Node)) return;
     if (e.currentTarget.contains(e.relatedTarget)) return;
+    if (e.relatedTarget instanceof Element && e.relatedTarget.closest('.block-actions-menu')) return;
+    if (e.relatedTarget instanceof Element && e.relatedTarget.closest('[data-shortcut-help]')) return;
     onEndPass();
   };
   const passHandlers = { onKeyDownCapture: (event: ReactKeyboardEvent<HTMLDivElement>) => {
+    if(event.target instanceof Element&&event.target.closest('button,select'))return;
     // Presentation controls are outside the editable document and never create a content intention.
     if (basicView && (!(event.target instanceof Node) || !editorRef.current?.view.dom.contains(event.target))) return;
     if (!contentMutationKey(event)) return;
@@ -1558,20 +1618,25 @@ function RichBlock({ basicView, onBasicView, basicDescendants, onMetadata, captu
     const head = editor.view.posAtDOM(selection.focusNode, selection.focusOffset);
     if (Math.max(anchor, head) <= editor.state.doc.content.size && (editor.state.selection.anchor !== anchor || editor.state.selection.head !== head)) editor.commands.setTextSelection({ from: anchor, to: head });
   }, onKeyDown: onPassKeys, onBlur: endPassOnOutsideBlur };
-  const editorMenu = menuOpen ? <div key="menu" ref={menuRef} className="rich-toolbar" role="toolbar" aria-orientation="horizontal" contentEditable={false} suppressContentEditableWarning onMouseDown={e => e.preventDefault()}>
+  const liveEditor=editorRef.current;
+  const rowContext=liveEditor?rowStyleContext(liveEditor.state):{available:false,level:0,reason:'Нет текстовой строки'};
+  const insertionReason=liveEditor?sectionInsertionReason(liveEditor.state):'Редактор не готов';
+  const rememberStyle=()=>{styleIntent.current?.release();styleIntent.current=liveEditor?captureRowStyleIntent(liveEditor):undefined;};
+  const editorMenu = menuOpen ? <div key="menu" ref={menuRef} className="rich-toolbar" role="toolbar" aria-label="Меню редактирования" aria-orientation="horizontal" contentEditable={false} suppressContentEditableWarning onMouseDown={e => {if(!(e.target instanceof Element)||!e.target.closest('[data-rich-menu-focus]'))e.preventDefault();}}>
       <button type="button" tabIndex={-1} title="Жирный" aria-label="Жирный" onClick={toolbar(ed => ed.chain().focus().toggleBold().run())}><b>B</b></button>
       <button type="button" tabIndex={-1} title="Курсив" aria-label="Курсив" onClick={toolbar(ed => ed.chain().focus().toggleItalic().run())}><i>I</i></button>
-      <button type="button" tabIndex={-1} title="Заголовок 1" aria-label="Заголовок 1" onClick={toolbar(ed => ed.chain().focus().toggleHeading({ level: 1 }).run())}>H1</button>
-      <button type="button" tabIndex={-1} title="Заголовок 2" aria-label="Заголовок 2" onClick={toolbar(ed => ed.chain().focus().toggleHeading({ level: 2 }).run())}>H2</button>
+      <select data-rich-menu-focus aria-label="Стиль строки" title={rowContext.reason||'Стиль текущей строки'} disabled={!rowContext.available} value={rowContext.level} onPointerDown={rememberStyle} onFocus={rememberStyle} onChange={event=>{const editor=editorRef.current;if(!editor||!rowStyleContext(editor.state).available)return;const level=Number(event.currentTarget.value);if(rowStyleContext(editor.state).level!==level)mutationIntent.current=true;const intent=styleIntent.current??captureRowStyleIntent(editor);intent.apply(editor,level);intent.release();styleIntent.current=undefined;}}><option value="0">Обычный текст</option>{[1,2,3,4,5,6].map(level=><option key={level} value={level}>Heading {level}</option>)}</select>
+      <button data-rich-menu-focus type="button" aria-label="Вставить секцию" title={insertionReason||'Вставить секцию после текущей строки'} disabled={!!insertionReason} onClick={toolbar(ed=>{insertRichSection(ed.state,tr=>ed.view.dispatch(tr));})}>＋ Секция</button>
+      <button data-rich-menu-focus type="button" aria-label="Убрать секцию" title={liveEditor&&sectionAtSelection(liveEditor.state)?'Сохранить заголовок и текст без оболочки секции':'Установите курсор внутри редактируемой секции'} disabled={!liveEditor||!sectionAtSelection(liveEditor.state)} onClick={toolbar(ed=>{unwrapRichSection(ed.state,tr=>ed.view.dispatch(tr));})}>Убрать секцию</button>
       <button type="button" tabIndex={-1} title="Список" aria-label="Список" onClick={toolbar(ed => ed.chain().focus().toggleBulletList().run())}>•≡</button>
       <button type="button" tabIndex={-1} title="Очистить формат" aria-label="Очистить формат" onClick={toolbar(ed => ed.chain().focus().unsetAllMarks().run())}>⌦</button>
       {!basicView && <button type="button" tabIndex={-1} title={max ? 'Свернуть блок' : 'Развернуть блок на весь экран'} aria-label={max ? 'Свернуть блок' : 'Развернуть блок на весь экран'} onClick={toolbar(() => onToggleMax(), false)}><DirectionalArrowIcon direction={max ? 'down' : 'up'} /></button>}
     </div> : null;
   // Stable editor key preserves the active DOM and caret through presentation changes.
-  const editorBody = <RichBlockEditor key={block.uuid + ':' + (focus?.uuid === block.uuid ? 'open' : epoch)} blockId={block.uuid} document={safeRichDocument(initial, [raw, plainTextToDocument(block.content)])} focused={focus?.uuid === block.uuid} caret={focus?.offset} editorRef={editorRef}
+  const editorBody = <RichBlockEditor key={block.uuid + ':' + (focus?.uuid === block.uuid ? 'open' : epoch)} blockId={block.uuid} document={safeRichDocument(initial, [raw, plainTextToDocument(block.content)])} acknowledgedDocument={safeRichDocument(raw, [plainTextToDocument(block.content)])} focused={focus?.uuid === block.uuid} caret={focus?.offset} editorRef={editorRef}
       onDraft={(blockId, document) => { if (mutationIntent.current) onDraft(blockId, document); }} onCommit={commit => onCommit(block.uuid, mutationIntent.current ? { ...commit.document, schema: 1 } : (passDocument.current ?? initial))} />;
-  if (basicView && onBasicView) return <BasicBlockView uuid={block.uuid} timestamps={block} {...(onMetadata ? { metadata: { value: block.metadata ?? {kind: 'note' as const}, onChange: onMetadata } } : {})} projection={projectBlockContent(initial, projectPlain(initial) || block.content)} state={basicView} full={<RichReadonlyView document={initial} />} {...(basicDescendants ? { descendants: basicDescendants } : {})} editing={{ content: editorBody, menu: editorMenu, host: mutationHost, handlers: passHandlers }} onChange={onBasicView} onMouseDown={() => {}} onActivate={() => {}} />;
-  return <div ref={mutationHost} className={menuOpen ? 'rich-block-wrap rich-block-wrap--menu' : 'rich-block-wrap'} data-max={max || undefined} {...passHandlers}>{editorMenu}{editorBody}</div>;
+  if (basicView && onBasicView) return <BasicBlockView actionFooter={actionFooter} uuid={block.uuid} timestamps={block} {...(onMetadata ? { metadata: { value: block.metadata ?? {kind: 'note' as const}, onChange: onMetadata } } : {})} projection={projectBlockContent(initial, projectPlain(initial) || block.content)} state={basicView} full={<RichReadonlyView document={initial} />} {...(basicDescendants ? { descendants: basicDescendants } : {})} editing={{ content: editorBody, menu: editorMenu, host: mutationHost, handlers: passHandlers }} onChange={onBasicView} onMouseDown={() => {}} onActivate={() => {}} />;
+  return <div ref={mutationHost} className={menuOpen ? 'rich-block-wrap rich-block-wrap--menu' : 'rich-block-wrap'} data-max={max || undefined} {...passHandlers}>{editorMenu}{editorBody}{actionFooter && <div className="block-action-footer">{actionFooter}</div>}</div>;
 }
 type RichDocumentType = import('@tessera-ts/domain').RichDocument;
 // add-editor-menu M14: общий фокусный контракт приложения — переключение на другое приложение

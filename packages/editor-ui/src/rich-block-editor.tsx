@@ -8,7 +8,13 @@ import { richDocumentToString } from "@tessera-ts/domain";
 import type { Editor } from "@tiptap/core";
 import type { Node as PMNode } from "@tiptap/pm/model";
 import { TextSelection } from "@tiptap/pm/state";
+import { TableKit, TableCell, TableHeader } from '@tiptap/extension-table';
+import { canonicalDocumentToEditor } from './rich-document-adapter.js';
+import { articlePasteExtension, undoImmediateArticlePaste } from './article-paste.js';
+import { isSafeRichHref } from '@tessera-ts/domain';
 import type { RichDocument } from "@tessera-ts/domain";
+import {richSectionExtensions,sectionDocumentForEditor,sectionDocumentFromEditor,sectionAtSelection,sectionEditHistoryKey} from './rich-section-extension.js';
+import {parseRichDocument,editorDocumentToCanonical,stableJson} from '@tessera-ts/domain';
 
 /**
  * Maps a logical plain-text caret offset onto a ProseMirror text position. The logical space is the
@@ -96,15 +102,20 @@ const BlockNavigation = Extension.create({
 
 /**
  * The single source of truth for the block editor's TipTap configuration
- * (TESSERA-RICH-SAVE-BOUNDARY, design D1). `code`, `link` and `underline` produce marks
- * the canonical rich-document schema cannot represent, so they are disabled AT THE SOURCE
- * instead of being allowed to create a block the graph boundary will reject. The guard in
+ * (TESSERA-RICH-SAVE-BOUNDARY, design D1). Link/code now have a canonical representation;
+ * underline remains disabled until it has one. The guard in
  * tests/unit/rich-editor-mark-coverage.test.ts checks this array against the domain
  * `markSchema`; widening the editor here without widening the schema fails that guard.
  */
-export function richBlockExtensions(placeholder = "Начните писать…"): Extensions {
+const legacyWidth = {default:null,parseHTML:(element:HTMLElement)=>Number(element.getAttribute('data-tessera-width'))||null,renderHTML:(attrs:Record<string,unknown>)=>typeof attrs.width==='number'?{'data-tessera-width':attrs.width}:{}};
+export function richBlockExtensions(placeholder = "Начните писать…", onPasteError: (message:string)=>void = ()=>{}): Extensions {
   return [
-    StarterKit.configure({ heading: { levels: [1, 2, 3, 4, 5, 6] }, code: false, link: false, underline: false }),
+    StarterKit.configure({ heading: { levels: [1, 2, 3, 4, 5, 6] }, link: {openOnClick:false,autolink:false,isAllowedUri:isSafeRichHref}, underline: false }),
+    TableKit.configure({table:{resizable:false,renderWrapper:true},tableCell:false,tableHeader:false}),
+    TableCell.extend({addAttributes(){return {...this.parent?.(),width:legacyWidth};}}),
+    TableHeader.extend({addAttributes(){return {...this.parent?.(),width:legacyWidth};}}),
+    articlePasteExtension(onPasteError),
+    ...richSectionExtensions(onPasteError),
     EnterAsHardBreak,
     BlockNavigation,
     Placeholder.configure({ placeholder })
@@ -119,6 +130,8 @@ export interface RichBlockCommit {
 export interface RichBlockEditorProps {
   readonly blockId: string;
   readonly document?: RichDocument;
+  /** Authoritative content only, so a dirty section action can undo locally before acknowledgement. */
+  readonly acknowledgedDocument?: RichDocument;
   readonly placeholder?: string;
   readonly focused?: boolean;
   /**
@@ -142,7 +155,8 @@ export interface RichBlockEditorProps {
  * confirms and exits. Drafts are view state; persistence happens upstream through
  * `block.content.set`.
  */
-export function RichBlockEditor({ blockId, document, placeholder, focused, caret, editorRef, onDraft, onCommit }: RichBlockEditorProps): ReactNode {
+export function RichBlockEditor({ blockId, document, acknowledgedDocument, placeholder, focused, caret, editorRef, onDraft, onCommit }: RichBlockEditorProps): ReactNode {
+  const [pasteError,setPasteError]=useState('');
   // The options object is built once per mount and handed to useEditor unchanged forever after.
   // TipTap's useEditor compares the options it was last given against the live editor on EVERY parent
   // render, and on a mismatch calls Editor.setOptions — which ends in `view.updateState(this.state)`,
@@ -152,10 +166,12 @@ export function RichBlockEditor({ blockId, document, placeholder, focused, caret
   // the mount stays byte-identical between renders.
   const onDraftRef = useRef(onDraft);
   const editorRefSlot = useRef(editorRef);
+  const acknowledgedRef=useRef(acknowledgedDocument??document);
+  acknowledgedRef.current=acknowledgedDocument??document;
   useEffect(() => { onDraftRef.current = onDraft; editorRefSlot.current = editorRef; });
   const [editorOptions] = useState<UseEditorOptions>(() => ({
-    extensions: richBlockExtensions(placeholder),
-    content: document ? (JSON.parse(richDocumentToString(document)) as never) : { type: "doc", schema: 1, content: [{ type: "paragraph", content: [] }] },
+    extensions: richBlockExtensions(placeholder,setPasteError),
+    content: document ? (sectionDocumentForEditor(canonicalDocumentToEditor(JSON.parse(richDocumentToString(document)))) as never) : { type: "doc", content: [{ type: "paragraph", content: [] }] },
     editorProps: {
       attributes: {
         class: "rich-block",
@@ -165,10 +181,13 @@ export function RichBlockEditor({ blockId, document, placeholder, focused, caret
     },
     onUpdate: ({ editor }) => {
       if (editorRefSlot.current) editorRefSlot.current.current = editor;
-      if (onDraftRef.current) onDraftRef.current(blockId, editor.getJSON() as unknown as RichDocument, editor.getText());
+      if (onDraftRef.current) onDraftRef.current(blockId, sectionDocumentFromEditor(editor.getJSON()) as RichDocument, editor.getText());
     },
   }));
   const editor = useEditor(editorOptions);
+
+  useEffect(()=>{if(!editor)return;const undo=(event:Event)=>{if(undoImmediateArticlePaste(editor)){event.preventDefault();return;}if(!sectionAtSelection(editor.state)&&!sectionEditHistoryKey.getState(editor.state))return;try{const live=parseRichDocument(editorDocumentToCanonical(sectionDocumentFromEditor(editor.getJSON())));if(acknowledgedRef.current&&stableJson(live)!==stableJson(acknowledgedRef.current)&&editor.commands.undo())event.preventDefault();}catch{/* Unsupported content remains recoverable through the established shared path. */}};const click=(event:MouseEvent)=>{const link=event.target instanceof Element?event.target.closest('a'):null;if(link&&(event.ctrlKey||event.metaKey)&&isSafeRichHref(link.getAttribute('href'))){event.preventDefault();window.open(link.getAttribute('href')!,'_blank','noopener,noreferrer');}};editor.view.dom.addEventListener('tessera:undo-paste',undo);editor.view.dom.addEventListener('click',click);return()=>{editor.view.dom.removeEventListener('tessera:undo-paste',undo);editor.view.dom.removeEventListener('click',click);};},[editor]);
+  useEffect(()=>{if(!editor||!acknowledgedDocument||!sectionEditHistoryKey.getState(editor.state))return;try{const live=parseRichDocument(editorDocumentToCanonical(sectionDocumentFromEditor(editor.getJSON())));if(stableJson(live)===stableJson(acknowledgedDocument))editor.view.dispatch(editor.state.tr.setMeta(sectionEditHistoryKey,false).setMeta('addToHistory',false));}catch{/* Invalid drafts are not acknowledged. */}},[editor,acknowledgedDocument]);
 
   useEffect(() => {
     const instance = editor;
@@ -179,8 +198,9 @@ export function RichBlockEditor({ blockId, document, placeholder, focused, caret
       if (!mod) return;
       if (event.shiftKey || event.altKey) return;
       event.preventDefault();
-      if (onDraft) onDraft(blockId, instance.getJSON() as unknown as RichDocument, instance.getText());
-      onCommit?.({ document: instance.getJSON() as unknown as RichDocument, text: instance.getText() });
+      if (event.target instanceof Element && event.target.closest('button')) return;
+      if (onDraft) onDraft(blockId, sectionDocumentFromEditor(instance.getJSON()) as RichDocument, instance.getText());
+      onCommit?.({ document: sectionDocumentFromEditor(instance.getJSON()) as RichDocument, text: instance.getText() });
     };
     instance.view.dom.addEventListener("keydown", keydown);
     return () => instance.view.dom.removeEventListener("keydown", keydown);
@@ -195,5 +215,5 @@ export function RichBlockEditor({ blockId, document, placeholder, focused, caret
     editor.commands.focus(caret === undefined ? null : textOffsetToPosition(editor.state.doc, caret));
   }, [focused, caret, editor]);
 
-  return <EditorContent editor={editor} />;
+  return <><EditorContent editor={editor} />{pasteError&&<div className="article-paste-error" role="alert">{pasteError}</div>}</>;
 }

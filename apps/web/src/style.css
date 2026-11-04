@@ -29,6 +29,20 @@
 /* add-app-shell-nav-bar D1/D2/D5/D8: оболочка запирается в высоту окна, панель навигации перекрывает
    всю ширину над сайдбаром, каждая колонка прокручивается сама. Правила идут ПОСЛЕ базовых и мобильных
    блоков, поэтому переопределяют их при равной специфике на любой ширине окна. */
+/* Contextual shortcut reference: presentation only, isolated from block/menu styles. */
+.shortcut-help{position:fixed;margin:0;inset:auto;box-sizing:border-box;max-width:none;max-height:none;padding:12px;border:1px solid #b9c8b4;border-radius:3px;background:#fafbf8;color:#344030;box-shadow:0 16px 56px #26332f38;display:flex;flex-direction:column;gap:12px;font-family:Inter;font-size:13px;overflow:hidden;touch-action:none}
+.shortcut-help::backdrop{background:#26332f20}
+.shortcut-help-heading{display:flex;align-items:center;justify-content:space-between;gap:12px;background:rgb(231,236,228);margin:-12px -12px 0;padding:16px 20px;cursor:move;user-select:none;flex:none}
+.shortcut-help-heading h2{font-size:19px;font-weight:600;letter-spacing:-.3px;margin:0 0 5px}
+.shortcut-help-heading p{font-size:11px;color:#73816d;margin:0}.shortcut-help-heading p span{margin:0 6px}
+.shortcut-help button{font:inherit;color:inherit;border-radius:3px;padding:4px 8px}.shortcut-help button:hover{background:#dce4d7}.shortcut-help button:focus-visible,.shortcut-help input:focus-visible,.shortcut-help select:focus-visible,.shortcut-help-results:focus-visible{outline:2px solid #597a61;outline-offset:1px}
+.shortcut-help-heading button{font-size:23px;cursor:pointer;line-height:1}
+.shortcut-help-tools{display:flex;gap:10px;flex:none}.shortcut-help-search{display:flex;flex:1;min-width:0;border:1px solid #cdd8c8;background:white;border-radius:3px}.shortcut-help-search input{font:inherit;color:inherit;min-width:0;width:100%;padding:9px 10px;background:transparent;border:0;outline:0}.shortcut-help-search input::-webkit-search-cancel-button{display:none}
+.shortcut-help-tools select{font:inherit;color:inherit;max-width:185px;border:1px solid #cdd8c8;background:#f2f5ee;border-radius:3px;padding:6px}
+.shortcut-help-results{flex:1;min-height:0;min-width:0;overflow:auto;border:1px solid rgb(220,228,215);touch-action:pan-y;scrollbar-width:thin;scrollbar-color:#b7c4b1 transparent}
+.shortcut-help table{border-collapse:separate;border-spacing:0;table-layout:fixed;width:100%;text-align:left;line-height:1.5}.shortcut-help th{position:sticky;top:0;z-index:1;background:#edf1e9;font-size:11px;font-weight:600;color:#73816d}.shortcut-help th,.shortcut-help td{padding:10px 12px;border-bottom:1px solid rgb(220,228,215);vertical-align:top;overflow-wrap:anywhere}.shortcut-help th:first-child{width:35%}.shortcut-help th:nth-child(2){width:26%}.shortcut-help td:last-child{color:#73816d;font-size:11px}.shortcut-help tbody tr:hover{background:#eef3e9}.shortcut-help-category{display:block;font-size:10px;color:#81907b;margin-bottom:2px}.shortcut-help kbd{font-family:Inter;font-size:11px;display:inline-block;line-height:1.7;padding:1px 5px;background:#f2f5ee;border:1px solid #d2dccb;border-bottom-color:#b5c2af;border-radius:3px;white-space:normal}
+.shortcut-help-empty{padding:28px;text-align:center;color:#73816d}.shortcut-help-footer{display:flex;justify-content:space-between;gap:12px;flex:none;font-size:10px;color:#81907b}.shortcut-help-footer span:last-child{text-align:right}
+@media(max-width:600px){.shortcut-help-tools{flex-direction:column;gap:6px}.shortcut-help-tools select{max-width:none;width:100%}.shortcut-help th,.shortcut-help td{padding:7px 5px}.shortcut-help th:first-child{width:32%}.shortcut-help th:nth-child(2){width:30%}.shortcut-help-footer span:last-child{display:none}}
 body{overflow:hidden}
 html{overflow:hidden}
 .app{flex-direction:column;height:100vh}
@@ -84,6 +98,16 @@ html,body,#root{height:100%}
 /* R1-паритет: raw-проекция блока хранит переводы строк текстом — как ProseMirror, показываем их
    разрывами; без этого прочитанный многострочный блок схлопывается в одну строку с пробелами. */
 .rich-readonly{white-space:pre-wrap}
+/* Article vocabulary is identical in a mounted editor and a read-only surface. */
+.rich-block p+p{margin-top:.65em}.rich-block li>p+p{margin-top:.25em}
+.rich-block h4{font-size:1.15em;margin:.4em 0}.rich-block h5{font-size:1.05em;margin:.4em 0}.rich-block h6{font-size:1em;margin:.4em 0}
+.rich-block a{color:#496e9c;text-decoration:underline;text-underline-offset:2px;cursor:pointer}
+.rich-block .tableWrapper{max-width:100%;overflow-x:auto;margin:.7em 0;white-space:normal;scrollbar-width:thin}
+.rich-block table{border-collapse:collapse;table-layout:auto;min-width:100%;margin:0}
+.rich-block th,.rich-block td{border:1px solid #ccd5c6;padding:6px 9px;vertical-align:top;min-width:90px;overflow-wrap:normal}
+.rich-block th{background:#edf1e9;font-weight:600;text-align:left}
+.rich-block td>p,.rich-block th>p{margin:0}.rich-block pre{white-space:pre-wrap;overflow-wrap:anywhere}
+.article-paste-error{font-size:12px;color:#9b3e31;padding:4px 0}
 /* add-sidebar-resize S1–S4: ручка границы живёт в .shell (overflow aside обрезал бы ребёнка за его
    краем), ширина панели едет через --sidebar-w, чтобы правило .closed{width:0} продолжало побеждать
    по специфичности. Полоса-подсветка появляется и гаснет плавно с задержкой 500мс в ОБЕ стороны;
@@ -241,6 +265,21 @@ button[data-focus-held],input[data-focus-held],select[data-focus-held]{outline:2
 .basic-metadata-error{color:#a53c32;font-size:11px;white-space:normal}
 @media(max-width:600px){.basic-block-controls{height:auto;min-height:20px;flex-wrap:wrap}.basic-block-metadata{flex-wrap:wrap;max-width:calc(100% - 20px)}.basic-block-controls>.basic-block-timestamps{flex-basis:100%;justify-content:flex-end;flex-wrap:wrap;gap:0 8px;white-space:normal}}
 .basic-block-timestamps{display:flex;gap:12px;margin-left:auto;min-width:0;overflow:hidden;white-space:nowrap;font-size:8px;line-height:20px;font-weight:400;letter-spacing:normal;color:var(--document-muted)}
+.block-action-footer{position:absolute;right:0;bottom:0;display:flex;justify-content:flex-end;height:20px;color:var(--document-muted)}
+.rich-block-wrap:has(>.block-action-footer) .rich-block{padding-right:28px}
+.block-actions-slot{display:inline-flex;align-items:center;margin-left:auto;flex-shrink:0;height:20px}
+.block-actions-trigger{display:inline-flex;align-items:center;justify-content:center;width:24px;height:20px;padding:2px 4px;color:var(--document-muted);border-radius:2px}
+.block-actions-trigger svg{width:14px;height:14px}
+.basic-block-controls>.block-actions-slot+.basic-block-timestamps{margin-left:8px}
+.block-actions-menu{position:fixed;inset:auto;margin:0;padding:5px;border:1px solid rgb(220,228,215);border-radius:3px;background:#fafbf8;color:#344030;box-shadow:0 5px 18px #26332f20;font-family:Inter;font-size:12px;overflow:auto;overscroll-behavior:contain}
+.block-actions-menu>button[role=menuitem]{display:flex;align-items:center;justify-content:space-between;gap:12px;width:100%;text-align:left;padding:7px 6px;border-radius:2px;line-height:1.4}
+.block-actions-menu kbd{flex-shrink:0;white-space:nowrap;font-size:10px;color:var(--document-muted)}
+.block-actions-menu>button[data-block-action=moveDown],.block-actions-menu>button[data-block-action=indent],.block-actions-menu>button[data-block-action=delete],.block-actions-menu>button[data-block-action=undo]{border-top:1px solid rgb(220,228,215)}
+.block-actions-menu p{margin:5px 6px 10px;overflow-wrap:anywhere}
+.block-actions-confirm{display:flex;justify-content:flex-end;gap:8px}
+.block-actions-confirm button,.block-action-error button{padding:5px 8px}
+.block-action-error{padding:8px 6px;color:#9a4537;overflow-wrap:anywhere}
+@media(max-width:480px){.block-actions-menu>button[role=menuitem]{flex-wrap:wrap;gap:3px}.block-actions-menu kbd{margin-left:auto}}
 .basic-descendants{margin:0;color:var(--document-muted)}
 .basic-descendants>summary{display:block;list-style:none;width:12px;min-height:20px;cursor:pointer;padding:0;line-height:20px}
 .basic-descendants>summary::-webkit-details-marker{display:none}
@@ -307,3 +346,18 @@ button[data-focus-held],input[data-focus-held],select[data-focus-held]{outline:2
 body.basic-block-resizing,body.basic-block-resizing *{cursor:ns-resize!important;user-select:none!important}
 .basic-block-row.max>.basic-level-guide{display:none}
 .project-tree{overflow:visible}.project-tree ul{list-style:none;padding:0 0 0 12px;margin:8px 0}.project-tree>ul{padding:0}.project-node{display:flex;align-items:center;gap:5px;min-height:36px}.project-node a{overflow-wrap:anywhere;color:inherit;text-decoration:none;flex:1}.project-node button{width:22px;flex-shrink:0}.project-kind{font-size:11px;color:#81907b}.project-journal-link{display:block;margin-left:27px;font-size:12px;color:#597a61;padding:5px 0}.project-tree h3{font-size:12px;margin-top:20px}.project-create,.project-actions,.journal-controls,.event-metadata{display:flex;gap:12px;flex-wrap:wrap}.project-create label,.journal-controls label,.event-card label{display:flex;flex-direction:column;gap:5px;font-size:12px;color:#63715e}.project-create input,.project-create select,.journal-controls input,.journal-controls select,.event-card input,.event-card select,.project-actions select{border:1px solid #dce4d7;border-radius:6px;background:#fafbf8;padding:7px;min-width:0;max-width:100%}.project-create button,.capture-actions button,.project-actions button,.event-card .event-heading button,.event-card .event-metadata button,.event-card .field-heading,.draft-recovery button{border-radius:5px;padding:7px 10px}.journal-controls{padding:14px 0;border-bottom:1px solid #e4e9de;margin-bottom:16px}.journal-controls label:has(input[type=checkbox]),.task-fields label:has(input[type=checkbox]){flex-direction:row;align-items:center}.capture-actions{display:flex;flex-wrap:wrap;gap:8px;align-items:flex-end;width:100%}.project-journal{padding:20px 28px 90px}.event-day-group{border-bottom:1px solid #e4e9de;padding:12px 0}.event-day-group h2{font-size:18px;font-weight:550}.event-row{display:flex;align-items:center;gap:10px;min-height:46px;padding:8px 0;flex-wrap:wrap}.event-row a{color:#38523a;flex:1;overflow-wrap:anywhere;min-width:80px}.event-kind,.event-roles{font-size:11px;color:#81907b}.event-heading{display:flex;gap:10px;align-items:center;margin-bottom:12px}.event-heading button{margin-left:auto}.event-card.document{padding:24px 28px 90px}.project-journal>.event-card.document,.journal-feed>.event-card.document,.document>.event-card.document{padding:24px 0}.workspace-main>[data-canonical-title]{margin-left:28px;width:calc(100% - 56px)}.event-card>.breadcrumb{margin-bottom:12px;overflow-wrap:anywhere}.event-card>label{margin-bottom:16px}.event-card>label input{font-size:22px;font-weight:550}.event-metadata>section{width:100%}.event-metadata h3{font-size:12px;font-weight:550}.reference-chip{display:inline-flex;align-items:center;margin:3px 5px 3px 0;border-radius:5px;background:#e8eee3;font-size:12px;padding-left:7px}.reference-chip{max-width:100%;flex-wrap:wrap}.reference-chip a{color:inherit;overflow-wrap:anywhere;min-width:0}.inline-topic,.task-fields{display:flex;flex-wrap:wrap;gap:8px;margin:10px 0}.universal-field{border-top:1px solid #e4e9de;padding:8px 0;margin-top:16px}.field-heading{display:flex;gap:10px;align-items:center;width:100%;text-align:left;min-height:36px}.field-summary{overflow:hidden;text-overflow:ellipsis;white-space:nowrap;font-size:12px;color:#81907b}.universal-field>[hidden]{display:none}.universal-field .block-list{padding-top:10px}.draft-recovery{padding:18px 28px;background:#fff8e9}.draft-recovery textarea{display:block;width:100%;min-height:80px;border:1px solid #dccfad;background:#fffdf8;padding:10px}.project-overview .block-list{margin-top:25px}.project-actions{align-items:center}
+/* Editable sections: disclosure is local presentation; controls stay outside editable text. */
+.rich-block [data-rich-section]{position:relative;margin:6px 0;padding-left:25px;border-left:1px solid #cdd8c8;min-width:0}
+.rich-section-toggle{position:absolute;left:0;top:0;width:23px;min-height:24px;padding:0;color:#597a61;background:transparent;border:0;cursor:pointer}
+.rich-section-toggle:focus-visible{outline:2px solid #597a61;outline-offset:1px}
+.rich-block [data-rich-section]:not(.is-open)>div>[data-type=detailsContent]{display:none}
+.rich-block [data-type=detailsContent]{padding:3px 0 3px 8px}
+.rich-block [data-type=detailsSummary]{min-height:1.75em}
+.rich-block [data-type=detailsSummary] h1,.rich-block [data-type=detailsSummary] h2,.rich-block [data-type=detailsSummary] h3,.rich-block [data-type=detailsSummary] h4,.rich-block [data-type=detailsSummary] h5,.rich-block [data-type=detailsSummary] h6,.rich-block summary h1,.rich-block summary h2,.rich-block summary h3,.rich-block summary h4,.rich-block summary h5,.rich-block summary h6{display:inline;margin:0}
+.rich-block [data-type=detailsSummary].is-empty::before{content:'Заголовок секции';color:#a3ad9a;pointer-events:none;float:left;height:0}
+.rich-block [data-section-fallback]{padding:6px 10px;border:1px solid #d9dfd3;white-space:pre-wrap}
+.rich-block [data-section-fallback]>p{font-size:12px;color:#63715e}
+.rich-toolbar{overflow-x:auto;overflow-y:hidden;flex-wrap:nowrap}
+.rich-toolbar select{font:inherit;color:inherit;background:transparent;border:1px solid #c7d3c1;max-width:150px;flex-shrink:0;height:100%;padding:0 3px}
+.rich-toolbar button{white-space:nowrap;flex-shrink:0}
+.rich-toolbar :disabled{opacity:.45;cursor:default}

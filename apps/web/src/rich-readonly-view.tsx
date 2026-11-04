@@ -1,4 +1,6 @@
-import type { CSSProperties, ReactNode } from 'react';
+import {createElement,type CSSProperties,type ReactNode} from 'react';
+import {isSafeRichHref} from '@tessera-ts/domain';
+import {richHeadingLevel} from '@tessera-ts/domain';
 import type { RichBlockNode, RichDocument, RichInlineNode } from '@tessera-ts/domain';
 
 // refine-zoom-and-journal-pages R1: the read-only block surface renders the canonical rich document
@@ -24,13 +26,7 @@ function safeFontFamily(value: string | undefined): string | undefined {
 }
 
 /** Heading depth is encoded as style.fontSize (≥28→H1, ≥24→H2, ≥20→H3) — the domain contract. */
-function headingLevel(attrs: { readonly style?: { readonly fontSize?: number } } | undefined): 1 | 2 | 3 {
-  const fontSize = attrs?.style?.fontSize;
-  if (fontSize !== undefined && fontSize >= 28) return 1;
-  if (fontSize !== undefined && fontSize >= 24) return 2;
-  if (fontSize !== undefined && fontSize >= 20) return 3;
-  return 1;
-}
+function headingLevel(attrs: { readonly style?: { readonly fontSize?: number } } | undefined): number { return richHeadingLevel(attrs?.style?.fontSize); }
 
 type Mark = { readonly type: string; readonly attrs?: Record<string, unknown> };
 
@@ -44,6 +40,8 @@ function wrapMarks(text: ReactNode, marks: readonly Mark[] | undefined, keyPrefi
       case 'bold': node = <strong key={key}>{node}</strong>; break;
       case 'italic': node = <em key={key}>{node}</em>; break;
       case 'strike': node = <s key={key}>{node}</s>; break;
+      case 'code': node = <code key={key}>{node}</code>; break;
+      case 'link': if(isSafeRichHref(mark.attrs?.href)) node=<a key={key} href={mark.attrs.href} title={typeof mark.attrs.title==='string'?mark.attrs.title:undefined} target="_blank" rel="noopener noreferrer" onMouseDown={e=>e.stopPropagation()} onFocus={e=>e.stopPropagation()} onClick={e=>e.stopPropagation()}>{node}</a>; break;
       case 'highlight': node = <mark key={key} style={color !== undefined ? { backgroundColor: color } : undefined}>{node}</mark>; break;
       case 'foreground': node = <span key={key} style={color !== undefined ? { color } : undefined}>{node}</span>; break;
       case 'background': node = <span key={key} style={color !== undefined ? { backgroundColor: color } : undefined}>{node}</span>; break;
@@ -131,32 +129,30 @@ function renderBlock(node: RichBlockNode, key: string): ReactNode {
   if (node.type === 'heading') {
     const level = headingLevel(node.attrs);
     const content = renderInlines(node.content, key);
-    return level === 1 ? <h1 key={key}>{content}</h1> : level === 2 ? <h2 key={key}>{content}</h2> : <h3 key={key}>{content}</h3>;
+    return createElement(`h${level}`,{key},content);
   }
   if (node.type === 'columns') {
     return <div key={key} className="columns">{node.content.map((column, index) => <div key={`${key}-${index}`} className="column">{renderBlocks(column.content, `${key}-${index}`)}</div>)}</div>;
   }
   if (node.type === 'table') {
     return (
-      <table key={key}>
+      <div className="tableWrapper" key={key}><table>
         <tbody>
           {node.content.map((row, rowIndex) => (
             <tr key={`${key}-${rowIndex}`}>
-              {row.content.map((cell, cellIndex) => row.type === 'tableHeaderRow'
-                ? <th key={`${key}-${rowIndex}-${cellIndex}`}>{renderBlocks(cell.content, `${key}-${rowIndex}-${cellIndex}`)}</th>
-                : <td key={`${key}-${rowIndex}-${cellIndex}`}>{renderBlocks(cell.content, `${key}-${rowIndex}-${cellIndex}`)}</td>)}
+              {row.content.map((cell, cellIndex) => createElement(row.type==='tableHeaderRow'||cell.attrs?.header?'th':'td',{key:`${key}-${rowIndex}-${cellIndex}`,colSpan:cell.attrs?.colspan,rowSpan:cell.attrs?.rowspan,style:cell.attrs?.width||cell.attrs?.colwidth?{width:cell.attrs?.width??cell.attrs?.colwidth?.reduce((a,b)=>a+b,0)}:undefined},renderBlocks(cell.content,`${key}-${rowIndex}-${cellIndex}`)))}
             </tr>
           ))}
         </tbody>
-      </table>
+      </table></div>
     );
   }
   if (node.type === 'details') {
     const summary = node.content.find(part => part.type === 'detailsSummary');
     const rest = node.content.filter(part => part.type === 'detailsContent');
     return (
-      <details key={key}>
-        {summary !== undefined && <summary>{renderInlines(summary.content, `${key}-s`)}</summary>}
+      <details key={key} open={node.attrs?.open===true} data-rich-section-read onMouseDown={event=>{if(event.target instanceof Element&&event.target.closest('summary'))event.stopPropagation();}} onFocus={event=>{if(event.target instanceof Element&&event.target.closest('summary'))event.stopPropagation();}} onClick={event=>{if(event.target instanceof Element&&event.target.closest('summary'))event.stopPropagation();}}>
+        {summary !== undefined && <summary aria-label="Раскрывающаяся секция">{summary.attrs?.level?createElement(`h${summary.attrs.level}`,{},renderInlines(summary.content, `${key}-s`)):renderInlines(summary.content, `${key}-s`)}</summary>}
         {rest.map((part, index) => <div key={`${key}-c${index}`}>{renderBlocks(part.content, `${key}-c${index}`)}</div>)}
       </details>
     );
@@ -171,7 +167,8 @@ function renderBlock(node: RichBlockNode, key: string): ReactNode {
   if (type === 'bulletList' || type === 'orderedList') {
     const items = Array.isArray((node as unknown as { content?: unknown[] }).content) ? (node as unknown as { content: RichBlockNode[] }).content : [];
     const rendered = items.map((item, index) => renderBlock(item, `${key}-${index}`));
-    return type === 'bulletList' ? <ul key={key}>{rendered}</ul> : <ol key={key}>{rendered}</ol>;
+    const start=(node as unknown as {attrs?:{start?:number}}).attrs?.start;
+    return type === 'bulletList' ? <ul key={key}>{rendered}</ul> : <ol key={key} start={start}>{rendered}</ol>;
   }
   if (type === 'listItem') {
     const items = Array.isArray((node as unknown as { content?: unknown[] }).content) ? (node as unknown as { content: RichBlockNode[] }).content : [];

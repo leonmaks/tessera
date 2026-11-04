@@ -1,0 +1,13 @@
+# Administrative bulk archive — 2026-11-04
+
+Operator request: «Заархивируй изменения, у которых закрыты все пункты».
+
+Scope: the 24 changes identified by OpenSpec list as completedTasks = totalTasks > 0, their dated archive destinations, synchronization of their implemented requirements, and archive-aware administrative evidence/control for the unfinished shortcuts change. No production, tests, baseline, dependencies or application data may change. No commit, new phase, active-change completion or active POST approval is authorized by this operation.
+
+Use prefetched status and specification instructions in inputs.json. All artifacts are done/skipped; historical POST PASS, archiveAllowed, parity, OpenSpec Verify and machine PASS are present. Historical own-change fingerprints are intact. Historical shared-source mismatches reflect subsequent completed changes and are not represented as fresh production acceptance.
+
+Apply deltas in recorded chronological order. Preserve established spec titles/Purpose and unmentioned scenarios. Exclude superseded Ant-specific and system-fallback requirements: the current first-party picker and bundled Inter are the later implemented decisions. Preserve surviving capture and geometry contracts through later requirements. Resolve journal presentation refinements using the explicit later product decisions, documenting exact scoped precedence rather than resurrecting obsolete visuals or keyboard assignments. Current keyboard-shortcut help requirements remain an unsynced unfinished delta.
+
+Before moves, obtain fresh independent administrative PRE on the exact draft, input metadata, directory hash manifest and control proposal. Preserve original active PRE and all old manifests byte-for-byte. Record source-to-archive relocation and verify every moved file SHA256. Historical paths in old reports remain historical; a new independently authored active PRE may use archived paths and current specs without changing old reports. Add only exact source/destination spec and process paths to control; keep active change, phase, implementation status, baseline, models, task checkboxes, Settings conflict, ARCHIVE_ALLOWED=false and NEXT_PHASE_ALLOWED=false unchanged. No resumed production is authorized; current frozen implementation is preserved.
+
+After sync/moves verify archive contents, source absence, no nesting, all production/test byte hashes, strict OpenSpec validation, specification/boundary checks and safe phase audit. Obtain fresh administrative POST/final relocation-aware PRE. If any required check fails, stop and repair only this administrative scope; never alter historical reports or tests to obtain PASS.

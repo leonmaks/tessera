@@ -1,0 +1,48 @@
+(!) Your Vite config uses features that are unsupported by `configLoader: 'native'`, which is planned to become the default in a future major version of Vite:
+  - import "./scripts/editor-host" without a file extension (../../vite.config.ts:3:28). Add the file extension
+Set `VITE_CONFIG_NATIVE_IGNORE_WARNING=true` to suppress this warning.
+
+Running 1 test using 1 worker
+
+(node:37556) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+(Use `node --trace-warnings ...` to show where the warning was created)
+  x  1 tests\e2e\block-reorder-actions.spec.ts:1:55 › BR01 menu moves a collapsed whole subtree down and one undo restores exact identity (7.7s)
+
+
+  1) tests\e2e\block-reorder-actions.spec.ts:1:55 › BR01 menu moves a collapsed whole subtree down and one undo restores exact identity 
+
+    Error: expect(locator).toHaveCount(expected) failed
+
+    Locator:  getByRole('menu', { name: 'Действия блока', exact: true }).getByRole('menuitem')
+    Expected: 10
+    Received: 8
+    Timeout:  5000ms
+
+    Call log:
+      - Expect "toHaveCount" getByRole('menu', { name: 'Действия блока', exact: true }).getByRole('menuitem') with timeout 5000ms
+      - waiting for getByRole('menu', { name: 'Действия блока', exact: true }).getByRole('menuitem')
+        14 × locator resolved to 8 elements
+           - unexpected value "8"
+
+
+      10 |
+      11 | test('BR01 menu moves a collapsed whole subtree down and one undo restores exact identity',async({page})=>{
+    > 12 |  const{d,root,a,ac,b,c}=await seed(page,'2034-01-01');await row(page,a).locator('.basic-descendants>summary').click();await expect(row(page,ac)).toHaveCount(0);const before=await d.snapshot();await trigger(page,a).click();await expect(menu(page).getByRole('menuitem')).toHaveCount(10);await expect(item(page,'Переместить вниз')).toHaveAttribute('title',/Alt\+↓/);await expect(item(page,'Переместить вверх')).toBeDisabled();expect(await d.snapshot()).toEqual(before);await item(page,'Переместить вниз').click();await expect.poll(async()=>order(await d.snapshot(),root)).toEqual([b,a,c]);await expect(row(page,a).locator('[contenteditable=true]')).toBeFocused();await awaitSaved(page);const moved=await d.snapshot();preserve(before,moved);expect(moved.revision).toBe(before.revision+1);await expect(row(page,ac)).toHaveCount(0);await page.keyboard.press('Control+z');await expect.poll(async()=>order(await d.snapshot(),root)).toEqual([a,b,c]);await awaitSaved(page);const restored=await d.snapshot();preserve(before,restored);expect(restored.revision).toBe(before.revision+2);for(const original of before.blocks)expect(restored.blocks.find(x=>x.uuid===original.uuid)?.order).toBe(original.order);await expect(row(page,ac)).toHaveCount(0);
+         |                                                                                                                                                                                                                                                                              ^
+      13 | });
+      14 | test('BR02 both keyboard directions on an ordinary page retain rich document mounted editor and caret',async({page})=>{
+      15 |  const{d,root,a,b,c}=await seed(page,'2034-01-02',true);await activate(page,b);await page.keyboard.press('End');const editor=row(page,b).locator('[contenteditable=true]');await editor.evaluate(el=>Reflect.set(el,'reorderPin',42));const caret=await page.evaluate(()=>({text:document.getSelection()?.focusNode?.textContent,offset:document.getSelection()?.focusOffset})),before=await d.snapshot();await page.keyboard.press('Alt+ArrowUp');await expect.poll(async()=>order(await d.snapshot(),root)).toEqual([b,a,c]);await expect(editor).toBeFocused();expect(await editor.evaluate(el=>Reflect.get(el,'reorderPin'))).toBe(42);expect(await page.evaluate(()=>({text:document.getSelection()?.focusNode?.textContent,offset:document.getSelection()?.focusOffset}))).toEqual(caret);await awaitSaved(page);await page.keyboard.press('Alt+ArrowDown');await expect.poll(async()=>order(await d.snapshot(),root)).toEqual([a,b,c]);await awaitSaved(page);const after=await d.snapshot();preserve(before,after);expect(after.revision).toBe(before.revision+2);expect(await editor.evaluate(el=>Reflect.get(el,'reorderPin'))).toBe(42);expect(await page.evaluate(()=>({text:document.getSelection()?.focusNode?.textContent,offset:document.getSelection()?.focusOffset}))).toEqual(caret);
+        at E:\dev\codex\tessera_2\tests\e2e\block-reorder-actions.spec.ts:12:270
+
+    Error Context: test-results\block-reorder-actions-BR01-05153-ndo-restores-exact-identity\error-context.md
+
+    attachment #2: trace (application/zip) ─────────────────────────────────────────────────────────
+    test-results\block-reorder-actions-BR01-05153-ndo-restores-exact-identity\trace.zip
+    Usage:
+
+        npx playwright show-trace test-results\block-reorder-actions-BR01-05153-ndo-restores-exact-identity\trace.zip
+
+    ────────────────────────────────────────────────────────────────────────────────────────────────
+
+  1 failed
+    tests\e2e\block-reorder-actions.spec.ts:1:55 › BR01 menu moves a collapsed whole subtree down and one undo restores exact identity 

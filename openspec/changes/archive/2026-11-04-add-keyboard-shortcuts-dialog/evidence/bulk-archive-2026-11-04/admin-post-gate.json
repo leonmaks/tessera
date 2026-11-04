@@ -1,0 +1,77 @@
+{
+  "gateStatus": "PASS",
+  "reviewerContext": "fresh-read-only",
+  "reviewerModel": "GPT-6 (Codex, frontier model family; exact serving identifier unavailable)",
+  "reviewSession": "/root/archive_review administrative POST 2026-11-04",
+  "reviewedAt": "2026-11-04T18:19:13.113Z",
+  "reviewScope": "Completed administrative bulk archival of24 already completed changes only; not active shortcut implementation POST.",
+  "reviewedArtifacts": {
+    "openspec/changes/add-keyboard-shortcuts-dialog/evidence/bulk-archive-2026-11-04/plan.md": "f69548b225d810a466bf97a77b7ca040603395daffa5cbce36b8bc488de9ef03",
+    "openspec/changes/add-keyboard-shortcuts-dialog/evidence/bulk-archive-2026-11-04/inputs.json": "5024b365248a0796dfdb93d2439203b1c33cc6fd1124830eda6d315a9ce9f4ed",
+    "openspec/changes/add-keyboard-shortcuts-dialog/evidence/bulk-archive-2026-11-04/sync-resolution.json": "0bf39805e34cd22894c91c923dab27e52c106e92ea73ea3e32958c102e3a4fa1",
+    "openspec/changes/add-keyboard-shortcuts-dialog/evidence/bulk-archive-2026-11-04/relocation-manifest.json": "b1995df109d1ab383844355a07899e9b01b3fd7c80c81d5544853e97adfc267c",
+    "openspec/changes/add-keyboard-shortcuts-dialog/evidence/bulk-archive-2026-11-04/control-proposed.md": "ef39ac5a63cfbfd2e0b8f7430e54e0219be27a28594a17387baab3b9c71b1ab0",
+    "openspec/changes/add-keyboard-shortcuts-dialog/evidence/bulk-archive-2026-11-04/historical-active-pre.json": "1f5b39970d0ce98cd35795c10fda9b3035592b2a94945e6fa7e7654fccc1dd07",
+    "openspec/changes/add-keyboard-shortcuts-dialog/evidence/bulk-archive-2026-11-04/admin-pre-gate.json": "2d131c003dae9f89f87e6c5afc3243f4a740d02b0cec3f0a2e4ccfb253a29c13",
+    "openspec/changes/add-keyboard-shortcuts-dialog/evidence/bulk-archive-2026-11-04/admin-pre-review.md": "114307d983dc7f9b91eb97a42b03ea063dde440a8a4a429ae2b1892dde0ee976",
+    "openspec/changes/add-keyboard-shortcuts-dialog/evidence/bulk-archive-2026-11-04/archive-results.json": "38326d0e88f76fc01320e7a707d0f046d79fbf1182cb4890ae9741c45d017d5c",
+    "openspec/changes/add-keyboard-shortcuts-dialog/evidence/bulk-archive-2026-11-04/integrity-after.json": "5718e5dde7460901913c4cc1b3b7440db34d0c524b6b274c1f15b9b4332c0cf3",
+    "openspec/changes/add-keyboard-shortcuts-dialog/evidence/bulk-archive-2026-11-04/final-openspec.log": "6d6dcddbb4e5c83d6e0e97af446ad16c11e2d2dff41d1b540755ed6f3ef18263",
+    "openspec/changes/add-keyboard-shortcuts-dialog/evidence/bulk-archive-2026-11-04/final-phase-audit.log": "4b6a032a9ff1d4a82ebbd2608e1bc96ad428509b27989ee092a4b24899496849",
+    "openspec/changes/add-keyboard-shortcuts-dialog/evidence/bulk-archive-2026-11-04/final-specs.log": "47d8dc3b7f8163d62343c02306da3270d672c3debeb0216f62166dfb100a3416",
+    "openspec/changes/add-keyboard-shortcuts-dialog/evidence/bulk-archive-2026-11-04/final-boundaries.log": "5b848df40456c6df70720ee457913747bc6b6cc34102db8cf8fb407959199c13",
+    "openspec/changes/add-keyboard-shortcuts-dialog/evidence/bulk-archive-2026-11-04/final-list.json": "8e9ea4e4282eef27b7d3071c23e7ab1ddb7e1b69d21e0a801b057e55250e8495",
+    "openspec/changes/add-keyboard-shortcuts-dialog/evidence/bulk-archive-2026-11-04/inherited-readonly-relocated.json": "c5739da7a9162fddcee8968c6540db41a7c044ff11a16ea8090cfcf61c9fbdd0",
+    "docs/phase-control/CURRENT_PHASE.md": "ef39ac5a63cfbfd2e0b8f7430e54e0219be27a28594a17387baab3b9c71b1ab0",
+    "openspec/changes/add-keyboard-shortcuts-dialog/tasks.md": "2ae36900c176a94b95dae3785ea07b6232a910430ff9f21dd7ae444a58801734",
+    "openspec/changes/add-keyboard-shortcuts-dialog/evidence/openspec-verification.md": "19babc481f5cdd29cd5001374fa2682c255cee95cc1a809959d91c1239a71667",
+    "openspec/specs/editor-ui/spec.md": "8083b51fc1ccc9062cb657a0dfc5d5e6c1654b8f710469602983eee6befb29e5",
+    "openspec/specs/render-subscriptions/spec.md": "269e8b75cfe9977b20ca628dec59720d37c9eca33b12d1d2d2f2e8275660ae1d",
+    "openspec/specs/transaction-engine/spec.md": "bfc577e7f06e59097d7f08613056469d1c127badaf10466da861374f2412bc72",
+    "openspec/specs/journal-block-types/spec.md": "9c733e4b0f6c85ddeafcc9cb9dd7fd0e4baf4a8fad5608d9b735afc7c2134921",
+    "openspec/specs/parser-references/spec.md": "d39c2a666d1b5178597e311e70d241a4ce38f39aa9804dc841b97a6b5df9fbaa",
+    "openspec/changes/add-keyboard-shortcuts-dialog/evidence/pre-implementation-gate.json": "b72e20679481435b1261134ed61b72748c7e2559b2a54180e5b6cb0aff1d29df"
+  },
+  "verification": [
+    {
+      "command": "Independent SHA256 relocation and production/test preservation verification",
+      "status": "PASS"
+    },
+    {
+      "command": "pnpm exec openspec validate --all --strict",
+      "status": "PASS",
+      "items": 30
+    },
+    {
+      "command": "pnpm check:specs",
+      "status": "PASS",
+      "capabilities": 26
+    },
+    {
+      "command": "pnpm check:boundaries",
+      "status": "PASS"
+    },
+    {
+      "command": "pnpm check:phase-gate",
+      "status": "PASS"
+    },
+    {
+      "command": "OpenSpec list:24 archived; exactly4 incomplete changes remain",
+      "status": "PASS"
+    }
+  ],
+  "archivedChanges": 24,
+  "movedFilesVerified": 3906,
+  "preservedProductionAndTestFilesVerified": 558,
+  "relocatedInheritedEntries": 583,
+  "activeChangeComplete": false,
+  "activeArchiveAllowed": false,
+  "nextPhaseAllowed": false,
+  "findings": [],
+  "postconditions": [
+    "All24 archive destinations exist with no nesting; original change sources absent; all moved hashes preserved.",
+    "Five main specs match approved drafts; no production/test/baseline edits or historical evidence mutation.",
+    "Current active PRE freshly authored with relocation-aware paths and hashes; original PRE preserved, old inherited manifest unchanged and new relocated manifest provided.",
+    "Four incomplete changes remain; shortcut3/5 tasks and Settings integration blocker unchanged. No commit, active POST PASS, active completion, next phase, normal app restart or profile operation performed."
+  ]
+}

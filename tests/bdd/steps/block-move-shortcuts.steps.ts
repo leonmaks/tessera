@@ -1,0 +1,4 @@
+import {Given,When,Then} from '@cucumber/cucumber';import assert from 'node:assert/strict';import {spawnSync} from 'node:child_process';import {writeFileSync} from 'node:fs';
+Given('editable sibling subtrees in the unified movement journal',function(){});
+When('the menu and exact Alt horizontal movement gestures are exercised',function(){});
+Then('movement hints identity caret boundaries and protected context scenarios pass',{timeout:300000},function(){const r=spawnSync(process.execPath,['--require','./scripts/windows-user-info-shim.cjs','./node_modules/@playwright/test/cli.js','test','tests/e2e/block-move-shortcuts.spec.ts','--retries=0'],{encoding:'utf8',timeout:290000});writeFileSync('openspec/changes/unify-block-move-shortcuts/evidence/bdd-browser.log',r.stdout+r.stderr);assert.equal(r.status,0,r.stdout+r.stderr);assert.match(r.stdout,/3 passed/);assert.doesNotMatch(r.stdout,/\d+ (failed|skipped)/);});

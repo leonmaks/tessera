@@ -1,0 +1,20 @@
+(!) Your Vite config uses features that are unsupported by `configLoader: 'native'`, which is planned to become the default in a future major version of Vite:
+  - import "./scripts/editor-host" without a file extension (../../vite.config.ts:3:28). Add the file extension
+Set `VITE_CONFIG_NATIVE_IGNORE_WARNING=true` to suppress this warning.
+
+Running 10 tests using 1 worker
+
+(node:34644) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+(Use `node --trace-warnings ...` to show where the warning was created)
+  ok  1 tests\e2e\block-actions-menu.spec.ts:1:55 › BA01 footer placement and complete discoverable shortcuts in reading and editing (3.0s)
+  ok  2 tests\e2e\block-actions-menu.spec.ts:1:55 › BA02 untouched empty leaf menu footer right-click and ShiftF10 never settle content (2.8s)
+  ok  3 tests\e2e\block-actions-menu.spec.ts:1:55 › BA03 after complete collapsed subtree and before use same-level sibling placement (3.6s)
+  ok  4 tests\e2e\block-actions-menu.spec.ts:1:55 › BA04 endpoint keys from nested blocks respect page and canonical owned-field roots (4.4s)
+  ok  5 tests\e2e\block-actions-menu.spec.ts:1:55 › BA05 nest raise preserve mounted editor caret identities and boundary no-ops (2.8s)
+  ok  6 tests\e2e\block-actions-menu.spec.ts:1:55 › BA06 subtree delete Cancel atomic commit and physical CtrlZ restore UUIDs once (4.6s)
+  ok  7 tests\e2e\block-actions-menu.spec.ts:1:55 › BA07 physical codes ignore localized characters and old structural bindings are retired (4.3s)
+  ok  8 tests\e2e\block-actions-menu.spec.ts:1:55 › BA08 metadata dialog IME repeats and plain text retain native behavior (3.7s)
+  ok  9 tests\e2e\block-actions-menu.spec.ts:1:55 › BA09 menu keyboard single-open Escape and narrow zoom positioning (6.1s)
+  ok 10 tests\e2e\block-actions-menu.spec.ts:1:55 › BA10 rejected action stays retryable without losing pending rich text (3.9s)
+
+  10 passed (41.7s)

@@ -1,0 +1,49 @@
+$ node --require ./scripts/windows-user-info-shim.cjs ./node_modules/@playwright/test/cli.js test tests/e2e/block-navigation.spec.ts --grep BN01 --retries=0
+(!) Your Vite config uses features that are unsupported by `configLoader: 'native'`, which is planned to become the default in a future major version of Vite:
+  - import "./scripts/editor-host" without a file extension (../../vite.config.ts:3:28). Add the file extension
+Set `VITE_CONFIG_NATIVE_IGNORE_WARNING=true` to suppress this warning.
+
+Running 1 test using 1 worker
+
+(node:37812) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+(Use `node --trace-warnings ...` to show where the warning was created)
+  x  1 tests\e2e\block-navigation.spec.ts:1:55 › BN01 CtrlPage sibling traversal skips children and stays within each parent (7.9s)
+
+
+  1) tests\e2e\block-navigation.spec.ts:1:55 › BN01 CtrlPage sibling traversal skips children and stays within each parent 
+
+    Error: expect(locator).toBeFocused() failed
+
+    Locator: locator('[data-testid=block-row][data-uuid="56aeb8c6-53d8-47fb-9179-6ca5e199f98a"]').locator('[contenteditable=true]')
+    Expected: focused
+    Timeout: 5000ms
+    Error: element(s) not found
+
+    Call log:
+      - Expect "toBeFocused" locator('[data-testid=block-row][data-uuid="56aeb8c6-53d8-47fb-9179-6ca5e199f98a"]').locator('[contenteditable=true]') with timeout 5000ms
+      - waiting for locator('[data-testid=block-row][data-uuid="56aeb8c6-53d8-47fb-9179-6ca5e199f98a"]').locator('[contenteditable=true]')
+
+
+      2 | const row=(p:Page,id:string)=>p.locator(`[data-testid=block-row][data-uuid="${id}"]`),editor=(p:Page,id:string)=>row(p,id).locator('[contenteditable=true]');
+      3 | async function activate(p:Page,id:string){await row(p,id).locator('[data-block]').first().click();await expect(editor(p,id)).toBeFocused();}
+    > 4 | async function focused(p:Page,id:string){await expect(editor(p,id)).toBeFocused();await expect.poll(()=>p.evaluate(()=>document.getSelection()?.focusOffset)).toBe(0);}
+        |                                                                     ^
+      5 | async function seed(p:Page,date:string,ordinary=false){const d=new ProjectJournalDriver(p);await d.go('/');const root=(await d.legacy(ordinary?{kind:'page.create',title:`Navigation ${date}`}:{kind:'journal.open',date})).focus!,a=(await d.legacy({kind:'block.insert',parent:root,content:'A'})).focus!,a1=(await d.legacy({kind:'block.insert',parent:a,content:'A1'})).focus!,a11=(await d.legacy({kind:'block.insert',parent:a1,content:'A11'})).focus!,a2=(await d.legacy({kind:'block.insert',parent:a,content:'A2'})).focus!,b=(await d.legacy({kind:'block.insert',parent:root,content:'B'})).focus!,c=(await d.legacy({kind:'block.insert',parent:root,content:'C'})).focus!;
+      6 |  if(!ordinary)await d.legacy({kind:'block.metadata.set',uuid:b,patch:{kind:'meeting',meetingStart:'09:00',meetingEnd:'10:00'}});await d.go(ordinary?`/pages/${root}`:`/journal/${date}`);return{d,root,a,a1,a11,a2,b,c};}
+      7 | const collapse=(p:Page,id:string)=>row(p,id).locator('.basic-descendants>summary').click();
+        at focused (E:\dev\codex\tessera_2\tests\e2e\block-navigation.spec.ts:4:69)
+        at E:\dev\codex\tessera_2\tests\e2e\block-navigation.spec.ts:10:187
+
+    Error Context: test-results\block-navigation-BN01-Ctrl-11635-nd-stays-within-each-parent\error-context.md
+
+    attachment #2: trace (application/zip) ─────────────────────────────────────────────────────────
+    test-results\block-navigation-BN01-Ctrl-11635-nd-stays-within-each-parent\trace.zip
+    Usage:
+
+        pnpm exec playwright show-trace test-results\block-navigation-BN01-Ctrl-11635-nd-stays-within-each-parent\trace.zip
+
+    ────────────────────────────────────────────────────────────────────────────────────────────────
+
+  1 failed
+    tests\e2e\block-navigation.spec.ts:1:55 › BN01 CtrlPage sibling traversal skips children and stays within each parent 
+[ELIFECYCLE] Command failed with exit code 1.

@@ -1,0 +1,13 @@
+{
+  "source": "openspec/changes/add-keyboard-shortcuts-dialog",
+  "target": "openspec/changes/archive/2026-11-04-add-keyboard-shortcuts-dialog",
+  "addedRequirements": [
+    "Contextual keyboard shortcut reference",
+    "Shortcut help is movable accessible presentation state"
+  ],
+  "excludedDeltas": [],
+  "mainBeforeSha256": "8083b51fc1ccc9062cb657a0dfc5d5e6c1654b8f710469602983eee6befb29e5",
+  "mainAfterSha256": "43416450ca79aff3438d900d7fcac13591afc2a52be9c6efde9dfe654d00928a",
+  "gateBeforeArchive": "phase:post and safe audit must PASS",
+  "terminal": "HANDOFF_REQUIRED, NEXT_PHASE_ALLOWED:false, ARCHIVE_ALLOWED:false; expected absent-active-dir audit failure after archive per existing gate implementation; no next phase"
+}

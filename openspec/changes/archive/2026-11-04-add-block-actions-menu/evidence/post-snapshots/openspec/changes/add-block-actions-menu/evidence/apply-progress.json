@@ -1,0 +1,63 @@
+{
+  "changeName": "add-block-actions-menu",
+  "changeDir": "E:\\dev\\codex\\tessera_2\\openspec\\changes\\add-block-actions-menu",
+  "schemaName": "spec-driven",
+  "contextFiles": {
+    "proposal": [
+      "E:\\dev\\codex\\tessera_2\\openspec\\changes\\add-block-actions-menu\\proposal.md"
+    ],
+    "specs": [
+      "E:\\dev\\codex\\tessera_2\\openspec\\changes\\add-block-actions-menu\\specs\\editor-ui\\spec.md"
+    ],
+    "design": [
+      "E:\\dev\\codex\\tessera_2\\openspec\\changes\\add-block-actions-menu\\design.md"
+    ],
+    "tasks": [
+      "E:\\dev\\codex\\tessera_2\\openspec\\changes\\add-block-actions-menu\\tasks.md"
+    ]
+  },
+  "progress": {
+    "total": 5,
+    "complete": 4,
+    "remaining": 1
+  },
+  "tasks": [
+    {
+      "id": "1",
+      "description": "1.1 Complete SDD/BDD/TDD, strict validation, frozen baseline/scope, fresh PRE PASS and actual phase:pre.",
+      "done": true
+    },
+    {
+      "id": "2",
+      "description": "2.1 Record genuine failing unit/property/SSR/browser tests for BA01–BA09 before production.",
+      "done": true
+    },
+    {
+      "id": "3",
+      "description": "2.2 Implement shared actions/menu, footer placement/contextmenu, physical keymap and semantic execution; pass focused tests and typecheck; repair only explicitly superseded product fixtures.",
+      "done": true
+    },
+    {
+      "id": "4",
+      "description": "3.1 Pass new and affected browser integration, isolated BDD, full verify, unchanged parity, strict OpenSpec, desktop build and offline built visual smoke.",
+      "done": true
+    },
+    {
+      "id": "5",
+      "description": "3.2 OpenSpec Verify, fresh POST PASS, actual phase:post and final safe audit; archive and next phase disabled.",
+      "done": false
+    }
+  ],
+  "taskTrackingConfigured": true,
+  "state": "ready",
+  "instruction": "Read context files, work through pending tasks, mark complete as you go.\nPause if you hit blockers or need clarification.",
+  "context": "Product: TypeScript behavioral reimplementation of current Logseq DB-first behavior.\nLanguage: specifications and design notes may be written in Russian; identifiers and source code use English.\nRuntime: Node.js >=22.20.0, TypeScript 5.9 strict ESM, pnpm.\nArchitecture: the graph worker is the sole mutable graph authority. UI/CLI/plugins/sync use semantic commands.\nPersistence: SQLite is authoritative local persistence; search/client-op stores are rebuildable.\nIdentity: UUID is public identity; numeric SQLite ids are internal.\nUI: React renderer consumes immutable snapshots and revision-aware render deltas.\nTesting: Gherkin/Cucumber for BDD, Vitest for TDD, fast-check for invariants, Playwright for UI, differential tests against a pinned Logseq baseline.\nCompatibility: preserve observable Logseq behavior, query semantics, import/export semantics, plugin-facing contracts, and sync ordering. Do not transliterate upstream source.\nLegal/clean-room: source may be studied to specify behavior, but implementation must be independently authored.\n",
+  "operationGuidance": [
+    "Never bypass a failing compatibility test with a hardcoded fixture-only path.",
+    "Run the narrowest tests after each red/green cycle, then run pnpm verify before completion."
+  ],
+  "root": {
+    "path": "E:\\dev\\codex\\tessera_2",
+    "source": "nearest"
+  }
+}

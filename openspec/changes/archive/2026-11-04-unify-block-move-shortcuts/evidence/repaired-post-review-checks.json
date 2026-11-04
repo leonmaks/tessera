@@ -1,0 +1,144 @@
+{
+  "reviewSession": "2026-10-19-/root/navigation_repaired_post",
+  "status": "PASS",
+  "verification": [
+    {
+      "command": "pnpm check:phase-gate",
+      "status": "PASS",
+      "execution": "independent review",
+      "evidence": "openspec/changes/unify-block-move-shortcuts/evidence/repaired-post-audit.log"
+    },
+    {
+      "command": "pnpm exec openspec validate --all --strict",
+      "status": "PASS",
+      "execution": "independent review",
+      "evidence": "openspec/changes/unify-block-move-shortcuts/evidence/repaired-post-strict.log"
+    },
+    {
+      "command": "pnpm check:boundaries",
+      "status": "PASS",
+      "execution": "independent review",
+      "evidence": "openspec/changes/unify-block-move-shortcuts/evidence/repaired-post-boundaries.log"
+    },
+    {
+      "command": "pnpm typecheck",
+      "status": "PASS",
+      "execution": "independent review",
+      "evidence": "openspec/changes/unify-block-move-shortcuts/evidence/repaired-post-typecheck.log"
+    },
+    {
+      "command": "git -c core.fsmonitor=false -c core.longpaths=true -c core.whitespace=cr-at-eol diff --check",
+      "status": "PASS",
+      "execution": "independent review",
+      "evidence": "openspec/changes/unify-block-move-shortcuts/evidence/repaired-post-whitespace-longpaths.log"
+    },
+    {
+      "command": "node --require ./scripts/windows-user-info-shim.cjs ./node_modules/vitest/vitest.mjs run tests/unit/block-actions.test.ts tests/unit/block-reorder-actions.test.ts tests/unit/block-move-shortcuts.test.ts tests/unit/block-navigation.test.ts tests/property/block-actions.test.ts tests/property/block-reorder-actions.test.ts tests/property/block-move-shortcuts.test.ts tests/property/block-navigation.test.ts tests/unit/block-actions-menu.test.tsx",
+      "status": "PASS",
+      "execution": "independent review",
+      "result": "9 files,21 tests",
+      "evidence": "openspec/changes/unify-block-move-shortcuts/evidence/repaired-post-focused-direct.log"
+    },
+    {
+      "command": "elevated unchanged runtime/property/gate diagnostics with workspace TEMP; seven files excluding launcher",
+      "status": "PASS",
+      "execution": "independent review",
+      "result": "7 files,44 tests; separate launcher environment failure retained",
+      "evidence": "openspec/changes/unify-block-move-shortcuts/evidence/repaired-post-environment-recheck.log"
+    },
+    {
+      "command": "node --require ./scripts/windows-user-info-shim.cjs ./node_modules/vitest/vitest.mjs run tests/unit/portable-launchers.test.ts --maxWorkers=1; elevated, workspace TEMP, discovered D: Git usr/bin on PATH",
+      "status": "PASS",
+      "execution": "independent review",
+      "result": "1 file,6 tests",
+      "evidence": "openspec/changes/unify-block-move-shortcuts/evidence/repaired-post-launcher-correct-environment.log"
+    },
+    {
+      "command": "node openspec/changes/unify-block-move-shortcuts/evidence/repaired-post-audit.mjs",
+      "status": "PASS",
+      "execution": "independent review",
+      "evidence": "openspec/changes/unify-block-move-shortcuts/evidence/repaired-post-integrity-checks.json"
+    },
+    {
+      "command": "pnpm verify",
+      "status": "PASS",
+      "execution": "retained implementer final acceptance inspected independently on exact frozen source",
+      "result": "171 files,694 tests",
+      "evidence": "openspec/changes/unify-block-move-shortcuts/evidence/verify-final.log"
+    },
+    {
+      "command": "affected Playwright editor/browser-worker suite --retries=0",
+      "status": "PASS",
+      "execution": "retained implementer final acceptance inspected independently",
+      "result": "77 cases",
+      "evidence": "openspec/changes/unify-block-move-shortcuts/evidence/browser-final.log"
+    },
+    {
+      "command": "isolated movement Cucumber feature with real browser checks",
+      "status": "PASS",
+      "execution": "retained implementer final acceptance inspected independently",
+      "result": "1 scenario,3 steps;3 browser cases",
+      "evidence": [
+        "openspec/changes/unify-block-move-shortcuts/evidence/bdd-final.log",
+        "openspec/changes/unify-block-move-shortcuts/evidence/bdd-browser.log"
+      ]
+    },
+    {
+      "command": "isolated navigation Cucumber feature with real browser checks",
+      "status": "PASS",
+      "execution": "retained implementer final acceptance inspected independently",
+      "result": "1 scenario,3 steps;5 browser cases",
+      "evidence": [
+        "openspec/changes/unify-block-move-shortcuts/evidence/bdd-navigation-final.log",
+        "openspec/changes/unify-block-move-shortcuts/evidence/bdd-navigation-browser.log"
+      ]
+    },
+    {
+      "command": "pnpm test:parity",
+      "status": "PASS",
+      "execution": "retained implementer final acceptance inspected independently",
+      "result": "22 files,42 tests; explicit test-double provenance retained",
+      "evidence": "openspec/changes/unify-block-move-shortcuts/evidence/parity-final.log"
+    },
+    {
+      "command": "pnpm build:desktop and isolated offline built desktop smoke",
+      "status": "PASS",
+      "execution": "retained implementer final acceptance inspected independently; final images directly viewed by reviewer",
+      "evidence": [
+        "openspec/changes/unify-block-move-shortcuts/evidence/build-final.log",
+        "openspec/changes/unify-block-move-shortcuts/evidence/desktop-smoke.log",
+        "openspec/changes/unify-block-move-shortcuts/evidence/desktop-smoke.json",
+        "openspec/changes/unify-block-move-shortcuts/evidence/desktop-unified-shortcuts.png",
+        "openspec/changes/unify-block-move-shortcuts/evidence/desktop-unified-shortcuts-narrow.png"
+      ]
+    }
+  ],
+  "integrity": "openspec/changes/unify-block-move-shortcuts/evidence/repaired-post-integrity-checks.json",
+  "findings": [],
+  "visualInspection": {
+    "status": "PASS",
+    "method": "view_image of both final images",
+    "artifacts": [
+      "openspec/changes/unify-block-move-shortcuts/evidence/desktop-unified-shortcuts.png",
+      "openspec/changes/unify-block-move-shortcuts/evidence/desktop-unified-shortcuts-narrow.png"
+    ]
+  },
+  "retainedFailedAttempts": [
+    {
+      "evidence": "openspec/changes/unify-block-move-shortcuts/evidence/repaired-post-whitespace.log",
+      "reason": "Missing core.longpaths; corrected invocation PASS"
+    },
+    {
+      "evidence": "openspec/changes/unify-block-move-shortcuts/evidence/repaired-post-focused.log",
+      "reason": "Erroneous literal -- caused unfiltered run; interrupted, not certified"
+    },
+    {
+      "evidence": "openspec/changes/unify-block-move-shortcuts/evidence/repaired-post-environment-diagnosis.log",
+      "reason": "Default sandbox local HTTP EACCES; elevated unchanged checks PASS"
+    },
+    {
+      "evidence": "openspec/changes/unify-block-move-shortcuts/evidence/repaired-post-environment-recheck.log",
+      "reason": "47 passed/3 launcher failures with guessed C: Git path; all non-launcher cases PASS, discovered D: shell launcher recheck6 PASS"
+    }
+  ]
+}

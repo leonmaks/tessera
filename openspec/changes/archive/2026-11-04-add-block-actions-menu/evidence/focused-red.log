@@ -1,0 +1,57 @@
+$ node --require ./scripts/windows-user-info-shim.cjs ./node_modules/vitest/vitest.mjs run tests/unit/block-actions.test.ts tests/unit/block-actions-menu.test.tsx tests/property/block-actions.test.ts --maxWorkers=1
+
+ RUN  v5.0.4 E:/dev/codex/tessera_2
+
+ ❯ tests/unit/block-actions.test.ts (0 test)
+ ❯ tests/property/block-actions.test.ts (0 test)
+ ❯ tests/unit/block-actions-menu.test.tsx (1 test | 1 failed) 27ms
+   × BA01 basic footer renders supplied action before Created without adding selection gutter 25ms
+
+⎯⎯⎯⎯⎯⎯ Failed Suites 2 ⎯⎯⎯⎯⎯⎯⎯
+
+ FAIL  tests/property/block-actions.test.ts [ tests/property/block-actions.test.ts ]
+Error: Cannot find module '../../apps/web/src/block-actions.js' imported from E:/dev/codex/tessera_2/tests/property/block-actions.test.ts
+ ❯ tests/property/block-actions.test.ts:2:1
+      1| import {expect,it} from 'vitest';import fc from 'fast-check';
+      2| import {planBlockAction,resolveBlockShortcut} from '../../apps/web/src…
+       | ^
+      3| it('BA07 every produced character/layout retains physical command iden…
+      4|  fc.assert(fc.property(fc.string(),fc.constantFrom('ArrowDown','ArrowU…
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/3]⎯
+
+ FAIL  tests/unit/block-actions.test.ts [ tests/unit/block-actions.test.ts ]
+Error: Cannot find module '../../apps/web/src/block-actions.js' imported from E:/dev/codex/tessera_2/tests/unit/block-actions.test.ts
+ ❯ tests/unit/block-actions.test.ts:2:1
+      1| import {describe,expect,it} from 'vitest';
+      2| import {BLOCK_ACTIONS,blockActionState,planBlockAction,resolveBlockSho…
+       | ^
+      3| const blocks=[{uuid:'a',parent:'page',page:'page',order:'a'},{uuid:'b'…
+      4| const key=(code:string,extra:Record<string,unknown>={})=>({code,key:'я…
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[2/3]⎯
+
+
+⎯⎯⎯⎯⎯⎯⎯ Failed Tests 1 ⎯⎯⎯⎯⎯⎯⎯
+
+ FAIL  tests/unit/block-actions-menu.test.tsx > BA01 basic footer renders supplied action before Created without adding selection gutter
+AssertionError: expected '<div class="rich-block-wrap basic-blo…' to contain 'aria-label="Действия блока"'
+
+Expected: "aria-label="Действия блока""
+Received: "<div class="rich-block-wrap basic-block-view" data-basic-kind="short" data-basic-mode="line" data-basic-height-mode="auto"><div id="block-content-test" class="basic-content-slot" style="--basic-clip-bottom:0px;--basic-height:38px"><div class="rich-block rich-readonly basic-read" data-block="test" data-content-folded="true" role="textbox" aria-label="Текст блока" tabindex="0">Текст</div></div><div class="basic-block-controls" contentEditable="false"><span class="basic-block-timestamps"><span>Создан: <time dateTime="1970-01-01T00:00:00.000Z">70.01.01 03:00</time></span><span>Изменен: <time dateTime="1970-01-01T00:00:00.000Z">70.01.01 03:00</time></span></span></div><button type="button" class="basic-resize-edge" data-basic-resize="test" aria-label="Изменить высоту блока" aria-describedby="resize-help-test"></button><span class="basic-resize-help" id="resize-help-test">Автоматическая высота: одна строка при чтении, весь текст при редактировании. Двойной клик или Enter — автоматическая / фиксированная высота. Вверх/вниз — высота, Shift — три строки, Home — автоматическая, End — весь текст.</span></div>"
+
+ ❯ tests/unit/block-actions-menu.test.tsx:8:15
+
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[3/3]⎯
+
+
+ Test Files  3 failed (3)
+      Tests  1 failed (1)
+   Start at  17:30:02
+   Duration  794ms (import 64%, transform 19%, tests 11%, worker 6%)
+
+    Isolate  3 workers spawned · ~149ms startup each (spawn + environment, per file)
+             at least ~297ms faster with isolate: false — reuses workers across files instead of one per file
+
+[ELIFECYCLE] Test failed. See above for more details.

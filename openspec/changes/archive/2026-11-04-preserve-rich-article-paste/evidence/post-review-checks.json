@@ -1,0 +1,86 @@
+{
+  "status": "PASS",
+  "reviewSession": "/root/rich_article_post",
+  "reviewerContext": "fresh-read-only",
+  "verification": [
+    {
+      "command": "pnpm verify",
+      "status": "PASS",
+      "exitCode": 0,
+      "log": "openspec/changes/preserve-rich-article-paste/evidence/verify-reference-final.log"
+    },
+    {
+      "command": "pnpm test:parity",
+      "status": "PASS",
+      "exitCode": 0,
+      "log": "openspec/changes/preserve-rich-article-paste/evidence/parity-reference-final.log"
+    },
+    {
+      "command": "pnpm test:e2e tests/e2e/rich-article-paste.spec.ts tests/e2e/rich-save-boundary.spec.ts tests/e2e/basic-blocks.spec.ts tests/e2e/journal-height-modes.spec.ts tests/e2e/block-menu.spec.ts tests/e2e/block-navigation.spec.ts --workers=1 --retries=0",
+      "status": "PASS",
+      "exitCode": 0,
+      "log": "openspec/changes/preserve-rich-article-paste/evidence/browser-reference-final.log"
+    },
+    {
+      "command": "pnpm test:e2e tests/e2e/block-view-formatting.spec.ts tests/e2e/basic-journal-blocks.spec.ts tests/e2e/block-actions-menu.spec.ts tests/e2e/block-reorder-actions.spec.ts tests/e2e/block-move-shortcuts.spec.ts tests/e2e/block-structure-keys.spec.ts tests/e2e/editor-menu.spec.ts tests/e2e/working-editor.spec.ts tests/e2e/browser-worker.spec.ts --workers=1 --retries=0",
+      "status": "PASS",
+      "exitCode": 0,
+      "log": "openspec/changes/preserve-rich-article-paste/evidence/browser-reference-supplement.log"
+    },
+    {
+      "command": "node --require ./scripts/windows-user-info-shim.cjs --import tsx ./node_modules/@cucumber/cucumber/bin/cucumber.js --config openspec/changes/preserve-rich-article-paste/evidence/cucumber.mjs",
+      "status": "PASS",
+      "exitCode": 0,
+      "log": "openspec/changes/preserve-rich-article-paste/evidence/bdd-final.log"
+    },
+    {
+      "command": "pnpm build:desktop",
+      "status": "PASS",
+      "exitCode": 0,
+      "log": "openspec/changes/preserve-rich-article-paste/evidence/build-reference-final.log"
+    },
+    {
+      "command": "node --require ./scripts/windows-user-info-shim.cjs --import tsx openspec/changes/preserve-rich-article-paste/evidence/desktop-reference-final.mts",
+      "status": "PASS",
+      "exitCode": 0,
+      "log": "openspec/changes/preserve-rich-article-paste/evidence/desktop-smoke-reference-final.log"
+    },
+    {
+      "command": "node --require ./scripts/windows-user-info-shim.cjs ./node_modules/vitest/vitest.mjs run tests/unit/rich-article.test.ts tests/property/rich-article.test.ts tests/unit/rich-article-reference.test.ts tests/unit/rich-editor-mark-coverage.test.ts --maxWorkers=1",
+      "status": "PASS",
+      "exitCode": 0,
+      "log": "openspec/changes/preserve-rich-article-paste/evidence/post-review-focused.log"
+    },
+    {
+      "command": "pnpm check:phase-gate",
+      "status": "PASS",
+      "exitCode": 0,
+      "log": "openspec/changes/preserve-rich-article-paste/evidence/post-review-final-audit.log"
+    },
+    {
+      "command": "pnpm check:boundaries",
+      "status": "PASS",
+      "exitCode": 0,
+      "log": "openspec/changes/preserve-rich-article-paste/evidence/post-review-boundaries.log"
+    },
+    {
+      "command": "pnpm exec openspec validate --all --strict",
+      "status": "PASS",
+      "exitCode": 0,
+      "log": "openspec/changes/preserve-rich-article-paste/evidence/post-review-strict.log"
+    },
+    {
+      "command": "git -c core.fsmonitor=false -c core.longpaths=true -c core.whitespace=cr-at-eol diff --check",
+      "status": "PASS",
+      "exitCode": 0,
+      "log": "openspec/changes/preserve-rich-article-paste/evidence/post-review-whitespace.log"
+    },
+    {
+      "command": "node openspec/changes/preserve-rich-article-paste/evidence/post-review-integrity.mjs",
+      "status": "PASS",
+      "exitCode": 0,
+      "log": "openspec/changes/preserve-rich-article-paste/evidence/post-review-integrity.json"
+    }
+  ],
+  "findings": []
+}

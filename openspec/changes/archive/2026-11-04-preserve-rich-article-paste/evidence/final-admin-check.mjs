@@ -1,0 +1,17 @@
+import {readFileSync,writeFileSync} from 'node:fs';
+import {createHash} from 'node:crypto';
+import assert from 'node:assert/strict';
+const e='openspec/changes/preserve-rich-article-paste/evidence/';
+const sha=path=>createHash('sha256').update(readFileSync(path)).digest('hex');
+const post=JSON.parse(readFileSync(e+'post-implementation-gate.json','utf8'));
+for(const [path,hash] of Object.entries(post.reviewedArtifacts))assert.equal(sha(path),hash,'Review artifact drift:'+path);
+const source=JSON.parse(readFileSync(e+'post-review-source-freeze.json','utf8'));
+for(const [path,hash] of Object.entries(source))assert.equal(sha(path),hash,'Source drift:'+path);
+const progress=JSON.parse(readFileSync(e+'apply-progress.json','utf8'));
+assert.deepEqual(progress.progress,{total:8,complete:8,remaining:0});
+const control=readFileSync('docs/phase-control/CURRENT_PHASE.md','utf8');
+for(const expected of ['PHASE_STATUS: CLOSED','ARCHIVE_ALLOWED: false','NEXT_PHASE_ALLOWED: false'])assert.ok(control.includes(expected),expected);
+for(const file of ['phase-post.log','final-audit.log','final-closed-audit.log'])assert.match(readFileSync(e+file,'utf8'),/GATE_STATUS: PASS/);
+const admin=['docs/phase-control/CURRENT_PHASE.md','openspec/changes/preserve-rich-article-paste/tasks.md',e+'apply-progress.json',e+'openspec-verification.md',e+'phase-post.log',e+'final-audit.log',e+'final-closed-audit.log'];
+writeFileSync(e+'final-administrative-closure.json',JSON.stringify({status:'PASS',tasks:progress.progress,postArtifactsVerified:Object.keys(post.reviewedArtifacts).length,sourceFilesUnchanged:Object.keys(source).length,archiveAllowed:false,nextPhaseAllowed:false,admin:Object.fromEntries(admin.map(path=>[path,sha(path)]))},null,2));
+console.log(`Final closure PASS:8/8 tasks,${Object.keys(post.reviewedArtifacts).length} reviewed fingerprints,${Object.keys(source).length} source files unchanged; no archive/next phase.`);

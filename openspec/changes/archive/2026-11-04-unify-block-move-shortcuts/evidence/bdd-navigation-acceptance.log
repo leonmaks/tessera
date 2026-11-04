@@ -1,0 +1,22 @@
+
+Failed scenarios:
+  1) BN01 BN02 BN03 BN04 BN05 preserve focus input and ownership across block traversal # tests\bdd\features\block-navigation.feature:2
+       Then navigation reveal save retry and focus ownership scenarios pass # tests\bdd\steps\block-navigation.steps.ts:4
+           AssertionError [ERR_ASSERTION]: The input was expected to not match the regular expression /\d+ (failed|skipped)/. Input:
+           
+           '\n' +
+             'Running 5 tests using 1 worker\n' +
+             '\n' +
+             '  ok 1 tests\\e2e\\block-navigation.spec.ts:1:55 › BN01 CtrlPage sibling traversal skips children and stays within each parent (3.8s)\n' +
+             '  ok 2 tests\\e2e\\block-navigation.spec.ts:1:55 › BN02 full preorder reveals collapsed ancestors forward and backward without graph changes (3.4s)\n' +
+             '  ok 3 tests\\e2e\\block-navigation.spec.ts:1:55 › BN03 physical navigation ignores produced strings and protects forms modifiers and owned fields (3.6s)\n' +
+             '  ok 4 tests\\e2e\\block-navigation.spec.ts:1:55 › BN04 failed save retains source draft Retry succeeds and newer focus beats a held navigation (3.5s)\n' +
+             '  ok 5 tests\\e2e\\block-navigation.spec.ts:1:55 › BN05 untouched empties survive, edited-empty source settles, target scroll and max view stay usable (8.1s)\n' +
+             '\n' +
+             '  5 passed (26.1s)\n'
+           
+               at World.<anonymous> (E:\dev\codex\tessera_2\tests\bdd\steps\block-navigation.steps.ts:4:520)
+
+1 scenario (1 failed)
+3 steps (2 passed, 1 failed)
+0m 26.959s (0m 26.946s executing your code)

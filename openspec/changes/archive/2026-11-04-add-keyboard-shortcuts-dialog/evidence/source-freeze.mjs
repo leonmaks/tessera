@@ -1,0 +1,3 @@
+import {readFileSync,writeFileSync} from 'node:fs';import {createHash} from 'node:crypto';
+const paths=['apps/web/src/main.tsx','apps/web/src/style.css','apps/web/src/keyboard-shortcuts.ts','apps/web/src/keyboard-shortcuts-dialog.tsx','tests/unit/keyboard-shortcuts.test.ts','tests/property/keyboard-shortcuts.test.ts','tests/e2e/keyboard-shortcuts.spec.ts','tests/bdd/features/keyboard-shortcuts.feature','tests/bdd/steps/keyboard-shortcuts.steps.ts'];
+writeFileSync('openspec/changes/add-keyboard-shortcuts-dialog/evidence/source-freeze.json',JSON.stringify(Object.fromEntries(paths.map(path=>[path,createHash('sha256').update(readFileSync(path)).digest('hex')])),null,2));console.log('Froze9 approved implementation paths for final acceptance.');

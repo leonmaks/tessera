@@ -1,0 +1,67 @@
+{
+  "changeName": "add-block-actions-menu",
+  "phase": "07",
+  "reviewSession": "2026-10-18-/root/block_actions_pre",
+  "reviewerContext": "fresh-read-only",
+  "reviewerModel": "GPT-6 (Codex, frontier model family; exact serving identifier unavailable)",
+  "createdAt": "2026-10-18T14:23:54.510Z",
+  "baseCommit": "7f9417daae5af705e33eb17386fe169251679c41",
+  "head": "7f9417daae5af705e33eb17386fe169251679c41",
+  "configuredGitStatus": "M docs/phase-control/CURRENT_PHASE.md\n?? openspec/changes/add-block-actions-menu/",
+  "productionDiff": "",
+  "commands": [
+    {
+      "command": "pnpm exec openspec validate add-block-actions-menu --strict",
+      "status": "PASS",
+      "output": "Change 'add-block-actions-menu' is valid"
+    },
+    {
+      "command": "pnpm check:phase-gate",
+      "status": "PASS",
+      "output": "GATE_STATUS: PASS"
+    },
+    {
+      "command": "pnpm check:boundaries",
+      "status": "PASS",
+      "output": "Architecture boundaries: OK"
+    },
+    {
+      "command": "git -c core.longpaths=true -c core.fsmonitor=false diff --name-only 7f9417daae5af705e33eb17386fe169251679c41 -- apps packages tests",
+      "status": "PASS",
+      "output": ""
+    }
+  ],
+  "priorFinalPostIntegrity": {
+    "report": "openspec/changes/fix-meeting-time-selection-and-reset/evidence/post-implementation-gate.json",
+    "gateStatus": "PASS",
+    "reviewSession": "2026-10-18-/root/time_corrections_post2",
+    "fingerprintsChecked": 276,
+    "mismatches": [],
+    "actualPostGate": "PASS",
+    "finalSafeAudit": "PASS",
+    "policy": "Prior artifacts independently hashed at PRE; immutable summary and final report snapshots avoid recursive evidence copies."
+  },
+  "resolvedFindings": [
+    {
+      "id": "PRE-01",
+      "finding": "Initial ADDED-only delta retained conflicting legacy neighbor and nesting requirements.",
+      "resolution": "Final delta explicitly REMOVES both exact legacy requirements with operator Reason and Migration to new requirements."
+    },
+    {
+      "id": "PRE-02",
+      "finding": "Intermediate MODIFIED replacement failed strict validation because old scenario names were omitted.",
+      "resolution": "Genuine strict failure retained in planning-validation-scenario-rename-failure.log; final REMOVED+ADDED passes independent strict validation."
+    }
+  ],
+  "requiredAcceptancePins": [
+    "Opening/cancelling menu including untouched empty editor does not settle or mutate graph; same wrapper keeps editor mounted and caret recoverable.",
+    "Flush latest rich document before semantic command; propagate task errors into local retry and preserve drafts.",
+    "After inserts sibling after complete subtree; existing collapse preferences stay unchanged.",
+    "First/last and outdent confine to explicit page or owned-field root; field roots/protected metadata are never operation targets.",
+    "Delete exactly one selected subtree with count confirmation; clear stale edit/draft/capture refs after acknowledgement; no later empty settle. Shared undo restores UUID/tree/content/metadata.",
+    "Move preserves mounted DOM/caret and respects gesture-time intent watermark so late reply.focus cannot steal focus.",
+    "Keyboard physical code exact modifiers/IME229/AltGraph/defaultPrevented/repeat filtering; native form undo remains native; formatting and resize controls remain intact.",
+    "Menu keyboard navigation, Escape, Tab/outside/single-menu dismissal, viewport at320px and zoom/scroll/resize reachability."
+  ],
+  "transitionPolicy": "Reviewer did not run phase:pre, change control, author production/tests or execute graph mutations. Implementer must run actual phase:pre before RED/production; POST and archive remain unapproved."
+}

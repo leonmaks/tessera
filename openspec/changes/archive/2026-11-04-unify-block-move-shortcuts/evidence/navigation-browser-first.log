@@ -1,0 +1,85 @@
+$ node --require ./scripts/windows-user-info-shim.cjs ./node_modules/@playwright/test/cli.js test tests/e2e/block-navigation.spec.ts --retries=0
+(!) Your Vite config uses features that are unsupported by `configLoader: 'native'`, which is planned to become the default in a future major version of Vite:
+  - import "./scripts/editor-host" without a file extension (../../vite.config.ts:3:28). Add the file extension
+Set `VITE_CONFIG_NATIVE_IGNORE_WARNING=true` to suppress this warning.
+
+Running 5 tests using 1 worker
+
+(node:20376) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+(Use `node --trace-warnings ...` to show where the warning was created)
+  x  1 tests\e2e\block-navigation.spec.ts:1:55 › BN01 CtrlPage sibling traversal skips children and stays within each parent (9.3s)
+(node:20012) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+(Use `node --trace-warnings ...` to show where the warning was created)
+  ok 2 tests\e2e\block-navigation.spec.ts:1:55 › BN02 full preorder reveals collapsed ancestors forward and backward without graph changes (4.0s)
+  x  3 tests\e2e\block-navigation.spec.ts:1:55 › BN03 physical navigation ignores produced strings and protects forms modifiers and owned fields (8.3s)
+(node:12244) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+(Use `node --trace-warnings ...` to show where the warning was created)
+  ok 4 tests\e2e\block-navigation.spec.ts:1:55 › BN04 failed save retains source draft Retry succeeds and newer focus beats a held navigation (4.1s)
+  ok 5 tests\e2e\block-navigation.spec.ts:1:55 › BN05 untouched empties survive, edited-empty source settles, target scroll and max view stay usable (6.7s)
+
+
+  1) tests\e2e\block-navigation.spec.ts:1:55 › BN01 CtrlPage sibling traversal skips children and stays within each parent 
+
+    Error: expect(received).toBe(expected) // Object.is equality
+
+    Expected: 0
+    Received: 1
+
+    Call Log:
+    - Timeout 5000ms exceeded while waiting on the predicate
+
+      2 | const row=(p:Page,id:string)=>p.locator(`[data-testid=block-row][data-uuid="${id}"]`),editor=(p:Page,id:string)=>row(p,id).locator('[contenteditable=true]');
+      3 | async function activate(p:Page,id:string){await row(p,id).locator('[data-block]').first().click();await expect(editor(p,id)).toBeFocused();}
+    > 4 | async function focused(p:Page,id:string){await expect(editor(p,id)).toBeFocused();await expect.poll(()=>p.evaluate(()=>document.getSelection()?.focusOffset)).toBe(0);}
+        |                                                                                                                                                               ^
+      5 | async function seed(p:Page,date:string,ordinary=false){const d=new ProjectJournalDriver(p);await d.go('/');const root=(await d.legacy(ordinary?{kind:'page.create',title:`Navigation ${date}`}:{kind:'journal.open',date})).focus!,a=(await d.legacy({kind:'block.insert',parent:root,content:'A'})).focus!,a1=(await d.legacy({kind:'block.insert',parent:a,content:'A1'})).focus!,a11=(await d.legacy({kind:'block.insert',parent:a1,content:'A11'})).focus!,a2=(await d.legacy({kind:'block.insert',parent:a,content:'A2'})).focus!,b=(await d.legacy({kind:'block.insert',parent:root,content:'B'})).focus!,c=(await d.legacy({kind:'block.insert',parent:root,content:'C'})).focus!;
+      6 |  if(!ordinary)await d.legacy({kind:'block.metadata.set',uuid:b,patch:{kind:'meeting',meetingStart:'09:00',meetingEnd:'10:00'}});await d.go(ordinary?`/pages/${root}`:`/journal/${date}`);return{d,root,a,a1,a11,a2,b,c};}
+      7 | const collapse=(p:Page,id:string)=>row(p,id).locator('.basic-descendants>summary').click();
+        at focused (E:\dev\codex\tessera_2\tests\e2e\block-navigation.spec.ts:4:159)
+        at E:\dev\codex\tessera_2\tests\e2e\block-navigation.spec.ts:11:432
+
+    Error Context: test-results\block-navigation-BN01-Ctrl-11635-nd-stays-within-each-parent\error-context.md
+
+    attachment #2: trace (application/zip) ─────────────────────────────────────────────────────────
+    test-results\block-navigation-BN01-Ctrl-11635-nd-stays-within-each-parent\trace.zip
+    Usage:
+
+        pnpm exec playwright show-trace test-results\block-navigation-BN01-Ctrl-11635-nd-stays-within-each-parent\trace.zip
+
+    ────────────────────────────────────────────────────────────────────────────────────────────────
+
+  2) tests\e2e\block-navigation.spec.ts:1:55 › BN03 physical navigation ignores produced strings and protects forms modifiers and owned fields 
+
+    Error: expect(received).toBe(expected) // Object.is equality
+
+    Expected: 0
+    Received: 13
+
+    Call Log:
+    - Timeout 5000ms exceeded while waiting on the predicate
+
+      2 | const row=(p:Page,id:string)=>p.locator(`[data-testid=block-row][data-uuid="${id}"]`),editor=(p:Page,id:string)=>row(p,id).locator('[contenteditable=true]');
+      3 | async function activate(p:Page,id:string){await row(p,id).locator('[data-block]').first().click();await expect(editor(p,id)).toBeFocused();}
+    > 4 | async function focused(p:Page,id:string){await expect(editor(p,id)).toBeFocused();await expect.poll(()=>p.evaluate(()=>document.getSelection()?.focusOffset)).toBe(0);}
+        |                                                                                                                                                               ^
+      5 | async function seed(p:Page,date:string,ordinary=false){const d=new ProjectJournalDriver(p);await d.go('/');const root=(await d.legacy(ordinary?{kind:'page.create',title:`Navigation ${date}`}:{kind:'journal.open',date})).focus!,a=(await d.legacy({kind:'block.insert',parent:root,content:'A'})).focus!,a1=(await d.legacy({kind:'block.insert',parent:a,content:'A1'})).focus!,a11=(await d.legacy({kind:'block.insert',parent:a1,content:'A11'})).focus!,a2=(await d.legacy({kind:'block.insert',parent:a,content:'A2'})).focus!,b=(await d.legacy({kind:'block.insert',parent:root,content:'B'})).focus!,c=(await d.legacy({kind:'block.insert',parent:root,content:'C'})).focus!;
+      6 |  if(!ordinary)await d.legacy({kind:'block.metadata.set',uuid:b,patch:{kind:'meeting',meetingStart:'09:00',meetingEnd:'10:00'}});await d.go(ordinary?`/pages/${root}`:`/journal/${date}`);return{d,root,a,a1,a11,a2,b,c};}
+      7 | const collapse=(p:Page,id:string)=>row(p,id).locator('.basic-descendants>summary').click();
+        at focused (E:\dev\codex\tessera_2\tests\e2e\block-navigation.spec.ts:4:159)
+        at E:\dev\codex\tessera_2\tests\e2e\block-navigation.spec.ts:22:376
+
+    Error Context: test-results\block-navigation-BN03-phys-af0f9--modifiers-and-owned-fields\error-context.md
+
+    attachment #2: trace (application/zip) ─────────────────────────────────────────────────────────
+    test-results\block-navigation-BN03-phys-af0f9--modifiers-and-owned-fields\trace.zip
+    Usage:
+
+        pnpm exec playwright show-trace test-results\block-navigation-BN03-phys-af0f9--modifiers-and-owned-fields\trace.zip
+
+    ────────────────────────────────────────────────────────────────────────────────────────────────
+
+  2 failed
+    tests\e2e\block-navigation.spec.ts:1:55 › BN01 CtrlPage sibling traversal skips children and stays within each parent 
+    tests\e2e\block-navigation.spec.ts:1:55 › BN03 physical navigation ignores produced strings and protects forms modifiers and owned fields 
+  3 passed (38.2s)
+[ELIFECYCLE] Command failed with exit code 1.

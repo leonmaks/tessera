@@ -1,0 +1,48 @@
+{
+  "status": "PASS",
+  "reviewSession": "/root/parallel_closeout_post",
+  "reviewerContext": "fresh-read-only",
+  "reviewedAt": "2026-11-04T19:20:38.317Z",
+  "counts": {
+    "pre": 1252,
+    "preserved": 554,
+    "acceptedTests": 3,
+    "blockedPost": 40,
+    "productionAndPriorTests": 7
+  },
+  "errors": [],
+  "archive": {
+    "exactAppend": true,
+    "requirements": [
+      "Contextual keyboard shortcut reference",
+      "Shortcut help is movable accessible presentation state"
+    ],
+    "before": "8083b51fc1ccc9062cb657a0dfc5d5e6c1654b8f710469602983eee6befb29e5",
+    "after": "43416450ca79aff3438d900d7fcac13591afc2a52be9c6efde9dfe654d00928a"
+  },
+  "verification": [
+    {
+      "command": "node scripts/phase-quality-gate.mjs --audit",
+      "status": "PASS",
+      "observed": "GATE_STATUS: PASS; independent current audit"
+    },
+    {
+      "command": "node --require ./scripts/windows-user-info-shim.cjs ./node_modules/vitest/vitest.mjs run tests/unit/keyboard-shortcuts.test.ts tests/property/keyboard-shortcuts.test.ts --maxWorkers=1",
+      "status": "PASS",
+      "files": 2,
+      "tests": 4,
+      "seed": 20261019,
+      "numRuns": 200
+    }
+  ],
+  "visualReview": {
+    "status": "PASS",
+    "screenshots": [
+      "desktop-shortcuts-focus-repaired.png",
+      "desktop-shortcuts-narrow-focus-repaired.png"
+    ],
+    "observed": "Independently opened both PNGs; readable bounded modal, all controls visible, wrapped narrow rows and internal scroll."
+  },
+  "reviewDiagnostic": "First ad hoc append comparison incorrectly sliced a decoded UTF-8 string using byte count; corrected Buffer byte-offset comparison and independent character comparison pass. No repository defect or edited evidence.",
+  "foreignFeature": "No live foreign artifacts inspected, changed, frozen or approved."
+}

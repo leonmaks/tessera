@@ -1,0 +1,31 @@
+
+ RUN  v5.0.4 E:/dev/codex/tessera_2
+
+ ❯ tests/unit/block-reorder-actions.test.ts (4 tests | 1 failed) 11ms
+   × BR04 preserves IME repeat AltGraph extra modifier and plain-arrow guards 5ms
+
+⎯⎯⎯⎯⎯⎯⎯ Failed Tests 1 ⎯⎯⎯⎯⎯⎯⎯
+
+ FAIL  tests/unit/block-reorder-actions.test.ts > BR04 preserves IME repeat AltGraph extra modifier and plain-arrow guards
+AssertionError: expected 'indent' to be undefined
+
+- Expected:
+undefined
+
++ Received:
+"indent"
+
+ ❯ tests/unit/block-reorder-actions.test.ts:12:50
+
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/1]⎯
+
+
+ Test Files  1 failed | 6 passed (7)
+      Tests  1 failed | 16 passed (17)
+   Start at  23:59:55
+   Duration  2.28s (import 48%, tests 26%, transform 19%, worker 6%)
+
+    Isolate  7 workers spawned · ~202ms startup each (spawn + environment, per file)
+             at least ~1.21s faster with isolate: false — reuses workers across files instead of one per file
+

@@ -1,0 +1,10 @@
+import {readFileSync,writeFileSync} from 'node:fs';import {createHash} from 'node:crypto';
+const e='openspec/changes/add-keyboard-shortcuts-dialog/evidence/';
+const previous=JSON.parse(readFileSync(e+'source-freeze.json','utf8'));
+const sha=path=>createHash('sha256').update(readFileSync(path)).digest('hex');
+writeFileSync(e+'source-freeze-focus-repaired.json',JSON.stringify(Object.fromEntries(Object.keys(previous).map(path=>[path,sha(path)])),null,2));
+const inherited=JSON.parse(readFileSync(e+'inherited-readonly-manifest.json','utf8'));
+for(const [path,hash] of Object.entries(inherited))if(sha(path)!==hash)throw Error('Inherited drift:'+path);
+const failure=JSON.parse(readFileSync(e+'post-review-fail.json','utf8'));
+for(const [path,hash] of Object.entries(failure.reviewedArtifacts))if(sha(path)!==hash)throw Error('Failed review historical drift:'+path);
+console.log(`Repaired freeze9paths; inherited${Object.keys(inherited).length} and failed review${Object.keys(failure.reviewedArtifacts).length} immutable fingerprints match. Settings decision still pending.`);

@@ -1,0 +1,157 @@
+{
+  "reviewSession": "2026-10-19-/root/navigation_post",
+  "reviewerContext": "fresh-read-only",
+  "reviewerModel": "GPT-6 (Codex, frontier model family; exact serving identifier unavailable)",
+  "checks": [
+    {
+      "name": "focused",
+      "command": "$env:TEMP=(Join-Path $PWD '.tmp'); $env:TMP=$env:TEMP; $env:VITEST_MAX_WORKERS='1'; node --require ./scripts/windows-user-info-shim.cjs ./node_modules/vitest/vitest.mjs run tests/unit/block-actions.test.ts tests/property/block-actions.test.ts tests/unit/block-actions-menu.test.tsx tests/unit/block-reorder-actions.test.ts tests/property/block-reorder-actions.test.ts tests/unit/block-move-shortcuts.test.ts tests/property/block-move-shortcuts.test.ts tests/unit/block-navigation.test.ts tests/property/block-navigation.test.ts --maxWorkers=1",
+      "status": "PASS",
+      "result": {
+        "status": "fulfilled",
+        "value": {
+          "chunk_id": "bb17b4",
+          "wall_time_seconds": 4.1514963,
+          "exit_code": 0,
+          "original_token_count": 96,
+          "output": "\n RUN  v5.0.4 E:/dev/codex/tessera_2\n\n\n Test Files  9 passed (9)\n      Tests  21 passed (21)\n   Start at  00:30:10\n   Duration  2.89s (import 42%, tests 41%, transform 10%, worker 7%)\n\n    Isolate  9 workers spawned · ~200ms startup each (spawn + environment, per file)\n             at least ~1.60s faster with isolate: false — reuses workers across files instead of one per file\n\n"
+        }
+      }
+    },
+    {
+      "name": "typecheck",
+      "command": "pnpm typecheck",
+      "status": "PASS",
+      "result": {
+        "status": "fulfilled",
+        "value": {
+          "chunk_id": "39ca24",
+          "wall_time_seconds": 10.0143681,
+          "original_token_count": 8,
+          "output": "$ tsc -p tsconfig.json --noEmit\n",
+          "exit_code": 0,
+          "completion": {
+            "chunk_id": "9e28dc",
+            "exit_code": 0,
+            "output": ""
+          }
+        }
+      }
+    },
+    {
+      "name": "safeAudit",
+      "command": "pnpm check:phase-gate",
+      "status": "PASS",
+      "result": {
+        "status": "fulfilled",
+        "value": {
+          "chunk_id": "f846e3",
+          "wall_time_seconds": 4.2981568,
+          "exit_code": 0,
+          "original_token_count": 62,
+          "output": "$ node scripts/phase-quality-gate.mjs --audit\nMODEL_RECOMMENDATION: implementation=GPT-6 (Codex, frontier model family); test/fix=GPT-6 (Codex, frontier model family); review=GPT-6 (Codex, fresh read-only frontier model family)\nGATE_STATUS: PASS\n"
+        }
+      }
+    },
+    {
+      "name": "boundaries",
+      "command": "pnpm check:boundaries",
+      "status": "PASS",
+      "result": {
+        "status": "fulfilled",
+        "value": {
+          "chunk_id": "cb92c9",
+          "wall_time_seconds": 6.4373141,
+          "exit_code": 0,
+          "original_token_count": 16,
+          "output": "$ node scripts/check-boundaries.mjs\nArchitecture boundaries: OK\n"
+        }
+      }
+    },
+    {
+      "name": "strictOpenSpec",
+      "command": "pnpm exec openspec validate --all --strict",
+      "status": "PASS",
+      "result": {
+        "status": "fulfilled",
+        "value": {
+          "chunk_id": "60290e",
+          "wall_time_seconds": 5.0110016,
+          "exit_code": 0,
+          "original_token_count": 1410,
+          "output": "- Validating...\n✓ change/add-block-actions-menu\n✓ change/add-block-control-panel\n✓ change/add-block-reorder-actions\n✓ change/add-individual-block-folding\n✓ change/add-journal-block-types\n✓ change/add-lazy-antd-meeting-time-picker\n✓ change/add-sberos-portable-desktop\n✓ change/align-descendant-marker-with-guide\n✓ change/align-journal-blocks-with-unit-card\n✓ change/apply-upper-brush-block-hover\n✓ spec/compatibility-oracle\n  ℹ [INFO] requirements[5]: Requirement text is very long (>500 characters). Consider breaking it down.\n✓ spec/desktop-cli-runtime\n✓ spec/editor-ui\n  ℹ [INFO] requirements[8]: Requirement text is very long (>500 characters). Consider breaking it down.\n  ℹ [INFO] requirements[10]: Requirement text is very long (>500 characters). Consider breaking it down.\n  ℹ [INFO] requirements[12]: Requirement text is very long (>500 characters). Consider breaking it down.\n  ℹ [INFO] requirements[14]: Requirement text is very long (>500 characters). Consider breaking it down.\n  ℹ [INFO] requirements[5]: Requirement text is very long (>500 characters). Consider breaking it down.\n  ℹ [INFO] requirements[6]: Requirement text is very long (>500 characters). Consider breaking it down.\n  ℹ [INFO] requirements[8]: Requirement text is very long (>500 characters). Consider breaking it down.\n  ℹ [INFO] requirements[15]: Requirement text is very long (>500 characters). Consider breaking it down.\n  ℹ [INFO] requirements[16]: Requirement text is very long (>500 characters). Consider breaking it down.\n  ℹ [INFO] requirements[18]: Requirement text is very long (>500 characters). Consider breaking it down.\n  ℹ [INFO] requirements[29]: Requirement text is very long (>500 characters). Consider breaking it down.\n  ℹ [INFO] requirements[36]: Requirement text is very long (>500 characters). Consider breaking it down.\n  ℹ [INFO] requirements[39]: Requirement text is very long (>500 characters). Consider breaking it down.\n  ℹ [INFO] requirements[40]: Requirement text is very long (>500 characters). Consider breaking it down.\n  ℹ [INFO] requirements[44]: Requirement text is very long (>500 characters). Consider breaking it down.\n  ℹ [INFO] requirements[45]: Requirement text is very long (>500 characters). Consider breaking it down.\n  ℹ [INFO] requirements[46]: Requirement text is very long (>500 characters). Consider breaking it down.\n  ℹ [INFO] requirements[47]: Requirement text is very long (>500 characters). Consider breaking it down.\n  ℹ [INFO] requirements[48]: Requirement text is very long (>500 characters). Consider breaking it down.\n  ℹ [INFO] requirements[49]: Requirement text is very long (>500 characters). Consider breaking it down.\n  ℹ [INFO] requirements[50]: Requirement text is very long (>500 characters). Consider breaking it down.\n  ℹ [INFO] requirements[51]: Requirement text is very long (>500 characters). Consider breaking it down.\n  ℹ [INFO] requirements[52]: Requirement text is very long (>500 characters). Consider breaking it down.\n✓ change/fix-meeting-popover-interactions\n✓ change/fix-meeting-time-selection-and-reset\n✓ spec/graph-data-model\n✓ spec/graph-projection\n✓ change/grow-journal-blocks-during-input\n✓ spec/import-export\n✓ change/integrate-individual-block-folding\n✓ spec/outliner\n✓ spec/outliner-composition\n✓ spec/parser-references\n✓ spec/phase-quality-gates\n✓ spec/plugins\n  ℹ [INFO] requirements[7]: Requirement text is very long (>500 characters). Consider breaking it down.\n✓ spec/project-journal-domain\n✓ spec/project-journal-runtime\n  ℹ [INFO] requirements[1]: Requirement text is very long (>500 characters). Consider breaking it down.\n✓ spec/project-journals\n  ℹ [INFO] requirements[3]: Requirement text is very long (>500 characters). Consider breaking it down.\n  ℹ [INFO] requirements[5]: Requirement text is very long (>500 characters). Consider breaking it down.\n  ℹ [INFO] requirements[9]: Requirement text is very long (>500 characters). Consider breaking it down.\n  ℹ [INFO] requirements[18]: Requirement text is very long (>500 characters). Consider breaking it down.\n✓ spec/properties-classes\n✓ spec/query-engine\n✓ change/refine-basic-editing-blocks\n✓ change/refine-editor-menu-surface\n✓ change/refine-journal-appearance-and-sidebar-toggle\n✓ change/refine-journal-lines-and-text-clipping\n✓ change/refine-meeting-time-range\n✓ spec/remote-semantic-api\n✓ spec/render-subscriptions\n✓ change/replace-antd-meeting-time-picker\n✓ spec/repository-harness\n✓ change/restore-parser-oracle\n✓ change/retain-journal-block-height-and-inline-disclosure\n✓ spec/rtc-sync\n✓ spec/runtime-persistence\n✓ spec/search\n✓ change/set-default-system-font-stack\n✓ spec/sync\n✓ spec/tasks-journals\n  ℹ [INFO] requirements[5]: Requirement text is very long (>500 characters). Consider breaking it down.\n  ℹ [INFO] requirements[7]: Requirement text is very long (>500 characters). Consider breaking it down.\n  ℹ [INFO] requirements[8]: Requirement text is very long (>500 characters). Consider breaking it down.\n✓ spec/transaction-engine\n  ℹ [INFO] requirements[9]: Requirement text is very long (>500 characters). Consider breaking it down.\n  ℹ [INFO] requirements[12]: Requirement text is very long (>500 characters). Consider breaking it down.\n✓ change/unify-block-move-shortcuts\n✓ change/update-compatible-dependencies\n  ℹ [INFO] file: skip_specs is set in .openspec.yaml: change declares no spec-level behavior changes, zero deltas accepted\n✓ change/use-24-hour-time-inputs\nTotals: 51 passed, 0 failed (51 items)\n"
+        }
+      }
+    },
+    {
+      "name": "whitespace",
+      "command": "git -c core.fsmonitor=false -c core.longpaths=true -c core.whitespace=cr-at-eol diff --check",
+      "status": "PASS",
+      "result": {
+        "status": "fulfilled",
+        "value": {
+          "chunk_id": "3c4ee4",
+          "wall_time_seconds": 2.0957356,
+          "exit_code": 0,
+          "original_token_count": 94,
+          "output": "warning: in the working copy of 'apps/web/src/basic-block-view.tsx', LF will be replaced by CRLF the next time Git touches it\nwarning: in the working copy of 'docs/phase-control/CURRENT_PHASE.md', LF will be replaced by CRLF the next time Git touches it\nwarning: in the working copy of 'tests/e2e/event-card.spec.ts', LF will be replaced by CRLF the next time Git touches it\n"
+        }
+      }
+    },
+    {
+      "name": "openSpecContext",
+      "command": "pnpm exec openspec list --json; pnpm exec openspec status --change unify-block-move-shortcuts --json; pnpm exec openspec instructions apply --change unify-block-move-shortcuts --json",
+      "status": "PASS",
+      "result": {
+        "status": "fulfilled",
+        "value": {
+          "chunk_id": "9f98e9",
+          "wall_time_seconds": 9.0273467,
+          "exit_code": 0,
+          "original_token_count": 2925,
+          "output": "{\n  \"changes\": [\n    {\n      \"name\": \"unify-block-move-shortcuts\",\n      \"completedTasks\": 6,\n      \"totalTasks\": 7,\n      \"lastModified\": \"2026-10-18T21:28:33.546Z\",\n      \"status\": \"in-progress\"\n    },\n    {\n      \"name\": \"add-block-reorder-actions\",\n      \"completedTasks\": 5,\n      \"totalTasks\": 5,\n      \"lastModified\": \"2026-10-18T17:37:27.820Z\",\n      \"status\": \"complete\"\n    },\n    {\n      \"name\": \"add-block-actions-menu\",\n      \"completedTasks\": 5,\n      \"totalTasks\": 5,\n      \"lastModified\": \"2026-10-18T16:16:18.971Z\",\n      \"status\": \"complete\"\n    },\n    {\n      \"name\": \"fix-meeting-time-selection-and-reset\",\n      \"completedTasks\": 5,\n      \"totalTasks\": 5,\n      \"lastModified\": \"2026-10-18T10:44:57.347Z\",\n      \"status\": \"complete\"\n    },\n    {\n      \"name\": \"fix-meeting-popover-interactions\",\n      \"completedTasks\": 5,\n      \"totalTasks\": 5,\n      \"lastModified\": \"2026-10-18T08:01:34.362Z\",\n      \"status\": \"complete\"\n    },\n    {\n      \"name\": \"refine-meeting-time-range\",\n      \"completedTasks\": 5,\n      \"totalTasks\": 5,\n      \"lastModified\": \"2026-10-18T07:09:16.961Z\",\n      \"status\": \"complete\"\n    },\n    {\n      \"name\": \"replace-antd-meeting-time-picker\",\n      \"completedTasks\": 5,\n      \"totalTasks\": 5,\n      \"lastModified\": \"2026-10-17T23:43:28.514Z\",\n      \"status\": \"complete\"\n    },\n    {\n      \"name\": \"add-lazy-antd-meeting-time-picker\",\n      \"completedTasks\": 5,\n      \"totalTasks\": 5,\n      \"lastModified\": \"2026-10-17T23:13:56.323Z\",\n      \"status\": \"complete\"\n    },\n    {\n      \"name\": \"use-24-hour-time-inputs\",\n      \"completedTasks\": 4,\n      \"totalTasks\": 4,\n      \"lastModified\": \"2026-10-17T21:27:26.389Z\",\n      \"status\": \"complete\"\n    },\n    {\n      \"name\": \"add-journal-block-types\",\n      \"completedTasks\": 6,\n      \"totalTasks\": 6,\n      \"lastModified\": \"2026-10-17T21:03:25.309Z\",\n      \"status\": \"complete\"\n    },\n    {\n      \"name\": \"align-descendant-marker-with-guide\",\n      \"completedTasks\": 11,\n      \"totalTasks\": 11,\n      \"lastModified\": \"2026-10-17T20:08:00.600Z\",\n      \"status\": \"complete\"\n    },\n    {\n      \"name\": \"add-block-control-panel\",\n      \"completedTasks\": 6,\n      \"totalTasks\": 6,\n      \"lastModified\": \"2026-10-17T18:45:43.379Z\",\n      \"status\": \"complete\"\n    },\n    {\n      \"name\": \"refine-editor-menu-surface\",\n      \"completedTasks\": 8,\n      \"totalTasks\": 8,\n      \"lastModified\": \"2026-10-17T13:49:55.636Z\",\n      \"status\": \"complete\"\n    },\n    {\n      \"name\": \"refine-journal-appearance-and-sidebar-toggle\",\n      \"completedTasks\": 4,\n      \"totalTasks\": 4,\n      \"lastModified\": \"2026-10-17T13:03:54.888Z\",\n      \"status\": \"complete\"\n    },\n    {\n      \"name\": \"grow-journal-blocks-during-input\",\n      \"completedTasks\": 4,\n      \"totalTasks\": 4,\n      \"lastModified\": \"2026-10-17T12:07:43.065Z\",\n      \"status\": \"complete\"\n    },\n    {\n      \"name\": \"apply-upper-brush-block-hover\",\n      \"completedTasks\": 4,\n      \"totalTasks\": 4,\n      \"lastModified\": \"2026-10-17T09:16:32.504Z\",\n      \"status\": \"complete\"\n    },\n    {\n      \"name\": \"refine-journal-lines-and-text-clipping\",\n      \"completedTasks\": 4,\n      \"totalTasks\": 4,\n      \"lastModified\": \"2026-10-17T08:54:20.060Z\",\n      \"status\": \"complete\"\n    },\n    {\n      \"name\": \"set-default-system-font-stack\",\n      \"completedTasks\": 3,\n      \"totalTasks\": 3,\n      \"lastModified\": \"2026-10-17T08:06:50.651Z\",\n      \"status\": \"complete\"\n    },\n    {\n      \"name\": \"retain-journal-block-height-and-inline-disclosure\",\n      \"completedTasks\": 3,\n      \"totalTasks\": 3,\n      \"lastModified\": \"2026-10-17T07:58:39.571Z\",\n      \"status\": \"complete\"\n    },\n    {\n      \"name\": \"align-journal-blocks-with-unit-card\",\n      \"completedTasks\": 3,\n      \"totalTasks\": 3,\n      \"lastModified\": \"2026-10-17T07:02:41.305Z\",\n      \"status\": \"complete\"\n    },\n    {\n      \"name\": \"refine-basic-editing-blocks\",\n      \"completedTasks\": 9,\n      \"totalTasks\": 9,\n      \"lastModified\": \"2026-10-17T06:21:50.743Z\",\n      \"status\": \"complete\"\n    },\n    {\n      \"name\": \"add-individual-block-folding\",\n      \"completedTasks\": 0,\n      \"totalTasks\": 16,\n      \"lastModified\": \"2026-10-13T22:27:43.823Z\",\n      \"status\": \"in-progress\"\n    },\n    {\n      \"name\": \"integrate-individual-block-folding\",\n      \"completedTasks\": 8,\n      \"totalTasks\": 8,\n      \"lastModified\": \"2026-10-12T23:08:26.104Z\",\n      \"status\": \"complete\"\n    },\n    {\n      \"name\": \"update-compatible-dependencies\",\n      \"completedTasks\": 8,\n      \"totalTasks\": 8,\n      \"lastModified\": \"2026-10-12T19:08:43.662Z\",\n      \"status\": \"complete\"\n    },\n    {\n      \"name\": \"add-sberos-portable-desktop\",\n      \"completedTasks\": 22,\n      \"totalTasks\": 32,\n      \"lastModified\": \"2026-10-10T09:38:40.878Z\",\n      \"status\": \"in-progress\"\n    },\n    {\n      \"name\": \"restore-parser-oracle\",\n      \"completedTasks\": 0,\n      \"totalTasks\": 7,\n      \"lastModified\": \"2026-10-07T17:47:12.417Z\",\n      \"status\": \"in-progress\"\n    }\n  ],\n  \"root\": {\n    \"path\": \"E:\\\\dev\\\\codex\\\\tessera_2\",\n    \"source\": \"nearest\"\n  }\n}\n{\n  \"changeName\": \"unify-block-move-shortcuts\",\n  \"schemaName\": \"spec-driven\",\n  \"planningHome\": {\n    \"kind\": \"repo\",\n    \"root\": \"E:\\\\dev\\\\codex\\\\tessera_2\",\n    \"changesDir\": \"E:\\\\dev\\\\codex\\\\tessera_2\\\\openspec\\\\changes\",\n    \"defaultSchema\": \"spec-driven\"\n  },\n  \"changeRoot\": \"E:\\\\dev\\\\codex\\\\tessera_2\\\\openspec\\\\changes\\\\unify-block-move-shortcuts\",\n  \"artifactPaths\": {\n    \"proposal\": {\n      \"outputPath\": \"proposal.md\",\n      \"resolvedOutputPath\": \"E:\\\\dev\\\\codex\\\\tessera_2\\\\openspec\\\\changes\\\\unify-block-move-shortcuts\\\\proposal.md\",\n      \"existingOutputPaths\": [\n        \"E:\\\\dev\\\\codex\\\\tessera_2\\\\openspec\\\\changes\\\\unify-block-move-shortcuts\\\\proposal.md\"\n      ]\n    },\n    \"specs\": {\n      \"outputPath\": \"specs/**/*.md\",\n      \"resolvedOutputPath\": \"E:\\\\dev\\\\codex\\\\tessera_2\\\\openspec\\\\changes\\\\unify-block-move-shortcuts\\\\specs\\\\**\\\\*.md\",\n      \"existingOutputPaths\": [\n        \"E:\\\\dev\\\\codex\\\\tessera_2\\\\openspec\\\\changes\\\\unify-block-move-shortcuts\\\\specs\\\\editor-ui\\\\spec.md\"\n      ]\n    },\n    \"design\": {\n      \"outputPath\": \"design.md\",\n      \"resolvedOutputPath\": \"E:\\\\dev\\\\codex\\\\tessera_2\\\\openspec\\\\changes\\\\unify-block-move-shortcuts\\\\design.md\",\n      \"existingOutputPaths\": [\n        \"E:\\\\dev\\\\codex\\\\tessera_2\\\\openspec\\\\changes\\\\unify-block-move-shortcuts\\\\design.md\"\n      ]\n    },\n    \"tasks\": {\n      \"outputPath\": \"tasks.md\",\n      \"resolvedOutputPath\": \"E:\\\\dev\\\\codex\\\\tessera_2\\\\openspec\\\\changes\\\\unify-block-move-shortcuts\\\\tasks.md\",\n      \"existingOutputPaths\": [\n        \"E:\\\\dev\\\\codex\\\\tessera_2\\\\openspec\\\\changes\\\\unify-block-move-shortcuts\\\\tasks.md\"\n      ]\n    }\n  },\n  \"isPlanningComplete\": true,\n  \"isComplete\": true,\n  \"applyRequires\": [\n    \"tasks\"\n  ],\n  \"nextSteps\": [\n    \"All planning artifacts are complete. Run openspec instructions apply --change \\\"unify-block-move-shortcuts\\\" --json to inspect implementation progress.\"\n  ],\n  \"actionContext\": {\n    \"mode\": \"repo-local\",\n    \"sourceOfTruth\": \"repo\",\n    \"planningArtifacts\": [\n      \"proposal\",\n      \"specs\",\n      \"design\",\n      \"tasks\"\n    ],\n    \"linkedContext\": [],\n    \"allowedEditRoots\": [\n      \"E:\\\\dev\\\\codex\\\\tessera_2\"\n    ],\n    \"requiresAffectedAreaSelection\": false,\n    \"constraints\": [\n      \"Repo-local change artifacts and implementation edits are scoped to this project.\"\n    ]\n  },\n  \"artifacts\": [\n    {\n      \"id\": \"proposal\",\n      \"outputPath\": \"proposal.md\",\n      \"status\": \"done\",\n      \"requires\": []\n    },\n    {\n      \"id\": \"specs\",\n      \"outputPath\": \"specs/**/*.md\",\n      \"status\": \"done\",\n      \"requires\": [\n        \"proposal\"\n      ]\n    },\n    {\n      \"id\": \"design\",\n      \"outputPath\": \"design.md\",\n      \"status\": \"done\",\n      \"requires\": [\n        \"proposal\"\n      ]\n    },\n    {\n      \"id\": \"tasks\",\n      \"outputPath\": \"tasks.md\",\n      \"status\": \"done\",\n      \"requires\": [\n        \"specs\",\n        \"design\"\n      ]\n    }\n  ],\n  \"root\": {\n    \"path\": \"E:\\\\dev\\\\codex\\\\tessera_2\",\n    \"source\": \"nearest\"\n  }\n}\n{\n  \"changeName\": \"unify-block-move-shortcuts\",\n  \"changeDir\": \"E:\\\\dev\\\\codex\\\\tessera_2\\\\openspec\\\\changes\\\\unify-block-move-shortcuts\",\n  \"schemaName\": \"spec-driven\",\n  \"contextFiles\": {\n    \"proposal\": [\n      \"E:\\\\dev\\\\codex\\\\tessera_2\\\\openspec\\\\changes\\\\unify-block-move-shortcuts\\\\proposal.md\"\n    ],\n    \"specs\": [\n      \"E:\\\\dev\\\\codex\\\\tessera_2\\\\openspec\\\\changes\\\\unify-block-move-shortcuts\\\\specs\\\\editor-ui\\\\spec.md\"\n    ],\n    \"design\": [\n      \"E:\\\\dev\\\\codex\\\\tessera_2\\\\openspec\\\\changes\\\\unify-block-move-shortcuts\\\\design.md\"\n    ],\n    \"tasks\": [\n      \"E:\\\\dev\\\\codex\\\\tessera_2\\\\openspec\\\\changes\\\\unify-block-move-shortcuts\\\\tasks.md\"\n    ]\n  },\n  \"progress\": {\n    \"total\": 7,\n    \"complete\": 6,\n    \"remaining\": 1\n  },\n  \"tasks\": [\n    {\n      \"id\": \"1\",\n      \"description\": \"1.1 Freeze inherited overlay, SDD/BDD/TDD, strict validation, fresh PRE PASS and actual phase:pre.\",\n      \"done\": true\n    },\n    {\n      \"id\": \"2\",\n      \"description\": \"1.2 Preserve the horizontal checkpoint and repair scope for operator-requested navigation plus obsolete assertion; fresh extended PRE and actual phase:pre.\",\n      \"done\": true\n    },\n    {\n      \"id\": \"3\",\n      \"description\": \"2.1 Record genuine failing unit/property/browser checks before source changes.\",\n      \"done\": true\n    },\n    {\n      \"id\": \"4\",\n      \"description\": \"2.2 Implement exact Alt horizontal nesting and updated hints; migrate only approved test gestures; pass focused checks.\",\n      \"done\": true\n    },\n    {\n      \"id\": \"5\",\n      \"description\": \"2.3 Add genuine navigation RED, implement sibling/full-tree focus with collapsed reveal and save/retry guards, pass focused checks.\",\n      \"done\": true\n    },\n    {\n      \"id\": \"6\",\n      \"description\": \"3.1 Pass affected browser integration, isolated BDD, verify, unchanged parity, strict validation, build/offline desktop visual checks and inherited read-only audit.\",\n      \"done\": true\n    },\n    {\n      \"id\": \"7\",\n      \"description\": \"3.2 OpenSpec Verify, fresh POST PASS, actual phase:post and final safe audit; archive/next phase disabled.\",\n      \"done\": false\n    }\n  ],\n  \"taskTrackingConfigured\": true,\n  \"state\": \"ready\",\n  \"instruction\": \"Read context files, work through pending tasks, mark complete as you go.\\nPause if you hit blockers or need clarification.\",\n  \"context\": \"Product: TypeScript behavioral reimplementation of current Logseq DB-first behavior.\\nLanguage: specifications and design notes may be written in Russian; identifiers and source code use English.\\nRuntime: Node.js >=22.20.0, TypeScript 5.9 strict ESM, pnpm.\\nArchitecture: the graph worker is the sole mutable graph authority. UI/CLI/plugins/sync use semantic commands.\\nPersistence: SQLite is authoritative local persistence; search/client-op stores are rebuildable.\\nIdentity: UUID is public identity; numeric SQLite ids are internal.\\nUI: React renderer consumes immutable snapshots and revision-aware render deltas.\\nTesting: Gherkin/Cucumber for BDD, Vitest for TDD, fast-check for invariants, Playwright for UI, differential tests against a pinned Logseq baseline.\\nCompatibility: preserve observable Logseq behavior, query semantics, import/export semantics, plugin-facing contracts, and sync ordering. Do not transliterate upstream source.\\nLegal/clean-room: source may be studied to specify behavior, but implementation must be independently authored.\\n\",\n  \"operationGuidance\": [\n    \"Never bypass a failing compatibility test with a hardcoded fixture-only path.\",\n    \"Run the narrowest tests after each red/green cycle, then run pnpm verify before completion.\"\n  ],\n  \"root\": {\n    \"path\": \"E:\\\\dev\\\\codex\\\\tessera_2\",\n    \"source\": \"nearest\"\n  }\n}\n"
+        }
+      }
+    }
+  ],
+  "integrity": {
+    "status": "FAIL",
+    "counts": {
+      "activePre": 329,
+      "navigationReadonly": 255,
+      "historicalCheckpoints": 12,
+      "navigationOverlays": 8,
+      "originalOverlays": 7,
+      "originalPre": 292,
+      "precedingPostHistorical": 253,
+      "originalReadonlyHistorical": 251
+    },
+    "head": "7f9417daae5af705e33eb17386fe169251679c41",
+    "upstream": "be800f171172c259d4dd942346e4d247a0783738",
+    "mismatches": [
+      {
+        "report": "pre-implementation-gate.json",
+        "path": "tests/unit/block-reorder-actions.test.ts",
+        "expected": "00c2fd142040ece5b79807ac0507ba219bddd1cafba5060f2d616f9210c78674",
+        "actual": "d18277abcb2c4995168f9c42b67378472d286ac0a0a01fb9092e31221ee478dd",
+        "preservedOriginal": "openspec/changes/unify-block-move-shortcuts/evidence/navigation-overlays/tests/unit/block-reorder-actions.test.ts",
+        "note": "Exactly the approved undefined-to-indent assertion migration. Original PRE292 is also historical for this approved live mutable file; it resolves to the preserved overlay. Active PRE329 still points at live mutable bytes."
+      }
+    ]
+  },
+  "visualInspection": {
+    "status": "PASS",
+    "artifacts": [
+      "desktop-unified-shortcuts.png",
+      "desktop-unified-shortcuts-narrow.png"
+    ],
+    "observations": "Both directly inspected independently. Ten commands, readable Alt-only horizontal labels; narrow zoomed menu fits horizontally and scrolls with keyboard endpoint evidence supplied."
+  },
+  "findings": [
+    {
+      "severity": "CRITICAL",
+      "code": "STALE_PRE_FINGERPRINT",
+      "description": "Active PRE still fingerprints an approved mutable live test at its original hash. Under PHASE-QUALITY-GATES every active reviewedArtifacts fingerprint must match. Preserve this evidence and repair the immutable snapshot reference through a distinct fresh review; do not replace the expected hash with current production/test bytes merely to obtain PASS."
+    }
+  ]
+}

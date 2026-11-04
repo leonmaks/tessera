@@ -1,0 +1,27 @@
+
+ RUN  v5.0.4 E:/dev/codex/tessera_2
+
+ ❯ tests/unit/remote-api-http.test.ts (4 tests | 4 failed) 52ms
+   × serves the versioned HTTP route and delegates a valid semantic operation to dispatch 39ms
+   × rejects a raw datom mutation over HTTP before graph authority 4ms
+   × fails closed with 413 for an oversized HTTP body before dispatch 4ms
+   × serves the OpenAPI document and pins no raw datom write path 3ms
+
+⎯⎯⎯⎯⎯⎯⎯ Failed Tests 4 ⎯⎯⎯⎯⎯⎯⎯
+
+ FAIL  tests/unit/remote-api-http.test.ts > serves the versioned HTTP route and delegates a valid semantic operation to dispatch
+ FAIL  tests/unit/remote-api-http.test.ts > rejects a raw datom mutation over HTTP before graph authority
+ FAIL  tests/unit/remote-api-http.test.ts > fails closed with 413 for an oversized HTTP body before dispatch
+ FAIL  tests/unit/remote-api-http.test.ts > serves the OpenAPI document and pins no raw datom write path
+TypeError: fetch failed
+Caused by: Error: connect EACCES 127.0.0.1:54063
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯
+Serialized Error: { errno: -4092, code: 'EACCES', syscall: 'connect', address: '127.0.0.1', port: 54063 }
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/4]⎯
+
+
+ Test Files  1 failed (1)
+      Tests  4 failed (4)
+   Start at  00:41:41
+   Duration  542ms (import 71%, tests 18%, transform 9%, worker 3%)
+

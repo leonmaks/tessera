@@ -1,0 +1,46 @@
+$ node --require ./scripts/windows-user-info-shim.cjs ./node_modules/@playwright/test/cli.js test tests/e2e/block-actions-menu.spec.ts tests/e2e/block-structure-keys.spec.ts tests/e2e/editor-menu.spec.ts tests/e2e/event-card.spec.ts tests/e2e/basic-journal-blocks.spec.ts tests/e2e/journal-height-modes.spec.ts tests/e2e/journal-block-types.spec.ts tests/e2e/meeting-time-corrections.spec.ts tests/e2e/meeting-popover-interactions.spec.ts --retries=0
+(!) Your Vite config uses features that are unsupported by `configLoader: 'native'`, which is planned to become the default in a future major version of Vite:
+  - import "./scripts/editor-host" without a file extension (../../vite.config.ts:3:28). Add the file extension
+Set `VITE_CONFIG_NATIVE_IGNORE_WARNING=true` to suppress this warning.
+
+Running 96 tests using 1 worker
+
+(node:36216) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+(Use `node --trace-warnings ...` to show where the warning was created)
+  ok  1 tests\e2e\basic-journal-blocks.spec.ts:1:59 › descendant triangle center follows its own guide at every depth in reading editing and zoom (11.6s)
+  ok  2 tests\e2e\basic-journal-blocks.spec.ts:1:59 › OPFS timestamp projection persists authoritative block dates across replay and reopen (3.0s)
+  ok  3 tests\e2e\basic-journal-blocks.spec.ts:1:59 › block control panel stays twenty pixels below text with real timestamps and descendant actions (8.9s)
+  ok  4 tests\e2e\basic-journal-blocks.spec.ts:1:59 › chosen height and full-width square resize edge survive editing focus navigation and reload (8.1s)
+  ok  5 tests\e2e\basic-journal-blocks.spec.ts:1:59 › text-end triangle only for clipped text expands all and returns to chosen height in editing (4.3s)
+  ok  6 tests\e2e\basic-journal-blocks.spec.ts:1:59 › text-end disclosure tracks fitting content width font and editing without serializing controls (7.3s)
+  ok  7 tests\e2e\basic-journal-blocks.spec.ts:1:59 › keyboard presentation gestures inside an active rich block do not normalize its document (3.5s)
+  ok  8 tests\e2e\basic-journal-blocks.spec.ts:1:59 › restored journal selection and row drop are inert while ordinary page selection remains available (5.5s)
+  ok  9 tests\e2e\basic-journal-blocks.spec.ts:1:59 › inline event fields retain selection and their shortcut without reviving obsolete journal selection (7.7s)
+  ok 10 tests\e2e\basic-journal-blocks.spec.ts:1:59 › three text cases expose only inline clipped-text disclosure without graph commands (3.7s)
+  ok 11 tests\e2e\basic-journal-blocks.spec.ts:1:59 › native descendant triangles, guides and uniform hover include leaves at every depth (6.7s)
+  ok 12 tests\e2e\basic-journal-blocks.spec.ts:1:59 › bottom edge sizes with pointer capture, keyboard, cancellation and chosen-height restoration (5.2s)
+  ok 13 tests\e2e\basic-journal-blocks.spec.ts:1:59 › reading resize leaves an unrelated editing pass, caret and saved graph intact without block selection (3.2s)
+  ok 14 tests\e2e\basic-journal-blocks.spec.ts:1:59 › full editing, menu identity, autosave and rejected draft preserve rich content and prior height (6.7s)
+  ok 15 tests\e2e\basic-journal-blocks.spec.ts:1:59 › width and UI zoom remeasure logical overflow; large full content scrolls only the main pane (4.8s)
+  ok 16 tests\e2e\basic-journal-blocks.spec.ts:1:59 › midpoint switches the last painted text line and marker together in reading editing and zoom (17.3s)
+  ok 17 tests\e2e\basic-journal-blocks.spec.ts:1:59 › journal straight rules match header, delay hover and bottom-align descendant control (8.8s)
+  ok 18 tests\e2e\basic-journal-blocks.spec.ts:1:59 › wrapped text midpoint uses painted line bounds after width and font changes (6.3s)
+  ok 19 tests\e2e\block-actions-menu.spec.ts:1:55 › BA01 footer placement and complete discoverable shortcuts in reading and editing (3.7s)
+  ok 20 tests\e2e\block-actions-menu.spec.ts:1:55 › BA02 untouched empty leaf menu footer right-click and ShiftF10 never settle content (5.1s)
+  ok 21 tests\e2e\block-actions-menu.spec.ts:1:55 › BA03 after complete collapsed subtree and before use same-level sibling placement (6.7s)
+  ok 22 tests\e2e\block-actions-menu.spec.ts:1:55 › BA04 endpoint keys from nested blocks respect page and canonical owned-field roots (7.7s)
+  ok 23 tests\e2e\block-actions-menu.spec.ts:1:55 › BA05 nest raise preserve mounted editor caret identities and boundary no-ops (4.4s)
+  ok 24 tests\e2e\block-actions-menu.spec.ts:1:55 › BA06 subtree delete Cancel atomic commit and physical CtrlZ restore UUIDs once (7.0s)
+  ok 25 tests\e2e\block-actions-menu.spec.ts:1:55 › BA07 physical codes ignore localized characters and old structural bindings are retired (5.9s)
+  ok 26 tests\e2e\block-actions-menu.spec.ts:1:55 › BA08 metadata dialog IME repeats and plain text retain native behavior (6.1s)
+  ok 27 tests\e2e\block-actions-menu.spec.ts:1:55 › BA09 menu keyboard single-open Escape and narrow zoom positioning (7.3s)
+  ok 28 tests\e2e\block-actions-menu.spec.ts:1:55 › BA10 rejected action stays retryable without losing pending rich text (6.0s)
+  ok 29 tests\e2e\block-structure-keys.spec.ts:1:59 › structure keys: Alt+Shift+Down creates the next sibling below and takes focus (3.1s)
+  ok 30 tests\e2e\block-structure-keys.spec.ts:1:59 › structure keys: Alt+Shift+Down creates a sibling after the complete existing subtree (3.8s)
+  ok 31 tests\e2e\block-structure-keys.spec.ts:1:59 › structure keys: Alt+Shift+Up creates the block above and takes focus (3.4s)
+  ok 32 tests\e2e\block-structure-keys.spec.ts:1:59 › structure keys: a collapsed parent stays collapsed while its new sibling is visible (3.4s)
+  ok 33 tests\e2e\block-structure-keys.spec.ts:1:59 › structure keys: the insertion keys ignore the character layer (2.4s)
+  ok 34 tests\e2e\block-structure-keys.spec.ts:1:59 › structure keys: Escape removes an empty childless block and one undo restores it (2.2s)
+  ok 35 tests\e2e\block-structure-keys.spec.ts:1:59 › structure keys: Escape keeps an emptied block that still has children (3.0s)
+  ok 36 tests\e2e\block-structure-keys.spec.ts:1:59 › structure keys: Escape with the shown menu closes only the menu (1.9s)
+  ok 37 tests\e2e\block-structure-keys.spec.ts:1:59 › structure keys: Escape leaves a non-empty block intact (2.6s)

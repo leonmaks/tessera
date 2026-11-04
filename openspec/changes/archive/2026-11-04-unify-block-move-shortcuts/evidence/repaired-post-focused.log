@@ -1,0 +1,47 @@
+$ node --require ./scripts/windows-user-info-shim.cjs ./node_modules/vitest/vitest.mjs run -- tests/unit/block-actions.test.ts tests/unit/block-reorder-actions.test.ts tests/unit/block-move-shortcuts.test.ts tests/unit/block-navigation.test.ts tests/property/block-actions.test.ts tests/property/block-reorder-actions.test.ts tests/property/block-move-shortcuts.test.ts tests/property/block-navigation.test.ts tests/unit/block-actions-menu.test.tsx
+
+ RUN  v5.0.4 E:/dev/codex/tessera_2
+
+ ❯ tests/property/project-journal-composition-invariants.test.ts (1 test | 1 failed) 5121ms
+   × compound history roundtrips random content metadata and subtree moves without changing UUIDs 5118ms
+(node:26028) [DEP0190] DeprecationWarning: Passing args to a child process with shell option true can lead to security vulnerabilities, as the arguments are not escaped, only concatenated.
+(Use `node --trace-deprecation ...` to show where the warning was created)
+ ❯ tests/unit/portable-launchers.test.ts (6 tests | 3 failed) 7226ms
+   × the Linux launcher points the runtime at the profile and graph inside the deployment folder 234ms
+   × the Linux launcher leaves an explicitly chosen data location alone 131ms
+   × the Linux launcher refuses a deployment folder with no runtime, naming the path 189ms
+ ❯ tests/unit/desktop-host.test.ts (10 tests | 4 failed) 9746ms
+   × persists through worker shutdown and reuses the canonical live host 5024ms
+   × recovers a dead legacy owner but preserves a replacement lock during close 2397ms
+   × rejects unauthorized and malformed requests without revisions 795ms
+   × retains generic named-query results through the public request API for owner and reused host 964ms
+ ❯ tests/unit/phase-quality-gate.test.ts (16 tests | 16 failed) 13779ms
+   ❯ phase quality gate (16)
+     × passes the locked handoff audit and reports the implementation lock 1202ms
+     × rejects PRE while the repository is awaiting handoff approval 1245ms
+     × rejects missing PRE evidence 5061ms
+     × rejects stale fingerprints 481ms
+     × rejects a review with an empty reviewedArtifacts map 544ms
+     × fails closed when scope checking cannot read Git metadata 634ms
+     × accepts a same-model review under the single-model policy 411ms
+     × rejects review evidence below the required review tier 436ms
+     × accepts the honestly available tier-2 review class recorded in the control record 636ms
+     × still rejects a reviewer below the tier-2 floor 509ms
+     × accepts a complete independent POST checkpoint 490ms
+     × rejects files changed outside the approved scope 597ms
+     × reports MODEL_SWITCH_REQUIRED when the recorded model is below the phase tier 396ms
+     × rejects a POST report with a failed OpenSpec Verify step 414ms
+     × blocks premature next-phase advancement 377ms
+     × emits exactly one machine-readable gate status 341ms
+ ❯ tests/unit/project-journal-runtime.test.ts (11 tests | 2 failed) 12659ms
+   × PR02 lost ACK creation replay after restart keeps UUIDs and revision and rejects changed payload 6113ms
+   × PR07 Node worker and authenticated HTTP host validate workspace transport and retain one live owner 900ms
+ ❯ tests/property/remote-api-http.test.ts (1 test | 1 failed) 93ms
+   × never reaches graph authority and never returns 200 for a malformed/raw/oversized request 90ms
+ ❯ tests/unit/remote-api-http.test.ts (4 tests | 4 failed) 150ms
+   × serves the versioned HTTP route and delegates a valid semantic operation to dispatch 68ms
+   × rejects a raw datom mutation over HTTP before graph authority 46ms
+   × fails closed with 413 for an oversized HTTP body before dispatch 25ms
+   × serves the OpenAPI document and pins no raw datom write path 7ms
+ ❯ tests/property/workspace-journal-invariants.test.ts (1 test | 1 failed) 20306ms
+   × PR03 PR08 membership date projections never duplicate ownership or mutate on read 20303ms

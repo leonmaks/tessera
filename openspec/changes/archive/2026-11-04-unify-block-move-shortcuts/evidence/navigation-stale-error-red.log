@@ -1,0 +1,50 @@
+$ node --require ./scripts/windows-user-info-shim.cjs ./node_modules/@playwright/test/cli.js test tests/e2e/block-navigation.spec.ts --grep BN04 --retries=0
+(!) Your Vite config uses features that are unsupported by `configLoader: 'native'`, which is planned to become the default in a future major version of Vite:
+  - import "./scripts/editor-host" without a file extension (../../vite.config.ts:3:28). Add the file extension
+Set `VITE_CONFIG_NATIVE_IGNORE_WARNING=true` to suppress this warning.
+
+Running 1 test using 1 worker
+
+(node:14800) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+(Use `node --trace-warnings ...` to show where the warning was created)
+  x  1 tests\e2e\block-navigation.spec.ts:1:55 › BN04 failed save retains source draft Retry succeeds and newer focus beats a held navigation (9.2s)
+
+
+  1) tests\e2e\block-navigation.spec.ts:1:55 › BN04 failed save retains source draft Retry succeeds and newer focus beats a held navigation 
+
+    Error: expect(locator).toBeFocused() failed
+
+    Locator:  locator('[data-testid=block-row][data-uuid="94a129a8-3403-429a-a355-66e22929be99"]').locator('[contenteditable=true]')
+    Expected: focused
+    Received: inactive
+    Timeout:  5000ms
+
+    Call log:
+      - Expect "toBeFocused" locator('[data-testid=block-row][data-uuid="94a129a8-3403-429a-a355-66e22929be99"]').locator('[contenteditable=true]') with timeout 5000ms
+      - waiting for locator('[data-testid=block-row][data-uuid="94a129a8-3403-429a-a355-66e22929be99"]').locator('[contenteditable=true]')
+        14 × locator resolved to <div tabindex="0" role="textbox" translate="no" contenteditable="true" aria-label="Rich текст блока" class="tiptap ProseMirror rich-block" data-block="94a129a8-3403-429a-a355-66e22929be99">…</div>
+           - unexpected value "inactive"
+
+
+      28 |  try{await page.keyboard.press('End');await page.keyboard.insertText(' — позже');await page.keyboard.press('Control+PageDown');await expect.poll(held.entered).toBe(true);await expect(editor(page,a)).toBeFocused();await activate(page,c);held.release();await awaitSaved(page);await expect(editor(page,c)).toBeFocused();expect((await d.snapshot()).blocks.find(x=>x.uuid===a)?.content).toContain('позже');}finally{await held.dispose();}
+      29 |  await activate(page,a);let entered=false,release!:()=>void;const gate=new Promise<void>(done=>{release=done;});await page.route('**/local/editor',async route=>{const p=route.request().postDataJSON();if(!entered&&p?.command?.kind==='block.content.set'&&p.command.uuid===a){entered=true;await gate;await route.fulfill({status:409,contentType:'application/json',body:JSON.stringify({error:'STALE: поздняя ошибка'})});}else await route.fallback();});
+    > 30 |  try{await page.keyboard.press('End');await page.keyboard.insertText(' — поздний отказ');await page.keyboard.press('Control+PageDown');await expect.poll(()=>entered).toBe(true);await activate(page,c);release();await awaitSaved(page);await expect(editor(page,c)).toBeFocused();await expect(menu).toHaveCount(0);expect((await d.snapshot()).blocks.find(x=>x.uuid===a)?.content).toContain('поздний отказ');}finally{release();}
+         |                                                                                                                                                                                                                                                                       ^
+      31 | });
+      32 | test('BN05 untouched empties survive, edited-empty source settles, target scroll and max view stay usable',async({page})=>{
+      33 |  const{d,root,a,b}=await seed(page,'2036-01-05');const empty=(await d.legacy({kind:'block.insert',parent:root,content:''})).focus!,last=(await d.legacy({kind:'block.insert',parent:root,content:'Last'})).focus!;for(let i=0;i<12;i++)await d.legacy({kind:'block.insert',parent:a,content:`Extra ${i}`});await d.go('/journal/2036-01-05');await page.setViewportSize({width:1100,height:600});await activate(page,a);const before=await d.snapshot(),sidebar=await page.locator('.sidebar').evaluate(el=>el.scrollTop);await page.keyboard.press('Control+PageDown');await focused(page,b);await expect(editor(page,b)).toBeInViewport();expect(await page.locator('main').evaluate(el=>el.scrollTop)).toBeGreaterThan(0);expect(await page.locator('.sidebar').evaluate(el=>el.scrollTop)).toBe(sidebar);await activate(page,empty);await page.keyboard.press('Control+PageDown');await focused(page,last);expect(await d.snapshot()).toEqual(before);
+        at E:\dev\codex\tessera_2\tests\e2e\block-navigation.spec.ts:30:263
+
+    Error Context: test-results\block-navigation-BN04-fail-adba8-cus-beats-a-held-navigation\error-context.md
+
+    attachment #2: trace (application/zip) ─────────────────────────────────────────────────────────
+    test-results\block-navigation-BN04-fail-adba8-cus-beats-a-held-navigation\trace.zip
+    Usage:
+
+        pnpm exec playwright show-trace test-results\block-navigation-BN04-fail-adba8-cus-beats-a-held-navigation\trace.zip
+
+    ────────────────────────────────────────────────────────────────────────────────────────────────
+
+  1 failed
+    tests\e2e\block-navigation.spec.ts:1:55 › BN04 failed save retains source draft Retry succeeds and newer focus beats a held navigation 
+[ELIFECYCLE] Command failed with exit code 1.

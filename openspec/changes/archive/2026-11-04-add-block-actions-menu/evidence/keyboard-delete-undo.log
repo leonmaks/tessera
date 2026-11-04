@@ -1,0 +1,48 @@
+$ node --require ./scripts/windows-user-info-shim.cjs ./node_modules/@playwright/test/cli.js test tests/e2e/block-actions-menu.spec.ts --grep BA06 --retries=0
+(!) Your Vite config uses features that are unsupported by `configLoader: 'native'`, which is planned to become the default in a future major version of Vite:
+  - import "./scripts/editor-host" without a file extension (../../vite.config.ts:3:28). Add the file extension
+Set `VITE_CONFIG_NATIVE_IGNORE_WARNING=true` to suppress this warning.
+
+Running 1 test using 1 worker
+
+(node:34632) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+(Use `node --trace-warnings ...` to show where the warning was created)
+  x  1 tests\e2e\block-actions-menu.spec.ts:1:55 › BA06 subtree delete Cancel atomic commit and physical CtrlZ restore UUIDs once (8.3s)
+
+
+  1) tests\e2e\block-actions-menu.spec.ts:1:55 › BA06 subtree delete Cancel atomic commit and physical CtrlZ restore UUIDs once 
+
+    Error: expect(locator).toBeVisible() failed
+
+    Locator: locator('[data-testid=block-row][data-uuid="c92d06ca-6b70-4155-b3c7-070f355146f2"]')
+    Expected: visible
+    Timeout: 5000ms
+    Error: element(s) not found
+
+    Call log:
+      - Expect "toBeVisible" locator('[data-testid=block-row][data-uuid="c92d06ca-6b70-4155-b3c7-070f355146f2"]') with timeout 5000ms
+      - waiting for locator('[data-testid=block-row][data-uuid="c92d06ca-6b70-4155-b3c7-070f355146f2"]')
+
+
+      42 |  await trigger(page,a).click();await item(page,'Удалить текущий блок').click();await confirm.getByRole('button',{name:'Удалить',exact:true}).click();await expect(row(page,a)).toHaveCount(0);await expect(row(page,b)).toHaveCount(0);await expect.poll(async()=>(await d.snapshot()).revision).toBe(before.revision+1);await expect(row(page,c).locator('[contenteditable=true]')).toBeFocused();
+      43 |  await page.evaluate(()=>document.activeElement?.dispatchEvent(new KeyboardEvent('keydown',{key:'я',code:'KeyZ',ctrlKey:true,bubbles:true,cancelable:true})));await expect(row(page,a)).toBeVisible();const after=await d.snapshot();for(const id of [a,b]){const restored=after.blocks.find(x=>x.uuid===id)!,original=before.blocks.find(x=>x.uuid===id)!;for(const field of ['uuid','parent','page','order','content','document','metadata']as const)expect(restored[field]).toEqual(original[field]);}expect(after.revision).toBe(before.revision+2);
+    > 44 |  await activate(page,c);await page.keyboard.press('Alt+Shift+Backspace');await expect(row(page,c)).toHaveCount(0);await page.keyboard.press('Control+z');await expect(row(page,c)).toBeVisible();await awaitSaved(page);expect((await d.snapshot()).revision).toBe(before.revision+4);
+         |                                                                                                                                                                                    ^
+      45 | });
+      46 | test('BA07 physical codes ignore localized characters and old structural bindings are retired',async({page})=>{
+      47 |  const{d,c}=await seed(page);await activate(page,c);await page.keyboard.press('End');await page.keyboard.insertText(' — English и русский');await awaitSaved(page);const before=await d.snapshot();await page.evaluate(()=>document.activeElement?.dispatchEvent(new KeyboardEvent('keydown',{key:'任意',code:'ArrowDown',altKey:true,shiftKey:true,bubbles:true,cancelable:true})));await expect.poll(async()=>(await d.snapshot()).blocks.length).toBe(before.blocks.length+1);await finishNew(page,'По физическому коду');await activate(page,c);const stable=await d.snapshot();await page.keyboard.press('Control+Shift+ArrowDown');await page.keyboard.press('Control+Tab');expect(await d.snapshot()).toEqual(stable);
+        at E:\dev\codex\tessera_2\tests\e2e\block-actions-menu.spec.ts:44:180
+
+    Error Context: test-results\block-actions-menu-BA06-su-31dc6-al-CtrlZ-restore-UUIDs-once\error-context.md
+
+    attachment #2: trace (application/zip) ─────────────────────────────────────────────────────────
+    test-results\block-actions-menu-BA06-su-31dc6-al-CtrlZ-restore-UUIDs-once\trace.zip
+    Usage:
+
+        pnpm exec playwright show-trace test-results\block-actions-menu-BA06-su-31dc6-al-CtrlZ-restore-UUIDs-once\trace.zip
+
+    ────────────────────────────────────────────────────────────────────────────────────────────────
+
+  1 failed
+    tests\e2e\block-actions-menu.spec.ts:1:55 › BA06 subtree delete Cancel atomic commit and physical CtrlZ restore UUIDs once 
+[ELIFECYCLE] Command failed with exit code 1.

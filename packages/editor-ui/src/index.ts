@@ -97,3 +97,6 @@ function renderBlock(node: unknown): string {
 
 export { RichBlockEditor, richBlockExtensions, textOffsetToPosition } from "./rich-block-editor.js";
 export type { RichBlockEditorProps, RichBlockCommit, RichEditorInstance } from "./rich-block-editor.js";
+export { editorDocumentToCanonical, canonicalDocumentToEditor, richHeadingLevel } from './rich-document-adapter.js';
+export {insertRichSection,unwrapRichSection,sectionAtSelection,sectionInsertionReason,sectionDocumentFromEditor} from './rich-section-extension.js';
+export {rowStyleContext,setRowStyle,captureRowStyleIntent} from './rich-section-style.js';

@@ -1,0 +1,5 @@
+import {expect,it} from 'vitest';import fc from 'fast-check';import * as editor from '../../packages/editor-ui/src/index.js';import {parseRichDocument} from '@tessera-ts/domain';
+it('RP04 arbitrary safe table text and link targets survive both pure adapters',()=>{
+ const to=Reflect.get(editor,'editorDocumentToCanonical') as undefined|((v:unknown)=>unknown),from=Reflect.get(editor,'canonicalDocumentToEditor') as undefined|((v:unknown)=>unknown);expect(typeof to).toBe('function');expect(typeof from).toBe('function');
+ fc.assert(fc.property(fc.array(fc.array(fc.string({minLength:1}),{minLength:1,maxLength:8}),{minLength:1,maxLength:8}),rows=>{const doc=parseRichDocument({type:'doc',schema:1,content:[{type:'table',content:rows.map((cells,i)=>({type:i?'tableRow':'tableHeaderRow',content:cells.map(text=>({type:'tableCell',content:[{type:'paragraph',content:[{type:'text',text,marks:[{type:'link',attrs:{href:'https://example.test/path'}}]}]}]}))}))}]}),before=JSON.stringify(doc);expect(to!(from!(doc))).toEqual(doc);expect(JSON.stringify(doc)).toBe(before);}),{seed:20261019,numRuns:200});
+});

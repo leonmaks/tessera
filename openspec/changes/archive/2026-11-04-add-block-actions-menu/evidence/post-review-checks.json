@@ -1,0 +1,77 @@
+{
+  "changeName": "add-block-actions-menu",
+  "phase": "07",
+  "reviewSession": "2026-10-18-/root/block_actions_post",
+  "reviewerContext": "fresh-read-only",
+  "reviewerModel": "GPT-6 (Codex, frontier model family; exact serving identifier unavailable)",
+  "baseCommit": "7f9417daae5af705e33eb17386fe169251679c41",
+  "commands": [
+    {
+      "command": "pnpm exec openspec validate add-block-actions-menu --strict",
+      "status": "PASS",
+      "exitCode": 0,
+      "output": "Change 'add-block-actions-menu' is valid\n"
+    },
+    {
+      "command": "pnpm check:phase-gate",
+      "status": "PASS",
+      "exitCode": 0,
+      "output": "$ node scripts/phase-quality-gate.mjs --audit\nMODEL_RECOMMENDATION: implementation=GPT-6 (Codex, frontier model family); test/fix=GPT-6 (Codex, frontier model family); review=GPT-6 (Codex, fresh read-only frontier model family)\nGATE_STATUS: PASS\n"
+    },
+    {
+      "command": "pnpm check:boundaries",
+      "status": "PASS",
+      "exitCode": 0,
+      "output": "$ node scripts/check-boundaries.mjs\nArchitecture boundaries: OK\n"
+    },
+    {
+      "command": "pnpm typecheck",
+      "status": "PASS",
+      "exitCode": 0,
+      "output": "$ tsc -p tsconfig.json --noEmit\r\n",
+      "evidence": "openspec/changes/add-block-actions-menu/evidence/post-typecheck.log"
+    },
+    {
+      "command": "git -c core.fsmonitor=false -c core.longpaths=true -c core.whitespace=cr-at-eol diff --check 7f9417daae5af705e33eb17386fe169251679c41",
+      "status": "PASS",
+      "exitCode": 0,
+      "output": "warning: in the working copy of 'apps/web/src/basic-block-view.tsx', LF will be replaced by CRLF the next time Git touches it\nwarning: in the working copy of 'docs/phase-control/CURRENT_PHASE.md', LF will be replaced by CRLF the next time Git touches it\nwarning: in the working copy of 'tests/e2e/event-card.spec.ts', LF will be replaced by CRLF the next time Git touches it\n"
+    },
+    {
+      "command": "node --require ./scripts/windows-user-info-shim.cjs ./node_modules/vitest/vitest.mjs run tests/unit/block-actions.test.ts tests/property/block-actions.test.ts tests/unit/block-actions-menu.test.tsx --maxWorkers=1",
+      "status": "PASS",
+      "exitCode": 0,
+      "evidence": "openspec/changes/add-block-actions-menu/evidence/post-focused-acceptance.log",
+      "result": "3 files / 8 tests PASS"
+    }
+  ],
+  "preIntegrity": {
+    "fingerprintsChecked": 51,
+    "mismatches": [],
+    "nonEmptySnapshots": 39,
+    "head": "7f9417daae5af705e33eb17386fe169251679c41"
+  },
+  "scope": {
+    "productionFiles": 5,
+    "testFiles": 9,
+    "unexpectedSourceOrTestPaths": [],
+    "previousPhaseSourceOrTestChanges": false,
+    "parityFixturesOrSeedsChanged": false,
+    "baselineChanged": false
+  },
+  "visual": {
+    "directlyInspected": [
+      "desktop-block-menu.png",
+      "desktop-block-menu-narrow.png"
+    ],
+    "result": "PASS",
+    "observation": "All eight menu commands visible, ellipsis before timestamps, narrow320px/1.4zoom panel fits viewport."
+  },
+  "rejectedReviewerAttempt": {
+    "command": "pnpm test -- tests/unit/block-actions.test.ts tests/property/block-actions.test.ts tests/unit/block-actions-menu.test.tsx --maxWorkers=1",
+    "status": "REJECTED_INTERRUPTED_RUNNER_ATTEMPT",
+    "evidence": "openspec/changes/add-block-actions-menu/evidence/post-focused.log",
+    "reason": "pnpm12 forwarded literal -- and accidentally ran full suite in restricted default environment, with unrelated process/host/launcher/gate failures. Same documented runner pitfall as runner-diagnosis.md. Interrupted; never used as acceptance. Direct exact-file corrected invocation passes all8. Existing final full acceptance681 remains unchanged."
+  },
+  "transitionPolicy": "Actual phase:post and final administrative closure remain implementer work. No control/task/source/test/planning/history mutation, archive, commit, normal-profile action or next phase by this reviewer."
+}

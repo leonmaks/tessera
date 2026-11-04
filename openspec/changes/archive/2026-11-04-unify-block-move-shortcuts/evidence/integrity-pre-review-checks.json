@@ -1,0 +1,49 @@
+{
+  "reviewSession": "2026-10-19-/root/navigation_integrity_pre",
+  "reviewerContext": "fresh-read-only",
+  "reviewerModel": "GPT-6 (Codex, frontier model family; exact serving identifier unavailable)",
+  "checks": [
+    {
+      "name": "safeAudit",
+      "command": "pnpm check:phase-gate",
+      "chunk_id": "3298d8",
+      "wall_time_seconds": 2.5373864,
+      "exit_code": 0,
+      "original_token_count": 62,
+      "output": "$ node scripts/phase-quality-gate.mjs --audit\nMODEL_RECOMMENDATION: implementation=GPT-6 (Codex, frontier model family); test/fix=GPT-6 (Codex, frontier model family); review=GPT-6 (Codex, fresh read-only frontier model family)\nGATE_STATUS: PASS\n",
+      "status": "PASS"
+    },
+    {
+      "name": "strictOpenSpec",
+      "command": "pnpm exec openspec validate --all --strict",
+      "chunk_id": "53c95b",
+      "wall_time_seconds": 2.8681938000000002,
+      "exit_code": 0,
+      "original_token_count": 1410,
+      "output": "- Validating...\n✓ change/add-block-actions-menu\n✓ change/add-block-control-panel\n✓ change/add-block-reorder-actions\n✓ change/add-individual-block-folding\n✓ change/add-journal-block-types\n✓ change/add-lazy-antd-meeting-time-picker\n✓ change/add-sberos-portable-desktop\n✓ change/align-descendant-marker-with-guide\n✓ change/align-journal-blocks-with-unit-card\n✓ change/apply-upper-brush-block-hover\n✓ spec/compatibility-oracle\n  ℹ [INFO] requirements[5]: Requirement text is very long (>500 characters). Consider breaking it down.\n  ℹ [INFO] requirements[8]: Requirement text is very long (>500 characters). Consider breaking it down.\n✓ spec/desktop-cli-runtime\n  ℹ [INFO] requirements[10]: Requirement text is very long (>500 characters). Consider breaking it down.\n  ℹ [INFO] requirements[12]: Requirement text is very long (>500 characters). Consider breaking it down.\n✓ spec/editor-ui\n  ℹ [INFO] requirements[14]: Requirement text is very long (>500 characters). Consider breaking it down.\n  ℹ [INFO] requirements[5]: Requirement text is very long (>500 characters). Consider breaking it down.\n  ℹ [INFO] requirements[6]: Requirement text is very long (>500 characters). Consider breaking it down.\n  ℹ [INFO] requirements[8]: Requirement text is very long (>500 characters). Consider breaking it down.\n  ℹ [INFO] requirements[15]: Requirement text is very long (>500 characters). Consider breaking it down.\n  ℹ [INFO] requirements[16]: Requirement text is very long (>500 characters). Consider breaking it down.\n  ℹ [INFO] requirements[18]: Requirement text is very long (>500 characters). Consider breaking it down.\n  ℹ [INFO] requirements[29]: Requirement text is very long (>500 characters). Consider breaking it down.\n  ℹ [INFO] requirements[36]: Requirement text is very long (>500 characters). Consider breaking it down.\n  ℹ [INFO] requirements[39]: Requirement text is very long (>500 characters). Consider breaking it down.\n  ℹ [INFO] requirements[40]: Requirement text is very long (>500 characters). Consider breaking it down.\n  ℹ [INFO] requirements[44]: Requirement text is very long (>500 characters). Consider breaking it down.\n  ℹ [INFO] requirements[45]: Requirement text is very long (>500 characters). Consider breaking it down.\n  ℹ [INFO] requirements[46]: Requirement text is very long (>500 characters). Consider breaking it down.\n  ℹ [INFO] requirements[47]: Requirement text is very long (>500 characters). Consider breaking it down.\n  ℹ [INFO] requirements[48]: Requirement text is very long (>500 characters). Consider breaking it down.\n  ℹ [INFO] requirements[49]: Requirement text is very long (>500 characters). Consider breaking it down.\n  ℹ [INFO] requirements[50]: Requirement text is very long (>500 characters). Consider breaking it down.\n  ℹ [INFO] requirements[51]: Requirement text is very long (>500 characters). Consider breaking it down.\n  ℹ [INFO] requirements[52]: Requirement text is very long (>500 characters). Consider breaking it down.\n✓ change/fix-meeting-popover-interactions\n✓ change/fix-meeting-time-selection-and-reset\n✓ spec/graph-data-model\n✓ spec/graph-projection\n✓ change/grow-journal-blocks-during-input\n✓ spec/import-export\n✓ change/integrate-individual-block-folding\n✓ spec/outliner\n✓ spec/outliner-composition\n✓ spec/parser-references\n  ℹ [INFO] requirements[7]: Requirement text is very long (>500 characters). Consider breaking it down.\n✓ spec/phase-quality-gates\n✓ spec/plugins\n✓ spec/project-journal-domain\n✓ spec/project-journal-runtime\n  ℹ [INFO] requirements[1]: Requirement text is very long (>500 characters). Consider breaking it down.\n✓ spec/project-journals\n  ℹ [INFO] requirements[3]: Requirement text is very long (>500 characters). Consider breaking it down.\n  ℹ [INFO] requirements[5]: Requirement text is very long (>500 characters). Consider breaking it down.\n  ℹ [INFO] requirements[9]: Requirement text is very long (>500 characters). Consider breaking it down.\n✓ spec/properties-classes\n  ℹ [INFO] requirements[18]: Requirement text is very long (>500 characters). Consider breaking it down.\n✓ spec/query-engine\n✓ change/refine-basic-editing-blocks\n✓ change/refine-editor-menu-surface\n✓ change/refine-journal-appearance-and-sidebar-toggle\n✓ change/refine-journal-lines-and-text-clipping\n✓ change/refine-meeting-time-range\n✓ spec/remote-semantic-api\n✓ spec/render-subscriptions\n✓ change/replace-antd-meeting-time-picker\n✓ spec/repository-harness\n✓ change/restore-parser-oracle\n✓ change/retain-journal-block-height-and-inline-disclosure\n✓ spec/rtc-sync\n✓ spec/runtime-persistence\n✓ spec/search\n✓ change/set-default-system-font-stack\n✓ spec/sync\n✓ spec/tasks-journals\n  ℹ [INFO] requirements[5]: Requirement text is very long (>500 characters). Consider breaking it down.\n  ℹ [INFO] requirements[7]: Requirement text is very long (>500 characters). Consider breaking it down.\n  ℹ [INFO] requirements[8]: Requirement text is very long (>500 characters). Consider breaking it down.\n  ℹ [INFO] requirements[9]: Requirement text is very long (>500 characters). Consider breaking it down.\n  ℹ [INFO] requirements[12]: Requirement text is very long (>500 characters). Consider breaking it down.\n✓ spec/transaction-engine\n✓ change/unify-block-move-shortcuts\n✓ change/update-compatible-dependencies\n  ℹ [INFO] file: skip_specs is set in .openspec.yaml: change declares no spec-level behavior changes, zero deltas accepted\n✓ change/use-24-hour-time-inputs\nTotals: 51 passed, 0 failed (51 items)\n",
+      "status": "PASS"
+    },
+    {
+      "name": "boundaries",
+      "command": "pnpm check:boundaries",
+      "chunk_id": "5c85cd",
+      "wall_time_seconds": 3.9841976,
+      "exit_code": 0,
+      "original_token_count": 16,
+      "output": "$ node scripts/check-boundaries.mjs\nArchitecture boundaries: OK\n",
+      "status": "PASS"
+    },
+    {
+      "name": "whitespace",
+      "command": "git -c core.fsmonitor=false -c core.longpaths=true -c core.whitespace=cr-at-eol diff --check",
+      "chunk_id": "90b4b1",
+      "wall_time_seconds": 1.0117774,
+      "exit_code": 0,
+      "original_token_count": 94,
+      "output": "warning: in the working copy of 'apps/web/src/basic-block-view.tsx', LF will be replaced by CRLF the next time Git touches it\nwarning: in the working copy of 'docs/phase-control/CURRENT_PHASE.md', LF will be replaced by CRLF the next time Git touches it\nwarning: in the working copy of 'tests/e2e/event-card.spec.ts', LF will be replaced by CRLF the next time Git touches it\n",
+      "status": "PASS"
+    }
+  ],
+  "integrityChecks": "openspec/changes/unify-block-move-shortcuts/evidence/integrity-pre-integrity-checks.json",
+  "actualTransitionGatesRun": false
+}

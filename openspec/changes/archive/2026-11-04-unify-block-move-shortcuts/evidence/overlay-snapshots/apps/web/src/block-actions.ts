@@ -1,0 +1,64 @@
+import type {EditorCommand} from '@tessera-ts/graph-client';
+
+export type BlockAction='after'|'before'|'first'|'last'|'moveDown'|'moveUp'|'indent'|'outdent'|'delete'|'undo';
+export const BLOCK_ACTIONS:readonly {id:BlockAction;label:string;shortcut:string}[]=[
+ {id:'after',label:'Создать после текущего блока',shortcut:'Alt+Shift+↓'},
+ {id:'before',label:'Создать перед текущим блоком',shortcut:'Alt+Shift+↑'},
+ {id:'first',label:'Создать первым на странице',shortcut:'Alt+Shift+Home'},
+ {id:'last',label:'Создать последним на странице',shortcut:'Alt+Shift+End'},
+ {id:'moveDown',label:'Переместить вниз',shortcut:'Alt+↓'},
+ {id:'moveUp',label:'Переместить вверх',shortcut:'Alt+↑'},
+ {id:'indent',label:'Вложить в предыдущий соседний блок',shortcut:'Alt+Shift+→'},
+ {id:'outdent',label:'Вывести на уровень выше',shortcut:'Alt+Shift+←'},
+ {id:'delete',label:'Удалить текущий блок',shortcut:'Alt+Shift+Backspace'},
+ {id:'undo',label:'Отменить действие',shortcut:'Ctrl+Z'},
+];
+interface PhysicalKey {code:string;key?:string;altKey:boolean;shiftKey:boolean;ctrlKey:boolean;metaKey:boolean;repeat?:boolean;isComposing?:boolean;keyCode?:number;defaultPrevented?:boolean;getModifierState?:(key:string)=>boolean;}
+export function resolveBlockShortcut(event:PhysicalKey):BlockAction|'menu'|undefined{
+ if(event.defaultPrevented||event.repeat||event.isComposing||event.keyCode===229||event.getModifierState?.('AltGraph'))return;
+ if(event.ctrlKey&&!event.metaKey&&!event.altKey&&!event.shiftKey&&event.code==='KeyZ')return 'undo';
+ if(event.ctrlKey||event.metaKey)return;
+ if(!event.shiftKey)return event.altKey?(event.code==='ArrowDown'?'moveDown':event.code==='ArrowUp'?'moveUp':undefined):undefined;
+ if(!event.altKey)return event.code==='F10'?'menu':undefined;
+ switch(event.code){case 'ArrowDown':return 'after';case 'ArrowUp':return 'before';case 'Home':return 'first';case 'End':return 'last';case 'ArrowRight':return 'indent';case 'ArrowLeft':return 'outdent';case 'Backspace':return 'delete';default:return;}
+}
+export interface ActionBlock {readonly uuid:string;readonly parent:string;readonly page:string;readonly order:string;}
+interface ActionIndex {readonly byId:ReadonlyMap<string,ActionBlock>;readonly children:ReadonlyMap<string,readonly ActionBlock[]>;readonly positions:ReadonlyMap<string,number>;readonly descendants:ReadonlyMap<string,number>;}
+const projectionIndexes=new WeakMap<readonly ActionBlock[],ActionIndex>();
+function indexFor(blocks:readonly ActionBlock[]):ActionIndex{
+ const cached=projectionIndexes.get(blocks);if(cached)return cached;
+ const byId=new Map(blocks.map(b=>[b.uuid,b])),children=new Map<string,ActionBlock[]>(),positions=new Map<string,number>(),descendants=new Map<string,number>(),remaining=new Map<string,number>();
+ for(const block of blocks){const list=children.get(block.parent)??[];list.push(block);children.set(block.parent,list);descendants.set(block.uuid,0);}
+ for(const list of children.values()){list.sort((a,b)=>a.order<b.order?-1:a.order>b.order?1:a.uuid.localeCompare(b.uuid));list.forEach((block,index)=>positions.set(block.uuid,index));}
+ const leaves:string[]=[];for(const block of blocks){const count=children.get(block.uuid)?.length??0;remaining.set(block.uuid,count);if(!count)leaves.push(block.uuid);}
+ for(let i=0;i<leaves.length;i++){const uuid=leaves[i]!,parent=byId.get(uuid)!.parent;if(!byId.has(parent))continue;descendants.set(parent,(descendants.get(parent)??0)+1+(descendants.get(uuid)??0));const n=(remaining.get(parent)??0)-1;remaining.set(parent,n);if(n===0)leaves.push(parent);}
+ const index={byId,children,positions,descendants};projectionIndexes.set(blocks,index);return index;
+}
+function under(index:ActionIndex,uuid:string,root:string):boolean{
+ const seen=new Set<string>();let block=index.byId.get(uuid);
+ while(block&&!seen.has(block.uuid)){if(block.parent===root)return true;seen.add(block.uuid);block=index.byId.get(block.parent);}
+ return false;
+}
+export function blockActionState(blocks:readonly ActionBlock[],uuid:string,root:string):{canIndent:boolean;canOutdent:boolean;canMoveUp:boolean;canMoveDown:boolean;descendants:number}{
+ const index=indexFor(blocks),block=index.byId.get(uuid),valid=!!block&&under(index,uuid,root),position=index.positions.get(uuid)??-1;
+ return {canIndent:valid&&position>0,canOutdent:valid&&block.parent!==root&&under(index,block.parent,root),canMoveUp:valid&&position>0,canMoveDown:valid&&position>=0&&position+1<(index.children.get(block.parent)?.length??0),descendants:valid?(index.descendants.get(uuid)??0):0};
+}
+/** Pure command planning over immutable worker projections. Order tokens are read, never created. */
+export function planBlockAction(action:BlockAction,blocks:readonly ActionBlock[],uuid:string,root:string):EditorCommand|undefined{
+ const index=indexFor(blocks),block=index.byId.get(uuid);if(!block||!under(index,uuid,root))return;
+ const available=blockActionState(blocks,uuid,root);
+ switch(action){
+  case 'after':case 'before':return{kind:'block.insert',parent:block.parent,content:'',anchor:{block:uuid,placement:action}};
+  case 'first':{const first=index.children.get(root)?.[0];return{kind:'block.insert',parent:root,content:'',...(first?{anchor:{block:first.uuid,placement:'before' as const}}:{})};}
+  case 'last':return{kind:'block.insert',parent:root,content:''};
+  case 'moveDown':case 'moveUp':{
+   const down=action==='moveDown';if(!(down?available.canMoveDown:available.canMoveUp))return;
+   const neighbor=index.children.get(block.parent)![(index.positions.get(uuid)!)+(down?1:-1)]!;
+   return{kind:'block.move',uuids:[uuid],target:neighbor.uuid,placement:down?'after':'before'};
+  }
+  case 'indent':return available.canIndent?{kind:'block.indent',uuids:[uuid]}:undefined;
+  case 'outdent':return available.canOutdent?{kind:'block.outdent',uuids:[uuid]}:undefined;
+  case 'delete':return{kind:'block.delete',uuids:[uuid]};
+  case 'undo':return{kind:'history.undo'};
+ }
+}

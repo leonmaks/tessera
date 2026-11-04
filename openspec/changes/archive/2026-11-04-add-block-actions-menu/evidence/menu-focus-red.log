@@ -1,0 +1,125 @@
+(!) Your Vite config uses features that are unsupported by `configLoader: 'native'`, which is planned to become the default in a future major version of Vite:
+  - import "./scripts/editor-host" without a file extension (../../vite.config.ts:3:28). Add the file extension
+Set `VITE_CONFIG_NATIVE_IGNORE_WARNING=true` to suppress this warning.
+
+Running 3 tests using 1 worker
+
+(node:19508) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+(Use `node --trace-warnings ...` to show where the warning was created)
+  x  1 tests\e2e\block-actions-menu.spec.ts:1:55 › BA06 subtree delete Cancel atomic commit and physical CtrlZ restore UUIDs once (8.0s)
+(node:32168) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+(Use `node --trace-warnings ...` to show where the warning was created)
+  x  2 tests\e2e\block-actions-menu.spec.ts:1:55 › BA09 menu keyboard single-open Escape and narrow zoom positioning (8.2s)
+(node:29028) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+(Use `node --trace-warnings ...` to show where the warning was created)
+  x  3 tests\e2e\block-actions-menu.spec.ts:1:55 › BA10 rejected action stays retryable without losing pending rich text (8.0s)
+
+
+  1) tests\e2e\block-actions-menu.spec.ts:1:55 › BA06 subtree delete Cancel atomic commit and physical CtrlZ restore UUIDs once 
+
+    Error: expect(locator).toBeFocused() failed
+
+    Locator:  locator('[data-testid=block-row][data-uuid="b532cd10-6d50-4f65-b100-81bf2c961551"]').locator('[contenteditable=true]')
+    Expected: focused
+    Received: inactive
+    Timeout:  5000ms
+
+    Call log:
+      - Expect "toBeFocused" locator('[data-testid=block-row][data-uuid="b532cd10-6d50-4f65-b100-81bf2c961551"]').locator('[contenteditable=true]') with timeout 5000ms
+      - waiting for locator('[data-testid=block-row][data-uuid="b532cd10-6d50-4f65-b100-81bf2c961551"]').locator('[contenteditable=true]')
+        14 × locator resolved to <div tabindex="0" role="textbox" translate="no" contenteditable="true" aria-label="Rich текст блока" class="tiptap ProseMirror rich-block" data-block="b532cd10-6d50-4f65-b100-81bf2c961551">…</div>
+           - unexpected value "inactive"
+
+
+      40 | test('BA06 subtree delete Cancel atomic commit and physical CtrlZ restore UUIDs once',async({page})=>{
+      41 |  const{d,a,b,c}=await seed(page),before=await d.snapshot();await trigger(page,a).click();await item(page,'Удалить текущий блок').click();const confirm=page.getByRole('alertdialog');await expect(confirm).toContainText('1');expect(await d.snapshot()).toEqual(before);await confirm.getByRole('button',{name:'Отмена',exact:true}).click();expect(await d.snapshot()).toEqual(before);
+    > 42 |  await activate(page,a);await page.keyboard.press('Alt+Shift+Backspace');await expect(confirm).toBeVisible();await page.keyboard.press('Escape');await expect(row(page,a).locator('[contenteditable=true]')).toBeFocused();expect(await d.snapshot()).toEqual(before);
+         |                                                                                                                                                                                                              ^
+      43 |  await trigger(page,a).click();await item(page,'Удалить текущий блок').click();await confirm.getByRole('button',{name:'Удалить',exact:true}).click();await expect(row(page,a)).toHaveCount(0);await expect(row(page,b)).toHaveCount(0);await expect.poll(async()=>(await d.snapshot()).revision).toBe(before.revision+1);await expect(row(page,c).locator('[contenteditable=true]')).toBeFocused();
+      44 |  await page.evaluate(()=>document.activeElement?.dispatchEvent(new KeyboardEvent('keydown',{key:'я',code:'KeyZ',ctrlKey:true,bubbles:true,cancelable:true})));await expect(row(page,a)).toBeVisible();const after=await d.snapshot();for(const id of [a,b]){const restored=after.blocks.find(x=>x.uuid===id)!,original=before.blocks.find(x=>x.uuid===id)!;for(const field of ['uuid','parent','page','order','content','document','metadata']as const)expect(restored[field]).toEqual(original[field]);}expect(after.revision).toBe(before.revision+2);
+      45 |  await activate(page,c);await page.keyboard.press('Alt+Shift+Backspace');await expect(row(page,c)).toHaveCount(0);await expect(row(page,b).locator('[contenteditable=true]')).toBeFocused();await awaitSaved(page);await page.keyboard.press('Control+z');await expect(row(page,c)).toBeVisible();await awaitSaved(page);expect((await d.snapshot()).revision).toBe(before.revision+4);
+        at E:\dev\codex\tessera_2\tests\e2e\block-actions-menu.spec.ts:42:206
+
+    Error Context: openspec\changes\add-block-actions-menu\evidence\test-temp\focus\block-actions-menu-BA06-su-31dc6-al-CtrlZ-restore-UUIDs-once\error-context.md
+
+    attachment #2: trace (application/zip) ─────────────────────────────────────────────────────────
+    openspec\changes\add-block-actions-menu\evidence\test-temp\focus\block-actions-menu-BA06-su-31dc6-al-CtrlZ-restore-UUIDs-once\trace.zip
+    Usage:
+
+        npx playwright show-trace openspec\changes\add-block-actions-menu\evidence\test-temp\focus\block-actions-menu-BA06-su-31dc6-al-CtrlZ-restore-UUIDs-once\trace.zip
+
+    ────────────────────────────────────────────────────────────────────────────────────────────────
+
+  2) tests\e2e\block-actions-menu.spec.ts:1:55 › BA09 menu keyboard single-open Escape and narrow zoom positioning 
+
+    Error: expect(locator).toBeFocused() failed
+
+    Locator:  locator('[data-testid=block-row][data-uuid="43de6d18-a071-47fe-957f-1209bbc29215"]').locator('[contenteditable=true]')
+    Expected: focused
+    Received: inactive
+    Timeout:  5000ms
+
+    Call log:
+      - Expect "toBeFocused" locator('[data-testid=block-row][data-uuid="43de6d18-a071-47fe-957f-1209bbc29215"]').locator('[contenteditable=true]') with timeout 5000ms
+      - waiting for locator('[data-testid=block-row][data-uuid="43de6d18-a071-47fe-957f-1209bbc29215"]').locator('[contenteditable=true]')
+        14 × locator resolved to <div tabindex="0" role="textbox" translate="no" contenteditable="true" aria-label="Rich текст блока" class="tiptap ProseMirror rich-block" data-block="43de6d18-a071-47fe-957f-1209bbc29215">…</div>
+           - unexpected value "inactive"
+
+
+      54 | test('BA09 menu keyboard single-open Escape and narrow zoom positioning',async({page})=>{
+      55 |  const{d,a,c}=await seed(page);await activate(page,c);const before=await d.snapshot();await page.keyboard.press('Shift+F10');await expect(menu(page).getByRole('menuitem').first()).toBeFocused();await page.keyboard.press('End');await expect(item(page,'Отменить действие')).toBeFocused();await page.keyboard.press('Home');await expect(menu(page).getByRole('menuitem').first()).toBeFocused();await page.keyboard.press('Escape');await expect(row(page,c).locator('[contenteditable=true]')).toBeFocused();
+    > 56 |  await trigger(page,c).click();await trigger(page,a).click();await expect(menu(page)).toHaveCount(1);expect(await d.snapshot()).toEqual(before);await page.keyboard.press('Escape');await activate(page,c);await trigger(page,c).click();await item(page,'Отменить действие').click();await expect(row(page,c).locator('[contenteditable=true]')).toBeFocused();await page.setViewportSize({width:320,height:740});await page.evaluate(()=>{document.documentElement.style.zoom='1.4';});await trigger(page,c).click();const box=(await menu(page).boundingBox())!;expect(box.x).toBeGreaterThanOrEqual(0);expect(box.x+box.width).toBeLessThanOrEqual(321);expect(box.y+box.height).toBeLessThanOrEqual(741);await expect(item(page,'Удалить текущий блок')).toBeVisible();
+         |                                                                                                                                                                                                                                                                                                                                                   ^
+      57 | });
+      58 | test('BA10 rejected action stays retryable without losing pending rich text',async({page})=>{
+      59 |  const{d,c}=await seed(page);await activate(page,c);await page.keyboard.press('End');await page.keyboard.insertText(' — не потерять');let reject=true;await page.route('**/local/editor',async route=>{const p=route.request().postDataJSON();if(reject&&p?.command?.kind==='block.insert'){reject=false;await route.fulfill({status:409,contentType:'application/json',body:JSON.stringify({error:'STALE: повторите действие'})});}else await route.continue();});
+        at E:\dev\codex\tessera_2\tests\e2e\block-actions-menu.spec.ts:56:339
+
+    Error Context: openspec\changes\add-block-actions-menu\evidence\test-temp\focus\block-actions-menu-BA09-me-44607-and-narrow-zoom-positioning\error-context.md
+
+    attachment #2: trace (application/zip) ─────────────────────────────────────────────────────────
+    openspec\changes\add-block-actions-menu\evidence\test-temp\focus\block-actions-menu-BA09-me-44607-and-narrow-zoom-positioning\trace.zip
+    Usage:
+
+        npx playwright show-trace openspec\changes\add-block-actions-menu\evidence\test-temp\focus\block-actions-menu-BA09-me-44607-and-narrow-zoom-positioning\trace.zip
+
+    ────────────────────────────────────────────────────────────────────────────────────────────────
+
+  3) tests\e2e\block-actions-menu.spec.ts:1:55 › BA10 rejected action stays retryable without losing pending rich text 
+
+    Error: expect(locator).toBeFocused() failed
+
+    Locator:  getByRole('menu', { name: 'Действия блока', exact: true }).getByRole('button', { name: 'Повторить', exact: true })
+    Expected: focused
+    Received: inactive
+    Timeout:  5000ms
+
+    Call log:
+      - Expect "toBeFocused" getByRole('menu', { name: 'Действия блока', exact: true }).getByRole('button', { name: 'Повторить', exact: true }) with timeout 5000ms
+      - waiting for getByRole('menu', { name: 'Действия блока', exact: true }).getByRole('button', { name: 'Повторить', exact: true })
+        14 × locator resolved to <button type="button">Повторить</button>
+           - unexpected value "inactive"
+
+
+      58 | test('BA10 rejected action stays retryable without losing pending rich text',async({page})=>{
+      59 |  const{d,c}=await seed(page);await activate(page,c);await page.keyboard.press('End');await page.keyboard.insertText(' — не потерять');let reject=true;await page.route('**/local/editor',async route=>{const p=route.request().postDataJSON();if(reject&&p?.command?.kind==='block.insert'){reject=false;await route.fulfill({status:409,contentType:'application/json',body:JSON.stringify({error:'STALE: повторите действие'})});}else await route.continue();});
+    > 60 |  await trigger(page,c).click();await item(page,'Создать после текущего блока').click();await expect(menu(page).getByRole('alert')).toContainText('STALE');await expect(menu(page).getByRole('button',{name:'Повторить',exact:true})).toBeFocused();expect((await d.snapshot()).blocks.find(x=>x.uuid===c)?.content).toContain('не потерять');const before=await d.snapshot();await menu(page).getByRole('button',{name:'Повторить',exact:true}).press('Enter');await expect(menu(page)).toHaveCount(0);await expect.poll(async()=>(await d.snapshot()).blocks.length).toBe(before.blocks.length+1);
+         |                                                                                                                                                                                                                                      ^
+      61 | });
+      62 |
+        at E:\dev\codex\tessera_2\tests\e2e\block-actions-menu.spec.ts:60:230
+
+    Error Context: openspec\changes\add-block-actions-menu\evidence\test-temp\focus\block-actions-menu-BA10-re-f0a67-ut-losing-pending-rich-text\error-context.md
+
+    attachment #2: trace (application/zip) ─────────────────────────────────────────────────────────
+    openspec\changes\add-block-actions-menu\evidence\test-temp\focus\block-actions-menu-BA10-re-f0a67-ut-losing-pending-rich-text\trace.zip
+    Usage:
+
+        npx playwright show-trace openspec\changes\add-block-actions-menu\evidence\test-temp\focus\block-actions-menu-BA10-re-f0a67-ut-losing-pending-rich-text\trace.zip
+
+    ────────────────────────────────────────────────────────────────────────────────────────────────
+
+  3 failed
+    tests\e2e\block-actions-menu.spec.ts:1:55 › BA06 subtree delete Cancel atomic commit and physical CtrlZ restore UUIDs once 
+    tests\e2e\block-actions-menu.spec.ts:1:55 › BA09 menu keyboard single-open Escape and narrow zoom positioning 
+    tests\e2e\block-actions-menu.spec.ts:1:55 › BA10 rejected action stays retryable without losing pending rich text 

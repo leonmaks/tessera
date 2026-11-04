@@ -1,0 +1,90 @@
+{
+  "gateStatus": "FAIL",
+  "changeName": "add-keyboard-shortcuts-dialog",
+  "phase": "07",
+  "reviewerContext": "fresh-read-only",
+  "reviewerModel": "GPT-6 (Codex, frontier model family; exact serving identifier unavailable)",
+  "implementationModel": "GPT-6 (Codex, frontier model family)",
+  "reviewSession": "/root/shortcuts_post",
+  "reviewedAt": "2026-10-19T19:27:14.023Z",
+  "baseCommit": "7f9417daae5af705e33eb17386fe169251679c41",
+  "upstreamPin": "be800f171172c259d4dd942346e4d247a0783738",
+  "preconditions": [
+    "Fresh independent read-only POST; only unique review evidence/snapshots written.",
+    "Nine source/test paths frozen and all inherited/PRE/prior POST fingerprints independently checked.",
+    "Final acceptance and OpenSpec Verify report were pending; no future command approved."
+  ],
+  "findings": [
+    {
+      "priority": 2,
+      "file": "apps/web/src/main.tsx",
+      "line": 1151,
+      "title": "Restore the actual originating focus control",
+      "body": "editor ?? active replaces a focused resize/menu control with the mounted editor. Closing help then focuses that editor and reapplies its range instead of returning to the still-reachable originating control. Capture actual active target; restore editor range only for an editor origin, with a permanent browser regression."
+    }
+  ],
+  "verification": [
+    {
+      "command": "pnpm check:boundaries",
+      "status": "PASS"
+    },
+    {
+      "command": "node --require ./scripts/windows-user-info-shim.cjs ./node_modules/vitest/vitest.mjs run tests/unit/keyboard-shortcuts.test.ts tests/property/keyboard-shortcuts.test.ts --maxWorkers=1",
+      "status": "PASS",
+      "tests": 4
+    },
+    {
+      "command": "node openspec/changes/add-keyboard-shortcuts-dialog/evidence/post-review-integrity.mjs",
+      "status": "PASS"
+    },
+    {
+      "command": "pnpm check:phase-gate",
+      "status": "PASS"
+    }
+  ],
+  "openSpecVerify": "PENDING",
+  "machineGate": "PASS",
+  "parity": "PASS (existing parity-final.log; final acceptance not approved)",
+  "archiveAllowed": false,
+  "postconditions": [
+    "POST FAIL; repair and permanent regression required before progression.",
+    "New acceptance freeze and a distinct fresh read-only POST required after repair.",
+    "This historical failure and snapshots remain immutable; no source/test/control changes by reviewer."
+  ],
+  "reviewedArtifacts": {
+    "openspec/changes/add-keyboard-shortcuts-dialog/evidence/post-failed-snapshots/apps/web/src/main.tsx": "e27f612e3f1a8b9a03371a2c16e0b1730c8e862bfcfb26b9c593e9614e4f2b31",
+    "openspec/changes/add-keyboard-shortcuts-dialog/evidence/post-failed-snapshots/apps/web/src/style.css": "f06e56fce132d4157d381b48799686dc2547aaf29052015e9e5adbb9305a6560",
+    "openspec/changes/add-keyboard-shortcuts-dialog/evidence/post-failed-snapshots/apps/web/src/keyboard-shortcuts.ts": "7b23dfcd7f3e202c64f1553e0e15c438508d9a0ff6cb1343fee74e80bee80209",
+    "openspec/changes/add-keyboard-shortcuts-dialog/evidence/post-failed-snapshots/apps/web/src/keyboard-shortcuts-dialog.tsx": "e316c2e34f643bf2415d0e7a3b3f8daefdb18e1287971153f1b91904831d3b5a",
+    "openspec/changes/add-keyboard-shortcuts-dialog/evidence/post-failed-snapshots/tests/unit/keyboard-shortcuts.test.ts": "3dba1e1669cebe599f4a96cca7646b73b2761d5378185985be99cce127fd5e87",
+    "openspec/changes/add-keyboard-shortcuts-dialog/evidence/post-failed-snapshots/tests/property/keyboard-shortcuts.test.ts": "9ee5ec126a50c4b8bb1220e7966eea028c373eb92836a1ffad72a3636de3c6c6",
+    "openspec/changes/add-keyboard-shortcuts-dialog/evidence/post-failed-snapshots/tests/e2e/keyboard-shortcuts.spec.ts": "a5d6fc535d974287df42a22d03f97fb9ef1c7e64a4f45459c3c2365a31327374",
+    "openspec/changes/add-keyboard-shortcuts-dialog/evidence/post-failed-snapshots/tests/bdd/features/keyboard-shortcuts.feature": "952eff90105f1de97fc41643d2f0dbe8384fa1fda06c79874fc8a91c17204195",
+    "openspec/changes/add-keyboard-shortcuts-dialog/evidence/post-failed-snapshots/tests/bdd/steps/keyboard-shortcuts.steps.ts": "d6febed9bc0397e062f9c5c82f423013c6f29f49486ac17391eed54af8d08d70",
+    "openspec/changes/add-keyboard-shortcuts-dialog/evidence/post-failed-snapshots/openspec/changes/add-keyboard-shortcuts-dialog/evidence/source-freeze.json": "aec065146465be8dead18f76cfc92a9e32e84e2129b843749649578e81264b1c",
+    "openspec/changes/add-keyboard-shortcuts-dialog/evidence/post-failed-snapshots/openspec/changes/add-keyboard-shortcuts-dialog/proposal.md": "88673c1d2333b31e5d62f7dadef05c0d62a1bc1c84be49d9c7638d0e7dd47ec7",
+    "openspec/changes/add-keyboard-shortcuts-dialog/evidence/post-failed-snapshots/openspec/changes/add-keyboard-shortcuts-dialog/design.md": "ab93348a7355f5e3a3775e8c4e2a193adc556c933658458b8c80a03d335d9f78",
+    "openspec/changes/add-keyboard-shortcuts-dialog/evidence/post-failed-snapshots/openspec/changes/add-keyboard-shortcuts-dialog/specs/editor-ui/spec.md": "ba6ec9bd71282756865e724615d761711939fa0997312af1c968458127cc1680",
+    "openspec/changes/add-keyboard-shortcuts-dialog/evidence/post-failed-snapshots/openspec/changes/add-keyboard-shortcuts-dialog/tasks.md": "2ae36900c176a94b95dae3785ea07b6232a910430ff9f21dd7ae444a58801734",
+    "openspec/changes/add-keyboard-shortcuts-dialog/evidence/post-failed-snapshots/openspec/changes/add-keyboard-shortcuts-dialog/.openspec.yaml": "b552ab6519df8f66b705724100f565c5cd842bc9389aeaa177da9cec3d02a685",
+    "openspec/changes/add-keyboard-shortcuts-dialog/evidence/post-failed-snapshots/docs/phase-control/CURRENT_PHASE.md": "e84f829f4da8944e69c7b3dbef0e95148fae16e23d0c99932edb5b57939ffffa",
+    "openspec/changes/add-keyboard-shortcuts-dialog/evidence/post-failed-snapshots/openspec/changes/add-keyboard-shortcuts-dialog/evidence/apply-progress.json": "9f6a2cb4b50e895553280a205a8f9587a22f66a0750c91adbb068c1c42f63642",
+    "openspec/changes/add-keyboard-shortcuts-dialog/evidence/post-failed-snapshot-manifest.json": "cf70ee869ff76c924e91bb8fad81ecba90ded45ed3757dfbe654a51e4e046f0a",
+    "openspec/changes/add-keyboard-shortcuts-dialog/evidence/post-review-fail.md": "2aed6f81c77fd52491b0455cb4851b36b502393d28a2041436051f5691651a53",
+    "openspec/changes/add-keyboard-shortcuts-dialog/evidence/post-review-fail-snapshot.mjs": "de0b531cd42ca25cd87c5b8615fb35ee4c0c34e47f0493dc18c826102ebd1ec3",
+    "openspec/changes/add-keyboard-shortcuts-dialog/evidence/post-review-integrity.mjs": "0de7b1fd19dd8ebd26c8ba96ba38a35e3aa4d1190195a6aa14832aedfc0738bb",
+    "openspec/changes/add-keyboard-shortcuts-dialog/evidence/post-review-integrity.json": "55a938f396ac9eed340a59888f0987d65dfa3fd972de17c48aaf01fbd40ae571",
+    "openspec/changes/add-keyboard-shortcuts-dialog/evidence/pre-implementation-gate.json": "1f5b39970d0ce98cd35795c10fda9b3035592b2a94945e6fa7e7654fccc1dd07",
+    "openspec/changes/add-keyboard-shortcuts-dialog/evidence/phase-pre.log": "b726c7a3a3b185c3fd2b3951a9ebc85a9c0aa2d4c8573717a7705e2a867c7fdf",
+    "openspec/changes/add-keyboard-shortcuts-dialog/evidence/source-map.md": "ddb95d61478f2fbf5902042f4216e6ec0224cef09c214b258484009e38c1060a",
+    "openspec/changes/add-keyboard-shortcuts-dialog/evidence/editor-key-inventory.txt": "571e9bddb4e3a294c9bbfb003fa973b1f6129e92a7f370cb6f05147603744e83",
+    "openspec/changes/add-keyboard-shortcuts-dialog/evidence/inherited-readonly-manifest.json": "6be7bc8684a36bdd93167689187df10a1893a096596c0b3e7022768930edc01b",
+    "openspec/changes/add-keyboard-shortcuts-dialog/evidence/overlay-manifest.json": "de6eb464254454e3395e29f6915ff6388faa9f01e91000b1738ba54e02a2bc87",
+    "AGENTS.md": "89d7cf8afbbe3541d4bb03373014855955a1717d8a89b2a483bc358a109d4201",
+    "docs/IMPLEMENTATION-ROADMAP.md": "1451f2c6a954276c709307eadce77a0a63104c7aa51a4e5e01c7739949e13531",
+    "docs/PHASE-QUALITY-GATES.md": "c8a262c4fe0f153ccfc80c01e15dc755d1c7a38c843d761599a14d1488222aa2",
+    "docs/workflow-models.md": "236481daa18004f2f7bdea7a4185f58b31c73b43439ac75abdae573645412dfb",
+    "upstream/baseline.json": "59630cd9ee34ed05ba897a41c887c8d3f40ab08e0e33e05cb3c8e3331f44a4d8",
+    "openspec/specs/editor-ui/spec.md": "7f52b481185b4ed3f14babc79cdb4d2651feb250ca9784f6a6ba154e9adb2ded"
+  }
+}

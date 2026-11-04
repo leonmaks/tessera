@@ -42,6 +42,6 @@ it("every mark the block editor configuration can produce is representable in th
   // A configuration that registers no marks at all would vacuously satisfy the contract below;
   // the shipped editor is known to carry at least bold/italic/strike, so pin non-emptiness.
   expect(producible.length).toBeGreaterThan(0);
-  const unrepresented = producible.filter(name => !markSchema.safeParse({ type: name }).success);
+  const unrepresented = producible.filter(name => !markSchema.safeParse(name === 'link' ? { type: name, attrs: { href: 'https://example.test/' } } : { type: name }).success);
   expect(unrepresented).toEqual([]);
 });

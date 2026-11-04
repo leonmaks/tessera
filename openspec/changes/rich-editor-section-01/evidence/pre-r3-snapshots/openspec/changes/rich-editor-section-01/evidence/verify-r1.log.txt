@@ -1,0 +1,11 @@
+$ pnpm check:boundaries && pnpm check:specs && pnpm check:phase-gate && pnpm typecheck && pnpm test
+$ node scripts/check-boundaries.mjs
+Architecture boundaries: OK
+$ node scripts/check-specs.mjs
+Specs: OK (26 capabilities)
+$ node scripts/phase-quality-gate.mjs --audit
+MODEL_RECOMMENDATION: implementation=GPT-6 (Codex, inherited frontier model family; exact serving variant unavailable); test/fix=GPT-6 (Codex, inherited frontier model family; exact serving variant unavailable); review=GPT-6 (Codex, fresh read-only inherited frontier model family; exact serving variant unavailable)
+FAIL .vitest/json/output.json: changed outside approved implementation/process scope
+GATE_STATUS: FAIL
+[ELIFECYCLE] Command failed with exit code 1.
+[ELIFECYCLE] Command failed with exit code 1.

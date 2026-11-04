@@ -1,0 +1,72 @@
+{
+  "reviewSession": "2026-10-18-/root/block_reorder_post",
+  "reviewerContext": "fresh-read-only",
+  "reviewerModel": "GPT-6 (Codex, frontier model family; exact serving identifier unavailable)",
+  "gateStatus": "PASS",
+  "findings": [],
+  "checks": [
+    {
+      "command": "$env:TEMP=Join-Path (Get-Location) '.tmp'; $env:TMP=$env:TEMP; $env:VITEST_MAX_WORKERS='1'; node --require ./scripts/windows-user-info-shim.cjs ./node_modules/vitest/vitest.mjs run tests/unit/block-actions.test.ts tests/property/block-actions.test.ts tests/unit/block-actions-menu.test.tsx tests/unit/block-reorder-actions.test.ts tests/property/block-reorder-actions.test.ts --maxWorkers=1",
+      "status": "PASS",
+      "exitCode": 0,
+      "evidence": "openspec/changes/add-block-reorder-actions/evidence/post-focused.log"
+    },
+    {
+      "command": "pnpm check:phase-gate",
+      "status": "PASS",
+      "exitCode": 0,
+      "evidence": "openspec/changes/add-block-reorder-actions/evidence/post-safe-audit.log"
+    },
+    {
+      "command": "pnpm check:boundaries",
+      "status": "PASS",
+      "exitCode": 0,
+      "evidence": "openspec/changes/add-block-reorder-actions/evidence/post-boundaries.log"
+    },
+    {
+      "command": "pnpm exec openspec validate --all --strict",
+      "status": "PASS",
+      "exitCode": 0,
+      "evidence": "openspec/changes/add-block-reorder-actions/evidence/post-strict.log"
+    },
+    {
+      "command": "git -c core.fsmonitor=false -c core.longpaths=true -c core.whitespace=cr-at-eol diff --check",
+      "status": "PASS",
+      "exitCode": 0,
+      "evidence": "openspec/changes/add-block-reorder-actions/evidence/post-whitespace.log"
+    },
+    {
+      "command": "pnpm typecheck",
+      "status": "PASS",
+      "exitCode": 0,
+      "evidence": "openspec/changes/add-block-reorder-actions/evidence/post-typecheck.log"
+    }
+  ],
+  "integrity": {
+    "reviewSession": "2026-10-18-/root/block_reorder_post",
+    "head": "7f9417daae5af705e33eb17386fe169251679c41",
+    "upstreamCommit": "be800f171172c259d4dd942346e4d247a0783738",
+    "inheritedCount": 164,
+    "inheritedMismatches": [],
+    "overlaySnapshotCount": 6,
+    "overlaySnapshotMismatches": [],
+    "preArtifactCount": 40,
+    "preArtifactMismatches": [],
+    "exactMutableTestChecks": {
+      "tests/unit/block-actions.test.ts": true,
+      "tests/e2e/block-actions-menu.spec.ts": true
+    },
+    "priorPostInterpretation": "Prerequisite POST166 fingerprints are historical before this explicitly authorized extension; five mutable source/test paths must match the approved delta, not their old live hashes. Remaining164 inherited files and six frozen overlay snapshots are verified independently.",
+    "emptyInheritedEvidence": "Frozen quiet normal-app-launch.log retains its original empty SHA256; it is not used as a nonempty review artifact.",
+    "status": "PASS"
+  },
+  "visualInspection": [
+    "Directly inspected desktop-block-reorder.png: ten readable labels/hints, Down/Up after creations, coherent separators.",
+    "Directly inspected desktop-block-reorder-narrow.png: all ten commands fit scrollable clamped 320px/1.4zoom panel, long labels wrap without horizontal clipping; source smoke verifies Home/End endpoint reachability."
+  ],
+  "transitionGateRun": false,
+  "productionOrTestEdits": false,
+  "operationalArchiveAllowed": false,
+  "nextPhaseAllowed": false
+}
+

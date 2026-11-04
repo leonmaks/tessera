@@ -1,0 +1,17 @@
+import assert from 'node:assert/strict';
+import {createHash} from 'node:crypto';
+import {readFileSync,writeFileSync} from 'node:fs';
+const e='openspec/changes/preserve-rich-article-paste/evidence';
+const sha=p=>createHash('sha256').update(readFileSync(p)).digest('hex');
+const report=JSON.parse(readFileSync(e+'/post-implementation-gate.json','utf8'));
+const checks=JSON.parse(readFileSync(e+'/post-review-checks.json','utf8'));
+const old='Cucumber isolated article feature through evidence/cucumber.mjs (actual six Playwright and four Vitest cases)';
+const command='node --require ./scripts/windows-user-info-shim.cjs --import tsx ./node_modules/@cucumber/cucumber/bin/cucumber.js --config openspec/changes/preserve-rich-article-paste/evidence/cucumber.mjs';
+assert.equal(report.verification.filter(v=>v.command===old).length,1);
+for(const list of [report.verification,checks.verification])for(const value of list)if(value.command===old)value.command=command;
+writeFileSync(e+'/post-review-checks.json',JSON.stringify(checks,null,2)+'\n');
+report.commandConfirmation='Implementer confirmed exact desktop and Cucumber invocations with exit0 before actual POST transition; descriptive Cucumber label expanded to actual invocation without changing verdict or acceptance.';
+for(const p of [e+'/post-review-checks.json',e+'/post-review-finalize.mjs',e+'/post-review-command-correction.mjs'])report.reviewedArtifacts[p]=sha(p);
+for(const [p,h] of Object.entries(report.reviewedArtifacts))assert.equal(sha(p),h,p);
+writeFileSync(e+'/post-implementation-gate.json',JSON.stringify(report,null,2)+'\n');
+console.log('POST command metadata confirmed; '+Object.keys(report.reviewedArtifacts).length+' fingerprints match.');

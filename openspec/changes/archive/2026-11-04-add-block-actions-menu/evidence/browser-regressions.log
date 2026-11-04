@@ -1,0 +1,353 @@
+$ node --require ./scripts/windows-user-info-shim.cjs ./node_modules/@playwright/test/cli.js test tests/e2e/block-actions-menu.spec.ts tests/e2e/block-structure-keys.spec.ts tests/e2e/editor-menu.spec.ts tests/e2e/event-card.spec.ts tests/e2e/basic-journal-blocks.spec.ts tests/e2e/journal-height-modes.spec.ts tests/e2e/journal-block-types.spec.ts tests/e2e/meeting-time-corrections.spec.ts tests/e2e/meeting-popover-interactions.spec.ts --retries=0
+(!) Your Vite config uses features that are unsupported by `configLoader: 'native'`, which is planned to become the default in a future major version of Vite:
+  - import "./scripts/editor-host" without a file extension (../../vite.config.ts:3:28). Add the file extension
+Set `VITE_CONFIG_NATIVE_IGNORE_WARNING=true` to suppress this warning.
+
+Running 96 tests using 1 worker
+
+(node:27908) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+(Use `node --trace-warnings ...` to show where the warning was created)
+  ok  1 tests\e2e\basic-journal-blocks.spec.ts:1:59 › descendant triangle center follows its own guide at every depth in reading editing and zoom (10.2s)
+  ok  2 tests\e2e\basic-journal-blocks.spec.ts:1:59 › OPFS timestamp projection persists authoritative block dates across replay and reopen (2.0s)
+  ok  3 tests\e2e\basic-journal-blocks.spec.ts:1:59 › block control panel stays twenty pixels below text with real timestamps and descendant actions (8.0s)
+  ok  4 tests\e2e\basic-journal-blocks.spec.ts:1:59 › chosen height and full-width square resize edge survive editing focus navigation and reload (7.6s)
+  ok  5 tests\e2e\basic-journal-blocks.spec.ts:1:59 › text-end triangle only for clipped text expands all and returns to chosen height in editing (3.2s)
+  ok  6 tests\e2e\basic-journal-blocks.spec.ts:1:59 › text-end disclosure tracks fitting content width font and editing without serializing controls (6.0s)
+  ok  7 tests\e2e\basic-journal-blocks.spec.ts:1:59 › keyboard presentation gestures inside an active rich block do not normalize its document (3.1s)
+  ok  8 tests\e2e\basic-journal-blocks.spec.ts:1:59 › restored journal selection and row drop are inert while ordinary page selection remains available (5.2s)
+  ok  9 tests\e2e\basic-journal-blocks.spec.ts:1:59 › inline event fields retain selection and their shortcut without reviving obsolete journal selection (7.7s)
+  ok 10 tests\e2e\basic-journal-blocks.spec.ts:1:59 › three text cases expose only inline clipped-text disclosure without graph commands (2.9s)
+  x  11 tests\e2e\basic-journal-blocks.spec.ts:1:59 › native descendant triangles, guides and uniform hover include leaves at every depth (9.4s)
+(node:3484) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+(Use `node --trace-warnings ...` to show where the warning was created)
+  ok 12 tests\e2e\basic-journal-blocks.spec.ts:1:59 › bottom edge sizes with pointer capture, keyboard, cancellation and chosen-height restoration (6.3s)
+  ok 13 tests\e2e\basic-journal-blocks.spec.ts:1:59 › reading resize leaves an unrelated editing pass, caret and saved graph intact without block selection (3.3s)
+  ok 14 tests\e2e\basic-journal-blocks.spec.ts:1:59 › full editing, menu identity, autosave and rejected draft preserve rich content and prior height (6.5s)
+  ok 15 tests\e2e\basic-journal-blocks.spec.ts:1:59 › width and UI zoom remeasure logical overflow; large full content scrolls only the main pane (5.3s)
+  ok 16 tests\e2e\basic-journal-blocks.spec.ts:1:59 › midpoint switches the last painted text line and marker together in reading editing and zoom (18.5s)
+  x  17 tests\e2e\basic-journal-blocks.spec.ts:1:59 › journal straight rules match header, delay hover and bottom-align descendant control (9.0s)
+(node:36644) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+(Use `node --trace-warnings ...` to show where the warning was created)
+  ok 18 tests\e2e\basic-journal-blocks.spec.ts:1:59 › wrapped text midpoint uses painted line bounds after width and font changes (7.1s)
+  ok 19 tests\e2e\block-actions-menu.spec.ts:1:55 › BA01 footer placement and complete discoverable shortcuts in reading and editing (3.5s)
+  ok 20 tests\e2e\block-actions-menu.spec.ts:1:55 › BA02 untouched empty leaf menu footer right-click and ShiftF10 never settle content (5.0s)
+  ok 21 tests\e2e\block-actions-menu.spec.ts:1:55 › BA03 after complete collapsed subtree and before use same-level sibling placement (7.6s)
+  ok 22 tests\e2e\block-actions-menu.spec.ts:1:55 › BA04 endpoint keys from nested blocks respect page and canonical owned-field roots (9.8s)
+  ok 23 tests\e2e\block-actions-menu.spec.ts:1:55 › BA05 nest raise preserve mounted editor caret identities and boundary no-ops (6.4s)
+  ok 24 tests\e2e\block-actions-menu.spec.ts:1:55 › BA06 subtree delete Cancel atomic commit and physical CtrlZ restore UUIDs once (11.3s)
+  ok 25 tests\e2e\block-actions-menu.spec.ts:1:55 › BA07 physical codes ignore localized characters and old structural bindings are retired (8.5s)
+  ok 26 tests\e2e\block-actions-menu.spec.ts:1:55 › BA08 metadata dialog IME repeats and plain text retain native behavior (6.5s)
+  ok 27 tests\e2e\block-actions-menu.spec.ts:1:55 › BA09 menu keyboard single-open Escape and narrow zoom positioning (10.0s)
+  ok 28 tests\e2e\block-actions-menu.spec.ts:1:55 › BA10 rejected action stays retryable without losing pending rich text (7.9s)
+  ok 29 tests\e2e\block-structure-keys.spec.ts:1:59 › structure keys: Alt+Shift+Down creates the next sibling below and takes focus (2.9s)
+  ok 30 tests\e2e\block-structure-keys.spec.ts:1:59 › structure keys: Alt+Shift+Down creates a sibling after the complete existing subtree (2.9s)
+  ok 31 tests\e2e\block-structure-keys.spec.ts:1:59 › structure keys: Alt+Shift+Up creates the block above and takes focus (2.5s)
+  ok 32 tests\e2e\block-structure-keys.spec.ts:1:59 › structure keys: a collapsed parent stays collapsed while its new sibling is visible (3.0s)
+  ok 33 tests\e2e\block-structure-keys.spec.ts:1:59 › structure keys: the insertion keys ignore the character layer (2.3s)
+  ok 34 tests\e2e\block-structure-keys.spec.ts:1:59 › structure keys: Escape removes an empty childless block and one undo restores it (2.0s)
+  ok 35 tests\e2e\block-structure-keys.spec.ts:1:59 › structure keys: Escape keeps an emptied block that still has children (3.8s)
+  ok 36 tests\e2e\block-structure-keys.spec.ts:1:59 › structure keys: Escape with the shown menu closes only the menu (2.0s)
+  ok 37 tests\e2e\block-structure-keys.spec.ts:1:59 › structure keys: Escape leaves a non-empty block intact (2.8s)
+  ok 38 tests\e2e\block-structure-keys.spec.ts:1:59 › structure keys: Alt+Shift+Right nests the block under its previous sibling and keeps the surface (2.6s)
+  ok 39 tests\e2e\block-structure-keys.spec.ts:1:59 › structure keys: Alt+Shift+Left raises the block after its former parent (3.3s)
+  ok 40 tests\e2e\block-structure-keys.spec.ts:1:59 › structure keys: Alt+Shift+Right on the block without a previous sibling changes nothing (2.9s)
+  ok 41 tests\e2e\block-structure-keys.spec.ts:1:59 › structure keys: Alt+Shift+Left on a top-level block changes nothing (2.4s)
+  ok 42 tests\e2e\editor-menu.spec.ts:1:59 › MR surface: nested journal menu has a flush sage surface and retains sticky editing (5.6s)
+  ok 43 tests\e2e\editor-menu.spec.ts:1:59 › editor menu: a viewing block shows no menu and keeps an invisible 1px contour (1.8s)
+  ok 44 tests\e2e\editor-menu.spec.ts:1:59 › editor menu: entering a block repaints its contour sage and keeps the menu closed (2.4s)
+  ok 45 tests\e2e\editor-menu.spec.ts:1:59 › editor menu: Ctrl+Shift+P toggles the menu regardless of the character layer (2.3s)
+  ok 46 tests\e2e\editor-menu.spec.ts:1:59 › editor menu: the open menu spans the block at one line height above the first line (2.5s)
+  ok 47 tests\e2e\editor-menu.spec.ts:1:59 › editor menu: showing the menu pushes the first line down by the menu height (2.7s)
+  ok 48 tests\e2e\editor-menu.spec.ts:1:59 › editor menu: the menu pins to the visible boundary over scrolled content (4.4s)
+  ok 49 tests\e2e\editor-menu.spec.ts:1:59 › editor menu: the caret never rests beneath the pinned menu (8.2s)
+  ok 50 tests\e2e\editor-menu.spec.ts:1:59 › editor menu: clicking another element closes the menu and ends the pass (2.9s)
+  ok 51 tests\e2e\editor-menu.spec.ts:1:59 › editor menu: re-entering the same block starts with the menu closed (3.3s)
+  ok 52 tests\e2e\editor-menu.spec.ts:1:59 › editor menu: using the menu buttons does not end the pass (2.7s)
+  x  53 tests\e2e\editor-menu.spec.ts:1:59 › editor menu: the shown menu is an integral element of the edited block (2.9s)
+(node:16164) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+(Use `node --trace-warnings ...` to show where the warning was created)
+  ok 54 tests\e2e\editor-menu.spec.ts:1:59 › editor menu: pressing the menu row itself keeps the editing pass intact (3.1s)
+  ok 55 tests\e2e\editor-menu.spec.ts:1:59 › editor menu: Escape closes only the menu and the pass continues (2.7s)
+  ok 56 tests\e2e\editor-menu.spec.ts:1:59 › editor menu: switching to another application leaves the pass, the menu and the contour untouched (2.6s)
+  ok 57 tests\e2e\editor-menu.spec.ts:1:59 › editor menu: returning to the application restores focus to the edited block (2.5s)
+  ok 58 tests\e2e\editor-menu.spec.ts:1:59 › editor menu: switching apps with the menu closed keeps the block contour and background (2.5s)
+  ok 59 tests\e2e\editor-menu.spec.ts:1:59 › editor menu: every focused element holds its styles across a switch and regains focus (2.9s)
+  ok 60 tests\e2e\editor-menu.spec.ts:1:59 › editor menu: a click on empty page space ends the pass into reading mode (3.7s)
+  ok 61 tests\e2e\editor-menu.spec.ts:1:59 › editor menu: a click outside with the shown menu closes the menu together with the pass (2.7s)
+  ok 62 tests\e2e\editor-menu.spec.ts:1:59 › editor menu: an uncommitted draft survives the outside click (2.7s)
+  x  63 tests\e2e\editor-menu.spec.ts:1:59 › editor menu: entering a child from a parent pass with the shown menu keeps the parent full height (8.6s)
+(node:25240) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+(Use `node --trace-warnings ...` to show where the warning was created)
+  ok 64 tests\e2e\editor-menu.spec.ts:1:59 › editor menu: the outside-click exit with the shown menu keeps the same geometry (3.2s)
+  x  65 tests\e2e\editor-menu.spec.ts:1:59 › editor menu: no clipped or overlapping row remains anywhere after a cross-branch switch (8.3s)
+(node:33256) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+(Use `node --trace-warnings ...` to show where the warning was created)
+  ok 66 tests\e2e\editor-menu.spec.ts:1:59 › editor menu: toggling the menu inside a pass keeps the editing surface element (3.9s)
+  ok 67 tests\e2e\event-card.spec.ts:1:48 › note offers no forbidden participant edit and leaves through clean acknowledged navigation (2.2s)
+  ok 68 tests\e2e\event-card.spec.ts:1:48 › task offers no forbidden participant edit and leaves through clean acknowledged navigation (2.3s)
+  ok 69 tests\e2e\event-card.spec.ts:1:48 › meeting retains valid participant UUID editing after kind-specific controls (2.3s)
+  ok 70 tests\e2e\event-card.spec.ts:1:48 › raw layout fallback exposes every canonical block without opening protected headers for editing (2.0s)
+  ok 71 tests\e2e\event-card.spec.ts:1:48 › inline topic creation follows a held notes save and keeps the same body and card (2.5s)
+  ok 72 tests\e2e\event-card.spec.ts:1:48 › note promotion drains pending notes before adding meeting semantics without a false stale conflict (2.5s)
+  ok 73 tests\e2e\event-card.spec.ts:1:48 › scoped unlink waits for a rejected body save and explicit retry completes the original intent (3.4s)
+  ok 74 tests\e2e\event-card.spec.ts:1:48 › universal card keeps tree controls and fullscreen accessible across viewport widths (3.0s)
+  ok 75 tests\e2e\event-card.spec.ts:1:48 › canonical field selection exposes existing semantic indent controls (2.2s)
+  ok 76 tests\e2e\event-card.spec.ts:1:48 › canonical field structural keys insert a sibling after the body subtree within its owned field (2.5s)
+  ok 77 tests\e2e\event-card.spec.ts:1:48 › Knowledge shows the stored ordinary title verbatim while the card retains display title (4.8s)
+  ok 78 tests\e2e\event-card.spec.ts:1:48 › PJ29/30/31 universal fields share canonical Minutes and use reference labels (5.8s)
+  ok 79 tests\e2e\event-card.spec.ts:1:48 › PJ55 inline initiative creation/link commits once and retains card context (2.2s)
+  ok 80 tests\e2e\event-card.spec.ts:1:48 › PJ09/10 scoped unlink saves latest body, returns to that journal and preserves other links (3.5s)
+  ok 81 tests\e2e\journal-block-types.spec.ts:1:55 › block types preserve text tree hidden times and dates across type switches and reload (24.6s)
+  ok 82 tests\e2e\journal-block-types.spec.ts:1:55 › popover keeps invalid or refused values and supports optional bounds retry dismissal and type change (25.8s)
+  x  83 tests\e2e\journal-block-types.spec.ts:1:55 › metadata controls keep pending text editor identity footer alignment empty typed blocks and narrow popover (30.5s)
+(node:13608) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+(Use `node --trace-warnings ...` to show where the warning was created)
+  ok 84 tests\e2e\journal-block-types.spec.ts:1:55 › browser worker persists block types and inactive attributes through OPFS reopen (2.1s)
+  ok 85 tests\e2e\journal-height-modes.spec.ts:1:55 › automatic input grows on Enter wrapping rich paste and composition, shrinks and reopens full (23.9s)
+  ok 86 tests\e2e\journal-height-modes.spec.ts:1:55 › fixed drag height and neutral stroke persist through input double-click focus and reload (25.5s)
+  ok 87 tests\e2e\journal-height-modes.spec.ts:1:55 › disclosure and keyboard sizing preserve graph and preferred fixed height after editing exit (14.1s)
+  ok 88 tests\e2e\journal-height-modes.spec.ts:1:55 › automatic tall editing exceeds saved height cap and scrolls only the main pane (12.1s)
+  ok 89 tests\e2e\meeting-popover-interactions.spec.ts:1:68 › MP01 all four outer padding sides drag without changing the draft or graph (6.9s)
+  ok 90 tests\e2e\meeting-popover-interactions.spec.ts:1:68 › MP02 Close retains invalid raw draft separately by kind and block without saving (19.4s)
+  ok 91 tests\e2e\meeting-popover-interactions.spec.ts:1:68 › MP03 duration is an upward overlay with no geometry jump and independent dismissal (16.1s)
+  ok 92 tests\e2e\meeting-popover-interactions.spec.ts:1:68 › MP04 cached range and single popup reopening positions08 with visible cursor09 and no assigned value (9.1s)
+  ok 93 tests\e2e\meeting-time-corrections.spec.ts:1:55 › MT01 minute-first selects09:30 in range and single event without passive selection (13.7s)
+  ok 94 tests\e2e\meeting-time-corrections.spec.ts:1:55 › MT02 saved02:00–02:30 follows05:00 and later arbitrary/overnight start edits (21.0s)
+  ok 95 tests\e2e\meeting-time-corrections.spec.ts:1:55 › MT03 footer reset is atomic retryable clears offsets/cache and preserves content dates tree undo (21.3s)
+  x  96 tests\e2e\meeting-time-corrections.spec.ts:1:55 › MT04 rejected form error stays inside Close/reopen; correction and closed type failure remain recoverable (14.1s)
+
+
+  1) tests\e2e\basic-journal-blocks.spec.ts:1:59 › native descendant triangles, guides and uniform hover include leaves at every depth 
+
+    Error: expect(locator).toHaveCSS(expected) failed
+
+    Locator: locator('[data-testid="block-row"][data-uuid="26f09a3e-f727-4bcc-8a92-eba0a11b925a"]').locator('.rich-block-wrap')
+    Expected pattern: /radial-gradient/
+    Received string:  "none"
+    Timeout: 5000ms
+
+    Call log:
+      - Expect "toHaveCSS" locator('[data-testid="block-row"][data-uuid="26f09a3e-f727-4bcc-8a92-eba0a11b925a"]').locator('.rich-block-wrap') with timeout 5000ms
+      - waiting for locator('[data-testid="block-row"][data-uuid="26f09a3e-f727-4bcc-8a92-eba0a11b925a"]').locator('.rich-block-wrap')
+        14 × locator resolved to <div data-basic-mode="line" data-basic-kind="multiline" data-basic-height-mode="auto" class="rich-block-wrap basic-block-view">…</div>
+           - unexpected value "none"
+
+
+      306 |   await expect(row(page,parent!).locator('.basic-descendants > summary')).toHaveCount(1); await expect(row(page,child!).locator('.basic-descendants > summary')).toHaveCount(1); await expect(row(page,leaf!).locator('.basic-descendants > summary')).toHaveCount(0);
+      307 |   await expect(row(page,leaf!)).toHaveAttribute('data-depth','2'); await expect(row(page,leaf!).locator('.basic-level-guide')).toHaveCount(2); await expect(page.locator('.basic-block-list .bullet')).toHaveCount(0);
+    > 308 |   for(const id of [parent!,child!,leaf!]) { await surface(page,id).hover(); await expect(row(page,id).locator('.rich-block-wrap')).toHaveCSS('background-image',/radial-gradient/); await expect(row(page,id).locator('.rich-block-wrap')).toHaveCSS('background-color','rgba(0, 0, 0, 0)'); await expect(row(page,id).locator('.rich-block-wrap')).toHaveCSS('border-bottom-width','1px'); await expect(surface(page,id)).toHaveCSS('outline-style','none'); }
+          |                                                                                                                                    ^
+      309 |   await expect(row(page,leaf!).locator('.basic-level-guide').first()).toHaveCSS('border-left-width','1px');
+      310 |   await toggle(page,child!).click(); await toggle(page,parent!).click(); await expect(surface(page,leaf!)).toBeVisible();
+      311 |   await marker(parent!).press('Enter'); await expect(row(page,child!)).toHaveCount(0); await expectDirection(parent!,false);
+        at E:\dev\codex\tessera_2\tests\e2e\basic-journal-blocks.spec.ts:308:132
+
+    Error Context: test-results\basic-journal-blocks-nativ-2cffc-clude-leaves-at-every-depth\error-context.md
+
+    attachment #2: trace (application/zip) ─────────────────────────────────────────────────────────
+    test-results\basic-journal-blocks-nativ-2cffc-clude-leaves-at-every-depth\trace.zip
+    Usage:
+
+        pnpm exec playwright show-trace test-results\basic-journal-blocks-nativ-2cffc-clude-leaves-at-every-depth\trace.zip
+
+    ────────────────────────────────────────────────────────────────────────────────────────────────
+
+  2) tests\e2e\basic-journal-blocks.spec.ts:1:59 › journal straight rules match header, delay hover and bottom-align descendant control 
+
+    Error: expect(locator).toHaveCSS(expected) failed
+
+    Locator:  locator('[data-testid="block-row"][data-uuid="bb50e668-cd57-4b39-95b8-bade79b84e41"]').locator('.basic-block-view')
+    Expected: "rgba(0, 0, 0, 0)"
+    Received: "rgb(38, 51, 47)"
+    Timeout:  5000ms
+
+    Call log:
+      - Expect "toHaveCSS" locator('[data-testid="block-row"][data-uuid="bb50e668-cd57-4b39-95b8-bade79b84e41"]').locator('.basic-block-view') with timeout 5000ms
+      - waiting for locator('[data-testid="block-row"][data-uuid="bb50e668-cd57-4b39-95b8-bade79b84e41"]').locator('.basic-block-view')
+        14 × locator resolved to <div data-basic-mode="line" data-basic-kind="multiline" data-basic-height-mode="auto" class="rich-block-wrap basic-block-view">…</div>
+           - unexpected value "rgb(38, 51, 47)"
+
+
+      427 |  expect(await underline()).toEqual({color:rule,height:'1px',left:'0px',right:'0px'});
+      428 |  await expect(row(page,child!).locator('.basic-level-guide')).toHaveCSS('border-left-color',rule);
+    > 429 |  await expect(view(page,parent!)).toHaveCSS('border-bottom-color','rgba(0, 0, 0, 0)');
+          |                                   ^
+      430 |  await edge(page,parent!).hover();await page.waitForTimeout(250);expect((await underline()).color).toBe(rule);
+      431 |  await page.mouse.move(10,10);await page.waitForTimeout(500);expect((await underline()).color).toBe(rule);
+      432 |  for(const editing of [false,true]){
+        at E:\dev\codex\tessera_2\tests\e2e\basic-journal-blocks.spec.ts:429:35
+
+    Error Context: test-results\basic-journal-blocks-journ-50df9-om-align-descendant-control\error-context.md
+
+    attachment #2: trace (application/zip) ─────────────────────────────────────────────────────────
+    test-results\basic-journal-blocks-journ-50df9-om-align-descendant-control\trace.zip
+    Usage:
+
+        pnpm exec playwright show-trace test-results\basic-journal-blocks-journ-50df9-om-align-descendant-control\trace.zip
+
+    ────────────────────────────────────────────────────────────────────────────────────────────────
+
+  3) tests\e2e\editor-menu.spec.ts:1:59 › editor menu: the shown menu is an integral element of the edited block 
+
+    Error: поверхность прилегает к нижней грани обёртки
+
+    expect(received).toBeLessThanOrEqual(expected)
+
+    Expected: <= 0.5
+    Received:    20
+
+      340 |   expect(Math.abs(state!.surfaceLeftGap), 'поверхность прилегает к левой грани обёртки — там её контур совпал бы с контуром блока').toBeLessThanOrEqual(0.5);
+      341 |   expect(Math.abs(state!.surfaceRightGap), 'поверхность прилегает к правой грани обёртки').toBeLessThanOrEqual(0.5);
+    > 342 |   expect(Math.abs(state!.surfaceBottomGap), 'поверхность прилегает к нижней грани обёртки').toBeLessThanOrEqual(0.5);
+          |                                                                                             ^
+      343 |   expect(state!.menuTopLeftRadius, 'верхний левый угол МР квадратный').toBe(0);
+      344 |   expect(state!.menuTopRightRadius, 'верхний правый угол МР квадратный').toBe(0);
+      345 |   expect(state!.menuBottomRightRadius, 'нижний правый угол МР квадратный').toBe(0);
+        at E:\dev\codex\tessera_2\tests\e2e\editor-menu.spec.ts:342:93
+
+    Error Context: test-results\editor-menu-editor-menu-th-27bb0-element-of-the-edited-block\error-context.md
+
+    attachment #2: trace (application/zip) ─────────────────────────────────────────────────────────
+    test-results\editor-menu-editor-menu-th-27bb0-element-of-the-edited-block\trace.zip
+    Usage:
+
+        pnpm exec playwright show-trace test-results\editor-menu-editor-menu-th-27bb0-element-of-the-edited-block\trace.zip
+
+    ────────────────────────────────────────────────────────────────────────────────────────────────
+
+  4) tests\e2e\editor-menu.spec.ts:1:59 › editor menu: entering a child from a parent pass with the shown menu keeps the parent full height 
+
+    Error: второй ребёнок вставлен
+
+    второй ребёнок вставлен
+
+    expect(received).toBe(expected) // Object.is equality
+
+    Expected: 3
+    Received: 2
+
+    Call Log:
+    - Timeout 5000ms exceeded while waiting on the predicate
+
+      624 |   await expect.poll(async () => (await rowMetrics(page))[1]?.depth ?? -1, 'Дитя раз вложено в родителя').toBe(1);
+      625 |   await page.keyboard.press('Alt+Shift+ArrowDown');
+    > 626 |   await expect.poll(async () => (await rowMetrics(page)).length, 'второй ребёнок вставлен').toBe(3);
+          |                                                                                             ^
+      627 |   await page.keyboard.type('Дитя два');
+      628 |   await page.keyboard.press('Control+Enter');
+      629 |   await awaitSaved(page);
+        at createParentWithTwoChildren (E:\dev\codex\tessera_2\tests\e2e\editor-menu.spec.ts:626:93)
+        at E:\dev\codex\tessera_2\tests\e2e\editor-menu.spec.ts:633:3
+
+    Error Context: test-results\editor-menu-editor-menu-en-184d9-eeps-the-parent-full-height\error-context.md
+
+    attachment #2: trace (application/zip) ─────────────────────────────────────────────────────────
+    test-results\editor-menu-editor-menu-en-184d9-eeps-the-parent-full-height\trace.zip
+    Usage:
+
+        pnpm exec playwright show-trace test-results\editor-menu-editor-menu-en-184d9-eeps-the-parent-full-height\trace.zip
+
+    ────────────────────────────────────────────────────────────────────────────────────────────────
+
+  5) tests\e2e\editor-menu.spec.ts:1:59 › editor menu: no clipped or overlapping row remains anywhere after a cross-branch switch 
+
+    Error: Дитя раз вложено в родителя
+
+    Дитя раз вложено в родителя
+
+    expect(received).toBe(expected) // Object.is equality
+
+    Expected: 1
+    Received: 0
+
+    Call Log:
+    - Timeout 5000ms exceeded while waiting on the predicate
+
+      622 |   // Завершение вложения сигнализирует именно ГЛУБИНА ряда (длина списка не меняется) — полл по
+      623 |   // длине проскочил бы к следующей клавише до ответа команды.
+    > 624 |   await expect.poll(async () => (await rowMetrics(page))[1]?.depth ?? -1, 'Дитя раз вложено в родителя').toBe(1);
+          |                                                                                                          ^
+      625 |   await page.keyboard.press('Alt+Shift+ArrowDown');
+      626 |   await expect.poll(async () => (await rowMetrics(page)).length, 'второй ребёнок вставлен').toBe(3);
+      627 |   await page.keyboard.type('Дитя два');
+        at createParentWithTwoChildren (E:\dev\codex\tessera_2\tests\e2e\editor-menu.spec.ts:624:106)
+        at E:\dev\codex\tessera_2\tests\e2e\editor-menu.spec.ts:677:3
+
+    Error Context: test-results\editor-menu-editor-menu-no-0ef67-after-a-cross-branch-switch\error-context.md
+
+    attachment #2: trace (application/zip) ─────────────────────────────────────────────────────────
+    test-results\editor-menu-editor-menu-no-0ef67-after-a-cross-branch-switch\trace.zip
+    Usage:
+
+        pnpm exec playwright show-trace test-results\editor-menu-editor-menu-no-0ef67-after-a-cross-branch-switch\trace.zip
+
+    ────────────────────────────────────────────────────────────────────────────────────────────────
+
+  6) tests\e2e\journal-block-types.spec.ts:1:55 › metadata controls keep pending text editor identity footer alignment empty typed blocks and narrow popover 
+
+    Test timeout of 30000ms exceeded.
+
+    TypeError: Cannot read properties of null (reading 'x')
+
+      54 |  const empty=(await send(page,{kind:'block.insert',parent:(await read(page)).snapshot.blocks.find(b=>b.uuid===parent)!.page,content:''})).focus!;await page.reload();const e=row(page,empty);await e.locator(`[data-block="${empty}"]`).click();await e.getByLabel('Тип блока',{exact:true}).selectOption('task');await expect(e.getByLabel('Тип блока',{exact:true})).toHaveValue('task');await page.locator('h1').click();await page.reload();await expect(e).toBeVisible();
+      55 |  await page.setViewportSize({width:320,height:800});await page.evaluate(()=>{document.documentElement.style.zoom='1.1';});await e.getByRole('button',{name:'Даты задачи',exact:true}).click();const box=(await e.getByRole('dialog').boundingBox())!;expect(box.x).toBeGreaterThanOrEqual(0);expect(box.x+box.width).toBeLessThanOrEqual(321);
+    > 56 |  for(const footer of await page.locator('.basic-block-controls').all())for(const item of await footer.locator('.basic-block-timestamps > span').all()){const t=(await item.boundingBox())!,f=(await footer.boundingBox())!;expect(t.x).toBeGreaterThanOrEqual(f.x);expect(t.x+t.width).toBeLessThanOrEqual(f.x+f.width+1);}
+         |                                                                                                                                                                                                                                                                 ^
+      57 |  await page.screenshot({path:test.info().outputPath('types-narrow-popover.png'),fullPage:true});
+      58 | });
+      59 |
+        at E:\dev\codex\tessera_2\tests\e2e\journal-block-types.spec.ts:56:257
+
+    Error Context: test-results\journal-block-types-metada-01992-d-blocks-and-narrow-popover\error-context.md
+
+    attachment #2: trace (application/zip) ─────────────────────────────────────────────────────────
+    test-results\journal-block-types-metada-01992-d-blocks-and-narrow-popover\trace.zip
+    Usage:
+
+        pnpm exec playwright show-trace test-results\journal-block-types-metada-01992-d-blocks-and-narrow-popover\trace.zip
+
+    ────────────────────────────────────────────────────────────────────────────────────────────────
+
+  7) tests\e2e\meeting-time-corrections.spec.ts:1:55 › MT04 rejected form error stays inside Close/reopen; correction and closed type failure remain recoverable 
+
+    Error: expect(locator).toContainText(expected) failed
+
+    Locator: locator('[data-testid=block-row][data-uuid="98592708-65bf-4548-9862-7cfae426f036"]').getByRole('dialog').getByRole('alert')
+    Expected substring: "раньше"
+    Timeout: 5000ms
+    Error: element(s) not found
+
+    Call log:
+      - Expect "toContainText" locator('[data-testid=block-row][data-uuid="98592708-65bf-4548-9862-7cfae426f036"]').getByRole('dialog').getByRole('alert') with timeout 5000ms
+      - waiting for locator('[data-testid=block-row][data-uuid="98592708-65bf-4548-9862-7cfae426f036"]').getByRole('dialog').getByRole('alert')
+
+
+      26 | });
+      27 | test('MT04 rejected form error stays inside Close/reopen; correction and closed type failure remain recoverable',async({page})=>{
+    > 28 |  const{d,id,block,summary,dialog,start,end,open,close,done}=await seed(page);await d.legacy({kind:'block.metadata.set',uuid:id,patch:{meetingStart:'09:45',meetingEnd:'10:45'}});const before=await d.snapshot();await open();await end.fill('09:00');await done.click();await expect(dialog.getByRole('alert')).toContainText('раньше');expect(await d.snapshot()).toEqual(before);await close.click();await expect(summary).toHaveText('09:45 — 10:45');await expect(block.locator('.basic-block-metadata > [role=alert]')).toHaveCount(0);
+         |                                                                                                                                                                                                                                                                                                                  ^
+      29 |  await open();await expect(start).toHaveValue('09:45');await expect(end).toHaveValue('09:00');await expect(dialog.getByRole('alert')).toContainText('раньше');await end.fill('11:00');await expect(dialog.getByRole('alert')).toHaveCount(0);await done.click();await expect(summary).toHaveText('09:45 — 11:00');
+      30 |  let reject=true;await page.route('**/local/editor',async route=>{const body=route.request().postDataJSON();if(reject&&body?.command?.patch?.kind==='note'){reject=false;await route.fulfill({status:409,contentType:'application/json',body:JSON.stringify({error:'STALE: повторите тип'})});}else await route.continue();});const type=block.getByLabel('Тип блока',{exact:true});await type.selectOption('note');await expect(block.locator('.basic-block-metadata > [role=alert]')).toContainText('STALE');await expect(type).toHaveValue('meeting');await type.selectOption('note');await expect(type).toHaveValue('note');await expect(block.locator('.basic-block-metadata > [role=alert]')).toHaveCount(0);
+      31 | });
+        at E:\dev\codex\tessera_2\tests\e2e\meeting-time-corrections.spec.ts:28:306
+
+    Error Context: test-results\meeting-time-corrections-M-a588d--failure-remain-recoverable\error-context.md
+
+    attachment #2: trace (application/zip) ─────────────────────────────────────────────────────────
+    test-results\meeting-time-corrections-M-a588d--failure-remain-recoverable\trace.zip
+    Usage:
+
+        pnpm exec playwright show-trace test-results\meeting-time-corrections-M-a588d--failure-remain-recoverable\trace.zip
+
+    ────────────────────────────────────────────────────────────────────────────────────────────────
+
+  7 failed
+    tests\e2e\basic-journal-blocks.spec.ts:1:59 › native descendant triangles, guides and uniform hover include leaves at every depth 
+    tests\e2e\basic-journal-blocks.spec.ts:1:59 › journal straight rules match header, delay hover and bottom-align descendant control 
+    tests\e2e\editor-menu.spec.ts:1:59 › editor menu: the shown menu is an integral element of the edited block 
+    tests\e2e\editor-menu.spec.ts:1:59 › editor menu: entering a child from a parent pass with the shown menu keeps the parent full height 
+    tests\e2e\editor-menu.spec.ts:1:59 › editor menu: no clipped or overlapping row remains anywhere after a cross-branch switch 
+    tests\e2e\journal-block-types.spec.ts:1:55 › metadata controls keep pending text editor identity footer alignment empty typed blocks and narrow popover 
+    tests\e2e\meeting-time-corrections.spec.ts:1:55 › MT04 rejected form error stays inside Close/reopen; correction and closed type failure remain recoverable 
+  89 passed (11.0m)
+[ELIFECYCLE] Command failed with exit code 1.

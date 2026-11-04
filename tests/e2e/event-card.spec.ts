@@ -68,11 +68,12 @@ test('canonical field selection exposes existing semantic indent controls', asyn
   await expect.poll(async()=>(await d.snapshot()).blocks.find(b=>b.uuid===second)?.parent).toBe(e.body);
 });
 
-test('canonical field structural keys insert a first child when the body already has descendants', async ({ page }) => {
+test('canonical field structural keys insert a sibling after the body subtree within its owned field', async ({ page }) => {
   const d = new ProjectJournalDriver(page); const e = await d.capture();
   const child = (await d.legacy({kind:'block.insert',parent:e.body,content:'Потомок'})).focus!;
-  await d.go(`/events/${e.uuid}`); const editor = await d.edit(e.body,'Родитель'); await editor.press('Control+Shift+ArrowDown');
-  await expect.poll(async () => (await d.snapshot()).blocks.filter(b => b.parent === e.body).length).toBe(2);
+  await d.go(`/events/${e.uuid}`); const editor = await d.edit(e.body,'Родитель'); await editor.press('Alt+Shift+ArrowDown');
+  await expect.poll(async () => (await d.snapshot()).blocks.filter(b => b.parent === e.notesRoot).length).toBe(2);
+  expect((await d.snapshot()).blocks.filter(b => b.parent === e.body)).toHaveLength(1);
   expect((await d.snapshot()).blocks.find(b => b.uuid === child)?.parent).toBe(e.body);
 });
 

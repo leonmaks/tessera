@@ -1,0 +1,48 @@
+$ node --require ./scripts/windows-user-info-shim.cjs ./node_modules/@playwright/test/cli.js test tests/e2e/block-actions-menu.spec.ts --grep BA01 --retries=0
+(!) Your Vite config uses features that are unsupported by `configLoader: 'native'`, which is planned to become the default in a future major version of Vite:
+  - import "./scripts/editor-host" without a file extension (../../vite.config.ts:3:28). Add the file extension
+Set `VITE_CONFIG_NATIVE_IGNORE_WARNING=true` to suppress this warning.
+
+Running 1 test using 1 worker
+
+(node:31168) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+(Use `node --trace-warnings ...` to show where the warning was created)
+  x  1 tests\e2e\block-actions-menu.spec.ts:1:55 › BA01 footer placement and complete discoverable shortcuts in reading and editing (7.7s)
+
+
+  1) tests\e2e\block-actions-menu.spec.ts:1:55 › BA01 footer placement and complete discoverable shortcuts in reading and editing 
+
+    Error: expect(locator).toHaveAttribute(expected) failed
+
+    Locator: locator('[data-testid=block-row][data-uuid="21a3fb8e-844f-45cf-bb30-8edbcc6b9267"]').getByRole('button', { name: 'Действия блока', exact: true })
+    Expected pattern: /Shift\+F10/
+    Timeout: 5000ms
+    Error: element(s) not found
+
+    Call log:
+      - Expect "toHaveAttribute" locator('[data-testid=block-row][data-uuid="21a3fb8e-844f-45cf-bb30-8edbcc6b9267"]').getByRole('button', { name: 'Действия блока', exact: true }) with timeout 5000ms
+      - waiting for locator('[data-testid=block-row][data-uuid="21a3fb8e-844f-45cf-bb30-8edbcc6b9267"]').getByRole('button', { name: 'Действия блока', exact: true })
+
+
+      15 | async function finishNew(page:Page,text:string){await page.locator('.rich-block[contenteditable=true]').pressSequentially(text);await page.keyboard.press('Control+Enter');await awaitSaved(page);}
+      16 | test('BA01 footer placement and complete discoverable shortcuts in reading and editing',async({page})=>{
+    > 17 |  const{d,a}=await seed(page),before=await d.snapshot();await expect(trigger(page,a)).toHaveAttribute('title',/Shift\+F10/);
+         |                                                                                      ^
+      18 |  const order=await row(page,a).locator('.basic-block-controls').evaluate(el=>{const trigger=el.querySelector('.block-actions-trigger')!,times=el.querySelector('.basic-block-timestamps')!;return !!(trigger.compareDocumentPosition(times)&Node.DOCUMENT_POSITION_FOLLOWING);});expect(order).toBe(true);
+      19 |  await trigger(page,a).click();await expect(menu(page).getByRole('menuitem')).toHaveCount(8);for(const key of ['Alt+Shift+↓','Alt+Shift+↑','Alt+Shift+Home','Alt+Shift+End','Alt+Shift+→','Alt+Shift+←','Alt+Shift+Backspace','Ctrl+Z'])await expect(menu(page).getByText(key,{exact:true})).toBeVisible();expect(await d.snapshot()).toEqual(before);await page.keyboard.press('Escape');await activate(page,a);await trigger(page,a).click();await expect(menu(page)).toBeVisible();expect(await d.snapshot()).toEqual(before);
+      20 | });
+        at E:\dev\codex\tessera_2\tests\e2e\block-actions-menu.spec.ts:17:86
+
+    Error Context: test-results\block-actions-menu-BA01-fo-16bb6-cuts-in-reading-and-editing\error-context.md
+
+    attachment #2: trace (application/zip) ─────────────────────────────────────────────────────────
+    test-results\block-actions-menu-BA01-fo-16bb6-cuts-in-reading-and-editing\trace.zip
+    Usage:
+
+        pnpm exec playwright show-trace test-results\block-actions-menu-BA01-fo-16bb6-cuts-in-reading-and-editing\trace.zip
+
+    ────────────────────────────────────────────────────────────────────────────────────────────────
+
+  1 failed
+    tests\e2e\block-actions-menu.spec.ts:1:55 › BA01 footer placement and complete discoverable shortcuts in reading and editing 
+[ELIFECYCLE] Command failed with exit code 1.

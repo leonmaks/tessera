@@ -1,0 +1,32 @@
+{
+  "reviewSession": "2026-10-18-/root/block_reorder_pre",
+  "reviewerContext": "fresh-read-only",
+  "reviewerModel": "GPT-6 (Codex, frontier model family; exact serving identifier unavailable)",
+  "gateStatus": "PASS",
+  "findings": [],
+  "checks": [
+    {"command": "pnpm exec openspec validate add-block-reorder-actions --strict", "status": "PASS", "exitCode": 0},
+    {"command": "pnpm exec openspec validate --all --strict", "status": "PASS", "exitCode": 0, "passed": 50, "failed": 0},
+    {"command": "pnpm check:phase-gate", "status": "PASS", "exitCode": 0, "output": "GATE_STATUS: PASS"},
+    {"command": "pnpm check:boundaries", "status": "PASS", "exitCode": 0, "output": "Architecture boundaries: OK"},
+    {"command": "git -c core.fsmonitor=false -c core.longpaths=true -c core.whitespace=cr-at-eol diff --check", "status": "PASS", "exitCode": 0},
+    {"command": "Independent SHA-256 recomputation of inherited manifest, overlay snapshots/live source-test baselines and prior POST reviewedArtifacts", "status": "PASS", "exitCode": 0}
+  ],
+  "integrity": {
+    "head": "7f9417daae5af705e33eb17386fe169251679c41",
+    "upstreamCommit": "be800f171172c259d4dd942346e4d247a0783738",
+    "readonlyCount": 164,
+    "readonlyMismatches": [],
+    "overlayCount": 6,
+    "overlaySnapshotMismatches": [],
+    "mutableBaselineCount": 5,
+    "mutableBaselineMismatches": [],
+    "priorPostCount": 166,
+    "priorPostMismatches": [],
+    "newTestsAlreadyPresent": []
+  },
+  "transitionGateRun": false,
+  "productionOrTestEdits": false,
+  "archiveAllowed": false,
+  "nextPhaseAllowed": false
+}

@@ -615,15 +615,21 @@ async function createParentWithTwoChildren(page: Page): Promise<void> {
 
   await page.locator('[data-testid="block-row"]').first().locator('.rich-block').click();
   await expect(page.locator('.rich-block[contenteditable="true"]')).toBeVisible();
-  await page.keyboard.press('Control+Shift+ArrowDown');
+  await page.keyboard.press('Alt+Shift+ArrowDown');
   await expect.poll(async () => (await rowMetrics(page)).length, 'первый ребёнок вставлен').toBe(2);
+  await expect(page.locator('.rich-block[contenteditable="true"]')).toBeFocused();
+  await expect(page.locator('.rich-block[contenteditable="true"]')).toHaveText('');
   await page.keyboard.type('Дитя раз');
-  await page.keyboard.press('Control+Tab');
+  await awaitSaved(page);
+  await page.keyboard.press('Alt+ArrowRight');
   // Завершение вложения сигнализирует именно ГЛУБИНА ряда (длина списка не меняется) — полл по
   // длине проскочил бы к следующей клавише до ответа команды.
   await expect.poll(async () => (await rowMetrics(page))[1]?.depth ?? -1, 'Дитя раз вложено в родителя').toBe(1);
-  await page.keyboard.press('Control+Shift+ArrowDown');
+  await awaitSaved(page);
+  await page.keyboard.press('Alt+Shift+ArrowDown');
   await expect.poll(async () => (await rowMetrics(page)).length, 'второй ребёнок вставлен').toBe(3);
+  await expect(page.locator('.rich-block[contenteditable="true"]')).toBeFocused();
+  await expect(page.locator('.rich-block[contenteditable="true"]')).toHaveText('');
   await page.keyboard.type('Дитя два');
   await page.keyboard.press('Control+Enter');
   await awaitSaved(page);
@@ -678,7 +684,7 @@ test('editor menu: no clipped or overlapping row remains anywhere after a cross-
   // Дядя — корневой блок над родителем: клик в него уводит проход в другую ветвь дерева.
   await page.locator('[data-testid="block-row"]').first().locator('.rich-block').click();
   await expect(page.locator('.rich-block[contenteditable="true"]')).toBeVisible();
-  await page.keyboard.press('Control+Shift+ArrowUp');
+  await page.keyboard.press('Alt+Shift+ArrowUp');
   await expect.poll(async () => (await rowMetrics(page)).length, 'Дядя вставлен над родителем').toBe(4);
   await page.keyboard.type('Дядя сбоку');
   await page.keyboard.press('Control+Enter');

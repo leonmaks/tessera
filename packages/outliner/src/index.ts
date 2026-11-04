@@ -1,5 +1,6 @@
-import { EntityNotFoundError, OutlinerCycleError, asUUID, documentToPlainText, mergeRichDocuments, parseGraphValue, parseRichDocument, parseTransactionInput, plainTextToDocument, splitRichDocument, richDocumentToString, stableJson } from "@tessera-ts/domain";
+import { EntityNotFoundError, OutlinerCycleError, asUUID, documentToPlainText, isSafeRichHref, mergeRichDocuments, parseGraphValue, parseRichDocument, parseTransactionInput, plainTextToDocument, splitRichDocument, richDocumentToString, stableJson } from "@tessera-ts/domain";
 import { createParser } from "@tessera-ts/parser";
+import type { BlockAst, InlineNode } from "@tessera-ts/parser";
 import { extractReferences } from "@tessera-ts/references";
 import type { GraphValue, InsertPosition, RichDocument, TransactionAssertion, UUID } from "@tessera-ts/domain";
 
@@ -324,7 +325,7 @@ function attributes(node: StoredNode): readonly [string, GraphValue][] {
     [parentAttribute, { type: "entity", uuid: required(node.parent, "parent") }],
     [pageAttribute, { type: "entity", uuid: required(node.page, "page") }],
     [orderAttribute, required(node.order, "order")],
-    [semanticReferencesAttribute, semanticReferences(node.content)]
+    [semanticReferencesAttribute, semanticReferences(node.content, node.document)]
   );
   if (node.document !== undefined) values.push([documentAttribute, node.document]);
   return values;
@@ -421,9 +422,56 @@ function buildBlock(stored: StoredNode): OutlinerBlock {
   const base = { uuid: stored.uuid, kind: "block" as const, content: stored.content, parent: required(stored.parent, "parent"), page: required(stored.page, "page"), order: required(stored.order, "order") };
   return stored.document === undefined ? base : { ...base, document: parseRichDocument(JSON.parse(stored.document) as unknown) };
 }
-function semanticReferences(content: string): string {
-  const block = createParser().parseMarkdown(`- ${content}`).blocks[0];
-  return JSON.stringify(extractReferences(block?.inline ?? []));
+function semanticReferences(content: string, document?: string): string {
+  if (document === undefined) {
+    const block = createParser().parseMarkdown(`- ${content}`).blocks[0];
+    return JSON.stringify(extractReferences(block?.inline ?? []));
+  }
+  const parser = createParser(), inline: InlineNode[] = [];
+  let run = "";
+  const flush = () => {
+    if (!run) return;
+    const blocks: BlockAst[] = [...parser.parseMarkdown(run).blocks].reverse();
+    run = "";
+    while (blocks.length) {
+      const block = blocks.pop()!;
+      for (const node of block.inline) inline.push(node);
+      for (let index = block.children.length - 1; index >= 0; index--) blocks.push(block.children[index]!);
+    }
+  };
+  // Null marks a structural boundary. Only standard content is traversed;
+  // private attributes and opaque payload fields never become reference input.
+  const stack: unknown[] = [parseRichDocument(JSON.parse(document) as unknown)];
+  while (stack.length) {
+    const raw = stack.pop();
+    if (raw === null) { flush(); continue; }
+    if (!raw || typeof raw !== "object" || Array.isArray(raw)) continue;
+    const node = raw as Record<string, unknown>;
+    if (node.type === "codeBlock") { flush(); continue; }
+    if (node.type === "hardBreak") { run += "\n"; continue; }
+    if (node.type === "text" && typeof node.text === "string") {
+      const marks = Array.isArray(node.marks) ? node.marks : [];
+      const markRecords = marks.filter((mark): mark is Record<string, unknown> => !!mark && typeof mark === "object" && !Array.isArray(mark));
+      if (markRecords.some(mark => mark.type === "code")) { flush(); continue; }
+      const link = markRecords.find(mark => mark.type === "link");
+      if (link) {
+        flush();
+        const attrs = link.attrs;
+        if (attrs && typeof attrs === "object" && !Array.isArray(attrs)) {
+          const href = (attrs as Record<string, unknown>).href;
+          if (isSafeRichHref(href)) inline.push({ kind: "link", label: node.text, url: href });
+        }
+      } else run += node.text;
+      continue;
+    }
+    flush();
+    if (Array.isArray(node.content)) {
+      stack.push(null);
+      for (let index = node.content.length - 1; index >= 0; index--) stack.push(node.content[index]);
+    }
+  }
+  flush();
+  return JSON.stringify(extractReferences(inline));
 }
 function attributeValue(node: StoredNode, attribute: string): GraphValue | undefined { return new Map(attributes(node)).get(attribute); }
 function reference(values: readonly GraphValue[] | undefined): UUID | undefined { const value = values?.[0]; return typeof value === "object" && value !== null && value.type === "entity" ? value.uuid : undefined; }

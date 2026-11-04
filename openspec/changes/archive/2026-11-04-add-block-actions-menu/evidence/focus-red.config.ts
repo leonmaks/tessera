@@ -1,0 +1,2 @@
+import {defineConfig} from '@playwright/test';import {resolve} from 'node:path';
+export default defineConfig({testDir:resolve('tests/e2e'),testMatch:'block-actions-menu.spec.ts',globalSetup:resolve('openspec/changes/add-block-actions-menu/evidence/focus-red-setup.ts'),outputDir:resolve('openspec/changes/add-block-actions-menu/evidence/test-temp/focus'),workers:1,retries:0,use:{baseURL:'http://127.0.0.1:4182',channel:'msedge',trace:'retain-on-failure'}});

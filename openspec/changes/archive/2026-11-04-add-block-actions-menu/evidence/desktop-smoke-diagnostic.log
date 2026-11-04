@@ -1,0 +1,36 @@
+narrow click {
+  expanded: 'false',
+  disabled: false,
+  active: '<body><div id="root"><div class="app"><header class="topbar"><div class="nav-group"><button class="nav-btn" aria-label="Показать/скрыть левый сайдбар" aria-expanded="false" title="Левый сайдбар"><svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke',
+  events: [
+    {
+      type: 'pointerdown',
+      target: '<circle cx="12" cy="12" r="1.6"></circle>'
+    },
+    {
+      type: 'mousedown',
+      target: '<circle cx="12" cy="12" r="1.6"></circle>'
+    },
+    {
+      type: 'click',
+      target: '<div class="rich-block-wrap basic-block-view" data-basic-kind="long" data-basic-mode="line" data-basic-height-mode="auto"><div id="block-content-6199a151-4f7a-4b34-b01c-ce29f4bd8ec7" class="basic-content-slot" style="--basic-clip-bottom: 2.9385474860335195px; --basic-height: 36px'
+    }
+  ],
+  menus: []
+}
+node:internal/modules/run_main:107
+    triggerUncaughtException(
+    ^
+
+locator.boundingBox: Timeout 30000ms exceeded.
+Call log:
+  - waiting for getByRole('menu', { name: 'Действия блока', exact: true })
+
+    at <anonymous> (E:\dev\codex\tessera_2\openspec\changes\add-block-actions-menu\evidence\desktop-smoke-source.mts:15:818) {
+  log: [
+    "  - waiting for getByRole('menu', { name: 'Действия блока', exact: true })"
+  ],
+  name: 'TimeoutError'
+}
+
+Node.js v24.18.0

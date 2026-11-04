@@ -1,0 +1,14 @@
+$ node --require ./scripts/windows-user-info-shim.cjs ./node_modules/@playwright/test/cli.js test tests/e2e/block-move-shortcuts.spec.ts --retries=0
+(!) Your Vite config uses features that are unsupported by `configLoader: 'native'`, which is planned to become the default in a future major version of Vite:
+  - import "./scripts/editor-host" without a file extension (../../vite.config.ts:3:28). Add the file extension
+Set `VITE_CONFIG_NATIVE_IGNORE_WARNING=true` to suppress this warning.
+
+Running 3 tests using 1 worker
+
+(node:22736) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+(Use `node --trace-warnings ...` to show where the warning was created)
+  ok 1 tests\e2e\block-move-shortcuts.spec.ts:1:55 › UM01 menu and page hint display Alt-only nesting with ten unchanged actions and no graph write (2.7s)
+  ok 2 tests\e2e\block-move-shortcuts.spec.ts:1:55 › UM02 AltRight Left move the whole rich subtree with stable caret metadata undo and boundary no-ops (2.9s)
+  ok 3 tests\e2e\block-move-shortcuts.spec.ts:1:55 › UM03 retired Shift arrows and protected forms do not move while localized physical Alt arrows work (2.9s)
+
+  3 passed (10.9s)

@@ -12,7 +12,13 @@ import { z } from "zod";
  * offsets.
  */
 
+export function isSafeRichHref(value: unknown): value is string {
+  if (typeof value !== 'string' || value.length > 8192 || /[\u0000-\u0020<>]/u.test(value)) return false;
+  try { const url = new URL(value); return ['http:', 'https:', 'mailto:'].includes(url.protocol) && (url.protocol === 'mailto:' || !!url.hostname); } catch { return false; }
+}
 export const markSchema = z.union([
+  z.strictObject({ type: z.literal('code') }),
+  z.strictObject({ type: z.literal('link'), attrs: z.strictObject({ href: z.string().refine(isSafeRichHref, 'unsafe link'), title: z.string().max(1024).optional() }) }),
   z.strictObject({ type: z.literal("bold") }),
   z.strictObject({ type: z.literal("italic") }),
   z.strictObject({ type: z.literal("strike") }),
@@ -83,9 +89,9 @@ export const richDocumentSchema: z.ZodType<unknown> = z.lazy(() =>
         z.strictObject({ type: z.literal("columns"), attrs: z.strictObject({ columns: z.number().int().min(1).max(24) }).optional(), content: z.array(z.strictObject({ type: z.literal("column"), content: z.array(z.union([blockNodeSchema, opaqueNodeSchema])).default([]) })).default([]) }),
         z.strictObject({ type: z.literal("table"), attrs: baseNode.attrs, content: z.array(z.strictObject({
           type: z.enum(["tableHeaderRow", "tableRow"]),
-          content: z.array(z.strictObject({ type: z.literal("tableCell"), attrs: z.strictObject({ width: z.number().positive().max(100000).optional() }).optional(), content: z.array(z.union([blockNodeSchema, opaqueNodeSchema])).default([]) })).min(1).max(100)
+          content: z.array(z.strictObject({ type: z.literal("tableCell"), attrs: z.strictObject({ width: z.number().positive().max(100000).optional(), header: z.boolean().optional(), colspan: z.number().int().min(1).max(100).optional(), rowspan: z.number().int().min(1).max(1000).optional(), colwidth: z.array(z.number().int().positive().max(100000)).max(100).optional() }).optional(), content: z.array(z.union([blockNodeSchema, opaqueNodeSchema])).default([]) })).min(1).max(100)
         })).min(1).max(1000) }),
-        z.strictObject({ type: z.literal("details"), attrs: z.strictObject({ open: z.boolean().optional() }).optional(), content: z.array(z.lazy(() => z.union([z.strictObject({ type: z.literal("detailsSummary"), content: z.array(inlineContentSchema).default([]) }), z.strictObject({ type: z.literal("detailsContent"), content: z.array(z.union([blockNodeSchema, opaqueNodeSchema])).default([]) })]))).default([]) }),
+        z.strictObject({ type: z.literal("details"), attrs: z.strictObject({ open: z.boolean().optional() }).optional(), content: z.array(z.lazy(() => z.union([z.strictObject({ type: z.literal("detailsSummary"), attrs: z.strictObject({level:z.number().int().min(1).max(6).optional()}).optional(), content: z.array(inlineContentSchema).default([]) }), z.strictObject({ type: z.literal("detailsContent"), content: z.array(z.union([blockNodeSchema, opaqueNodeSchema])).default([]) })]))).default([]) }),
         z.strictObject({ type: z.literal("attachment"), attrs: z.strictObject({ asset: z.string().min(1).max(200), label: z.string().max(300).optional() }) }),
         z.strictObject({ type: z.literal("image"), attrs: z.strictObject({ asset: z.string().min(1).max(200), width: z.number().positive().max(100000).optional() }) }),
         opaqueNodeSchema
@@ -109,8 +115,8 @@ export type RichBlockNode =
   | { readonly type: "attachment"; readonly attrs: { readonly asset: string; readonly label?: string } }
   | { readonly type: "image"; readonly attrs: { readonly asset: string; readonly width?: number } };
 export type RichColumnNode = { readonly type: "column"; readonly content: readonly RichBlockNode[] };
-export type RichTableRow = { readonly type: "tableHeaderRow" | "tableRow"; readonly content: readonly { readonly type: "tableCell"; readonly attrs?: { readonly width?: number }; readonly content: readonly RichBlockNode[] }[] };
-export type RichDetailsPart = { readonly type: "detailsSummary"; readonly content: readonly RichInlineNode[] } | { readonly type: "detailsContent"; readonly content: readonly RichBlockNode[] };
+export type RichTableRow = { readonly type: "tableHeaderRow" | "tableRow"; readonly content: readonly { readonly type: "tableCell"; readonly attrs?: { readonly width?: number; readonly header?: boolean; readonly colspan?: number; readonly rowspan?: number; readonly colwidth?: readonly number[] }; readonly content: readonly RichBlockNode[] }[] };
+export type RichDetailsPart = { readonly type: "detailsSummary"; readonly attrs?: {readonly level?:1|2|3|4|5|6}; readonly content: readonly RichInlineNode[] } | { readonly type: "detailsContent"; readonly content: readonly RichBlockNode[] };
 export type RichMarkAttrs = z.infer<typeof markSchema>;
 
 export function parseRichDocument(value: unknown): RichDocument {
@@ -335,6 +341,9 @@ function markdownLine(node: RichInlineNode): string {
   if (part.italic) out = `*${out}*`;
   if (part.bold) out = `**${out}**`;
   if (part.strike) out = `~~${out}~~`;
+  if (node.type === 'text' && node.marks?.some(mark => mark.type === 'code')) { const fence = '`'.repeat(Math.max(1, ...(node.text.match(/`+/g) ?? []).map(run => run.length + 1))); out = `${fence} ${node.text} ${fence}`; }
+  const link = node.type === 'text' ? node.marks?.find(mark => mark.type === 'link') : undefined;
+  if (link?.type === 'link' && isSafeRichHref(link.attrs.href)) out = `[${out}](${link.attrs.href.replaceAll('(', '%28').replaceAll(')', '%29')})`;
   return out;
 }
 
@@ -345,8 +354,12 @@ function htmlInline(node: RichInlineNode): string {
   if (part.strike) out = `<s>${out}</s>`;
   if (part.bold) out = `<strong>${out}</strong>`;
   if (part.italic) out = `<em>${out}</em>`;
+  if (node.type === 'text' && node.marks?.some(mark => mark.type === 'code')) out = `<code>${out}</code>`;
+  const link = node.type === 'text' ? node.marks?.find(mark => mark.type === 'link') : undefined;
+  if (link?.type === 'link' && isSafeRichHref(link.attrs.href)) out = `<a href="${escapeHtml(link.attrs.href)}">${out}</a>`;
   return out;
 }
+function escapeHtml(value: string): string { return value.replaceAll('&', '&amp;').replaceAll('<', '&lt;').replaceAll('>', '&gt;').replaceAll('"', '&quot;'); }
 
 function markdownBlock(node: RichBlockNode | RichColumnNode, depth: number): string {
   switch (node.type) {
@@ -376,6 +389,9 @@ function depthToLevel(attrs: RichParagraphNode["attrs"]): number {
   if (style.fontSize && style.fontSize >= 28) return 1;
   if (style.fontSize && style.fontSize >= 24) return 2;
   if (style.fontSize && style.fontSize >= 20) return 3;
+  if (style.fontSize && style.fontSize >= 18) return 4;
+  if (style.fontSize && style.fontSize >= 16) return 5;
+  if (style.fontSize && style.fontSize >= 14) return 6;
   return 1;
 }
 
@@ -392,7 +408,7 @@ function htmlBlock(node: RichBlockNode | RichColumnNode, depth: number): string 
     case "columns": return `<div class="columns">${node.content.map(child => htmlBlock(child, depth)).join("")}</div>`;
     case "column": return `<div class="column">${node.content.map(child => htmlBlock(child, depth + 1)).join("")}</div>`;
     case "table": return `<table>${node.content.map(row =>
-      `<tr>${row.content.map(cell => `<t${row.type === "tableHeaderRow" ? "h" : "d"}>${cell.content.map(c => htmlBlock(c, depth + 1)).join("")}</t${row.type === "tableHeaderRow" ? "h" : "d"}>`).join("")}</tr>`
+      `<tr>${row.content.map(cell => {const tag=row.type==='tableHeaderRow'||cell.attrs?.header?'th':'td';const span=`${cell.attrs?.colspan?` colspan="${cell.attrs.colspan}"`:''}${cell.attrs?.rowspan?` rowspan="${cell.attrs.rowspan}"`:''}`;return `<${tag}${span}>${cell.content.map(c => htmlBlock(c,depth+1)).join('')}</${tag}>`;}).join("")}</tr>`
     ).join("")}</table>`;
     case "details": return `<details>${node.content.map(part =>
       part.type === "detailsSummary" ? `<summary>${part.content.map(htmlInline).join("")}</summary>` : part.content.map(c => htmlBlock(c, depth)).join("")
@@ -450,3 +466,52 @@ export function plainTextToDocument(text: string): RichDocument {
   });
   return { type: "doc", schema: 1, content };
 }
+
+// Pure adapters: canonical graph data is never mutated by editor projections.
+type Json = Record<string, unknown>;
+const object = (v: unknown): v is Json => v !== null && typeof v === 'object' && !Array.isArray(v);
+const editorContainerTypes=new Set(['tableHeader','bulletList','orderedList','listItem','blockquote','codeBlock','horizontalRule']);
+export const headingFontSizes = [28, 24, 20, 18, 16, 14] as const;
+export function richHeadingLevel(fontSize: unknown): number { return typeof fontSize === 'number' ? Math.max(1, headingFontSizes.findIndex(size => fontSize >= size) + 1) : 1; }
+function canonical(v: unknown): unknown {
+  if (!object(v)) return v;
+  if(!KNOWN_NODE_TYPES.has(String(v.type))&&!editorContainerTypes.has(String(v.type)))return v;
+  const out: Json = {...v};
+  if (Array.isArray(v.content)) out.content = v.content.map(canonical);
+  if (v.type === 'doc') out.schema = typeof v.schema === 'number' ? v.schema : 1;
+  if (v.type === 'heading' && object(v.attrs) && typeof v.attrs.level === 'number') {
+    const {level,...attrs}=v.attrs;out.attrs={...attrs,style:{...(object(attrs.style)?attrs.style:{}),fontSize:object(attrs.style)&&typeof attrs.style.fontSize==='number'?attrs.style.fontSize:headingFontSizes[Math.max(0,Math.min(5,level-1))]}};
+  }
+  if (Array.isArray(v.marks)) out.marks=v.marks.map(mark=>{
+    if (!object(mark)||mark.type!=='link'||!object(mark.attrs)) return mark;
+    return {type:'link',attrs:{href:mark.attrs.href,...(typeof mark.attrs.title==='string'?{title:mark.attrs.title}:{})}};
+  });
+  if (v.type === 'table' && Array.isArray(v.content)) out.content=v.content.map(row=>{
+    if(!object(row)||!Array.isArray(row.content))return canonical(row);
+    const allHeader=row.type==='tableHeaderRow'||row.content.every(cell=>object(cell)&&(cell.type==='tableHeader'||object(cell.attrs)&&cell.attrs.header===true));
+    return {type:allHeader?'tableHeaderRow':'tableRow',content:row.content.map(cell=>{
+      if(!object(cell))return cell;const attrs=object(cell.attrs)?cell.attrs:{},next:Json={};
+      if(typeof attrs.width==='number')next.width=attrs.width;
+      if(!allHeader&&(cell.type==='tableHeader'||attrs.header===true))next.header=true;
+      if(typeof attrs.colspan==='number'&&attrs.colspan!==1)next.colspan=attrs.colspan;
+      if(typeof attrs.rowspan==='number'&&attrs.rowspan!==1)next.rowspan=attrs.rowspan;
+      if(Array.isArray(attrs.colwidth)&&!(attrs.colwidth.length===1&&attrs.colwidth[0]===attrs.width))next.colwidth=attrs.colwidth;
+      return {type:'tableCell',...(Object.keys(next).length?{attrs:next}:{}),content:Array.isArray(cell.content)?cell.content.map(canonical):[]};
+    })};
+  });
+  return out;
+}
+export function editorDocumentToCanonical(v: unknown): unknown { return canonical(v); }
+function native(v: unknown): unknown {
+  if(!object(v))return v;if(!KNOWN_NODE_TYPES.has(String(v.type))&&!editorContainerTypes.has(String(v.type)))return v;const out:Json={...v};if(Array.isArray(v.content))out.content=v.content.map(native);
+  if(v.type==='doc')delete out.schema;
+  if(v.type==='heading'&&object(v.attrs)){const attrs=v.attrs;out.attrs={...attrs,level:richHeadingLevel(object(attrs.style)?attrs.style.fontSize:undefined)};}
+  if(v.type==='table'&&Array.isArray(v.content))out.content=v.content.map(row=>{
+    if(!object(row)||!Array.isArray(row.content))return native(row);
+    return {type:'tableRow',content:row.content.map(cell=>{
+      if(!object(cell))return cell;const attrs=object(cell.attrs)?cell.attrs:{};
+      return {type:row.type==='tableHeaderRow'||attrs.header===true?'tableHeader':'tableCell',attrs:{colspan:attrs.colspan??1,rowspan:attrs.rowspan??1,colwidth:attrs.colwidth??(typeof attrs.width==='number'?[attrs.width]:null),...(typeof attrs.width==='number'?{width:attrs.width}:{})},content:Array.isArray(cell.content)?cell.content.map(native):[]};
+    })};
+  });return out;
+}
+export function canonicalDocumentToEditor(v: unknown): unknown { return native(v); }

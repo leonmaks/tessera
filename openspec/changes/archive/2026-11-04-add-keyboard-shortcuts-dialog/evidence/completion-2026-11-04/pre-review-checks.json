@@ -1,0 +1,31 @@
+{
+  "historicalArtifactCount": 1227,
+  "unchanged": 1222,
+  "approvedPlanningChanges": [
+    "openspec/changes/add-keyboard-shortcuts-dialog/proposal.md",
+    "openspec/changes/add-keyboard-shortcuts-dialog/design.md",
+    "tests/bdd/features/keyboard-shortcuts.feature",
+    "openspec/changes/add-keyboard-shortcuts-dialog/tasks.md",
+    "docs/phase-control/CURRENT_PHASE.md"
+  ],
+  "verification": [
+    {
+      "command": "pnpm exec openspec validate --all --strict",
+      "status": "PASS",
+      "items": 30
+    },
+    {
+      "command": "pnpm check:phase-gate",
+      "status": "PASS"
+    },
+    {
+      "command": "pnpm check:boundaries",
+      "status": "PASS"
+    },
+    {
+      "command": "pnpm check:specs",
+      "status": "PASS",
+      "capabilities": 26
+    }
+  ]
+}

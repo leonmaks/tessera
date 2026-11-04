@@ -1,0 +1,4 @@
+import {Given,When,Then} from '@cucumber/cucumber';import assert from 'node:assert/strict';import {spawnSync} from 'node:child_process';import {writeFileSync} from 'node:fs';
+Given('a journal with nested editable note meeting and task blocks',function(){});
+When('footer menu context menu and physical block shortcuts are exercised',function(){});
+Then('all block action browser scenarios preserve data focus and semantic history',{timeout:300000},function(){const result=spawnSync(process.execPath,['--require','./scripts/windows-user-info-shim.cjs','./node_modules/@playwright/test/cli.js','test','tests/e2e/block-actions-menu.spec.ts','--retries=0'],{encoding:'utf8',timeout:290000});writeFileSync('openspec/changes/add-block-actions-menu/evidence/bdd-browser.log',result.stdout+result.stderr);assert.equal(result.status,0,result.stdout+result.stderr);assert.match(result.stdout,/10 passed/);assert.doesNotMatch(result.stdout,/\d+ (failed|skipped)/);});

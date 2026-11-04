@@ -1,0 +1,37 @@
+{
+  "reviewSession": "/root/rich_paste_pre",
+  "reviewerContext": "fresh-read-only",
+  "checks": [
+    {
+      "command": "pnpm check:phase-gate",
+      "status": "PASS",
+      "exitCode": 0,
+      "log": "openspec/changes/preserve-rich-article-paste/evidence/pre-review-audit.log"
+    },
+    {
+      "command": "pnpm check:boundaries",
+      "status": "PASS",
+      "exitCode": 0,
+      "log": "openspec/changes/preserve-rich-article-paste/evidence/pre-review-boundaries.log"
+    },
+    {
+      "command": "git -c core.fsmonitor=false -c core.longpaths=true -c core.whitespace=cr-at-eol diff --check",
+      "status": "PASS",
+      "exitCode": 0,
+      "log": "openspec/changes/preserve-rich-article-paste/evidence/pre-review-whitespace.log"
+    },
+    {
+      "command": "pnpm exec openspec validate --all --strict",
+      "status": "PASS",
+      "exitCode": 0,
+      "log": "openspec/changes/preserve-rich-article-paste/evidence/pre-review-strict.log"
+    },
+    {
+      "command": "node openspec/changes/preserve-rich-article-paste/evidence/pre-review-integrity.mjs",
+      "status": "PASS",
+      "exitCode": 0,
+      "log": "openspec/changes/preserve-rich-article-paste/evidence/pre-review-integrity.json"
+    }
+  ],
+  "findings": []
+}

@@ -1,0 +1,42 @@
+(!) Your Vite config uses features that are unsupported by `configLoader: 'native'`, which is planned to become the default in a future major version of Vite:
+  - import "./scripts/editor-host" without a file extension (../../vite.config.ts:3:28). Add the file extension
+Set `VITE_CONFIG_NATIVE_IGNORE_WARNING=true` to suppress this warning.
+
+Running 1 test using 1 worker
+
+(node:36812) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+(Use `node --trace-warnings ...` to show where the warning was created)
+  x  1 tests\e2e\block-actions-menu.spec.ts:1:55 › BA07 physical codes ignore localized characters and old structural bindings are retired (8.3s)
+
+
+  1) tests\e2e\block-actions-menu.spec.ts:1:55 › BA07 physical codes ignore localized characters and old structural bindings are retired 
+
+    Error: expect(received).toBe(expected) // Object.is equality
+
+    Expected: 4
+    Received: 3
+
+    Call Log:
+    - Timeout 5000ms exceeded while waiting on the predicate
+
+      47 | test('BA07 physical codes ignore localized characters and old structural bindings are retired',async({page})=>{
+      48 |  const{d,c}=await seed(page);await expect(trigger(page,c)).toBeEnabled();const projection=await holdRequest(page,p=>p.kind==='query'&&String(p.name).startsWith('workspace.'));
+    > 49 |  try{await activate(page,c);await page.keyboard.press('End');await page.keyboard.insertText(' — English и русский');await awaitSaved(page);await expect.poll(projection.entered).toBe(true);const before=await d.snapshot();await page.evaluate(()=>document.activeElement?.dispatchEvent(new KeyboardEvent('keydown',{key:'任意',code:'ArrowDown',altKey:true,shiftKey:true,bubbles:true,cancelable:true})));await expect.poll(async()=>(await d.snapshot()).blocks.length).toBe(before.blocks.length+1);await finishNew(page,'По физическому коду');}finally{await projection.dispose();}
+         |                                                                                                                                                                                                                                                                                                                                                                                                                                                                            ^
+      50 |  await activate(page,c);const stable=await d.snapshot();await page.keyboard.press('Control+Shift+ArrowDown');await page.keyboard.press('Control+Tab');expect(await d.snapshot()).toEqual(stable);
+      51 | });
+      52 | test('BA08 metadata dialog IME repeats and plain text retain native behavior',async({page})=>{
+        at E:\dev\codex\tessera_2\tests\e2e\block-actions-menu.spec.ts:49:460
+
+    Error Context: openspec\changes\add-block-actions-menu\evidence\test-temp\focus\block-actions-menu-BA07-ph-8bd3f-ctural-bindings-are-retired\error-context.md
+
+    attachment #2: trace (application/zip) ─────────────────────────────────────────────────────────
+    openspec\changes\add-block-actions-menu\evidence\test-temp\focus\block-actions-menu-BA07-ph-8bd3f-ctural-bindings-are-retired\trace.zip
+    Usage:
+
+        npx playwright show-trace openspec\changes\add-block-actions-menu\evidence\test-temp\focus\block-actions-menu-BA07-ph-8bd3f-ctural-bindings-are-retired\trace.zip
+
+    ────────────────────────────────────────────────────────────────────────────────────────────────
+
+  1 failed
+    tests\e2e\block-actions-menu.spec.ts:1:55 › BA07 physical codes ignore localized characters and old structural bindings are retired 

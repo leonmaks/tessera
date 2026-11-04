@@ -2,10 +2,10 @@ import { expect, test, type Page } from '@playwright/test';
 import { awaitSaved } from '../support/save-state.js';
 
 // add-block-structure-keys: пять структурных клавиатурных операций прохода редактирования.
-// Ctrl+Shift+Down вставляет блок ниже (первым вложенным у блока с детьми), Ctrl+Shift+Up — выше,
+// Alt+Shift+Down вставляет блок ниже (первым вложенным у блока с детьми), Alt+Shift+Up — выше,
 // обе ставят фокус и каретку на новый блок; Escape в пустом блоке без детей снимает фокус и
 // удаляет его (обратимо undo), при открытом меню закрывает только меню, непустой блок не трогает;
-// Ctrl+Tab вкладывает блок последним ребёнком предыдущего сиблинга, Ctrl+Shift+Tab поднимает его
+// Alt+Right вкладывает блок последним ребёнком предыдущего сиблинга, Alt+Left поднимает его
 // после бывшего родителя, у границ обе пары — no-op. Раскладконезависимость — по физическим кодам.
 
 interface RowSnapshot { uuid: string; depth: number; text: string }
@@ -60,12 +60,12 @@ async function nestUnderPrevious(page: Page, text: string): Promise<void> {
   await awaitSaved(page);
 }
 
-test('structure keys: Ctrl+Shift+Down creates the next sibling below and takes focus', async ({ page }) => {
+test('structure keys: Alt+Shift+Down creates the next sibling below and takes focus', async ({ page }) => {
   await createPageWithBlocks(page, ['Альфа', 'Бета']);
   const before = await rows(page);
   await openPass(page, 'Альфа');
 
-  await page.keyboard.press('Control+Shift+ArrowDown');
+  await page.keyboard.press('Alt+Shift+ArrowDown');
   // Команда едет через очередь задач приложения: структура читается поллингом, а не одним
   // мгновенным снимком — редактор предыдущего прохода ещё видим, пока ответ не вернулся.
   await expect.poll(async () => (await rows(page)).length, 'вставился ровно один блок').toBe(before.length + 1);
@@ -87,32 +87,34 @@ test('structure keys: Ctrl+Shift+Down creates the next sibling below and takes f
   expect(caret, 'каретка в начале нового блока').toBe(0);
 });
 
-test('structure keys: Ctrl+Shift+Down becomes the first nested block above the existing child', async ({ page }) => {
+test('structure keys: Alt+Shift+Down creates a sibling after the complete existing subtree', async ({ page }) => {
   await createPageWithBlocks(page, ['Альфа', 'Гамма']);
   await nestUnderPrevious(page, 'Гамма');
   const before = await rows(page);
   expect(before[1]!.depth, 'подготовка: Гамма вложена в Альфу').toBe(1);
   await openPass(page, 'Альфа');
 
-  await page.keyboard.press('Control+Shift+ArrowDown');
+  await page.keyboard.press('Alt+Shift+ArrowDown');
   await expect.poll(async () => (await rows(page)).length, 'вставился ровно один блок').toBe(before.length + 1);
   await expect(page.locator('.rich-block[contenteditable="true"]')).toBeVisible();
 
   const after = await rows(page);
-  expect(after[1]!.uuid, 'новый блок — первый вложенный Альфы').not.toBe(before[0]!.uuid);
-  expect(after[1]!.uuid).not.toBe(before[1]!.uuid);
-  expect(after[1]!.depth, 'новый блок на уровне детей Альфы').toBe(1);
-  expect(after[1]!.text, 'новый блок пуст').toBe('');
-  expect(after[2]!.uuid, 'Гамма отодвинулась ниже нового блока').toBe(before[1]!.uuid);
-  expect(await focusedIn(page), 'фокус на новом блоке').toBe(after[1]!.uuid);
+  expect(after[1]!.uuid, 'существующий потомок остаётся в прежней ветке').toBe(before[1]!.uuid);
+  expect(after[1]!.depth).toBe(1);
+  expect(after[1]!.text).toBe('Гамма');
+  expect(after[2]!.uuid, 'новый блок следует после всей ветки').not.toBe(before[0]!.uuid);
+  expect(after[2]!.uuid).not.toBe(before[1]!.uuid);
+  expect(after[2]!.depth).toBe(0);
+  expect(after[2]!.text, 'новый блок пуст').toBe('');
+  expect(await focusedIn(page), 'фокус на новом блоке').toBe(after[2]!.uuid);
 });
 
-test('structure keys: Ctrl+Shift+Up creates the block above and takes focus', async ({ page }) => {
+test('structure keys: Alt+Shift+Up creates the block above and takes focus', async ({ page }) => {
   await createPageWithBlocks(page, ['Альфа', 'Бета']);
   const before = await rows(page);
   await openPass(page, 'Альфа');
 
-  await page.keyboard.press('Control+Shift+ArrowUp');
+  await page.keyboard.press('Alt+Shift+ArrowUp');
   await expect.poll(async () => (await rows(page)).length, 'вставился ровно один блок').toBe(before.length + 1);
   await expect(page.locator('.rich-block[contenteditable="true"]')).toBeVisible();
 
@@ -125,7 +127,7 @@ test('structure keys: Ctrl+Shift+Up creates the block above and takes focus', as
   expect(await focusedIn(page), 'фокус на новом блоке').toBe(after[0]!.uuid);
 });
 
-test('structure keys: a collapsed parent is expanded so the new first child is visible', async ({ page }) => {
+test('structure keys: a collapsed parent stays collapsed while its new sibling is visible', async ({ page }) => {
   await createPageWithBlocks(page, ['Альфа', 'Гамма']);
   await nestUnderPrevious(page, 'Гамма');
   const parentRow = page.locator('[data-testid="block-row"]', { has: page.locator('[data-block]:has-text("Альфа")') }).first();
@@ -133,14 +135,18 @@ test('structure keys: a collapsed parent is expanded so the new first child is v
   await expect(page.locator('.child-count'), 'подготовка: дети свёрнуты за счётчиком').toBeVisible();
   await openPass(page, 'Альфа');
 
-  await page.keyboard.press('Control+Shift+ArrowDown');
-  await expect.poll(async () => (await rows(page)).length, 'новый первый ребёнок видим').toBe(3);
-  await expect(page.locator('.child-count'), 'свёрнутых детей не осталось — предок раскрыт').toHaveCount(0);
+  await page.keyboard.press('Alt+Shift+ArrowDown');
+  await expect.poll(async () => (await rows(page)).length, 'видны родитель и новый сосед').toBe(2);
+  await expect(page.locator('.child-count'), 'потомки остаются свёрнутыми').toHaveCount(1);
 
   const after = await rows(page);
-  expect(after[1]!.depth).toBe(1);
+  expect(after[1]!.depth).toBe(0);
   expect(after[1]!.text, 'новый блок пуст').toBe('');
-  expect(after[2]!.text).toBe('Гамма');
+  await parentRow.locator('.fold').click();
+  const expanded = await rows(page);
+  expect(expanded[1]!.text).toBe('Гамма');
+  expect(expanded[1]!.depth).toBe(1);
+  expect(expanded[2]!.uuid).toBe(after[1]!.uuid);
 });
 
 test('structure keys: the insertion keys ignore the character layer', async ({ page }) => {
@@ -152,7 +158,7 @@ test('structure keys: the insertion keys ignore the character layer', async ({ p
   await page.evaluate(() => {
     const surface = document.querySelector('.rich-block[contenteditable="true"]');
     if (!surface) throw new Error('нет редактируемой поверхности');
-    surface.dispatchEvent(new KeyboardEvent('keydown', { key: 'Стрелка вниз', code: 'ArrowDown', ctrlKey: true, shiftKey: true, bubbles: true, cancelable: true }));
+    surface.dispatchEvent(new KeyboardEvent('keydown', { key: 'Стрелка вниз', code: 'ArrowDown', altKey: true, shiftKey: true, bubbles: true, cancelable: true }));
   });
   await expect.poll(async () => (await rows(page)).length, 'вставка произошла и по физическому коду').toBe(2);
   await expect(page.locator('.rich-block[contenteditable="true"]')).toBeVisible();
@@ -218,7 +224,7 @@ test('structure keys: Escape leaves a non-empty block intact', async ({ page }) 
   expect(after.find(entry => entry.text === 'Альфа')?.text, 'содержание блока сохранено').toBe('Альфа');
 });
 
-test('structure keys: Ctrl+Tab nests the block under its previous sibling and keeps the surface', async ({ page }) => {
+test('structure keys: Alt+Right nests the block under its previous sibling and keeps the surface', async ({ page }) => {
   await createPageWithBlocks(page, ['Альфа', 'Бета']);
   await openPass(page, 'Бета');
   await page.keyboard.press('End');
@@ -232,7 +238,7 @@ test('structure keys: Ctrl+Tab nests the block under its previous sibling and ke
     (surface as unknown as Record<string, unknown>).__surfacePin = 42;
   });
 
-  await page.keyboard.press('Control+Tab');
+  await page.keyboard.press('Alt+ArrowRight');
   await expect.poll(async () => (await rows(page))[1]!.depth, 'Бета стала ребёнком предыдущего сиблинга').toBe(1);
   await expect(page.locator('.rich-block[contenteditable="true"]')).toBeVisible();
 
@@ -252,14 +258,14 @@ test('structure keys: Ctrl+Tab nests the block under its previous sibling and ke
   expect(caretAfter, 'каретка не сдвинулась').toEqual(caretBefore);
 });
 
-test('structure keys: Ctrl+Shift+Tab raises the block after its former parent', async ({ page }) => {
+test('structure keys: Alt+Left raises the block after its former parent', async ({ page }) => {
   await createPageWithBlocks(page, ['Альфа', 'Бета', 'Дельта']);
   await nestUnderPrevious(page, 'Бета');
   const before = await rows(page);
   expect(before[1]!.depth, 'подготовка: Бета вложена в Альфу').toBe(1);
   await openPass(page, 'Бета');
 
-  await page.keyboard.press('Control+Shift+Tab');
+  await page.keyboard.press('Alt+ArrowLeft');
   await expect.poll(async () => (await rows(page))[1]!.depth, 'Бета вышла на верхний уровень сразу после бывшего родителя').toBe(0);
   await expect(page.locator('.rich-block[contenteditable="true"]')).toBeVisible();
 
@@ -269,12 +275,12 @@ test('structure keys: Ctrl+Shift+Tab raises the block after its former parent', 
   expect(await focusedIn(page), 'проход остаётся на перемещённом блоке').toBe(after[1]!.uuid);
 });
 
-test('structure keys: Ctrl+Tab on the block without a previous sibling changes nothing', async ({ page }) => {
+test('structure keys: Alt+Right on the block without a previous sibling changes nothing', async ({ page }) => {
   await createPageWithBlocks(page, ['Альфа', 'Бета']);
   const before = await rows(page);
   await openPass(page, 'Альфа');
 
-  await page.keyboard.press('Control+Tab');
+  await page.keyboard.press('Alt+ArrowRight');
   await expect(page.locator('.rich-block[contenteditable="true"]'), 'проход не прерван').toBeVisible();
 
   const after = await rows(page);
@@ -282,12 +288,12 @@ test('structure keys: Ctrl+Tab on the block without a previous sibling changes n
   expect(await focusedIn(page), 'проход остаётся на блоке').toBe(before[0]!.uuid);
 });
 
-test('structure keys: Ctrl+Shift+Tab on a top-level block changes nothing', async ({ page }) => {
+test('structure keys: Alt+Left on a top-level block changes nothing', async ({ page }) => {
   await createPageWithBlocks(page, ['Альфа', 'Бета']);
   const before = await rows(page);
   await openPass(page, 'Бета');
 
-  await page.keyboard.press('Control+Shift+Tab');
+  await page.keyboard.press('Alt+ArrowLeft');
   await expect(page.locator('.rich-block[contenteditable="true"]'), 'проход не прерван').toBeVisible();
 
   const after = await rows(page);

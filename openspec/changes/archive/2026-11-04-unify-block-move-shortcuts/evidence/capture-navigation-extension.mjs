@@ -1,0 +1,14 @@
+import {execFileSync} from 'node:child_process';import {readFileSync,writeFileSync,copyFileSync,mkdirSync} from 'node:fs';import {dirname} from 'node:path';import {createHash} from 'node:crypto';
+const root='openspec/changes/unify-block-move-shortcuts',e=root+'/evidence',control='docs/phase-control/CURRENT_PHASE.md';
+const sha=p=>createHash('sha256').update(readFileSync(p)).digest('hex');
+const previous=JSON.parse(readFileSync(e+'/pre-implementation-gate.json','utf8'));
+const bad=Object.entries(previous.reviewedArtifacts).filter(([p,h])=>sha(p)!==h);if(bad.length)throw Error('Historical PRE drift: '+JSON.stringify(bad));
+const mutable=['apps/web/src/block-actions.ts','apps/web/src/main.tsx','tests/unit/block-actions.test.ts','tests/e2e/block-actions-menu.spec.ts','tests/e2e/block-structure-keys.spec.ts','tests/e2e/editor-menu.spec.ts','tests/unit/block-reorder-actions.test.ts'];
+const frozen={};for(const p of [control,root+'/proposal.md',root+'/design.md',root+'/tasks.md',root+'/specs/editor-ui/spec.md',...['pre-implementation-gate.json','pre-review.md','pre-review-checks.json','pre-snapshot-manifest.json','phase-pre.log','focused.log','browser-first.log'].map(p=>e+'/'+p)]){const q=e+'/horizontal-checkpoint/'+p;mkdirSync(dirname(q),{recursive:true});copyFileSync(p,q);frozen[p]={snapshot:q,sha256:sha(q)};}
+const overlays={};for(const p of [control,...mutable]){const q=e+'/navigation-overlays/'+p;mkdirSync(dirname(q),{recursive:true});copyFileSync(p,q);overlays[p]={snapshot:q,sha256:sha(q)};}
+const git=args=>execFileSync('git',['-c','core.fsmonitor=false','-c','core.longpaths=true',...args],{encoding:'utf8'});
+const paths=[...new Set([git(['diff','--name-only','-z']),git(['diff','--cached','--name-only','-z']),git(['ls-files','--others','--exclude-standard','-z'])].flatMap(s=>s.split('\0').filter(Boolean)))].filter(p=>!p.startsWith(root+'/'));
+const readonly=Object.fromEntries(paths.filter(p=>p!==control&&!mutable.includes(p)).sort().map(p=>[p,sha(p)]));
+writeFileSync(e+'/navigation-readonly-manifest.json',JSON.stringify(readonly,null,2));
+writeFileSync(e+'/navigation-extension-manifest.json',JSON.stringify({frozenHistoricalPreCount:Object.keys(previous.reviewedArtifacts).length,frozen,overlays,additionalMutableException:{path:'tests/unit/block-reorder-actions.test.ts',originalSha256:JSON.parse(readFileSync(e+'/inherited-readonly-manifest.json','utf8'))['tests/unit/block-reorder-actions.test.ts'],allowedChange:"Only expect(resolveBlockShortcut(key('ArrowRight'))).toBeUndefined() becomes toBe('indent') under explicit operator keymap; all guards/assertions remain."}},null,2));
+console.log(`Preserved historical PRE${Object.keys(previous.reviewedArtifacts).length}hashes, ${Object.keys(frozen).length}checkpoint snapshots, ${Object.keys(overlays).length}extension overlays and ${Object.keys(readonly).length}read-only hashes.`);

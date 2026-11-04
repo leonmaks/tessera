@@ -1,0 +1,63 @@
+{
+  "changeName": "add-block-reorder-actions",
+  "changeDir": "E:\\dev\\codex\\tessera_2\\openspec\\changes\\add-block-reorder-actions",
+  "schemaName": "spec-driven",
+  "contextFiles": {
+    "proposal": [
+      "E:\\dev\\codex\\tessera_2\\openspec\\changes\\add-block-reorder-actions\\proposal.md"
+    ],
+    "specs": [
+      "E:\\dev\\codex\\tessera_2\\openspec\\changes\\add-block-reorder-actions\\specs\\editor-ui\\spec.md"
+    ],
+    "design": [
+      "E:\\dev\\codex\\tessera_2\\openspec\\changes\\add-block-reorder-actions\\design.md"
+    ],
+    "tasks": [
+      "E:\\dev\\codex\\tessera_2\\openspec\\changes\\add-block-reorder-actions\\tasks.md"
+    ]
+  },
+  "progress": {
+    "total": 5,
+    "complete": 5,
+    "remaining": 0
+  },
+  "tasks": [
+    {
+      "id": "1",
+      "description": "1.1 Freeze inherited overlay, SDD/BDD/TDD, strict validation, fresh PRE PASS and actual phase:pre.",
+      "done": true
+    },
+    {
+      "id": "2",
+      "description": "2.1 Record genuine failing unit/property/browser checks before source changes.",
+      "done": true
+    },
+    {
+      "id": "3",
+      "description": "2.2 Implement two semantic sibling reorder menu commands and exact physical shortcuts, pass focused checks, migrate only explicit counts/capabilities.",
+      "done": true
+    },
+    {
+      "id": "4",
+      "description": "3.1 Pass affected browser integration, isolated BDD, verify, unchanged parity, strict validation, build/offline desktop visual checks and inherited read-only audit.",
+      "done": true
+    },
+    {
+      "id": "5",
+      "description": "3.2 OpenSpec Verify, fresh POST PASS, actual phase:post and final safe audit; archive/next phase disabled.",
+      "done": true
+    }
+  ],
+  "taskTrackingConfigured": true,
+  "state": "all_done",
+  "instruction": "All tasks are complete! This change is ready to be archived.\nConsider running tests and reviewing the changes before archiving.",
+  "context": "Product: TypeScript behavioral reimplementation of current Logseq DB-first behavior.\nLanguage: specifications and design notes may be written in Russian; identifiers and source code use English.\nRuntime: Node.js >=22.20.0, TypeScript 5.9 strict ESM, pnpm.\nArchitecture: the graph worker is the sole mutable graph authority. UI/CLI/plugins/sync use semantic commands.\nPersistence: SQLite is authoritative local persistence; search/client-op stores are rebuildable.\nIdentity: UUID is public identity; numeric SQLite ids are internal.\nUI: React renderer consumes immutable snapshots and revision-aware render deltas.\nTesting: Gherkin/Cucumber for BDD, Vitest for TDD, fast-check for invariants, Playwright for UI, differential tests against a pinned Logseq baseline.\nCompatibility: preserve observable Logseq behavior, query semantics, import/export semantics, plugin-facing contracts, and sync ordering. Do not transliterate upstream source.\nLegal/clean-room: source may be studied to specify behavior, but implementation must be independently authored.\n",
+  "operationGuidance": [
+    "Never bypass a failing compatibility test with a hardcoded fixture-only path.",
+    "Run the narrowest tests after each red/green cycle, then run pnpm verify before completion."
+  ],
+  "root": {
+    "path": "E:\\dev\\codex\\tessera_2",
+    "source": "nearest"
+  }
+}

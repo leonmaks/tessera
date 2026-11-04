@@ -1,0 +1,46 @@
+(!) Your Vite config uses features that are unsupported by `configLoader: 'native'`, which is planned to become the default in a future major version of Vite:
+  - import "./scripts/editor-host" without a file extension (../../vite.config.ts:3:28). Add the file extension
+Set `VITE_CONFIG_NATIVE_IGNORE_WARNING=true` to suppress this warning.
+
+Running 1 test using 1 worker
+
+(node:35976) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+(Use `node --trace-warnings ...` to show where the warning was created)
+  x  1 tests\e2e\block-actions-menu.spec.ts:1:55 › BA09 menu keyboard single-open Escape and narrow zoom positioning (11.1s)
+
+
+  1) tests\e2e\block-actions-menu.spec.ts:1:55 › BA09 menu keyboard single-open Escape and narrow zoom positioning 
+
+    Error: expect(locator).toBeVisible() failed
+
+    Locator: getByRole('menu', { name: 'Действия блока', exact: true })
+    Expected: visible
+    Timeout: 5000ms
+    Error: element(s) not found
+
+    Call log:
+      - Expect "toBeVisible" getByRole('menu', { name: 'Действия блока', exact: true }) with timeout 5000ms
+      - waiting for getByRole('menu', { name: 'Действия блока', exact: true })
+
+
+      57 |  const{d,a,b,c}=await seed(page);await activate(page,c);const before=await d.snapshot();await page.keyboard.press('Shift+F10');await expect(menu(page).getByRole('menuitem').first()).toBeFocused();await page.keyboard.press('End');await expect(item(page,'Отменить действие')).toBeFocused();await page.keyboard.press('Home');await expect(menu(page).getByRole('menuitem').first()).toBeFocused();await page.keyboard.press('Escape');await expect(row(page,c).locator('[contenteditable=true]')).toBeFocused();
+      58 |  await trigger(page,c).click();await trigger(page,a).click();await expect(menu(page)).toHaveCount(1);expect(await d.snapshot()).toEqual(before);await page.keyboard.press('Escape');await activate(page,c);await trigger(page,c).click();await item(page,'Отменить действие').click();await expect(row(page,c).locator('[contenteditable=true]')).toBeFocused();await page.setViewportSize({width:320,height:740});await page.evaluate(()=>{document.documentElement.style.zoom='1.4';});await trigger(page,c).click();const box=(await menu(page).boundingBox())!;expect(box.x).toBeGreaterThanOrEqual(0);expect(box.x+box.width).toBeLessThanOrEqual(321);expect(box.y+box.height).toBeLessThanOrEqual(741);await expect(item(page,'Удалить текущий блок')).toBeVisible();
+    > 59 |  await page.keyboard.press('Escape');await activate(page,a);await page.keyboard.press('End');await page.keyboard.insertText('\n'+Array.from({length:10},(_,i)=>`Строка ${i}`).join('\n'));await awaitSaved(page);await row(page,a).locator('[contenteditable=true]').evaluate(el=>Reflect.set(el,'crossMenuPin',42));const stable=await d.snapshot();await trigger(page,b).click();await expect(menu(page)).toBeVisible();expect(await row(page,a).locator('[contenteditable=true]').evaluate(el=>Reflect.get(el,'crossMenuPin'))).toBe(42);expect(await d.snapshot()).toEqual(stable);await page.keyboard.press('Escape');await expect(row(page,a).locator('[contenteditable=true]')).toBeFocused();
+         |                                                                                                                                                                                                                                                                                                                                                                                                             ^
+      60 | });
+      61 | test('BA10 rejected action stays retryable without losing pending rich text',async({page})=>{
+      62 |  const{d,c}=await seed(page);await activate(page,c);await page.keyboard.press('End');await page.keyboard.insertText(' — не потерять');let reject=true;await page.route('**/local/editor',async route=>{const p=route.request().postDataJSON();if(reject&&p?.command?.kind==='block.insert'){reject=false;await route.fulfill({status:409,contentType:'application/json',body:JSON.stringify({error:'STALE: повторите действие'})});}else await route.continue();});
+        at E:\dev\codex\tessera_2\tests\e2e\block-actions-menu.spec.ts:59:397
+
+    Error Context: openspec\changes\add-block-actions-menu\evidence\test-temp\focus\block-actions-menu-BA09-me-44607-and-narrow-zoom-positioning\error-context.md
+
+    attachment #2: trace (application/zip) ─────────────────────────────────────────────────────────
+    openspec\changes\add-block-actions-menu\evidence\test-temp\focus\block-actions-menu-BA09-me-44607-and-narrow-zoom-positioning\trace.zip
+    Usage:
+
+        npx playwright show-trace openspec\changes\add-block-actions-menu\evidence\test-temp\focus\block-actions-menu-BA09-me-44607-and-narrow-zoom-positioning\trace.zip
+
+    ────────────────────────────────────────────────────────────────────────────────────────────────
+
+  1 failed
+    tests\e2e\block-actions-menu.spec.ts:1:55 › BA09 menu keyboard single-open Escape and narrow zoom positioning 

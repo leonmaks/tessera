@@ -1,0 +1,13 @@
+$ node --require ./scripts/windows-user-info-shim.cjs ./node_modules/vitest/vitest.mjs run tests/unit/block-actions.test.ts tests/unit/block-actions-menu.test.tsx tests/property/block-actions.test.ts --maxWorkers=1
+
+ RUN  v5.0.4 E:/dev/codex/tessera_2
+
+
+ Test Files  3 passed (3)
+      Tests  7 passed (7)
+   Start at  17:34:22
+   Duration  1.30s (import 52%, transform 25%, tests 19%, worker 4%)
+
+    Isolate  3 workers spawned · ~227ms startup each (spawn + environment, per file)
+             at least ~454ms faster with isolate: false — reuses workers across files instead of one per file
+

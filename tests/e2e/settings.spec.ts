@@ -1,5 +1,6 @@
 import { expect, test } from '@playwright/test';
 import type { APIRequestContext } from '@playwright/test';
+import { ProjectJournalDriver } from '../support/project-journal-ui.js';
 
 // Red baseline for add-sidebar-resize S14 (task 1.6): the operator moves «Формат дат журнала» and
 // the storage lines («Локальный граф», «Данные хранятся на этом компьютере») onto a settings page
@@ -36,6 +37,15 @@ test.describe(() => {
     await page.getByRole('navigation', { name: 'Разделы' }).getByRole('link', { name: 'Журнал', exact: true }).click();
     await page.getByRole('button', { name: 'Открыть сегодняшний день' }).click();
     await expect.poll(() => dayTitle(page).getAttribute('data-journal-date'), { timeout: 10_000 }).toBe(todayIso);
+    // Leaving an opened empty day legitimately removes it. This presentation-only
+    // check starts with saved content so its revision excludes that lifecycle operation.
+    const driver = new ProjectJournalDriver(page);
+    const day = (await driver.snapshot()).pages.find(candidate => candidate.journalDate === todayIso);
+    if (!day) throw new Error('Expected the opened canonical journal day');
+    const content = 'Заметка для проверки формата даты';
+    const note = await driver.legacy({ kind: 'block.insert', parent: day.uuid, content });
+    await expect.poll(async () => (await driver.snapshot()).blocks.find(block => block.uuid === note.focus)?.content).toBe(content);
+    await expect(page.locator(`[data-block="${note.focus}"]`).first()).toContainText(content);
     const revisionBefore = (await readSnapshot(page.request)).snapshot.revision as number;
 
     // Контракт: выбор живёт на странице настроек, а не в сайдбаре.

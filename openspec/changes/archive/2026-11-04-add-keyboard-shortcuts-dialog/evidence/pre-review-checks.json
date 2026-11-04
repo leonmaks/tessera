@@ -1,0 +1,34 @@
+{
+  "status": "PASS",
+  "reviewSession": "/root/shortcuts_pre",
+  "inheritedReadonlyCount": 583,
+  "priorPostCount": 663,
+  "baseCommit": "7f9417daae5af705e33eb17386fe169251679c41",
+  "unexpected": [],
+  "errors": [],
+  "commands": [
+    {
+      "command": "pnpm exec openspec validate --all --strict",
+      "status": "PASS",
+      "items": 53
+    },
+    {
+      "command": "pnpm check:boundaries",
+      "status": "PASS"
+    },
+    {
+      "command": "pnpm check:phase-gate",
+      "status": "PASS"
+    },
+    {
+      "command": "git -c core.fsmonitor=false -c core.longpaths=true diff --check",
+      "status": "DIAGNOSTIC",
+      "exitCode": 2,
+      "reason": "Inherited CRLF reported as trailing whitespace; no files changed to suppress it."
+    },
+    {
+      "command": "git -c core.fsmonitor=false -c core.longpaths=true -c core.whitespace=cr-at-eol diff --check",
+      "status": "PASS"
+    }
+  ]
+}

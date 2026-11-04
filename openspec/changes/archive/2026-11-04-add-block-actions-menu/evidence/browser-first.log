@@ -1,0 +1,62 @@
+$ node --require ./scripts/windows-user-info-shim.cjs ./node_modules/@playwright/test/cli.js test tests/e2e/block-actions-menu.spec.ts --retries=0
+(!) Your Vite config uses features that are unsupported by `configLoader: 'native'`, which is planned to become the default in a future major version of Vite:
+  - import "./scripts/editor-host" without a file extension (../../vite.config.ts:3:28). Add the file extension
+Set `VITE_CONFIG_NATIVE_IGNORE_WARNING=true` to suppress this warning.
+
+Running 10 tests using 1 worker
+
+(node:27808) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+(Use `node --trace-warnings ...` to show where the warning was created)
+  ok  1 tests\e2e\block-actions-menu.spec.ts:1:55 › BA01 footer placement and complete discoverable shortcuts in reading and editing (2.8s)
+  ok  2 tests\e2e\block-actions-menu.spec.ts:1:55 › BA02 untouched empty leaf menu footer right-click and ShiftF10 never settle content (2.9s)
+  ok  3 tests\e2e\block-actions-menu.spec.ts:1:55 › BA03 after complete collapsed subtree and before use same-level sibling placement (3.0s)
+  x   4 tests\e2e\block-actions-menu.spec.ts:1:55 › BA04 endpoint keys from nested blocks respect page and canonical owned-field roots (8.3s)
+(node:24308) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+(Use `node --trace-warnings ...` to show where the warning was created)
+  ok  5 tests\e2e\block-actions-menu.spec.ts:1:55 › BA05 nest raise preserve mounted editor caret identities and boundary no-ops (3.4s)
+  ok  6 tests\e2e\block-actions-menu.spec.ts:1:55 › BA06 subtree delete Cancel atomic commit and physical CtrlZ restore UUIDs once (3.0s)
+  ok  7 tests\e2e\block-actions-menu.spec.ts:1:55 › BA07 physical codes ignore localized characters and old structural bindings are retired (3.7s)
+  ok  8 tests\e2e\block-actions-menu.spec.ts:1:55 › BA08 metadata dialog IME repeats and plain text retain native behavior (2.9s)
+  ok  9 tests\e2e\block-actions-menu.spec.ts:1:55 › BA09 menu keyboard single-open Escape and narrow zoom positioning (3.3s)
+  ok 10 tests\e2e\block-actions-menu.spec.ts:1:55 › BA10 rejected action stays retryable without losing pending rich text (3.2s)
+
+
+  1) tests\e2e\block-actions-menu.spec.ts:1:55 › BA04 endpoint keys from nested blocks respect page and canonical owned-field roots 
+
+    Error: expect(locator).toContainText(expected) failed
+
+    Locator: locator('.basic-block-row').first()
+    Expected substring: "Первый на странице"
+    Received string:    "на страницеЗаметкаВстречаЗадачаСоздан: 26.10.18 17:35Изменен: 26.10.18 17:35Автоматическая высота: одна строка при чтении, весь текст при редактировании. Двойной клик или Enter — автоматическая / фиксированная высота. Вверх/вниз — высота, Shift — три строки, Home — автоматическая, End — весь текст."
+    Timeout: 5000ms
+
+    Call log:
+      - Expect "toContainText" locator('.basic-block-row').first() with timeout 5000ms
+      - waiting for locator('.basic-block-row').first()
+        14 × locator resolved to <div data-depth="0" data-testid="block-row" class="block-row basic-block-row  " data-uuid="8b6cee18-c330-4032-b529-5de9252e08fb">…</div>
+           - unexpected value "на страницеЗаметкаВстречаЗадачаСоздан: 26.10.18 17:35Изменен: 26.10.18 17:35Автоматическая высота: одна строка при чтении, весь текст при редактировании. Двойной клик или Enter — автоматическая / фиксированная высота. Вверх/вниз — высота, Shift — три строки, Home — автоматическая, End — весь текст."
+
+
+      30 | });
+      31 | test('BA04 endpoint keys from nested blocks respect page and canonical owned-field roots',async({page})=>{
+    > 32 |  const{d,root,b}=await seed(page);await activate(page,b);await page.keyboard.press('Alt+Shift+Home');await finishNew(page,'Первый на странице');await expect(page.locator('.basic-block-row').first()).toContainText('Первый на странице');await activate(page,b);await page.keyboard.press('Alt+Shift+End');await finishNew(page,'Последний на странице');await expect(page.locator('.basic-block-row').last()).toContainText('Последний на странице');
+         |                                                                                                                                                                                                        ^
+      33 |  const event=await d.capture('meeting');await d.go(`/events/${event.uuid}`);await activate(page,event.body);await page.keyboard.press('Alt+Shift+Home');await finishNew(page,'Первый поля');const snap=await d.snapshot();expect(snap.blocks.find(x=>x.content==='Первый поля')?.parent).toBe(event.notesRoot);expect(snap.blocks.find(x=>x.uuid===event.notesRoot)?.page).toBe(event.uuid);expect(root).not.toBe(event.notesRoot);
+      34 |  await activate(page,event.body);const before=await d.snapshot();await page.keyboard.press('Alt+Shift+ArrowLeft');expect(await d.snapshot()).toEqual(before);
+      35 | });
+        at E:\dev\codex\tessera_2\tests\e2e\block-actions-menu.spec.ts:32:200
+
+    Error Context: test-results\block-actions-menu-BA04-en-01061-canonical-owned-field-roots\error-context.md
+
+    attachment #2: trace (application/zip) ─────────────────────────────────────────────────────────
+    test-results\block-actions-menu-BA04-en-01061-canonical-owned-field-roots\trace.zip
+    Usage:
+
+        pnpm exec playwright show-trace test-results\block-actions-menu-BA04-en-01061-canonical-owned-field-roots\trace.zip
+
+    ────────────────────────────────────────────────────────────────────────────────────────────────
+
+  1 failed
+    tests\e2e\block-actions-menu.spec.ts:1:55 › BA04 endpoint keys from nested blocks respect page and canonical owned-field roots 
+  9 passed (40.6s)
+[ELIFECYCLE] Command failed with exit code 1.

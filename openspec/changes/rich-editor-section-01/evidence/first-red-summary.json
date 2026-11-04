@@ -1,0 +1,10 @@
+{
+  "status": "RED",
+  "command": "node --require ./scripts/windows-user-info-shim.cjs ./node_modules/vitest/vitest.mjs run packages/editor-ui/src/rich-section-extension.test.ts tests/unit/rich-section-style-codec.test.ts --maxWorkers=1",
+  "exitCode": 1,
+  "files": 2,
+  "failed": 8,
+  "passed": 7,
+  "semanticFailures": ["Existing real editor schema rejects detailsSummary as unknown node", "Strict canonical schema rejects independently styled section summaries for levels 1 through 6"],
+  "qualification": "focused-first-red.log is the valid semantic RED. Earlier first-red.log was an unintended full-suite invocation caused by pnpm forwarding literal --; it was stopped and does not count as feature RED."
+}

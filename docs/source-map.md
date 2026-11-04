@@ -262,3 +262,17 @@ Independent domainPOST found toLowerCase didnot preserve current executePageCrea
 `add-project-tree-and-shared-journal` is the DB-graph product decision for groups/projects/initiatives, dated meeting/task/note reference views and universal field presentation. The UI reads the independently closed runtime projections and sends only semantic domain commands. Canonical ordinary-page titles and UUID/block ownership remain the source for Knowledge; project/general date links are references, not alias copies. These layout, capture/recovery, date-role and route choices are candidate product behavior, not upstream visual equivalence.
 
 `project-journals.feature` retains its exact60declarations/71examples. Real-file runtime-backed browser bindings qualify their response adapter explicitly; native Electron PJ37 opens persisted data independently. Separate same-origin HTTP web tests, packaged Electron restart/close/cross-shell tests and actual SQLite WASM/OPFS worker tests cover their respective transports; the React UI still uses HTTP and is not presented as an OPFS switch. Pinned native mapped identity/reference/outliner tests retain their original observable limits and unchanged upstream commit. Final aggregate command counts and lifecycle review belong in the verification ledger after actual completion.
+
+## Rich editor sections01+04 (2026-11-05)
+
+Pinned upstream remains `be800f171172c259d4dd942346e4d247a0783738`. Editable section UX and per-summary Heading1–6 are Tessera product extensions; they are not claimed as native Logseq section parity.
+
+| Reference source | Observed contract / independent evidence |
+|---|---|
+| `deps/outliner/src/logseq/outliner/core.cljs` (`save-block!`) | Semantic text update preserves block UUID, parent/page membership and sibling order; independently called by the new native fixture adapter. |
+| `src/main/frontend/worker/undo_redo.cljs` (`undo`) | Actual worker history reversal restores prior graph content; no manually inverted transaction is labelled undo. |
+| `src/main/frontend/worker/sync/apply_txs.cljs` (`apply-history-action!`, local-tx enqueue) | Real SQLite client-op history application used by native fixture worker setup. |
+| `src/test/frontend/worker/undo_redo_test.cljs` | Executability reference:29 tests167 assertions pass unchanged on pinned sources; test setup informed the independently authored adapter. |
+| `tests/fixtures/parity/rich-editor-section/native_oracle.cljs` | New independent adapter compares before/update/actual-undo projections and one commit per operation, preserving each engine's own opaque order tokens. |
+
+Native adapter is compiled with pinned Shadow/Clojure dependencies and portable Java21, with upstream source/config read-only. The [Shadow CLI configuration contract](https://shadow-cljs.github.io/docs/UsersGuide.html#_overriding_from_the_cli) merges overrides into the selected existing build; build output/cache stay in ignored reference directories. Pure fixtures and candidate-only section tests are qualified separately from this executable differential.

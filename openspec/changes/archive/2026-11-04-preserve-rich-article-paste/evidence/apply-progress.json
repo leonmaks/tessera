@@ -1,0 +1,79 @@
+{
+  "changeName": "preserve-rich-article-paste",
+  "changeDir": "E:\\dev\\codex\\tessera_2\\openspec\\changes\\preserve-rich-article-paste",
+  "schemaName": "spec-driven",
+  "contextFiles": {
+    "proposal": [
+      "E:\\dev\\codex\\tessera_2\\openspec\\changes\\preserve-rich-article-paste\\proposal.md"
+    ],
+    "specs": [
+      "E:\\dev\\codex\\tessera_2\\openspec\\changes\\preserve-rich-article-paste\\specs\\editor-ui\\spec.md",
+      "E:\\dev\\codex\\tessera_2\\openspec\\changes\\preserve-rich-article-paste\\specs\\parser-references\\spec.md"
+    ],
+    "design": [
+      "E:\\dev\\codex\\tessera_2\\openspec\\changes\\preserve-rich-article-paste\\design.md"
+    ],
+    "tasks": [
+      "E:\\dev\\codex\\tessera_2\\openspec\\changes\\preserve-rich-article-paste\\tasks.md"
+    ]
+  },
+  "progress": {
+    "total": 8,
+    "complete": 8,
+    "remaining": 0
+  },
+  "tasks": [
+    {
+      "id": "1",
+      "description": "1.1 Preserve normal-window note/draft state without restart; freeze inherited overlay and approved mutable baselines; validate SDD/BDD/TDD with pnpm exec openspec validate --all --strict, obtain fresh PRE PASS and run pnpm phase:pre.",
+      "done": true
+    },
+    {
+      "id": "2",
+      "description": "1.2 Preserve original PRE521 and source checkpoint; extend explicit Phase02/03 scope for the rich-code reference invariant; fresh independent PRE PASS and pnpm phase:pre before outliner edits.",
+      "done": true
+    },
+    {
+      "id": "3",
+      "description": "2.1 Add RP01-RP06 article fixture/BDD and minimal failing unit/property/browser tests; record node --require ./scripts/windows-user-info-shim.cjs ./node_modules/vitest/vitest.mjs run tests/unit/rich-article.test.ts tests/property/rich-article.test.ts --maxWorkers=1 and pnpm test:e2e tests/e2e/rich-article-paste.spec.ts --workers=1 --retries=0 RED.",
+      "done": true
+    },
+    {
+      "id": "4",
+      "description": "2.2 Add dependencies, canonical table/link/code support and bidirectional adapters; implement safe HTML/GFM/literal clipboard slice and local paste undo; pass focused command from2.1 plus pnpm typecheck.",
+      "done": true
+    },
+    {
+      "id": "5",
+      "description": "2.3 Implement shared reading/editing article rendering/styles and link policy; pass pnpm test:e2e tests/e2e/rich-article-paste.spec.ts --workers=1 --retries=0 including save/reload/rejection/retry/layout.",
+      "done": true
+    },
+    {
+      "id": "6",
+      "description": "2.4 Record node --require ./scripts/windows-user-info-shim.cjs ./node_modules/vitest/vitest.mjs run tests/unit/rich-article-reference.test.ts --maxWorkers=1 RED, repair document-aware semantic reference projection and pass focused reference/outliner tests without changing legacy behavior.",
+      "done": true
+    },
+    {
+      "id": "7",
+      "description": "3.1 Pass pnpm verify, pnpm test:parity, pnpm exec openspec validate --all --strict, affected rich/block/menu/navigation/browser-worker UI and isolated real article BDD; pnpm build:desktop and actual isolated offline desktop visual/restart smoke; preserve inherited hashes and normal drafts.",
+      "done": true
+    },
+    {
+      "id": "8",
+      "description": "3.2 Run OpenSpec Verify, fresh independent POST PASS, pnpm phase:post and final pnpm check:phase-gate; close tasks with reviewed admin snapshots; no commit/archive/next phase or normal app restart.",
+      "done": true
+    }
+  ],
+  "taskTrackingConfigured": true,
+  "state": "all_done",
+  "instruction": "All tasks are complete! This change is ready to be archived.\nConsider running tests and reviewing the changes before archiving.",
+  "context": "Product: TypeScript behavioral reimplementation of current Logseq DB-first behavior.\nLanguage: specifications and design notes may be written in Russian; identifiers and source code use English.\nRuntime: Node.js >=22.20.0, TypeScript 5.9 strict ESM, pnpm.\nArchitecture: the graph worker is the sole mutable graph authority. UI/CLI/plugins/sync use semantic commands.\nPersistence: SQLite is authoritative local persistence; search/client-op stores are rebuildable.\nIdentity: UUID is public identity; numeric SQLite ids are internal.\nUI: React renderer consumes immutable snapshots and revision-aware render deltas.\nTesting: Gherkin/Cucumber for BDD, Vitest for TDD, fast-check for invariants, Playwright for UI, differential tests against a pinned Logseq baseline.\nCompatibility: preserve observable Logseq behavior, query semantics, import/export semantics, plugin-facing contracts, and sync ordering. Do not transliterate upstream source.\nLegal/clean-room: source may be studied to specify behavior, but implementation must be independently authored.\n",
+  "operationGuidance": [
+    "Never bypass a failing compatibility test with a hardcoded fixture-only path.",
+    "Run the narrowest tests after each red/green cycle, then run pnpm verify before completion."
+  ],
+  "root": {
+    "path": "E:\\dev\\codex\\tessera_2",
+    "source": "nearest"
+  }
+}

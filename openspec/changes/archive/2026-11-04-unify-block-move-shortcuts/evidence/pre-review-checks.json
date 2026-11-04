@@ -1,0 +1,53 @@
+{
+  "reviewSession": "2026-10-18-/root/unify_move_pre",
+  "reviewerContext": "fresh-read-only",
+  "reviewerModel": "GPT-6 (Codex, frontier model family; exact serving identifier unavailable)",
+  "changeName": "unify-block-move-shortcuts",
+  "phase": "07",
+  "commands": [
+    {
+      "command": "pnpm check:phase-gate",
+      "exitCode": 0,
+      "status": "PASS",
+      "result": "GATE_STATUS: PASS; recorded GPT-6 implementation/test/review roles accepted"
+    },
+    {
+      "command": "pnpm check:boundaries",
+      "exitCode": 0,
+      "status": "PASS",
+      "result": "Architecture boundaries: OK"
+    },
+    {
+      "command": "pnpm exec openspec validate --all --strict",
+      "exitCode": 0,
+      "status": "PASS",
+      "result": "51 passed, 0 failed; includes unify-block-move-shortcuts"
+    },
+    {
+      "command": "git -c core.fsmonitor=false -c core.longpaths=true -c core.whitespace=cr-at-eol diff --check",
+      "exitCode": 0,
+      "status": "PASS",
+      "result": "No whitespace defects; informational LF/CRLF warnings only"
+    }
+  ],
+  "integrity": {
+    "readonlyCount": 251,
+    "readonlyMismatches": [],
+    "overlaySnapshotCount": 7,
+    "overlaySnapshotMismatches": [],
+    "liveMutableBaselineCount": 6,
+    "liveMutableBaselineMismatches": [],
+    "priorPostFingerprintCount": 253,
+    "priorPostMismatches": [],
+    "newTestFilesAlreadyExist": [],
+    "gitHead": "7f9417daae5af705e33eb17386fe169251679c41",
+    "upstreamCommit": "be800f171172c259d4dd942346e4d247a0783738"
+  },
+  "reviewerWrites": "Only active PRE review/check/gate evidence and four immutable admin snapshots plus their manifest",
+  "transitionGatesInvoked": false,
+  "implementationTestsRun": false,
+  "productionEdited": false,
+  "findings": [],
+  "archiveAllowed": false,
+  "nextPhaseAllowed": false
+}

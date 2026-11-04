@@ -1,0 +1,15 @@
+(!) Your Vite config uses features that are unsupported by `configLoader: 'native'`, which is planned to become the default in a future major version of Vite:
+  - import "./scripts/editor-host" without a file extension (../../vite.config.ts:3:28). Add the file extension
+Set `VITE_CONFIG_NATIVE_IGNORE_WARNING=true` to suppress this warning.
+
+Running 5 tests using 1 worker
+
+(node:34828) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+(Use `node --trace-warnings ...` to show where the warning was created)
+  ok 1 tests\e2e\block-reorder-actions.spec.ts:1:55 › BR01 menu moves a collapsed whole subtree down and one undo restores exact identity (3.6s)
+  ok 2 tests\e2e\block-reorder-actions.spec.ts:1:55 › BR02 both keyboard directions on an ordinary page retain rich document mounted editor and caret (2.3s)
+  ok 3 tests\e2e\block-reorder-actions.spec.ts:1:55 › BR03 nested and canonical owned-root boundaries disable commands and do not escape ownership (4.1s)
+  ok 4 tests\e2e\block-reorder-actions.spec.ts:1:55 › BR04 physical Alt arrows ignore produced characters and preserve AltShift and form IME isolation (3.2s)
+  ok 5 tests\e2e\block-reorder-actions.spec.ts:1:55 › BR05 rejected move retains dirty rich text and authoritative order while keyboard Retry succeeds (2.5s)
+
+  5 passed (18.4s)

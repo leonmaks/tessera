@@ -1,0 +1,154 @@
+
+ RUN  v5.0.4 E:/dev/codex/tessera_2
+
+ ❯ tests/unit/block-reorder-actions.test.ts (4 tests | 3 failed) 15ms
+   × BR01/04 maps exact Alt physical arrows independently from AltShift insertion 7ms
+   × BR02 plans one same-parent semantic move over whole adjacent subtrees 2ms
+   × BR03 boundary availability and explicit owned roots prevent escape 4ms
+ ❯ tests/property/block-reorder-actions.test.ts (2 tests | 2 failed) 40ms
+   × BR04 arbitrary produced characters retain exact Alt direction and insertion distinction 12ms
+   × BR02/03 arbitrary forests reorder only adjacent same-parent members without manufacturing order 26ms
+
+⎯⎯⎯⎯⎯⎯⎯ Failed Tests 5 ⎯⎯⎯⎯⎯⎯⎯
+
+ FAIL  tests/property/block-reorder-actions.test.ts > BR04 arbitrary produced characters retain exact Alt direction and insertion distinction
+Error: Property failed after 1 tests
+{ seed: 20261018, path: "0:0:0", endOnFailure: true }
+Counterexample: ["",false]
+Shrunk 2 time(s)
+
+Hint: Enable verbose mode in order to have the list of all failing values encountered during the run
+ ❯ buildError node_modules/.pnpm/fast-check@4.10.2/node_modules/fast-check/lib/fast-check.js:2469:16
+ ❯ throwIfFailed node_modules/.pnpm/fast-check@4.10.2/node_modules/fast-check/lib/fast-check.js:2476:8
+ ❯ reportRunDetails node_modules/.pnpm/fast-check@4.10.2/node_modules/fast-check/lib/fast-check.js:2492:14
+ ❯ Module.assert node_modules/.pnpm/fast-check@4.10.2/node_modules/fast-check/lib/fast-check.js:2662:7
+ ❯ tests/property/block-reorder-actions.test.ts:4:5
+
+
+Caused by: AssertionError: expected undefined to be 'moveUp' // Object.is equality
+
+- Expected:
+"moveUp"
+
++ Received:
+undefined
+
+ ❯ tests/property/block-reorder-actions.test.ts:4:203
+ ❯ Property.predicate node_modules/.pnpm/fast-check@4.10.2/node_modules/fast-check/lib/fast-check.js:1355:99
+ ❯ Property.run node_modules/.pnpm/fast-check@4.10.2/node_modules/fast-check/lib/fast-check.js:1324:24
+ ❯ propertyExecution node_modules/.pnpm/fast-check@4.10.2/node_modules/fast-check/lib/fast-check.js:2549:23
+ ❯ run node_modules/.pnpm/fast-check@4.10.2/node_modules/fast-check/lib/fast-check.js:2639:91
+ ❯ runIt node_modules/.pnpm/fast-check@4.10.2/node_modules/fast-check/lib/fast-check.js:2542:15
+ ❯ check node_modules/.pnpm/fast-check@4.10.2/node_modules/fast-check/lib/fast-check.js:2655:14
+ ❯ Module.assert node_modules/.pnpm/fast-check@4.10.2/node_modules/fast-check/lib/fast-check.js:2660:14
+ ❯ tests/property/block-reorder-actions.test.ts:4:5
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/5]⎯
+
+ FAIL  tests/property/block-reorder-actions.test.ts > BR02/03 arbitrary forests reorder only adjacent same-parent members without manufacturing order
+Error: Property failed after 1 tests
+{ seed: 20261018, path: "0:1:0:0:1:1:2:2:2:2:3:2:2:2:2:2:2:2:2:2:2:2:2:2:2:2:2:2:2:2:2:2:2:2:2:2:2:2:2:2:2", endOnFailure: true }
+Counterexample: [[[0,""],[0,""],[0,""]],1]
+Shrunk 40 time(s)
+
+Hint: Enable verbose mode in order to have the list of all failing values encountered during the run
+ ❯ buildError node_modules/.pnpm/fast-check@4.10.2/node_modules/fast-check/lib/fast-check.js:2469:16
+ ❯ throwIfFailed node_modules/.pnpm/fast-check@4.10.2/node_modules/fast-check/lib/fast-check.js:2476:8
+ ❯ reportRunDetails node_modules/.pnpm/fast-check@4.10.2/node_modules/fast-check/lib/fast-check.js:2492:14
+ ❯ Module.assert node_modules/.pnpm/fast-check@4.10.2/node_modules/fast-check/lib/fast-check.js:2662:7
+ ❯ tests/property/block-reorder-actions.test.ts:7:5
+
+
+Caused by: AssertionError: expected undefined to deeply equal { kind: 'block.move', …(3) }
+
+- Expected:
+{
+  "kind": "block.move",
+  "placement": "after",
+  "target": "id2",
+  "uuids": [
+    "id1",
+  ],
+}
+
++ Received:
+undefined
+
+ ❯ tests/property/block-reorder-actions.test.ts:9:211
+ ❯ Property.predicate node_modules/.pnpm/fast-check@4.10.2/node_modules/fast-check/lib/fast-check.js:1355:99
+ ❯ Property.run node_modules/.pnpm/fast-check@4.10.2/node_modules/fast-check/lib/fast-check.js:1324:24
+ ❯ propertyExecution node_modules/.pnpm/fast-check@4.10.2/node_modules/fast-check/lib/fast-check.js:2549:23
+ ❯ run node_modules/.pnpm/fast-check@4.10.2/node_modules/fast-check/lib/fast-check.js:2639:91
+ ❯ runIt node_modules/.pnpm/fast-check@4.10.2/node_modules/fast-check/lib/fast-check.js:2542:15
+ ❯ check node_modules/.pnpm/fast-check@4.10.2/node_modules/fast-check/lib/fast-check.js:2655:14
+ ❯ Module.assert node_modules/.pnpm/fast-check@4.10.2/node_modules/fast-check/lib/fast-check.js:2660:14
+ ❯ tests/property/block-reorder-actions.test.ts:7:5
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[2/5]⎯
+
+ FAIL  tests/unit/block-reorder-actions.test.ts > BR01/04 maps exact Alt physical arrows independently from AltShift insertion
+AssertionError: expected undefined to be 'moveDown' // Object.is equality
+
+- Expected:
+"moveDown"
+
++ Received:
+undefined
+
+ ❯ tests/unit/block-reorder-actions.test.ts:6:49
+
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[3/5]⎯
+
+ FAIL  tests/unit/block-reorder-actions.test.ts > BR02 plans one same-parent semantic move over whole adjacent subtrees
+AssertionError: expected undefined to deeply equal { kind: 'block.move', …(3) }
+
+- Expected:
+{
+  "kind": "block.move",
+  "placement": "after",
+  "target": "b",
+  "uuids": [
+    "a",
+  ],
+}
+
++ Received:
+undefined
+
+ ❯ tests/unit/block-reorder-actions.test.ts:15:56
+     13| });
+     14| it('BR02 plans one same-parent semantic move over whole adjacent subtr…
+     15|  expect(planBlockAction('moveDown',blocks,'a','root')).toEqual({kind:'…
+       |                                                        ^
+     16|  expect(planBlockAction('moveUp',blocks,'b','root')).toEqual({kind:'bl…
+     17|  expect(blockActionState(blocks,'b','root')).toMatchObject({canMoveUp:…
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[4/5]⎯
+
+ FAIL  tests/unit/block-reorder-actions.test.ts > BR03 boundary availability and explicit owned roots prevent escape
+AssertionError: expected { canIndent: false, …(2) } to match object { canMoveUp: false, canMoveDown: true }
+(3 matching properties omitted from actual)
+
+- Expected
++ Received
+
+  {
+-   "canMoveDown": true,
+-   "canMoveUp": false,
++   "canIndent": false,
++   "canOutdent": false,
++   "descendants": 1,
+  }
+
+ ❯ tests/unit/block-reorder-actions.test.ts:20:46
+
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[5/5]⎯
+
+
+ Test Files  2 failed (2)
+      Tests  5 failed | 1 passed (6)
+   Start at  19:39:50
+   Duration  600ms (import 33%, tests 33%, transform 27%, worker 7%)
+
