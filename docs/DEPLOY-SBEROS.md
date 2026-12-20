@@ -182,3 +182,14 @@ Launch and data persistence on SberOS itself are still unverified. Task group 6 
 
 The check passes if both launches succeed as an ordinary user, the graph path stays the same and the block text
 matches exactly. If a step fails, record the step and the exact error message.
+
+#### SberOS run report template
+
+Fill in after running the check on SberOS. Record the OS version from `cat /etc/os-release`.
+
+```text
+SberOS version: <version>
+Launch without sudo: <window opened or exact error>
+Save a test entry: <entry saved or exact error>
+After normal exit and restart: <whether the same graph path and exact block text were restored, or exact error>
+```
