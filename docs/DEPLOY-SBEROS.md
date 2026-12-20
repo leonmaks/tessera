@@ -4,9 +4,13 @@ This is the Linux sibling of [DEPLOY-PORTABLE.md](DEPLOY-PORTABLE.md): the whole
 own, together with its profile and its graph. Nothing is installed, nothing writes into `$HOME/.config`, and no
 elevation is requested at any point — which is the point, because the target account has no administrator rights.
 
-Read the two sections at the end before trusting anything below: **what was executed** and **what was not**. The
-package here is produced on a Windows build host and has not been run on SberOS yet, so this document is a procedure
-plus an explicit statement of what still has to be proven on the laptop.
+Tessera Portable v0.1.0 passed a launch and restart check on Ubuntu 24.04.4 LTS x86_64 under WSL 2.
+**Launch on SberOS itself is still unverified.**
+
+## Release archive
+
+`Tessera-SberOS-x64-portable.tar.gz` includes `Tessera.sh`, `probe-sberos-linux.sh` and the Electron runtime.
+The archive preserves executable permissions for these scripts and the runtime binaries. [Download the v0.1.0 archive](https://github.com/leonmaks/tessera/releases/download/v0.1.0/Tessera-SberOS-x64-portable.tar.gz).
 
 ## What the build host produces
 
@@ -17,7 +21,7 @@ pnpm build:desktop
 node scripts/package-desktop.mjs --platform linux --arch x64
 ```
 
-That yields:
+The October 2026 build-host checkpoint recorded this output:
 
 | Artifact | Size | SHA-256 |
 | --- | --- | --- |
@@ -32,9 +36,12 @@ Run `pnpm build:desktop` once and then package both targets if you need both: on
 and that is verified by digest, not assumed — `evidence/package-hashes.md` records the same three digests for the build
 output and for the resources embedded in each package.
 
-Copy two things to the laptop: `Tessera-linux-x64.tar.gz` and `deploy/Tessera.sh`.
+For a local build, copy `Tessera-linux-x64.tar.gz` and `deploy/Tessera.sh` to the laptop.
 
-## Before installing: run the probe
+## Check the target environment
+
+Run the probe before starting Tessera. From the extracted release folder, run `sh probe-sberos-linux.sh`.
+From a repository checkout, run:
 
 ```sh
 sh deploy/probe-sberos-linux.sh
@@ -48,17 +55,16 @@ and whether the sandbox situation below applies to you.
 
 ## Install
 
-Extract into the folder that will hold everything, for example `$HOME/Tessera`:
+Extract the release archive into the folder that will hold everything, for example `$HOME/Tessera`:
 
 ```sh
-mkdir -p "$HOME/Tessera" && cd "$HOME/Tessera"
-tar -xzf Tessera-linux-x64.tar.gz
+mkdir -p "$HOME/Tessera"
+tar -xzf /path/to/Tessera-SberOS-x64-portable.tar.gz -C "$HOME/Tessera"
 ```
 
-Then fix permissions. This step is **always required**, not a fallback: the archive was written by `tar.exe` on a
-Windows host, and by measurement every regular member is stored `-rw-rw-rw-` — directories world-writable, no
-executable bit anywhere, including on `Tessera`, `chrome_crashpad_handler`, `chrome-sandbox` and `*.so*` files
-(`evidence/archive-modes.md` has the verbatim listing).
+For the local `dist/releases/Tessera-linux-x64.tar.gz` produced by `tar.exe` on the Windows build host, extract it
+alongside the copied `Tessera.sh` and apply the following permissions. The build-host archive recorded in
+`evidence/archive-modes.md` stored regular files as `-rw-rw-rw-` and directories as `drwxrwxrwx`.
 
 ```sh
 chmod -R go-w Tessera-linux-x64          # drop the world-writable modes the archive carried
@@ -103,7 +109,7 @@ the launcher.
 
 1. Close the application normally and let it finish saving; closing releases `data/graph.sqlite.lock`. Never delete a
    lock file to get around a live instance — another process may be writing.
-2. Replace `Tessera-linux-x64/` with the newly extracted directory and re-run the `chmod` sequence above.
+2. Replace `Tessera-linux-x64/` with the newly extracted directory. Apply the `chmod` sequence above when using a local Windows build-host archive.
 3. Start again with `sh Tessera.sh`.
 
 Rollback is the same operation with the previous version's directory. Neither update nor rollback touches `data/` or
@@ -132,22 +138,24 @@ checked semantically (`tests/desktop/cross-shell.spec.ts`).
   error shown names the path the client tried to use, and no graph is opened anywhere else: it never silently falls
   back to the default profile location.
 
-## Executed on Linux
+## Verified on Ubuntu under WSL 2 — 2026-12-20
 
-Nothing yet. Every measurement quoted above comes from the Windows build host (archive listing, digests, manifests),
-and the launcher's behavior is pinned by automated contracts that execute `deploy/Tessera.sh` through Git-for-Windows'
-POSIX shell — that is not Linux. When the laptop run happens, task group 6 of
-`openspec/changes/add-sberos-portable-desktop/tasks.md` books its evidence and this section lists the commands that
-were actually executed there, with the state observed after each.
+The tested v0.1.0 release archive matched SHA-256
+`c15773296125900977970fabfd7e69d0ab623bff1df6ba31ac8c879daacc52ac`. A smoke test ran as an ordinary user on Ubuntu
+24.04.4 LTS x86_64 under WSL 2 with Xvfb and Electron's sandbox enabled.
 
-## Not executed on Linux (documented, not proven)
+- The bundled `Tessera.sh` opened the editor from a fresh extraction. The profile was created in `profile/` and the graph in `data/graph.sqlite` inside the deployment folder.
+- The test created a page and a block through the editor, saved the text and closed the application normally. The graph lock was released on exit.
+- A second launch through `Tessera.sh` restored the saved text, page and block UUIDs, and graph revision `4`.
+
+## Pending on SberOS
+
+Launch and data persistence on SberOS itself are still unverified. Task group 6 records the target-machine procedure. [SberOS portable qualification tasks](../openspec/changes/add-sberos-portable-desktop/tasks.md#6-executed-qualification-on-the-target).
 
 - That the package starts at all on the target, offline, without administrator rights.
-- Whether the packaged renderer sandbox works there, i.e. which of the three sandbox cases the probe will report. Only
-  the fail-closed behavior (never `--no-sandbox`) is pinned by tests.
+- Whether the packaged renderer sandbox works with the target machine's configuration.
 - Wayland and X11 session behavior, IME/Russian keyboard input, HiDPI scaling, suspend/resume.
-- glibc/version compatibility beyond the Electron 44.4.0 runtime we ship, and the actual set of distribution libraries
-  present on the target.
+- Compatibility of the v0.1.0 Electron runtime with the target machine's glibc and installed libraries.
 - Performance and memory behavior on the laptop hardware.
 - Any desktop-integration niceties (a `.desktop` entry, file associations, autostart) — deliberately out of scope: the
   launcher is the interface.
