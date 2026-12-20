@@ -159,3 +159,26 @@ Launch and data persistence on SberOS itself are still unverified. Task group 6 
 - Performance and memory behavior on the laptop hardware.
 - Any desktop-integration niceties (a `.desktop` entry, file associations, autostart) — deliberately out of scope: the
   launcher is the interface.
+
+### Portable v0.1.0 launch and restart check
+
+**Status: not verified on SberOS.** Run this check in a graphical SberOS session from an ordinary user account.
+
+1. Download the v0.1.0 archive from [Release archive](#release-archive). In the terminal, change to the download
+   folder, then extract the archive into a fresh user-owned directory and start Tessera without `sudo`.
+
+   ```sh
+   test_dir=$(mktemp -d "$HOME/Tessera-v0.1.0-test.XXXXXX") &&
+     tar -xzf Tessera-SberOS-x64-portable.tar.gz -C "$test_dir" &&
+     cd "$test_dir" &&
+     env -u TESSERA_USER_DATA -u TESSERA_GRAPH_PATH sh Tessera.sh
+   ```
+
+2. In **Файл → Расположение данных**, confirm that the graph path is `$test_dir/data/graph.sqlite`. Create the page
+   `Проверка SberOS`, add a block containing `Запись сохранена после перезапуска` and press `Ctrl+Enter`.
+3. Close Tessera through **Файл → Выход**. In the same terminal, run
+   `env -u TESSERA_USER_DATA -u TESSERA_GRAPH_PATH sh Tessera.sh` again. Check the graph path, open `Проверка SberOS`
+   and compare the block text with the original.
+
+The check passes if both launches succeed as an ordinary user, the graph path stays the same and the block text
+matches exactly. If a step fails, record the step and the exact error message.
