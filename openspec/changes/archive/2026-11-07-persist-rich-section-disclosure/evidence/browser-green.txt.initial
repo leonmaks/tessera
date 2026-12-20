@@ -1,0 +1,24 @@
+(!) Your Vite config uses features that are unsupported by `configLoader: 'native'`, which is planned to become the default in a future major version of Vite:
+  - import "./scripts/editor-host" without a file extension (../../vite.config.ts:3:28). Add the file extension
+Set `VITE_CONFIG_NATIVE_IGNORE_WARNING=true` to suppress this warning.
+
+Running 14 tests using 1 worker
+
+(node:29736) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+(Use `node --trace-warnings ...` to show where the warning was created)
+  ok  1 tests\e2e\rich-section-disclosure-layout.spec.ts:1:48 › RSD01 RSD02 reading uses circle icons and centered per-section gutters (3.3s)
+  ok  2 tests\e2e\rich-section-disclosure-layout.spec.ts:1:48 › RSD01 RSD02 editing uses circle icons and centered per-section gutters (2.3s)
+  ok  3 tests\e2e\rich-section-disclosure-layout.spec.ts:1:48 › RSD03 entering the editor keeps section formatting and geometry (2.0s)
+  ok  4 tests\e2e\rich-section-disclosure-layout.spec.ts:1:48 › RST01 pointer entry transfers mixed local disclosure (1.9s)
+  ok  5 tests\e2e\rich-section-disclosure-layout.spec.ts:1:48 › RST01 keyboard entry transfers mixed local disclosure (1.8s)
+  ok  6 tests\e2e\rich-section-disclosure-layout.spec.ts:1:48 › RST02 trailing breaks and empty rows keep section positions (1.7s)
+  ok  7 tests\e2e\rich-section-disclosure-layout.spec.ts:1:48 › RST04 confirm exit retains local disclosure in both directions (1.9s)
+  ok  8 tests\e2e\rich-section-disclosure-layout.spec.ts:1:48 › RST04 other-block exit retains local disclosure in both directions (1.9s)
+  ok  9 tests\e2e\rich-section-disclosure-layout.spec.ts:1:48 › RST05 saving text retains local disclosure without changing saved flags (1.9s)
+  ok 10 tests\e2e\rich-section-disclosure-layout.spec.ts:1:48 › RST06 reading disclosure survives renderer reload (1.9s)
+  ok 11 tests\e2e\rich-section-disclosure-layout.spec.ts:1:48 › RST06 editing disclosure survives renderer reload (2.1s)
+  ok 12 tests\e2e\rich-section-disclosure-layout.spec.ts:1:48 › RST07 a replaced document uses its own defaults (2.4s)
+  ok 13 tests\e2e\rich-section-disclosure-layout.spec.ts:1:48 › RST08 reading icon and heading own distinct pointer actions at depth 1 (1.7s)
+  ok 14 tests\e2e\rich-section-disclosure-layout.spec.ts:1:48 › RST08 reading icon and heading own distinct pointer actions at depth 2 (1.7s)
+
+  14 passed (30.5s)

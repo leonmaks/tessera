@@ -1,0 +1,13 @@
+$ node --require ./scripts/windows-user-info-shim.cjs ./node_modules/vitest/vitest.mjs run tests/contracts/persistent-editor-history.test.ts tests/unit/editor-worker.test.ts tests/unit/project-journal-composition.test.ts tests/property/project-journal-composition-invariants.test.ts
+
+ RUN  v5.0.4 E:/dev/codex/tessera_2
+
+
+ Test Files  4 passed (4)
+      Tests  21 passed (21)
+   Start at  08:57:18
+   Duration  5.96s (tests 83%, import 14%, transform 2%, worker 1%)
+
+    Isolate  4 workers spawned · ~181ms startup each (spawn + environment, per file)
+             at least ~544ms faster with isolate: false — reuses workers across files instead of one per file
+

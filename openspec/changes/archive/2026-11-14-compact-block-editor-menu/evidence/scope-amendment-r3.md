@@ -1,0 +1,4 @@
+# Navigation-only scope repair, PRE R3
+Full verify found two additional browser-backed Vitest consumers of table controls (`rich-table-keyboard` and `rich-table-selection`) that assume direct permanent toolbar visibility. The first timeout left the shared browser fixture unavailable to following cases; those failures must be rerun, not relabelled. A complete remaining-consumer scan also found three existing BDD step files with direct typography/style/section access.
+
+Authorize navigation-only adaptation in these five exact test files using the already reviewed shared helper. Every test assertion, fixture, command expectation, parity baseline, seed, timeout and tolerance remains unchanged. Production scope is unchanged. The failed full verify remains failed pending a complete rerun. No further production edit is planned.

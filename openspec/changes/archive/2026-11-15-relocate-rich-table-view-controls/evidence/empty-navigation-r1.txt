@@ -1,0 +1,15 @@
+$ node --require ./scripts/windows-user-info-shim.cjs ./node_modules/@playwright/test/cli.js test tests/e2e/rich-block-table-views.spec.ts --grep RTS233 --workers=1 --retries=0 --max-failures=1 --output=openspec/changes/relocate-rich-table-view-controls/evidence/empty-navigation-r1-artifacts
+(!) Your Vite config uses features that are unsupported by `configLoader: 'native'`, which is planned to become the default in a future major version of Vite:
+  - import "./scripts/editor-host" without a file extension (../../vite.config.ts:3:28). Add the file extension
+Set `VITE_CONFIG_NATIVE_IGNORE_WARNING=true` to suppress this warning.
+
+Running 4 tests using 1 worker
+
+(node:52424) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+(Use `node --trace-warnings ...` to show where the warning was created)
+  ok 1 tests\e2e\rich-block-table-views.spec.ts:1:57 › RTS233 hidden zero-row headerless root recovers modifier navigation without graph writes (4.1s)
+  ok 2 tests\e2e\rich-block-table-views.spec.ts:1:57 › RTS233 filtered zero-row headerless root recovers modifier navigation without graph writes (3.4s)
+  ok 3 tests\e2e\rich-block-table-views.spec.ts:1:57 › RTS233 only-table zero-row headerless root recovers modifier navigation without graph writes (3.8s)
+  ok 4 tests\e2e\rich-block-table-views.spec.ts:1:57 › RTS233 visible-cell Tab skips omitted rows and exits without appending hidden data (2.5s)
+
+  4 passed (16.0s)

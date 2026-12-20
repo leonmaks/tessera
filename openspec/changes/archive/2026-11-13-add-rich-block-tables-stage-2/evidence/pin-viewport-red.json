@@ -1,0 +1,567 @@
+$ node --require ./scripts/windows-user-info-shim.cjs ./node_modules/@playwright/test/cli.js test tests/e2e/rich-block-table-views.spec.ts --grep RTS22 --retries=0 --reporter=json --output=openspec/changes/add-rich-block-tables-stage-2/evidence/pin-viewport-red-traces
+(!) Your Vite config uses features that are unsupported by `configLoader: 'native'`, which is planned to become the default in a future major version of Vite:
+  - import "./scripts/editor-host" without a file extension (../../vite.config.ts:3:28). Add the file extension
+Set `VITE_CONFIG_NATIVE_IGNORE_WARNING=true` to suppress this warning.
+{
+  "config": {
+    "argv": [
+      "E:\\Program Files\\nodejs\\node.exe",
+      "E:\\dev\\codex\\tessera_2\\node_modules\\@playwright\\test\\cli.js",
+      "test",
+      "tests/e2e/rich-block-table-views.spec.ts",
+      "--grep",
+      "RTS22",
+      "--retries=0",
+      "--reporter=json",
+      "--output=openspec/changes/add-rich-block-tables-stage-2/evidence/pin-viewport-red-traces"
+    ],
+    "configFile": "E:\\dev\\codex\\tessera_2\\playwright.config.ts",
+    "rootDir": "E:/dev/codex/tessera_2/tests/e2e",
+    "failOnFlakyTests": false,
+    "forbidOnly": false,
+    "fullyParallel": false,
+    "globalSetup": "E:\\dev\\codex\\tessera_2\\tests\\e2e\\global-setup.ts",
+    "globalTeardown": null,
+    "globalTimeout": 0,
+    "grep": {},
+    "grepInvert": null,
+    "maxFailures": 0,
+    "metadata": {
+      "actualWorkers": 1
+    },
+    "preserveOutput": "always",
+    "projects": [
+      {
+        "outputDir": "E:/dev/codex/tessera_2/openspec/changes/add-rich-block-tables-stage-2/evidence/pin-viewport-red-traces",
+        "repeatEach": 1,
+        "retries": 0,
+        "metadata": {
+          "actualWorkers": 1
+        },
+        "id": "",
+        "name": "",
+        "testDir": "E:/dev/codex/tessera_2/tests/e2e",
+        "testIgnore": [],
+        "testMatch": [
+          "**/*.@(spec|test).?(c|m)[jt]s?(x)"
+        ],
+        "timeout": 30000
+      }
+    ],
+    "quiet": false,
+    "reporter": [
+      [
+        "json"
+      ]
+    ],
+    "reportSlowTests": {
+      "max": 5,
+      "threshold": 300000
+    },
+    "shard": null,
+    "tags": [],
+    "updateSnapshots": "missing",
+    "updateSourceMethod": "patch",
+    "version": "1.63.0",
+    "workers": 1,
+    "webServer": null
+  },
+  "suites": [
+    {
+      "title": "rich-block-table-views.spec.ts",
+      "file": "rich-block-table-views.spec.ts",
+      "column": 0,
+      "line": 0,
+      "specs": [
+        {
+          "title": "RTS220 composition keeps an edited newly nonmatching row visible until leaving it",
+          "ok": true,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 30000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "",
+              "projectName": "",
+              "results": [
+                {
+                  "workerIndex": 0,
+                  "parallelIndex": 0,
+                  "status": "passed",
+                  "duration": 3647,
+                  "errors": [],
+                  "stdout": [],
+                  "stderr": [],
+                  "retry": 0,
+                  "startTime": "2026-11-13T05:08:17.557Z",
+                  "annotations": [],
+                  "attachments": []
+                }
+              ],
+              "status": "expected"
+            }
+          ],
+          "id": "4a2de7a146d311f1879f-7ccd9a33131cfd94a6c4",
+          "file": "rich-block-table-views.spec.ts",
+          "line": 1,
+          "column": 68
+        },
+        {
+          "title": "RTS221 hidden-gap range paste cannot change hidden cell content",
+          "ok": true,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 30000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "",
+              "projectName": "",
+              "results": [
+                {
+                  "workerIndex": 0,
+                  "parallelIndex": 0,
+                  "status": "passed",
+                  "duration": 2121,
+                  "errors": [],
+                  "stdout": [],
+                  "stderr": [],
+                  "retry": 0,
+                  "startTime": "2026-11-13T05:08:21.608Z",
+                  "annotations": [],
+                  "attachments": []
+                }
+              ],
+              "status": "expected"
+            }
+          ],
+          "id": "4a2de7a146d311f1879f-a84149cb2e2f3ec795c3",
+          "file": "rich-block-table-views.spec.ts",
+          "line": 1,
+          "column": 68
+        },
+        {
+          "title": "RTS222 hidden rows block destructive table actions while width changes retain complete columns",
+          "ok": true,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 30000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "",
+              "projectName": "",
+              "results": [
+                {
+                  "workerIndex": 0,
+                  "parallelIndex": 0,
+                  "status": "passed",
+                  "duration": 2099,
+                  "errors": [],
+                  "stdout": [],
+                  "stderr": [],
+                  "retry": 0,
+                  "startTime": "2026-11-13T05:08:23.740Z",
+                  "annotations": [],
+                  "attachments": []
+                }
+              ],
+              "status": "expected"
+            }
+          ],
+          "id": "4a2de7a146d311f1879f-8c2611959906cef6e487",
+          "file": "rich-block-table-views.spec.ts",
+          "line": 1,
+          "column": 68
+        },
+        {
+          "title": "RTS223 explicitly hiding the caret row transfers focus without a save or discarded draft",
+          "ok": true,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 30000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "",
+              "projectName": "",
+              "results": [
+                {
+                  "workerIndex": 0,
+                  "parallelIndex": 0,
+                  "status": "passed",
+                  "duration": 1823,
+                  "errors": [],
+                  "stdout": [],
+                  "stderr": [],
+                  "retry": 0,
+                  "startTime": "2026-11-13T05:08:25.851Z",
+                  "annotations": [],
+                  "attachments": []
+                }
+              ],
+              "status": "expected"
+            }
+          ],
+          "id": "4a2de7a146d311f1879f-73b926658927481e41b8",
+          "file": "rich-block-table-views.spec.ts",
+          "line": 1,
+          "column": 68
+        },
+        {
+          "title": "RTS224 pin axes keep one semantic matrix corner while both table scroll axes move",
+          "ok": true,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 30000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "",
+              "projectName": "",
+              "results": [
+                {
+                  "workerIndex": 0,
+                  "parallelIndex": 0,
+                  "status": "passed",
+                  "duration": 1973,
+                  "errors": [],
+                  "stdout": [],
+                  "stderr": [],
+                  "retry": 0,
+                  "startTime": "2026-11-13T05:08:27.684Z",
+                  "annotations": [],
+                  "attachments": []
+                }
+              ],
+              "status": "expected"
+            }
+          ],
+          "id": "4a2de7a146d311f1879f-6616e4d62fe676c178d6",
+          "file": "rich-block-table-views.spec.ts",
+          "line": 1,
+          "column": 68
+        },
+        {
+          "title": "RTS225 absent header semantics make matching pin controls unavailable with explanations",
+          "ok": true,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 30000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "",
+              "projectName": "",
+              "results": [
+                {
+                  "workerIndex": 0,
+                  "parallelIndex": 0,
+                  "status": "passed",
+                  "duration": 1768,
+                  "errors": [],
+                  "stdout": [],
+                  "stderr": [],
+                  "retry": 0,
+                  "startTime": "2026-11-13T05:08:29.667Z",
+                  "annotations": [],
+                  "attachments": []
+                }
+              ],
+              "status": "expected"
+            }
+          ],
+          "id": "4a2de7a146d311f1879f-86f51518c94b001520b2",
+          "file": "rich-block-table-views.spec.ts",
+          "line": 1,
+          "column": 68
+        },
+        {
+          "title": "RTS224 pinned header stays above isolated data rows after scrolling",
+          "ok": false,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 30000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "",
+              "projectName": "",
+              "results": [
+                {
+                  "workerIndex": 0,
+                  "parallelIndex": 0,
+                  "status": "failed",
+                  "duration": 7174,
+                  "error": {
+                    "message": "Error: \u001b[2mexpect(\u001b[22m\u001b[31mreceived\u001b[39m\u001b[2m).\u001b[22mtoBe\u001b[2m(\u001b[22m\u001b[32mexpected\u001b[39m\u001b[2m) // Object.is equality\u001b[22m\n\nExpected: \u001b[32mtrue\u001b[39m\nReceived: \u001b[31mfalse\u001b[39m\n\nCall Log:\n- Timeout 5000ms exceeded while waiting on the predicate",
+                    "stack": "Error: \u001b[2mexpect(\u001b[22m\u001b[31mreceived\u001b[39m\u001b[2m).\u001b[22mtoBe\u001b[2m(\u001b[22m\u001b[32mexpected\u001b[39m\u001b[2m) // Object.is equality\u001b[22m\n\nExpected: \u001b[32mtrue\u001b[39m\nReceived: \u001b[31mfalse\u001b[39m\n\nCall Log:\n- Timeout 5000ms exceeded while waiting on the predicate\n    at E:\\dev\\codex\\tessera_2\\tests\\e2e\\rich-block-table-views.spec.ts:49:677",
+                    "location": {
+                      "file": "E:\\dev\\codex\\tessera_2\\tests\\e2e\\rich-block-table-views.spec.ts",
+                      "column": 677,
+                      "line": 49
+                    },
+                    "snippet": "  47 | test('RTS224 pin axes keep one semantic matrix corner while both table scroll axes move',async({page})=>{const{editor,panel}=await seed(page,fixture(Array.from({length:40},(_,i)=>String(i))));await panel.getByRole('button',{name:'Закрепить шапку сверху',exact:true}).click();await panel.getByRole('button',{name:'Закрепить шапку слева',exact:true}).click();const corner=editor.locator('th').first();await expect(corner).toHaveAttribute('scope','col');expect(await corner.evaluate(el=>getComputedStyle(el).position)).toBe('sticky');await editor.locator('.tableWrapper').evaluate(el=>{el.scrollTop=200;el.scrollLeft=50;});expect(await corner.evaluate(el=>getComputedStyle(el).zIndex)).toBe('4');await expect(editor.locator('table')).toHaveCount(1);});\n  48 | test('RTS225 absent header semantics make matching pin controls unavailable with explanations',async({page})=>{const{panel}=await seed(page,fixture(['2','1'],'none'));for(const name of['Закрепить шапку сверху','Закрепить шапку слева']){await expect(panel.getByRole('button',{name,exact:true})).toBeDisabled();await expect(panel.getByRole('button',{name,exact:true})).toHaveAttribute('title',/заголов|шап/);}});\n> 49 | test('RTS224 pinned header stays above isolated data rows after scrolling',async({page})=>{const{editor,panel}=await seed(page,fixture(Array.from({length:40},(_,i)=>String(i))));for(const name of['Закрепить шапку сверху','Закрепить шапку слева'])await panel.getByRole('button',{name,exact:true}).click();await panel.locator('summary').click();await editor.locator('.tableWrapper').scrollIntoViewIfNeeded();await editor.locator('.tableWrapper').evaluate(el=>{el.scrollTop=200;el.scrollLeft=20;});await expect.poll(()=>editor.locator('th').first().evaluate(el=>{const box=el.getBoundingClientRect();return document.elementFromPoint(box.left+5,box.top+5)?.closest('th')===el;})).toBe(true);});\n     |                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                     ^\n  50 | test('RTS226 pinning suspends in a pane too short for a header and data row and resumes without data changes',async({page})=>{const{d,editor,panel}=await seed(page,fixture(Array.from({length:40},(_,i)=>String(i)))),before=await d.snapshot();for(const name of['Закрепить шапку сверху','Закрепить шапку слева'])await panel.getByRole('button',{name,exact:true}).click();await page.setViewportSize({width:1280,height:190});await expect.poll(()=>editor.locator('th').first().evaluate(el=>getComputedStyle(el).position)).not.toBe('sticky');await expect(panel.getByRole('log')).toContainText(/высот|места/);await expect(panel.getByRole('button',{name:'Закрепить шапку сверху',exact:true})).toHaveAttribute('aria-pressed','true');await page.setViewportSize({width:1280,height:900});await expect.poll(()=>editor.locator('th').first().evaluate(el=>getComputedStyle(el).position)).toBe('sticky');expect(await d.snapshot()).toEqual(before);});\n  51 | test('RTS226 pinned controls and visible focus remain usable at narrow viewport and supported zoom',async({page})=>{const{editor,panel}=await seed(page);await panel.getByRole('button',{name:'Закрепить шапку сверху',exact:true}).click();for(const width of[360,1280])for(const zoom of[0.5,1,2]){await page.setViewportSize({width,height:720});await page.evaluate(z=>{document.documentElement.style.zoom=String(z);},zoom);await panel.getByRole('button',{name:'Показать всё',exact:true}).scrollIntoViewIfNeeded();await expect(panel.getByRole('button',{name:'Показать всё',exact:true})).toBeVisible();expect(await page.evaluate(()=>document.documentElement.scrollWidth<=document.documentElement.clientWidth+1)).toBe(true);await expect(editor.locator('th').first()).toHaveAttribute('scope','col');}});\n  52 | test('RTS227 unsupported saved geometry and opaque content keep stage2 actions unavailable',async({page})=>{const t=fixture(),legacy={...t,content:t.content.map((r,i)=>i===1?{...r,content:r.content.map((c,j)=>j===1?{...c,content:[{type:'futureWidget',content:[paragraph('Keep future')]}]}:c)}:r)}, {d,id,panel}=await seed(page,legacy),before=await d.snapshot();await expect(panel.getByRole('button',{name:'Сортировать по возрастанию',exact:true})).toBeDisabled();expect(await d.snapshot()).toEqual(before);expect(JSON.stringify((await saved(d,id)).content)).toContain('Keep future');});"
+                  },
+                  "errors": [
+                    {
+                      "location": {
+                        "file": "E:\\dev\\codex\\tessera_2\\tests\\e2e\\rich-block-table-views.spec.ts",
+                        "column": 677,
+                        "line": 49
+                      },
+                      "message": "Error: \u001b[2mexpect(\u001b[22m\u001b[31mreceived\u001b[39m\u001b[2m).\u001b[22mtoBe\u001b[2m(\u001b[22m\u001b[32mexpected\u001b[39m\u001b[2m) // Object.is equality\u001b[22m\n\nExpected: \u001b[32mtrue\u001b[39m\nReceived: \u001b[31mfalse\u001b[39m\n\nCall Log:\n- Timeout 5000ms exceeded while waiting on the predicate\n\n  47 | test('RTS224 pin axes keep one semantic matrix corner while both table scroll axes move',async({page})=>{const{editor,panel}=await seed(page,fixture(Array.from({length:40},(_,i)=>String(i))));await panel.getByRole('button',{name:'Закрепить шапку сверху',exact:true}).click();await panel.getByRole('button',{name:'Закрепить шапку слева',exact:true}).click();const corner=editor.locator('th').first();await expect(corner).toHaveAttribute('scope','col');expect(await corner.evaluate(el=>getComputedStyle(el).position)).toBe('sticky');await editor.locator('.tableWrapper').evaluate(el=>{el.scrollTop=200;el.scrollLeft=50;});expect(await corner.evaluate(el=>getComputedStyle(el).zIndex)).toBe('4');await expect(editor.locator('table')).toHaveCount(1);});\n  48 | test('RTS225 absent header semantics make matching pin controls unavailable with explanations',async({page})=>{const{panel}=await seed(page,fixture(['2','1'],'none'));for(const name of['Закрепить шапку сверху','Закрепить шапку слева']){await expect(panel.getByRole('button',{name,exact:true})).toBeDisabled();await expect(panel.getByRole('button',{name,exact:true})).toHaveAttribute('title',/заголов|шап/);}});\n> 49 | test('RTS224 pinned header stays above isolated data rows after scrolling',async({page})=>{const{editor,panel}=await seed(page,fixture(Array.from({length:40},(_,i)=>String(i))));for(const name of['Закрепить шапку сверху','Закрепить шапку слева'])await panel.getByRole('button',{name,exact:true}).click();await panel.locator('summary').click();await editor.locator('.tableWrapper').scrollIntoViewIfNeeded();await editor.locator('.tableWrapper').evaluate(el=>{el.scrollTop=200;el.scrollLeft=20;});await expect.poll(()=>editor.locator('th').first().evaluate(el=>{const box=el.getBoundingClientRect();return document.elementFromPoint(box.left+5,box.top+5)?.closest('th')===el;})).toBe(true);});\n     |                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                     ^\n  50 | test('RTS226 pinning suspends in a pane too short for a header and data row and resumes without data changes',async({page})=>{const{d,editor,panel}=await seed(page,fixture(Array.from({length:40},(_,i)=>String(i)))),before=await d.snapshot();for(const name of['Закрепить шапку сверху','Закрепить шапку слева'])await panel.getByRole('button',{name,exact:true}).click();await page.setViewportSize({width:1280,height:190});await expect.poll(()=>editor.locator('th').first().evaluate(el=>getComputedStyle(el).position)).not.toBe('sticky');await expect(panel.getByRole('log')).toContainText(/высот|места/);await expect(panel.getByRole('button',{name:'Закрепить шапку сверху',exact:true})).toHaveAttribute('aria-pressed','true');await page.setViewportSize({width:1280,height:900});await expect.poll(()=>editor.locator('th').first().evaluate(el=>getComputedStyle(el).position)).toBe('sticky');expect(await d.snapshot()).toEqual(before);});\n  51 | test('RTS226 pinned controls and visible focus remain usable at narrow viewport and supported zoom',async({page})=>{const{editor,panel}=await seed(page);await panel.getByRole('button',{name:'Закрепить шапку сверху',exact:true}).click();for(const width of[360,1280])for(const zoom of[0.5,1,2]){await page.setViewportSize({width,height:720});await page.evaluate(z=>{document.documentElement.style.zoom=String(z);},zoom);await panel.getByRole('button',{name:'Показать всё',exact:true}).scrollIntoViewIfNeeded();await expect(panel.getByRole('button',{name:'Показать всё',exact:true})).toBeVisible();expect(await page.evaluate(()=>document.documentElement.scrollWidth<=document.documentElement.clientWidth+1)).toBe(true);await expect(editor.locator('th').first()).toHaveAttribute('scope','col');}});\n  52 | test('RTS227 unsupported saved geometry and opaque content keep stage2 actions unavailable',async({page})=>{const t=fixture(),legacy={...t,content:t.content.map((r,i)=>i===1?{...r,content:r.content.map((c,j)=>j===1?{...c,content:[{type:'futureWidget',content:[paragraph('Keep future')]}]}:c)}:r)}, {d,id,panel}=await seed(page,legacy),before=await d.snapshot();await expect(panel.getByRole('button',{name:'Сортировать по возрастанию',exact:true})).toBeDisabled();expect(await d.snapshot()).toEqual(before);expect(JSON.stringify((await saved(d,id)).content)).toContain('Keep future');});\n    at E:\\dev\\codex\\tessera_2\\tests\\e2e\\rich-block-table-views.spec.ts:49:677"
+                    }
+                  ],
+                  "stdout": [],
+                  "stderr": [],
+                  "retry": 0,
+                  "startTime": "2026-11-13T05:08:31.447Z",
+                  "annotations": [],
+                  "attachments": [
+                    {
+                      "name": "error-context",
+                      "contentType": "text/markdown",
+                      "path": "E:\\dev\\codex\\tessera_2\\openspec\\changes\\add-rich-block-tables-stage-2\\evidence\\pin-viewport-red-traces\\rich-block-table-views-RTS-c658d-d-data-rows-after-scrolling\\error-context.md"
+                    },
+                    {
+                      "name": "trace",
+                      "contentType": "application/zip",
+                      "path": "E:\\dev\\codex\\tessera_2\\openspec\\changes\\add-rich-block-tables-stage-2\\evidence\\pin-viewport-red-traces\\rich-block-table-views-RTS-c658d-d-data-rows-after-scrolling\\trace.zip"
+                    }
+                  ],
+                  "errorLocation": {
+                    "file": "E:\\dev\\codex\\tessera_2\\tests\\e2e\\rich-block-table-views.spec.ts",
+                    "column": 677,
+                    "line": 49
+                  }
+                }
+              ],
+              "status": "unexpected"
+            }
+          ],
+          "id": "4a2de7a146d311f1879f-5424108d4aba45c5c766",
+          "file": "rich-block-table-views.spec.ts",
+          "line": 1,
+          "column": 68
+        },
+        {
+          "title": "RTS226 pinning suspends in a pane too short for a header and data row and resumes without data changes",
+          "ok": false,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 30000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "",
+              "projectName": "",
+              "results": [
+                {
+                  "workerIndex": 1,
+                  "parallelIndex": 0,
+                  "status": "failed",
+                  "duration": 9050,
+                  "error": {
+                    "message": "Error: \u001b[2mexpect(\u001b[22m\u001b[31mreceived\u001b[39m\u001b[2m).\u001b[22mnot\u001b[2m.\u001b[22mtoBe\u001b[2m(\u001b[22m\u001b[32mexpected\u001b[39m\u001b[2m) // Object.is equality\u001b[22m\n\nExpected: not \u001b[32m\"sticky\"\u001b[39m\n\nCall Log:\n- Timeout 5000ms exceeded while waiting on the predicate",
+                    "stack": "Error: \u001b[2mexpect(\u001b[22m\u001b[31mreceived\u001b[39m\u001b[2m).\u001b[22mnot\u001b[2m.\u001b[22mtoBe\u001b[2m(\u001b[22m\u001b[32mexpected\u001b[39m\u001b[2m) // Object.is equality\u001b[22m\n\nExpected: not \u001b[32m\"sticky\"\u001b[39m\n\nCall Log:\n- Timeout 5000ms exceeded while waiting on the predicate\n    at E:\\dev\\codex\\tessera_2\\tests\\e2e\\rich-block-table-views.spec.ts:50:520",
+                    "location": {
+                      "file": "E:\\dev\\codex\\tessera_2\\tests\\e2e\\rich-block-table-views.spec.ts",
+                      "column": 520,
+                      "line": 50
+                    },
+                    "snippet": "  48 | test('RTS225 absent header semantics make matching pin controls unavailable with explanations',async({page})=>{const{panel}=await seed(page,fixture(['2','1'],'none'));for(const name of['Закрепить шапку сверху','Закрепить шапку слева']){await expect(panel.getByRole('button',{name,exact:true})).toBeDisabled();await expect(panel.getByRole('button',{name,exact:true})).toHaveAttribute('title',/заголов|шап/);}});\n  49 | test('RTS224 pinned header stays above isolated data rows after scrolling',async({page})=>{const{editor,panel}=await seed(page,fixture(Array.from({length:40},(_,i)=>String(i))));for(const name of['Закрепить шапку сверху','Закрепить шапку слева'])await panel.getByRole('button',{name,exact:true}).click();await panel.locator('summary').click();await editor.locator('.tableWrapper').scrollIntoViewIfNeeded();await editor.locator('.tableWrapper').evaluate(el=>{el.scrollTop=200;el.scrollLeft=20;});await expect.poll(()=>editor.locator('th').first().evaluate(el=>{const box=el.getBoundingClientRect();return document.elementFromPoint(box.left+5,box.top+5)?.closest('th')===el;})).toBe(true);});\n> 50 | test('RTS226 pinning suspends in a pane too short for a header and data row and resumes without data changes',async({page})=>{const{d,editor,panel}=await seed(page,fixture(Array.from({length:40},(_,i)=>String(i)))),before=await d.snapshot();for(const name of['Закрепить шапку сверху','Закрепить шапку слева'])await panel.getByRole('button',{name,exact:true}).click();await page.setViewportSize({width:1280,height:190});await expect.poll(()=>editor.locator('th').first().evaluate(el=>getComputedStyle(el).position)).not.toBe('sticky');await expect(panel.getByRole('log')).toContainText(/высот|места/);await expect(panel.getByRole('button',{name:'Закрепить шапку сверху',exact:true})).toHaveAttribute('aria-pressed','true');await page.setViewportSize({width:1280,height:900});await expect.poll(()=>editor.locator('th').first().evaluate(el=>getComputedStyle(el).position)).toBe('sticky');expect(await d.snapshot()).toEqual(before);});\n     |                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                        ^\n  51 | test('RTS226 pinned controls and visible focus remain usable at narrow viewport and supported zoom',async({page})=>{const{editor,panel}=await seed(page);await panel.getByRole('button',{name:'Закрепить шапку сверху',exact:true}).click();for(const width of[360,1280])for(const zoom of[0.5,1,2]){await page.setViewportSize({width,height:720});await page.evaluate(z=>{document.documentElement.style.zoom=String(z);},zoom);await panel.getByRole('button',{name:'Показать всё',exact:true}).scrollIntoViewIfNeeded();await expect(panel.getByRole('button',{name:'Показать всё',exact:true})).toBeVisible();expect(await page.evaluate(()=>document.documentElement.scrollWidth<=document.documentElement.clientWidth+1)).toBe(true);await expect(editor.locator('th').first()).toHaveAttribute('scope','col');}});\n  52 | test('RTS227 unsupported saved geometry and opaque content keep stage2 actions unavailable',async({page})=>{const t=fixture(),legacy={...t,content:t.content.map((r,i)=>i===1?{...r,content:r.content.map((c,j)=>j===1?{...c,content:[{type:'futureWidget',content:[paragraph('Keep future')]}]}:c)}:r)}, {d,id,panel}=await seed(page,legacy),before=await d.snapshot();await expect(panel.getByRole('button',{name:'Сортировать по возрастанию',exact:true})).toBeDisabled();expect(await d.snapshot()).toEqual(before);expect(JSON.stringify((await saved(d,id)).content)).toContain('Keep future');});\n  53 | test('RTS228 view-only operations keep an empty table and its graph revision on settlement',async({page})=>{const{d,id,editor,panel}=await seed(page,createRichTable({rows:1,columns:1,headers:'none'})),before=await d.snapshot();await panel.getByRole('button',{name:'Сбросить вид',exact:true}).click();await editor.press('Control+Enter');await awaitSaved(page);expect(await d.snapshot()).toEqual(before);expect((await saved(d,id)).content).toHaveLength(1);});"
+                  },
+                  "errors": [
+                    {
+                      "location": {
+                        "file": "E:\\dev\\codex\\tessera_2\\tests\\e2e\\rich-block-table-views.spec.ts",
+                        "column": 520,
+                        "line": 50
+                      },
+                      "message": "Error: \u001b[2mexpect(\u001b[22m\u001b[31mreceived\u001b[39m\u001b[2m).\u001b[22mnot\u001b[2m.\u001b[22mtoBe\u001b[2m(\u001b[22m\u001b[32mexpected\u001b[39m\u001b[2m) // Object.is equality\u001b[22m\n\nExpected: not \u001b[32m\"sticky\"\u001b[39m\n\nCall Log:\n- Timeout 5000ms exceeded while waiting on the predicate\n\n  48 | test('RTS225 absent header semantics make matching pin controls unavailable with explanations',async({page})=>{const{panel}=await seed(page,fixture(['2','1'],'none'));for(const name of['Закрепить шапку сверху','Закрепить шапку слева']){await expect(panel.getByRole('button',{name,exact:true})).toBeDisabled();await expect(panel.getByRole('button',{name,exact:true})).toHaveAttribute('title',/заголов|шап/);}});\n  49 | test('RTS224 pinned header stays above isolated data rows after scrolling',async({page})=>{const{editor,panel}=await seed(page,fixture(Array.from({length:40},(_,i)=>String(i))));for(const name of['Закрепить шапку сверху','Закрепить шапку слева'])await panel.getByRole('button',{name,exact:true}).click();await panel.locator('summary').click();await editor.locator('.tableWrapper').scrollIntoViewIfNeeded();await editor.locator('.tableWrapper').evaluate(el=>{el.scrollTop=200;el.scrollLeft=20;});await expect.poll(()=>editor.locator('th').first().evaluate(el=>{const box=el.getBoundingClientRect();return document.elementFromPoint(box.left+5,box.top+5)?.closest('th')===el;})).toBe(true);});\n> 50 | test('RTS226 pinning suspends in a pane too short for a header and data row and resumes without data changes',async({page})=>{const{d,editor,panel}=await seed(page,fixture(Array.from({length:40},(_,i)=>String(i)))),before=await d.snapshot();for(const name of['Закрепить шапку сверху','Закрепить шапку слева'])await panel.getByRole('button',{name,exact:true}).click();await page.setViewportSize({width:1280,height:190});await expect.poll(()=>editor.locator('th').first().evaluate(el=>getComputedStyle(el).position)).not.toBe('sticky');await expect(panel.getByRole('log')).toContainText(/высот|места/);await expect(panel.getByRole('button',{name:'Закрепить шапку сверху',exact:true})).toHaveAttribute('aria-pressed','true');await page.setViewportSize({width:1280,height:900});await expect.poll(()=>editor.locator('th').first().evaluate(el=>getComputedStyle(el).position)).toBe('sticky');expect(await d.snapshot()).toEqual(before);});\n     |                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                        ^\n  51 | test('RTS226 pinned controls and visible focus remain usable at narrow viewport and supported zoom',async({page})=>{const{editor,panel}=await seed(page);await panel.getByRole('button',{name:'Закрепить шапку сверху',exact:true}).click();for(const width of[360,1280])for(const zoom of[0.5,1,2]){await page.setViewportSize({width,height:720});await page.evaluate(z=>{document.documentElement.style.zoom=String(z);},zoom);await panel.getByRole('button',{name:'Показать всё',exact:true}).scrollIntoViewIfNeeded();await expect(panel.getByRole('button',{name:'Показать всё',exact:true})).toBeVisible();expect(await page.evaluate(()=>document.documentElement.scrollWidth<=document.documentElement.clientWidth+1)).toBe(true);await expect(editor.locator('th').first()).toHaveAttribute('scope','col');}});\n  52 | test('RTS227 unsupported saved geometry and opaque content keep stage2 actions unavailable',async({page})=>{const t=fixture(),legacy={...t,content:t.content.map((r,i)=>i===1?{...r,content:r.content.map((c,j)=>j===1?{...c,content:[{type:'futureWidget',content:[paragraph('Keep future')]}]}:c)}:r)}, {d,id,panel}=await seed(page,legacy),before=await d.snapshot();await expect(panel.getByRole('button',{name:'Сортировать по возрастанию',exact:true})).toBeDisabled();expect(await d.snapshot()).toEqual(before);expect(JSON.stringify((await saved(d,id)).content)).toContain('Keep future');});\n  53 | test('RTS228 view-only operations keep an empty table and its graph revision on settlement',async({page})=>{const{d,id,editor,panel}=await seed(page,createRichTable({rows:1,columns:1,headers:'none'})),before=await d.snapshot();await panel.getByRole('button',{name:'Сбросить вид',exact:true}).click();await editor.press('Control+Enter');await awaitSaved(page);expect(await d.snapshot()).toEqual(before);expect((await saved(d,id)).content).toHaveLength(1);});\n    at E:\\dev\\codex\\tessera_2\\tests\\e2e\\rich-block-table-views.spec.ts:50:520"
+                    }
+                  ],
+                  "stdout": [],
+                  "stderr": [],
+                  "retry": 0,
+                  "startTime": "2026-11-13T05:08:39.942Z",
+                  "annotations": [],
+                  "attachments": [
+                    {
+                      "name": "error-context",
+                      "contentType": "text/markdown",
+                      "path": "E:\\dev\\codex\\tessera_2\\openspec\\changes\\add-rich-block-tables-stage-2\\evidence\\pin-viewport-red-traces\\rich-block-table-views-RTS-b793d-esumes-without-data-changes\\error-context.md"
+                    },
+                    {
+                      "name": "trace",
+                      "contentType": "application/zip",
+                      "path": "E:\\dev\\codex\\tessera_2\\openspec\\changes\\add-rich-block-tables-stage-2\\evidence\\pin-viewport-red-traces\\rich-block-table-views-RTS-b793d-esumes-without-data-changes\\trace.zip"
+                    }
+                  ],
+                  "errorLocation": {
+                    "file": "E:\\dev\\codex\\tessera_2\\tests\\e2e\\rich-block-table-views.spec.ts",
+                    "column": 520,
+                    "line": 50
+                  }
+                }
+              ],
+              "status": "unexpected"
+            }
+          ],
+          "id": "4a2de7a146d311f1879f-09e988adbd61cd81c885",
+          "file": "rich-block-table-views.spec.ts",
+          "line": 1,
+          "column": 68
+        },
+        {
+          "title": "RTS226 pinned controls and visible focus remain usable at narrow viewport and supported zoom",
+          "ok": true,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 30000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "",
+              "projectName": "",
+              "results": [
+                {
+                  "workerIndex": 2,
+                  "parallelIndex": 0,
+                  "status": "passed",
+                  "duration": 4716,
+                  "errors": [],
+                  "stdout": [],
+                  "stderr": [],
+                  "retry": 0,
+                  "startTime": "2026-11-13T05:08:51.192Z",
+                  "annotations": [],
+                  "attachments": []
+                }
+              ],
+              "status": "expected"
+            }
+          ],
+          "id": "4a2de7a146d311f1879f-8063b27f9e3849e8dcf4",
+          "file": "rich-block-table-views.spec.ts",
+          "line": 1,
+          "column": 68
+        },
+        {
+          "title": "RTS227 unsupported saved geometry and opaque content keep stage2 actions unavailable",
+          "ok": true,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 30000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "",
+              "projectName": "",
+              "results": [
+                {
+                  "workerIndex": 2,
+                  "parallelIndex": 0,
+                  "status": "passed",
+                  "duration": 1995,
+                  "errors": [],
+                  "stdout": [],
+                  "stderr": [],
+                  "retry": 0,
+                  "startTime": "2026-11-13T05:08:56.419Z",
+                  "annotations": [],
+                  "attachments": []
+                }
+              ],
+              "status": "expected"
+            }
+          ],
+          "id": "4a2de7a146d311f1879f-dd405871815b447b1997",
+          "file": "rich-block-table-views.spec.ts",
+          "line": 1,
+          "column": 68
+        },
+        {
+          "title": "RTS228 view-only operations keep an empty table and its graph revision on settlement",
+          "ok": true,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 30000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "",
+              "projectName": "",
+              "results": [
+                {
+                  "workerIndex": 2,
+                  "parallelIndex": 0,
+                  "status": "passed",
+                  "duration": 2060,
+                  "errors": [],
+                  "stdout": [],
+                  "stderr": [],
+                  "retry": 0,
+                  "startTime": "2026-11-13T05:08:58.425Z",
+                  "annotations": [],
+                  "attachments": []
+                }
+              ],
+              "status": "expected"
+            }
+          ],
+          "id": "4a2de7a146d311f1879f-c37d2a2c01078ae438ff",
+          "file": "rich-block-table-views.spec.ts",
+          "line": 1,
+          "column": 68
+        },
+        {
+          "title": "RTS229 keyboard controls announce active counts and Escape closes the inner filter first",
+          "ok": true,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 30000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "",
+              "projectName": "",
+              "results": [
+                {
+                  "workerIndex": 2,
+                  "parallelIndex": 0,
+                  "status": "passed",
+                  "duration": 2006,
+                  "errors": [],
+                  "stdout": [],
+                  "stderr": [],
+                  "retry": 0,
+                  "startTime": "2026-11-13T05:09:00.496Z",
+                  "annotations": [],
+                  "attachments": []
+                }
+              ],
+              "status": "expected"
+            }
+          ],
+          "id": "4a2de7a146d311f1879f-695116e13c08b895e95c",
+          "file": "rich-block-table-views.spec.ts",
+          "line": 1,
+          "column": 68
+        }
+      ]
+    }
+  ],
+  "errors": [],
+  "stats": {
+    "startTime": "2026-11-13T05:08:15.888Z",
+    "duration": 47018.701,
+    "expected": 10,
+    "skipped": 0,
+    "unexpected": 2,
+    "flaky": 0
+  }
+}
+[ELIFECYCLE] Command failed with exit code 1.

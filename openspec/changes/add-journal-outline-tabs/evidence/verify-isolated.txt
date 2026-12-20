@@ -1,0 +1,39 @@
+$ node scripts/verify.mjs
+verify: one isolated test worker; POSIX shell D:\Program Files\Git\usr\bin\sh.exe
+Architecture boundaries: OK
+Specs: OK (26 capabilities)
+MODEL_RECOMMENDATION: implementation=GPT-6 (Codex frontier family); test/fix=GPT-6 (Codex frontier family); review=GPT-6 (Codex frontier family)
+GATE_STATUS: PASS
+
+ RUN  v5.0.4 E:/dev/codex/tessera_2
+
+(node:28748) [DEP0190] DeprecationWarning: Passing args to a child process with shell option true can lead to security vulnerabilities, as the arguments are not escaped, only concatenated.
+(Use `node --trace-deprecation ...` to show where the warning was created)
+ ❯ tests/unit/editor-authority.test.ts (3 tests | 1 failed) 5618ms
+   × block.content.set stores a canonical rich document and derives plain text 5339ms
+
+⎯⎯⎯⎯⎯⎯⎯ Failed Tests 1 ⎯⎯⎯⎯⎯⎯⎯
+
+ FAIL  tests/unit/editor-authority.test.ts > block.content.set stores a canonical rich document and derives plain text
+Error: Test timed out in 5000ms.
+If this is a long-running test, pass a timeout value as the last argument or configure it globally with "testTimeout".
+ ❯ tests/unit/editor-authority.test.ts:8:1
+      6| import { createEditorRuntime } from "../../packages/graph-worker/src/e…
+      7|
+      8| it("block.content.set stores a canonical rich document and derives pla…
+       | ^
+      9|   const path = join(mkdtempSync(join(tmpdir(), "tessera-rich-")), "gra…
+     10|   const runtime = createEditorRuntime(path);
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/1]⎯
+
+
+ Test Files  1 failed | 231 passed (232)
+      Tests  1 failed | 1054 passed (1055)
+   Start at  10:56:06
+   Duration  286.57s (tests 83%, import 16%, worker 1%)
+
+    Isolate  232 workers spawned · ~168ms startup each (spawn + environment, per file)
+             at least ~38.79s faster with isolate: false — reuses workers across files instead of one per file
+
+[ELIFECYCLE] Command failed with exit code 1.

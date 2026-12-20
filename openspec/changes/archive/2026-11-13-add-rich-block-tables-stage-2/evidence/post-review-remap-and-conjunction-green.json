@@ -1,0 +1,362 @@
+$ node --require ./scripts/windows-user-info-shim.cjs ./node_modules/@playwright/test/cli.js test tests/e2e/rich-block-table-views.spec.ts --grep 'RTS21[07]' --retries=0 --reporter=json --output=.tmp/stage2-remap-and-conjunction-green
+(!) Your Vite config uses features that are unsupported by `configLoader: 'native'`, which is planned to become the default in a future major version of Vite:
+  - import "./scripts/editor-host" without a file extension (../../vite.config.ts:3:28). Add the file extension
+Set `VITE_CONFIG_NATIVE_IGNORE_WARNING=true` to suppress this warning.
+{
+  "config": {
+    "argv": [
+      "E:\\Program Files\\nodejs\\node.exe",
+      "E:\\dev\\codex\\tessera_2\\node_modules\\@playwright\\test\\cli.js",
+      "test",
+      "tests/e2e/rich-block-table-views.spec.ts",
+      "--grep",
+      "RTS21[07]",
+      "--retries=0",
+      "--reporter=json",
+      "--output=.tmp/stage2-remap-and-conjunction-green"
+    ],
+    "configFile": "E:\\dev\\codex\\tessera_2\\playwright.config.ts",
+    "rootDir": "E:/dev/codex/tessera_2/tests/e2e",
+    "failOnFlakyTests": false,
+    "forbidOnly": false,
+    "fullyParallel": false,
+    "globalSetup": "E:\\dev\\codex\\tessera_2\\tests\\e2e\\global-setup.ts",
+    "globalTeardown": null,
+    "globalTimeout": 0,
+    "grep": {},
+    "grepInvert": null,
+    "maxFailures": 0,
+    "metadata": {
+      "actualWorkers": 1
+    },
+    "preserveOutput": "always",
+    "projects": [
+      {
+        "outputDir": "E:/dev/codex/tessera_2/.tmp/stage2-remap-and-conjunction-green",
+        "repeatEach": 1,
+        "retries": 0,
+        "metadata": {
+          "actualWorkers": 1
+        },
+        "id": "",
+        "name": "",
+        "testDir": "E:/dev/codex/tessera_2/tests/e2e",
+        "testIgnore": [],
+        "testMatch": [
+          "**/*.@(spec|test).?(c|m)[jt]s?(x)"
+        ],
+        "timeout": 30000
+      }
+    ],
+    "quiet": false,
+    "reporter": [
+      [
+        "json"
+      ]
+    ],
+    "reportSlowTests": {
+      "max": 5,
+      "threshold": 300000
+    },
+    "shard": null,
+    "tags": [],
+    "updateSnapshots": "missing",
+    "updateSourceMethod": "patch",
+    "version": "1.63.0",
+    "workers": 1,
+    "webServer": null
+  },
+  "suites": [
+    {
+      "title": "rich-block-table-views.spec.ts",
+      "file": "rich-block-table-views.spec.ts",
+      "column": 0,
+      "line": 0,
+      "specs": [
+        {
+          "title": "RTS210 filters apply to rich data rows locally with accurate counts",
+          "ok": true,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 30000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "",
+              "projectName": "",
+              "results": [
+                {
+                  "workerIndex": 0,
+                  "parallelIndex": 0,
+                  "status": "passed",
+                  "duration": 2538,
+                  "errors": [],
+                  "stdout": [],
+                  "stderr": [],
+                  "retry": 0,
+                  "startTime": "2026-11-13T07:59:26.600Z",
+                  "annotations": [],
+                  "attachments": []
+                }
+              ],
+              "status": "expected"
+            }
+          ],
+          "id": "4a2de7a146d311f1879f-4a3f67ef693b932f1ca4",
+          "file": "rich-block-table-views.spec.ts",
+          "line": 1,
+          "column": 68
+        },
+        {
+          "title": "RTS217 local sort and saved Undo remap hidden rows without storing a second document",
+          "ok": true,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 30000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "",
+              "projectName": "",
+              "results": [
+                {
+                  "workerIndex": 0,
+                  "parallelIndex": 0,
+                  "status": "passed",
+                  "duration": 1940,
+                  "errors": [],
+                  "stdout": [],
+                  "stderr": [],
+                  "retry": 0,
+                  "startTime": "2026-11-13T07:59:29.455Z",
+                  "annotations": [],
+                  "attachments": []
+                }
+              ],
+              "status": "expected"
+            }
+          ],
+          "id": "4a2de7a146d311f1879f-ad0b3f65634a069c863a",
+          "file": "rich-block-table-views.spec.ts",
+          "line": 1,
+          "column": 68
+        },
+        {
+          "title": "RTS217 local column-move Undo and Redo keep later hidden/filter settings on that column",
+          "ok": true,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 30000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "",
+              "projectName": "",
+              "results": [
+                {
+                  "workerIndex": 0,
+                  "parallelIndex": 0,
+                  "status": "passed",
+                  "duration": 2198,
+                  "errors": [],
+                  "stdout": [],
+                  "stderr": [],
+                  "retry": 0,
+                  "startTime": "2026-11-13T07:59:31.410Z",
+                  "annotations": [],
+                  "attachments": []
+                }
+              ],
+              "status": "expected"
+            }
+          ],
+          "id": "4a2de7a146d311f1879f-8be458bae483e598db88",
+          "file": "rich-block-table-views.spec.ts",
+          "line": 1,
+          "column": 68
+        },
+        {
+          "title": "RTS210 text number and date AND filters retain only independently expected rich rows",
+          "ok": true,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 30000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "",
+              "projectName": "",
+              "results": [
+                {
+                  "workerIndex": 0,
+                  "parallelIndex": 0,
+                  "status": "passed",
+                  "duration": 2156,
+                  "errors": [],
+                  "stdout": [],
+                  "stderr": [],
+                  "retry": 0,
+                  "startTime": "2026-11-13T07:59:33.619Z",
+                  "annotations": [],
+                  "attachments": []
+                }
+              ],
+              "status": "expected"
+            }
+          ],
+          "id": "4a2de7a146d311f1879f-f7fa7b2e16771faa0b27",
+          "file": "rich-block-table-views.spec.ts",
+          "line": 1,
+          "column": 68
+        },
+        {
+          "title": "RTS217 top history reveals protected or final-visible columns without renderer errors",
+          "ok": true,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 30000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "",
+              "projectName": "",
+              "results": [
+                {
+                  "workerIndex": 0,
+                  "parallelIndex": 0,
+                  "status": "passed",
+                  "duration": 2174,
+                  "errors": [],
+                  "stdout": [],
+                  "stderr": [],
+                  "retry": 0,
+                  "startTime": "2026-11-13T07:59:35.785Z",
+                  "annotations": [],
+                  "attachments": []
+                }
+              ],
+              "status": "expected"
+            }
+          ],
+          "id": "4a2de7a146d311f1879f-7cbe287a4a8e08678050",
+          "file": "rich-block-table-views.spec.ts",
+          "line": 1,
+          "column": 68
+        },
+        {
+          "title": "RTS217 left history reveals protected or final-visible columns without renderer errors",
+          "ok": true,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 30000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "",
+              "projectName": "",
+              "results": [
+                {
+                  "workerIndex": 0,
+                  "parallelIndex": 0,
+                  "status": "passed",
+                  "duration": 2252,
+                  "errors": [],
+                  "stdout": [],
+                  "stderr": [],
+                  "retry": 0,
+                  "startTime": "2026-11-13T07:59:37.969Z",
+                  "annotations": [],
+                  "attachments": []
+                }
+              ],
+              "status": "expected"
+            }
+          ],
+          "id": "4a2de7a146d311f1879f-442f3d8e0b2e7a5ca2af",
+          "file": "rich-block-table-views.spec.ts",
+          "line": 1,
+          "column": 68
+        },
+        {
+          "title": "RTS217 last-visible history reveals protected or final-visible columns without renderer errors",
+          "ok": false,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 30000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "",
+              "projectName": "",
+              "results": [
+                {
+                  "workerIndex": 0,
+                  "parallelIndex": 0,
+                  "status": "failed",
+                  "duration": 7292,
+                  "error": {
+                    "message": "Error: \u001b[2mexpect(\u001b[22m\u001b[31mlocator\u001b[39m\u001b[2m).\u001b[22mtoContainText\u001b[2m(\u001b[22m\u001b[32mexpected\u001b[39m\u001b[2m)\u001b[22m failed\n\nLocator: locator('[data-testid=block-row][data-uuid=\"230e704f-12a2-4f4e-8431-61353e602fcb\"]').getByRole('group', { name: 'Личный вид таблицы 1', exact: true }).getByRole('log')\nExpected substring: \u001b[32m\"единственный видимый\"\u001b[39m\nReceived string:    \u001b[31m\"Совпало: 4 из 4. Скрыто вручную строк: 0, столбцов: 2. Настройки удалённых строк или столбцов убраны.\"\u001b[39m\nTimeout: 5000ms\n\nCall log:\n\u001b[2m  - Expect \"toContainText\" locator('[data-testid=block-row][data-uuid=\"230e704f-12a2-4f4e-8431-61353e602fcb\"]').getByRole('group', { name: 'Личный вид таблицы 1', exact: true }).getByRole('log') with timeout 5000ms\u001b[22m\n\u001b[2m  - waiting for locator('[data-testid=block-row][data-uuid=\"230e704f-12a2-4f4e-8431-61353e602fcb\"]').getByRole('group', { name: 'Личный вид таблицы 1', exact: true }).getByRole('log')\u001b[22m\n\u001b[2m    14 × locator resolved to <div role=\"log\" aria-live=\"polite\" aria-label=\"Состояние личного вида\">Совпало: 4 из 4. Скрыто вручную строк: 0, столбцо…</div>\u001b[22m\n\u001b[2m       - unexpected value \"Совпало: 4 из 4. Скрыто вручную строк: 0, столбцов: 2. Настройки удалённых строк или столбцов убраны.\"\u001b[22m\n",
+                    "stack": "Error: \u001b[2mexpect(\u001b[22m\u001b[31mlocator\u001b[39m\u001b[2m).\u001b[22mtoContainText\u001b[2m(\u001b[22m\u001b[32mexpected\u001b[39m\u001b[2m)\u001b[22m failed\n\nLocator: locator('[data-testid=block-row][data-uuid=\"230e704f-12a2-4f4e-8431-61353e602fcb\"]').getByRole('group', { name: 'Личный вид таблицы 1', exact: true }).getByRole('log')\nExpected substring: \u001b[32m\"единственный видимый\"\u001b[39m\nReceived string:    \u001b[31m\"Совпало: 4 из 4. Скрыто вручную строк: 0, столбцов: 2. Настройки удалённых строк или столбцов убраны.\"\u001b[39m\nTimeout: 5000ms\n\nCall log:\n\u001b[2m  - Expect \"toContainText\" locator('[data-testid=block-row][data-uuid=\"230e704f-12a2-4f4e-8431-61353e602fcb\"]').getByRole('group', { name: 'Личный вид таблицы 1', exact: true }).getByRole('log') with timeout 5000ms\u001b[22m\n\u001b[2m  - waiting for locator('[data-testid=block-row][data-uuid=\"230e704f-12a2-4f4e-8431-61353e602fcb\"]').getByRole('group', { name: 'Личный вид таблицы 1', exact: true }).getByRole('log')\u001b[22m\n\u001b[2m    14 × locator resolved to <div role=\"log\" aria-live=\"polite\" aria-label=\"Состояние личного вида\">Совпало: 4 из 4. Скрыто вручную строк: 0, столбцо…</div>\u001b[22m\n\u001b[2m       - unexpected value \"Совпало: 4 из 4. Скрыто вручную строк: 0, столбцов: 2. Настройки удалённых строк или столбцов убраны.\"\u001b[22m\n\n    at E:\\dev\\codex\\tessera_2\\tests\\e2e\\rich-block-table-views.spec.ts:125:106",
+                    "location": {
+                      "file": "E:\\dev\\codex\\tessera_2\\tests\\e2e\\rich-block-table-views.spec.ts",
+                      "column": 106,
+                      "line": 125
+                    },
+                    "snippet": "  123 |  if(kind==='last-visible'){await host.getByRole('button',{name:'Столбец слева',exact:true}).click();for(const column of[0,2,3])await hide(panel,'column',column);await expect(editor.locator('tr').first().locator(':scope > :visible')).toHaveCount(1);}\n  124 |  else{await host.getByRole('button',{name:kind==='top'?'Заголовки сверху':'Заголовки слева',exact:true}).click();await hide(panel,kind==='top'?'row':'column',0);await hide(panel,kind==='top'?'row':'column',2);await panel.getByRole('button',{name:kind==='top'?'Закрепить шапку слева':'Закрепить шапку сверху',exact:true}).click();}\n> 125 |  await editor.press('Control+z');await expect(editor).toBeVisible();await expect(panel.getByRole('log')).toContainText(kind==='last-visible'?'единственный видимый':'заголовки показаны');\n      |                                                                                                          ^\n  126 |  if(kind==='top'){await expect(editor.locator('tr').first()).toBeVisible();await expect(editor.locator('tr').nth(2)).toBeHidden();await expect(panel.getByRole('button',{name:'Закрепить шапку слева',exact:true})).toHaveAttribute('aria-pressed','true');}else{await expect(editor.locator('tr').first().locator(':scope > :visible')).toHaveCount(kind==='last-visible'?3:2);if(kind==='left')await expect(editor.locator('tr').first().locator('th').nth(2)).toBeHidden();}\n  127 |  await editor.press('Control+y');await expect(editor).toBeVisible();if(kind==='last-visible')await expect(editor.locator('tr').first().locator(':scope > :visible')).toHaveCount(4);else if(kind==='top')await expect(editor.locator('tr').nth(2)).toBeHidden();else await expect(editor.locator('tr').first().locator('th').nth(2)).toBeHidden();expect(errors).toEqual([]);expect(await d.snapshot()).toEqual(before);\n  128 | });"
+                  },
+                  "errors": [
+                    {
+                      "location": {
+                        "file": "E:\\dev\\codex\\tessera_2\\tests\\e2e\\rich-block-table-views.spec.ts",
+                        "column": 106,
+                        "line": 125
+                      },
+                      "message": "Error: \u001b[2mexpect(\u001b[22m\u001b[31mlocator\u001b[39m\u001b[2m).\u001b[22mtoContainText\u001b[2m(\u001b[22m\u001b[32mexpected\u001b[39m\u001b[2m)\u001b[22m failed\n\nLocator: locator('[data-testid=block-row][data-uuid=\"230e704f-12a2-4f4e-8431-61353e602fcb\"]').getByRole('group', { name: 'Личный вид таблицы 1', exact: true }).getByRole('log')\nExpected substring: \u001b[32m\"единственный видимый\"\u001b[39m\nReceived string:    \u001b[31m\"Совпало: 4 из 4. Скрыто вручную строк: 0, столбцов: 2. Настройки удалённых строк или столбцов убраны.\"\u001b[39m\nTimeout: 5000ms\n\nCall log:\n\u001b[2m  - Expect \"toContainText\" locator('[data-testid=block-row][data-uuid=\"230e704f-12a2-4f4e-8431-61353e602fcb\"]').getByRole('group', { name: 'Личный вид таблицы 1', exact: true }).getByRole('log') with timeout 5000ms\u001b[22m\n\u001b[2m  - waiting for locator('[data-testid=block-row][data-uuid=\"230e704f-12a2-4f4e-8431-61353e602fcb\"]').getByRole('group', { name: 'Личный вид таблицы 1', exact: true }).getByRole('log')\u001b[22m\n\u001b[2m    14 × locator resolved to <div role=\"log\" aria-live=\"polite\" aria-label=\"Состояние личного вида\">Совпало: 4 из 4. Скрыто вручную строк: 0, столбцо…</div>\u001b[22m\n\u001b[2m       - unexpected value \"Совпало: 4 из 4. Скрыто вручную строк: 0, столбцов: 2. Настройки удалённых строк или столбцов убраны.\"\u001b[22m\n\n\n  123 |  if(kind==='last-visible'){await host.getByRole('button',{name:'Столбец слева',exact:true}).click();for(const column of[0,2,3])await hide(panel,'column',column);await expect(editor.locator('tr').first().locator(':scope > :visible')).toHaveCount(1);}\n  124 |  else{await host.getByRole('button',{name:kind==='top'?'Заголовки сверху':'Заголовки слева',exact:true}).click();await hide(panel,kind==='top'?'row':'column',0);await hide(panel,kind==='top'?'row':'column',2);await panel.getByRole('button',{name:kind==='top'?'Закрепить шапку слева':'Закрепить шапку сверху',exact:true}).click();}\n> 125 |  await editor.press('Control+z');await expect(editor).toBeVisible();await expect(panel.getByRole('log')).toContainText(kind==='last-visible'?'единственный видимый':'заголовки показаны');\n      |                                                                                                          ^\n  126 |  if(kind==='top'){await expect(editor.locator('tr').first()).toBeVisible();await expect(editor.locator('tr').nth(2)).toBeHidden();await expect(panel.getByRole('button',{name:'Закрепить шапку слева',exact:true})).toHaveAttribute('aria-pressed','true');}else{await expect(editor.locator('tr').first().locator(':scope > :visible')).toHaveCount(kind==='last-visible'?3:2);if(kind==='left')await expect(editor.locator('tr').first().locator('th').nth(2)).toBeHidden();}\n  127 |  await editor.press('Control+y');await expect(editor).toBeVisible();if(kind==='last-visible')await expect(editor.locator('tr').first().locator(':scope > :visible')).toHaveCount(4);else if(kind==='top')await expect(editor.locator('tr').nth(2)).toBeHidden();else await expect(editor.locator('tr').first().locator('th').nth(2)).toBeHidden();expect(errors).toEqual([]);expect(await d.snapshot()).toEqual(before);\n  128 | });\n    at E:\\dev\\codex\\tessera_2\\tests\\e2e\\rich-block-table-views.spec.ts:125:106"
+                    }
+                  ],
+                  "stdout": [],
+                  "stderr": [],
+                  "retry": 0,
+                  "startTime": "2026-11-13T07:59:40.232Z",
+                  "annotations": [],
+                  "attachments": [
+                    {
+                      "name": "error-context",
+                      "contentType": "text/markdown",
+                      "path": "E:\\dev\\codex\\tessera_2\\.tmp\\stage2-remap-and-conjunction-green\\rich-block-table-views-RTS-4b75c-mns-without-renderer-errors\\error-context.md"
+                    },
+                    {
+                      "name": "trace",
+                      "contentType": "application/zip",
+                      "path": "E:\\dev\\codex\\tessera_2\\.tmp\\stage2-remap-and-conjunction-green\\rich-block-table-views-RTS-4b75c-mns-without-renderer-errors\\trace.zip"
+                    }
+                  ],
+                  "errorLocation": {
+                    "file": "E:\\dev\\codex\\tessera_2\\tests\\e2e\\rich-block-table-views.spec.ts",
+                    "column": 106,
+                    "line": 125
+                  }
+                }
+              ],
+              "status": "unexpected"
+            }
+          ],
+          "id": "4a2de7a146d311f1879f-e5fcb81c0dd5e5582fab",
+          "file": "rich-block-table-views.spec.ts",
+          "line": 1,
+          "column": 68
+        }
+      ]
+    }
+  ],
+  "errors": [],
+  "stats": {
+    "startTime": "2026-11-13T07:59:24.850Z",
+    "duration": 23119.445,
+    "expected": 6,
+    "skipped": 0,
+    "unexpected": 1,
+    "flaky": 0
+  }
+}
+[ELIFECYCLE] Command failed with exit code 1.

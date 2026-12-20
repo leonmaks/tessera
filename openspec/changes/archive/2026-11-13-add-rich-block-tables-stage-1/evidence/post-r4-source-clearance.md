@@ -1,0 +1,7 @@
+# Fresh R4 source clearance — final evidence pending
+
+Reviewer `/root/tables_post_review_r4`, a distinct fresh read-only context with no tests, gates, browser operations, edits or mutations, supplied this preliminary assessment before final serial acceptance:
+
+> R4 preliminary source clearance: no confirmed blocker after comprehensive requirement/scenario trace and inspection of frozen production implementation, table commands/clipboard/interchange/native adapters, baseline mapping, existing save/checkpoint queue, reader paths and scoped worker checks. Independently recomputed live38 frozen hashes: zero mismatches. Repaired backward/forward boundaries create a root paragraph beside atoms/lists/tables and preserve real text navigation; native baseline uses immutable PM Node.eq exact-return mapping limited to passes whose original contains validated table. This is SOURCE CLEARANCE ONLY, no POST PASS or archive authorization. Continue final serial acceptance on unchanged bytes; I will keep reviewing evidence and wait for immutable post-manifest.
+
+The reviewer additionally requested the final manifest/archive checker retain all three failed reviews and exact snapshot maps, and traceability be regenerated with the current regressions/seed20261118. Those process checks are required before its final verdict. Historical R1/R2/R3 failures remain unmodified; no provisional clearance is treated as phase:post authorization.

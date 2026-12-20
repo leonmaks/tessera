@@ -1,0 +1,68 @@
+{
+  "gateStatus": "FAIL",
+  "reviewType": "HANDOFF",
+  "changeName": "relocate-rich-table-view-controls",
+  "phase": "07",
+  "reviewerContext": "fresh-read-only",
+  "reviewerModel": "GPT-6 Astra (selected gpt-6-astra; hidden serving variant unavailable)",
+  "implementationModel": "GPT-6.1 Sol (parent-declared selected gpt-6.1-sol)",
+  "reviewSession": "table_overlay_handoff-2026-11-15",
+  "reviewedArtifacts": [
+    {
+      "path": "openspec/changes/relocate-rich-table-view-controls/evidence/handoff-manifest.json",
+      "sha256": "68d7434cf7eccfc78ee115f25eebff955ed462a24bfb67d9376682fc0e831f68"
+    }
+  ],
+  "verification": {
+    "snapshotAndOriginalFingerprints": "All 29 manifest entries independently matched.",
+    "head": "14bb4077f89d4c43be28e6ad2ed57914a8799fed",
+    "upstreamCommit": "be800f171172c259d4dd942346e4d247a0783738",
+    "inventoryEntries": 70252,
+    "unownedEntries": 70230,
+    "ownershipAccounting": "All 70230 unowned inventory paths appear in proposed-control accounting; existing implementation-scope files have snapshots.",
+    "limitations": "Full inherited inventory contents were not independently rehashed. No tests, gates, browser actions, edits or delegation performed."
+  },
+  "findings": [
+    {
+      "id": "HANDOFF-01",
+      "priority": "P1",
+      "paths": [
+        "tests/unit/automatic-save-conflict.test.ts",
+        "tests/unit/rts216-identity-restoration.test.ts",
+        "tests/unit/table-view-coordinate-options.test.ts"
+      ],
+      "problem": "The exact 20-path implementation scope omits three retained browser-backed regression files that directly locate the old personal-view group and summary trigger. The planned removal of details/summary requires adapting these callers.",
+      "requiredRepair": "Explicitly authorize and snapshot these three predecessor test dependencies, include their retained checks in acceptance inventory, and preserve test identities, fixtures, schedules, assertions and budgets."
+    },
+    {
+      "id": "HANDOFF-02",
+      "priority": "P1",
+      "paths": [
+        "packages/editor-ui/src/rich-table-view-extension.ts:62",
+        "packages/editor-ui/src/rich-table-view-extension.ts:86"
+      ],
+      "problem": "Existing editor focus recovery hardcodes '[data-rich-table-view-controls] summary'. This omitted production dependency loses its target when the old summary is removed, affecting empty-result and hidden-cell focus recovery.",
+      "requiredRepair": "Explicitly scope and snapshot the narrowly bounded renderer integration repair before PRE, retaining existing empty-result focus semantics and testing the replacement target. Do not retain an ineffective selector silently."
+    },
+    {
+      "id": "HANDOFF-03",
+      "priority": "P1",
+      "paths": [
+        "openspec/changes/relocate-rich-table-view-controls/design.md",
+        "openspec/changes/relocate-rich-table-view-controls/tasks.md",
+        "tests/unit/table-view-coordinate-options.test.ts"
+      ],
+      "problem": "The plan permits only invocation changes in retained tests, but the new single-expanded-section form and dismissal on cell clicks also require section navigation and explicit reopening. The coordinate regression inspects sort/filter/hide fields and continues checking after cell actions.",
+      "requiredRepair": "Clarify that PRE-approved presentation adaptations include target-scoped dialog lookup, section navigation and reopening while preserving every behavioral assertion and original causal test schedule. Freeze the resulting exact retained inventory before RED."
+    }
+  ],
+  "preconditions": [
+    "CURRENT_PHASE remains locked to archived make-verify-self-contained with NEXT_PHASE_ALLOWED=false.",
+    "This review approves neither implementation nor a PRE transition.",
+    "Preserve this failed review and original handoff evidence.",
+    "Repair scope and planning explicitly, capture additional dependency originals and updated fingerprints, then obtain a fresh independent HANDOFF review.",
+    "Following HANDOFF PASS, obtain a separate independent PRE review and actual phase:pre PASS before production implementation."
+  ],
+  "nextPhaseAllowed": false,
+  "archiveAllowed": false
+}

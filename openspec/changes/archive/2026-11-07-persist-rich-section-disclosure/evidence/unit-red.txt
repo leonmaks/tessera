@@ -1,0 +1,35 @@
+$ node --require ./scripts/windows-user-info-shim.cjs ./node_modules/vitest/vitest.mjs run tests/unit/rich-readonly-view.test.tsx --maxWorkers=1
+
+ RUN  v5.0.4 E:/dev/codex/tessera_2
+
+ ❯ tests/unit/rich-readonly-view.test.tsx (12 tests | 1 failed) 45ms
+   × renders a decorative reader hit element inside the named native section control 9ms
+
+⎯⎯⎯⎯⎯⎯⎯ Failed Tests 1 ⎯⎯⎯⎯⎯⎯⎯
+
+ FAIL  tests/unit/rich-readonly-view.test.tsx > renders a decorative reader hit element inside the named native section control
+AssertionError: expected '<details data-rich-section-read="true…' to match /<summary[^>]*><sp…/span>Section title<\
+
+- Expected:
+/<summary[^>]*><span[^>]*data-rich-section-read-icon[^>]*aria-hidden="true"[^>]*><\/span>Section title<\/summary>/
+
++ Received:
+"<details data-rich-section-read=\"true\"><summary>Section title</summary><div><p>Body</p></div></details>"
+
+ ❯ tests/unit/rich-readonly-view.test.tsx:92:16
+     90|   ] }]);
+     91|   const html = renderToString(<RichReadonlyView document={document} />…
+     92|   expect(html).toMatch(/<summary[^>]*><span[^>]*data-rich-section-read…
+       |                ^
+     93| });
+     94|
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/1]⎯
+
+
+ Test Files  1 failed (1)
+      Tests  1 failed | 11 passed (12)
+   Start at  20:06:28
+   Duration  926ms (import 59%, transform 30%, tests 8%, worker 3%)
+
+[ELIFECYCLE] Test failed. See above for more details.

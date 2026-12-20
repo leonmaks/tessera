@@ -1,0 +1,92 @@
+$ node --require ./scripts/windows-user-info-shim.cjs ./node_modules/@playwright/test/cli.js test tests/e2e/rich-block-tables.spec.ts --list
+Listing tests:
+  rich-block-tables.spec.ts:11:1 › RBT11 final-cell Tab explains a reached row limit without saving or changing the draft
+  rich-block-tables.spec.ts:14:1 › RBT05 protected header movement and table boundaries expose reasons while data moves remain available
+  rich-block-tables.spec.ts:35:1 › RBT17 pointer width resize commits once and cancellation leaves the document unchanged
+  rich-block-tables.spec.ts:45:1 › RBT25 simple GFM copy reimports as a table with a separator
+  rich-block-tables.spec.ts:49:1 › RBT26 RBT30 RBT31 HTML profile round-trips matrix headings lists typography and column widths
+  rich-block-tables.spec.ts:56:1 › RBT27 unsupported export produces an explicit loss report and keeps the draft
+  rich-block-tables.spec.ts:60:1 › RBT01 creates a matrix inside the same graph block and saves its dimensions
+  rich-block-tables.spec.ts:71:1 › RBT09 Tab in an inner list navigates cells rather than indenting the graph or list
+  rich-block-tables.spec.ts:80:1 › RBT23 empty one-cell table survives explicit commit and browser reload
+  rich-block-tables.spec.ts:88:1 › RBT13 clipboard TSV grows a table and retains trailing empty cells and rows
+  rich-block-tables.spec.ts:98:1 › RBT15 clipboard ragged TSV is rejected before any document or graph change
+  rich-block-tables.spec.ts:106:1 › RBT16 clears a selected cell range without deleting table dimensions
+  rich-block-tables.spec.ts:116:1 › RBT29 explicit literal clipboard paste stays in one cell with its markup and tabs
+  rich-block-tables.spec.ts:123:1 › RBT18 matrix header relationships and clicked empty-cell focus survive reading to editing
+  rich-block-tables.spec.ts:135:1 › RBT02 unavailable insertion targets preserve the document and revision
+  rich-block-tables.spec.ts:140:1 › RBT03 lists headings links and marks persist within their own cell
+  rich-block-tables.spec.ts:147:1 › RBT04 an opaque cell is preserved while its supported neighbor is edited
+  rich-block-tables.spec.ts:155:1 › RBT05 toggles independent top and left header modes without changing cell text
+  rich-block-tables.spec.ts:162:1 › RBT06 menu movement retains complete row and column contents
+  rich-block-tables.spec.ts:167:1 › RBT07 deleting the final dimension removes just the table and retains surrounding text
+  rich-block-tables.spec.ts:171:1 › RBT08 legacy merged cells remain editable with incompatible structural commands disabled
+  rich-block-tables.spec.ts:176:1 › RBT10 list Enter and ShiftEnter stay within the cell and commit adds no extra item
+  rich-block-tables.spec.ts:181:1 › RBT11 table boundary keys and the after-table action have no keyboard trap
+  rich-block-tables.spec.ts:186:1 › RBT12 composition and Escape keep table data and outer key ownership intact
+  rich-block-tables.spec.ts:191:1 › RBT14 a matching rectangular selection receives all pasted cells in order
+  rich-block-tables.spec.ts:195:1 › RBT19 unchanged confirm reopen and confirm do not advance the graph revision
+  rich-block-tables.spec.ts:199:1 › RBT21 an unsaved table creation undoes locally without committing the cancelled table
+  rich-block-tables.spec.ts:204:1 › RBT24 deleting the final empty table restores reversible leaf removal
+  rich-block-tables.spec.ts:207:1 › RBT28 explicit plain paste outside tables is literal and explicit TSV mode creates a table
+  rich-block-tables.spec.ts:211:1 › RBT20 stale table save keeps foreign authority and the complete recoverable draft
+  rich-block-tables.spec.ts:216:1 › RBT21 typing table creation saved acknowledgement and shared undo preserve the preceding edit
+  rich-block-tables.spec.ts:219:496 › Typed and erased block is removed on commit
+  rich-block-tables.spec.ts:219:496 › Emptying a block with children keeps the block
+  rich-block-tables.spec.ts:219:496 › Leaving the block by activating another one also settles it
+  rich-block-tables.spec.ts:219:496 › Untouched blocks are not swept
+  rich-block-tables.spec.ts:219:496 › Autosave inside an open editing pass does not remove the block
+  rich-block-tables.spec.ts:219:496 › Removed block returns on undo
+  rich-block-tables.spec.ts:219:496 › Escape removes an empty childless block
+  rich-block-tables.spec.ts:219:496 › Escape keeps an emptied block that still has children
+  rich-block-tables.spec.ts:219:496 › Escape with the open menu closes only the menu
+  rich-block-tables.spec.ts:219:496 › Escape leaves a non-empty block intact
+  rich-block-tables.spec.ts:234:136 › Content that cannot be projected is not treated as empty
+  rich-block-tables.spec.ts:234:136 › A malformed settle is reported like any rejected save
+  rich-block-tables.spec.ts:240:1 › performance fixed 100x20 mixed table mount input and 20x10 paste budgets
+  rich-block-tables.spec.ts:253:58 › RBT18 accessibility table controls at 360px zoom 0.5
+  rich-block-tables.spec.ts:253:58 › RBT18 accessibility table controls at 360px zoom 1
+  rich-block-tables.spec.ts:253:58 › RBT18 accessibility table controls at 360px zoom 2
+  rich-block-tables.spec.ts:253:58 › RBT18 accessibility table controls at 1280px zoom 0.5
+  rich-block-tables.spec.ts:253:58 › RBT18 accessibility table controls at 1280px zoom 1
+  rich-block-tables.spec.ts:253:58 › RBT18 accessibility table controls at 1280px zoom 2
+  rich-block-tables.spec.ts:259:1 › RBT15 rejects deeply nested HTML lists and oversized HTML tables before changing the draft
+  rich-block-tables.spec.ts:264:1 › RBT13 RBT14 RBT15 range copy emits rich HTML plus TSV and mismatched paste is atomic
+  rich-block-tables.spec.ts:268:1 › RBT12 physical AltArrow inside a table moves the graph block with its complete document
+  rich-block-tables.spec.ts:272:1 › RBT21 consecutive local and shared undos do not resurrect cancelled tables
+  rich-block-tables.spec.ts:275:33 › RBT17 RBT18 explicit one-column width 50 matches in editor and reader
+  rich-block-tables.spec.ts:275:33 › RBT17 RBT18 explicit one-column width 180 matches in editor and reader
+  rich-block-tables.spec.ts:275:33 › RBT17 RBT18 explicit one-column width 400 matches in editor and reader
+  rich-block-tables.spec.ts:278:1 › RBT18 accessibility keyboard alone enters the table toolbar and reaches the exit action
+  rich-block-tables.spec.ts:281:1 › RBT12 Escape clears a selected range before closing the table toolbar
+  rich-block-tables.spec.ts:284:1 › RBT21 native whole-table deletion undoes locally before acknowledgement
+  rich-block-tables.spec.ts:287:1 › RBT17 ending the pass during a resize commits the current gesture exactly once
+  rich-block-tables.spec.ts:290:1 › RBT17 resizing an explicit column previews visually without changing the authoritative document
+  rich-block-tables.spec.ts:293:1 › RBT03 heading levels one through six format only the active cell paragraph
+  rich-block-tables.spec.ts:296:1 › RBT19 RBT21 a late acknowledgement keeps the table and does not resurrect undone typing
+  rich-block-tables.spec.ts:300:1 › RBT10 Enter on an empty list item exits the list inside the same cell
+  rich-block-tables.spec.ts:303:1 › RBT16 pointer range selection spans cells without changing graph state
+  rich-block-tables.spec.ts:306:40 › RBT13 RBT15 excel style HTML clipboard retains cells and safe header semantics
+  rich-block-tables.spec.ts:306:40 › RBT13 RBT15 sheets style HTML clipboard retains cells and safe header semantics
+  rich-block-tables.spec.ts:311:1 › RBT12 clearing a range returns the caret into its existing first paragraph
+  rich-block-tables.spec.ts:314:42 › RBT18 RBT19 browser journal table controls and save use the shared block owner
+  rich-block-tables.spec.ts:314:42 › RBT18 RBT19 browser event table controls and save use the shared block owner
+  rich-block-tables.spec.ts:319:101 › RBT21 saved paste isolates preceding unsaved typing
+  rich-block-tables.spec.ts:319:101 › RBT21 saved tab isolates preceding unsaved typing
+  rich-block-tables.spec.ts:319:101 › RBT21 saved native-delete isolates preceding unsaved typing
+  rich-block-tables.spec.ts:319:101 › RBT21 saved cut isolates preceding unsaved typing
+  rich-block-tables.spec.ts:319:101 › RBT21 saved clear isolates preceding unsaved typing
+  rich-block-tables.spec.ts:319:101 › RBT21 saved article isolates preceding unsaved typing
+  rich-block-tables.spec.ts:319:101 › RBT21 saved explicit-tsv isolates preceding unsaved typing
+  rich-block-tables.spec.ts:319:101 › RBT21 saved literal isolates preceding unsaved typing
+  rich-block-tables.spec.ts:339:1 › RBT11 RBT21 final-cell Tab in an untouched table saves one row append
+  rich-block-tables.spec.ts:342:1 › RBT15 RBT21 rejected table paste creates no predecessor or extra saved history
+  rich-block-tables.spec.ts:345:43 › RBT11 RBT19 RBT21 before table exit creates safe text beside a legacy atom and supports local and saved Undo
+  rich-block-tables.spec.ts:345:43 › RBT11 RBT19 RBT21 after table exit creates safe text beside a legacy atom and supports local and saved Undo
+  rich-block-tables.spec.ts:353:2 › RBT04 RBT08 native editing preserves ragged legacy geometry while neighboring content remains editable
+  rich-block-tables.spec.ts:353:2 › RBT04 RBT08 native editing preserves overlong-rowspan legacy geometry while neighboring content remains editable
+  rich-block-tables.spec.ts:353:2 › RBT04 RBT08 native editing preserves collision legacy geometry while neighboring content remains editable
+  rich-block-tables.spec.ts:353:2 › RBT04 RBT08 native editing preserves colwidth-mismatch legacy geometry while neighboring content remains editable
+  rich-block-tables.spec.ts:353:2 › RBT04 RBT08 native editing preserves valid-merged legacy geometry while neighboring content remains editable
+  rich-block-tables.spec.ts:359:1 › RBT04 RBT26 heading-first legacy list survives actual profile paste and a neighboring cell edit
+Total: 89 tests in 1 file

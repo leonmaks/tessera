@@ -1,0 +1,22 @@
+$ node --require ./scripts/windows-user-info-shim.cjs ./node_modules/@playwright/test/cli.js test tests/e2e/rich-editor-section.spec.ts tests/e2e/journal-height-modes.spec.ts tests/e2e/meeting-time-picker.spec.ts --grep 'RES20-03|RES20-05|RES01-17.*journal|automatic input|fixed drag|disclosure and keyboard|automatic tall|sage Inter' --retries=0
+(!) Your Vite config uses features that are unsupported by `configLoader: 'native'`, which is planned to become the default in a future major version of Vite:
+  - import "./scripts/editor-host" without a file extension (../../vite.config.ts:3:28). Add the file extension
+Set `VITE_CONFIG_NATIVE_IGNORE_WARNING=true` to suppress this warning.
+10:51:11 [vite] (client) Re-optimizing dependencies because vite config has changed
+
+Running 9 tests using 1 worker
+
+10:51:12 [vite] (client) [optimizer] scanning dependencies...
+(node:14400) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+(Use `node --trace-warnings ...` to show where the warning was created)
+  ok 1 tests\e2e\journal-height-modes.spec.ts:1:55 › automatic input grows on Enter wrapping rich paste and composition, shrinks and reopens full (5.4s)
+  ok 2 tests\e2e\journal-height-modes.spec.ts:1:55 › fixed drag height and neutral stroke persist through input double-click focus and reload (7.3s)
+  ok 3 tests\e2e\journal-height-modes.spec.ts:1:55 › disclosure and keyboard sizing preserve graph and preferred fixed height after editing exit (3.5s)
+  ok 4 tests\e2e\journal-height-modes.spec.ts:1:55 › automatic tall editing exceeds saved height cap and scrolls only the main pane (3.8s)
+  ok 5 tests\e2e\meeting-time-picker.spec.ts:1:61 › sage Inter popup stays within top layer at narrow zoom and column clicks do not dismiss it (4.9s)
+  ok 6 tests\e2e\rich-editor-section.spec.ts:1:61 › RES20-03 page immediate Undo cancels only creation and keeps earlier pending typing (4.2s)
+  ok 7 tests\e2e\rich-editor-section.spec.ts:1:61 › RES20-03 block immediate Undo cancels only creation and keeps earlier pending typing (4.4s)
+  ok 8 tests\e2e\rich-editor-section.spec.ts:1:61 › RES20-05 block-menu Undo shows the restored block after the section has autosaved (4.8s)
+  ok 9 tests\e2e\rich-editor-section.spec.ts:1:61 › RES01-17 independent disclosure and block presentation journal day (4.1s)
+
+  9 passed (47.6s)

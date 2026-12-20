@@ -1,0 +1,16 @@
+(!) Your Vite config uses features that are unsupported by `configLoader: 'native'`, which is planned to become the default in a future major version of Vite:
+  - import "./scripts/editor-host" without a file extension (../../vite.config.ts:3:28). Add the file extension
+Set `VITE_CONFIG_NATIVE_IGNORE_WARNING=true` to suppress this warning.
+23:27:23 [vite] (client) Re-optimizing dependencies because vite config has changed
+
+Running 5 tests using 1 worker
+
+(node:27076) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+(Use `node --trace-warnings ...` to show where the warning was created)
+  ok 1 tests\e2e\empty-row-click.spec.ts:1:40 › RCE01 click and type on the plain blank row (4.0s)
+  ok 2 tests\e2e\empty-row-click.spec.ts:1:40 › RCE01 click and type on the consecutive blank row (2.9s)
+  ok 3 tests\e2e\empty-row-click.spec.ts:1:40 › RCE01 click and type on the paragraph blank row (2.1s)
+  ok 4 tests\e2e\empty-row-click.spec.ts:1:40 › RCE01 click and type on the nested-title blank row (1.8s)
+  ok 5 tests\e2e\empty-row-click.spec.ts:1:40 › RCE01 click and type on the nested-body blank row (2.3s)
+
+  5 passed (16.6s)

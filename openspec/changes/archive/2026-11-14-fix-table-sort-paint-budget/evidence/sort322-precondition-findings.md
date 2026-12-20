@@ -1,0 +1,7 @@
+# Precondition stop before any test execution
+
+Reviewed V2 invocation created sort322-profile-v1/receipt.json then stopped at the original-test hash guard. No probe, native preflight, sampler or browser executed. Actual source drift is not established by its generic “Original test changed” message.
+
+Three selected test files exactly match inherited-baseline.json. tests/e2e/editor-menu.spec.ts is absent from that inherited-changed-file inventory, because it is unchanged relative to frozen HEAD14bb4077f89d4c43be28e6ad2ed57914a8799fed; Git diff against that HEAD is empty. Preserve the original baseline. A new supplemental original-test freeze validates that file against the actual frozen Git blob (normalizing only checkout line endings for comparison), records both blob and raw worktree hashes, and snapshots every selected original test. Runtime V3 must verify these raw frozen values; it cannot accept a missing inventory entry as evidence of drift or silently skip validation.
+
+New launcher V3 differs only in selecting this complete supplemental4-file freeze and using a new exclusive output root. All12 repaired sources, observer, fake probe, native API, checker, commands, fixtures, thresholds and deadlines remain unchanged. Old V1/V2 launchers, DENY, PERMIT and preconditionFAIL remain immutable. Fresh specific review required before the one browser diagnostic. R5FAIL/CEM01/allproof retained; no production/acceptance/POST/archive permission.

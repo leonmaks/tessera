@@ -1,0 +1,157 @@
+$ node --require ./scripts/windows-user-info-shim.cjs ./node_modules/@playwright/test/cli.js test --config playwright.electron.config.ts tests/desktop/rich-block-table-views.spec.ts --grep event --retries=0 --reporter=json --output=openspec/changes/add-rich-block-tables-stage-2/evidence/desktop-event-v2-traces
+{
+  "config": {
+    "argv": [
+      "E:\\Program Files\\nodejs\\node.exe",
+      "E:\\dev\\codex\\tessera_2\\node_modules\\@playwright\\test\\cli.js",
+      "test",
+      "--config",
+      "playwright.electron.config.ts",
+      "tests/desktop/rich-block-table-views.spec.ts",
+      "--grep",
+      "event",
+      "--retries=0",
+      "--reporter=json",
+      "--output=openspec/changes/add-rich-block-tables-stage-2/evidence/desktop-event-v2-traces"
+    ],
+    "configFile": "E:\\dev\\codex\\tessera_2\\playwright.electron.config.ts",
+    "rootDir": "E:/dev/codex/tessera_2/tests/desktop",
+    "failOnFlakyTests": false,
+    "forbidOnly": false,
+    "fullyParallel": false,
+    "globalSetup": null,
+    "globalTeardown": null,
+    "globalTimeout": 0,
+    "grep": {},
+    "grepInvert": null,
+    "maxFailures": 0,
+    "metadata": {
+      "actualWorkers": 1
+    },
+    "preserveOutput": "always",
+    "projects": [
+      {
+        "outputDir": "E:/dev/codex/tessera_2/openspec/changes/add-rich-block-tables-stage-2/evidence/desktop-event-v2-traces",
+        "repeatEach": 1,
+        "retries": 0,
+        "metadata": {
+          "actualWorkers": 1
+        },
+        "id": "",
+        "name": "",
+        "testDir": "E:/dev/codex/tessera_2/tests/desktop",
+        "testIgnore": [],
+        "testMatch": [
+          "**/*.@(spec|test).?(c|m)[jt]s?(x)"
+        ],
+        "timeout": 60000
+      }
+    ],
+    "quiet": false,
+    "reporter": [
+      [
+        "json"
+      ]
+    ],
+    "reportSlowTests": {
+      "max": 5,
+      "threshold": 300000
+    },
+    "shard": null,
+    "tags": [],
+    "updateSnapshots": "missing",
+    "updateSourceMethod": "patch",
+    "version": "1.63.0",
+    "workers": 1,
+    "webServer": null
+  },
+  "suites": [
+    {
+      "title": "rich-block-table-views.spec.ts",
+      "file": "rich-block-table-views.spec.ts",
+      "column": 0,
+      "line": 0,
+      "specs": [
+        {
+          "title": "RTS216 RTS207 RTS208 isolated desktop event view restart sort Undo and stale draft",
+          "ok": false,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 120000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "",
+              "projectName": "",
+              "results": [
+                {
+                  "workerIndex": 0,
+                  "parallelIndex": 0,
+                  "status": "failed",
+                  "duration": 32662,
+                  "error": {
+                    "message": "TimeoutError: locator.click: Timeout 30000ms exceeded.\nCall log:\n\u001b[2m  - waiting for getByRole('button', { name: '↶ Отменить', exact: true })\u001b[22m\n",
+                    "stack": "TimeoutError: locator.click: Timeout 30000ms exceeded.\nCall log:\n\u001b[2m  - waiting for getByRole('button', { name: '↶ Отменить', exact: true })\u001b[22m\n\n    at E:\\dev\\codex\\tessera_2\\tests\\desktop\\rich-block-table-views.spec.ts:27:590",
+                    "location": {
+                      "file": "E:\\dev\\codex\\tessera_2\\tests\\desktop\\rich-block-table-views.spec.ts",
+                      "column": 590,
+                      "line": 27
+                    },
+                    "snippet": "  25 |   app=await launch();page=await app.firstWindow();await expect(page.locator('.topbar')).toBeVisible();d=new ProjectJournalDriver(page);await d.go(`tessera://app${path}`);await expect(host().locator('tr').first().locator('th:visible')).toHaveCount(2);const committed=(await d.snapshot()).blocks.find(b=>b.uuid===id)!.document,rich=parseRichDocument(committed).content[1];if(rich?.type!=='table')throw Error('Missing table after restart');expect(rich.content.slice(1).map(r=>richTableCellText(r.content[1]))).toEqual(['1','2','3']);\n  26 |   // Verify saved Undo in the current session, including the accepted sorted predecessor.\n> 27 |   await host().locator('td p').first().click();editor=page.locator(`[data-block=\"${id}\"][contenteditable=true]`);panel=page.getByRole('group',{name:'Личный вид таблицы 1',exact:true});await panel.locator('summary').click();await panel.getByLabel('Столбец сортировки',{exact:true}).selectOption({value:'1'});await panel.getByLabel('Тип сортировки',{exact:true}).selectOption('number');await panel.getByRole('button',{name:'Сортировать по убыванию',exact:true}).click();await editor.press('Control+Enter');await awaitSaved(page);await page.getByRole('button',{name:'↶ Отменить',exact:true}).click();await awaitSaved(page);expect((await d.snapshot()).blocks.find(b=>b.uuid===id)?.document).toEqual(committed);\n     |                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                              ^\n  28 |   await host().locator('td p').first().click();editor=page.locator(`[data-block=\"${id}\"][contenteditable=true]`);const hold=await holdDesktopContent(page,id);\n  29 |   try{await page.keyboard.insertText('Recoverable stage2 draft');await expect.poll(hold.entered).toBe(true);await d.legacy({kind:'block.update',uuid:id,content:'Foreign stage2 writer'});const foreign=await d.snapshot();hold.release();await expect(page.getByRole('alert').filter({hasText:/STALE/})).toBeVisible();expect(await d.snapshot()).toEqual(foreign);await expect(editor).toContainText('Recoverable stage2 draft');}finally{await hold.dispose();}\n  30 |  }finally{try{await app.evaluate(({app})=>app.exit());}catch{/* Isolated process already closed. */}}"
+                  },
+                  "errors": [
+                    {
+                      "location": {
+                        "file": "E:\\dev\\codex\\tessera_2\\tests\\desktop\\rich-block-table-views.spec.ts",
+                        "column": 590,
+                        "line": 27
+                      },
+                      "message": "TimeoutError: locator.click: Timeout 30000ms exceeded.\nCall log:\n\u001b[2m  - waiting for getByRole('button', { name: '↶ Отменить', exact: true })\u001b[22m\n\n\n  25 |   app=await launch();page=await app.firstWindow();await expect(page.locator('.topbar')).toBeVisible();d=new ProjectJournalDriver(page);await d.go(`tessera://app${path}`);await expect(host().locator('tr').first().locator('th:visible')).toHaveCount(2);const committed=(await d.snapshot()).blocks.find(b=>b.uuid===id)!.document,rich=parseRichDocument(committed).content[1];if(rich?.type!=='table')throw Error('Missing table after restart');expect(rich.content.slice(1).map(r=>richTableCellText(r.content[1]))).toEqual(['1','2','3']);\n  26 |   // Verify saved Undo in the current session, including the accepted sorted predecessor.\n> 27 |   await host().locator('td p').first().click();editor=page.locator(`[data-block=\"${id}\"][contenteditable=true]`);panel=page.getByRole('group',{name:'Личный вид таблицы 1',exact:true});await panel.locator('summary').click();await panel.getByLabel('Столбец сортировки',{exact:true}).selectOption({value:'1'});await panel.getByLabel('Тип сортировки',{exact:true}).selectOption('number');await panel.getByRole('button',{name:'Сортировать по убыванию',exact:true}).click();await editor.press('Control+Enter');await awaitSaved(page);await page.getByRole('button',{name:'↶ Отменить',exact:true}).click();await awaitSaved(page);expect((await d.snapshot()).blocks.find(b=>b.uuid===id)?.document).toEqual(committed);\n     |                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                              ^\n  28 |   await host().locator('td p').first().click();editor=page.locator(`[data-block=\"${id}\"][contenteditable=true]`);const hold=await holdDesktopContent(page,id);\n  29 |   try{await page.keyboard.insertText('Recoverable stage2 draft');await expect.poll(hold.entered).toBe(true);await d.legacy({kind:'block.update',uuid:id,content:'Foreign stage2 writer'});const foreign=await d.snapshot();hold.release();await expect(page.getByRole('alert').filter({hasText:/STALE/})).toBeVisible();expect(await d.snapshot()).toEqual(foreign);await expect(editor).toContainText('Recoverable stage2 draft');}finally{await hold.dispose();}\n  30 |  }finally{try{await app.evaluate(({app})=>app.exit());}catch{/* Isolated process already closed. */}}\n    at E:\\dev\\codex\\tessera_2\\tests\\desktop\\rich-block-table-views.spec.ts:27:590"
+                    }
+                  ],
+                  "stdout": [],
+                  "stderr": [],
+                  "retry": 0,
+                  "startTime": "2026-11-13T04:20:33.358Z",
+                  "annotations": [],
+                  "attachments": [
+                    {
+                      "name": "error-context",
+                      "contentType": "text/markdown",
+                      "path": "E:\\dev\\codex\\tessera_2\\openspec\\changes\\add-rich-block-tables-stage-2\\evidence\\desktop-event-v2-traces\\rich-block-table-views-RTS-63908-t-sort-Undo-and-stale-draft\\error-context.md"
+                    },
+                    {
+                      "name": "trace",
+                      "contentType": "application/zip",
+                      "path": "E:\\dev\\codex\\tessera_2\\openspec\\changes\\add-rich-block-tables-stage-2\\evidence\\desktop-event-v2-traces\\rich-block-table-views-RTS-63908-t-sort-Undo-and-stale-draft\\trace.zip"
+                    }
+                  ],
+                  "errorLocation": {
+                    "file": "E:\\dev\\codex\\tessera_2\\tests\\desktop\\rich-block-table-views.spec.ts",
+                    "column": 590,
+                    "line": 27
+                  }
+                }
+              ],
+              "status": "unexpected"
+            }
+          ],
+          "id": "4a2de7a146d311f1879f-d4c365034cb180f8d7cd",
+          "file": "rich-block-table-views.spec.ts",
+          "line": 14,
+          "column": 49
+        }
+      ]
+    }
+  ],
+  "errors": [],
+  "stats": {
+    "startTime": "2026-11-13T04:20:32.463Z",
+    "duration": 33689.357,
+    "expected": 0,
+    "skipped": 0,
+    "unexpected": 1,
+    "flaky": 0
+  }
+}
+[ELIFECYCLE] Command failed with exit code 1.

@@ -1,0 +1,56 @@
+[
+  {
+    "name": "r8-typed-focused",
+    "command": "pnpm test tests/unit/automatic-save-conflict.test.ts tests/unit/rich-table-draft-performance.test.ts",
+    "exitCode": 0,
+    "status": "PASS",
+    "started": "2026-11-13T21:51:22.5940865Z",
+    "finished": "2026-11-13T21:51:28.1975389Z",
+    "log": "openspec/changes/compact-block-editor-menu/evidence/r8-typed-focused.log"
+  },
+  {
+    "name": "r8-focused-ui",
+    "command": "node --require ./scripts/windows-user-info-shim.cjs ./node_modules/@playwright/test/cli.js test tests/e2e/rich-block-tables.spec.ts tests/e2e/rich-block-table-views.spec.ts --grep \"RTS208|RBT20 stale|RBT26 RBT30 RBT31 HTML\" --retries=0 --max-failures=1 --output openspec/changes/compact-block-editor-menu/evidence/r8-focused-ui-artifacts --reporter=list,json",
+    "exitCode": 0,
+    "status": "PASS",
+    "started": "2026-11-13T21:51:28.2138556Z",
+    "finished": "2026-11-13T21:51:39.3977517Z",
+    "log": "openspec/changes/compact-block-editor-menu/evidence/r8-focused-ui.log"
+  },
+  {
+    "name": "r8-verify",
+    "command": "pnpm verify",
+    "exitCode": 0,
+    "status": "PASS",
+    "started": "2026-11-13T21:51:39.4006875Z",
+    "finished": "2026-11-13T21:55:13.2094930Z",
+    "log": "openspec/changes/compact-block-editor-menu/evidence/r8-verify.log"
+  },
+  {
+    "name": "r8-parity",
+    "command": "pnpm test:parity",
+    "exitCode": 0,
+    "status": "PASS",
+    "started": "2026-11-13T21:55:13.2105397Z",
+    "finished": "2026-11-13T21:56:35.6356997Z",
+    "log": "openspec/changes/compact-block-editor-menu/evidence/r8-parity.log"
+  },
+  {
+    "name": "r8-ui-collect",
+    "command": "node --require ./scripts/windows-user-info-shim.cjs ./node_modules/@playwright/test/cli.js test tests/e2e/rich-block-tables.spec.ts tests/e2e/rich-block-table-views.spec.ts tests/e2e/rich-typography.spec.ts tests/e2e/rich-section-insertion.spec.ts tests/e2e/rich-nested-sections.spec.ts tests/e2e/rich-editor-section.spec.ts tests/e2e/compact-editor-menu.spec.ts tests/e2e/editor-menu.spec.ts --list --reporter=json",
+    "exitCode": 0,
+    "status": "PASS",
+    "started": "2026-11-13T21:56:35.6368185Z",
+    "finished": "2026-11-13T21:56:37.1041227Z",
+    "log": "openspec/changes/compact-block-editor-menu/evidence/r8-ui-collect.log"
+  },
+  {
+    "name": "r8-sort-isolated",
+    "command": "node --require ./scripts/windows-user-info-shim.cjs ./node_modules/@playwright/test/cli.js test tests/e2e/rich-block-table-views.spec.ts --grep \"performance fixed 100x50\" --retries=0 --max-failures=1 --output openspec/changes/compact-block-editor-menu/evidence/r8-sort-isolated-artifacts --reporter=list,json",
+    "exitCode": 1,
+    "status": "FAIL",
+    "started": "2026-11-13T21:56:37.1051362Z",
+    "finished": "2026-11-13T22:02:02.0820993Z",
+    "log": "openspec/changes/compact-block-editor-menu/evidence/r8-sort-isolated.log"
+  }
+]

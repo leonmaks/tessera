@@ -1,0 +1,35 @@
+$ node --require ./scripts/windows-user-info-shim.cjs ./node_modules/vitest/vitest.mjs run packages/editor-ui/src/rich-caret-offset.test.ts tests/unit/rich-readonly-view.test.tsx --maxWorkers=1
+
+ RUN  v5.0.4 E:/dev/codex/tessera_2
+
+ ❯ tests/unit/rich-readonly-view.test.tsx (12 tests | 1 failed) 28ms
+   × renders one decorative line end for an empty row or terminal hard break 9ms
+
+⎯⎯⎯⎯⎯⎯⎯ Failed Tests 1 ⎯⎯⎯⎯⎯⎯⎯
+
+ FAIL  tests/unit/rich-readonly-view.test.tsx > renders one decorative line end for an empty row or terminal hard break
+AssertionError: expected [ '<br/>', '<br/>' ] to have a length of 3 but got 2
+
+- Expected
++ Received
+
+- 3
++ 2
+
+ ❯ tests/unit/rich-readonly-view.test.tsx:65:33
+     63|   const html = renderToString(<RichReadonlyView document={document} />…
+     64|   expect(html.match(/data-rich-read-line-end/g)).toHaveLength(3);
+     65|   expect(html.match(/<br\/>/g)).toHaveLength(3);
+       |                                 ^
+     66|   expect(html).toContain('<p>Next</p>');
+     67|   expect(JSON.stringify(document)).toBe(before);
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/1]⎯
+
+
+ Test Files  1 failed | 1 passed (2)
+      Tests  1 failed | 18 passed (19)
+   Start at  23:24:16
+   Duration  1.45s (import 77%, transform 18%, tests 3%, worker 1%)
+
+[ELIFECYCLE] Test failed. See above for more details.

@@ -1,0 +1,88 @@
+{
+  "changeName": "enable-saved-nested-sections",
+  "changeDir": "E:\\dev\\codex\\tessera_2\\openspec\\changes\\enable-saved-nested-sections",
+  "schemaName": "spec-driven",
+  "contextFiles": {
+    "proposal": [
+      "E:\\dev\\codex\\tessera_2\\openspec\\changes\\enable-saved-nested-sections\\proposal.md"
+    ],
+    "specs": [
+      "E:\\dev\\codex\\tessera_2\\openspec\\changes\\enable-saved-nested-sections\\specs\\editor-ui\\spec.md"
+    ],
+    "design": [
+      "E:\\dev\\codex\\tessera_2\\openspec\\changes\\enable-saved-nested-sections\\design.md"
+    ],
+    "tasks": [
+      "E:\\dev\\codex\\tessera_2\\openspec\\changes\\enable-saved-nested-sections\\tasks.md"
+    ]
+  },
+  "progress": {
+    "total": 10,
+    "complete": 4,
+    "remaining": 6
+  },
+  "tasks": [
+    {
+      "id": "1",
+      "description": "1.1 Freeze operator decision, exact inherited/source fingerprints, SDD+BDD+TDD and validate: pnpm exec openspec validate enable-saved-nested-sections --strict; pnpm check:phase-gate.",
+      "done": true
+    },
+    {
+      "id": "2",
+      "description": "1.2 Permanent regression RED: pnpm test tests/unit/rich-nested-document.test.ts packages/editor-ui/src/rich-nested-sections.test.ts --maxWorkers=1; pnpm test:e2e tests/e2e/rich-nested-sections.spec.ts --grep depth3 --max-failures=1 --workers=1 --retries=0; fresh read-only PRE and actual pnpm phase:pre before production.",
+      "done": true
+    },
+    {
+      "id": "3",
+      "description": "1.3 Preserve acceptance failure/RCA and existing PRE bytes; fresh repair PRE and actual pnpm phase:pre before CSS first-service-IMG correction; pnpm test:e2e tests/e2e/rich-nested-sections.spec.ts --grep \"leading|trailing|4 blank\" --workers=1 --retries=0 --output=test-results/nested-repair.",
+      "done": true
+    },
+    {
+      "id": "4",
+      "description": "2.1 Add strict recursive canonical details validation and admit only safe nested saved sections and editor body schema; GREEN pnpm test tests/unit/rich-nested-document.test.ts packages/editor-ui/src/rich-nested-sections.test.ts packages/editor-ui/src/rich-section-extension.test.ts --maxWorkers=1; pnpm typecheck.",
+      "done": true
+    },
+    {
+      "id": "5",
+      "description": "2.2 Real arrows/painted cursor/effective typography/dependent disclosure/independent style/save/reload/undo: pnpm test:e2e tests/e2e/rich-nested-sections.spec.ts --workers=1 --retries=0; pnpm test:bdd --tags @rich-nested-sections.",
+      "done": false
+    },
+    {
+      "id": "6",
+      "description": "2.3 Electron built nested title/body and restart: pnpm build:desktop; pnpm test:desktop tests/desktop/rich-nested-sections.spec.ts --workers=1 --retries=0. Normal user graph untouched.",
+      "done": false
+    },
+    {
+      "id": "7",
+      "description": "3.1 Genuine pinned native graph/candidate nested navigation parity: pnpm test tests/parity/rich-nested-sections.test.ts --maxWorkers=1; pnpm test:parity.",
+      "done": false
+    },
+    {
+      "id": "8",
+      "description": "3.2 Existing navigation/section/typography UI and full BDD dryrun: pnpm test:e2e tests/e2e/rich-vertical-navigation.spec.ts tests/e2e/rich-editor-section.spec.ts tests/e2e/rich-typography.spec.ts --workers=1 --retries=0; pnpm test:bdd --dry-run; exclusive pnpm verify; strict all.",
+      "done": false
+    },
+    {
+      "id": "9",
+      "description": "4.1 Implementation-only OpenSpec Verify with pending lifecycle honestly stated; fresh read-only POST, actual pnpm phase:post PASS before archive enable.",
+      "done": false
+    },
+    {
+      "id": "10",
+      "description": "4.2 Sync sole MODIFIED+ADDED editor-ui delta with reviewed untouched requirements, strict all and actual pnpm phase:post again; checked non-overwrite archive, mark only after actual move; exact report/manifest relocation integrity, fresh read-only archive check, pnpm check:phase-gate HANDOFF_REQUIRED bothfalse. No next phase.",
+      "done": false
+    }
+  ],
+  "taskTrackingConfigured": true,
+  "state": "ready",
+  "instruction": "Read context files, work through pending tasks, mark complete as you go.\nPause if you hit blockers or need clarification.",
+  "context": "Product: TypeScript behavioral reimplementation of current Logseq DB-first behavior.\nLanguage: specifications and design notes may be written in Russian; identifiers and source code use English.\nRuntime: Node.js >=22.20.0, TypeScript 5.9 strict ESM, pnpm.\nArchitecture: the graph worker is the sole mutable graph authority. UI/CLI/plugins/sync use semantic commands.\nPersistence: SQLite is authoritative local persistence; search/client-op stores are rebuildable.\nIdentity: UUID is public identity; numeric SQLite ids are internal.\nUI: React renderer consumes immutable snapshots and revision-aware render deltas.\nTesting: Gherkin/Cucumber for BDD, Vitest for TDD, fast-check for invariants, Playwright for UI, differential tests against a pinned Logseq baseline.\nCompatibility: preserve observable Logseq behavior, query semantics, import/export semantics, plugin-facing contracts, and sync ordering. Do not transliterate upstream source.\nLegal/clean-room: source may be studied to specify behavior, but implementation must be independently authored.\n",
+  "operationGuidance": [
+    "Never bypass a failing compatibility test with a hardcoded fixture-only path.",
+    "Run the narrowest tests after each red/green cycle, then run pnpm verify before completion."
+  ],
+  "root": {
+    "path": "E:\\dev\\codex\\tessera_2",
+    "source": "nearest"
+  }
+}

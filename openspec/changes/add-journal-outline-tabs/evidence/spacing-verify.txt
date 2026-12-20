@@ -1,0 +1,34 @@
+$ node scripts/verify.mjs
+verify: one isolated test worker; POSIX shell D:\Program Files\Git\usr\bin\sh.exe
+Architecture boundaries: OK
+Specs: OK (26 capabilities)
+MODEL_RECOMMENDATION: implementation=GPT-6 (Codex frontier family); test/fix=GPT-6 (Codex frontier family); review=GPT-6 (Codex frontier family)
+GATE_STATUS: PASS
+
+ RUN  v5.0.4 E:/dev/codex/tessera_2
+
+(node:39352) [DEP0190] DeprecationWarning: Passing args to a child process with shell option true can lead to security vulnerabilities, as the arguments are not escaped, only concatenated.
+(Use `node --trace-deprecation ...` to show where the warning was created)
+ ❯ tests/property/project-journal-composition-invariants.test.ts (1 test | 1 failed) 5045ms
+   × compound history roundtrips random content metadata and subtree moves without changing UUIDs 5043ms
+
+⎯⎯⎯⎯⎯⎯⎯ Failed Tests 1 ⎯⎯⎯⎯⎯⎯⎯
+
+ FAIL  tests/property/project-journal-composition-invariants.test.ts > compound history roundtrips random content metadata and subtree moves without changing UUIDs
+Error: Test timed out in 5000ms.
+If this is a long-running test, pass a timeout value as the last argument or configure it globally with "testTimeout".
+ ❯ tests/property/project-journal-composition-invariants.test.ts:7:1
+
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/1]⎯
+
+
+ Test Files  1 failed | 231 passed (232)
+      Tests  1 failed | 1057 passed (1058)
+   Start at  13:18:32
+   Duration  373.79s (tests 79%, import 16%, transform 5%, worker 1%)
+
+    Isolate  232 workers spawned · ~214ms startup each (spawn + environment, per file)
+             at least ~49.38s faster with isolate: false — reuses workers across files instead of one per file
+
+[ELIFECYCLE] Command failed with exit code 1.

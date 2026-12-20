@@ -1,0 +1,12 @@
+import {readFileSync,writeFileSync,existsSync} from 'node:fs';
+import assert from 'node:assert/strict';
+import {fileURLToPath} from 'node:url';
+import path from 'node:path';
+const e=path.dirname(fileURLToPath(import.meta.url));
+const original=readFileSync(path.join(e,'check-archive-v2-r12.mjs'),'utf8');
+const before="const relocate = file => file.startsWith(oldRoot + '/') ? newRoot + file.slice(oldRoot.length) : file;";
+const after="const relocate = raw => { const file = raw.replaceAll(String.fromCharCode(92), '/'); return file.startsWith(oldRoot + '/') ? newRoot + file.slice(oldRoot.length) : file; };";
+assert.equal(original.split(before).length,2);
+assert(!existsSync(path.join(e,'check-archive-v3-r12.mjs')));
+writeFileSync(path.join(e,'check-archive-v3-r12.mjs'),original.replace(before,after));
+console.log('V3 resolves both historical Windows and portable path separators before exact hash comparison.');

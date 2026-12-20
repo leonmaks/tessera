@@ -1,0 +1,35 @@
+$ node --require ./scripts/windows-user-info-shim.cjs ./node_modules/vitest/vitest.mjs run packages/editor-ui/src/rich-typography.test.ts
+
+ RUN  v5.0.4 E:/dev/codex/tessera_2
+
+ ❯ packages/editor-ui/src/rich-typography.test.ts (9 tests | 1 failed) 708ms
+   × reports the journal base size and removes a redundant explicit override 30ms
+
+⎯⎯⎯⎯⎯⎯⎯ Failed Tests 1 ⎯⎯⎯⎯⎯⎯⎯
+
+ FAIL  packages/editor-ui/src/rich-typography.test.ts > reports the journal base size and removes a redundant explicit override
+AssertionError: expected 14 to be 16 // Object.is equality
+
+- Expected
++ Received
+
+- 16
++ 14
+
+ ❯ packages/editor-ui/src/rich-typography.test.ts:11:54
+      9|  const dispatch=(transaction:Transaction)=>{state=state.apply(transact…
+     10|  expect(api.rowTypographyContext(state).fontSize).toBe(14);
+     11|  expect(api.rowTypographyContext(state,16).fontSize).toBe(16);
+       |                                                      ^
+     12|  expect(api.setRowTypography(state,{fontSize:14},dispatch,16)).toBe(tr…
+     13|  expect(state.selection.$from.parent.attrs.style.fontSizeOverride).toB…
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/1]⎯
+
+
+ Test Files  1 failed (1)
+      Tests  1 failed | 8 passed (9)
+   Start at  12:13:59
+   Duration  2.03s (import 45%, tests 41%, transform 13%)
+
+[ELIFECYCLE] Test failed. See above for more details.

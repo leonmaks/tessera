@@ -1,0 +1,30 @@
+$ node --require ./scripts/windows-user-info-shim.cjs ./node_modules/vitest/vitest.mjs run tests/unit/rich-table-view-preferences.test.ts
+
+ RUN  v5.0.4 E:/dev/codex/tessera_2
+
+ ❯ tests/unit/rich-table-view-preferences.test.ts (10 tests | 1 failed) 38ms
+   × RTS218 a digest from before a foreign replacement cannot certify an old document as a current own acknowledgement 7ms
+
+⎯⎯⎯⎯⎯⎯⎯ Failed Tests 1 ⎯⎯⎯⎯⎯⎯⎯
+
+ FAIL  tests/unit/rich-table-view-preferences.test.ts > RTS218 a digest from before a foreign replacement cannot certify an old document as a current own acknowledgement
+AssertionError: expected false to be true // Object.is equality
+
+- Expected
++ Received
+
+- true
++ false
+
+ ❯ tests/unit/rich-table-view-preferences.test.ts:36:893
+
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/1]⎯
+
+
+ Test Files  1 failed (1)
+      Tests  1 failed | 9 passed (10)
+   Start at  08:30:15
+   Duration  571ms (import 62%, transform 24%, tests 12%, worker 2%)
+
+[ELIFECYCLE] Test failed. See above for more details.

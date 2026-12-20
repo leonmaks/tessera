@@ -1,0 +1,104 @@
+{
+  "changeName": "fix-rich-table-view-panel-space",
+  "schemaName": "spec-driven",
+  "planningHome": {
+    "kind": "repo",
+    "root": "E:\\dev\\codex\\tessera_2",
+    "changesDir": "E:\\dev\\codex\\tessera_2\\openspec\\changes",
+    "defaultSchema": "spec-driven"
+  },
+  "changeRoot": "E:\\dev\\codex\\tessera_2\\openspec\\changes\\fix-rich-table-view-panel-space",
+  "artifactPaths": {
+    "proposal": {
+      "outputPath": "proposal.md",
+      "resolvedOutputPath": "E:\\dev\\codex\\tessera_2\\openspec\\changes\\fix-rich-table-view-panel-space\\proposal.md",
+      "existingOutputPaths": [
+        "E:\\dev\\codex\\tessera_2\\openspec\\changes\\fix-rich-table-view-panel-space\\proposal.md"
+      ]
+    },
+    "specs": {
+      "outputPath": "specs/**/*.md",
+      "resolvedOutputPath": "E:\\dev\\codex\\tessera_2\\openspec\\changes\\fix-rich-table-view-panel-space\\specs\\**\\*.md",
+      "existingOutputPaths": [
+        "E:\\dev\\codex\\tessera_2\\openspec\\changes\\fix-rich-table-view-panel-space\\specs\\editor-ui\\spec.md"
+      ]
+    },
+    "design": {
+      "outputPath": "design.md",
+      "resolvedOutputPath": "E:\\dev\\codex\\tessera_2\\openspec\\changes\\fix-rich-table-view-panel-space\\design.md",
+      "existingOutputPaths": [
+        "E:\\dev\\codex\\tessera_2\\openspec\\changes\\fix-rich-table-view-panel-space\\design.md"
+      ]
+    },
+    "tasks": {
+      "outputPath": "tasks.md",
+      "resolvedOutputPath": "E:\\dev\\codex\\tessera_2\\openspec\\changes\\fix-rich-table-view-panel-space\\tasks.md",
+      "existingOutputPaths": [
+        "E:\\dev\\codex\\tessera_2\\openspec\\changes\\fix-rich-table-view-panel-space\\tasks.md"
+      ]
+    }
+  },
+  "isPlanningComplete": true,
+  "isComplete": true,
+  "applyRequires": [
+    "tasks"
+  ],
+  "nextSteps": [
+    "All planning artifacts are complete. Run openspec instructions apply --change \"fix-rich-table-view-panel-space\" --json to inspect implementation progress."
+  ],
+  "actionContext": {
+    "mode": "repo-local",
+    "sourceOfTruth": "repo",
+    "planningArtifacts": [
+      "proposal",
+      "specs",
+      "design",
+      "tasks"
+    ],
+    "linkedContext": [],
+    "allowedEditRoots": [
+      "E:\\dev\\codex\\tessera_2"
+    ],
+    "requiresAffectedAreaSelection": false,
+    "constraints": [
+      "Repo-local change artifacts and implementation edits are scoped to this project."
+    ]
+  },
+  "artifacts": [
+    {
+      "id": "proposal",
+      "outputPath": "proposal.md",
+      "status": "done",
+      "requires": []
+    },
+    {
+      "id": "specs",
+      "outputPath": "specs/**/*.md",
+      "status": "done",
+      "requires": [
+        "proposal"
+      ]
+    },
+    {
+      "id": "design",
+      "outputPath": "design.md",
+      "status": "done",
+      "requires": [
+        "proposal"
+      ]
+    },
+    {
+      "id": "tasks",
+      "outputPath": "tasks.md",
+      "status": "done",
+      "requires": [
+        "specs",
+        "design"
+      ]
+    }
+  ],
+  "root": {
+    "path": "E:\\dev\\codex\\tessera_2",
+    "source": "nearest"
+  }
+}

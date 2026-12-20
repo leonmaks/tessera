@@ -1,0 +1,92 @@
+{
+  "gateStatus": "PASS",
+  "changeName": "fix-block-redo-shortcut",
+  "phase": "07",
+  "reviewerContext": "fresh-read-only",
+  "reviewerModel": "GPT-6 (Codex frontier family)",
+  "implementationModel": "GPT-6 (Codex frontier family)",
+  "reviewSession": "/root/redo_shortcut_post",
+  "reviewedArtifacts": {
+    "openspec/changes/fix-block-redo-shortcut/verify-change.md": "f629809acc7d355fd6c915a5db81edb268e8f6aa81af04bdb4ec2d5407b453bd",
+    "openspec/changes/fix-block-redo-shortcut/evidence/verify.txt": "3c9a5c1268f6c2e6da3d24bc524d62cad12dff1049635f2435f303f524c17fde",
+    "openspec/changes/fix-block-redo-shortcut/evidence/parity.txt": "5ebf2e1a92ed8925b2a20bfc79785b54a757d1073f1b72998281c8f3292fbf28",
+    "openspec/changes/fix-block-redo-shortcut/evidence/scope-audit.txt": "4706fe8339d33c1e82ff5c53a2b2b053d0ef3a794e91ebb0a9de7c7e43a8ea08",
+    "openspec/changes/fix-block-redo-shortcut/evidence/manual-electron.json": "2e47271e0aaced7a66701343f6522248aba8d841c5db4e12c931a04a2a209211",
+    "openspec/changes/fix-block-redo-shortcut/evidence/desktop-green-r2.txt": "f4de65ccd7ba9ef5a1383e4cb0f37f1fc898a4659a81afe409a879b927f57306",
+    "openspec/changes/fix-block-redo-shortcut/evidence/openspec-validation.txt": "69b80c14b8afbe7dbe9b30a0121d8463a944d23e205cdff74ee00c9e2398869c",
+    "openspec/changes/fix-block-redo-shortcut/evidence/shortcut-help-tests.txt": "9cbd173b3f1ddf76ae962eea6a814c38486b261f7ed5739c9f59196e3afcfbd7",
+    "openspec/changes/fix-block-redo-shortcut/evidence/build.txt": "93e95764adf95c8c122cafd445e04f2b8e0b28a80c7c63a458770dc616e9f58e",
+    "openspec/changes/fix-block-redo-shortcut/evidence/unit-green.txt": "c172a35f1cdbcf7d539d481740b74353a27ae68c24328e804311700e720c77f5",
+    "openspec/changes/fix-block-redo-shortcut/evidence/typecheck.txt": "d66548006c5c7c54f315f252a8864713f539323f6c6187c23bb7db83274361fa",
+    "openspec/changes/fix-block-redo-shortcut/evidence/phase-pre.txt": "b726c7a3a3b185c3fd2b3951a9ebc85a9c0aa2d4c8573717a7705e2a867c7fdf",
+    "apps/web/src/block-actions.ts": "9648624550f0849796d16efc1ea8a6a8e61dd07610f3806494997a3e9b7eeabf",
+    "apps/web/src/main.tsx": "0ede256fd183f873d1bc66a4cffd2640d2607f6811899bf9c9bb133d1ba8f957",
+    "apps/web/src/keyboard-shortcuts.ts": "d4c53fa4b30e99b2d9c259564d6ff15dd850e665591eb76806dc14aa929192f8",
+    "tests/desktop/block-redo-shortcut.spec.ts": "b645805e912a3381cfb8aca4ae5a9a1c8598f34c5159bc31ea658fbfa1b64913",
+    "tests/unit/block-actions.test.ts": "499ee5a3b92f50e3dfaa29dc241ecd41a59a41d2279b1a0d90b80445803fde3a"
+  },
+  "preconditions": [
+    "Phase 07 control is VERIFICATION, BASE_COMMIT 14bb4077f89d4c43be28e6ad2ed57914a8799fed, upstream ref be800f171172c259d4dd942346e4d247a0783738, five frozen PRE hashes reconfirmed and hard PRE PASS. No unreviewed compatibility or storage changes."
+  ],
+  "verification": [
+    {
+      "command": "pnpm phase:pre",
+      "status": "PASS",
+      "evidence": "phase-pre.txt"
+    },
+    {
+      "command": "pnpm test tests/unit/block-actions.test.ts tests/property/block-actions.test.ts tests/unit/block-move-shortcuts.test.ts tests/unit/block-navigation.test.ts",
+      "status": "PASS",
+      "evidence": "unit-green.txt"
+    },
+    {
+      "command": "pnpm test tests/unit/keyboard-shortcuts.test.ts tests/property/keyboard-shortcuts.test.ts tests/unit/block-actions-menu.test.tsx",
+      "status": "PASS",
+      "evidence": "shortcut-help-tests.txt"
+    },
+    {
+      "command": "pnpm typecheck",
+      "status": "PASS",
+      "evidence": "typecheck.txt"
+    },
+    {
+      "command": "pnpm build:desktop",
+      "status": "PASS",
+      "evidence": "build.txt"
+    },
+    {
+      "command": "pnpm test:desktop tests/desktop/block-redo-shortcut.spec.ts tests/desktop/rich-block-tables.spec.ts --workers=1 --retries=0 --output .tmp/block-redo-native-green-r2",
+      "status": "PASS",
+      "evidence": "desktop-green-r2.txt"
+    },
+    {
+      "command": "pnpm verify",
+      "status": "PASS",
+      "evidence": "verify.txt"
+    },
+    {
+      "command": "pnpm test:parity",
+      "status": "PASS",
+      "evidence": "parity.txt"
+    },
+    {
+      "command": "pnpm exec openspec validate --all --strict",
+      "status": "PASS",
+      "evidence": "openspec-validation.txt"
+    },
+    {
+      "command": "node openspec/changes/fix-block-redo-shortcut/scope.mjs",
+      "status": "PASS",
+      "evidence": "scope-audit.txt"
+    }
+  ],
+  "openSpecVerify": "PASS",
+  "machineGate": "PASS",
+  "parity": "PASS",
+  "archiveAllowed": true,
+  "postconditions": [
+    "The physical shortcut from document-body focus calls the toolbar's existing guarded semantic history.redo. Editing and dialogs retain ownership.",
+    "Focused Electron checks title input stability, original UUID and one graph revision, old process exit and new process, same page and persistent absence.",
+    "The manual recording uses a recreated equivalent fixture because the old block was already absent. It confirms Ctrl+Shift+Z and full process replacement at 760 × 190. The reviewer made no production or evidence edits."
+  ]
+}

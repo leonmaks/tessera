@@ -1,0 +1,666 @@
+(!) Your Vite config uses features that are unsupported by `configLoader: 'native'`, which is planned to become the default in a future major version of Vite:
+  - import "./scripts/editor-host" without a file extension (../../vite.config.ts:3:28). Add the file extension
+Set `VITE_CONFIG_NATIVE_IGNORE_WARNING=true` to suppress this warning.
+22:36:14 [vite] (client) Re-optimizing dependencies because vite config has changed
+{
+  "config": {
+    "argv": [
+      "E:\\Program Files\\nodejs\\node.exe",
+      "E:\\dev\\codex\\tessera_2\\node_modules\\@playwright\\test\\cli.js",
+      "test",
+      "tests/e2e/rich-block-tables.spec.ts",
+      "--grep",
+      "RBT17|RBT20|RBT21|Typed and erased|Emptying a block|Leaving the block|Untouched|Autosave inside|Removed block|Escape removes|Escape keeps|Escape with|Escape leaves|Content that cannot|A malformed",
+      "--retries=0",
+      "--reporter=json"
+    ],
+    "configFile": "E:\\dev\\codex\\tessera_2\\playwright.config.ts",
+    "rootDir": "E:/dev/codex/tessera_2/tests/e2e",
+    "failOnFlakyTests": false,
+    "forbidOnly": false,
+    "fullyParallel": false,
+    "globalSetup": "E:\\dev\\codex\\tessera_2\\tests\\e2e\\global-setup.ts",
+    "globalTeardown": null,
+    "globalTimeout": 0,
+    "grep": {},
+    "grepInvert": null,
+    "maxFailures": 0,
+    "metadata": {
+      "actualWorkers": 1
+    },
+    "preserveOutput": "always",
+    "projects": [
+      {
+        "outputDir": "E:/dev/codex/tessera_2/test-results",
+        "repeatEach": 1,
+        "retries": 0,
+        "metadata": {
+          "actualWorkers": 1
+        },
+        "id": "",
+        "name": "",
+        "testDir": "E:/dev/codex/tessera_2/tests/e2e",
+        "testIgnore": [],
+        "testMatch": [
+          "**/*.@(spec|test).?(c|m)[jt]s?(x)"
+        ],
+        "timeout": 30000
+      }
+    ],
+    "quiet": false,
+    "reporter": [
+      [
+        "json"
+      ]
+    ],
+    "reportSlowTests": {
+      "max": 5,
+      "threshold": 300000
+    },
+    "shard": null,
+    "tags": [],
+    "updateSnapshots": "missing",
+    "updateSourceMethod": "patch",
+    "version": "1.63.0",
+    "workers": 1,
+    "webServer": null
+  },
+  "suites": [
+    {
+      "title": "rich-block-tables.spec.ts",
+      "file": "rich-block-tables.spec.ts",
+      "column": 0,
+      "line": 0,
+      "specs": [
+        {
+          "title": "RBT17 pointer width resize commits once and cancellation leaves the document unchanged",
+          "ok": true,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 30000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "",
+              "projectName": "",
+              "results": [
+                {
+                  "workerIndex": 0,
+                  "parallelIndex": 0,
+                  "status": "passed",
+                  "duration": 2531,
+                  "errors": [],
+                  "stdout": [],
+                  "stderr": [],
+                  "retry": 0,
+                  "startTime": "2026-11-12T19:36:15.134Z",
+                  "annotations": [],
+                  "attachments": []
+                }
+              ],
+              "status": "expected"
+            }
+          ],
+          "id": "5c073e01528666e61326-2e2c7312e7a81769d01e",
+          "file": "rich-block-tables.spec.ts",
+          "line": 1,
+          "column": 55
+        },
+        {
+          "title": "RBT21 an unsaved table creation undoes locally without committing the cancelled table",
+          "ok": true,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 30000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "",
+              "projectName": "",
+              "results": [
+                {
+                  "workerIndex": 0,
+                  "parallelIndex": 0,
+                  "status": "passed",
+                  "duration": 1809,
+                  "errors": [],
+                  "stdout": [],
+                  "stderr": [],
+                  "retry": 0,
+                  "startTime": "2026-11-12T19:36:17.923Z",
+                  "annotations": [],
+                  "attachments": []
+                }
+              ],
+              "status": "expected"
+            }
+          ],
+          "id": "5c073e01528666e61326-124339682f45ddc0ef45",
+          "file": "rich-block-tables.spec.ts",
+          "line": 1,
+          "column": 55
+        },
+        {
+          "title": "RBT20 stale table save keeps foreign authority and the complete recoverable draft",
+          "ok": true,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 30000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "",
+              "projectName": "",
+              "results": [
+                {
+                  "workerIndex": 0,
+                  "parallelIndex": 0,
+                  "status": "passed",
+                  "duration": 2674,
+                  "errors": [],
+                  "stdout": [],
+                  "stderr": [],
+                  "retry": 0,
+                  "startTime": "2026-11-12T19:36:19.749Z",
+                  "annotations": [],
+                  "attachments": []
+                }
+              ],
+              "status": "expected"
+            }
+          ],
+          "id": "5c073e01528666e61326-6a6d8879f114c2cfb17b",
+          "file": "rich-block-tables.spec.ts",
+          "line": 1,
+          "column": 55
+        },
+        {
+          "title": "RBT21 typing table creation saved acknowledgement and shared undo preserve the preceding edit",
+          "ok": true,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 30000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "",
+              "projectName": "",
+              "results": [
+                {
+                  "workerIndex": 0,
+                  "parallelIndex": 0,
+                  "status": "passed",
+                  "duration": 2566,
+                  "errors": [],
+                  "stdout": [],
+                  "stderr": [],
+                  "retry": 0,
+                  "startTime": "2026-11-12T19:36:22.437Z",
+                  "annotations": [],
+                  "attachments": []
+                }
+              ],
+              "status": "expected"
+            }
+          ],
+          "id": "5c073e01528666e61326-f5adf4b0cb2b801ac164",
+          "file": "rich-block-tables.spec.ts",
+          "line": 1,
+          "column": 55
+        },
+        {
+          "title": "Typed and erased block is removed on commit",
+          "ok": true,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 30000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "",
+              "projectName": "",
+              "results": [
+                {
+                  "workerIndex": 0,
+                  "parallelIndex": 0,
+                  "status": "passed",
+                  "duration": 1719,
+                  "errors": [],
+                  "stdout": [],
+                  "stderr": [],
+                  "retry": 0,
+                  "startTime": "2026-11-12T19:36:25.018Z",
+                  "annotations": [],
+                  "attachments": []
+                }
+              ],
+              "status": "expected"
+            }
+          ],
+          "id": "5c073e01528666e61326-191bd1f3a22543380287",
+          "file": "rich-block-tables.spec.ts",
+          "line": 1,
+          "column": 55
+        },
+        {
+          "title": "Emptying a block with children keeps the block",
+          "ok": true,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 30000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "",
+              "projectName": "",
+              "results": [
+                {
+                  "workerIndex": 0,
+                  "parallelIndex": 0,
+                  "status": "passed",
+                  "duration": 1632,
+                  "errors": [],
+                  "stdout": [],
+                  "stderr": [],
+                  "retry": 0,
+                  "startTime": "2026-11-12T19:36:26.753Z",
+                  "annotations": [],
+                  "attachments": []
+                }
+              ],
+              "status": "expected"
+            }
+          ],
+          "id": "5c073e01528666e61326-54eff7c33f827a7a1afd",
+          "file": "rich-block-tables.spec.ts",
+          "line": 1,
+          "column": 55
+        },
+        {
+          "title": "Leaving the block by activating another one also settles it",
+          "ok": true,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 30000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "",
+              "projectName": "",
+              "results": [
+                {
+                  "workerIndex": 0,
+                  "parallelIndex": 0,
+                  "status": "passed",
+                  "duration": 2591,
+                  "errors": [],
+                  "stdout": [],
+                  "stderr": [],
+                  "retry": 0,
+                  "startTime": "2026-11-12T19:36:28.396Z",
+                  "annotations": [],
+                  "attachments": []
+                }
+              ],
+              "status": "expected"
+            }
+          ],
+          "id": "5c073e01528666e61326-c9a2642de7fce8b727bd",
+          "file": "rich-block-tables.spec.ts",
+          "line": 1,
+          "column": 55
+        },
+        {
+          "title": "Untouched blocks are not swept",
+          "ok": false,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 30000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "",
+              "projectName": "",
+              "results": [
+                {
+                  "workerIndex": 0,
+                  "parallelIndex": 0,
+                  "status": "failed",
+                  "duration": 5658,
+                  "error": {
+                    "message": "Error: \u001b[2mexpect(\u001b[22m\u001b[31mreceived\u001b[39m\u001b[2m).\u001b[22mtoBe\u001b[2m(\u001b[22m\u001b[32mexpected\u001b[39m\u001b[2m) // Object.is equality\u001b[22m\n\nExpected: \u001b[32mfalse\u001b[39m\nReceived: \u001b[31mtrue\u001b[39m\n\nCall Log:\n- Timeout 5000ms exceeded while waiting on the predicate",
+                    "stack": "Error: \u001b[2mexpect(\u001b[22m\u001b[31mreceived\u001b[39m\u001b[2m).\u001b[22mtoBe\u001b[2m(\u001b[22m\u001b[32mexpected\u001b[39m\u001b[2m) // Object.is equality\u001b[22m\n\nExpected: \u001b[32mfalse\u001b[39m\nReceived: \u001b[31mtrue\u001b[39m\n\nCall Log:\n- Timeout 5000ms exceeded while waiting on the predicate\n    at E:\\dev\\codex\\tessera_2\\tests\\e2e\\rich-block-tables.spec.ts:217:79",
+                    "location": {
+                      "file": "E:\\dev\\codex\\tessera_2\\tests\\e2e\\rich-block-tables.spec.ts",
+                      "column": 79,
+                      "line": 217
+                    },
+                    "snippet": "  215 |  if(name.startsWith('Autosave')){await awaitSaved(page);expect((await d.snapshot()).blocks.some(b=>b.uuid===id)).toBe(true);await expect(editor).toBeVisible();return;}\n  216 |  if(other){await page.locator(`[data-testid=block-row][data-uuid=\"${next}\"] .rich-readonly`).click();}else await editor.press(name.startsWith('Escape')?'Escape':'Control+Enter');\n> 217 |  await expect.poll(async()=>(await d.snapshot()).blocks.some(b=>b.uuid===id)).toBe(children);\n      |                                                                               ^\n  218 |  const saved=await d.snapshot();if(child)expect(saved.blocks.find(b=>b.uuid===child)).toEqual(original.blocks.find(b=>b.uuid===child));if(untouched)expect(saved.blocks.find(b=>b.uuid===next)).toEqual(original.blocks.find(b=>b.uuid===next));\n  219 |  if(!children){await page.getByRole('button',{name:'↶ Отменить',exact:true}).click();await expect.poll(async()=>(await d.snapshot()).blocks.some(b=>b.uuid===id)).toBe(true);const restored=(await d.snapshot()).blocks.find(b=>b.uuid===id)!;expect([restored.uuid,restored.parent,restored.order]).toEqual([id,root,original.blocks.find(b=>b.uuid===id)!.order]);}\n  220 | });"
+                  },
+                  "errors": [
+                    {
+                      "location": {
+                        "file": "E:\\dev\\codex\\tessera_2\\tests\\e2e\\rich-block-tables.spec.ts",
+                        "column": 79,
+                        "line": 217
+                      },
+                      "message": "Error: \u001b[2mexpect(\u001b[22m\u001b[31mreceived\u001b[39m\u001b[2m).\u001b[22mtoBe\u001b[2m(\u001b[22m\u001b[32mexpected\u001b[39m\u001b[2m) // Object.is equality\u001b[22m\n\nExpected: \u001b[32mfalse\u001b[39m\nReceived: \u001b[31mtrue\u001b[39m\n\nCall Log:\n- Timeout 5000ms exceeded while waiting on the predicate\n\n  215 |  if(name.startsWith('Autosave')){await awaitSaved(page);expect((await d.snapshot()).blocks.some(b=>b.uuid===id)).toBe(true);await expect(editor).toBeVisible();return;}\n  216 |  if(other){await page.locator(`[data-testid=block-row][data-uuid=\"${next}\"] .rich-readonly`).click();}else await editor.press(name.startsWith('Escape')?'Escape':'Control+Enter');\n> 217 |  await expect.poll(async()=>(await d.snapshot()).blocks.some(b=>b.uuid===id)).toBe(children);\n      |                                                                               ^\n  218 |  const saved=await d.snapshot();if(child)expect(saved.blocks.find(b=>b.uuid===child)).toEqual(original.blocks.find(b=>b.uuid===child));if(untouched)expect(saved.blocks.find(b=>b.uuid===next)).toEqual(original.blocks.find(b=>b.uuid===next));\n  219 |  if(!children){await page.getByRole('button',{name:'↶ Отменить',exact:true}).click();await expect.poll(async()=>(await d.snapshot()).blocks.some(b=>b.uuid===id)).toBe(true);const restored=(await d.snapshot()).blocks.find(b=>b.uuid===id)!;expect([restored.uuid,restored.parent,restored.order]).toEqual([id,root,original.blocks.find(b=>b.uuid===id)!.order]);}\n  220 | });\n    at E:\\dev\\codex\\tessera_2\\tests\\e2e\\rich-block-tables.spec.ts:217:79"
+                    }
+                  ],
+                  "stdout": [],
+                  "stderr": [],
+                  "retry": 0,
+                  "startTime": "2026-11-12T19:36:30.998Z",
+                  "annotations": [],
+                  "attachments": [
+                    {
+                      "name": "error-context",
+                      "contentType": "text/markdown",
+                      "path": "E:\\dev\\codex\\tessera_2\\test-results\\rich-block-tables-Untouched-blocks-are-not-swept\\error-context.md"
+                    },
+                    {
+                      "name": "trace",
+                      "contentType": "application/zip",
+                      "path": "E:\\dev\\codex\\tessera_2\\test-results\\rich-block-tables-Untouched-blocks-are-not-swept\\trace.zip"
+                    }
+                  ],
+                  "errorLocation": {
+                    "file": "E:\\dev\\codex\\tessera_2\\tests\\e2e\\rich-block-tables.spec.ts",
+                    "column": 79,
+                    "line": 217
+                  }
+                }
+              ],
+              "status": "unexpected"
+            }
+          ],
+          "id": "5c073e01528666e61326-6f2754bff36b6230427a",
+          "file": "rich-block-tables.spec.ts",
+          "line": 1,
+          "column": 55
+        },
+        {
+          "title": "Autosave inside an open editing pass does not remove the block",
+          "ok": true,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 30000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "",
+              "projectName": "",
+              "results": [
+                {
+                  "workerIndex": 1,
+                  "parallelIndex": 0,
+                  "status": "passed",
+                  "duration": 2652,
+                  "errors": [],
+                  "stdout": [],
+                  "stderr": [],
+                  "retry": 0,
+                  "startTime": "2026-11-12T19:36:37.748Z",
+                  "annotations": [],
+                  "attachments": []
+                }
+              ],
+              "status": "expected"
+            }
+          ],
+          "id": "5c073e01528666e61326-2663ea48875f92443d72",
+          "file": "rich-block-tables.spec.ts",
+          "line": 1,
+          "column": 55
+        },
+        {
+          "title": "Removed block returns on undo",
+          "ok": true,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 30000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "",
+              "projectName": "",
+              "results": [
+                {
+                  "workerIndex": 1,
+                  "parallelIndex": 0,
+                  "status": "passed",
+                  "duration": 1841,
+                  "errors": [],
+                  "stdout": [],
+                  "stderr": [],
+                  "retry": 0,
+                  "startTime": "2026-11-12T19:36:40.662Z",
+                  "annotations": [],
+                  "attachments": []
+                }
+              ],
+              "status": "expected"
+            }
+          ],
+          "id": "5c073e01528666e61326-24deadcb1ebbbfdea337",
+          "file": "rich-block-tables.spec.ts",
+          "line": 1,
+          "column": 55
+        },
+        {
+          "title": "Escape removes an empty childless block",
+          "ok": true,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 30000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "",
+              "projectName": "",
+              "results": [
+                {
+                  "workerIndex": 1,
+                  "parallelIndex": 0,
+                  "status": "passed",
+                  "duration": 1746,
+                  "errors": [],
+                  "stdout": [],
+                  "stderr": [],
+                  "retry": 0,
+                  "startTime": "2026-11-12T19:36:42.524Z",
+                  "annotations": [],
+                  "attachments": []
+                }
+              ],
+              "status": "expected"
+            }
+          ],
+          "id": "5c073e01528666e61326-fbc54d0d9bb775fea292",
+          "file": "rich-block-tables.spec.ts",
+          "line": 1,
+          "column": 55
+        },
+        {
+          "title": "Escape keeps an emptied block that still has children",
+          "ok": true,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 30000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "",
+              "projectName": "",
+              "results": [
+                {
+                  "workerIndex": 1,
+                  "parallelIndex": 0,
+                  "status": "passed",
+                  "duration": 1620,
+                  "errors": [],
+                  "stdout": [],
+                  "stderr": [],
+                  "retry": 0,
+                  "startTime": "2026-11-12T19:36:44.286Z",
+                  "annotations": [],
+                  "attachments": []
+                }
+              ],
+              "status": "expected"
+            }
+          ],
+          "id": "5c073e01528666e61326-9808ec9bad758d6235e9",
+          "file": "rich-block-tables.spec.ts",
+          "line": 1,
+          "column": 55
+        },
+        {
+          "title": "Escape with the open menu closes only the menu",
+          "ok": true,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 30000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "",
+              "projectName": "",
+              "results": [
+                {
+                  "workerIndex": 1,
+                  "parallelIndex": 0,
+                  "status": "passed",
+                  "duration": 1673,
+                  "errors": [],
+                  "stdout": [],
+                  "stderr": [],
+                  "retry": 0,
+                  "startTime": "2026-11-12T19:36:45.919Z",
+                  "annotations": [],
+                  "attachments": []
+                }
+              ],
+              "status": "expected"
+            }
+          ],
+          "id": "5c073e01528666e61326-d2f67f67bdf7d8bc042a",
+          "file": "rich-block-tables.spec.ts",
+          "line": 1,
+          "column": 55
+        },
+        {
+          "title": "Escape leaves a non-empty block intact",
+          "ok": true,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 30000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "",
+              "projectName": "",
+              "results": [
+                {
+                  "workerIndex": 1,
+                  "parallelIndex": 0,
+                  "status": "passed",
+                  "duration": 1570,
+                  "errors": [],
+                  "stdout": [],
+                  "stderr": [],
+                  "retry": 0,
+                  "startTime": "2026-11-12T19:36:47.604Z",
+                  "annotations": [],
+                  "attachments": []
+                }
+              ],
+              "status": "expected"
+            }
+          ],
+          "id": "5c073e01528666e61326-93ad47be8709967cbb00",
+          "file": "rich-block-tables.spec.ts",
+          "line": 1,
+          "column": 55
+        },
+        {
+          "title": "Content that cannot be projected is not treated as empty",
+          "ok": true,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 30000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "",
+              "projectName": "",
+              "results": [
+                {
+                  "workerIndex": 1,
+                  "parallelIndex": 0,
+                  "status": "passed",
+                  "duration": 1671,
+                  "errors": [],
+                  "stdout": [],
+                  "stderr": [],
+                  "retry": 0,
+                  "startTime": "2026-11-12T19:36:49.188Z",
+                  "annotations": [],
+                  "attachments": []
+                }
+              ],
+              "status": "expected"
+            }
+          ],
+          "id": "5c073e01528666e61326-7bfd95f46fcd3fdaf19b",
+          "file": "rich-block-tables.spec.ts",
+          "line": 1,
+          "column": 55
+        },
+        {
+          "title": "A malformed settle is reported like any rejected save",
+          "ok": true,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 30000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "",
+              "projectName": "",
+              "results": [
+                {
+                  "workerIndex": 1,
+                  "parallelIndex": 0,
+                  "status": "passed",
+                  "duration": 1681,
+                  "errors": [],
+                  "stdout": [],
+                  "stderr": [],
+                  "retry": 0,
+                  "startTime": "2026-11-12T19:36:50.875Z",
+                  "annotations": [],
+                  "attachments": []
+                }
+              ],
+              "status": "expected"
+            }
+          ],
+          "id": "5c073e01528666e61326-575076b4451841bbdbf9",
+          "file": "rich-block-tables.spec.ts",
+          "line": 1,
+          "column": 55
+        }
+      ]
+    }
+  ],
+  "errors": [],
+  "stats": {
+    "startTime": "2026-11-12T19:36:13.449Z",
+    "duration": 39383.762,
+    "expected": 15,
+    "skipped": 0,
+    "unexpected": 1,
+    "flaky": 0
+  }
+}

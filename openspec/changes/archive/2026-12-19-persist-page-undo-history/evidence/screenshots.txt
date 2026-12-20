@@ -1,0 +1,48 @@
+$ node --require ./scripts/windows-user-info-shim.cjs ./node_modules/@playwright/test/cli.js test --config playwright.electron.config.ts tests/desktop/persistent-editor-history.spec.ts --output .tmp/persistent-history-screenshots
+
+Running 1 test using 1 worker
+
+(node:44832) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+(Use `node --trace-warnings ...` to show where the warning was created)
+  x  1 tests\desktop\persistent-editor-history.spec.ts:28:1 › Ctrl+Z after a full restart re-removes the restored empty table block (12.5s)
+
+
+  1) tests\desktop\persistent-editor-history.spec.ts:28:1 › Ctrl+Z after a full restart re-removes the restored empty table block 
+
+    Error: expect(locator).toBeHidden() failed
+
+    Locator:  locator('.workspace-overlay')
+    Expected: hidden
+    Received: visible
+    Timeout:  10000ms
+
+    Call log:
+      - Expect "toBeHidden" locator('.workspace-overlay') with timeout 10000ms
+      - waiting for locator('.workspace-overlay')
+        23 × locator resolved to <div class="shell workspace-overlay">…</div>
+           - unexpected value "visible"
+
+
+      21 |   if (await sidebar.getAttribute('aria-expanded') === 'true') await sidebar.click();
+      22 |   await expect(sidebar).toHaveAttribute('aria-expanded', 'false');
+    > 23 |   await expect(page.locator('.workspace-overlay')).toBeHidden();
+         |                                                    ^
+      24 |   await expect.poll(() => page.evaluate(() => [innerWidth, innerHeight])).toEqual([760, 190]);
+      25 |   return page;
+      26 | }
+        at openPage (E:\dev\codex\tessera_2\tests\desktop\persistent-editor-history.spec.ts:23:52)
+        at E:\dev\codex\tessera_2\tests\desktop\persistent-editor-history.spec.ts:57:18
+
+    Error Context: .tmp\persistent-history-screenshots\persistent-editor-history--94222--restored-empty-table-block\error-context.md
+
+    attachment #2: trace (application/zip) ─────────────────────────────────────────────────────────
+    .tmp\persistent-history-screenshots\persistent-editor-history--94222--restored-empty-table-block\trace.zip
+    Usage:
+
+        pnpm exec playwright show-trace .tmp\persistent-history-screenshots\persistent-editor-history--94222--restored-empty-table-block\trace.zip
+
+    ────────────────────────────────────────────────────────────────────────────────────────────────
+
+  1 failed
+    tests\desktop\persistent-editor-history.spec.ts:28:1 › Ctrl+Z after a full restart re-removes the restored empty table block 
+[ELIFECYCLE] Command failed with exit code 1.

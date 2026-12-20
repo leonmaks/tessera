@@ -13,4 +13,4 @@ Feature: Flush sage editor menu
   Scenario: Descendant triangle points toward the toggle action
     Given a nested journal parent child and leaf
     When descendants are toggled by pointer Enter and Space in reading and editing
-    Then hidden children show a down triangle and revealed children an up triangle without graph changes
+    Then hidden children show a right triangle and revealed children a down triangle without graph changes

@@ -1,0 +1,27 @@
+$ node --require ./scripts/windows-user-info-shim.cjs ./node_modules/vitest/vitest.mjs run tests/unit/journal-outline.test.ts
+
+ RUN  v5.0.4 E:/dev/codex/tessera_2
+
+ ❯ tests/unit/journal-outline.test.ts (0 test)
+
+⎯⎯⎯⎯⎯⎯ Failed Suites 1 ⎯⎯⎯⎯⎯⎯⎯
+
+ FAIL  tests/unit/journal-outline.test.ts [ tests/unit/journal-outline.test.ts ]
+Error: Cannot find module '../../apps/web/src/journal-outline.js' imported from E:/dev/codex/tessera_2/tests/unit/journal-outline.test.ts
+ ❯ tests/unit/journal-outline.test.ts:3:1
+      1| import {expect,it} from 'vitest';
+      2| import fc from 'fast-check';
+      3| import {journalPath,appendTab,connector} from '../../apps/web/src/jour…
+       | ^
+      4|
+      5| it('draws the selected parent chain with an eight pixel turn and a gap…
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/1]⎯
+
+
+ Test Files  1 failed (1)
+      Tests  no tests
+   Start at  10:32:20
+   Duration  369ms (worker 97%, environment 3%)
+
+[ELIFECYCLE] Test failed. See above for more details.

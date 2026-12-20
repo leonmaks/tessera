@@ -1,0 +1,10 @@
+import fs from 'node:fs';
+const e='openspec/changes/fix-table-sort-paint-budget/evidence';
+let script=fs.readFileSync(e+'/run-acceptance-r2.ps1','utf8');
+const doubled='^(RES01-01|RES04-01|RTY07|RVN07)\\b',single='^(RES01-01|RES04-01|RTY07|RVN07)\b';if(!script.includes(doubled))throw Error('Expected double-escaped regex');script=script.replace(doubled,single);
+const anchor=" Write-Output ('END '+$Name+' '+$sortRecord.status)";
+const validation=" if($sortRecord.status -eq 'PASS' -and $Name.StartsWith('bdd')){\n  & node (Join-Path $sortEvidence 'check-bdd-report.mjs') (Join-Path $sortOutput ($Name+'-report.json')) $Name *> (Join-Path $sortOutput ($Name+'-validation.log'))\n  if($LASTEXITCODE -ne 0){throw ('BDD semantic report validation failed: '+$Name)}\n }\n";
+if(!script.includes(anchor))throw Error('Missing validation anchor');script=script.replace(anchor,validation+anchor);
+fs.writeFileSync(e+'/run-acceptance-r3.ps1',script,{flag:'wx'});
+fs.writeFileSync(e+'/repair-scope-r3.md',fs.readFileSync(e+'/repair-scope-r2.md','utf8').replaceAll('run-acceptance-r2.ps1','run-acceptance-r3.ps1')+'\nR3 planning-only correction: structured PowerShell argument contains one regex backslash for the word boundary; every Cucumber report must contain executed passing scenarios, exact4 compatibility scenarios, exact2 predecessor scenarios and both new STP scenarios in the main BDD batch. This prevents zero-scenario false success. R1/R2 launchers stay unexecuted and immutable; only R3 may be executed after fresh PRE. No test source, assertion, timeout or performance budget is changed.\n',{flag:'wx'});
+console.log('Prepared R3 structured-argument and nonempty BDD checks; no test executed.');

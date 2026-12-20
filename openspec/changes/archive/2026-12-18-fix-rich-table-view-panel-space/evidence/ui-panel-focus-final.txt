@@ -1,0 +1,153 @@
+(!) Your Vite config uses features that are unsupported by `configLoader: 'native'`, which is planned to become the default in a future major version of Vite:
+  - import "./scripts/editor-host" without a file extension (../../vite.config.ts:3:28). Add the file extension
+Set `VITE_CONFIG_NATIVE_IGNORE_WARNING=true` to suppress this warning.
+
+Running 132 tests using 1 worker
+
+
+(node:37624) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+(Use `node --trace-warnings ...` to show where the warning was created)
+
+[1/132] tests\e2e\rich-table-view-overlay.spec.ts:1:68 › TVP01 reveal at the selected table without hover mutation
+[2/132] tests\e2e\rich-table-view-overlay.spec.ts:1:68 › TVP01 keyboard selection alone reveals and hides the table trigger before first opening
+[3/132] tests\e2e\rich-table-view-overlay.spec.ts:1:68 › TVP02 keyboard invocation preserves table navigation
+[4/132] tests\e2e\rich-table-view-overlay.spec.ts:1:68 › TVP02 named toolbar action opens the current table view
+[5/132] tests\e2e\rich-table-view-overlay.spec.ts:1:68 › TVP03 opening with room above leaves document rectangles unchanged
+[6/132] tests\e2e\rich-table-view-overlay.spec.ts:1:68 › TVP04 table disappearance closes without reopening
+[7/132] tests\e2e\rich-table-view-overlay.spec.ts:1:68 › TVP05 panel fits horizontal pane after zoom
+[8/132] tests\e2e\rich-table-view-overlay.spec.ts:1:68 › TVP06 short table has a nonoverlapping alternative
+[9/132] tests\e2e\rich-table-view-overlay.spec.ts:1:68 › TVP07 long filter form keeps apply reachable
+[10/132] tests\e2e\rich-table-view-overlay.spec.ts:1:68 › TVP08 tiny pane offers return from table settings
+[11/132] tests\e2e\rich-table-view-overlay.spec.ts:1:68 › TVP09 pointer transit does not dismiss the owned form
+[12/132] tests\e2e\rich-table-view-overlay.spec.ts:1:68 › TVP10 Escape retains unapplied filter draft
+[13/132] tests\e2e\rich-table-view-overlay.spec.ts:1:68 › TVP11 removal invalidates the open table target
+[14/132] tests\e2e\rich-table-view-overlay.spec.ts:1:68 › TVP11 replacement at the same root address cannot inherit an open form draft
+[15/132] tests\e2e\rich-table-view-overlay.spec.ts:1:68 › TVP12 invalid filter retains input and error
+[16/132] tests\e2e\rich-table-view-overlay.spec.ts:1:68 › TVP13 zero results retain local recovery
+[17/132] tests\e2e\rich-table-view-overlay.spec.ts:1:68 › TVP14 form sections do not resize pinned table
+[18/132] tests\e2e\rich-table-view-overlay.spec.ts:1:68 › TVP15 reopening does not persist open panel state
+[19/132] tests\e2e\rich-table-view-overlay.spec.ts:1:68 › TVP15 reader controls survive settling ordinary cell typing in the default view
+[20/132] tests\e2e\rich-table-view-overlay.spec.ts:1:68 › TVP13 reader view initializes its session and filters without activating editing
+[21/132] tests\e2e\rich-table-view-overlay.spec.ts:1:68 › TVP03 TVP05 TVP06 TVP10 matrix page reader 360 zoom0.5
+[22/132] tests\e2e\rich-table-view-overlay.spec.ts:1:68 › TVP03 TVP05 TVP06 TVP10 matrix page reader 360 zoom1
+[23/132] tests\e2e\rich-table-view-overlay.spec.ts:1:68 › TVP03 TVP05 TVP06 TVP10 matrix page reader 360 zoom2
+[24/132] tests\e2e\rich-table-view-overlay.spec.ts:1:68 › TVP03 TVP05 TVP06 TVP10 matrix page reader 1280 zoom0.5
+[25/132] tests\e2e\rich-table-view-overlay.spec.ts:1:68 › TVP03 TVP05 TVP06 TVP10 matrix page reader 1280 zoom1
+[26/132] tests\e2e\rich-table-view-overlay.spec.ts:1:68 › TVP03 TVP05 TVP06 TVP10 matrix page reader 1280 zoom2
+[27/132] tests\e2e\rich-table-view-overlay.spec.ts:1:68 › TVP03 TVP05 TVP06 TVP10 matrix page editor 360 zoom0.5
+[28/132] tests\e2e\rich-table-view-overlay.spec.ts:1:68 › TVP03 TVP05 TVP06 TVP10 matrix page editor 360 zoom1
+[29/132] tests\e2e\rich-table-view-overlay.spec.ts:1:68 › TVP03 TVP05 TVP06 TVP10 matrix page editor 360 zoom2
+[30/132] tests\e2e\rich-table-view-overlay.spec.ts:1:68 › TVP03 TVP05 TVP06 TVP10 matrix page editor 1280 zoom0.5
+[31/132] tests\e2e\rich-table-view-overlay.spec.ts:1:68 › TVP03 TVP05 TVP06 TVP10 matrix page editor 1280 zoom1
+[32/132] tests\e2e\rich-table-view-overlay.spec.ts:1:68 › TVP03 TVP05 TVP06 TVP10 matrix page editor 1280 zoom2
+[33/132] tests\e2e\rich-table-view-overlay.spec.ts:1:68 › TVP03 TVP05 TVP06 TVP10 matrix journal reader 360 zoom0.5
+[34/132] tests\e2e\rich-table-view-overlay.spec.ts:1:68 › TVP03 TVP05 TVP06 TVP10 matrix journal reader 360 zoom1
+[35/132] tests\e2e\rich-table-view-overlay.spec.ts:1:68 › TVP03 TVP05 TVP06 TVP10 matrix journal reader 360 zoom2
+[36/132] tests\e2e\rich-table-view-overlay.spec.ts:1:68 › TVP03 TVP05 TVP06 TVP10 matrix journal reader 1280 zoom0.5
+[37/132] tests\e2e\rich-table-view-overlay.spec.ts:1:68 › TVP03 TVP05 TVP06 TVP10 matrix journal reader 1280 zoom1
+[38/132] tests\e2e\rich-table-view-overlay.spec.ts:1:68 › TVP03 TVP05 TVP06 TVP10 matrix journal reader 1280 zoom2
+[39/132] tests\e2e\rich-table-view-overlay.spec.ts:1:68 › TVP03 TVP05 TVP06 TVP10 matrix journal editor 360 zoom0.5
+[40/132] tests\e2e\rich-table-view-overlay.spec.ts:1:68 › TVP03 TVP05 TVP06 TVP10 matrix journal editor 360 zoom1
+[41/132] tests\e2e\rich-table-view-overlay.spec.ts:1:68 › TVP03 TVP05 TVP06 TVP10 matrix journal editor 360 zoom2
+[42/132] tests\e2e\rich-table-view-overlay.spec.ts:1:68 › TVP03 TVP05 TVP06 TVP10 matrix journal editor 1280 zoom0.5
+[43/132] tests\e2e\rich-table-view-overlay.spec.ts:1:68 › TVP03 TVP05 TVP06 TVP10 matrix journal editor 1280 zoom1
+[44/132] tests\e2e\rich-table-view-overlay.spec.ts:1:68 › TVP03 TVP05 TVP06 TVP10 matrix journal editor 1280 zoom2
+[45/132] tests\e2e\rich-table-view-overlay.spec.ts:1:68 › TVP03 TVP05 TVP06 TVP10 matrix event reader 360 zoom0.5
+[46/132] tests\e2e\rich-table-view-overlay.spec.ts:1:68 › TVP03 TVP05 TVP06 TVP10 matrix event reader 360 zoom1
+[47/132] tests\e2e\rich-table-view-overlay.spec.ts:1:68 › TVP03 TVP05 TVP06 TVP10 matrix event reader 360 zoom2
+[48/132] tests\e2e\rich-table-view-overlay.spec.ts:1:68 › TVP03 TVP05 TVP06 TVP10 matrix event reader 1280 zoom0.5
+[49/132] tests\e2e\rich-table-view-overlay.spec.ts:1:68 › TVP03 TVP05 TVP06 TVP10 matrix event reader 1280 zoom1
+[50/132] tests\e2e\rich-table-view-overlay.spec.ts:1:68 › TVP03 TVP05 TVP06 TVP10 matrix event reader 1280 zoom2
+[51/132] tests\e2e\rich-table-view-overlay.spec.ts:1:68 › TVP03 TVP05 TVP06 TVP10 matrix event editor 360 zoom0.5
+[52/132] tests\e2e\rich-table-view-overlay.spec.ts:1:68 › TVP03 TVP05 TVP06 TVP10 matrix event editor 360 zoom1
+[53/132] tests\e2e\rich-table-view-overlay.spec.ts:1:68 › TVP03 TVP05 TVP06 TVP10 matrix event editor 360 zoom2
+[54/132] tests\e2e\rich-table-view-overlay.spec.ts:1:68 › TVP03 TVP05 TVP06 TVP10 matrix event editor 1280 zoom0.5
+[55/132] tests\e2e\rich-table-view-overlay.spec.ts:1:68 › TVP03 TVP05 TVP06 TVP10 matrix event editor 1280 zoom1
+[56/132] tests\e2e\rich-table-view-overlay.spec.ts:1:68 › TVP03 TVP05 TVP06 TVP10 matrix event editor 1280 zoom2
+[57/132] tests\e2e\rich-table-view-overlay.spec.ts:1:68 › TVP12 composition retains editor focus until deferred opening is safe
+[58/132] tests\e2e\rich-table-view-overlay.spec.ts:1:68 › TVP05 collapsed journal table cannot leave an orphan active-view trigger
+[59/132] tests\e2e\rich-table-view-overlay.spec.ts:1:68 › touch table views › TVP02 touch trigger remains available without hover and has a44px target
+[60/132] tests\e2e\rich-table-view-overlay.spec.ts:1:68 › TVP13 closed personal view still exposes its live result counts
+[61/132] tests\e2e\rich-table-view-overlay.spec.ts:1:68 › TVP10 TVP14 known local sort and native Undo retain the open form draft
+[62/132] tests\e2e\rich-table-view-overlay.spec.ts:1:68 › TVP09 explicit switching between two tables retains each private draft
+[63/132] tests\e2e\rich-table-view-overlay.spec.ts:1:68 › TVP11 replacement while sort preparation waits cannot dispatch the captured sort
+01:40:29 [vite] (client) [Unhandled rejection] Error: STALE: граф изменился в другой вкладке. Повторите сохранение.
+ > request ../../packages/graph-client/src/editor-client.ts:32:28
+    30 |      const response = await fetch('/local/editor', { method: 'POST', headers: { 'Content-Type': 'application/json' }, ...
+    31 |      const raw: unknown = await response.json();
+    32 |      if (!response.ok) throw new Error(raw && typeof raw === 'object' && 'error' in raw ? String(raw.error) : 'Сервер ...
+       |                              ^
+    33 |      const reply = editorReplySchema.parse(raw);
+    34 |      // Revisions are monotonic — one committed transaction advances exactly one step — so an equal
+ > ../../packages/graph-client/src/editor-client.ts:55:19
+
+[64/132] tests\e2e\rich-table-view-overlay.spec.ts:1:68 › TVP11 TVP12 replacement cancels deferred IME opening without stealing editor focus
+[65/132] tests\e2e\rich-table-view-overlay.spec.ts:1:68 › TVP13 native empty-result focus request reaches an available control while the form is open
+[66/132] tests\e2e\rich-table-view-overlay.spec.ts:1:68 › TVP03 complete block and neighboring content retain rectangles and scroll through open close
+[67/132] tests\e2e\rich-table-view-overlay.spec.ts:1:68 › TVP04 real pane scrolling follows the top clamp and table bottom bound without reflow
+[68/132] tests\e2e\rich-table-view-overlay.spec.ts:1:68 › TVP05 TVP10 journal reader fixed block clipping
+[69/132] tests\e2e\rich-table-view-overlay.spec.ts:1:68 › TVP05 TVP10 journal reader full block clipping
+[70/132] tests\e2e\rich-table-view-overlay.spec.ts:1:68 › TVP05 TVP10 journal editor fixed block clipping
+[71/132] tests\e2e\rich-table-view-overlay.spec.ts:1:68 › TVP05 TVP10 journal editor full block clipping
+[72/132] tests\e2e\rich-table-view-overlay.spec.ts:1:68 › TVP10 explicit cancel restores applied filters while Escape retains an unapplied draft
+[73/132] tests\e2e\rich-table-view-overlay.spec.ts:1:68 › TVP10 TVP14 explicit return follows the original cell through a whole-row sort
+[74/132] tests\e2e\rich-table-view-overlay.spec.ts:1:68 › TVP10 clicking another cell keeps the new caret and the recoverable form draft
+[75/132] tests\e2e\rich-table-view-overlay.spec.ts:1:68 › TVP11 clipping the focused form closes it and keeps its unapplied draft
+[76/132] tests\e2e\rich-table-view-overlay.spec.ts:1:68 › TVP05 visual viewport reduction keeps settings within the visible keyboard area
+[77/132] tests\e2e\rich-table-view-overlay.spec.ts:1:68 › TVP10 Escape dismisses the native select popup before the owned form
+[78/132] tests\e2e\rich-table-view-overlay.spec.ts:1:68 › TVP02 keyboard focus keeps the trigger visible after the hover grace expires
+[79/132] tests\e2e\rich-table-view-overlay.spec.ts:1:68 › TVP09 retargeted pointerout cannot hide a trigger while the pointer remains over the table
+[80/132] tests\e2e\rich-table-view-overlay.spec.ts:1:68 › TVP09 wide table remains invokable after returning from a width edit
+[81/132] tests\e2e\rich-table-view-panel-space.spec.ts:1:55 › TVH01 form remains useful through150 frames and2500ms
+[82/132] tests\e2e\rich-table-view-panel-space.spec.ts:1:55 › TVH02 full window space above the pane needs no reserve
+[83/132] tests\e2e\rich-table-view-panel-space.spec.ts:1:55 › TVH02 panel can occupy window space above its owner pane
+[84/132] tests\e2e\rich-table-view-panel-space.spec.ts:1:55 › TVH03 exactly missing space keeps the table below the panel
+[85/132] tests\e2e\rich-table-view-panel-space.spec.ts:1:55 › TVH04 twenty close cycles completely restore layout and identity
+[86/132] tests\e2e\rich-table-view-panel-space.spec.ts:1:55 › TVH05 long filters and errors keep the body useful and draft intact
+[87/132] tests\e2e\rich-table-view-panel-space.spec.ts:1:55 › TVH06 replacement and route exit release all space
+[88/132] tests\e2e\rich-table-view-panel-space.spec.ts:1:55 › TVH07 explicit table switch owns only one reserve per pane
+[89/132] tests\e2e\rich-table-view-panel-space.spec.ts:1:55 › TVH08 closing after manual scroll keeps current context
+[90/132] tests\e2e\rich-table-view-panel-space.spec.ts:1:55 › TVH09 pinned viewport and typing survive sort and saved Undo
+[91/132] tests\e2e\rich-table-view-panel-space.spec.ts:1:55 › TVH10 empty table and canonical document exclude transient presentation
+[92/132] tests\e2e\rich-table-view-panel-space.spec.ts:1:55 › TVH11 page reader width360 zoom0.5
+[93/132] tests\e2e\rich-table-view-panel-space.spec.ts:1:55 › TVH11 page reader width360 zoom1
+[94/132] tests\e2e\rich-table-view-panel-space.spec.ts:1:55 › TVH11 page reader width360 zoom2
+[95/132] tests\e2e\rich-table-view-panel-space.spec.ts:1:55 › TVH11 page reader width1280 zoom0.5
+[96/132] tests\e2e\rich-table-view-panel-space.spec.ts:1:55 › TVH11 page reader width1280 zoom1
+[97/132] tests\e2e\rich-table-view-panel-space.spec.ts:1:55 › TVH11 page reader width1280 zoom2
+[98/132] tests\e2e\rich-table-view-panel-space.spec.ts:1:55 › TVH11 page editor width360 zoom0.5
+[99/132] tests\e2e\rich-table-view-panel-space.spec.ts:1:55 › TVH11 page editor width360 zoom1
+[100/132] tests\e2e\rich-table-view-panel-space.spec.ts:1:55 › TVH11 page editor width360 zoom2
+[101/132] tests\e2e\rich-table-view-panel-space.spec.ts:1:55 › TVH11 page editor width1280 zoom0.5
+[102/132] tests\e2e\rich-table-view-panel-space.spec.ts:1:55 › TVH11 page editor width1280 zoom1
+[103/132] tests\e2e\rich-table-view-panel-space.spec.ts:1:55 › TVH11 page editor width1280 zoom2
+[104/132] tests\e2e\rich-table-view-panel-space.spec.ts:1:55 › TVH11 journal reader width360 zoom0.5
+[105/132] tests\e2e\rich-table-view-panel-space.spec.ts:1:55 › TVH11 journal reader width360 zoom1
+[106/132] tests\e2e\rich-table-view-panel-space.spec.ts:1:55 › TVH11 journal reader width360 zoom2
+[107/132] tests\e2e\rich-table-view-panel-space.spec.ts:1:55 › TVH11 journal reader width1280 zoom0.5
+[108/132] tests\e2e\rich-table-view-panel-space.spec.ts:1:55 › TVH11 journal reader width1280 zoom1
+[109/132] tests\e2e\rich-table-view-panel-space.spec.ts:1:55 › TVH11 journal reader width1280 zoom2
+[110/132] tests\e2e\rich-table-view-panel-space.spec.ts:1:55 › TVH11 journal editor width360 zoom0.5
+[111/132] tests\e2e\rich-table-view-panel-space.spec.ts:1:55 › TVH11 journal editor width360 zoom1
+[112/132] tests\e2e\rich-table-view-panel-space.spec.ts:1:55 › TVH11 journal editor width360 zoom2
+[113/132] tests\e2e\rich-table-view-panel-space.spec.ts:1:55 › TVH11 journal editor width1280 zoom0.5
+[114/132] tests\e2e\rich-table-view-panel-space.spec.ts:1:55 › TVH11 journal editor width1280 zoom1
+[115/132] tests\e2e\rich-table-view-panel-space.spec.ts:1:55 › TVH11 journal editor width1280 zoom2
+[116/132] tests\e2e\rich-table-view-panel-space.spec.ts:1:55 › TVH11 event reader width360 zoom0.5
+[117/132] tests\e2e\rich-table-view-panel-space.spec.ts:1:55 › TVH11 event reader width360 zoom1
+[118/132] tests\e2e\rich-table-view-panel-space.spec.ts:1:55 › TVH11 event reader width360 zoom2
+[119/132] tests\e2e\rich-table-view-panel-space.spec.ts:1:55 › TVH11 event reader width1280 zoom0.5
+[120/132] tests\e2e\rich-table-view-panel-space.spec.ts:1:55 › TVH11 event reader width1280 zoom1
+[121/132] tests\e2e\rich-table-view-panel-space.spec.ts:1:55 › TVH11 event reader width1280 zoom2
+[122/132] tests\e2e\rich-table-view-panel-space.spec.ts:1:55 › TVH11 event editor width360 zoom0.5
+[123/132] tests\e2e\rich-table-view-panel-space.spec.ts:1:55 › TVH11 event editor width360 zoom1
+[124/132] tests\e2e\rich-table-view-panel-space.spec.ts:1:55 › TVH11 event editor width360 zoom2
+[125/132] tests\e2e\rich-table-view-panel-space.spec.ts:1:55 › TVH11 event editor width1280 zoom0.5
+[126/132] tests\e2e\rich-table-view-panel-space.spec.ts:1:55 › TVH11 event editor width1280 zoom1
+[127/132] tests\e2e\rich-table-view-panel-space.spec.ts:1:55 › TVH11 event editor width1280 zoom2
+[128/132] tests\e2e\rich-table-view-panel-space.spec.ts:1:55 › TVH12 tiny window gives sequential access to a useful form and the table
+[129/132] tests\e2e\rich-table-view-panel-space.spec.ts:1:55 › TVH11 journal reader fixed restores preferred height
+[130/132] tests\e2e\rich-table-view-panel-space.spec.ts:1:55 › TVH11 journal reader full restores preferred height
+[131/132] tests\e2e\rich-table-view-panel-space.spec.ts:1:55 › TVH11 journal editor fixed restores preferred height
+[132/132] tests\e2e\rich-table-view-panel-space.spec.ts:1:55 › TVH11 journal editor full restores preferred height
+  132 passed (9.5m)

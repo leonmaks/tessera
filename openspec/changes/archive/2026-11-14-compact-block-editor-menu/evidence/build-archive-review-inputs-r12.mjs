@@ -1,0 +1,11 @@
+import {readFileSync,writeFileSync} from 'node:fs';
+import {createHash} from 'node:crypto';
+import {fileURLToPath} from 'node:url';
+import path from 'node:path';
+const e=path.dirname(fileURLToPath(import.meta.url));
+const root=path.relative(process.cwd(),e).replaceAll(String.fromCharCode(92),'/');
+const names=['archive-relocation-r12.json','archive-action-r12.json','archive-integrity-r12.json','archive-commands-r12.json','check-archive-v3-r12.mjs','prepare-archive-checker-v3-r12.mjs','archive-sequencing-failure-r12.md','archive-path-resolution-failure-r12.md','archive-phase-audit-r12.log','archive-all-strict-r12.log','archive-check-specs-r12.log','archive-active-changes-r12.json','control-before-archive.md','control-after-archive.expected.md','tasks-after-archive.expected.md','archive-guidance-disposition-r12.md','spec-sync-r12.json','spec-sync-verification-r12.json','main-spec-before-sync.md','post-implementation-gate.json','r12-phase-post-receipt.json','r12-phase-post.log','post-review-inputs-r12.json','implementation-freeze-r12.json'];
+const files=[...names.map(name=>root+'/'+name),'docs/phase-control/CURRENT_PHASE.md','openspec/specs/editor-ui/spec.md',root+'/../tasks.md'];
+const artifacts=Object.fromEntries(files.map(file=>[file,createHash('sha256').update(readFileSync(file)).digest('hex')]));
+writeFileSync(path.join(e,'archive-closeout-inputs-r12.json'),JSON.stringify({status:'READY_FOR_FRESH_READ_ONLY_CLOSEOUT',createdAt:new Date().toISOString(),artifacts,nextPhaseAllowed:false,gitCommitCreated:false,historicalCem07Cause:'UNRESOLVED; not repaired; explicitly accepted limitation in actual independent POST',requiredReview:'Independent hashes, final physical archive closure, exact approved sync, source/baseline preservation, completed lifecycle and locked handoff. No production/test changes or acceptance reruns.'},null,2)+'\n');
+console.log('Archive closeout packet: '+files.length+' exact fingerprints.');

@@ -1,0 +1,33 @@
+$ node --require ./scripts/windows-user-info-shim.cjs ./node_modules/vitest/vitest.mjs run tests/unit/rich-table-keyboard.test.ts --testNamePattern 'component checkpoint'
+
+ RUN  v5.0.4 E:/dev/codex/tessera_2
+
+stdout | tests/unit/rich-table-keyboard.test.ts > RBT21 component checkpoint preserves pending text through saved Tab append and shared Undo
+01:24:40 [vite] (client) Re-optimizing dependencies because vite config has changed
+
+ ❯ tests/unit/rich-table-keyboard.test.ts (3 tests | 1 failed | 2 skipped) 3329ms
+   × RBT21 component checkpoint preserves pending text through saved Tab append and shared Undo 3328ms
+
+⎯⎯⎯⎯⎯⎯⎯ Failed Tests 1 ⎯⎯⎯⎯⎯⎯⎯
+
+ FAIL  tests/unit/rich-table-keyboard.test.ts > RBT21 component checkpoint preserves pending text through saved Tab append and shared Undo
+AssertionError: expected 5 to be 6 // Object.is equality
+
+- Expected
++ Received
+
+- 6
++ 5
+
+ ❯ tests/unit/rich-table-keyboard.test.ts:17:1072
+
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/1]⎯
+
+
+ Test Files  1 failed (1)
+      Tests  1 failed | 2 skipped (3)
+   Start at  01:24:39
+   Duration  3.70s (tests 94%, import 4%, transform 2%)
+
+[ELIFECYCLE] Test failed. See above for more details.

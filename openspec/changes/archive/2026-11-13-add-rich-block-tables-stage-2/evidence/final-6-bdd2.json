@@ -1,0 +1,2136 @@
+[
+  {
+    "description": "",
+    "elements": [
+      {
+        "description": "",
+        "id": "saved-table-sorting-and-personal-table-views;rts201-stable-whole-row-sort",
+        "keyword": "Scenario",
+        "line": 5,
+        "name": "RTS201 Stable whole-row sort",
+        "steps": [
+          {
+            "result": {
+              "status": "passed",
+              "duration": 498099
+            },
+            "keyword": "Before",
+            "hidden": true
+          },
+          {
+            "result": {
+              "status": "passed",
+              "duration": 5387105899
+            },
+            "arguments": [],
+            "keyword": "Given ",
+            "line": 6,
+            "name": "RTS: a rectangular matrix contains duplicate keys and distinct formatted rows",
+            "match": {
+              "location": "tests\\bdd\\steps\\rich-block-tables-stage-2.steps.ts:8"
+            }
+          },
+          {
+            "result": {
+              "status": "passed",
+              "duration": 203400
+            },
+            "arguments": [],
+            "keyword": "When ",
+            "line": 7,
+            "name": "RTS: ascending and descending sorting are applied",
+            "match": {
+              "location": "tests\\bdd\\steps\\rich-block-tables-stage-2.steps.ts:8"
+            }
+          },
+          {
+            "result": {
+              "status": "passed",
+              "duration": 66999
+            },
+            "arguments": [],
+            "keyword": "Then ",
+            "line": 8,
+            "name": "RTS: equal keys SHALL retain their preceding relative order in both directions; the top header SHALL remain first and left headers SHALL travel with their complete rows",
+            "match": {
+              "location": "tests\\bdd\\steps\\rich-block-tables-stage-2.steps.ts:8"
+            }
+          }
+        ],
+        "tags": [
+          {
+            "name": "@rich-tables-stage-2",
+            "line": 2
+          }
+        ],
+        "type": "scenario"
+      },
+      {
+        "description": "",
+        "id": "saved-table-sorting-and-personal-table-views;rts202-include-hidden-records-without-dropping-them",
+        "keyword": "Scenario",
+        "line": 10,
+        "name": "RTS202 Include hidden records without dropping them",
+        "steps": [
+          {
+            "result": {
+              "status": "passed",
+              "duration": 93300
+            },
+            "keyword": "Before",
+            "hidden": true
+          },
+          {
+            "result": {
+              "status": "passed",
+              "duration": 5434244600
+            },
+            "arguments": [],
+            "keyword": "Given ",
+            "line": 11,
+            "name": "RTS: some rows are filtered out or manually hidden",
+            "match": {
+              "location": "tests\\bdd\\steps\\rich-block-tables-stage-2.steps.ts:8"
+            }
+          },
+          {
+            "result": {
+              "status": "passed",
+              "duration": 95199
+            },
+            "arguments": [],
+            "keyword": "When ",
+            "line": 12,
+            "name": "RTS: the user sorts the table",
+            "match": {
+              "location": "tests\\bdd\\steps\\rich-block-tables-stage-2.steps.ts:8"
+            }
+          },
+          {
+            "result": {
+              "status": "passed",
+              "duration": 48600
+            },
+            "arguments": [],
+            "keyword": "Then ",
+            "line": 13,
+            "name": "RTS: all data rows SHALL participate once, no row SHALL disappear from storage and hidden-row settings SHALL follow their rows",
+            "match": {
+              "location": "tests\\bdd\\steps\\rich-block-tables-stage-2.steps.ts:8"
+            }
+          }
+        ],
+        "tags": [
+          {
+            "name": "@rich-tables-stage-2",
+            "line": 2
+          }
+        ],
+        "type": "scenario"
+      },
+      {
+        "description": "",
+        "id": "saved-table-sorting-and-personal-table-views;rts203-repeat-an-already-satisfied-sort",
+        "keyword": "Scenario",
+        "line": 15,
+        "name": "RTS203 Repeat an already satisfied sort",
+        "steps": [
+          {
+            "result": {
+              "status": "passed",
+              "duration": 46599
+            },
+            "keyword": "Before",
+            "hidden": true
+          },
+          {
+            "result": {
+              "status": "passed",
+              "duration": 5128688299
+            },
+            "arguments": [],
+            "keyword": "Given ",
+            "line": 16,
+            "name": "RTS: the selected ordering already holds",
+            "match": {
+              "location": "tests\\bdd\\steps\\rich-block-tables-stage-2.steps.ts:8"
+            }
+          },
+          {
+            "result": {
+              "status": "passed",
+              "duration": 81600
+            },
+            "arguments": [],
+            "keyword": "When ",
+            "line": 17,
+            "name": "RTS: the same sort is requested",
+            "match": {
+              "location": "tests\\bdd\\steps\\rich-block-tables-stage-2.steps.ts:8"
+            }
+          },
+          {
+            "result": {
+              "status": "passed",
+              "duration": 47200
+            },
+            "arguments": [],
+            "keyword": "Then ",
+            "line": 18,
+            "name": "RTS: document, selection, graph revision, history and publication count SHALL remain unchanged",
+            "match": {
+              "location": "tests\\bdd\\steps\\rich-block-tables-stage-2.steps.ts:8"
+            }
+          }
+        ],
+        "tags": [
+          {
+            "name": "@rich-tables-stage-2",
+            "line": 2
+          }
+        ],
+        "type": "scenario"
+      },
+      {
+        "description": "",
+        "id": "saved-table-sorting-and-personal-table-views;rts204-compare-rich-and-empty-cells",
+        "keyword": "Scenario",
+        "line": 20,
+        "name": "RTS204 Compare rich and empty cells",
+        "steps": [
+          {
+            "result": {
+              "status": "passed",
+              "duration": 30800
+            },
+            "keyword": "Before",
+            "hidden": true
+          },
+          {
+            "result": {
+              "status": "passed",
+              "duration": 743176200
+            },
+            "arguments": [],
+            "keyword": "Given ",
+            "line": 21,
+            "name": "RTS: keys occur in paragraphs, headings and lists with marks, whitespace and empty cells",
+            "match": {
+              "location": "tests\\bdd\\steps\\rich-block-tables-stage-2.steps.ts:8"
+            }
+          },
+          {
+            "result": {
+              "status": "passed",
+              "duration": 73199
+            },
+            "arguments": [],
+            "keyword": "When ",
+            "line": 22,
+            "name": "RTS: text sorting runs",
+            "match": {
+              "location": "tests\\bdd\\steps\\rich-block-tables-stage-2.steps.ts:8"
+            }
+          },
+          {
+            "result": {
+              "status": "passed",
+              "duration": 35099
+            },
+            "arguments": [],
+            "keyword": "Then ",
+            "line": 23,
+            "name": "RTS: semantic text alone SHALL decide order, equivalent keys SHALL be stable and empties SHALL remain last without rewriting content",
+            "match": {
+              "location": "tests\\bdd\\steps\\rich-block-tables-stage-2.steps.ts:8"
+            }
+          }
+        ],
+        "tags": [
+          {
+            "name": "@rich-tables-stage-2",
+            "line": 2
+          }
+        ],
+        "type": "scenario"
+      },
+      {
+        "description": "",
+        "id": "saved-table-sorting-and-personal-table-views;rts205-reject-ambiguous-typed-sorting",
+        "keyword": "Scenario",
+        "line": 25,
+        "name": "RTS205 Reject ambiguous typed sorting",
+        "steps": [
+          {
+            "result": {
+              "status": "passed",
+              "duration": 43000
+            },
+            "keyword": "Before",
+            "hidden": true
+          },
+          {
+            "result": {
+              "status": "passed",
+              "duration": 736957999
+            },
+            "arguments": [],
+            "keyword": "Given ",
+            "line": 26,
+            "name": "RTS: a numeric column contains 12, 2 and 1,000 or a date column contains an impossible date",
+            "match": {
+              "location": "tests\\bdd\\steps\\rich-block-tables-stage-2.steps.ts:8"
+            }
+          },
+          {
+            "result": {
+              "status": "passed",
+              "duration": 70499
+            },
+            "arguments": [],
+            "keyword": "When ",
+            "line": 27,
+            "name": "RTS: the matching typed sort is requested",
+            "match": {
+              "location": "tests\\bdd\\steps\\rich-block-tables-stage-2.steps.ts:8"
+            }
+          },
+          {
+            "result": {
+              "status": "passed",
+              "duration": 32100
+            },
+            "arguments": [],
+            "keyword": "Then ",
+            "line": 28,
+            "name": "RTS: the complete document SHALL stay unchanged with an accessible reason naming the invalid cell",
+            "match": {
+              "location": "tests\\bdd\\steps\\rich-block-tables-stage-2.steps.ts:8"
+            }
+          }
+        ],
+        "tags": [
+          {
+            "name": "@rich-tables-stage-2",
+            "line": 2
+          }
+        ],
+        "type": "scenario"
+      },
+      {
+        "description": "",
+        "id": "saved-table-sorting-and-personal-table-views;rts206-validate-filter-operands",
+        "keyword": "Scenario",
+        "line": 30,
+        "name": "RTS206 Validate filter operands",
+        "steps": [
+          {
+            "result": {
+              "status": "passed",
+              "duration": 27999
+            },
+            "keyword": "Before",
+            "hidden": true
+          },
+          {
+            "result": {
+              "status": "passed",
+              "duration": 737532300
+            },
+            "arguments": [],
+            "keyword": "Given ",
+            "line": 31,
+            "name": "RTS: an existing valid filter is active",
+            "match": {
+              "location": "tests\\bdd\\steps\\rich-block-tables-stage-2.steps.ts:8"
+            }
+          },
+          {
+            "result": {
+              "status": "passed",
+              "duration": 62699
+            },
+            "arguments": [],
+            "keyword": "When ",
+            "line": 32,
+            "name": "RTS: an invalid date or numeric operand is applied",
+            "match": {
+              "location": "tests\\bdd\\steps\\rich-block-tables-stage-2.steps.ts:8"
+            }
+          },
+          {
+            "result": {
+              "status": "passed",
+              "duration": 31599
+            },
+            "arguments": [],
+            "keyword": "Then ",
+            "line": 33,
+            "name": "RTS: the prior filter and data SHALL remain intact and the input SHALL remain correctable",
+            "match": {
+              "location": "tests\\bdd\\steps\\rich-block-tables-stage-2.steps.ts:8"
+            }
+          }
+        ],
+        "tags": [
+          {
+            "name": "@rich-tables-stage-2",
+            "line": 2
+          }
+        ],
+        "type": "scenario"
+      },
+      {
+        "description": "",
+        "id": "saved-table-sorting-and-personal-table-views;rts207-undo-before-and-after-acknowledgement",
+        "keyword": "Scenario",
+        "line": 35,
+        "name": "RTS207 Undo before and after acknowledgement",
+        "steps": [
+          {
+            "result": {
+              "status": "passed",
+              "duration": 23399
+            },
+            "keyword": "Before",
+            "hidden": true
+          },
+          {
+            "result": {
+              "status": "passed",
+              "duration": 9343189600
+            },
+            "arguments": [],
+            "keyword": "Given ",
+            "line": 36,
+            "name": "RTS: typing precedes an effective sort",
+            "match": {
+              "location": "tests\\bdd\\steps\\rich-block-tables-stage-2.steps.ts:8"
+            }
+          },
+          {
+            "result": {
+              "status": "passed",
+              "duration": 78000
+            },
+            "arguments": [],
+            "keyword": "When ",
+            "line": 37,
+            "name": "RTS: the sort is undone locally or after saved acknowledgement",
+            "match": {
+              "location": "tests\\bdd\\steps\\rich-block-tables-stage-2.steps.ts:8"
+            }
+          },
+          {
+            "result": {
+              "status": "passed",
+              "duration": 29699
+            },
+            "arguments": [],
+            "keyword": "Then ",
+            "line": 38,
+            "name": "RTS: one Undo SHALL restore the prior row order and keep preceding typing without duplicate publication",
+            "match": {
+              "location": "tests\\bdd\\steps\\rich-block-tables-stage-2.steps.ts:8"
+            }
+          },
+          {
+            "result": {
+              "status": "passed",
+              "duration": 24699
+            },
+            "arguments": [],
+            "keyword": "And ",
+            "line": 39,
+            "name": "RTS: row-permutation validation SHALL preserve the existing full-document acceptance and rejection behavior",
+            "match": {
+              "location": "tests\\bdd\\steps\\rich-block-tables-stage-2.steps.ts:8"
+            }
+          }
+        ],
+        "tags": [
+          {
+            "name": "@rich-tables-stage-2",
+            "line": 2
+          }
+        ],
+        "type": "scenario"
+      },
+      {
+        "description": "",
+        "id": "saved-table-sorting-and-personal-table-views;rts208-reject-stale-sorting",
+        "keyword": "Scenario",
+        "line": 41,
+        "name": "RTS208 Reject stale sorting",
+        "steps": [
+          {
+            "result": {
+              "status": "passed",
+              "duration": 27699
+            },
+            "keyword": "Before",
+            "hidden": true
+          },
+          {
+            "result": {
+              "status": "passed",
+              "duration": 6124459900
+            },
+            "arguments": [],
+            "keyword": "Given ",
+            "line": 42,
+            "name": "RTS: a predecessor save fails or a foreign writer advances revision",
+            "match": {
+              "location": "tests\\bdd\\steps\\rich-block-tables-stage-2.steps.ts:8"
+            }
+          },
+          {
+            "result": {
+              "status": "passed",
+              "duration": 81399
+            },
+            "arguments": [],
+            "keyword": "When ",
+            "line": 43,
+            "name": "RTS: a sort is requested or its save is rejected",
+            "match": {
+              "location": "tests\\bdd\\steps\\rich-block-tables-stage-2.steps.ts:8"
+            }
+          },
+          {
+            "result": {
+              "status": "passed",
+              "duration": 33699
+            },
+            "arguments": [],
+            "keyword": "Then ",
+            "line": 44,
+            "name": "RTS: the predecessor failure SHALL prevent applying the sort, or the stale complete draft SHALL stay recoverable without overwriting the foreign commit",
+            "match": {
+              "location": "tests\\bdd\\steps\\rich-block-tables-stage-2.steps.ts:8"
+            }
+          }
+        ],
+        "tags": [
+          {
+            "name": "@rich-tables-stage-2",
+            "line": 2
+          }
+        ],
+        "type": "scenario"
+      },
+      {
+        "description": "",
+        "id": "saved-table-sorting-and-personal-table-views;rts209-keep-graph-and-reference-identity",
+        "keyword": "Scenario",
+        "line": 46,
+        "name": "RTS209 Keep graph and reference identity",
+        "steps": [
+          {
+            "result": {
+              "status": "passed",
+              "duration": 30899
+            },
+            "keyword": "Before",
+            "hidden": true
+          },
+          {
+            "result": {
+              "status": "passed",
+              "duration": 6267811799
+            },
+            "arguments": [],
+            "keyword": "Given ",
+            "line": 47,
+            "name": "RTS: cells contain real references and code-marked reference-like literals",
+            "match": {
+              "location": "tests\\bdd\\steps\\rich-block-tables-stage-2.steps.ts:8"
+            }
+          },
+          {
+            "result": {
+              "status": "passed",
+              "duration": 82699
+            },
+            "arguments": [],
+            "keyword": "When ",
+            "line": 48,
+            "name": "RTS: a sort saves and is undone",
+            "match": {
+              "location": "tests\\bdd\\steps\\rich-block-tables-stage-2.steps.ts:8"
+            }
+          },
+          {
+            "result": {
+              "status": "passed",
+              "duration": 35300
+            },
+            "arguments": [],
+            "keyword": "Then ",
+            "line": 49,
+            "name": "RTS: only canonical row order and derived text order SHALL change while UUID/tree/page and semantic reference sets remain intact",
+            "match": {
+              "location": "tests\\bdd\\steps\\rich-block-tables-stage-2.steps.ts:8"
+            }
+          }
+        ],
+        "tags": [
+          {
+            "name": "@rich-tables-stage-2",
+            "line": 2
+          }
+        ],
+        "type": "scenario"
+      },
+      {
+        "description": "",
+        "id": "saved-table-sorting-and-personal-table-views;rts210-combine-text-numeric-and-date-predicates",
+        "keyword": "Scenario",
+        "line": 51,
+        "name": "RTS210 Combine text numeric and date predicates",
+        "steps": [
+          {
+            "result": {
+              "status": "passed",
+              "duration": 39799
+            },
+            "keyword": "Before",
+            "hidden": true
+          },
+          {
+            "result": {
+              "status": "passed",
+              "duration": 8376064699
+            },
+            "arguments": [],
+            "keyword": "Given ",
+            "line": 52,
+            "name": "RTS: a rich table has a header and matching, invalid typed and empty data values",
+            "match": {
+              "location": "tests\\bdd\\steps\\rich-block-tables-stage-2.steps.ts:8"
+            }
+          },
+          {
+            "result": {
+              "status": "passed",
+              "duration": 73400
+            },
+            "arguments": [],
+            "keyword": "When ",
+            "line": 53,
+            "name": "RTS: several valid AND conditions are applied",
+            "match": {
+              "location": "tests\\bdd\\steps\\rich-block-tables-stage-2.steps.ts:8"
+            }
+          },
+          {
+            "result": {
+              "status": "passed",
+              "duration": 31199
+            },
+            "arguments": [],
+            "keyword": "Then ",
+            "line": 54,
+            "name": "RTS: only matching data rows SHALL be displayed, invalid typed values SHALL not match and header/data counts SHALL be correct",
+            "match": {
+              "location": "tests\\bdd\\steps\\rich-block-tables-stage-2.steps.ts:8"
+            }
+          }
+        ],
+        "tags": [
+          {
+            "name": "@rich-tables-stage-2",
+            "line": 2
+          }
+        ],
+        "type": "scenario"
+      },
+      {
+        "description": "",
+        "id": "saved-table-sorting-and-personal-table-views;rts211-recover-from-zero-results",
+        "keyword": "Scenario",
+        "line": 56,
+        "name": "RTS211 Recover from zero results",
+        "steps": [
+          {
+            "result": {
+              "status": "passed",
+              "duration": 33999
+            },
+            "keyword": "Before",
+            "hidden": true
+          },
+          {
+            "result": {
+              "status": "passed",
+              "duration": 5319282599
+            },
+            "arguments": [],
+            "keyword": "Given ",
+            "line": 57,
+            "name": "RTS: a filter matches no data rows",
+            "match": {
+              "location": "tests\\bdd\\steps\\rich-block-tables-stage-2.steps.ts:8"
+            }
+          },
+          {
+            "result": {
+              "status": "passed",
+              "duration": 75400
+            },
+            "arguments": [],
+            "keyword": "When ",
+            "line": 58,
+            "name": "RTS: the user inspects the table and clears filters",
+            "match": {
+              "location": "tests\\bdd\\steps\\rich-block-tables-stage-2.steps.ts:8"
+            }
+          },
+          {
+            "result": {
+              "status": "passed",
+              "duration": 29600
+            },
+            "arguments": [],
+            "keyword": "Then ",
+            "line": 59,
+            "name": "RTS: an empty-result message and keyboard-reachable recovery control SHALL be shown and all manually unhidden rows SHALL return without a graph mutation",
+            "match": {
+              "location": "tests\\bdd\\steps\\rich-block-tables-stage-2.steps.ts:8"
+            }
+          }
+        ],
+        "tags": [
+          {
+            "name": "@rich-tables-stage-2",
+            "line": 2
+          }
+        ],
+        "type": "scenario"
+      },
+      {
+        "description": "",
+        "id": "saved-table-sorting-and-personal-table-views;rts212-reject-excessive-filter-input",
+        "keyword": "Scenario",
+        "line": 61,
+        "name": "RTS212 Reject excessive filter input",
+        "steps": [
+          {
+            "result": {
+              "status": "passed",
+              "duration": 16399
+            },
+            "keyword": "Before",
+            "hidden": true
+          },
+          {
+            "result": {
+              "status": "passed",
+              "duration": 747996800
+            },
+            "arguments": [],
+            "keyword": "Given ",
+            "line": 62,
+            "name": "RTS: ten conditions or a 1000-character operand is already present",
+            "match": {
+              "location": "tests\\bdd\\steps\\rich-block-tables-stage-2.steps.ts:8"
+            }
+          },
+          {
+            "result": {
+              "status": "passed",
+              "duration": 69400
+            },
+            "arguments": [],
+            "keyword": "When ",
+            "line": 63,
+            "name": "RTS: an eleventh condition or oversized operand is submitted",
+            "match": {
+              "location": "tests\\bdd\\steps\\rich-block-tables-stage-2.steps.ts:8"
+            }
+          },
+          {
+            "result": {
+              "status": "passed",
+              "duration": 63300
+            },
+            "arguments": [],
+            "keyword": "Then ",
+            "line": 64,
+            "name": "RTS: the operation SHALL be rejected accessibly before changing the active view",
+            "match": {
+              "location": "tests\\bdd\\steps\\rich-block-tables-stage-2.steps.ts:8"
+            }
+          }
+        ],
+        "tags": [
+          {
+            "name": "@rich-tables-stage-2",
+            "line": 2
+          }
+        ],
+        "type": "scenario"
+      },
+      {
+        "description": "",
+        "id": "saved-table-sorting-and-personal-table-views;rts213-hide-and-restore-independently",
+        "keyword": "Scenario",
+        "line": 66,
+        "name": "RTS213 Hide and restore independently",
+        "steps": [
+          {
+            "result": {
+              "status": "passed",
+              "duration": 28200
+            },
+            "keyword": "Before",
+            "hidden": true
+          },
+          {
+            "result": {
+              "status": "passed",
+              "duration": 5570436600
+            },
+            "arguments": [],
+            "keyword": "Given ",
+            "line": 67,
+            "name": "RTS: a table has manually hidden rows and columns and active filters",
+            "match": {
+              "location": "tests\\bdd\\steps\\rich-block-tables-stage-2.steps.ts:8"
+            }
+          },
+          {
+            "result": {
+              "status": "passed",
+              "duration": 64700
+            },
+            "arguments": [],
+            "keyword": "When ",
+            "line": 68,
+            "name": "RTS: one row or column is restored",
+            "match": {
+              "location": "tests\\bdd\\steps\\rich-block-tables-stage-2.steps.ts:8"
+            }
+          },
+          {
+            "result": {
+              "status": "passed",
+              "duration": 27500
+            },
+            "arguments": [],
+            "keyword": "Then ",
+            "line": 69,
+            "name": "RTS: the restored item SHALL still obey active filters and all other hiding settings SHALL remain unchanged",
+            "match": {
+              "location": "tests\\bdd\\steps\\rich-block-tables-stage-2.steps.ts:8"
+            }
+          }
+        ],
+        "tags": [
+          {
+            "name": "@rich-tables-stage-2",
+            "line": 2
+          }
+        ],
+        "type": "scenario"
+      },
+      {
+        "description": "",
+        "id": "saved-table-sorting-and-personal-table-views;rts214-protect-headers-and-last-visible-column",
+        "keyword": "Scenario",
+        "line": 71,
+        "name": "RTS214 Protect headers and last visible column",
+        "steps": [
+          {
+            "result": {
+              "status": "passed",
+              "duration": 14200
+            },
+            "keyword": "Before",
+            "hidden": true
+          },
+          {
+            "result": {
+              "status": "passed",
+              "duration": 5475937599
+            },
+            "arguments": [],
+            "keyword": "Given ",
+            "line": 72,
+            "name": "RTS: a matrix has both header bands or only one column remains visible",
+            "match": {
+              "location": "tests\\bdd\\steps\\rich-block-tables-stage-2.steps.ts:8"
+            }
+          },
+          {
+            "result": {
+              "status": "passed",
+              "duration": 76199
+            },
+            "arguments": [],
+            "keyword": "When ",
+            "line": 73,
+            "name": "RTS: hiding a header band or the last visible column is attempted",
+            "match": {
+              "location": "tests\\bdd\\steps\\rich-block-tables-stage-2.steps.ts:8"
+            }
+          },
+          {
+            "result": {
+              "status": "passed",
+              "duration": 31600
+            },
+            "arguments": [],
+            "keyword": "Then ",
+            "line": 74,
+            "name": "RTS: it SHALL be unavailable with a specific reason and no state or graph change",
+            "match": {
+              "location": "tests\\bdd\\steps\\rich-block-tables-stage-2.steps.ts:8"
+            }
+          }
+        ],
+        "tags": [
+          {
+            "name": "@rich-tables-stage-2",
+            "line": 2
+          }
+        ],
+        "type": "scenario"
+      },
+      {
+        "description": "",
+        "id": "saved-table-sorting-and-personal-table-views;rts215-recover-every-omitted-item",
+        "keyword": "Scenario",
+        "line": 76,
+        "name": "RTS215 Recover every omitted item",
+        "steps": [
+          {
+            "result": {
+              "status": "passed",
+              "duration": 16799
+            },
+            "keyword": "Before",
+            "hidden": true
+          },
+          {
+            "result": {
+              "status": "passed",
+              "duration": 6190584099
+            },
+            "arguments": [],
+            "keyword": "Given ",
+            "line": 77,
+            "name": "RTS: all data rows have been omitted and some columns are hidden",
+            "match": {
+              "location": "tests\\bdd\\steps\\rich-block-tables-stage-2.steps.ts:8"
+            }
+          },
+          {
+            "result": {
+              "status": "passed",
+              "duration": 66300
+            },
+            "arguments": [],
+            "keyword": "When ",
+            "line": 78,
+            "name": "RTS: Show all and then reset view are used",
+            "match": {
+              "location": "tests\\bdd\\steps\\rich-block-tables-stage-2.steps.ts:8"
+            }
+          },
+          {
+            "result": {
+              "status": "passed",
+              "duration": 26400
+            },
+            "arguments": [],
+            "keyword": "Then ",
+            "line": 79,
+            "name": "RTS: the complete data SHALL reappear, Show all SHALL retain pins and reset view SHALL restore the default unpinned view",
+            "match": {
+              "location": "tests\\bdd\\steps\\rich-block-tables-stage-2.steps.ts:8"
+            }
+          }
+        ],
+        "tags": [
+          {
+            "name": "@rich-tables-stage-2",
+            "line": 2
+          }
+        ],
+        "type": "scenario"
+      },
+      {
+        "description": "",
+        "id": "saved-table-sorting-and-personal-table-views;rts216-restore-only-the-matching-personal-view",
+        "keyword": "Scenario",
+        "line": 81,
+        "name": "RTS216 Restore only the matching personal view",
+        "steps": [
+          {
+            "result": {
+              "status": "passed",
+              "duration": 14199
+            },
+            "keyword": "Before",
+            "hidden": true
+          },
+          {
+            "result": {
+              "status": "passed",
+              "duration": 723845499
+            },
+            "arguments": [],
+            "keyword": "Given ",
+            "line": 82,
+            "name": "RTS: a saved view belongs to one unchanged table in one graph",
+            "match": {
+              "location": "tests\\bdd\\steps\\rich-block-tables-stage-2.steps.ts:8"
+            }
+          },
+          {
+            "result": {
+              "status": "passed",
+              "duration": 65199
+            },
+            "arguments": [],
+            "keyword": "When ",
+            "line": 83,
+            "name": "RTS: the browser reloads or the desktop host restarts",
+            "match": {
+              "location": "tests\\bdd\\steps\\rich-block-tables-stage-2.steps.ts:8"
+            }
+          },
+          {
+            "result": {
+              "status": "passed",
+              "duration": 25699
+            },
+            "arguments": [],
+            "keyword": "Then ",
+            "line": 84,
+            "name": "RTS: that table alone SHALL restore its view and other tables, graphs and devices SHALL stay independent",
+            "match": {
+              "location": "tests\\bdd\\steps\\rich-block-tables-stage-2.steps.ts:8"
+            }
+          }
+        ],
+        "tags": [
+          {
+            "name": "@rich-tables-stage-2",
+            "line": 2
+          }
+        ],
+        "type": "scenario"
+      },
+      {
+        "description": "",
+        "id": "saved-table-sorting-and-personal-table-views;rts217-remap-known-local-changes",
+        "keyword": "Scenario",
+        "line": 86,
+        "name": "RTS217 Remap known local changes",
+        "steps": [
+          {
+            "result": {
+              "status": "passed",
+              "duration": 37000
+            },
+            "keyword": "Before",
+            "hidden": true
+          },
+          {
+            "result": {
+              "status": "passed",
+              "duration": 1152694599
+            },
+            "arguments": [],
+            "keyword": "Given ",
+            "line": 87,
+            "name": "RTS: rows or columns have personal hiding and filter settings",
+            "match": {
+              "location": "tests\\bdd\\steps\\rich-block-tables-stage-2.steps.ts:8"
+            }
+          },
+          {
+            "result": {
+              "status": "passed",
+              "duration": 69999
+            },
+            "arguments": [],
+            "keyword": "When ",
+            "line": 88,
+            "name": "RTS: a local sort, explicit dimension edit or its Undo is accepted",
+            "match": {
+              "location": "tests\\bdd\\steps\\rich-block-tables-stage-2.steps.ts:8"
+            }
+          },
+          {
+            "result": {
+              "status": "passed",
+              "duration": 71199
+            },
+            "arguments": [],
+            "keyword": "Then ",
+            "line": 89,
+            "name": "RTS: exactly mapped preferences SHALL follow surviving items and newly inserted items SHALL start manually unhidden",
+            "match": {
+              "location": "tests\\bdd\\steps\\rich-block-tables-stage-2.steps.ts:8"
+            }
+          }
+        ],
+        "tags": [
+          {
+            "name": "@rich-tables-stage-2",
+            "line": 2
+          }
+        ],
+        "type": "scenario"
+      },
+      {
+        "description": "",
+        "id": "saved-table-sorting-and-personal-table-views;rts218-fail-open-on-foreign-replacement",
+        "keyword": "Scenario",
+        "line": 91,
+        "name": "RTS218 Fail open on foreign replacement",
+        "steps": [
+          {
+            "result": {
+              "status": "passed",
+              "duration": 15899
+            },
+            "keyword": "Before",
+            "hidden": true
+          },
+          {
+            "result": {
+              "status": "passed",
+              "duration": 740313099
+            },
+            "arguments": [],
+            "keyword": "Given ",
+            "line": 92,
+            "name": "RTS: a preference baseline or table address no longer matches after a foreign change",
+            "match": {
+              "location": "tests\\bdd\\steps\\rich-block-tables-stage-2.steps.ts:8"
+            }
+          },
+          {
+            "result": {
+              "status": "passed",
+              "duration": 92300
+            },
+            "arguments": [],
+            "keyword": "When ",
+            "line": 93,
+            "name": "RTS: the affected table is read or edited",
+            "match": {
+              "location": "tests\\bdd\\steps\\rich-block-tables-stage-2.steps.ts:8"
+            }
+          },
+          {
+            "result": {
+              "status": "passed",
+              "duration": 28800
+            },
+            "arguments": [],
+            "keyword": "Then ",
+            "line": 94,
+            "name": "RTS: its complete content SHALL be visible, stale preferences SHALL not hide different items and the reset SHALL be announced",
+            "match": {
+              "location": "tests\\bdd\\steps\\rich-block-tables-stage-2.steps.ts:8"
+            }
+          }
+        ],
+        "tags": [
+          {
+            "name": "@rich-tables-stage-2",
+            "line": 2
+          }
+        ],
+        "type": "scenario"
+      },
+      {
+        "description": "",
+        "id": "saved-table-sorting-and-personal-table-views;rts219-survive-broken-preference-storage",
+        "keyword": "Scenario",
+        "line": 96,
+        "name": "RTS219 Survive broken preference storage",
+        "steps": [
+          {
+            "result": {
+              "status": "passed",
+              "duration": 26700
+            },
+            "keyword": "Before",
+            "hidden": true
+          },
+          {
+            "result": {
+              "status": "passed",
+              "duration": 755037500
+            },
+            "arguments": [],
+            "keyword": "Given ",
+            "line": 97,
+            "name": "RTS: storage is corrupt, unavailable or full",
+            "match": {
+              "location": "tests\\bdd\\steps\\rich-block-tables-stage-2.steps.ts:8"
+            }
+          },
+          {
+            "result": {
+              "status": "passed",
+              "duration": 62700
+            },
+            "arguments": [],
+            "keyword": "When ",
+            "line": 98,
+            "name": "RTS: a view is changed or loaded",
+            "match": {
+              "location": "tests\\bdd\\steps\\rich-block-tables-stage-2.steps.ts:8"
+            }
+          },
+          {
+            "result": {
+              "status": "passed",
+              "duration": 24399
+            },
+            "arguments": [],
+            "keyword": "Then ",
+            "line": 99,
+            "name": "RTS: the table SHALL remain usable with a nonblocking explanation and no graph write",
+            "match": {
+              "location": "tests\\bdd\\steps\\rich-block-tables-stage-2.steps.ts:8"
+            }
+          }
+        ],
+        "tags": [
+          {
+            "name": "@rich-tables-stage-2",
+            "line": 2
+          }
+        ],
+        "type": "scenario"
+      },
+      {
+        "description": "",
+        "id": "saved-table-sorting-and-personal-table-views;rts220-retain-an-edited-nonmatching-row",
+        "keyword": "Scenario",
+        "line": 101,
+        "name": "RTS220 Retain an edited nonmatching row",
+        "steps": [
+          {
+            "result": {
+              "status": "passed",
+              "duration": 13099
+            },
+            "keyword": "Before",
+            "hidden": true
+          },
+          {
+            "result": {
+              "status": "passed",
+              "duration": 5659072400
+            },
+            "arguments": [],
+            "keyword": "Given ",
+            "line": 102,
+            "name": "RTS: a matching row is actively edited with IME",
+            "match": {
+              "location": "tests\\bdd\\steps\\rich-block-tables-stage-2.steps.ts:8"
+            }
+          },
+          {
+            "result": {
+              "status": "passed",
+              "duration": 84000
+            },
+            "arguments": [],
+            "keyword": "When ",
+            "line": 103,
+            "name": "RTS: its value stops matching the applied filter",
+            "match": {
+              "location": "tests\\bdd\\steps\\rich-block-tables-stage-2.steps.ts:8"
+            }
+          },
+          {
+            "result": {
+              "status": "passed",
+              "duration": 32900
+            },
+            "arguments": [],
+            "keyword": "Then ",
+            "line": 104,
+            "name": "RTS: composition and the draft SHALL survive, the row SHALL remain visible until the user leaves it and then the view/counts SHALL update",
+            "match": {
+              "location": "tests\\bdd\\steps\\rich-block-tables-stage-2.steps.ts:8"
+            }
+          }
+        ],
+        "tags": [
+          {
+            "name": "@rich-tables-stage-2",
+            "line": 2
+          }
+        ],
+        "type": "scenario"
+      },
+      {
+        "description": "",
+        "id": "saved-table-sorting-and-personal-table-views;rts221-reject-a-range-crossing-hidden-cells",
+        "keyword": "Scenario",
+        "line": 106,
+        "name": "RTS221 Reject a range crossing hidden cells",
+        "steps": [
+          {
+            "result": {
+              "status": "passed",
+              "duration": 16399
+            },
+            "keyword": "Before",
+            "hidden": true
+          },
+          {
+            "result": {
+              "status": "passed",
+              "duration": 5493484100
+            },
+            "arguments": [],
+            "keyword": "Given ",
+            "line": 107,
+            "name": "RTS: visible selected endpoints span an omitted physical row or column",
+            "match": {
+              "location": "tests\\bdd\\steps\\rich-block-tables-stage-2.steps.ts:8"
+            }
+          },
+          {
+            "result": {
+              "status": "passed",
+              "duration": 67800
+            },
+            "arguments": [],
+            "keyword": "When ",
+            "line": 108,
+            "name": "RTS: paste, clear, cut or rectangular copy is requested",
+            "match": {
+              "location": "tests\\bdd\\steps\\rich-block-tables-stage-2.steps.ts:8"
+            }
+          },
+          {
+            "result": {
+              "status": "passed",
+              "duration": 26499
+            },
+            "arguments": [],
+            "keyword": "Then ",
+            "line": 109,
+            "name": "RTS: the operation SHALL fail before dispatch with a reveal-first reason and hidden data, selection and history SHALL stay intact",
+            "match": {
+              "location": "tests\\bdd\\steps\\rich-block-tables-stage-2.steps.ts:8"
+            }
+          }
+        ],
+        "tags": [
+          {
+            "name": "@rich-tables-stage-2",
+            "line": 2
+          }
+        ],
+        "type": "scenario"
+      },
+      {
+        "description": "",
+        "id": "saved-table-sorting-and-personal-table-views;rts222-reveal-before-destructive-structure",
+        "keyword": "Scenario",
+        "line": 111,
+        "name": "RTS222 Reveal before destructive structure",
+        "steps": [
+          {
+            "result": {
+              "status": "passed",
+              "duration": 19299
+            },
+            "keyword": "Before",
+            "hidden": true
+          },
+          {
+            "result": {
+              "status": "passed",
+              "duration": 9064841400
+            },
+            "arguments": [],
+            "keyword": "Given ",
+            "line": 112,
+            "name": "RTS: a table omits data and a resize or row/column deletion is requested",
+            "match": {
+              "location": "tests\\bdd\\steps\\rich-block-tables-stage-2.steps.ts:8"
+            }
+          },
+          {
+            "result": {
+              "status": "passed",
+              "duration": 84700
+            },
+            "arguments": [],
+            "keyword": "When ",
+            "line": 113,
+            "name": "RTS: the controls are inspected or used",
+            "match": {
+              "location": "tests\\bdd\\steps\\rich-block-tables-stage-2.steps.ts:8"
+            }
+          },
+          {
+            "result": {
+              "status": "passed",
+              "duration": 32500
+            },
+            "arguments": [],
+            "keyword": "Then ",
+            "line": 114,
+            "name": "RTS: resizing SHALL preserve widths across the full canonical column and deletion SHALL remain unavailable until Show all",
+            "match": {
+              "location": "tests\\bdd\\steps\\rich-block-tables-stage-2.steps.ts:8"
+            }
+          }
+        ],
+        "tags": [
+          {
+            "name": "@rich-tables-stage-2",
+            "line": 2
+          }
+        ],
+        "type": "scenario"
+      },
+      {
+        "description": "",
+        "id": "saved-table-sorting-and-personal-table-views;rts223-hide-the-focused-cell-accessibly",
+        "keyword": "Scenario",
+        "line": 116,
+        "name": "RTS223 Hide the focused cell accessibly",
+        "steps": [
+          {
+            "result": {
+              "status": "passed",
+              "duration": 16199
+            },
+            "keyword": "Before",
+            "hidden": true
+          },
+          {
+            "result": {
+              "status": "passed",
+              "duration": 6107575299
+            },
+            "arguments": [],
+            "keyword": "Given ",
+            "line": 117,
+            "name": "RTS: the caret is in a row or column chosen for manual hiding",
+            "match": {
+              "location": "tests\\bdd\\steps\\rich-block-tables-stage-2.steps.ts:8"
+            }
+          },
+          {
+            "result": {
+              "status": "passed",
+              "duration": 73900
+            },
+            "arguments": [],
+            "keyword": "When ",
+            "line": 118,
+            "name": "RTS: hide is applied",
+            "match": {
+              "location": "tests\\bdd\\steps\\rich-block-tables-stage-2.steps.ts:8"
+            }
+          },
+          {
+            "result": {
+              "status": "passed",
+              "duration": 31999
+            },
+            "arguments": [],
+            "keyword": "Then ",
+            "line": 119,
+            "name": "RTS: focus SHALL move to a labelled table control and the draft SHALL remain recoverable without an extra graph save",
+            "match": {
+              "location": "tests\\bdd\\steps\\rich-block-tables-stage-2.steps.ts:8"
+            }
+          }
+        ],
+        "tags": [
+          {
+            "name": "@rich-tables-stage-2",
+            "line": 2
+          }
+        ],
+        "type": "scenario"
+      },
+      {
+        "description": "",
+        "id": "saved-table-sorting-and-personal-table-views;rts224-pin-each-axis-and-the-matrix-corner",
+        "keyword": "Scenario",
+        "line": 121,
+        "name": "RTS224 Pin each axis and the matrix corner",
+        "steps": [
+          {
+            "result": {
+              "status": "passed",
+              "duration": 16699
+            },
+            "keyword": "Before",
+            "hidden": true
+          },
+          {
+            "result": {
+              "status": "passed",
+              "duration": 8097279999
+            },
+            "arguments": [],
+            "keyword": "Given ",
+            "line": 122,
+            "name": "RTS: a matrix has both header bands",
+            "match": {
+              "location": "tests\\bdd\\steps\\rich-block-tables-stage-2.steps.ts:8"
+            }
+          },
+          {
+            "result": {
+              "status": "passed",
+              "duration": 66099
+            },
+            "arguments": [],
+            "keyword": "When ",
+            "line": 123,
+            "name": "RTS: top, left and both pin modes are used while scrolling in both directions",
+            "match": {
+              "location": "tests\\bdd\\steps\\rich-block-tables-stage-2.steps.ts:8"
+            }
+          },
+          {
+            "result": {
+              "status": "passed",
+              "duration": 28400
+            },
+            "arguments": [],
+            "keyword": "Then ",
+            "line": 124,
+            "name": "RTS: only the requested bands SHALL stay visible, the corner SHALL remain readable with correct scopes and data SHALL remain unchanged",
+            "match": {
+              "location": "tests\\bdd\\steps\\rich-block-tables-stage-2.steps.ts:8"
+            }
+          }
+        ],
+        "tags": [
+          {
+            "name": "@rich-tables-stage-2",
+            "line": 2
+          }
+        ],
+        "type": "scenario"
+      },
+      {
+        "description": "",
+        "id": "saved-table-sorting-and-personal-table-views;rts225-explain-absent-headers",
+        "keyword": "Scenario",
+        "line": 126,
+        "name": "RTS225 Explain absent headers",
+        "steps": [
+          {
+            "result": {
+              "status": "passed",
+              "duration": 15200
+            },
+            "keyword": "Before",
+            "hidden": true
+          },
+          {
+            "result": {
+              "status": "passed",
+              "duration": 4993406100
+            },
+            "arguments": [],
+            "keyword": "Given ",
+            "line": 127,
+            "name": "RTS: a table has no top or left header semantics",
+            "match": {
+              "location": "tests\\bdd\\steps\\rich-block-tables-stage-2.steps.ts:8"
+            }
+          },
+          {
+            "result": {
+              "status": "passed",
+              "duration": 69800
+            },
+            "arguments": [],
+            "keyword": "When ",
+            "line": 128,
+            "name": "RTS: pin controls are inspected",
+            "match": {
+              "location": "tests\\bdd\\steps\\rich-block-tables-stage-2.steps.ts:8"
+            }
+          },
+          {
+            "result": {
+              "status": "passed",
+              "duration": 28800
+            },
+            "arguments": [],
+            "keyword": "Then ",
+            "line": 129,
+            "name": "RTS: the corresponding controls SHALL be disabled with reasons and SHALL not manufacture headers",
+            "match": {
+              "location": "tests\\bdd\\steps\\rich-block-tables-stage-2.steps.ts:8"
+            }
+          }
+        ],
+        "tags": [
+          {
+            "name": "@rich-tables-stage-2",
+            "line": 2
+          }
+        ],
+        "type": "scenario"
+      },
+      {
+        "description": "",
+        "id": "saved-table-sorting-and-personal-table-views;rts226-resize-zoom-and-focus-under-pins",
+        "keyword": "Scenario",
+        "line": 131,
+        "name": "RTS226 Resize zoom and focus under pins",
+        "steps": [
+          {
+            "result": {
+              "status": "passed",
+              "duration": 14999
+            },
+            "keyword": "Before",
+            "hidden": true
+          },
+          {
+            "result": {
+              "status": "passed",
+              "duration": 15507080699
+            },
+            "arguments": [],
+            "keyword": "Given ",
+            "line": 132,
+            "name": "RTS: a pinned table has hidden columns and resized widths",
+            "match": {
+              "location": "tests\\bdd\\steps\\rich-block-tables-stage-2.steps.ts:8"
+            }
+          },
+          {
+            "result": {
+              "status": "passed",
+              "duration": 66800
+            },
+            "arguments": [],
+            "keyword": "When ",
+            "line": 133,
+            "name": "RTS: it is read, edited and keyboard-navigated at 360/1280px and zoom 0.5/1/2",
+            "match": {
+              "location": "tests\\bdd\\steps\\rich-block-tables-stage-2.steps.ts:8"
+            }
+          },
+          {
+            "result": {
+              "status": "passed",
+              "duration": 26299
+            },
+            "arguments": [],
+            "keyword": "Then ",
+            "line": 134,
+            "name": "RTS: offsets SHALL remain aligned, focused cells and controls SHALL remain visible and the main pane SHALL not scroll horizontally",
+            "match": {
+              "location": "tests\\bdd\\steps\\rich-block-tables-stage-2.steps.ts:8"
+            }
+          },
+          {
+            "result": {
+              "status": "passed",
+              "duration": 22700
+            },
+            "arguments": [],
+            "keyword": "And ",
+            "line": 135,
+            "name": "RTS: insufficient width SHALL suspend only the left sticky effect with an explanation, retain the requested pin choice and restore it automatically when sufficient width returns",
+            "match": {
+              "location": "tests\\bdd\\steps\\rich-block-tables-stage-2.steps.ts:8"
+            }
+          }
+        ],
+        "tags": [
+          {
+            "name": "@rich-tables-stage-2",
+            "line": 2
+          }
+        ],
+        "type": "scenario"
+      },
+      {
+        "description": "",
+        "id": "saved-table-sorting-and-personal-table-views;rts227-retain-unsupported-legacy-tables",
+        "keyword": "Scenario",
+        "line": 137,
+        "name": "RTS227 Retain unsupported legacy tables",
+        "steps": [
+          {
+            "result": {
+              "status": "passed",
+              "duration": 13899
+            },
+            "keyword": "Before",
+            "hidden": true
+          },
+          {
+            "result": {
+              "status": "passed",
+              "duration": 5214474599
+            },
+            "arguments": [],
+            "keyword": "Given ",
+            "line": 138,
+            "name": "RTS: a saved table is ragged, merged, opaque or exceeds authoring bounds",
+            "match": {
+              "location": "tests\\bdd\\steps\\rich-block-tables-stage-2.steps.ts:8"
+            }
+          },
+          {
+            "result": {
+              "status": "passed",
+              "duration": 64799
+            },
+            "arguments": [],
+            "keyword": "When ",
+            "line": 139,
+            "name": "RTS: stage2 controls are inspected or invoked",
+            "match": {
+              "location": "tests\\bdd\\steps\\rich-block-tables-stage-2.steps.ts:8"
+            }
+          },
+          {
+            "result": {
+              "status": "passed",
+              "duration": 26700
+            },
+            "arguments": [],
+            "keyword": "Then ",
+            "line": 140,
+            "name": "RTS: they SHALL explain unavailability and the original table SHALL remain readable and byte-preserved",
+            "match": {
+              "location": "tests\\bdd\\steps\\rich-block-tables-stage-2.steps.ts:8"
+            }
+          }
+        ],
+        "tags": [
+          {
+            "name": "@rich-tables-stage-2",
+            "line": 2
+          }
+        ],
+        "type": "scenario"
+      },
+      {
+        "description": "",
+        "id": "saved-table-sorting-and-personal-table-views;rts228-keep-empty-table-settlement-and-local-view-semantics",
+        "keyword": "Scenario",
+        "line": 142,
+        "name": "RTS228 Keep empty-table settlement and local view semantics",
+        "steps": [
+          {
+            "result": {
+              "status": "passed",
+              "duration": 14800
+            },
+            "keyword": "Before",
+            "hidden": true
+          },
+          {
+            "result": {
+              "status": "passed",
+              "duration": 5600356900
+            },
+            "arguments": [],
+            "keyword": "Given ",
+            "line": 143,
+            "name": "RTS: an empty 1x1 table is viewed on a page, journal or event surface",
+            "match": {
+              "location": "tests\\bdd\\steps\\rich-block-tables-stage-2.steps.ts:8"
+            }
+          },
+          {
+            "result": {
+              "status": "passed",
+              "duration": 92900
+            },
+            "arguments": [],
+            "keyword": "When ",
+            "line": 144,
+            "name": "RTS: view controls, Escape and settlement are used",
+            "match": {
+              "location": "tests\\bdd\\steps\\rich-block-tables-stage-2.steps.ts:8"
+            }
+          },
+          {
+            "result": {
+              "status": "passed",
+              "duration": 31300
+            },
+            "arguments": [],
+            "keyword": "Then ",
+            "line": 145,
+            "name": "RTS: view-only actions SHALL leave graph/history unchanged and the existing empty-table preservation contract SHALL hold",
+            "match": {
+              "location": "tests\\bdd\\steps\\rich-block-tables-stage-2.steps.ts:8"
+            }
+          }
+        ],
+        "tags": [
+          {
+            "name": "@rich-tables-stage-2",
+            "line": 2
+          }
+        ],
+        "type": "scenario"
+      },
+      {
+        "description": "",
+        "id": "saved-table-sorting-and-personal-table-views;rts229-reach-controls-without-a-pointer",
+        "keyword": "Scenario",
+        "line": 147,
+        "name": "RTS229 Reach controls without a pointer",
+        "steps": [
+          {
+            "result": {
+              "status": "passed",
+              "duration": 15400
+            },
+            "keyword": "Before",
+            "hidden": true
+          },
+          {
+            "result": {
+              "status": "passed",
+              "duration": 16960895500
+            },
+            "arguments": [],
+            "keyword": "Given ",
+            "line": 148,
+            "name": "RTS: a keyboard user has an active view and an open filter popup",
+            "match": {
+              "location": "tests\\bdd\\steps\\rich-block-tables-stage-2.steps.ts:8"
+            }
+          },
+          {
+            "result": {
+              "status": "passed",
+              "duration": 73499
+            },
+            "arguments": [],
+            "keyword": "When ",
+            "line": 149,
+            "name": "RTS: the user changes settings, inspects blocked actions and presses Escape",
+            "match": {
+              "location": "tests\\bdd\\steps\\rich-block-tables-stage-2.steps.ts:8"
+            }
+          },
+          {
+            "result": {
+              "status": "passed",
+              "duration": 30799
+            },
+            "arguments": [],
+            "keyword": "Then ",
+            "line": 150,
+            "name": "RTS: names, states, reasons and result counts SHALL be accessible and only the innermost popup SHALL close",
+            "match": {
+              "location": "tests\\bdd\\steps\\rich-block-tables-stage-2.steps.ts:8"
+            }
+          }
+        ],
+        "tags": [
+          {
+            "name": "@rich-tables-stage-2",
+            "line": 2
+          }
+        ],
+        "type": "scenario"
+      },
+      {
+        "description": "",
+        "id": "saved-table-sorting-and-personal-table-views;rts230-export-complete-data-from-a-restricted-view",
+        "keyword": "Scenario",
+        "line": 152,
+        "name": "RTS230 Export complete data from a restricted view",
+        "steps": [
+          {
+            "result": {
+              "status": "passed",
+              "duration": 15400
+            },
+            "keyword": "Before",
+            "hidden": true
+          },
+          {
+            "result": {
+              "status": "passed",
+              "duration": 5292947199
+            },
+            "arguments": [],
+            "keyword": "Given ",
+            "line": 153,
+            "name": "RTS: filters and manual hiding omit different rows and columns",
+            "match": {
+              "location": "tests\\bdd\\steps\\rich-block-tables-stage-2.steps.ts:8"
+            }
+          },
+          {
+            "result": {
+              "status": "passed",
+              "duration": 99000
+            },
+            "arguments": [],
+            "keyword": "When ",
+            "line": 154,
+            "name": "RTS: full table copy or rich export is requested",
+            "match": {
+              "location": "tests\\bdd\\steps\\rich-block-tables-stage-2.steps.ts:8"
+            }
+          },
+          {
+            "result": {
+              "status": "passed",
+              "duration": 29399
+            },
+            "arguments": [],
+            "keyword": "Then ",
+            "line": 155,
+            "name": "RTS: all canonical content SHALL be exported in saved order without personal settings and reimport SHALL preserve the complete supported table",
+            "match": {
+              "location": "tests\\bdd\\steps\\rich-block-tables-stage-2.steps.ts:8"
+            }
+          }
+        ],
+        "tags": [
+          {
+            "name": "@rich-tables-stage-2",
+            "line": 2
+          }
+        ],
+        "type": "scenario"
+      },
+      {
+        "description": "",
+        "id": "saved-table-sorting-and-personal-table-views;rts231-explicitly-copy-the-visible-rectangle",
+        "keyword": "Scenario",
+        "line": 157,
+        "name": "RTS231 Explicitly copy the visible rectangle",
+        "steps": [
+          {
+            "result": {
+              "status": "passed",
+              "duration": 14499
+            },
+            "keyword": "Before",
+            "hidden": true
+          },
+          {
+            "result": {
+              "status": "passed",
+              "duration": 5208931100
+            },
+            "arguments": [],
+            "keyword": "Given ",
+            "line": 158,
+            "name": "RTS: visible rows and columns are separated by hidden physical coordinates",
+            "match": {
+              "location": "tests\\bdd\\steps\\rich-block-tables-stage-2.steps.ts:8"
+            }
+          },
+          {
+            "result": {
+              "status": "passed",
+              "duration": 65600
+            },
+            "arguments": [],
+            "keyword": "When ",
+            "line": 159,
+            "name": "RTS: Copy visible table is explicitly chosen",
+            "match": {
+              "location": "tests\\bdd\\steps\\rich-block-tables-stage-2.steps.ts:8"
+            }
+          },
+          {
+            "result": {
+              "status": "passed",
+              "duration": 27000
+            },
+            "arguments": [],
+            "keyword": "Then ",
+            "line": 160,
+            "name": "RTS: an independent rectangular fragment SHALL include exactly visible cells with supported rich semantics and no canonical or preference mutation",
+            "match": {
+              "location": "tests\\bdd\\steps\\rich-block-tables-stage-2.steps.ts:8"
+            }
+          }
+        ],
+        "tags": [
+          {
+            "name": "@rich-tables-stage-2",
+            "line": 2
+          }
+        ],
+        "type": "scenario"
+      },
+      {
+        "description": "",
+        "id": "saved-table-sorting-and-personal-table-views;rts232-reject-empty-or-unsupported-visible-export",
+        "keyword": "Scenario",
+        "line": 162,
+        "name": "RTS232 Reject empty or unsupported visible export",
+        "steps": [
+          {
+            "result": {
+              "status": "passed",
+              "duration": 13800
+            },
+            "keyword": "Before",
+            "hidden": true
+          },
+          {
+            "result": {
+              "status": "passed",
+              "duration": 5388942899
+            },
+            "arguments": [],
+            "keyword": "Given ",
+            "line": 163,
+            "name": "RTS: no data rows are visible or the visible fragment cannot be represented losslessly",
+            "match": {
+              "location": "tests\\bdd\\steps\\rich-block-tables-stage-2.steps.ts:8"
+            }
+          },
+          {
+            "result": {
+              "status": "passed",
+              "duration": 71800
+            },
+            "arguments": [],
+            "keyword": "When ",
+            "line": 164,
+            "name": "RTS: visible-table copy is requested",
+            "match": {
+              "location": "tests\\bdd\\steps\\rich-block-tables-stage-2.steps.ts:8"
+            }
+          },
+          {
+            "result": {
+              "status": "passed",
+              "duration": 30299
+            },
+            "arguments": [],
+            "keyword": "Then ",
+            "line": 165,
+            "name": "RTS: an accessible reason or explicit loss report SHALL be returned before clipboard publication and the original data SHALL remain recoverable",
+            "match": {
+              "location": "tests\\bdd\\steps\\rich-block-tables-stage-2.steps.ts:8"
+            }
+          }
+        ],
+        "tags": [
+          {
+            "name": "@rich-tables-stage-2",
+            "line": 2
+          }
+        ],
+        "type": "scenario"
+      },
+      {
+        "description": "",
+        "id": "saved-table-sorting-and-personal-table-views;rts233-navigate-visible-cells-without-appending-hidden-data",
+        "keyword": "Scenario",
+        "line": 167,
+        "name": "RTS233 Navigate visible cells without appending hidden data",
+        "steps": [
+          {
+            "result": {
+              "status": "passed",
+              "duration": 16000
+            },
+            "keyword": "Before",
+            "hidden": true
+          },
+          {
+            "result": {
+              "status": "passed",
+              "duration": 14917336199
+            },
+            "arguments": [],
+            "keyword": "Given ",
+            "line": 168,
+            "name": "RTS: a table has omitted rows or columns and an existing following paragraph",
+            "match": {
+              "location": "tests\\bdd\\steps\\rich-block-tables-stage-2.steps.ts:8"
+            }
+          },
+          {
+            "result": {
+              "status": "passed",
+              "duration": 70300
+            },
+            "arguments": [],
+            "keyword": "When ",
+            "line": 169,
+            "name": "RTS: Tab or Shift+Tab traverses its visible cells",
+            "match": {
+              "location": "tests\\bdd\\steps\\rich-block-tables-stage-2.steps.ts:8"
+            }
+          },
+          {
+            "result": {
+              "status": "passed",
+              "duration": 34799
+            },
+            "arguments": [],
+            "keyword": "Then ",
+            "line": 170,
+            "name": "RTS: omitted cells SHALL be skipped and final-visible-cell Tab SHALL reach the following paragraph without a graph edit",
+            "match": {
+              "location": "tests\\bdd\\steps\\rich-block-tables-stage-2.steps.ts:8"
+            }
+          },
+          {
+            "result": {
+              "status": "passed",
+              "duration": 24100
+            },
+            "arguments": [],
+            "keyword": "And ",
+            "line": 171,
+            "name": "RTS: after Show all the original append-last-row rule SHALL apply again",
+            "match": {
+              "location": "tests\\bdd\\steps\\rich-block-tables-stage-2.steps.ts:8"
+            }
+          }
+        ],
+        "tags": [
+          {
+            "name": "@rich-tables-stage-2",
+            "line": 2
+          }
+        ],
+        "type": "scenario"
+      }
+    ],
+    "id": "saved-table-sorting-and-personal-table-views",
+    "line": 3,
+    "keyword": "Feature",
+    "name": "Saved table sorting and personal table views",
+    "tags": [
+      {
+        "name": "@rich-tables-stage-2",
+        "line": 2
+      }
+    ],
+    "uri": "tests\\bdd\\features\\rich-block-tables-stage-2.feature"
+  }
+]

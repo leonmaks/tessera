@@ -1,0 +1,49 @@
+$ node --require ./scripts/windows-user-info-shim.cjs ./node_modules/@playwright/test/cli.js test tests/e2e/rich-block-table-views.spec.ts --grep RTS21 --workers=1 --retries=0 --max-failures=1 --output=openspec/changes/relocate-rich-table-view-controls/evidence/retained-filter-r1-artifacts
+(!) Your Vite config uses features that are unsupported by `configLoader: 'native'`, which is planned to become the default in a future major version of Vite:
+  - import "./scripts/editor-host" without a file extension (../../vite.config.ts:3:28). Add the file extension
+Set `VITE_CONFIG_NATIVE_IGNORE_WARNING=true` to suppress this warning.
+
+Running 20 tests using 1 worker
+
+(node:9540) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+(Use `node --trace-warnings ...` to show where the warning was created)
+  ok  1 tests\e2e\rich-block-table-views.spec.ts:1:57 › RTS210 filters apply to rich data rows locally with accurate counts (3.0s)
+  ok  2 tests\e2e\rich-block-table-views.spec.ts:1:57 › RTS211 zero matches exposes clear filters outside the hidden table data (2.3s)
+  x   3 tests\e2e\rich-block-table-views.spec.ts:1:57 › RTS212 excessive conditions and oversized input are rejected without changing the view (30.2s)
+Testing stopped early after 1 maximum allowed failures.
+
+
+  1) tests\e2e\rich-block-table-views.spec.ts:1:57 › RTS212 excessive conditions and oversized input are rejected without changing the view 
+
+    Test timeout of 30000ms exceeded.
+
+    Error: locator.click: Test timeout of 30000ms exceeded.
+    Call log:
+      - waiting for locator('[data-table-owner-block="a32f6e2e-e28f-4eb5-aee7-1ba199dbc75c"]').filter({ has: getByRole('button', { name: 'Вид таблицы 1', exact: true }).or(getByRole('dialog', { name: /^(Вид|Настройки) таблицы 1$/ })) }).getByRole('button', { name: 'Добавить условие', exact: true })
+
+
+      51 | test('RTS210 filters apply to rich data rows locally with accurate counts',async({page})=>{const{d,editor,panel}=await seed(page),before=await d.snapshot();await filter(panel,'1');await expect.poll(()=>values(editor)).toEqual(['2','3']);await expect(panel.getByRole('log')).toContainText('2 из 3');await editor.press('Control+Enter');await awaitSaved(page);expect(await d.snapshot()).toEqual(before);});
+      52 | test('RTS211 zero matches exposes clear filters outside the hidden table data',async({page})=>{const{d,editor,panel}=await seed(page),before=await d.snapshot();await filter(panel,'20');await expect(editor.locator('tr:visible')).toHaveCount(1);await expect(panel).toContainText('Нет строк');await panel.getByRole('button',{name:'Очистить фильтры',exact:true}).click();await expect.poll(()=>values(editor)).toEqual(['2','1','3']);expect(await d.snapshot()).toEqual(before);});
+    > 53 | test('RTS212 excessive conditions and oversized input are rejected without changing the view',async({page})=>{const{d,panel}=await seed(page),before=await d.snapshot();for(let i=1;i<10;i++)await panel.getByRole('button',{name:'Добавить условие',exact:true}).click();await expect(panel.getByRole('button',{name:'Добавить условие',exact:true})).toBeDisabled();await expect(panel.getByLabel('Значение фильтра 1',{exact:true})).toHaveAttribute('maxlength','1000');expect(await d.snapshot()).toEqual(before);});
+         |                                                                                                                                                                                                                                                                   ^
+      54 | test('RTS213 row and column restore retain the other hidden settings and filters',async({page})=>{const{editor,panel}=await seed(page);await hide(panel,'row',1);await hide(panel,'column',2);await filter(panel,'1');await expect.poll(()=>values(editor)).toEqual(['3']);await openView(panel,'Видимость');await panel.getByRole('button',{name:'Показать строку 2',exact:true}).click();await expect.poll(()=>values(editor)).toEqual(['2','3']);await expect(editor.locator('tr:visible').first().locator('th:visible')).toHaveCount(2);});
+      55 | test('RTS214 header bands and the final visible column have explicit unavailable reasons',async({page})=>{const{panel}=await seed(page);await panel.getByLabel('Скрыть строку',{exact:true}).selectOption({value:'0'});await expect(panel.getByRole('button',{name:'Скрыть выбранную строку',exact:true})).toBeDisabled();await expect(panel.getByRole('button',{name:'Скрыть выбранную строку',exact:true})).toHaveAttribute('title',/заголов/);await hide(panel,'column',2);await hide(panel,'column',1);await panel.getByLabel('Скрыть столбец',{exact:true}).selectOption({value:'0'});await expect(panel.getByRole('button',{name:'Скрыть выбранный столбец',exact:true})).toBeDisabled();});
+      56 | test('RTS215 Show all retains pins while reset view removes them without data loss',async({page})=>{const{d,editor,panel}=await seed(page),before=await d.snapshot();await openView(panel,'Закрепление');await panel.getByRole('button',{name:'Закрепить шапку сверху',exact:true}).click();await filter(panel,'20');await openView(panel);await panel.getByRole('button',{name:'Показать всё',exact:true}).click();await expect.poll(()=>values(editor)).toEqual(['2','1','3']);await openView(panel,'Закрепление');await expect(panel.getByRole('button',{name:'Закрепить шапку сверху',exact:true})).toHaveAttribute('aria-pressed','true');await openView(panel);await panel.getByRole('button',{name:'Сбросить вид',exact:true}).click();await openView(panel,'Закрепление');await expect(panel.getByRole('button',{name:'Закрепить шапку сверху',exact:true})).toHaveAttribute('aria-pressed','false');expect(await d.snapshot()).toEqual(before);});
+        at E:\dev\codex\tessera_2\tests\e2e\rich-block-table-views.spec.ts:53:259
+
+    Error Context: openspec\changes\relocate-rich-table-view-controls\evidence\retained-filter-r1-artifacts\rich-block-table-views-RTS-ca167-d-without-changing-the-view\error-context.md
+
+    attachment #2: trace (application/zip) ─────────────────────────────────────────────────────────
+    openspec\changes\relocate-rich-table-view-controls\evidence\retained-filter-r1-artifacts\rich-block-table-views-RTS-ca167-d-without-changing-the-view\trace.zip
+    Usage:
+
+        pnpm exec playwright show-trace openspec\changes\relocate-rich-table-view-controls\evidence\retained-filter-r1-artifacts\rich-block-table-views-RTS-ca167-d-without-changing-the-view\trace.zip
+
+    ────────────────────────────────────────────────────────────────────────────────────────────────
+
+  1 failed
+    tests\e2e\rich-block-table-views.spec.ts:1:57 › RTS212 excessive conditions and oversized input are rejected without changing the view 
+  17 did not run
+  2 passed (37.7s)
+  1 error was not a part of any test, see above for details
+[ELIFECYCLE] Command failed with exit code 1.

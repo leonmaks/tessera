@@ -1,0 +1,34 @@
+$ node --require ./scripts/windows-user-info-shim.cjs ./node_modules/vitest/vitest.mjs run tests/unit/rich-table-view-preferences.test.ts
+
+ RUN  v5.0.4 E:/dev/codex/tessera_2
+
+ ❯ tests/unit/rich-table-view-preferences.test.ts (22 tests | 2 failed) 385ms
+   × RTS217 unavailable storage keeps acknowledged coordinate checkpoints through long typing 111ms
+   × RTS217 quota storage keeps acknowledged coordinate checkpoints through long typing 73ms
+
+⎯⎯⎯⎯⎯⎯⎯ Failed Tests 2 ⎯⎯⎯⎯⎯⎯⎯
+
+ FAIL  tests/unit/rich-table-view-preferences.test.ts > RTS217 unavailable storage keeps acknowledged coordinate checkpoints through long typing
+ FAIL  tests/unit/rich-table-view-preferences.test.ts > RTS217 quota storage keeps acknowledged coordinate checkpoints through long typing
+AssertionError: expected [] to deeply equal [ 1 ]
+
+- Expected
++ Received
+
+- [
+-   1,
+- ]
++ []
+
+ ❯ tests/unit/rich-table-view-preferences.test.ts:74:152
+
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/2]⎯
+
+
+ Test Files  1 failed (1)
+      Tests  2 failed | 20 passed (22)
+   Start at  12:45:11
+   Duration  835ms (tests 60%, import 27%, transform 12%, worker 1%)
+
+[ELIFECYCLE] Test failed. See above for more details.

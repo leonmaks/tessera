@@ -1,0 +1,63 @@
+{
+  "gateStatus": "PASS",
+  "reviewType": "PRE_CANCEL_ADAPTATION",
+  "changeName": "relocate-rich-table-view-controls",
+  "phase": "07",
+  "reviewerContext": "fresh-read-only",
+  "reviewerModel": "GPT-6 Astra (parent-declared selected gpt-6-astra; hidden serving identity unavailable)",
+  "implementationModel": "GPT-6.1 Sol (parent-declared selected gpt-6.1-sol; hidden serving identity unavailable)",
+  "reviewSession": "table_overlay_cancel_pre-2026-11-15",
+  "reviewedArtifacts": {
+    "openspec/changes/relocate-rich-table-view-controls/evidence/cancel-pre-manifest.json": "d8adfc7eebbb3967ae2cc1e33ccdba121c0372c9dfa55ca80d793f6a509269e9"
+  },
+  "verification": {
+    "manifest": "Independently recomputed the manifest SHA-256 and all 34 referenced snapshot hashes; all matched.",
+    "scope": "Manifest retains the existing 25 implementation paths. The proposed cancellation adaptation affects exactly two invocations in the retained RTS216 restored-predicate scenario.",
+    "originals": "Compared the frozen original and current RTS216 restored-predicate scenario. Its body, including both Escape invocations, assertions and deferred digest schedule, remains unchanged before the proposed adaptation.",
+    "contract": "Read frozen design, editor-ui delta specification and cancellation adaptation plan. TVP10 explicitly retains unapplied drafts across Escape dismissal and reopening. Explicit cancellation remains a distinct action.",
+    "runtime": "Inspected the existing named cancel handler: it restores conditions from applied view.filters and clears the local error, without calling the preference change function or graph commands.",
+    "auditor": "Read the frozen r2 auditor. It fails on frozen HEAD drift, inherited-byte drift, unexpected paths across four Git layers, missing original promotion snapshots or an unexpected inherited ownership count.",
+    "limitations": "No files edited, tests or executable gates run, browser actions taken or delegation performed. Did not independently audit all 70225 inherited entries. Current partial implementation is not accepted by this bounded planning review."
+  },
+  "preconditions": [
+    "Preserve the original canonical PRE report byte-for-byte in immutable history before replacing its canonical location. Preserve prior session review reports, manifests, snapshots and actual gate evidence.",
+    "Before changing the two cancellation invocations, successfully run the fail-closed audit-session-scope-r2.mjs against the unchanged 25-path scope and obtain actual pnpm phase:pre PASS with this review evidence.",
+    "Replace only input.press('Escape') and draft.press('Escape') in the RTS216 restored-predicate scenario with clicks on their respective table-owned button named Отменить ввод фильтров. Opening, reopening and section navigation may use previously approved presentation adaptations.",
+    "Preserve every retained assertion and expected value, scenario identity, fixture, digest interception and release schedule, seed, timeout and performance budget. Do not change other Escape semantics under this approval.",
+    "Retain dedicated TVP10 Escape coverage. Before acceptance, verify Escape dismissal and reopening preserve the unapplied draft while leaving the applied view and graph/history unchanged. The current dedicated draft test asserts reopening retention but does not alone establish the entire no-mutation contract.",
+    "Run the adapted RTS216 scenario and dedicated TVP10 coverage without skips or retries; explicit cancellation must restore applied predicates, preserve pending-load draft coverage and leave graph state unchanged.",
+    "Any required failure remains a hard stop. This approval does not authorize production changes beyond previously reviewed scope or acceptance of unreviewed behavior."
+  ],
+  "findings": [
+    {
+      "id": "CANCEL-PRE-01",
+      "status": "SATISFIED",
+      "assessment": "The conflict is explicitly documented: the old invocation used Escape to discard input, while approved TVP10 assigns Escape recoverable dismissal. Replacing the cancellation invocation with the existing named cancel action preserves the retained scenario's restoration purpose without changing expected outcomes."
+    },
+    {
+      "id": "CANCEL-PRE-02",
+      "status": "SATISFIED",
+      "assessment": "Both proposed replacements retain the assertions that applied value 1 returns, restored predicates remain inspectable, an unfinished draft survives deferred restoration, row counts remain correct and graph snapshots remain unchanged. No assertion weakening is proposed."
+    },
+    {
+      "id": "CANCEL-PRE-03",
+      "status": "SATISFIED",
+      "assessment": "The existing cancel handler changes only local form conditions and error state. The proposed test invocation does not require schema, persistence, worker, transaction, identity or graph-authority changes."
+    },
+    {
+      "id": "CANCEL-PRE-04",
+      "status": "SATISFIED_WITH_MANDATORY_PRECONDITION",
+      "assessment": "Separate Escape regression coverage is necessary because cancellation coverage will no longer exercise Escape in these two locations. Existing TVP10 draft coverage supplies the replacement invocation contract, but full applied-view and graph/history invariance must also be demonstrated before POST."
+    }
+  ],
+  "postconditions": [
+    "Eligibility is limited to the two reviewed cancellation invocation adaptations after successful r2 scope audit and actual machine PRE.",
+    "The original reports and frozen snapshots remain immutable, with the 25-path scope and predecessor inventories unchanged.",
+    "Full acceptance remains pending: retained suites, focused regressions, performance budgets, pnpm verify, required parity, OpenSpec validation and phase-07 exit criteria must pass on the acceptance freeze.",
+    "Fresh independent POST and actual machine POST remain required.",
+    "This report authorizes neither archive nor advancement to another phase."
+  ],
+  "productionImplementationPermittedBeforeMachinePre": false,
+  "archiveAllowed": false,
+  "nextPhaseAllowed": false
+}

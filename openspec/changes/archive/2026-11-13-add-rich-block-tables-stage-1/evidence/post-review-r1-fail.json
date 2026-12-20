@@ -1,0 +1,50 @@
+{
+  "gateStatus": "FAIL",
+  "changeName": "add-rich-block-tables-stage-1",
+  "phase": "07",
+  "reviewerContext": "fresh-read-only",
+  "reviewerModel": "GPT-6 (Codex family; exact serving variant and numeric tier unavailable)",
+  "implementationModel": "GPT-6 (Codex, frontier model family; exact serving variant unavailable)",
+  "reviewSession": "/root/tables_post_review",
+  "reviewedArtifacts": {
+    "openspec/changes/add-rich-block-tables-stage-1/evidence/frozen-implementation.json": "92837e9cebbbc20543197f8def0a03f42879d1d8d5a294b81433533f93e0d08e",
+    "packages/editor-ui/src/rich-table-clipboard.ts": "54da324581f7a7e83719641f2c4c0c5b467ac81c4d1d1025d4e5323ead2358b9",
+    "packages/editor-ui/src/rich-table-extension.ts": "41b94025842a9215b2d4260efbdba4358acee4105d50a7a335baf095366f3474",
+    "apps/web/src/main.tsx": "ae4da4d1c0f5b9f65c15edb1281219e701897803cb23fc38a4c39179e3bfd728",
+    "tests/e2e/rich-block-tables.spec.ts": "c2a7416f4e6ac9c27c9288f3babd02a6aa469841ed1ad7b3d449a26411e5ab18"
+  },
+  "preconditions": [
+    "Review performed in a distinct fresh read-only context. No files edited, tests executed, gates invoked or application state mutated.",
+    "Independently recomputed all 38 frozen implementation fingerprints; every live file matched.",
+    "Final POST manifest was not yet supplied. Its transitive hashes and final acceptance ledger were not verified; no completed POST acceptance is claimed."
+  ],
+  "findings": [{
+    "priority": 1,
+    "title": "Checkpoint preceding typing for table mutations outside menu controls",
+    "locations": ["packages/editor-ui/src/rich-table-clipboard.ts:111", "packages/editor-ui/src/rich-table-extension.ts:146", "packages/editor-ui/src/rich-table-extension.ts:159", "apps/web/src/main.tsx:1622"],
+    "requirement": "Rich table saves retain authority history and references; RBT21",
+    "description": "Clipboard paste, final-cell Tab row insertion and native whole-table deletion dispatch document changes directly. They establish local ProseMirror history boundaries, but do not flush pending typing or capture its predecessor for the serialized semantic save queue. The application's paste/input listeners only mark mutationIntent. If typing and one of these actions occur before autosave, the eventual block.content.set contains both changes. After acknowledgement, shared Undo restores the previously saved document and removes the preceding typing along with the table action. Menu actions use prepareTableAction and pointer resize captures a predecessor, so those paths do not establish correctness for these direct routes.",
+    "testGap": "Current RBT21 browser tests cover saved menu insertion, local native deletion and late acknowledgements. They do not cover preceding unsaved typing followed by paste, Tab row append or native deletion, acknowledgement, and shared Undo.",
+    "requiredRepair": [
+      "Add permanent RED regressions for typing→table paste→acknowledgement→shared Undo, typing→final-cell Tab append→acknowledgement→shared Undo, and typing→native whole-table deletion→acknowledgement→shared Undo.",
+      "Capture the complete pre-action draft before each accepted direct table mutation and save that checkpoint before its resulting document through the existing serialized semantic path. Preserve preceding typing, local undo, late-ack recovery and one effective operation/publication per accepted batch.",
+      "Cover clipboard cut/clear and article/table insertion routes where they use the same direct mutation mechanism. Avoid duplicate checkpoints for already guarded menu/resize routes and avoid history/save changes for rejected or no-op actions.",
+      "Freeze repaired bytes, rerun affected and required full exits, and obtain a new fresh read-only POST review."
+    ]
+  }],
+  "verification": [
+    {"command": "pnpm verify", "evidence": "evidence/final-verify-v6.txt", "status": "PASS observed in retained log", "result": "206 test files and 873 tests passed; reviewer did not execute the command."},
+    {"command": "pnpm test:bdd --tags @rich-tables-stage-1", "evidence": "evidence/final-bdd-v5.txt", "status": "PASS observed in retained log", "result": "43 scenarios and 175 steps passed; coverage does not resolve the identified RBT21 gap."}
+  ],
+  "openSpecVerify": {"status": "FAIL", "reason": "Source-level violation of the existing RBT21 saved-undo contract."},
+  "machineGate": {"status": "BLOCKED", "reason": "Independent POST FAIL prohibits phase:post and archive. Reviewer invoked no gate."},
+  "parity": {"status": "NOT_FINALIZED_BY_THIS_REVIEW", "reason": "Review stopped on an actionable source defect before final immutable acceptance inputs arrived."},
+  "postconditions": [
+    "Do not run phase:post, sync main specs or archive this implementation.",
+    "Preserve this failed review and existing failed-run evidence.",
+    "Repair within active RBT21 scope using regression-first workflow; retain existing assertions, seeds, limits and performance budgets.",
+    "A new fresh read-only POST context must review repaired source, final actual command results and every transitive immutable manifest hash."
+  ],
+  "archiveAllowed": false,
+  "reviewerVerdict": "POST FAIL: one blocking saved-history isolation defect identified."
+}

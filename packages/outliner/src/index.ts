@@ -17,8 +17,10 @@ const outlinerPattern = [kindAttribute, contentAttribute, parentAttribute, pageA
 export interface InsertBlockInput { readonly content: string; readonly document?: RichDocument; readonly position: InsertPosition; }
 export interface SplitBlockInput { readonly uuid: UUID; readonly offset: number; }
 export interface OutlinerGraph {
+  /** A persistent owner may return false when the operation was already committed. */
   transact(input: unknown): Promise<unknown>;
   scan(pattern: unknown): Promise<readonly { readonly uuid: UUID; readonly attributes: Readonly<Record<string, readonly GraphValue[]>> }[]>;
+  readEditorHistory?(): Promise<readonly unknown[]>;
 }
 export interface OutlinerOptions { readonly graph: OutlinerGraph; readonly uuid: { next(): string }; }
 
@@ -53,6 +55,7 @@ export interface OutlinerSnapshot {
   blocks(): readonly OutlinerBlock[];
 }
 export interface OutlinerService {
+  restoreHistory(): Promise<void>;
   prepareComposition(input: OutlinerCompositionInput): Promise<PreparedOutlinerOperation>;
   renamePage(uuid: UUID, content: string): Promise<void>;
   deletePage(uuid: UUID): Promise<void>;
@@ -82,6 +85,50 @@ interface FactCell { readonly uuid: UUID; readonly attribute: string; readonly v
 type FactCells = Map<string, FactCell>;
 interface FactPatch { readonly key: string; readonly before: FactCell; readonly after: FactCell; }
 interface HistoryEntry { readonly patches: readonly FactPatch[]; readonly created: ReadonlySet<UUID>; readonly retained: ReadonlySet<string>; }
+type HistoryDirection = "undo" | "redo";
+type HistoryEvent = { readonly kind: "push"; readonly entry: HistoryEntry } | { readonly kind: HistoryDirection };
+const historyMarker = "tessera.outlinerHistory";
+
+function historyMetadata(event: HistoryEvent): Readonly<Record<string, unknown>> {
+  const body = event.kind === "push"
+    ? { kind: event.kind, patches: event.entry.patches, created: [...event.entry.created], retained: [...event.entry.retained] }
+    : event;
+  return { [historyMarker]: { version: 1, ...body } };
+}
+
+function parseHistoryEvent(raw: unknown): HistoryEvent {
+  const event = record(raw, ["version", "kind", "patches", "created", "retained"]);
+  if (event.version !== 1) throw new Error("Unsupported editor history version");
+  if ((event.kind === "undo" || event.kind === "redo") && Object.keys(event).length === 2) return { kind: event.kind };
+  if (event.kind !== "push" || !Array.isArray(event.patches) || event.patches.length === 0 || !Array.isArray(event.created) || !Array.isArray(event.retained)) throw new Error("Invalid editor history event");
+  const parseCell = (value: unknown): FactCell => {
+    const cell = record(value, ["uuid", "attribute", "values"]);
+    if (typeof cell.attribute !== "string" || !cell.attribute || /\s/.test(cell.attribute) || !Array.isArray(cell.values)) throw new Error("Invalid editor history cell");
+    const values = sortedValues(cell.values.map(parseGraphValue));
+    if (stableJson(values) !== stableJson(cell.values)) throw new Error("Invalid editor history value order");
+    return { uuid: asUUID(cell.uuid), attribute: cell.attribute, values };
+  };
+  const patches = event.patches.map((rawPatch: unknown): FactPatch => {
+    const patch = record(rawPatch, ["key", "before", "after"]);
+    const before = parseCell(patch.before), after = parseCell(patch.after);
+    const key = cellKey(before.uuid, before.attribute);
+    if (patch.key !== key || cellKey(after.uuid, after.attribute) !== key || stableJson(before.values) === stableJson(after.values)) throw new Error("Invalid editor history patch");
+    return { key, before, after };
+  });
+  const created = new Set(event.created.map((value: unknown) => asUUID(value)));
+  const retained = new Set(event.retained.map((value: unknown) => {
+    if (typeof value !== "string") throw new Error("Invalid retained editor history cell");
+    const parsed: unknown = JSON.parse(value);
+    if (!Array.isArray(parsed) || parsed.length !== 2 || typeof parsed[1] !== "string" || !/^:(property|class|workspace|receipt)\//.test(parsed[1]) || parsed[1].startsWith(":property/value") || value !== cellKey(asUUID(parsed[0]), parsed[1])) throw new Error("Invalid retained editor history cell");
+    return value;
+  }));
+  const owned = new Map(patches.map(patch => [patch.key, patch]));
+  if (owned.size !== patches.length || created.size !== event.created.length || retained.size !== event.retained.length || [...retained].some(key => owned.has(key))) throw new Error("Invalid editor history ownership");
+  const createdNodes = patches.filter(patch => patch.before.attribute === kindAttribute
+    && patch.before.values.length === 0 && patch.after.values.some(value => value === "page" || value === "block"));
+  if (createdNodes.length !== created.size || createdNodes.some(patch => !created.has(patch.before.uuid))) throw new Error("Invalid editor history creation");
+  return { kind: "push", entry: { patches, created, retained } };
+}
 
 class Snapshot implements OutlinerSnapshot {
   private readonly visible: ReadonlyMap<UUID, OutlinerNode>;
@@ -107,9 +154,29 @@ class GraphOutliner implements OutlinerService {
   private readonly undoStack: HistoryEntry[] = [];
   private readonly redoStack: HistoryEntry[] = [];
   private historyGeneration = 0;
+  private historyRestored = false;
   private mutationTail: Promise<unknown> = Promise.resolve();
   constructor(private readonly options: OutlinerOptions, private staged?: State) {}
   history() { return { canUndo: this.undoStack.length > 0, canRedo: this.redoStack.length > 0 }; }
+  async restoreHistory(): Promise<void> {
+    if (!this.options.graph.readEditorHistory) return;
+    await this.serializeMutation(async () => {
+      if (this.historyRestored) return;
+      if (this.historyGeneration !== 0) throw new Error("Editor history must be restored before mutation");
+      const undo: HistoryEntry[] = [], redo: HistoryEntry[] = [];
+      for (const raw of await this.options.graph.readEditorHistory!()) {
+        const event = parseHistoryEvent(raw);
+        if (event.kind === "push") { undo.push(event.entry); redo.length = 0; continue; }
+        const [from, to] = event.kind === "undo" ? [undo, redo] : [redo, undo];
+        const entry = from.pop();
+        if (!entry) throw new Error("Invalid editor history transition");
+        to.push(entry);
+      }
+      for (const entry of undo) this.undoStack.push(entry);
+      for (const entry of redo) this.redoStack.push(entry);
+      this.historyRestored = true;
+    });
+  }
   async prepareComposition(raw: OutlinerCompositionInput): Promise<PreparedOutlinerOperation> {
     const input = parseComposition(raw);
     return this.serializeMutation(async () => {
@@ -220,8 +287,8 @@ class GraphOutliner implements OutlinerService {
     await this.mutate(state => { const current = this.liveBlock(state, uuid); const siblings = this.children(state, current.parent); const index = siblings.indexOf(uuid); if (index <= 0) throw new Error("Block has no previous sibling to merge with"); const previous = this.liveBlock(state, siblings[index - 1]!); const previousDoc = previous.document === undefined ? plainTextToDocument(previous.content) : parseRichDocument(JSON.parse(previous.document) as unknown); const currentDoc = current.document === undefined ? plainTextToDocument(current.content) : parseRichDocument(JSON.parse(current.document) as unknown); const merged = mergeRichDocuments(previousDoc, currentDoc); previous.content = documentToPlainText(merged); previous.document = richDocumentToString(merged); const movedChildren = this.children(state, current.uuid); const previousChildren = this.children(state, previous.uuid); for (const child of movedChildren) this.liveBlock(state, child).parent = previous.uuid; this.assignChildren(state, previous.uuid, [...previousChildren, ...movedChildren]); current.deleted = true; siblings.splice(index, 1); this.assignChildren(state, current.parent, siblings); survivor = previous.uuid; });
     return { survivor: survivor! };
   }
-  async undo(): Promise<void> { await this.serializeMutation(async () => { const entry = this.undoStack.at(-1); if (!entry) return; await this.applyHistory(entry, "undo"); this.undoStack.pop(); this.redoStack.push(entry); this.historyGeneration++; }); }
-  async redo(): Promise<void> { await this.serializeMutation(async () => { const entry = this.redoStack.at(-1); if (!entry) return; await this.applyHistory(entry, "redo"); this.redoStack.pop(); this.undoStack.push(entry); this.historyGeneration++; }); }
+  async undo(): Promise<void> { await this.transitionHistory("undo"); }
+  async redo(): Promise<void> { await this.transitionHistory("redo"); }
   async snapshot(): Promise<OutlinerSnapshot> { return new Snapshot(await this.read()); }
 
   private async mutate(change: (state: State) => void): Promise<void> {
@@ -262,17 +329,33 @@ class GraphOutliner implements OutlinerService {
     const creations = input.filter((assertion): assertion is Extract<TransactionAssertion, { kind: "entity.create" }> => assertion.kind === "entity.create");
     const assertions: TransactionAssertion[] = [...creations, ...patches.flatMap(patch => patchAssertions(patch.before, patch.after))];
     if (assertions.length === 0) return;
-    await this.options.graph.transact({ operationId, source: "editor", assertions });
     const owned = patches.filter(patch => !retained.has(patch.key));
+    let entry: HistoryEntry | undefined;
     if (history && owned.length > 0) {
       const created = new Set(creations.flatMap(assertion => {
         const uuid = required(assertion.uuid, "created UUID");
         return after.get(cellKey(uuid, kindAttribute))?.values.some(value => value === "page" || value === "block") ? [uuid] : [];
       }));
-      this.undoStack.push({ patches: owned, created, retained: new Set(retained) }); this.redoStack.length = 0; this.historyGeneration++;
+      entry = { patches: owned, created, retained: new Set(retained) };
+    }
+    if (await this.commitWithHistory(operationId, assertions, entry && { kind: "push", entry }) && entry) {
+      this.undoStack.push(entry); this.redoStack.length = 0; this.historyGeneration++;
     }
   }
-  private async applyHistory(entry: HistoryEntry, direction: "undo" | "redo"): Promise<void> {
+  private async commitWithHistory(operationId: UUID, assertions: readonly TransactionAssertion[], event?: HistoryEvent): Promise<boolean> {
+    const metadata = this.options.graph.readEditorHistory && event ? historyMetadata(event) : undefined;
+    return (await this.options.graph.transact({ operationId, source: "editor", assertions, ...(metadata && { metadata }) })) !== false;
+  }
+  private async transitionHistory(direction: HistoryDirection): Promise<void> {
+    await this.serializeMutation(async () => {
+      const [from, to] = direction === "undo" ? [this.undoStack, this.redoStack] : [this.redoStack, this.undoStack];
+      const entry = from.at(-1);
+      if (entry && await this.applyHistory(entry, direction)) {
+        from.pop(); to.push(entry); this.historyGeneration++;
+      }
+    });
+  }
+  private async applyHistory(entry: HistoryEntry, direction: HistoryDirection): Promise<boolean> {
     const current = factCells(await this.options.graph.scan(["*"]));
     const owned = new Set(entry.patches.map(patch => patch.key));
     for (const patch of entry.patches) {
@@ -286,7 +369,7 @@ class GraphOutliner implements OutlinerService {
       }
     }
     const assertions = entry.patches.flatMap(patch => direction === "undo" ? patchAssertions(patch.after, patch.before) : patchAssertions(patch.before, patch.after));
-    if (assertions.length > 0) await this.options.graph.transact({ operationId: this.nextUuid(), source: "editor", assertions });
+    return assertions.length > 0 && this.commitWithHistory(this.nextUuid(), assertions, { kind: direction });
   }
   private async read(): Promise<State> {
     if (this.staged) return cloneState(this.staged);

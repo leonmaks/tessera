@@ -1,0 +1,5 @@
+# POST execution resumption
+
+The earlier fresh reviewer session /root/cem07_post failed at a service usage limit before issuing a review. It is not a POST result or acceptance evidence. The operator explicitly requested resumption from independent POST. A new distinct fresh read-only session /root/cem07_post_resumed reviews the unchanged76-artifact packet and frozen sources. No tests, assertions, timeouts, baselines or historical reports are changed by this resumption.
+
+The archive instruction's optional advice about committing evidence conflicts with the reviewed no-commit/frozen-HEAD boundary. Preserve that controlling boundary: parity/regression evidence exists as hash-verified workspace files, not Git commits. This disposition neither represents hashes as commits nor authorizes a new phase. skip_specs:true means no spec delta or synchronization is applicable. Task3.2 describes actual POST/archive closure and may be checked only after physical archive, with independent closure still required.

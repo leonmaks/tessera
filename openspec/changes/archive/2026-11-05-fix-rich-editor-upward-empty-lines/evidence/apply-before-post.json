@@ -1,0 +1,88 @@
+{
+  "changeName": "fix-rich-editor-upward-empty-lines",
+  "changeDir": "E:\\dev\\codex\\tessera_2\\openspec\\changes\\fix-rich-editor-upward-empty-lines",
+  "schemaName": "spec-driven",
+  "contextFiles": {
+    "proposal": [
+      "E:\\dev\\codex\\tessera_2\\openspec\\changes\\fix-rich-editor-upward-empty-lines\\proposal.md"
+    ],
+    "specs": [
+      "E:\\dev\\codex\\tessera_2\\openspec\\changes\\fix-rich-editor-upward-empty-lines\\specs\\editor-ui\\spec.md"
+    ],
+    "design": [
+      "E:\\dev\\codex\\tessera_2\\openspec\\changes\\fix-rich-editor-upward-empty-lines\\design.md"
+    ],
+    "tasks": [
+      "E:\\dev\\codex\\tessera_2\\openspec\\changes\\fix-rich-editor-upward-empty-lines\\tasks.md"
+    ]
+  },
+  "progress": {
+    "total": 10,
+    "complete": 8,
+    "remaining": 2
+  },
+  "tasks": [
+    {
+      "id": "1",
+      "description": "1.1 Freeze exact sources/inherited baseline and SDD+BDD+TDD; validate `pnpm exec openspec validate fix-rich-editor-upward-empty-lines --strict` and `pnpm check:phase-gate`.",
+      "done": true
+    },
+    {
+      "id": "2",
+      "description": "1.2 Initial PRE passed; fresh repair PRE R2 for observed start-selection publication, immutable BEFORE fingerprints and actual `pnpm phase:pre` before companion production changes.",
+      "done": true
+    },
+    {
+      "id": "3",
+      "description": "2.1 Permanent BDD/fixtures, semantic guard/registration RED, permanent selection-companion lifecycle RED and native-arrow RED: `pnpm test packages/editor-ui/src/rich-vertical-navigation.test.ts --maxWorkers=1`; `pnpm test:e2e tests/e2e/rich-vertical-navigation.spec.ts --workers=1 --retries=0`.",
+      "done": true
+    },
+    {
+      "id": "4",
+      "description": "2.2 Implement only native DOM-event extension and registration; GREEN `pnpm test packages/editor-ui/src/rich-vertical-navigation.test.ts --maxWorkers=1` with200fixed-seed properties and `pnpm typecheck`.",
+      "done": true
+    },
+    {
+      "id": "5",
+      "description": "3.1 Browser/caret/typing/snapshot and executable BDD: `pnpm test:e2e tests/e2e/rich-vertical-navigation.spec.ts --workers=1 --retries=0`; `pnpm test:bdd --tags @rich-vertical-navigation`; global BDD dryrun.",
+      "done": true
+    },
+    {
+      "id": "6",
+      "description": "3.2 Pinned native graph and actual browser navigation invariants: `pnpm test tests/parity/rich-vertical-navigation-invariants.test.ts --maxWorkers=1`; immutable adapter and own multiline corpus, no native keyboard equivalence claim.",
+      "done": true
+    },
+    {
+      "id": "7",
+      "description": "3.3 Built isolated Electron/restart and actual user-block read-only inspection: `pnpm build:desktop`; `pnpm test:desktop tests/desktop/rich-vertical-navigation.spec.ts tests/desktop/rich-typography.spec.ts --workers=1 --retries=0`; own actual-user-probe on final build, then normal-profile reopening.",
+      "done": true
+    },
+    {
+      "id": "8",
+      "description": "4.1 Existing menu/section/article/typography regressions: `pnpm test:e2e tests/e2e/editor-menu.spec.ts tests/e2e/rich-editor-section.spec.ts tests/e2e/rich-article-paste.spec.ts tests/e2e/rich-typography.spec.ts --workers=1 --retries=0`; `pnpm test:parity`; exclusive exact `pnpm verify`; strict-all; preserve failures.",
+      "done": true
+    },
+    {
+      "id": "9",
+      "description": "4.2 Implementation Verify with honest pending lifecycle tasks, fresh read-only POST and actual `pnpm phase:post`; archive enable only after PASS.",
+      "done": false
+    },
+    {
+      "id": "10",
+      "description": "4.3 Reviewed sole-delta main sync, `pnpm exec openspec validate --all --strict`, actual `pnpm phase:post` again, checked non-overwriting archive; only then mark checkbox; relocation/final-source integrity, distinct fresh read-only archive check, `pnpm check:phase-gate` HANDOFF_REQUIRED bothflagsfalse. No next phase.",
+      "done": false
+    }
+  ],
+  "taskTrackingConfigured": true,
+  "state": "ready",
+  "instruction": "Read context files, work through pending tasks, mark complete as you go.\nPause if you hit blockers or need clarification.",
+  "context": "Product: TypeScript behavioral reimplementation of current Logseq DB-first behavior.\nLanguage: specifications and design notes may be written in Russian; identifiers and source code use English.\nRuntime: Node.js >=22.20.0, TypeScript 5.9 strict ESM, pnpm.\nArchitecture: the graph worker is the sole mutable graph authority. UI/CLI/plugins/sync use semantic commands.\nPersistence: SQLite is authoritative local persistence; search/client-op stores are rebuildable.\nIdentity: UUID is public identity; numeric SQLite ids are internal.\nUI: React renderer consumes immutable snapshots and revision-aware render deltas.\nTesting: Gherkin/Cucumber for BDD, Vitest for TDD, fast-check for invariants, Playwright for UI, differential tests against a pinned Logseq baseline.\nCompatibility: preserve observable Logseq behavior, query semantics, import/export semantics, plugin-facing contracts, and sync ordering. Do not transliterate upstream source.\nLegal/clean-room: source may be studied to specify behavior, but implementation must be independently authored.\n",
+  "operationGuidance": [
+    "Never bypass a failing compatibility test with a hardcoded fixture-only path.",
+    "Run the narrowest tests after each red/green cycle, then run pnpm verify before completion."
+  ],
+  "root": {
+    "path": "E:\\dev\\codex\\tessera_2",
+    "source": "nearest"
+  }
+}

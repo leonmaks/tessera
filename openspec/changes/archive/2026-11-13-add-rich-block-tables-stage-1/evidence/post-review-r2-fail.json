@@ -1,0 +1,54 @@
+{
+  "gateStatus": "FAIL",
+  "changeName": "add-rich-block-tables-stage-1",
+  "phase": "07",
+  "reviewerContext": "fresh-read-only",
+  "reviewerModel": "GPT-6 (Codex family; exact serving variant and numeric tier unavailable)",
+  "implementationModel": "GPT-6 (Codex, frontier model family; exact serving variant unavailable)",
+  "reviewSession": "/root/tables_post_review_r2",
+  "reviewedArtifacts": {
+    "openspec/changes/add-rich-block-tables-stage-1/evidence/frozen-implementation.json": "a5e82197086bfd97da4ec5175f2c53b4bfb75da31ab09de50ac688b45e2777fa",
+    "packages/domain/src/rich-table-interchange.ts": "440d4cbae77370f6c210f21b2c91f84c6593ad128af67934e070cd7cac9d41d0",
+    "packages/editor-ui/src/article-paste.ts": "02c8e85498cc2a448a961f487efbf277b8109a86a9b655322126910b1d872d63",
+    "tests/property/rich-block-tables.test.ts": "73e31455db9a03c6be090cf06ef19e3843e0561a6b76930906378c0a4440cb11",
+    "tests/unit/rich-table-interchange.test.ts": "0a87dba27e93b262552e2d847506fd79decc3cac5d0fbad254f710c3b8d2a966",
+    "node_modules/.pnpm/marked@18.1.1/node_modules/marked/lib/marked.esm.js": "930457e5d55439f90465015cc507d3323366e80df5f7a701b61189d4e1046bda"
+  },
+  "preconditions": [
+    "Distinct fresh read-only review context; no file edits, tests, gates, browser operations or application mutations performed.",
+    "Read operating contract, roadmap, model/gate policies, pinned upstream baseline, control header/scope, planning artifacts, delta specifications, BDD declarations and prior failed review.",
+    "Independently recomputed all 38 frozen implementation fingerprints; all matched current files.",
+    "Reviewed the RBT21 repair and common beforeTransaction checkpoint integration. No additional defect in that repair was established.",
+    "Final immutable POST manifest and completed repaired acceptance results had not arrived. Review stopped on a separate confirmed source-level contract violation; complete transitive POST-manifest validation and inherited-inventory acceptance are not claimed."
+  ],
+  "findings": [{
+    "priority": 2,
+    "title": "Preserve significant whitespace and marked runs when selecting GFM",
+    "locations": ["packages/domain/src/rich-table-interchange.ts:63", "packages/domain/src/rich-table-interchange.ts:70", "packages/domain/src/rich-table-interchange.ts:80"],
+    "requirement": "Tessera rich table interchange preserves supported cell semantics; RBT25",
+    "description": "simple() accepts any single-line text with optional bold/italic/strike marks, including text that GFM cannot faithfully represent through this serializer. For example, a top-header rectangular table containing the text ' A ' selects GFM and emits a cell '|  A  |' with no loss report. The installed Marked parser used by articleClipboardSlice explicitly trims each GFM cell in splitCells, so reimport changes that text to 'A'. A whitespace-only cell similarly becomes empty. Marked text ' A ' also passes simple(); markdownText wraps it as '** A **', whose whitespace-flanked delimiters do not preserve bold semantics. The HTML profile already carries exact text and marks, so these cases must not be classified as representable GFM.",
+    "evidence": "Static source inspection of the actual serializer and installed Marked18.1.1 parser. Marked splitCells contains n[i]=n[i].trim().replace(...). No executable reproduction or test run was performed by this reviewer.",
+    "testGap": "Current GFM round-trip cases use unmarked strings without significant leading/trailing whitespace. Randomized marked rich-table round trips force HTML through widths, typography and lists, so they do not exercise GFM marked-run representability.",
+    "requiredRepair": [
+      "Add permanent failing semantic round-trip regressions for leading/trailing whitespace, whitespace-only cells and whitespace-flanked bold/italic/strike runs through the actual article reimport path.",
+      "Select the existing HTML profile whenever exact text or marks cannot be represented by the GFM serializer, or implement demonstrably lossless GFM encoding. Do not trim source content or weaken semantic equality assertions.",
+      "Check adjacent and mixed marked runs while establishing GFM representability; preserve supported text and mark meaning rather than comparing only dimensions.",
+      "Freeze repaired implementation bytes, rerun affected and required acceptance commands, and obtain another fresh read-only POST review."
+    ]
+  }],
+  "verification": [
+    {"command": "Read-only SHA-256 recomputation of frozen implementation", "status": "PASS", "result": "38 current files matched their recorded fingerprints."},
+    {"command": "pnpm verify", "evidence": "evidence/final-verify-v7.txt", "status": "INCOMPLETE_AT_REVIEW", "result": "Observed log had reached Vitest startup; no completed final acceptance is claimed."}
+  ],
+  "openSpecVerify": {"status": "FAIL", "reason": "GFM selection silently loses supported table text or formatting, violating the active interchange contract."},
+  "machineGate": {"status": "BLOCKED", "reason": "Independent POST FAIL prohibits phase:post, main-spec sync and archive. Reviewer invoked no gate."},
+  "parity": {"status": "NOT_FINALIZED_BY_THIS_REVIEW", "reason": "Review stopped on an actionable source defect before completed immutable acceptance inputs arrived. Native graph parity would not establish rich interchange correctness."},
+  "postconditions": [
+    "Preserve both prior and current failed reviews and their original source fingerprints.",
+    "Repair the existing interchange requirement through regression-first work within the active scope.",
+    "Do not run phase:post, sync main specs or archive until required exits pass and a new fresh POST review accepts the repaired implementation.",
+    "Keep assertions, seeds, limits, performance budgets and upstream evidence qualifications unchanged."
+  ],
+  "archiveAllowed": false,
+  "reviewerVerdict": "POST FAIL: one additional interchange preservation defect blocks acceptance."
+}

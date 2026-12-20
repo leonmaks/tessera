@@ -1,0 +1,50 @@
+$ node --require ./scripts/windows-user-info-shim.cjs ./node_modules/@playwright/test/cli.js test tests/e2e/rich-table-view-overlay.spec.ts --grep-invert 'TVP0[1-4]' --workers=1 --retries=0 --max-failures=1 --output=openspec/changes/relocate-rich-table-view-controls/evidence/overlay-rest-r1-artifacts
+(!) Your Vite config uses features that are unsupported by `configLoader: 'native'`, which is planned to become the default in a future major version of Vite:
+  - import "./scripts/editor-host" without a file extension (../../vite.config.ts:3:28). Add the file extension
+Set `VITE_CONFIG_NATIVE_IGNORE_WARNING=true` to suppress this warning.
+
+Running 11 tests using 1 worker
+
+(node:20916) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+(Use `node --trace-warnings ...` to show where the warning was created)
+  ok  1 tests\e2e\rich-table-view-overlay.spec.ts:1:68 › TVP05 panel fits horizontal pane after zoom (2.6s)
+  ok  2 tests\e2e\rich-table-view-overlay.spec.ts:1:68 › TVP06 short table has a nonoverlapping alternative (2.0s)
+  ok  3 tests\e2e\rich-table-view-overlay.spec.ts:1:68 › TVP07 long filter form keeps apply reachable (2.8s)
+  x   4 tests\e2e\rich-table-view-overlay.spec.ts:1:68 › TVP08 tiny pane offers return from separate settings (30.1s)
+Testing stopped early after 1 maximum allowed failures.
+
+
+  1) tests\e2e\rich-table-view-overlay.spec.ts:1:68 › TVP08 tiny pane offers return from separate settings 
+
+    Test timeout of 30000ms exceeded.
+
+    Error: locator.click: Test timeout of 30000ms exceeded.
+    Call log:
+      - waiting for locator('[data-table-owner-block="1ecb3b85-3923-48cb-9acb-a6493e05d8a0"]').getByRole('button', { name: 'Вид таблицы 1', exact: true })
+
+
+      18 | test('TVP06 short table has a nonoverlapping alternative',async({page})=>{const s=await seed(page,2);await s.trigger.click();const t=await box(s.table),p=await box(s.panel);expect(p.x+p.width<=t.x||p.x>=t.x+t.width||p.y+p.height<=t.y||p.y>=t.y+t.height).toBe(true);});
+      19 | test('TVP07 long filter form keeps apply reachable',async({page})=>{const s=await seed(page,2);await page.setViewportSize({width:360,height:900});await s.trigger.click();await s.panel.getByRole('button',{name:'Фильтры',exact:true}).click();for(let i=1;i<10;i++)await s.panel.getByRole('button',{name:'Добавить условие',exact:true}).click();const apply=s.panel.getByRole('button',{name:'Применить фильтры',exact:true});await apply.scrollIntoViewIfNeeded();await expect(apply).toBeVisible();await expect(s.panel.getByRole('button',{name:/Закрыть|Вернуться/}).first()).toBeVisible();});
+    > 20 | test('TVP08 tiny pane offers return from separate settings',async({page})=>{const s=await seed(page,2);await page.setViewportSize({width:360,height:190});await s.trigger.click();await expect(page.getByRole('dialog',{name:'Настройки таблицы 1',exact:true})).toBeVisible();await s.panel.getByRole('button',{name:'Вернуться к таблице',exact:true}).click();await expect(s.panel).toHaveCount(0);});
+         |                                                                                                                                                                           ^
+      21 | test('TVP09 pointer transit does not dismiss the owned form',async({page})=>{const s=await seed(page);await s.trigger.click();await s.panel.hover();await expect(s.panel).toBeVisible();await s.table.hover();await expect(s.panel).toHaveCount(1);});
+      22 | test('TVP10 Escape retains unapplied filter draft',async({page})=>{const s=await seed(page);await s.trigger.click();await s.panel.getByRole('button',{name:'Фильтры',exact:true}).click();const input=s.panel.getByLabel('Значение фильтра 1',{exact:true});await input.fill('draft');await input.press('Escape');await expect(s.panel).toHaveCount(0);await s.trigger.click();await s.panel.getByRole('button',{name:'Фильтры',exact:true}).click();await expect(s.panel.getByLabel('Значение фильтра 1',{exact:true})).toHaveValue('draft');});
+      23 | test('TVP11 removal invalidates the open table target',async({page})=>{const s=await seed(page);await s.trigger.click();await s.driver.legacy({kind:'block.content.set',uuid:s.id,document:{type:'doc',schema:1,content:[paragraph('Replacement')]}});await expect(s.panel).toHaveCount(0);await expect(s.trigger).toHaveCount(0);});
+        at E:\dev\codex\tessera_2\tests\e2e\rich-table-view-overlay.spec.ts:20:171
+
+    Error Context: openspec\changes\relocate-rich-table-view-controls\evidence\overlay-rest-r1-artifacts\rich-table-view-overlay-TV-34341-turn-from-separate-settings\error-context.md
+
+    attachment #2: trace (application/zip) ─────────────────────────────────────────────────────────
+    openspec\changes\relocate-rich-table-view-controls\evidence\overlay-rest-r1-artifacts\rich-table-view-overlay-TV-34341-turn-from-separate-settings\trace.zip
+    Usage:
+
+        pnpm exec playwright show-trace openspec\changes\relocate-rich-table-view-controls\evidence\overlay-rest-r1-artifacts\rich-table-view-overlay-TV-34341-turn-from-separate-settings\trace.zip
+
+    ────────────────────────────────────────────────────────────────────────────────────────────────
+
+  1 failed
+    tests\e2e\rich-table-view-overlay.spec.ts:1:68 › TVP08 tiny pane offers return from separate settings 
+  7 did not run
+  3 passed (39.7s)
+  1 error was not a part of any test, see above for details
+[ELIFECYCLE] Command failed with exit code 1.

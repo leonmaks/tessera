@@ -1,0 +1,23 @@
+$ node --require ./scripts/windows-user-info-shim.cjs ./node_modules/vitest/vitest.mjs run tests/unit/rich-table-sort.test.ts
+
+ RUN  v5.0.4 E:/dev/codex/tessera_2
+
+ ❯ tests/unit/rich-table-sort.test.ts (10 tests | 1 failed) 34ms
+   × RTS227 frozen accessor inputs cannot forge an immutable validation proof 5ms
+
+⎯⎯⎯⎯⎯⎯⎯ Failed Tests 1 ⎯⎯⎯⎯⎯⎯⎯
+
+ FAIL  tests/unit/rich-table-sort.test.ts > RTS227 frozen accessor inputs cannot forge an immutable validation proof
+AssertionError: expected [Function] to throw an error
+ ❯ tests/unit/rich-table-sort.test.ts:28:501
+
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/1]⎯
+
+
+ Test Files  1 failed (1)
+      Tests  1 failed | 9 passed (10)
+   Start at  07:55:02
+   Duration  477ms (import 62%, transform 23%, tests 13%, worker 2%)
+
+[ELIFECYCLE] Test failed. See above for more details.

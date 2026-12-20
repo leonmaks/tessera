@@ -1,0 +1,30 @@
+{
+  "gateStatus": "PASS",
+  "reviewerContext": "fresh-read-only",
+  "reviewerModel": "GPT-6 (Codex frontier family)",
+  "implementationModel": "GPT-6 (Codex frontier family)",
+  "changeName": "add-journal-outline-tabs",
+  "phase": "07",
+  "reviewSession": "/root/journal_bullet_pre",
+  "preconditions": [
+    "Proceed within the existing journal renderer scope. The pinned upstream baseline remains unchanged.",
+    "The executable scenario checks the 6 px idle dot, 7.2 px hovered dot, 14 px painted halo, 16 px hit area, guide alignment and unchanged revision. The browser test fails before implementation with a 6.39 px dot.",
+    "Use the content-box clip in the hover, focus and collapsed-state rule so background shorthand cannot reset it. Run the focused browser test, BDD, parity, full verification and scope audit before fresh POST."
+  ],
+  "reviewedArtifacts": {
+    "openspec/changes/add-journal-outline-tabs/proposal.md": "8ba93e3e5cc4850bee91a12f78f9b372ec5a5feb4e4207832ddee44daed18bbf",
+    "openspec/changes/add-journal-outline-tabs/design.md": "b93d9c267b0641e4d1601cb8f6a60fb19e4ff9b337c1754a19f3dc070cd912cb",
+    "openspec/changes/add-journal-outline-tabs/specs/editor-ui/spec.md": "e5edb7133d9d632beb19766ff4e1bcc3437f6b43f3ca75126f15b8b133c17ec3",
+    "openspec/changes/add-journal-outline-tabs/evidence/bullet-planning-tasks.md": "7ae5dae89b0a39d4d1566e9b8078672b5542730a3c204c104024e44965d2c3ca",
+    "openspec/changes/add-journal-outline-tabs/bdd/journal-outline-tabs.feature": "7028a65355841bbc03011ab459851854801f5efae3f5d3bc4d5c33c6f3e11bc4",
+    "openspec/changes/add-journal-outline-tabs/scope.mjs": "3f6382fd6992f6e031393ff4775e325ebfc2575f68c0c3083b11963d6696e642",
+    "openspec/changes/add-journal-outline-tabs/scope-inventory.json": "f693d85b4be783db2ee109ac432c0a61f4e65411d3cfa32abc810091ac51394e",
+    "openspec/changes/add-journal-outline-tabs/evidence/typography-scope-baseline.json": "1c33fb73ac375bef3d7c6558b8ad3ab25460f34be0976997b905cfea2e700d69",
+    "upstream/baseline.json": "59630cd9ee34ed05ba897a41c887c8d3f40ab08e0e33e05cb3c8e3331f44a4d8",
+    "tests/bdd/features/journal-outline-tabs.feature": "082e643c6cb63b87656f6480d33013ea8b05630883beef70172e6f94b7fd145d",
+    "tests/bdd/steps/journal-outline-tabs.steps.ts": "7bd27ac6a69fe57fae854f116e65c9a801915a56ba057d2a09f279a9d2c80d37",
+    "tests/e2e/journal-outline-tabs.spec.ts": "3c131b037e335780d7b5ae01c698a8cad2894bdeea23de410e896893b84de1cc",
+    "openspec/changes/add-journal-outline-tabs/evidence/bullet-red.txt": "309da94b75004fe7ba06bce9089e95863ab4ca03d0b70ef5788b38fda1ec583e",
+    "openspec/changes/add-journal-outline-tabs/evidence/bullet-strict.txt": "303133b2908abdb061e826f0cae56a18bc3b7b6d8258ae01fd140383ba5ca4a6"
+  }
+}

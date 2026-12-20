@@ -1,0 +1,1194 @@
+{
+  "config": {
+    "argv": [
+      "E:\\Program Files\\nodejs\\node.exe",
+      "E:\\dev\\codex\\tessera_2\\node_modules\\@playwright\\test\\cli.js",
+      "test",
+      "tests/e2e/rich-table-view-panel-space.spec.ts",
+      "--workers=1",
+      "--retries=0",
+      "--max-failures=1",
+      "--reporter=line,json",
+      "--output=openspec/changes/fix-rich-table-view-panel-space/evidence/ui-new-r3-artifacts"
+    ],
+    "configFile": "E:\\dev\\codex\\tessera_2\\playwright.config.ts",
+    "rootDir": "E:/dev/codex/tessera_2/tests/e2e",
+    "failOnFlakyTests": false,
+    "forbidOnly": false,
+    "fullyParallel": false,
+    "globalSetup": "E:\\dev\\codex\\tessera_2\\tests\\e2e\\global-setup.ts",
+    "globalTeardown": null,
+    "globalTimeout": 0,
+    "grep": {},
+    "grepInvert": null,
+    "maxFailures": 1,
+    "metadata": {
+      "actualWorkers": 1
+    },
+    "preserveOutput": "always",
+    "projects": [
+      {
+        "outputDir": "E:/dev/codex/tessera_2/openspec/changes/fix-rich-table-view-panel-space/evidence/ui-new-r3-artifacts",
+        "repeatEach": 1,
+        "retries": 0,
+        "metadata": {
+          "actualWorkers": 1
+        },
+        "id": "",
+        "name": "",
+        "testDir": "E:/dev/codex/tessera_2/tests/e2e",
+        "testIgnore": [],
+        "testMatch": [
+          "**/*.@(spec|test).?(c|m)[jt]s?(x)"
+        ],
+        "timeout": 30000
+      }
+    ],
+    "quiet": false,
+    "reporter": [
+      [
+        "line"
+      ],
+      [
+        "json"
+      ]
+    ],
+    "reportSlowTests": {
+      "max": 5,
+      "threshold": 300000
+    },
+    "shard": null,
+    "tags": [],
+    "updateSnapshots": "missing",
+    "updateSourceMethod": "patch",
+    "version": "1.63.0",
+    "workers": 1,
+    "webServer": null
+  },
+  "suites": [
+    {
+      "title": "rich-table-view-panel-space.spec.ts",
+      "file": "rich-table-view-panel-space.spec.ts",
+      "column": 0,
+      "line": 0,
+      "specs": [
+        {
+          "title": "TVH01 form remains useful through150 frames and2500ms",
+          "ok": true,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 30000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "",
+              "projectName": "",
+              "results": [
+                {
+                  "workerIndex": 0,
+                  "parallelIndex": 0,
+                  "status": "passed",
+                  "duration": 5636,
+                  "errors": [],
+                  "stdout": [],
+                  "stderr": [],
+                  "retry": 0,
+                  "startTime": "2026-12-17T21:45:08.339Z",
+                  "annotations": [],
+                  "attachments": []
+                }
+              ],
+              "status": "expected"
+            }
+          ],
+          "id": "81948111014624d56c83-b1787b43954b8d1a4cd6",
+          "file": "rich-table-view-panel-space.spec.ts",
+          "line": 1,
+          "column": 55
+        },
+        {
+          "title": "TVH02 full window space above the pane needs no reserve",
+          "ok": false,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 30000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "",
+              "projectName": "",
+              "results": [
+                {
+                  "workerIndex": 0,
+                  "parallelIndex": 0,
+                  "status": "failed",
+                  "duration": 2097,
+                  "error": {
+                    "message": "Error: \u001b[2mexpect(\u001b[22m\u001b[31mreceived\u001b[39m\u001b[2m).\u001b[22mtoBe\u001b[2m(\u001b[22m\u001b[32mexpected\u001b[39m\u001b[2m) // Object.is equality\u001b[22m\n\nExpected: \u001b[32m0\u001b[39m\nReceived: \u001b[31m357.953125\u001b[39m",
+                    "stack": "Error: \u001b[2mexpect(\u001b[22m\u001b[31mreceived\u001b[39m\u001b[2m).\u001b[22mtoBe\u001b[2m(\u001b[22m\u001b[32mexpected\u001b[39m\u001b[2m) // Object.is equality\u001b[22m\n\nExpected: \u001b[32m0\u001b[39m\nReceived: \u001b[31m357.953125\u001b[39m\n    at E:\\dev\\codex\\tessera_2\\tests\\e2e\\rich-table-view-panel-space.spec.ts:25:237",
+                    "location": {
+                      "file": "E:\\dev\\codex\\tessera_2\\tests\\e2e\\rich-table-view-panel-space.spec.ts",
+                      "column": 237,
+                      "line": 25
+                    },
+                    "snippet": "  23 |  const heights=samples.map(v=>v.h);expect(Math.max(...heights)-Math.min(...heights)).toBeLessThanOrEqual(1);expect(Math.min(...samples.map(v=>v.b))).toBeGreaterThanOrEqual(120);expect(await s.d.snapshot()).toEqual(before);\n  24 | });\n> 25 | test('TVH02 full window space above the pane needs no reserve',async({page})=>{const s=await seed(page,{leading:8}),before=await rect(s.table),graph=await s.d.snapshot();await s.trigger.click();await frames(page);expect(await space(s)).toBe(0);const r=await rect(s.panel);expect(Math.abs(r.y+r.height+8-before.y)).toBeLessThanOrEqual(1);expect(await rect(s.table)).toEqual(before);expect(await s.d.snapshot()).toEqual(graph);});\n     |                                                                                                                                                                                                                                             ^\n  26 | test('TVH02 panel can occupy window space above its owner pane',async({page})=>{const s=await seed(page);await s.table.evaluate(el=>{el.closest<HTMLElement>('main')!.style.marginTop='200px';});await frames(page);await s.table.hover({position:{x:5,y:5}});const before=await rect(s.table),paneTop=await s.table.evaluate(el=>el.closest('main')!.getBoundingClientRect().top);await s.trigger.click();await frames(page);expect(await space(s)).toBe(0);expect((await rect(s.panel)).y).toBeLessThan(paneTop);expect(await rect(s.table)).toEqual(before);});\n  27 | test('TVH03 exactly missing space keeps the table below the panel',async({page})=>{const s=await seed(page),before=await rect(s.table),graph=await s.d.snapshot();await s.trigger.click();await frames(page);const r=await rect(s.panel),t=await rect(s.table),amount=await space(s);expect(amount).toBeGreaterThan(0);expect(Math.abs(t.y-before.y-amount)).toBeLessThanOrEqual(1);expect(Math.abs(t.y-r.y-r.height-8)).toBeLessThanOrEqual(1);expect(t.height).toBe(before.height);expect(t.width).toBe(before.width);expect(await s.d.snapshot()).toEqual(graph);});\n  28 | test('TVH04 twenty close cycles completely restore layout and identity',async({page})=>{const s=await seed(page,{rows:3}),before=await rect(s.table),graph=await s.d.snapshot();await s.table.evaluate(el=>Reflect.set(window,'__spaceOriginalTable',el));for(let i=0;i<20;i++){await s.table.hover({position:{x:5,y:5}});await s.trigger.click();await frames(page);await s.panel.getByRole('button',{name:'Закрыть вид таблицы',exact:true}).click();await frames(page);expect(await space(s)).toBe(0);const after=await rect(s.table);expect(Math.abs(after.y-before.y)).toBeLessThanOrEqual(1);}expect(await s.table.evaluate(el=>el===Reflect.get(window,'__spaceOriginalTable'))).toBe(true);expect(await s.d.snapshot()).toEqual(graph);});"
+                  },
+                  "errors": [
+                    {
+                      "location": {
+                        "file": "E:\\dev\\codex\\tessera_2\\tests\\e2e\\rich-table-view-panel-space.spec.ts",
+                        "column": 237,
+                        "line": 25
+                      },
+                      "message": "Error: \u001b[2mexpect(\u001b[22m\u001b[31mreceived\u001b[39m\u001b[2m).\u001b[22mtoBe\u001b[2m(\u001b[22m\u001b[32mexpected\u001b[39m\u001b[2m) // Object.is equality\u001b[22m\n\nExpected: \u001b[32m0\u001b[39m\nReceived: \u001b[31m357.953125\u001b[39m\n\n  23 |  const heights=samples.map(v=>v.h);expect(Math.max(...heights)-Math.min(...heights)).toBeLessThanOrEqual(1);expect(Math.min(...samples.map(v=>v.b))).toBeGreaterThanOrEqual(120);expect(await s.d.snapshot()).toEqual(before);\n  24 | });\n> 25 | test('TVH02 full window space above the pane needs no reserve',async({page})=>{const s=await seed(page,{leading:8}),before=await rect(s.table),graph=await s.d.snapshot();await s.trigger.click();await frames(page);expect(await space(s)).toBe(0);const r=await rect(s.panel);expect(Math.abs(r.y+r.height+8-before.y)).toBeLessThanOrEqual(1);expect(await rect(s.table)).toEqual(before);expect(await s.d.snapshot()).toEqual(graph);});\n     |                                                                                                                                                                                                                                             ^\n  26 | test('TVH02 panel can occupy window space above its owner pane',async({page})=>{const s=await seed(page);await s.table.evaluate(el=>{el.closest<HTMLElement>('main')!.style.marginTop='200px';});await frames(page);await s.table.hover({position:{x:5,y:5}});const before=await rect(s.table),paneTop=await s.table.evaluate(el=>el.closest('main')!.getBoundingClientRect().top);await s.trigger.click();await frames(page);expect(await space(s)).toBe(0);expect((await rect(s.panel)).y).toBeLessThan(paneTop);expect(await rect(s.table)).toEqual(before);});\n  27 | test('TVH03 exactly missing space keeps the table below the panel',async({page})=>{const s=await seed(page),before=await rect(s.table),graph=await s.d.snapshot();await s.trigger.click();await frames(page);const r=await rect(s.panel),t=await rect(s.table),amount=await space(s);expect(amount).toBeGreaterThan(0);expect(Math.abs(t.y-before.y-amount)).toBeLessThanOrEqual(1);expect(Math.abs(t.y-r.y-r.height-8)).toBeLessThanOrEqual(1);expect(t.height).toBe(before.height);expect(t.width).toBe(before.width);expect(await s.d.snapshot()).toEqual(graph);});\n  28 | test('TVH04 twenty close cycles completely restore layout and identity',async({page})=>{const s=await seed(page,{rows:3}),before=await rect(s.table),graph=await s.d.snapshot();await s.table.evaluate(el=>Reflect.set(window,'__spaceOriginalTable',el));for(let i=0;i<20;i++){await s.table.hover({position:{x:5,y:5}});await s.trigger.click();await frames(page);await s.panel.getByRole('button',{name:'Закрыть вид таблицы',exact:true}).click();await frames(page);expect(await space(s)).toBe(0);const after=await rect(s.table);expect(Math.abs(after.y-before.y)).toBeLessThanOrEqual(1);}expect(await s.table.evaluate(el=>el===Reflect.get(window,'__spaceOriginalTable'))).toBe(true);expect(await s.d.snapshot()).toEqual(graph);});\n    at E:\\dev\\codex\\tessera_2\\tests\\e2e\\rich-table-view-panel-space.spec.ts:25:237"
+                    }
+                  ],
+                  "stdout": [],
+                  "stderr": [],
+                  "retry": 0,
+                  "startTime": "2026-12-17T21:45:14.349Z",
+                  "annotations": [],
+                  "attachments": [
+                    {
+                      "name": "error-context",
+                      "contentType": "text/markdown",
+                      "path": "E:\\dev\\codex\\tessera_2\\openspec\\changes\\fix-rich-table-view-panel-space\\evidence\\ui-new-r3-artifacts\\rich-table-view-panel-spac-7be34-e-the-pane-needs-no-reserve\\error-context.md"
+                    },
+                    {
+                      "name": "trace",
+                      "contentType": "application/zip",
+                      "path": "E:\\dev\\codex\\tessera_2\\openspec\\changes\\fix-rich-table-view-panel-space\\evidence\\ui-new-r3-artifacts\\rich-table-view-panel-spac-7be34-e-the-pane-needs-no-reserve\\trace.zip"
+                    }
+                  ],
+                  "errorLocation": {
+                    "file": "E:\\dev\\codex\\tessera_2\\tests\\e2e\\rich-table-view-panel-space.spec.ts",
+                    "column": 237,
+                    "line": 25
+                  }
+                }
+              ],
+              "status": "unexpected"
+            }
+          ],
+          "id": "81948111014624d56c83-fa139410f32f5fa54206",
+          "file": "rich-table-view-panel-space.spec.ts",
+          "line": 1,
+          "column": 55
+        },
+        {
+          "title": "TVH02 panel can occupy window space above its owner pane",
+          "ok": true,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 30000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "",
+              "projectName": "",
+              "results": [],
+              "status": "skipped"
+            }
+          ],
+          "id": "81948111014624d56c83-7a04ccc99fe0075bf811",
+          "file": "rich-table-view-panel-space.spec.ts",
+          "line": 1,
+          "column": 55
+        },
+        {
+          "title": "TVH03 exactly missing space keeps the table below the panel",
+          "ok": true,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 30000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "",
+              "projectName": "",
+              "results": [],
+              "status": "skipped"
+            }
+          ],
+          "id": "81948111014624d56c83-b8b9088aa99caef5ce0e",
+          "file": "rich-table-view-panel-space.spec.ts",
+          "line": 1,
+          "column": 55
+        },
+        {
+          "title": "TVH04 twenty close cycles completely restore layout and identity",
+          "ok": true,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 30000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "",
+              "projectName": "",
+              "results": [],
+              "status": "skipped"
+            }
+          ],
+          "id": "81948111014624d56c83-e65aa8e6ea8336c16d5f",
+          "file": "rich-table-view-panel-space.spec.ts",
+          "line": 1,
+          "column": 55
+        },
+        {
+          "title": "TVH05 long filters and errors keep the body useful and draft intact",
+          "ok": true,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 30000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "",
+              "projectName": "",
+              "results": [],
+              "status": "skipped"
+            }
+          ],
+          "id": "81948111014624d56c83-20398af513d6e5b47ed8",
+          "file": "rich-table-view-panel-space.spec.ts",
+          "line": 1,
+          "column": 55
+        },
+        {
+          "title": "TVH06 replacement and route exit release all space",
+          "ok": true,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 30000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "",
+              "projectName": "",
+              "results": [],
+              "status": "skipped"
+            }
+          ],
+          "id": "81948111014624d56c83-8663ce8f64f80feb5941",
+          "file": "rich-table-view-panel-space.spec.ts",
+          "line": 1,
+          "column": 55
+        },
+        {
+          "title": "TVH07 explicit table switch owns only one reserve per pane",
+          "ok": true,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 30000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "",
+              "projectName": "",
+              "results": [],
+              "status": "skipped"
+            }
+          ],
+          "id": "81948111014624d56c83-8824fd2ca21580ed22e4",
+          "file": "rich-table-view-panel-space.spec.ts",
+          "line": 1,
+          "column": 55
+        },
+        {
+          "title": "TVH08 closing after manual scroll keeps current context",
+          "ok": true,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 30000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "",
+              "projectName": "",
+              "results": [],
+              "status": "skipped"
+            }
+          ],
+          "id": "81948111014624d56c83-562ee7f7930b765efb78",
+          "file": "rich-table-view-panel-space.spec.ts",
+          "line": 1,
+          "column": 55
+        },
+        {
+          "title": "TVH09 pinned viewport and typing survive sort and saved Undo",
+          "ok": true,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 30000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "",
+              "projectName": "",
+              "results": [],
+              "status": "skipped"
+            }
+          ],
+          "id": "81948111014624d56c83-93c91d3098fad6f5f3d7",
+          "file": "rich-table-view-panel-space.spec.ts",
+          "line": 1,
+          "column": 55
+        },
+        {
+          "title": "TVH10 empty table and canonical document exclude transient presentation",
+          "ok": true,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 30000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "",
+              "projectName": "",
+              "results": [],
+              "status": "skipped"
+            }
+          ],
+          "id": "81948111014624d56c83-60f7a29d3354aa026f9c",
+          "file": "rich-table-view-panel-space.spec.ts",
+          "line": 1,
+          "column": 55
+        },
+        {
+          "title": "TVH11 page reader width360 zoom0.5",
+          "ok": true,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 30000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "",
+              "projectName": "",
+              "results": [],
+              "status": "skipped"
+            }
+          ],
+          "id": "81948111014624d56c83-9b141706d0b6507cd62c",
+          "file": "rich-table-view-panel-space.spec.ts",
+          "line": 1,
+          "column": 55
+        },
+        {
+          "title": "TVH11 page reader width360 zoom1",
+          "ok": true,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 30000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "",
+              "projectName": "",
+              "results": [],
+              "status": "skipped"
+            }
+          ],
+          "id": "81948111014624d56c83-6940257284fa5205ecf1",
+          "file": "rich-table-view-panel-space.spec.ts",
+          "line": 1,
+          "column": 55
+        },
+        {
+          "title": "TVH11 page reader width360 zoom2",
+          "ok": true,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 30000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "",
+              "projectName": "",
+              "results": [],
+              "status": "skipped"
+            }
+          ],
+          "id": "81948111014624d56c83-3e40822c0d80244126a5",
+          "file": "rich-table-view-panel-space.spec.ts",
+          "line": 1,
+          "column": 55
+        },
+        {
+          "title": "TVH11 page reader width1280 zoom0.5",
+          "ok": true,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 30000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "",
+              "projectName": "",
+              "results": [],
+              "status": "skipped"
+            }
+          ],
+          "id": "81948111014624d56c83-433d1934bb787e477b46",
+          "file": "rich-table-view-panel-space.spec.ts",
+          "line": 1,
+          "column": 55
+        },
+        {
+          "title": "TVH11 page reader width1280 zoom1",
+          "ok": true,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 30000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "",
+              "projectName": "",
+              "results": [],
+              "status": "skipped"
+            }
+          ],
+          "id": "81948111014624d56c83-447772b511577ad9d7b5",
+          "file": "rich-table-view-panel-space.spec.ts",
+          "line": 1,
+          "column": 55
+        },
+        {
+          "title": "TVH11 page reader width1280 zoom2",
+          "ok": true,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 30000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "",
+              "projectName": "",
+              "results": [],
+              "status": "skipped"
+            }
+          ],
+          "id": "81948111014624d56c83-5ae9806aea9df7686532",
+          "file": "rich-table-view-panel-space.spec.ts",
+          "line": 1,
+          "column": 55
+        },
+        {
+          "title": "TVH11 page editor width360 zoom0.5",
+          "ok": true,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 30000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "",
+              "projectName": "",
+              "results": [],
+              "status": "skipped"
+            }
+          ],
+          "id": "81948111014624d56c83-6235103908db27ed1917",
+          "file": "rich-table-view-panel-space.spec.ts",
+          "line": 1,
+          "column": 55
+        },
+        {
+          "title": "TVH11 page editor width360 zoom1",
+          "ok": true,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 30000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "",
+              "projectName": "",
+              "results": [],
+              "status": "skipped"
+            }
+          ],
+          "id": "81948111014624d56c83-f68cea0920d27866b68a",
+          "file": "rich-table-view-panel-space.spec.ts",
+          "line": 1,
+          "column": 55
+        },
+        {
+          "title": "TVH11 page editor width360 zoom2",
+          "ok": true,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 30000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "",
+              "projectName": "",
+              "results": [],
+              "status": "skipped"
+            }
+          ],
+          "id": "81948111014624d56c83-34e0bd5131f3be2baa8e",
+          "file": "rich-table-view-panel-space.spec.ts",
+          "line": 1,
+          "column": 55
+        },
+        {
+          "title": "TVH11 page editor width1280 zoom0.5",
+          "ok": true,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 30000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "",
+              "projectName": "",
+              "results": [],
+              "status": "skipped"
+            }
+          ],
+          "id": "81948111014624d56c83-66e7aed4094a221142ca",
+          "file": "rich-table-view-panel-space.spec.ts",
+          "line": 1,
+          "column": 55
+        },
+        {
+          "title": "TVH11 page editor width1280 zoom1",
+          "ok": true,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 30000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "",
+              "projectName": "",
+              "results": [],
+              "status": "skipped"
+            }
+          ],
+          "id": "81948111014624d56c83-52ea7b40303902a928fb",
+          "file": "rich-table-view-panel-space.spec.ts",
+          "line": 1,
+          "column": 55
+        },
+        {
+          "title": "TVH11 page editor width1280 zoom2",
+          "ok": true,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 30000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "",
+              "projectName": "",
+              "results": [],
+              "status": "skipped"
+            }
+          ],
+          "id": "81948111014624d56c83-bdaac71a9b8b871faedf",
+          "file": "rich-table-view-panel-space.spec.ts",
+          "line": 1,
+          "column": 55
+        },
+        {
+          "title": "TVH11 journal reader width360 zoom0.5",
+          "ok": true,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 30000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "",
+              "projectName": "",
+              "results": [],
+              "status": "skipped"
+            }
+          ],
+          "id": "81948111014624d56c83-b0f08b655cfb9da1b499",
+          "file": "rich-table-view-panel-space.spec.ts",
+          "line": 1,
+          "column": 55
+        },
+        {
+          "title": "TVH11 journal reader width360 zoom1",
+          "ok": true,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 30000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "",
+              "projectName": "",
+              "results": [],
+              "status": "skipped"
+            }
+          ],
+          "id": "81948111014624d56c83-d01efaa1d7731dada992",
+          "file": "rich-table-view-panel-space.spec.ts",
+          "line": 1,
+          "column": 55
+        },
+        {
+          "title": "TVH11 journal reader width360 zoom2",
+          "ok": true,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 30000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "",
+              "projectName": "",
+              "results": [],
+              "status": "skipped"
+            }
+          ],
+          "id": "81948111014624d56c83-055db1887ce803dcc4f7",
+          "file": "rich-table-view-panel-space.spec.ts",
+          "line": 1,
+          "column": 55
+        },
+        {
+          "title": "TVH11 journal reader width1280 zoom0.5",
+          "ok": true,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 30000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "",
+              "projectName": "",
+              "results": [],
+              "status": "skipped"
+            }
+          ],
+          "id": "81948111014624d56c83-d28a66aa81cfe4d92ce7",
+          "file": "rich-table-view-panel-space.spec.ts",
+          "line": 1,
+          "column": 55
+        },
+        {
+          "title": "TVH11 journal reader width1280 zoom1",
+          "ok": true,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 30000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "",
+              "projectName": "",
+              "results": [],
+              "status": "skipped"
+            }
+          ],
+          "id": "81948111014624d56c83-d9ac7e39502d073084d2",
+          "file": "rich-table-view-panel-space.spec.ts",
+          "line": 1,
+          "column": 55
+        },
+        {
+          "title": "TVH11 journal reader width1280 zoom2",
+          "ok": true,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 30000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "",
+              "projectName": "",
+              "results": [],
+              "status": "skipped"
+            }
+          ],
+          "id": "81948111014624d56c83-a08234277d0bfc4b2101",
+          "file": "rich-table-view-panel-space.spec.ts",
+          "line": 1,
+          "column": 55
+        },
+        {
+          "title": "TVH11 journal editor width360 zoom0.5",
+          "ok": true,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 30000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "",
+              "projectName": "",
+              "results": [],
+              "status": "skipped"
+            }
+          ],
+          "id": "81948111014624d56c83-19f44cd2a6088b775a4d",
+          "file": "rich-table-view-panel-space.spec.ts",
+          "line": 1,
+          "column": 55
+        },
+        {
+          "title": "TVH11 journal editor width360 zoom1",
+          "ok": true,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 30000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "",
+              "projectName": "",
+              "results": [],
+              "status": "skipped"
+            }
+          ],
+          "id": "81948111014624d56c83-ec7f63f2a2b52209163a",
+          "file": "rich-table-view-panel-space.spec.ts",
+          "line": 1,
+          "column": 55
+        },
+        {
+          "title": "TVH11 journal editor width360 zoom2",
+          "ok": true,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 30000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "",
+              "projectName": "",
+              "results": [],
+              "status": "skipped"
+            }
+          ],
+          "id": "81948111014624d56c83-4307bb1e8b82873e17fa",
+          "file": "rich-table-view-panel-space.spec.ts",
+          "line": 1,
+          "column": 55
+        },
+        {
+          "title": "TVH11 journal editor width1280 zoom0.5",
+          "ok": true,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 30000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "",
+              "projectName": "",
+              "results": [],
+              "status": "skipped"
+            }
+          ],
+          "id": "81948111014624d56c83-6424e25533919079c498",
+          "file": "rich-table-view-panel-space.spec.ts",
+          "line": 1,
+          "column": 55
+        },
+        {
+          "title": "TVH11 journal editor width1280 zoom1",
+          "ok": true,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 30000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "",
+              "projectName": "",
+              "results": [],
+              "status": "skipped"
+            }
+          ],
+          "id": "81948111014624d56c83-e875cba1ede60f75dc7f",
+          "file": "rich-table-view-panel-space.spec.ts",
+          "line": 1,
+          "column": 55
+        },
+        {
+          "title": "TVH11 journal editor width1280 zoom2",
+          "ok": true,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 30000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "",
+              "projectName": "",
+              "results": [],
+              "status": "skipped"
+            }
+          ],
+          "id": "81948111014624d56c83-bb845146c78da62e7c17",
+          "file": "rich-table-view-panel-space.spec.ts",
+          "line": 1,
+          "column": 55
+        },
+        {
+          "title": "TVH11 event reader width360 zoom0.5",
+          "ok": true,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 30000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "",
+              "projectName": "",
+              "results": [],
+              "status": "skipped"
+            }
+          ],
+          "id": "81948111014624d56c83-7f648a0042d8edca17c0",
+          "file": "rich-table-view-panel-space.spec.ts",
+          "line": 1,
+          "column": 55
+        },
+        {
+          "title": "TVH11 event reader width360 zoom1",
+          "ok": true,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 30000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "",
+              "projectName": "",
+              "results": [],
+              "status": "skipped"
+            }
+          ],
+          "id": "81948111014624d56c83-0178ba1f862a46d825a4",
+          "file": "rich-table-view-panel-space.spec.ts",
+          "line": 1,
+          "column": 55
+        },
+        {
+          "title": "TVH11 event reader width360 zoom2",
+          "ok": true,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 30000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "",
+              "projectName": "",
+              "results": [],
+              "status": "skipped"
+            }
+          ],
+          "id": "81948111014624d56c83-5861bb4794c0b37481f3",
+          "file": "rich-table-view-panel-space.spec.ts",
+          "line": 1,
+          "column": 55
+        },
+        {
+          "title": "TVH11 event reader width1280 zoom0.5",
+          "ok": true,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 30000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "",
+              "projectName": "",
+              "results": [],
+              "status": "skipped"
+            }
+          ],
+          "id": "81948111014624d56c83-1052a06c5c25d7c67165",
+          "file": "rich-table-view-panel-space.spec.ts",
+          "line": 1,
+          "column": 55
+        },
+        {
+          "title": "TVH11 event reader width1280 zoom1",
+          "ok": true,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 30000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "",
+              "projectName": "",
+              "results": [],
+              "status": "skipped"
+            }
+          ],
+          "id": "81948111014624d56c83-90ac468738146d1d016c",
+          "file": "rich-table-view-panel-space.spec.ts",
+          "line": 1,
+          "column": 55
+        },
+        {
+          "title": "TVH11 event reader width1280 zoom2",
+          "ok": true,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 30000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "",
+              "projectName": "",
+              "results": [],
+              "status": "skipped"
+            }
+          ],
+          "id": "81948111014624d56c83-a35904976a93c48fabb4",
+          "file": "rich-table-view-panel-space.spec.ts",
+          "line": 1,
+          "column": 55
+        },
+        {
+          "title": "TVH11 event editor width360 zoom0.5",
+          "ok": true,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 30000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "",
+              "projectName": "",
+              "results": [],
+              "status": "skipped"
+            }
+          ],
+          "id": "81948111014624d56c83-f2a52151d7af3ab667aa",
+          "file": "rich-table-view-panel-space.spec.ts",
+          "line": 1,
+          "column": 55
+        },
+        {
+          "title": "TVH11 event editor width360 zoom1",
+          "ok": true,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 30000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "",
+              "projectName": "",
+              "results": [],
+              "status": "skipped"
+            }
+          ],
+          "id": "81948111014624d56c83-df7066802ab87dc731d0",
+          "file": "rich-table-view-panel-space.spec.ts",
+          "line": 1,
+          "column": 55
+        },
+        {
+          "title": "TVH11 event editor width360 zoom2",
+          "ok": true,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 30000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "",
+              "projectName": "",
+              "results": [],
+              "status": "skipped"
+            }
+          ],
+          "id": "81948111014624d56c83-5aaf33c7fce997ad65fe",
+          "file": "rich-table-view-panel-space.spec.ts",
+          "line": 1,
+          "column": 55
+        },
+        {
+          "title": "TVH11 event editor width1280 zoom0.5",
+          "ok": true,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 30000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "",
+              "projectName": "",
+              "results": [],
+              "status": "skipped"
+            }
+          ],
+          "id": "81948111014624d56c83-188d4550afa841097380",
+          "file": "rich-table-view-panel-space.spec.ts",
+          "line": 1,
+          "column": 55
+        },
+        {
+          "title": "TVH11 event editor width1280 zoom1",
+          "ok": true,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 30000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "",
+              "projectName": "",
+              "results": [],
+              "status": "skipped"
+            }
+          ],
+          "id": "81948111014624d56c83-7473d130c6a5102a0cc5",
+          "file": "rich-table-view-panel-space.spec.ts",
+          "line": 1,
+          "column": 55
+        },
+        {
+          "title": "TVH11 event editor width1280 zoom2",
+          "ok": true,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 30000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "",
+              "projectName": "",
+              "results": [],
+              "status": "skipped"
+            }
+          ],
+          "id": "81948111014624d56c83-69893b351545441850dc",
+          "file": "rich-table-view-panel-space.spec.ts",
+          "line": 1,
+          "column": 55
+        },
+        {
+          "title": "TVH12 tiny window exposes a useful form and reachable table",
+          "ok": true,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 30000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "",
+              "projectName": "",
+              "results": [],
+              "status": "skipped"
+            }
+          ],
+          "id": "81948111014624d56c83-c6b66ac3b47b16fa7b0b",
+          "file": "rich-table-view-panel-space.spec.ts",
+          "line": 1,
+          "column": 55
+        },
+        {
+          "title": "TVH11 journal reader fixed restores preferred height",
+          "ok": true,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 30000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "",
+              "projectName": "",
+              "results": [],
+              "status": "skipped"
+            }
+          ],
+          "id": "81948111014624d56c83-21cd54076acfc9fcfeb7",
+          "file": "rich-table-view-panel-space.spec.ts",
+          "line": 1,
+          "column": 55
+        },
+        {
+          "title": "TVH11 journal reader full restores preferred height",
+          "ok": true,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 30000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "",
+              "projectName": "",
+              "results": [],
+              "status": "skipped"
+            }
+          ],
+          "id": "81948111014624d56c83-c46508bd949a6fbfd06f",
+          "file": "rich-table-view-panel-space.spec.ts",
+          "line": 1,
+          "column": 55
+        },
+        {
+          "title": "TVH11 journal editor fixed restores preferred height",
+          "ok": true,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 30000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "",
+              "projectName": "",
+              "results": [],
+              "status": "skipped"
+            }
+          ],
+          "id": "81948111014624d56c83-209df0f2ae92338cf250",
+          "file": "rich-table-view-panel-space.spec.ts",
+          "line": 1,
+          "column": 55
+        },
+        {
+          "title": "TVH11 journal editor full restores preferred height",
+          "ok": true,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 30000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "",
+              "projectName": "",
+              "results": [],
+              "status": "skipped"
+            }
+          ],
+          "id": "81948111014624d56c83-815f0327264c348159d3",
+          "file": "rich-table-view-panel-space.spec.ts",
+          "line": 1,
+          "column": 55
+        }
+      ]
+    }
+  ],
+  "errors": [
+    {
+      "message": "\u001b[31mTesting stopped early after 1 maximum allowed failures.\u001b[39m"
+    }
+  ],
+  "stats": {
+    "startTime": "2026-12-17T21:45:06.418Z",
+    "duration": 10318.856,
+    "expected": 1,
+    "skipped": 50,
+    "unexpected": 1,
+    "flaky": 0
+  }
+}

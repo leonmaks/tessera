@@ -1,0 +1,292 @@
+(!) Your Vite config uses features that are unsupported by `configLoader: 'native'`, which is planned to become the default in a future major version of Vite:
+  - import "./scripts/editor-host" without a file extension (../../vite.config.ts:3:28). Add the file extension
+Set `VITE_CONFIG_NATIVE_IGNORE_WARNING=true` to suppress this warning.
+{
+  "config": {
+    "argv": [
+      "E:\\Program Files\\nodejs\\node.exe",
+      "E:\\dev\\codex\\tessera_2\\node_modules\\@playwright\\test\\cli.js",
+      "test",
+      "tests/e2e/rich-block-tables.spec.ts",
+      "--grep",
+      "RBT17|RBT25|RBT26|RBT27",
+      "--retries=0",
+      "--reporter=json"
+    ],
+    "configFile": "E:\\dev\\codex\\tessera_2\\playwright.config.ts",
+    "rootDir": "E:/dev/codex/tessera_2/tests/e2e",
+    "failOnFlakyTests": false,
+    "forbidOnly": false,
+    "fullyParallel": false,
+    "globalSetup": "E:\\dev\\codex\\tessera_2\\tests\\e2e\\global-setup.ts",
+    "globalTeardown": null,
+    "globalTimeout": 0,
+    "grep": {},
+    "grepInvert": null,
+    "maxFailures": 0,
+    "metadata": {
+      "actualWorkers": 1
+    },
+    "preserveOutput": "always",
+    "projects": [
+      {
+        "outputDir": "E:/dev/codex/tessera_2/test-results",
+        "repeatEach": 1,
+        "retries": 0,
+        "metadata": {
+          "actualWorkers": 1
+        },
+        "id": "",
+        "name": "",
+        "testDir": "E:/dev/codex/tessera_2/tests/e2e",
+        "testIgnore": [],
+        "testMatch": [
+          "**/*.@(spec|test).?(c|m)[jt]s?(x)"
+        ],
+        "timeout": 30000
+      }
+    ],
+    "quiet": false,
+    "reporter": [
+      [
+        "json"
+      ]
+    ],
+    "reportSlowTests": {
+      "max": 5,
+      "threshold": 300000
+    },
+    "shard": null,
+    "tags": [],
+    "updateSnapshots": "missing",
+    "updateSourceMethod": "patch",
+    "version": "1.63.0",
+    "workers": 1,
+    "webServer": null
+  },
+  "suites": [
+    {
+      "title": "rich-block-tables.spec.ts",
+      "file": "rich-block-tables.spec.ts",
+      "column": 0,
+      "line": 0,
+      "specs": [
+        {
+          "title": "RBT17 pointer width resize commits once and cancellation leaves the document unchanged",
+          "ok": false,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 30000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "",
+              "projectName": "",
+              "results": [
+                {
+                  "workerIndex": 0,
+                  "parallelIndex": 0,
+                  "status": "failed",
+                  "duration": 7365,
+                  "error": {
+                    "message": "Error: \u001b[2mexpect(\u001b[22m\u001b[31mlocator\u001b[39m\u001b[2m).\u001b[22mtoHaveValue\u001b[2m(\u001b[22m\u001b[32mexpected\u001b[39m\u001b[2m)\u001b[22m failed\n\nLocator: locator('[data-testid=block-row][data-uuid=\"3b2b0e4b-ff1b-4cdc-85a5-b4b6b515dfc4\"]').getByRole('spinbutton', { name: 'Ширина столбца', exact: true })\nExpected: \u001b[32m\"\"\u001b[39m\nTimeout: 5000ms\nError: element(s) not found\n\nCall log:\n\u001b[2m  - Expect \"toHaveValue\" locator('[data-testid=block-row][data-uuid=\"3b2b0e4b-ff1b-4cdc-85a5-b4b6b515dfc4\"]').getByRole('spinbutton', { name: 'Ширина столбца', exact: true }) with timeout 5000ms\u001b[22m\n\u001b[2m  - waiting for locator('[data-testid=block-row][data-uuid=\"3b2b0e4b-ff1b-4cdc-85a5-b4b6b515dfc4\"]').getByRole('spinbutton', { name: 'Ширина столбца', exact: true })\u001b[22m\n",
+                    "stack": "Error: \u001b[2mexpect(\u001b[22m\u001b[31mlocator\u001b[39m\u001b[2m).\u001b[22mtoHaveValue\u001b[2m(\u001b[22m\u001b[32mexpected\u001b[39m\u001b[2m)\u001b[22m failed\n\nLocator: locator('[data-testid=block-row][data-uuid=\"3b2b0e4b-ff1b-4cdc-85a5-b4b6b515dfc4\"]').getByRole('spinbutton', { name: 'Ширина столбца', exact: true })\nExpected: \u001b[32m\"\"\u001b[39m\nTimeout: 5000ms\nError: element(s) not found\n\nCall log:\n\u001b[2m  - Expect \"toHaveValue\" locator('[data-testid=block-row][data-uuid=\"3b2b0e4b-ff1b-4cdc-85a5-b4b6b515dfc4\"]').getByRole('spinbutton', { name: 'Ширина столбца', exact: true }) with timeout 5000ms\u001b[22m\n\u001b[2m  - waiting for locator('[data-testid=block-row][data-uuid=\"3b2b0e4b-ff1b-4cdc-85a5-b4b6b515dfc4\"]').getByRole('spinbutton', { name: 'Ширина столбца', exact: true })\u001b[22m\n\n    at E:\\dev\\codex\\tessera_2\\tests\\e2e\\rich-block-tables.spec.ts:26:80",
+                    "location": {
+                      "file": "E:\\dev\\codex\\tessera_2\\tests\\e2e\\rich-block-tables.spec.ts",
+                      "column": 80,
+                      "line": 26
+                    },
+                    "snippet": "  24 |  const handle=host.getByRole('separator',{name:'Изменить ширину столбца'});const box=await handle.boundingBox();expect(box).not.toBeNull();\n  25 |  await page.mouse.move(box!.x+box!.width/2,box!.y+box!.height/2);await page.mouse.down();await page.mouse.move(box!.x+80,box!.y);await page.keyboard.press('Escape');await page.mouse.up();\n> 26 |  await expect(host.getByRole('spinbutton',{name:'Ширина столбца',exact:true})).toHaveValue('');\n     |                                                                                ^\n  27 |  const second=await handle.boundingBox();await page.mouse.move(second!.x+second!.width/2,second!.y+second!.height/2);await page.mouse.down();await page.mouse.move(second!.x+100,second!.y);await page.mouse.up();\n  28 |  await expect.poll(async()=>await host.getByRole('spinbutton',{name:'Ширина столбца',exact:true}).inputValue()).toMatch(/^\\d+$/);\n  29 |  await page.keyboard.press('Control+Enter');await expect.poll(async()=>JSON.stringify((await d.snapshot()).blocks.find(b=>b.uuid===id)?.document)).toContain('colwidth');"
+                  },
+                  "errors": [
+                    {
+                      "location": {
+                        "file": "E:\\dev\\codex\\tessera_2\\tests\\e2e\\rich-block-tables.spec.ts",
+                        "column": 80,
+                        "line": 26
+                      },
+                      "message": "Error: \u001b[2mexpect(\u001b[22m\u001b[31mlocator\u001b[39m\u001b[2m).\u001b[22mtoHaveValue\u001b[2m(\u001b[22m\u001b[32mexpected\u001b[39m\u001b[2m)\u001b[22m failed\n\nLocator: locator('[data-testid=block-row][data-uuid=\"3b2b0e4b-ff1b-4cdc-85a5-b4b6b515dfc4\"]').getByRole('spinbutton', { name: 'Ширина столбца', exact: true })\nExpected: \u001b[32m\"\"\u001b[39m\nTimeout: 5000ms\nError: element(s) not found\n\nCall log:\n\u001b[2m  - Expect \"toHaveValue\" locator('[data-testid=block-row][data-uuid=\"3b2b0e4b-ff1b-4cdc-85a5-b4b6b515dfc4\"]').getByRole('spinbutton', { name: 'Ширина столбца', exact: true }) with timeout 5000ms\u001b[22m\n\u001b[2m  - waiting for locator('[data-testid=block-row][data-uuid=\"3b2b0e4b-ff1b-4cdc-85a5-b4b6b515dfc4\"]').getByRole('spinbutton', { name: 'Ширина столбца', exact: true })\u001b[22m\n\n\n  24 |  const handle=host.getByRole('separator',{name:'Изменить ширину столбца'});const box=await handle.boundingBox();expect(box).not.toBeNull();\n  25 |  await page.mouse.move(box!.x+box!.width/2,box!.y+box!.height/2);await page.mouse.down();await page.mouse.move(box!.x+80,box!.y);await page.keyboard.press('Escape');await page.mouse.up();\n> 26 |  await expect(host.getByRole('spinbutton',{name:'Ширина столбца',exact:true})).toHaveValue('');\n     |                                                                                ^\n  27 |  const second=await handle.boundingBox();await page.mouse.move(second!.x+second!.width/2,second!.y+second!.height/2);await page.mouse.down();await page.mouse.move(second!.x+100,second!.y);await page.mouse.up();\n  28 |  await expect.poll(async()=>await host.getByRole('spinbutton',{name:'Ширина столбца',exact:true}).inputValue()).toMatch(/^\\d+$/);\n  29 |  await page.keyboard.press('Control+Enter');await expect.poll(async()=>JSON.stringify((await d.snapshot()).blocks.find(b=>b.uuid===id)?.document)).toContain('colwidth');\n    at E:\\dev\\codex\\tessera_2\\tests\\e2e\\rich-block-tables.spec.ts:26:80"
+                    }
+                  ],
+                  "stdout": [],
+                  "stderr": [],
+                  "retry": 0,
+                  "startTime": "2026-11-12T19:31:02.595Z",
+                  "annotations": [],
+                  "attachments": [
+                    {
+                      "name": "error-context",
+                      "contentType": "text/markdown",
+                      "path": "E:\\dev\\codex\\tessera_2\\test-results\\rich-block-tables-RBT17-po-2cf2a-aves-the-document-unchanged\\error-context.md"
+                    },
+                    {
+                      "name": "trace",
+                      "contentType": "application/zip",
+                      "path": "E:\\dev\\codex\\tessera_2\\test-results\\rich-block-tables-RBT17-po-2cf2a-aves-the-document-unchanged\\trace.zip"
+                    }
+                  ],
+                  "errorLocation": {
+                    "file": "E:\\dev\\codex\\tessera_2\\tests\\e2e\\rich-block-tables.spec.ts",
+                    "column": 80,
+                    "line": 26
+                  }
+                }
+              ],
+              "status": "unexpected"
+            }
+          ],
+          "id": "5c073e01528666e61326-2e2c7312e7a81769d01e",
+          "file": "rich-block-tables.spec.ts",
+          "line": 1,
+          "column": 55
+        },
+        {
+          "title": "RBT25 simple GFM copy reimports as a table with a separator",
+          "ok": false,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 30000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "",
+              "projectName": "",
+              "results": [
+                {
+                  "workerIndex": 1,
+                  "parallelIndex": 0,
+                  "status": "failed",
+                  "duration": 7071,
+                  "error": {
+                    "message": "Error: \u001b[2mexpect(\u001b[22m\u001b[31mlocator\u001b[39m\u001b[2m).\u001b[22mtoHaveCount\u001b[2m(\u001b[22m\u001b[32mexpected\u001b[39m\u001b[2m)\u001b[22m failed\n\nLocator:  locator('[data-testid=block-row][data-uuid=\"01132817-5264-48ee-8e25-7ab5ba9f56c3\"]').locator('[contenteditable=true].rich-block').locator('table')\nExpected: \u001b[32m2\u001b[39m\nReceived: \u001b[31m1\u001b[39m\nTimeout:  5000ms\n\nCall log:\n\u001b[2m  - Expect \"toHaveCount\" locator('[data-testid=block-row][data-uuid=\"01132817-5264-48ee-8e25-7ab5ba9f56c3\"]').locator('[contenteditable=true].rich-block').locator('table') with timeout 5000ms\u001b[22m\n\u001b[2m  - waiting for locator('[data-testid=block-row][data-uuid=\"01132817-5264-48ee-8e25-7ab5ba9f56c3\"]').locator('[contenteditable=true].rich-block').locator('table')\u001b[22m\n\u001b[2m    14 × locator resolved to 1 element\u001b[22m\n\u001b[2m       - unexpected value \"1\"\u001b[22m\n",
+                    "stack": "Error: \u001b[2mexpect(\u001b[22m\u001b[31mlocator\u001b[39m\u001b[2m).\u001b[22mtoHaveCount\u001b[2m(\u001b[22m\u001b[32mexpected\u001b[39m\u001b[2m)\u001b[22m failed\n\nLocator:  locator('[data-testid=block-row][data-uuid=\"01132817-5264-48ee-8e25-7ab5ba9f56c3\"]').locator('[contenteditable=true].rich-block').locator('table')\nExpected: \u001b[32m2\u001b[39m\nReceived: \u001b[31m1\u001b[39m\nTimeout:  5000ms\n\nCall log:\n\u001b[2m  - Expect \"toHaveCount\" locator('[data-testid=block-row][data-uuid=\"01132817-5264-48ee-8e25-7ab5ba9f56c3\"]').locator('[contenteditable=true].rich-block').locator('table') with timeout 5000ms\u001b[22m\n\u001b[2m  - waiting for locator('[data-testid=block-row][data-uuid=\"01132817-5264-48ee-8e25-7ab5ba9f56c3\"]').locator('[contenteditable=true].rich-block').locator('table')\u001b[22m\n\u001b[2m    14 × locator resolved to 1 element\u001b[22m\n\u001b[2m       - unexpected value \"1\"\u001b[22m\n\n    at E:\\dev\\codex\\tessera_2\\tests\\e2e\\rich-block-tables.spec.ts:34:226",
+                    "location": {
+                      "file": "E:\\dev\\codex\\tessera_2\\tests\\e2e\\rich-block-tables.spec.ts",
+                      "column": 226,
+                      "line": 34
+                    },
+                    "snippet": "  32 | test('RBT25 simple GFM copy reimports as a table with a separator',async({page})=>{\n  33 |  const input=createRichTable({rows:2,columns:2,headers:'top'});const{editor}=await seed(page,documentOf([paragraph('Intro'),input,paragraph('Tail')]));await editor.locator('th p').first().click();\n> 34 |  const copied=await copy(editor,true);expect(copied.text).toContain('| --- | --- |');expect(copied.html).toBe('');await editor.locator('p').last().click();await paste(editor,copied.text);await expect(editor.locator('table')).toHaveCount(2);\n     |                                                                                                                                                                                                                                  ^\n  35 | });\n  36 | test('RBT26 RBT30 RBT31 HTML profile round-trips matrix headings lists typography and column widths',async({page})=>{\n  37 |  const original=parseRichDocument(documentOf([{type:'table',attrs:{tesseraHeaderRows:true,tesseraHeaderColumns:true},content:[{type:'tableHeaderRow',content:[{type:'tableCell',attrs:{colwidth:[140]},content:[paragraph('Key')]},{type:'tableCell',content:[paragraph('Value')]}]},{type:'tableRow',content:[{type:'tableCell',attrs:{header:true,colwidth:[140]},content:[paragraph('Label')]},{type:'tableCell',content:[{type:'orderedList',attrs:{start:3},content:[{type:'listItem',content:[{type:'paragraph',attrs:{style:{fontFamily:'Georgia',fontSizeOverride:22}},content:[{type:'text',text:'Rich',marks:[{type:'foreground',attrs:{color:'#123456'}},{type:'bold'}]}]}]}]},{type:'heading',attrs:{style:{fontSize:20}},content:[{type:'text',text:'Heading'}]}]}]}]}]));"
+                  },
+                  "errors": [
+                    {
+                      "location": {
+                        "file": "E:\\dev\\codex\\tessera_2\\tests\\e2e\\rich-block-tables.spec.ts",
+                        "column": 226,
+                        "line": 34
+                      },
+                      "message": "Error: \u001b[2mexpect(\u001b[22m\u001b[31mlocator\u001b[39m\u001b[2m).\u001b[22mtoHaveCount\u001b[2m(\u001b[22m\u001b[32mexpected\u001b[39m\u001b[2m)\u001b[22m failed\n\nLocator:  locator('[data-testid=block-row][data-uuid=\"01132817-5264-48ee-8e25-7ab5ba9f56c3\"]').locator('[contenteditable=true].rich-block').locator('table')\nExpected: \u001b[32m2\u001b[39m\nReceived: \u001b[31m1\u001b[39m\nTimeout:  5000ms\n\nCall log:\n\u001b[2m  - Expect \"toHaveCount\" locator('[data-testid=block-row][data-uuid=\"01132817-5264-48ee-8e25-7ab5ba9f56c3\"]').locator('[contenteditable=true].rich-block').locator('table') with timeout 5000ms\u001b[22m\n\u001b[2m  - waiting for locator('[data-testid=block-row][data-uuid=\"01132817-5264-48ee-8e25-7ab5ba9f56c3\"]').locator('[contenteditable=true].rich-block').locator('table')\u001b[22m\n\u001b[2m    14 × locator resolved to 1 element\u001b[22m\n\u001b[2m       - unexpected value \"1\"\u001b[22m\n\n\n  32 | test('RBT25 simple GFM copy reimports as a table with a separator',async({page})=>{\n  33 |  const input=createRichTable({rows:2,columns:2,headers:'top'});const{editor}=await seed(page,documentOf([paragraph('Intro'),input,paragraph('Tail')]));await editor.locator('th p').first().click();\n> 34 |  const copied=await copy(editor,true);expect(copied.text).toContain('| --- | --- |');expect(copied.html).toBe('');await editor.locator('p').last().click();await paste(editor,copied.text);await expect(editor.locator('table')).toHaveCount(2);\n     |                                                                                                                                                                                                                                  ^\n  35 | });\n  36 | test('RBT26 RBT30 RBT31 HTML profile round-trips matrix headings lists typography and column widths',async({page})=>{\n  37 |  const original=parseRichDocument(documentOf([{type:'table',attrs:{tesseraHeaderRows:true,tesseraHeaderColumns:true},content:[{type:'tableHeaderRow',content:[{type:'tableCell',attrs:{colwidth:[140]},content:[paragraph('Key')]},{type:'tableCell',content:[paragraph('Value')]}]},{type:'tableRow',content:[{type:'tableCell',attrs:{header:true,colwidth:[140]},content:[paragraph('Label')]},{type:'tableCell',content:[{type:'orderedList',attrs:{start:3},content:[{type:'listItem',content:[{type:'paragraph',attrs:{style:{fontFamily:'Georgia',fontSizeOverride:22}},content:[{type:'text',text:'Rich',marks:[{type:'foreground',attrs:{color:'#123456'}},{type:'bold'}]}]}]}]},{type:'heading',attrs:{style:{fontSize:20}},content:[{type:'text',text:'Heading'}]}]}]}]}]));\n    at E:\\dev\\codex\\tessera_2\\tests\\e2e\\rich-block-tables.spec.ts:34:226"
+                    }
+                  ],
+                  "stdout": [],
+                  "stderr": [],
+                  "retry": 0,
+                  "startTime": "2026-11-12T19:31:11.266Z",
+                  "annotations": [],
+                  "attachments": [
+                    {
+                      "name": "error-context",
+                      "contentType": "text/markdown",
+                      "path": "E:\\dev\\codex\\tessera_2\\test-results\\rich-block-tables-RBT25-si-7e7bf-as-a-table-with-a-separator\\error-context.md"
+                    },
+                    {
+                      "name": "trace",
+                      "contentType": "application/zip",
+                      "path": "E:\\dev\\codex\\tessera_2\\test-results\\rich-block-tables-RBT25-si-7e7bf-as-a-table-with-a-separator\\trace.zip"
+                    }
+                  ],
+                  "errorLocation": {
+                    "file": "E:\\dev\\codex\\tessera_2\\tests\\e2e\\rich-block-tables.spec.ts",
+                    "column": 226,
+                    "line": 34
+                  }
+                }
+              ],
+              "status": "unexpected"
+            }
+          ],
+          "id": "5c073e01528666e61326-7f987e9cfedd8d75de5e",
+          "file": "rich-block-tables.spec.ts",
+          "line": 1,
+          "column": 55
+        },
+        {
+          "title": "RBT26 RBT30 RBT31 HTML profile round-trips matrix headings lists typography and column widths",
+          "ok": true,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 30000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "",
+              "projectName": "",
+              "results": [
+                {
+                  "workerIndex": 2,
+                  "parallelIndex": 0,
+                  "status": "passed",
+                  "duration": 2239,
+                  "errors": [],
+                  "stdout": [],
+                  "stderr": [],
+                  "retry": 0,
+                  "startTime": "2026-11-12T19:31:19.657Z",
+                  "annotations": [],
+                  "attachments": []
+                }
+              ],
+              "status": "expected"
+            }
+          ],
+          "id": "5c073e01528666e61326-6a9db4858cb20f149581",
+          "file": "rich-block-tables.spec.ts",
+          "line": 1,
+          "column": 55
+        },
+        {
+          "title": "RBT27 unsupported export produces an explicit loss report and keeps the draft",
+          "ok": true,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 30000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "",
+              "projectName": "",
+              "results": [
+                {
+                  "workerIndex": 2,
+                  "parallelIndex": 0,
+                  "status": "passed",
+                  "duration": 1597,
+                  "errors": [],
+                  "stdout": [],
+                  "stderr": [],
+                  "retry": 0,
+                  "startTime": "2026-11-12T19:31:22.177Z",
+                  "annotations": [],
+                  "attachments": []
+                }
+              ],
+              "status": "expected"
+            }
+          ],
+          "id": "5c073e01528666e61326-7e2c49f414a6ee3d88ca",
+          "file": "rich-block-tables.spec.ts",
+          "line": 1,
+          "column": 55
+        }
+      ]
+    }
+  ],
+  "errors": [],
+  "stats": {
+    "startTime": "2026-11-12T19:31:00.846Z",
+    "duration": 23195.617000000002,
+    "expected": 2,
+    "skipped": 0,
+    "unexpected": 2,
+    "flaky": 0
+  }
+}

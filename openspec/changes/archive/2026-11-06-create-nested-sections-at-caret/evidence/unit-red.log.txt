@@ -1,0 +1,147 @@
+$ node --require ./scripts/windows-user-info-shim.cjs ./node_modules/vitest/vitest.mjs run packages/editor-ui/src/rich-section-insertion.test.ts --maxWorkers=1
+
+ RUN  v5.0.4 E:/dev/codex/tessera_2
+
+ ❯ packages/editor-ui/src/rich-section-insertion.test.ts (12 tests | 11 failed) 93ms
+   × RES19-01 enables the current paragraph body at depth1 25ms
+   × RES19-01 enables the current paragraph body at depth2 5ms
+   × RES19-01 enables the current paragraph body at depth3 4ms
+   × RES19-01 splits a marked heading at the caret with one transaction and an unstyled new title 6ms
+   × RES19-02 boundary 0 of "AlphaBeta" retains one right continuation 6ms
+   × RES19-02 boundary 9 of "AlphaBeta" retains one right continuation 3ms
+   × RES19-02 boundary 0 of "" retains one right continuation 3ms
+   × RES19-02 retains hard breaks and differently marked fragments at an empty visual line 3ms
+   × RES19-03 local disclosure opens the new child without persisting an open value 4ms
+   × RES19-04 immediate undo restores the exact original document and selection 4ms
+   × RES19-01 RES19-02 200 arbitrary split positions preserve text marks attrs ancestors and siblings 22ms
+
+⎯⎯⎯⎯⎯⎯ Failed Tests 11 ⎯⎯⎯⎯⎯⎯⎯
+
+ FAIL  packages/editor-ui/src/rich-section-insertion.test.ts > RES19-01 enables the current paragraph body at depth1
+ FAIL  packages/editor-ui/src/rich-section-insertion.test.ts > RES19-01 enables the current paragraph body at depth2
+ FAIL  packages/editor-ui/src/rich-section-insertion.test.ts > RES19-01 enables the current paragraph body at depth3
+AssertionError: expected 'Вставка доступна после абзаца верхнег…' to be '' // Object.is equality
+
+- Expected
++ Received
+
++ Вставка доступна после абзаца верхнего уровня
+
+ ❯ packages/editor-ui/src/rich-section-insertion.test.ts:14:138
+
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/11]⎯
+
+ FAIL  packages/editor-ui/src/rich-section-insertion.test.ts > RES19-01 splits a marked heading at the caret with one transaction and an unstyled new title
+AssertionError: expected false to be true // Object.is equality
+
+- Expected
++ Received
+
+- true
++ false
+
+ ❯ packages/editor-ui/src/rich-section-insertion.test.ts:15:324
+
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[2/11]⎯
+
+ FAIL  packages/editor-ui/src/rich-section-insertion.test.ts > RES19-02 boundary 0 of "AlphaBeta" retains one right continuation
+ FAIL  packages/editor-ui/src/rich-section-insertion.test.ts > RES19-02 boundary 9 of "AlphaBeta" retains one right continuation
+ FAIL  packages/editor-ui/src/rich-section-insertion.test.ts > RES19-02 boundary 0 of "" retains one right continuation
+AssertionError: expected false to be true // Object.is equality
+
+- Expected
++ Received
+
+- true
++ false
+
+ ❯ packages/editor-ui/src/rich-section-insertion.test.ts:16:336
+
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[3/11]⎯
+
+ FAIL  packages/editor-ui/src/rich-section-insertion.test.ts > RES19-02 retains hard breaks and differently marked fragments at an empty visual line
+AssertionError: expected false to be true // Object.is equality
+
+- Expected
++ Received
+
+- true
++ false
+
+ ❯ packages/editor-ui/src/rich-section-insertion.test.ts:17:229
+
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[4/11]⎯
+
+ FAIL  packages/editor-ui/src/rich-section-insertion.test.ts > RES19-03 local disclosure opens the new child without persisting an open value
+AssertionError: expected false to be true // Object.is equality
+
+- Expected
++ Received
+
+- true
++ false
+
+ ❯ packages/editor-ui/src/rich-section-insertion.test.ts:19:377
+
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[5/11]⎯
+
+ FAIL  packages/editor-ui/src/rich-section-insertion.test.ts > RES19-04 immediate undo restores the exact original document and selection
+AssertionError: expected false to be true // Object.is equality
+
+- Expected
++ Received
+
+- true
++ false
+
+ ❯ packages/editor-ui/src/rich-section-insertion.test.ts:20:231
+
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[6/11]⎯
+
+ FAIL  packages/editor-ui/src/rich-section-insertion.test.ts > RES19-01 RES19-02 200 arbitrary split positions preserve text marks attrs ancestors and siblings
+Error: Property failed after 1 tests
+{ seed: 20261106, path: "0:0:0:0:0", endOnFailure: true }
+Counterexample: ["",1,0,false]
+Shrunk 4 time(s)
+
+Hint: Enable verbose mode in order to have the list of all failing values encountered during the run
+ ❯ buildError node_modules/.pnpm/fast-check@4.10.2/node_modules/fast-check/lib/fast-check.js:2469:16
+ ❯ throwIfFailed node_modules/.pnpm/fast-check@4.10.2/node_modules/fast-check/lib/fast-check.js:2476:8
+ ❯ reportRunDetails node_modules/.pnpm/fast-check@4.10.2/node_modules/fast-check/lib/fast-check.js:2492:14
+ ❯ Module.assert node_modules/.pnpm/fast-check@4.10.2/node_modules/fast-check/lib/fast-check.js:2662:7
+ ❯ packages/editor-ui/src/rich-section-insertion.test.ts:21:111
+
+
+Caused by: AssertionError: expected false to be true // Object.is equality
+
+- Expected
++ Received
+
+- true
++ false
+
+ ❯ packages/editor-ui/src/rich-section-insertion.test.ts:21:389
+ ❯ Property.predicate node_modules/.pnpm/fast-check@4.10.2/node_modules/fast-check/lib/fast-check.js:1355:99
+ ❯ Property.run node_modules/.pnpm/fast-check@4.10.2/node_modules/fast-check/lib/fast-check.js:1324:24
+ ❯ propertyExecution node_modules/.pnpm/fast-check@4.10.2/node_modules/fast-check/lib/fast-check.js:2549:23
+ ❯ run node_modules/.pnpm/fast-check@4.10.2/node_modules/fast-check/lib/fast-check.js:2639:91
+ ❯ runIt node_modules/.pnpm/fast-check@4.10.2/node_modules/fast-check/lib/fast-check.js:2542:15
+ ❯ check node_modules/.pnpm/fast-check@4.10.2/node_modules/fast-check/lib/fast-check.js:2655:14
+ ❯ Module.assert node_modules/.pnpm/fast-check@4.10.2/node_modules/fast-check/lib/fast-check.js:2660:14
+ ❯ packages/editor-ui/src/rich-section-insertion.test.ts:21:111
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[7/11]⎯
+
+
+ Test Files  1 failed (1)
+      Tests  11 failed | 1 passed (12)
+   Start at  01:03:15
+   Duration  1.33s (import 74%, transform 15%, tests 10%, worker 1%)
+
+[ELIFECYCLE] Test failed. See above for more details.

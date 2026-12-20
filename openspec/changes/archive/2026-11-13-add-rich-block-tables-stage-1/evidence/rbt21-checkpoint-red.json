@@ -1,0 +1,642 @@
+$ node --require ./scripts/windows-user-info-shim.cjs ./node_modules/@playwright/test/cli.js test tests/e2e/rich-block-tables.spec.ts --grep 'isolates preceding unsaved typing' --retries=0 --reporter=json --output=openspec/changes/add-rich-block-tables-stage-1/evidence/rbt21-checkpoint-red-traces
+(!) Your Vite config uses features that are unsupported by `configLoader: 'native'`, which is planned to become the default in a future major version of Vite:
+  - import "./scripts/editor-host" without a file extension (../../vite.config.ts:3:28). Add the file extension
+Set `VITE_CONFIG_NATIVE_IGNORE_WARNING=true` to suppress this warning.
+01:23:16 [vite] (client) Re-optimizing dependencies because vite config has changed
+{
+  "config": {
+    "argv": [
+      "E:\\Program Files\\nodejs\\node.exe",
+      "E:\\dev\\codex\\tessera_2\\node_modules\\@playwright\\test\\cli.js",
+      "test",
+      "tests/e2e/rich-block-tables.spec.ts",
+      "--grep",
+      "isolates preceding unsaved typing",
+      "--retries=0",
+      "--reporter=json",
+      "--output=openspec/changes/add-rich-block-tables-stage-1/evidence/rbt21-checkpoint-red-traces"
+    ],
+    "configFile": "E:\\dev\\codex\\tessera_2\\playwright.config.ts",
+    "rootDir": "E:/dev/codex/tessera_2/tests/e2e",
+    "failOnFlakyTests": false,
+    "forbidOnly": false,
+    "fullyParallel": false,
+    "globalSetup": "E:\\dev\\codex\\tessera_2\\tests\\e2e\\global-setup.ts",
+    "globalTeardown": null,
+    "globalTimeout": 0,
+    "grep": {},
+    "grepInvert": null,
+    "maxFailures": 0,
+    "metadata": {
+      "actualWorkers": 1
+    },
+    "preserveOutput": "always",
+    "projects": [
+      {
+        "outputDir": "E:/dev/codex/tessera_2/openspec/changes/add-rich-block-tables-stage-1/evidence/rbt21-checkpoint-red-traces",
+        "repeatEach": 1,
+        "retries": 0,
+        "metadata": {
+          "actualWorkers": 1
+        },
+        "id": "",
+        "name": "",
+        "testDir": "E:/dev/codex/tessera_2/tests/e2e",
+        "testIgnore": [],
+        "testMatch": [
+          "**/*.@(spec|test).?(c|m)[jt]s?(x)"
+        ],
+        "timeout": 30000
+      }
+    ],
+    "quiet": false,
+    "reporter": [
+      [
+        "json"
+      ]
+    ],
+    "reportSlowTests": {
+      "max": 5,
+      "threshold": 300000
+    },
+    "shard": null,
+    "tags": [],
+    "updateSnapshots": "missing",
+    "updateSourceMethod": "patch",
+    "version": "1.63.0",
+    "workers": 1,
+    "webServer": null
+  },
+  "suites": [
+    {
+      "title": "rich-block-tables.spec.ts",
+      "file": "rich-block-tables.spec.ts",
+      "column": 0,
+      "line": 0,
+      "specs": [
+        {
+          "title": "RBT21 saved paste isolates preceding unsaved typing",
+          "ok": false,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 30000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "",
+              "projectName": "",
+              "results": [
+                {
+                  "workerIndex": 0,
+                  "parallelIndex": 0,
+                  "status": "failed",
+                  "duration": 3102,
+                  "error": {
+                    "message": "Error: \u001b[2mexpect(\u001b[22m\u001b[31mreceived\u001b[39m\u001b[2m).\u001b[22mtoBe\u001b[2m(\u001b[22m\u001b[32mexpected\u001b[39m\u001b[2m) // Object.is equality\u001b[22m\n\nExpected: \u001b[32m6\u001b[39m\nReceived: \u001b[31m5\u001b[39m",
+                    "stack": "Error: \u001b[2mexpect(\u001b[22m\u001b[31mreceived\u001b[39m\u001b[2m).\u001b[22mtoBe\u001b[2m(\u001b[22m\u001b[32mexpected\u001b[39m\u001b[2m) // Object.is equality\u001b[22m\n\nExpected: \u001b[32m6\u001b[39m\nReceived: \u001b[31m5\u001b[39m\n    at E:\\dev\\codex\\tessera_2\\tests\\e2e\\rich-block-tables.spec.ts:326:99",
+                    "location": {
+                      "file": "E:\\dev\\codex\\tessera_2\\tests\\e2e\\rich-block-tables.spec.ts",
+                      "column": 99,
+                      "line": 326
+                    },
+                    "snippet": "  324 |   else{await menu(page);await host.getByRole('button',{name:'Выделить ячейку',exact:true}).click();if(route==='native-delete')await editor.press('Backspace');else if(route==='clear')await host.getByRole('button',{name:'Очистить ячейки',exact:true}).click();else await editor.evaluate(element=>element.dispatchEvent(new ClipboardEvent('cut',{clipboardData:new DataTransfer(),bubbles:true,cancelable:true})));}\n  325 |  }\n> 326 |  await editor.press('Control+Enter');await awaitSaved(page);expect((await d.snapshot()).revision).toBe(before.revision+2);\n      |                                                                                                   ^\n  327 |  await page.getByRole('button',{name:'↶ Отменить',exact:true}).click();await awaitSaved(page);\n  328 |  const expected=parseRichDocument(documentOf([paragraph('IntroX'),table(1,1),paragraph('Tail')]));await expect.poll(async()=>semantics((await d.snapshot()).blocks.find(block=>block.uuid===id)?.document)).toEqual(semantics(expected));\n  329 | });"
+                  },
+                  "errors": [
+                    {
+                      "location": {
+                        "file": "E:\\dev\\codex\\tessera_2\\tests\\e2e\\rich-block-tables.spec.ts",
+                        "column": 99,
+                        "line": 326
+                      },
+                      "message": "Error: \u001b[2mexpect(\u001b[22m\u001b[31mreceived\u001b[39m\u001b[2m).\u001b[22mtoBe\u001b[2m(\u001b[22m\u001b[32mexpected\u001b[39m\u001b[2m) // Object.is equality\u001b[22m\n\nExpected: \u001b[32m6\u001b[39m\nReceived: \u001b[31m5\u001b[39m\n\n  324 |   else{await menu(page);await host.getByRole('button',{name:'Выделить ячейку',exact:true}).click();if(route==='native-delete')await editor.press('Backspace');else if(route==='clear')await host.getByRole('button',{name:'Очистить ячейки',exact:true}).click();else await editor.evaluate(element=>element.dispatchEvent(new ClipboardEvent('cut',{clipboardData:new DataTransfer(),bubbles:true,cancelable:true})));}\n  325 |  }\n> 326 |  await editor.press('Control+Enter');await awaitSaved(page);expect((await d.snapshot()).revision).toBe(before.revision+2);\n      |                                                                                                   ^\n  327 |  await page.getByRole('button',{name:'↶ Отменить',exact:true}).click();await awaitSaved(page);\n  328 |  const expected=parseRichDocument(documentOf([paragraph('IntroX'),table(1,1),paragraph('Tail')]));await expect.poll(async()=>semantics((await d.snapshot()).blocks.find(block=>block.uuid===id)?.document)).toEqual(semantics(expected));\n  329 | });\n    at E:\\dev\\codex\\tessera_2\\tests\\e2e\\rich-block-tables.spec.ts:326:99"
+                    }
+                  ],
+                  "stdout": [],
+                  "stderr": [],
+                  "retry": 0,
+                  "startTime": "2026-11-12T22:23:17.525Z",
+                  "annotations": [],
+                  "attachments": [
+                    {
+                      "name": "error-context",
+                      "contentType": "text/markdown",
+                      "path": "E:\\dev\\codex\\tessera_2\\openspec\\changes\\add-rich-block-tables-stage-1\\evidence\\rbt21-checkpoint-red-traces\\rich-block-tables-RBT21-sa-8da9c-es-preceding-unsaved-typing\\error-context.md"
+                    },
+                    {
+                      "name": "trace",
+                      "contentType": "application/zip",
+                      "path": "E:\\dev\\codex\\tessera_2\\openspec\\changes\\add-rich-block-tables-stage-1\\evidence\\rbt21-checkpoint-red-traces\\rich-block-tables-RBT21-sa-8da9c-es-preceding-unsaved-typing\\trace.zip"
+                    }
+                  ],
+                  "errorLocation": {
+                    "file": "E:\\dev\\codex\\tessera_2\\tests\\e2e\\rich-block-tables.spec.ts",
+                    "column": 99,
+                    "line": 326
+                  }
+                }
+              ],
+              "status": "unexpected"
+            }
+          ],
+          "id": "5c073e01528666e61326-e6465c8e1cd23d58504b",
+          "file": "rich-block-tables.spec.ts",
+          "line": 1,
+          "column": 55
+        },
+        {
+          "title": "RBT21 saved tab isolates preceding unsaved typing",
+          "ok": false,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 30000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "",
+              "projectName": "",
+              "results": [
+                {
+                  "workerIndex": 1,
+                  "parallelIndex": 0,
+                  "status": "failed",
+                  "duration": 2251,
+                  "error": {
+                    "message": "Error: \u001b[2mexpect(\u001b[22m\u001b[31mreceived\u001b[39m\u001b[2m).\u001b[22mtoBe\u001b[2m(\u001b[22m\u001b[32mexpected\u001b[39m\u001b[2m) // Object.is equality\u001b[22m\n\nExpected: \u001b[32m10\u001b[39m\nReceived: \u001b[31m9\u001b[39m",
+                    "stack": "Error: \u001b[2mexpect(\u001b[22m\u001b[31mreceived\u001b[39m\u001b[2m).\u001b[22mtoBe\u001b[2m(\u001b[22m\u001b[32mexpected\u001b[39m\u001b[2m) // Object.is equality\u001b[22m\n\nExpected: \u001b[32m10\u001b[39m\nReceived: \u001b[31m9\u001b[39m\n    at E:\\dev\\codex\\tessera_2\\tests\\e2e\\rich-block-tables.spec.ts:326:99",
+                    "location": {
+                      "file": "E:\\dev\\codex\\tessera_2\\tests\\e2e\\rich-block-tables.spec.ts",
+                      "column": 99,
+                      "line": 326
+                    },
+                    "snippet": "  324 |   else{await menu(page);await host.getByRole('button',{name:'Выделить ячейку',exact:true}).click();if(route==='native-delete')await editor.press('Backspace');else if(route==='clear')await host.getByRole('button',{name:'Очистить ячейки',exact:true}).click();else await editor.evaluate(element=>element.dispatchEvent(new ClipboardEvent('cut',{clipboardData:new DataTransfer(),bubbles:true,cancelable:true})));}\n  325 |  }\n> 326 |  await editor.press('Control+Enter');await awaitSaved(page);expect((await d.snapshot()).revision).toBe(before.revision+2);\n      |                                                                                                   ^\n  327 |  await page.getByRole('button',{name:'↶ Отменить',exact:true}).click();await awaitSaved(page);\n  328 |  const expected=parseRichDocument(documentOf([paragraph('IntroX'),table(1,1),paragraph('Tail')]));await expect.poll(async()=>semantics((await d.snapshot()).blocks.find(block=>block.uuid===id)?.document)).toEqual(semantics(expected));\n  329 | });"
+                  },
+                  "errors": [
+                    {
+                      "location": {
+                        "file": "E:\\dev\\codex\\tessera_2\\tests\\e2e\\rich-block-tables.spec.ts",
+                        "column": 99,
+                        "line": 326
+                      },
+                      "message": "Error: \u001b[2mexpect(\u001b[22m\u001b[31mreceived\u001b[39m\u001b[2m).\u001b[22mtoBe\u001b[2m(\u001b[22m\u001b[32mexpected\u001b[39m\u001b[2m) // Object.is equality\u001b[22m\n\nExpected: \u001b[32m10\u001b[39m\nReceived: \u001b[31m9\u001b[39m\n\n  324 |   else{await menu(page);await host.getByRole('button',{name:'Выделить ячейку',exact:true}).click();if(route==='native-delete')await editor.press('Backspace');else if(route==='clear')await host.getByRole('button',{name:'Очистить ячейки',exact:true}).click();else await editor.evaluate(element=>element.dispatchEvent(new ClipboardEvent('cut',{clipboardData:new DataTransfer(),bubbles:true,cancelable:true})));}\n  325 |  }\n> 326 |  await editor.press('Control+Enter');await awaitSaved(page);expect((await d.snapshot()).revision).toBe(before.revision+2);\n      |                                                                                                   ^\n  327 |  await page.getByRole('button',{name:'↶ Отменить',exact:true}).click();await awaitSaved(page);\n  328 |  const expected=parseRichDocument(documentOf([paragraph('IntroX'),table(1,1),paragraph('Tail')]));await expect.poll(async()=>semantics((await d.snapshot()).blocks.find(block=>block.uuid===id)?.document)).toEqual(semantics(expected));\n  329 | });\n    at E:\\dev\\codex\\tessera_2\\tests\\e2e\\rich-block-tables.spec.ts:326:99"
+                    }
+                  ],
+                  "stdout": [],
+                  "stderr": [],
+                  "retry": 0,
+                  "startTime": "2026-11-12T22:23:22.088Z",
+                  "annotations": [],
+                  "attachments": [
+                    {
+                      "name": "error-context",
+                      "contentType": "text/markdown",
+                      "path": "E:\\dev\\codex\\tessera_2\\openspec\\changes\\add-rich-block-tables-stage-1\\evidence\\rbt21-checkpoint-red-traces\\rich-block-tables-RBT21-sa-5ab66-es-preceding-unsaved-typing\\error-context.md"
+                    },
+                    {
+                      "name": "trace",
+                      "contentType": "application/zip",
+                      "path": "E:\\dev\\codex\\tessera_2\\openspec\\changes\\add-rich-block-tables-stage-1\\evidence\\rbt21-checkpoint-red-traces\\rich-block-tables-RBT21-sa-5ab66-es-preceding-unsaved-typing\\trace.zip"
+                    }
+                  ],
+                  "errorLocation": {
+                    "file": "E:\\dev\\codex\\tessera_2\\tests\\e2e\\rich-block-tables.spec.ts",
+                    "column": 99,
+                    "line": 326
+                  }
+                }
+              ],
+              "status": "unexpected"
+            }
+          ],
+          "id": "5c073e01528666e61326-a76d7e4a5108560d0949",
+          "file": "rich-block-tables.spec.ts",
+          "line": 1,
+          "column": 55
+        },
+        {
+          "title": "RBT21 saved native-delete isolates preceding unsaved typing",
+          "ok": false,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 30000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "",
+              "projectName": "",
+              "results": [
+                {
+                  "workerIndex": 2,
+                  "parallelIndex": 0,
+                  "status": "failed",
+                  "duration": 2649,
+                  "error": {
+                    "message": "Error: \u001b[2mexpect(\u001b[22m\u001b[31mreceived\u001b[39m\u001b[2m).\u001b[22mtoBe\u001b[2m(\u001b[22m\u001b[32mexpected\u001b[39m\u001b[2m) // Object.is equality\u001b[22m\n\nExpected: \u001b[32m14\u001b[39m\nReceived: \u001b[31m13\u001b[39m",
+                    "stack": "Error: \u001b[2mexpect(\u001b[22m\u001b[31mreceived\u001b[39m\u001b[2m).\u001b[22mtoBe\u001b[2m(\u001b[22m\u001b[32mexpected\u001b[39m\u001b[2m) // Object.is equality\u001b[22m\n\nExpected: \u001b[32m14\u001b[39m\nReceived: \u001b[31m13\u001b[39m\n    at E:\\dev\\codex\\tessera_2\\tests\\e2e\\rich-block-tables.spec.ts:326:99",
+                    "location": {
+                      "file": "E:\\dev\\codex\\tessera_2\\tests\\e2e\\rich-block-tables.spec.ts",
+                      "column": 99,
+                      "line": 326
+                    },
+                    "snippet": "  324 |   else{await menu(page);await host.getByRole('button',{name:'Выделить ячейку',exact:true}).click();if(route==='native-delete')await editor.press('Backspace');else if(route==='clear')await host.getByRole('button',{name:'Очистить ячейки',exact:true}).click();else await editor.evaluate(element=>element.dispatchEvent(new ClipboardEvent('cut',{clipboardData:new DataTransfer(),bubbles:true,cancelable:true})));}\n  325 |  }\n> 326 |  await editor.press('Control+Enter');await awaitSaved(page);expect((await d.snapshot()).revision).toBe(before.revision+2);\n      |                                                                                                   ^\n  327 |  await page.getByRole('button',{name:'↶ Отменить',exact:true}).click();await awaitSaved(page);\n  328 |  const expected=parseRichDocument(documentOf([paragraph('IntroX'),table(1,1),paragraph('Tail')]));await expect.poll(async()=>semantics((await d.snapshot()).blocks.find(block=>block.uuid===id)?.document)).toEqual(semantics(expected));\n  329 | });"
+                  },
+                  "errors": [
+                    {
+                      "location": {
+                        "file": "E:\\dev\\codex\\tessera_2\\tests\\e2e\\rich-block-tables.spec.ts",
+                        "column": 99,
+                        "line": 326
+                      },
+                      "message": "Error: \u001b[2mexpect(\u001b[22m\u001b[31mreceived\u001b[39m\u001b[2m).\u001b[22mtoBe\u001b[2m(\u001b[22m\u001b[32mexpected\u001b[39m\u001b[2m) // Object.is equality\u001b[22m\n\nExpected: \u001b[32m14\u001b[39m\nReceived: \u001b[31m13\u001b[39m\n\n  324 |   else{await menu(page);await host.getByRole('button',{name:'Выделить ячейку',exact:true}).click();if(route==='native-delete')await editor.press('Backspace');else if(route==='clear')await host.getByRole('button',{name:'Очистить ячейки',exact:true}).click();else await editor.evaluate(element=>element.dispatchEvent(new ClipboardEvent('cut',{clipboardData:new DataTransfer(),bubbles:true,cancelable:true})));}\n  325 |  }\n> 326 |  await editor.press('Control+Enter');await awaitSaved(page);expect((await d.snapshot()).revision).toBe(before.revision+2);\n      |                                                                                                   ^\n  327 |  await page.getByRole('button',{name:'↶ Отменить',exact:true}).click();await awaitSaved(page);\n  328 |  const expected=parseRichDocument(documentOf([paragraph('IntroX'),table(1,1),paragraph('Tail')]));await expect.poll(async()=>semantics((await d.snapshot()).blocks.find(block=>block.uuid===id)?.document)).toEqual(semantics(expected));\n  329 | });\n    at E:\\dev\\codex\\tessera_2\\tests\\e2e\\rich-block-tables.spec.ts:326:99"
+                    }
+                  ],
+                  "stdout": [],
+                  "stderr": [],
+                  "retry": 0,
+                  "startTime": "2026-11-12T22:23:25.758Z",
+                  "annotations": [],
+                  "attachments": [
+                    {
+                      "name": "error-context",
+                      "contentType": "text/markdown",
+                      "path": "E:\\dev\\codex\\tessera_2\\openspec\\changes\\add-rich-block-tables-stage-1\\evidence\\rbt21-checkpoint-red-traces\\rich-block-tables-RBT21-sa-c1025-es-preceding-unsaved-typing\\error-context.md"
+                    },
+                    {
+                      "name": "trace",
+                      "contentType": "application/zip",
+                      "path": "E:\\dev\\codex\\tessera_2\\openspec\\changes\\add-rich-block-tables-stage-1\\evidence\\rbt21-checkpoint-red-traces\\rich-block-tables-RBT21-sa-c1025-es-preceding-unsaved-typing\\trace.zip"
+                    }
+                  ],
+                  "errorLocation": {
+                    "file": "E:\\dev\\codex\\tessera_2\\tests\\e2e\\rich-block-tables.spec.ts",
+                    "column": 99,
+                    "line": 326
+                  }
+                }
+              ],
+              "status": "unexpected"
+            }
+          ],
+          "id": "5c073e01528666e61326-b8179e8e371fd58e6e5a",
+          "file": "rich-block-tables.spec.ts",
+          "line": 1,
+          "column": 55
+        },
+        {
+          "title": "RBT21 saved cut isolates preceding unsaved typing",
+          "ok": false,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 30000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "",
+              "projectName": "",
+              "results": [
+                {
+                  "workerIndex": 3,
+                  "parallelIndex": 0,
+                  "status": "failed",
+                  "duration": 2672,
+                  "error": {
+                    "message": "Error: \u001b[2mexpect(\u001b[22m\u001b[31mreceived\u001b[39m\u001b[2m).\u001b[22mtoBe\u001b[2m(\u001b[22m\u001b[32mexpected\u001b[39m\u001b[2m) // Object.is equality\u001b[22m\n\nExpected: \u001b[32m18\u001b[39m\nReceived: \u001b[31m17\u001b[39m",
+                    "stack": "Error: \u001b[2mexpect(\u001b[22m\u001b[31mreceived\u001b[39m\u001b[2m).\u001b[22mtoBe\u001b[2m(\u001b[22m\u001b[32mexpected\u001b[39m\u001b[2m) // Object.is equality\u001b[22m\n\nExpected: \u001b[32m18\u001b[39m\nReceived: \u001b[31m17\u001b[39m\n    at E:\\dev\\codex\\tessera_2\\tests\\e2e\\rich-block-tables.spec.ts:326:99",
+                    "location": {
+                      "file": "E:\\dev\\codex\\tessera_2\\tests\\e2e\\rich-block-tables.spec.ts",
+                      "column": 99,
+                      "line": 326
+                    },
+                    "snippet": "  324 |   else{await menu(page);await host.getByRole('button',{name:'Выделить ячейку',exact:true}).click();if(route==='native-delete')await editor.press('Backspace');else if(route==='clear')await host.getByRole('button',{name:'Очистить ячейки',exact:true}).click();else await editor.evaluate(element=>element.dispatchEvent(new ClipboardEvent('cut',{clipboardData:new DataTransfer(),bubbles:true,cancelable:true})));}\n  325 |  }\n> 326 |  await editor.press('Control+Enter');await awaitSaved(page);expect((await d.snapshot()).revision).toBe(before.revision+2);\n      |                                                                                                   ^\n  327 |  await page.getByRole('button',{name:'↶ Отменить',exact:true}).click();await awaitSaved(page);\n  328 |  const expected=parseRichDocument(documentOf([paragraph('IntroX'),table(1,1),paragraph('Tail')]));await expect.poll(async()=>semantics((await d.snapshot()).blocks.find(block=>block.uuid===id)?.document)).toEqual(semantics(expected));\n  329 | });"
+                  },
+                  "errors": [
+                    {
+                      "location": {
+                        "file": "E:\\dev\\codex\\tessera_2\\tests\\e2e\\rich-block-tables.spec.ts",
+                        "column": 99,
+                        "line": 326
+                      },
+                      "message": "Error: \u001b[2mexpect(\u001b[22m\u001b[31mreceived\u001b[39m\u001b[2m).\u001b[22mtoBe\u001b[2m(\u001b[22m\u001b[32mexpected\u001b[39m\u001b[2m) // Object.is equality\u001b[22m\n\nExpected: \u001b[32m18\u001b[39m\nReceived: \u001b[31m17\u001b[39m\n\n  324 |   else{await menu(page);await host.getByRole('button',{name:'Выделить ячейку',exact:true}).click();if(route==='native-delete')await editor.press('Backspace');else if(route==='clear')await host.getByRole('button',{name:'Очистить ячейки',exact:true}).click();else await editor.evaluate(element=>element.dispatchEvent(new ClipboardEvent('cut',{clipboardData:new DataTransfer(),bubbles:true,cancelable:true})));}\n  325 |  }\n> 326 |  await editor.press('Control+Enter');await awaitSaved(page);expect((await d.snapshot()).revision).toBe(before.revision+2);\n      |                                                                                                   ^\n  327 |  await page.getByRole('button',{name:'↶ Отменить',exact:true}).click();await awaitSaved(page);\n  328 |  const expected=parseRichDocument(documentOf([paragraph('IntroX'),table(1,1),paragraph('Tail')]));await expect.poll(async()=>semantics((await d.snapshot()).blocks.find(block=>block.uuid===id)?.document)).toEqual(semantics(expected));\n  329 | });\n    at E:\\dev\\codex\\tessera_2\\tests\\e2e\\rich-block-tables.spec.ts:326:99"
+                    }
+                  ],
+                  "stdout": [],
+                  "stderr": [],
+                  "retry": 0,
+                  "startTime": "2026-11-12T22:23:29.841Z",
+                  "annotations": [],
+                  "attachments": [
+                    {
+                      "name": "error-context",
+                      "contentType": "text/markdown",
+                      "path": "E:\\dev\\codex\\tessera_2\\openspec\\changes\\add-rich-block-tables-stage-1\\evidence\\rbt21-checkpoint-red-traces\\rich-block-tables-RBT21-sa-0423c-es-preceding-unsaved-typing\\error-context.md"
+                    },
+                    {
+                      "name": "trace",
+                      "contentType": "application/zip",
+                      "path": "E:\\dev\\codex\\tessera_2\\openspec\\changes\\add-rich-block-tables-stage-1\\evidence\\rbt21-checkpoint-red-traces\\rich-block-tables-RBT21-sa-0423c-es-preceding-unsaved-typing\\trace.zip"
+                    }
+                  ],
+                  "errorLocation": {
+                    "file": "E:\\dev\\codex\\tessera_2\\tests\\e2e\\rich-block-tables.spec.ts",
+                    "column": 99,
+                    "line": 326
+                  }
+                }
+              ],
+              "status": "unexpected"
+            }
+          ],
+          "id": "5c073e01528666e61326-bb3a19cdd4168f7b1c7a",
+          "file": "rich-block-tables.spec.ts",
+          "line": 1,
+          "column": 55
+        },
+        {
+          "title": "RBT21 saved clear isolates preceding unsaved typing",
+          "ok": false,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 30000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "",
+              "projectName": "",
+              "results": [
+                {
+                  "workerIndex": 4,
+                  "parallelIndex": 0,
+                  "status": "failed",
+                  "duration": 13022,
+                  "error": {
+                    "message": "Error: \u001b[2mexpect(\u001b[22m\u001b[31mlocator\u001b[39m\u001b[2m).\u001b[22mtoHaveText\u001b[2m(\u001b[22m\u001b[32mexpected\u001b[39m\u001b[2m)\u001b[22m failed\n\nLocator:  getByRole('status')\nExpected: \u001b[32m\"\"\u001b[39m\nReceived: \u001b[31m\"Сохранение…\"\u001b[39m\nTimeout:  10000ms\n\nCall log:\n\u001b[2m  - Expect \"toHaveText\" getByRole('status') with timeout 10000ms\u001b[22m\n\u001b[2m  - waiting for getByRole('status')\u001b[22m\n\u001b[2m    24 × locator resolved to <div class=\"save\" role=\"status\">Сохранение…</div>\u001b[22m\n\u001b[2m       - unexpected value \"Сохранение…\"\u001b[22m\n",
+                    "stack": "Error: \u001b[2mexpect(\u001b[22m\u001b[31mlocator\u001b[39m\u001b[2m).\u001b[22mtoHaveText\u001b[2m(\u001b[22m\u001b[32mexpected\u001b[39m\u001b[2m)\u001b[22m failed\n\nLocator:  getByRole('status')\nExpected: \u001b[32m\"\"\u001b[39m\nReceived: \u001b[31m\"Сохранение…\"\u001b[39m\nTimeout:  10000ms\n\nCall log:\n\u001b[2m  - Expect \"toHaveText\" getByRole('status') with timeout 10000ms\u001b[22m\n\u001b[2m  - waiting for getByRole('status')\u001b[22m\n\u001b[2m    24 × locator resolved to <div class=\"save\" role=\"status\">Сохранение…</div>\u001b[22m\n\u001b[2m       - unexpected value \"Сохранение…\"\u001b[22m\n\n    at awaitSaved (E:\\dev\\codex\\tessera_2\\tests\\support\\save-state.ts:11:34)\n    at E:\\dev\\codex\\tessera_2\\tests\\e2e\\rich-block-tables.spec.ts:326:44",
+                    "location": {
+                      "file": "E:\\dev\\codex\\tessera_2\\tests\\support\\save-state.ts",
+                      "column": 34,
+                      "line": 11
+                    },
+                    "snippet": "\u001b[90m   at \u001b[39m..\\support\\save-state.ts:11\n\n   9 |\n  10 | export async function awaitSaved(page: Page, options?: { timeout?: number }): Promise<void> {\n> 11 |   await expect(saveStatus(page)).toHaveText('', { timeout: options?.timeout ?? 10_000 });\n     |                                  ^\n  12 | }\n  13 |"
+                  },
+                  "errors": [
+                    {
+                      "location": {
+                        "file": "E:\\dev\\codex\\tessera_2\\tests\\support\\save-state.ts",
+                        "column": 34,
+                        "line": 11
+                      },
+                      "message": "Error: \u001b[2mexpect(\u001b[22m\u001b[31mlocator\u001b[39m\u001b[2m).\u001b[22mtoHaveText\u001b[2m(\u001b[22m\u001b[32mexpected\u001b[39m\u001b[2m)\u001b[22m failed\n\nLocator:  getByRole('status')\nExpected: \u001b[32m\"\"\u001b[39m\nReceived: \u001b[31m\"Сохранение…\"\u001b[39m\nTimeout:  10000ms\n\nCall log:\n\u001b[2m  - Expect \"toHaveText\" getByRole('status') with timeout 10000ms\u001b[22m\n\u001b[2m  - waiting for getByRole('status')\u001b[22m\n\u001b[2m    24 × locator resolved to <div class=\"save\" role=\"status\">Сохранение…</div>\u001b[22m\n\u001b[2m       - unexpected value \"Сохранение…\"\u001b[22m\n\n\n   at ..\\support\\save-state.ts:11\n\n   9 |\n  10 | export async function awaitSaved(page: Page, options?: { timeout?: number }): Promise<void> {\n> 11 |   await expect(saveStatus(page)).toHaveText('', { timeout: options?.timeout ?? 10_000 });\n     |                                  ^\n  12 | }\n  13 |\n    at awaitSaved (E:\\dev\\codex\\tessera_2\\tests\\support\\save-state.ts:11:34)\n    at E:\\dev\\codex\\tessera_2\\tests\\e2e\\rich-block-tables.spec.ts:326:44"
+                    }
+                  ],
+                  "stdout": [],
+                  "stderr": [],
+                  "retry": 0,
+                  "startTime": "2026-11-12T22:23:33.938Z",
+                  "annotations": [],
+                  "attachments": [
+                    {
+                      "name": "error-context",
+                      "contentType": "text/markdown",
+                      "path": "E:\\dev\\codex\\tessera_2\\openspec\\changes\\add-rich-block-tables-stage-1\\evidence\\rbt21-checkpoint-red-traces\\rich-block-tables-RBT21-sa-d27c4-es-preceding-unsaved-typing\\error-context.md"
+                    },
+                    {
+                      "name": "trace",
+                      "contentType": "application/zip",
+                      "path": "E:\\dev\\codex\\tessera_2\\openspec\\changes\\add-rich-block-tables-stage-1\\evidence\\rbt21-checkpoint-red-traces\\rich-block-tables-RBT21-sa-d27c4-es-preceding-unsaved-typing\\trace.zip"
+                    }
+                  ],
+                  "errorLocation": {
+                    "file": "E:\\dev\\codex\\tessera_2\\tests\\support\\save-state.ts",
+                    "column": 34,
+                    "line": 11
+                  }
+                }
+              ],
+              "status": "unexpected"
+            }
+          ],
+          "id": "5c073e01528666e61326-bfc8ef6b1a7b2d3f47fc",
+          "file": "rich-block-tables.spec.ts",
+          "line": 1,
+          "column": 55
+        },
+        {
+          "title": "RBT21 saved article isolates preceding unsaved typing",
+          "ok": false,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 30000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "",
+              "projectName": "",
+              "results": [
+                {
+                  "workerIndex": 5,
+                  "parallelIndex": 0,
+                  "status": "failed",
+                  "duration": 2494,
+                  "error": {
+                    "message": "Error: \u001b[2mexpect(\u001b[22m\u001b[31mreceived\u001b[39m\u001b[2m).\u001b[22mtoBe\u001b[2m(\u001b[22m\u001b[32mexpected\u001b[39m\u001b[2m) // Object.is equality\u001b[22m\n\nExpected: \u001b[32m26\u001b[39m\nReceived: \u001b[31m25\u001b[39m",
+                    "stack": "Error: \u001b[2mexpect(\u001b[22m\u001b[31mreceived\u001b[39m\u001b[2m).\u001b[22mtoBe\u001b[2m(\u001b[22m\u001b[32mexpected\u001b[39m\u001b[2m) // Object.is equality\u001b[22m\n\nExpected: \u001b[32m26\u001b[39m\nReceived: \u001b[31m25\u001b[39m\n    at E:\\dev\\codex\\tessera_2\\tests\\e2e\\rich-block-tables.spec.ts:326:99",
+                    "location": {
+                      "file": "E:\\dev\\codex\\tessera_2\\tests\\e2e\\rich-block-tables.spec.ts",
+                      "column": 99,
+                      "line": 326
+                    },
+                    "snippet": "  324 |   else{await menu(page);await host.getByRole('button',{name:'Выделить ячейку',exact:true}).click();if(route==='native-delete')await editor.press('Backspace');else if(route==='clear')await host.getByRole('button',{name:'Очистить ячейки',exact:true}).click();else await editor.evaluate(element=>element.dispatchEvent(new ClipboardEvent('cut',{clipboardData:new DataTransfer(),bubbles:true,cancelable:true})));}\n  325 |  }\n> 326 |  await editor.press('Control+Enter');await awaitSaved(page);expect((await d.snapshot()).revision).toBe(before.revision+2);\n      |                                                                                                   ^\n  327 |  await page.getByRole('button',{name:'↶ Отменить',exact:true}).click();await awaitSaved(page);\n  328 |  const expected=parseRichDocument(documentOf([paragraph('IntroX'),table(1,1),paragraph('Tail')]));await expect.poll(async()=>semantics((await d.snapshot()).blocks.find(block=>block.uuid===id)?.document)).toEqual(semantics(expected));\n  329 | });"
+                  },
+                  "errors": [
+                    {
+                      "location": {
+                        "file": "E:\\dev\\codex\\tessera_2\\tests\\e2e\\rich-block-tables.spec.ts",
+                        "column": 99,
+                        "line": 326
+                      },
+                      "message": "Error: \u001b[2mexpect(\u001b[22m\u001b[31mreceived\u001b[39m\u001b[2m).\u001b[22mtoBe\u001b[2m(\u001b[22m\u001b[32mexpected\u001b[39m\u001b[2m) // Object.is equality\u001b[22m\n\nExpected: \u001b[32m26\u001b[39m\nReceived: \u001b[31m25\u001b[39m\n\n  324 |   else{await menu(page);await host.getByRole('button',{name:'Выделить ячейку',exact:true}).click();if(route==='native-delete')await editor.press('Backspace');else if(route==='clear')await host.getByRole('button',{name:'Очистить ячейки',exact:true}).click();else await editor.evaluate(element=>element.dispatchEvent(new ClipboardEvent('cut',{clipboardData:new DataTransfer(),bubbles:true,cancelable:true})));}\n  325 |  }\n> 326 |  await editor.press('Control+Enter');await awaitSaved(page);expect((await d.snapshot()).revision).toBe(before.revision+2);\n      |                                                                                                   ^\n  327 |  await page.getByRole('button',{name:'↶ Отменить',exact:true}).click();await awaitSaved(page);\n  328 |  const expected=parseRichDocument(documentOf([paragraph('IntroX'),table(1,1),paragraph('Tail')]));await expect.poll(async()=>semantics((await d.snapshot()).blocks.find(block=>block.uuid===id)?.document)).toEqual(semantics(expected));\n  329 | });\n    at E:\\dev\\codex\\tessera_2\\tests\\e2e\\rich-block-tables.spec.ts:326:99"
+                    }
+                  ],
+                  "stdout": [],
+                  "stderr": [],
+                  "retry": 0,
+                  "startTime": "2026-11-12T22:23:48.308Z",
+                  "annotations": [],
+                  "attachments": [
+                    {
+                      "name": "error-context",
+                      "contentType": "text/markdown",
+                      "path": "E:\\dev\\codex\\tessera_2\\openspec\\changes\\add-rich-block-tables-stage-1\\evidence\\rbt21-checkpoint-red-traces\\rich-block-tables-RBT21-sa-e6670-es-preceding-unsaved-typing\\error-context.md"
+                    },
+                    {
+                      "name": "trace",
+                      "contentType": "application/zip",
+                      "path": "E:\\dev\\codex\\tessera_2\\openspec\\changes\\add-rich-block-tables-stage-1\\evidence\\rbt21-checkpoint-red-traces\\rich-block-tables-RBT21-sa-e6670-es-preceding-unsaved-typing\\trace.zip"
+                    }
+                  ],
+                  "errorLocation": {
+                    "file": "E:\\dev\\codex\\tessera_2\\tests\\e2e\\rich-block-tables.spec.ts",
+                    "column": 99,
+                    "line": 326
+                  }
+                }
+              ],
+              "status": "unexpected"
+            }
+          ],
+          "id": "5c073e01528666e61326-e2d09f900db2512204a8",
+          "file": "rich-block-tables.spec.ts",
+          "line": 1,
+          "column": 55
+        },
+        {
+          "title": "RBT21 saved explicit-tsv isolates preceding unsaved typing",
+          "ok": false,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 30000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "",
+              "projectName": "",
+              "results": [
+                {
+                  "workerIndex": 6,
+                  "parallelIndex": 0,
+                  "status": "failed",
+                  "duration": 2946,
+                  "error": {
+                    "message": "Error: \u001b[2mexpect(\u001b[22m\u001b[31mreceived\u001b[39m\u001b[2m).\u001b[22mtoBe\u001b[2m(\u001b[22m\u001b[32mexpected\u001b[39m\u001b[2m) // Object.is equality\u001b[22m\n\nExpected: \u001b[32m30\u001b[39m\nReceived: \u001b[31m29\u001b[39m",
+                    "stack": "Error: \u001b[2mexpect(\u001b[22m\u001b[31mreceived\u001b[39m\u001b[2m).\u001b[22mtoBe\u001b[2m(\u001b[22m\u001b[32mexpected\u001b[39m\u001b[2m) // Object.is equality\u001b[22m\n\nExpected: \u001b[32m30\u001b[39m\nReceived: \u001b[31m29\u001b[39m\n    at E:\\dev\\codex\\tessera_2\\tests\\e2e\\rich-block-tables.spec.ts:326:99",
+                    "location": {
+                      "file": "E:\\dev\\codex\\tessera_2\\tests\\e2e\\rich-block-tables.spec.ts",
+                      "column": 99,
+                      "line": 326
+                    },
+                    "snippet": "  324 |   else{await menu(page);await host.getByRole('button',{name:'Выделить ячейку',exact:true}).click();if(route==='native-delete')await editor.press('Backspace');else if(route==='clear')await host.getByRole('button',{name:'Очистить ячейки',exact:true}).click();else await editor.evaluate(element=>element.dispatchEvent(new ClipboardEvent('cut',{clipboardData:new DataTransfer(),bubbles:true,cancelable:true})));}\n  325 |  }\n> 326 |  await editor.press('Control+Enter');await awaitSaved(page);expect((await d.snapshot()).revision).toBe(before.revision+2);\n      |                                                                                                   ^\n  327 |  await page.getByRole('button',{name:'↶ Отменить',exact:true}).click();await awaitSaved(page);\n  328 |  const expected=parseRichDocument(documentOf([paragraph('IntroX'),table(1,1),paragraph('Tail')]));await expect.poll(async()=>semantics((await d.snapshot()).blocks.find(block=>block.uuid===id)?.document)).toEqual(semantics(expected));\n  329 | });"
+                  },
+                  "errors": [
+                    {
+                      "location": {
+                        "file": "E:\\dev\\codex\\tessera_2\\tests\\e2e\\rich-block-tables.spec.ts",
+                        "column": 99,
+                        "line": 326
+                      },
+                      "message": "Error: \u001b[2mexpect(\u001b[22m\u001b[31mreceived\u001b[39m\u001b[2m).\u001b[22mtoBe\u001b[2m(\u001b[22m\u001b[32mexpected\u001b[39m\u001b[2m) // Object.is equality\u001b[22m\n\nExpected: \u001b[32m30\u001b[39m\nReceived: \u001b[31m29\u001b[39m\n\n  324 |   else{await menu(page);await host.getByRole('button',{name:'Выделить ячейку',exact:true}).click();if(route==='native-delete')await editor.press('Backspace');else if(route==='clear')await host.getByRole('button',{name:'Очистить ячейки',exact:true}).click();else await editor.evaluate(element=>element.dispatchEvent(new ClipboardEvent('cut',{clipboardData:new DataTransfer(),bubbles:true,cancelable:true})));}\n  325 |  }\n> 326 |  await editor.press('Control+Enter');await awaitSaved(page);expect((await d.snapshot()).revision).toBe(before.revision+2);\n      |                                                                                                   ^\n  327 |  await page.getByRole('button',{name:'↶ Отменить',exact:true}).click();await awaitSaved(page);\n  328 |  const expected=parseRichDocument(documentOf([paragraph('IntroX'),table(1,1),paragraph('Tail')]));await expect.poll(async()=>semantics((await d.snapshot()).blocks.find(block=>block.uuid===id)?.document)).toEqual(semantics(expected));\n  329 | });\n    at E:\\dev\\codex\\tessera_2\\tests\\e2e\\rich-block-tables.spec.ts:326:99"
+                    }
+                  ],
+                  "stdout": [],
+                  "stderr": [],
+                  "retry": 0,
+                  "startTime": "2026-11-12T22:23:52.345Z",
+                  "annotations": [],
+                  "attachments": [
+                    {
+                      "name": "error-context",
+                      "contentType": "text/markdown",
+                      "path": "E:\\dev\\codex\\tessera_2\\openspec\\changes\\add-rich-block-tables-stage-1\\evidence\\rbt21-checkpoint-red-traces\\rich-block-tables-RBT21-sa-5d4a4-es-preceding-unsaved-typing\\error-context.md"
+                    },
+                    {
+                      "name": "trace",
+                      "contentType": "application/zip",
+                      "path": "E:\\dev\\codex\\tessera_2\\openspec\\changes\\add-rich-block-tables-stage-1\\evidence\\rbt21-checkpoint-red-traces\\rich-block-tables-RBT21-sa-5d4a4-es-preceding-unsaved-typing\\trace.zip"
+                    }
+                  ],
+                  "errorLocation": {
+                    "file": "E:\\dev\\codex\\tessera_2\\tests\\e2e\\rich-block-tables.spec.ts",
+                    "column": 99,
+                    "line": 326
+                  }
+                }
+              ],
+              "status": "unexpected"
+            }
+          ],
+          "id": "5c073e01528666e61326-14e3ce08dca28ed59a7b",
+          "file": "rich-block-tables.spec.ts",
+          "line": 1,
+          "column": 55
+        },
+        {
+          "title": "RBT21 saved literal isolates preceding unsaved typing",
+          "ok": false,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 30000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "",
+              "projectName": "",
+              "results": [
+                {
+                  "workerIndex": 7,
+                  "parallelIndex": 0,
+                  "status": "failed",
+                  "duration": 2693,
+                  "error": {
+                    "message": "Error: \u001b[2mexpect(\u001b[22m\u001b[31mreceived\u001b[39m\u001b[2m).\u001b[22mtoBe\u001b[2m(\u001b[22m\u001b[32mexpected\u001b[39m\u001b[2m) // Object.is equality\u001b[22m\n\nExpected: \u001b[32m34\u001b[39m\nReceived: \u001b[31m33\u001b[39m",
+                    "stack": "Error: \u001b[2mexpect(\u001b[22m\u001b[31mreceived\u001b[39m\u001b[2m).\u001b[22mtoBe\u001b[2m(\u001b[22m\u001b[32mexpected\u001b[39m\u001b[2m) // Object.is equality\u001b[22m\n\nExpected: \u001b[32m34\u001b[39m\nReceived: \u001b[31m33\u001b[39m\n    at E:\\dev\\codex\\tessera_2\\tests\\e2e\\rich-block-tables.spec.ts:326:99",
+                    "location": {
+                      "file": "E:\\dev\\codex\\tessera_2\\tests\\e2e\\rich-block-tables.spec.ts",
+                      "column": 99,
+                      "line": 326
+                    },
+                    "snippet": "  324 |   else{await menu(page);await host.getByRole('button',{name:'Выделить ячейку',exact:true}).click();if(route==='native-delete')await editor.press('Backspace');else if(route==='clear')await host.getByRole('button',{name:'Очистить ячейки',exact:true}).click();else await editor.evaluate(element=>element.dispatchEvent(new ClipboardEvent('cut',{clipboardData:new DataTransfer(),bubbles:true,cancelable:true})));}\n  325 |  }\n> 326 |  await editor.press('Control+Enter');await awaitSaved(page);expect((await d.snapshot()).revision).toBe(before.revision+2);\n      |                                                                                                   ^\n  327 |  await page.getByRole('button',{name:'↶ Отменить',exact:true}).click();await awaitSaved(page);\n  328 |  const expected=parseRichDocument(documentOf([paragraph('IntroX'),table(1,1),paragraph('Tail')]));await expect.poll(async()=>semantics((await d.snapshot()).blocks.find(block=>block.uuid===id)?.document)).toEqual(semantics(expected));\n  329 | });"
+                  },
+                  "errors": [
+                    {
+                      "location": {
+                        "file": "E:\\dev\\codex\\tessera_2\\tests\\e2e\\rich-block-tables.spec.ts",
+                        "column": 99,
+                        "line": 326
+                      },
+                      "message": "Error: \u001b[2mexpect(\u001b[22m\u001b[31mreceived\u001b[39m\u001b[2m).\u001b[22mtoBe\u001b[2m(\u001b[22m\u001b[32mexpected\u001b[39m\u001b[2m) // Object.is equality\u001b[22m\n\nExpected: \u001b[32m34\u001b[39m\nReceived: \u001b[31m33\u001b[39m\n\n  324 |   else{await menu(page);await host.getByRole('button',{name:'Выделить ячейку',exact:true}).click();if(route==='native-delete')await editor.press('Backspace');else if(route==='clear')await host.getByRole('button',{name:'Очистить ячейки',exact:true}).click();else await editor.evaluate(element=>element.dispatchEvent(new ClipboardEvent('cut',{clipboardData:new DataTransfer(),bubbles:true,cancelable:true})));}\n  325 |  }\n> 326 |  await editor.press('Control+Enter');await awaitSaved(page);expect((await d.snapshot()).revision).toBe(before.revision+2);\n      |                                                                                                   ^\n  327 |  await page.getByRole('button',{name:'↶ Отменить',exact:true}).click();await awaitSaved(page);\n  328 |  const expected=parseRichDocument(documentOf([paragraph('IntroX'),table(1,1),paragraph('Tail')]));await expect.poll(async()=>semantics((await d.snapshot()).blocks.find(block=>block.uuid===id)?.document)).toEqual(semantics(expected));\n  329 | });\n    at E:\\dev\\codex\\tessera_2\\tests\\e2e\\rich-block-tables.spec.ts:326:99"
+                    }
+                  ],
+                  "stdout": [],
+                  "stderr": [],
+                  "retry": 0,
+                  "startTime": "2026-11-12T22:23:56.872Z",
+                  "annotations": [],
+                  "attachments": [
+                    {
+                      "name": "error-context",
+                      "contentType": "text/markdown",
+                      "path": "E:\\dev\\codex\\tessera_2\\openspec\\changes\\add-rich-block-tables-stage-1\\evidence\\rbt21-checkpoint-red-traces\\rich-block-tables-RBT21-sa-d6509-es-preceding-unsaved-typing\\error-context.md"
+                    },
+                    {
+                      "name": "trace",
+                      "contentType": "application/zip",
+                      "path": "E:\\dev\\codex\\tessera_2\\openspec\\changes\\add-rich-block-tables-stage-1\\evidence\\rbt21-checkpoint-red-traces\\rich-block-tables-RBT21-sa-d6509-es-preceding-unsaved-typing\\trace.zip"
+                    }
+                  ],
+                  "errorLocation": {
+                    "file": "E:\\dev\\codex\\tessera_2\\tests\\e2e\\rich-block-tables.spec.ts",
+                    "column": 99,
+                    "line": 326
+                  }
+                }
+              ],
+              "status": "unexpected"
+            }
+          ],
+          "id": "5c073e01528666e61326-751dfd0b1e1495c9ee41",
+          "file": "rich-block-tables.spec.ts",
+          "line": 1,
+          "column": 55
+        }
+      ]
+    }
+  ],
+  "errors": [],
+  "stats": {
+    "startTime": "2026-11-12T22:23:15.627Z",
+    "duration": 44680.738999999994,
+    "expected": 0,
+    "skipped": 0,
+    "unexpected": 8,
+    "flaky": 0
+  }
+}
+[ELIFECYCLE] Command failed with exit code 1.

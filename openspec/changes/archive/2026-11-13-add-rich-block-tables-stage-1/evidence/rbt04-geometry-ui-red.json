@@ -1,0 +1,399 @@
+$ node --require ./scripts/windows-user-info-shim.cjs ./node_modules/@playwright/test/cli.js test tests/e2e/rich-block-tables.spec.ts --grep 'native editing preserves' --retries=0 --reporter=json --output=openspec/changes/add-rich-block-tables-stage-1/evidence/rbt04-geometry-ui-red-traces
+(!) Your Vite config uses features that are unsupported by `configLoader: 'native'`, which is planned to become the default in a future major version of Vite:
+  - import "./scripts/editor-host" without a file extension (../../vite.config.ts:3:28). Add the file extension
+Set `VITE_CONFIG_NATIVE_IGNORE_WARNING=true` to suppress this warning.
+{
+  "config": {
+    "argv": [
+      "E:\\Program Files\\nodejs\\node.exe",
+      "E:\\dev\\codex\\tessera_2\\node_modules\\@playwright\\test\\cli.js",
+      "test",
+      "tests/e2e/rich-block-tables.spec.ts",
+      "--grep",
+      "native editing preserves",
+      "--retries=0",
+      "--reporter=json",
+      "--output=openspec/changes/add-rich-block-tables-stage-1/evidence/rbt04-geometry-ui-red-traces"
+    ],
+    "configFile": "E:\\dev\\codex\\tessera_2\\playwright.config.ts",
+    "rootDir": "E:/dev/codex/tessera_2/tests/e2e",
+    "failOnFlakyTests": false,
+    "forbidOnly": false,
+    "fullyParallel": false,
+    "globalSetup": "E:\\dev\\codex\\tessera_2\\tests\\e2e\\global-setup.ts",
+    "globalTeardown": null,
+    "globalTimeout": 0,
+    "grep": {},
+    "grepInvert": null,
+    "maxFailures": 0,
+    "metadata": {
+      "actualWorkers": 1
+    },
+    "preserveOutput": "always",
+    "projects": [
+      {
+        "outputDir": "E:/dev/codex/tessera_2/openspec/changes/add-rich-block-tables-stage-1/evidence/rbt04-geometry-ui-red-traces",
+        "repeatEach": 1,
+        "retries": 0,
+        "metadata": {
+          "actualWorkers": 1
+        },
+        "id": "",
+        "name": "",
+        "testDir": "E:/dev/codex/tessera_2/tests/e2e",
+        "testIgnore": [],
+        "testMatch": [
+          "**/*.@(spec|test).?(c|m)[jt]s?(x)"
+        ],
+        "timeout": 30000
+      }
+    ],
+    "quiet": false,
+    "reporter": [
+      [
+        "json"
+      ]
+    ],
+    "reportSlowTests": {
+      "max": 5,
+      "threshold": 300000
+    },
+    "shard": null,
+    "tags": [],
+    "updateSnapshots": "missing",
+    "updateSourceMethod": "patch",
+    "version": "1.63.0",
+    "workers": 1,
+    "webServer": null
+  },
+  "suites": [
+    {
+      "title": "rich-block-tables.spec.ts",
+      "file": "rich-block-tables.spec.ts",
+      "column": 0,
+      "line": 0,
+      "specs": [
+        {
+          "title": "RBT04 RBT08 native editing preserves ragged legacy geometry while neighboring content remains editable",
+          "ok": false,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 30000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "",
+              "projectName": "",
+              "results": [
+                {
+                  "workerIndex": 0,
+                  "parallelIndex": 0,
+                  "status": "failed",
+                  "duration": 7744,
+                  "error": {
+                    "message": "Error: \u001b[2mexpect(\u001b[22m\u001b[31mlocator\u001b[39m\u001b[2m).\u001b[22mtoHaveCount\u001b[2m(\u001b[22m\u001b[32mexpected\u001b[39m\u001b[2m)\u001b[22m failed\n\nLocator:  locator('[data-testid=block-row][data-uuid=\"725a548e-5fd2-4974-95ee-f9e7cc38e14f\"]').locator('[contenteditable=true].rich-block').locator('table')\nExpected: \u001b[32m1\u001b[39m\nReceived: \u001b[31m2\u001b[39m\nTimeout:  5000ms\n\nCall log:\n\u001b[2m  - Expect \"toHaveCount\" locator('[data-testid=block-row][data-uuid=\"725a548e-5fd2-4974-95ee-f9e7cc38e14f\"]').locator('[contenteditable=true].rich-block').locator('table') with timeout 5000ms\u001b[22m\n\u001b[2m  - waiting for locator('[data-testid=block-row][data-uuid=\"725a548e-5fd2-4974-95ee-f9e7cc38e14f\"]').locator('[contenteditable=true].rich-block').locator('table')\u001b[22m\n\u001b[2m    14 × locator resolved to 2 elements\u001b[22m\n\u001b[2m       - unexpected value \"2\"\u001b[22m\n",
+                    "stack": "Error: \u001b[2mexpect(\u001b[22m\u001b[31mlocator\u001b[39m\u001b[2m).\u001b[22mtoHaveCount\u001b[2m(\u001b[22m\u001b[32mexpected\u001b[39m\u001b[2m)\u001b[22m failed\n\nLocator:  locator('[data-testid=block-row][data-uuid=\"725a548e-5fd2-4974-95ee-f9e7cc38e14f\"]').locator('[contenteditable=true].rich-block').locator('table')\nExpected: \u001b[32m1\u001b[39m\nReceived: \u001b[31m2\u001b[39m\nTimeout:  5000ms\n\nCall log:\n\u001b[2m  - Expect \"toHaveCount\" locator('[data-testid=block-row][data-uuid=\"725a548e-5fd2-4974-95ee-f9e7cc38e14f\"]').locator('[contenteditable=true].rich-block').locator('table') with timeout 5000ms\u001b[22m\n\u001b[2m  - waiting for locator('[data-testid=block-row][data-uuid=\"725a548e-5fd2-4974-95ee-f9e7cc38e14f\"]').locator('[contenteditable=true].rich-block').locator('table')\u001b[22m\n\u001b[2m    14 × locator resolved to 2 elements\u001b[22m\n\u001b[2m       - unexpected value \"2\"\u001b[22m\n\n    at E:\\dev\\codex\\tessera_2\\tests\\e2e\\rich-block-tables.spec.ts:345:193",
+                    "location": {
+                      "file": "E:\\dev\\codex\\tessera_2\\tests\\e2e\\rich-block-tables.spec.ts",
+                      "column": 193,
+                      "line": 345
+                    },
+                    "snippet": "  343 | for(const value of legacyGeometryData){if(!value||typeof value!=='object'||!('name'in value)||typeof value.name!=='string'||!('safe'in value)||typeof value.safe!=='boolean'||!('table'in value))throw Error('Invalid legacy table case');const legacy=parseRichDocument(documentOf([value.table])).content[0];if(legacy?.type!=='table')throw Error('Missing legacy table');const{name,safe}=value;\n  344 |  test(`RBT04 RBT08 native editing preserves ${name} legacy geometry while neighboring content remains editable`,async({page})=>{\n> 345 |   const{d,id,editor}=await seed(page,documentOf([paragraph('Intro'),legacy,paragraph('Between'),table(1,1),paragraph('Tail')])),before=await d.snapshot();await expect(editor.locator('table')).toHaveCount(safe?2:1);\n      |                                                                                                                                                                                                 ^\n  346 |   if(safe){await editor.locator('table').first().locator('td p').first().click();await page.keyboard.press('End');await page.keyboard.insertText('!');}else await expect(editor.locator('[data-rich-table-opaque]')).toContainText('только для чтения');\n  347 |   await editor.locator('table').last().locator('td p').click();await page.keyboard.press('End');await page.keyboard.insertText('Neighbor');await editor.press('Control+Enter');await awaitSaved(page);const saved=await d.snapshot(),document=parseRichDocument(saved.blocks.find(block=>block.uuid===id)?.document),expected=safe?JSON.parse(JSON.stringify(legacy).replace('\"text\":\"A\"','\"text\":\"A!\"')) as unknown:legacy;expect(document.content.find(node=>node.type==='table')).toEqual(expected);expect(saved.blocks.map(({uuid,parent,page,order})=>({uuid,parent,page,order}))).toEqual(before.blocks.map(({uuid,parent,page,order})=>({uuid,parent,page,order})));await page.reload();await expect(page.locator(`[data-block=\"${id}\"] table`)).toHaveCount(2);\n  348 |  });"
+                  },
+                  "errors": [
+                    {
+                      "location": {
+                        "file": "E:\\dev\\codex\\tessera_2\\tests\\e2e\\rich-block-tables.spec.ts",
+                        "column": 193,
+                        "line": 345
+                      },
+                      "message": "Error: \u001b[2mexpect(\u001b[22m\u001b[31mlocator\u001b[39m\u001b[2m).\u001b[22mtoHaveCount\u001b[2m(\u001b[22m\u001b[32mexpected\u001b[39m\u001b[2m)\u001b[22m failed\n\nLocator:  locator('[data-testid=block-row][data-uuid=\"725a548e-5fd2-4974-95ee-f9e7cc38e14f\"]').locator('[contenteditable=true].rich-block').locator('table')\nExpected: \u001b[32m1\u001b[39m\nReceived: \u001b[31m2\u001b[39m\nTimeout:  5000ms\n\nCall log:\n\u001b[2m  - Expect \"toHaveCount\" locator('[data-testid=block-row][data-uuid=\"725a548e-5fd2-4974-95ee-f9e7cc38e14f\"]').locator('[contenteditable=true].rich-block').locator('table') with timeout 5000ms\u001b[22m\n\u001b[2m  - waiting for locator('[data-testid=block-row][data-uuid=\"725a548e-5fd2-4974-95ee-f9e7cc38e14f\"]').locator('[contenteditable=true].rich-block').locator('table')\u001b[22m\n\u001b[2m    14 × locator resolved to 2 elements\u001b[22m\n\u001b[2m       - unexpected value \"2\"\u001b[22m\n\n\n  343 | for(const value of legacyGeometryData){if(!value||typeof value!=='object'||!('name'in value)||typeof value.name!=='string'||!('safe'in value)||typeof value.safe!=='boolean'||!('table'in value))throw Error('Invalid legacy table case');const legacy=parseRichDocument(documentOf([value.table])).content[0];if(legacy?.type!=='table')throw Error('Missing legacy table');const{name,safe}=value;\n  344 |  test(`RBT04 RBT08 native editing preserves ${name} legacy geometry while neighboring content remains editable`,async({page})=>{\n> 345 |   const{d,id,editor}=await seed(page,documentOf([paragraph('Intro'),legacy,paragraph('Between'),table(1,1),paragraph('Tail')])),before=await d.snapshot();await expect(editor.locator('table')).toHaveCount(safe?2:1);\n      |                                                                                                                                                                                                 ^\n  346 |   if(safe){await editor.locator('table').first().locator('td p').first().click();await page.keyboard.press('End');await page.keyboard.insertText('!');}else await expect(editor.locator('[data-rich-table-opaque]')).toContainText('только для чтения');\n  347 |   await editor.locator('table').last().locator('td p').click();await page.keyboard.press('End');await page.keyboard.insertText('Neighbor');await editor.press('Control+Enter');await awaitSaved(page);const saved=await d.snapshot(),document=parseRichDocument(saved.blocks.find(block=>block.uuid===id)?.document),expected=safe?JSON.parse(JSON.stringify(legacy).replace('\"text\":\"A\"','\"text\":\"A!\"')) as unknown:legacy;expect(document.content.find(node=>node.type==='table')).toEqual(expected);expect(saved.blocks.map(({uuid,parent,page,order})=>({uuid,parent,page,order}))).toEqual(before.blocks.map(({uuid,parent,page,order})=>({uuid,parent,page,order})));await page.reload();await expect(page.locator(`[data-block=\"${id}\"] table`)).toHaveCount(2);\n  348 |  });\n    at E:\\dev\\codex\\tessera_2\\tests\\e2e\\rich-block-tables.spec.ts:345:193"
+                    }
+                  ],
+                  "stdout": [],
+                  "stderr": [],
+                  "retry": 0,
+                  "startTime": "2026-11-12T23:38:18.423Z",
+                  "annotations": [],
+                  "attachments": [
+                    {
+                      "name": "error-context",
+                      "contentType": "text/markdown",
+                      "path": "E:\\dev\\codex\\tessera_2\\openspec\\changes\\add-rich-block-tables-stage-1\\evidence\\rbt04-geometry-ui-red-traces\\rich-block-tables-RBT04-RB-52a9a-ng-content-remains-editable\\error-context.md"
+                    },
+                    {
+                      "name": "trace",
+                      "contentType": "application/zip",
+                      "path": "E:\\dev\\codex\\tessera_2\\openspec\\changes\\add-rich-block-tables-stage-1\\evidence\\rbt04-geometry-ui-red-traces\\rich-block-tables-RBT04-RB-52a9a-ng-content-remains-editable\\trace.zip"
+                    }
+                  ],
+                  "errorLocation": {
+                    "file": "E:\\dev\\codex\\tessera_2\\tests\\e2e\\rich-block-tables.spec.ts",
+                    "column": 193,
+                    "line": 345
+                  }
+                }
+              ],
+              "status": "unexpected"
+            }
+          ],
+          "id": "5c073e01528666e61326-ff4ded936dcdc6df03e5",
+          "file": "rich-block-tables.spec.ts",
+          "line": 1,
+          "column": 55
+        },
+        {
+          "title": "RBT04 RBT08 native editing preserves overlong-rowspan legacy geometry while neighboring content remains editable",
+          "ok": false,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 30000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "",
+              "projectName": "",
+              "results": [
+                {
+                  "workerIndex": 1,
+                  "parallelIndex": 0,
+                  "status": "failed",
+                  "duration": 7001,
+                  "error": {
+                    "message": "Error: \u001b[2mexpect(\u001b[22m\u001b[31mlocator\u001b[39m\u001b[2m).\u001b[22mtoHaveCount\u001b[2m(\u001b[22m\u001b[32mexpected\u001b[39m\u001b[2m)\u001b[22m failed\n\nLocator:  locator('[data-testid=block-row][data-uuid=\"1f28ad6f-d194-483c-a14f-3dbec5b7512e\"]').locator('[contenteditable=true].rich-block').locator('table')\nExpected: \u001b[32m1\u001b[39m\nReceived: \u001b[31m2\u001b[39m\nTimeout:  5000ms\n\nCall log:\n\u001b[2m  - Expect \"toHaveCount\" locator('[data-testid=block-row][data-uuid=\"1f28ad6f-d194-483c-a14f-3dbec5b7512e\"]').locator('[contenteditable=true].rich-block').locator('table') with timeout 5000ms\u001b[22m\n\u001b[2m  - waiting for locator('[data-testid=block-row][data-uuid=\"1f28ad6f-d194-483c-a14f-3dbec5b7512e\"]').locator('[contenteditable=true].rich-block').locator('table')\u001b[22m\n\u001b[2m    14 × locator resolved to 2 elements\u001b[22m\n\u001b[2m       - unexpected value \"2\"\u001b[22m\n",
+                    "stack": "Error: \u001b[2mexpect(\u001b[22m\u001b[31mlocator\u001b[39m\u001b[2m).\u001b[22mtoHaveCount\u001b[2m(\u001b[22m\u001b[32mexpected\u001b[39m\u001b[2m)\u001b[22m failed\n\nLocator:  locator('[data-testid=block-row][data-uuid=\"1f28ad6f-d194-483c-a14f-3dbec5b7512e\"]').locator('[contenteditable=true].rich-block').locator('table')\nExpected: \u001b[32m1\u001b[39m\nReceived: \u001b[31m2\u001b[39m\nTimeout:  5000ms\n\nCall log:\n\u001b[2m  - Expect \"toHaveCount\" locator('[data-testid=block-row][data-uuid=\"1f28ad6f-d194-483c-a14f-3dbec5b7512e\"]').locator('[contenteditable=true].rich-block').locator('table') with timeout 5000ms\u001b[22m\n\u001b[2m  - waiting for locator('[data-testid=block-row][data-uuid=\"1f28ad6f-d194-483c-a14f-3dbec5b7512e\"]').locator('[contenteditable=true].rich-block').locator('table')\u001b[22m\n\u001b[2m    14 × locator resolved to 2 elements\u001b[22m\n\u001b[2m       - unexpected value \"2\"\u001b[22m\n\n    at E:\\dev\\codex\\tessera_2\\tests\\e2e\\rich-block-tables.spec.ts:345:193",
+                    "location": {
+                      "file": "E:\\dev\\codex\\tessera_2\\tests\\e2e\\rich-block-tables.spec.ts",
+                      "column": 193,
+                      "line": 345
+                    },
+                    "snippet": "  343 | for(const value of legacyGeometryData){if(!value||typeof value!=='object'||!('name'in value)||typeof value.name!=='string'||!('safe'in value)||typeof value.safe!=='boolean'||!('table'in value))throw Error('Invalid legacy table case');const legacy=parseRichDocument(documentOf([value.table])).content[0];if(legacy?.type!=='table')throw Error('Missing legacy table');const{name,safe}=value;\n  344 |  test(`RBT04 RBT08 native editing preserves ${name} legacy geometry while neighboring content remains editable`,async({page})=>{\n> 345 |   const{d,id,editor}=await seed(page,documentOf([paragraph('Intro'),legacy,paragraph('Between'),table(1,1),paragraph('Tail')])),before=await d.snapshot();await expect(editor.locator('table')).toHaveCount(safe?2:1);\n      |                                                                                                                                                                                                 ^\n  346 |   if(safe){await editor.locator('table').first().locator('td p').first().click();await page.keyboard.press('End');await page.keyboard.insertText('!');}else await expect(editor.locator('[data-rich-table-opaque]')).toContainText('только для чтения');\n  347 |   await editor.locator('table').last().locator('td p').click();await page.keyboard.press('End');await page.keyboard.insertText('Neighbor');await editor.press('Control+Enter');await awaitSaved(page);const saved=await d.snapshot(),document=parseRichDocument(saved.blocks.find(block=>block.uuid===id)?.document),expected=safe?JSON.parse(JSON.stringify(legacy).replace('\"text\":\"A\"','\"text\":\"A!\"')) as unknown:legacy;expect(document.content.find(node=>node.type==='table')).toEqual(expected);expect(saved.blocks.map(({uuid,parent,page,order})=>({uuid,parent,page,order}))).toEqual(before.blocks.map(({uuid,parent,page,order})=>({uuid,parent,page,order})));await page.reload();await expect(page.locator(`[data-block=\"${id}\"] table`)).toHaveCount(2);\n  348 |  });"
+                  },
+                  "errors": [
+                    {
+                      "location": {
+                        "file": "E:\\dev\\codex\\tessera_2\\tests\\e2e\\rich-block-tables.spec.ts",
+                        "column": 193,
+                        "line": 345
+                      },
+                      "message": "Error: \u001b[2mexpect(\u001b[22m\u001b[31mlocator\u001b[39m\u001b[2m).\u001b[22mtoHaveCount\u001b[2m(\u001b[22m\u001b[32mexpected\u001b[39m\u001b[2m)\u001b[22m failed\n\nLocator:  locator('[data-testid=block-row][data-uuid=\"1f28ad6f-d194-483c-a14f-3dbec5b7512e\"]').locator('[contenteditable=true].rich-block').locator('table')\nExpected: \u001b[32m1\u001b[39m\nReceived: \u001b[31m2\u001b[39m\nTimeout:  5000ms\n\nCall log:\n\u001b[2m  - Expect \"toHaveCount\" locator('[data-testid=block-row][data-uuid=\"1f28ad6f-d194-483c-a14f-3dbec5b7512e\"]').locator('[contenteditable=true].rich-block').locator('table') with timeout 5000ms\u001b[22m\n\u001b[2m  - waiting for locator('[data-testid=block-row][data-uuid=\"1f28ad6f-d194-483c-a14f-3dbec5b7512e\"]').locator('[contenteditable=true].rich-block').locator('table')\u001b[22m\n\u001b[2m    14 × locator resolved to 2 elements\u001b[22m\n\u001b[2m       - unexpected value \"2\"\u001b[22m\n\n\n  343 | for(const value of legacyGeometryData){if(!value||typeof value!=='object'||!('name'in value)||typeof value.name!=='string'||!('safe'in value)||typeof value.safe!=='boolean'||!('table'in value))throw Error('Invalid legacy table case');const legacy=parseRichDocument(documentOf([value.table])).content[0];if(legacy?.type!=='table')throw Error('Missing legacy table');const{name,safe}=value;\n  344 |  test(`RBT04 RBT08 native editing preserves ${name} legacy geometry while neighboring content remains editable`,async({page})=>{\n> 345 |   const{d,id,editor}=await seed(page,documentOf([paragraph('Intro'),legacy,paragraph('Between'),table(1,1),paragraph('Tail')])),before=await d.snapshot();await expect(editor.locator('table')).toHaveCount(safe?2:1);\n      |                                                                                                                                                                                                 ^\n  346 |   if(safe){await editor.locator('table').first().locator('td p').first().click();await page.keyboard.press('End');await page.keyboard.insertText('!');}else await expect(editor.locator('[data-rich-table-opaque]')).toContainText('только для чтения');\n  347 |   await editor.locator('table').last().locator('td p').click();await page.keyboard.press('End');await page.keyboard.insertText('Neighbor');await editor.press('Control+Enter');await awaitSaved(page);const saved=await d.snapshot(),document=parseRichDocument(saved.blocks.find(block=>block.uuid===id)?.document),expected=safe?JSON.parse(JSON.stringify(legacy).replace('\"text\":\"A\"','\"text\":\"A!\"')) as unknown:legacy;expect(document.content.find(node=>node.type==='table')).toEqual(expected);expect(saved.blocks.map(({uuid,parent,page,order})=>({uuid,parent,page,order}))).toEqual(before.blocks.map(({uuid,parent,page,order})=>({uuid,parent,page,order})));await page.reload();await expect(page.locator(`[data-block=\"${id}\"] table`)).toHaveCount(2);\n  348 |  });\n    at E:\\dev\\codex\\tessera_2\\tests\\e2e\\rich-block-tables.spec.ts:345:193"
+                    }
+                  ],
+                  "stdout": [],
+                  "stderr": [],
+                  "retry": 0,
+                  "startTime": "2026-11-12T23:38:27.466Z",
+                  "annotations": [],
+                  "attachments": [
+                    {
+                      "name": "error-context",
+                      "contentType": "text/markdown",
+                      "path": "E:\\dev\\codex\\tessera_2\\openspec\\changes\\add-rich-block-tables-stage-1\\evidence\\rbt04-geometry-ui-red-traces\\rich-block-tables-RBT04-RB-2b557-ng-content-remains-editable\\error-context.md"
+                    },
+                    {
+                      "name": "trace",
+                      "contentType": "application/zip",
+                      "path": "E:\\dev\\codex\\tessera_2\\openspec\\changes\\add-rich-block-tables-stage-1\\evidence\\rbt04-geometry-ui-red-traces\\rich-block-tables-RBT04-RB-2b557-ng-content-remains-editable\\trace.zip"
+                    }
+                  ],
+                  "errorLocation": {
+                    "file": "E:\\dev\\codex\\tessera_2\\tests\\e2e\\rich-block-tables.spec.ts",
+                    "column": 193,
+                    "line": 345
+                  }
+                }
+              ],
+              "status": "unexpected"
+            }
+          ],
+          "id": "5c073e01528666e61326-f5c118c5479eec567f7e",
+          "file": "rich-block-tables.spec.ts",
+          "line": 1,
+          "column": 55
+        },
+        {
+          "title": "RBT04 RBT08 native editing preserves collision legacy geometry while neighboring content remains editable",
+          "ok": false,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 30000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "",
+              "projectName": "",
+              "results": [
+                {
+                  "workerIndex": 2,
+                  "parallelIndex": 0,
+                  "status": "failed",
+                  "duration": 7112,
+                  "error": {
+                    "message": "Error: \u001b[2mexpect(\u001b[22m\u001b[31mlocator\u001b[39m\u001b[2m).\u001b[22mtoHaveCount\u001b[2m(\u001b[22m\u001b[32mexpected\u001b[39m\u001b[2m)\u001b[22m failed\n\nLocator:  locator('[data-testid=block-row][data-uuid=\"e74e8f6c-2cdd-4010-ad03-13e017c1fe97\"]').locator('[contenteditable=true].rich-block').locator('table')\nExpected: \u001b[32m1\u001b[39m\nReceived: \u001b[31m2\u001b[39m\nTimeout:  5000ms\n\nCall log:\n\u001b[2m  - Expect \"toHaveCount\" locator('[data-testid=block-row][data-uuid=\"e74e8f6c-2cdd-4010-ad03-13e017c1fe97\"]').locator('[contenteditable=true].rich-block').locator('table') with timeout 5000ms\u001b[22m\n\u001b[2m  - waiting for locator('[data-testid=block-row][data-uuid=\"e74e8f6c-2cdd-4010-ad03-13e017c1fe97\"]').locator('[contenteditable=true].rich-block').locator('table')\u001b[22m\n\u001b[2m    14 × locator resolved to 2 elements\u001b[22m\n\u001b[2m       - unexpected value \"2\"\u001b[22m\n",
+                    "stack": "Error: \u001b[2mexpect(\u001b[22m\u001b[31mlocator\u001b[39m\u001b[2m).\u001b[22mtoHaveCount\u001b[2m(\u001b[22m\u001b[32mexpected\u001b[39m\u001b[2m)\u001b[22m failed\n\nLocator:  locator('[data-testid=block-row][data-uuid=\"e74e8f6c-2cdd-4010-ad03-13e017c1fe97\"]').locator('[contenteditable=true].rich-block').locator('table')\nExpected: \u001b[32m1\u001b[39m\nReceived: \u001b[31m2\u001b[39m\nTimeout:  5000ms\n\nCall log:\n\u001b[2m  - Expect \"toHaveCount\" locator('[data-testid=block-row][data-uuid=\"e74e8f6c-2cdd-4010-ad03-13e017c1fe97\"]').locator('[contenteditable=true].rich-block').locator('table') with timeout 5000ms\u001b[22m\n\u001b[2m  - waiting for locator('[data-testid=block-row][data-uuid=\"e74e8f6c-2cdd-4010-ad03-13e017c1fe97\"]').locator('[contenteditable=true].rich-block').locator('table')\u001b[22m\n\u001b[2m    14 × locator resolved to 2 elements\u001b[22m\n\u001b[2m       - unexpected value \"2\"\u001b[22m\n\n    at E:\\dev\\codex\\tessera_2\\tests\\e2e\\rich-block-tables.spec.ts:345:193",
+                    "location": {
+                      "file": "E:\\dev\\codex\\tessera_2\\tests\\e2e\\rich-block-tables.spec.ts",
+                      "column": 193,
+                      "line": 345
+                    },
+                    "snippet": "  343 | for(const value of legacyGeometryData){if(!value||typeof value!=='object'||!('name'in value)||typeof value.name!=='string'||!('safe'in value)||typeof value.safe!=='boolean'||!('table'in value))throw Error('Invalid legacy table case');const legacy=parseRichDocument(documentOf([value.table])).content[0];if(legacy?.type!=='table')throw Error('Missing legacy table');const{name,safe}=value;\n  344 |  test(`RBT04 RBT08 native editing preserves ${name} legacy geometry while neighboring content remains editable`,async({page})=>{\n> 345 |   const{d,id,editor}=await seed(page,documentOf([paragraph('Intro'),legacy,paragraph('Between'),table(1,1),paragraph('Tail')])),before=await d.snapshot();await expect(editor.locator('table')).toHaveCount(safe?2:1);\n      |                                                                                                                                                                                                 ^\n  346 |   if(safe){await editor.locator('table').first().locator('td p').first().click();await page.keyboard.press('End');await page.keyboard.insertText('!');}else await expect(editor.locator('[data-rich-table-opaque]')).toContainText('только для чтения');\n  347 |   await editor.locator('table').last().locator('td p').click();await page.keyboard.press('End');await page.keyboard.insertText('Neighbor');await editor.press('Control+Enter');await awaitSaved(page);const saved=await d.snapshot(),document=parseRichDocument(saved.blocks.find(block=>block.uuid===id)?.document),expected=safe?JSON.parse(JSON.stringify(legacy).replace('\"text\":\"A\"','\"text\":\"A!\"')) as unknown:legacy;expect(document.content.find(node=>node.type==='table')).toEqual(expected);expect(saved.blocks.map(({uuid,parent,page,order})=>({uuid,parent,page,order}))).toEqual(before.blocks.map(({uuid,parent,page,order})=>({uuid,parent,page,order})));await page.reload();await expect(page.locator(`[data-block=\"${id}\"] table`)).toHaveCount(2);\n  348 |  });"
+                  },
+                  "errors": [
+                    {
+                      "location": {
+                        "file": "E:\\dev\\codex\\tessera_2\\tests\\e2e\\rich-block-tables.spec.ts",
+                        "column": 193,
+                        "line": 345
+                      },
+                      "message": "Error: \u001b[2mexpect(\u001b[22m\u001b[31mlocator\u001b[39m\u001b[2m).\u001b[22mtoHaveCount\u001b[2m(\u001b[22m\u001b[32mexpected\u001b[39m\u001b[2m)\u001b[22m failed\n\nLocator:  locator('[data-testid=block-row][data-uuid=\"e74e8f6c-2cdd-4010-ad03-13e017c1fe97\"]').locator('[contenteditable=true].rich-block').locator('table')\nExpected: \u001b[32m1\u001b[39m\nReceived: \u001b[31m2\u001b[39m\nTimeout:  5000ms\n\nCall log:\n\u001b[2m  - Expect \"toHaveCount\" locator('[data-testid=block-row][data-uuid=\"e74e8f6c-2cdd-4010-ad03-13e017c1fe97\"]').locator('[contenteditable=true].rich-block').locator('table') with timeout 5000ms\u001b[22m\n\u001b[2m  - waiting for locator('[data-testid=block-row][data-uuid=\"e74e8f6c-2cdd-4010-ad03-13e017c1fe97\"]').locator('[contenteditable=true].rich-block').locator('table')\u001b[22m\n\u001b[2m    14 × locator resolved to 2 elements\u001b[22m\n\u001b[2m       - unexpected value \"2\"\u001b[22m\n\n\n  343 | for(const value of legacyGeometryData){if(!value||typeof value!=='object'||!('name'in value)||typeof value.name!=='string'||!('safe'in value)||typeof value.safe!=='boolean'||!('table'in value))throw Error('Invalid legacy table case');const legacy=parseRichDocument(documentOf([value.table])).content[0];if(legacy?.type!=='table')throw Error('Missing legacy table');const{name,safe}=value;\n  344 |  test(`RBT04 RBT08 native editing preserves ${name} legacy geometry while neighboring content remains editable`,async({page})=>{\n> 345 |   const{d,id,editor}=await seed(page,documentOf([paragraph('Intro'),legacy,paragraph('Between'),table(1,1),paragraph('Tail')])),before=await d.snapshot();await expect(editor.locator('table')).toHaveCount(safe?2:1);\n      |                                                                                                                                                                                                 ^\n  346 |   if(safe){await editor.locator('table').first().locator('td p').first().click();await page.keyboard.press('End');await page.keyboard.insertText('!');}else await expect(editor.locator('[data-rich-table-opaque]')).toContainText('только для чтения');\n  347 |   await editor.locator('table').last().locator('td p').click();await page.keyboard.press('End');await page.keyboard.insertText('Neighbor');await editor.press('Control+Enter');await awaitSaved(page);const saved=await d.snapshot(),document=parseRichDocument(saved.blocks.find(block=>block.uuid===id)?.document),expected=safe?JSON.parse(JSON.stringify(legacy).replace('\"text\":\"A\"','\"text\":\"A!\"')) as unknown:legacy;expect(document.content.find(node=>node.type==='table')).toEqual(expected);expect(saved.blocks.map(({uuid,parent,page,order})=>({uuid,parent,page,order}))).toEqual(before.blocks.map(({uuid,parent,page,order})=>({uuid,parent,page,order})));await page.reload();await expect(page.locator(`[data-block=\"${id}\"] table`)).toHaveCount(2);\n  348 |  });\n    at E:\\dev\\codex\\tessera_2\\tests\\e2e\\rich-block-tables.spec.ts:345:193"
+                    }
+                  ],
+                  "stdout": [],
+                  "stderr": [],
+                  "retry": 0,
+                  "startTime": "2026-11-12T23:38:35.749Z",
+                  "annotations": [],
+                  "attachments": [
+                    {
+                      "name": "error-context",
+                      "contentType": "text/markdown",
+                      "path": "E:\\dev\\codex\\tessera_2\\openspec\\changes\\add-rich-block-tables-stage-1\\evidence\\rbt04-geometry-ui-red-traces\\rich-block-tables-RBT04-RB-fa100-ng-content-remains-editable\\error-context.md"
+                    },
+                    {
+                      "name": "trace",
+                      "contentType": "application/zip",
+                      "path": "E:\\dev\\codex\\tessera_2\\openspec\\changes\\add-rich-block-tables-stage-1\\evidence\\rbt04-geometry-ui-red-traces\\rich-block-tables-RBT04-RB-fa100-ng-content-remains-editable\\trace.zip"
+                    }
+                  ],
+                  "errorLocation": {
+                    "file": "E:\\dev\\codex\\tessera_2\\tests\\e2e\\rich-block-tables.spec.ts",
+                    "column": 193,
+                    "line": 345
+                  }
+                }
+              ],
+              "status": "unexpected"
+            }
+          ],
+          "id": "5c073e01528666e61326-cdfaad4cc1b6bb28d338",
+          "file": "rich-block-tables.spec.ts",
+          "line": 1,
+          "column": 55
+        },
+        {
+          "title": "RBT04 RBT08 native editing preserves colwidth-mismatch legacy geometry while neighboring content remains editable",
+          "ok": false,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 30000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "",
+              "projectName": "",
+              "results": [
+                {
+                  "workerIndex": 3,
+                  "parallelIndex": 0,
+                  "status": "failed",
+                  "duration": 7233,
+                  "error": {
+                    "message": "Error: \u001b[2mexpect(\u001b[22m\u001b[31mlocator\u001b[39m\u001b[2m).\u001b[22mtoHaveCount\u001b[2m(\u001b[22m\u001b[32mexpected\u001b[39m\u001b[2m)\u001b[22m failed\n\nLocator:  locator('[data-testid=block-row][data-uuid=\"6de65a75-a475-44f4-9c69-abecc58d9f07\"]').locator('[contenteditable=true].rich-block').locator('table')\nExpected: \u001b[32m1\u001b[39m\nReceived: \u001b[31m2\u001b[39m\nTimeout:  5000ms\n\nCall log:\n\u001b[2m  - Expect \"toHaveCount\" locator('[data-testid=block-row][data-uuid=\"6de65a75-a475-44f4-9c69-abecc58d9f07\"]').locator('[contenteditable=true].rich-block').locator('table') with timeout 5000ms\u001b[22m\n\u001b[2m  - waiting for locator('[data-testid=block-row][data-uuid=\"6de65a75-a475-44f4-9c69-abecc58d9f07\"]').locator('[contenteditable=true].rich-block').locator('table')\u001b[22m\n\u001b[2m    14 × locator resolved to 2 elements\u001b[22m\n\u001b[2m       - unexpected value \"2\"\u001b[22m\n",
+                    "stack": "Error: \u001b[2mexpect(\u001b[22m\u001b[31mlocator\u001b[39m\u001b[2m).\u001b[22mtoHaveCount\u001b[2m(\u001b[22m\u001b[32mexpected\u001b[39m\u001b[2m)\u001b[22m failed\n\nLocator:  locator('[data-testid=block-row][data-uuid=\"6de65a75-a475-44f4-9c69-abecc58d9f07\"]').locator('[contenteditable=true].rich-block').locator('table')\nExpected: \u001b[32m1\u001b[39m\nReceived: \u001b[31m2\u001b[39m\nTimeout:  5000ms\n\nCall log:\n\u001b[2m  - Expect \"toHaveCount\" locator('[data-testid=block-row][data-uuid=\"6de65a75-a475-44f4-9c69-abecc58d9f07\"]').locator('[contenteditable=true].rich-block').locator('table') with timeout 5000ms\u001b[22m\n\u001b[2m  - waiting for locator('[data-testid=block-row][data-uuid=\"6de65a75-a475-44f4-9c69-abecc58d9f07\"]').locator('[contenteditable=true].rich-block').locator('table')\u001b[22m\n\u001b[2m    14 × locator resolved to 2 elements\u001b[22m\n\u001b[2m       - unexpected value \"2\"\u001b[22m\n\n    at E:\\dev\\codex\\tessera_2\\tests\\e2e\\rich-block-tables.spec.ts:345:193",
+                    "location": {
+                      "file": "E:\\dev\\codex\\tessera_2\\tests\\e2e\\rich-block-tables.spec.ts",
+                      "column": 193,
+                      "line": 345
+                    },
+                    "snippet": "  343 | for(const value of legacyGeometryData){if(!value||typeof value!=='object'||!('name'in value)||typeof value.name!=='string'||!('safe'in value)||typeof value.safe!=='boolean'||!('table'in value))throw Error('Invalid legacy table case');const legacy=parseRichDocument(documentOf([value.table])).content[0];if(legacy?.type!=='table')throw Error('Missing legacy table');const{name,safe}=value;\n  344 |  test(`RBT04 RBT08 native editing preserves ${name} legacy geometry while neighboring content remains editable`,async({page})=>{\n> 345 |   const{d,id,editor}=await seed(page,documentOf([paragraph('Intro'),legacy,paragraph('Between'),table(1,1),paragraph('Tail')])),before=await d.snapshot();await expect(editor.locator('table')).toHaveCount(safe?2:1);\n      |                                                                                                                                                                                                 ^\n  346 |   if(safe){await editor.locator('table').first().locator('td p').first().click();await page.keyboard.press('End');await page.keyboard.insertText('!');}else await expect(editor.locator('[data-rich-table-opaque]')).toContainText('только для чтения');\n  347 |   await editor.locator('table').last().locator('td p').click();await page.keyboard.press('End');await page.keyboard.insertText('Neighbor');await editor.press('Control+Enter');await awaitSaved(page);const saved=await d.snapshot(),document=parseRichDocument(saved.blocks.find(block=>block.uuid===id)?.document),expected=safe?JSON.parse(JSON.stringify(legacy).replace('\"text\":\"A\"','\"text\":\"A!\"')) as unknown:legacy;expect(document.content.find(node=>node.type==='table')).toEqual(expected);expect(saved.blocks.map(({uuid,parent,page,order})=>({uuid,parent,page,order}))).toEqual(before.blocks.map(({uuid,parent,page,order})=>({uuid,parent,page,order})));await page.reload();await expect(page.locator(`[data-block=\"${id}\"] table`)).toHaveCount(2);\n  348 |  });"
+                  },
+                  "errors": [
+                    {
+                      "location": {
+                        "file": "E:\\dev\\codex\\tessera_2\\tests\\e2e\\rich-block-tables.spec.ts",
+                        "column": 193,
+                        "line": 345
+                      },
+                      "message": "Error: \u001b[2mexpect(\u001b[22m\u001b[31mlocator\u001b[39m\u001b[2m).\u001b[22mtoHaveCount\u001b[2m(\u001b[22m\u001b[32mexpected\u001b[39m\u001b[2m)\u001b[22m failed\n\nLocator:  locator('[data-testid=block-row][data-uuid=\"6de65a75-a475-44f4-9c69-abecc58d9f07\"]').locator('[contenteditable=true].rich-block').locator('table')\nExpected: \u001b[32m1\u001b[39m\nReceived: \u001b[31m2\u001b[39m\nTimeout:  5000ms\n\nCall log:\n\u001b[2m  - Expect \"toHaveCount\" locator('[data-testid=block-row][data-uuid=\"6de65a75-a475-44f4-9c69-abecc58d9f07\"]').locator('[contenteditable=true].rich-block').locator('table') with timeout 5000ms\u001b[22m\n\u001b[2m  - waiting for locator('[data-testid=block-row][data-uuid=\"6de65a75-a475-44f4-9c69-abecc58d9f07\"]').locator('[contenteditable=true].rich-block').locator('table')\u001b[22m\n\u001b[2m    14 × locator resolved to 2 elements\u001b[22m\n\u001b[2m       - unexpected value \"2\"\u001b[22m\n\n\n  343 | for(const value of legacyGeometryData){if(!value||typeof value!=='object'||!('name'in value)||typeof value.name!=='string'||!('safe'in value)||typeof value.safe!=='boolean'||!('table'in value))throw Error('Invalid legacy table case');const legacy=parseRichDocument(documentOf([value.table])).content[0];if(legacy?.type!=='table')throw Error('Missing legacy table');const{name,safe}=value;\n  344 |  test(`RBT04 RBT08 native editing preserves ${name} legacy geometry while neighboring content remains editable`,async({page})=>{\n> 345 |   const{d,id,editor}=await seed(page,documentOf([paragraph('Intro'),legacy,paragraph('Between'),table(1,1),paragraph('Tail')])),before=await d.snapshot();await expect(editor.locator('table')).toHaveCount(safe?2:1);\n      |                                                                                                                                                                                                 ^\n  346 |   if(safe){await editor.locator('table').first().locator('td p').first().click();await page.keyboard.press('End');await page.keyboard.insertText('!');}else await expect(editor.locator('[data-rich-table-opaque]')).toContainText('только для чтения');\n  347 |   await editor.locator('table').last().locator('td p').click();await page.keyboard.press('End');await page.keyboard.insertText('Neighbor');await editor.press('Control+Enter');await awaitSaved(page);const saved=await d.snapshot(),document=parseRichDocument(saved.blocks.find(block=>block.uuid===id)?.document),expected=safe?JSON.parse(JSON.stringify(legacy).replace('\"text\":\"A\"','\"text\":\"A!\"')) as unknown:legacy;expect(document.content.find(node=>node.type==='table')).toEqual(expected);expect(saved.blocks.map(({uuid,parent,page,order})=>({uuid,parent,page,order}))).toEqual(before.blocks.map(({uuid,parent,page,order})=>({uuid,parent,page,order})));await page.reload();await expect(page.locator(`[data-block=\"${id}\"] table`)).toHaveCount(2);\n  348 |  });\n    at E:\\dev\\codex\\tessera_2\\tests\\e2e\\rich-block-tables.spec.ts:345:193"
+                    }
+                  ],
+                  "stdout": [],
+                  "stderr": [],
+                  "retry": 0,
+                  "startTime": "2026-11-12T23:38:44.211Z",
+                  "annotations": [],
+                  "attachments": [
+                    {
+                      "name": "error-context",
+                      "contentType": "text/markdown",
+                      "path": "E:\\dev\\codex\\tessera_2\\openspec\\changes\\add-rich-block-tables-stage-1\\evidence\\rbt04-geometry-ui-red-traces\\rich-block-tables-RBT04-RB-b7f93-ng-content-remains-editable\\error-context.md"
+                    },
+                    {
+                      "name": "trace",
+                      "contentType": "application/zip",
+                      "path": "E:\\dev\\codex\\tessera_2\\openspec\\changes\\add-rich-block-tables-stage-1\\evidence\\rbt04-geometry-ui-red-traces\\rich-block-tables-RBT04-RB-b7f93-ng-content-remains-editable\\trace.zip"
+                    }
+                  ],
+                  "errorLocation": {
+                    "file": "E:\\dev\\codex\\tessera_2\\tests\\e2e\\rich-block-tables.spec.ts",
+                    "column": 193,
+                    "line": 345
+                  }
+                }
+              ],
+              "status": "unexpected"
+            }
+          ],
+          "id": "5c073e01528666e61326-242d0c4159a9ed994ca9",
+          "file": "rich-block-tables.spec.ts",
+          "line": 1,
+          "column": 55
+        },
+        {
+          "title": "RBT04 RBT08 native editing preserves valid-merged legacy geometry while neighboring content remains editable",
+          "ok": true,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 30000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "",
+              "projectName": "",
+              "results": [
+                {
+                  "workerIndex": 4,
+                  "parallelIndex": 0,
+                  "status": "passed",
+                  "duration": 2676,
+                  "errors": [],
+                  "stdout": [],
+                  "stderr": [],
+                  "retry": 0,
+                  "startTime": "2026-11-12T23:38:52.792Z",
+                  "annotations": [],
+                  "attachments": []
+                }
+              ],
+              "status": "expected"
+            }
+          ],
+          "id": "5c073e01528666e61326-bcfe354eab0cc1e1f132",
+          "file": "rich-block-tables.spec.ts",
+          "line": 1,
+          "column": 55
+        }
+      ]
+    }
+  ],
+  "errors": [],
+  "stats": {
+    "startTime": "2026-11-12T23:38:16.680Z",
+    "duration": 39360.348,
+    "expected": 1,
+    "skipped": 0,
+    "unexpected": 4,
+    "flaky": 0
+  }
+}
+[ELIFECYCLE] Command failed with exit code 1.

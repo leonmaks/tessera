@@ -1,3 +1,4 @@
+import {openJournalMenu} from '../support/journal-bullet.js';
 import {expect,test,type Locator} from '@playwright/test';
 import {ProjectJournalDriver,D} from '../support/project-journal-ui.js';
 test.use({locale:'en-US'});
@@ -10,13 +11,13 @@ test('en-US journal meeting bounds stay24-hour and preserve invalid drafts optio
  await d.legacy({kind:'block.metadata.set',uuid:parent,patch:{kind:'meeting',meetingStart:'13:05',meetingEnd:'23:59',taskFrom:'2026-10-14',taskTo:'2026-10-16'}});
  await d.go('/journal/2026-10-14');expect(await page.evaluate(()=>navigator.language)).toBe('en-US');
  const block=page.locator(`[data-testid=block-row][data-uuid="${parent}"]`),type=block.getByLabel('Тип блока',{exact:true}),summary=block.getByRole('button',{name:'Время встречи',exact:true}),dialog=block.getByRole('dialog');
- await summary.click();const start=dialog.getByLabel('Начало',{exact:true}),end=dialog.getByLabel('Завершение',{exact:true});await explicitTime(start);await explicitTime(end);
+ await openJournalMenu(block);await summary.click();const start=dialog.getByLabel('Начало',{exact:true}),end=dialog.getByLabel('Завершение',{exact:true});await explicitTime(start);await explicitTime(end);
  const before=await d.snapshot();
  for(const invalid of ['1','13:','24:00','12:60']){
   await start.fill(invalid);await expect(start).toHaveValue(invalid);await expect(start).toHaveAttribute('aria-invalid','true');await dialog.getByRole('button',{name:'Готово'}).click();await expect(dialog.getByRole('alert')).toBeVisible();expect(await d.snapshot()).toEqual(before);
  }
  await start.fill('00:00');await dialog.getByRole('button',{name:'Готово'}).click();await expect(summary).toHaveText('00:00 — 10:54');
- await page.reload();await expect(summary).toHaveText('00:00 — 10:54');await summary.click();await expect(start).toHaveValue('00:00');await expect(end).toHaveValue('10:54');
+ await page.reload();await openJournalMenu(block);await expect(summary).toHaveText('00:00 — 10:54');await summary.click();await expect(start).toHaveValue('00:00');await expect(end).toHaveValue('10:54');
  await start.fill('13:05');await dialog.getByRole('button',{name:'Готово'}).click();await expect(summary).toHaveText('13:05 — 23:59');
  await type.selectOption('task');await block.getByRole('button',{name:'Даты задачи',exact:true}).click();await expect(dialog.getByLabel('С даты',{exact:true})).toHaveAttribute('type','date');await expect(dialog.getByLabel('С даты',{exact:true})).toHaveValue('2026-10-14');await expect(dialog.getByLabel('По дату',{exact:true})).toHaveValue('2026-10-16');await dialog.getByRole('button',{name:'Готово'}).click();
  await type.selectOption('meeting');await expect(summary).toHaveText('13:05 — 23:59');await summary.click();await start.fill('');await end.fill('');await dialog.getByRole('button',{name:'Готово'}).click();await expect(summary).toHaveText('Указать время');

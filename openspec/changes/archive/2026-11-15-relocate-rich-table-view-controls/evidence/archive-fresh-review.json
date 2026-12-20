@@ -1,0 +1,54 @@
+{
+  "gateStatus": "PASS",
+  "reviewerContext": "fresh-read-only",
+  "reviewerModel": "GPT-6 Astra (selected gpt-6-astra; hidden serving identity unavailable)",
+  "implementationModel": "GPT-6.1 Sol (selected gpt-6.1-sol; hidden serving identity unavailable)",
+  "changeName": "relocate-rich-table-view-controls",
+  "phase": "07",
+  "reviewSession": "table_overlay_archive_closure: fresh independent read-only archive closure review; no writes, tests, UI execution, gate execution or delegation",
+  "reviewedArtifacts": {
+    "openspec/changes/archive/2026-11-15-relocate-rich-table-view-controls/evidence/archive-review-manifest.json": "1eb0f02e8364d1cc7bed9b9c91debe3c1d0ea55c9dfcb032db53af75a2015601",
+    "openspec/changes/archive/2026-11-15-relocate-rich-table-view-controls/evidence/post-review-manifest.json": "fcc8329285c4ea9f1a2d82ad0fede4c8fb73b2db6c31b2c3fb58dcffb0da170a"
+  },
+  "preconditions": [
+    "The archive review manifest and historical POST manifest fingerprints were independently recomputed and match the requested hashes.",
+    "This review concerns actual spec synchronization, archive preservation and final implementation lock; it does not replace the full POST review.",
+    "Task 6.5 remains pending at review time; the current task file exactly matches its protected snapshot with 17 of 18 tasks checked."
+  ],
+  "independentVerification": {
+    "manifestBindings": "PASS: all 43 bound current artifacts independently hashed without mismatch.",
+    "implementationFreeze": "PASS: all 25 current implementation sources independently compared to historical POST manifest input SHA256 values, as well as the archive inventory; no mismatch.",
+    "postSnapshots": "PASS: all 52 historical POST input snapshots independently hashed using the explicit old-prefix to archive-prefix mapping.",
+    "historicalRelocation": "PASS: all 23040 historical archive entries independently checked for recorded size and SHA256; no mismatch.",
+    "archiveContents": "PASS: recursive inspection found no archive files outside historical inventory and enumerated closure allowances.",
+    "inheritedState": "PASS: all 70225 unowned initial entries independently checked for existence and SHA256; no mismatch.",
+    "promotedOriginals": "PASS: all five original promoted snapshots independently checked against initial inventory and recorded original hashes.",
+    "gitState": "PASS: HEAD remains 14bb4077f89d4c43be28e6ad2ed57914a8799fed. Independently inspected committed, staged, unstaged and untracked path layers with a 64 MiB buffer; no unexpected out-of-scope paths. Current union contains 93301 paths, compared with 93300 in the earlier recorded audit; no unlisted archive artifact or integrity mismatch was found.",
+    "specSync": "PASS: current main spec preserves the entire pre-sync byte prefix, including title and Purpose. Its appended requirement body exactly matches the archived delta: five requirements and fifteen scenarios. Current main spec matches the bound proposed result.",
+    "archiveState": "PASS: old active directory is absent; recorded active-change list excludes this change.",
+    "control": "PASS: current control matches its bound snapshot and records the archived active change, HANDOFF_REQUIRED, NEXT_PHASE_ALLOWED=false and ARCHIVE_ALLOWED=false, with archived review paths and honest selected-model metadata.",
+    "recordedChecks": "Inspected fingerprinted actual machine POST PASS, archive strict OpenSpec validation with 29 items and zero failures, safe phase audit PASS with IMPLEMENTATION_LOCKED=true, and closure audit PASS. These commands were not rerun.",
+    "closurePlan": "Inspected archive closure plan, auditor source and advisory-guidance assessment. The bounded administrative finish is consistent with immutable historical evidence, frozen HEAD and the next-phase lock."
+  },
+  "findings": [],
+  "limitations": [
+    "Integrity checks were exhaustive for the enumerated artifacts; semantic reading was targeted, not a line-by-line review of every historical artifact.",
+    "No tests, native UI sessions or gates were executed by this reviewer. Existing POST evidence remains the basis for implementation acceptance.",
+    "The retained sort measurement of 299.6 ms against a 300 ms budget has only 0.4 ms headroom.",
+    "The 108 retained editor identities passed as an exact union of six sequential fresh-process batches; this does not establish uninterrupted runtime stability.",
+    "No additional human CX, real software-keyboard, enabled second-sidebar or upstream overlay UI-equivalence claim is made.",
+    "Final task completion and final audits are future administrative actions and are not represented here as already completed."
+  ],
+  "postconditions": [
+    "Persist this review unchanged only in the enumerated archive-fresh-review.json artifact.",
+    "After this PASS, change only task 6.5 from unchecked to checked; retain all task descriptions and other task bytes, then verify 18 of 18 completion.",
+    "Create or refresh only the explicitly allowed fresh closure summaries and final audit artifacts; preserve all historical evidence and protected snapshots.",
+    "Run the final archive closure audit and safe phase audit after the administrative finish. Both must pass before claiming closure complete.",
+    "Keep all 25 implementation sources, synchronized main spec, baseline and frozen HEAD unchanged.",
+    "Retain HANDOFF_REQUIRED, NEXT_PHASE_ALLOWED=false and ARCHIVE_ALLOWED=false. This review authorizes no new phase, implementation, commit or push.",
+    "Any source/spec drift, historical hash mismatch, unlisted artifact or final audit failure stops closure and requires repair and fresh review."
+  ],
+  "boundedAdministrativeFinishAllowed": true,
+  "nextPhaseAllowed": false,
+  "archiveAllowed": false
+}

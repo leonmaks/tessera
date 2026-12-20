@@ -1,0 +1,82 @@
+(!) Your Vite config uses features that are unsupported by `configLoader: 'native'`, which is planned to become the default in a future major version of Vite:
+  - import "./scripts/editor-host" without a file extension (../../vite.config.ts:3:28). Add the file extension
+Set `VITE_CONFIG_NATIVE_IGNORE_WARNING=true` to suppress this warning.
+01:28:10 [vite] (client) Re-optimizing dependencies because vite config has changed
+
+Running 275 tests using 1 worker
+
+(node:21944) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+(Use `node --trace-warnings ...` to show where the warning was created)
+
+
+[1/275] tests\e2e\rich-block-table-views.spec.ts:1:57 › RTS229 mouse sort controls retain focus and viewport while the inactive caret follows data
+[2/275] tests\e2e\rich-block-table-views.spec.ts:1:57 › RTS229 keyboard sort controls retain focus and viewport while the inactive caret follows data
+[3/275] tests\e2e\rich-block-table-views.spec.ts:1:57 › RTS233 hidden zero-row headerless root recovers modifier navigation without graph writes
+[4/275] tests\e2e\rich-block-table-views.spec.ts:1:57 › RTS233 filtered zero-row headerless root recovers modifier navigation without graph writes
+[5/275] tests\e2e\rich-block-table-views.spec.ts:1:57 › RTS233 only-table zero-row headerless root recovers modifier navigation without graph writes
+[6/275] tests\e2e\rich-block-table-views.spec.ts:1:57 › RTS201 stable saved sort moves complete rich rows and keeps both header roles
+[7/275] tests\e2e\rich-block-table-views.spec.ts:1:57 › RTS202 sorting includes manually hidden rows and carries their hiding to the new position
+[8/275] tests\e2e\rich-block-table-views.spec.ts:1:57 › RTS203 already sorted action leaves selection, document and graph revision unchanged
+[9/275] tests\e2e\rich-block-table-views.spec.ts:1:57 › RTS204 text sort ignores rich marks and keeps empty keys last in either direction
+[10/275] tests\e2e\rich-block-table-views.spec.ts:1:57 › RTS205 invalid typed sorting reports the exact cell and cannot partially reorder
+[11/275] tests\e2e\rich-block-table-views.spec.ts:1:57 › RTS206 invalid filter operands keep the last applied view correctable
+[12/275] tests\e2e\rich-block-table-views.spec.ts:1:57 › RTS207 local Undo keeps prior typing and reverses only the sort
+[13/275] tests\e2e\rich-block-table-views.spec.ts:1:57 › RTS207 saved Undo keeps prior typing and reverses only the sort
+[14/275] tests\e2e\rich-block-table-views.spec.ts:1:57 › RTS208 a stale sort retains its full draft and never overwrites foreign content
+[15/275] tests\e2e\rich-block-table-views.spec.ts:1:57 › RTS209 sorting keeps graph UUIDs, parents, page membership and reference sets
+[16/275] tests\e2e\rich-block-table-views.spec.ts:1:57 › RTS210 filters apply to rich data rows locally with accurate counts
+[17/275] tests\e2e\rich-block-table-views.spec.ts:1:57 › RTS211 zero matches exposes clear filters outside the hidden table data
+[18/275] tests\e2e\rich-block-table-views.spec.ts:1:57 › RTS212 excessive conditions and oversized input are rejected without changing the view
+[19/275] tests\e2e\rich-block-table-views.spec.ts:1:57 › RTS213 row and column restore retain the other hidden settings and filters
+[20/275] tests\e2e\rich-block-table-views.spec.ts:1:57 › RTS214 header bands and the final visible column have explicit unavailable reasons
+[21/275] tests\e2e\rich-block-table-views.spec.ts:1:57 › RTS215 Show all retains pins while reset view removes them without data loss
+[22/275] tests\e2e\rich-block-table-views.spec.ts:1:57 › RTS216 accepted local preferences survive browser reload and remain table scoped
+[23/275] tests\e2e\rich-block-table-views.spec.ts:1:57 › RTS217 local sort and saved Undo remap hidden rows without storing a second document
+01:29:50 [vite] (client) [console.warn] TextSelection endpoint not pointing into a node with inline content (table)
+[24/275] tests\e2e\rich-block-table-views.spec.ts:1:57 › RTS218 foreign table replacement resets stale hiding and reveals full data
+[25/275] tests\e2e\rich-block-table-views.spec.ts:1:57 › RTS219 storage corruption and quota errors retain usable memory-only view controls
+[26/275] tests\e2e\rich-block-table-views.spec.ts:1:57 › RTS220 composition keeps an edited newly nonmatching row visible until leaving it
+[27/275] tests\e2e\rich-block-table-views.spec.ts:1:57 › RTS221 hidden-gap range paste cannot change hidden cell content
+[28/275] tests\e2e\rich-block-table-views.spec.ts:1:57 › RTS222 hidden rows block destructive table actions while width changes retain complete columns
+[29/275] tests\e2e\rich-block-table-views.spec.ts:1:57 › RTS223 explicitly hiding the caret row transfers focus without a save or discarded draft
+[30/275] tests\e2e\rich-block-table-views.spec.ts:1:57 › RTS222 a personal view change cancels an unfinished width preview without committing it
+[31/275] tests\e2e\rich-block-table-views.spec.ts:1:57 › RTS224 pin axes keep one semantic matrix corner while both table scroll axes move
+[32/275] tests\e2e\rich-block-table-views.spec.ts:1:57 › RTS225 absent header semantics make matching pin controls unavailable with explanations
+[33/275] tests\e2e\rich-block-table-views.spec.ts:1:57 › RTS224 pinned header stays above isolated data rows after scrolling
+[34/275] tests\e2e\rich-block-table-views.spec.ts:1:57 › RTS226 pinning suspends in a pane too short for a header and data row and resumes without data changes
+  1) tests\e2e\rich-block-table-views.spec.ts:1:57 › RTS226 pinning suspends in a pane too short for a header and data row and resumes without data changes 
+
+    Test timeout of 30000ms exceeded.
+
+    Error: locator.scrollIntoViewIfNeeded: Test timeout of 30000ms exceeded.
+    Call log:
+      - waiting for locator('[data-testid=block-row][data-uuid="d9bf3487-10f9-4408-8d77-f869a0e5b58b"]').locator('.rich-block[contenteditable=true]').locator('.tableWrapper')
+
+
+      69 | test('RTS225 absent header semantics make matching pin controls unavailable with explanations',async({page})=>{const{panel}=await seed(page,fixture(['2','1'],'none'));await openView(panel,'Закрепление');for(const name of['Закрепить шапку сверху','Закрепить шапку слева']){await expect(panel.getByRole('button',{name,exact:true})).toBeDisabled();await expect(panel.getByRole('button',{name,exact:true})).toHaveAttribute('title',/заголов|шап/);}});
+      70 | test('RTS224 pinned header stays above isolated data rows after scrolling',async({page})=>{const{editor,panel}=await seed(page,fixture(Array.from({length:40},(_,i)=>String(i))));await openView(panel,'Закрепление');for(const name of['Закрепить шапку сверху','Закрепить шапку слева'])await panel.getByRole('button',{name,exact:true}).click();await toggleView(panel);await editor.locator('.tableWrapper').scrollIntoViewIfNeeded();await editor.locator('.tableWrapper').evaluate(el=>{el.scrollTop=200;el.scrollLeft=20;});await expect.poll(()=>editor.locator('th').first().evaluate(el=>{const box=el.getBoundingClientRect();return document.elementFromPoint(box.left+5,box.top+5)?.closest('th')===el;})).toBe(true);});
+    > 71 | test('RTS226 pinning suspends in a pane too short for a header and data row and resumes without data changes',async({page})=>{const{d,editor,panel}=await seed(page,fixture(Array.from({length:40},(_,i)=>String(i)))),before=await d.snapshot();await openView(panel,'Закрепление');for(const name of['Закрепить шапку сверху','Закрепить шапку слева'])await panel.getByRole('button',{name,exact:true}).click();await page.setViewportSize({width:1280,height:190});await editor.locator('.tableWrapper').scrollIntoViewIfNeeded();await expect.poll(()=>editor.locator('th').first().evaluate(el=>getComputedStyle(el).position)).not.toBe('sticky');await expect(panel.getByRole('log')).toContainText(/высот|места/);await openView(panel,'Закрепление');await expect(panel.getByRole('button',{name:'Закрепить шапку сверху',exact:true})).toHaveAttribute('aria-pressed','true');await page.setViewportSize({width:1280,height:900});await expect.poll(()=>editor.locator('th').first().evaluate(el=>getComputedStyle(el).position)).toBe('sticky');expect(await d.snapshot()).toEqual(before);});
+         |                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                              ^
+      72 | test('RTS226 hidden resized pinned reader/editor geometry and keyboard focus at supported viewport and zoom',async({page})=>{
+      73 |  test.setTimeout(120000);const base=createRichTable({rows:30,columns:16,headers:'both'}),table={...base,content:base.content.map((row,r)=>({...row,content:row.content.map((cell,c)=>({...cell,attrs:{...cell.attrs,width:c===0?60:220,colwidth:[c===0?60:220]},content:[paragraph(`R${r} C${c} text`)]}))}))}, {d,id,host,panel}=await seed(page,table);let editor=host.locator('.rich-block[contenteditable=true]');await editor.locator('tr').nth(1).locator(':scope > *').nth(1).locator('p').click();await editor.press('Alt+F10');const widthInput=groupedControl(host,'spinbutton',{name:'Ширина столбца',exact:true});await widthInput.fill('260');await widthInput.press('Enter');await expect(editor.locator('tr').first().locator(':scope > *').nth(1)).toHaveAttribute('colwidth','260');await editor.press('Control+Enter');await awaitSaved(page);const before=await d.snapshot();await host.locator('.rich-readonly > p').first().click();editor=host.locator('.rich-block[contenteditable=true]');if(!await panel.getByRole('dialog').count())await openView(panel);await hide(panel,'column',2);await openView(panel,'Закрепление');for(const name of['Закрепить шапку сверху','Закрепить шапку слева'])await panel.getByRole('button',{name,exact:true}).click();await closeView(panel);
+      74 |  const geometry=async(surface:Locator,focus=false)=>surface.evaluate((root,focus)=>{const table=root.querySelector('table')!,wrapper=table.closest<HTMLElement>('.tableWrapper')!,zoom=Number.parseFloat(getComputedStyle(document.documentElement).zoom)||1,corner=table.rows[0]!.cells[0]!,header=table.rows[0]!.cells[3]!.getBoundingClientRect(),body=table.rows[1]!.cells[3]!.getBoundingClientRect(),selection=window.getSelection(),range=selection?.rangeCount?selection.getRangeAt(0):undefined,cell=selection?.anchorNode?.parentElement?.closest<HTMLTableCellElement>('td,th'),caret=range?.getBoundingClientRect(),bounds=wrapper.getBoundingClientRect(),left=table.rows[cell?.parentElement instanceof HTMLTableRowElement?cell.parentElement.rowIndex:1]!.cells[0]!.getBoundingClientRect(),top=corner.getBoundingClientRect(),leftStyle=getComputedStyle(table.rows[1]!.cells[0]!),effectiveLeft=leftStyle.position==='sticky'&&leftStyle.left!=='auto',visibleColumns=Array.from(table.rows[0]!.cells).filter(cell=>getComputedStyle(cell).display!=='none').length,expectedLeft=wrapper.clientWidth>=left.width/zoom+(visibleColumns>1?24:0),tolerance=2*zoom;return{effectiveLeft,expectedLeft,clientWidthCss:wrapper.clientWidth,zoom,wrapperWidthCss:bounds.width/zoom,leftWidthCss:left.width/zoom,scrollLeft:wrapper.scrollLeft,scrollTop:wrapper.scrollTop,caret:caret?{left:(caret.left-bounds.left)/zoom,right:(caret.right-bounds.left)/zoom,top:(caret.top-bounds.top)/zoom,bottom:(caret.bottom-bounds.top)/zoom,collapsed:range?.collapsed}:undefined,tables:root.querySelectorAll('table').length,pinned:getComputedStyle(corner).position==='sticky',hidden:getComputedStyle(table.rows[0]!.cells[2]!).display==='none',resizedWidth:table.rows[0]!.cells[1]!.getBoundingClientRect().width/zoom,alignment:Math.abs(header.left-body.left)/zoom,overflow:wrapper.scrollWidth>wrapper.clientWidth,cornerInside:(!effectiveLeft||Math.abs(top.left-bounds.left)<=tolerance)&&Math.abs(top.top-bounds.top)<=tolerance,...(focus?{row:cell?.parentElement instanceof HTMLTableRowElement?cell.parentElement.rowIndex:-1,column:cell?.cellIndex,leftClear:!!caret&&caret.left>=(effectiveLeft?left.right:bounds.left)-tolerance,topClear:!!caret&&caret.top>=top.bottom-tolerance,rightClear:!!caret&&caret.right<=bounds.right+tolerance,bottomClear:!!caret&&caret.bottom<=bounds.bottom+tolerance}:{})};},focus);
+        at E:\dev\codex\tessera_2\tests\e2e\rich-block-table-views.spec.ts:71:494
+
+    Error Context: openspec\changes\fix-rich-table-view-panel-space\evidence\ui-retained-final-artifacts\rich-block-table-views-RTS-b793d-esumes-without-data-changes\error-context.md
+
+    attachment #2: trace (application/zip) ─────────────────────────────────────────────────────────
+    openspec\changes\fix-rich-table-view-panel-space\evidence\ui-retained-final-artifacts\rich-block-table-views-RTS-b793d-esumes-without-data-changes\trace.zip
+    Usage:
+
+        npx playwright show-trace openspec\changes\fix-rich-table-view-panel-space\evidence\ui-retained-final-artifacts\rich-block-table-views-RTS-b793d-esumes-without-data-changes\trace.zip
+
+    ────────────────────────────────────────────────────────────────────────────────────────────────
+
+
+Testing stopped early after 1 maximum allowed failures.
+
+  1 failed
+    tests\e2e\rich-block-table-views.spec.ts:1:57 › RTS226 pinning suspends in a pane too short for a header and data row and resumes without data changes 
+  241 did not run
+  33 passed (2.9m)
+  1 error was not a part of any test, see above for details

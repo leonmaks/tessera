@@ -1,0 +1,63 @@
+(!) Your Vite config uses features that are unsupported by `configLoader: 'native'`, which is planned to become the default in a future major version of Vite:
+  - import "./scripts/editor-host" without a file extension (../../vite.config.ts:3:28). Add the file extension
+Set `VITE_CONFIG_NATIVE_IGNORE_WARNING=true` to suppress this warning.
+
+Running 6 tests using 1 worker
+
+(node:22624) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+(Use `node --trace-warnings ...` to show where the warning was created)
+  ok 1 tests\e2e\rich-block-table-views.spec.ts:1:57 › RTS229 mouse sort controls retain focus and viewport while the inactive caret follows data (3.6s)
+  ok 2 tests\e2e\rich-block-table-views.spec.ts:1:57 › RTS229 keyboard sort controls retain focus and viewport while the inactive caret follows data (2.6s)
+  ok 3 tests\e2e\rich-block-table-views.spec.ts:1:57 › RTS222 a personal view change cancels an unfinished width preview without committing it (3.0s)
+  x  4 tests\e2e\rich-block-table-views.spec.ts:1:57 › RTS226 hidden resized pinned reader/editor geometry and keyboard focus at supported viewport and zoom (2.0m)
+Testing stopped early after 1 maximum allowed failures.
+
+
+  1) tests\e2e\rich-block-table-views.spec.ts:1:57 › RTS226 hidden resized pinned reader/editor geometry and keyboard focus at supported viewport and zoom 
+
+    Test timeout of 120000ms exceeded.
+
+    Error: locator.click: Test timeout of 120000ms exceeded.
+    Call log:
+      - waiting for locator('[data-table-owner-block="cfe9092a-5743-4267-81da-97ef11951044"]').filter({ has: locator('[data-table-view-trigger][aria-label="Вид таблицы 1"]').or(getByRole('dialog', { name: /^(Вид|Настройки) таблицы 1$/ })) }).locator('[data-table-view-trigger]')
+        - locator resolved to <button aria-expanded="false" aria-haspopup="dialog" aria-label="Вид таблицы 1" data-table-view-trigger="true" class="rich-table-view-trigger" aria-describedby="table-view-status-cfe9092a-5743-4267-81da-97ef11951044-1">⋯</button>
+      - attempting click action
+        2 × waiting for element to be visible, enabled and stable
+          - element is not visible
+        - retrying click action
+        - waiting 20ms
+        2 × waiting for element to be visible, enabled and stable
+          - element is not visible
+        - retrying click action
+          - waiting 100ms
+        223 × waiting for element to be visible, enabled and stable
+            - element is not visible
+          - retrying click action
+            - waiting 500ms
+
+
+      13 | const viewTargets=new WeakMap<Locator,{id:string;ordinal:number;invocation:'pointer'|'keyboard'}>();
+      14 | function viewRoot(page:Page,id:string,n=1,invocation:'pointer'|'keyboard'='pointer'):Locator{const target=page.locator(`[data-table-owner-block="${id}"]`).filter({has:page.locator(`[data-table-view-trigger][aria-label="Вид таблицы ${n}"]`).or(page.getByRole('dialog',{name:new RegExp(`^(Вид|Настройки) таблицы ${n}$`)}))});viewTargets.set(target,{id,ordinal:n,invocation});return target;}
+    > 15 | async function openView(panel:Locator,section?:string,invocation?:'pointer'|'keyboard'){const target=viewTargets.get(panel);if(!target)throw Error('Unregistered table view target');const table=panel.page().locator(`[data-testid=block-row][data-uuid="${target.id}"] .tableWrapper`).nth(target.ordinal-1);await table.evaluate(()=>new Promise<void>(done=>requestAnimationFrame(()=>requestAnimationFrame(()=>done()))));const visible=await table.evaluate(el=>{const t=el.getBoundingClientRect(),v=el.closest('main')!.getBoundingClientRect();return t.bottom>Math.max(0,v.top)&&t.top<Math.min(innerHeight,v.bottom)&&t.right>Math.max(0,v.left)&&t.left<Math.min(innerWidth,v.right);});if(!visible){await table.scrollIntoViewIfNeeded();await table.evaluate(()=>new Promise<void>(done=>requestAnimationFrame(()=>requestAnimationFrame(()=>done()))));}if(!await panel.getByRole('dialog').count()){const button=panel.locator('[data-table-view-trigger]');if(!await button.isVisible()){const point=await table.evaluate(el=>{const t=el.getBoundingClientRect(),v=el.closest('main')!.getBoundingClientRect();return{x:(Math.max(t.left,v.left,0)+Math.min(t.right,v.right,innerWidth))/2,y:(Math.max(t.top,v.top,0)+Math.min(t.bottom,v.bottom,innerHeight))/2};});await panel.page().mouse.move(point.x,point.y);}await expect(button).toBeVisible();if((invocation??target.invocation)==='keyboard'){await button.focus();await button.press('Enter');}else await button.click();await expect(panel.getByRole('dialog')).toBeVisible();}if(section){const tab=panel.getByRole('button',{name:section,exact:true});if(await tab.getAttribute('aria-pressed')!=='true')await tab.click();}}
+         |                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                ^
+      16 | async function closeView(panel:Locator){if(await panel.getByRole('dialog').count())await panel.getByRole('button',{name:/^(Закрыть вид таблицы|Вернуться к таблице)$/}).click();}
+      17 | async function toggleView(panel:Locator){if(await panel.getByRole('dialog').count())await panel.getByRole('button',{name:/^(Закрыть вид таблицы|Вернуться к таблице)$/}).click();else await openView(panel);}
+      18 | async function requestedPin(panel:Locator,label:string,value:string){const wasOpen=await panel.getByRole('dialog').count()>0;await openView(panel,'Закрепление');await expect(panel.getByRole('button',{name:label,exact:true})).toHaveAttribute('aria-pressed',value);if(!wasOpen)await toggleView(panel);}
+        at openView (E:\dev\codex\tessera_2\tests\e2e\rich-block-table-views.spec.ts:15:1440)
+        at E:\dev\codex\tessera_2\tests\e2e\rich-block-table-views.spec.ts:73:1023
+
+    Error Context: openspec\changes\relocate-rich-table-view-controls\evidence\presentation-combined-r2-artifacts\rich-block-table-views-RTS-554a1-supported-viewport-and-zoom\error-context.md
+
+    attachment #2: trace (application/zip) ─────────────────────────────────────────────────────────
+    openspec\changes\relocate-rich-table-view-controls\evidence\presentation-combined-r2-artifacts\rich-block-table-views-RTS-554a1-supported-viewport-and-zoom\trace.zip
+    Usage:
+
+        npx playwright show-trace openspec\changes\relocate-rich-table-view-controls\evidence\presentation-combined-r2-artifacts\rich-block-table-views-RTS-554a1-supported-viewport-and-zoom\trace.zip
+
+    ────────────────────────────────────────────────────────────────────────────────────────────────
+
+  1 failed
+    tests\e2e\rich-block-table-views.spec.ts:1:57 › RTS226 hidden resized pinned reader/editor geometry and keyboard focus at supported viewport and zoom 
+  2 did not run
+  3 passed (2.2m)
+  1 error was not a part of any test, see above for details

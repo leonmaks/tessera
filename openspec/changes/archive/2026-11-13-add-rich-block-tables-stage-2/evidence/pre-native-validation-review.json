@@ -1,0 +1,58 @@
+{
+  "gateStatus": "PASS",
+  "reviewType": "PRE_NATIVE_VALIDATION_REPAIR",
+  "changeName": "add-rich-block-tables-stage-2",
+  "phase": "07",
+  "reviewerContext": "fresh-read-only",
+  "reviewerModel": "GPT-6 Astra (selected model gpt-6-astra; hidden serving variant and numeric tier unavailable)",
+  "implementationModel": "GPT-6 (Codex, frontier model family; exact serving variant unavailable)",
+  "reviewSession": "/root/stage2_native_validation_pre",
+  "reviewedArtifacts": {
+    "openspec/changes/add-rich-block-tables-stage-2/evidence/native-validation-repair-manifest.json": "eca5320e8a147ed9bc7e218ab41e5921a81def851b53780038adb9f3556e404f"
+  },
+  "preconditions": [
+    "Fresh independent read-only review: no files edited, tests or gates run, browser actions performed, or review delegated.",
+    "All 88 manifest inputs and all 88 immutable copies match their recorded SHA-256 fingerprints.",
+    "Original PRE lineage remains intact: 45 original PRE artifacts, five handoff-manifest entries and 39 historical handoff snapshots independently match their fingerprints.",
+    "All R7b production fingerprints remain unchanged. Exactly three disclosed test/BDD files differ from the old 28-file freeze: the UI file adds two guards, and the BDD feature/steps add the validation-equivalence assertion and child execution.",
+    "The previous-phase section dependency and its preserved original copy both match 45aabf32b0dcd5ab86a4540ae181c04ea3d9658423dc0b42d96ba29ce58e695c.",
+    "Baseline remains 14bb4077f89d4c43be28e6ad2ed57914a8799fed; upstream remains pinned to be800f171172c259d4dd942346e4d247a0783738."
+  ],
+  "verification": {
+    "proofSafety": "The registry checks native document/table markup and counts, unchanged first row, identical unrelated root nodes and the exact multiset of complete native row objects. Equal lengths plus decrement-only multiset accounting exclude missing, duplicated and substituted rows. A weak base is consumed once; metadata cannot assert validation.",
+    "sectionValidation": "Only the section filter's own WeakSet records accepted native documents. An unseen proof base passes the original complete section/canonical/schema pipeline before reuse. Missing or invalid proofs retain target validation and the original rejection message. Validation rules inspected are invariant under the admitted complete-row permutation.",
+    "passMemo": "The main.tsx diff memoizes table presence by original immutable source identity, retains first-use validation and candidate/original restoration behavior, and clears the memo when the pass ends.",
+    "authority": "No graph mutation authority, worker validation, RPC contract or domain schema is changed.",
+    "scope": "The proposed PLANNING control adds exactly rich-section-extension.ts and rich-document-validation.ts. The original handoff/inherited inventory is preserved; one dependency is explicitly promoted, leaving 11451 of the original 11452 unowned paths subject to byte preservation and 30 expected implementation files.",
+    "process": "Reviewed audit, collector and archive adaptations bind the promotion to the reviewed scope bytes and approval manifest, preserve the original dependency snapshot, account for the additional BDD child and require the complete 145-test UI inventory.",
+    "inventory": "Independently confirmed all 143 original logical UI identities remain in the 145-test inventory; the additions are the mouse and keyboard control-focus guards.",
+    "tests": "Proposed contracts cover validated and unseen bases, one-use consumption, forged metadata, changed rows/counts/roots, ordinary edits, original rejection behavior, duplicate-row multiset accounting and generated fixed-first-row permutations. Seed 20261124 is additive; existing seeds 20261120–20261123 remain unchanged.",
+    "evidenceLimits": "The retained strict sort failure is 445 ms against the unchanged 300 ms maximum. CPU profiling supports investigating repeated validation but is not acceptance evidence. The two focus guards already passing on old code do not demonstrate a repaired defect.",
+    "planningValidation": "Retained outputs report strict OpenSpec validity and semantic TypeScript validity for the proposed source. These commands were not rerun by this reviewer."
+  },
+  "findings": [
+    {
+      "severity": "informational",
+      "blockingForThisPre": false,
+      "description": "The proposed markup-negative test can omit its style-attribute case when the native schema drops that attribute. The production sameMarkup checks are explicit and sound, but this case does not reliably demonstrate their rejection behavior. Strengthen it with a real supported native attribute or a narrowly extended test schema and assert that markup actually differs before expecting proof rejection."
+    },
+    {
+      "severity": "informational",
+      "blockingForThisPre": false,
+      "description": "The repair has not established runtime correctness or the performance budget. This PASS authorizes only the bounded test-first repair and reviewed scope/process adjustments."
+    }
+  ],
+  "postconditions": [
+    "Preserve this report and all preceding PRE/handoff reports, manifests, original freezes and failure evidence unchanged. Persist the report before the control transition and obtain an actual successful pnpm phase:pre for the reviewed PLANNING scope before production implementation.",
+    "Install the proposed contract/property tests first and retain actual RED evidence before installing production changes. Report the failing cause honestly; import or missing-export failure alone is not evidence that the completed semantic assertions executed.",
+    "Test-only corrections and strengthening are permitted within these reviewed observable contracts, including replacing the schema-dropped markup case with actual native document/table markup changes and correcting test setup or instrumentation exposed by RED/GREEN. Preserve all original behavior assertions, fixtures, seeds, budgets and sample counts; do not change expected behavior merely to obtain PASS. Record such corrections and include their final bytes and execution evidence in the frozen POST inputs.",
+    "Production approval is limited to the exact proposed main.tsx, rich-document-validation.ts, rich-section-extension.ts and rich-table-view-extension.ts bytes. Any alteration to proof acceptance, validation reuse or fallback rules requires renewed independent review.",
+    "Install only the reviewed scope, control, architecture, audit, collector and archive adaptations. Preserve the original 11452-entry audit and promoted dependency snapshot; verify the remaining 11451 inherited paths and expected 30-file scope.",
+    "Do not install proposed-render-repair-editor.tsx.txt or revive the rejected scroll/React-transition hypotheses under this approval.",
+    "Retain all 145 UI identities, the original performance method and thresholds, all original parity assertions and seeds 20261120–20261123; add seed 20261124. Keep the 445 ms failure and earlier failures classified as failures.",
+    "Run focused validation and regression tests, then complete required parity, pnpm verify, strict OpenSpec validation, boundary/scope checks and complete serial acceptance on a new immutable implementation freeze. Include the RTS207 native validation child report and full existing section/editor regressions.",
+    "Any required failure remains a hard stop. After two unsuccessful fixes of the same deterministic defect, perform root-cause analysis before another production edit.",
+    "Fresh independent POST, actual machine POST, OpenSpec verification, all phase exits and fresh archive review remain mandatory before sync/archive. NEXT_PHASE_ALLOWED and ARCHIVE_ALLOWED remain false until their prescribed transitions; no subsequent phase is authorized."
+  ],
+  "archiveAllowed": false
+}

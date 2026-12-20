@@ -1,0 +1,11 @@
+file:///E:/dev/codex/tessera_2/openspec/changes/archive/2026-11-13-add-rich-block-tables-stage-1/evidence/check-archive-integrity.mjs:19
+const originalTasks=read(`${base}/evidence/tasks-before-archive.md`);if(originalTasks.replace(/^- \[ \] (10\.3 .+)$/m,'- [x] $1')!==tasks)throw Error('Unexpected archive task edits');
+                                                                                                                                                ^
+
+Error: Unexpected archive task edits
+    at file:///E:/dev/codex/tessera_2/openspec/changes/archive/2026-11-13-add-rich-block-tables-stage-1/evidence/check-archive-integrity.mjs:19:145
+    at ModuleJob.run (node:internal/modules/esm/module_job:439:25)
+    at async node:internal/modules/esm/loader:643:26
+    at async asyncRunEntryPointWithESMLoader (node:internal/modules/run_main:101:5)
+
+Node.js v24.18.0

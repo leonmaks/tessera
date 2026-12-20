@@ -1,0 +1,46 @@
+(!) Your Vite config uses features that are unsupported by `configLoader: 'native'`, which is planned to become the default in a future major version of Vite:
+  - import "./scripts/editor-host" without a file extension (../../vite.config.ts:3:28). Add the file extension
+Set `VITE_CONFIG_NATIVE_IGNORE_WARNING=true` to suppress this warning.
+
+Running 2 tests using 1 worker
+
+(node:37996) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+(Use `node --trace-warnings ...` to show where the warning was created)
+  ok 1 tests\e2e\rich-block-table-views.spec.ts:1:57 › RTS229 journal keyboard personal views remain usable at 360/1280 and zoom 0.5/1/2 (5.0s)
+  x  2 tests\e2e\rich-block-table-views.spec.ts:1:57 › RTS229 event keyboard personal views remain usable at 360/1280 and zoom 0.5/1/2 (30.2s)
+Testing stopped early after 1 maximum allowed failures.
+
+
+  1) tests\e2e\rich-block-table-views.spec.ts:1:57 › RTS229 event keyboard personal views remain usable at 360/1280 and zoom 0.5/1/2 
+
+    Test timeout of 30000ms exceeded.
+
+    Error: locator.getAttribute: Test timeout of 30000ms exceeded.
+    Call log:
+      - waiting for locator('[data-table-owner-block="3636ec03-d966-47d3-8d7d-325454ab7728"]').filter({ has: locator('[data-table-view-trigger][aria-label="Вид таблицы 1"]').or(getByRole('dialog', { name: /^(Вид|Настройки) таблицы 1$/ })) }).getByRole('button', { name: 'Закрепление', exact: true })
+
+
+      13 | const viewTargets=new WeakMap<Locator,{id:string;ordinal:number}>();
+      14 | function viewRoot(page:Page,id:string,n=1):Locator{const target=page.locator(`[data-table-owner-block="${id}"]`).filter({has:page.locator(`[data-table-view-trigger][aria-label="Вид таблицы ${n}"]`).or(page.getByRole('dialog',{name:new RegExp(`^(Вид|Настройки) таблицы ${n}$`)}))});viewTargets.set(target,{id,ordinal:n});return target;}
+    > 15 | async function openView(panel:Locator,section?:string){if(!await panel.getByRole('dialog').count()){const button=panel.locator('[data-table-view-trigger]');if(!await button.isVisible()){const target=viewTargets.get(panel);if(!target)throw Error('Unregistered table view target');const table=panel.page().locator(`[data-testid=block-row][data-uuid="${target.id}"] .tableWrapper`).nth(target.ordinal-1);await table.scrollIntoViewIfNeeded();await table.hover({position:{x:5,y:5}});await expect(button).toBeVisible();}await button.focus();await button.press('Enter');}if(section){const tab=panel.getByRole('button',{name:section,exact:true});if(await tab.getAttribute('aria-pressed')!=='true')await tab.click();}}
+         |                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                            ^
+      16 | async function closeView(panel:Locator){if(await panel.getByRole('dialog').count())await panel.getByRole('button',{name:/^(Закрыть вид таблицы|Вернуться к таблице)$/}).click();}
+      17 | async function toggleView(panel:Locator){if(await panel.getByRole('dialog').count())await panel.getByRole('button',{name:/^(Закрыть вид таблицы|Вернуться к таблице)$/}).click();else await openView(panel);}
+      18 | async function requestedPin(panel:Locator,label:string,value:string){const wasOpen=await panel.getByRole('dialog').count()>0;await openView(panel,'Закрепление');await expect(panel.getByRole('button',{name:label,exact:true})).toHaveAttribute('aria-pressed',value);if(!wasOpen)await toggleView(panel);}
+        at openView (E:\dev\codex\tessera_2\tests\e2e\rich-block-table-views.spec.ts:15:652)
+        at E:\dev\codex\tessera_2\tests\e2e\rich-block-table-views.spec.ts:93:3
+
+    Error Context: openspec\changes\relocate-rich-table-view-controls\evidence\keyboard-matrix-r5-artifacts\rich-block-table-views-RTS-7e697-t-360-1280-and-zoom-0-5-1-2\error-context.md
+
+    attachment #2: trace (application/zip) ─────────────────────────────────────────────────────────
+    openspec\changes\relocate-rich-table-view-controls\evidence\keyboard-matrix-r5-artifacts\rich-block-table-views-RTS-7e697-t-360-1280-and-zoom-0-5-1-2\trace.zip
+    Usage:
+
+        npx playwright show-trace openspec\changes\relocate-rich-table-view-controls\evidence\keyboard-matrix-r5-artifacts\rich-block-table-views-RTS-7e697-t-360-1280-and-zoom-0-5-1-2\trace.zip
+
+    ────────────────────────────────────────────────────────────────────────────────────────────────
+
+  1 failed
+    tests\e2e\rich-block-table-views.spec.ts:1:57 › RTS229 event keyboard personal views remain usable at 360/1280 and zoom 0.5/1/2 
+  1 passed (37.8s)
+  1 error was not a part of any test, see above for details

@@ -1,0 +1,25 @@
+$ node --require ./scripts/windows-user-info-shim.cjs ./node_modules/vitest/vitest.mjs run tests/contracts/rich-table-view-overlay.test.ts -t independent.pane
+
+ RUN  v5.0.4 E:/dev/codex/tessera_2
+
+ ❯ tests/contracts/rich-table-view-overlay.test.ts (3 tests | 1 failed | 2 skipped) 1962ms
+   × TVP09 independent pane forms keep their own target and release observers and listeners on unmount 1960ms
+
+⎯⎯⎯⎯⎯⎯⎯ Failed Tests 1 ⎯⎯⎯⎯⎯⎯⎯
+
+ FAIL  tests/contracts/rich-table-view-overlay.test.ts > TVP09 independent pane forms keep their own target and release observers and listeners on unmount
+Error: page.evaluate: TypeError: ReactDOM.createRoot is not a function
+    at eval (eval at evaluate (:311:30), <anonymous>:61:27)
+    at async <anonymous>:337:30
+ ❯ tests/contracts/rich-table-view-overlay.test.ts:10:59
+
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/1]⎯
+
+
+ Test Files  1 failed (1)
+      Tests  1 failed | 2 skipped (3)
+   Start at  14:12:13
+   Duration  2.80s (tests 74%, import 23%, transform 3%)
+
+[ELIFECYCLE] Test failed. See above for more details.

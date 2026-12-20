@@ -1,0 +1,57 @@
+$ node --require ./scripts/windows-user-info-shim.cjs ./node_modules/vitest/vitest.mjs run tests/contracts/rich-block-table-views.test.ts
+
+ RUN  v5.0.4 E:/dev/codex/tessera_2
+
+ ❯ tests/contracts/rich-block-table-views.test.ts (3 tests | 2 failed) 30ms
+   × RTS207 RTS202 real native sort is one intention after typing and remaps hidden rows and caret 23ms
+   × RTS211 RTS228 view refresh is not a document/history transaction and cannot empty a table 2ms
+
+⎯⎯⎯⎯⎯⎯⎯ Failed Tests 2 ⎯⎯⎯⎯⎯⎯⎯
+
+ FAIL  tests/contracts/rich-block-table-views.test.ts > RTS207 RTS202 real native sort is one intention after typing and remaps hidden rows and caret
+Error: Содержимое вне редактируемого подмножества таблицы.
+ ❯ fail packages/domain/src/rich-table-view.ts:14:43
+     12| export function createRichTableView():RichTableViewState{return{filter…
+     13| const object=(v:unknown):v is Record<string,unknown>=>v!==null&&typeof…
+     14| const fail=(message:string):never=>{throw Error(message);};
+       |                                           ^
+     15| const key=(value:string)=>value.normalize('NFC').trim();
+     16| const collator=new Intl.Collator('ru-RU',{usage:'sort',sensitivity:'ba…
+ ❯ assertRichTableViewSupported packages/domain/src/rich-table-view.ts:35:263
+ ❯ validateRichTableView packages/domain/src/rich-table-view.ts:77:2
+ ❯ applyRichTableView packages/domain/src/rich-table-view.ts:88:10
+ ❯ richTableVisibility packages/editor-ui/src/rich-table-selection.ts:12:310
+ ❯ richTableRangeReason packages/editor-ui/src/rich-table-selection.ts:18:83
+ ❯ Plugin.filterTransaction packages/editor-ui/src/rich-table-view-extension.ts:42:16
+ ❯ EditorState.filterTransaction node_modules/.pnpm/prosemirror-state@1.4.4/node_modules/prosemirror-state/dist/index.js:781:85
+ ❯ EditorState.applyTransaction node_modules/.pnpm/prosemirror-state@1.4.4/node_modules/prosemirror-state/dist/index.js:794:19
+ ❯ tests/contracts/rich-block-table-views.test.ts:20:429
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/2]⎯
+
+ FAIL  tests/contracts/rich-block-table-views.test.ts > RTS211 RTS228 view refresh is not a document/history transaction and cannot empty a table
+Error: Содержимое вне редактируемого подмножества таблицы.
+ ❯ fail packages/domain/src/rich-table-view.ts:14:43
+     12| export function createRichTableView():RichTableViewState{return{filter…
+     13| const object=(v:unknown):v is Record<string,unknown>=>v!==null&&typeof…
+     14| const fail=(message:string):never=>{throw Error(message);};
+       |                                           ^
+     15| const key=(value:string)=>value.normalize('NFC').trim();
+     16| const collator=new Intl.Collator('ru-RU',{usage:'sort',sensitivity:'ba…
+ ❯ assertRichTableViewSupported packages/domain/src/rich-table-view.ts:35:263
+ ❯ validateRichTableView packages/domain/src/rich-table-view.ts:77:2
+ ❯ applyRichTableView packages/domain/src/rich-table-view.ts:88:10
+ ❯ richTableVisibility packages/editor-ui/src/rich-table-selection.ts:12:310
+ ❯ Plugin.appendTransaction packages/editor-ui/src/rich-table-view-extension.ts:51:186
+ ❯ EditorState.applyTransaction node_modules/.pnpm/prosemirror-state@1.4.4/node_modules/prosemirror-state/dist/index.js:807:55
+ ❯ tests/contracts/rich-block-table-views.test.ts:27:245
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[2/2]⎯
+
+
+ Test Files  1 failed (1)
+      Tests  2 failed | 1 passed (3)
+   Start at  06:21:36
+   Duration  806ms (import 73%, transform 21%, tests 5%, worker 1%)
+
+[ELIFECYCLE] Test failed. See above for more details.

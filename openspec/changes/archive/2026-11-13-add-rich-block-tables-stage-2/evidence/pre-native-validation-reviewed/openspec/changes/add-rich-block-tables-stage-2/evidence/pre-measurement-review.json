@@ -1,0 +1,51 @@
+{
+  "gateStatus": "PASS",
+  "reviewType": "PRE_MEASUREMENT_REPAIR",
+  "changeName": "add-rich-block-tables-stage-2",
+  "phase": "07",
+  "reviewerContext": "fresh-read-only",
+  "reviewerModel": "GPT-6 Astra (actual selected model gpt-6-astra; hidden serving variant and numeric tier unavailable)",
+  "implementationModel": "GPT-6 (Codex, frontier model family; exact serving variant unavailable)",
+  "reviewSession": "/root/stage2_measurement_pre_review",
+  "reviewedArtifacts": {
+    "openspec/changes/add-rich-block-tables-stage-2/evidence/measurement-amendment-manifest.json": "74196b91f0114b1a3b7e0a9121f0ce10faee4715b020124749d194de106ca5ce"
+  },
+  "preconditions": [
+    "Fresh independent read-only supplemental review; no files edited, tests or gates executed, browser operations performed, or review delegated.",
+    "Approval is limited to the reviewed instrumentation/process amendment and exact proposed return of the same change to PLANNING for actual machine PRE.",
+    "HEAD and baseline remain 14bb4077f89d4c43be28e6ad2ed57914a8799fed; upstream remains pinned to be800f171172c259d4dd942346e4d247a0783738.",
+    "All 76 measurement-manifest live inputs and 76 immutable copies match their recorded hashes, including retained temporary CPU-profile inputs.",
+    "All 28 R7b frozen production/test fingerprints match current files. Existing broad R7b source clearance grants no runtime or POST acceptance.",
+    "Original PRE and handoff lineage remain intact: 45 original PRE artifacts, five handoff manifest entries and 39 historical handoff snapshots independently hash correctly."
+  ],
+  "verification": {
+    "fingerprintMismatches": [],
+    "control": "The proposed control differs from current control only by IMPLEMENTATION to PLANNING. Baseline, models, scope and disabled archive/next-phase flags remain unchanged.",
+    "runner": "The proposed runner diff contains exactly three additional --trace=off arguments, confined to isolated sort, view and stage1 performance invocations. Functional, BDD and Electron tracing remains unchanged.",
+    "collector": "The sole proposed collector addition requires --trace=off in actual report config.argv for those three invocations. Existing complete identity union, duplicate rejection, zero skips/retries, raw evidence and command checks remain intact.",
+    "contract": "performance-contract.json retains its original SHA-256 bb4bedca894ca23e3dd38d39242392e3f8302b8ecf410f91909e3d4759f785b6. Fixtures, native inputs, warmups, sample counts, thresholds and assertions are not weakened by the proposed diff.",
+    "instrumentation": "Inspected the installed Playwright coreBundle.js, whose SHA-256 matches 549070af3acabb3efcc4f55bfe6210f9f7c2fcf633cf7eaa59bfe60719969171. frameSnapshotStreamer contains the recursive visitNode DOM-snapshot work at the reported relative location. The attribution supports instrumentation isolation; active profile samples are not a measurement of the percentage of click latency.",
+    "diagnostic": "Retained same-fixture comparison records trace-on max 306.2 ms/p95 257.3 ms and trace-off max 286.6 ms/p95 257.2 ms, with 20 warmups and 100 samples. This supports the bounded methodological repair but does not establish exclusive causality or final acceptance.",
+    "databasePreservation": "The reviewed helper uniquely selects the completed command's temporary database, compresses existing main/WAL/SHM files and verifies each decompressed SHA before the runner's existing resolved-workspace deletion guard.",
+    "validation": "Retained measurement OpenSpec output states the change is valid. No validation or runtime command was rerun by this reviewer."
+  },
+  "findings": [
+    {
+      "severity": "informational",
+      "blockingForThisPre": false,
+      "description": "This is a legitimate explicit isolation of automation snapshot instrumentation, subject to full fresh acceptance under the reviewed method. It does not approve weaker budgets, changed input events, removed trace assertions, fixture reductions or reinterpretation of previous failures."
+    }
+  ],
+  "postconditions": [
+    "Preserve the width PRE as pre-implementation-gate-before-measurement.json and retain original PRE, handoff, width manifests and all failure evidence unchanged.",
+    "Persist this report unchanged as the canonical PRE before installing the exact proposed PLANNING control. Obtain actual successful pnpm phase:pre before installing the reviewed process method and returning this same change to IMPLEMENTATION.",
+    "Install only the reviewed proposed runner, proposed collector and reviewed database-preservation helper. No further production or test edits are authorized by this supplemental approval.",
+    "Retain the 357.9 ms, 331.2 ms and 306.2 ms required sort failures as failures. Do not relabel the tracing-off diagnostic as acceptance.",
+    "Rerun complete final serial acceptance on the unchanged R7b freeze, including all 143 table test identities, original fixtures, thresholds, raw samples and assertions. Any required failure remains a hard stop.",
+    "Keep functional, BDD and Electron tracing unchanged. Preserve exact invocation metadata and actual CLI trace-off checks for isolated performance acceptance.",
+    "Complete required parity, pnpm verify, strict OpenSpec validation, scope/evidence checks, OpenSpec Verify and fresh independent full POST followed by actual machine POST before sync/archive.",
+    "Require archive integrity verification and fresh archive review. ARCHIVE_ALLOWED and NEXT_PHASE_ALLOWED remain false; this report grants neither runtime acceptance, POST approval nor archive eligibility."
+  ],
+  "archiveAllowed": false,
+  "nextPhaseAllowed": false
+}

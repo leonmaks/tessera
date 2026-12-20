@@ -1,0 +1,7 @@
+# External Git checkpoint observed during implementation
+
+At local00:49 on2026-11-05 the integrity helper observed HEAD14bb4077f89d4c43be28e6ad2ed57914a8799fed instead of the initial HEAD. Git records author/committer tessera-local, date00:35:21, message `wip: preserve all local changes before remote history reconciliation`. This agent issued no Git commit, staging, reset, rebase, merge or remote-write command.
+
+All5164 frozen inherited fingerprints and58 immutable PRE snapshots still matched. Pinned upstream sources remained unchanged. The external commit captured the already dirty workspace, including the feature's intermediate files; subsequent legitimate feature edits remain working-tree changes. The full verify at00:40 ran after this checkpoint and passed all748 tests and the scope audit.
+
+The initial helper's self-imposed HEAD-equality assertion failed; that result remains in integrity-initial-head-check.json. HEAD equality is not the quality gate's frozen-baseline contract: commits are compared against the fixed BASE_COMMIT. The helper is corrected to require that the original7f9417daae5af705e33eb17386fe169251679c41 remains an ancestor, while retaining every inherited-byte/snapshot/pin assertion. It records the observed head separately. The baseline, inherited captures and scope are not moved or regenerated. Fresh POST must independently check this external checkpoint and actual scope.

@@ -2,9 +2,9 @@ import type { GraphDatabase, GraphEntityProjection } from '@tessera-ts/graph-db'
 import { createProjectJournalRuntime } from './project-journal-runtime.js';
 import { queryWorkspace } from './workspace-queries.js';
 import { projectJournalRegistry } from '@tessera-ts/domain';
-import {planJournalBlockMetadata,readJournalBlockMetadata,hasMeaningfulJournalBlockMetadata} from '@tessera-ts/domain';
+import {planJournalBlockMetadata,readJournalBlockMetadata,hasMeaningfulJournalBlockMetadata,hasRichTableContent} from '@tessera-ts/domain';
 import { createOutliner, semanticReferencesAttribute } from '@tessera-ts/outliner';
-import { asUUID, documentToPlainText, editorRequestSchema, editorSnapshotSchema, parseRichDocument } from '@tessera-ts/domain';
+import { asUUID, documentToPlainText, editorRequestSchema, editorSnapshotSchema, parseRichDocument, assertRichTableProjection } from '@tessera-ts/domain';
 import type { EditorReply, EditorSnapshot, InsertPosition } from '@tessera-ts/domain';
 import { executePageCreate } from './portable-page-runtime.js';
 import { createAuthoritativeQueryService } from './query-service.js';
@@ -35,10 +35,13 @@ export function createPortableEditorRuntime(ports: { graph: GraphDatabase; uuid:
   let operationId = '';
   const outliner = createOutliner({ uuid, graph: {
     scan: pattern => db.scan(pattern),
+    readEditorHistory: () => db.readEditorHistory(),
     transact: async input => {
       if (!input || typeof input !== 'object') throw new Error('Invalid transaction');
       await feature?.validateTransaction(input);
-      return db.transact({ ...input, operationId });
+      const revision = db.revision;
+      const report = await db.transact({ ...input, operationId });
+      return report.revision > revision;
     }
   } });
   const queryService = createAuthoritativeQueryService({ scan: pattern => db.scan(pattern) });
@@ -50,6 +53,7 @@ export function createPortableEditorRuntime(ports: { graph: GraphDatabase; uuid:
   let migrated = false;
   async function maybeMigrate(): Promise<void> {
     if (migrated) return;
+    await outliner.restoreHistory();
     await feature!.initialize();
     operationId = uuid.next();
     await outliner.ensureDocuments();
@@ -164,6 +168,7 @@ export function createPortableEditorRuntime(ports: { graph: GraphDatabase; uuid:
             position = { kind: command.anchor.placement, block: anchorNode.uuid };
           }
           const richDocument = command.document === undefined ? undefined : parseRichDocument(command.document);
+          if(richDocument)assertRichTableProjection(richDocument);
           const insert = { content: command.content, position, ...(richDocument === undefined ? {} : { document: richDocument }) };
           focus = (await outliner.insertBlock(insert)).uuid; offset = command.content.length; break;
         }
@@ -173,17 +178,18 @@ export function createPortableEditorRuntime(ports: { graph: GraphDatabase; uuid:
           if(plan.effects.length)await(await outliner.prepareComposition({operationId:asUUID(request.operationId),steps:[],...plan})).commit();
           break;
         }
-        case 'block.content.set': await outliner.updateBlockDocument(asUUID(command.uuid), parseRichDocument(command.document)); break;
+        case 'block.content.set': {const document=parseRichDocument(command.document);assertRichTableProjection(document);await outliner.updateBlockDocument(asUUID(command.uuid),document);break;}
         case 'block.content.settle': {
           // D9/(i): a document that cannot be parsed is never treated as empty, so the block survives
           // the rejection. A block that is no longer live settles into nothing — no transaction.
           const document = parseRichDocument(command.document);
+          assertRichTableProjection(document);
           const state = await outliner.snapshot();
           const target = state.node(asUUID(command.uuid));
           if (target === undefined || target.kind !== 'block') break;
           const facts=(await db.scan(['*'])).find(entity=>entity.uuid===target.uuid);
           const meaningful=hasMeaningfulJournalBlockMetadata(readJournalBlockMetadata(facts?.attributes??{}));
-          if (documentToPlainText(document).trim().length === 0 && state.children(target.uuid).length === 0 && !meaningful) await outliner.deleteBlock(target.uuid);
+          if (documentToPlainText(document).trim().length === 0 && !hasRichTableContent(document) && state.children(target.uuid).length === 0 && !meaningful) await outliner.deleteBlock(target.uuid);
           else await outliner.updateBlockDocument(target.uuid, document);
           break;
         }

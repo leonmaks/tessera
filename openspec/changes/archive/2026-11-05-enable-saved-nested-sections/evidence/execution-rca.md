@@ -1,0 +1,7 @@
+# Acceptance execution resource isolation
+
+Parallel final UI/BDD/Electron used distinct trace folders, but BDD Given cold setup exceeded unchanged5000ms twice; UI one operation reported request-abort timeout during overlap. Electron4passed. Final acceptance must be repeated sequentially, including no simultaneous native parity/fullverify. No source, seed, assertion, timeout or native-caret1px tolerance changes. Own PowerShell process CPU affinity3 may be inherited for repeatable local execution and restored in finally, as used by the inherited successful fullverify runner. Do not change any unrelated process. Failures and original logs retained.
+
+Further RCA: limiting browser/BDD subprocesses to CPUs0/1 made cold Given setup worse (11/14timeouts), so that policy is rejected for browser acceptance; retain it only for inherited fullverify unit-worker runner. With default affinity and no competing checks, instrumented setup0…3 took4358/2578/2347/2723ms. Native semantic commands took13…31ms; startup/redundant navigation dominated. Default5000ms remains unchanged and source12hashes remain exact. Run acceptance with original default browser execution and one heavy runner at a time.
+
+Final outcome after reviewed isolated BDD seed-first fix:14/14BDD and56/56steps PASS with5000ms unchanged, then sequential132UI,4Electron,26fileparity andexclusivefullverify194/794 PASS. Sources are exactly r2finalmap; no additional production changes or weakened expectations.

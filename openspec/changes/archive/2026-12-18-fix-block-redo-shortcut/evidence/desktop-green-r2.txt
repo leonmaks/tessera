@@ -1,0 +1,12 @@
+$ node --require ./scripts/windows-user-info-shim.cjs ./node_modules/@playwright/test/cli.js test --config playwright.electron.config.ts tests/desktop/block-redo-shortcut.spec.ts tests/desktop/rich-block-tables.spec.ts --workers=1 --retries=0 --output .tmp/block-redo-native-green-r2
+
+Running 4 tests using 1 worker
+
+(node:42940) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+(Use `node --trace-warnings ...` to show where the warning was created)
+  ok 1 tests\desktop\block-redo-shortcut.spec.ts:25:1 › page Ctrl+Shift+Z repeats removal of an empty table block and survives restart (4.6s)
+  ok 2 tests\desktop\rich-block-tables.spec.ts:9:49 › RBT18 RBT19 RBT20 RBT23 desktop page pending close restart empty table and stale recovery (7.2s)
+  ok 3 tests\desktop\rich-block-tables.spec.ts:9:49 › RBT18 RBT19 RBT20 RBT23 desktop journal pending close restart empty table and stale recovery (6.7s)
+  ok 4 tests\desktop\rich-block-tables.spec.ts:9:49 › RBT18 RBT19 RBT20 RBT23 desktop event pending close restart empty table and stale recovery (6.7s)
+
+  4 passed (27.0s)

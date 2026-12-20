@@ -1,0 +1,41 @@
+$ node --require ./scripts/windows-user-info-shim.cjs ./node_modules/vitest/vitest.mjs run tests/contracts/rich-block-table-views.test.ts tests/unit/rich-table-view-preferences.test.ts
+
+ RUN  v5.0.4 E:/dev/codex/tessera_2
+
+ ❯ tests/unit/rich-table-view-preferences.test.ts (20 tests | 1 failed) 408ms
+   × RTS217 long typing retains bounded coordinate-only lineage and recent saved Undo 359ms
+ ❯ tests/contracts/rich-block-table-views.test.ts (29 tests | 2 failed) 166ms
+   × RTS233 hidden headerless root table cannot trap modifier navigation in omitted cells 9ms
+   × RTS233 filtered headerless root table cannot trap modifier navigation in omitted cells 2ms
+
+⎯⎯⎯⎯⎯⎯⎯ Failed Tests 3 ⎯⎯⎯⎯⎯⎯⎯
+
+ FAIL  tests/contracts/rich-block-table-views.test.ts > RTS233 hidden headerless root table cannot trap modifier navigation in omitted cells
+ FAIL  tests/contracts/rich-block-table-views.test.ts > RTS233 filtered headerless root table cannot trap modifier navigation in omitted cells
+AssertionError: expected 4 to be 1 // Object.is equality
+
+- Expected
++ Received
+
+- 1
++ 4
+
+ ❯ tests/contracts/rich-block-table-views.test.ts:125:121
+
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/3]⎯
+
+ FAIL  tests/unit/rich-table-view-preferences.test.ts > RTS217 long typing retains bounded coordinate-only lineage and recent saved Undo
+AssertionError: expected 1300 to be less than or equal to 128
+ ❯ tests/unit/rich-table-view-preferences.test.ts:78:57
+
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[2/3]⎯
+
+
+ Test Files  2 failed (2)
+      Tests  3 failed | 46 passed (49)
+   Start at  12:30:23
+   Duration  1.27s (import 48%, tests 32%, transform 19%, worker 1%)
+
+[ELIFECYCLE] Test failed. See above for more details.

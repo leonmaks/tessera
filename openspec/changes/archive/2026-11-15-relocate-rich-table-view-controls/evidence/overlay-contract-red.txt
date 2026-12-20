@@ -1,0 +1,32 @@
+$ node --require ./scripts/windows-user-info-shim.cjs ./node_modules/vitest/vitest.mjs run tests/contracts/rich-table-view-overlay.test.ts
+
+ RUN  v5.0.4 E:/dev/codex/tessera_2
+
+stdout | tests/contracts/rich-table-view-overlay.test.ts > TVP01 TVP03 TVP10 opening and closing view controls cannot settle a block or advance graph history
+12:53:07 [vite] (client) Re-optimizing dependencies because vite config has changed
+
+ ❯ tests/contracts/rich-table-view-overlay.test.ts (1 test | 1 failed) 30011ms
+   × TVP01 TVP03 TVP10 opening and closing view controls cannot settle a block or advance graph history 30009ms
+
+⎯⎯⎯⎯⎯⎯⎯ Failed Tests 1 ⎯⎯⎯⎯⎯⎯⎯
+
+ FAIL  tests/contracts/rich-table-view-overlay.test.ts > TVP01 TVP03 TVP10 opening and closing view controls cannot settle a block or advance graph history
+Error: Test timed out in 30000ms.
+If this is a long-running test, pass a timeout value as the last argument or configure it globally with "testTimeout".
+ ❯ tests/contracts/rich-table-view-overlay.test.ts:5:1
+      3| import {createRichTable} from '@tessera-ts/domain';
+      4| import {openProjectJournalBdd,closeProjectJournalBdd} from '../support…
+      5| it('TVP01 TVP03 TVP10 opening and closing view controls cannot settle …
+       | ^
+      6|  const env=await openProjectJournalBdd();
+      7|  try{const{page,driver:d}=env;const root=(await d.legacy({kind:'page.c…
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/1]⎯
+
+
+ Test Files  1 failed (1)
+      Tests  1 failed (1)
+   Start at  12:53:06
+   Duration  31.08s (tests 97%, import 2%)
+
+[ELIFECYCLE] Test failed. See above for more details.

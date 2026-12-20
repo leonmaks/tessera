@@ -1,0 +1,50 @@
+$ node --require ./scripts/windows-user-info-shim.cjs ./node_modules/@playwright/test/cli.js test tests/e2e/rich-table-view-overlay.spec.ts --grep keyboard.selection.alone --workers=1 --retries=0 --max-failures=1 --output=openspec/changes/relocate-rich-table-view-controls/evidence/selection-trigger-r1-artifacts
+(!) Your Vite config uses features that are unsupported by `configLoader: 'native'`, which is planned to become the default in a future major version of Vite:
+  - import "./scripts/editor-host" without a file extension (../../vite.config.ts:3:28). Add the file extension
+Set `VITE_CONFIG_NATIVE_IGNORE_WARNING=true` to suppress this warning.
+
+Running 1 test using 1 worker
+
+(node:26556) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+(Use `node --trace-warnings ...` to show where the warning was created)
+  x  1 tests\e2e\rich-table-view-overlay.spec.ts:1:68 › TVP01 keyboard selection alone reveals and hides the table trigger before first opening (8.6s)
+Testing stopped early after 1 maximum allowed failures.
+
+
+  1) tests\e2e\rich-table-view-overlay.spec.ts:1:68 › TVP01 keyboard selection alone reveals and hides the table trigger before first opening 
+
+    Error: expect(locator).toBeVisible() failed
+
+    Locator: locator('[data-table-owner-block="89e788b5-9dfd-45d9-b17f-795abd5281eb"]').getByRole('button', { name: 'Вид таблицы 1', exact: true })
+    Expected: visible
+    Timeout: 5000ms
+    Error: element(s) not found
+
+    Call log:
+      - Expect "toBeVisible" locator('[data-table-owner-block="89e788b5-9dfd-45d9-b17f-795abd5281eb"]').getByRole('button', { name: 'Вид таблицы 1', exact: true }) with timeout 5000ms
+      - waiting for locator('[data-table-owner-block="89e788b5-9dfd-45d9-b17f-795abd5281eb"]').getByRole('button', { name: 'Вид таблицы 1', exact: true })
+
+
+      12 | async function box(locator:Locator){const b=await locator.boundingBox();expect(b).not.toBeNull();return b!;}
+      13 | test('TVP01 reveal at the selected table without hover mutation',async({page})=>{const s=await seed(page),before=await s.driver.snapshot();await s.table.hover();await expect(s.trigger).toBeVisible();await expect(s.panel).toHaveCount(0);expect(await s.driver.snapshot()).toEqual(before);});
+    > 14 | test('TVP01 keyboard selection alone reveals and hides the table trigger before first opening',async({page})=>{const s=await seed(page,3);await s.editor.locator(':scope > p').last().click();await page.mouse.move(0,0);await s.editor.press('Control+Home');await expect.poll(()=>s.editor.evaluate(()=>!!window.getSelection()?.anchorNode?.parentElement?.closest('table'))).toBe(false);await expect(s.trigger).toBeHidden();await s.editor.press('ArrowDown');await expect.poll(()=>s.editor.evaluate(()=>!!window.getSelection()?.anchorNode?.parentElement?.closest('table'))).toBe(true);await expect(s.trigger).toBeVisible();});
+         |                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                           ^
+      15 | test('TVP02 keyboard invocation preserves table navigation',async({page})=>{const s=await seed(page);await s.trigger.focus();await page.keyboard.press('Enter');await expect(s.panel).toBeVisible();await expect(s.panel.getByRole('button',{name:/Закрыть|Вернуться/}).first()).toBeFocused();});
+      16 | test('TVP02 named toolbar action opens the current table view',async({page})=>{const s=await seed(page);await s.editor.press('Control+Shift+P');const command=s.host.getByRole('button',{name:'Вид текущей таблицы',exact:true});await expect(command).toBeVisible();await command.focus();await command.press('Enter');await expect(s.panel).toBeVisible();});
+      17 | test('TVP03 opening leaves document rectangles unchanged',async({page})=>{const s=await seed(page),before=await box(s.table);await s.trigger.click();await expect(s.panel).toBeVisible();const after=await box(s.table);for(const key of ['x','y','width','height'] as const)expect(Math.abs(before[key]-after[key])).toBeLessThanOrEqual(1);});
+        at E:\dev\codex\tessera_2\tests\e2e\rich-table-view-overlay.spec.ts:14:603
+
+    Error Context: openspec\changes\relocate-rich-table-view-controls\evidence\selection-trigger-r1-artifacts\rich-table-view-overlay-TV-7b1f0-rigger-before-first-opening\error-context.md
+
+    attachment #2: trace (application/zip) ─────────────────────────────────────────────────────────
+    openspec\changes\relocate-rich-table-view-controls\evidence\selection-trigger-r1-artifacts\rich-table-view-overlay-TV-7b1f0-rigger-before-first-opening\trace.zip
+    Usage:
+
+        pnpm exec playwright show-trace openspec\changes\relocate-rich-table-view-controls\evidence\selection-trigger-r1-artifacts\rich-table-view-overlay-TV-7b1f0-rigger-before-first-opening\trace.zip
+
+    ────────────────────────────────────────────────────────────────────────────────────────────────
+
+  1 failed
+    tests\e2e\rich-table-view-overlay.spec.ts:1:68 › TVP01 keyboard selection alone reveals and hides the table trigger before first opening 
+  1 error was not a part of any test, see above for details
+[ELIFECYCLE] Command failed with exit code 1.

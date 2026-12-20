@@ -1,0 +1,2 @@
+# Opening geometry
+A zoomed popup could briefly retain its previous pixel width and position because the native toggle event is delivered after the default opening action. CEM04 caught its right edge beyond the viewport at200% scale. The trigger now toggles the same native popover explicitly and applies measured clamping synchronously before paint; toggle, resize and scroll observers retain subsequent updates. No command handler or field semantics changed. CEM04 additionally scrolls a semantically seeded long block at0.5/1/2 scale.

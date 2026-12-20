@@ -1,0 +1,16 @@
+$ node --require ./scripts/windows-user-info-shim.cjs ./node_modules/@playwright/test/cli.js test --config playwright.electron.config.ts tests/desktop/cross-shell.spec.ts --output .tmp/journal-tabs-check/restart-final
+
+Running 2 tests using 1 worker
+
+(node:27476) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+(Use `node --trace-warnings ...` to show where the warning was created)
+(!) Your Vite config uses features that are unsupported by `configLoader: 'native'`, which is planned to become the default in a future major version of Vite:
+  - import "./scripts/editor-host" without a file extension (../../vite.config.ts:3:28). Add the file extension
+Set `VITE_CONFIG_NATIVE_IGNORE_WARNING=true` to suppress this warning.
+(node:27476) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+(Use `node --trace-warnings ...` to show where the warning was created)
+cross-shell web engine channel: msedge (engine version 159.0.4402.55)
+  ok 1 tests\desktop\cross-shell.spec.ts:130:1 › cross-shell: identical editing, history, movement, search, collapse and export (16.3s)
+  ok 2 tests\desktop\cross-shell.spec.ts:159:1 › desktop relaunch restores the active single-block journal tab and its day (3.8s)
+
+  2 passed (22.8s)

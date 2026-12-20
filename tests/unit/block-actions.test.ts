@@ -1,8 +1,13 @@
 import {describe,expect,it} from 'vitest';
-import {BLOCK_ACTIONS,blockActionState,planBlockAction,resolveBlockShortcut} from '../../apps/web/src/block-actions.js';
+import {BLOCK_ACTIONS,blockActionState,planBlockAction,resolveBlockShortcut,isPageRedoShortcut} from '../../apps/web/src/block-actions.js';
 const blocks=[{uuid:'a',parent:'page',page:'page',order:'a'},{uuid:'b',parent:'a',page:'page',order:'a'},{uuid:'c',parent:'page',page:'page',order:'b'}];
 const key=(code:string,extra:Record<string,unknown>={})=>({code,key:'я',altKey:true,shiftKey:true,ctrlKey:false,metaKey:false,...extra});
 describe('BA physical shortcut contract',()=>{
+ it('matches page redo by physical KeyZ and rejects repeats, composition and extra modifiers',()=>{
+  const redo=key('KeyZ',{altKey:false,ctrlKey:true});
+  expect(isPageRedoShortcut(redo)).toBe(true);
+  for(const extra of [{shiftKey:false},{ctrlKey:false},{altKey:true},{metaKey:true},{repeat:true},{isComposing:true},{keyCode:229},{defaultPrevented:true},{getModifierState:(name:string)=>name==='AltGraph'}])expect(isPageRedoShortcut({...redo,...extra})).toBe(false);
+ });
  it('maps insertion and nesting physical tuples and localized KeyZ',()=>{
   for(const [code,action]of [['ArrowDown','after'],['ArrowUp','before'],['Home','first'],['End','last'],['Backspace','delete']]as const)expect(resolveBlockShortcut(key(code))).toBe(action);
   for(const [code,action]of [['ArrowRight','indent'],['ArrowLeft','outdent']]as const)expect(resolveBlockShortcut(key(code,{shiftKey:false}))).toBe(action);

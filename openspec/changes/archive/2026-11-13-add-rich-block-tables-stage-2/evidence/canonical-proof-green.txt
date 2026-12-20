@@ -1,0 +1,13 @@
+$ node --require ./scripts/windows-user-info-shim.cjs ./node_modules/vitest/vitest.mjs run tests/contracts/rich-block-table-views.test.ts tests/unit/rich-table-view.test.ts tests/unit/rich-table-view-preferences.test.ts tests/unit/rich-table-sort.test.ts tests/property/rich-block-table-views.test.ts --maxWorkers=1
+
+ RUN  v5.0.4 E:/dev/codex/tessera_2
+
+
+ Test Files  5 passed (5)
+      Tests  46 passed (46)
+   Start at  09:43:02
+   Duration  2.81s (import 62%, tests 26%, transform 11%, worker 2%)
+
+    Isolate  5 workers spawned · ~175ms startup each (spawn + environment, per file)
+             at least ~698ms faster with isolate: false — reuses workers across files instead of one per file
+

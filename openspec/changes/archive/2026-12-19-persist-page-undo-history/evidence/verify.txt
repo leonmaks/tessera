@@ -1,0 +1,58 @@
+$ node scripts/verify.mjs
+verify: one isolated test worker; POSIX shell D:\Program Files\Git\usr\bin\sh.exe
+Architecture boundaries: OK
+Specs: OK (26 capabilities)
+MODEL_RECOMMENDATION: implementation=GPT-6 (Codex frontier family); test/fix=GPT-6 (Codex frontier family); review=GPT-6 (Codex frontier family)
+GATE_STATUS: PASS
+
+ RUN  v5.0.4 E:/dev/codex/tessera_2
+
+(node:35300) [DEP0190] DeprecationWarning: Passing args to a child process with shell option true can lead to security vulnerabilities, as the arguments are not escaped, only concatenated.
+(Use `node --trace-deprecation ...` to show where the warning was created)
+ ❯ tests/contracts/persistent-editor-history.test.ts (5 tests | 1 failed) 337ms
+   × rejects a persisted creation with missing ownership before an inverse can run 28ms
+
+⎯⎯⎯⎯⎯⎯⎯ Failed Tests 1 ⎯⎯⎯⎯⎯⎯⎯
+
+ FAIL  tests/contracts/persistent-editor-history.test.ts > rejects a persisted creation with missing ownership before an inverse can run
+AssertionError: promise resolved "{ revision: 2, …(4) }" instead of rejecting
+
+- Expected
++ Received
+
+- Error {
+-   "message": "rejected promise",
++ {
++   "blocks": [],
++   "canRedo": false,
++   "canUndo": true,
++   "pages": [
++     {
++       "content": "",
++       "kind": "page",
++       "uuid": "22706af1-2b54-4046-ab1b-312b05d670b4",
++     },
++   ],
++   "revision": 2,
+  }
+
+ ❯ tests/contracts/persistent-editor-history.test.ts:140:34
+    138|   const reopened = createEditorRuntime(path);
+    139|   try {
+    140|     await expect(reopened.read()).rejects.toThrow('Invalid editor hist…
+       |                                  ^
+    141|   } finally { await reopened.close(); }
+    142| });
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/1]⎯
+
+
+ Test Files  1 failed | 229 passed (230)
+      Tests  1 failed | 1051 passed (1052)
+   Start at  08:59:31
+   Duration  340.93s (tests 85%, import 14%, worker 1%)
+
+    Isolate  230 workers spawned · ~191ms startup each (spawn + environment, per file)
+             at least ~43.73s faster with isolate: false — reuses workers across files instead of one per file
+
+[ELIFECYCLE] Command failed with exit code 1.

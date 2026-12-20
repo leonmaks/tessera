@@ -1,0 +1,13 @@
+$ node --require ./scripts/windows-user-info-shim.cjs ./node_modules/vitest/vitest.mjs run tests/unit/rich-tables.test.ts tests/unit/rich-table-commands.test.ts tests/unit/rich-table-clipboard.test.ts tests/unit/rich-table-interchange.test.ts tests/unit/rich-table-keyboard.test.ts tests/unit/rich-table-selection.test.ts tests/unit/rich-table-settlement.test.ts tests/contracts/rich-block-tables.test.ts tests/property/rich-block-tables.test.ts tests/unit/rich-roundtrip.test.ts tests/unit/rich-opaque.test.ts
+
+ RUN  v5.0.4 E:/dev/codex/tessera_2
+
+
+ Test Files  11 passed (11)
+      Tests  104 passed (104)
+   Start at  03:11:04
+   Duration  25.40s (tests 91%, import 8%)
+
+    Isolate  11 workers spawned · ~130ms startup each (spawn + environment, per file)
+             at least ~1.30s faster with isolate: false — reuses workers across files instead of one per file
+

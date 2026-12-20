@@ -1,0 +1,50 @@
+$ node --require ./scripts/windows-user-info-shim.cjs ./node_modules/@playwright/test/cli.js test tests/e2e/rich-table-view-overlay.spec.ts --grep closed.personal.view --workers=1 --retries=0 --max-failures=1 --output=openspec/changes/relocate-rich-table-view-controls/evidence/closed-status-red-artifacts
+(!) Your Vite config uses features that are unsupported by `configLoader: 'native'`, which is planned to become the default in a future major version of Vite:
+  - import "./scripts/editor-host" without a file extension (../../vite.config.ts:3:28). Add the file extension
+Set `VITE_CONFIG_NATIVE_IGNORE_WARNING=true` to suppress this warning.
+
+Running 1 test using 1 worker
+
+(node:40916) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+(Use `node --trace-warnings ...` to show where the warning was created)
+  x  1 tests\e2e\rich-table-view-overlay.spec.ts:1:68 › TVP13 closed personal view still exposes its live result counts (9.4s)
+Testing stopped early after 1 maximum allowed failures.
+
+
+  1) tests\e2e\rich-table-view-overlay.spec.ts:1:68 › TVP13 closed personal view still exposes its live result counts 
+
+    Error: expect(locator).toContainText(expected) failed
+
+    Locator: locator('[data-table-owner-block="dd5b287a-94e6-41ad-87f8-b3f4f5818e35"]').getByRole('log')
+    Expected substring: "0 из 2"
+    Timeout: 5000ms
+    Error: element(s) not found
+
+    Call log:
+      - Expect "toContainText" locator('[data-table-owner-block="dd5b287a-94e6-41ad-87f8-b3f4f5818e35"]').getByRole('log') with timeout 5000ms
+      - waiting for locator('[data-table-owner-block="dd5b287a-94e6-41ad-87f8-b3f4f5818e35"]').getByRole('log')
+
+
+      45 | test.describe('touch table views',()=>{test.use({hasTouch:true});test('TVP02 touch trigger remains available without hover and has a44px target',async({page})=>{const s=await seed(page,3,0,false);await expect(s.trigger).toBeVisible();const target=await box(s.trigger);expect(target.width).toBeGreaterThanOrEqual(44);expect(target.height).toBeGreaterThanOrEqual(44);await s.trigger.tap();await expect(s.panel).toBeVisible();await s.panel.getByRole('button',{name:/Закрыть|Вернуться/}).first().tap();await expect(s.panel).toHaveCount(0);});});
+      46 |
+    > 47 | test('TVP13 closed personal view still exposes its live result counts',async({page})=>{const s=await seed(page,3);await s.trigger.click();await s.panel.getByRole('button',{name:'Фильтры',exact:true}).click();await s.panel.getByLabel('Значение фильтра 1',{exact:true}).fill('absent');await s.panel.getByRole('button',{name:'Применить фильтры',exact:true}).click();await s.panel.getByRole('button',{name:/Закрыть|Вернуться/}).first().click();await expect(page.locator(`[data-table-owner-block="${s.id}"]`).getByRole('log')).toContainText('0 из 2');});
+         |                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                           ^
+      48 |
+      49 | test('TVP10 TVP14 known local sort and native Undo retain the open form draft',async({page})=>{const s=await seed(page,3);await s.table.locator('tr').nth(1).locator('td,th').first().locator('p').fill('b');await s.table.locator('tr').nth(2).locator('td,th').first().locator('p').fill('a');await s.trigger.click();await s.panel.getByRole('button',{name:'Фильтры',exact:true}).click();await s.panel.getByLabel('Значение фильтра 1',{exact:true}).fill('own session');await s.panel.getByRole('button',{name:'Сортировка',exact:true}).click();await s.panel.getByRole('button',{name:'Сортировать по возрастанию',exact:true}).click();await expect(s.table.locator('tr').nth(1).locator('td,th').first()).toHaveText('a');await expect(s.panel).toBeVisible();await s.editor.focus();await s.editor.press('Control+z');await expect(s.table.locator('tr').nth(1).locator('td,th').first()).toHaveText('b');await expect(s.panel).toBeVisible();await s.panel.getByRole('button',{name:'Фильтры',exact:true}).click();await expect(s.panel.getByLabel('Значение фильтра 1',{exact:true})).toHaveValue('own session');});
+      50 |
+        at E:\dev\codex\tessera_2\tests\e2e\rich-table-view-overlay.spec.ts:47:523
+
+    Error Context: openspec\changes\relocate-rich-table-view-controls\evidence\closed-status-red-artifacts\rich-table-view-overlay-TV-e034e-oses-its-live-result-counts\error-context.md
+
+    attachment #2: trace (application/zip) ─────────────────────────────────────────────────────────
+    openspec\changes\relocate-rich-table-view-controls\evidence\closed-status-red-artifacts\rich-table-view-overlay-TV-e034e-oses-its-live-result-counts\trace.zip
+    Usage:
+
+        pnpm exec playwright show-trace openspec\changes\relocate-rich-table-view-controls\evidence\closed-status-red-artifacts\rich-table-view-overlay-TV-e034e-oses-its-live-result-counts\trace.zip
+
+    ────────────────────────────────────────────────────────────────────────────────────────────────
+
+  1 failed
+    tests\e2e\rich-table-view-overlay.spec.ts:1:68 › TVP13 closed personal view still exposes its live result counts 
+  1 error was not a part of any test, see above for details
+[ELIFECYCLE] Command failed with exit code 1.

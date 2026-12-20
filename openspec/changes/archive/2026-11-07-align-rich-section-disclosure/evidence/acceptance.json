@@ -1,0 +1,73 @@
+{
+  "status": "PASS",
+  "head": "14bb4077f89d4c43be28e6ad2ed57914a8799fed",
+  "upstream": "be800f171172c259d4dd942346e4d247a0783738",
+  "snapshots": 111,
+  "done": 4,
+  "pending": 1,
+  "inherited": 1965,
+  "sourceFingerprints": {
+    "apps/web/src/style.css": "d26112aff0bfcb1a84d51173da6129d00d1dc90ea048e11210fed0746ac347e6",
+    "packages/editor-ui/src/rich-section-extension.ts": "10e5b9602c80462f3c1a05169e184e1c5085394ecb1667d7397eedfd048b1f59",
+    "tests/support/rich-section-disclosure-layout.ts": "a80ed32c945b3ab2d2cfd6dc7786bfe8253192d8d13205bebbabfc8e9c82e975",
+    "tests/e2e/rich-section-disclosure-layout.spec.ts": "98e038541fcb31451cbc56e2f01c08b48c2749383472a293e222b95030b1ed23",
+    "tests/bdd/features/rich-section-disclosure-layout.feature": "93506df76a2a9db9da25faa4119ca57acbbb961d71ec7fb8413061a59125d65a",
+    "tests/bdd/steps/rich-section-disclosure-layout.steps.ts": "d20ab845be8a6cc3f1f9cc17bf6b76c66b35f4ac8a72b83896b96382e7340b78"
+  },
+  "verification": [
+    {
+      "command": "Focused Chromium disclosure/formatting",
+      "status": "PASS",
+      "evidence": "openspec/changes/align-rich-section-disclosure/evidence/green.txt",
+      "sha256": "b51bfbc6f5a4f9cef3cf952f7bd7e2402c4e332a7e0f0c7448f77d2e552430de"
+    },
+    {
+      "command": "Executable BDD",
+      "status": "PASS",
+      "evidence": "openspec/changes/align-rich-section-disclosure/evidence/bdd.txt",
+      "sha256": "be393463329c28471f476d35738749c98f0ceb574ed375372a9fdd4dc866e2fb"
+    },
+    {
+      "command": "Existing Chromium section, caret and typography regression",
+      "status": "PASS",
+      "evidence": "openspec/changes/align-rich-section-disclosure/evidence/regression.txt",
+      "sha256": "d061279643826899e2e7cfed7f5dc025c24f1db53174630d98443eebb4cc337f"
+    },
+    {
+      "command": "Desktop build",
+      "status": "PASS",
+      "evidence": "openspec/changes/align-rich-section-disclosure/evidence/desktop-build.txt",
+      "sha256": "15f2ef3be78530bc51fbd9fc7a31c406d6432377df81cbc89f12cb8fde211c62"
+    },
+    {
+      "command": "Isolated Electron visual acceptance",
+      "status": "PASS",
+      "evidence": "openspec/changes/align-rich-section-disclosure/evidence/desktop-check.txt",
+      "sha256": "a798ee2aa832ca09da68ab68625c9ebee77a87af11a83686e1d04c9e5325ddda"
+    },
+    {
+      "command": "pnpm test:parity --maxWorkers=1",
+      "status": "PASS",
+      "evidence": "openspec/changes/align-rich-section-disclosure/evidence/parity.txt",
+      "sha256": "4b187dad9a177c831f701f6f3f76d51e99d6f5388217ac494ca9bf11bf032922"
+    },
+    {
+      "command": "pnpm verify",
+      "status": "PASS",
+      "evidence": "openspec/changes/align-rich-section-disclosure/evidence/verify-final.log",
+      "sha256": "2ca7cd652c589260e5edd08324c80e9341a06f9b2bf5901bd9a1ae20beb38ab7"
+    },
+    {
+      "command": "Strict OpenSpec",
+      "status": "PASS",
+      "evidence": "openspec/changes/align-rich-section-disclosure/evidence/strict-post.txt",
+      "sha256": "e72d02584300c9c8f91dcacb174cf3f7353548e044aa3199ed33e6bc60585e92"
+    },
+    {
+      "command": "Scope and model audit",
+      "status": "PASS",
+      "evidence": "openspec/changes/align-rich-section-disclosure/evidence/audit-post.txt",
+      "sha256": "027619cea8a906afb9499ce0a924bca428d8fed3fb5cecfb69ab2dd1601d7620"
+    }
+  ]
+}

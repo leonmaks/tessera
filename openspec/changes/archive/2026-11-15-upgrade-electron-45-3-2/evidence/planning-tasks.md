@@ -1,0 +1,16 @@
+# Tasks
+
+## 1. Planning and reviewed handoff
+
+- [ ] 1.1 Capture inherited baseline/control and rollback files; validate planning with `pnpm exec openspec validate upgrade-electron-45-3-2 --strict`, obtain fresh read-only PRE for separate Phase11 scope and pass `pnpm phase:pre` before any test/production edit.
+
+## 2. Regression and dependency upgrade
+
+- [ ] 2.1 Add @electron-upgrade BDD and minimal agreement regression; record expected44.7.0 RED with `pnpm test -- tests/unit/electron-version.test.ts` before changing dependencies.
+- [ ] 2.2 Upgrade only the manifest/lock/packager to45.3.2; verify `pnpm test -- tests/unit/electron-version.test.ts`, `pnpm test:bdd -- --tags @electron-upgrade` and installed binary version. Inspect lock diff for unrelated changes.
+
+## 3. Integration and closure
+
+- [ ] 3.1 Pass `pnpm build:desktop`, `pnpm test:desktop`, `pnpm package:desktop` and packaged binary version check; verify inherited hashes outside owned paths.
+- [ ] 3.2 Pass `pnpm test:parity`, `pnpm verify`, `pnpm exec openspec validate upgrade-electron-45-3-2 --strict` and `pnpm check:phase-gate`; record exit codes and unchanged oracle pin.
+- [ ] 3.3 Obtain fresh read-only POST/OpenSpec Verify with evidence, pass `pnpm phase:post`, then archive only this change without spec sync; leave next phase disabled. No closure if any required command failed.

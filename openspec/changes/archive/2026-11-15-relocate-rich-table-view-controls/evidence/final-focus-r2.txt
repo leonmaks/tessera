@@ -1,0 +1,13 @@
+(!) Your Vite config uses features that are unsupported by `configLoader: 'native'`, which is planned to become the default in a future major version of Vite:
+  - import "./scripts/editor-host" without a file extension (../../vite.config.ts:3:28). Add the file extension
+Set `VITE_CONFIG_NATIVE_IGNORE_WARNING=true` to suppress this warning.
+
+Running 3 tests using 1 worker
+
+(node:39872) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+(Use `node --trace-warnings ...` to show where the warning was created)
+  ok 1 tests\e2e\rich-table-view-overlay.spec.ts:1:68 › TVP10 clicking another cell keeps the new caret and the recoverable form draft (2.6s)
+  ok 2 tests\e2e\rich-table-view-overlay.spec.ts:1:68 › TVP11 clipping the focused form closes it and keeps its unapplied draft (2.1s)
+  ok 3 tests\e2e\rich-table-view-overlay.spec.ts:1:68 › TVP05 visual viewport reduction keeps settings within the visible keyboard area (2.0s)
+
+  3 passed (9.1s)

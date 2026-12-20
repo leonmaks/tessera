@@ -1,0 +1,22 @@
+{
+  "gateStatus": "PASS",
+  "reviewerContext": "fresh-read-only",
+  "reviewerModel": "GPT-6 (Codex frontier family)",
+  "implementationModel": "GPT-6 (Codex frontier family)",
+  "changeName": "persist-page-undo-history",
+  "phase": "02",
+  "reviewSession": "/root/persistent_history_pre",
+  "reviewedArtifacts": {
+    "openspec/changes/persist-page-undo-history/proposal.md": "259533f9b8f7db6be978ecebf584b1fc35170fc49b59a952713656253c00bf1f",
+    "openspec/changes/persist-page-undo-history/design.md": "2fd2e1139b2d3dd29ecb7cdf1bf30fec37d38aa794463703fd16f87912a6ce63",
+    "openspec/changes/persist-page-undo-history/bdd/persist-page-undo-history.feature": "f9784d444f69ef8b437e7ace5abb1cf2511fa75d66249228f76d95cc380f9be4",
+    "openspec/changes/persist-page-undo-history/specs/editor-ui/spec.md": "4ddd01e74e2786a5134461e9607868f2cbdfab27fc983f30c95dda3a43cf5852",
+    "openspec/changes/persist-page-undo-history/specs/outliner-composition/spec.md": "b5c5a6827714462417f33eb45d28b9a40bdb1c65f559820309eaeafd6e94d61a",
+    "openspec/changes/persist-page-undo-history/scope.mjs": "1ee724c0d0170b23c5b3f4e87dd5e1a1451fe6506ad6a17193154e006ea8a420"
+  },
+  "preconditions": [
+    "Preserve the pinned DB-Logseq baseline and record the explicit Tessera extension over its session-only history.",
+    "Capture and activate the reviewed exact scope before machine PRE and record RED for the restart behavior.",
+    "Keep history metadata in the same commit, restrict it to editor source, validate version, ownership and stack transitions, and avoid in-memory duplicate transitions on idempotent replay."
+  ]
+}

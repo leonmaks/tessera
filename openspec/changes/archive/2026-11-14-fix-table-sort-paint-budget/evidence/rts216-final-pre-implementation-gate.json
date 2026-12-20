@@ -1,0 +1,39 @@
+{
+  "gateStatus": "PASS",
+  "reviewerContext": "fresh-read-only",
+  "reviewSession": "/root/rts216_two_defect_final_pre",
+  "reviewerModel": "GPT-6-based Codex; selected interface gpt-6-astra, frontier; exact serving build unavailable",
+  "implementationModel": "gpt-6.1-sol (frontier selected interface; exact serving build unavailable; RTS216 repair)",
+  "changeName": "fix-table-sort-paint-budget",
+  "phase": "07",
+  "reviewedArtifacts": {
+    "openspec/changes/fix-table-sort-paint-budget/evidence/rts216-final-pre-packet.json": "1f5f56c629b5d1030b6d0bd4c8a6b5cde93691b9fca2681ad4170ab7e597bd81",
+    "openspec/changes/fix-table-sort-paint-budget/evidence/rts216-final-repair-scope.md": "5bb1672b64159f7959428f7be8dc485e448b882039cd879ffcedb4b4a7c1112c",
+    "openspec/changes/fix-table-sort-paint-budget/evidence/rts216-final-pre-frozen/proposal.md": "ebfe011b927e548255b111200c2d07012c2f656ad48749eb7a9fdb262f7babd5",
+    "openspec/changes/fix-table-sort-paint-budget/evidence/rts216-final-pre-frozen/design.md": "a9e38e25453cccda6ecb94dc799b7ac4e3e69fab9f1566b861d3c95d1906238a",
+    "openspec/changes/fix-table-sort-paint-budget/evidence/rts216-final-pre-frozen/tasks.md": "a40dddc0290fb29789a69f55d511acffd0aae2062159165563d9666f01ecaa22",
+    "openspec/changes/fix-table-sort-paint-budget/evidence/rts216-final-pre-frozen/CURRENT_PHASE.md": "de1fda71d04212fc3a78d1acad8380fa42b0542d5b7fd9d583bf5597d1c30636",
+    "openspec/changes/fix-table-sort-paint-budget/evidence/rts216-proposed-main.tsx": "83c169f5cd25ce080c943343fbb67a084c1abb734c3fc9f20cd32d029108c396",
+    "openspec/changes/fix-table-sort-paint-budget/evidence/rts216-proposed-controls.tsx": "d6a3d86091391c5deaf70e59343d5a12878ca5c903a79aa5c1f835d46e5d5732",
+    "openspec/changes/fix-table-sort-paint-budget/evidence/rts216-proposed-unit-v3.test.ts": "273ad9d4c0d523478eefa238d09afafa87b2ca4e0e281658d4408cb7b097771c",
+    "openspec/changes/fix-table-sort-paint-budget/evidence/rts216-final-integrity-before.log": "e9f1b960dc055e33aeb870578e2006fce63d151c5d4528f2a905cf418241ffd3"
+  },
+  "preconditions": [
+    "All 42 packet hashes verified; frozen planning equals current planning.",
+    "Original six repair sources remain frozen and both newly authorized production files remain unchanged.",
+    "Final integrity-before log reports PASS with no outside-scope paths.",
+    "RED3 and the independently reviewed unchanged-V3 DOM capture establish the two expected regression failures.",
+    "Actual phase:pre PASS is required before either production edit.",
+    "Review performed no edits, tests, browser probes or transition gates."
+  ],
+  "requiredAcceptance": [
+    "Install only the exact proposed main readiness gate and destroyed-editor guard.",
+    "Keep all four V3 regression artifacts byte-identical; both unchanged regression cases must pass.",
+    "Freeze the new six files separately from the original six.",
+    "Complete unchanged R7 focused and full acceptance including all 309 browser identities, original benchmarks, BDD, parity, normal verify, seven desktop suites and strict integrity gates.",
+    "Stop on every required failure; preserve R3, R5 FAIL/unknown cause, R6, CEM01/CEM10 and all historical evidence.",
+    "Require OpenSpec verification, fresh independent POST, actual phase:post and owned archive closure; next phase remains disabled."
+  ],
+  "archiveAllowed": false,
+  "nextPhaseAllowed": false
+}

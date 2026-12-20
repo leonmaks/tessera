@@ -1,0 +1,40 @@
+{
+  "gateStatus": "PASS",
+  "reviewType": "HANDOFF_ONLY",
+  "changeName": "add-rich-block-tables-stage-2",
+  "phase": "07",
+  "reviewerContext": "fresh-read-only",
+  "reviewerModel": "GPT-6 Astra (actual selected model gpt-6-astra; hidden serving variant and numeric tier unavailable)",
+  "implementationModel": "GPT-6 (Codex, frontier model family; exact serving variant unavailable)",
+  "reviewSession": "/root/stage2_handoff_review",
+  "reviewedArtifacts": {
+    "openspec/changes/add-rich-block-tables-stage-2/evidence/handoff-manifest.json": "af6723ae297d6441e8a85fdaa518eb5a26bc1784ac3b208f18ff649014a4a424"
+  },
+  "preconditions": [
+    "Fresh independent read-only review, without edits, tests, transition gates, application mutations or delegation.",
+    "Current control remains archived stage1 HANDOFF_REQUIRED with NEXT_PHASE_ALLOWED=false and ARCHIVE_ALLOWED=false.",
+    "HEAD and frozen baseline remain 14bb4077f89d4c43be28e6ad2ed57914a8799fed; upstream remains be800f171172c259d4dd942346e4d247a0783738.",
+    "Reviewed operating contract, roadmap, lifecycle/model policies, handoff, proposed control, planning package, BDD blueprint and traceability."
+  ],
+  "verification": {
+    "manifestEntriesIndependentlyHashed": 5,
+    "snapshotEntriesIndependentlyHashedAgainstFrozenAndCurrentBytes": 39,
+    "inheritedPathsIndependentlyCheckedForExistenceAndHash": 11480,
+    "differences": 0,
+    "transitiveManifestAttestation": "All five manifest fingerprints match; every referenced snapshot and current original matches its recorded SHA-256; every inherited inventory entry matches current existence and bytes.",
+    "proposedImplementationScope": "28 entries: 16 production paths and 12 test/fixture entries. Inherited process paths are accounting only, not edit authorization.",
+    "archive": "Stage1 archive remains byte-preserved within the independently checked inventory. Retained archive integrity evidence records actual PASS with 422 verified fingerprints; this review did not rerun that checker.",
+    "planning": "All 26 tasks remain open. All 33 RTS scenarios and requested P0/P1/P2 features remain required. Stage1 keyboard scenarios and regressions remain retained.",
+    "authority": "Saved whole-row sorting uses the existing semantic save/history route. Filters, hiding and pins remain device-local presentation preferences. No schema, RPC or graph-worker changes are authorized.",
+    "production": "Frozen production and existing tests remain unchanged; this handoff supplies no production implementation authority."
+  },
+  "findings": [],
+  "postconditions": [
+    "PASS authorizes only installing the exact fingerprinted proposed PLANNING control and proceeding to a fresh independent PRE review.",
+    "Fresh independent PRE PASS and actual successful pnpm phase:pre remain mandatory before implementation.",
+    "PRE must independently assess full behavioral and implementation feasibility, including local remapping, hidden-range safety, clipboard semantics, keyboard boundaries, composition and sticky-layout performance.",
+    "Any new scope requirement, public-contract ambiguity, failed required check or model eligibility failure stops progression and requires the applicable planning repair and fresh review.",
+    "All existing archive bytes, unowned inherited files, baseline pins, tests, assertions and performance budgets remain protected.",
+    "This report is neither PRE approval nor implementation acceptance; archive and next-phase authorization remain false."
+  ]
+}

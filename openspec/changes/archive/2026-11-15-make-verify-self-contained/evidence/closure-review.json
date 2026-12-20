@@ -1,0 +1,34 @@
+{
+  "gateStatus": "PASS",
+  "reviewerContext": "fresh-read-only",
+  "reviewSession": "/root/verify_closure",
+  "reviewerModel": "GPT-6, Codex frontier family; exact serving variant unavailable",
+  "changeName": "make-verify-self-contained",
+  "phase": "00",
+  "closed": true,
+  "nextPhaseAllowed": false,
+  "preconditions": [
+    "Fresh read-only review of contracts/source/receipts; no writes/tests/gates/installers. Full inherited audit not rerun."
+  ],
+  "postconditions": [
+    "Archive exists, original active path absent, list excludes change; actual hardPOSTPASS/finalaudits lockedPASS.",
+    "Final control HANDOFF_REQUIRED/NEXTfalse/ARCHIVEfalse; CLIarchiveparentobservedexit0/specsUpdatedfalse, frozen historical pending text retained and completionreceipt records actualclosure.",
+    "Ordinary verify223files1022PASS from caller externalWorkersnull/shstatusnull/16CPU; parity29files49PASS; inherited70208receiptPASS/countconfirmed.",
+    "Same five stages/unfiltered tests/isolation/failfast/exitpropagation; packageonlyverify differs; lock/packager snapshotsmatch."
+  ],
+  "fingerprintVerification": {
+    "preChecked": 10,
+    "postChecked": 15,
+    "mismatches": [],
+    "mapping": "Only active prefix to archive prefix; historical control uses captured authorization control; all other root paths exact."
+  },
+  "reviewedArtifacts": {
+    "docs/phase-control/CURRENT_PHASE.md": "65ee7def0caaad3f824d56187980f00e7821a386205205be0a2fc6bfd383dbf0",
+    "openspec/changes/archive/2026-11-15-make-verify-self-contained/evidence/pre-implementation-gate.json": "f34620002643d658d891320fc409f2a496087383d59fd9a399ede8ae7721f94f",
+    "openspec/changes/archive/2026-11-15-make-verify-self-contained/evidence/post-implementation-gate.json": "352861c5d4de4c98868ba45827711ccb1fe1f6a103d56a646d68548c1722df84",
+    "openspec/changes/archive/2026-11-15-make-verify-self-contained/evidence/control-archive-authorized.md": "38fb07eff9e1dcc3b96208c801c7cb96268d9717f0b1f3084fb43d055426aef2",
+    "openspec/changes/archive/2026-11-15-make-verify-self-contained/evidence/completion.md": "f0f64523cc5ffff8b952142c4beda8efbffe292bb9f030f2d55029f923635ddd",
+    "package.json": "159d905c11055ccf29da9b348961b7b066ee51826de12769e224d559910e0052",
+    "scripts/verify.mjs": "9ccf1fe4a4d62582c4812a0cb229e625ed2d94bf1c6767da8b1310e64ad9e8d8"
+  }
+}

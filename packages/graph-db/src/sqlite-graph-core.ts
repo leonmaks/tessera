@@ -120,6 +120,19 @@ class SqliteGraphDatabase implements GraphDatabase {
     }));
   }
 
+  async readEditorHistory(): Promise<readonly unknown[]> {
+    this.assertOpen();
+    const marker = 'tessera.outlinerHistory';
+    const rows = this.db.prepare(
+      'SELECT metadata_json FROM graph_transactions_v1 WHERE source = ? AND instr(metadata_json, ?) > 0 ORDER BY id ASC',
+    ).all('editor', JSON.stringify(marker) + ':');
+    return rows.flatMap(row => {
+      const {metadata_json} = row as {metadata_json: string};
+      const metadata = JSON.parse(metadata_json) as Record<string, unknown>;
+      return Object.hasOwn(metadata, marker) ? [metadata[marker]] : [];
+    });
+  }
+
   subscribePostCommit(listener: (report: TxReport) => void | Promise<void>): () => void { this.listeners.add(listener); return () => this.listeners.delete(listener); }
   applyMigrations(migrations: readonly GraphMigration[]): void {
     this.assertOpen();

@@ -1,0 +1,40 @@
+{
+  "stage1": {
+    "rows": 100,
+    "columns": 20,
+    "words": 20,
+    "listPercent": 10,
+    "warmup": 20,
+    "samples": 100,
+    "input": "native-keydown",
+    "mountMaxMs": 1500,
+    "inputP95MaxMs": 100,
+    "paste20x10MaxMs": 1000
+  },
+  "view": {
+    "rows": 100,
+    "columns": 20,
+    "words": 20,
+    "listPercent": 10,
+    "warmup": 20,
+    "samples": 100,
+    "eventToPaintP95MaxMs": 150
+  },
+  "sort": {
+    "rows": 100,
+    "columns": 50,
+    "words": 10,
+    "listPercent": 10,
+    "warmup": 20,
+    "samples": 100,
+    "clickToLocalPaintMaxMs": 300,
+    "acknowledgementMeasuredSeparately": true
+  },
+  "scroll": {
+    "warmup": 20,
+    "frames": 100,
+    "interFrameP95MaxMs": 50,
+    "headerDriftMaxCssPx": 2
+  },
+  "policy": "freeze before production; all raw samples retained; browser-bearing commands serial; no budget/fixture weakening"
+}

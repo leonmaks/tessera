@@ -1,0 +1,12 @@
+{
+  "status": "FRESH_REVIEW_REQUIRED",
+  "failedGate": "r12-phase-pre.log",
+  "technicalReview": "pre-implementation-gate-r12b.json",
+  "canonicalPreservedSHA256": "aae7bc32d3061eab875470e9427bca59ac348c44e5df7a8e43de1089f81bb646",
+  "cause": "modelTier recognizes explicit stronger/external/astra/opus/frontier; generic GPT-6-based Codex text is tier0 against existing tier4 control floor",
+  "repair": "Select actually available gpt-6-astra through collaboration model override for a distinct fresh read-only review; keep classifier, control floor, production and tests unchanged",
+  "modelSelectionAuthority": "AGENTS.md model policy: stronger reviewer remains eligible and mandatory to select for escalation when actually available",
+  "helperUnmodified": true,
+  "archiveAllowed": false,
+  "nextPhaseAllowed": false
+}

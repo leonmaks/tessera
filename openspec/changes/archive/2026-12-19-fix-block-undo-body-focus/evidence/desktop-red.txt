@@ -1,0 +1,47 @@
+$ node --require ./scripts/windows-user-info-shim.cjs ./node_modules/@playwright/test/cli.js test --config playwright.electron.config.ts tests/desktop/block-redo-shortcut.spec.ts --grep 'without changing focus' --retries=0 --output .tmp/undo-body-red
+
+Running 1 test using 1 worker
+
+(node:37660) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+(Use `node --trace-warnings ...` to show where the warning was created)
+  x  1 tests\desktop\block-redo-shortcut.spec.ts:26:3 › page Ctrl+Z without changing focus restores the same block after redo and restart (14.5s)
+
+
+  1) tests\desktop\block-redo-shortcut.spec.ts:26:3 › page Ctrl+Z without changing focus restores the same block after redo and restart 
+
+    Error: expect(locator).toHaveCount(expected) failed
+
+    Locator:  locator('[data-testid="block-row"][data-uuid="98c8fa1f-63a3-42d9-95af-e5a094da2b29"]').locator('.rich-readonly td')
+    Expected: 1
+    Received: 0
+    Timeout:  10000ms
+
+    Call log:
+      - Expect "toHaveCount" locator('[data-testid="block-row"][data-uuid="98c8fa1f-63a3-42d9-95af-e5a094da2b29"]').locator('.rich-readonly td') with timeout 10000ms
+      - waiting for locator('[data-testid="block-row"][data-uuid="98c8fa1f-63a3-42d9-95af-e5a094da2b29"]').locator('.rich-readonly td')
+        23 × locator resolved to 0 elements
+           - unexpected value "0"
+
+
+      82 |         await expect.poll(() => page.evaluate(() => document.activeElement === document.body)).toBe(true);
+      83 |         await page.keyboard.press('Control+z');
+    > 84 |         await expect(host.locator('.rich-readonly td')).toHaveCount(1);
+         |                                                         ^
+      85 |         await expect(host.locator('.rich-readonly td')).toHaveText('');
+      86 |         await expect(host.locator('th')).toHaveCount(0);
+      87 |         const restored = await state();
+        at E:\dev\codex\tessera_2\tests\desktop\block-redo-shortcut.spec.ts:84:57
+
+    Error Context: .tmp\undo-body-red\block-redo-shortcut-page-C-280cb-lock-after-redo-and-restart\error-context.md
+
+    attachment #2: trace (application/zip) ─────────────────────────────────────────────────────────
+    .tmp\undo-body-red\block-redo-shortcut-page-C-280cb-lock-after-redo-and-restart\trace.zip
+    Usage:
+
+        pnpm exec playwright show-trace .tmp\undo-body-red\block-redo-shortcut-page-C-280cb-lock-after-redo-and-restart\trace.zip
+
+    ────────────────────────────────────────────────────────────────────────────────────────────────
+
+  1 failed
+    tests\desktop\block-redo-shortcut.spec.ts:26:3 › page Ctrl+Z without changing focus restores the same block after redo and restart 
+[ELIFECYCLE] Command failed with exit code 1.

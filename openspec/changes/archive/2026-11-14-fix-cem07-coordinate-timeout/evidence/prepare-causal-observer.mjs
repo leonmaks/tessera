@@ -1,0 +1,13 @@
+import{readFileSync,writeFileSync}from'node:fs';import assert from'node:assert/strict';
+const e='openspec/changes/fix-cem07-coordinate-timeout/evidence/';
+const original=readFileSync(e+'observe-cem07.mjs','utf8');
+const before="await context.tracing.start({screenshots:true,snapshots:true,sources:true});log('context-done',{number});";
+const after=before+"\n  await context.addInitScript(installKeyboardIntervention);";
+assert.equal(original.split(before).length,2);
+let causal="import {installKeyboardIntervention} from './keyboard-toggle-intervention.mjs';\n"+original.replace(before,after);
+const snapshot="writeFileSync(path.join(dir,`context-${number}-page-${i}.html`),await page.content());";
+assert.equal(causal.split(snapshot).length,2);
+causal=causal.replace(snapshot,snapshot+"writeFileSync(path.join(dir,`context-${number}-intervention.json`),JSON.stringify(await page.evaluate(()=>window.__cem07Intervention),null,2));");
+writeFileSync(e+'observe-causal.mjs',causal);
+writeFileSync(e+'causal.config.mjs',readFileSync(e+'diagnostic.config.mjs','utf8').replace('./observe-cem07.mjs','./observe-causal.mjs'));
+console.log('Causal observer prepared; existing source/test unchanged.');

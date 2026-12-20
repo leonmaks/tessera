@@ -1,0 +1,12 @@
+# OpenSpec verification map
+
+| Contract | Implementation | Evidence |
+| --- | --- | --- |
+| RST06 restore matched disclosure | Reader and editor capture synchronous local flags. The profile key scopes graph and block identity, and the value carries an opaque canonical document fingerprint with section path booleans. Same-document in-memory handoff stays exact. | Chromium and Cucumber restore open parent and closed child from both modes after reload and compare the graph. Normal Electron acceptance restarts with two nested siblings in mixed states, including restart from a still-active editor. |
+| RST07 reject stale preferences | The reader and direct editor initialization use a saved preference only when its fingerprint matches the current document. Stored entries are validated at the local preference boundary. | Chromium and Cucumber first restore a working preference, replace the canonical document and verify its saved defaults. Normal Electron acceptance checks the preference holds only the fingerprint and flags. |
+| RST08 separate heading and icon | The native named summary keeps keyboard behavior. A decorative absolute hit element owns pointer disclosure at the painted position. The rest of the summary delegates normal text editing and the reader-to-editor caret calculation. | Unit markup, physical cursor hit-test at the icon/gap/title, click through to the editor, precise ordinary/nested caret, Enter and Space, persisted icon state, pre-existing glyph/guide/geometry regression and normal-profile checks. |
+| Phase 07 exit | Renderer/profile preference with the existing graph authority and disclosure plugin, and no semantic writes for toggles. | Focused and adjacent Chromium, Cucumber, `pnpm verify`, pinned differential parity, strict OpenSpec and scope audit. |
+
+The first live restart run hit a fixture cleanup problem, independent of the rendered behavior. A separate guarded semantic recovery restored the known fixture, then the corrected acceptance repeated the checks and restores the exact original document and prior profile preference. See the recovery record and cleanup RCA.
+
+The sync preview modifies two requirements and leaves all 134 unrelated requirements intact. OpenSpec operation advice about a pre-archive Git commit is advisory. The workspace grants read-only access to `.git`; the manifests retain the reviewed parity and regression fingerprints.

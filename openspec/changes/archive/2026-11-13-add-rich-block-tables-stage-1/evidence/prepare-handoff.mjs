@@ -1,0 +1,30 @@
+import {execFileSync} from 'node:child_process';
+import {readFileSync,writeFileSync,mkdirSync,existsSync,copyFileSync} from 'node:fs';
+import {createHash} from 'node:crypto';
+import {dirname,resolve} from 'node:path';
+
+const root=process.cwd();
+const change='add-rich-block-tables-stage-1';
+const home=`openspec/changes/${change}`;
+const evidence=`${home}/evidence/handoff-v2`;
+mkdirSync(evidence,{recursive:true});
+const git=(args)=>execFileSync('git',['-c','core.fsmonitor=false','-c','core.longpaths=true',...args],{encoding:'utf8',maxBuffer:128*1024*1024});
+const hash=(bytes)=>createHash('sha256').update(bytes).digest('hex');
+if(existsSync(`${evidence}/inherited-dirty-inventory.json`))throw Error('Frozen inventory already exists; do not recapture it.');
+const base=git(['rev-parse','HEAD']).trim();
+const changed=new Set();
+for(const args of [['diff','--name-only','-z',base,'HEAD','--'],['diff','--cached','--name-only','-z','--'],['diff','--name-only','-z','--'],['ls-files','--others','--exclude-standard','-z']])for(const path of git(args).split('\0').filter(Boolean))changed.add(path.replaceAll('\\','/'));
+const entries=[...changed].sort().map(path=>{try{const bytes=readFileSync(resolve(root,path));return{path,exists:true,size:bytes.length,sha256:hash(bytes)};}catch(error){if(['ENOENT','ENAMETOOLONG','EISDIR'].includes(error.code))return{path,exists:false,readError:error.code};throw error;}});
+writeFileSync(`${evidence}/inherited-dirty-inventory.json`,JSON.stringify({baseCommit:base,capturedAt:new Date().toISOString(),note:'Inherited state, accounting only. No permission to alter these files. New change directory is process scope.',entries},null,2)+'\n');
+copyFileSync('docs/phase-control/CURRENT_PHASE.md',`${evidence}/inherited-control.md`);
+const design=readFileSync(`${home}/design.md`,'utf8');
+const scope=design.split('## Planned file scope')[1].split('Process scope:')[0].split(/\r?\n/).filter(line=>line.startsWith('- ')).map(line=>line.slice(2));
+const processPaths=[`${home}/**`,'docs/phase-control/CURRENT_PHASE.md','docs/source-map.md','docs/ARCHITECTURE.md','openspec/specs/editor-ui/spec.md','openspec/specs/import-export/spec.md'];
+const snapshotFiles=[...new Set(['AGENTS.md','docs/IMPLEMENTATION-ROADMAP.md','docs/PHASE-QUALITY-GATES.md','docs/workflow-models.md','upstream/baseline.json','scripts/phase-quality-gate.mjs','package.json','pnpm-lock.yaml','openspec/specs/editor-ui/spec.md','openspec/specs/import-export/spec.md','openspec/specs/parser-references/spec.md','openspec/specs/render-subscriptions/spec.md','openspec/specs/transaction-engine/spec.md','openspec/specs/outliner/spec.md',...scope.filter(path=>!path.endsWith('/**'))])];
+const snapshots={};
+for(const path of snapshotFiles)if(existsSync(path)){const target=`${evidence}/pre-snapshots/${path}`;mkdirSync(dirname(target),{recursive:true});copyFileSync(path,target);snapshots[path]={snapshot:target,sha256:hash(readFileSync(path))};}
+writeFileSync(`${evidence}/pre-snapshot-manifest.json`,JSON.stringify({baseCommit:base,files:snapshots},null,2)+'\n');
+const model='GPT-6 (Codex, frontier model family; exact serving variant unavailable)';
+const control=`# Phase07 rich block document tables — stage 1\nACTIVE_CHANGE: ${change}\nACTIVE_PHASE: 07\nPHASE_STATUS: PLANNING\nBASE_COMMIT: ${base}\nIMPLEMENTATION_MODEL: ${model}\nTEST_FIX_MODEL: ${model}\nREVIEW_MODEL: ${model}; fresh read-only reviewer\nPRE_IMPLEMENTATION_GATE: ${home}/evidence/pre-implementation-gate.json\nPOST_IMPLEMENTATION_GATE: ${home}/evidence/post-implementation-gate.json\nNEXT_PHASE_ALLOWED: false\nARCHIVE_ALLOWED: false\n\nIMPLEMENTATION_SCOPE:\n${scope.map(path=>'- '+path).join('\n')}\n\nPROCESS_CONTROL_SCOPE:\n${processPaths.map(path=>'- '+path).join('\n')}\n# Inherited exact paths for gate accounting only; hashes frozen in inherited-dirty-inventory.json.\n${entries.filter(item=>!item.path.startsWith(home+'/')&&!scope.includes(item.path)&&!processPaths.includes(item.path)).map(item=>'- '+item.path).join('\n')}\n`;
+writeFileSync(`${evidence}/proposed-control.md`,control);
+console.log(JSON.stringify({baseCommit:base,inheritedPaths:entries.length,scopedPaths:scope.length,snapshots:Object.keys(snapshots).length,control:`${evidence}/proposed-control.md`}));

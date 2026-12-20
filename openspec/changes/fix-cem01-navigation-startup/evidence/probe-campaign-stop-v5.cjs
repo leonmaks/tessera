@@ -1,0 +1,15 @@
+const assert = require('node:assert/strict');
+const {samplerStatus,assessNavigation} = require('./check-observation-v5.cjs');
+const events=[{event:'first-navigation-observer-ready'},{event:'goto-start',ordinal:1},{event:'first-profile-saved'},{event:'browser-tracing-complete'},{event:'first-profile-capture-end',traceDropped:0,outcomes:[{status:'fulfilled'},{status:'fulfilled'}]},{event:'goto-observer-return',ordinal:1},{event:'goto-start',ordinal:2}];
+const profile={nodes:[{}],samples:[1],startTime:1,endTime:2};
+assert(assessNavigation(events,profile,true));
+assert(!assessNavigation([{event:'observer-setup-incomplete'},{event:'goto-start',ordinal:1},{event:'goto-resolved',ordinal:1}],undefined,false),'Unobserved passing target must stop campaign');
+assert(!assessNavigation([...events,{event:'capture-incomplete'}],profile,true));
+assert(!assessNavigation(events.map(e=>e.event==='first-profile-capture-end'?{...e,traceDropped:1}:e),profile,true));
+assert(!assessNavigation(events,profile,false));
+const sample={api:'psapi!GetPerformanceInfo',at:new Date().toISOString(),commitBytes:1,commitLimitBytes:2};
+assert(samplerStatus([sample]));
+assert(!samplerStatus([{...sample,at:new Date(Date.now()-6000).toISOString()}]));
+assert(!samplerStatus([sample,{observationIncomplete:true}]));
+assert(!samplerStatus([]));
+process.stdout.write(JSON.stringify({status:'CAMPAIGN_STOP_PROBE_PASS',cases:9,browserExecuted:false})+'\n');

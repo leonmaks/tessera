@@ -1,3 +1,4 @@
+import {openJournalMenu} from '../support/journal-bullet.js';
 import {expect,test,type Page} from '@playwright/test';
 import type {EditorReply} from '@tessera-ts/domain';
 const read=async(page:Page)=>(await page.request.post('/local/editor',{data:null})).json() as Promise<EditorReply>;
@@ -11,21 +12,21 @@ async function seed(page:Page,content='Текст блока'){
 }
 test('block types preserve text tree hidden times and dates across type switches and reload',async({page})=>{
  const{parent,child}=await seed(page);const b=row(page,parent),type=b.getByLabel('Тип блока',{exact:true});
- await expect(type).toHaveValue('note');const before=(await read(page)).snapshot;
+ await openJournalMenu(b);await expect(type).toHaveValue('note');const before=(await read(page)).snapshot;
  await type.selectOption('meeting');await expect(type).toHaveValue('meeting');await b.getByRole('button',{name:'Время встречи',exact:true}).click();
  const dialog=b.getByRole('dialog');await dialog.getByLabel('Начало',{exact:true}).fill('10:00');await dialog.getByLabel('Завершение',{exact:true}).fill('10:45');await dialog.getByRole('button',{name:'Готово'}).click();
  await expect(b.getByRole('button',{name:'Время встречи',exact:true})).toHaveText('10:00 — 10:45');
  await type.selectOption('task');await expect(type).toHaveValue('task');await b.getByRole('button',{name:'Даты задачи',exact:true}).click();await dialog.getByLabel('С даты',{exact:true}).fill('2026-10-14');await dialog.getByLabel('По дату',{exact:true}).fill('2026-10-16');await dialog.getByRole('button',{name:'Готово'}).click();
  await type.selectOption('note');await expect(type).toHaveValue('note');await expect(b.getByRole('button',{name:'Время встречи',exact:true})).toHaveCount(0);
  await type.selectOption('meeting');await expect(b.getByRole('button',{name:'Время встречи',exact:true})).toHaveText('10:00 — 10:45');
- await page.reload();await expect(type).toHaveValue('meeting');await type.selectOption('task');await expect(b.getByRole('button',{name:'Даты задачи',exact:true})).toHaveText('14.10.2026 — 16.10.2026');
+ await page.reload();await openJournalMenu(b);await expect(type).toHaveValue('meeting');await type.selectOption('task');await expect(b.getByRole('button',{name:'Даты задачи',exact:true})).toHaveText('14.10.2026 — 16.10.2026');
  const after=(await read(page)).snapshot;expect(after.pages).toEqual(before.pages);expect(after.blocks.find(b=>b.uuid===child)).toEqual(before.blocks.find(b=>b.uuid===child));
  const original=before.blocks.find(b=>b.uuid===parent)!,saved=after.blocks.find(b=>b.uuid===parent)!;for(const key of ['uuid','content','document','parent','page','order']as const)expect(saved[key]).toEqual(original[key]);
  await page.screenshot({path:test.info().outputPath('types-reading.png'),fullPage:true});
 });
 
 test('popover keeps invalid or refused values and supports optional bounds retry dismissal and type change',async({page})=>{
- const{parent}=await seed(page);const b=row(page,parent),type=b.getByLabel('Тип блока',{exact:true});await type.selectOption('meeting');await expect(type).toHaveValue('meeting');
+ const{parent}=await seed(page);const b=row(page,parent),type=b.getByLabel('Тип блока',{exact:true});await openJournalMenu(b);await type.selectOption('meeting');await expect(type).toHaveValue('meeting');
  const button=b.getByRole('button',{name:'Время встречи',exact:true});await expect(button).toHaveText('Указать время');await button.click();const dialog=b.getByRole('dialog');
  const before=(await read(page)).snapshot.revision;await dialog.getByLabel('Начало',{exact:true}).fill('11:00');await dialog.getByLabel('Завершение',{exact:true}).fill('10:00');await dialog.getByRole('button',{name:'Готово'}).click();await expect(dialog.getByRole('alert')).toContainText('раньше');expect((await read(page)).snapshot.revision).toBe(before);
  await dialog.getByLabel('Завершение',{exact:true}).fill('12:00');let reject=true;
@@ -45,15 +46,15 @@ test('popover keeps invalid or refused values and supports optional bounds retry
  await button.click();await dialog.getByLabel('Начало',{exact:true}).fill('13:00');await dialog.getByLabel('Завершение',{exact:true}).fill('12:30');await type.selectOption('task');await expect(type).toHaveValue('meeting');await expect(dialog.getByRole('alert')).toContainText('раньше');await dialog.getByLabel('Начало',{exact:true}).fill('09:30');await dialog.getByRole('button',{name:'Готово'}).click();
 });
 
-test('metadata controls keep pending text editor identity footer alignment empty typed blocks and narrow popover',async({page})=>{
+test('metadata controls keep pending text editor identity bullet alignment empty typed blocks and narrow popover',async({page})=>{
  const{parent,child}=await seed(page);const b=row(page,parent),surface=b.locator(`[data-block="${parent}"]`);await surface.click();await surface.fill('Последний несохранённый текст');await surface.evaluate(el=>Reflect.set(window,'__typeEditor',el));
- const type=b.getByLabel('Тип блока',{exact:true});await type.selectOption('meeting');await expect(type).toHaveValue('meeting');expect(await surface.evaluate(el=>Reflect.get(window,'__typeEditor')===el)).toBe(true);
+ const type=b.getByLabel('Тип блока',{exact:true});await openJournalMenu(b);await type.selectOption('meeting');await expect(type).toHaveValue('meeting');expect(await surface.evaluate(el=>Reflect.get(window,'__typeEditor')===el)).toBe(true);
  await b.getByRole('button',{name:'Время встречи',exact:true}).click();const dialog=b.getByRole('dialog');await dialog.getByLabel('Начало',{exact:true}).fill('09:00');await dialog.getByRole('button',{name:'Готово'}).click();
  expect((await read(page)).snapshot.blocks.find(b=>b.uuid===parent)?.content).toBe('Последний несохранённый текст');
- const x=(await type.boundingBox())!.x,childX=(await row(page,child).getByLabel('Тип блока',{exact:true}).boundingBox())!.x;expect(childX-x).toBeCloseTo(26,0);
- const empty=(await send(page,{kind:'block.insert',parent:(await read(page)).snapshot.blocks.find(b=>b.uuid===parent)!.page,content:''})).focus!;await page.reload();const e=row(page,empty);await e.locator(`[data-block="${empty}"]`).click();await e.getByLabel('Тип блока',{exact:true}).selectOption('task');await expect(e.getByLabel('Тип блока',{exact:true})).toHaveValue('task');await page.locator('h1').click();await page.reload();await expect(e).toBeVisible();
- await page.setViewportSize({width:320,height:800});await page.evaluate(()=>{document.documentElement.style.zoom='1.1';});await e.getByRole('button',{name:'Даты задачи',exact:true}).click();const box=(await e.getByRole('dialog').boundingBox())!;expect(box.x).toBeGreaterThanOrEqual(0);expect(box.x+box.width).toBeLessThanOrEqual(321);
- for(const footer of await page.locator('.basic-block-controls').all())for(const item of await footer.locator('.basic-block-timestamps > span').all()){const t=(await item.boundingBox())!,f=(await footer.boundingBox())!;expect(t.x).toBeGreaterThanOrEqual(f.x);expect(t.x+t.width).toBeLessThanOrEqual(f.x+f.width+1);}
+ const x=(await b.locator('.journal-bullet').boundingBox())!.x,childX=(await row(page,child).locator('.journal-bullet').boundingBox())!.x;expect(childX-x).toBeCloseTo(31,0);
+ const empty=(await send(page,{kind:'block.insert',parent:(await read(page)).snapshot.blocks.find(b=>b.uuid===parent)!.page,content:''})).focus!;await page.reload();const e=row(page,empty);await e.locator(`[data-block="${empty}"]`).click();await openJournalMenu(e);await e.getByLabel('Тип блока',{exact:true}).selectOption('task');await expect(e.getByLabel('Тип блока',{exact:true})).toHaveValue('task');await page.locator('h1').click();await page.reload();await expect(e).toBeVisible();
+ await page.setViewportSize({width:320,height:800});await page.evaluate(()=>{document.documentElement.style.zoom='1.1';});await openJournalMenu(e);await e.getByRole('button',{name:'Даты задачи',exact:true}).click();const box=(await e.getByRole('dialog').boundingBox())!;expect(box.x).toBeGreaterThanOrEqual(0);expect(box.x+box.width).toBeLessThanOrEqual(321);
+ await expect(page.locator('.basic-block-controls')).toHaveCount(0);
  await page.screenshot({path:test.info().outputPath('types-narrow-popover.png'),fullPage:true});
 });
 

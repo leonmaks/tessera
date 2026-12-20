@@ -1,0 +1,34 @@
+$ node --require ./scripts/windows-user-info-shim.cjs ./node_modules/@playwright/test/cli.js test tests/e2e/journal-block-types.spec.ts tests/e2e/meeting-time-corrections.spec.ts tests/e2e/block-actions-menu.spec.ts tests/e2e/journal-outline-tabs.spec.ts --config .tmp/journal-tabs-check/playwright.config.ts --output .tmp/journal-tabs-check/results --retries=0
+(!) Your Vite config uses features that are unsupported by `configLoader: 'native'`, which is planned to become the default in a future major version of Vite:
+  - import "./scripts/editor-host" without a file extension (../../vite.config.ts:3:28). Add the file extension
+Set `VITE_CONFIG_NATIVE_IGNORE_WARNING=true` to suppress this warning.
+10:47:06 [vite] (client) Re-optimizing dependencies because vite config has changed
+
+Running 22 tests using 1 worker
+
+(node:46024) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+(Use `node --trace-warnings ...` to show where the warning was created)
+  ok  1 tests\e2e\block-actions-menu.spec.ts:1:61 › BA01 footer placement and complete discoverable shortcuts in reading and editing (3.6s)
+  ok  2 tests\e2e\block-actions-menu.spec.ts:1:61 › BA02 untouched empty leaf menu footer right-click and ShiftF10 never settle content (3.1s)
+  ok  3 tests\e2e\block-actions-menu.spec.ts:1:61 › BA03 after complete collapsed subtree and before use same-level sibling placement (3.4s)
+  ok  4 tests\e2e\block-actions-menu.spec.ts:1:61 › BA04 endpoint keys from nested blocks respect page and canonical owned-field roots (4.7s)
+  ok  5 tests\e2e\block-actions-menu.spec.ts:1:61 › BA05 nest raise preserve mounted editor caret identities and boundary no-ops (3.4s)
+  ok  6 tests\e2e\block-actions-menu.spec.ts:1:61 › BA06 subtree delete Cancel atomic commit and physical CtrlZ restore UUIDs once (5.6s)
+  ok  7 tests\e2e\block-actions-menu.spec.ts:1:61 › BA07 physical codes ignore localized characters and old structural bindings are retired (5.7s)
+  ok  8 tests\e2e\block-actions-menu.spec.ts:1:61 › BA08 metadata dialog IME repeats and plain text retain native behavior (3.8s)
+  ok  9 tests\e2e\block-actions-menu.spec.ts:1:61 › BA09 menu keyboard single-open Escape and narrow zoom positioning (6.1s)
+  ok 10 tests\e2e\block-actions-menu.spec.ts:1:61 › BA10 rejected action stays retryable without losing pending rich text (4.3s)
+  ok 11 tests\e2e\journal-block-types.spec.ts:1:61 › block types preserve text tree hidden times and dates across type switches and reload (8.1s)
+  ok 12 tests\e2e\journal-block-types.spec.ts:1:61 › popover keeps invalid or refused values and supports optional bounds retry dismissal and type change (8.3s)
+  ok 13 tests\e2e\journal-block-types.spec.ts:1:61 › metadata controls keep pending text editor identity bullet alignment empty typed blocks and narrow popover (9.2s)
+  ok 14 tests\e2e\journal-block-types.spec.ts:1:61 › browser worker persists block types and inactive attributes through OPFS reopen (2.5s)
+  ok 15 tests\e2e\journal-outline-tabs.spec.ts:1:55 › only the active ancestry follows the caret and disclosure is view-only (2.9s)
+  ok 16 tests\e2e\journal-outline-tabs.spec.ts:1:55 › context menu changes kind and a single block tab edits the original, exactly once (3.8s)
+  ok 17 tests\e2e\journal-outline-tabs.spec.ts:1:55 › calendar, retained single block and ISO tabs round trip across days (3.9s)
+  ok 18 tests\e2e\journal-outline-tabs.spec.ts:1:55 › refused save keeps solo editor and draft for retry (3.1s)
+  ok 19 tests\e2e\meeting-time-corrections.spec.ts:1:61 › MT01 minute-first selects09:30 in range and single event without passive selection (6.0s)
+  ok 20 tests\e2e\meeting-time-corrections.spec.ts:1:61 › MT02 saved02:00–02:30 follows05:00 and later arbitrary/overnight start edits (6.6s)
+  ok 21 tests\e2e\meeting-time-corrections.spec.ts:1:61 › MT03 menu reset is atomic retryable clears offsets/cache and preserves content dates tree undo (7.5s)
+  ok 22 tests\e2e\meeting-time-corrections.spec.ts:1:61 › MT04 rejected form error stays inside Close/reopen; correction and closed type failure remain recoverable (6.2s)
+
+  22 passed (1.9m)

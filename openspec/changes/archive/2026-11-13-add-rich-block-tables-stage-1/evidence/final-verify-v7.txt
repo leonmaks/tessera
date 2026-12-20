@@ -1,0 +1,24 @@
+$ pnpm check:boundaries && pnpm check:specs && pnpm check:phase-gate && pnpm typecheck && pnpm test
+$ node scripts/check-boundaries.mjs
+Architecture boundaries: OK
+$ node scripts/check-specs.mjs
+Specs: OK (26 capabilities)
+$ node scripts/phase-quality-gate.mjs --audit
+MODEL_RECOMMENDATION: implementation=GPT-6 (Codex, frontier model family; exact serving variant unavailable); test/fix=GPT-6 (Codex, frontier model family; exact serving variant unavailable); review=GPT-6 (Codex, frontier model family; exact serving variant unavailable); fresh read-only reviewer
+GATE_STATUS: PASS
+$ tsc -p tsconfig.json --noEmit
+$ node --require ./scripts/windows-user-info-shim.cjs ./node_modules/vitest/vitest.mjs run
+
+ RUN  v5.0.4 E:/dev/codex/tessera_2
+
+(node:41880) [DEP0190] DeprecationWarning: Passing args to a child process with shell option true can lead to security vulnerabilities, as the arguments are not escaped, only concatenated.
+(Use `node --trace-deprecation ...` to show where the warning was created)
+
+ Test Files  206 passed (206)
+      Tests  874 passed (874)
+   Start at  01:33:51
+   Duration  184.37s (tests 83%, import 16%, worker 1%)
+
+    Isolate  206 workers spawned · ~136ms startup each (spawn + environment, per file)
+             at least ~27.87s faster with isolate: false — reuses workers across files instead of one per file
+

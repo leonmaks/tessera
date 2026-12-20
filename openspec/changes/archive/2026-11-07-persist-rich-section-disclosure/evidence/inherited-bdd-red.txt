@@ -1,0 +1,18 @@
+$ node --require ./scripts/windows-user-info-shim.cjs --import tsx ./node_modules/@cucumber/cucumber/bin/cucumber.js --config cucumber.mjs --tags @rich-editor-section-01 --name RES01-05
+20:24:02 [vite] (client) Re-optimizing dependencies because vite config has changed
+
+Failed scenarios:
+  1) RES01-05 Toggle without graph mutation # tests\bdd\features\rich-editor-section-01.feature:50
+       When I activate its disclosure control twice # tests\bdd\steps\rich-editor-section-01.steps.ts:179
+           locator.click: Timeout 30000ms exceeded.
+           Call log:
+           [2m  - waiting for locator('[data-block="177c3af4-0387-4109-96f6-6c81be80f802"] summary').first()[22m
+           
+               at act (E:\dev\codex\tessera_2\tests\bdd\steps\rich-editor-section-01.steps.ts:116:269)
+               at async ParityWorld.<anonymous> (E:\dev\codex\tessera_2\tests\bdd\steps\rich-editor-section-01.steps.ts:183:25)
+
+7 hooks (7 passed)
+2 scenarios (1 passed, 1 failed)
+14 steps (10 passed, 3 skipped, 1 failed)
+0m 34.140s (0m 34.091s executing your code)
+[ELIFECYCLE] Command failed with exit code 1.

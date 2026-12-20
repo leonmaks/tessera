@@ -1,0 +1,85 @@
+[
+  {
+    "name": "browser-current",
+    "executable": "pnpm",
+    "arguments": [
+      "test:e2e",
+      "tests/e2e/compact-editor-menu.spec.ts",
+      "tests/e2e/editor-menu.spec.ts",
+      "tests/e2e/rich-block-table-views.spec.ts",
+      "--workers=1",
+      "--retries=0",
+      "--max-failures=1",
+      "--reporter=list,json",
+      "--output",
+      "openspec/changes/fix-cem07-coordinate-timeout/evidence/browser-current-artifacts"
+    ],
+    "started": "2026-11-14T04:17:29.5322110Z",
+    "finished": "2026-11-14T04:32:37.0062413Z",
+    "exitCode": 0,
+    "status": "PASS",
+    "log": "openspec\\changes\\fix-cem07-coordinate-timeout\\evidence\\browser-current.log",
+    "debug": false,
+    "temp": "E:\\dev\\codex\\tessera_2\\.tmp\\cem07-temp"
+  },
+  {
+    "name": "parity-current",
+    "executable": "pnpm",
+    "arguments": [
+      "test:parity"
+    ],
+    "started": "2026-11-14T04:32:37.0414717Z",
+    "finished": "2026-11-14T04:34:01.3913884Z",
+    "exitCode": 0,
+    "status": "PASS",
+    "log": "openspec\\changes\\fix-cem07-coordinate-timeout\\evidence\\parity-current.log",
+    "debug": false,
+    "temp": "E:\\dev\\codex\\tessera_2\\.tmp\\cem07-temp"
+  },
+  {
+    "name": "verify-current",
+    "executable": "pnpm",
+    "arguments": [
+      "verify"
+    ],
+    "started": "2026-11-14T04:34:01.3948128Z",
+    "finished": "2026-11-14T04:38:02.3579694Z",
+    "exitCode": 0,
+    "status": "PASS",
+    "log": "openspec\\changes\\fix-cem07-coordinate-timeout\\evidence\\verify-current.log",
+    "debug": false,
+    "temp": "E:\\dev\\codex\\tessera_2\\.tmp\\cem07-temp"
+  },
+  {
+    "name": "strict-current",
+    "executable": "pnpm",
+    "arguments": [
+      "exec",
+      "openspec",
+      "validate",
+      "--all",
+      "--strict"
+    ],
+    "started": "2026-11-14T04:38:02.3604253Z",
+    "finished": "2026-11-14T04:38:03.7603772Z",
+    "exitCode": 0,
+    "status": "PASS",
+    "log": "openspec\\changes\\fix-cem07-coordinate-timeout\\evidence\\strict-current.log",
+    "debug": false,
+    "temp": "E:\\dev\\codex\\tessera_2\\.tmp\\cem07-temp"
+  },
+  {
+    "name": "audit-current",
+    "executable": "pnpm",
+    "arguments": [
+      "check:phase-gate"
+    ],
+    "started": "2026-11-14T04:38:03.7627651Z",
+    "finished": "2026-11-14T04:38:05.0169906Z",
+    "exitCode": 0,
+    "status": "PASS",
+    "log": "openspec\\changes\\fix-cem07-coordinate-timeout\\evidence\\audit-current.log",
+    "debug": false,
+    "temp": "E:\\dev\\codex\\tessera_2\\.tmp\\cem07-temp"
+  }
+]

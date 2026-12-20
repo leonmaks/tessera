@@ -1,0 +1,20 @@
+[
+  {
+    "name": "repair-ui-collect-r6",
+    "command": "node --require ./scripts/windows-user-info-shim.cjs ./node_modules/@playwright/test/cli.js test tests/e2e/rich-block-tables.spec.ts tests/e2e/rich-block-table-views.spec.ts tests/e2e/rich-typography.spec.ts tests/e2e/rich-section-insertion.spec.ts tests/e2e/rich-nested-sections.spec.ts tests/e2e/rich-editor-section.spec.ts tests/e2e/compact-editor-menu.spec.ts tests/e2e/editor-menu.spec.ts --list --reporter=json",
+    "exitCode": 0,
+    "status": "PASS",
+    "started": "2026-11-13T21:19:44.0211031Z",
+    "finished": "2026-11-13T21:19:45.7981286Z",
+    "log": "openspec/changes/compact-block-editor-menu/evidence/repair-ui-collect-r6.log"
+  },
+  {
+    "name": "repair-functional-r6",
+    "command": "node --require ./scripts/windows-user-info-shim.cjs ./node_modules/@playwright/test/cli.js test tests/e2e/rich-block-tables.spec.ts tests/e2e/rich-block-table-views.spec.ts tests/e2e/rich-typography.spec.ts tests/e2e/rich-section-insertion.spec.ts tests/e2e/rich-nested-sections.spec.ts tests/e2e/rich-editor-section.spec.ts tests/e2e/compact-editor-menu.spec.ts tests/e2e/editor-menu.spec.ts --grep-invert \"performance fixed\" --retries=0 --max-failures=1 --output openspec/changes/compact-block-editor-menu/evidence/repair-functional-r6-artifacts --reporter=list,json",
+    "exitCode": 1,
+    "status": "FAIL",
+    "started": "2026-11-13T21:19:45.8198557Z",
+    "finished": "2026-11-13T21:22:31.9356060Z",
+    "log": "openspec/changes/compact-block-editor-menu/evidence/repair-functional-r6.log"
+  }
+]

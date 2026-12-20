@@ -1,0 +1,496 @@
+[
+  {
+    "description": "  Title, supporting context and details stay inside the same saved block.\n  Disclosure is presentation state and removing a wrapper retains its content and title style.\n  The existing top block editing menu formats only the logical rich-text row at the caret.",
+    "elements": [
+      {
+        "description": "",
+        "id": "editable-disclosure-sections-with-independent-caret-row-styles;res01-01-insert-between-existing-paragraphs",
+        "keyword": "Scenario",
+        "line": 7,
+        "name": "RES01-01 Insert between existing paragraphs",
+        "steps": [
+          {
+            "result": {
+              "status": "passed",
+              "duration": 2870428200
+            },
+            "keyword": "Before",
+            "hidden": true
+          },
+          {
+            "result": {
+              "status": "passed",
+              "duration": 1638098
+            },
+            "arguments": [],
+            "keyword": "Given ",
+            "line": 8,
+            "name": "an editable block contains top-level paragraphs \"A\" and \"B\"",
+            "match": {
+              "location": "tests\\bdd\\steps\\rich-editor-section-01.steps.ts:279"
+            }
+          },
+          {
+            "result": {
+              "status": "passed",
+              "duration": 1517899
+            },
+            "arguments": [],
+            "keyword": "And ",
+            "line": 9,
+            "name": "the collapsed caret is at the end of paragraph \"A\"",
+            "match": {
+              "location": "tests\\bdd\\steps\\rich-editor-section-01.steps.ts:279"
+            }
+          },
+          {
+            "result": {
+              "status": "passed",
+              "duration": 151958000
+            },
+            "arguments": [],
+            "keyword": "When ",
+            "line": 10,
+            "name": "I choose \"Вставить секцию\"",
+            "match": {
+              "location": "tests\\bdd\\steps\\rich-editor-section-01.steps.ts:279"
+            }
+          },
+          {
+            "result": {
+              "status": "passed",
+              "duration": 20826198
+            },
+            "arguments": [],
+            "keyword": "Then ",
+            "line": 11,
+            "name": "an expanded empty section appears between \"A\" and \"B\"",
+            "match": {
+              "location": "tests\\bdd\\steps\\rich-editor-section-01.steps.ts:279"
+            }
+          },
+          {
+            "result": {
+              "status": "passed",
+              "duration": 17010498
+            },
+            "arguments": [],
+            "keyword": "And ",
+            "line": 12,
+            "name": "the caret is in its empty title and placeholders are not document text",
+            "match": {
+              "location": "tests\\bdd\\steps\\rich-editor-section-01.steps.ts:279"
+            }
+          },
+          {
+            "result": {
+              "status": "passed",
+              "duration": 17232498
+            },
+            "arguments": [],
+            "keyword": "And ",
+            "line": 13,
+            "name": "the graph block identity metadata and descendants are unchanged",
+            "match": {
+              "location": "tests\\bdd\\steps\\rich-editor-section-01.steps.ts:279"
+            }
+          },
+          {
+            "result": {
+              "status": "passed",
+              "duration": 16359400
+            },
+            "keyword": "After",
+            "hidden": true
+          }
+        ],
+        "tags": [
+          {
+            "name": "@rich-editor-section-01",
+            "line": 1
+          }
+        ],
+        "type": "scenario"
+      },
+      {
+        "description": "",
+        "id": "editable-disclosure-sections-with-independent-caret-row-styles;res04-01-choose-style-from-the-existing-menu",
+        "keyword": "Scenario",
+        "line": 200,
+        "name": "RES04-01 Choose style from the existing menu",
+        "steps": [
+          {
+            "result": {
+              "status": "passed",
+              "duration": 1584929099
+            },
+            "keyword": "Before",
+            "hidden": true
+          },
+          {
+            "result": {
+              "status": "passed",
+              "duration": 1596799
+            },
+            "arguments": [],
+            "keyword": "Given ",
+            "line": 201,
+            "name": "an edited block has two sections and its top editing menu is open",
+            "match": {
+              "location": "tests\\bdd\\steps\\rich-editor-section-01.steps.ts:279"
+            }
+          },
+          {
+            "result": {
+              "status": "passed",
+              "duration": 2244900
+            },
+            "arguments": [],
+            "keyword": "When ",
+            "line": 202,
+            "name": "I inspect the existing \"Меню редактирования\" panel",
+            "match": {
+              "location": "tests\\bdd\\steps\\rich-editor-section-01.steps.ts:279"
+            }
+          },
+          {
+            "result": {
+              "status": "passed",
+              "duration": 12660899
+            },
+            "arguments": [],
+            "keyword": "Then ",
+            "line": 203,
+            "name": "it contains one \"Стиль строки\" selector with ordinary text and Heading 1 through Heading 6",
+            "match": {
+              "location": "tests\\bdd\\steps\\rich-editor-section-01.steps.ts:279"
+            }
+          },
+          {
+            "result": {
+              "status": "passed",
+              "duration": 9059200
+            },
+            "arguments": [],
+            "keyword": "And ",
+            "line": 204,
+            "name": "neither section has a separate style selector or a block-wide section-style setting",
+            "match": {
+              "location": "tests\\bdd\\steps\\rich-editor-section-01.steps.ts:279"
+            }
+          },
+          {
+            "result": {
+              "status": "passed",
+              "duration": 12233199
+            },
+            "keyword": "After",
+            "hidden": true
+          }
+        ],
+        "tags": [
+          {
+            "name": "@rich-editor-section-01",
+            "line": 1
+          },
+          {
+            "name": "@rich-editor-section-04",
+            "line": 199
+          }
+        ],
+        "type": "scenario"
+      },
+      {
+        "description": "",
+        "id": "editable-disclosure-sections-with-independent-caret-row-styles;res04-01-existing-heading-shortcuts-share-current-row-formatting",
+        "keyword": "Scenario",
+        "line": 216,
+        "name": "RES04-01 Existing heading shortcuts share current-row formatting",
+        "steps": [
+          {
+            "result": {
+              "status": "passed",
+              "duration": 1587737400
+            },
+            "keyword": "Before",
+            "hidden": true
+          },
+          {
+            "result": {
+              "status": "passed",
+              "duration": 1685600
+            },
+            "arguments": [],
+            "keyword": "Given ",
+            "line": 217,
+            "name": "two sections retain independent title and body styles",
+            "match": {
+              "location": "tests\\bdd\\steps\\rich-editor-section-01.steps.ts:279"
+            }
+          },
+          {
+            "result": {
+              "status": "passed",
+              "duration": 1751399
+            },
+            "arguments": [],
+            "keyword": "And ",
+            "line": 218,
+            "name": "the caret is inside the first section title",
+            "match": {
+              "location": "tests\\bdd\\steps\\rich-editor-section-01.steps.ts:279"
+            }
+          },
+          {
+            "result": {
+              "status": "passed",
+              "duration": 212970099
+            },
+            "arguments": [],
+            "keyword": "When ",
+            "line": 219,
+            "name": "I apply all existing heading shortcuts Ctrl+Alt+1 through Ctrl+Alt+6 and Ctrl+Alt+0",
+            "match": {
+              "location": "tests\\bdd\\steps\\rich-editor-section-01.steps.ts:279"
+            }
+          },
+          {
+            "result": {
+              "status": "passed",
+              "duration": 15280398
+            },
+            "arguments": [],
+            "keyword": "Then ",
+            "line": 220,
+            "name": "every shortcut changes only that title and keeps the selection",
+            "match": {
+              "location": "tests\\bdd\\steps\\rich-editor-section-01.steps.ts:279"
+            }
+          },
+          {
+            "result": {
+              "status": "passed",
+              "duration": 23993400
+            },
+            "arguments": [],
+            "keyword": "When ",
+            "line": 221,
+            "name": "I select multiple logical rows and use Ctrl+Alt+2",
+            "match": {
+              "location": "tests\\bdd\\steps\\rich-editor-section-01.steps.ts:279"
+            }
+          },
+          {
+            "result": {
+              "status": "passed",
+              "duration": 5008799
+            },
+            "arguments": [],
+            "keyword": "Then ",
+            "line": 222,
+            "name": "all selected rows remain unchanged and formatting is unavailable",
+            "match": {
+              "location": "tests\\bdd\\steps\\rich-editor-section-01.steps.ts:279"
+            }
+          },
+          {
+            "result": {
+              "status": "passed",
+              "duration": 12060300
+            },
+            "keyword": "After",
+            "hidden": true
+          }
+        ],
+        "tags": [
+          {
+            "name": "@rich-editor-section-01",
+            "line": 1
+          },
+          {
+            "name": "@rich-editor-section-04",
+            "line": 215
+          }
+        ],
+        "type": "scenario"
+      }
+    ],
+    "id": "editable-disclosure-sections-with-independent-caret-row-styles",
+    "line": 2,
+    "keyword": "Feature",
+    "name": "Editable disclosure sections with independent caret-row styles",
+    "tags": [
+      {
+        "name": "@rich-editor-section-01",
+        "line": 1
+      }
+    ],
+    "uri": "tests\\bdd\\features\\rich-editor-section-01.feature"
+  },
+  {
+    "description": "",
+    "elements": [
+      {
+        "description": "",
+        "id": "independent-row-typography-and-consistent-native-caret;rty07-keyboard-confirmation-cancellation-and-caret-continuity",
+        "keyword": "Scenario",
+        "line": 42,
+        "name": "RTY07 Keyboard confirmation cancellation and caret continuity",
+        "steps": [
+          {
+            "result": {
+              "status": "passed",
+              "duration": 1321758200
+            },
+            "keyword": "Before",
+            "hidden": true
+          },
+          {
+            "result": {
+              "status": "passed",
+              "duration": 1861999
+            },
+            "arguments": [],
+            "keyword": "Given ",
+            "line": 43,
+            "name": "a reversed typography selection within one row",
+            "match": {
+              "location": "tests\\bdd\\steps\\rich-typography.steps.ts:67"
+            }
+          },
+          {
+            "result": {
+              "status": "passed",
+              "duration": 1093224299
+            },
+            "arguments": [],
+            "keyword": "When ",
+            "line": 44,
+            "name": "I edit size with Escape Enter and Tab through the menu",
+            "match": {
+              "location": "tests\\bdd\\steps\\rich-typography.steps.ts:67"
+            }
+          },
+          {
+            "result": {
+              "status": "passed",
+              "duration": 6499900
+            },
+            "arguments": [],
+            "keyword": "Then ",
+            "line": 45,
+            "name": "only confirmed size applies once and the editing selection remains valid",
+            "match": {
+              "location": "tests\\bdd\\steps\\rich-typography.steps.ts:67"
+            }
+          },
+          {
+            "result": {
+              "status": "passed",
+              "duration": 19196300
+            },
+            "keyword": "After",
+            "hidden": true
+          }
+        ],
+        "tags": [
+          {
+            "name": "@rich-editor-row-typography",
+            "line": 1
+          }
+        ],
+        "type": "scenario"
+      }
+    ],
+    "id": "independent-row-typography-and-consistent-native-caret",
+    "line": 2,
+    "keyword": "Feature",
+    "name": "Independent row typography and consistent native caret",
+    "tags": [
+      {
+        "name": "@rich-editor-row-typography",
+        "line": 1
+      }
+    ],
+    "uri": "tests\\bdd\\features\\rich-typography.feature"
+  },
+  {
+    "description": "",
+    "elements": [
+      {
+        "description": "",
+        "id": "vertical-arrows-visit-every-empty-hard-break-row;rvn07-modified-key-and-toolbar-ownership-are-retained",
+        "keyword": "Scenario",
+        "line": 49,
+        "name": "RVN07 Modified key and toolbar ownership are retained",
+        "steps": [
+          {
+            "result": {
+              "status": "passed",
+              "duration": 1314715100
+            },
+            "arguments": [],
+            "keyword": "Given ",
+            "line": 50,
+            "name": "a vertical navigation paragraph with 2 empty rows",
+            "match": {
+              "location": "tests\\bdd\\steps\\rich-vertical-navigation.steps.ts:6"
+            }
+          },
+          {
+            "result": {
+              "status": "passed",
+              "duration": 188264900
+            },
+            "arguments": [],
+            "keyword": "When ",
+            "line": 51,
+            "name": "the user extends a selection with Shift and traverses menu controls",
+            "match": {
+              "location": "tests\\bdd\\steps\\rich-vertical-navigation.steps.ts:22"
+            }
+          },
+          {
+            "result": {
+              "status": "passed",
+              "duration": 4512099
+            },
+            "arguments": [],
+            "keyword": "Then ",
+            "line": 52,
+            "name": "the existing selection and control behavior remains usable without a graph mutation",
+            "match": {
+              "location": "tests\\bdd\\steps\\rich-vertical-navigation.steps.ts:23"
+            }
+          },
+          {
+            "result": {
+              "status": "passed",
+              "duration": 11311200
+            },
+            "keyword": "After",
+            "hidden": true
+          }
+        ],
+        "tags": [
+          {
+            "name": "@rich-vertical-navigation",
+            "line": 1
+          }
+        ],
+        "type": "scenario"
+      }
+    ],
+    "id": "vertical-arrows-visit-every-empty-hard-break-row",
+    "line": 2,
+    "keyword": "Feature",
+    "name": "Vertical arrows visit every empty hard-break row",
+    "tags": [
+      {
+        "name": "@rich-vertical-navigation",
+        "line": 1
+      }
+    ],
+    "uri": "tests\\bdd\\features\\rich-vertical-navigation.feature"
+  }
+]

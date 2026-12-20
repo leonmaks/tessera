@@ -1,0 +1,29 @@
+$ node --require ./scripts/windows-user-info-shim.cjs ./node_modules/@playwright/test/cli.js test tests/e2e/rich-editor-section.spec.ts tests/e2e/rich-section-insertion.spec.ts tests/e2e/block-structure-keys.spec.ts tests/e2e/caret-stability.spec.ts tests/e2e/block-actions-menu.spec.ts --grep 'RES20-|RES19-04|RES01-16|RES04-07|caret-stability|empty childless|BA01' --workers=1 --retries=0 --output=.tmp/section-target-browser-final
+(!) Your Vite config uses features that are unsupported by `configLoader: 'native'`, which is planned to become the default in a future major version of Vite:
+  - import "./scripts/editor-host" without a file extension (../../vite.config.ts:3:28). Add the file extension
+Set `VITE_CONFIG_NATIVE_IGNORE_WARNING=true` to suppress this warning.
+
+Running 18 tests using 1 worker
+
+(node:28844) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+(Use `node --trace-warnings ...` to show where the warning was created)
+  ok  1 tests\e2e\block-actions-menu.spec.ts:1:55 › BA01 footer placement and complete discoverable shortcuts in reading and editing (3.8s)
+  ok  2 tests\e2e\block-structure-keys.spec.ts:1:59 › structure keys: Escape removes an empty childless block and one undo restores it (2.0s)
+  ok  3 tests\e2e\caret-stability.spec.ts:1:48 › caret-stability: caret stays put across a background autosave commit of the same block (7.0s)
+  ok  4 tests\e2e\caret-stability.spec.ts:1:48 › caret-stability: clicking inside a committed block puts the caret where it was clicked (1.8s)
+  ok  5 tests\e2e\caret-stability.spec.ts:1:48 › caret-stability: Ctrl+Home and Ctrl+End move the caret to the ends of the block (1.6s)
+  ok  6 tests\e2e\rich-editor-section.spec.ts:1:68 › RES20-02 a top-level heading splits exactly at the caret and saves both styled fragments (1.9s)
+  ok  7 tests\e2e\rich-editor-section.spec.ts:1:68 › RES20-01 a backwards multirow selection moves into the section body, then saved page Undo restores it (2.4s)
+  ok  8 tests\e2e\rich-editor-section.spec.ts:1:68 › RES20-03 page immediate Undo cancels only creation and keeps earlier pending typing (2.2s)
+  ok  9 tests\e2e\rich-editor-section.spec.ts:1:68 › RES20-03 block immediate Undo cancels only creation and keeps earlier pending typing (2.5s)
+  ok 10 tests\e2e\rich-editor-section.spec.ts:1:68 › RES20-04 Undo after autosave removes only creation even when earlier typing was pending (3.2s)
+  ok 11 tests\e2e\rich-editor-section.spec.ts:1:68 › RES20-05 block-menu Undo shows the restored block after the section has autosaved (3.5s)
+  ok 12 tests\e2e\rich-editor-section.spec.ts:1:68 › RES20-06 consecutive local undo removes cancelled sections from future graph history (2.9s)
+  ok 13 tests\e2e\rich-editor-section.spec.ts:1:68 › RES20-07 Ctrl+Enter persists the same selected section recreated after worker Undo (5.1s)
+  ok 14 tests\e2e\rich-editor-section.spec.ts:1:68 › RES01-16 boundary Backspace preserves section and trailing paragraph accepts text (2.6s)
+  ok 15 tests\e2e\rich-editor-section.spec.ts:1:68 › RES04-07 repeated style is no-op and shared undo restores preceding document (4.4s)
+  ok 16 tests\e2e\rich-section-insertion.spec.ts:1:42 › RES20-01 wraps a live backwards range in a heading inside a third-level section body (3.6s)
+  ok 17 tests\e2e\rich-section-insertion.spec.ts:1:42 › RES19-04 one semantic commit, reload and shared undo preserve block identity and graph descendants (5.4s)
+  ok 18 tests\e2e\rich-section-insertion.spec.ts:1:42 › RES19-04 pending empty-title section can render outside the editing pass before acknowledgement (3.1s)
+
+  18 passed (1.0m)

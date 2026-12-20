@@ -1,0 +1,32 @@
+$ node --require ./scripts/windows-user-info-shim.cjs ./node_modules/vitest/vitest.mjs run tests/unit/rich-table-view-preferences.test.ts
+
+ RUN  v5.0.4 E:/dev/codex/tessera_2
+
+ ❯ tests/unit/rich-table-view-preferences.test.ts (5 tests | 1 failed) 31ms
+   × RTS217 saved Undo reverses exact maps while late own acknowledgements keep the pending view 21ms
+
+⎯⎯⎯⎯⎯⎯⎯ Failed Tests 1 ⎯⎯⎯⎯⎯⎯⎯
+
+ FAIL  tests/unit/rich-table-view-preferences.test.ts > RTS217 saved Undo reverses exact maps while late own acknowledgements keep the pending view
+AssertionError: expected [ 2 ] to deeply equal [ 1 ]
+
+- Expected
++ Received
+
+  [
+-   1,
++   2,
+  ]
+
+ ❯ tests/unit/rich-table-view-preferences.test.ts:11:238
+
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/1]⎯
+
+
+ Test Files  1 failed (1)
+      Tests  1 failed | 4 passed (5)
+   Start at  06:41:27
+   Duration  451ms (import 63%, transform 23%, tests 12%, worker 2%)
+
+[ELIFECYCLE] Test failed. See above for more details.

@@ -1,0 +1,32 @@
+$ node --require ./scripts/windows-user-info-shim.cjs ./node_modules/vitest/vitest.mjs run tests/contracts/rich-block-table-views.test.ts --maxWorkers=1
+
+ RUN  v5.0.4 E:/dev/codex/tessera_2
+
+ ❯ tests/contracts/rich-block-table-views.test.ts (14 tests | 1 failed) 165ms
+   × RTS217 native column-move Undo and Redo remap newly applied hiding and predicates 20ms
+
+⎯⎯⎯⎯⎯⎯⎯ Failed Tests 1 ⎯⎯⎯⎯⎯⎯⎯
+
+ FAIL  tests/contracts/rich-block-table-views.test.ts > RTS217 native column-move Undo and Redo remap newly applied hiding and predicates
+AssertionError: expected [ 2 ] to deeply equal [ 1 ]
+
+- Expected
++ Received
+
+  [
+-   1,
++   2,
+  ]
+
+ ❯ tests/contracts/rich-block-table-views.test.ts:91:106
+
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/1]⎯
+
+
+ Test Files  1 failed (1)
+      Tests  1 failed | 13 passed (14)
+   Start at  10:31:07
+   Duration  1.31s (import 60%, transform 22%, tests 16%, worker 1%)
+
+[ELIFECYCLE] Test failed. See above for more details.

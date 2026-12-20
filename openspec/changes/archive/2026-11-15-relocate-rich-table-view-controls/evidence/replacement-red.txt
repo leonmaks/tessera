@@ -1,0 +1,52 @@
+$ node --require ./scripts/windows-user-info-shim.cjs ./node_modules/@playwright/test/cli.js test tests/e2e/rich-table-view-overlay.spec.ts --grep replacement.at.the.same --workers=1 --retries=0 --max-failures=1 --output=openspec/changes/relocate-rich-table-view-controls/evidence/replacement-red-artifacts
+(!) Your Vite config uses features that are unsupported by `configLoader: 'native'`, which is planned to become the default in a future major version of Vite:
+  - import "./scripts/editor-host" without a file extension (../../vite.config.ts:3:28). Add the file extension
+Set `VITE_CONFIG_NATIVE_IGNORE_WARNING=true` to suppress this warning.
+
+Running 1 test using 1 worker
+
+(node:32328) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+(Use `node --trace-warnings ...` to show where the warning was created)
+  x  1 tests\e2e\rich-table-view-overlay.spec.ts:1:68 › TVP11 replacement at the same root address cannot inherit an open form draft (7.9s)
+Testing stopped early after 1 maximum allowed failures.
+
+
+  1) tests\e2e\rich-table-view-overlay.spec.ts:1:68 › TVP11 replacement at the same root address cannot inherit an open form draft 
+
+    Error: expect(locator).toHaveCount(expected) failed
+
+    Locator:  getByRole('dialog', { name: /^(Вид|Настройки) таблицы 1$/ })
+    Expected: 0
+    Received: 1
+    Timeout:  5000ms
+
+    Call log:
+      - Expect "toHaveCount" getByRole('dialog', { name: /^(Вид|Настройки) таблицы 1$/ }) with timeout 5000ms
+      - waiting for getByRole('dialog', { name: /^(Вид|Настройки) таблицы 1$/ })
+        14 × locator resolved to 1 element
+           - unexpected value "1"
+
+
+      23 | test('TVP10 Escape retains unapplied filter draft',async({page})=>{const s=await seed(page);await s.trigger.click();await s.panel.getByRole('button',{name:'Фильтры',exact:true}).click();const input=s.panel.getByLabel('Значение фильтра 1',{exact:true});await input.fill('draft');await input.press('Escape');await expect(s.panel).toHaveCount(0);await s.trigger.click();await s.panel.getByRole('button',{name:'Фильтры',exact:true}).click();await expect(s.panel.getByLabel('Значение фильтра 1',{exact:true})).toHaveValue('draft');});
+      24 | test('TVP11 removal invalidates the open table target',async({page})=>{const s=await seed(page);await s.trigger.click();await s.driver.legacy({kind:'block.content.set',uuid:s.id,document:{type:'doc',schema:1,content:[paragraph('Replacement')]}});await expect(s.panel).toHaveCount(0);await expect(s.trigger).toHaveCount(0);});
+    > 25 | test('TVP11 replacement at the same root address cannot inherit an open form draft',async({page})=>{const s=await seed(page);await s.trigger.click();await s.panel.getByRole('button',{name:'Фильтры',exact:true}).click();await s.panel.getByLabel('Значение фильтра 1',{exact:true}).fill('belongs to original');await s.driver.legacy({kind:'block.content.set',uuid:s.id,document:{type:'doc',schema:1,content:[paragraph('Intro'),createRichTable({rows:4,columns:2,headers:'top'}),paragraph('Replacement tail')]}});await expect(s.panel).toHaveCount(0);await expect(s.editor.locator('tr')).toHaveCount(4);await s.trigger.click();await s.panel.getByRole('button',{name:'Фильтры',exact:true}).click();await expect(s.panel.getByLabel('Значение фильтра 1',{exact:true})).toHaveValue('');});
+         |                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                  ^
+      26 | test('TVP12 invalid filter retains input and error',async({page})=>{const s=await seed(page);await s.trigger.click();await s.panel.getByRole('button',{name:'Фильтры',exact:true}).click();await s.panel.getByLabel('Тип фильтра 1',{exact:true}).selectOption('number');await s.panel.getByLabel('Значение фильтра 1',{exact:true}).fill('bad-number');await s.panel.getByRole('button',{name:'Применить фильтры',exact:true}).click();await expect(s.panel.getByRole('alert')).toBeVisible();await expect(s.panel.getByLabel('Значение фильтра 1',{exact:true})).toHaveValue('bad-number');});
+      27 | test('TVP13 zero results retain local recovery',async({page})=>{const s=await seed(page,3),before=await s.driver.snapshot();await s.trigger.click();await s.panel.getByRole('button',{name:'Фильтры',exact:true}).click();await s.panel.getByLabel('Значение фильтра 1',{exact:true}).fill('absent');await s.panel.getByRole('button',{name:'Применить фильтры',exact:true}).click();await s.panel.getByRole('button',{name:/Закрыть|Вернуться/}).first().click();await expect(page.locator(`[data-table-owner-block="${s.id}"]`).getByRole('button',{name:'Показать всё',exact:true})).toBeVisible();await page.locator(`[data-table-owner-block="${s.id}"]`).getByRole('button',{name:'Показать всё',exact:true}).click();await expect(s.table.locator('tr:visible')).toHaveCount(3);expect(await s.driver.snapshot()).toEqual(before);});
+      28 | test('TVP14 form sections do not resize pinned table',async({page})=>{const s=await seed(page);await s.trigger.click();await s.panel.getByRole('button',{name:'Закрепление',exact:true}).click();await s.panel.getByRole('button',{name:'Закрепить шапку сверху',exact:true}).click();const before=await box(s.table);await s.panel.getByRole('button',{name:'Фильтры',exact:true}).click();const after=await box(s.table);expect(after.height).toBe(before.height);expect(after.width).toBe(before.width);});
+        at E:\dev\codex\tessera_2\tests\e2e\rich-table-view-overlay.spec.ts:25:530
+
+    Error Context: openspec\changes\relocate-rich-table-view-controls\evidence\replacement-red-artifacts\rich-table-view-overlay-TV-dc17c--inherit-an-open-form-draft\error-context.md
+
+    attachment #2: trace (application/zip) ─────────────────────────────────────────────────────────
+    openspec\changes\relocate-rich-table-view-controls\evidence\replacement-red-artifacts\rich-table-view-overlay-TV-dc17c--inherit-an-open-form-draft\trace.zip
+    Usage:
+
+        pnpm exec playwright show-trace openspec\changes\relocate-rich-table-view-controls\evidence\replacement-red-artifacts\rich-table-view-overlay-TV-dc17c--inherit-an-open-form-draft\trace.zip
+
+    ────────────────────────────────────────────────────────────────────────────────────────────────
+
+  1 failed
+    tests\e2e\rich-table-view-overlay.spec.ts:1:68 › TVP11 replacement at the same root address cannot inherit an open form draft 
+  1 error was not a part of any test, see above for details
+[ELIFECYCLE] Command failed with exit code 1.

@@ -1,0 +1,4 @@
+import{readFileSync,writeFileSync,existsSync}from'node:fs';import{createHash}from'node:crypto';import assert from'node:assert/strict';
+const root='openspec/changes/compact-block-editor-menu/evidence',label=process.argv[2];assert(['before','after'].includes(label));const target=root+'/r12-instrumented-freeze-'+label+'.json';assert(!existsSync(target),'Never overwrite frozen verification evidence');const hash=p=>createHash('sha256').update(readFileSync(p)).digest('hex'),freeze=JSON.parse(readFileSync(root+'/implementation-freeze-r12.json','utf8'));
+for(const[path,entry]of Object.entries(freeze.files)){assert.equal(hash(path),entry.sha256,path);assert.equal(hash(entry.snapshot),entry.sha256,entry.snapshot);}
+writeFileSync(target,JSON.stringify({status:'PASS',date:new Date().toISOString(),frozenFiles:Object.keys(freeze.files).length,freezeSHA256:hash(root+'/implementation-freeze-r12.json')},null,2)+'\n');console.log('Frozen sources and snapshots: PASS');

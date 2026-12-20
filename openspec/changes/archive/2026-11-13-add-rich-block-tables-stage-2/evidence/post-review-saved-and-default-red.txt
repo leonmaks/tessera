@@ -1,0 +1,61 @@
+$ node --require ./scripts/windows-user-info-shim.cjs ./node_modules/vitest/vitest.mjs run tests/unit/rich-table-view-preferences.test.ts tests/contracts/rich-block-table-views.test.ts --maxWorkers=1
+
+ RUN  v5.0.4 E:/dev/codex/tessera_2
+
+ ❯ tests/contracts/rich-block-table-views.test.ts (21 tests | 1 failed) 126ms
+   × RTS217 default-view typing saved before enabling preferences keeps its view through authoritative saved Undo 23ms
+ ❯ tests/unit/rich-table-view-preferences.test.ts (18 tests | 3 failed) 68ms
+   × RTS217 saved top Undo reconciles visibility before publishing and retains unrelated choices 9ms
+   × RTS217 saved left Undo reconciles visibility before publishing and retains unrelated choices 1ms
+   × RTS217 saved last-visible Undo reconciles visibility before publishing and retains unrelated choices 2ms
+
+⎯⎯⎯⎯⎯⎯⎯ Failed Tests 4 ⎯⎯⎯⎯⎯⎯⎯
+
+ FAIL  tests/contracts/rich-block-table-views.test.ts > RTS217 default-view typing saved before enabling preferences keeps its view through authoritative saved Undo
+AssertionError: expected [] to deeply equal [ 2 ]
+
+- Expected
++ Received
+
+- [
+-   2,
+- ]
++ []
+
+ ❯ tests/contracts/rich-block-table-views.test.ts:114:1586
+
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/4]⎯
+
+ FAIL  tests/unit/rich-table-view-preferences.test.ts > RTS217 saved top Undo reconciles visibility before publishing and retains unrelated choices
+ FAIL  tests/unit/rich-table-view-preferences.test.ts > RTS217 saved left Undo reconciles visibility before publishing and retains unrelated choices
+AssertionError: promise rejected "Error: Строку или столбец заголовков скры…" instead of resolving
+ ❯ tests/unit/rich-table-view-preferences.test.ts:63:47
+
+
+Caused by: Error: Строку или столбец заголовков скрыть нельзя.
+ ❯ fail packages/domain/src/rich-table-view.ts:13:43
+ ❯ validateRichTableView packages/domain/src/rich-table-view.ts:92:70
+ ❯ RichTableViewPreferences.acknowledge apps/web/src/rich-table-view-preferences.ts:94:113
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[2/4]⎯
+
+ FAIL  tests/unit/rich-table-view-preferences.test.ts > RTS217 saved last-visible Undo reconciles visibility before publishing and retains unrelated choices
+AssertionError: promise rejected "Error: Нельзя скрыть последний видимый ст…" instead of resolving
+ ❯ tests/unit/rich-table-view-preferences.test.ts:63:47
+
+
+Caused by: Error: Нельзя скрыть последний видимый столбец.
+ ❯ fail packages/domain/src/rich-table-view.ts:13:43
+ ❯ validateRichTableView packages/domain/src/rich-table-view.ts:92:159
+ ❯ RichTableViewPreferences.acknowledge apps/web/src/rich-table-view-preferences.ts:94:113
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[3/4]⎯
+
+
+ Test Files  2 failed (2)
+      Tests  4 failed | 35 passed (39)
+   Start at  11:22:18
+   Duration  1.46s (import 63%, tests 18%, transform 18%, worker 1%)
+
+[ELIFECYCLE] Test failed. See above for more details.

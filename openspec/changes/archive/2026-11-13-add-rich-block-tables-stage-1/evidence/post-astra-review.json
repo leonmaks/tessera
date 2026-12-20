@@ -1,0 +1,123 @@
+{
+  "gateStatus": "PASS",
+  "changeName": "add-rich-block-tables-stage-1",
+  "phase": "07",
+  "reviewerContext": "fresh-read-only",
+  "reviewerModel": "GPT-6 Astra, selected model gpt-6-astra; hidden serving variant and numeric tier unavailable",
+  "implementationModel": "GPT-6 (Codex, frontier model family; exact serving variant unavailable)",
+  "reviewSession": "/root/tables_post_review_astra",
+  "reviewedArtifacts": {
+    "openspec/changes/add-rich-block-tables-stage-1/evidence/post-manifest.json": "693282fe642de1cd9311c7c0ee8b8137a625964f044f89307e9eaa22a62d26c7",
+    "openspec/changes/add-rich-block-tables-stage-1/evidence/model-gate-repair-manifest.json": "851b8e0edf894f7e32a2af267fbbd5a46b1a33431233082cd597b2dbe2a305d2"
+  },
+  "preconditions": [
+    "Independent fresh read-only review. No files edited, tests or gates invoked, application state mutated, or review delegated.",
+    "Read the operating contract, roadmap, model and gate policies, frozen upstream baseline, active control header and approved scope, planning artifacts, delta specifications, BDD declarations and implementation evidence.",
+    "The actual model selector for this review is gpt-6-astra. The existing classifier recognizes Astra; neither the classifier nor the recorded review floor was changed.",
+    "Independently recomputed all 233 reviewed-artifact fingerprints and 56 immutable snapshots in post-manifest.json, all 39 live frozen implementation fingerprints, all 47 original PRE reviewed-artifact fingerprints, 27 PRE snapshots and 68 snapshots supporting the six prior failed POST reviews. No mismatches were found.",
+    "Independently verified all five supplementary model-gate-repair inputs against both their immutable snapshots and live paths. The original R7 verdict, actual failed machine POST, original POST manifest and classifier are preserved.",
+    "Independently verified 3719 unowned inherited entries remain unchanged and the original three rich-tables tests remain a verbatim prefix.",
+    "Current control remains VERIFICATION with ARCHIVE_ALLOWED false and NEXT_PHASE_ALLOWED false. Both main specifications still match their pre-sync original hashes."
+  ],
+  "findings": [],
+  "reviewAssessment": {
+    "requirements": "PASS: reviewed the implementation and test mappings for all 11 ADDED/MODIFIED requirements and 43 scenarios.",
+    "source": "PASS: no blocking defect identified in table creation and geometry, independent header axes, legacy and opaque preservation, canonical idempotence, commands and keyboard boundaries, clipboard validation, reader addressing, widths, scoped history, settlement, stale recovery or rich interchange.",
+    "authority": "PASS: graph changes retain the existing semantic command path and worker authority. The unchanged 200000-character projection constraint is checked before authoritative insert/set/settle writes and clipboard dispatch. No new graph authority or raw mutation endpoint is introduced.",
+    "priorRepairs": "PASS: inspected permanent regressions and repairs for direct-action predecessor checkpoints, GFM whitespace and marked-run preservation, safe paragraph exits, cancelled normalization, legacy geometry and opaque shapes, insertion trailing paragraphs and unavailable-action explanations. Historical FAIL evidence remains preserved.",
+    "evidenceIntegrity": "PASS: transitive reviewed-input hashes, immutable copies and current implementation equality were independently verified rather than inferred from the previous R7 verdict.",
+    "closurePreview": "PASS: both reviewed main-spec merges reproduce the exact delta requirements and preserve untouched requirements. Main specifications have not yet been written."
+  },
+  "verification": [
+    {
+      "command": "pnpm verify",
+      "evidence": "evidence/final-verify-v12.txt",
+      "status": "PASS",
+      "result": "Architecture boundaries, specs, audit gate and TypeScript passed; 206 test files and 907 tests passed."
+    },
+    {
+      "command": "pnpm test:parity",
+      "evidence": "evidence/final-parity-v8.txt",
+      "status": "PASS",
+      "result": "28 test files and 48 tests passed."
+    },
+    {
+      "command": "pnpm build:desktop",
+      "evidence": "evidence/final-desktop-build-v10.txt",
+      "status": "PASS"
+    },
+    {
+      "command": "pnpm test:desktop tests/desktop/rich-block-tables.spec.ts",
+      "evidence": "evidence/final-desktop-v10.txt",
+      "status": "PASS",
+      "result": "3 Electron lifecycle tests passed."
+    },
+    {
+      "command": "pnpm test:e2e tests/e2e/rich-block-tables.spec.ts --retries=0 --reporter=json",
+      "evidence": "evidence/final-browser-v12.json",
+      "status": "PASS",
+      "result": "89 executed tests passed, every result has retry 0; zero failures, skips or flaky outcomes."
+    },
+    {
+      "command": "pnpm test:bdd --tags @rich-tables-stage-1",
+      "evidence": "evidence/final-bdd-v11.txt",
+      "status": "PASS",
+      "result": "43 scenarios and 175 steps passed. Independently counted 43 retained child reports with 114 selected passes, zero failures, retries or browser skips. Eight unselected Vitest tests are excluded from executed-pass claims."
+    },
+    {
+      "command": "pnpm test:e2e tests/e2e/editor-menu.spec.ts tests/e2e/rich-typography.spec.ts tests/e2e/rich-editor-section.spec.ts tests/e2e/block-structure-keys.spec.ts",
+      "evidence": "evidence/retained-editor-regressions-v8.json",
+      "status": "PASS",
+      "result": "108 executed tests passed with retry 0 and zero failures, skips or flaky outcomes."
+    },
+    {
+      "command": "pnpm exec openspec validate add-rich-block-tables-stage-1 --strict",
+      "evidence": "evidence/final-change-validation.txt",
+      "status": "PASS"
+    },
+    {
+      "command": "pnpm exec openspec validate --all --strict",
+      "evidence": "evidence/final-all-validation.txt",
+      "status": "PASS",
+      "result": "29 items passed, zero failed."
+    },
+    {
+      "command": "pnpm check:phase-gate",
+      "evidence": "evidence/final-machine-audit.txt",
+      "status": "PASS",
+      "result": "Completed AUDIT only; this does not claim that the replacement report has passed the subsequent machine POST transition."
+    }
+  ],
+  "verificationQualification": "Results above were independently inspected in retained actual command output and structured reports. This reviewer did not rerun tests or gates.",
+  "performance": {
+    "status": "PASS",
+    "input": "native-keydown",
+    "measuredSamples": 100,
+    "warmupSamples": 20,
+    "mountMs": 1201,
+    "recomputedP95Ms": 59.400000005960464,
+    "pasteMs": 255.90000000596046,
+    "unchangedBudgetsMs": {
+      "mount": 1500,
+      "p95": 100,
+      "paste": 1000
+    },
+    "qualification": "Recomputed p95 from the raw samples and verified that performance-raw.json is byte-identical to the actual final Playwright performance attachment."
+  },
+  "openSpecVerify": "PASS",
+  "machineGate": "PASS",
+  "machineGateQualification": "PASS refers exclusively to the completed read-only AUDIT. The prior actual phase:post failed reviewer-model eligibility and remains preserved as FAIL. A new actual pnpm phase:post must accept this independently issued report before any main-spec sync or archive action.",
+  "parity": "PASS",
+  "parityQualification": "Pinned native execution supports the shared graph projection, identity, tree/order, commit and actual Undo observables. Rich table UI, clipboard and visual behavior remain candidate-only evidence; native Logseq rich-table UI equivalence is not claimed.",
+  "archiveAllowed": true,
+  "postconditions": [
+    "Persist this reviewer-issued report before invoking the new actual pnpm phase:post. Do not rewrite the preserved R7 report or failed gate output.",
+    "Archive eligibility is conditional on that actual machine POST passing. Only afterward mark task 10.2 complete and enable the ordered current-change closeout.",
+    "Use only the exact reviewed editor-ui and import-export merge previews, then strict validation and the guarded same-workspace archive move described in closure-plan.md.",
+    "Preserve historical reports, manifests and snapshots byte-for-byte. Record and verify exact leading-prefix relocation; include the supplementary model-gate-repair manifest and all five of its snapshots in post-move transitive verification.",
+    "After the actual move, complete task 10.3, verify 33/33 tasks and absence from active changes, and lock control to HANDOFF_REQUIRED with archive and next-phase flags false.",
+    "Run the required archive integrity and strict validation checks and obtain a fresh read-only archive review of the concrete archived state before claiming lifecycle completion.",
+    "No next phase is authorized. Any implementation change, evidence drift or required gate failure stops progression and requires appropriate repair and fresh review."
+  ],
+  "reviewerVerdict": "POST PASS for the unchanged frozen implementation and verified evidence, with actual machine POST and ordered archive lifecycle still required."
+}

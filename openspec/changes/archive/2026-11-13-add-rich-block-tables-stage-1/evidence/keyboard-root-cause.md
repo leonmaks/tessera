@@ -1,0 +1,5 @@
+# Keyboard ownership diagnosis
+
+The keyboard-only acceptance test initially found no toolbar because the live editor selection could lag the reader/native click for non-mutating AltF10. Synchronizing the DOM selection through the existing capture boundary made the toolbar appear. The next failure was focus on the existing general `Стиль строки` control: the selector requested the first `data-rich-menu-focus` in the whole toolbar. The table shortcut must instead target the first such control inside `.rich-table-controls`. This is a focus-target repair, with no graph mutation.
+
+The Escape range regression initially closed the toolbar on the same key that cleared CellSelection. Honoring handled Escape fixed that first step, then exposed the baseline ProseMirror parent-selection binding consuming the next Escape. The table keymap must consume that key explicitly and signal only the local toolbar. Handling remains scoped to table context so existing section/plain Escape ownership is retained. Expected assertions are unchanged: first Escape clears range and keeps menu; second closes only the menu.

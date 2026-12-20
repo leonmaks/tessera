@@ -1,0 +1,56 @@
+[
+  {
+    "name": "r10b-startup",
+    "command": "node --require ./scripts/windows-user-info-shim.cjs ./node_modules/@playwright/test/cli.js test tests/e2e/rich-block-table-views.spec.ts --grep \"RTS208\" --retries=0 --max-failures=1 --output openspec/changes/compact-block-editor-menu/evidence/r10b-startup-artifacts --reporter=list,json",
+    "exitCode": 0,
+    "status": "PASS",
+    "started": "2026-11-13T23:01:34.7067440Z",
+    "finished": "2026-11-13T23:01:40.6293646Z",
+    "log": "openspec/changes/compact-block-editor-menu/evidence/r10b-startup.log"
+  },
+  {
+    "name": "r10b-ui-collect",
+    "command": "node --require ./scripts/windows-user-info-shim.cjs ./node_modules/@playwright/test/cli.js test tests/e2e/rich-block-tables.spec.ts tests/e2e/rich-block-table-views.spec.ts tests/e2e/rich-typography.spec.ts tests/e2e/rich-section-insertion.spec.ts tests/e2e/rich-nested-sections.spec.ts tests/e2e/rich-editor-section.spec.ts tests/e2e/compact-editor-menu.spec.ts tests/e2e/editor-menu.spec.ts --list --reporter=json",
+    "exitCode": 0,
+    "status": "PASS",
+    "started": "2026-11-13T23:01:40.6462550Z",
+    "finished": "2026-11-13T23:01:42.0995611Z",
+    "log": "openspec/changes/compact-block-editor-menu/evidence/r10b-ui-collect.log"
+  },
+  {
+    "name": "r10b-sort-isolated",
+    "command": "node --require ./scripts/windows-user-info-shim.cjs ./node_modules/@playwright/test/cli.js test tests/e2e/rich-block-table-views.spec.ts --grep \"performance fixed 100x50\" --retries=0 --max-failures=1 --output openspec/changes/compact-block-editor-menu/evidence/r10b-sort-isolated-artifacts --reporter=list,json",
+    "exitCode": 0,
+    "status": "PASS",
+    "started": "2026-11-13T23:01:42.1008487Z",
+    "finished": "2026-11-13T23:06:56.5208369Z",
+    "log": "openspec/changes/compact-block-editor-menu/evidence/r10b-sort-isolated.log"
+  },
+  {
+    "name": "r10b-input-isolated",
+    "command": "node --require ./scripts/windows-user-info-shim.cjs ./node_modules/@playwright/test/cli.js test tests/e2e/rich-block-tables.spec.ts --grep \"performance fixed\" --retries=0 --max-failures=1 --output openspec/changes/compact-block-editor-menu/evidence/r10b-input-isolated-artifacts --reporter=list,json",
+    "exitCode": 0,
+    "status": "PASS",
+    "started": "2026-11-13T23:06:56.5220699Z",
+    "finished": "2026-11-13T23:07:19.6119672Z",
+    "log": "openspec/changes/compact-block-editor-menu/evidence/r10b-input-isolated.log"
+  },
+  {
+    "name": "r10b-views-isolated",
+    "command": "node --require ./scripts/windows-user-info-shim.cjs ./node_modules/@playwright/test/cli.js test tests/e2e/rich-block-table-views.spec.ts --grep \"performance fixed 100x20\" --retries=0 --max-failures=1 --output openspec/changes/compact-block-editor-menu/evidence/r10b-views-isolated-artifacts --reporter=list,json",
+    "exitCode": 0,
+    "status": "PASS",
+    "started": "2026-11-13T23:07:19.6132562Z",
+    "finished": "2026-11-13T23:08:14.7216699Z",
+    "log": "openspec/changes/compact-block-editor-menu/evidence/r10b-views-isolated.log"
+  },
+  {
+    "name": "r10b-functional",
+    "command": "node --require ./scripts/windows-user-info-shim.cjs ./node_modules/@playwright/test/cli.js test tests/e2e/rich-block-tables.spec.ts tests/e2e/rich-block-table-views.spec.ts tests/e2e/rich-typography.spec.ts tests/e2e/rich-section-insertion.spec.ts tests/e2e/rich-nested-sections.spec.ts tests/e2e/rich-editor-section.spec.ts tests/e2e/compact-editor-menu.spec.ts tests/e2e/editor-menu.spec.ts --grep-invert \"performance fixed\" --retries=0 --max-failures=1 --output openspec/changes/compact-block-editor-menu/evidence/r10b-functional-artifacts --reporter=list,json",
+    "exitCode": 1,
+    "status": "FAIL",
+    "started": "2026-11-13T23:08:14.7228088Z",
+    "finished": "2026-11-13T23:30:47.8290256Z",
+    "log": "openspec/changes/compact-block-editor-menu/evidence/r10b-functional.log"
+  }
+]

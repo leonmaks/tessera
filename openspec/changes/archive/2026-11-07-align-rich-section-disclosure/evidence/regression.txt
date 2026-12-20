@@ -1,0 +1,38 @@
+(!) Your Vite config uses features that are unsupported by `configLoader: 'native'`, which is planned to become the default in a future major version of Vite:
+  - import "./scripts/editor-host" without a file extension (../../vite.config.ts:3:28). Add the file extension
+Set `VITE_CONFIG_NATIVE_IGNORE_WARNING=true` to suppress this warning.
+18:30:03 [vite] (client) Re-optimizing dependencies because vite config has changed
+
+Running 27 tests using 1 worker
+
+(node:8024) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+(Use `node --trace-warnings ...` to show where the warning was created)
+  ok  1 tests\e2e\rich-editor-section.spec.ts:1:68 › RES01-05 disclosure has no graph/save mutation reading (3.2s)
+  ok  2 tests\e2e\rich-editor-section.spec.ts:1:68 › RES01-05 disclosure has no graph/save mutation editing (2.4s)
+  ok  3 tests\e2e\rich-editor-section.spec.ts:1:68 › RES01-05 reading disclosure is named by its own title for assistive technology (2.3s)
+  ok  4 tests\e2e\rich-editor-section.spec.ts:1:68 › RES01-06 saved open true false and absent seed local presentation (2.4s)
+  ok  5 tests\e2e\rich-editor-section.spec.ts:1:68 › RES01-15 collapse body caret and keyboard reopen retain control focus (2.8s)
+  ok  6 tests\e2e\rich-editor-section.spec.ts:1:68 › RES04-08 reload retains independent title and body heading semantics (3.9s)
+  ok  7 tests\e2e\rich-nested-sections.spec.ts:1:42 › RNS02 depth3 title ordinary Inter all three blanks both ways and native caret (4.1s)
+  ok  8 tests\e2e\rich-nested-sections.spec.ts:1:42 › RNS02 depth3 title ordinary serif20 zoom1.25 all three blanks both ways and native caret (4.8s)
+  ok  9 tests\e2e\rich-nested-sections.spec.ts:1:42 › RNS02 depth3 title H2 Inter all three blanks both ways and native caret (4.9s)
+  ok 10 tests\e2e\rich-nested-sections.spec.ts:1:42 › RNS02 depth3 title H2 serif20 zoom1.25 all three blanks both ways and native caret (4.3s)
+  ok 11 tests\e2e\rich-nested-sections.spec.ts:1:42 › RNS02 depth3 body ordinary Inter all three blanks both ways and native caret (4.4s)
+  ok 12 tests\e2e\rich-nested-sections.spec.ts:1:42 › RNS02 depth3 body ordinary serif20 zoom1.25 all three blanks both ways and native caret (5.2s)
+  ok 13 tests\e2e\rich-nested-sections.spec.ts:1:42 › RNS02 depth3 body H2 Inter all three blanks both ways and native caret (5.0s)
+  ok 14 tests\e2e\rich-nested-sections.spec.ts:1:42 › RNS02 depth3 body H2 serif20 zoom1.25 all three blanks both ways and native caret (5.1s)
+  ok 15 tests\e2e\rich-nested-sections.spec.ts:1:42 › RNS04 nested and parent disclosure preserve graph and relocate hidden caret; formatting remains independent (3.9s)
+  ok 16 tests\e2e\rich-section-insertion.spec.ts:1:42 › RES19-06 newly created title visits empty rows with stable native caret (4.0s)
+  ok 17 tests\e2e\rich-section-insertion.spec.ts:1:42 › RES19-06 newly created body visits empty rows with stable native caret (4.1s)
+  ok 18 tests\e2e\rich-typography.spec.ts:1:68 › RTY08 native painted caret keeps font height between two hard breaks (3.5s)
+  ok 19 tests\e2e\rich-typography.spec.ts:1:68 › RTY03 independent paragraph typography and continued typing (4.9s)
+  ok 20 tests\e2e\rich-typography.spec.ts:1:68 › RTY03 independent heading typography and continued typing (4.8s)
+  ok 21 tests\e2e\rich-typography.spec.ts:1:68 › RTY03 independent title typography and continued typing (4.4s)
+  ok 22 tests\e2e\rich-typography.spec.ts:1:68 › RTY03 independent body typography and continued typing (5.1s)
+  ok 23 tests\e2e\rich-typography.spec.ts:1:68 › RTY05 empty summary font survives reload without placeholder text (4.6s)
+  ok 24 tests\e2e\rich-typography.spec.ts:1:68 › RTY03 existing colors font marks and hard-break typing remain intact (3.5s)
+  ok 25 tests\e2e\rich-typography.spec.ts:1:68 › RTY08 native caret custom size and zoom in paragraph (4.5s)
+  ok 26 tests\e2e\rich-typography.spec.ts:1:68 › RTY08 native caret custom size and zoom in section body (4.6s)
+  ok 27 tests\e2e\rich-typography.spec.ts:1:68 › RTY08 pointer and arrow navigation type between the original two breaks (3.9s)
+
+  27 passed (1.9m)

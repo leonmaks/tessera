@@ -1,0 +1,93 @@
+{
+  "gateStatus": "PASS",
+  "reviewerContext": "fresh-read-only",
+  "reviewerModel": "gpt-6-astra (selected interface model; exact serving build unavailable)",
+  "implementationModel": "GPT-6 (Codex; frontier model family, exact serving variant unavailable)",
+  "changeName": "compact-block-editor-menu",
+  "phase": "07",
+  "reviewSession": "/root/final_post_r12",
+  "preconditions": [
+    "Fresh independent read-only review. No files edited; no tests, benchmarks or transition gates executed.",
+    "Read AGENTS.md, roadmap Phase07, quality gates, model workflow, upstream pin, active planning and relevant editor-ui contracts.",
+    "HEAD remains 14bb4077f89d4c43be28e6ad2ed57914a8799fed; pinned upstream remains be800f171172c259d4dd942346e4d247a0783738.",
+    "Independently recomputed all 179 review-packet artifact fingerprints and all 41 current source/snapshot pairs: PASS.",
+    "Read-only integrity audit verified 14217 inherited entries, including 23 provenance-anchored long paths, canonical PRE fingerprints, retained R11 evidence and scope accounting: no unauthorized drift.",
+    "Independently recomputed the exact 309-case identity union: 306 functional cases in eight complete file reports plus three original isolated benchmarks; no duplicates, missing identities, skips, retries, flaky results or global errors.",
+    "Independently recomputed the original-handler comparison against baseline snapshots: 32 main and 21 table labelled handlers unchanged."
+  ],
+  "reviewedArtifacts": {
+    "openspec/changes/compact-block-editor-menu/evidence/post-review-inputs-r12.json": "70bed3a920f333255d531434a1e88b75a4ef3a95a8197e862e67c8b8e0e3b170",
+    "openspec/changes/compact-block-editor-menu/evidence/post-review-r12/tasks.md": "4ab4cc260b1b9bbd3501c2e44ca1e934ada701be062b485a8f7c397ad0384fe5",
+    "openspec/changes/compact-block-editor-menu/evidence/post-review-r12/CURRENT_PHASE.md": "904ff65981e9b84733cc02632b1e8442cf023f12ae28a3a35ed905a71438a892",
+    "openspec/changes/compact-block-editor-menu/evidence/accepted-command-index-r12.json": "92aaf92f42ca931113a1469ca75bc0fe9a273d44c078679dd680a2bb078929d0",
+    "openspec/changes/compact-block-editor-menu/evidence/implementation-freeze-r12.json": "be34ed9f7aef861ccaa991375729864b1e5a7929f45d4376a2d1291c62bfd89f"
+  },
+  "findings": [],
+  "openSpecVerify": "PASS",
+  "machineGate": "PASS",
+  "parity": "PASS",
+  "verification": [
+    {
+      "command": "pnpm verify",
+      "status": "PASS",
+      "evidence": "openspec/changes/compact-block-editor-menu/evidence/r12-instrumented-verify.log",
+      "details": "216 files, 1002 tests; preceding specs, boundaries, audit and typecheck passed. Single separately authorized complete run with DEBUG=pw:api,pw:browser; unchanged source, assertions, timeouts and retry policy."
+    },
+    {
+      "command": "pnpm test:parity",
+      "status": "PASS",
+      "evidence": "openspec/changes/compact-block-editor-menu/evidence/r11-parity.log",
+      "details": "29 files, 49 tests; retained under verified identical production."
+    },
+    {
+      "command": "pnpm exec openspec validate --all --strict",
+      "status": "PASS",
+      "evidence": "openspec/changes/compact-block-editor-menu/evidence/r12-strict.log"
+    },
+    {
+      "command": "pnpm check:phase-gate",
+      "status": "PASS",
+      "evidence": "openspec/changes/compact-block-editor-menu/evidence/r12-audit.log"
+    },
+    {
+      "command": "pnpm build:desktop",
+      "status": "PASS",
+      "evidence": "openspec/changes/compact-block-editor-menu/evidence/r12-build-desktop.log"
+    },
+    {
+      "command": "Recorded eight complete functional Playwright invocations and three original isolated benchmark invocations",
+      "status": "PASS",
+      "evidence": "openspec/changes/compact-block-editor-menu/evidence/accepted-command-index-r12.json",
+      "details": "Exact commands and logs indexed; independent identity audit confirms 309/309 accepted once."
+    },
+    {
+      "command": "Recorded three Cucumber invocations and seven-suite desktop Playwright invocation",
+      "status": "PASS",
+      "evidence": "openspec/changes/compact-block-editor-menu/evidence/accepted-command-index-r12.json",
+      "details": "30 BDD scenarios, 130 steps; desktop 16 tests. Exact commands, receipts and logs indexed."
+    }
+  ],
+  "historicalTimeoutDisposition": {
+    "originalCause": "UNRESOLVED",
+    "originalFailureRepaired": false,
+    "decision": "Accept the current complete phase evidence with this preserved limitation.",
+    "reasoning": [
+      "The original required failure stopped progression. A distinct independent review permitted one instrumented full reproduction/current-verification run, followed by a separate explicit recovery disposition before remaining acceptance.",
+      "The authorized full run passed all 216 files and 1002 tests on unchanged source and snapshot hashes. CEM07 retained its original fixture, assertions and 30000ms limit. The later ordinary non-DEBUG CEM07 BDD invocation also passed.",
+      "Instrumentation can affect timing. These results do not establish environmental causation, repair the historical timeout or eliminate intermittent-failure risk.",
+      "The complete subsequent acceptance and independent integrity checks establish sufficient current exit evidence. No concrete production defect is localized that would justify a speculative repair, test weakening or further rerun loop.",
+      "Preserve failed, diagnostic, instrumented and recovery evidence. A recurrence requires trace analysis and a fresh specific recovery decision."
+    ]
+  },
+  "archiveAllowed": true,
+  "postconditions": [
+    "No remaining production or test implementation obligation was identified. Tasks 3.2, 4.3, 4.8 and 4.10 retain their explicit POST/archive lifecycle obligations; this review does not pretend those transitions already occurred.",
+    "Implementation preserves semantic command routing and worker authority. Reviewed repairs remain bounded to immutable derived rendering, canonical draft capture, dimension-dependent options, native default attributes and the queued automatic-save rejection barrier.",
+    "The R12 observer uses actual Retry with rejection preserved, retains the original assertions and checks every captured complete document. Production remains identical to R11.",
+    "Original performance budgets remain unchanged; original isolated reports pass. No failed partial functional run is used in the accepted identity union.",
+    "This POST grants eligibility only. Run the actual pnpm phase:post successfully before spec synchronization or archive.",
+    "After hard POST, synchronize exactly the five ADDED requirements, preserve the frozen pre-sync main-spec evidence, and archive only this change.",
+    "Do not modify production, source baseline, historical failures or inherited dependencies during closure. Keep NEXT_PHASE_ALLOWED=false.",
+    "All reviewer read-only audits have completed. No reviewer workload remains running."
+  ]
+}

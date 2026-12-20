@@ -24,15 +24,45 @@ it('existing article paste validation accepts the real editor schema without lea
  const native=schema.nodeFromJSON({type:'doc',content:[p('Article'),s()]});
  expect(()=>parseRichDocument(editorDocumentToCanonical(native.toJSON()))).not.toThrow();
 });
-it('RES01-01 inserts an empty section after the current row, keeping surrounding text and caret',()=>{
- let before=state([p('A'),p('B')]);expect(insertRichSection(before,tr=>{before=before.apply(tr);})).toBe(true);
+it('RES01-01 inserts an empty section at the end of the current row, keeping surrounding text and caret',()=>{
+ let before=state([p('A'),p('B')],2);expect(insertRichSection(before,tr=>{before=before.apply(tr);})).toBe(true);
  expect(before.doc.content.childCount).toBe(3);expect(before.doc.child(0).textContent).toBe('A');expect(before.doc.child(2).textContent).toBe('B');
  expect(before.doc.child(1).type.name).toBe('details');expect(before.doc.child(1).child(1).child(0).textContent).toBe('');expect(before.selection.$from.parent.type.name).toBe('detailsSummary');
 });
-it('RES01-02 rejects selected text and nested insertion without dispatch',()=>{
- let before=state([p('ABC')]);before=before.apply(before.tr.setSelection(TextSelection.create(before.doc,1,2)));
+it('RES01-02 rejects selection across an existing section and insertion in its title without dispatch',()=>{
+ let before=state([p('ABC'),s(),p('Tail')]);before=before.apply(before.tr.setSelection(TextSelection.create(before.doc,2,before.doc.content.size-1)));
  expect(insertRichSection(before,()=>{throw new Error('unexpected mutation');})).toBe(false);
  expect(insertRichSection(state([s()],2),()=>{throw new Error('unexpected nesting');})).toBe(false);
+});
+it('RES20-02 splits a top-level heading at the exact caret without changing its attributes or marks',()=>{
+ const heading={type:'heading',attrs:{level:2,style:{fontSize:24,fontFamily:'serif'}},content:[{type:'text',text:'AlphaBeta',marks:[{type:'bold'}]}]};
+ let current=state([heading,p('Tail')],6);
+ const original=current.doc.firstChild!;
+ expect(insertRichSection(current,tr=>{current=current.apply(tr);})).toBe(true);
+ expect(current.doc.childCount).toBe(4);
+ expect(current.doc.child(0).eq(original.cut(0,5))).toBe(true);
+ expect(current.doc.child(1).type.name).toBe('details');
+ expect(current.doc.child(2).eq(original.cut(5))).toBe(true);
+ expect(current.doc.child(3).textContent).toBe('Tail');
+ expect(current.selection.$from.parent.type.name).toBe('detailsSummary');
+});
+it('RES20-01 moves a backwards range across sibling rows, including an intervening empty row',()=>{
+ const heading={type:'heading',attrs:{level:2,style:{fontSize:24}},content:[{type:'text',text:'ABCD',marks:[{type:'italic'}]},{type:'hardBreak'},{type:'text',text:'EF'}]};
+ let current=state([heading,p(''),p('GHIJ'),p('Tail')]);
+ const original=current.doc;
+ const first=original.child(0),last=original.child(2);
+ const range=TextSelection.create(original,first.nodeSize+original.child(1).nodeSize+3,3);
+ current=current.apply(current.tr.setSelection(range));
+ expect(insertRichSection(current,tr=>{current=current.apply(tr);})).toBe(true);
+ const section=current.doc.child(1),body=section.child(1);
+ expect(current.doc.child(0).eq(first.cut(0,2))).toBe(true);
+ expect(body.childCount).toBe(3);
+ expect(body.child(0).eq(first.cut(2))).toBe(true);
+ expect(body.child(1).eq(original.child(1))).toBe(true);
+ expect(body.child(2).eq(last.cut(0,2))).toBe(true);
+ expect(current.doc.child(2).eq(last.cut(2))).toBe(true);
+ expect(current.doc.child(3).eq(original.child(3))).toBe(true);
+ expect(()=>current.doc.check()).not.toThrow();
 });
 it('RES01-07 unwrap keeps marked title and ordered body with surrounding content',()=>{
  let before=state([p('A'),s(),p('B')],5);expect(unwrapRichSection(before,tr=>{before=before.apply(tr);})).toBe(true);
@@ -40,6 +70,15 @@ it('RES01-07 unwrap keeps marked title and ordered body with surrounding content
 });
 it('RES01-08 unwrap omits only an empty title',()=>{
  let before=state([s(''),p('B')],2);expect(unwrapRichSection(before,tr=>{before=before.apply(tr);})).toBe(true);expect(before.doc.childCount).toBe(3);expect(before.doc.textContent).toBe('CDB');
+});
+it.each([undefined,3])('RES01-07 unwrap places caret in the first nonempty body row with title level %s',(level)=>{
+ const section=s('Title');Object.assign(section.content[0]!,level?{attrs:{level}}:{});section.content[1]!.content=[p(''),p('Body'),p('Later')];
+ let current=state([p('A'),section,p('B')],5);expect(unwrapRichSection(current,tr=>{current=current.apply(tr);})).toBe(true);
+ expect(current.selection.$from.parent.textContent).toBe('Body');expect(current.selection.$from.parentOffset).toBe(0);expect(current.selection.empty).toBe(true);
+});
+it('RES01-07 unwrap uses the retained title only when the body has no text',()=>{
+ const section=s('Title');section.content[1]!.content=[p(''),p('')];let current=state([section,p('B')],2);
+ expect(unwrapRichSection(current,tr=>{current=current.apply(tr);})).toBe(true);expect(current.selection.$from.parent.textContent).toBe('Title');expect(current.selection.$from.parentOffset).toBe(0);
 });
 it('RES01-04 real schema retains atomic opaque/legacy sections and legacy open attrs',()=>{
  for(const content of [[{type:'detailsContent',content:[]},{type:'detailsSummary',content:[]}],[{type:'detailsSummary',content:[]},{type:'detailsContent',content:[{type:'future',content:[{type:'text',text:'Opaque'}]}]}]]){

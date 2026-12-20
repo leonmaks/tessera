@@ -1,0 +1,24 @@
+$ node --require ./scripts/windows-user-info-shim.cjs ./node_modules/vitest/vitest.mjs run tests/parity --maxWorkers=1
+
+ RUN  v5.0.4 E:/dev/codex/tessera_2
+
+stdout | tests/parity/rich-vertical-navigation-invariants.test.ts > RVN05 actual candidate arrows preserve the pinned native multiline graph snapshots (not native UI key equivalence)
+19:14:44 [vite] (client) Re-optimizing dependencies because vite config has changed
+
+ ❯ tests/parity/rich-vertical-navigation-invariants.test.ts (1 test | 1 failed) 14046ms
+   × RVN05 actual candidate arrows preserve the pinned native multiline graph snapshots (not native UI key equivalence) 14044ms
+Error:   × resolve pnpm@10.33.0
+  ╰─▶ Failed to fetch metadata from https://registry.npmjs.org/pnpm: error
+      sending request: client error (Connect): dns error: No such host is
+      known. (os error 11001)
+
+Error:   × resolve pnpm@10.33.0
+  ╰─▶ Failed to fetch metadata from https://registry.npmjs.org/pnpm: error
+      sending request: client error (Connect): dns error: No such host is
+      known. (os error 11001)
+
+ ❯ tests/parity/project-journal-identity.test.ts (2 tests | 2 failed) 140728ms
+   × PD02 PD05 pinned native typed-reference uniqueness and unlink baseline executes 70376ms
+   × PD02 PD05 committed pure plans match mapped pinned user UUID text and reference sets 70349ms
+ ❯ tests/parity/rich-section-insertion.test.ts (1 test | 1 failed) 4243ms
+   × RES19-04 candidate menu insertion and shared undo match pinned native graph semantics 4242ms

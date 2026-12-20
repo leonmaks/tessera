@@ -1,0 +1,32 @@
+$ node --require ./scripts/windows-user-info-shim.cjs ./node_modules/vitest/vitest.mjs run tests/unit/rich-table-view-preferences.test.ts
+
+ RUN  v5.0.4 E:/dev/codex/tessera_2
+
+ ❯ tests/unit/rich-table-view-preferences.test.ts (8 tests | 1 failed) 35ms
+   × RTS217 ambiguous duplicate root maps reveal all instead of sharing one mutable view entry 19ms
+
+⎯⎯⎯⎯⎯⎯⎯ Failed Tests 1 ⎯⎯⎯⎯⎯⎯⎯
+
+ FAIL  tests/unit/rich-table-view-preferences.test.ts > RTS217 ambiguous duplicate root maps reveal all instead of sharing one mutable view entry
+AssertionError: expected [ 1 ] to deeply equal []
+
+- Expected
++ Received
+
+- []
++ [
++   1,
++ ]
+
+ ❯ tests/unit/rich-table-view-preferences.test.ts:8:288
+
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/1]⎯
+
+
+ Test Files  1 failed (1)
+      Tests  1 failed | 7 passed (8)
+   Start at  08:08:00
+   Duration  459ms (import 61%, transform 23%, tests 13%, worker 2%)
+
+[ELIFECYCLE] Test failed. See above for more details.

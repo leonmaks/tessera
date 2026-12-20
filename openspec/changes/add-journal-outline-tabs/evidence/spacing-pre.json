@@ -1,0 +1,27 @@
+{
+  "gateStatus": "PASS",
+  "reviewerContext": "fresh-read-only",
+  "reviewerModel": "GPT-6 (Codex frontier family)",
+  "implementationModel": "GPT-6 (Codex frontier family)",
+  "changeName": "add-journal-outline-tabs",
+  "phase": "07",
+  "reviewSession": "/root/journal_spacing_pre",
+  "reviewedArtifacts": {
+    "openspec/changes/add-journal-outline-tabs/proposal.md": "211debc88e090ea44327cc2f66f2e30982d05bd773eb6576894f29e46e16ec6d",
+    "openspec/changes/add-journal-outline-tabs/design.md": "fd320ce1eda77049b677eb9e90b22982fd5d57ada87ac08190c1a41c4bd91660",
+    "openspec/changes/add-journal-outline-tabs/specs/editor-ui/spec.md": "61fe9c320021d829e270c472ae4b0cfca3eb1d9887661946d081a034672aec9a",
+    "openspec/changes/add-journal-outline-tabs/evidence/spacing-planning-tasks.md": "3555248cf334638afc4dd0d919086075e903b937a1c8e043c532587d89042bc5",
+    "openspec/changes/add-journal-outline-tabs/bdd/journal-outline-tabs.feature": "6a1909e8fadc5e4db46e61da74ec995a14d4f2e6844c767ae7d73b993cd2cf69",
+    "openspec/changes/add-journal-outline-tabs/scope.mjs": "3f6382fd6992f6e031393ff4775e325ebfc2575f68c0c3083b11963d6696e642",
+    "openspec/changes/add-journal-outline-tabs/scope-inventory.json": "f693d85b4be783db2ee109ac432c0a61f4e65411d3cfa32abc810091ac51394e",
+    "openspec/changes/add-journal-outline-tabs/evidence/typography-scope-baseline.json": "1c33fb73ac375bef3d7c6558b8ad3ab25460f34be0976997b905cfea2e700d69",
+    "upstream/baseline.json": "59630cd9ee34ed05ba897a41c887c8d3f40ab08e0e33e05cb3c8e3331f44a4d8",
+    "tests/bdd/features/journal-appearance-sidebar.feature": "b5f11791c6f9a71e37de4defdd3d5e056c1d8ffa41a218f92990f7e0c4664d68",
+    "tests/bdd/steps/journal-appearance-sidebar.steps.ts": "688f9195246c2a221e437b12d1dc9fe70d1936864c58f5e46bf0811e634f2ee5"
+  },
+  "preconditions": [
+    "Proceed within Phase 07 renderer scope. The 30 px text surface and measured minimum preserve 24 px text lines, the 31 px depth step and saved fixed heights.",
+    "Record failing geometry cases before production and verify resize hit areas, gutters, BDD, pinned parity, full verify and final scope.",
+    "Build and restart desktop normally and get a fresh independent POST."
+  ]
+}

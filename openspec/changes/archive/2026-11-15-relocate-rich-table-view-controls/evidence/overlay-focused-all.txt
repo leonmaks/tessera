@@ -1,0 +1,30 @@
+$ node --require ./scripts/windows-user-info-shim.cjs ./node_modules/@playwright/test/cli.js test tests/e2e/rich-table-view-overlay.spec.ts --workers=1 --retries=0 --max-failures=1 --reporter=json --output=openspec/changes/relocate-rich-table-view-controls/evidence/overlay-focused-all-artifacts
+(!) Your Vite config uses features that are unsupported by `configLoader: 'native'`, which is planned to become the default in a future major version of Vite:
+  - import "./scripts/editor-host" without a file extension (../../vite.config.ts:3:28). Add the file extension
+Set `VITE_CONFIG_NATIVE_IGNORE_WARNING=true` to suppress this warning.
+
+Running 18 tests using 1 worker
+
+
+(node:49456) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+(Use `node --trace-warnings ...` to show where the warning was created)
+
+[1/18] tests\e2e\rich-table-view-overlay.spec.ts:1:68 › TVP01 reveal at the selected table without hover mutation
+[2/18] tests\e2e\rich-table-view-overlay.spec.ts:1:68 › TVP02 keyboard invocation preserves table navigation
+[3/18] tests\e2e\rich-table-view-overlay.spec.ts:1:68 › TVP02 named toolbar action opens the current table view
+[4/18] tests\e2e\rich-table-view-overlay.spec.ts:1:68 › TVP03 opening leaves document rectangles unchanged
+[5/18] tests\e2e\rich-table-view-overlay.spec.ts:1:68 › TVP04 table disappearance closes without reopening
+[6/18] tests\e2e\rich-table-view-overlay.spec.ts:1:68 › TVP05 panel fits horizontal pane after zoom
+[7/18] tests\e2e\rich-table-view-overlay.spec.ts:1:68 › TVP06 short table has a nonoverlapping alternative
+[8/18] tests\e2e\rich-table-view-overlay.spec.ts:1:68 › TVP07 long filter form keeps apply reachable
+[9/18] tests\e2e\rich-table-view-overlay.spec.ts:1:68 › TVP08 tiny pane offers return from separate settings
+[10/18] tests\e2e\rich-table-view-overlay.spec.ts:1:68 › TVP09 pointer transit does not dismiss the owned form
+[11/18] tests\e2e\rich-table-view-overlay.spec.ts:1:68 › TVP10 Escape retains unapplied filter draft
+[12/18] tests\e2e\rich-table-view-overlay.spec.ts:1:68 › TVP11 removal invalidates the open table target
+[13/18] tests\e2e\rich-table-view-overlay.spec.ts:1:68 › TVP11 replacement at the same root address cannot inherit an open form draft
+[14/18] tests\e2e\rich-table-view-overlay.spec.ts:1:68 › TVP12 invalid filter retains input and error
+[15/18] tests\e2e\rich-table-view-overlay.spec.ts:1:68 › TVP13 zero results retain local recovery
+[16/18] tests\e2e\rich-table-view-overlay.spec.ts:1:68 › TVP14 form sections do not resize pinned table
+[17/18] tests\e2e\rich-table-view-overlay.spec.ts:1:68 › TVP15 reopening does not persist open panel state
+[18/18] tests\e2e\rich-table-view-overlay.spec.ts:1:68 › TVP13 reader view initializes its session and filters without activating editing
+  18 passed (51.4s)

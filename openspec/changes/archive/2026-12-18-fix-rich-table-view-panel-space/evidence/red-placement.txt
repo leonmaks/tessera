@@ -1,0 +1,82 @@
+
+ RUN  v5.0.4 E:/dev/codex/tessera_2
+
+ ❯ tests/unit/rich-table-view-panel-space.test.ts (6 tests | 5 failed) 8ms
+   × TVH01 natural body and chrome measurements include border once 4ms
+   × TVH02 enough window space produces zero reserve above its table 0ms
+   × TVH03 reserves exactly the missing space and retains its own baseline 0ms
+   × TVH08 user scrolling moves whole form without increasing reserved space 0ms
+   × TVH12 tiny viewport keeps useful body instead of one-line modal 0ms
+ ❯ tests/property/rich-table-view-panel-space.test.ts (1 test | 1 failed) 10ms
+   × TVH03 finite window placement reserves once and converges without accumulation 9ms
+
+⎯⎯⎯⎯⎯⎯⎯ Failed Tests 6 ⎯⎯⎯⎯⎯⎯⎯
+
+ FAIL  tests/property/rich-table-view-panel-space.test.ts > TVH03 finite window placement reserves once and converges without accumulation
+Error: Property failed after 1 tests
+{ seed: 20261115, path: "0:0:0:0:0:0:0", endOnFailure: true }
+Counterexample: [{"width":100,"height":120,"top":0,"th":38,"ph":182}]
+Shrunk 6 time(s)
+
+Hint: Enable verbose mode in order to have the list of all failing values encountered during the run
+ ❯ buildError node_modules/.pnpm/fast-check@4.10.2/node_modules/fast-check/lib/fast-check.js:2469:16
+ ❯ throwIfFailed node_modules/.pnpm/fast-check@4.10.2/node_modules/fast-check/lib/fast-check.js:2476:8
+ ❯ reportRunDetails node_modules/.pnpm/fast-check@4.10.2/node_modules/fast-check/lib/fast-check.js:2492:14
+ ❯ Module.assert node_modules/.pnpm/fast-check@4.10.2/node_modules/fast-check/lib/fast-check.js:2662:7
+ ❯ tests/property/rich-table-view-panel-space.test.ts:2:93
+
+
+Caused by: TypeError: placeTableWorkspace is not a function
+ ❯ tests/property/rich-table-view-panel-space.test.ts:2:566
+ ❯ Property.predicate node_modules/.pnpm/fast-check@4.10.2/node_modules/fast-check/lib/fast-check.js:1355:99
+ ❯ Property.run node_modules/.pnpm/fast-check@4.10.2/node_modules/fast-check/lib/fast-check.js:1324:24
+ ❯ propertyExecution node_modules/.pnpm/fast-check@4.10.2/node_modules/fast-check/lib/fast-check.js:2549:23
+ ❯ run node_modules/.pnpm/fast-check@4.10.2/node_modules/fast-check/lib/fast-check.js:2639:91
+ ❯ runIt node_modules/.pnpm/fast-check@4.10.2/node_modules/fast-check/lib/fast-check.js:2542:15
+ ❯ check node_modules/.pnpm/fast-check@4.10.2/node_modules/fast-check/lib/fast-check.js:2655:14
+ ❯ Module.assert node_modules/.pnpm/fast-check@4.10.2/node_modules/fast-check/lib/fast-check.js:2660:14
+ ❯ tests/property/rich-table-view-panel-space.test.ts:2:93
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/6]⎯
+
+ FAIL  tests/unit/rich-table-view-panel-space.test.ts > TVH01 natural body and chrome measurements include border once
+TypeError: naturalPanelHeight is not a function
+ ❯ tests/unit/rich-table-view-panel-space.test.ts:3:81
+
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[2/6]⎯
+
+ FAIL  tests/unit/rich-table-view-panel-space.test.ts > TVH02 enough window space produces zero reserve above its table
+TypeError: placeTableWorkspace is not a function
+ ❯ tests/unit/rich-table-view-panel-space.test.ts:4:83
+
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[3/6]⎯
+
+ FAIL  tests/unit/rich-table-view-panel-space.test.ts > TVH03 reserves exactly the missing space and retains its own baseline
+TypeError: placeTableWorkspace is not a function
+ ❯ tests/unit/rich-table-view-panel-space.test.ts:5:141
+
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[4/6]⎯
+
+ FAIL  tests/unit/rich-table-view-panel-space.test.ts > TVH08 user scrolling moves whole form without increasing reserved space
+TypeError: placeTableWorkspace is not a function
+ ❯ tests/unit/rich-table-view-panel-space.test.ts:6:91
+
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[5/6]⎯
+
+ FAIL  tests/unit/rich-table-view-panel-space.test.ts > TVH12 tiny viewport keeps useful body instead of one-line modal
+TypeError: placeTableWorkspace is not a function
+ ❯ tests/unit/rich-table-view-panel-space.test.ts:7:83
+
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[6/6]⎯
+
+
+ Test Files  2 failed (2)
+      Tests  6 failed | 1 passed (7)
+   Start at  00:28:11
+   Duration  661ms (import 49%, transform 31%, tests 11%, worker 8%)
+

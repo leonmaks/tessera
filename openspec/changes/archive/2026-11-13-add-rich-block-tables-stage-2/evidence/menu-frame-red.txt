@@ -1,0 +1,158 @@
+$ node --require ./scripts/windows-user-info-shim.cjs ./node_modules/@playwright/test/cli.js test tests/e2e/rich-block-table-views.spec.ts --grep non-table.journal --retries=0 --reporter=json --output=openspec/changes/add-rich-block-tables-stage-2/evidence/menu-frame-red-artifacts
+(!) Your Vite config uses features that are unsupported by `configLoader: 'native'`, which is planned to become the default in a future major version of Vite:
+  - import "./scripts/editor-host" without a file extension (../../vite.config.ts:3:28). Add the file extension
+Set `VITE_CONFIG_NATIVE_IGNORE_WARNING=true` to suppress this warning.
+{
+  "config": {
+    "argv": [
+      "E:\\Program Files\\nodejs\\node.exe",
+      "E:\\dev\\codex\\tessera_2\\node_modules\\@playwright\\test\\cli.js",
+      "test",
+      "tests/e2e/rich-block-table-views.spec.ts",
+      "--grep",
+      "non-table.journal",
+      "--retries=0",
+      "--reporter=json",
+      "--output=openspec/changes/add-rich-block-tables-stage-2/evidence/menu-frame-red-artifacts"
+    ],
+    "configFile": "E:\\dev\\codex\\tessera_2\\playwright.config.ts",
+    "rootDir": "E:/dev/codex/tessera_2/tests/e2e",
+    "failOnFlakyTests": false,
+    "forbidOnly": false,
+    "fullyParallel": false,
+    "globalSetup": "E:\\dev\\codex\\tessera_2\\tests\\e2e\\global-setup.ts",
+    "globalTeardown": null,
+    "globalTimeout": 0,
+    "grep": {},
+    "grepInvert": null,
+    "maxFailures": 0,
+    "metadata": {
+      "actualWorkers": 1
+    },
+    "preserveOutput": "always",
+    "projects": [
+      {
+        "outputDir": "E:/dev/codex/tessera_2/openspec/changes/add-rich-block-tables-stage-2/evidence/menu-frame-red-artifacts",
+        "repeatEach": 1,
+        "retries": 0,
+        "metadata": {
+          "actualWorkers": 1
+        },
+        "id": "",
+        "name": "",
+        "testDir": "E:/dev/codex/tessera_2/tests/e2e",
+        "testIgnore": [],
+        "testMatch": [
+          "**/*.@(spec|test).?(c|m)[jt]s?(x)"
+        ],
+        "timeout": 30000
+      }
+    ],
+    "quiet": false,
+    "reporter": [
+      [
+        "json"
+      ]
+    ],
+    "reportSlowTests": {
+      "max": 5,
+      "threshold": 300000
+    },
+    "shard": null,
+    "tags": [],
+    "updateSnapshots": "missing",
+    "updateSourceMethod": "patch",
+    "version": "1.63.0",
+    "workers": 1,
+    "webServer": null
+  },
+  "suites": [
+    {
+      "title": "rich-block-table-views.spec.ts",
+      "file": "rich-block-table-views.spec.ts",
+      "column": 0,
+      "line": 0,
+      "specs": [
+        {
+          "title": "RTS229 non-table journal menu closes its frame surface on Escape without replacing the editor",
+          "ok": false,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 30000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "",
+              "projectName": "",
+              "results": [
+                {
+                  "workerIndex": 0,
+                  "parallelIndex": 0,
+                  "status": "failed",
+                  "duration": 7392,
+                  "error": {
+                    "message": "Error: \u001b[2mexpect(\u001b[22m\u001b[31mlocator\u001b[39m\u001b[2m).\u001b[22mtoHaveCount\u001b[2m(\u001b[22m\u001b[32mexpected\u001b[39m\u001b[2m)\u001b[22m failed\n\nLocator:  locator('[data-testid=block-row][data-uuid=\"cad9ce0e-f09e-4ffb-af43-d9992045da23\"]').locator('.rich-block-wrap--menu')\nExpected: \u001b[32m0\u001b[39m\nReceived: \u001b[31m1\u001b[39m\nTimeout:  5000ms\n\nCall log:\n\u001b[2m  - Expect \"toHaveCount\" locator('[data-testid=block-row][data-uuid=\"cad9ce0e-f09e-4ffb-af43-d9992045da23\"]').locator('.rich-block-wrap--menu') with timeout 5000ms\u001b[22m\n\u001b[2m  - waiting for locator('[data-testid=block-row][data-uuid=\"cad9ce0e-f09e-4ffb-af43-d9992045da23\"]').locator('.rich-block-wrap--menu')\u001b[22m\n\u001b[2m    14 × locator resolved to 1 element\u001b[22m\n\u001b[2m       - unexpected value \"1\"\u001b[22m\n",
+                    "stack": "Error: \u001b[2mexpect(\u001b[22m\u001b[31mlocator\u001b[39m\u001b[2m).\u001b[22mtoHaveCount\u001b[2m(\u001b[22m\u001b[32mexpected\u001b[39m\u001b[2m)\u001b[22m failed\n\nLocator:  locator('[data-testid=block-row][data-uuid=\"cad9ce0e-f09e-4ffb-af43-d9992045da23\"]').locator('.rich-block-wrap--menu')\nExpected: \u001b[32m0\u001b[39m\nReceived: \u001b[31m1\u001b[39m\nTimeout:  5000ms\n\nCall log:\n\u001b[2m  - Expect \"toHaveCount\" locator('[data-testid=block-row][data-uuid=\"cad9ce0e-f09e-4ffb-af43-d9992045da23\"]').locator('.rich-block-wrap--menu') with timeout 5000ms\u001b[22m\n\u001b[2m  - waiting for locator('[data-testid=block-row][data-uuid=\"cad9ce0e-f09e-4ffb-af43-d9992045da23\"]').locator('.rich-block-wrap--menu')\u001b[22m\n\u001b[2m    14 × locator resolved to 1 element\u001b[22m\n\u001b[2m       - unexpected value \"1\"\u001b[22m\n\n    at E:\\dev\\codex\\tessera_2\\tests\\e2e\\rich-block-table-views.spec.ts:159:55",
+                    "location": {
+                      "file": "E:\\dev\\codex\\tessera_2\\tests\\e2e\\rich-block-table-views.spec.ts",
+                      "column": 55,
+                      "line": 159
+                    },
+                    "snippet": "  157 | test('RTS229 non-table journal menu closes its frame surface on Escape without replacing the editor',async({page})=>{\n  158 |  const d=new ProjectJournalDriver(page);await d.go('/');const root=(await d.legacy({kind:'journal.open',date:'2042-06-10'})).focus!,parent=(await d.legacy({kind:'block.insert',parent:root,content:'Menu parent'})).focus!,id=(await d.legacy({kind:'block.insert',parent,content:'Plain child'})).focus!;await d.go('/journal/2042-06-10');const host=page.locator(`[data-testid=block-row][data-uuid=\"${id}\"]`);await host.locator('.rich-readonly').click();const editor=host.locator('.rich-block[contenteditable=true]');await expect(editor).toBeFocused();const before=await d.snapshot();await editor.evaluate(el=>Reflect.set(window,'__stage2PlainMenuEditor',el));\n> 159 |  await expect(host.locator('.rich-block-wrap--menu')).toHaveCount(0);await editor.press('Control+Shift+p');await expect(host.getByRole('toolbar')).toBeVisible();await expect(host.locator('.rich-block-wrap--menu')).toHaveCount(1);await editor.press('Escape');await expect(host.getByRole('toolbar')).toHaveCount(0);await expect(host.locator('.rich-block-wrap--menu')).toHaveCount(0);await expect(editor).toBeFocused();expect(await editor.evaluate(el=>Reflect.get(window,'__stage2PlainMenuEditor')===el)).toBe(true);expect(await d.snapshot()).toEqual(before);\n      |                                                       ^\n  160 | });\n  161 |"
+                  },
+                  "errors": [
+                    {
+                      "location": {
+                        "file": "E:\\dev\\codex\\tessera_2\\tests\\e2e\\rich-block-table-views.spec.ts",
+                        "column": 55,
+                        "line": 159
+                      },
+                      "message": "Error: \u001b[2mexpect(\u001b[22m\u001b[31mlocator\u001b[39m\u001b[2m).\u001b[22mtoHaveCount\u001b[2m(\u001b[22m\u001b[32mexpected\u001b[39m\u001b[2m)\u001b[22m failed\n\nLocator:  locator('[data-testid=block-row][data-uuid=\"cad9ce0e-f09e-4ffb-af43-d9992045da23\"]').locator('.rich-block-wrap--menu')\nExpected: \u001b[32m0\u001b[39m\nReceived: \u001b[31m1\u001b[39m\nTimeout:  5000ms\n\nCall log:\n\u001b[2m  - Expect \"toHaveCount\" locator('[data-testid=block-row][data-uuid=\"cad9ce0e-f09e-4ffb-af43-d9992045da23\"]').locator('.rich-block-wrap--menu') with timeout 5000ms\u001b[22m\n\u001b[2m  - waiting for locator('[data-testid=block-row][data-uuid=\"cad9ce0e-f09e-4ffb-af43-d9992045da23\"]').locator('.rich-block-wrap--menu')\u001b[22m\n\u001b[2m    14 × locator resolved to 1 element\u001b[22m\n\u001b[2m       - unexpected value \"1\"\u001b[22m\n\n\n  157 | test('RTS229 non-table journal menu closes its frame surface on Escape without replacing the editor',async({page})=>{\n  158 |  const d=new ProjectJournalDriver(page);await d.go('/');const root=(await d.legacy({kind:'journal.open',date:'2042-06-10'})).focus!,parent=(await d.legacy({kind:'block.insert',parent:root,content:'Menu parent'})).focus!,id=(await d.legacy({kind:'block.insert',parent,content:'Plain child'})).focus!;await d.go('/journal/2042-06-10');const host=page.locator(`[data-testid=block-row][data-uuid=\"${id}\"]`);await host.locator('.rich-readonly').click();const editor=host.locator('.rich-block[contenteditable=true]');await expect(editor).toBeFocused();const before=await d.snapshot();await editor.evaluate(el=>Reflect.set(window,'__stage2PlainMenuEditor',el));\n> 159 |  await expect(host.locator('.rich-block-wrap--menu')).toHaveCount(0);await editor.press('Control+Shift+p');await expect(host.getByRole('toolbar')).toBeVisible();await expect(host.locator('.rich-block-wrap--menu')).toHaveCount(1);await editor.press('Escape');await expect(host.getByRole('toolbar')).toHaveCount(0);await expect(host.locator('.rich-block-wrap--menu')).toHaveCount(0);await expect(editor).toBeFocused();expect(await editor.evaluate(el=>Reflect.get(window,'__stage2PlainMenuEditor')===el)).toBe(true);expect(await d.snapshot()).toEqual(before);\n      |                                                       ^\n  160 | });\n  161 |\n    at E:\\dev\\codex\\tessera_2\\tests\\e2e\\rich-block-table-views.spec.ts:159:55"
+                    }
+                  ],
+                  "stdout": [],
+                  "stderr": [],
+                  "retry": 0,
+                  "startTime": "2026-11-13T12:58:41.540Z",
+                  "annotations": [],
+                  "attachments": [
+                    {
+                      "name": "error-context",
+                      "contentType": "text/markdown",
+                      "path": "E:\\dev\\codex\\tessera_2\\openspec\\changes\\add-rich-block-tables-stage-2\\evidence\\menu-frame-red-artifacts\\rich-block-table-views-RTS-c8c5c-ithout-replacing-the-editor\\error-context.md"
+                    },
+                    {
+                      "name": "trace",
+                      "contentType": "application/zip",
+                      "path": "E:\\dev\\codex\\tessera_2\\openspec\\changes\\add-rich-block-tables-stage-2\\evidence\\menu-frame-red-artifacts\\rich-block-table-views-RTS-c8c5c-ithout-replacing-the-editor\\trace.zip"
+                    }
+                  ],
+                  "errorLocation": {
+                    "file": "E:\\dev\\codex\\tessera_2\\tests\\e2e\\rich-block-table-views.spec.ts",
+                    "column": 55,
+                    "line": 159
+                  }
+                }
+              ],
+              "status": "unexpected"
+            }
+          ],
+          "id": "4a2de7a146d311f1879f-42debf9d5d5c142d0392",
+          "file": "rich-block-table-views.spec.ts",
+          "line": 1,
+          "column": 68
+        }
+      ]
+    }
+  ],
+  "errors": [],
+  "stats": {
+    "startTime": "2026-11-13T12:58:39.829Z",
+    "duration": 9729.717999999999,
+    "expected": 0,
+    "skipped": 0,
+    "unexpected": 1,
+    "flaky": 0
+  }
+}
+[ELIFECYCLE] Command failed with exit code 1.

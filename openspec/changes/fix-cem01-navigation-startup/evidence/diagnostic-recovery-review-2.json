@@ -1,0 +1,11 @@
+{
+  "decision":"APPROVE exactly one corrected target-only diagnostic using reviewed V2 observer and launcher",
+  "reviewerContext":"fresh-read-only",
+  "selectedInterfaceModel":"gpt-6-astra; exact serving build unavailable",
+  "reviewSession":"/root/cem01_observer_v2_review",
+  "prePostAcceptanceArchiveApproval":false,
+  "findings":["Prior blockers addressed: guarded initialization/writes and sync/async callbacks, one1000ms complete attachment/setup deadline with cancellation/detach, original page returned on observer failure, native launch/context/page errors preserved, independent capture bound and native context.close finally"],
+  "conditions":["One unchanged original CEM01360px only; no predecessor rerun/retries/cachecleanup/prewarm/source/config/deadline/wait changes","Stop and analyze every outcome includingPASS; incomplete observation is incomplete evidence","Instrumentation changes timing; JS timers cannot guarantee wallclock bounds during synchronous I/O/eventloop stalls; this run alone cannot establish historical cause or repair","Preserve predecessor failures; classify/cover before full acceptance","Source remains read-only until exact causal scope and fresh PRE/hard PRE"],
+  "verified":{"cem01AndGlobalSetup":"hashes match supplied original values","outputs":"unused","head":"14bb4077f89d4c43be28e6ad2ed57914a8799fed","control":"HANDOFF_REQUIRED; next disabled","writesTestsBrowserGatesExecuted":false},
+  "reviewedArtifacts":{"evidence/observe-startup-v2.cjs":"c324e3fba3611b79d7db28fdf92c5bff2df9c9b89708eeee0ddb446df8e5736c","evidence/run-target-diagnostic.ps1":"871bfda7a59652e1dd4c38ad2203017faea9adcafd91458c9c55c6b118ec5aab","evidence/corrected-target-diagnostic-plan.md":"5ef1758621581d73d0c38a5d89c48e7dc254d14be78b1d3049184e370bf040d9","evidence/diagnostic-recovery-review-1.json":"b4aac290f2adcdd240ae25ec04310298d9a8e51516ad9e20c247a1e21fb421d8","evidence/predecessor-stop-recovery-request.md":"70ba60e64c8ed985bd26e9195aa084f62409c8a497c9e801694b481d09f87c7f"}
+}

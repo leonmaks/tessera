@@ -1,0 +1,24 @@
+$ node --require ./scripts/windows-user-info-shim.cjs ./node_modules/vitest/vitest.mjs run tests/unit/block-actions.test.ts
+
+ RUN  v5.0.4 E:/dev/codex/tessera_2
+
+ ❯ tests/unit/block-actions.test.ts (6 tests | 1 failed) 25ms
+   ❯ BA physical shortcut contract (3)
+     × matches page redo by physical KeyZ and rejects repeats, composition and extra modifiers 5ms
+
+⎯⎯⎯⎯⎯⎯⎯ Failed Tests 1 ⎯⎯⎯⎯⎯⎯⎯
+
+ FAIL  tests/unit/block-actions.test.ts > BA physical shortcut contract > matches page redo by physical KeyZ and rejects repeats, composition and extra modifiers
+TypeError: isPageRedoShortcut is not a function
+ ❯ tests/unit/block-actions.test.ts:8:10
+
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/1]⎯
+
+
+ Test Files  1 failed (1)
+      Tests  1 failed | 5 passed (6)
+   Start at  21:00:26
+   Duration  486ms (transform 42%, import 25%, tests 24%, worker 9%)
+
+[ELIFECYCLE] Test failed. See above for more details.

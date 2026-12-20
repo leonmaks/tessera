@@ -1,0 +1,28 @@
+$ node --require ./scripts/windows-user-info-shim.cjs ./node_modules/vitest/vitest.mjs run tests/unit/journal-outline.test.ts
+
+ RUN  v5.0.4 E:/dev/codex/tessera_2
+
+ ❯ tests/unit/journal-outline.test.ts (3 tests | 1 failed) 29ms
+   × round trips ordered tab IDs per graph and discards malformed or duplicate IDs 4ms
+
+⎯⎯⎯⎯⎯⎯⎯ Failed Tests 1 ⎯⎯⎯⎯⎯⎯⎯
+
+ FAIL  tests/unit/journal-outline.test.ts > round trips ordered tab IDs per graph and discards malformed or duplicate IDs
+TypeError: persistJournalTabState is not a function
+ ❯ tests/unit/journal-outline.test.ts:18:3
+     16|   const block = '07cc26b6-6b69-4a2a-a0dc-18b25c64af9e';
+     17|   const ids = ['2037-01-21', block, '2037-01-22'];
+     18|   persistJournalTabState(storage, 'first-graph', { ids, active: block …
+       |   ^
+     19|   expect(readJournalTabState(storage, 'first-graph')).toEqual({ ids, a…
+     20|   expect(readJournalTabState(storage, 'second-graph')).toBeUndefined();
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/1]⎯
+
+
+ Test Files  1 failed (1)
+      Tests  1 failed | 2 passed (3)
+   Start at  11:20:37
+   Duration  353ms (transform 40%, import 35%, tests 20%, worker 5%)
+
+[ELIFECYCLE] Test failed. See above for more details.

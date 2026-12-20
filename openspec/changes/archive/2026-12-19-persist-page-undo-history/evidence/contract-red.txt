@@ -1,0 +1,97 @@
+$ node --require ./scripts/windows-user-info-shim.cjs ./node_modules/vitest/vitest.mjs run tests/contracts/persistent-editor-history.test.ts
+
+ RUN  v5.0.4 E:/dev/codex/tessera_2
+
+ ❯ tests/contracts/persistent-editor-history.test.ts (3 tests | 3 failed) 187ms
+   × restores both stacks in order and keeps the original empty table and operation boundaries 91ms
+   × keeps restored history and graph unchanged when an owned fact conflicts 42ms
+   × does not consume another history entry when a persisted operation ID is replayed after reopen 52ms
+
+⎯⎯⎯⎯⎯⎯⎯ Failed Tests 3 ⎯⎯⎯⎯⎯⎯⎯
+
+ FAIL  tests/contracts/persistent-editor-history.test.ts > restores both stacks in order and keeps the original empty table and operation boundaries
+AssertionError: expected { revision: 5, …(4) } to deeply equal { revision: 5, …(4) }
+
+- Expected
++ Received
+
+@@ -38,12 +38,12 @@
+        "parent": "b0c5759c-1633-4bbc-8fad-02a15b2f095e",
+        "updatedAt": 1797659685646,
+        "uuid": "4ed5f3bf-b0ab-419b-9ad3-93218d6e60c2",
+      },
+    ],
+-   "canRedo": true,
+-   "canUndo": true,
++   "canRedo": false,
++   "canUndo": false,
+    "pages": [
+      {
+        "content": "Persistent history",
+        "kind": "page",
+        "uuid": "b0c5759c-1633-4bbc-8fad-02a15b2f095e",
+
+ ❯ tests/contracts/persistent-editor-history.test.ts:23:28
+     21|     const undone = (await legacy(runtime, {kind:'history.undo'})).snap…
+     22|     expect(undone.blocks.find(entry => entry.uuid === block)?.document…
+     23|     expect(await reopen()).toEqual(undone);
+       |                            ^
+     24|
+     25|     const redo = (await legacy(runtime, {kind:'history.redo'})).snapsh…
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/3]⎯
+
+ FAIL  tests/contracts/persistent-editor-history.test.ts > keeps restored history and graph unchanged when an owned fact conflicts
+AssertionError: expected false to be true // Object.is equality
+
+- Expected
++ Received
+
+- true
++ false
+
+ ❯ tests/contracts/persistent-editor-history.test.ts:57:28
+     55|     runtime = createEditorRuntime(path);
+     56|     const before = await runtime.read();
+     57|     expect(before.canUndo).toBe(true);
+       |                            ^
+     58|     await expect(legacy(runtime, {kind:'history.undo'})).rejects.toThr…
+     59|     expect(await runtime.read()).toEqual(before);
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[2/3]⎯
+
+ FAIL  tests/contracts/persistent-editor-history.test.ts > does not consume another history entry when a persisted operation ID is replayed after reopen
+AssertionError: expected { revision: 5, …(4) } to deeply equal { revision: 5, …(4) }
+
+- Expected
++ Received
+
+@@ -1,9 +1,9 @@
+  {
+    "blocks": [],
+    "canRedo": false,
+-   "canUndo": true,
++   "canUndo": false,
+    "pages": [
+      {
+        "content": "B",
+        "kind": "page",
+        "uuid": "3a067f9b-cddc-4615-9f6a-b074d3804331",
+
+ ❯ tests/contracts/persistent-editor-history.test.ts:81:34
+     79|     runtime = createEditorRuntime(path);
+     80|     await runtime.execute({operationId:undoId, revision:before.revisio…
+     81|     expect(await runtime.read()).toEqual(before);
+       |                                  ^
+     82|
+     83|     const accepted = (await legacy(runtime, undo)).snapshot;
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[3/3]⎯
+
+
+ Test Files  1 failed (1)
+      Tests  3 failed (3)
+   Start at  08:54:44
+   Duration  897ms (import 39%, tests 30%, transform 30%, worker 1%)
+
+[ELIFECYCLE] Test failed. See above for more details.

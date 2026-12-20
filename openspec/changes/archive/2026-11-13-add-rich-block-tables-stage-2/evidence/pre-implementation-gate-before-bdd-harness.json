@@ -1,0 +1,35 @@
+{
+  "gateStatus": "PASS",
+  "reviewType": "PRE_SHORTCUT_HELP_REPAIR",
+  "phase": "07",
+  "changeName": "add-rich-block-tables-stage-2",
+  "reviewerContext": "fresh-read-only",
+  "reviewerModel": "GPT-6 Astra (selected model gpt-6-astra; hidden serving variant unavailable)",
+  "implementationModel": "GPT-6 (Codex; exact serving variant unavailable)",
+  "reviewSession": "/root/stage2_shortcut_help_pre",
+  "reviewedArtifacts": {
+    "openspec/changes/add-rich-block-tables-stage-2/evidence/shortcut-help-repair-manifest.json": "6a408766db4410e48d7fd2bb360fc6004f844b35669724120e82946edb3e0901"
+  },
+  "preconditions": [
+    "Read-only review: no edits, tests, gates, browser operations or delegation performed.",
+    "All 64 manifest inputs and their snapshot copies match their recorded SHA-256 fingerprints.",
+    "Active phase remains 07; baseline, implementation scope and archive/next-phase prohibitions remain unchanged.",
+    "Recorded full verification failed at the unchanged RBT09/RBT12 first-cell help assertion: 992 passed, 1 failed."
+  ],
+  "findings": [
+    "Exact production proposal changes only the table.previous help phrase to explicitly identify the first cell among visible cells and the preceding paragraph. No navigation implementation changes.",
+    "Existing RTS233 UI assertions are retained and extended through the actual contextual shortcut dialog. Recorded RED contains 3 passes and 1 failure at the missing first-cell wording.",
+    "Regression coverage additionally checks visible-cell wording, preceding-paragraph wording, Escape dismissal, restored editor focus and unchanged graph state.",
+    "Freeze comparison shows only the owned UI fixture and BDD feature changed before production repair. No production drift was found.",
+    "The proposal moves verify to the first position and changes the default start to verify. All 14 commands, arguments and options remain intact; the other 13 retain their relative order.",
+    "Collector changes require the exact new order and r11 inventory. Independently compared r10/r11 inventories preserve all 146 identities.",
+    "BDD/spec additions express observable behavior; task 8.1 is reopened. No assertion weakening, performance-method change, budget relaxation or new mirrored unit test was found.",
+    "Proposed control-record change is solely IMPLEMENTATION to PLANNING."
+  ],
+  "postconditions": [
+    "This PASS authorizes only the reviewed repair scope, subject to fresh actual phase:pre before production edits.",
+    "Obtain focused retained-unit and RTS233 UI/BDD GREEN, then create a new immutable freeze and execute all 14 commands beginning with verify.",
+    "Preserve failed runs and existing native-input, parity, fixture, seed, timeout, retry and performance requirements.",
+    "Fresh full POST review, actual phase:post and archive review remain mandatory. This report grants no archive or next-phase approval."
+  ]
+}

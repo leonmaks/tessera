@@ -1,0 +1,158 @@
+diff --git a/src/viewdesc.ts b/src/viewdesc.ts
+--- a/src/viewdesc.ts
++++ b/src/viewdesc.ts
+@@ -1191,10 +1191,31 @@
+   changed = false
+   preMatch: {index: number, matched: Map<ViewDesc, number>, matches: readonly ViewDesc[]}
+   top: ViewDesc
++  rowPermutationParent: NodeViewDesc | null
+ 
+   constructor(top: NodeViewDesc, readonly lock: DOMNode | null, private readonly view: EditorView) {
+     this.top = top
+     this.preMatch = preMatch(top.node.content, top)
++    // Tessera opt-in: only a bounded permutation of the exact immutable row nodes.
++    this.rowPermutationParent = null
++    const rowLimit = top.node.type.spec.tesseraRowDOMLimit
++    if (Number.isSafeInteger(rowLimit) && rowLimit > 0 && top.node.childCount <= rowLimit &&
++        !lock && !view.composing && top.children.length === top.node.childCount) {
++      const counts = new Map<Node, number>()
++      let valid = true
++      for (const child of top.children) {
++        if (!(child instanceof NodeViewDesc) || child.node.type.spec.tableRole !== "row") { valid = false; break }
++        counts.set(child.node, (counts.get(child.node) || 0) + 1)
++      }
++      top.node.forEach(row => {
++        const count = counts.get(row) || 0
++        if (!count) valid = false
++        else if (count === 1) counts.delete(row)
++        else counts.set(row, count - 1)
++      })
++      if (valid && counts.size === 0) this.rowPermutationParent = top
++    }
++
+   }
+ 
+   // Destroy and remove the children between the given indices in
+@@ -1269,6 +1290,20 @@
+   // Try to find a node desc matching the given data. Skip over it and
+   // return true when successful.
+   findNodeMatch(node: Node, outerDeco: readonly Decoration[], innerDeco: DecorationSource, index: number): boolean {
++    if (this.rowPermutationParent === this.top && !this.view.composing && !this.lock) {
++      for (let i = this.index; i < this.top.children.length; i++) {
++        const child = this.top.children[i]
++        if (child instanceof NodeViewDesc && child.node === node && child.matchesNode(node, outerDeco, innerDeco)) {
++          if (i !== this.index) {
++            this.top.children.splice(i, 1)
++            this.top.children.splice(this.index, 0, child)
++            this.changed = true
++          }
++          this.index++
++          return true
++        }
++      }
++    }
+     let found = -1, targetDesc
+     if (index >= this.preMatch.index &&
+         (targetDesc = this.preMatch.matches[index - this.preMatch.index]).parent == this.top &&
+diff --git a/dist/index.js b/dist/index.js
+--- a/dist/index.js
++++ b/dist/index.js
+@@ -1794,6 +1794,26 @@
+         this.changed = false;
+         this.top = top;
+         this.preMatch = preMatch(top.node.content, top);
++    // Tessera opt-in: only a bounded permutation of the exact immutable row nodes.
++    this.rowPermutationParent = null
++    const rowLimit = top.node.type.spec.tesseraRowDOMLimit
++    if (Number.isSafeInteger(rowLimit) && rowLimit > 0 && top.node.childCount <= rowLimit &&
++        !lock && !view.composing && top.children.length === top.node.childCount) {
++      const counts = new Map()
++      let valid = true
++      for (const child of top.children) {
++        if (!(child instanceof NodeViewDesc) || child.node.type.spec.tableRole !== "row") { valid = false; break }
++        counts.set(child.node, (counts.get(child.node) || 0) + 1)
++      }
++      top.node.forEach(row => {
++        const count = counts.get(row) || 0
++        if (!count) valid = false
++        else if (count === 1) counts.delete(row)
++        else counts.set(row, count - 1)
++      })
++      if (valid && counts.size === 0) this.rowPermutationParent = top
++    }
++
+     }
+     // Destroy and remove the children between the given indices in
+     // `this.top`.
+@@ -1870,6 +1890,20 @@
+     // Try to find a node desc matching the given data. Skip over it and
+     // return true when successful.
+     findNodeMatch(node, outerDeco, innerDeco, index) {
++    if (this.rowPermutationParent === this.top && !this.view.composing && !this.lock) {
++      for (let i = this.index; i < this.top.children.length; i++) {
++        const child = this.top.children[i]
++        if (child instanceof NodeViewDesc && child.node === node && child.matchesNode(node, outerDeco, innerDeco)) {
++          if (i !== this.index) {
++            this.top.children.splice(i, 1)
++            this.top.children.splice(this.index, 0, child)
++            this.changed = true
++          }
++          this.index++
++          return true
++        }
++      }
++    }
+         let found = -1, targetDesc;
+         if (index >= this.preMatch.index &&
+             (targetDesc = this.preMatch.matches[index - this.preMatch.index]).parent == this.top &&
+diff --git a/dist/index.cjs b/dist/index.cjs
+--- a/dist/index.cjs
++++ b/dist/index.cjs
+@@ -1788,6 +1788,26 @@
+     this.changed = false;
+     this.top = top;
+     this.preMatch = preMatch(top.node.content, top);
++    // Tessera opt-in: only a bounded permutation of the exact immutable row nodes.
++    this.rowPermutationParent = null
++    const rowLimit = top.node.type.spec.tesseraRowDOMLimit
++    if (Number.isSafeInteger(rowLimit) && rowLimit > 0 && top.node.childCount <= rowLimit &&
++        !lock && !view.composing && top.children.length === top.node.childCount) {
++      const counts = new Map()
++      let valid = true
++      for (const child of top.children) {
++        if (!(child instanceof NodeViewDesc) || child.node.type.spec.tableRole !== "row") { valid = false; break }
++        counts.set(child.node, (counts.get(child.node) || 0) + 1)
++      }
++      top.node.forEach(row => {
++        const count = counts.get(row) || 0
++        if (!count) valid = false
++        else if (count === 1) counts.delete(row)
++        else counts.set(row, count - 1)
++      })
++      if (valid && counts.size === 0) this.rowPermutationParent = top
++    }
++
+   }
+   _createClass(ViewTreeUpdater, [{
+     key: "destroyBetween",
+@@ -1855,6 +1875,20 @@
+   }, {
+     key: "findNodeMatch",
+     value: function findNodeMatch(node, outerDeco, innerDeco, index) {
++    if (this.rowPermutationParent === this.top && !this.view.composing && !this.lock) {
++      for (let i = this.index; i < this.top.children.length; i++) {
++        const child = this.top.children[i]
++        if (child instanceof NodeViewDesc && child.node === node && child.matchesNode(node, outerDeco, innerDeco)) {
++          if (i !== this.index) {
++            this.top.children.splice(i, 1)
++            this.top.children.splice(this.index, 0, child)
++            this.changed = true
++          }
++          this.index++
++          return true
++        }
++      }
++    }
+       var found = -1,
+         targetDesc;
+       if (index >= this.preMatch.index && (targetDesc = this.preMatch.matches[index - this.preMatch.index]).parent == this.top && targetDesc.matchesNode(node, outerDeco, innerDeco)) {

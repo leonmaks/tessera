@@ -1,0 +1,21 @@
+{
+  "gateStatus": "PASS",
+  "changeName": "fix-block-redo-shortcut",
+  "phase": "07",
+  "reviewerContext": "fresh-read-only",
+  "reviewerModel": "GPT-6 (Codex frontier family)",
+  "implementationModel": "GPT-6 (Codex frontier family)",
+  "reviewSession": "/root/redo_shortcut_pre",
+  "reviewedArtifacts": {
+    "openspec/changes/fix-block-redo-shortcut/proposal.md": "5cb12fc154b240a07a90c9e531e8843f0aadb3a551249bcb9a5e9046639de37d",
+    "openspec/changes/fix-block-redo-shortcut/design.md": "6f03636f92d2eac34f0e67751b814e7232cecf3f94a1b514538dc9fd498c34ce",
+    "openspec/changes/fix-block-redo-shortcut/specs/editor-ui/spec.md": "421ec3772598884e9d906e84d41239d7e3fab52e7baea1dcdf326bb7fb5767f4",
+    "openspec/changes/fix-block-redo-shortcut/bdd/block-redo-shortcut.feature": "003ceca55218b52bcfcb4ca1a230bf55b4506dfe696c12a2b8a268a09ec179b2",
+    "openspec/changes/fix-block-redo-shortcut/scope.mjs": "08f21342f16daa1986c8ea740725e7babd448883a6ba11390417277dc757e870"
+  },
+  "preconditions": [
+    "Activate only fix-block-redo-shortcut in Phase 07 at frozen HEAD 14bb4077f89d4c43be28e6ad2ed57914a8799fed, preserve the pinned upstream baseline, capture and audit inherited workspace changes, and obtain machine PRE PASS before production changes.",
+    "Record failing focused unit and real Electron regression evidence first. Exercise Ctrl+Shift+Z with actual document-body focus after Ctrl+Z, verify title input leaves graph redo untouched, and verify one history operation and durable removal after process restart.",
+    "Limit production changes to the reviewed page shortcut routing and help scope. Preserve the existing semantic redo action, busy and availability conditions, and ownership of editable controls, dialogs and menus. Run focused, typecheck, pinned parity and full verification before independent POST."
+  ]
+}

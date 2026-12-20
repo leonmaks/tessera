@@ -1,0 +1,36 @@
+$ node --require ./scripts/windows-user-info-shim.cjs ./node_modules/vitest/vitest.mjs run tests/contracts/rich-table-view-overlay.test.ts -t independent.pane
+
+ RUN  v5.0.4 E:/dev/codex/tessera_2
+
+ ❯ tests/contracts/rich-table-view-overlay.test.ts (3 tests | 1 failed | 2 skipped) 7136ms
+   × TVP09 independent pane forms keep their own target and release observers and listeners on unmount 7134ms
+
+⎯⎯⎯⎯⎯⎯⎯ Failed Tests 1 ⎯⎯⎯⎯⎯⎯⎯
+
+ FAIL  tests/contracts/rich-table-view-overlay.test.ts > TVP09 independent pane forms keep their own target and release observers and listeners on unmount
+Error: expect(locator).toBeVisible() failed
+
+Locator: locator('[data-fixture-pane]').first().getByRole('dialog')
+Expected: visible
+Timeout: 5000ms
+Error: element(s) not found
+
+Call log:
+  - Expect "toBeVisible" locator('[data-fixture-pane]').first().getByRole('dialog') with timeout 5000ms
+  - waiting for locator('[data-fixture-pane]').first().getByRole('dialog')
+
+ ❯ captureRawStack node_modules/.pnpm/playwright-core@1.63.0/node_modules/playwright-core/lib/coreBundle.js:8588:17
+ ❯ callMatcherAsStep node_modules/.pnpm/playwright@1.63.0/node_modules/playwright/lib/matchers/expect.js:13310:57
+ ❯ Object.toBeVisible node_modules/.pnpm/playwright@1.63.0/node_modules/playwright/lib/matchers/expect.js:13302:23
+ ❯ tests/contracts/rich-table-view-overlay.test.ts:27:368
+
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/1]⎯
+
+
+ Test Files  1 failed (1)
+      Tests  1 failed | 2 skipped (3)
+   Start at  14:12:52
+   Duration  8.00s (tests 91%, import 7%, transform 1%)
+
+[ELIFECYCLE] Test failed. See above for more details.

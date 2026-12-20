@@ -1,0 +1,22 @@
+$ node --require ./scripts/windows-user-info-shim.cjs --import tsx ./node_modules/@cucumber/cucumber/bin/cucumber.js --config cucumber.mjs --tags @rich-tables-stage-2 --name RTS207 --format json:openspec/changes/add-rich-block-tables-stage-2/evidence/render-repair-bdd-red.json
+(!) Your Vite config uses features that are unsupported by `configLoader: 'native'`, which is planned to become the default in a future major version of Vite:
+  - import "./scripts/editor-host" without a file extension (../../vite.config.ts:3:28). Add the file extension
+Set `VITE_CONFIG_NATIVE_IGNORE_WARNING=true` to suppress this warning.
+(node:40684) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+(Use `node --trace-warnings ...` to show where the warning was created)
+
+Failed scenarios:
+  1) RTS207 Undo before and after acknowledgement # tests\bdd\features\rich-block-tables-stage-2.feature:35
+       Given RTS: typing precedes an effective sort # tests\bdd\steps\rich-block-tables-stage-2.steps.ts:8
+           Error: Command failed: E:\Program Files\nodejs\node.exe --require ./scripts/windows-user-info-shim.cjs ./node_modules/vitest/vitest.mjs run tests/contracts/rich-block-table-views.test.ts --testNamePattern \bRTS207\b --maxWorkers=1 --reporter=json --outputFile=.tmp/rich-block-tables-stage-2-bdd-29824/RTS207-boundary.json
+               at genericNodeError (node:internal/errors:985:15)
+               at wrappedFn (node:internal/errors:539:14)
+               at checkExecSyncError (node:child_process:925:11)
+               at execFileSync (node:child_process:961:15)
+               at ParityWorld.<anonymous> (E:\dev\codex\tessera_2\tests\bdd\steps\rich-block-tables-stage-2.steps.ts:15:72)
+
+8 hooks (8 passed)
+1 scenario (1 failed)
+5 steps (1 passed, 3 skipped, 1 failed)
+0m 9.768s (0m 9.720s executing your code)
+[ELIFECYCLE] Command failed with exit code 1.

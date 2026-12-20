@@ -1,0 +1,5 @@
+# Pointer hit area repair
+
+The initial Chromium, BDD, Electron, parity and full verify acceptance passed on keyboard-driven disclosure. A later direct click at the painted icon center reproduced a real reading defect: the decoration is positioned in the section's outer left padding while the native summary's own clickable box begins at the text edge. The click enters the editor instead of toggling the section. The new permanent pixel-coordinate click probe fails before the repair; existing keyboard and pixel assertions remain.
+
+The proposed repair is two CSS declarations on the native summary: a negative left margin equal to the gutter plus matching left padding. This extends the native hit area under the existing icon while retaining title text origin, width and typography. Keep the glyph non-interactive and preserve the native summary action. The repair stays within the exact approved CSS source. A fresh repair PRE and the actual gate precede the two declarations. Preserve original acceptance logs and retest the final state.

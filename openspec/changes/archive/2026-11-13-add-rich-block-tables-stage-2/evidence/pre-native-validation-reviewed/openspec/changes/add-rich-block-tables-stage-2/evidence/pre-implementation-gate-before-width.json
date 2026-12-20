@@ -1,0 +1,55 @@
+{
+  "gateStatus": "PASS",
+  "reviewType": "PRE_IMPLEMENTATION",
+  "changeName": "add-rich-block-tables-stage-2",
+  "phase": "07",
+  "reviewerContext": "fresh-read-only",
+  "reviewerModel": "GPT-6 Astra (actual selected model gpt-6-astra; hidden serving variant and numeric tier unavailable)",
+  "implementationModel": "GPT-6 (Codex, frontier model family; exact serving variant unavailable)",
+  "reviewSession": "/root/stage2_pre_review",
+  "reviewedArtifacts": {
+    "openspec/changes/add-rich-block-tables-stage-2/evidence/pre-manifest.json": "fd23036def3705dc725663dc0b67d3cdababce9b08763467d248e6a03feb4d44"
+  },
+  "preconditions": [
+    "Independent fresh read-only review; no files written, tests or gates executed, application mutations performed, or review delegated.",
+    "Reviewed AGENTS.md, roadmap, phase-quality and model policies, upstream baseline, current PLANNING control, separate approved handoff, complete proposal/design/tasks/deltas/BDD/traceability, relevant main specifications and existing source integration points.",
+    "HEAD and frozen baseline remain 14bb4077f89d4c43be28e6ad2ed57914a8799fed; upstream remains be800f171172c259d4dd942346e4d247a0783738.",
+    "Current control exactly matches the independently approved proposed PLANNING control. Archive and next-phase authorization remain false.",
+    "Only task 1.1 is completed; implementation and active stage2 tests have not started."
+  ],
+  "verification": {
+    "preManifestArtifactsIndependentlyHashed": 45,
+    "preSnapshotsIndependentlyComparedWithCurrentInputs": 45,
+    "originalHandoffManifestEntriesIndependentlyHashed": 5,
+    "originalHandoffSnapshotsIndependentlyHashed": 39,
+    "inheritedPathsIndependentlyCheckedForExistenceAndHash": 11480,
+    "unownedInheritedPathsPreserved": 11452,
+    "unexpectedNewUnownedPaths": [],
+    "newImplementationFilesAlreadyPresent": [],
+    "transitiveManifestAttestation": "Every one of the 45 immutable PRE input copies matches its recorded SHA-256 and current source bytes. All five original handoff manifest entries and all 39 historical snapshots retain their original fingerprints. The only current-versus-historical input and inherited-inventory differences are the approved control activation and task 1.1 completion. The documented historical archive-checker limitation does not authorize editing its bytes or substituting it for the active phase gate.",
+    "scope": "28 implementation entries: exactly 16 production paths and 12 test/fixture entries. The inherited control tail is accounting only. No worker, client, RPC, schema, dependency or private-package production import change is authorized.",
+    "coverage": "All 11 requirements, 33 unique new RTS scenarios, 33 blueprint scenarios, traceability entries and 26 tasks were assessed. RBT09–RBT12 are retained verbatim. All P0/P1/P2 features remain mandatory.",
+    "feasibility": [
+      "Saved sorting can use existing whole-row ProseMirror transformations, tableEditMeta/closeHistory boundaries, predecessor flush and semantic save queue. No-op validation precedes flush; stale/rejected saves retain complete drafts.",
+      "Pure permutation/visibility helpers and local presentation state preserve graph-worker authority. Exact maps, acknowledged-baseline SHA-256, generation checks and fail-open replacement handling avoid introducing durable row/column identifiers.",
+      "Existing logical cell addressing, reader rendering, table NodeView and clipboard entry points are inside the approved scope. They support the planned visibility decorations, focus/navigation guards, hidden-range rejection and explicit complete-versus-visible copy distinction without replacing canonical document nodes.",
+      "IME keep-visible behavior, explicit-hide focus transfer, resize cancellation, final-visible-cell navigation and existing paragraph-boundary intentions are specified coherently.",
+      "Single-semantic-DOM sticky headers and local overflow are feasible within the scoped NodeView/CSS changes. Their geometry, focus and performance remain runtime acceptance obligations, not claims established by this PRE.",
+      "Candidate-only table UI evidence is distinguished from required pinned native graph differential evidence; native unavailability remains a blocker."
+    ],
+    "reviewCommandLimitations": "One auxiliary read-only audit initially encountered the Windows default text encoding and long-path reporting limitations. It was rerun successfully using explicit UTF-8 and git core.longpaths=true. No production edit or required test/gate failure was involved."
+  },
+  "findings": [],
+  "postconditions": [
+    "Persist this PRE PASS unchanged and obtain an actual successful pnpm phase:pre before production or active-test implementation.",
+    "Implement the complete approved scope using executable BDD, smallest failing tests, minimal production changes and focused verification. This report is planning approval, not implementation acceptance.",
+    "Freeze performance fixtures and measurement methods before related production work; retain budgets, seeds, raw samples and previous failure evidence.",
+    "Enforce hidden-range guards before clipboard publication or mutation, protect IME and focus, and verify local/saved Undo including late acknowledgements and two pending Undo cases.",
+    "Run all required focused, property, BDD, real browser/Electron, stage1 regression, native parity, verify and strict OpenSpec checks. No skipped oracle or candidate-only result may be relabelled as upstream PASS.",
+    "Any additional path requirement, contradictory executable behavior, required failure or public-contract ambiguity stops progression for the applicable planning repair and fresh review.",
+    "Require fresh independent POST and actual machine POST before reviewed sync/archive. Preserve prior archives and unowned inherited bytes.",
+    "ARCHIVE_ALLOWED and NEXT_PHASE_ALLOWED remain false; this PRE does not authorize archive or another phase."
+  ],
+  "archiveAllowed": false,
+  "nextPhaseAllowed": false
+}

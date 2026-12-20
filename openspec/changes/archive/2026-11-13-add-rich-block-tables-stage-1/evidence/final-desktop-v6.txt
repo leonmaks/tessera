@@ -1,0 +1,11 @@
+$ node --require ./scripts/windows-user-info-shim.cjs ./node_modules/@playwright/test/cli.js test --config playwright.electron.config.ts tests/desktop/rich-block-tables.spec.ts --output=openspec/changes/add-rich-block-tables-stage-1/evidence/final-desktop-v6-traces
+
+Running 3 tests using 1 worker
+
+(node:26108) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+(Use `node --trace-warnings ...` to show where the warning was created)
+  ok 1 tests\desktop\rich-block-tables.spec.ts:9:49 › RBT18 RBT19 RBT20 RBT23 desktop page pending close restart empty table and stale recovery (5.1s)
+  ok 2 tests\desktop\rich-block-tables.spec.ts:9:49 › RBT18 RBT19 RBT20 RBT23 desktop journal pending close restart empty table and stale recovery (4.7s)
+  ok 3 tests\desktop\rich-block-tables.spec.ts:9:49 › RBT18 RBT19 RBT20 RBT23 desktop event pending close restart empty table and stale recovery (5.2s)
+
+  3 passed (16.5s)

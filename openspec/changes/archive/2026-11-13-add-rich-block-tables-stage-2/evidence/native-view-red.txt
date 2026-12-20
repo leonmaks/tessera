@@ -1,0 +1,27 @@
+$ node --require ./scripts/windows-user-info-shim.cjs ./node_modules/vitest/vitest.mjs run tests/contracts/rich-block-table-views.test.ts
+
+ RUN  v5.0.4 E:/dev/codex/tessera_2
+
+ ❯ tests/contracts/rich-block-table-views.test.ts (0 test)
+
+⎯⎯⎯⎯⎯⎯ Failed Suites 1 ⎯⎯⎯⎯⎯⎯⎯
+
+ FAIL  tests/contracts/rich-block-table-views.test.ts [ tests/contracts/rich-block-table-views.test.ts ]
+Error: Cannot find module '../../packages/editor-ui/src/rich-table-view-extension.js' imported from E:/dev/codex/tessera_2/tests/contracts/rich-block-table-views.test.ts
+ ❯ tests/contracts/rich-block-table-views.test.ts:9:1
+      7| import {canonicalDocumentToEditor} from '../../packages/editor-ui/src/…
+      8| import {tableCellPosition} from '../../packages/editor-ui/src/rich-tab…
+      9| import {createRichTableViewPlugin,sortRichTableCommand} from '../../pa…
+       | ^
+     10| type State=RichEditorInstance['state'];
+     11| const require=createRequire(resolve('packages/editor-ui/package.json')…
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/1]⎯
+
+
+ Test Files  1 failed (1)
+      Tests  no tests
+   Start at  06:17:00
+   Duration  774ms (worker 96%, environment 4%)
+
+[ELIFECYCLE] Test failed. See above for more details.

@@ -1,0 +1,95 @@
+[
+  {
+    "description": "",
+    "elements": [
+      {
+        "description": "",
+        "id": "saved-table-sorting-and-personal-table-views;rts207-undo-before-and-after-acknowledgement",
+        "keyword": "Scenario",
+        "line": 35,
+        "name": "RTS207 Undo before and after acknowledgement",
+        "steps": [
+          {
+            "result": {
+              "status": "passed",
+              "duration": 830600
+            },
+            "keyword": "Before",
+            "hidden": true
+          },
+          {
+            "result": {
+              "status": "failed",
+              "duration": 9718520700,
+              "error_message": "Error: Command failed: E:\\Program Files\\nodejs\\node.exe --require ./scripts/windows-user-info-shim.cjs ./node_modules/vitest/vitest.mjs run tests/contracts/rich-block-table-views.test.ts --testNamePattern \\bRTS207\\b --maxWorkers=1 --reporter=json --outputFile=.tmp/rich-block-tables-stage-2-bdd-29824/RTS207-boundary.json\n    at genericNodeError (node:internal/errors:985:15)\n    at wrappedFn (node:internal/errors:539:14)\n    at checkExecSyncError (node:child_process:925:11)\n    at execFileSync (node:child_process:961:15)\n    at ParityWorld.<anonymous> (E:\\dev\\codex\\tessera_2\\tests\\bdd\\steps\\rich-block-tables-stage-2.steps.ts:15:72)"
+            },
+            "arguments": [],
+            "keyword": "Given ",
+            "line": 36,
+            "name": "RTS: typing precedes an effective sort",
+            "match": {
+              "location": "tests\\bdd\\steps\\rich-block-tables-stage-2.steps.ts:8"
+            }
+          },
+          {
+            "result": {
+              "status": "skipped",
+              "duration": 0
+            },
+            "arguments": [],
+            "keyword": "When ",
+            "line": 37,
+            "name": "RTS: the sort is undone locally or after saved acknowledgement",
+            "match": {
+              "location": "tests\\bdd\\steps\\rich-block-tables-stage-2.steps.ts:8"
+            }
+          },
+          {
+            "result": {
+              "status": "skipped",
+              "duration": 0
+            },
+            "arguments": [],
+            "keyword": "Then ",
+            "line": 38,
+            "name": "RTS: one Undo SHALL restore the prior row order and keep preceding typing without duplicate publication",
+            "match": {
+              "location": "tests\\bdd\\steps\\rich-block-tables-stage-2.steps.ts:8"
+            }
+          },
+          {
+            "result": {
+              "status": "skipped",
+              "duration": 0
+            },
+            "arguments": [],
+            "keyword": "And ",
+            "line": 39,
+            "name": "RTS: boundary capture SHALL finish synchronously and preserve capture failures before native publication",
+            "match": {
+              "location": "tests\\bdd\\steps\\rich-block-tables-stage-2.steps.ts:8"
+            }
+          }
+        ],
+        "tags": [
+          {
+            "name": "@rich-tables-stage-2",
+            "line": 2
+          }
+        ],
+        "type": "scenario"
+      }
+    ],
+    "id": "saved-table-sorting-and-personal-table-views",
+    "line": 3,
+    "keyword": "Feature",
+    "name": "Saved table sorting and personal table views",
+    "tags": [
+      {
+        "name": "@rich-tables-stage-2",
+        "line": 2
+      }
+    ],
+    "uri": "tests\\bdd\\features\\rich-block-tables-stage-2.feature"
+  }
+]

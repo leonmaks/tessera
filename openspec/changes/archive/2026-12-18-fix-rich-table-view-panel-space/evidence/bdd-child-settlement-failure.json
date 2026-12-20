@@ -1,0 +1,158 @@
+{
+  "config": {
+    "argv": [
+      "E:\\Program Files\\nodejs\\node.exe",
+      "E:\\dev\\codex\\tessera_2\\node_modules\\@playwright\\test\\cli.js",
+      "test",
+      "tests/e2e/rich-block-tables.spec.ts",
+      "--grep",
+      "Emptying a block with children keeps the block$",
+      "--max-failures=1",
+      "--retries=0",
+      "--output=.tmp/rich-block-tables-stage-1-bdd-45040-D4CXtV/artifacts-settlement-regression-65f7f8b192b6",
+      "--reporter=json"
+    ],
+    "configFile": "E:\\dev\\codex\\tessera_2\\playwright.config.ts",
+    "rootDir": "E:/dev/codex/tessera_2/tests/e2e",
+    "failOnFlakyTests": false,
+    "forbidOnly": false,
+    "fullyParallel": false,
+    "globalSetup": "E:\\dev\\codex\\tessera_2\\tests\\e2e\\global-setup.ts",
+    "globalTeardown": null,
+    "globalTimeout": 0,
+    "grep": {},
+    "grepInvert": null,
+    "maxFailures": 1,
+    "metadata": {
+      "actualWorkers": 1
+    },
+    "preserveOutput": "always",
+    "projects": [
+      {
+        "outputDir": "E:/dev/codex/tessera_2/.tmp/rich-block-tables-stage-1-bdd-45040-D4CXtV/artifacts-settlement-regression-65f7f8b192b6",
+        "repeatEach": 1,
+        "retries": 0,
+        "metadata": {
+          "actualWorkers": 1
+        },
+        "id": "",
+        "name": "",
+        "testDir": "E:/dev/codex/tessera_2/tests/e2e",
+        "testIgnore": [],
+        "testMatch": [
+          "**/*.@(spec|test).?(c|m)[jt]s?(x)"
+        ],
+        "timeout": 30000
+      }
+    ],
+    "quiet": false,
+    "reporter": [
+      [
+        "json"
+      ]
+    ],
+    "reportSlowTests": {
+      "max": 5,
+      "threshold": 300000
+    },
+    "shard": null,
+    "tags": [],
+    "updateSnapshots": "missing",
+    "updateSourceMethod": "patch",
+    "version": "1.63.0",
+    "workers": 1,
+    "webServer": null
+  },
+  "suites": [
+    {
+      "title": "rich-block-tables.spec.ts",
+      "file": "rich-block-tables.spec.ts",
+      "column": 0,
+      "line": 0,
+      "specs": [
+        {
+          "title": "Emptying a block with children keeps the block",
+          "ok": false,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 30000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "",
+              "projectName": "",
+              "results": [
+                {
+                  "workerIndex": 0,
+                  "parallelIndex": 0,
+                  "status": "failed",
+                  "duration": 34603,
+                  "error": {
+                    "message": "Error: Timeout 5000ms exceeded while waiting on the predicate",
+                    "stack": "Error: Timeout 5000ms exceeded while waiting on the predicate\n    at E:\\dev\\codex\\tessera_2\\tests\\e2e\\rich-block-tables.spec.ts:237:79",
+                    "location": {
+                      "file": "E:\\dev\\codex\\tessera_2\\tests\\e2e\\rich-block-tables.spec.ts",
+                      "column": 79,
+                      "line": 237
+                    },
+                    "snippet": "  235 |  if(name.startsWith('Autosave')){await awaitSaved(page);expect((await d.snapshot()).blocks.some(b=>b.uuid===id)).toBe(true);await expect(editor).toBeVisible();return;}\n  236 |  if(other){await page.locator(`[data-testid=block-row][data-uuid=\"${next}\"] .rich-readonly`).click();}else await editor.press(name.startsWith('Escape')?'Escape':'Control+Enter');\n> 237 |  await expect.poll(async()=>(await d.snapshot()).blocks.some(b=>b.uuid===id)).toBe(children);\n      |                                                                               ^\n  238 |  const saved=await d.snapshot();if(child)expect(saved.blocks.find(b=>b.uuid===child)).toEqual(original.blocks.find(b=>b.uuid===child));if(untouched){const retained=saved.blocks.find(b=>b.uuid===next)!,previous=original.blocks.find(b=>b.uuid===next)!;expect([retained.uuid,retained.parent,retained.page,retained.document]).toEqual([previous.uuid,previous.parent,previous.page,previous.document]);}\n  239 |  if(!children){await groupedControl(page,'button',{name:'↶ Отменить',exact:true}).click();await expect.poll(async()=>(await d.snapshot()).blocks.some(b=>b.uuid===id)).toBe(true);const restored=(await d.snapshot()).blocks.find(b=>b.uuid===id)!;expect([restored.uuid,restored.parent,restored.order]).toEqual([id,root,original.blocks.find(b=>b.uuid===id)!.order]);}\n  240 | });"
+                  },
+                  "errors": [
+                    {
+                      "location": {
+                        "file": "E:\\dev\\codex\\tessera_2\\tests\\e2e\\rich-block-tables.spec.ts",
+                        "column": 79,
+                        "line": 237
+                      },
+                      "message": "Error: Timeout 5000ms exceeded while waiting on the predicate\n\n  235 |  if(name.startsWith('Autosave')){await awaitSaved(page);expect((await d.snapshot()).blocks.some(b=>b.uuid===id)).toBe(true);await expect(editor).toBeVisible();return;}\n  236 |  if(other){await page.locator(`[data-testid=block-row][data-uuid=\"${next}\"] .rich-readonly`).click();}else await editor.press(name.startsWith('Escape')?'Escape':'Control+Enter');\n> 237 |  await expect.poll(async()=>(await d.snapshot()).blocks.some(b=>b.uuid===id)).toBe(children);\n      |                                                                               ^\n  238 |  const saved=await d.snapshot();if(child)expect(saved.blocks.find(b=>b.uuid===child)).toEqual(original.blocks.find(b=>b.uuid===child));if(untouched){const retained=saved.blocks.find(b=>b.uuid===next)!,previous=original.blocks.find(b=>b.uuid===next)!;expect([retained.uuid,retained.parent,retained.page,retained.document]).toEqual([previous.uuid,previous.parent,previous.page,previous.document]);}\n  239 |  if(!children){await groupedControl(page,'button',{name:'↶ Отменить',exact:true}).click();await expect.poll(async()=>(await d.snapshot()).blocks.some(b=>b.uuid===id)).toBe(true);const restored=(await d.snapshot()).blocks.find(b=>b.uuid===id)!;expect([restored.uuid,restored.parent,restored.order]).toEqual([id,root,original.blocks.find(b=>b.uuid===id)!.order]);}\n  240 | });\n    at E:\\dev\\codex\\tessera_2\\tests\\e2e\\rich-block-tables.spec.ts:237:79"
+                    }
+                  ],
+                  "stdout": [],
+                  "stderr": [],
+                  "retry": 0,
+                  "startTime": "2026-12-17T23:17:10.145Z",
+                  "annotations": [],
+                  "attachments": [
+                    {
+                      "name": "error-context",
+                      "contentType": "text/markdown",
+                      "path": "E:\\dev\\codex\\tessera_2\\.tmp\\rich-block-tables-stage-1-bdd-45040-D4CXtV\\artifacts-settlement-regression-65f7f8b192b6\\rich-block-tables-Emptying-8a297-th-children-keeps-the-block\\error-context.md"
+                    },
+                    {
+                      "name": "trace",
+                      "contentType": "application/zip",
+                      "path": "E:\\dev\\codex\\tessera_2\\.tmp\\rich-block-tables-stage-1-bdd-45040-D4CXtV\\artifacts-settlement-regression-65f7f8b192b6\\rich-block-tables-Emptying-8a297-th-children-keeps-the-block\\trace.zip"
+                    }
+                  ],
+                  "errorLocation": {
+                    "file": "E:\\dev\\codex\\tessera_2\\tests\\e2e\\rich-block-tables.spec.ts",
+                    "column": 79,
+                    "line": 237
+                  }
+                }
+              ],
+              "status": "unexpected"
+            }
+          ],
+          "id": "5c073e01528666e61326-54eff7c33f827a7a1afd",
+          "file": "rich-block-tables.spec.ts",
+          "line": 1,
+          "column": 57
+        }
+      ]
+    }
+  ],
+  "errors": [
+    {
+      "message": "\u001b[31mTesting stopped early after 1 maximum allowed failures.\u001b[39m"
+    }
+  ],
+  "stats": {
+    "startTime": "2026-12-17T23:16:59.506Z",
+    "duration": 50737.515,
+    "expected": 0,
+    "skipped": 0,
+    "unexpected": 1,
+    "flaky": 0
+  }
+}

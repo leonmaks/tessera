@@ -1,0 +1,14 @@
+$ node --require ./scripts/windows-user-info-shim.cjs ./node_modules/@playwright/test/cli.js test tests/e2e/rich-table-view-overlay.spec.ts --grep 'TVP0[1-3]' --workers=1 --retries=0 --max-failures=1 --output=openspec/changes/relocate-rich-table-view-controls/evidence/focused-overlay-r4-artifacts
+(!) Your Vite config uses features that are unsupported by `configLoader: 'native'`, which is planned to become the default in a future major version of Vite:
+  - import "./scripts/editor-host" without a file extension (../../vite.config.ts:3:28). Add the file extension
+Set `VITE_CONFIG_NATIVE_IGNORE_WARNING=true` to suppress this warning.
+
+Running 3 tests using 1 worker
+
+(node:26280) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+(Use `node --trace-warnings ...` to show where the warning was created)
+  ok 1 tests\e2e\rich-table-view-overlay.spec.ts:1:68 › TVP01 reveal at the selected table without hover mutation (2.6s)
+  ok 2 tests\e2e\rich-table-view-overlay.spec.ts:1:68 › TVP02 keyboard invocation preserves table navigation (1.7s)
+  ok 3 tests\e2e\rich-table-view-overlay.spec.ts:1:68 › TVP03 opening leaves document rectangles unchanged (2.0s)
+
+  3 passed (8.3s)

@@ -1,0 +1,16 @@
+$ node --require ./scripts/windows-user-info-shim.cjs --import tsx ./node_modules/@cucumber/cucumber/bin/cucumber.js --config cucumber.mjs --tags @rich-section-insertion --name 'An open menu uses'
+01:12:35 [vite] (client) Re-optimizing dependencies because vite config has changed
+
+Failed scenarios:
+  1) RES19-01 An open menu uses the latest eligible caret # tests\bdd\features\rich-section-insertion.feature:27
+       Then insertion splits at the latest caret, not the original position # tests\bdd\steps\rich-section-insertion.steps.ts:12
+           Error: function timed out, ensure the promise resolves within 5000 milliseconds
+               at Timeout.<anonymous> (E:\dev\codex\tessera_2\node_modules\.pnpm\@cucumber+cucumber@13.3.0\node_modules\@cucumber\cucumber\src\time.ts:50:14)
+               at listOnTimeout (node:internal/timers:605:17)
+               at process.processTimers (node:internal/timers:541:7)
+
+6 hooks (6 passed)
+1 scenario (1 failed)
+4 steps (3 passed, 1 failed)
+0m 7.692s (0m 7.640s executing your code)
+[ELIFECYCLE] Command failed with exit code 1.

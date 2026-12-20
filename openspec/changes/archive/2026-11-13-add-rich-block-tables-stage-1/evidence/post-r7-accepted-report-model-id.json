@@ -1,0 +1,57 @@
+{
+  "gateStatus": "PASS",
+  "changeName": "add-rich-block-tables-stage-1",
+  "phase": "07",
+  "reviewerContext": "fresh-read-only",
+  "reviewerModel": "GPT-6 (Codex family; exact serving variant and numeric tier unavailable)",
+  "implementationModel": "GPT-6 (Codex, frontier model family; exact serving variant unavailable)",
+  "reviewSession": "/root/tables_post_review_r7",
+  "reviewedArtifacts": {
+    "openspec/changes/add-rich-block-tables-stage-1/evidence/post-manifest.json": "693282fe642de1cd9311c7c0ee8b8137a625964f044f89307e9eaa22a62d26c7"
+  },
+  "preconditions": [
+    "Performed a distinct fresh read-only review; made no file, graph, browser or application mutations and invoked no tests or gates.",
+    "Read repository contracts, roadmap, phase/model policy, pinned upstream baseline, active control scope, handoff/PRE, supplemental PRE, proposal, design, tasks, delta specifications and BDD.",
+    "Completed the entire frozen production/test source review before clearing serial final acceptance; covered all 11 requirements and 43 scenarios.",
+    "Verified all 233 post-manifest input fingerprints, all 56 immutable snapshots and equality with their current source files, including all 39 frozen implementation files.",
+    "Verified original PRE 47 fingerprints and 27 transitive pre-snapshots, all six preserved FAIL verdicts and their 68 failed-input snapshots.",
+    "Verified all 3719 unowned inherited entries unchanged and the three original rich-table tests preserved verbatim as the file prefix.",
+    "Verified 31 of 33 tasks complete; only ordered lifecycle tasks 10.2 and 10.3 remain."
+  ],
+  "verification": [
+    {"command": "pnpm verify", "status": "PASS", "evidence": "final-verify-v12.txt", "result": "206 files / 907 tests passed; required checks and typecheck passed"},
+    {"command": "pnpm test:parity", "status": "PASS", "evidence": "final-parity-v8.txt", "result": "28 files / 48 tests passed"},
+    {"command": "pnpm build:desktop", "status": "PASS", "evidence": "final-desktop-build-v10.txt"},
+    {"command": "pnpm test:desktop tests/desktop/rich-block-tables.spec.ts", "status": "PASS", "evidence": "final-desktop-v10.txt", "result": "3 isolated Electron lifecycle cases passed"},
+    {"command": "pnpm test:e2e tests/e2e/rich-block-tables.spec.ts --retries=0 --reporter=json", "status": "PASS", "evidence": "final-browser-v12.json", "result": "89 passed; zero skipped, unexpected or flaky results; all results passed on attempt zero"},
+    {"command": "pnpm test:bdd --tags @rich-tables-stage-1", "status": "PASS", "evidence": "final-bdd-v11.txt", "result": "43 scenarios / 175 steps / 8 hooks passed; independently checked 43 child reports containing 114 selected passing tests. Eight unselected Vitest tests were excluded by name filtering and are not represented as executed passes."},
+    {"command": "pnpm test:e2e tests/e2e/editor-menu.spec.ts tests/e2e/rich-typography.spec.ts tests/e2e/rich-editor-section.spec.ts tests/e2e/block-structure-keys.spec.ts", "status": "PASS", "evidence": "retained-editor-regressions-v8.json", "result": "108 passed; zero skipped, unexpected or flaky results; all results passed on attempt zero"},
+    {"command": "pnpm exec openspec validate add-rich-block-tables-stage-1 --strict", "status": "PASS", "evidence": "final-change-validation.txt"},
+    {"command": "pnpm exec openspec validate --all --strict", "status": "PASS", "evidence": "final-all-validation.txt", "result": "29 items passed; zero failed"},
+    {"command": "pnpm check:phase-gate", "status": "PASS", "evidence": "final-machine-audit.txt", "result": "GATE_STATUS: PASS; audit only, preceding the actual POST transition"}
+  ],
+  "performance": {
+    "status": "PASS", "samples": 100, "warmup": 20, "input": "native-keydown", "mountMs": 1201,
+    "recomputedP95Ms": 59.400000005960464, "pasteMs": 255.90000000596046,
+    "budgetsMs": {"mount": 1500, "p95": 100, "paste": 1000},
+    "qualification": "Recomputed p95 from every retained sample; confirmed unchanged fixture and budgets and byte equality with the final browser result's actual performance attachment."
+  },
+  "openSpecVerify": "PASS",
+  "machineGate": "PASS",
+  "machineGateQualification": "The completed machine audit passed. Actual pnpm phase:post remains the next required transition after this independent report is persisted; it has not been represented as already executed.",
+  "parity": "PASS",
+  "parityQualification": "Pinned upstream graph projected-content, identity, tree/order and Undo differential execution is distinct from candidate-only rich-table editing, clipboard, layout and performance evidence. Native rich-table UI equivalence is not claimed.",
+  "findings": [],
+  "postconditions": [
+    "No actionable implementation or evidence blockers remain in this completed independent review.",
+    "Every transitive reviewed input fingerprint and current implementation equality was independently verified; prior failed verdicts and regression evidence remain preserved.",
+    "Table settlement, opaque preservation, native geometry guards, history isolation, projection validation, exact paragraph exits, creation endpoint behavior and action-specific unavailable explanations satisfy the reviewed contracts.",
+    "Both exact main-spec merge previews match their fingerprints; current main specs remain original. The previews preserve titles, Purpose, unrelated requirement text and prior scenario names, applying ten editor changes and one import-export addition.",
+    "Authorize persisting this report and then executing actual pnpm phase:post. Failure of that transition is a hard stop.",
+    "Only after actual machine POST PASS authorize the reviewed ordered closeout: task 10.2 update, exact reviewed spec synchronization and validation, guarded same-workspace archive move, byte-preserving historical evidence relocation, task 10.3 update, locked HANDOFF_REQUIRED control, integrity checks and a fresh read-only archive review.",
+    "Any production/test drift invalidates this acceptance and requires renewed applicable checks and independent review.",
+    "NEXT_PHASE_ALLOWED remains false; this report does not authorize starting another phase."
+  ],
+  "archiveAllowed": true,
+  "archiveQualification": "Conditional eligibility for the explicitly reviewed closeout sequence after actual machine POST PASS. Archive and final archive review are not yet completed."
+}

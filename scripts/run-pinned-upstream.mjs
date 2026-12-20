@@ -1,6 +1,6 @@
 import { execFileSync, spawnSync } from "node:child_process";
 import { existsSync, readFileSync } from "node:fs";
-import { resolve } from "node:path";
+import { resolve, delimiter } from "node:path";
 
 const baseline = JSON.parse(readFileSync(resolve("upstream/baseline.json"), "utf8"));
 if (baseline.status !== "PINNED" || !/^[a-f0-9]{40}$/.test(baseline.commit ?? "")) {
@@ -18,10 +18,23 @@ if (command.length === 0) {
   console.log("Pass an upstream command after --, for example: pnpm --dir deps/outliner test");
   process.exit(0);
 }
-const [file, ...args] = command;
+const [requestedFile, ...requestedArgs] = command;
+let file = requestedFile, args = requestedArgs, cwd = checkout, env = process.env;
+// Execute the installed native oracle shim in its own dependency context.
+// Package-manager bootstrap is not part of the pinned oracle operation.
+if (file === "pnpm" && args[0] === "--dir" && args[1] === "deps/outliner" &&
+    args[2] === "exec" && args[3] === "nbb-logseq") {
+  cwd = resolve(checkout, "deps/outliner");
+  const bin = resolve(cwd, "node_modules/.bin");
+  const name = process.platform === "win32" ? "nbb-logseq.cmd" : "nbb-logseq";
+  if (!existsSync(resolve(bin, name))) throw new Error("PINNED_NATIVE_ORACLE_SHIM_MISSING");
+  file = process.platform === "win32" ? name : resolve(bin, name);
+  args = requestedArgs.slice(4);
+  env = {...process.env, PATH: [bin, resolve(checkout, "node_modules/.bin"), process.env.PATH ?? ""].join(delimiter)};
+}
 const executable = process.platform === "win32" && file === "pnpm" ? "pnpm.cmd" : file;
 const result = process.platform === "win32" && executable.endsWith(".cmd")
-  ? spawnSync(process.env.ComSpec ?? "cmd.exe", ["/d", "/s", "/c", executable, ...args], { cwd: checkout, stdio: "inherit", shell: false })
-  : spawnSync(executable, args, { cwd: checkout, stdio: "inherit", shell: false });
+  ? spawnSync(process.env.ComSpec ?? "cmd.exe", ["/d", "/s", "/c", executable, ...args], { cwd, env, stdio: "inherit", shell: false })
+  : spawnSync(executable, args, { cwd, env, stdio: "inherit", shell: false });
 if (result.error) throw result.error;
 process.exitCode = result.status ?? 1;

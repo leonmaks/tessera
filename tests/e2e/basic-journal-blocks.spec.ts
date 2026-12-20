@@ -22,9 +22,9 @@ const edge=(page:Page,id:string)=>row(page,id).getByRole('button',{name:'Изм�
 const multi=()=>doc(p('Первая строка'),p('Вторая строка'),p('Последняя строка'));
 
 async function descendantCenter(page:Page,id:string) {
- return row(page,id).locator('.basic-descendants > summary').evaluate(el=>{
+ return row(page,id).locator('.journal-bullet').evaluate(el=>{
   const box=el.getBoundingClientRect(),scale=box.width/(el as HTMLElement).offsetWidth;
-  return box.x+parseFloat(getComputedStyle(el,'::before').width)*scale/2;
+  return box.x+box.width/2;
  });
 }
 async function descendantGuideAxis(page:Page,child:string,level:number) {
@@ -44,11 +44,11 @@ test('descendant triangle center follows its own guide at every depth in reading
    const axis=await descendantGuideAxis(page,nested,level);
    for(const editing of [false,true]) {
     if(editing){await surface(page,parent).click({position:{x:35,y:12}});await expect(surface(page,parent)).toHaveAttribute('contenteditable','true');await surface(page,parent).evaluate(el=>Reflect.set(window,'__guideEditor',el));await surface(page,parent).press('Control+Shift+P');await expect(row(page,parent).getByRole('toolbar')).toBeVisible();}
-    const dates=await footer.locator('.basic-block-timestamps').textContent();
+    await expect(footer).toHaveCount(0);
     expect(await descendantCenter(page,parent)).toBeCloseTo(axis,0);
     await marker.press('Space');await expect(row(page,nested)).toHaveCount(0);await expect(marker).toHaveAttribute('aria-expanded','false');expect(await descendantCenter(page,parent)).toBeCloseTo(axis,0);
     await marker.press('Enter');await expect(row(page,nested)).toBeVisible();await expect(marker).toHaveAttribute('aria-expanded','true');expect(await descendantCenter(page,parent)).toBeCloseTo(await descendantGuideAxis(page,nested,level),0);
-    expect(await footer.locator('.basic-block-timestamps').textContent()).toBe(dates);await expect(footer).toHaveCSS('height','20px');
+    await expect(row(page,parent).locator('.basic-block-timestamps')).toHaveCount(0);
     if(editing){expect(await surface(page,parent).evaluate(el=>Reflect.get(window,'__guideEditor')===el)).toBe(true);await surface(page,parent).press('Control+Shift+P');await surface(page,parent).press('Control+Enter');}
    }
    await dragEdge(page,parent,40);expect(await descendantCenter(page,parent)).toBeCloseTo(await descendantGuideAxis(page,nested,level),0);
@@ -83,21 +83,18 @@ test('OPFS timestamp projection persists authoritative block dates across replay
  expect(result.edited).toMatchObject({uuid:result.created.uuid,content:'After',createdAt:result.created.createdAt});expect(result.edited.updatedAt).toBeGreaterThanOrEqual(result.created.updatedAt!);
  expect(result.replayed).toEqual(result.observed);
  expect(result.reopened.pages).toEqual(result.observed.pages);expect(result.reopened.blocks).toEqual(result.observed.blocks);expect(result.reopened.revision).toBe(result.observed.revision);
- expect(result.observed.canUndo).toBe(true);expect(result.reopened.canUndo).toBe(false);expect(result.reopened.canRedo).toBe(false);
+ expect(result.observed.canUndo).toBe(true);expect(result.reopened.canUndo).toBe(true);expect(result.reopened.canRedo).toBe(false);
 });
 
 async function dragEdge(page:Page,id:string,distance:number) { await edge(page,id).scrollIntoViewIfNeeded(); const b=(await edge(page,id).boundingBox())!; await page.mouse.move(b.x+b.width/2,b.y+b.height/2); await page.mouse.down(); await page.mouse.move(b.x+b.width/2,b.y+b.height/2+distance,{steps:4}); await page.mouse.up(); }
 
-test('block control panel stays twenty pixels below text with real timestamps and descendant actions',async({page})=>{
+test('block control panel stays absent and single block heading shows real timestamps',async({page})=>{
  const [parent,long,mult,child]=await seed(page,[doc(p('Короткая')),doc(p('Длинная строка '.repeat(45))),multi(),doc(p('Лист'))]);
  await command(page,{kind:'block.move',uuids:[child!],target:parent!,placement:'inside'});await page.reload();
- const before=await snapshot(page),footer=(id:string)=>row(page,id).locator('.basic-block-controls');
+ const before=await snapshot(page),footer=(id:string)=>row(page,id).locator('.journal-gutter');
  const ruleColor=await row(page,child!).locator('.basic-level-guide').last().evaluate(el=>getComputedStyle(el).borderLeftColor);
- expect(ruleColor).toBe('rgb(228, 233, 222)');
- const footerColor=await page.locator('.document > .breadcrumb').evaluate(el=>getComputedStyle(el).color);
- expect(footerColor).toBe('rgb(124, 139, 113)');
- await page.mouse.move(0,0);
- await expect.poll(()=>edge(page,parent!).evaluate(el=>getComputedStyle(el,'::after').backgroundColor)).toBe(ruleColor);
+ expect(ruleColor).toBe('rgb(236, 234, 232)');
+
  const format=(value:number)=>{
   const parts=new Intl.DateTimeFormat('sv-SE',{year:'2-digit',month:'2-digit',day:'2-digit',hour:'2-digit',minute:'2-digit',hourCycle:'h23'}).formatToParts(new Date(value));
   const get=(type:string)=>parts.find(part=>part.type===type)!.value;
@@ -105,17 +102,18 @@ test('block control panel stays twenty pixels below text with real timestamps an
  };
  const check=async(id:string)=>{
   const block=(await snapshot(page)).snapshot.blocks.find(block=>block.uuid===id)!;
-  const f=footer(id);await expect(f).toHaveCount(1);await expect(f).toHaveCSS('height','20px');
-  const metadata=f.locator('.basic-block-timestamps');
-  for(const text of [metadata,...await metadata.locator('span,time').all()]) {
-   await expect(text).toHaveCSS('font-size','8px');await expect(text).toHaveCSS('color',footerColor);
-  }
-  if(await f.locator('.basic-descendants').count())expect(await f.locator('summary').evaluate(el=>getComputedStyle(el,'::before').backgroundColor)).toBe(footerColor);
+  await expect(row(page,id).locator('.basic-block-controls,.basic-block-timestamps')).toHaveCount(0);
+  if(await row(page,id).locator('[contenteditable=true]').count())return;
+  await row(page,id).locator('.journal-bullet').click();
+  const f=page.locator('.basic-block-timestamps');
+  await expect(f).toBeVisible();
+
   await expect(f).toContainText(`Создан: ${format(block.createdAt!)}`);await expect(f).toContainText(`Изменен: ${format(block.updatedAt!)}`);
   await expect(f.locator('time').first()).toHaveAttribute('datetime',new Date(block.createdAt!).toISOString());await expect(f.locator('time').last()).toHaveAttribute('datetime',new Date(block.updatedAt!).toISOString());
-  const fb=(await f.boundingBox())!,text=(await surface(page,id).boundingBox())!,wrap=(await view(page,id).boundingBox())!;
-  expect(fb.y).toBeCloseTo(text.y+text.height,0);expect(fb.x).toBeCloseTo(wrap.x,0);expect(fb.width).toBeCloseTo(wrap.width,0);expect(text.x).toBeCloseTo(wrap.x,0);
-  const labels=(await f.locator('.basic-block-timestamps').boundingBox())!;expect(fb.x+fb.width-labels.x-labels.width).toBeLessThanOrEqual(5);
+  expect((await f.boundingBox())!.y).toBeLessThan((await surface(page,id).boundingBox())!.y);
+  await page.getByRole('tab',{name:'2026-10-14',exact:true}).click();
+  await expect(f).toHaveCount(0);
+
  };
  for(const id of [parent!,long!,mult!,child!])await check(id);
  await expect(footer(parent!).locator('.basic-descendants')).toHaveCount(1);await expect(footer(child!).locator('.basic-descendants')).toHaveCount(0);
@@ -286,15 +284,15 @@ test('native descendant triangles, guides and uniform hover include leaves at ev
   const expectDirection=async(id:string,expanded:boolean)=>{
     await expect(marker(id)).toHaveAttribute('aria-expanded',String(expanded));
     await expect.poll(()=>marker(id).evaluate(el=>{
-      const style=getComputedStyle(el,'::before'), matrix=new DOMMatrixReadOnly(style.transform);
-      return {paint:style.content,width:style.width,height:style.height,vertical:Math.round(matrix.b)};
-    })).toEqual({paint:'""',width:'11px',height:'11px',vertical:expanded?-1:1});
+      const style=getComputedStyle(el.querySelector('svg')!), matrix=new DOMMatrixReadOnly(style.transform);
+      return {width:style.width,height:style.height,vertical:Math.round(matrix.b)};
+    })).toEqual({width:'16px',height:'16px',vertical:expanded?1:0});
     await expect(marker(id)).toHaveCSS('list-style-type','none');
   };
   await expect(page.locator('.basic-block-list .basic-tree-gutter,.basic-block-list .basic-block-handle')).toHaveCount(0);
   await expect(page.locator('.basic-block-list').getByRole('button',{name:'Выбрать блок',exact:true})).toHaveCount(0);
   for(const id of [parent!,child!]) {
-    const wrap=row(page,id).locator('.rich-block-wrap'), marker=wrap.locator(':scope > .basic-block-controls > .basic-descendants > summary');
+    const wrap=row(page,id).locator('.journal-gutter'), marker=wrap.locator('.basic-descendants > summary');
     await expect(marker).toHaveCount(1);
     const box=(await wrap.boundingBox())!, triangle=(await marker.boundingBox())!;
     expect(triangle.x).toBeGreaterThanOrEqual(box.x); expect(triangle.x+triangle.width).toBeLessThanOrEqual(box.x+box.width); expect(triangle.y).toBeGreaterThanOrEqual(box.y);
@@ -302,24 +300,24 @@ test('native descendant triangles, guides and uniform hover include leaves at ev
     await expectDirection(id,true);
   }
   const leafRow=(await row(page,leaf!).boundingBox())!, leafWrap=(await row(page,leaf!).locator('.rich-block-wrap').boundingBox())!;
-  expect(leafWrap.x).toBeCloseTo(leafRow.x+52,0); expect((await surface(page,leaf!).boundingBox())!.x).toBeCloseTo(leafWrap.x,0);
+  expect(leafWrap.x).toBeCloseTo(leafRow.x+62+38,0); expect((await surface(page,leaf!).boundingBox())!.x).toBeCloseTo(leafWrap.x,0);
   await expect(row(page,parent!).locator('.basic-descendants > summary')).toHaveCount(1); await expect(row(page,child!).locator('.basic-descendants > summary')).toHaveCount(1); await expect(row(page,leaf!).locator('.basic-descendants > summary')).toHaveCount(0);
   await expect(row(page,leaf!)).toHaveAttribute('data-depth','2'); await expect(row(page,leaf!).locator('.basic-level-guide')).toHaveCount(2); await expect(page.locator('.basic-block-list .bullet')).toHaveCount(0);
-  for(const id of [parent!,child!,leaf!]) { await surface(page,id).hover(); await expect(row(page,id).locator('.rich-block-wrap')).toHaveCSS('background-image',/radial-gradient/); await expect(row(page,id).locator('.rich-block-wrap')).toHaveCSS('background-color','rgba(0, 0, 0, 0)'); await expect(row(page,id).locator('.rich-block-wrap')).toHaveCSS('border-bottom-width','1px'); await expect(surface(page,id)).toHaveCSS('outline-style','none'); }
-  await expect(row(page,leaf!).locator('.basic-level-guide').first()).toHaveCSS('border-left-width','1px');
+  for(const id of [parent!,child!,leaf!]) { await surface(page,id).hover(); await expect(row(page,id).locator('.rich-block-wrap')).toHaveCSS('background-image','none'); await expect(row(page,id).locator('.rich-block-wrap')).toHaveCSS('background-color','rgba(0, 0, 0, 0)'); await expect(row(page,id).locator('.rich-block-wrap')).toHaveCSS('border-bottom-width','1px'); await expect(surface(page,id)).toHaveCSS('outline-style','none'); }
+  await expect(row(page,leaf!).locator('.basic-level-guide').first()).toHaveCSS('border-left-width','2px');
   await toggle(page,child!).click(); await toggle(page,parent!).click(); await expect(surface(page,leaf!)).toBeVisible();
   await marker(parent!).press('Enter'); await expect(row(page,child!)).toHaveCount(0); await expectDirection(parent!,false);
   await page.screenshot({path:test.info().outputPath('descendants-hidden-down.png'),fullPage:true});
   await marker(parent!).press('Space'); await expect(view(page,child!)).toHaveAttribute('data-basic-mode','line'); await expectDirection(parent!,true);
   const parentBox=(await row(page,parent!).boundingBox())!, childBox=(await row(page,child!).boundingBox())!; expect(childBox.y).toBeGreaterThanOrEqual(parentBox.y+parentBox.height);
-  const shape=await marker(parent!).evaluate(el=>getComputedStyle(el,'::before').clipPath);
-  expect(shape).not.toBe('none');
+  const shape=await marker(parent!).evaluate(el=>el.querySelector('polygon')!.getAttribute('points'));
+  expect(shape).toBeTruthy();
   await marker(parent!).click(); await expect(row(page,child!)).toHaveCount(0); await expectDirection(parent!,false); await expect(page.locator('[contenteditable="true"]')).toHaveCount(0);
-  expect(await marker(parent!).evaluate(el=>getComputedStyle(el,'::before').clipPath)).toBe(shape);
+  expect(await marker(parent!).evaluate(el=>el.querySelector('polygon')!.getAttribute('points'))).toBe(shape);
   await marker(parent!).click(); await expect(row(page,child!)).toBeVisible(); await expectDirection(parent!,true);
   await page.screenshot({path:test.info().outputPath('descendants-visible-up.png'),fullPage:true});
   await surface(page,parent!).click(); const editor=page.locator('[contenteditable="true"]');
-  await expect(row(page,parent!).locator('.rich-block-wrap > .basic-block-controls > .basic-descendants > summary')).toHaveCount(1);
+  await expect(row(page,parent!).locator('.journal-gutter .basic-descendants > summary')).toHaveCount(1);
   await editor.evaluate(el=>Reflect.set(window,'__unitCardEditor',el)); await editor.press('Control+Shift+P');
   const toolbar=row(page,parent!).getByRole('toolbar'); await expect(toolbar).toBeVisible();
   expect((await row(page,parent!).locator('.basic-descendants > summary').boundingBox())!.y).toBeGreaterThanOrEqual((await toolbar.boundingBox())!.y+(await toolbar.boundingBox())!.height);
@@ -378,7 +376,11 @@ test('width and UI zoom remeasure logical overflow; large full content scrolls o
   await page.setViewportSize({width:1500,height:850});const [width,tall,after]=await seed(page,[doc(p('Ширина '.repeat(12))),doc(...Array.from({length:80},(_,i)=>p(`Абзац ${i} ${'текст '.repeat(20)}`))),doc(p('После текста'))]);
   await expect(toggle(page,width!)).toHaveCount(0);const sidebar=page.getByRole('button',{name:'Показать/скрыть левый сайдбар',exact:true});if(await sidebar.getAttribute('aria-expanded')==='true')await sidebar.click();await page.setViewportSize({width:400,height:850});await expect(toggle(page,width!)).toHaveAttribute('data-direction','right');
   await page.addStyleTag({content:'.basic-block-view .rich-block{font-size:22px}'});
-  await expect.poll(()=>surface(page,width!).evaluate(el=>Math.abs((el as HTMLElement).offsetHeight-(parseFloat(getComputedStyle(el).lineHeight)+10)))).toBeLessThan(1);
+  await expect.poll(()=>surface(page,width!).evaluate(el=>{
+    const style=getComputedStyle(el);
+    const textHeight=parseFloat(style.lineHeight)+parseFloat(style.paddingTop)+parseFloat(style.paddingBottom);
+    return Math.abs((el as HTMLElement).offsetHeight-textHeight);
+  })).toBeLessThan(1);
   await page.keyboard.press('Control+=');await page.keyboard.press('Control+=');const start=await surface(page,width!).evaluate(el=>({css:(el as HTMLElement).offsetHeight,scale:el.getBoundingClientRect().height/(el as HTMLElement).offsetHeight}));await dragEdge(page,width!,60);expect(await surface(page,width!).evaluate(el=>(el as HTMLElement).offsetHeight)).toBeCloseTo(start.css+60/start.scale,0);
   await toggle(page,tall!).click();await expect(view(page,tall!)).toHaveAttribute('data-basic-mode','full');
   const main=page.locator('main');
@@ -419,13 +421,13 @@ test('midpoint switches the last painted text line and marker together in readin
  await page.screenshot({path:test.info().outputPath('midpoint-lines.png')});
 });
 
-test('journal straight rules match header, delay hover and bottom-align descendant control',async({page})=>{
+test('journal straight rules match header, delay hover and first-line descendant control',async({page})=>{
  const [parent,child]=await seed(page,[multi(),doc(p('Ребёнок'))]);
  await command(page,{kind:'block.move',uuids:[child!],target:parent!,placement:'inside'});await page.reload();
  const before=await snapshot(page), underline=()=>edge(page,parent!).evaluate(el=>({color:getComputedStyle(el,'::after').backgroundColor,height:getComputedStyle(el,'::after').height,left:getComputedStyle(el,'::after').left,right:getComputedStyle(el,'::after').right}));
  const rule=await page.locator('.toolbar').evaluate(el=>getComputedStyle(el).borderBottomColor);
  expect(await underline()).toEqual({color:rule,height:'1px',left:'0px',right:'0px'});
- await expect(row(page,child!).locator('.basic-level-guide')).toHaveCSS('border-left-color',rule);
+ await expect(row(page,child!).locator('.basic-level-guide')).toHaveCSS('border-left-color','rgb(236, 234, 232)');
  await expect(view(page,parent!)).toHaveCSS('border-bottom-color','rgba(0, 0, 0, 0)');
  await edge(page,parent!).hover();await page.waitForTimeout(250);expect((await underline()).color).toBe(rule);
  await page.mouse.move(10,10);await page.waitForTimeout(500);expect((await underline()).color).toBe(rule);
@@ -433,8 +435,8 @@ test('journal straight rules match header, delay hover and bottom-align descenda
   if(editing)await surface(page,parent!).click({position:{x:40,y:15}});
   await edge(page,parent!).hover();await expect.poll(underline).toEqual({color:'rgb(89, 122, 97)',height:'3px',left:'0px',right:'0px'});
   await dragEdge(page,parent!,100);
-  const panel=(await row(page,parent!).locator('.basic-block-controls').boundingBox())!,marker=(await row(page,parent!).locator('.basic-descendants > summary').boundingBox())!;
-  expect(panel.height).toBe(20);expect(marker.y).toBeCloseTo(panel.y,0);expect(marker.y+marker.height).toBeCloseTo(panel.y+panel.height,0);
+  const panel=(await row(page,parent!).locator('.journal-gutter').boundingBox())!,marker=(await row(page,parent!).locator('.basic-descendants > summary').boundingBox())!;
+  expect(panel.height).toBe(24);expect(marker.y).toBeCloseTo(panel.y,0);expect(marker.y+marker.height).toBeCloseTo(panel.y+panel.height,0);
   if(editing)await surface(page,parent!).press('Control+Enter');
  }
  await row(page,parent!).locator('.basic-descendants > summary').click();await expect(row(page,child!)).toHaveCount(0);

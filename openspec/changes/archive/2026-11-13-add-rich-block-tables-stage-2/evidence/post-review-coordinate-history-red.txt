@@ -1,0 +1,68 @@
+$ node --require ./scripts/windows-user-info-shim.cjs ./node_modules/vitest/vitest.mjs run tests/contracts/rich-block-table-views.test.ts --maxWorkers=1
+
+ RUN  v5.0.4 E:/dev/codex/tessera_2
+
+ ❯ tests/contracts/rich-block-table-views.test.ts (17 tests | 4 failed) 113ms
+   × RTS217 native column-move Undo and Redo remap newly applied hiding and predicates 10ms
+   × RTS217 native moveRowDown history retains exact inverse and forward coordinates 3ms
+   × RTS217 native deleteColumn history retains exact inverse and forward coordinates 3ms
+   × RTS217 native addColumnBefore history retains exact inverse and forward coordinates 2ms
+
+⎯⎯⎯⎯⎯⎯⎯ Failed Tests 4 ⎯⎯⎯⎯⎯⎯⎯
+
+ FAIL  tests/contracts/rich-block-table-views.test.ts > RTS217 native column-move Undo and Redo remap newly applied hiding and predicates
+AssertionError: expected [ 2 ] to deeply equal [ 1 ]
+
+- Expected
++ Received
+
+  [
+-   1,
++   2,
+  ]
+
+ ❯ tests/contracts/rich-block-table-views.test.ts:91:106
+
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/4]⎯
+
+ FAIL  tests/contracts/rich-block-table-views.test.ts > RTS217 native moveRowDown history retains exact inverse and forward coordinates
+ FAIL  tests/contracts/rich-block-table-views.test.ts > RTS217 native addColumnBefore history retains exact inverse and forward coordinates
+AssertionError: expected [ 2 ] to deeply equal [ 1 ]
+
+- Expected
++ Received
+
+  [
+-   1,
++   2,
+  ]
+
+ ❯ tests/contracts/rich-block-table-views.test.ts:98:126
+
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[2/4]⎯
+
+ FAIL  tests/contracts/rich-block-table-views.test.ts > RTS217 native deleteColumn history retains exact inverse and forward coordinates
+AssertionError: expected [ 1 ] to deeply equal [ 2 ]
+
+- Expected
++ Received
+
+  [
+-   2,
++   1,
+  ]
+
+ ❯ tests/contracts/rich-block-table-views.test.ts:98:126
+
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[3/4]⎯
+
+
+ Test Files  1 failed (1)
+      Tests  4 failed | 13 passed (17)
+   Start at  10:40:06
+   Duration  1.06s (import 64%, transform 22%, tests 13%, worker 1%)
+
+[ELIFECYCLE] Test failed. See above for more details.

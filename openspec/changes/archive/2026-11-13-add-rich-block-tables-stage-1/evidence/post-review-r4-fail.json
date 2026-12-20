@@ -1,0 +1,55 @@
+{
+  "gateStatus": "FAIL",
+  "changeName": "add-rich-block-tables-stage-1",
+  "phase": "07",
+  "reviewerContext": "fresh-read-only",
+  "reviewerModel": "GPT-6 (Codex family; exact serving variant and numeric tier unavailable)",
+  "implementationModel": "GPT-6 (Codex, frontier model family; exact serving variant unavailable)",
+  "reviewSession": "/root/tables_post_review_r4",
+  "reviewedArtifacts": {
+    "openspec/changes/add-rich-block-tables-stage-1/evidence/frozen-implementation.json": "08156a16ad9b6e8fec4fb42e5c82d59d8e96353f2cd9ea3dee972f8c5b3b88df",
+    "packages/domain/src/rich-document.ts": "387979fcf4f47986fa5859601d1ef3087a2153386a30cbe417d05771e55d57ea",
+    "packages/editor-ui/src/rich-document-adapter.ts": "a4caf7072fc1578757b43a2d240f056e76bde9492e39cbd95114a9d2668dacfa",
+    "packages/editor-ui/src/rich-block-editor.tsx": "98face883365588264dcd3cf5b063200bda785ea8b0df540e25f445b208f5ac4",
+    "packages/editor-ui/src/rich-table-extension.ts": "d996478633888d49d2df9723fb80e8d507801ee8de70598c5b6b69ffa17c2db7",
+    "node_modules/.pnpm/prosemirror-tables@1.8.5/node_modules/prosemirror-tables/dist/index.js": "86226413762b2b8d88356f83e691a770d7b1d1c3b8de7e2de6bf25d785593cdf"
+  },
+  "preconditions": [
+    "Distinct fresh read-only reviewer context; no file edits, tests, gates, browser operations or application mutations performed.",
+    "Read operating contract, roadmap, model/gate policies, pinned upstream baseline, approved control scope, planning artifacts, all 11 delta requirements and 43 BDD scenarios, historical PRE, supplemental projection PRE and three preserved failed POST reviews with repair diagnoses.",
+    "Independently recomputed all 38 frozen implementation fingerprints; zero mismatches.",
+    "Independently verified all 3719 unowned inherited entries against original existence and SHA-256; original three rich-tables tests remain verbatim as the current file prefix.",
+    "Reviewed repaired history checkpoints, GFM representability and table-boundary/native-baseline mapping without establishing another defect in those repairs.",
+    "Preliminary source clearance was explicitly provisional. Continued source inspection established the separate legacy-preservation blocker below before final immutable acceptance and POST-manifest validation."
+  ],
+  "findings": [{
+    "priority": 2,
+    "title": "Protect legacy table geometry from automatic native normalization",
+    "locations": ["packages/domain/src/rich-document.ts:97", "packages/editor-ui/src/rich-document-adapter.ts:7", "packages/editor-ui/src/rich-document-adapter.ts:31", "packages/editor-ui/src/rich-block-editor.tsx:129", "packages/editor-ui/src/rich-table-extension.ts:72", "node_modules/.pnpm/prosemirror-tables@1.8.5/node_modules/prosemirror-tables/dist/index.js:784", "node_modules/.pnpm/prosemirror-tables@1.8.5/node_modules/prosemirror-tables/dist/index.js:793", "node_modules/.pnpm/prosemirror-tables@1.8.5/node_modules/prosemirror-tables/dist/index.js:2618"],
+    "requirement": "Rich table cells support existing document formatting; RBT04 Preserve legacy content; design D2 legacy fallback",
+    "description": "The canonical schema accepts saved tables whose rows have different cell counts. For example, a saved table with rows [A,B] and [C] is schema-valid but outside the rectangular editable subset. protectCellContent wraps unknown cell descendants only, so this complete table remains a native table. Disabling labelled structural actions through tableActionReason does not prevent native normalization. The installed Table extension unconditionally registers tableEditing, whose appendTransaction calls fixTables. Typing in C changes the table node, causing changedDescendants to inspect it; fixTable handles its missing-cell problem by inserting a new cell into the shorter row. The resulting canonical document remains valid and the user edit makes mutationIntent true, so saving C also persists an unrequested geometry change. Exact-baseline mapping cannot suppress this because the edited document differs from the mounted baseline.",
+    "evidence": "Confirmed by static inspection of the actual canonical schema, editable projection, installed Tiptap Table plugin registration and installed ProseMirror fixTables implementation. Its missing-cell branch accumulates mustAdd and inserts generated cells. Its collision and overlong-rowspan branches also rewrite affected span attributes. No executable reproduction was performed by this read-only reviewer.",
+    "testGap": "Existing native-schema legacy corpus exercises valid spanning geometry and opaque descendants. It does not exercise schema-valid saved geometry requiring native fixTables normalization during an unrelated safe cell edit.",
+    "requiredRepair": [
+      "Add a permanent failing regression using the actual native editor plugins for a schema-valid saved table with unequal row widths, followed by a text edit and canonical save.",
+      "Preserve the legacy geometry and complete original subtree through a safe readable fallback or another explicitly guarded path; do not normalize the fixture or change expected dimensions to accept the rewrite.",
+      "Cover unsafe spanning geometry through the same preservation boundary where native fixTables would otherwise rewrite spans, while retaining safe editing of valid merged tables.",
+      "Preserve this failed review and its exact input snapshots, freeze repaired bytes, rerun affected and required acceptance commands, and obtain another fresh read-only POST review."
+    ]
+  }],
+  "verification": [
+    {"command": "Read-only SHA-256 recomputation of frozen implementation", "status": "PASS", "result": "All 38 implementation files matched their frozen fingerprints."},
+    {"command": "Read-only inherited-inventory existence/hash comparison and original-test prefix comparison", "status": "PASS", "result": "All 3719 unowned inherited entries matched; original three rich-tables tests retained verbatim."}
+  ],
+  "openSpecVerify": {"status": "FAIL", "reason": "An ordinary edit can persist automatic normalization of saved table geometry outside the editable subset, violating RBT04 preservation."},
+  "machineGate": {"status": "BLOCKED", "reason": "Independent POST FAIL prohibits phase:post, main-spec synchronization and archive. Reviewer invoked no gate."},
+  "parity": {"status": "NOT_FINALIZED_BY_THIS_REVIEW", "reason": "Review stopped on a confirmed source defect before final immutable acceptance and transitive POST-manifest verification. Native graph parity does not establish candidate-only legacy editor preservation."},
+  "postconditions": [
+    "Preserve all four failed reviews and their original reviewed inputs without rewriting historical evidence.",
+    "Repair within the active legacy-preservation scope through regression-first work; retain assertions, seeds, limits, performance budgets and upstream evidence qualifications.",
+    "Do not run phase:post, synchronize main specs or archive until required exits pass and a new fresh read-only POST review accepts the repaired implementation.",
+    "Keep NEXT_PHASE_ALLOWED false."
+  ],
+  "archiveAllowed": false,
+  "reviewerVerdict": "POST FAIL: one confirmed legacy-table preservation defect blocks acceptance."
+}

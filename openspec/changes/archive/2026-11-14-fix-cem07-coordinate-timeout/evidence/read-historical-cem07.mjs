@@ -1,0 +1,11 @@
+import{DatabaseSync}from'node:sqlite';
+import{readFileSync,writeFileSync}from'node:fs';
+import{createHash}from'node:crypto';
+const e='openspec/changes/fix-cem07-coordinate-timeout/evidence/',source='C:/Users/NVISEN/AppData/Local/Temp/tessera-pj-ui-bdd-v2zlrx/graph.sqlite';
+const before=readFileSync(source);writeFileSync(e+'historical-cem07.sqlite',before);
+const db=new DatabaseSync(source,{readOnly:true});
+const transactions=db.prepare('SELECT * FROM graph_transactions_v1 ORDER BY revision').all();
+const facts=db.prepare('SELECT e.uuid,a.ident,d.value_json FROM graph_current_facts_v1 c JOIN graph_datoms_v1 d ON c.datom_id=d.id JOIN graph_entities_v1 e ON c.entity_id=e.id JOIN graph_attributes_v1 a ON c.attribute_id=a.id').all();
+db.close();const digest=bytes=>createHash('sha256').update(bytes).digest('hex');
+writeFileSync(e+'historical-cem07-state.json',JSON.stringify({source,sourceSHA256:digest(before),unchangedAfterRead:digest(readFileSync(source))===digest(before),transactions,facts},null,2)+'\n');
+console.log(JSON.stringify({transactions:transactions.map(tx=>({revision:tx.revision,source:tx.source,at:new Date(tx.committed_at).toISOString(),metadata:tx.metadata_json})),facts:facts.filter(fact=>/content|document|title/.test(fact.ident))},null,2));

@@ -1,0 +1,91 @@
+$ pnpm check:boundaries && pnpm check:specs && pnpm check:phase-gate && pnpm typecheck && pnpm test
+$ node scripts/check-boundaries.mjs
+Architecture boundaries: OK
+$ node scripts/check-specs.mjs
+Specs: OK (26 capabilities)
+$ node scripts/phase-quality-gate.mjs --audit
+MODEL_RECOMMENDATION: implementation=GPT-6 (Codex, frontier model family; exact serving variant unavailable); test/fix=GPT-6 (Codex, frontier model family; exact serving variant unavailable); review=GPT-6 (Codex, frontier model family; exact serving variant unavailable); fresh read-only reviewer
+GATE_STATUS: PASS
+$ tsc -p tsconfig.json --noEmit
+$ node --require ./scripts/windows-user-info-shim.cjs ./node_modules/vitest/vitest.mjs run
+
+ RUN  v5.0.4 E:/dev/codex/tessera_2
+
+stdout | tests/property/rich-block-tables.test.ts > RBT25 RBT26 RBT30 RBT31 generated HTML/GFM fragments reimport through real browser semantic parsers
+01:03:32 [vite] (client) Re-optimizing dependencies because vite config has changed
+
+ ❯ tests/property/rich-block-tables.test.ts (6 tests | 1 failed) 8063ms
+   × RBT25 RBT26 RBT30 RBT31 generated HTML/GFM fragments reimport through real browser semantic parsers 7634ms
+stdout | tests/unit/rich-table-selection.test.ts > RBT16 a selected cell has a visible presentation distinct from its unselected state
+01:04:08 [vite] (client) Re-optimizing dependencies because vite config has changed
+
+ ❯ tests/unit/rich-table-selection.test.ts (3 tests | 1 failed) 8199ms
+   × RBT16 a selected cell has a visible presentation distinct from its unselected state 8195ms
+(node:35656) [DEP0190] DeprecationWarning: Passing args to a child process with shell option true can lead to security vulnerabilities, as the arguments are not escaped, only concatenated.
+(Use `node --trace-deprecation ...` to show where the warning was created)
+
+⎯⎯⎯⎯⎯⎯⎯ Failed Tests 2 ⎯⎯⎯⎯⎯⎯⎯
+
+ FAIL  tests/property/rich-block-tables.test.ts > RBT25 RBT26 RBT30 RBT31 generated HTML/GFM fragments reimport through real browser semantic parsers
+Error: expect(locator).toBeVisible() failed
+
+Locator: locator('.topbar')
+Expected: visible
+Timeout: 5000ms
+Error: element(s) not found
+
+Call log:
+  - Expect "toBeVisible" locator('.topbar') with timeout 5000ms
+  - waiting for locator('.topbar')
+
+ ❯ captureRawStack node_modules/.pnpm/playwright-core@1.63.0/node_modules/playwright-core/lib/coreBundle.js:8588:17
+ ❯ callMatcherAsStep node_modules/.pnpm/playwright@1.63.0/node_modules/playwright/lib/matchers/expect.js:13310:57
+ ❯ Object.toBeVisible node_modules/.pnpm/playwright@1.63.0/node_modules/playwright/lib/matchers/expect.js:13302:23
+ ❯ ProjectJournalDriver.go tests/support/project-journal-ui.ts:74:48
+     72|   async go(path: string) {
+     73|     await this.page.goto(path.startsWith('/') && this.page.url().start…
+     74|     await expect(this.page.locator('.topbar')).toBeVisible();
+       |                                                ^
+     75|   }
+     76|   async follow(path: string) {
+ ❯ tests/property/rich-block-tables.test.ts:73:3
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/2]⎯
+
+ FAIL  tests/unit/rich-table-selection.test.ts > RBT16 a selected cell has a visible presentation distinct from its unselected state
+Error: expect(locator).toBeVisible() failed
+
+Locator: locator('.topbar')
+Expected: visible
+Timeout: 5000ms
+Error: element(s) not found
+
+Call log:
+  - Expect "toBeVisible" locator('.topbar') with timeout 5000ms
+  - waiting for locator('.topbar')
+
+ ❯ captureRawStack node_modules/.pnpm/playwright-core@1.63.0/node_modules/playwright-core/lib/coreBundle.js:8588:17
+ ❯ callMatcherAsStep node_modules/.pnpm/playwright@1.63.0/node_modules/playwright/lib/matchers/expect.js:13310:57
+ ❯ Object.toBeVisible node_modules/.pnpm/playwright@1.63.0/node_modules/playwright/lib/matchers/expect.js:13302:23
+ ❯ ProjectJournalDriver.go tests/support/project-journal-ui.ts:74:48
+     72|   async go(path: string) {
+     73|     await this.page.goto(path.startsWith('/') && this.page.url().start…
+     74|     await expect(this.page.locator('.topbar')).toBeVisible();
+       |                                                ^
+     75|   }
+     76|   async follow(path: string) {
+ ❯ tests/unit/rich-table-selection.test.ts:28:31
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[2/2]⎯
+
+
+ Test Files  2 failed | 204 passed (206)
+      Tests  2 failed | 871 passed (873)
+   Start at  01:02:04
+   Duration  242.54s (tests 83%, import 16%, worker 1%)
+
+    Isolate  206 workers spawned · ~179ms startup each (spawn + environment, per file)
+             at least ~36.67s faster with isolate: false — reuses workers across files instead of one per file
+
+[ELIFECYCLE] Test failed. See above for more details.
+[ELIFECYCLE] Command failed with exit code 1.

@@ -1,0 +1,35 @@
+$ node --require ./scripts/windows-user-info-shim.cjs ./node_modules/vitest/vitest.mjs run tests/unit/journal-outline.test.ts
+
+ RUN  v5.0.4 E:/dev/codex/tessera_2
+
+ ❯ tests/unit/journal-outline.test.ts (4 tests | 1 failed) 56ms
+   × scopes the default font metrics to journal text surfaces 14ms
+
+⎯⎯⎯⎯⎯⎯⎯ Failed Tests 1 ⎯⎯⎯⎯⎯⎯⎯
+
+ FAIL  tests/unit/journal-outline.test.ts > scopes the default font metrics to journal text surfaces
+AssertionError: expected '' to match /font-size:\s*16px\s*;/
+
+- Expected:
+/font-size:\s*16px\s*;/
+
++ Received:
+""
+
+ ❯ tests/unit/journal-outline.test.ts:9:24
+      7|   const css = readFileSync(new URL('../../apps/web/src/journal-outline…
+      8|   const declarations = css.match(/\.basic-content-slot \.rich-block\s*…
+      9|   expect(declarations).toMatch(/font-size:\s*16px\s*;/);
+       |                        ^
+     10|   expect(declarations).toMatch(/line-height:\s*1\.5\s*;/);
+     11| });
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/1]⎯
+
+
+ Test Files  1 failed (1)
+      Tests  1 failed | 3 passed (4)
+   Start at  12:08:06
+   Duration  681ms (import 58%, transform 25%, tests 15%, worker 2%)
+
+[ELIFECYCLE] Test failed. See above for more details.

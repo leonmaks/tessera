@@ -1,0 +1,76 @@
+{
+  "at": "2026-11-14T19:26:56.166567+00:00",
+  "status": "IMPLEMENTATION_ACCEPTANCE_PASS; independentPOST/hardPOST/archive/closure pending",
+  "nativeOracle": {
+    "unchangedTestsPassed": 2,
+    "durationMs": [
+      3865.5346999999997,
+      4136.8487000000005
+    ],
+    "unchangedDeadlineMs": 30000,
+    "permanentRegression": "RED3FAIL2PASS then unchangedGREEN5PASS; BDDdriverarityFAILretained then sameBDD1PASS",
+    "repair": "Use existing installed nbb shim directly; avoid package-manager orchestration while retaining exact pin/argv/cwd/dependencycontext/exits/genericfallback",
+    "historical30782Qualification": "Exact slow stage was not captured. Demonstrated avoidable dispatch overhead/output equivalence and currentPASS do not retroactively prove the sole cause."
+  },
+  "parity": {
+    "passed": 49,
+    "files": 29
+  },
+  "verify": {
+    "passed": 1014,
+    "files": 220,
+    "typecheck": "PASS",
+    "boundaries": "PASS",
+    "specs": "PASS",
+    "machineAudit": "PASS"
+  },
+  "desktop": {
+    "passed": 16,
+    "files": 7,
+    "workers": 1,
+    "retries": 0
+  },
+  "strict": {
+    "passed": 30,
+    "failed": 0
+  },
+  "retainedCurrentUi": {
+    "uniquePassed": 309,
+    "fullOriginalCommand": 88,
+    "sort100x50MaximumMs": 219.60000002384186,
+    "unchangedBudgetMs": 300,
+    "warmup": 20,
+    "samples": 100,
+    "affectedBddScenariosPassed": 44,
+    "compatibilityBddScenariosPassed": 5,
+    "reason": "Later harness-only repair leaves renderer/application/originalbrowserfixture bytes frozen; no UI rerun"
+  },
+  "preservation": {
+    "status": "PASS",
+    "at": "2026-11-14T19:24:28.571Z",
+    "baselineEntries": 53294,
+    "inheritedEntriesVerified": 53288,
+    "historicalV9EntriesVerified": 17244,
+    "historicalV9Bytes": 3942480533,
+    "nativeRepairFiles": 10,
+    "oracleRepairFiles": 5,
+    "originalTests": 4,
+    "priorRepairSources": "unchanged except explicitly reviewed architecture extension; all original snapshots retained",
+    "installedPatchAndPinnedTools": "unchanged",
+    "relocatedRawDatabases": 4,
+    "relocatedRawDatabaseBytes": 2343849984,
+    "allDocumentLockAndWorkspaceGuard": "PASS",
+    "outside": [],
+    "nextPhaseAllowed": false
+  },
+  "R5": {
+    "status": "FAIL",
+    "cause": "UNKNOWN",
+    "receipt": "evidence/acceptance-r5-remaining/input.json",
+    "sha256": "41e41262ef8783173881996056964bf144c2b4bcde73b80c9e261b3612fdfbaa"
+  },
+  "CEM01": "Historical first page.goto blank-renderer timeout unresolved; later passing tests do not establish cause. C: cleanup/only npm-cache cleanup and separately dated agent dependency-restoration incident remain distinct.",
+  "otherCaveats": "CEM10, all failed runs, rejected direct-entry/capture/installer/validator/BDD driver evidence retained.",
+  "archiveAllowed": false,
+  "nextPhaseAllowed": false
+}

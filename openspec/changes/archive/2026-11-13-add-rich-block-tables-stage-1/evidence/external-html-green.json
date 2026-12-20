@@ -1,0 +1,258 @@
+(!) Your Vite config uses features that are unsupported by `configLoader: 'native'`, which is planned to become the default in a future major version of Vite:
+  - import "./scripts/editor-host" without a file extension (../../vite.config.ts:3:28). Add the file extension
+Set `VITE_CONFIG_NATIVE_IGNORE_WARNING=true` to suppress this warning.
+{
+  "config": {
+    "argv": [
+      "E:\\Program Files\\nodejs\\node.exe",
+      "E:\\dev\\codex\\tessera_2\\node_modules\\@playwright\\test\\cli.js",
+      "test",
+      "tests/e2e/rich-block-tables.spec.ts",
+      "--grep",
+      "style HTML clipboard|returns the caret|Escape clears a selected",
+      "--retries=0",
+      "--reporter=json",
+      "--output=openspec/changes/add-rich-block-tables-stage-1/evidence/external-html-green-trace"
+    ],
+    "configFile": "E:\\dev\\codex\\tessera_2\\playwright.config.ts",
+    "rootDir": "E:/dev/codex/tessera_2/tests/e2e",
+    "failOnFlakyTests": false,
+    "forbidOnly": false,
+    "fullyParallel": false,
+    "globalSetup": "E:\\dev\\codex\\tessera_2\\tests\\e2e\\global-setup.ts",
+    "globalTeardown": null,
+    "globalTimeout": 0,
+    "grep": {},
+    "grepInvert": null,
+    "maxFailures": 0,
+    "metadata": {
+      "actualWorkers": 1
+    },
+    "preserveOutput": "always",
+    "projects": [
+      {
+        "outputDir": "E:/dev/codex/tessera_2/openspec/changes/add-rich-block-tables-stage-1/evidence/external-html-green-trace",
+        "repeatEach": 1,
+        "retries": 0,
+        "metadata": {
+          "actualWorkers": 1
+        },
+        "id": "",
+        "name": "",
+        "testDir": "E:/dev/codex/tessera_2/tests/e2e",
+        "testIgnore": [],
+        "testMatch": [
+          "**/*.@(spec|test).?(c|m)[jt]s?(x)"
+        ],
+        "timeout": 30000
+      }
+    ],
+    "quiet": false,
+    "reporter": [
+      [
+        "json"
+      ]
+    ],
+    "reportSlowTests": {
+      "max": 5,
+      "threshold": 300000
+    },
+    "shard": null,
+    "tags": [],
+    "updateSnapshots": "missing",
+    "updateSourceMethod": "patch",
+    "version": "1.63.0",
+    "workers": 1,
+    "webServer": null
+  },
+  "suites": [
+    {
+      "title": "rich-block-tables.spec.ts",
+      "file": "rich-block-tables.spec.ts",
+      "column": 0,
+      "line": 0,
+      "specs": [
+        {
+          "title": "RBT12 Escape clears a selected range before closing the table toolbar",
+          "ok": true,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 30000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "",
+              "projectName": "",
+              "results": [
+                {
+                  "workerIndex": 0,
+                  "parallelIndex": 0,
+                  "status": "passed",
+                  "duration": 2576,
+                  "errors": [],
+                  "stdout": [],
+                  "stderr": [],
+                  "retry": 0,
+                  "startTime": "2026-11-12T20:37:59.377Z",
+                  "annotations": [],
+                  "attachments": []
+                }
+              ],
+              "status": "expected"
+            }
+          ],
+          "id": "5c073e01528666e61326-bad0b96a3b563a2d805d",
+          "file": "rich-block-tables.spec.ts",
+          "line": 1,
+          "column": 55
+        },
+        {
+          "title": "RBT13 RBT15 excel style HTML clipboard retains cells and safe header semantics",
+          "ok": true,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 30000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "",
+              "projectName": "",
+              "results": [
+                {
+                  "workerIndex": 0,
+                  "parallelIndex": 0,
+                  "status": "passed",
+                  "duration": 1699,
+                  "errors": [],
+                  "stdout": [],
+                  "stderr": [],
+                  "retry": 0,
+                  "startTime": "2026-11-12T20:38:02.213Z",
+                  "annotations": [],
+                  "attachments": []
+                }
+              ],
+              "status": "expected"
+            }
+          ],
+          "id": "5c073e01528666e61326-8774b00c420bcb463cb4",
+          "file": "rich-block-tables.spec.ts",
+          "line": 1,
+          "column": 55
+        },
+        {
+          "title": "RBT13 RBT15 sheets style HTML clipboard retains cells and safe header semantics",
+          "ok": false,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 30000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "",
+              "projectName": "",
+              "results": [
+                {
+                  "workerIndex": 0,
+                  "parallelIndex": 0,
+                  "status": "failed",
+                  "duration": 1683,
+                  "error": {
+                    "message": "Error: \u001b[2mexpect(\u001b[22m\u001b[31mreceived\u001b[39m\u001b[2m).\u001b[22mtoEqual\u001b[2m(\u001b[22m\u001b[32mexpected\u001b[39m\u001b[2m) // deep equality\u001b[22m\n\n\u001b[32m- Expected  - 2\u001b[39m\n\u001b[31m+ Received  + 2\u001b[39m\n\n\u001b[2m  Array [\u001b[22m\n\u001b[32m-   \"tableRow\",\u001b[39m\n\u001b[32m-   \"tableRow\",\u001b[39m\n\u001b[31m+   \"tableHeaderRow\",\u001b[39m\n\u001b[31m+   \"tableHeaderRow\",\u001b[39m\n\u001b[2m  ]\u001b[22m",
+                    "stack": "Error: \u001b[2mexpect(\u001b[22m\u001b[31mreceived\u001b[39m\u001b[2m).\u001b[22mtoEqual\u001b[2m(\u001b[22m\u001b[32mexpected\u001b[39m\u001b[2m) // deep equality\u001b[22m\n\n\u001b[32m- Expected  - 2\u001b[39m\n\u001b[31m+ Received  + 2\u001b[39m\n\n\u001b[2m  Array [\u001b[22m\n\u001b[32m-   \"tableRow\",\u001b[39m\n\u001b[32m-   \"tableRow\",\u001b[39m\n\u001b[31m+   \"tableHeaderRow\",\u001b[39m\n\u001b[31m+   \"tableHeaderRow\",\u001b[39m\n\u001b[2m  ]\u001b[22m\n    at E:\\dev\\codex\\tessera_2\\tests\\e2e\\rich-block-tables.spec.ts:299:262",
+                    "location": {
+                      "file": "E:\\dev\\codex\\tessera_2\\tests\\e2e\\rich-block-tables.spec.ts",
+                      "column": 262,
+                      "line": 299
+                    },
+                    "snippet": "  297 |  const html=readFileSync(`tests/fixtures/editor/rich-tables/${source}-style.html`,'utf8'),{d,id,editor}=await seed(page);await editor.press('Control+End');await paste(editor,'Spreadsheet',html);await expect(editor.locator('table')).toHaveCount(1);expect(await page.evaluate(()=>Reflect.get(window,'rbtClipboardExecuted'))).toBeUndefined();await expect(editor.locator('[onclick],script')).toHaveCount(0);\n  298 |  if(source==='excel'){await expect(editor.locator('tr')).toHaveCount(3);await expect(editor.locator('td')).toHaveText(['Alpha','42','','','','']);await expect(editor.locator('strong')).toHaveText('42');}else{await expect(editor.locator('th[scope=row]')).toHaveCount(2);}\n> 299 |  await editor.press('Control+Enter');const saved=parseRichDocument((await d.snapshot()).blocks.find(b=>b.uuid===id)?.document),table=saved.content.find(n=>n.type==='table');if(source==='sheets'){expect(table?.type==='table'?table.content.map(row=>row.type):[]).toEqual(['tableRow','tableRow']);expect(table?.type==='table'?table.content.map(row=>row.content[0]?.attrs?.header):[]).toEqual([true,true]);}\n      |                                                                                                                                                                                                                                                                      ^\n  300 | });\n  301 | test('RBT12 clearing a range returns the caret into its existing first paragraph',async({page})=>{\n  302 |  const{editor,host}=await seed(page,documentOf([paragraph('Intro'),table(),paragraph('Tail')]));await editor.locator('td p').first().click();await menu(page);await host.getByRole('button',{name:'Выделить ячейку',exact:true}).click();await page.keyboard.press('Escape');expect(await editor.evaluate(element=>{const node=getSelection()?.anchorNode,holder=node instanceof Element?node:node?.parentElement;return !!holder?.closest('p')&&element.contains(holder);})).toBe(true);await page.keyboard.insertText('X');await expect(editor.locator('td').first().locator('p')).toHaveCount(1);await expect(editor.locator('td').first()).toHaveText('XR0C0');"
+                  },
+                  "errors": [
+                    {
+                      "location": {
+                        "file": "E:\\dev\\codex\\tessera_2\\tests\\e2e\\rich-block-tables.spec.ts",
+                        "column": 262,
+                        "line": 299
+                      },
+                      "message": "Error: \u001b[2mexpect(\u001b[22m\u001b[31mreceived\u001b[39m\u001b[2m).\u001b[22mtoEqual\u001b[2m(\u001b[22m\u001b[32mexpected\u001b[39m\u001b[2m) // deep equality\u001b[22m\n\n\u001b[32m- Expected  - 2\u001b[39m\n\u001b[31m+ Received  + 2\u001b[39m\n\n\u001b[2m  Array [\u001b[22m\n\u001b[32m-   \"tableRow\",\u001b[39m\n\u001b[32m-   \"tableRow\",\u001b[39m\n\u001b[31m+   \"tableHeaderRow\",\u001b[39m\n\u001b[31m+   \"tableHeaderRow\",\u001b[39m\n\u001b[2m  ]\u001b[22m\n\n  297 |  const html=readFileSync(`tests/fixtures/editor/rich-tables/${source}-style.html`,'utf8'),{d,id,editor}=await seed(page);await editor.press('Control+End');await paste(editor,'Spreadsheet',html);await expect(editor.locator('table')).toHaveCount(1);expect(await page.evaluate(()=>Reflect.get(window,'rbtClipboardExecuted'))).toBeUndefined();await expect(editor.locator('[onclick],script')).toHaveCount(0);\n  298 |  if(source==='excel'){await expect(editor.locator('tr')).toHaveCount(3);await expect(editor.locator('td')).toHaveText(['Alpha','42','','','','']);await expect(editor.locator('strong')).toHaveText('42');}else{await expect(editor.locator('th[scope=row]')).toHaveCount(2);}\n> 299 |  await editor.press('Control+Enter');const saved=parseRichDocument((await d.snapshot()).blocks.find(b=>b.uuid===id)?.document),table=saved.content.find(n=>n.type==='table');if(source==='sheets'){expect(table?.type==='table'?table.content.map(row=>row.type):[]).toEqual(['tableRow','tableRow']);expect(table?.type==='table'?table.content.map(row=>row.content[0]?.attrs?.header):[]).toEqual([true,true]);}\n      |                                                                                                                                                                                                                                                                      ^\n  300 | });\n  301 | test('RBT12 clearing a range returns the caret into its existing first paragraph',async({page})=>{\n  302 |  const{editor,host}=await seed(page,documentOf([paragraph('Intro'),table(),paragraph('Tail')]));await editor.locator('td p').first().click();await menu(page);await host.getByRole('button',{name:'Выделить ячейку',exact:true}).click();await page.keyboard.press('Escape');expect(await editor.evaluate(element=>{const node=getSelection()?.anchorNode,holder=node instanceof Element?node:node?.parentElement;return !!holder?.closest('p')&&element.contains(holder);})).toBe(true);await page.keyboard.insertText('X');await expect(editor.locator('td').first().locator('p')).toHaveCount(1);await expect(editor.locator('td').first()).toHaveText('XR0C0');\n    at E:\\dev\\codex\\tessera_2\\tests\\e2e\\rich-block-tables.spec.ts:299:262"
+                    }
+                  ],
+                  "stdout": [],
+                  "stderr": [],
+                  "retry": 0,
+                  "startTime": "2026-11-12T20:38:03.927Z",
+                  "annotations": [],
+                  "attachments": [
+                    {
+                      "name": "error-context",
+                      "contentType": "text/markdown",
+                      "path": "E:\\dev\\codex\\tessera_2\\openspec\\changes\\add-rich-block-tables-stage-1\\evidence\\external-html-green-trace\\rich-block-tables-RBT13-RB-2dbeb-s-and-safe-header-semantics\\error-context.md"
+                    },
+                    {
+                      "name": "trace",
+                      "contentType": "application/zip",
+                      "path": "E:\\dev\\codex\\tessera_2\\openspec\\changes\\add-rich-block-tables-stage-1\\evidence\\external-html-green-trace\\rich-block-tables-RBT13-RB-2dbeb-s-and-safe-header-semantics\\trace.zip"
+                    }
+                  ],
+                  "errorLocation": {
+                    "file": "E:\\dev\\codex\\tessera_2\\tests\\e2e\\rich-block-tables.spec.ts",
+                    "column": 262,
+                    "line": 299
+                  }
+                }
+              ],
+              "status": "unexpected"
+            }
+          ],
+          "id": "5c073e01528666e61326-0c0376b97ecfdc457db0",
+          "file": "rich-block-tables.spec.ts",
+          "line": 1,
+          "column": 55
+        },
+        {
+          "title": "RBT12 clearing a range returns the caret into its existing first paragraph",
+          "ok": true,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 30000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "",
+              "projectName": "",
+              "results": [
+                {
+                  "workerIndex": 1,
+                  "parallelIndex": 0,
+                  "status": "passed",
+                  "duration": 2133,
+                  "errors": [],
+                  "stdout": [],
+                  "stderr": [],
+                  "retry": 0,
+                  "startTime": "2026-11-12T20:38:06.610Z",
+                  "annotations": [],
+                  "attachments": []
+                }
+              ],
+              "status": "expected"
+            }
+          ],
+          "id": "5c073e01528666e61326-42848ed5b6b0beddd35b",
+          "file": "rich-block-tables.spec.ts",
+          "line": 1,
+          "column": 55
+        }
+      ]
+    }
+  ],
+  "errors": [],
+  "stats": {
+    "startTime": "2026-11-12T20:37:57.950Z",
+    "duration": 11313.673999999999,
+    "expected": 3,
+    "skipped": 0,
+    "unexpected": 1,
+    "flaky": 0
+  }
+}

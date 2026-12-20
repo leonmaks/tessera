@@ -1,0 +1,295 @@
+$ node --require ./scripts/windows-user-info-shim.cjs ./node_modules/@playwright/test/cli.js test tests/e2e/rich-block-table-views.spec.ts --grep 'RTS22[26]' --retries=0 --reporter=json --output=.tmp/stage2-structural-and-geometry-red
+(!) Your Vite config uses features that are unsupported by `configLoader: 'native'`, which is planned to become the default in a future major version of Vite:
+  - import "./scripts/editor-host" without a file extension (../../vite.config.ts:3:28). Add the file extension
+Set `VITE_CONFIG_NATIVE_IGNORE_WARNING=true` to suppress this warning.
+{
+  "config": {
+    "argv": [
+      "E:\\Program Files\\nodejs\\node.exe",
+      "E:\\dev\\codex\\tessera_2\\node_modules\\@playwright\\test\\cli.js",
+      "test",
+      "tests/e2e/rich-block-table-views.spec.ts",
+      "--grep",
+      "RTS22[26]",
+      "--retries=0",
+      "--reporter=json",
+      "--output=.tmp/stage2-structural-and-geometry-red"
+    ],
+    "configFile": "E:\\dev\\codex\\tessera_2\\playwright.config.ts",
+    "rootDir": "E:/dev/codex/tessera_2/tests/e2e",
+    "failOnFlakyTests": false,
+    "forbidOnly": false,
+    "fullyParallel": false,
+    "globalSetup": "E:\\dev\\codex\\tessera_2\\tests\\e2e\\global-setup.ts",
+    "globalTeardown": null,
+    "globalTimeout": 0,
+    "grep": {},
+    "grepInvert": null,
+    "maxFailures": 0,
+    "metadata": {
+      "actualWorkers": 1
+    },
+    "preserveOutput": "always",
+    "projects": [
+      {
+        "outputDir": "E:/dev/codex/tessera_2/.tmp/stage2-structural-and-geometry-red",
+        "repeatEach": 1,
+        "retries": 0,
+        "metadata": {
+          "actualWorkers": 1
+        },
+        "id": "",
+        "name": "",
+        "testDir": "E:/dev/codex/tessera_2/tests/e2e",
+        "testIgnore": [],
+        "testMatch": [
+          "**/*.@(spec|test).?(c|m)[jt]s?(x)"
+        ],
+        "timeout": 30000
+      }
+    ],
+    "quiet": false,
+    "reporter": [
+      [
+        "json"
+      ]
+    ],
+    "reportSlowTests": {
+      "max": 5,
+      "threshold": 300000
+    },
+    "shard": null,
+    "tags": [],
+    "updateSnapshots": "missing",
+    "updateSourceMethod": "patch",
+    "version": "1.63.0",
+    "workers": 1,
+    "webServer": null
+  },
+  "suites": [
+    {
+      "title": "rich-block-table-views.spec.ts",
+      "file": "rich-block-table-views.spec.ts",
+      "column": 0,
+      "line": 0,
+      "specs": [
+        {
+          "title": "RTS222 hidden rows block destructive table actions while width changes retain complete columns",
+          "ok": false,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 30000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "",
+              "projectName": "",
+              "results": [
+                {
+                  "workerIndex": 0,
+                  "parallelIndex": 0,
+                  "status": "failed",
+                  "duration": 7928,
+                  "error": {
+                    "message": "Error: \u001b[2mexpect(\u001b[22m\u001b[31mlocator\u001b[39m\u001b[2m).\u001b[22mtoBeDisabled\u001b[2m(\u001b[22m\u001b[2m)\u001b[22m failed\n\nLocator:  locator('[data-testid=block-row][data-uuid=\"81004174-c2ea-4bc3-b19c-c7e28ea3a7ee\"]').getByRole('button', { name: 'Заголовки сверху', exact: true })\nExpected: disabled\nReceived: enabled\nTimeout:  5000ms\n\nCall log:\n\u001b[2m  - Expect \"toBeDisabled\" locator('[data-testid=block-row][data-uuid=\"81004174-c2ea-4bc3-b19c-c7e28ea3a7ee\"]').getByRole('button', { name: 'Заголовки сверху', exact: true }) with timeout 5000ms\u001b[22m\n\u001b[2m  - waiting for locator('[data-testid=block-row][data-uuid=\"81004174-c2ea-4bc3-b19c-c7e28ea3a7ee\"]').getByRole('button', { name: 'Заголовки сверху', exact: true })\u001b[22m\n\u001b[2m    14 × locator resolved to <button title=\"\" type=\"button\" aria-pressed=\"true\" data-rich-menu-focus=\"true\" aria-label=\"Заголовки сверху\">Шапка сверху</button>\u001b[22m\n\u001b[2m       - unexpected value \"enabled\"\u001b[22m\n",
+                    "stack": "Error: \u001b[2mexpect(\u001b[22m\u001b[31mlocator\u001b[39m\u001b[2m).\u001b[22mtoBeDisabled\u001b[2m(\u001b[22m\u001b[2m)\u001b[22m failed\n\nLocator:  locator('[data-testid=block-row][data-uuid=\"81004174-c2ea-4bc3-b19c-c7e28ea3a7ee\"]').getByRole('button', { name: 'Заголовки сверху', exact: true })\nExpected: disabled\nReceived: enabled\nTimeout:  5000ms\n\nCall log:\n\u001b[2m  - Expect \"toBeDisabled\" locator('[data-testid=block-row][data-uuid=\"81004174-c2ea-4bc3-b19c-c7e28ea3a7ee\"]').getByRole('button', { name: 'Заголовки сверху', exact: true }) with timeout 5000ms\u001b[22m\n\u001b[2m  - waiting for locator('[data-testid=block-row][data-uuid=\"81004174-c2ea-4bc3-b19c-c7e28ea3a7ee\"]').getByRole('button', { name: 'Заголовки сверху', exact: true })\u001b[22m\n\u001b[2m    14 × locator resolved to <button title=\"\" type=\"button\" aria-pressed=\"true\" data-rich-menu-focus=\"true\" aria-label=\"Заголовки сверху\">Шапка сверху</button>\u001b[22m\n\u001b[2m       - unexpected value \"enabled\"\u001b[22m\n\n    at E:\\dev\\codex\\tessera_2\\tests\\e2e\\rich-block-table-views.spec.ts:45:581",
+                    "location": {
+                      "file": "E:\\dev\\codex\\tessera_2\\tests\\e2e\\rich-block-table-views.spec.ts",
+                      "column": 581,
+                      "line": 45
+                    },
+                    "snippet": "  43 | test('RTS220 composition keeps an edited newly nonmatching row visible until leaving it',async({page})=>{const{editor,panel}=await seed(page);await filter(panel,'1');const cell=editor.locator('tr').nth(1).locator('td p').first();await cell.click();await editor.evaluate(el=>el.dispatchEvent(new CompositionEvent('compositionstart',{bubbles:true,data:''})));await editor.press('Home');await editor.press('Shift+End');await page.keyboard.insertText('0');await expect(editor.locator('tr').nth(1)).toBeVisible();await expect(panel.getByRole('log')).toContainText('временно');await editor.evaluate(el=>el.dispatchEvent(new CompositionEvent('compositionend',{bubbles:true,data:'0'})));await editor.locator('tr').last().locator('td p').first().click();await expect(editor.locator('tr').nth(1)).toBeHidden();await expect.poll(()=>values(editor)).toEqual(['3']);});\n  44 | test('RTS221 hidden-gap range paste cannot change hidden cell content',async({page})=>{const{editor,panel,host}=await seed(page);await hide(panel,'row',2);await editor.locator('tr').nth(1).locator('td p').first().click();await editor.press('Alt+F10');await page.getByRole('button',{name:'Выделить ячейку',exact:true}).click();await editor.press('Shift+ArrowDown');await expect(editor.locator('tr').last().locator('.selectedCell')).toHaveCount(1);const before=await editor.innerHTML();await editor.evaluate(el=>{const data=new DataTransfer();data.setData('text/plain','A\\tB\\nC\\tD');el.dispatchEvent(new ClipboardEvent('paste',{clipboardData:data,bubbles:true,cancelable:true}));});await expect(host.getByRole('alert')).toContainText(/скрыт|невидим/);expect(await editor.innerHTML()).toBe(before);});\n> 45 | test('RTS222 hidden rows block destructive table actions while width changes retain complete columns',async({page})=>{const{editor,panel,host}=await seed(page);await hide(panel,'row',1);await editor.locator('tr').last().locator('td p').first().click();await editor.press('Control+Shift+P');const button=host.getByRole('button',{name:'Удалить строку',exact:true});await expect(button).toBeDisabled();await expect(button).toHaveAttribute('title',/Показать всё|скрыт/);for(const name of['Заголовки сверху','Заголовки слева']){await expect(host.getByRole('button',{name,exact:true})).toBeDisabled();await expect(host.getByRole('button',{name,exact:true})).toHaveAttribute('title',/Показать всё|скрыт/);}const width=host.getByRole('spinbutton',{name:'Ширина столбца',exact:true});await expect(width).toBeEnabled();await width.fill('160');await width.press('Enter');await expect.poll(async()=>editor.locator('tr').nth(1).locator('td').first().getAttribute('colwidth')).toBe('160');});\n     |                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                     ^\n  46 | test('RTS223 explicitly hiding the caret row transfers focus without a save or discarded draft',async({page})=>{const{d,editor,panel}=await seed(page),before=await d.snapshot();await editor.locator('tr').nth(1).locator('td p').first().click();await hide(panel,'row',1);expect(await panel.evaluate(el=>el.contains(el.ownerDocument.activeElement))).toBe(true);expect(await d.snapshot()).toEqual(before);await expect(editor.locator('tr').nth(1)).toBeHidden();});\n  47 | test('RTS222 a personal view change cancels an unfinished width preview without committing it',async({page})=>{const{d,host,editor,panel}=await seed(page),before=await d.snapshot();await editor.locator('td p').first().click();await editor.press('Control+Shift+P');const handle=host.getByRole('separator',{name:'Изменить ширину столбца',exact:true});await handle.scrollIntoViewIfNeeded();const box=await handle.boundingBox();expect(box).not.toBeNull();await page.mouse.move(box!.x+box!.width/2,box!.y+box!.height/2);await page.mouse.down();await page.mouse.move(box!.x+80,box!.y);await panel.getByRole('button',{name:'Показать всё',exact:true}).focus();await page.keyboard.press('Enter');await page.mouse.up();await expect(host.getByRole('spinbutton',{name:'Ширина столбца',exact:true})).toHaveValue('');await expect(editor.locator('[colwidth]')).toHaveCount(0);await editor.press('Control+Enter');await awaitSaved(page);expect(await d.snapshot()).toEqual(before);});\n  48 | test('RTS224 pin axes keep one semantic matrix corner while both table scroll axes move',async({page})=>{const{editor,panel}=await seed(page,fixture(Array.from({length:40},(_,i)=>String(i))));await panel.getByRole('button',{name:'Закрепить шапку сверху',exact:true}).click();await panel.getByRole('button',{name:'Закрепить шапку слева',exact:true}).click();const corner=editor.locator('th').first();await expect(corner).toHaveAttribute('scope','col');expect(await corner.evaluate(el=>getComputedStyle(el).position)).toBe('sticky');await editor.locator('.tableWrapper').evaluate(el=>{el.scrollTop=200;el.scrollLeft=50;});expect(await corner.evaluate(el=>getComputedStyle(el).zIndex)).toBe('4');await expect(editor.locator('table')).toHaveCount(1);});"
+                  },
+                  "errors": [
+                    {
+                      "location": {
+                        "file": "E:\\dev\\codex\\tessera_2\\tests\\e2e\\rich-block-table-views.spec.ts",
+                        "column": 581,
+                        "line": 45
+                      },
+                      "message": "Error: \u001b[2mexpect(\u001b[22m\u001b[31mlocator\u001b[39m\u001b[2m).\u001b[22mtoBeDisabled\u001b[2m(\u001b[22m\u001b[2m)\u001b[22m failed\n\nLocator:  locator('[data-testid=block-row][data-uuid=\"81004174-c2ea-4bc3-b19c-c7e28ea3a7ee\"]').getByRole('button', { name: 'Заголовки сверху', exact: true })\nExpected: disabled\nReceived: enabled\nTimeout:  5000ms\n\nCall log:\n\u001b[2m  - Expect \"toBeDisabled\" locator('[data-testid=block-row][data-uuid=\"81004174-c2ea-4bc3-b19c-c7e28ea3a7ee\"]').getByRole('button', { name: 'Заголовки сверху', exact: true }) with timeout 5000ms\u001b[22m\n\u001b[2m  - waiting for locator('[data-testid=block-row][data-uuid=\"81004174-c2ea-4bc3-b19c-c7e28ea3a7ee\"]').getByRole('button', { name: 'Заголовки сверху', exact: true })\u001b[22m\n\u001b[2m    14 × locator resolved to <button title=\"\" type=\"button\" aria-pressed=\"true\" data-rich-menu-focus=\"true\" aria-label=\"Заголовки сверху\">Шапка сверху</button>\u001b[22m\n\u001b[2m       - unexpected value \"enabled\"\u001b[22m\n\n\n  43 | test('RTS220 composition keeps an edited newly nonmatching row visible until leaving it',async({page})=>{const{editor,panel}=await seed(page);await filter(panel,'1');const cell=editor.locator('tr').nth(1).locator('td p').first();await cell.click();await editor.evaluate(el=>el.dispatchEvent(new CompositionEvent('compositionstart',{bubbles:true,data:''})));await editor.press('Home');await editor.press('Shift+End');await page.keyboard.insertText('0');await expect(editor.locator('tr').nth(1)).toBeVisible();await expect(panel.getByRole('log')).toContainText('временно');await editor.evaluate(el=>el.dispatchEvent(new CompositionEvent('compositionend',{bubbles:true,data:'0'})));await editor.locator('tr').last().locator('td p').first().click();await expect(editor.locator('tr').nth(1)).toBeHidden();await expect.poll(()=>values(editor)).toEqual(['3']);});\n  44 | test('RTS221 hidden-gap range paste cannot change hidden cell content',async({page})=>{const{editor,panel,host}=await seed(page);await hide(panel,'row',2);await editor.locator('tr').nth(1).locator('td p').first().click();await editor.press('Alt+F10');await page.getByRole('button',{name:'Выделить ячейку',exact:true}).click();await editor.press('Shift+ArrowDown');await expect(editor.locator('tr').last().locator('.selectedCell')).toHaveCount(1);const before=await editor.innerHTML();await editor.evaluate(el=>{const data=new DataTransfer();data.setData('text/plain','A\\tB\\nC\\tD');el.dispatchEvent(new ClipboardEvent('paste',{clipboardData:data,bubbles:true,cancelable:true}));});await expect(host.getByRole('alert')).toContainText(/скрыт|невидим/);expect(await editor.innerHTML()).toBe(before);});\n> 45 | test('RTS222 hidden rows block destructive table actions while width changes retain complete columns',async({page})=>{const{editor,panel,host}=await seed(page);await hide(panel,'row',1);await editor.locator('tr').last().locator('td p').first().click();await editor.press('Control+Shift+P');const button=host.getByRole('button',{name:'Удалить строку',exact:true});await expect(button).toBeDisabled();await expect(button).toHaveAttribute('title',/Показать всё|скрыт/);for(const name of['Заголовки сверху','Заголовки слева']){await expect(host.getByRole('button',{name,exact:true})).toBeDisabled();await expect(host.getByRole('button',{name,exact:true})).toHaveAttribute('title',/Показать всё|скрыт/);}const width=host.getByRole('spinbutton',{name:'Ширина столбца',exact:true});await expect(width).toBeEnabled();await width.fill('160');await width.press('Enter');await expect.poll(async()=>editor.locator('tr').nth(1).locator('td').first().getAttribute('colwidth')).toBe('160');});\n     |                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                     ^\n  46 | test('RTS223 explicitly hiding the caret row transfers focus without a save or discarded draft',async({page})=>{const{d,editor,panel}=await seed(page),before=await d.snapshot();await editor.locator('tr').nth(1).locator('td p').first().click();await hide(panel,'row',1);expect(await panel.evaluate(el=>el.contains(el.ownerDocument.activeElement))).toBe(true);expect(await d.snapshot()).toEqual(before);await expect(editor.locator('tr').nth(1)).toBeHidden();});\n  47 | test('RTS222 a personal view change cancels an unfinished width preview without committing it',async({page})=>{const{d,host,editor,panel}=await seed(page),before=await d.snapshot();await editor.locator('td p').first().click();await editor.press('Control+Shift+P');const handle=host.getByRole('separator',{name:'Изменить ширину столбца',exact:true});await handle.scrollIntoViewIfNeeded();const box=await handle.boundingBox();expect(box).not.toBeNull();await page.mouse.move(box!.x+box!.width/2,box!.y+box!.height/2);await page.mouse.down();await page.mouse.move(box!.x+80,box!.y);await panel.getByRole('button',{name:'Показать всё',exact:true}).focus();await page.keyboard.press('Enter');await page.mouse.up();await expect(host.getByRole('spinbutton',{name:'Ширина столбца',exact:true})).toHaveValue('');await expect(editor.locator('[colwidth]')).toHaveCount(0);await editor.press('Control+Enter');await awaitSaved(page);expect(await d.snapshot()).toEqual(before);});\n  48 | test('RTS224 pin axes keep one semantic matrix corner while both table scroll axes move',async({page})=>{const{editor,panel}=await seed(page,fixture(Array.from({length:40},(_,i)=>String(i))));await panel.getByRole('button',{name:'Закрепить шапку сверху',exact:true}).click();await panel.getByRole('button',{name:'Закрепить шапку слева',exact:true}).click();const corner=editor.locator('th').first();await expect(corner).toHaveAttribute('scope','col');expect(await corner.evaluate(el=>getComputedStyle(el).position)).toBe('sticky');await editor.locator('.tableWrapper').evaluate(el=>{el.scrollTop=200;el.scrollLeft=50;});expect(await corner.evaluate(el=>getComputedStyle(el).zIndex)).toBe('4');await expect(editor.locator('table')).toHaveCount(1);});\n    at E:\\dev\\codex\\tessera_2\\tests\\e2e\\rich-block-table-views.spec.ts:45:581"
+                    }
+                  ],
+                  "stdout": [],
+                  "stderr": [],
+                  "retry": 0,
+                  "startTime": "2026-11-13T08:26:45.283Z",
+                  "annotations": [],
+                  "attachments": [
+                    {
+                      "name": "error-context",
+                      "contentType": "text/markdown",
+                      "path": "E:\\dev\\codex\\tessera_2\\.tmp\\stage2-structural-and-geometry-red\\rich-block-table-views-RTS-cbb33-ges-retain-complete-columns\\error-context.md"
+                    },
+                    {
+                      "name": "trace",
+                      "contentType": "application/zip",
+                      "path": "E:\\dev\\codex\\tessera_2\\.tmp\\stage2-structural-and-geometry-red\\rich-block-table-views-RTS-cbb33-ges-retain-complete-columns\\trace.zip"
+                    }
+                  ],
+                  "errorLocation": {
+                    "file": "E:\\dev\\codex\\tessera_2\\tests\\e2e\\rich-block-table-views.spec.ts",
+                    "column": 581,
+                    "line": 45
+                  }
+                }
+              ],
+              "status": "unexpected"
+            }
+          ],
+          "id": "4a2de7a146d311f1879f-8c2611959906cef6e487",
+          "file": "rich-block-table-views.spec.ts",
+          "line": 1,
+          "column": 68
+        },
+        {
+          "title": "RTS222 a personal view change cancels an unfinished width preview without committing it",
+          "ok": true,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 30000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "",
+              "projectName": "",
+              "results": [
+                {
+                  "workerIndex": 1,
+                  "parallelIndex": 0,
+                  "status": "passed",
+                  "duration": 3330,
+                  "errors": [],
+                  "stdout": [],
+                  "stderr": [],
+                  "retry": 0,
+                  "startTime": "2026-11-13T08:26:54.766Z",
+                  "annotations": [],
+                  "attachments": []
+                }
+              ],
+              "status": "expected"
+            }
+          ],
+          "id": "4a2de7a146d311f1879f-a07248363a4a76f5bc8b",
+          "file": "rich-block-table-views.spec.ts",
+          "line": 1,
+          "column": 68
+        },
+        {
+          "title": "RTS226 pinning suspends in a pane too short for a header and data row and resumes without data changes",
+          "ok": true,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 30000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "",
+              "projectName": "",
+              "results": [
+                {
+                  "workerIndex": 1,
+                  "parallelIndex": 0,
+                  "status": "passed",
+                  "duration": 2007,
+                  "errors": [],
+                  "stdout": [],
+                  "stderr": [],
+                  "retry": 0,
+                  "startTime": "2026-11-13T08:26:58.400Z",
+                  "annotations": [],
+                  "attachments": []
+                }
+              ],
+              "status": "expected"
+            }
+          ],
+          "id": "4a2de7a146d311f1879f-09e988adbd61cd81c885",
+          "file": "rich-block-table-views.spec.ts",
+          "line": 1,
+          "column": 68
+        },
+        {
+          "title": "RTS226 hidden resized pinned reader/editor geometry and keyboard focus at supported viewport and zoom",
+          "ok": false,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 120000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "",
+              "projectName": "",
+              "results": [
+                {
+                  "workerIndex": 1,
+                  "parallelIndex": 0,
+                  "status": "failed",
+                  "duration": 7697,
+                  "error": {
+                    "message": "Error: \u001b[2mexpect(\u001b[22m\u001b[31mreceived\u001b[39m\u001b[2m).\u001b[22mtoMatchObject\u001b[2m(\u001b[22m\u001b[32mexpected\u001b[39m\u001b[2m)\u001b[22m\n\n\u001b[32m- Expected  - 2\u001b[39m\n\u001b[31m+ Received  + 2\u001b[39m\n\n\u001b[2m  Object {\u001b[22m\n\u001b[2m    \"bottomClear\": true,\u001b[22m\n\u001b[2m    \"column\": 1,\u001b[22m\n\u001b[2m    \"hidden\": true,\u001b[22m\n\u001b[32m-   \"leftClear\": true,\u001b[39m\n\u001b[31m+   \"leftClear\": false,\u001b[39m\n\u001b[2m    \"pinned\": true,\u001b[22m\n\u001b[2m    \"rightClear\": true,\u001b[22m\n\u001b[2m    \"row\": 1,\u001b[22m\n\u001b[2m    \"tables\": 1,\u001b[22m\n\u001b[32m-   \"topClear\": true,\u001b[39m\n\u001b[31m+   \"topClear\": false,\u001b[39m\n\u001b[2m  }\u001b[22m\n\nCall Log:\n- Timeout 5000ms exceeded while waiting on the predicate",
+                    "stack": "Error: \u001b[2mexpect(\u001b[22m\u001b[31mreceived\u001b[39m\u001b[2m).\u001b[22mtoMatchObject\u001b[2m(\u001b[22m\u001b[32mexpected\u001b[39m\u001b[2m)\u001b[22m\n\n\u001b[32m- Expected  - 2\u001b[39m\n\u001b[31m+ Received  + 2\u001b[39m\n\n\u001b[2m  Object {\u001b[22m\n\u001b[2m    \"bottomClear\": true,\u001b[22m\n\u001b[2m    \"column\": 1,\u001b[22m\n\u001b[2m    \"hidden\": true,\u001b[22m\n\u001b[32m-   \"leftClear\": true,\u001b[39m\n\u001b[31m+   \"leftClear\": false,\u001b[39m\n\u001b[2m    \"pinned\": true,\u001b[22m\n\u001b[2m    \"rightClear\": true,\u001b[22m\n\u001b[2m    \"row\": 1,\u001b[22m\n\u001b[2m    \"tables\": 1,\u001b[22m\n\u001b[32m-   \"topClear\": true,\u001b[39m\n\u001b[31m+   \"topClear\": false,\u001b[39m\n\u001b[2m  }\u001b[22m\n\nCall Log:\n- Timeout 5000ms exceeded while waiting on the predicate\n    at E:\\dev\\codex\\tessera_2\\tests\\e2e\\rich-block-table-views.spec.ts:56:688",
+                    "location": {
+                      "file": "E:\\dev\\codex\\tessera_2\\tests\\e2e\\rich-block-table-views.spec.ts",
+                      "column": 688,
+                      "line": 56
+                    },
+                    "snippet": "  54 |  const geometry=async(surface:Locator,focus=false)=>surface.evaluate((root,focus)=>{const table=root.querySelector('table')!,wrapper=table.closest<HTMLElement>('.tableWrapper')!,zoom=Number.parseFloat(getComputedStyle(document.documentElement).zoom)||1,corner=table.rows[0]!.cells[0]!,header=table.rows[0]!.cells[3]!.getBoundingClientRect(),body=table.rows[1]!.cells[3]!.getBoundingClientRect(),selection=window.getSelection(),range=selection?.rangeCount?selection.getRangeAt(0):undefined,cell=selection?.anchorNode?.parentElement?.closest<HTMLTableCellElement>('td,th'),caret=range?.getBoundingClientRect(),bounds=wrapper.getBoundingClientRect(),left=table.rows[cell?.parentElement instanceof HTMLTableRowElement?cell.parentElement.rowIndex:1]!.cells[0]!.getBoundingClientRect(),top=corner.getBoundingClientRect(),tolerance=2*zoom;return{tables:root.querySelectorAll('table').length,pinned:getComputedStyle(corner).position==='sticky',hidden:getComputedStyle(table.rows[0]!.cells[2]!).display==='none',resizedWidth:table.rows[0]!.cells[1]!.getBoundingClientRect().width/zoom,alignment:Math.abs(header.left-body.left)/zoom,overflow:wrapper.scrollWidth>wrapper.clientWidth,cornerInside:Math.abs(top.left-bounds.left)<=tolerance&&Math.abs(top.top-bounds.top)<=tolerance,...(focus?{row:cell?.parentElement instanceof HTMLTableRowElement?cell.parentElement.rowIndex:-1,column:cell?.cellIndex,leftClear:!!caret&&caret.left>=left.right-tolerance,topClear:!!caret&&caret.top>=top.bottom-tolerance,rightClear:!!caret&&caret.right<=bounds.right+tolerance,bottomClear:!!caret&&caret.bottom<=bounds.bottom+tolerance}:{})};},focus);\n  55 |  for(const width of[360,1280])for(const zoom of[0.5,1,2]){\n> 56 |   await page.setViewportSize({width,height:900});await page.evaluate(z=>{document.documentElement.style.zoom=String(z);},zoom);if(await panel.locator('details').getAttribute('open')!==null)await panel.locator('summary').click();await editor.locator('.tableWrapper').scrollIntoViewIfNeeded();await expect.poll(async()=>(await geometry(editor)).pinned).toBe(true);await editor.locator('tr').nth(1).locator(':scope > *').first().locator('p').click();await editor.locator('.tableWrapper').evaluate(wrapper=>{wrapper.scrollLeft=80;wrapper.scrollTop=(wrapper.querySelectorAll('tr')[1] as HTMLTableRowElement).offsetTop;});await editor.press('Tab');await expect.poll(()=>geometry(editor,true)).toMatchObject({tables:1,pinned:true,hidden:true,row:1,column:1,leftClear:true,topClear:true,rightClear:true,bottomClear:true});await editor.press('Tab');await expect.poll(()=>geometry(editor,true)).toMatchObject({row:1,column:3,leftClear:true,topClear:true,rightClear:true,bottomClear:true});const active=await geometry(editor);expect(active.alignment).toBeLessThanOrEqual(2);expect(Math.abs(active.resizedWidth-260)).toBeLessThanOrEqual(2);expect(active.overflow).toBe(true);await editor.press('Control+Enter');await awaitSaved(page);\n     |                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                ^\n  57 |   const reader=host.locator('.rich-readonly');await reader.locator('.tableWrapper').scrollIntoViewIfNeeded();await expect.poll(async()=>(await geometry(reader)).pinned).toBe(true);await reader.locator('.tableWrapper').evaluate(wrapper=>{wrapper.scrollTop=180;wrapper.scrollLeft=120;});await expect.poll(()=>geometry(reader)).toMatchObject({tables:1,pinned:true,hidden:true,cornerInside:true,overflow:true});const read=await geometry(reader);expect(read.alignment).toBeLessThanOrEqual(2);expect(Math.abs(read.resizedWidth-260)).toBeLessThanOrEqual(2);expect(await d.snapshot()).toEqual(before);await host.locator('.rich-readonly > p').first().click();editor=host.locator('.rich-block[contenteditable=true]');await expect(editor).toBeVisible();\n  58 |  }\n  59 | });"
+                  },
+                  "errors": [
+                    {
+                      "location": {
+                        "file": "E:\\dev\\codex\\tessera_2\\tests\\e2e\\rich-block-table-views.spec.ts",
+                        "column": 688,
+                        "line": 56
+                      },
+                      "message": "Error: \u001b[2mexpect(\u001b[22m\u001b[31mreceived\u001b[39m\u001b[2m).\u001b[22mtoMatchObject\u001b[2m(\u001b[22m\u001b[32mexpected\u001b[39m\u001b[2m)\u001b[22m\n\n\u001b[32m- Expected  - 2\u001b[39m\n\u001b[31m+ Received  + 2\u001b[39m\n\n\u001b[2m  Object {\u001b[22m\n\u001b[2m    \"bottomClear\": true,\u001b[22m\n\u001b[2m    \"column\": 1,\u001b[22m\n\u001b[2m    \"hidden\": true,\u001b[22m\n\u001b[32m-   \"leftClear\": true,\u001b[39m\n\u001b[31m+   \"leftClear\": false,\u001b[39m\n\u001b[2m    \"pinned\": true,\u001b[22m\n\u001b[2m    \"rightClear\": true,\u001b[22m\n\u001b[2m    \"row\": 1,\u001b[22m\n\u001b[2m    \"tables\": 1,\u001b[22m\n\u001b[32m-   \"topClear\": true,\u001b[39m\n\u001b[31m+   \"topClear\": false,\u001b[39m\n\u001b[2m  }\u001b[22m\n\nCall Log:\n- Timeout 5000ms exceeded while waiting on the predicate\n\n  54 |  const geometry=async(surface:Locator,focus=false)=>surface.evaluate((root,focus)=>{const table=root.querySelector('table')!,wrapper=table.closest<HTMLElement>('.tableWrapper')!,zoom=Number.parseFloat(getComputedStyle(document.documentElement).zoom)||1,corner=table.rows[0]!.cells[0]!,header=table.rows[0]!.cells[3]!.getBoundingClientRect(),body=table.rows[1]!.cells[3]!.getBoundingClientRect(),selection=window.getSelection(),range=selection?.rangeCount?selection.getRangeAt(0):undefined,cell=selection?.anchorNode?.parentElement?.closest<HTMLTableCellElement>('td,th'),caret=range?.getBoundingClientRect(),bounds=wrapper.getBoundingClientRect(),left=table.rows[cell?.parentElement instanceof HTMLTableRowElement?cell.parentElement.rowIndex:1]!.cells[0]!.getBoundingClientRect(),top=corner.getBoundingClientRect(),tolerance=2*zoom;return{tables:root.querySelectorAll('table').length,pinned:getComputedStyle(corner).position==='sticky',hidden:getComputedStyle(table.rows[0]!.cells[2]!).display==='none',resizedWidth:table.rows[0]!.cells[1]!.getBoundingClientRect().width/zoom,alignment:Math.abs(header.left-body.left)/zoom,overflow:wrapper.scrollWidth>wrapper.clientWidth,cornerInside:Math.abs(top.left-bounds.left)<=tolerance&&Math.abs(top.top-bounds.top)<=tolerance,...(focus?{row:cell?.parentElement instanceof HTMLTableRowElement?cell.parentElement.rowIndex:-1,column:cell?.cellIndex,leftClear:!!caret&&caret.left>=left.right-tolerance,topClear:!!caret&&caret.top>=top.bottom-tolerance,rightClear:!!caret&&caret.right<=bounds.right+tolerance,bottomClear:!!caret&&caret.bottom<=bounds.bottom+tolerance}:{})};},focus);\n  55 |  for(const width of[360,1280])for(const zoom of[0.5,1,2]){\n> 56 |   await page.setViewportSize({width,height:900});await page.evaluate(z=>{document.documentElement.style.zoom=String(z);},zoom);if(await panel.locator('details').getAttribute('open')!==null)await panel.locator('summary').click();await editor.locator('.tableWrapper').scrollIntoViewIfNeeded();await expect.poll(async()=>(await geometry(editor)).pinned).toBe(true);await editor.locator('tr').nth(1).locator(':scope > *').first().locator('p').click();await editor.locator('.tableWrapper').evaluate(wrapper=>{wrapper.scrollLeft=80;wrapper.scrollTop=(wrapper.querySelectorAll('tr')[1] as HTMLTableRowElement).offsetTop;});await editor.press('Tab');await expect.poll(()=>geometry(editor,true)).toMatchObject({tables:1,pinned:true,hidden:true,row:1,column:1,leftClear:true,topClear:true,rightClear:true,bottomClear:true});await editor.press('Tab');await expect.poll(()=>geometry(editor,true)).toMatchObject({row:1,column:3,leftClear:true,topClear:true,rightClear:true,bottomClear:true});const active=await geometry(editor);expect(active.alignment).toBeLessThanOrEqual(2);expect(Math.abs(active.resizedWidth-260)).toBeLessThanOrEqual(2);expect(active.overflow).toBe(true);await editor.press('Control+Enter');await awaitSaved(page);\n     |                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                ^\n  57 |   const reader=host.locator('.rich-readonly');await reader.locator('.tableWrapper').scrollIntoViewIfNeeded();await expect.poll(async()=>(await geometry(reader)).pinned).toBe(true);await reader.locator('.tableWrapper').evaluate(wrapper=>{wrapper.scrollTop=180;wrapper.scrollLeft=120;});await expect.poll(()=>geometry(reader)).toMatchObject({tables:1,pinned:true,hidden:true,cornerInside:true,overflow:true});const read=await geometry(reader);expect(read.alignment).toBeLessThanOrEqual(2);expect(Math.abs(read.resizedWidth-260)).toBeLessThanOrEqual(2);expect(await d.snapshot()).toEqual(before);await host.locator('.rich-readonly > p').first().click();editor=host.locator('.rich-block[contenteditable=true]');await expect(editor).toBeVisible();\n  58 |  }\n  59 | });\n    at E:\\dev\\codex\\tessera_2\\tests\\e2e\\rich-block-table-views.spec.ts:56:688"
+                    }
+                  ],
+                  "stdout": [],
+                  "stderr": [],
+                  "retry": 0,
+                  "startTime": "2026-11-13T08:27:00.419Z",
+                  "annotations": [],
+                  "attachments": [
+                    {
+                      "name": "error-context",
+                      "contentType": "text/markdown",
+                      "path": "E:\\dev\\codex\\tessera_2\\.tmp\\stage2-structural-and-geometry-red\\rich-block-table-views-RTS-554a1-supported-viewport-and-zoom\\error-context.md"
+                    },
+                    {
+                      "name": "trace",
+                      "contentType": "application/zip",
+                      "path": "E:\\dev\\codex\\tessera_2\\.tmp\\stage2-structural-and-geometry-red\\rich-block-table-views-RTS-554a1-supported-viewport-and-zoom\\trace.zip"
+                    }
+                  ],
+                  "errorLocation": {
+                    "file": "E:\\dev\\codex\\tessera_2\\tests\\e2e\\rich-block-table-views.spec.ts",
+                    "column": 688,
+                    "line": 56
+                  }
+                }
+              ],
+              "status": "unexpected"
+            }
+          ],
+          "id": "4a2de7a146d311f1879f-f5b1b8f29f141eb22b8f",
+          "file": "rich-block-table-views.spec.ts",
+          "line": 1,
+          "column": 68
+        }
+      ]
+    }
+  ],
+  "errors": [],
+  "stats": {
+    "startTime": "2026-11-13T08:26:43.524Z",
+    "duration": 25071.283,
+    "expected": 2,
+    "skipped": 0,
+    "unexpected": 2,
+    "flaky": 0
+  }
+}
+[ELIFECYCLE] Command failed with exit code 1.

@@ -1,4 +1,4 @@
-import {BLOCK_ACTIONS} from './block-actions.js';
+import {BLOCK_ACTIONS,PAGE_REDO_SHORTCUT} from './block-actions.js';
 
 export type ShortcutScope='global'|'block'|'editing'|'list'|'table'|'code'|'resize'|'menu'|'time';
 export interface ShortcutContext {readonly screen:string;readonly blocks:boolean;readonly editing:boolean;readonly detail?:ShortcutScope;}
@@ -21,6 +21,7 @@ export const SHORTCUTS:readonly ShortcutEntry[]=Object.freeze([
  global('desktop.fullscreen','Полноэкранный режим','F11','Desktop Windows; меню «Вид»'),
  global('desktop.devtools','Инструменты разработчика','Ctrl+Shift+I','Только Desktop Windows, если разрешён пункт разработчика'),
  ...BLOCK_ACTIONS.map(action=>row(`block.${action.id}`,action.label,action.shortcut,'Блоки',action.id==='undo'?'Блок / страница: история графа; сразу после вставки — отмена вставки в редакторе':'Фокус в блоке страницы, журнала или поля события; вне форм и меню','block')),
+ row('page.redo','Повторить действие на странице',PAGE_REDO_SHORTCUT,'Блоки','Страница с доступной командой «Повторить»; фокус вне редактора, полей и меню','block'),
  ...([
   ['nextSibling','Следующий блок без вложений','Ctrl+PgDown'],
   ['previousSibling','Предыдущий блок без вложений','Ctrl+PgUp'],
@@ -53,13 +54,19 @@ export const SHORTCUTS:readonly ShortcutEntry[]=Object.freeze([
  edit('format.codeBlock','Блок кода внутри текста','Ctrl+Alt+C'),
  edit('format.paragraph','Обычный абзац','Ctrl+Alt+0','Редактор; также сбрасывает масштаб через существующий обработчик Ctrl+0'),
  ...[1,2,3,4,5,6].map(level=>edit(`format.heading${level}`,`Заголовок ${level}`,`Ctrl+Alt+${level}`)),
- edit('edit.redo','Повторить изменение текста','Ctrl+Y / Ctrl+Shift+Z','Локальная история редактора, не повтор структурной операции графа; Mod-Shift-я — зарегистрированный вариант Tiptap'),
+ edit('edit.redo','Повторить изменение текста','Ctrl+Y / Ctrl+Shift+Z','Фокус в редакторе текста блока; Mod-Shift-я — вариант Tiptap'),
  edit('edit.link','Открыть ссылку при редактировании','Ctrl+Click','На ссылке в редакторе; при чтении — обычный клик'),
- local('list.indent','Увеличить отступ пункта списка','Tab','list','Курсор в пункте внутреннего списка; не вложенность граф-блоков'),
+ local('list.indent','Увеличить отступ пункта списка','Tab','list','Внутренний список вне таблицы; в таблице используйте кнопку «Увеличить отступ списка»'),
  local('list.outdent','Уменьшить отступ пункта списка','Shift+Tab','list','Курсор в пункте внутреннего списка'),
  local('list.delete','Удалить / объединить содержимое списка','Backspace / Delete / Ctrl+Backspace / Ctrl+Delete','list','Граница пункта внутреннего списка; правила редактора'),
- local('table.next','Следующая ячейка таблицы','Tab','table','Курсор в ячейке; в конце таблицы добавляется строка'),
- local('table.previous','Предыдущая ячейка таблицы','Shift+Tab','table','Курсор в ячейке таблицы'),
+ local('table.next','Следующая ячейка таблицы','Tab','table','Курсор в ячейке: переход по видимым ячейкам; при скрытых данных в конце — выход без новой строки; в полной таблице добавляется строка'),
+ local('table.previous','Предыдущая ячейка таблицы','Shift+Tab','table','Переход по видимым ячейкам, также в списке; из первой ячейки среди видимых — абзац перед таблицей'),
+ local('table.enter','Перенос строки / следующий пункт списка','Enter / Shift+Enter','table','Enter создаёт перенос; в списке — пункт, пустой пункт завершает список. Shift+Enter — перенос'),
+ local('table.range','Расширить диапазон ячеек','Shift+← / → / ↑ / ↓','table','После команды «Выделить ячейку»; невидимые ячейки пропускаются, диапазон через скрытые данные нельзя копировать, очищать или заменять'),
+ local('table.filterEscape','Закрыть вид таблицы','Escape','table','Сначала внутренний popup, затем панель; неприменённый черновик сохраняется при повторном открытии. Явная кнопка «Отменить ввод фильтров» возвращает применённые условия'),
+ local('table.escape','Снять диапазон ячеек','Escape','table','Сначала локальный popup, затем диапазон, затем меню; сохранённая пустая таблица остаётся'),
+ local('table.width','Изменить ширину столбца','← / →','table','Фокус на ручке ширины: шаг 10 px; точное значение — поле «Ширина столбца»'),
+ local('table.toolbar','Перейти к управлению таблицей','Alt+F10','table','Курсор в таблице; Tab проходит по контролам, «После таблицы» возвращает каретку. Ctrl+Shift+P открывает панель с действием «Вид текущей таблицы»; кнопка ⋯ также доступна у самой таблицы'),
  local('table.delete','Удалить таблицу целиком','Backspace / Delete / Ctrl+Backspace / Ctrl+Delete','table','Выделены все ячейки таблицы'),
  local('code.tab','Отступ в коде / убрать отступ','Tab / Shift+Tab','code','Курсор внутри блока кода'),
  local('code.exit','Выйти из кода на границе','↑ / ↓ / Backspace','code','Курсор на первой/последней строке или в начале пустого кода; Enter остаётся новой строкой'),

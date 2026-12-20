@@ -1,0 +1,3 @@
+# Archive inputs
+
+Archive instructions loaded for exact repo-local change; skip_specs:true means no main-spec sync. Guidance suggesting a Git commit is advisory and conflicts with this change's explicit no-commit scope and frozen inherited dirty worktree. Preserve fingerprinted local parity/regressions and require all mandatory independent/machine gates; do not mix unrelated inherited files into a commit. Archive only this change after actual hardPOST PASS, then lock HANDOFF_REQUIRED/NEXTfalse and obtain read-only closure audit. All implementation tasks are complete; lifecycle remains pending until actual actions occur.

@@ -1,0 +1,48 @@
+(!) Your Vite config uses features that are unsupported by `configLoader: 'native'`, which is planned to become the default in a future major version of Vite:
+  - import "./scripts/editor-host" without a file extension (../../vite.config.ts:3:28). Add the file extension
+Set `VITE_CONFIG_NATIVE_IGNORE_WARNING=true` to suppress this warning.
+
+Running 1 test using 1 worker
+
+(node:23068) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+(Use `node --trace-warnings ...` to show where the warning was created)
+  x  1 tests\e2e\rich-block-table-views.spec.ts:1:57 › RTS217 typing in the default view then saved Undo retains subsequently enabled hiding and pins (7.9s)
+Testing stopped early after 1 maximum allowed failures.
+
+
+  1) tests\e2e\rich-block-table-views.spec.ts:1:57 › RTS217 typing in the default view then saved Undo retains subsequently enabled hiding and pins 
+
+    Error: expect(locator).not.toContainText(expected) failed
+
+    Locator: locator('[data-table-owner-block="f44ccab3-8fb0-4a52-8b87-7bf0bc092593"]').filter({ has: locator('[data-table-view-trigger][aria-label="Вид таблицы 1"]').or(getByRole('dialog', { name: /^(Вид|Настройки) таблицы 1$/ })) }).getByRole('log')
+    Expected substring: not "внешнее изменение"
+    Timeout: 5000ms
+    Error: element(s) not found
+
+    Call log:
+      - Expect "not toContainText" locator('[data-table-owner-block="f44ccab3-8fb0-4a52-8b87-7bf0bc092593"]').filter({ has: locator('[data-table-view-trigger][aria-label="Вид таблицы 1"]').or(getByRole('dialog', { name: /^(Вид|Настройки) таблицы 1$/ })) }).getByRole('log') with timeout 5000ms
+      - waiting for locator('[data-table-owner-block="f44ccab3-8fb0-4a52-8b87-7bf0bc092593"]').filter({ has: locator('[data-table-view-trigger][aria-label="Вид таблицы 1"]').or(getByRole('dialog', { name: /^(Вид|Настройки) таблицы 1$/ })) }).getByRole('log')
+
+
+      160 | });
+      161 | test('RTS217 typing in the default view then saved Undo retains subsequently enabled hiding and pins',async({page})=>{
+    > 162 |  const{d,id,host,editor,panel}=await seed(page),original=(await d.snapshot()).blocks.find(b=>b.uuid===id)!.document;await editor.locator('tr').nth(1).locator('td p').first().click();await editor.press('End');await page.keyboard.insertText('Typed');await editor.press('Control+Enter');await awaitSaved(page);const accepted=await d.snapshot();await test.info().attach('reader-overlay-diagnostic',{body:JSON.stringify(await host.evaluate(root=>({html:root.outerHTML,controls:Array.from(document.querySelectorAll('[data-table-owner-block]')).map(el=>el.outerHTML),tables:Array.from(root.querySelectorAll('table')).map(el=>({rect:el.getBoundingClientRect().toJSON(),parent:el.parentElement?.outerHTML.slice(0,300)}))}))),contentType:'application/json'});await expect(panel.getByRole('log')).not.toContainText('внешнее изменение');await host.locator('.rich-readonly > p').first().click();const live=host.locator('.rich-block[contenteditable=true]');if(!await panel.getByRole('dialog').count())await toggleView(panel);await hide(panel,'row',2);await openView(panel,'Закрепление');await panel.getByRole('button',{name:'Закрепить шапку сверху',exact:true}).click();await live.press('Control+Enter');await awaitSaved(page);expect(await d.snapshot()).toEqual(accepted);await groupedControl(page,'button',{name:'↶ Отменить',exact:true}).click();await awaitSaved(page);await expect.poll(async()=>(await d.snapshot()).blocks.find(b=>b.uuid===id)?.document).toEqual(original);await expect(host.locator('.rich-readonly tr').nth(2)).toBeHidden();await openView(panel,'Закрепление');await expect(panel.getByRole('button',{name:'Закрепить шапку сверху',exact:true})).toHaveAttribute('aria-pressed','true');
+          |                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                       ^
+      163 | });
+      164 |
+      165 | test('RTS229 non-table journal menu closes its frame surface on Escape without replacing the editor',async({page})=>{
+        at E:\dev\codex\tessera_2\tests\e2e\rich-block-table-views.spec.ts:162:791
+
+    Error Context: openspec\changes\relocate-rich-table-view-controls\evidence\reader-transition-r1-artifacts\rich-block-table-views-RTS-e4218-tly-enabled-hiding-and-pins\error-context.md
+
+    attachment #3: trace (application/zip) ─────────────────────────────────────────────────────────
+    openspec\changes\relocate-rich-table-view-controls\evidence\reader-transition-r1-artifacts\rich-block-table-views-RTS-e4218-tly-enabled-hiding-and-pins\trace.zip
+    Usage:
+
+        npx playwright show-trace openspec\changes\relocate-rich-table-view-controls\evidence\reader-transition-r1-artifacts\rich-block-table-views-RTS-e4218-tly-enabled-hiding-and-pins\trace.zip
+
+    ────────────────────────────────────────────────────────────────────────────────────────────────
+
+  1 failed
+    tests\e2e\rich-block-table-views.spec.ts:1:57 › RTS217 typing in the default view then saved Undo retains subsequently enabled hiding and pins 
+  1 error was not a part of any test, see above for details

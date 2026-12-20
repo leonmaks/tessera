@@ -1,0 +1,676 @@
+[
+  {
+    "description": "",
+    "elements": [
+      {
+        "description": "",
+        "id": "rejected-table-drafts-remain-recoverable-without-an-automatic-overwrite;cem06-autosave-queued-behind-a-stale-explicit-save",
+        "keyword": "Scenario",
+        "line": 3,
+        "name": "CEM06 Autosave queued behind a stale explicit save",
+        "steps": [
+          {
+            "result": {
+              "status": "passed",
+              "duration": 385000
+            },
+            "keyword": "Before",
+            "hidden": true
+          },
+          {
+            "result": {
+              "status": "passed",
+              "duration": 4715456299
+            },
+            "arguments": [],
+            "keyword": "Given ",
+            "line": 4,
+            "name": "ASC: an explicit table save is held and its autosave callback is queued",
+            "match": {
+              "location": "tests\\bdd\\steps\\automatic-save-conflict.steps.ts:7"
+            },
+            "embeddings": [
+              {
+                "data": "LnRtcC9hdXRvbWF0aWMtc2F2ZS1jb25mbGljdC0xNzk0NjE4ODc1ODQ5Lmpzb24=",
+                "mime_type": "text/plain"
+              }
+            ]
+          },
+          {
+            "result": {
+              "status": "passed",
+              "duration": 95200
+            },
+            "arguments": [],
+            "keyword": "When ",
+            "line": 5,
+            "name": "ASC: a foreign writer commits before the held request is rejected",
+            "match": {
+              "location": "tests\\bdd\\steps\\automatic-save-conflict.steps.ts:7"
+            }
+          },
+          {
+            "result": {
+              "status": "passed",
+              "duration": 45999
+            },
+            "arguments": [],
+            "keyword": "Then ",
+            "line": 6,
+            "name": "ASC: foreign authority and the local recovery draft remain until explicit Retry",
+            "match": {
+              "location": "tests\\bdd\\steps\\automatic-save-conflict.steps.ts:7"
+            }
+          }
+        ],
+        "tags": [
+          {
+            "name": "@automatic-save-conflict",
+            "line": 1
+          }
+        ],
+        "type": "scenario"
+      }
+    ],
+    "id": "rejected-table-drafts-remain-recoverable-without-an-automatic-overwrite",
+    "line": 2,
+    "keyword": "Feature",
+    "name": "Rejected table drafts remain recoverable without an automatic overwrite",
+    "tags": [
+      {
+        "name": "@automatic-save-conflict",
+        "line": 1
+      }
+    ],
+    "uri": "tests\\bdd\\features\\automatic-save-conflict.feature"
+  },
+  {
+    "description": "",
+    "elements": [
+      {
+        "description": "",
+        "id": "compact-block-editor-controls-preserve-all-existing-commands;cem01-complete-grouped-controls-below-800-pixels",
+        "keyword": "Scenario",
+        "line": 3,
+        "name": "CEM01 Complete grouped controls below 800 pixels",
+        "steps": [
+          {
+            "result": {
+              "status": "passed",
+              "duration": 103099
+            },
+            "keyword": "Before",
+            "hidden": true
+          },
+          {
+            "result": {
+              "status": "passed",
+              "duration": 13089714800
+            },
+            "arguments": [],
+            "keyword": "Given ",
+            "line": 4,
+            "name": "CEM: a rich block and the frozen command inventory",
+            "match": {
+              "location": "tests\\bdd\\steps\\compact-editor-menu.steps.ts:7"
+            }
+          },
+          {
+            "result": {
+              "status": "passed",
+              "duration": 89199
+            },
+            "arguments": [],
+            "keyword": "When ",
+            "line": 5,
+            "name": "CEM: groups are inspected at 360 640 and 799 pixels",
+            "match": {
+              "location": "tests\\bdd\\steps\\compact-editor-menu.steps.ts:7"
+            }
+          },
+          {
+            "result": {
+              "status": "passed",
+              "duration": 51899
+            },
+            "arguments": [],
+            "keyword": "Then ",
+            "line": 6,
+            "name": "CEM: all commands fit without toolbar scrolling and navigation changes no graph data",
+            "match": {
+              "location": "tests\\bdd\\steps\\compact-editor-menu.steps.ts:7"
+            }
+          }
+        ],
+        "tags": [
+          {
+            "name": "@compact-editor-menu",
+            "line": 1
+          }
+        ],
+        "type": "scenario"
+      },
+      {
+        "description": "",
+        "id": "compact-block-editor-controls-preserve-all-existing-commands;cem02-formatting-preserves-the-selection-and-semantic-save",
+        "keyword": "Scenario",
+        "line": 7,
+        "name": "CEM02 Formatting preserves the selection and semantic save",
+        "steps": [
+          {
+            "result": {
+              "status": "passed",
+              "duration": 81200
+            },
+            "keyword": "Before",
+            "hidden": true
+          },
+          {
+            "result": {
+              "status": "passed",
+              "duration": 5048372400
+            },
+            "arguments": [],
+            "keyword": "Given ",
+            "line": 8,
+            "name": "CEM: selected text in an active editing pass",
+            "match": {
+              "location": "tests\\bdd\\steps\\compact-editor-menu.steps.ts:7"
+            }
+          },
+          {
+            "result": {
+              "status": "passed",
+              "duration": 86400
+            },
+            "arguments": [],
+            "keyword": "When ",
+            "line": 9,
+            "name": "CEM: quick and grouped formatting are applied",
+            "match": {
+              "location": "tests\\bdd\\steps\\compact-editor-menu.steps.ts:7"
+            }
+          },
+          {
+            "result": {
+              "status": "passed",
+              "duration": 50599
+            },
+            "arguments": [],
+            "keyword": "Then ",
+            "line": 10,
+            "name": "CEM: the selection editor identity and saved document remain consistent",
+            "match": {
+              "location": "tests\\bdd\\steps\\compact-editor-menu.steps.ts:7"
+            }
+          }
+        ],
+        "tags": [
+          {
+            "name": "@compact-editor-menu",
+            "line": 1
+          }
+        ],
+        "type": "scenario"
+      },
+      {
+        "description": "",
+        "id": "compact-block-editor-controls-preserve-all-existing-commands;cem03-nested-keyboard-dismissal",
+        "keyword": "Scenario",
+        "line": 11,
+        "name": "CEM03 Nested keyboard dismissal",
+        "steps": [
+          {
+            "result": {
+              "status": "passed",
+              "duration": 31399
+            },
+            "keyword": "Before",
+            "hidden": true
+          },
+          {
+            "result": {
+              "status": "passed",
+              "duration": 5127404699
+            },
+            "arguments": [],
+            "keyword": "Given ",
+            "line": 12,
+            "name": "CEM: nested table controls opened from a keyboard",
+            "match": {
+              "location": "tests\\bdd\\steps\\compact-editor-menu.steps.ts:7"
+            }
+          },
+          {
+            "result": {
+              "status": "passed",
+              "duration": 70999
+            },
+            "arguments": [],
+            "keyword": "When ",
+            "line": 13,
+            "name": "CEM: Escape is pressed repeatedly",
+            "match": {
+              "location": "tests\\bdd\\steps\\compact-editor-menu.steps.ts:7"
+            }
+          },
+          {
+            "result": {
+              "status": "passed",
+              "duration": 28000
+            },
+            "arguments": [],
+            "keyword": "Then ",
+            "line": 14,
+            "name": "CEM: one layer closes at a time and editing remains active",
+            "match": {
+              "location": "tests\\bdd\\steps\\compact-editor-menu.steps.ts:7"
+            }
+          },
+          {
+            "result": {
+              "status": "passed",
+              "duration": 38699
+            },
+            "arguments": [],
+            "keyword": "And ",
+            "line": 15,
+            "name": "CEM: returning focus to text still dismisses the innermost popup first",
+            "match": {
+              "location": "tests\\bdd\\steps\\compact-editor-menu.steps.ts:7"
+            }
+          }
+        ],
+        "tags": [
+          {
+            "name": "@compact-editor-menu",
+            "line": 1
+          }
+        ],
+        "type": "scenario"
+      },
+      {
+        "description": "",
+        "id": "compact-block-editor-controls-preserve-all-existing-commands;cem04-zoom-and-rejected-field-drafts",
+        "keyword": "Scenario",
+        "line": 16,
+        "name": "CEM04 Zoom and rejected field drafts",
+        "steps": [
+          {
+            "result": {
+              "status": "passed",
+              "duration": 26699
+            },
+            "keyword": "Before",
+            "hidden": true
+          },
+          {
+            "result": {
+              "status": "passed",
+              "duration": 5517291500
+            },
+            "arguments": [],
+            "keyword": "Given ",
+            "line": 17,
+            "name": "CEM: a narrow zoomed editor with an invalid size draft",
+            "match": {
+              "location": "tests\\bdd\\steps\\compact-editor-menu.steps.ts:7"
+            }
+          },
+          {
+            "result": {
+              "status": "passed",
+              "duration": 79200
+            },
+            "arguments": [],
+            "keyword": "When ",
+            "line": 18,
+            "name": "CEM: groups are opened resized scrolled and the invalid draft cancelled",
+            "match": {
+              "location": "tests\\bdd\\steps\\compact-editor-menu.steps.ts:7"
+            }
+          },
+          {
+            "result": {
+              "status": "passed",
+              "duration": 32299
+            },
+            "arguments": [],
+            "keyword": "Then ",
+            "line": 19,
+            "name": "CEM: panels remain reachable and the graph is unchanged",
+            "match": {
+              "location": "tests\\bdd\\steps\\compact-editor-menu.steps.ts:7"
+            }
+          }
+        ],
+        "tags": [
+          {
+            "name": "@compact-editor-menu",
+            "line": 1
+          }
+        ],
+        "type": "scenario"
+      }
+    ],
+    "id": "compact-block-editor-controls-preserve-all-existing-commands",
+    "line": 2,
+    "keyword": "Feature",
+    "name": "Compact block editor controls preserve all existing commands",
+    "tags": [
+      {
+        "name": "@compact-editor-menu",
+        "line": 1
+      }
+    ],
+    "uri": "tests\\bdd\\features\\compact-editor-menu.feature"
+  },
+  {
+    "description": "",
+    "elements": [
+      {
+        "description": "",
+        "id": "large-table-editing-keeps-its-original-fixed-budgets;cem05-large-table-opens-types-and-pastes-within-unchanged-budgets",
+        "keyword": "Scenario",
+        "line": 3,
+        "name": "CEM05 Large table opens types and pastes within unchanged budgets",
+        "steps": [
+          {
+            "result": {
+              "status": "passed",
+              "duration": 57800
+            },
+            "keyword": "Before",
+            "hidden": true
+          },
+          {
+            "result": {
+              "status": "passed",
+              "duration": 18440472099
+            },
+            "arguments": [],
+            "keyword": "Given ",
+            "line": 4,
+            "name": "LTP: the original fixed 100 by 20 mixed table fixture",
+            "match": {
+              "location": "tests\\bdd\\steps\\large-table-performance.steps.ts:7"
+            },
+            "embeddings": [
+              {
+                "data": "LnRtcC9sYXJnZS10YWJsZS1iZGQtMWRnbzhR",
+                "mime_type": "text/plain"
+              }
+            ]
+          },
+          {
+            "result": {
+              "status": "passed",
+              "duration": 63900
+            },
+            "arguments": [],
+            "keyword": "When ",
+            "line": 5,
+            "name": "LTP: mount native typing and the original paste are measured",
+            "match": {
+              "location": "tests\\bdd\\steps\\large-table-performance.steps.ts:7"
+            }
+          },
+          {
+            "result": {
+              "status": "passed",
+              "duration": 29700
+            },
+            "arguments": [],
+            "keyword": "Then ",
+            "line": 6,
+            "name": "LTP: the original assertions pass without retries or relaxed thresholds",
+            "match": {
+              "location": "tests\\bdd\\steps\\large-table-performance.steps.ts:7"
+            }
+          }
+        ],
+        "tags": [
+          {
+            "name": "@large-table-performance",
+            "line": 1
+          }
+        ],
+        "type": "scenario"
+      },
+      {
+        "description": "",
+        "id": "large-table-editing-keeps-its-original-fixed-budgets;cem08-native-mount-retains-all-table-semantics-with-shared-default-attrs",
+        "keyword": "Scenario",
+        "line": 8,
+        "name": "CEM08 Native mount retains all table semantics with shared default attrs",
+        "steps": [
+          {
+            "result": {
+              "status": "passed",
+              "duration": 14899
+            },
+            "keyword": "Before",
+            "hidden": true
+          },
+          {
+            "result": {
+              "status": "passed",
+              "duration": 965648800
+            },
+            "arguments": [],
+            "keyword": "Given ",
+            "line": 9,
+            "name": "LTA: immutable native table input with defaults widths spans headers lists and opaque nodes",
+            "match": {
+              "location": "tests\\bdd\\steps\\large-table-performance.steps.ts:14"
+            },
+            "embeddings": [
+              {
+                "data": "LnRtcC9uYXRpdmUtdGFibGUtbW91bnQtMTc5NDYxODkyNzc5MS5qc29u",
+                "mime_type": "text/plain"
+              }
+            ]
+          },
+          {
+            "result": {
+              "status": "passed",
+              "duration": 57700
+            },
+            "arguments": [],
+            "keyword": "When ",
+            "line": 10,
+            "name": "LTA: the editor constructs the native document",
+            "match": {
+              "location": "tests\\bdd\\steps\\large-table-performance.steps.ts:14"
+            }
+          },
+          {
+            "result": {
+              "status": "passed",
+              "duration": 24100
+            },
+            "arguments": [],
+            "keyword": "Then ",
+            "line": 11,
+            "name": "LTA: native and canonical content match and the input remains unchanged",
+            "match": {
+              "location": "tests\\bdd\\steps\\large-table-performance.steps.ts:14"
+            }
+          }
+        ],
+        "tags": [
+          {
+            "name": "@large-table-performance",
+            "line": 1
+          }
+        ],
+        "type": "scenario"
+      },
+      {
+        "description": "",
+        "id": "large-table-editing-keeps-its-original-fixed-budgets;cem09-native-empty-section-rows-preserve-canonical-text-and-settlement",
+        "keyword": "Scenario",
+        "line": 13,
+        "name": "CEM09 Native empty section rows preserve canonical text and settlement",
+        "steps": [
+          {
+            "result": {
+              "status": "passed",
+              "duration": 14499
+            },
+            "keyword": "Before",
+            "hidden": true
+          },
+          {
+            "result": {
+              "status": "passed",
+              "duration": 962346000
+            },
+            "arguments": [],
+            "keyword": "Given ",
+            "line": 14,
+            "name": "LTA: nonempty and empty-only native sections contain new empty paragraphs",
+            "match": {
+              "location": "tests\\bdd\\steps\\large-table-performance.steps.ts:14"
+            },
+            "embeddings": [
+              {
+                "data": "LnRtcC9uYXRpdmUtdGFibGUtbW91bnQtMTc5NDYxODkyODc1Ny5qc29u",
+                "mime_type": "text/plain"
+              }
+            ]
+          },
+          {
+            "result": {
+              "status": "passed",
+              "duration": 65699
+            },
+            "arguments": [],
+            "keyword": "When ",
+            "line": 15,
+            "name": "LTA: canonical publication materializes the existing schema defaults",
+            "match": {
+              "location": "tests\\bdd\\steps\\large-table-performance.steps.ts:14"
+            }
+          },
+          {
+            "result": {
+              "status": "passed",
+              "duration": 25900
+            },
+            "arguments": [],
+            "keyword": "Then ",
+            "line": 16,
+            "name": "LTA: exact content and text distinguish nonempty saves from empty-leaf settlement",
+            "match": {
+              "location": "tests\\bdd\\steps\\large-table-performance.steps.ts:14"
+            }
+          }
+        ],
+        "tags": [
+          {
+            "name": "@large-table-performance",
+            "line": 1
+          }
+        ],
+        "type": "scenario"
+      }
+    ],
+    "id": "large-table-editing-keeps-its-original-fixed-budgets",
+    "line": 2,
+    "keyword": "Feature",
+    "name": "Large table editing keeps its original fixed budgets",
+    "tags": [
+      {
+        "name": "@large-table-performance",
+        "line": 1
+      }
+    ],
+    "uri": "tests\\bdd\\features\\large-table-performance.feature"
+  },
+  {
+    "description": "",
+    "elements": [
+      {
+        "description": "",
+        "id": "personal-table-view-coordinate-choices-remain-exact-after-edits;cem07-numeric-choices-survive-sort-and-follow-structural-dimensions",
+        "keyword": "Scenario",
+        "line": 3,
+        "name": "CEM07 Numeric choices survive sort and follow structural dimensions",
+        "steps": [
+          {
+            "result": {
+              "status": "passed",
+              "duration": 57799
+            },
+            "keyword": "Before",
+            "hidden": true
+          },
+          {
+            "result": {
+              "status": "passed",
+              "duration": 5008364200
+            },
+            "arguments": [],
+            "keyword": "Given ",
+            "line": 4,
+            "name": "TVCO: the permanent table coordinate-choice fixture",
+            "match": {
+              "location": "tests\\bdd\\steps\\table-view-coordinate-options.steps.ts:7"
+            },
+            "embeddings": [
+              {
+                "data": "LnRtcC90YWJsZS12aWV3LWNvb3JkaW5hdGUtb3B0aW9ucy0xNzk0NjE4OTI5NzIwLmpzb24=",
+                "mime_type": "text/plain"
+              }
+            ]
+          },
+          {
+            "result": {
+              "status": "passed",
+              "duration": 57399
+            },
+            "arguments": [],
+            "keyword": "When ",
+            "line": 5,
+            "name": "TVCO: the table is sorted and both dimensions grow and shrink",
+            "match": {
+              "location": "tests\\bdd\\steps\\table-view-coordinate-options.steps.ts:7"
+            }
+          },
+          {
+            "result": {
+              "status": "passed",
+              "duration": 24799
+            },
+            "arguments": [],
+            "keyword": "Then ",
+            "line": 6,
+            "name": "TVCO: all coordinate values and sorted data remain correct",
+            "match": {
+              "location": "tests\\bdd\\steps\\table-view-coordinate-options.steps.ts:7"
+            }
+          }
+        ],
+        "tags": [
+          {
+            "name": "@table-view-coordinate-options",
+            "line": 1
+          }
+        ],
+        "type": "scenario"
+      }
+    ],
+    "id": "personal-table-view-coordinate-choices-remain-exact-after-edits",
+    "line": 2,
+    "keyword": "Feature",
+    "name": "Personal table-view coordinate choices remain exact after edits",
+    "tags": [
+      {
+        "name": "@table-view-coordinate-options",
+        "line": 1
+      }
+    ],
+    "uri": "tests\\bdd\\features\\table-view-coordinate-options.feature"
+  }
+]

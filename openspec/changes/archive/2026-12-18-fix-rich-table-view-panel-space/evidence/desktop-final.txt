@@ -1,0 +1,21 @@
+$ node --require ./scripts/windows-user-info-shim.cjs ./node_modules/@playwright/test/cli.js test --config playwright.electron.config.ts tests/desktop/rich-table-view-overlay.spec.ts tests/desktop/rich-table-view-panel-space.spec.ts tests/desktop/rich-block-table-views.spec.ts tests/desktop/rich-block-tables.spec.ts --retries=0 --max-failures=1 --reporter=line,json --output=openspec/changes/fix-rich-table-view-panel-space/evidence/desktop-final-artifacts
+
+Running 12 tests using 1 worker
+
+
+(node:45976) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+(Use `node --trace-warnings ...` to show where the warning was created)
+
+[1/12] tests\desktop\rich-block-table-views.spec.ts:14:49 › RTS216 RTS207 RTS208 isolated desktop page view restart sort Undo and stale draft
+[2/12] tests\desktop\rich-block-table-views.spec.ts:14:49 › RTS216 RTS207 RTS208 isolated desktop journal view restart sort Undo and stale draft
+[3/12] tests\desktop\rich-block-table-views.spec.ts:14:49 › RTS216 RTS207 RTS208 isolated desktop event view restart sort Undo and stale draft
+[4/12] tests\desktop\rich-block-tables.spec.ts:9:49 › RBT18 RBT19 RBT20 RBT23 desktop page pending close restart empty table and stale recovery
+[5/12] tests\desktop\rich-block-tables.spec.ts:9:49 › RBT18 RBT19 RBT20 RBT23 desktop journal pending close restart empty table and stale recovery
+[6/12] tests\desktop\rich-block-tables.spec.ts:9:49 › RBT18 RBT19 RBT20 RBT23 desktop event pending close restart empty table and stale recovery
+[7/12] tests\desktop\rich-table-view-overlay.spec.ts:9:49 › TVP15 isolated desktop page retains personal view and empty table but discards the open overlay and draft
+[8/12] tests\desktop\rich-table-view-overlay.spec.ts:9:49 › TVP15 isolated desktop journal retains personal view and empty table but discards the open overlay and draft
+[9/12] tests\desktop\rich-table-view-overlay.spec.ts:9:49 › TVP15 isolated desktop event retains personal view and empty table but discards the open overlay and draft
+[10/12] tests\desktop\rich-table-view-panel-space.spec.ts:12:2 › TVH10 desktop page restores table position and keeps an empty table across restart
+[11/12] tests\desktop\rich-table-view-panel-space.spec.ts:12:2 › TVH10 desktop journal restores table position and keeps an empty table across restart
+[12/12] tests\desktop\rich-table-view-panel-space.spec.ts:12:2 › TVH10 desktop event restores table position and keeps an empty table across restart
+  12 passed (59.0s)

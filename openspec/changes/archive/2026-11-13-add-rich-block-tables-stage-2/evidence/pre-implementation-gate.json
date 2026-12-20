@@ -1,0 +1,33 @@
+{
+  "gateStatus": "PASS",
+  "reviewType": "PRE_BDD_HARNESS_REPAIR",
+  "phase": "07",
+  "changeName": "add-rich-block-tables-stage-2",
+  "reviewerContext": "fresh-read-only",
+  "reviewerModel": "GPT-6 Astra (selected model gpt-6-astra; hidden serving variant unavailable)",
+  "implementationModel": "GPT-6 Codex (hidden serving variant unavailable)",
+  "reviewSession": "/root/stage2_bdd_harness_pre",
+  "reviewedArtifacts": {
+    "openspec/changes/add-rich-block-tables-stage-2/evidence/bdd-harness-repair-manifest.json": "00e112f8fbc35d2aeb0bf144c8cc7de92fad02de275fbe04edda46b4cea0d512"
+  },
+  "preconditions": [
+    "Read-only review; no edits, tests, gates, browser execution or delegation performed.",
+    "Manifest hash verified; every listed live input and immutable snapshot matched its recorded SHA-256.",
+    "Approval covers only the proposed test/process repair and explicit one-path previous-phase binding promotion. No product or E2E fixture changes are authorized.",
+    "Actual phase PRE must pass before installing binding changes; baseline, model roles and false archive/next-phase flags remain unchanged."
+  ],
+  "findings": [
+    "Unique binding parents and scenario output directories prevent subsequent children from deleting earlier artifacts; retry0, maxFailures1 and Cucumber fail-fast strengthen failure handling without relaxing successful acceptance.",
+    "Collector requires actual passing results, explicit retry policy, owned artifact paths and byte-identical copied attachments. Scope and archive checks compose both approvals and retain original promoted snapshots.",
+    "RBT02's original trace loss remains an explicit historical gap. Twenty passing diagnostic repetitions do not establish the transient cause or prove a product fix.",
+    "Archive path normalization preserves report bytes and checks copied BDD artifacts. Verification counts derive from validated evidence rather than the corrected unexecuted hardcoded typo.",
+    "No blocking issue found in the reviewed bounded proposal."
+  ],
+  "postconditions": [
+    "Require focused stage1 execution twice and stage2 once, contract GREEN, and unchanged historical report/artifact hashes.",
+    "Freeze exactly31 approved files; preserve both original promoted snapshots and11450 remaining inherited entries.",
+    "Run complete14-command verify-first acceptance with all146 UI identities and33 stage2 plus43 stage1 BDD scenarios, without skipped, flaky or retried acceptance.",
+    "Any new failure is a hard stop: preserve its trace and reports, diagnose freshly, and obtain required review before further repair.",
+    "Full independent POST, actual machine POST and fresh archive review remain mandatory. This PASS grants no runtime acceptance, archive or next-phase approval."
+  ]
+}

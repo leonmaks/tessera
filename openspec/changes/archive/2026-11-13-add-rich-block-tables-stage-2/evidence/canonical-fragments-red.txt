@@ -1,0 +1,30 @@
+$ node --require ./scripts/windows-user-info-shim.cjs ./node_modules/vitest/vitest.mjs run tests/unit/rich-table-view-preferences.test.ts
+
+ RUN  v5.0.4 E:/dev/codex/tessera_2
+
+ ❯ tests/unit/rich-table-view-preferences.test.ts (24 tests | 1 failed) 363ms
+   × RTS217 reordered immutable rich rows keep exact fingerprints without re-reading unchanged content 7ms
+
+⎯⎯⎯⎯⎯⎯⎯ Failed Tests 1 ⎯⎯⎯⎯⎯⎯⎯
+
+ FAIL  tests/unit/rich-table-view-preferences.test.ts > RTS217 reordered immutable rich rows keep exact fingerprints without re-reading unchanged content
+AssertionError: expected 4 to be 3 // Object.is equality
+
+- Expected
++ Received
+
+- 3
++ 4
+
+ ❯ tests/unit/rich-table-view-preferences.test.ts:78:238
+
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/1]⎯
+
+
+ Test Files  1 failed (1)
+      Tests  1 failed | 23 passed (24)
+   Start at  13:28:09
+   Duration  817ms (tests 59%, import 28%, transform 12%, worker 1%)
+
+[ELIFECYCLE] Test failed. See above for more details.

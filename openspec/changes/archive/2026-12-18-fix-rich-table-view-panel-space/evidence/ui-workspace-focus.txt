@@ -1,0 +1,14 @@
+$ node --require ./scripts/windows-user-info-shim.cjs ./node_modules/@playwright/test/cli.js test tests/e2e/rich-block-table-views.spec.ts tests/e2e/rich-table-view-panel-space.spec.ts --grep 'pinning suspends|TVH12' --workers=1 --retries=0 --max-failures=1 --reporter=line,json --output=openspec/changes/fix-rich-table-view-panel-space/evidence/ui-workspace-focus-artifacts
+(!) Your Vite config uses features that are unsupported by `configLoader: 'native'`, which is planned to become the default in a future major version of Vite:
+  - import "./scripts/editor-host" without a file extension (../../vite.config.ts:3:28). Add the file extension
+Set `VITE_CONFIG_NATIVE_IGNORE_WARNING=true` to suppress this warning.
+
+Running 2 tests using 1 worker
+
+(node:2576) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+
+(Use `node --trace-warnings ...` to show where the warning was created)
+
+[1/2] tests\e2e\rich-block-table-views.spec.ts:1:57 › RTS226 pinning suspends in a pane too short for a header and data row and resumes without data changes
+[2/2] tests\e2e\rich-table-view-panel-space.spec.ts:1:55 › TVH12 tiny window gives sequential access to a useful form and the table
+  2 passed (14.4s)

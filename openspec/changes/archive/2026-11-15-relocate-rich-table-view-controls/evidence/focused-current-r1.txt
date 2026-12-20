@@ -1,0 +1,81 @@
+$ node --require ./scripts/windows-user-info-shim.cjs ./node_modules/vitest/vitest.mjs run tests/contracts/rich-table-view-overlay.test.ts tests/unit/automatic-save-conflict.test.ts tests/unit/rts216-identity-restoration.test.ts tests/unit/table-view-coordinate-options.test.ts tests/unit/rich-table-view-placement.test.ts tests/property/rich-table-view-placement.test.ts
+
+ RUN  v5.0.4 E:/dev/codex/tessera_2
+
+stdout | tests/unit/table-view-coordinate-options.test.ts > CEM07 personal-view numeric choices retain values after sort and update for growth and shrink of both axes
+14:31:48 [vite] (client) Re-optimizing dependencies because vite config has changed
+
+ ❯ tests/unit/table-view-coordinate-options.test.ts (2 tests | 2 failed) 32652ms
+   × CEM07 personal-view numeric choices retain values after sort and update for growth and shrink of both axes 30014ms
+   × CEM10 delayed keyboard menu opening cannot race a pointer toggle during CEM07 2637ms
+ ❯ tests/unit/rts216-identity-restoration.test.ts (2 tests | 2 failed) 63875ms
+   × RTS216-ID delayed identity does not expose unscoped filter controls and retains the saved predicate 32057ms
+   × RTS216-LEGACY unsupported identity retains usable session-only filtering without graph writes 31817ms
+ ❯ tests/unit/automatic-save-conflict.test.ts (1 test | 1 failed) 30004ms
+   × CEM06 autosave queued behind STALE preserves foreign authority and recovery until explicit Retry 30003ms
+
+⎯⎯⎯⎯⎯⎯⎯ Failed Tests 5 ⎯⎯⎯⎯⎯⎯⎯
+
+ FAIL  tests/unit/automatic-save-conflict.test.ts > CEM06 autosave queued behind STALE preserves foreign authority and recovery until explicit Retry
+Error: Test timed out in 30000ms.
+If this is a long-running test, pass a timeout value as the last argument or configure it globally with "testTimeout".
+ ❯ tests/unit/automatic-save-conflict.test.ts:7:1
+      5| import {awaitSaved} from '../support/save-state.js';
+      6|
+      7| it('CEM06 autosave queued behind STALE preserves foreign authority and…
+       | ^
+      8|  const env=await openProjectJournalBdd();
+      9|  try{
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/5]⎯
+
+ FAIL  tests/unit/rts216-identity-restoration.test.ts > RTS216-ID delayed identity does not expose unscoped filter controls and retains the saved predicate
+TimeoutError: locator.focus: Timeout 30000ms exceeded.
+Call log:
+  - waiting for locator('[data-testid=block-row][data-uuid="40515809-34a8-43d2-b1e5-66072e758921"]').getByRole('group', { name: 'Личный вид таблицы 1', exact: true }).locator('[data-table-view-trigger]')
+
+ ❯ scenario tests/unit/rts216-identity-restoration.test.ts:23:348
+
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[2/5]⎯
+
+ FAIL  tests/unit/rts216-identity-restoration.test.ts > RTS216-LEGACY unsupported identity retains usable session-only filtering without graph writes
+TimeoutError: locator.focus: Timeout 30000ms exceeded.
+Call log:
+  - waiting for locator('[data-testid=block-row][data-uuid="bf3f4adc-1bf8-4676-b0c7-8f31ee2c815e"]').getByRole('group', { name: 'Личный вид таблицы 1', exact: true }).locator('[data-table-view-trigger]')
+
+ ❯ scenario tests/unit/rts216-identity-restoration.test.ts:23:348
+
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[3/5]⎯
+
+ FAIL  tests/unit/table-view-coordinate-options.test.ts > CEM07 personal-view numeric choices retain values after sort and update for growth and shrink of both axes
+Error: Test timed out in 30000ms.
+If this is a long-running test, pass a timeout value as the last argument or configure it globally with "testTimeout".
+ ❯ tests/unit/table-view-coordinate-options.test.ts:27:1
+     25|  }finally{await env.close();await closeProjectJournalBdd();}
+     26| }
+     27| it('CEM07 personal-view numeric choices retain values after sort and u…
+       | ^
+     28| it('CEM10 delayed keyboard menu opening cannot race a pointer toggle d…
+     29|
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[4/5]⎯
+
+ FAIL  tests/unit/table-view-coordinate-options.test.ts > CEM10 delayed keyboard menu opening cannot race a pointer toggle during CEM07
+Error: locator.focus: Target page, context or browser has been closed
+Call log:
+  - waiting for locator('[data-testid=block-row][data-uuid="bef9cda3-9a15-46a1-b41f-4a03e3f6f729"]').getByRole('group', { name: 'Личный вид таблицы 1', exact: true }).locator('[data-table-view-trigger]')
+
+ ❯ coordinateChoiceScenario tests/unit/table-view-coordinate-options.test.ts:16:313
+
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[5/5]⎯
+
+
+ Test Files  3 failed | 3 passed (6)
+      Tests  5 failed | 15 passed (20)
+   Start at  14:31:47
+   Duration  136.56s (tests 98%, import 2%)
+
+[ELIFECYCLE] Test failed. See above for more details.

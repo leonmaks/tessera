@@ -1,0 +1,15 @@
+{
+  "gateStatus": "PASS",
+  "scope": "Archive preparation helper only; original POST verdict unchanged",
+  "reviewerContext": "fresh-read-only",
+  "reviewSession": "/root/table_sort_oracle_final_post",
+  "reviewerModel": "Selected gpt-6-astra; exact serving build unavailable",
+  "reviewedArtifacts": {
+    "openspec/changes/fix-table-sort-paint-budget/evidence/native-oracle-timeout/prepare-archive.mjs": "e2d9f9102b30c2e040060c447adc92487de20d9795ad02b276f9ddb8d53741d5"
+  },
+  "findings": [
+    "Requires independentPOST and actualhardPOST PASS/archive-enabled control; validates absolute dated owned paths and no existingtarget/symlinks.",
+    "Rechecks allPOST/inventoryhashes; writes only new expectedcontrol snapshots/prefixrelocation receipt exclusively; no move or phaseadvance.",
+    "Owned prefix replacement preserves historical evidence paths; post-inventorysupplements include thishelper. No execution/tests/gates byreviewer."
+  ]
+}

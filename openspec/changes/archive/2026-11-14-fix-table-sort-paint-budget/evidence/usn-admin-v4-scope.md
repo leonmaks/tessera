@@ -1,0 +1,11 @@
+# Version-aware native CSV repair
+
+V3actualadministrativereadstoppedCOLUMN_COUNT_MISMATCHafter733rawbytes,0rowsprocessed; complete genericnativeheader21columns retained. No filename records retained and no cause/absence claim. Actualfirstrowcolumncount was not retained; do not assert its value as observed.
+
+Nativeheadercontains16commonname-bearingUSNcolumns plus5extentcolumns. Microsoftstructures distinguish name-bearingUSN_RECORD_V2/V3 from extentUSN_RECORD_V4: https://learn.microsoft.com/en-us/windows/win32/api/winioctl/ns-winioctl-usn_record_v2 and https://learn.microsoft.com/en-us/windows/win32/api/winioctl/ns-winioctl-usn_record_v4 . These support version separation, not a specificfsutilrow-lengthclaim.
+
+V4explicitlyrequestsminver2/maxver3 and validatesexactobserved21columnschema; rowsmustcarry16commoncolumns,major2or3/minor0,andonlyemptyextentcolumns. Missingtrailingunusedextensioncolumnsareexplicitlypadded; missingcommoncolumns/unknownversion/nonemptyextents/unknownheaderfailclosed. SyntheticversionedCSVprobePASS. Existingexacttwo-namefilterunchanged. No arbitraryCSVcolumncountrelaxation orlegacyresultrewrite. Version4eventsoutsidecoverage; norollover/absence/COMMIT-returninference.
+
+Sameboundedstreamingquery5s/read30s/raw128MiB/1MiBcarry/2MiB4096matches. Addonlyfirst/lastvalidatedrecordtimestamp asdeidentifiedretained-windowmetadata—nootherfilenames/records—needed to assess rollover; retain rawdate/timeformatwithoutunproventimezoneconversion. Samehash-verifiedbaseparser plusnewversionedparser, fixedsignedNode/workspace/cleanNodeenv, normalUACrequest, exclusivenewV4consent/result. Allthreehelper/parserhashescheckedbeforepresentingrequest.
+
+Freshscope reviewrequired; noexecutionbeforeoperatorWindowsconsent. Onlyexistingjournalreads, nosettings/data/journalmutation or workload. PreserveV2ENOBUFS,V3formatFAIL,permissionsandallCEM01/CEM10/acceptanceDENY. StopafterV4outcome; noautomaticextension/acceptanceretry. Itmaystillnotprovidehistoricalevidence.

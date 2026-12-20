@@ -1,0 +1,15 @@
+import fs from'node:fs';import path from'node:path';import assert from'node:assert/strict';
+const root=process.argv[2],mode=process.argv[3],json=f=>JSON.parse(fs.readFileSync(f,'utf8'));
+const result=json(path.join(root,'result.json')),audit=json(path.join(root,'observers','observation-audit.json'));
+assert.equal(audit.status,'COMPLETE');assert.equal(result.mode,mode);assert.equal(result.rejected,true);assert(result.rejectedAt-result.started>=14000&&result.rejectedAt-result.started<22000,'Request budget behavior changed');
+const events=fs.readdirSync(path.join(root,'observers')).filter(f=>f.endsWith('.jsonl')).flatMap(f=>fs.readFileSync(path.join(root,'observers',f),'utf8').trim().split('\n').map(JSON.parse));
+const pageChain=audit.chains.find(c=>c.events[0].operationId===result.operationId);assert(pageChain?.complete);const[s,receive,returned,reply]=pageChain.events;
+const ms=(a,b)=>Number(BigInt(b.hr)-BigInt(a.hr))/1e6;
+const commits=events.filter(e=>e.kind==='sqlite-exec'&&e.verb==='COMMIT'&&e.pid===receive.pid&&e.thread===receive.thread&&BigInt(e.hr)>=BigInt(receive.hr)&&BigInt(e.hr)<=BigInt(reply.hr));assert(commits.length===1,'Wrong operation/commit correlation');
+const commit=commits[0];assert(events.some(e=>e.kind==='sqlite-exec-enter'&&e.call===commit.call&&e.pid===commit.pid&&e.thread===commit.thread));
+const beats=events.filter(e=>e.kind==='sample'&&e.pid===receive.pid&&e.thread===receive.thread),maxGap=Math.max(...beats.map(e=>e.elapsed));
+const classification=commit.duration>=24000?'commit-boundary':maxGap>=24000?'worker-postcommit':ms(s,reply)<2000?'transport-response':'UNCLASSIFIED';
+const expected={commit:'commit-boundary',postcommit:'worker-postcommit',transport:'transport-response'}[mode];assert.equal(classification,expected);
+const faults=fs.readdirSync(root).filter(f=>f.startsWith('fault-')).flatMap(f=>fs.readFileSync(path.join(root,f),'utf8').trim().split('\n').map(JSON.parse));assert.equal(faults.length,2);assert.equal(faults[0].kind,'fault-enter');assert.equal(faults[1].kind,'fault-return');assert(ms(faults[0],faults[1])>=26000);assert(faults.every(f=>f.mode===mode));
+const report={status:'QUALIFICATION_PASS',classification,mode,workerTotalMs:ms(s,reply),workerReceiveToReturnMs:ms(receive,returned),returnToReplyMs:ms(returned,reply),commitMs:commit.duration,commitThreadCpu:commit.threadCpu,maxWorkerHeartbeatGapMs:maxGap,requestRejectedAfterMs:result.rejectedAt-result.started,snapshotAfterStartMs:result.snapshotAt-result.started,limitation:'Synthetic delay location verified; not proof of historical cause or actual fsync behavior'};
+fs.writeFileSync(path.join(root,'classification.json'),JSON.stringify(report,null,2)+'\n',{flag:'wx'});console.log(JSON.stringify(report));

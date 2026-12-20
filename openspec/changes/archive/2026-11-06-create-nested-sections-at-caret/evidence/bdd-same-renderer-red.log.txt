@@ -1,0 +1,15 @@
+$ node --require ./scripts/windows-user-info-shim.cjs --import tsx ./node_modules/@cucumber/cucumber/bin/cucumber.js --config cucumber.mjs --tags @rich-section-insertion --name 'An ended editing pass'
+
+Failed scenarios:
+  1) RES19-01 An ended editing pass cannot supply the target # tests\bdd\features\rich-section-insertion.feature:32
+       Then insertion changes only the active block and uses its caret # tests\bdd\steps\rich-section-insertion.steps.ts:31
+           Error: function timed out, ensure the promise resolves within 5000 milliseconds
+               at Timeout.<anonymous> (E:\dev\codex\tessera_2\node_modules\.pnpm\@cucumber+cucumber@13.3.0\node_modules\@cucumber\cucumber\src\time.ts:50:14)
+               at listOnTimeout (node:internal/timers:605:17)
+               at process.processTimers (node:internal/timers:541:7)
+
+6 hooks (6 passed)
+1 scenario (1 failed)
+4 steps (3 passed, 1 failed)
+0m 7.902s (0m 7.854s executing your code)
+[ELIFECYCLE] Command failed with exit code 1.

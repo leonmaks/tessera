@@ -1,0 +1,20 @@
+import {it,expect} from 'vitest';import {execFileSync} from 'node:child_process';import {readFileSync} from 'node:fs';import {randomUUID,createHash} from 'node:crypto';import {resolve} from 'node:path';import {z} from 'zod';
+import {asUUID,parseRichDocument} from '@tessera-ts/domain';import {createGraphDatabase} from '../../packages/graph-db/src/index.js';import {createOutliner} from '../../packages/outliner/src/index.js';import {inspectPinnedUpstream} from '../../packages/compatibility-oracle/src/index.js';import {baseline,sha} from '../support/harness.js';
+it('RTY09 styled document save and actual native undo preserve UUID tree order and one atomic commit',async()=>{
+ inspectPinnedUpstream(baseline,resolve('.reference/logseq'));
+ const n=z.strictObject({uuid:z.uuid(),kind:z.enum(['page','block']),content:z.string(),children:z.array(z.uuid()),parent:z.uuid().optional(),page:z.uuid().optional()});
+ const raw=execFileSync(process.execPath,['tests/fixtures/parity/rich-editor-section/run-native.mjs'],{encoding:'utf8',timeout:300000,windowsHide:true,maxBuffer:8*1024*1024});
+ const native=z.strictObject({provenance:z.strictObject({engine:z.literal('pinned-shadow-native-worker'),commit:z.literal(sha),adapterSHA256:z.string(),compiledSHA256:z.string()}),observables:z.strictObject({before:z.array(n),updated:z.array(n),undone:z.array(n),updateCommits:z.number(),undoCommits:z.number(),tokensPreserved:z.boolean()})}).parse(JSON.parse(raw.trim().split(/\r?\n/).at(-1)!));
+ expect(native.provenance.adapterSHA256).toBe(createHash('sha256').update(readFileSync('tests/fixtures/parity/rich-editor-section/native_oracle.cljs')).digest('hex'));
+ const fixture=z.object({page:z.object({uuid:z.uuid(),title:z.string()}),root:z.object({uuid:z.uuid(),title:z.string(),edited:z.string()}),child:z.object({uuid:z.uuid(),title:z.string()}),sibling:z.object({uuid:z.uuid(),title:z.string()})}).parse(JSON.parse(readFileSync('tests/fixtures/parity/rich-editor-section/fixture.json','utf8')));
+ const graph=createGraphDatabase({path:':memory:',uuid:{next:randomUUID},clock:{now:()=>20261105}}),outliner=createOutliner({graph,uuid:{next:randomUUID}});
+ try{
+  await(await outliner.prepareComposition({operationId:asUUID(randomUUID()),steps:[{kind:'page.create',uuid:asUUID(fixture.page.uuid),content:fixture.page.title},...([['root','page'],['child','root'],['sibling','page']] as const).map(([key,parent])=>({kind:'block.insert' as const,uuid:asUUID(fixture[key].uuid),input:{content:fixture[key].title,position:{kind:'last-child' as const,parent:asUUID(fixture[parent].uuid)}}}))],effects:[]})).commit();
+  const snapshot=async()=>{const s=await outliner.snapshot();return Object.values(fixture).map(f=>{const x=s.node(asUUID(f.uuid))!;return{uuid:x.uuid,kind:x.kind,content:x.content,children:s.children(x.uuid).map(c=>c.uuid),...(x.kind==='block'?{parent:x.parent,page:x.page}:{})};});};
+  const tokens=async()=>{const s=await outliner.snapshot();return[fixture.root,fixture.child,fixture.sibling].map(f=>{const x=s.node(asUUID(f.uuid));return x?.kind==='block'?x.order:undefined;});};
+  const before=await snapshot(),beforeTokens=await tokens();let commits=0;graph.subscribePostCommit(()=>{commits++;});
+  const document=parseRichDocument({type:'doc',schema:1,content:[{type:'paragraph',attrs:{style:{fontFamily:'serif',fontSizeOverride:20}},content:[{type:'text',text:fixture.root.edited}]}]});
+  await outliner.updateBlockDocument(asUUID(fixture.root.uuid),document);const updated=await snapshot(),updateCommits=commits;expect(await tokens()).toEqual(beforeTokens);const stored=(await outliner.snapshot()).node(asUUID(fixture.root.uuid));expect(stored?.kind==='block'?stored.document:undefined).toEqual(document);commits=0;
+  await outliner.undo();expect(await tokens()).toEqual(beforeTokens);const undone=await snapshot();expect({before,updated,undone,updateCommits,undoCommits:commits,tokensPreserved:true}).toEqual(native.observables);expect(updateCommits).toBe(1);expect(commits).toBe(1);expect(undone).toEqual(before);
+ }finally{await graph.close();}
+},360000);

@@ -1,0 +1,16 @@
+$ node --require ./scripts/windows-user-info-shim.cjs ./node_modules/@playwright/test/cli.js test tests/e2e/journal-outline-tabs.spec.ts --config .tmp/journal-tabs-check/playwright.config.ts --output .tmp/journal-tabs-check/results --retries=0
+(!) Your Vite config uses features that are unsupported by `configLoader: 'native'`, which is planned to become the default in a future major version of Vite:
+  - import "./scripts/editor-host" without a file extension (../../vite.config.ts:3:28). Add the file extension
+Set `VITE_CONFIG_NATIVE_IGNORE_WARNING=true` to suppress this warning.
+10:42:37 [vite] (client) Re-optimizing dependencies because vite config has changed
+
+Running 4 tests using 1 worker
+
+(node:33880) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+(Use `node --trace-warnings ...` to show where the warning was created)
+  ok 1 tests\e2e\journal-outline-tabs.spec.ts:1:55 › only the active ancestry follows the caret and disclosure is view-only (5.7s)
+  ok 2 tests\e2e\journal-outline-tabs.spec.ts:1:55 › context menu changes kind and a single block tab edits the original, exactly once (5.0s)
+  ok 3 tests\e2e\journal-outline-tabs.spec.ts:1:55 › calendar, retained single block and ISO tabs round trip across days (5.2s)
+  ok 4 tests\e2e\journal-outline-tabs.spec.ts:1:55 › refused save keeps solo editor and draft for retry (4.9s)
+
+  4 passed (24.6s)

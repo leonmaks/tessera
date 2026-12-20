@@ -1,0 +1,165 @@
+[
+  {
+    "description": "  Tables remain content of one authoritative graph block.",
+    "elements": [
+      {
+        "description": "",
+        "id": "document-tables-within-one-rich-graph-block;rbt01-insert-at-the-live-styled-caret",
+        "keyword": "Scenario",
+        "line": 6,
+        "name": "RBT01 Insert at the live styled caret",
+        "steps": [
+          {
+            "result": {
+              "status": "passed",
+              "duration": 445200
+            },
+            "keyword": "Before",
+            "hidden": true
+          },
+          {
+            "result": {
+              "status": "passed",
+              "duration": 5112580099
+            },
+            "arguments": [],
+            "keyword": "Given ",
+            "line": 7,
+            "name": "RBT: a caret between styled text A and B in the active block",
+            "match": {
+              "location": "tests\\bdd\\steps\\rich-block-tables-stage-1.steps.ts:22"
+            }
+          },
+          {
+            "result": {
+              "status": "passed",
+              "duration": 141200
+            },
+            "arguments": [],
+            "keyword": "When ",
+            "line": 8,
+            "name": "RBT: the user inserts a 3 by 3 table from the block editing menu",
+            "match": {
+              "location": "tests\\bdd\\steps\\rich-block-tables-stage-1.steps.ts:22"
+            }
+          },
+          {
+            "result": {
+              "status": "passed",
+              "duration": 55400
+            },
+            "arguments": [],
+            "keyword": "Then ",
+            "line": 9,
+            "name": "RBT: A, the table and B SHALL remain in that order with surrounding formatting intact and focus in the first data cell",
+            "match": {
+              "location": "tests\\bdd\\steps\\rich-block-tables-stage-1.steps.ts:22"
+            }
+          },
+          {
+            "result": {
+              "status": "passed",
+              "duration": 59499
+            },
+            "arguments": [],
+            "keyword": "And ",
+            "line": 10,
+            "name": "RBT: the graph block tree SHALL remain unchanged",
+            "match": {
+              "location": "tests\\bdd\\steps\\rich-block-tables-stage-1.steps.ts:22"
+            }
+          }
+        ],
+        "tags": [
+          {
+            "name": "@rich-tables-stage-1",
+            "line": 1
+          },
+          {
+            "name": "@RBT01",
+            "line": 5
+          }
+        ],
+        "type": "scenario"
+      },
+      {
+        "description": "",
+        "id": "document-tables-within-one-rich-graph-block;rbt02-reject-an-unsupported-insertion-target",
+        "keyword": "Scenario",
+        "line": 13,
+        "name": "RBT02 Reject an unsupported insertion target",
+        "steps": [
+          {
+            "result": {
+              "status": "passed",
+              "duration": 77600
+            },
+            "keyword": "Before",
+            "hidden": true
+          },
+          {
+            "result": {
+              "status": "passed",
+              "duration": 5480643099
+            },
+            "arguments": [],
+            "keyword": "Given ",
+            "line": 14,
+            "name": "RBT: a section title/body, cell, list, opaque node or noncollapsed selection is the live target",
+            "match": {
+              "location": "tests\\bdd\\steps\\rich-block-tables-stage-1.steps.ts:22"
+            }
+          },
+          {
+            "result": {
+              "status": "passed",
+              "duration": 96800
+            },
+            "arguments": [],
+            "keyword": "When ",
+            "line": 15,
+            "name": "RBT: table insertion is inspected or attempted",
+            "match": {
+              "location": "tests\\bdd\\steps\\rich-block-tables-stage-1.steps.ts:22"
+            }
+          },
+          {
+            "result": {
+              "status": "passed",
+              "duration": 85300
+            },
+            "arguments": [],
+            "keyword": "Then ",
+            "line": 16,
+            "name": "RBT: it SHALL be unavailable with a reason and SHALL leave content and selection unchanged",
+            "match": {
+              "location": "tests\\bdd\\steps\\rich-block-tables-stage-1.steps.ts:22"
+            }
+          }
+        ],
+        "tags": [
+          {
+            "name": "@rich-tables-stage-1",
+            "line": 1
+          },
+          {
+            "name": "@RBT02",
+            "line": 12
+          }
+        ],
+        "type": "scenario"
+      }
+    ],
+    "id": "document-tables-within-one-rich-graph-block",
+    "line": 2,
+    "keyword": "Feature",
+    "name": "Document tables within one rich graph block",
+    "tags": [
+      {
+        "name": "@rich-tables-stage-1",
+        "line": 1
+      }
+    ],
+    "uri": "tests\\bdd\\features\\rich-block-tables-stage-1.feature"
+  }
+]

@@ -1,0 +1,15 @@
+# Ordered conditional closeout
+
+Implementation is frozen in frozen-implementation.json. Complete all required final commands on these bytes, including real native-input performance and retained menu/typography/section behavior after the view-only caching repair. Keep every failed run/profile and its RCA. No production edits after the final accepted freeze; any further edit reopens relevant checks and fresh review.
+
+Finalize31/33 tasks, acceptance ledger, traceability and implementation-only OpenSpec Verify. The remaining10.2 and10.3 are lifecycle tasks, not waived implementation requirements. Snapshot immutable planning/task/control/verification inputs for fresh independent POST, together with the live frozen39 implementation hashes and the final command logs. Preserve the original handoff/PRE and supplemental PRE bytes. POST must review the actual source and evidence, not merely trust this plan or the implementer.
+
+Only fresh POST PASS allows the actual pnpm phase:post. Persist the reviewer-supplied report before the control transition, using immutable control/task snapshots rather than mutable live lifecycle records. Mark10.2 after that actual gate. Set archive eligibility only then, leaving NEXT_PHASE_ALLOWEDfalse. Recheck hashes and strict validation.
+
+Use openspec-archive-change and inline openspec-sync-specs for the named change. All implementation exits, independent POST and machine POST must precede main-spec writes. Read current status/archive advisory inputs; fetch specs instructions once and reuse their rules for the inline merge. The reviewed spec-sync-preview proposes10editor changes (8ADDED/2MODIFIED) and1import-export addition. Preserve exact titles, Purpose, unrelated requirements and retained scenarios. Verify idempotence and strict all-spec validation before moving anything. No unrelated capability or legacy export profile changes.
+
+Resolve and verify absolute source, archive parent and exact target inside E:/dev/codex/tessera_2; reject reparse points and existing target. Move only the active change directory, preserving .openspec.yaml, into archive/2026-11-13-add-rich-block-tables-stage-1. No Git writes, cleanup or next-phase work.
+
+Preserve every historical review report and manifest byte-for-byte. Before the move record their hashes and the exact leading-prefix oldRoot→newRoot relocation map. After the move validate each historical map through this relocation, immutable reviewed snapshots, all frozen implementation hashes, main-spec expected bytes, and3719unowned inherited entries unchanged. Do not rewrite historical authorizations to make them resolve after relocation.
+
+After actual move and strict validation, mark10.3 and confirm CLI task count33/33 using the archived record plus absence from active list. Update control to ACTIVE_CHANGEarchive/2026-11-13-add-rich-block-tables-stage-1, PHASE_STATUSHANDOFF_REQUIRED, relocated evidence pointers, archive/nextfalse and unchanged base/models. Run locked audit, all-spec strict validation and archive integrity. Obtain a fresh read-only archive review of that concrete outcome before claiming completion.

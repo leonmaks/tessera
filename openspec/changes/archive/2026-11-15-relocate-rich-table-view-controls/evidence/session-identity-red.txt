@@ -1,0 +1,28 @@
+$ node --require ./scripts/windows-user-info-shim.cjs ./node_modules/vitest/vitest.mjs run tests/contracts/rich-table-view-overlay.test.ts --testNamePattern session.identities
+
+ RUN  v5.0.4 E:/dev/codex/tessera_2
+
+ ❯ tests/contracts/rich-table-view-overlay.test.ts (2 tests | 1 failed | 1 skipped) 6ms
+   × TVP11 session identities distinguish replacement while retaining known local and Undo continuity 4ms
+
+⎯⎯⎯⎯⎯⎯⎯ Failed Tests 1 ⎯⎯⎯⎯⎯⎯⎯
+
+ FAIL  tests/contracts/rich-table-view-overlay.test.ts > TVP11 session identities distinguish replacement while retaining known local and Undo continuity
+TypeError: store.sessionIdentity is not a function
+ ❯ tests/contracts/rich-table-view-overlay.test.ts:11:15
+      9|  const data=new Map<string,string>(),storage={getItem:(key:string)=>da…
+     10|  const store=new RichTableViewPreferences('graph','block',storage),tab…
+     11|  expect(store.sessionIdentity(1)).toBeUndefined();await store.load(1,t…
+       |               ^
+     12|  await store.set(1,table,{...store.read(1),pinTop:true},table);expect(…
+     13|  const sorted=sortRichTable(table,0,'text','asc').table;await store.lo…
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/1]⎯
+
+
+ Test Files  1 failed (1)
+      Tests  1 failed | 1 skipped (2)
+   Start at  13:17:34
+   Duration  1.12s (import 86%, transform 12%, worker 1%, tests 1%)
+
+[ELIFECYCLE] Test failed. See above for more details.

@@ -1,0 +1,44 @@
+{
+  "gateStatus": "PASS",
+  "handoffStatus": "PASS",
+  "reviewerContext": "fresh-read-only",
+  "reviewerModel": "GPT-6 (Codex frontier family; inherited stack; exact serving variant unavailable)",
+  "implementationModel": "GPT-6 (Codex frontier family; exact serving variant unavailable)",
+  "changeName": "fix-rich-table-view-panel-space",
+  "phase": "07",
+  "reviewSession": "panel_space_pre: distinct fresh independent read-only review; no writes, tests, UI, executable gates or delegation",
+  "reviewedArtifacts": {
+    "openspec/changes/fix-rich-table-view-panel-space/evidence/pre-manifest.json": "599c860a50bb71101f0bb667620f2d27232a5e9e5a81ec08d8ec0b5a7acc58c1",
+    "openspec/changes/fix-rich-table-view-panel-space/evidence/pre-scope-audit.json": "b28bcadad893b0178a1a49ce62fcf79af7bb2baff3d86e774d11d46ae9cb75f6",
+    "openspec/changes/fix-rich-table-view-panel-space/evidence/planning-validation-ready.txt": "b07a52e727c3c7365158a3b9686d0ed1c5f4578880581b4440ece4b7d2815084"
+  },
+  "findings": [
+    "No blocking planning or architecture findings.",
+    "Independently recomputed the PRE manifest fingerprint and all 27 referenced current-artifact and snapshot fingerprints; no mismatches.",
+    "Independently checked all 26 original handoff snapshot fingerprints; no mismatches.",
+    "Actual HEAD and inventory baseline both equal 14bb4077f89d4c43be28e6ad2ed57914a8799fed.",
+    "Independently checked inventory ownership metadata: 93338 initial entries, 93303 unowned, and every unowned initial path explicitly accounted for in proposed-control-r2.md.",
+    "Read the fail-closed auditor source: frozen HEAD, inherited-byte protection, unexpected-path rejection, four Git layers and 64MiB command buffer are present. Observed current auditor PASS for 93303 protected paths and 14 implementation paths. This reviewer did not independently hash all 93303 protected paths or execute the auditor.",
+    "The controller-owned stylesheet is an acceptable bounded presentation implementation choice. Exact pane/session ownership and actual native nodeDOM or reader-target verification must prevent selectors from affecting another rendered table. Ambiguous targets must fail closed.",
+    "External spacing and temporary Basic viewport expansion preserve the intended authority boundary if they leave canonical content, native state/history, preferences, internal pinned dimensions and table/editor DOM identity unchanged.",
+    "The plan explicitly covers natural-height feedback, exact reserve calculation excluding actually applied reserve, scroll anchoring, cleanup, focus/IME, manual-scroll context and sequential workspace accessibility at 190px.",
+    "Legacy adaptation mapping preserves semantic assertions and replaces only explicitly superseded geometry expectations. Performance fixtures, budgets, seeds, sampling and retries remain protected.",
+    "The archive warning in planning-validation-final.txt is historical intermediate evidence. The current delta uses REMOVED and ADDED requirements for renamed contracts; planning-validation-ready.txt reports valid without that warning."
+  ],
+  "preconditions": [
+    "Authorization covers only phase07 fix-rich-table-view-panel-space and the exact 14 implementation paths plus declared process scope.",
+    "Keep baseline 14bb4077f89d4c43be28e6ad2ed57914a8799fed and upstream pin be800f171172c259d4dd942346e4d247a0783738 frozen.",
+    "Persist this fresh review, activate the reviewed proposed-control-r2 PLANNING record, obtain current strict OpenSpec validation and run actual pnpm phase:pre successfully before production implementation.",
+    "Treat all inherited unowned paths as byte-protected despite their accounting in the machine process scope.",
+    "Convert TVH01–12 to executable BDD and smallest failing tests before related production edits; retain original diagnostic evidence.",
+    "Stop on any required failure, scope conflict or model-policy rejection. New production paths or additional legacy test adaptations require planning repair and fresh PRE."
+  ],
+  "postconditions": [
+    "This PASS authorizes the reviewed planning handoff and bounded RED-first implementation workflow only.",
+    "Implementation correctness and tiny-workspace, scrolling, focus, identity, serialization and cleanup behavior remain unverified.",
+    "Require complete focused and retained suites, performance evidence, desktop/browser/BDD checks, unchanged native parity, pnpm verify, strict OpenSpec, fail-closed scope audit, OpenSpec Verify and fresh independent POST before archive.",
+    "No next phase is authorized."
+  ],
+  "archiveAllowed": false,
+  "nextPhaseAllowed": false
+}

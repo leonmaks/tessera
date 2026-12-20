@@ -1,0 +1,30 @@
+$ node --require ./scripts/windows-user-info-shim.cjs ./node_modules/vitest/vitest.mjs run tests/unit/rich-table-commands.test.ts --testNamePattern 'first item block is a heading'
+
+ RUN  v5.0.4 E:/dev/codex/tessera_2
+
+ ❯ tests/unit/rich-table-commands.test.ts (31 tests | 1 failed | 30 skipped) 24ms
+   × RBT04 RBT26 a legacy list whose first item block is a heading stays valid and lossless in the native cell 23ms
+
+⎯⎯⎯⎯⎯⎯⎯ Failed Tests 1 ⎯⎯⎯⎯⎯⎯⎯
+
+ FAIL  tests/unit/rich-table-commands.test.ts > RBT04 RBT26 a legacy list whose first item block is a heading stays valid and lossless in the native cell
+AssertionError: expected [Function] to not throw an error but 'RangeError: Invalid content for node …' was thrown
+
+- Expected:
+undefined
+
++ Received:
+"RangeError: Invalid content for node listItem: <heading(\"Keep heading\")>"
+
+ ❯ tests/unit/rich-table-commands.test.ts:163:36
+
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/1]⎯
+
+
+ Test Files  1 failed (1)
+      Tests  1 failed | 30 skipped (31)
+   Start at  02:43:58
+   Duration  863ms (import 75%, transform 20%, tests 4%, worker 1%)
+
+[ELIFECYCLE] Test failed. See above for more details.

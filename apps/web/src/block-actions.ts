@@ -16,8 +16,15 @@ export const BLOCK_ACTIONS:readonly {id:BlockAction;label:string;shortcut:string
  {id:'undo',label:'Отменить действие',shortcut:'Ctrl+Z'},
 ];
 interface PhysicalKey {code:string;key?:string;altKey:boolean;shiftKey:boolean;ctrlKey:boolean;metaKey:boolean;repeat?:boolean;isComposing?:boolean;keyCode?:number;defaultPrevented?:boolean;getModifierState?:(key:string)=>boolean;}
+function ignoresBlockShortcut(event:PhysicalKey):boolean{
+ return !!(event.defaultPrevented||event.repeat||event.isComposing||event.keyCode===229||event.getModifierState?.('AltGraph'));
+}
+export const PAGE_REDO_SHORTCUT='Ctrl+Shift+Z';
+export function isPageRedoShortcut(event:PhysicalKey):boolean{
+ return !ignoresBlockShortcut(event)&&event.code==='KeyZ'&&event.ctrlKey&&event.shiftKey&&!event.altKey&&!event.metaKey;
+}
 export function resolveBlockShortcut(event:PhysicalKey):BlockAction|'menu'|undefined{
- if(event.defaultPrevented||event.repeat||event.isComposing||event.keyCode===229||event.getModifierState?.('AltGraph'))return;
+ if(ignoresBlockShortcut(event))return;
  if(event.ctrlKey&&!event.metaKey&&!event.altKey&&!event.shiftKey&&event.code==='KeyZ')return 'undo';
  if(event.ctrlKey&&!event.metaKey&&!event.altKey){if(event.code==='PageDown')return event.shiftKey?'nextBlock':'nextSibling';if(event.code==='PageUp')return event.shiftKey?'previousBlock':'previousSibling';}
  if(event.ctrlKey||event.metaKey)return;

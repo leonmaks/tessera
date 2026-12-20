@@ -1,0 +1,36 @@
+{
+  "gateStatus": "PASS",
+  "scope": "One read-only V2 preservation audit only; not POST",
+  "reviewerContext": "fresh-read-only",
+  "reviewSession": "/root/native_oracle_integrity_review",
+  "reviewerModel": "Selected gpt-6-astra; exact serving build unavailable",
+  "reviewedArtifacts": {
+    "openspec/changes/fix-table-sort-paint-budget/evidence/native-oracle-timeout/integrity-review-packet.json": "f89563ade9b85d3770a52ba9ac87922300fb73269bdc5e1e36657448a9526d0c",
+    "openspec/changes/fix-table-sort-paint-budget/evidence/native-oracle-timeout/check-integrity.mjs": "4afaf89465d036df0bb5a6b527d42be1c7f42aa97e1120ae63454e0fb7fe0967",
+    "openspec/changes/fix-table-sort-paint-budget/evidence/native-oracle-timeout/check-integrity-v2.mjs": "d607aa4dfe6164a7cf43aa4752f22b380ddfcddb5d588576b173b6954b39bad1",
+    "openspec/changes/fix-table-sort-paint-budget/evidence/native-oracle-timeout/original-source-provenance.json": "343a005bc5c49f7befefc22e429d0c4b3fa15bb0c9e288a781a303cb91ff24b6",
+    "openspec/changes/fix-table-sort-paint-budget/evidence/native-oracle-timeout/original-runner.mjs": "16830068518895df5c0ff87d02079f7e1c4a95de16a1013c51b91bd29cd2c0b3",
+    "openspec/changes/fix-table-sort-paint-budget/evidence/native-oracle-timeout/integrity-validator-repair.md": "5ed576545c701537947ca43c1dae8a7cb4b8ee07ca2be53f744fae853d5a24a7",
+    "openspec/changes/fix-table-sort-paint-budget/evidence/native-oracle-timeout/final-integrity.log": "cd3358564b87af1ea47a030b5638348a1027b9e731a5e516445c5acdc44c7d48",
+    "openspec/changes/fix-table-sort-paint-budget/evidence/native-oracle-timeout/repair-freeze.json": "4f3ec460a265f3a7256d9f3f3e03f40f0f95f3eee62479848151a38b97d18e28",
+    "openspec/changes/fix-table-sort-paint-budget/evidence/native-oracle-timeout/repair-freeze-v2.json": "b01096b41f174339a6be1c7423d35918cb8a9ecbb8dbe93a734493a1af7b1ccf",
+    "openspec/changes/fix-table-sort-paint-budget/evidence/native-oracle-timeout/repair-scope.json": "1407a331b77424caf2260551d1e5ee0b47643ff8aa681a5686b79a21df32a7fb",
+    "openspec/changes/fix-table-sort-paint-budget/evidence/native-oracle-timeout/bdd-arity-repair.json": "1ac25cfea6e399360e1c8a9cb6596da7dd8125bae47bcb6c3c9b2e3e9c89ddc1",
+    "openspec/changes/fix-table-sort-paint-budget/evidence/native-oracle-timeout/arity-pre-PASS.json": "ce55acc2ba003852c29994cf79648bf98fd17bc267d6d9ae880021079bdff84d",
+    "openspec/changes/fix-table-sort-paint-budget/evidence/inherited-baseline.json": "8b5223efb4c3b16218adca484a8a478c4074ec23526442ed42092d1a5540a5a6",
+    "openspec/changes/fix-table-sort-paint-budget/evidence/evidence-manifest-v9.json": "249d579ebcd5d92708e3bd50f48300a3e5dfdb3c0a43c5f682e2e7ff74c7c7fe",
+    "openspec/changes/fix-table-sort-paint-budget/evidence/acceptance-r10-tail/parity.json": "608767d5c08feb939d99ac096291c6b9329d080ce6b15981f3f86e0be26ec39f",
+    "openspec/changes/fix-table-sort-paint-budget/evidence/acceptance-r10-tail/verify.json": "93fab5ed5844b55ab1d7b955e71003a684f99aa41fceb77f3a5f38791cf1c1ad",
+    "openspec/changes/fix-table-sort-paint-budget/evidence/acceptance-r10-tail/desktop.json": "cb115ea7d1a95c1f895d577115e5c497668fdaef40ace77c90ec5cd11cbf307d",
+    "openspec/changes/fix-table-sort-paint-budget/evidence/acceptance-r10-tail/strict.json": "36aa3cc37dbd4d9ff5cebc92e915f861df925bca7c956f3d064ef465b180d22c",
+    "openspec/changes/fix-table-sort-paint-budget/evidence/acceptance-r10-tail/gate-audit.json": "b2bf47d92f6a1c653ef2749055cc3ff3288ecf72cc5e9382b6785b32b581a89b"
+  },
+  "findings": [
+    "All18packetfingerprints verified. V1 comparedoriginalsourceSHA to undefined because dirty-only baseline has no cleantrackedrunner entry.",
+    "Originalrunner raw bytes exactly match fixedHEADblob SHA16830068518895df5c0ff87d02079f7e1c4a95de16a1013c51b91bd29cd2c0b3. V2 replacesonlyinvalidcomparison with rawprovenanceguards; allotherpreservationassertions unchanged.",
+    "Exactfive-file scope/livefiles/snapshots verified. Historicalbaseline/V1checker/FAIL preserved. No edits/tests/gates/fullchecker executed byreviewer."
+  ],
+  "required": "OneV2audit; stopfailure. ThenOpenSpecVerify/freshPOST/hardPOST/archive/closure withallhistoricalqualifications.",
+  "archiveAllowed": false,
+  "nextPhaseAllowed": false
+}

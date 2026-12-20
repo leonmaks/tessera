@@ -1,0 +1,24 @@
+{
+ "implementationStatus":"PASS","lifecycleStatus":"POST_AND_ARCHIVE_PENDING",
+ "runtimeVersion":"45.3.2","packagedRuntimeVersion":"45.3.2",
+ "upstreamCommit":"be800f171172c259d4dd942346e4d247a0783738",
+ "verification":[
+ {"command":"official curl ZIP SHA256 + unchanged official installer from verified standard cache","status":"PASS","exitCode":0,"log":"install-cached.log"},
+ {"command":"focused electron-version Vitest regression","status":"PASS","exitCode":0,"tests":1,"log":"green-focused.log"},
+ {"command":"tagged @electron-upgrade Cucumber BDD actual executable version","status":"PASS","exitCode":0,"scenarios":1,"log":"green-bdd.log"},
+ {"command":"actual-callback keepNames isolated-realm Vitest regression","status":"PASS","exitCode":0,"tests":2,"log":"gate-green-v5.log"},
+ {"command":"pnpm build:desktop","status":"PASS","exitCode":0,"log":"build-desktop.log"},
+ {"command":"pnpm test:desktop","status":"PASS","exitCode":0,"tests":47,"log":"test-desktop-v3.log"},
+ {"command":"pnpm package:desktop","status":"PASS","exitCode":0,"log":"package-desktop.log"},
+ {"command":"packaged Tessera.exe -p process.versions.electron via Node pipes/ELECTRON_RUN_AS_NODE=1","status":"PASS","exitCode":0,"log":"packaged-version-node.json"},
+ {"command":"unchanged packaged offline restart acceptance after rebuilding distribution","status":"PASS","exitCode":0,"tests":1,"log":"packaged-native-selected.log"},
+ {"command":"pnpm test:parity","status":"PASS","exitCode":0,"tests":49,"files":29,"log":"parity.log"},
+ {"command":"eight-file bounded environment diagnostic","status":"PASS","exitCode":0,"tests":19,"files":8,"log":"verify-environment-focused.log","environment":{"VITEST_MAX_WORKERS":"1","PATH_append":"D:/Program Files/Git/usr/bin"}},
+ {"command":"pnpm verify","status":"PASS","exitCode":0,"tests":1017,"files":222,"log":"verify-controlled.log","environment":{"VITEST_MAX_WORKERS":"1","PATH_append":"D:/Program Files/Git/usr/bin"}},
+ {"command":"strict OpenSpec validation","status":"PASS","exitCode":0,"log":"validate-final.log"},
+ {"command":"pnpm check:phase-gate","status":"PASS","exitCode":0,"log":"audit-final.log"},
+ {"command":"reviewed exact-diff inherited integrity audit","status":"PASS","exitCode":0,"inheritedPaths":70140,"log":"final-integrity.log"}
+ ],
+ "preservedFailures":["sandbox and Node TLS download failures; native curl with ordinary TLS and official embedded checksum recovered installation","red.log interrupted incorrectly filtered initial broad test run; corrected expected upgrade RED retained","first and second native46PASS/1FAIL callback errors; both reproduced in permanent regression and repaired with exact reviewed syntax substitutions","PowerShell GUI stdout capture and initial anchored grep selection failed; actual binary pipe probe and unchanged selected packaged scenario subsequently passed","verify.log default-concurrency1004PASS/13FAIL retained: missing Git sh PATH plus timeouts/closed-browser cascades; final declared-environment PASS is not default16-worker PASS","earlier unrelated CEM01/table performance investigation evidence is neither repaired nor waived by this maintenance change"],
+ "remainingRequiredLifecycle":["fresh independent PRE fingerprint revalidation for final VERIFICATION control","fresh independent POST","actual pnpm phase:post","archive only this change without spec sync","read-only closure audit; next phase disabled"]
+}

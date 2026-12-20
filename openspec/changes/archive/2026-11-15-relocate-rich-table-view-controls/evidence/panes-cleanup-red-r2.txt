@@ -1,0 +1,32 @@
+$ node --require ./scripts/windows-user-info-shim.cjs ./node_modules/vitest/vitest.mjs run tests/contracts/rich-table-view-overlay.test.ts -t independent.pane
+
+ RUN  v5.0.4 E:/dev/codex/tessera_2
+
+ ❯ tests/contracts/rich-table-view-overlay.test.ts (3 tests | 1 failed | 2 skipped) 907ms
+   × TVP09 independent pane forms keep their own target and release observers and listeners on unmount 905ms
+
+⎯⎯⎯⎯⎯⎯⎯ Failed Tests 1 ⎯⎯⎯⎯⎯⎯⎯
+
+ FAIL  tests/contracts/rich-table-view-overlay.test.ts > TVP09 independent pane forms keep their own target and release observers and listeners on unmount
+Error: page.evaluate: TypeError: Failed to resolve module specifier '/node_modules/.vite/deps/react.js'
+    at eval (eval at <anonymous> (eval at evaluate (:311:30)), <anonymous>:3:15)
+    at eval (eval at evaluate (:311:30), <anonymous>:5:24)
+    at UtilityScript.evaluate (<anonymous>:313:16)
+    at UtilityScript.<anonymous> (<anonymous>:1:44)
+ ❯ tests/contracts/rich-table-view-overlay.test.ts:10:34
+      8| it('TVP09 independent pane forms keep their own target and release obs…
+      9|  const env=await openProjectJournalBdd();
+     10|  try{const {page}=env;await page.evaluate(async()=>{
+       |                                  ^
+     11|   const reactPath='/node_modules/.vite/deps/react.js',domPath='/node_m…
+     12|   // Keep browser imports outside Vitest's server-side import transfor…
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/1]⎯
+
+
+ Test Files  1 failed (1)
+      Tests  1 failed | 2 skipped (3)
+   Start at  14:11:41
+   Duration  1.73s (tests 57%, import 37%, transform 5%)
+
+[ELIFECYCLE] Test failed. See above for more details.

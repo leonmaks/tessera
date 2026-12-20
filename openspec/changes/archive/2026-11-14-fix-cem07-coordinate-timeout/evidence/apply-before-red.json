@@ -1,0 +1,70 @@
+{
+  "changeName": "fix-cem07-coordinate-timeout",
+  "changeDir": "E:\\dev\\codex\\tessera_2\\openspec\\changes\\fix-cem07-coordinate-timeout",
+  "schemaName": "spec-driven",
+  "contextFiles": {
+    "proposal": [
+      "E:\\dev\\codex\\tessera_2\\openspec\\changes\\fix-cem07-coordinate-timeout\\proposal.md"
+    ],
+    "design": [
+      "E:\\dev\\codex\\tessera_2\\openspec\\changes\\fix-cem07-coordinate-timeout\\design.md"
+    ],
+    "tasks": [
+      "E:\\dev\\codex\\tessera_2\\openspec\\changes\\fix-cem07-coordinate-timeout\\tasks.md"
+    ]
+  },
+  "progress": {
+    "total": 7,
+    "complete": 3,
+    "remaining": 4
+  },
+  "tasks": [
+    {
+      "id": "1",
+      "description": "1.1 Freeze inherited dirty files, original CEM07/helper bytes, archived evidence and HEAD using `node openspec/changes/fix-cem07-coordinate-timeout/evidence/capture-baseline.mjs`; inspect the original timeout and current contracts.",
+      "done": true
+    },
+    {
+      "id": "2",
+      "description": "1.2 Execute the single original traced CEM07 diagnostic with `pnpm test tests/unit/table-view-coordinate-options.test.ts --config openspec/changes/fix-cem07-coordinate-timeout/evidence/diagnostic.config.mjs --maxWorkers=1`; analyze exact pending actions and record bounded causal experiments before any further run. Preserved launch/storage boundary failures, unchanged diagnostic PASS, controlled original-file timeout trace and historical graph forensic evidence; fresh causal recovery review PASS for planning only.",
+      "done": true
+    },
+    {
+      "id": "3",
+      "description": "1.3 Establish and document the cause in evidence/root-cause.md; revise the precise repair scope, observable BDD, permanent regression path and command list, validate with `pnpm exec openspec validate fix-cem07-coordinate-timeout --strict`, obtain fresh independent PRE and run `pnpm phase:pre` before source edits.",
+      "done": true
+    },
+    {
+      "id": "4",
+      "description": "2.1 Add CEM10 BDD, strengthen wrapper to both named tests and install the exact proposed shared scenario/scheduler without readiness assertions; record expected hidden-Columns RED with `pnpm test tests/unit/table-view-coordinate-options.test.ts --config openspec/changes/fix-cem07-coordinate-timeout/evidence/regression-red.config.mjs --maxWorkers=1 -t CEM10` and inspect trace/scheduler evidence before repair.",
+      "done": false
+    },
+    {
+      "id": "5",
+      "description": "2.2 Insert only the two reviewed readiness assertions after Alt+F10; pass `pnpm test tests/unit/table-view-coordinate-options.test.ts --maxWorkers=1` with both named tests, preserving original assertions, fixtures and30000ms limits; compare exact RED→GREEN insertion and freeze5 source files.",
+      "done": false
+    },
+    {
+      "id": "6",
+      "description": "3.1 Pass `pnpm test:bdd --tags @table-view-coordinate-options`, `pnpm test:e2e tests/e2e/compact-editor-menu.spec.ts tests/e2e/editor-menu.spec.ts tests/e2e/rich-block-table-views.spec.ts --workers=1 --retries=0 --max-failures=1`, `pnpm test:parity`, normal non-DEBUG `pnpm verify`, `pnpm exec openspec validate --all --strict` and `pnpm check:phase-gate`; run `node openspec/changes/fix-cem07-coordinate-timeout/evidence/check-integrity.mjs --post` to verify inherited immutability, exact scoped freeze and unchanged production/benchmarks.",
+      "done": false
+    },
+    {
+      "id": "7",
+      "description": "3.2 Obtain fresh independent POST after OpenSpec verification, run actual `pnpm phase:post`, sync only if a reviewed delta exists, then archive this change and obtain fresh read-only closure review; verify `pnpm check:phase-gate` with next phase disabled.",
+      "done": false
+    }
+  ],
+  "taskTrackingConfigured": true,
+  "state": "ready",
+  "instruction": "Read context files, work through pending tasks, mark complete as you go.\nPause if you hit blockers or need clarification.",
+  "context": "Product: TypeScript behavioral reimplementation of current Logseq DB-first behavior.\nLanguage: specifications and design notes may be written in Russian; identifiers and source code use English.\nRuntime: Node.js >=22.20.0, TypeScript 5.9 strict ESM, pnpm.\nArchitecture: the graph worker is the sole mutable graph authority. UI/CLI/plugins/sync use semantic commands.\nPersistence: SQLite is authoritative local persistence; search/client-op stores are rebuildable.\nIdentity: UUID is public identity; numeric SQLite ids are internal.\nUI: React renderer consumes immutable snapshots and revision-aware render deltas.\nTesting: Gherkin/Cucumber for BDD, Vitest for TDD, fast-check for invariants, Playwright for UI, differential tests against a pinned Logseq baseline.\nCompatibility: preserve observable Logseq behavior, query semantics, import/export semantics, plugin-facing contracts, and sync ordering. Do not transliterate upstream source.\nLegal/clean-room: source may be studied to specify behavior, but implementation must be independently authored.\n",
+  "operationGuidance": [
+    "Never bypass a failing compatibility test with a hardcoded fixture-only path.",
+    "Run the narrowest tests after each red/green cycle, then run pnpm verify before completion."
+  ],
+  "root": {
+    "path": "E:\\dev\\codex\\tessera_2",
+    "source": "nearest"
+  }
+}

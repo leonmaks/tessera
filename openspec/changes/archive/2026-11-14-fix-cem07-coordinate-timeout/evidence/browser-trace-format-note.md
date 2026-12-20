@@ -1,0 +1,3 @@
+# Trace format inference correction
+
+Installed Playwright1.63 coreBundle.js line25641 uses `omitScripts: !options.live` for normal tracing. Lines25028–25031 deliberately omit script response bodies. Therefore browser-load-analysis.json's diagnostic label `unfinishedBodies` is inaccurate: size=-1/missing JS bodies are expected trace-format behavior and do not prove unfinished network requests, disk errors or module execution failure. Preserve the earlier diagnostic output and use this correction. The111 response entries and lack of console errors still do not establish why page.goto failed to reach load. The new load failure remains UNRESOLVED.

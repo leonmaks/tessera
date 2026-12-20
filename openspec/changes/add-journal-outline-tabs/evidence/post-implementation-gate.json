@@ -1,0 +1,77 @@
+{
+  "gateStatus": "PASS",
+  "reviewerContext": "fresh-read-only",
+  "reviewerModel": "GPT-6 (Codex frontier family)",
+  "implementationModel": "GPT-6 (Codex frontier family)",
+  "changeName": "add-journal-outline-tabs",
+  "phase": "07",
+  "reviewSession": "/root/journal_bullet_post",
+  "preconditions": [
+    "The frozen upstream baseline, independent PRE, 14 canonical PRE fingerprints, machine PRE and fail-before evidence were verified."
+  ],
+  "postconditions": [
+    "The dot is 6 CSS px at rest and 7.2 CSS px on hover. The centered painted halo is 14 CSS px and the hit area remains 16 CSS px. The 2 CSS px neutral guide and caret-path alignments are preserved.",
+    "All nine focused browser tests and three BDD scenarios passed. The desktop build, normal restart in the same profile and live inspector measurement passed.",
+    "The scope audit confirmed 101743 inherited paths. After four timeouts in the parallel parity run, all 50 parity cases passed serially with their original time limits. Full verification passed all 1058 tests across 232 files."
+  ],
+  "openSpecVerify": "PASS",
+  "machineGate": "PASS",
+  "parity": "PASS",
+  "archiveAllowed": true,
+  "verification": [
+    {
+      "command": "openspec validate add-journal-outline-tabs --strict",
+      "status": "PASS"
+    },
+    {
+      "command": "pnpm phase:pre",
+      "status": "PASS"
+    },
+    {
+      "command": "node openspec/changes/add-journal-outline-tabs/scope.mjs",
+      "status": "PASS"
+    },
+    {
+      "command": "pnpm test:e2e tests/e2e/journal-outline-tabs.spec.ts --retries=0",
+      "status": "PASS"
+    },
+    {
+      "command": "pnpm build:desktop",
+      "status": "PASS"
+    },
+    {
+      "command": "Desktop restart and CDP measurement in bullet-restart.txt and bullet-live.txt",
+      "status": "PASS"
+    },
+    {
+      "command": "pnpm test:bdd --tags @journal-outline-tabs",
+      "status": "PASS"
+    },
+    {
+      "command": "pnpm test:parity with VITEST_MAX_WORKERS=1",
+      "status": "PASS"
+    },
+    {
+      "command": "pnpm verify",
+      "status": "PASS"
+    }
+  ],
+  "reviewedArtifacts": {
+    "apps/web/src/journal-outline.css": "e113738ec08cc444778af39edb29b9b9275146cf11f1d9f2c85d5d532bef9b1e",
+    "tests/e2e/journal-outline-tabs.spec.ts": "3c131b037e335780d7b5ae01c698a8cad2894bdeea23de410e896893b84de1cc",
+    "tests/bdd/features/journal-outline-tabs.feature": "082e643c6cb63b87656f6480d33013ea8b05630883beef70172e6f94b7fd145d",
+    "tests/bdd/steps/journal-outline-tabs.steps.ts": "7bd27ac6a69fe57fae854f116e65c9a801915a56ba057d2a09f279a9d2c80d37",
+    "openspec/changes/add-journal-outline-tabs/evidence/bullet-pre.json": "3c5ad7483fb7b8b537f0431a5c3c7c736925836ed703943a153ab9ea97af2b19",
+    "openspec/changes/add-journal-outline-tabs/evidence/bullet-machine-pre.txt": "b726c7a3a3b185c3fd2b3951a9ebc85a9c0aa2d4c8573717a7705e2a867c7fdf",
+    "openspec/changes/add-journal-outline-tabs/evidence/bullet-strict.txt": "303133b2908abdb061e826f0cae56a18bc3b7b6d8258ae01fd140383ba5ca4a6",
+    "openspec/changes/add-journal-outline-tabs/evidence/bullet-scope-final.txt": "af293b86c18536159dbaba60df7f934a87e4e0260cf14fcf183f009c99512d90",
+    "openspec/changes/add-journal-outline-tabs/evidence/bullet-browser.txt": "bdd7bcc52e80b4283f216081e633f6157e75318309b366e4c957e747a9c50b72",
+    "openspec/changes/add-journal-outline-tabs/evidence/bullet-bdd.txt": "4e879b99f339c664347725d6942b30784830d2e2ebcef9e1e6d887adfe643677",
+    "openspec/changes/add-journal-outline-tabs/evidence/bullet-restart.txt": "13305375ff35cc13e53d1ba7b5972de5d265f302a5cd5aa5033e8a71869f7500",
+    "openspec/changes/add-journal-outline-tabs/evidence/bullet-live.txt": "7f7c7ca767ddf8f351c07199870af0f571c7402c4c10b7b06cd4c52f1b1125a8",
+    "openspec/changes/add-journal-outline-tabs/evidence/bullet-verification.md": "148f4b2e7620b93296602e926fa1aee5942ef6be33c5a658515b8c051e604511",
+    "openspec/changes/add-journal-outline-tabs/evidence/bullet-parity.txt": "d31b15e9199e96433b24134fcc9db81c66eb6653d6382aa0672083e83b563004",
+    "openspec/changes/add-journal-outline-tabs/evidence/bullet-parity-serial.txt": "38cbaf97ea0d40ffc03ca882ed7dbdfa8864116eda0e1c986418ae210bbf3ebf",
+    "openspec/changes/add-journal-outline-tabs/evidence/bullet-verify.txt": "b67a3fa4effd0db12a83591a23471011446ca61cfe0d01d71f7453ae7ea9552c"
+  }
+}

@@ -1,0 +1,157 @@
+{
+  "kind": "source-identical-successful-evidence",
+  "status": "PASS",
+  "scopeCount": 25,
+  "implementationFreeze": "openspec/changes/relocate-rich-table-view-controls/evidence/acceptance-r5/freeze.json",
+  "implementationFreezeSHA256": "3316637c87cbf979f56c296cb1b211bfc5372a7af8e949a00541f4864eae28ec",
+  "sources": {
+    "apps/web/src/rich-table-view-controls.tsx": "73afd18dc1ff238a342822baa21372c51f62dcc100b4a7c1b70fa4bfca554800",
+    "apps/web/src/rich-table-view-overlay.tsx": "eb0c02d359f65caaa17a96f5149b19d8f5f21e3192dc648c8d87c37e83d9ecc2",
+    "apps/web/src/rich-table-view-placement.ts": "0fa954a01f8460fc55e36714cc3c34d073b4d9ebe0f6d9f89cb938d976bb4d1e",
+    "apps/web/src/main.tsx": "00945389624b560b1206bc643020e9dd4e25168036b754d911c632e5031a2512",
+    "apps/web/src/style.css": "ca92a43abc0cec86aa69d5ffc49cff26e7eedd3f7ef78a14e956747f6f2a225f",
+    "apps/web/src/keyboard-shortcuts.ts": "9c2e976d86a1135e02a86506736002318e1268b4e53e7f38c073d0c2de6d8bd1",
+    "apps/web/src/rich-readonly-view.tsx": "a810f1b797ef902dbd6f92a052cd27741eb4967966833ec0e820f7e80338152b",
+    "tests/unit/rich-table-view-placement.test.ts": "67587da473d402e78db2b30515a96684cf9258641e60ee4ef4f8cdcc3f7a5bc0",
+    "tests/property/rich-table-view-placement.test.ts": "141260a85023cd9761b13c1c70cda4faeb1d39ec0985ac0d03072db5e00c0442",
+    "tests/contracts/rich-table-view-overlay.test.ts": "3d42cb327a468ec4ba732fa0a7b04c7350bcc3a612bb91c8597d77dc8d147c7e",
+    "tests/e2e/rich-table-view-overlay.spec.ts": "55a8efb430a56f31a834e743fee3f5c05d9eba64e090679c5b854dad70217952",
+    "tests/desktop/rich-table-view-overlay.spec.ts": "3ac5fb9d64af9cb3d0a955c5e71cb160c52bf15396198980b8a28859606e3f18",
+    "tests/bdd/features/rich-table-view-overlay.feature": "6997680e87ef6cb5c7f92809b3e242075b0d56cffd45ceca1d81cd7970228eb2",
+    "tests/bdd/steps/rich-table-view-overlay.steps.ts": "d57dc2407a36c27738cfcc7e64e5f3d5a2be30753355031df17565418864631a",
+    "tests/e2e/rich-block-table-views.spec.ts": "77591c411b1a727e698eab046e0fa2a9df0c43da94d55cd66a3b986b1c4e1bd1",
+    "tests/e2e/rich-block-tables.spec.ts": "2f925643e3313b7f2e5a62bf74134b2e07755dc26151be4b1046bc46a0cb143f",
+    "tests/desktop/rich-block-table-views.spec.ts": "44ed6af98f9fb256420743d3d65175c90818a78d7b796d409e571b488326f847",
+    "tests/desktop/rich-block-tables.spec.ts": "3c98ecb0788d9dbf62ae4da4e316482ad3b1e1fec59a92d394679ed775f830a7",
+    "tests/bdd/steps/rich-block-tables-stage-1.steps.ts": "d6d4f30fee68e7374bfdd9c46fa4abb3a94f0361c88129437d3c6747d0ca2781",
+    "tests/bdd/steps/rich-block-tables-stage-2.steps.ts": "da6092b5be8b9c1a123d6bff74e14999c2ae99e8e550465aa5587f4b1d567ead",
+    "packages/editor-ui/src/rich-table-view-extension.ts": "acd5cb709730eaf7bd07d293bf5aa1a767d17d7d6f75b61f20e663e6a2c1aa61",
+    "tests/unit/automatic-save-conflict.test.ts": "f0501d4fa51476f0ffd0c2c0abd556a5333ae902fe16b98456f81112be448925",
+    "tests/unit/rts216-identity-restoration.test.ts": "e3edd36c024d137bb2d71b5e72ab5df08347a6bb4e6cb56aa335955f802c76f4",
+    "tests/unit/table-view-coordinate-options.test.ts": "46b3527ffa9caea2da01b33b3c89aa30aa03bca6c358bbbf5830934ed3fe3c69",
+    "apps/web/src/rich-table-view-preferences.ts": "6627996f9132e3001037b73d139ec47303aef7cc0a050a6f2a8c03e9a555b7c9"
+  },
+  "eligible": [
+    {
+      "name": "focused",
+      "tests": 20,
+      "originalLedgerEntry": {
+        "name": "focused",
+        "command": [
+          "E:\\Program Files\\nodejs\\node.exe",
+          "--require",
+          "./scripts/windows-user-info-shim.cjs",
+          "./node_modules/vitest/vitest.mjs",
+          "run",
+          "tests/contracts/rich-table-view-overlay.test.ts",
+          "tests/unit/automatic-save-conflict.test.ts",
+          "tests/unit/rts216-identity-restoration.test.ts",
+          "tests/unit/table-view-coordinate-options.test.ts",
+          "tests/unit/rich-table-view-placement.test.ts",
+          "tests/property/rich-table-view-placement.test.ts",
+          "--maxWorkers=1",
+          "--bail=1",
+          "--reporter=json",
+          "--outputFile=openspec/changes/relocate-rich-table-view-controls/evidence/acceptance-r5/focused.json"
+        ],
+        "started": "2026-11-15T12:48:39.196Z",
+        "ended": "2026-11-15T12:49:08.399Z",
+        "exitCode": 0,
+        "log": "openspec/changes/relocate-rich-table-view-controls/evidence/acceptance-r5/focused.txt",
+        "logSHA256": "d0cbb0dc243f3626065e9d4cb9c38a0e2a44d17f9bfdbaa9d3a0ac47a719dcaa"
+      },
+      "report": "openspec/changes/relocate-rich-table-view-controls/evidence/acceptance-r5/focused.json",
+      "reportSHA256": "2a664dd9f6d74453f2824dec6d627f7e6e7b02bd0b7a011f189a66490e13c988"
+    },
+    {
+      "name": "retained-views",
+      "tests": 55,
+      "originalLedgerEntry": {
+        "name": "retained-views",
+        "command": [
+          "E:\\Program Files\\nodejs\\node.exe",
+          "--require",
+          "./scripts/windows-user-info-shim.cjs",
+          "./node_modules/@playwright/test/cli.js",
+          "test",
+          "tests/e2e/rich-block-table-views.spec.ts",
+          "--grep-invert",
+          "performance",
+          "--workers=1",
+          "--retries=0",
+          "--max-failures=1",
+          "--reporter=json",
+          "--output=openspec/changes/relocate-rich-table-view-controls/evidence/acceptance-r5/retained-views-artifacts"
+        ],
+        "started": "2026-11-15T12:49:08.406Z",
+        "ended": "2026-11-15T12:53:25.528Z",
+        "exitCode": 0,
+        "log": "openspec/changes/relocate-rich-table-view-controls/evidence/acceptance-r5/retained-views.txt",
+        "logSHA256": "cdd41ed1906b27f8fe9ceffb92e5e73b541a57420dcd4b744e265086b7a81ccb"
+      },
+      "report": "openspec/changes/relocate-rich-table-view-controls/evidence/acceptance-r5/retained-views.json",
+      "reportSHA256": "56968e2585c2cf6a82422d271f9f8f13881a9bc9e05666ab48adb95b02d71756"
+    },
+    {
+      "name": "overlay",
+      "tests": 80,
+      "originalLedgerEntry": {
+        "name": "overlay",
+        "command": [
+          "E:\\Program Files\\nodejs\\node.exe",
+          "--require",
+          "./scripts/windows-user-info-shim.cjs",
+          "./node_modules/@playwright/test/cli.js",
+          "test",
+          "tests/e2e/rich-table-view-overlay.spec.ts",
+          "--workers=1",
+          "--retries=0",
+          "--max-failures=1",
+          "--reporter=json",
+          "--output=openspec/changes/relocate-rich-table-view-controls/evidence/acceptance-r5/overlay-artifacts"
+        ],
+        "started": "2026-11-15T12:53:25.544Z",
+        "ended": "2026-11-15T12:57:49.037Z",
+        "exitCode": 0,
+        "log": "openspec/changes/relocate-rich-table-view-controls/evidence/acceptance-r5/overlay.txt",
+        "logSHA256": "fa10962cfdecb30b9b4a8937414169b723ea8b972d7a4b65f5278523fa0179a5"
+      },
+      "report": "openspec/changes/relocate-rich-table-view-controls/evidence/acceptance-r5/overlay.json",
+      "reportSHA256": "904183bc4ba87ea8ce672458faf74fd7069f724d317dbc81562146e28c53eb51"
+    },
+    {
+      "name": "retained-tables",
+      "tests": 88,
+      "originalLedgerEntry": {
+        "name": "retained-tables",
+        "command": [
+          "E:\\Program Files\\nodejs\\node.exe",
+          "--require",
+          "./scripts/windows-user-info-shim.cjs",
+          "./node_modules/@playwright/test/cli.js",
+          "test",
+          "tests/e2e/rich-block-tables.spec.ts",
+          "--grep-invert",
+          "performance",
+          "--workers=1",
+          "--retries=0",
+          "--max-failures=1",
+          "--reporter=json",
+          "--output=openspec/changes/relocate-rich-table-view-controls/evidence/acceptance-r5/retained-tables-artifacts"
+        ],
+        "started": "2026-11-15T12:57:49.049Z",
+        "ended": "2026-11-15T13:01:44.744Z",
+        "exitCode": 0,
+        "log": "openspec/changes/relocate-rich-table-view-controls/evidence/acceptance-r5/retained-tables.txt",
+        "logSHA256": "46cce15160440c0e60142b46db0f2bdb7377a0e37bbe99807018da059ea7deea"
+      },
+      "report": "openspec/changes/relocate-rich-table-view-controls/evidence/acceptance-r5/retained-tables.json",
+      "reportSHA256": "2e3bb400cde6523ad6886a8bcec2abb531ad3e2a5f3a4d7bb897cb7a5712dab5"
+    }
+  ],
+  "excluded": {
+    "name": "retained-editor",
+    "reason": "Incomplete108 corpus;71 partial passes and bootstrap failure are not acceptance."
+  },
+  "remainingChecks": "All108 retained editor identities must run in reviewed bounded fresh processes. Desktop, BDD, performance, unfiltered verify, dedicated native parity, strict OpenSpec, inherited audit and POST remain outstanding."
+}

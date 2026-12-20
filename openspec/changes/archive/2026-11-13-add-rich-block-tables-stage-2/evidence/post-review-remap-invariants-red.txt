@@ -1,0 +1,59 @@
+$ node --require ./scripts/windows-user-info-shim.cjs ./node_modules/vitest/vitest.mjs run tests/contracts/rich-block-table-views.test.ts --maxWorkers=1
+
+ RUN  v5.0.4 E:/dev/codex/tessera_2
+
+ ❯ tests/contracts/rich-block-table-views.test.ts (20 tests | 3 failed) 148ms
+   × RTS217 actual native top Undo/Redo reconciles personal view without rejected publication 11ms
+   × RTS217 actual native left Undo/Redo reconciles personal view without rejected publication 3ms
+   × RTS217 actual native last-visible Undo/Redo reconciles personal view without rejected publication 2ms
+
+⎯⎯⎯⎯⎯⎯⎯ Failed Tests 3 ⎯⎯⎯⎯⎯⎯⎯
+
+ FAIL  tests/contracts/rich-block-table-views.test.ts > RTS217 actual native top Undo/Redo reconciles personal view without rejected publication
+ FAIL  tests/contracts/rich-block-table-views.test.ts > RTS217 actual native left Undo/Redo reconciles personal view without rejected publication
+Error: Строку или столбец заголовков скрыть нельзя.
+ ❯ fail packages/domain/src/rich-table-view.ts:13:43
+     11| export function createRichTableView():RichTableViewState{return{filter…
+     12| const object=(v:unknown):v is Record<string,unknown>=>v!==null&&typeof…
+     13| const fail=(message:string):never=>{throw Error(message);};
+       |                                           ^
+     14| const key=(value:string)=>value.normalize('NFC').trim();
+     15| const collator=new Intl.Collator('ru-RU',{usage:'sort',sensitivity:'ba…
+ ❯ validateRichTableView packages/domain/src/rich-table-view.ts:92:70
+ ❯ applyRichTableView packages/domain/src/rich-table-view.ts:101:10
+ ❯ richTableVisibility packages/editor-ui/src/rich-table-selection.ts:36:405
+ ❯ Plugin.appendTransaction packages/editor-ui/src/rich-table-view-extension.ts:91:320
+ ❯ EditorState.applyTransaction node_modules/.pnpm/prosemirror-state@1.4.4/node_modules/prosemirror-state/dist/index.js:807:55
+ ❯ dispatch tests/contracts/rich-block-table-views.test.ts:105:414
+ ❯ node_modules/.pnpm/prosemirror-history@1.5.1/node_modules/prosemirror-history/dist/index.js:409:17
+ ❯ tests/contracts/rich-block-table-views.test.ts:108:9
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/3]⎯
+
+ FAIL  tests/contracts/rich-block-table-views.test.ts > RTS217 actual native last-visible Undo/Redo reconciles personal view without rejected publication
+Error: Координаты личного вида не соответствуют таблице.
+ ❯ fail packages/domain/src/rich-table-view.ts:13:43
+     11| export function createRichTableView():RichTableViewState{return{filter…
+     12| const object=(v:unknown):v is Record<string,unknown>=>v!==null&&typeof…
+     13| const fail=(message:string):never=>{throw Error(message);};
+       |                                           ^
+     14| const key=(value:string)=>value.normalize('NFC').trim();
+     15| const collator=new Intl.Collator('ru-RU',{usage:'sort',sensitivity:'ba…
+ ❯ validateRichTableView packages/domain/src/rich-table-view.ts:91:216
+ ❯ applyRichTableView packages/domain/src/rich-table-view.ts:101:10
+ ❯ richTableVisibility packages/editor-ui/src/rich-table-selection.ts:36:405
+ ❯ Plugin.appendTransaction packages/editor-ui/src/rich-table-view-extension.ts:91:320
+ ❯ EditorState.applyTransaction node_modules/.pnpm/prosemirror-state@1.4.4/node_modules/prosemirror-state/dist/index.js:807:55
+ ❯ dispatch tests/contracts/rich-block-table-views.test.ts:105:414
+ ❯ node_modules/.pnpm/prosemirror-history@1.5.1/node_modules/prosemirror-history/dist/index.js:409:17
+ ❯ tests/contracts/rich-block-table-views.test.ts:108:9
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[2/3]⎯
+
+
+ Test Files  1 failed (1)
+      Tests  3 failed | 17 passed (20)
+   Start at  10:56:38
+   Duration  1.03s (import 61%, transform 20%, tests 18%, worker 1%)
+
+[ELIFECYCLE] Test failed. See above for more details.

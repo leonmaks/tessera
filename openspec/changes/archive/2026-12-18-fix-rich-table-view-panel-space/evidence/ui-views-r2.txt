@@ -1,0 +1,67 @@
+(!) Your Vite config uses features that are unsupported by `configLoader: 'native'`, which is planned to become the default in a future major version of Vite:
+  - import "./scripts/editor-host" without a file extension (../../vite.config.ts:3:28). Add the file extension
+Set `VITE_CONFIG_NATIVE_IGNORE_WARNING=true` to suppress this warning.
+
+Running 55 tests using 1 worker
+
+(node:3616) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+
+(Use `node --trace-warnings ...` to show where the warning was created)
+
+[1/55] tests\e2e\rich-block-table-views.spec.ts:1:57 › RTS229 mouse sort controls retain focus and viewport while the inactive caret follows data
+[2/55] tests\e2e\rich-block-table-views.spec.ts:1:57 › RTS229 keyboard sort controls retain focus and viewport while the inactive caret follows data
+[3/55] tests\e2e\rich-block-table-views.spec.ts:1:57 › RTS233 hidden zero-row headerless root recovers modifier navigation without graph writes
+[4/55] tests\e2e\rich-block-table-views.spec.ts:1:57 › RTS233 filtered zero-row headerless root recovers modifier navigation without graph writes
+[5/55] tests\e2e\rich-block-table-views.spec.ts:1:57 › RTS233 only-table zero-row headerless root recovers modifier navigation without graph writes
+[6/55] tests\e2e\rich-block-table-views.spec.ts:1:57 › RTS201 stable saved sort moves complete rich rows and keeps both header roles
+[7/55] tests\e2e\rich-block-table-views.spec.ts:1:57 › RTS202 sorting includes manually hidden rows and carries their hiding to the new position
+[8/55] tests\e2e\rich-block-table-views.spec.ts:1:57 › RTS203 already sorted action leaves selection, document and graph revision unchanged
+[9/55] tests\e2e\rich-block-table-views.spec.ts:1:57 › RTS204 text sort ignores rich marks and keeps empty keys last in either direction
+[10/55] tests\e2e\rich-block-table-views.spec.ts:1:57 › RTS205 invalid typed sorting reports the exact cell and cannot partially reorder
+[11/55] tests\e2e\rich-block-table-views.spec.ts:1:57 › RTS206 invalid filter operands keep the last applied view correctable
+[12/55] tests\e2e\rich-block-table-views.spec.ts:1:57 › RTS207 local Undo keeps prior typing and reverses only the sort
+[13/55] tests\e2e\rich-block-table-views.spec.ts:1:57 › RTS207 saved Undo keeps prior typing and reverses only the sort
+[14/55] tests\e2e\rich-block-table-views.spec.ts:1:57 › RTS208 a stale sort retains its full draft and never overwrites foreign content
+[15/55] tests\e2e\rich-block-table-views.spec.ts:1:57 › RTS209 sorting keeps graph UUIDs, parents, page membership and reference sets
+[16/55] tests\e2e\rich-block-table-views.spec.ts:1:57 › RTS210 filters apply to rich data rows locally with accurate counts
+[17/55] tests\e2e\rich-block-table-views.spec.ts:1:57 › RTS211 zero matches exposes clear filters outside the hidden table data
+[18/55] tests\e2e\rich-block-table-views.spec.ts:1:57 › RTS212 excessive conditions and oversized input are rejected without changing the view
+[19/55] tests\e2e\rich-block-table-views.spec.ts:1:57 › RTS213 row and column restore retain the other hidden settings and filters
+[20/55] tests\e2e\rich-block-table-views.spec.ts:1:57 › RTS214 header bands and the final visible column have explicit unavailable reasons
+[21/55] tests\e2e\rich-block-table-views.spec.ts:1:57 › RTS215 Show all retains pins while reset view removes them without data loss
+[22/55] tests\e2e\rich-block-table-views.spec.ts:1:57 › RTS216 accepted local preferences survive browser reload and remain table scoped
+[23/55] tests\e2e\rich-block-table-views.spec.ts:1:57 › RTS217 local sort and saved Undo remap hidden rows without storing a second document
+01:33:54 [vite] (client) [console.warn] TextSelection endpoint not pointing into a node with inline content (table)
+[24/55] tests\e2e\rich-block-table-views.spec.ts:1:57 › RTS218 foreign table replacement resets stale hiding and reveals full data
+[25/55] tests\e2e\rich-block-table-views.spec.ts:1:57 › RTS219 storage corruption and quota errors retain usable memory-only view controls
+[26/55] tests\e2e\rich-block-table-views.spec.ts:1:57 › RTS220 composition keeps an edited newly nonmatching row visible until leaving it
+[27/55] tests\e2e\rich-block-table-views.spec.ts:1:57 › RTS221 hidden-gap range paste cannot change hidden cell content
+[28/55] tests\e2e\rich-block-table-views.spec.ts:1:57 › RTS222 hidden rows block destructive table actions while width changes retain complete columns
+[29/55] tests\e2e\rich-block-table-views.spec.ts:1:57 › RTS223 explicitly hiding the caret row transfers focus without a save or discarded draft
+[30/55] tests\e2e\rich-block-table-views.spec.ts:1:57 › RTS222 a personal view change cancels an unfinished width preview without committing it
+[31/55] tests\e2e\rich-block-table-views.spec.ts:1:57 › RTS224 pin axes keep one semantic matrix corner while both table scroll axes move
+[32/55] tests\e2e\rich-block-table-views.spec.ts:1:57 › RTS225 absent header semantics make matching pin controls unavailable with explanations
+[33/55] tests\e2e\rich-block-table-views.spec.ts:1:57 › RTS224 pinned header stays above isolated data rows after scrolling
+[34/55] tests\e2e\rich-block-table-views.spec.ts:1:57 › RTS226 pinning suspends in a pane too short for a header and data row and resumes without data changes
+[35/55] tests\e2e\rich-block-table-views.spec.ts:1:57 › RTS226 hidden resized pinned reader/editor geometry and keyboard focus at supported viewport and zoom
+[36/55] tests\e2e\rich-block-table-views.spec.ts:1:57 › RTS227 unsupported saved geometry and opaque content keep stage2 actions unavailable
+[37/55] tests\e2e\rich-block-table-views.spec.ts:1:57 › RTS228 view-only operations keep an empty table and its graph revision on settlement
+[38/55] tests\e2e\rich-block-table-views.spec.ts:1:57 › RTS229 keyboard controls announce active counts and Escape closes the inner filter first
+[39/55] tests\e2e\rich-block-table-views.spec.ts:1:57 › RTS230 full rich copy includes hidden canonical rows and columns with no personal metadata
+[40/55] tests\e2e\rich-block-table-views.spec.ts:1:57 › RTS231 visible table copy explicitly compresses physical gaps to a rich rectangle
+[41/55] tests\e2e\rich-block-table-views.spec.ts:1:57 › RTS232 zero-result visible copy reports a reason before publishing clipboard data
+[42/55] tests\e2e\rich-block-table-views.spec.ts:1:57 › RTS233 visible-cell Tab skips omitted rows and exits without appending hidden data
+[43/55] tests\e2e\rich-block-table-views.spec.ts:1:57 › RTS229 journal keyboard personal views remain usable at 360/1280 and zoom 0.5/1/2
+[44/55] tests\e2e\rich-block-table-views.spec.ts:1:57 › RTS229 event keyboard personal views remain usable at 360/1280 and zoom 0.5/1/2
+[45/55] tests\e2e\rich-block-table-views.spec.ts:1:57 › RTS216 restored applied predicates are inspectable and unrelated view actions preserve a draft filter
+[46/55] tests\e2e\rich-block-table-views.spec.ts:1:57 › RTS217 local column-move Undo and Redo keep later hidden/filter settings on that column
+[47/55] tests\e2e\rich-block-table-views.spec.ts:1:57 › RTS210 text number and date AND filters retain only independently expected rich rows
+[48/55] tests\e2e\rich-block-table-views.spec.ts:1:57 › RTS217 top history reveals protected or final-visible columns without renderer errors
+[49/55] tests\e2e\rich-block-table-views.spec.ts:1:57 › RTS217 left history reveals protected or final-visible columns without renderer errors
+[50/55] tests\e2e\rich-block-table-views.spec.ts:1:57 › RTS217 last-visible history reveals protected or final-visible columns without renderer errors
+[51/55] tests\e2e\rich-block-table-views.spec.ts:1:57 › RTS217 saved top Undo preserves valid personal choices
+[52/55] tests\e2e\rich-block-table-views.spec.ts:1:57 › RTS217 saved left Undo preserves valid personal choices
+[53/55] tests\e2e\rich-block-table-views.spec.ts:1:57 › RTS217 saved last-visible Undo preserves valid personal choices
+[54/55] tests\e2e\rich-block-table-views.spec.ts:1:57 › RTS217 typing in the default view then saved Undo retains subsequently enabled hiding and pins
+[55/55] tests\e2e\rich-block-table-views.spec.ts:1:57 › RTS229 non-table journal menu closes its frame surface on Escape without replacing the editor
+  55 passed (4.6m)

@@ -1,0 +1,69 @@
+(!) Your Vite config uses features that are unsupported by `configLoader: 'native'`, which is planned to become the default in a future major version of Vite:
+  - import "./scripts/editor-host" without a file extension (../../vite.config.ts:3:28). Add the file extension
+Set `VITE_CONFIG_NATIVE_IGNORE_WARNING=true` to suppress this warning.
+
+Running 20 tests using 1 worker
+
+(node:18288) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+(Use `node --trace-warnings ...` to show where the warning was created)
+  ok  1 tests\e2e\rich-block-table-views.spec.ts:1:57 › RTS210 filters apply to rich data rows locally with accurate counts (3.2s)
+  ok  2 tests\e2e\rich-block-table-views.spec.ts:1:57 › RTS211 zero matches exposes clear filters outside the hidden table data (2.5s)
+  ok  3 tests\e2e\rich-block-table-views.spec.ts:1:57 › RTS212 excessive conditions and oversized input are rejected without changing the view (2.8s)
+  ok  4 tests\e2e\rich-block-table-views.spec.ts:1:57 › RTS213 row and column restore retain the other hidden settings and filters (2.7s)
+  ok  5 tests\e2e\rich-block-table-views.spec.ts:1:57 › RTS214 header bands and the final visible column have explicit unavailable reasons (2.4s)
+  ok  6 tests\e2e\rich-block-table-views.spec.ts:1:57 › RTS215 Show all retains pins while reset view removes them without data loss (2.8s)
+  ok  7 tests\e2e\rich-block-table-views.spec.ts:1:57 › RTS216 accepted local preferences survive browser reload and remain table scoped (2.9s)
+14:21:47 [vite] (client) [console.warn] TextSelection endpoint not pointing into a node with inline content (table)
+  ok  8 tests\e2e\rich-block-table-views.spec.ts:1:57 › RTS217 local sort and saved Undo remap hidden rows without storing a second document (2.7s)
+  ok  9 tests\e2e\rich-block-table-views.spec.ts:1:57 › RTS218 foreign table replacement resets stale hiding and reveals full data (3.2s)
+  ok 10 tests\e2e\rich-block-table-views.spec.ts:1:57 › RTS219 storage corruption and quota errors retain usable memory-only view controls (2.4s)
+  ok 11 tests\e2e\rich-block-table-views.spec.ts:1:57 › RTS216 restored applied predicates are inspectable and unrelated view actions preserve a draft filter (4.5s)
+  ok 12 tests\e2e\rich-block-table-views.spec.ts:1:57 › RTS217 local column-move Undo and Redo keep later hidden/filter settings on that column (3.6s)
+  ok 13 tests\e2e\rich-block-table-views.spec.ts:1:57 › RTS210 text number and date AND filters retain only independently expected rich rows (4.6s)
+  ok 14 tests\e2e\rich-block-table-views.spec.ts:1:57 › RTS217 top history reveals protected or final-visible columns without renderer errors (3.6s)
+  ok 15 tests\e2e\rich-block-table-views.spec.ts:1:57 › RTS217 left history reveals protected or final-visible columns without renderer errors (3.7s)
+  ok 16 tests\e2e\rich-block-table-views.spec.ts:1:57 › RTS217 last-visible history reveals protected or final-visible columns without renderer errors (3.5s)
+  ok 17 tests\e2e\rich-block-table-views.spec.ts:1:57 › RTS217 saved top Undo preserves valid personal choices (4.3s)
+  ok 18 tests\e2e\rich-block-table-views.spec.ts:1:57 › RTS217 saved left Undo preserves valid personal choices (5.6s)
+  ok 19 tests\e2e\rich-block-table-views.spec.ts:1:57 › RTS217 saved last-visible Undo preserves valid personal choices (6.1s)
+  x  20 tests\e2e\rich-block-table-views.spec.ts:1:57 › RTS217 typing in the default view then saved Undo retains subsequently enabled hiding and pins (8.9s)
+Testing stopped early after 1 maximum allowed failures.
+
+
+  1) tests\e2e\rich-block-table-views.spec.ts:1:57 › RTS217 typing in the default view then saved Undo retains subsequently enabled hiding and pins 
+
+    Error: expect(locator).not.toContainText(expected) failed
+
+    Locator: locator('[data-table-owner-block="acae19e1-0019-4f59-b6ef-ee36f353e047"]').filter({ has: locator('[data-table-view-trigger][aria-label="Вид таблицы 1"]').or(getByRole('dialog', { name: /^(Вид|Настройки) таблицы 1$/ })) }).getByRole('log')
+    Expected substring: not "внешнее изменение"
+    Timeout: 5000ms
+    Error: element(s) not found
+
+    Call log:
+      - Expect "not toContainText" locator('[data-table-owner-block="acae19e1-0019-4f59-b6ef-ee36f353e047"]').filter({ has: locator('[data-table-view-trigger][aria-label="Вид таблицы 1"]').or(getByRole('dialog', { name: /^(Вид|Настройки) таблицы 1$/ })) }).getByRole('log') with timeout 5000ms
+      - waiting for locator('[data-table-owner-block="acae19e1-0019-4f59-b6ef-ee36f353e047"]').filter({ has: locator('[data-table-view-trigger][aria-label="Вид таблицы 1"]').or(getByRole('dialog', { name: /^(Вид|Настройки) таблицы 1$/ })) }).getByRole('log')
+
+
+      160 | });
+      161 | test('RTS217 typing in the default view then saved Undo retains subsequently enabled hiding and pins',async({page})=>{
+    > 162 |  const{d,id,host,editor,panel}=await seed(page),original=(await d.snapshot()).blocks.find(b=>b.uuid===id)!.document;await editor.locator('tr').nth(1).locator('td p').first().click();await editor.press('End');await page.keyboard.insertText('Typed');await editor.press('Control+Enter');await awaitSaved(page);const accepted=await d.snapshot();await expect(panel.getByRole('log')).not.toContainText('внешнее изменение');await host.locator('.rich-readonly > p').first().click();const live=host.locator('.rich-block[contenteditable=true]');if(!await panel.getByRole('dialog').count())await toggleView(panel);await hide(panel,'row',2);await openView(panel,'Закрепление');await panel.getByRole('button',{name:'Закрепить шапку сверху',exact:true}).click();await live.press('Control+Enter');await awaitSaved(page);expect(await d.snapshot()).toEqual(accepted);await groupedControl(page,'button',{name:'↶ Отменить',exact:true}).click();await awaitSaved(page);await expect.poll(async()=>(await d.snapshot()).blocks.find(b=>b.uuid===id)?.document).toEqual(original);await expect(host.locator('.rich-readonly tr').nth(2)).toBeHidden();await openView(panel,'Закрепление');await expect(panel.getByRole('button',{name:'Закрепить шапку сверху',exact:true})).toHaveAttribute('aria-pressed','true');
+          |                                                                                                                                                                                                                                                                                                                                                                                               ^
+      163 | });
+      164 |
+      165 | test('RTS229 non-table journal menu closes its frame surface on Escape without replacing the editor',async({page})=>{
+        at E:\dev\codex\tessera_2\tests\e2e\rich-block-table-views.spec.ts:162:383
+
+    Error Context: openspec\changes\relocate-rich-table-view-controls\evidence\retained-filter-r4-artifacts\rich-block-table-views-RTS-e4218-tly-enabled-hiding-and-pins\error-context.md
+
+    attachment #2: trace (application/zip) ─────────────────────────────────────────────────────────
+    openspec\changes\relocate-rich-table-view-controls\evidence\retained-filter-r4-artifacts\rich-block-table-views-RTS-e4218-tly-enabled-hiding-and-pins\trace.zip
+    Usage:
+
+        pnpm exec playwright show-trace openspec\changes\relocate-rich-table-view-controls\evidence\retained-filter-r4-artifacts\rich-block-table-views-RTS-e4218-tly-enabled-hiding-and-pins\trace.zip
+
+    ────────────────────────────────────────────────────────────────────────────────────────────────
+
+  1 failed
+    tests\e2e\rich-block-table-views.spec.ts:1:57 › RTS217 typing in the default view then saved Undo retains subsequently enabled hiding and pins 
+  19 passed (1.3m)
+  1 error was not a part of any test, see above for details

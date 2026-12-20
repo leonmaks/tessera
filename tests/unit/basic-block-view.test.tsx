@@ -13,7 +13,7 @@ it('renders full rich content safely inside a height-constrained viewport withou
   const html = renderToStaticMarkup(<BasicBlockView uuid="example" projection={projection} state={{mode:'auto',height:84}} full={<RichReadonlyView document={{type:'doc',schema:1,content:[projection.firstRow!]}} />} onChange={() => {}} onMouseDown={() => {}} onActivate={() => {}} />);
   expect(html).toContain('<strong>&lt;script&gt;First&lt;/script&gt;</strong>');
   expect(html).not.toContain('<script>');expect(html).not.toContain('content-fold-toggle');expect(html).not.toContain('block-expand');
-  expect(html).toContain('data-basic-resize="example"');expect(html).toContain('--basic-height:38px');
+  expect(html).toContain('data-basic-resize="example"');expect(html).toContain('--basic-height:30px');
 });
 it('chosen height identifies fixed sizing with an accessible description and the same edge', () => {
   const html=render({ mode: 'fixed', height: 173 });
@@ -29,19 +29,19 @@ it('automatic editing uses natural full height without a meaningless restore tri
   expect(html).not.toContain('basic-text-disclosure');
   expect(html).toContain('data-basic-resize="example"');expect(html).not.toContain('<svg');
 });
-it('native triangle exists only for actual descendants without a round bullet', () => {
+it('disclosure exists only for actual descendants', () => {
   const parent = renderToStaticMarkup(<BasicDescendantControl hasChildren expanded onToggle={() => {}} />);
   const leaf = renderToStaticMarkup(<BasicDescendantControl hasChildren={false} expanded onToggle={() => {}} />);
   expect(parent).toContain('<details'); expect(parent).toContain('<summary'); expect(parent).toContain('aria-expanded="true"');
-  expect(parent).not.toContain('<svg'); expect(parent).not.toContain('•');
+  expect(parent).toContain('<svg'); expect(parent).not.toContain('•');
   expect(leaf).not.toContain('<summary'); expect(leaf).not.toContain('<svg');
 });
 it('places the parent marker inside the block surface and reserves no marker for leaves', () => {
   const withChildren = (hasChildren: boolean) => renderToStaticMarkup(<BasicBlockView uuid="example" projection={projection} state={{ mode: 'auto', height: 84 }} full="COMPLETE DOCUMENT" descendants={{ hasChildren, expanded: true, onToggle() {} }} onChange={() => {}} onMouseDown={() => {}} onActivate={() => {}} />);
   const parent = withChildren(true), leaf = withChildren(false);
   expect(parent).toContain('<details class="basic-descendants"');
-  expect(parent.indexOf('basic-descendants')).toBeGreaterThan(parent.indexOf('basic-block-controls'));
-  expect(parent.indexOf('basic-block-controls')).toBeGreaterThan(parent.indexOf('id="block-content-example"'));
+  expect(parent.indexOf('basic-descendants')).toBeLessThan(parent.indexOf('id="block-content-example"'));
+  expect(parent).not.toContain('basic-block-controls');
   for (const html of [parent, leaf]) {
     expect(html).not.toContain('basic-tree-gutter'); expect(html).not.toContain('basic-block-handle'); expect(html).not.toContain('Выбрать блок');
   }

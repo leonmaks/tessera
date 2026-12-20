@@ -1,0 +1,136 @@
+(!) Your Vite config uses features that are unsupported by `configLoader: 'native'`, which is planned to become the default in a future major version of Vite:
+  - import "./scripts/editor-host" without a file extension (../../vite.config.ts:3:28). Add the file extension
+Set `VITE_CONFIG_NATIVE_IGNORE_WARNING=true` to suppress this warning.
+19:35:42 [vite] (client) Re-optimizing dependencies because vite config has changed
+
+Running 3 tests using 1 worker
+
+(node:22288) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+(Use `node --trace-warnings ...` to show where the warning was created)
+  x  1 tests\e2e\rich-section-disclosure-layout.spec.ts:1:48 › RST04 confirm exit retains local disclosure in both directions (8.3s)
+(node:30012) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+(Use `node --trace-warnings ...` to show where the warning was created)
+  x  2 tests\e2e\rich-section-disclosure-layout.spec.ts:1:48 › RST04 other-block exit retains local disclosure in both directions (7.7s)
+(node:28368) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+(Use `node --trace-warnings ...` to show where the warning was created)
+  x  3 tests\e2e\rich-section-disclosure-layout.spec.ts:1:48 › RST05 saving text retains local disclosure without changing saved flags (7.6s)
+
+
+  1) tests\e2e\rich-section-disclosure-layout.spec.ts:1:48 › RST04 confirm exit retains local disclosure in both directions 
+
+    Error: expect(locator).toHaveAttribute(expected) failed
+
+    Locator:  locator('[data-block="39dc04a4-beb3-4f6a-889e-9c36da2ed24c"]').locator('[data-rich-section-read]').first()
+    Expected: ""
+    Received: serializes to the same string
+    Timeout:  5000ms
+
+    Call log:
+      - Expect "toHaveAttribute" locator('[data-block="39dc04a4-beb3-4f6a-889e-9c36da2ed24c"]').locator('[data-rich-section-read]').first() with timeout 5000ms
+      - waiting for locator('[data-block="39dc04a4-beb3-4f6a-889e-9c36da2ed24c"]').locator('[data-rich-section-read]').first()
+        14 × locator resolved to <details data-rich-section-read="true">…</details>
+           - unexpected value "null"
+
+
+       at ..\support\rich-section-disclosure-layout.ts:200
+
+      198 |   const parent = disclosureParts(f, 'reading', 0);
+      199 |   const child = disclosureParts(f, 'reading', 1);
+    > 200 |   await expect(parent.section).toHaveAttribute('open', '');
+          |                                ^
+      201 |   await expect(parent.body).toBeVisible();
+      202 |   await expect(child.section).not.toHaveAttribute('open');
+      203 |   await expect(child.body).toBeHidden();
+        at checkReadingDisclosure (E:\dev\codex\tessera_2\tests\support\rich-section-disclosure-layout.ts:200:32)
+        at E:\dev\codex\tessera_2\tests\e2e\rich-section-disclosure-layout.spec.ts:56:11
+
+    Error Context: test-results\section-exit-red\rich-section-disclosure-la-39a4a-sclosure-in-both-directions\error-context.md
+
+    attachment #2: trace (application/zip) ─────────────────────────────────────────────────────────
+    test-results\section-exit-red\rich-section-disclosure-la-39a4a-sclosure-in-both-directions\trace.zip
+    Usage:
+
+        npx playwright show-trace test-results\section-exit-red\rich-section-disclosure-la-39a4a-sclosure-in-both-directions\trace.zip
+
+    ────────────────────────────────────────────────────────────────────────────────────────────────
+
+  2) tests\e2e\rich-section-disclosure-layout.spec.ts:1:48 › RST04 other-block exit retains local disclosure in both directions 
+
+    Error: expect(locator).toHaveAttribute(expected) failed
+
+    Locator:  locator('[data-block="766d4a5b-501d-4d83-bda4-7416f5e6aab4"]').locator('[data-rich-section-read]').first()
+    Expected: ""
+    Received: serializes to the same string
+    Timeout:  5000ms
+
+    Call log:
+      - Expect "toHaveAttribute" locator('[data-block="766d4a5b-501d-4d83-bda4-7416f5e6aab4"]').locator('[data-rich-section-read]').first() with timeout 5000ms
+      - waiting for locator('[data-block="766d4a5b-501d-4d83-bda4-7416f5e6aab4"]').locator('[data-rich-section-read]').first()
+        14 × locator resolved to <details data-rich-section-read="true">…</details>
+           - unexpected value "null"
+
+
+       at ..\support\rich-section-disclosure-layout.ts:200
+
+      198 |   const parent = disclosureParts(f, 'reading', 0);
+      199 |   const child = disclosureParts(f, 'reading', 1);
+    > 200 |   await expect(parent.section).toHaveAttribute('open', '');
+          |                                ^
+      201 |   await expect(parent.body).toBeVisible();
+      202 |   await expect(child.section).not.toHaveAttribute('open');
+      203 |   await expect(child.body).toBeHidden();
+        at checkReadingDisclosure (E:\dev\codex\tessera_2\tests\support\rich-section-disclosure-layout.ts:200:32)
+        at E:\dev\codex\tessera_2\tests\e2e\rich-section-disclosure-layout.spec.ts:56:11
+
+    Error Context: test-results\section-exit-red\rich-section-disclosure-la-b7e46-sclosure-in-both-directions\error-context.md
+
+    attachment #2: trace (application/zip) ─────────────────────────────────────────────────────────
+    test-results\section-exit-red\rich-section-disclosure-la-b7e46-sclosure-in-both-directions\trace.zip
+    Usage:
+
+        npx playwright show-trace test-results\section-exit-red\rich-section-disclosure-la-b7e46-sclosure-in-both-directions\trace.zip
+
+    ────────────────────────────────────────────────────────────────────────────────────────────────
+
+  3) tests\e2e\rich-section-disclosure-layout.spec.ts:1:48 › RST05 saving text retains local disclosure without changing saved flags 
+
+    Error: expect(locator).toHaveAttribute(expected) failed
+
+    Locator:  locator('[data-block="731abd77-0e14-4ab8-be11-5183fc889b71"]').locator('[data-rich-section-read]').first()
+    Expected: ""
+    Received: serializes to the same string
+    Timeout:  5000ms
+
+    Call log:
+      - Expect "toHaveAttribute" locator('[data-block="731abd77-0e14-4ab8-be11-5183fc889b71"]').locator('[data-rich-section-read]').first() with timeout 5000ms
+      - waiting for locator('[data-block="731abd77-0e14-4ab8-be11-5183fc889b71"]').locator('[data-rich-section-read]').first()
+        14 × locator resolved to <details data-rich-section-read="true">…</details>
+           - unexpected value "null"
+
+
+       at ..\support\rich-section-disclosure-layout.ts:200
+
+      198 |   const parent = disclosureParts(f, 'reading', 0);
+      199 |   const child = disclosureParts(f, 'reading', 1);
+    > 200 |   await expect(parent.section).toHaveAttribute('open', '');
+          |                                ^
+      201 |   await expect(parent.body).toBeVisible();
+      202 |   await expect(child.section).not.toHaveAttribute('open');
+      203 |   await expect(child.body).toBeHidden();
+        at checkReadingDisclosure (E:\dev\codex\tessera_2\tests\support\rich-section-disclosure-layout.ts:200:32)
+        at E:\dev\codex\tessera_2\tests\e2e\rich-section-disclosure-layout.spec.ts:76:9
+
+    Error Context: test-results\section-exit-red\rich-section-disclosure-la-6cf2e-ithout-changing-saved-flags\error-context.md
+
+    attachment #2: trace (application/zip) ─────────────────────────────────────────────────────────
+    test-results\section-exit-red\rich-section-disclosure-la-6cf2e-ithout-changing-saved-flags\trace.zip
+    Usage:
+
+        npx playwright show-trace test-results\section-exit-red\rich-section-disclosure-la-6cf2e-ithout-changing-saved-flags\trace.zip
+
+    ────────────────────────────────────────────────────────────────────────────────────────────────
+
+  3 failed
+    tests\e2e\rich-section-disclosure-layout.spec.ts:1:48 › RST04 confirm exit retains local disclosure in both directions 
+    tests\e2e\rich-section-disclosure-layout.spec.ts:1:48 › RST04 other-block exit retains local disclosure in both directions 
+    tests\e2e\rich-section-disclosure-layout.spec.ts:1:48 › RST05 saving text retains local disclosure without changing saved flags 

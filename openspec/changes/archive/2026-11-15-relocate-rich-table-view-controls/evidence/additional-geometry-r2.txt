@@ -1,0 +1,48 @@
+(!) Your Vite config uses features that are unsupported by `configLoader: 'native'`, which is planned to become the default in a future major version of Vite:
+  - import "./scripts/editor-host" without a file extension (../../vite.config.ts:3:28). Add the file extension
+Set `VITE_CONFIG_NATIVE_IGNORE_WARNING=true` to suppress this warning.
+
+Running 15 tests using 1 worker
+
+(node:45556) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+(Use `node --trace-warnings ...` to show where the warning was created)
+  ok  1 tests\e2e\rich-table-view-overlay.spec.ts:1:68 › TVP03 complete block and neighboring content retain rectangles and scroll through open close (2.5s)
+  ok  2 tests\e2e\rich-table-view-overlay.spec.ts:1:68 › TVP04 real pane scrolling follows the top clamp and table bottom bound without reflow (2.4s)
+14:24:11 [vite] (client) page reload src/keyboard-shortcuts.ts
+  x   3 tests\e2e\rich-table-view-overlay.spec.ts:1:68 › TVP05 TVP10 page reader fixed block clipping (30.1s)
+Testing stopped early after 1 maximum allowed failures.
+
+
+  1) tests\e2e\rich-table-view-overlay.spec.ts:1:68 › TVP05 TVP10 page reader fixed block clipping ─
+
+    Test timeout of 30000ms exceeded.
+
+    Error: locator.press: Test timeout of 30000ms exceeded.
+    Call log:
+      - waiting for locator('[data-testid=block-row][data-uuid="fb599cbb-54e6-47c7-8bd5-1adc1c1b104b"]').getByRole('button', { name: 'Изменить высоту блока', exact: true })
+
+
+      76 | for(const surface of ['page','journal','event'] as const)for(const editing of [false,true])for(const mode of ['fixed','full'] as const)test(`TVP05 TVP10 ${surface} ${editing?'editor':'reader'} ${mode} block clipping`,async({page})=>{
+      77 |  const s=await seed(page,20,0,editing,surface),height=s.host.getByRole('button',{name:'\u0418\u0437\u043c\u0435\u043d\u0438\u0442\u044c \u0432\u044b\u0441\u043e\u0442\u0443 \u0431\u043b\u043e\u043a\u0430',exact:true});
+    > 78 |  await height.press('Home');if(mode==='full')await height.press('End');else for(let i=0;i<6;i++)await height.press('Shift+ArrowDown');await expect(s.host.locator('.basic-block-view')).toHaveAttribute(mode==='full'?'data-basic-mode':'data-basic-height-mode',mode);await s.table.hover({position:{x:5,y:5}});await expect(s.trigger).toBeVisible();const before=await s.driver.snapshot();await s.trigger.click();await expect(s.panel).toBeVisible();await page.keyboard.press('Escape');await expect(s.panel).toHaveCount(0);expect(await s.driver.snapshot()).toEqual(before);
+         |               ^
+      79 | });
+      80 |
+      81 | test('TVP10 explicit cancel restores applied filters while Escape retains an unapplied draft',async({page})=>{
+        at E:\dev\codex\tessera_2\tests\e2e\rich-table-view-overlay.spec.ts:78:15
+
+    Error Context: openspec\changes\relocate-rich-table-view-controls\evidence\additional-geometry-r2-artifacts\rich-table-view-overlay-TV-d1589-reader-fixed-block-clipping\error-context.md
+
+    attachment #2: trace (application/zip) ─────────────────────────────────────────────────────────
+    openspec\changes\relocate-rich-table-view-controls\evidence\additional-geometry-r2-artifacts\rich-table-view-overlay-TV-d1589-reader-fixed-block-clipping\trace.zip
+    Usage:
+
+        npx playwright show-trace openspec\changes\relocate-rich-table-view-controls\evidence\additional-geometry-r2-artifacts\rich-table-view-overlay-TV-d1589-reader-fixed-block-clipping\trace.zip
+
+    ────────────────────────────────────────────────────────────────────────────────────────────────
+
+  1 failed
+    tests\e2e\rich-table-view-overlay.spec.ts:1:68 › TVP05 TVP10 page reader fixed block clipping ──
+  12 did not run
+  2 passed (37.5s)
+  1 error was not a part of any test, see above for details

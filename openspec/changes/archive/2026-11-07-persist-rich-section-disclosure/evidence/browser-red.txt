@@ -1,0 +1,221 @@
+(!) Your Vite config uses features that are unsupported by `configLoader: 'native'`, which is planned to become the default in a future major version of Vite:
+  - import "./scripts/editor-host" without a file extension (../../vite.config.ts:3:28). Add the file extension
+Set `VITE_CONFIG_NATIVE_IGNORE_WARNING=true` to suppress this warning.
+20:06:33 [vite] (client) Re-optimizing dependencies because vite config has changed
+
+Running 5 tests using 1 worker
+
+(node:20556) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+(Use `node --trace-warnings ...` to show where the warning was created)
+  x  1 tests\e2e\rich-section-disclosure-layout.spec.ts:1:48 › RST06 reading disclosure survives renderer reload (8.8s)
+(node:864) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+(Use `node --trace-warnings ...` to show where the warning was created)
+  x  2 tests\e2e\rich-section-disclosure-layout.spec.ts:1:48 › RST06 editing disclosure survives renderer reload (8.1s)
+(node:29032) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+(Use `node --trace-warnings ...` to show where the warning was created)
+  x  3 tests\e2e\rich-section-disclosure-layout.spec.ts:1:48 › RST07 a replaced document uses its own defaults (7.5s)
+(node:25432) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+(Use `node --trace-warnings ...` to show where the warning was created)
+  x  4 tests\e2e\rich-section-disclosure-layout.spec.ts:1:48 › RST08 reading icon and heading own distinct pointer actions at depth 1 (2.0s)
+(node:19024) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+(Use `node --trace-warnings ...` to show where the warning was created)
+  x  5 tests\e2e\rich-section-disclosure-layout.spec.ts:1:48 › RST08 reading icon and heading own distinct pointer actions at depth 2 (2.4s)
+
+
+  1) tests\e2e\rich-section-disclosure-layout.spec.ts:1:48 › RST06 reading disclosure survives renderer reload 
+
+    Error: expect(locator).toHaveAttribute(expected) failed
+
+    Locator:  locator('[data-block="06190936-aa6f-49cf-8c0f-a9c41307dccb"]').locator('[data-rich-section-read]').first()
+    Expected: ""
+    Received: serializes to the same string
+    Timeout:  5000ms
+
+    Call log:
+      - Expect "toHaveAttribute" locator('[data-block="06190936-aa6f-49cf-8c0f-a9c41307dccb"]').locator('[data-rich-section-read]').first() with timeout 5000ms
+      - waiting for locator('[data-block="06190936-aa6f-49cf-8c0f-a9c41307dccb"]').locator('[data-rich-section-read]').first()
+        14 × locator resolved to <details data-rich-section-read="true">…</details>
+           - unexpected value "null"
+
+
+       at ..\support\rich-section-disclosure-layout.ts:201
+
+      199 |   const parent = disclosureParts(f, 'reading', 0);
+      200 |   const child = disclosureParts(f, 'reading', 1);
+    > 201 |   await expect(parent.section).toHaveAttribute('open', '');
+          |                                ^
+      202 |   await expect(parent.body).toBeVisible();
+      203 |   await expect(child.section).not.toHaveAttribute('open');
+      204 |   await expect(child.body).toBeHidden();
+        at checkReadingDisclosure (E:\dev\codex\tessera_2\tests\support\rich-section-disclosure-layout.ts:201:32)
+        at reloadDisclosure (E:\dev\codex\tessera_2\tests\support\rich-section-disclosure-layout.ts:231:9)
+        at E:\dev\codex\tessera_2\tests\e2e\rich-section-disclosure-layout.spec.ts:79:5
+
+    Error Context: test-results\section-persistence-red\rich-section-disclosure-la-200bc-re-survives-renderer-reload\error-context.md
+
+    attachment #2: trace (application/zip) ─────────────────────────────────────────────────────────
+    test-results\section-persistence-red\rich-section-disclosure-la-200bc-re-survives-renderer-reload\trace.zip
+    Usage:
+
+        npx playwright show-trace test-results\section-persistence-red\rich-section-disclosure-la-200bc-re-survives-renderer-reload\trace.zip
+
+    ────────────────────────────────────────────────────────────────────────────────────────────────
+
+  2) tests\e2e\rich-section-disclosure-layout.spec.ts:1:48 › RST06 editing disclosure survives renderer reload 
+
+    Error: expect(locator).toHaveAttribute(expected) failed
+
+    Locator:  locator('[data-block="3814b3b3-7502-4d54-b2f2-1070881184ee"]').locator('[data-rich-section-read]').first()
+    Expected: ""
+    Received: serializes to the same string
+    Timeout:  5000ms
+
+    Call log:
+      - Expect "toHaveAttribute" locator('[data-block="3814b3b3-7502-4d54-b2f2-1070881184ee"]').locator('[data-rich-section-read]').first() with timeout 5000ms
+      - waiting for locator('[data-block="3814b3b3-7502-4d54-b2f2-1070881184ee"]').locator('[data-rich-section-read]').first()
+        14 × locator resolved to <details data-rich-section-read="true">…</details>
+           - unexpected value "null"
+
+
+       at ..\support\rich-section-disclosure-layout.ts:201
+
+      199 |   const parent = disclosureParts(f, 'reading', 0);
+      200 |   const child = disclosureParts(f, 'reading', 1);
+    > 201 |   await expect(parent.section).toHaveAttribute('open', '');
+          |                                ^
+      202 |   await expect(parent.body).toBeVisible();
+      203 |   await expect(child.section).not.toHaveAttribute('open');
+      204 |   await expect(child.body).toBeHidden();
+        at checkReadingDisclosure (E:\dev\codex\tessera_2\tests\support\rich-section-disclosure-layout.ts:201:32)
+        at reloadDisclosure (E:\dev\codex\tessera_2\tests\support\rich-section-disclosure-layout.ts:231:9)
+        at E:\dev\codex\tessera_2\tests\e2e\rich-section-disclosure-layout.spec.ts:79:5
+
+    Error Context: test-results\section-persistence-red\rich-section-disclosure-la-6d910-re-survives-renderer-reload\error-context.md
+
+    attachment #2: trace (application/zip) ─────────────────────────────────────────────────────────
+    test-results\section-persistence-red\rich-section-disclosure-la-6d910-re-survives-renderer-reload\trace.zip
+    Usage:
+
+        npx playwright show-trace test-results\section-persistence-red\rich-section-disclosure-la-6d910-re-survives-renderer-reload\trace.zip
+
+    ────────────────────────────────────────────────────────────────────────────────────────────────
+
+  3) tests\e2e\rich-section-disclosure-layout.spec.ts:1:48 › RST07 a replaced document uses its own defaults 
+
+    Error: expect(locator).toHaveAttribute(expected) failed
+
+    Locator:  locator('[data-block="a9aca5a1-682d-4609-ab28-b7b8b3ac3802"]').locator('[data-rich-section-read]').first()
+    Expected: ""
+    Received: serializes to the same string
+    Timeout:  5000ms
+
+    Call log:
+      - Expect "toHaveAttribute" locator('[data-block="a9aca5a1-682d-4609-ab28-b7b8b3ac3802"]').locator('[data-rich-section-read]').first() with timeout 5000ms
+      - waiting for locator('[data-block="a9aca5a1-682d-4609-ab28-b7b8b3ac3802"]').locator('[data-rich-section-read]').first()
+        14 × locator resolved to <details data-rich-section-read="true">…</details>
+           - unexpected value "null"
+
+
+       at ..\support\rich-section-disclosure-layout.ts:201
+
+      199 |   const parent = disclosureParts(f, 'reading', 0);
+      200 |   const child = disclosureParts(f, 'reading', 1);
+    > 201 |   await expect(parent.section).toHaveAttribute('open', '');
+          |                                ^
+      202 |   await expect(parent.body).toBeVisible();
+      203 |   await expect(child.section).not.toHaveAttribute('open');
+      204 |   await expect(child.body).toBeHidden();
+        at checkReadingDisclosure (E:\dev\codex\tessera_2\tests\support\rich-section-disclosure-layout.ts:201:32)
+        at reloadDisclosure (E:\dev\codex\tessera_2\tests\support\rich-section-disclosure-layout.ts:231:9)
+        at E:\dev\codex\tessera_2\tests\e2e\rich-section-disclosure-layout.spec.ts:87:3
+
+    Error Context: test-results\section-persistence-red\rich-section-disclosure-la-0c126-ument-uses-its-own-defaults\error-context.md
+
+    attachment #2: trace (application/zip) ─────────────────────────────────────────────────────────
+    test-results\section-persistence-red\rich-section-disclosure-la-0c126-ument-uses-its-own-defaults\trace.zip
+    Usage:
+
+        npx playwright show-trace test-results\section-persistence-red\rich-section-disclosure-la-0c126-ument-uses-its-own-defaults\trace.zip
+
+    ────────────────────────────────────────────────────────────────────────────────────────────────
+
+  4) tests\e2e\rich-section-disclosure-layout.spec.ts:1:48 › RST08 reading icon and heading own distinct pointer actions at depth 1 
+
+    Error: expect(received).toEqual(expected) // deep equality
+
+    - Expected  - 2
+    + Received  + 2
+
+      Array [
+        "pointer",
+    -   "text",
+    -   "text",
+    +   "pointer",
+    +   "pointer",
+      ]
+
+       at ..\support\rich-section-disclosure-layout.ts:270
+
+      268 |     };
+      269 |   }, box);
+    > 270 |   expect(points.cursors).toEqual(['pointer', 'text', 'text']);
+          |                          ^
+      271 |   await f.page.mouse.click(box.x+12,box.y+12);
+      272 |   await expect(f.block).toHaveClass(/rich-readonly/);
+      273 |   await expect(read.body).toBeHidden();
+        at checkReadingHitTargets (E:\dev\codex\tessera_2\tests\support\rich-section-disclosure-layout.ts:270:26)
+        at E:\dev\codex\tessera_2\tests\e2e\rich-section-disclosure-layout.spec.ts:95:5
+
+    Error Context: test-results\section-persistence-red\rich-section-disclosure-la-2fa56--pointer-actions-at-depth-1\error-context.md
+
+    attachment #2: trace (application/zip) ─────────────────────────────────────────────────────────
+    test-results\section-persistence-red\rich-section-disclosure-la-2fa56--pointer-actions-at-depth-1\trace.zip
+    Usage:
+
+        npx playwright show-trace test-results\section-persistence-red\rich-section-disclosure-la-2fa56--pointer-actions-at-depth-1\trace.zip
+
+    ────────────────────────────────────────────────────────────────────────────────────────────────
+
+  5) tests\e2e\rich-section-disclosure-layout.spec.ts:1:48 › RST08 reading icon and heading own distinct pointer actions at depth 2 
+
+    Error: expect(received).toEqual(expected) // deep equality
+
+    - Expected  - 2
+    + Received  + 2
+
+      Array [
+        "pointer",
+    -   "text",
+    -   "text",
+    +   "pointer",
+    +   "pointer",
+      ]
+
+       at ..\support\rich-section-disclosure-layout.ts:270
+
+      268 |     };
+      269 |   }, box);
+    > 270 |   expect(points.cursors).toEqual(['pointer', 'text', 'text']);
+          |                          ^
+      271 |   await f.page.mouse.click(box.x+12,box.y+12);
+      272 |   await expect(f.block).toHaveClass(/rich-readonly/);
+      273 |   await expect(read.body).toBeHidden();
+        at checkReadingHitTargets (E:\dev\codex\tessera_2\tests\support\rich-section-disclosure-layout.ts:270:26)
+        at E:\dev\codex\tessera_2\tests\e2e\rich-section-disclosure-layout.spec.ts:95:5
+
+    Error Context: test-results\section-persistence-red\rich-section-disclosure-la-bdd11--pointer-actions-at-depth-2\error-context.md
+
+    attachment #2: trace (application/zip) ─────────────────────────────────────────────────────────
+    test-results\section-persistence-red\rich-section-disclosure-la-bdd11--pointer-actions-at-depth-2\trace.zip
+    Usage:
+
+        npx playwright show-trace test-results\section-persistence-red\rich-section-disclosure-la-bdd11--pointer-actions-at-depth-2\trace.zip
+
+    ────────────────────────────────────────────────────────────────────────────────────────────────
+
+  5 failed
+    tests\e2e\rich-section-disclosure-layout.spec.ts:1:48 › RST06 reading disclosure survives renderer reload 
+    tests\e2e\rich-section-disclosure-layout.spec.ts:1:48 › RST06 editing disclosure survives renderer reload 
+    tests\e2e\rich-section-disclosure-layout.spec.ts:1:48 › RST07 a replaced document uses its own defaults 
+    tests\e2e\rich-section-disclosure-layout.spec.ts:1:48 › RST08 reading icon and heading own distinct pointer actions at depth 1 
+    tests\e2e\rich-section-disclosure-layout.spec.ts:1:48 › RST08 reading icon and heading own distinct pointer actions at depth 2 

@@ -1,0 +1,6 @@
+import fs from 'node:fs';import {createHash} from 'node:crypto';import assert from 'node:assert/strict';
+const e='openspec/changes/fix-table-sort-paint-budget/evidence',hash=file=>createHash('sha256').update(fs.readFileSync(file)).digest('hex');
+const sources=JSON.parse(fs.readFileSync(e+'/repair-freeze.json','utf8'));for(const[file,item]of Object.entries(sources.files))assert.equal(hash(file),item.sha256);
+const names=['menu-host-diagnostic-plan.md','menu-create-failure-review.md','observe-menu-host-v1.cjs','probe-menu-host-v1.cjs','check-menu-prefix.mjs','check-menu-observation.mjs','run-menu-host-v1.ps1','menu-prefix.json','sample-commit-v1.ps1','commit-native-v4.cs','check-bdd-report.mjs','menu-create-retained-graph.json','menu-create-retained-graph.sqlite','menu-create-failure-analysis-v2.json','acceptance-remaining/original88-report.json','repair-freeze.json'];
+const files=Object.fromEntries(names.map(name=>[e+'/'+name,hash(e+'/'+name)]));for(const[file,item]of Object.entries(sources.files))files[file]=item.sha256;
+fs.writeFileSync(e+'/menu-host-v1-packet.json',JSON.stringify({at:new Date().toISOString(),purpose:'one diagnostic only; no acceptance or production permission',files},null,2)+'\n',{flag:'wx'});console.log(Object.keys(files).length+' frozen files');

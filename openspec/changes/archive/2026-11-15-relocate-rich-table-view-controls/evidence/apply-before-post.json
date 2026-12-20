@@ -1,0 +1,128 @@
+{
+  "changeName": "relocate-rich-table-view-controls",
+  "changeDir": "E:\\dev\\codex\\tessera_2\\openspec\\changes\\relocate-rich-table-view-controls",
+  "schemaName": "spec-driven",
+  "contextFiles": {
+    "proposal": [
+      "E:\\dev\\codex\\tessera_2\\openspec\\changes\\relocate-rich-table-view-controls\\proposal.md"
+    ],
+    "specs": [
+      "E:\\dev\\codex\\tessera_2\\openspec\\changes\\relocate-rich-table-view-controls\\specs\\editor-ui\\spec.md"
+    ],
+    "design": [
+      "E:\\dev\\codex\\tessera_2\\openspec\\changes\\relocate-rich-table-view-controls\\design.md"
+    ],
+    "tasks": [
+      "E:\\dev\\codex\\tessera_2\\openspec\\changes\\relocate-rich-table-view-controls\\tasks.md"
+    ]
+  },
+  "progress": {
+    "total": 18,
+    "complete": 16,
+    "remaining": 2
+  },
+  "tasks": [
+    {
+      "id": "1",
+      "description": "1.1 После отдельного запроса реализации подготовить handoff с новым dirty inventory, точным allowlist, snapshots затронутых файлов предыдущих этапов, frozen baseline и честными model roles; учесть текущий CURRENT_PHASE и параллельные changes. Проверка: `pnpm exec openspec validate relocate-rich-table-view-controls --strict`; `pnpm check:phase-gate`.",
+      "done": true
+    },
+    {
+      "id": "2",
+      "description": "1.2 Получить свежий read-only PRE с fingerprints планов/BDD/границ и провести actual transition; production до PASS запрещён. Проверка: `pnpm phase:pre`.",
+      "done": true
+    },
+    {
+      "id": "3",
+      "description": "2.1 Перенести bdd/table-view-overlay.feature в tests/bdd/features/rich-table-view-overlay.feature, написать изолированные bindings с уникальными artifact directories и retry0; получить ожидаемый RED TVP01–15 без undefined steps. Проверка: `pnpm test:bdd --fail-fast --tags @table-view-overlay`.",
+      "done": true
+    },
+    {
+      "id": "4",
+      "description": "2.2 Создать RED unit/property tests rect intersection, overlay bounds, button, short fallback, stable side, zoom и zero dimensions; fixed seed20261115, не менее1000 generated cases. Проверка: `pnpm test tests/unit/rich-table-view-placement.test.ts tests/property/rich-table-view-placement.test.ts`.",
+      "done": true
+    },
+    {
+      "id": "5",
+      "description": "2.3 Реализовать UI-only pure placement module по design, получить GREEN и сохранить scenario mapping. Проверка: `pnpm test tests/unit/rich-table-view-placement.test.ts tests/property/rich-table-view-placement.test.ts`.",
+      "done": true
+    },
+    {
+      "id": "6",
+      "description": "3.1 Добавить RED contracts/E2E TVP01–05/09 на selection preservation, one-pane ownership, отсутствие reflow и scroll bounds. Проверка: `pnpm test tests/contracts/rich-table-view-overlay.test.ts`; `pnpm test:e2e tests/e2e/rich-table-view-overlay.spec.ts --grep 'TVP0[1-5]|TVP09' --workers=1 --retries=0`.",
+      "done": true
+    },
+    {
+      "id": "7",
+      "description": "3.2 Реализовать trigger/controller и pane-scoped overlay, explicit refs и cleanup observers; убрать top-of-block panels, сохранить reader/editor. Получить GREEN. Проверка: `pnpm test tests/contracts/rich-table-view-overlay.test.ts`; `pnpm test:e2e tests/e2e/rich-table-view-overlay.spec.ts --grep 'TVP0[1-5]|TVP09' --workers=1 --retries=0`.",
+      "done": true
+    },
+    {
+      "id": "8",
+      "description": "4.1 Добавить RED TVP06–08/10–13: side/free-area/separate mode, 10 filter conditions, IME, Escape, click outside, hidden focus, invalidation, нулевой результат. Проверка: `pnpm test:e2e tests/e2e/rich-table-view-overlay.spec.ts --grep 'TVP0[6-8]|TVP1[0-3]' --workers=1 --retries=0`.",
+      "done": true
+    },
+    {
+      "id": "9",
+      "description": "4.2 Реализовать fallback modes, labelled sections, in-memory drafts, focus restoration и доступный empty-result host; получить GREEN. Проверка: `pnpm test:e2e tests/e2e/rich-table-view-overlay.spec.ts --grep 'TVP0[6-8]|TVP1[0-3]' --workers=1 --retries=0`.",
+      "done": true
+    },
+    {
+      "id": "10",
+      "description": "4.3 Добавить RED TVP14 на независимый pin viewport и сохранение Undo/stale; затем отделить измерения шапок от формы и получить GREEN без изменения preference format. Проверка: `pnpm test:e2e tests/e2e/rich-table-view-overlay.spec.ts --grep TVP14 --workers=1 --retries=0`; `pnpm test tests/contracts/rich-block-table-views.test.ts`.",
+      "done": true
+    },
+    {
+      "id": "11",
+      "description": "5.1 Добавить RED→GREEN TVP15/browser и isolated desktop restart; проверить empty1x1/unsupported data, local view и ephemeral menu. Проверка: `pnpm test:e2e tests/e2e/rich-table-view-overlay.spec.ts --grep TVP15 --retries=0`; `pnpm build:desktop`; `pnpm test:desktop tests/desktop/rich-table-view-overlay.spec.ts --retries=0`.",
+      "done": true
+    },
+    {
+      "id": "12",
+      "description": "5.2 Внести только PRE-approved адаптации presentation: summary→contextual trigger, target-scoped dialog lookup, section navigation и reopening после cell actions в существующие тесты/bindings, сохранив assertions, exact identities, fixtures и budgets; обновить contextual help/source-map. Проверка: `pnpm test:bdd --fail-fast --tags @rich-tables-stage-1`; `pnpm test:bdd --fail-fast --tags @rich-tables-stage-2`; `pnpm test:e2e tests/e2e/rich-block-table-views.spec.ts tests/e2e/rich-block-tables.spec.ts --grep-invert performance --workers=1 --retries=0`.",
+      "done": true
+    },
+    {
+      "id": "13",
+      "description": "5.3 Сохранить существующий native oracle и добавить contract coverage отсутствия commands/revisions при UI-only lifecycle; подтвердить semantic sorting/Undo и full/visible copy. Проверка: `pnpm test tests/contracts/rich-table-view-overlay.test.ts`; `pnpm test:parity`.",
+      "done": true
+    },
+    {
+      "id": "14",
+      "description": "6.1 На одном implementation freeze выполнить полную новую BDD/UI матрицу и старые editor/desktop regressions, собрать exact inventory и raw evidence без skips/flaky/retries. Проверка: `pnpm test:bdd --fail-fast --tags @table-view-overlay`; `pnpm test:e2e tests/e2e/rich-table-view-overlay.spec.ts tests/e2e/editor-menu.spec.ts tests/e2e/rich-typography.spec.ts tests/e2e/rich-editor-section.spec.ts tests/e2e/block-structure-keys.spec.ts --workers=1 --retries=0`; `pnpm test:desktop tests/desktop/rich-table-view-overlay.spec.ts tests/desktop/rich-block-table-views.spec.ts tests/desktop/rich-block-tables.spec.ts --retries=0`.",
+      "done": true
+    },
+    {
+      "id": "15",
+      "description": "6.2 Выполнить отдельно три retained performance cases по неизменной методике stage2 и acceptance.md, сохранить все samples и проверить все budgets. Проверка: `pnpm test:e2e tests/e2e/rich-block-table-views.spec.ts --grep performance.fixed.100x50 --workers=1 --retries=0 --trace=off`; `pnpm test:e2e tests/e2e/rich-block-table-views.spec.ts --grep performance.fixed.100x20 --workers=1 --retries=0 --trace=off`; `pnpm test:e2e tests/e2e/rich-block-tables.spec.ts --grep performance --workers=1 --retries=0 --trace=off`.",
+      "done": true
+    },
+    {
+      "id": "16",
+      "description": "6.3 Завершить полную проверку, OpenSpec Verify и inherited-byte audit; любой FAIL требует repair/review, не ослабления ожиданий. Проверка: `pnpm verify`; `pnpm test:parity`; `pnpm exec openspec validate --all --strict`; `pnpm check:phase-gate`.",
+      "done": true
+    },
+    {
+      "id": "17",
+      "description": "6.4 Получить независимый POST exact freeze и actual machine POST. Проверка: `pnpm phase:post`.",
+      "done": false
+    },
+    {
+      "id": "18",
+      "description": "6.5 После всех exits синхронизировать единственный editor-ui delta, архивировать с byte-preserving evidence relocation, получить fresh archive review, оставить HANDOFF_REQUIRED/NEXT_PHASE_ALLOWED=false. Проверка: `pnpm exec openspec validate --all --strict`; `pnpm check:phase-gate`; `pnpm exec openspec list --json`.",
+      "done": false
+    }
+  ],
+  "taskTrackingConfigured": true,
+  "state": "ready",
+  "instruction": "Read context files, work through pending tasks, mark complete as you go.\nPause if you hit blockers or need clarification.",
+  "context": "Product: TypeScript behavioral reimplementation of current Logseq DB-first behavior.\nLanguage: specifications and design notes may be written in Russian; identifiers and source code use English.\nRuntime: Node.js >=22.20.0, TypeScript 5.9 strict ESM, pnpm.\nArchitecture: the graph worker is the sole mutable graph authority. UI/CLI/plugins/sync use semantic commands.\nPersistence: SQLite is authoritative local persistence; search/client-op stores are rebuildable.\nIdentity: UUID is public identity; numeric SQLite ids are internal.\nUI: React renderer consumes immutable snapshots and revision-aware render deltas.\nTesting: Gherkin/Cucumber for BDD, Vitest for TDD, fast-check for invariants, Playwright for UI, differential tests against a pinned Logseq baseline.\nCompatibility: preserve observable Logseq behavior, query semantics, import/export semantics, plugin-facing contracts, and sync ordering. Do not transliterate upstream source.\nLegal/clean-room: source may be studied to specify behavior, but implementation must be independently authored.\n",
+  "operationGuidance": [
+    "Never bypass a failing compatibility test with a hardcoded fixture-only path.",
+    "Run the narrowest tests after each red/green cycle, then run pnpm verify before completion."
+  ],
+  "root": {
+    "path": "E:\\dev\\codex\\tessera_2",
+    "source": "nearest"
+  }
+}

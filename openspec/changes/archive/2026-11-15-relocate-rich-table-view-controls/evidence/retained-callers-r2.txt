@@ -1,0 +1,26 @@
+$ node --require ./scripts/windows-user-info-shim.cjs ./node_modules/vitest/vitest.mjs run tests/unit/automatic-save-conflict.test.ts tests/unit/rts216-identity-restoration.test.ts tests/unit/table-view-coordinate-options.test.ts --maxWorkers=1 --bail=1
+
+ RUN  v5.0.4 E:/dev/codex/tessera_2
+
+ ❯ tests/unit/rts216-identity-restoration.test.ts (2 tests | 1 failed) 35215ms
+   × RTS216-LEGACY unsupported identity retains usable session-only filtering without graph writes 32162ms
+
+⎯⎯⎯⎯⎯⎯⎯ Failed Tests 1 ⎯⎯⎯⎯⎯⎯⎯
+
+ FAIL  tests/unit/rts216-identity-restoration.test.ts > RTS216-LEGACY unsupported identity retains usable session-only filtering without graph writes
+TimeoutError: locator.press: Timeout 30000ms exceeded.
+Call log:
+  - waiting for locator('[data-table-owner-block="fb97639a-3db5-4244-a2d2-5b682976a191"]').locator('[data-table-view-trigger]')
+
+ ❯ scenario tests/unit/rts216-identity-restoration.test.ts:26:150
+
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/1]⎯
+
+
+ Test Files  1 failed (3)
+      Tests  1 failed | 1 passed (2)
+   Start at  14:36:19
+   Duration  36.00s (tests 98%, import 2%)
+
+[ELIFECYCLE] Test failed. See above for more details.

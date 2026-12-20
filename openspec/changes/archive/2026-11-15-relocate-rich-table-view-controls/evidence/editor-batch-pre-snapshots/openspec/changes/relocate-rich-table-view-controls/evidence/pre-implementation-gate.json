@@ -1,0 +1,60 @@
+{
+  "gateStatus": "PASS",
+  "reviewType": "PRE_CANCEL_LOOP_ADAPTATION",
+  "changeName": "relocate-rich-table-view-controls",
+  "phase": "07",
+  "reviewerContext": "fresh-read-only",
+  "reviewerModel": "GPT-6 Astra (parent-declared selected gpt-6-astra; hidden serving identity unavailable)",
+  "implementationModel": "GPT-6.1 Sol (parent-declared selected gpt-6.1-sol; hidden serving identity unavailable)",
+  "reviewSession": "table_overlay_cancel_loop_pre-2026-11-15",
+  "reviewedArtifacts": {
+    "openspec/changes/relocate-rich-table-view-controls/evidence/cancel-loop-pre-manifest.json": "e488fd0cc8e69e55bb6668361683df6d850b99defa02f05b28ce81ead53a901f"
+  },
+  "verification": {
+    "manifest": "Independently recomputed the manifest SHA-256 and all 36 referenced snapshot hashes; all matched.",
+    "scope": "The frozen manifest retains 25 implementation paths. The additional adaptation is confined to one source invocation in the RTS229 journal/event viewport-and-zoom loop.",
+    "originals": "Compared original and current loop: both scenario identities, 2 widths, 3 zooms, empty-value expectation, pin/reset assertions, count, overflow, table-preservation and final graph-equality checks remain present. Current code still invokes Escape at the proposed location. The separate RTS229 keyboard-controls scenario still invokes Escape.",
+    "contract": "Read governing policy, phase-07 exits, baseline, cancellation plans, prior PRE report and editor-ui TVP10 contract. Escape preserves the unapplied session draft; explicit cancellation restores applied filters.",
+    "runtime": "The existing named cancel handler sets local conditions from view.filters or emptyFilter and clears local error. It does not call change or dispatch graph commands.",
+    "red": "Inspected legacy-cancel-loop-red-r2.txt: the journal case executed and failed after Escape because the filter input was absent. The event case did not run. This demonstrates dismissal-related invocation failure, not an observed incorrect retained value. The earlier no-tests attempt is not RED evidence.",
+    "coverage": "Dedicated TVP10 source checks Escape dismissal, reopened draft retention, explicit cancellation, visible rows and graph equality. Separate focused logs were inspected only as historical evidence, not rerun acceptance.",
+    "auditor": "Read the r2 auditor: it rejects frozen HEAD drift, inherited-byte drift, unexpected paths across four Git layers, missing original promotion snapshots and an unexpected inherited ownership count.",
+    "limitations": "No files edited, tests or executable gates run, browser actions taken or delegation performed. Did not independently audit all 70225 inherited entries. This bounded planning review does not accept the current implementation or establish complete history invariance."
+  },
+  "preconditions": [
+    "Preserve the original canonical PRE report byte-for-byte in immutable history before replacing its canonical location. Preserve prior reports, manifests, snapshots and actual gate evidence.",
+    "Before the additional invocation edit, successfully run the fail-closed audit-session-scope-r2.mjs with the unchanged 25-path scope and obtain actual pnpm phase:pre PASS using this review evidence.",
+    "Replace only input.press('Escape') following input.fill('abandoned') in the RTS229 journal/event viewport-and-zoom loop with the existing table-owned button named Отменить ввод фильтров. No production change is authorized by this adaptation.",
+    "Preserve both scenario identities, all 12 matrix iterations, every assertion and expected value, fixture, schedule, seed, timeout and performance budget. Preserve the separate RTS229 keyboard-controls Escape invocation.",
+    "The prior RTS216 approval remains limited to its two named replacements and retains all its conditions; this report does not retroactively broaden it.",
+    "Run both adapted RTS229 cases through all matrix iterations and dedicated TVP10 cancellation/Escape coverage without skips or retries. Demonstrate unchanged applied view and graph/history before acceptance.",
+    "Any required failure remains a hard stop; repair and fresh review are required where applicable."
+  ],
+  "findings": [
+    {
+      "id": "CANCEL-LOOP-PRE-01",
+      "status": "SATISFIED",
+      "assessment": "The documented invocation conflict follows directly from approved TVP10. Using explicit cancellation preserves the retained empty-value expectation without weakening it."
+    },
+    {
+      "id": "CANCEL-LOOP-PRE-02",
+      "status": "SATISFIED",
+      "assessment": "The proposal preserves both surface scenarios and the full viewport/zoom matrix. Pin/reset, geometry, table and graph assertions remain unchanged."
+    },
+    {
+      "id": "CANCEL-LOOP-PRE-03",
+      "status": "SATISFIED_WITH_MANDATORY_PRECONDITION",
+      "assessment": "Separate Escape coverage remains necessary and present. Historical logs and source inspection do not replace successful post-edit execution or full acceptance."
+    }
+  ],
+  "postconditions": [
+    "Eligibility is limited to the single reviewed RTS229 invocation adaptation after successful r2 audit and actual machine PRE.",
+    "The 25-path scope, frozen predecessor inventories and original reports remain unchanged.",
+    "Full acceptance remains pending: retained suites, focused regressions, performance budgets, pnpm verify, required parity, OpenSpec validation and phase-07 exit criteria must pass on the acceptance freeze.",
+    "Fresh independent POST and actual machine POST remain required.",
+    "This report authorizes neither archive nor advancement to another phase."
+  ],
+  "productionImplementationPermittedBeforeMachinePre": false,
+  "archiveAllowed": false,
+  "nextPhaseAllowed": false
+}

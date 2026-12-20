@@ -70,17 +70,19 @@ it('timestamp formatter uses local YY.MM.DD HH:mm with padding and no invented l
   for(const value of [undefined,-1,NaN,Infinity,Number.MAX_SAFE_INTEGER+1])expect(formatBlockTimestamp(value)).toBe('—');
 });
 
-it('footer puts committed labels and only the parent triangle below the text in reading and editing',()=>{
+import {BlockTimestamps} from '../../apps/web/src/journal-tabs.js';
+it('only the solo heading has committed dates, day reading and editing have no panel',()=>{
   const created=new Date(2026,0,2,3,4),updated=new Date(2026,0,3,15,6);
-  const metadata={timestamps:{createdAt:created.getTime(),updatedAt:updated.getTime()}};
+  const metadata={createdAt:created.getTime(),updatedAt:updated.getTime()};
   const projection=projectBlockContent({type:'doc',schema:1,content:[{type:'paragraph',content:[{type:'text',text:'TEXT'}]}]});
   for(const hasChildren of [true,false])for(const editing of [false,true]) {
-    const html=renderToStaticMarkup(<BasicBlockView {...metadata} uuid="example" projection={projection} state={{mode:'auto',height:84}} full="TEXT" descendants={{hasChildren,expanded:true,onToggle(){}}} {...(editing?{editing:{content:<div contentEditable suppressContentEditableWarning>EDIT</div>,menu:null,host:{current:null},handlers:{}}}:{})} onChange={()=>{}} onMouseDown={()=>{}} onActivate={()=>{}} />);
-    expect(html).toContain('class="basic-block-controls"');
-    expect(html.indexOf('basic-block-controls')).toBeGreaterThan(html.indexOf('id="block-content-example"'));
-    expect(html).toContain('Создан:');expect(html).toContain('26.01.02 03:04');expect(html).toContain('Изменен:');expect(html).toContain('26.01.03 15:06');
-    expect(html).toContain(created.toISOString());expect(html).toContain(updated.toISOString());
+    const html=renderToStaticMarkup(<BasicBlockView uuid="example" projection={projection} state={{mode:'auto',height:84}} full="TEXT" descendants={{hasChildren,expanded:true,onToggle(){}}} {...(editing?{editing:{content:<div contentEditable suppressContentEditableWarning>EDIT</div>,menu:null,host:{current:null},handlers:{}}}:{})} onChange={()=>{}} onMouseDown={()=>{}} onActivate={()=>{}} />);
+    expect(html).not.toContain('basic-block-controls');
+    expect(html).not.toContain('Создан:');
     expect(html.includes('basic-descendants')).toBe(hasChildren);
-    if(hasChildren)expect(html.indexOf('basic-descendants')).toBeGreaterThan(html.indexOf('basic-block-controls'));
+    const heading=renderToStaticMarkup(<BlockTimestamps {...metadata}/>);
+    expect(heading).toContain('Создан:');expect(heading).toContain('26.01.02 03:04');
+    expect(heading).toContain('Изменен:');expect(heading).toContain('26.01.03 15:06');
+    expect(heading).toContain(created.toISOString());expect(heading).toContain(updated.toISOString());
   }
 });

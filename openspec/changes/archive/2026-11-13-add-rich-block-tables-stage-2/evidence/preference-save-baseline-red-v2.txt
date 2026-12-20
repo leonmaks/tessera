@@ -1,0 +1,100 @@
+$ node --require ./scripts/windows-user-info-shim.cjs ./node_modules/vitest/vitest.mjs run tests/contracts/rich-block-table-views.test.ts
+
+ RUN  v5.0.4 E:/dev/codex/tessera_2
+
+ ❯ tests/contracts/rich-block-table-views.test.ts (9 tests | 1 failed) 100ms
+   × RTS217 preference baselines equal the complete semantic draft-save boundary 16ms
+
+⎯⎯⎯⎯⎯⎯⎯ Failed Tests 1 ⎯⎯⎯⎯⎯⎯⎯
+
+ FAIL  tests/contracts/rich-block-table-views.test.ts > RTS217 preference baselines equal the complete semantic draft-save boundary
+AssertionError: expected { Object (type, attrs, ...) } to deeply equal { Object (type, attrs, ...) }
+
+- Expected
++ Received
+
+@@ -7,10 +7,11 @@
+      {
+        "content": [
+          {
+            "content": [
+              {
++               "attrs": {},
+                "content": [
+                  {
+                    "text": "Header",
+                    "type": "text",
+                  },
+@@ -21,10 +22,11 @@
+            "type": "tableCell",
+          },
+          {
+            "content": [
+              {
++               "attrs": {},
+                "content": [
+                  {
+                    "text": "payload0",
+                    "type": "text",
+                  },
+@@ -43,10 +45,11 @@
+            "attrs": {
+              "header": true,
+            },
+            "content": [
+              {
++               "attrs": {},
+                "content": [
+                  {
+                    "text": "b",
+                    "type": "text",
+                  },
+@@ -57,10 +60,11 @@
+            "type": "tableCell",
+          },
+          {
+            "content": [
+              {
++               "attrs": {},
+                "content": [
+                  {
+                    "text": "payload1",
+                    "type": "text",
+                  },
+@@ -79,10 +83,11 @@
+            "attrs": {
+              "header": true,
+            },
+            "content": [
+              {
++               "attrs": {},
+                "content": [
+                  {
+                    "text": "a",
+                    "type": "text",
+                  },
+@@ -93,10 +98,11 @@
+            "type": "tableCell",
+          },
+          {
+            "content": [
+              {
++               "attrs": {},
+                "content": [
+                  {
+                    "text": "payload2",
+                    "type": "text",
+                  },
+
+ ❯ tests/contracts/rich-block-table-views.test.ts:36:199
+
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/1]⎯
+
+
+ Test Files  1 failed (1)
+      Tests  1 failed | 8 passed (9)
+   Start at  08:45:19
+   Duration  915ms (import 64%, transform 22%, tests 14%, worker 1%)
+
+[ELIFECYCLE] Test failed. See above for more details.

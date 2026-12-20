@@ -46,6 +46,8 @@ export interface GraphDatabase {
   scan(pattern: unknown): Promise<readonly GraphEntityProjection[]>;
   /** Durable entity times, projected without adding graph facts or advancing revision. */
   entityTimestamps(): Promise<readonly EntityTimestamps[]>;
+  /** Editor history records in durable transaction order, for the owning worker. */
+  readEditorHistory(): Promise<readonly unknown[]>;
   subscribePostCommit(listener: (report: TxReport) => void | Promise<void>): () => void;
   applyMigrations(migrations: readonly GraphMigration[]): void;
   close(): Promise<void>;

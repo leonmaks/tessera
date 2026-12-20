@@ -1,0 +1,9 @@
+# Actual machine POST stopped on reviewer model metadata
+
+The completed R7 source/evidence review PASS is preserved byte-for-byte in post-r7-accepted-report-model-id.json. phase-post-r7-model-id-fail.txt preserves the actual subsequent gate FAIL. No main spec or archive action occurred. The implementation remains the identical39-file freeze and all actual acceptance results remain unchanged.
+
+The selected control REVIEW_MODEL includes the frontier model-family class. The existing gate classifier recognizes frontier/astra/opus/external strings as class4, deepseek as3 and qwen as2; it does not classify a generic GPT-6 identity string. The R7 reviewer honestly omitted the frontier qualifier and therefore its identity parsed as0. This is a metadata eligibility failure, not permission to rewrite the verdict or weaken the classifier/floor.
+
+Repair follows AGENTS: preserve failed evidence, stop progression and obtain a fresh independent review. GPT-6 Astra is explicitly available through the agent model selector; the applicable stronger-reviewer policy authorizes selecting it for this gate escalation. A new fresh read-only reviewer is selected with actual model gpt-6-astra. It must independently review the unchanged source/evidence and attest the selected model provenance honestly, without claiming hidden serving details or arbitrary numeric tiers. The existing control floor, parser, original PRE, immutable post-manifest and all tests/budgets remain unchanged.
+
+model-gate-repair-manifest.json freezes the original manifest/report/failure and current VERIFICATION control plus unchanged classifier code. The fresh reviewer must accept both the original233input manifest and this supplementary immutable map before a replacement final report and new actual machine POST. Archive/next flags remainfalse until real machine PASS.

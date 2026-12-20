@@ -1,0 +1,2183 @@
+{
+  "status": "FAIL_INCOMPLETE_NO_CAUSAL_COMPARISON",
+  "operations": 109,
+  "measuredPartial": 89,
+  "observedMetadataConsistent": true,
+  "nativeTestFailure": "awaitSaved expected empty status, received Saving, timeout10000ms; subsequent explicit ENOSPC trace copy/write errors",
+  "originalMaxAssertionReached": false,
+  "sortRawExists": false,
+  "observation": {
+    "kind": "Diagnostic completeness only; benchmark result remains independent",
+    "at": "2026-11-14T15:52:33.390Z",
+    "observations": [
+      {
+        "directory": "35156-fy0FLh",
+        "measurements": 109,
+        "measuredStart": 1794671192924,
+        "measuredEnd": 1794671536133.7002,
+        "cpuSamples": 175501,
+        "traceEvents": 8415,
+        "all120Marks": false,
+        "cpuCoversMarks": true,
+        "complete": false
+      }
+    ],
+    "samples": 717,
+    "invalidSamples": 0,
+    "nativeBracketsMeasurements": true,
+    "complete": false
+  },
+  "receipt": {
+    "kind": "one paired border counterfactual original sort diagnostic, not acceptance",
+    "started": "2026-11-14T15:46:16.6575233Z",
+    "status": "STOPPED_BROWSER_FAILURE",
+    "browserStarted": "2026-11-14T15:46:21.6242883Z",
+    "browserFinished": "2026-11-14T15:52:31.8843263Z",
+    "browserExit": 1,
+    "samplerExit": 0,
+    "observationStatus": "FAIL",
+    "finished": "2026-11-14T15:52:33.4264059Z"
+  },
+  "partialObservationsNotAcceptance": {
+    "collapse": {
+      "count": 45,
+      "max": 324.89999997615814
+    },
+    "separate": {
+      "count": 44,
+      "max": 394.10000002384186
+    }
+  },
+  "collector": [
+    {
+      "at": "2026-11-14T15:52:26.600Z",
+      "ms": 362831.5943,
+      "event": "capture-start",
+      "reason": "context-close",
+      "started": true,
+      "tracing": true,
+      "measurements": 109
+    },
+    {
+      "at": "2026-11-14T15:52:31.355Z",
+      "ms": 367588.2208,
+      "event": "tracing-complete",
+      "dataLossOccurred": false,
+      "traceBytes": 2473935,
+      "traceDropped": 238041,
+      "dropped": 2287
+    },
+    {
+      "at": "2026-11-14T15:52:31.356Z",
+      "ms": 367588.9315,
+      "event": "capture-end",
+      "reason": "context-close",
+      "measurements": 109,
+      "traceBytes": 2473935,
+      "traceDropped": 238041,
+      "outcomes": [
+        {
+          "status": "fulfilled"
+        },
+        {
+          "status": "fulfilled"
+        }
+      ]
+    },
+    {
+      "at": "2026-11-14T15:52:31.730Z",
+      "ms": 367962.8324,
+      "event": "observer-exit",
+      "dropped": 2287
+    },
+    {
+      "at": "2026-11-14T15:52:31.744Z",
+      "ms": 370044.395,
+      "event": "observer-exit",
+      "dropped": 0
+    },
+    {
+      "at": "2026-11-14T15:52:31.736Z",
+      "ms": 370036.0435,
+      "event": "observer-exit",
+      "dropped": 0
+    }
+  ],
+  "analyzerFailure": "Original analyzer stopped at assert(a?.length): missing timeline marks. No renderer-analysis.json or paired-comparison.json generated; no assertions removed.",
+  "limitation": "Lost timeline and 109/120 operations forbid paired inference; cannot attribute historicalR8 or current per-mode outliers to CSS, ENOSPC or memory.",
+  "metrics": [
+    {
+      "at": "2026-11-14T15:46:33.825Z",
+      "ms": 10057.3005,
+      "event": "sort-measurement",
+      "ordinal": 0,
+      "start": 4375.400000035763,
+      "end": 4931.5,
+      "timeOrigin": 1794671188548.6,
+      "done": true,
+      "counterfactual": ".rich-block table{border-collapse:collapse!important;border-spacing:0!important}",
+      "cells": 5000,
+      "borders": [
+        "collapse"
+      ],
+      "spacing": [
+        "0px"
+      ],
+      "value": 556.0999999642372
+    },
+    {
+      "at": "2026-11-14T15:46:36.427Z",
+      "ms": 12659.1602,
+      "event": "sort-measurement",
+      "ordinal": 1,
+      "start": 7292.100000023842,
+      "end": 7573.600000023842,
+      "timeOrigin": 1794671188548.6,
+      "done": true,
+      "counterfactual": ".rich-block table{border-collapse:collapse!important;border-spacing:0!important}",
+      "cells": 5000,
+      "borders": [
+        "collapse"
+      ],
+      "spacing": [
+        "0px"
+      ],
+      "value": 281.5
+    },
+    {
+      "at": "2026-11-14T15:46:39.193Z",
+      "ms": 15424.9713,
+      "event": "sort-measurement",
+      "ordinal": 2,
+      "start": 10111.699999988079,
+      "end": 10283.100000023842,
+      "timeOrigin": 1794671188548.6,
+      "done": true,
+      "counterfactual": ".rich-block table{border-collapse:separate!important;border-spacing:0!important}",
+      "cells": 5000,
+      "borders": [
+        "separate"
+      ],
+      "spacing": [
+        "0px"
+      ],
+      "value": 171.4000000357628
+    },
+    {
+      "at": "2026-11-14T15:46:41.679Z",
+      "ms": 17911.5951,
+      "event": "sort-measurement",
+      "ordinal": 3,
+      "start": 12577.199999988079,
+      "end": 12795.900000035763,
+      "timeOrigin": 1794671188548.6,
+      "done": true,
+      "counterfactual": ".rich-block table{border-collapse:separate!important;border-spacing:0!important}",
+      "cells": 5000,
+      "borders": [
+        "separate"
+      ],
+      "spacing": [
+        "0px"
+      ],
+      "value": 218.70000004768372
+    },
+    {
+      "at": "2026-11-14T15:46:44.225Z",
+      "ms": 20456.6681,
+      "event": "sort-measurement",
+      "ordinal": 4,
+      "start": 15223.699999988079,
+      "end": 15379.300000011921,
+      "timeOrigin": 1794671188548.6,
+      "done": true,
+      "counterfactual": ".rich-block table{border-collapse:collapse!important;border-spacing:0!important}",
+      "cells": 5000,
+      "borders": [
+        "collapse"
+      ],
+      "spacing": [
+        "0px"
+      ],
+      "value": 155.60000002384186
+    },
+    {
+      "at": "2026-11-14T15:46:46.760Z",
+      "ms": 22992.1239,
+      "event": "sort-measurement",
+      "ordinal": 5,
+      "start": 17733.5,
+      "end": 17916.19999998808,
+      "timeOrigin": 1794671188548.6,
+      "done": true,
+      "counterfactual": ".rich-block table{border-collapse:collapse!important;border-spacing:0!important}",
+      "cells": 5000,
+      "borders": [
+        "collapse"
+      ],
+      "spacing": [
+        "0px"
+      ],
+      "value": 182.69999998807907
+    },
+    {
+      "at": "2026-11-14T15:46:49.458Z",
+      "ms": 25690.1061,
+      "event": "sort-measurement",
+      "ordinal": 6,
+      "start": 20343.900000035763,
+      "end": 20550.5,
+      "timeOrigin": 1794671188548.6,
+      "done": true,
+      "counterfactual": ".rich-block table{border-collapse:separate!important;border-spacing:0!important}",
+      "cells": 5000,
+      "borders": [
+        "separate"
+      ],
+      "spacing": [
+        "0px"
+      ],
+      "value": 206.5999999642372
+    },
+    {
+      "at": "2026-11-14T15:46:52.159Z",
+      "ms": 28390.8177,
+      "event": "sort-measurement",
+      "ordinal": 7,
+      "start": 23069.19999998808,
+      "end": 23257.600000023842,
+      "timeOrigin": 1794671188548.6,
+      "done": true,
+      "counterfactual": ".rich-block table{border-collapse:separate!important;border-spacing:0!important}",
+      "cells": 5000,
+      "borders": [
+        "separate"
+      ],
+      "spacing": [
+        "0px"
+      ],
+      "value": 188.4000000357628
+    },
+    {
+      "at": "2026-11-14T15:46:54.844Z",
+      "ms": 31076.0551,
+      "event": "sort-measurement",
+      "ordinal": 8,
+      "start": 25800.30000001192,
+      "end": 25984.30000001192,
+      "timeOrigin": 1794671188548.6,
+      "done": true,
+      "counterfactual": ".rich-block table{border-collapse:collapse!important;border-spacing:0!important}",
+      "cells": 5000,
+      "borders": [
+        "collapse"
+      ],
+      "spacing": [
+        "0px"
+      ],
+      "value": 184
+    },
+    {
+      "at": "2026-11-14T15:46:57.511Z",
+      "ms": 33743.0858,
+      "event": "sort-measurement",
+      "ordinal": 9,
+      "start": 28377.400000035763,
+      "end": 28579.600000023842,
+      "timeOrigin": 1794671188548.6,
+      "done": true,
+      "counterfactual": ".rich-block table{border-collapse:collapse!important;border-spacing:0!important}",
+      "cells": 5000,
+      "borders": [
+        "collapse"
+      ],
+      "spacing": [
+        "0px"
+      ],
+      "value": 202.19999998807907
+    },
+    {
+      "at": "2026-11-14T15:47:00.392Z",
+      "ms": 36624.0006,
+      "event": "sort-measurement",
+      "ordinal": 10,
+      "start": 31200.600000023842,
+      "end": 31380,
+      "timeOrigin": 1794671188548.6,
+      "done": true,
+      "counterfactual": ".rich-block table{border-collapse:separate!important;border-spacing:0!important}",
+      "cells": 5000,
+      "borders": [
+        "separate"
+      ],
+      "spacing": [
+        "0px"
+      ],
+      "value": 179.39999997615814
+    },
+    {
+      "at": "2026-11-14T15:47:03.132Z",
+      "ms": 39364.4402,
+      "event": "sort-measurement",
+      "ordinal": 11,
+      "start": 34032.40000003576,
+      "end": 34220.5,
+      "timeOrigin": 1794671188548.6,
+      "done": true,
+      "counterfactual": ".rich-block table{border-collapse:separate!important;border-spacing:0!important}",
+      "cells": 5000,
+      "borders": [
+        "separate"
+      ],
+      "spacing": [
+        "0px"
+      ],
+      "value": 188.0999999642372
+    },
+    {
+      "at": "2026-11-14T15:47:05.823Z",
+      "ms": 42055.271,
+      "event": "sort-measurement",
+      "ordinal": 12,
+      "start": 36802.60000002384,
+      "end": 36967.80000001192,
+      "timeOrigin": 1794671188548.6,
+      "done": true,
+      "counterfactual": ".rich-block table{border-collapse:collapse!important;border-spacing:0!important}",
+      "cells": 5000,
+      "borders": [
+        "collapse"
+      ],
+      "spacing": [
+        "0px"
+      ],
+      "value": 165.19999998807907
+    },
+    {
+      "at": "2026-11-14T15:47:08.656Z",
+      "ms": 44888.5909,
+      "event": "sort-measurement",
+      "ordinal": 13,
+      "start": 39509.90000003576,
+      "end": 39720.90000003576,
+      "timeOrigin": 1794671188548.6,
+      "done": true,
+      "counterfactual": ".rich-block table{border-collapse:collapse!important;border-spacing:0!important}",
+      "cells": 5000,
+      "borders": [
+        "collapse"
+      ],
+      "spacing": [
+        "0px"
+      ],
+      "value": 211
+    },
+    {
+      "at": "2026-11-14T15:47:12.313Z",
+      "ms": 48545.5548,
+      "event": "sort-measurement",
+      "ordinal": 14,
+      "start": 43155.80000001192,
+      "end": 43351.10000002384,
+      "timeOrigin": 1794671188548.6,
+      "done": true,
+      "counterfactual": ".rich-block table{border-collapse:separate!important;border-spacing:0!important}",
+      "cells": 5000,
+      "borders": [
+        "separate"
+      ],
+      "spacing": [
+        "0px"
+      ],
+      "value": 195.30000001192093
+    },
+    {
+      "at": "2026-11-14T15:47:15.033Z",
+      "ms": 51265.122,
+      "event": "sort-measurement",
+      "ordinal": 15,
+      "start": 45881.30000001192,
+      "end": 46117.90000003576,
+      "timeOrigin": 1794671188548.6,
+      "done": true,
+      "counterfactual": ".rich-block table{border-collapse:separate!important;border-spacing:0!important}",
+      "cells": 5000,
+      "borders": [
+        "separate"
+      ],
+      "spacing": [
+        "0px"
+      ],
+      "value": 236.60000002384186
+    },
+    {
+      "at": "2026-11-14T15:47:17.900Z",
+      "ms": 54131.8207,
+      "event": "sort-measurement",
+      "ordinal": 16,
+      "start": 48764.10000002384,
+      "end": 48968.10000002384,
+      "timeOrigin": 1794671188548.6,
+      "done": true,
+      "counterfactual": ".rich-block table{border-collapse:collapse!important;border-spacing:0!important}",
+      "cells": 5000,
+      "borders": [
+        "collapse"
+      ],
+      "spacing": [
+        "0px"
+      ],
+      "value": 204
+    },
+    {
+      "at": "2026-11-14T15:47:20.382Z",
+      "ms": 56614.2742,
+      "event": "sort-measurement",
+      "ordinal": 17,
+      "start": 51336.40000003576,
+      "end": 51507.10000002384,
+      "timeOrigin": 1794671188548.6,
+      "done": true,
+      "counterfactual": ".rich-block table{border-collapse:collapse!important;border-spacing:0!important}",
+      "cells": 5000,
+      "borders": [
+        "collapse"
+      ],
+      "spacing": [
+        "0px"
+      ],
+      "value": 170.69999998807907
+    },
+    {
+      "at": "2026-11-14T15:47:23.372Z",
+      "ms": 59603.693,
+      "event": "sort-measurement",
+      "ordinal": 18,
+      "start": 54056.5,
+      "end": 54366.40000003576,
+      "timeOrigin": 1794671188548.6,
+      "done": true,
+      "counterfactual": ".rich-block table{border-collapse:separate!important;border-spacing:0!important}",
+      "cells": 5000,
+      "borders": [
+        "separate"
+      ],
+      "spacing": [
+        "0px"
+      ],
+      "value": 309.9000000357628
+    },
+    {
+      "at": "2026-11-14T15:47:26.701Z",
+      "ms": 62933.6355,
+      "event": "sort-measurement",
+      "ordinal": 19,
+      "start": 57496.60000002384,
+      "end": 57714.5,
+      "timeOrigin": 1794671188548.6,
+      "done": true,
+      "counterfactual": ".rich-block table{border-collapse:separate!important;border-spacing:0!important}",
+      "cells": 5000,
+      "borders": [
+        "separate"
+      ],
+      "spacing": [
+        "0px"
+      ],
+      "value": 217.89999997615814
+    },
+    {
+      "at": "2026-11-14T15:47:30.016Z",
+      "ms": 66247.8695,
+      "event": "sort-measurement",
+      "ordinal": 20,
+      "start": 60776.30000001192,
+      "end": 60961.10000002384,
+      "timeOrigin": 1794671188548.6,
+      "done": true,
+      "counterfactual": ".rich-block table{border-collapse:collapse!important;border-spacing:0!important}",
+      "cells": 5000,
+      "borders": [
+        "collapse"
+      ],
+      "spacing": [
+        "0px"
+      ],
+      "value": 184.80000001192093
+    },
+    {
+      "at": "2026-11-14T15:47:32.689Z",
+      "ms": 68921.4895,
+      "event": "sort-measurement",
+      "ordinal": 21,
+      "start": 63584.69999998808,
+      "end": 63765.80000001192,
+      "timeOrigin": 1794671188548.6,
+      "done": true,
+      "counterfactual": ".rich-block table{border-collapse:collapse!important;border-spacing:0!important}",
+      "cells": 5000,
+      "borders": [
+        "collapse"
+      ],
+      "spacing": [
+        "0px"
+      ],
+      "value": 181.10000002384186
+    },
+    {
+      "at": "2026-11-14T15:47:35.673Z",
+      "ms": 71905.5214,
+      "event": "sort-measurement",
+      "ordinal": 22,
+      "start": 66476.40000003576,
+      "end": 66728,
+      "timeOrigin": 1794671188548.6,
+      "done": true,
+      "counterfactual": ".rich-block table{border-collapse:separate!important;border-spacing:0!important}",
+      "cells": 5000,
+      "borders": [
+        "separate"
+      ],
+      "spacing": [
+        "0px"
+      ],
+      "value": 251.5999999642372
+    },
+    {
+      "at": "2026-11-14T15:47:38.557Z",
+      "ms": 74789.0442,
+      "event": "sort-measurement",
+      "ordinal": 23,
+      "start": 69496.80000001192,
+      "end": 69679.69999998808,
+      "timeOrigin": 1794671188548.6,
+      "done": true,
+      "counterfactual": ".rich-block table{border-collapse:separate!important;border-spacing:0!important}",
+      "cells": 5000,
+      "borders": [
+        "separate"
+      ],
+      "spacing": [
+        "0px"
+      ],
+      "value": 182.89999997615814
+    },
+    {
+      "at": "2026-11-14T15:47:41.110Z",
+      "ms": 77342.1827,
+      "event": "sort-measurement",
+      "ordinal": 24,
+      "start": 72085.30000001192,
+      "end": 72247.5,
+      "timeOrigin": 1794671188548.6,
+      "done": true,
+      "counterfactual": ".rich-block table{border-collapse:collapse!important;border-spacing:0!important}",
+      "cells": 5000,
+      "borders": [
+        "collapse"
+      ],
+      "spacing": [
+        "0px"
+      ],
+      "value": 162.19999998807907
+    },
+    {
+      "at": "2026-11-14T15:47:43.697Z",
+      "ms": 79929.1393,
+      "event": "sort-measurement",
+      "ordinal": 25,
+      "start": 74533.40000003576,
+      "end": 74712.40000003576,
+      "timeOrigin": 1794671188548.6,
+      "done": true,
+      "counterfactual": ".rich-block table{border-collapse:collapse!important;border-spacing:0!important}",
+      "cells": 5000,
+      "borders": [
+        "collapse"
+      ],
+      "spacing": [
+        "0px"
+      ],
+      "value": 179
+    },
+    {
+      "at": "2026-11-14T15:47:46.662Z",
+      "ms": 82894.2291,
+      "event": "sort-measurement",
+      "ordinal": 26,
+      "start": 77412.69999998808,
+      "end": 77710.60000002384,
+      "timeOrigin": 1794671188548.6,
+      "done": true,
+      "counterfactual": ".rich-block table{border-collapse:separate!important;border-spacing:0!important}",
+      "cells": 5000,
+      "borders": [
+        "separate"
+      ],
+      "spacing": [
+        "0px"
+      ],
+      "value": 297.9000000357628
+    },
+    {
+      "at": "2026-11-14T15:47:50.110Z",
+      "ms": 86342.3045,
+      "event": "sort-measurement",
+      "ordinal": 27,
+      "start": 81021.40000003576,
+      "end": 81208.19999998808,
+      "timeOrigin": 1794671188548.6,
+      "done": true,
+      "counterfactual": ".rich-block table{border-collapse:separate!important;border-spacing:0!important}",
+      "cells": 5000,
+      "borders": [
+        "separate"
+      ],
+      "spacing": [
+        "0px"
+      ],
+      "value": 186.79999995231628
+    },
+    {
+      "at": "2026-11-14T15:47:53.832Z",
+      "ms": 90064.4609,
+      "event": "sort-measurement",
+      "ordinal": 28,
+      "start": 84592.30000001192,
+      "end": 84868.60000002384,
+      "timeOrigin": 1794671188548.6,
+      "done": true,
+      "counterfactual": ".rich-block table{border-collapse:collapse!important;border-spacing:0!important}",
+      "cells": 5000,
+      "borders": [
+        "collapse"
+      ],
+      "spacing": [
+        "0px"
+      ],
+      "value": 276.30000001192093
+    },
+    {
+      "at": "2026-11-14T15:47:57.692Z",
+      "ms": 93923.8823,
+      "event": "sort-measurement",
+      "ordinal": 29,
+      "start": 88240.40000003576,
+      "end": 88536.40000003576,
+      "timeOrigin": 1794671188548.6,
+      "done": true,
+      "counterfactual": ".rich-block table{border-collapse:collapse!important;border-spacing:0!important}",
+      "cells": 5000,
+      "borders": [
+        "collapse"
+      ],
+      "spacing": [
+        "0px"
+      ],
+      "value": 296
+    },
+    {
+      "at": "2026-11-14T15:48:01.275Z",
+      "ms": 97507.3943,
+      "event": "sort-measurement",
+      "ordinal": 30,
+      "start": 92078.60000002384,
+      "end": 92295.40000003576,
+      "timeOrigin": 1794671188548.6,
+      "done": true,
+      "counterfactual": ".rich-block table{border-collapse:separate!important;border-spacing:0!important}",
+      "cells": 5000,
+      "borders": [
+        "separate"
+      ],
+      "spacing": [
+        "0px"
+      ],
+      "value": 216.80000001192093
+    },
+    {
+      "at": "2026-11-14T15:48:04.574Z",
+      "ms": 100805.9255,
+      "event": "sort-measurement",
+      "ordinal": 31,
+      "start": 95510.5,
+      "end": 95685.60000002384,
+      "timeOrigin": 1794671188548.6,
+      "done": true,
+      "counterfactual": ".rich-block table{border-collapse:separate!important;border-spacing:0!important}",
+      "cells": 5000,
+      "borders": [
+        "separate"
+      ],
+      "spacing": [
+        "0px"
+      ],
+      "value": 175.10000002384186
+    },
+    {
+      "at": "2026-11-14T15:48:07.897Z",
+      "ms": 104129.1027,
+      "event": "sort-measurement",
+      "ordinal": 32,
+      "start": 98728.90000003576,
+      "end": 98923,
+      "timeOrigin": 1794671188548.6,
+      "done": true,
+      "counterfactual": ".rich-block table{border-collapse:collapse!important;border-spacing:0!important}",
+      "cells": 5000,
+      "borders": [
+        "collapse"
+      ],
+      "spacing": [
+        "0px"
+      ],
+      "value": 194.0999999642372
+    },
+    {
+      "at": "2026-11-14T15:48:12.144Z",
+      "ms": 108375.9283,
+      "event": "sort-measurement",
+      "ordinal": 33,
+      "start": 102909.30000001192,
+      "end": 103234.19999998808,
+      "timeOrigin": 1794671188548.6,
+      "done": true,
+      "counterfactual": ".rich-block table{border-collapse:collapse!important;border-spacing:0!important}",
+      "cells": 5000,
+      "borders": [
+        "collapse"
+      ],
+      "spacing": [
+        "0px"
+      ],
+      "value": 324.89999997615814
+    },
+    {
+      "at": "2026-11-14T15:48:18.750Z",
+      "ms": 114982.768,
+      "event": "sort-measurement",
+      "ordinal": 34,
+      "start": 109438.90000003576,
+      "end": 109771.30000001192,
+      "timeOrigin": 1794671188548.6,
+      "done": true,
+      "counterfactual": ".rich-block table{border-collapse:separate!important;border-spacing:0!important}",
+      "cells": 5000,
+      "borders": [
+        "separate"
+      ],
+      "spacing": [
+        "0px"
+      ],
+      "value": 332.39999997615814
+    },
+    {
+      "at": "2026-11-14T15:48:23.743Z",
+      "ms": 119974.8618,
+      "event": "sort-measurement",
+      "ordinal": 35,
+      "start": 114633.90000003576,
+      "end": 114815.5,
+      "timeOrigin": 1794671188548.6,
+      "done": true,
+      "counterfactual": ".rich-block table{border-collapse:separate!important;border-spacing:0!important}",
+      "cells": 5000,
+      "borders": [
+        "separate"
+      ],
+      "spacing": [
+        "0px"
+      ],
+      "value": 181.5999999642372
+    },
+    {
+      "at": "2026-11-14T15:48:28.493Z",
+      "ms": 124726.1099,
+      "event": "sort-measurement",
+      "ordinal": 36,
+      "start": 119004.80000001192,
+      "end": 119299,
+      "timeOrigin": 1794671188548.6,
+      "done": true,
+      "counterfactual": ".rich-block table{border-collapse:collapse!important;border-spacing:0!important}",
+      "cells": 5000,
+      "borders": [
+        "collapse"
+      ],
+      "spacing": [
+        "0px"
+      ],
+      "value": 294.19999998807907
+    },
+    {
+      "at": "2026-11-14T15:48:31.411Z",
+      "ms": 127644.7654,
+      "event": "sort-measurement",
+      "ordinal": 37,
+      "start": 122179.40000003576,
+      "end": 122410.69999998808,
+      "timeOrigin": 1794671188548.6,
+      "done": true,
+      "counterfactual": ".rich-block table{border-collapse:collapse!important;border-spacing:0!important}",
+      "cells": 5000,
+      "borders": [
+        "collapse"
+      ],
+      "spacing": [
+        "0px"
+      ],
+      "value": 231.29999995231628
+    },
+    {
+      "at": "2026-11-14T15:48:35.136Z",
+      "ms": 131369.6542,
+      "event": "sort-measurement",
+      "ordinal": 38,
+      "start": 125979.90000003576,
+      "end": 126208.40000003576,
+      "timeOrigin": 1794671188548.6,
+      "done": true,
+      "counterfactual": ".rich-block table{border-collapse:separate!important;border-spacing:0!important}",
+      "cells": 5000,
+      "borders": [
+        "separate"
+      ],
+      "spacing": [
+        "0px"
+      ],
+      "value": 228.5
+    },
+    {
+      "at": "2026-11-14T15:48:38.207Z",
+      "ms": 134440.5645,
+      "event": "sort-measurement",
+      "ordinal": 39,
+      "start": 128930.69999998808,
+      "end": 129119.90000003576,
+      "timeOrigin": 1794671188548.6,
+      "done": true,
+      "counterfactual": ".rich-block table{border-collapse:separate!important;border-spacing:0!important}",
+      "cells": 5000,
+      "borders": [
+        "separate"
+      ],
+      "spacing": [
+        "0px"
+      ],
+      "value": 189.20000004768372
+    },
+    {
+      "at": "2026-11-14T15:48:41.258Z",
+      "ms": 137491.7911,
+      "event": "sort-measurement",
+      "ordinal": 40,
+      "start": 132023.40000003576,
+      "end": 132240.5,
+      "timeOrigin": 1794671188548.6,
+      "done": true,
+      "counterfactual": ".rich-block table{border-collapse:collapse!important;border-spacing:0!important}",
+      "cells": 5000,
+      "borders": [
+        "collapse"
+      ],
+      "spacing": [
+        "0px"
+      ],
+      "value": 217.0999999642372
+    },
+    {
+      "at": "2026-11-14T15:48:44.068Z",
+      "ms": 140301.3305,
+      "event": "sort-measurement",
+      "ordinal": 41,
+      "start": 134865.10000002384,
+      "end": 135057.5,
+      "timeOrigin": 1794671188548.6,
+      "done": true,
+      "counterfactual": ".rich-block table{border-collapse:collapse!important;border-spacing:0!important}",
+      "cells": 5000,
+      "borders": [
+        "collapse"
+      ],
+      "spacing": [
+        "0px"
+      ],
+      "value": 192.39999997615814
+    },
+    {
+      "at": "2026-11-14T15:48:47.068Z",
+      "ms": 143301.0473,
+      "event": "sort-measurement",
+      "ordinal": 42,
+      "start": 137893.19999998808,
+      "end": 138093.69999998808,
+      "timeOrigin": 1794671188548.6,
+      "done": true,
+      "counterfactual": ".rich-block table{border-collapse:separate!important;border-spacing:0!important}",
+      "cells": 5000,
+      "borders": [
+        "separate"
+      ],
+      "spacing": [
+        "0px"
+      ],
+      "value": 200.5
+    },
+    {
+      "at": "2026-11-14T15:48:50.579Z",
+      "ms": 146812.81,
+      "event": "sort-measurement",
+      "ordinal": 43,
+      "start": 141259,
+      "end": 141532.10000002384,
+      "timeOrigin": 1794671188548.6,
+      "done": true,
+      "counterfactual": ".rich-block table{border-collapse:separate!important;border-spacing:0!important}",
+      "cells": 5000,
+      "borders": [
+        "separate"
+      ],
+      "spacing": [
+        "0px"
+      ],
+      "value": 273.10000002384186
+    },
+    {
+      "at": "2026-11-14T15:48:53.912Z",
+      "ms": 150145.7264,
+      "event": "sort-measurement",
+      "ordinal": 44,
+      "start": 144669.40000003576,
+      "end": 144920.30000001192,
+      "timeOrigin": 1794671188548.6,
+      "done": true,
+      "counterfactual": ".rich-block table{border-collapse:collapse!important;border-spacing:0!important}",
+      "cells": 5000,
+      "borders": [
+        "collapse"
+      ],
+      "spacing": [
+        "0px"
+      ],
+      "value": 250.89999997615814
+    },
+    {
+      "at": "2026-11-14T15:48:56.617Z",
+      "ms": 152850.4373,
+      "event": "sort-measurement",
+      "ordinal": 45,
+      "start": 147429.60000002384,
+      "end": 147658.5,
+      "timeOrigin": 1794671188548.6,
+      "done": true,
+      "counterfactual": ".rich-block table{border-collapse:collapse!important;border-spacing:0!important}",
+      "cells": 5000,
+      "borders": [
+        "collapse"
+      ],
+      "spacing": [
+        "0px"
+      ],
+      "value": 228.89999997615814
+    },
+    {
+      "at": "2026-11-14T15:49:01.148Z",
+      "ms": 157381.7949,
+      "event": "sort-measurement",
+      "ordinal": 46,
+      "start": 151939.19999998808,
+      "end": 152138.40000003576,
+      "timeOrigin": 1794671188548.6,
+      "done": true,
+      "counterfactual": ".rich-block table{border-collapse:separate!important;border-spacing:0!important}",
+      "cells": 5000,
+      "borders": [
+        "separate"
+      ],
+      "spacing": [
+        "0px"
+      ],
+      "value": 199.20000004768372
+    },
+    {
+      "at": "2026-11-14T15:49:03.770Z",
+      "ms": 160002.9734,
+      "event": "sort-measurement",
+      "ordinal": 47,
+      "start": 154670.80000001192,
+      "end": 154874.60000002384,
+      "timeOrigin": 1794671188548.6,
+      "done": true,
+      "counterfactual": ".rich-block table{border-collapse:separate!important;border-spacing:0!important}",
+      "cells": 5000,
+      "borders": [
+        "separate"
+      ],
+      "spacing": [
+        "0px"
+      ],
+      "value": 203.80000001192093
+    },
+    {
+      "at": "2026-11-14T15:49:06.525Z",
+      "ms": 162758.8212,
+      "event": "sort-measurement",
+      "ordinal": 48,
+      "start": 157457,
+      "end": 157650.10000002384,
+      "timeOrigin": 1794671188548.6,
+      "done": true,
+      "counterfactual": ".rich-block table{border-collapse:collapse!important;border-spacing:0!important}",
+      "cells": 5000,
+      "borders": [
+        "collapse"
+      ],
+      "spacing": [
+        "0px"
+      ],
+      "value": 193.10000002384186
+    },
+    {
+      "at": "2026-11-14T15:49:09.233Z",
+      "ms": 165466.2686,
+      "event": "sort-measurement",
+      "ordinal": 49,
+      "start": 160170.80000001192,
+      "end": 160341.10000002384,
+      "timeOrigin": 1794671188548.6,
+      "done": true,
+      "counterfactual": ".rich-block table{border-collapse:collapse!important;border-spacing:0!important}",
+      "cells": 5000,
+      "borders": [
+        "collapse"
+      ],
+      "spacing": [
+        "0px"
+      ],
+      "value": 170.30000001192093
+    },
+    {
+      "at": "2026-11-14T15:49:11.915Z",
+      "ms": 168148.3721,
+      "event": "sort-measurement",
+      "ordinal": 50,
+      "start": 162827.69999998808,
+      "end": 163020.80000001192,
+      "timeOrigin": 1794671188548.6,
+      "done": true,
+      "counterfactual": ".rich-block table{border-collapse:separate!important;border-spacing:0!important}",
+      "cells": 5000,
+      "borders": [
+        "separate"
+      ],
+      "spacing": [
+        "0px"
+      ],
+      "value": 193.10000002384186
+    },
+    {
+      "at": "2026-11-14T15:49:14.537Z",
+      "ms": 170770.3058,
+      "event": "sort-measurement",
+      "ordinal": 51,
+      "start": 165481.60000002384,
+      "end": 165640.30000001192,
+      "timeOrigin": 1794671188548.6,
+      "done": true,
+      "counterfactual": ".rich-block table{border-collapse:separate!important;border-spacing:0!important}",
+      "cells": 5000,
+      "borders": [
+        "separate"
+      ],
+      "spacing": [
+        "0px"
+      ],
+      "value": 158.69999998807907
+    },
+    {
+      "at": "2026-11-14T15:49:17.209Z",
+      "ms": 173442.3358,
+      "event": "sort-measurement",
+      "ordinal": 52,
+      "start": 168132,
+      "end": 168317.69999998808,
+      "timeOrigin": 1794671188548.6,
+      "done": true,
+      "counterfactual": ".rich-block table{border-collapse:collapse!important;border-spacing:0!important}",
+      "cells": 5000,
+      "borders": [
+        "collapse"
+      ],
+      "spacing": [
+        "0px"
+      ],
+      "value": 185.69999998807907
+    },
+    {
+      "at": "2026-11-14T15:49:19.772Z",
+      "ms": 176005.8174,
+      "event": "sort-measurement",
+      "ordinal": 53,
+      "start": 170696.5,
+      "end": 170897.10000002384,
+      "timeOrigin": 1794671188548.6,
+      "done": true,
+      "counterfactual": ".rich-block table{border-collapse:collapse!important;border-spacing:0!important}",
+      "cells": 5000,
+      "borders": [
+        "collapse"
+      ],
+      "spacing": [
+        "0px"
+      ],
+      "value": 200.60000002384186
+    },
+    {
+      "at": "2026-11-14T15:49:22.418Z",
+      "ms": 178651.6707,
+      "event": "sort-measurement",
+      "ordinal": 54,
+      "start": 173380.90000003576,
+      "end": 173539.69999998808,
+      "timeOrigin": 1794671188548.6,
+      "done": true,
+      "counterfactual": ".rich-block table{border-collapse:separate!important;border-spacing:0!important}",
+      "cells": 5000,
+      "borders": [
+        "separate"
+      ],
+      "spacing": [
+        "0px"
+      ],
+      "value": 158.79999995231628
+    },
+    {
+      "at": "2026-11-14T15:49:24.906Z",
+      "ms": 181139.8623,
+      "event": "sort-measurement",
+      "ordinal": 55,
+      "start": 175879.40000003576,
+      "end": 176052.30000001192,
+      "timeOrigin": 1794671188548.6,
+      "done": true,
+      "counterfactual": ".rich-block table{border-collapse:separate!important;border-spacing:0!important}",
+      "cells": 5000,
+      "borders": [
+        "separate"
+      ],
+      "spacing": [
+        "0px"
+      ],
+      "value": 172.89999997615814
+    },
+    {
+      "at": "2026-11-14T15:49:28.499Z",
+      "ms": 184732.3405,
+      "event": "sort-measurement",
+      "ordinal": 56,
+      "start": 179075.10000002384,
+      "end": 179279.19999998808,
+      "timeOrigin": 1794671188548.6,
+      "done": true,
+      "counterfactual": ".rich-block table{border-collapse:collapse!important;border-spacing:0!important}",
+      "cells": 5000,
+      "borders": [
+        "collapse"
+      ],
+      "spacing": [
+        "0px"
+      ],
+      "value": 204.0999999642372
+    },
+    {
+      "at": "2026-11-14T15:49:30.979Z",
+      "ms": 187211.6721,
+      "event": "sort-measurement",
+      "ordinal": 57,
+      "start": 181978,
+      "end": 182137.60000002384,
+      "timeOrigin": 1794671188548.6,
+      "done": true,
+      "counterfactual": ".rich-block table{border-collapse:collapse!important;border-spacing:0!important}",
+      "cells": 5000,
+      "borders": [
+        "collapse"
+      ],
+      "spacing": [
+        "0px"
+      ],
+      "value": 159.60000002384186
+    },
+    {
+      "at": "2026-11-14T15:49:33.557Z",
+      "ms": 189790.4959,
+      "event": "sort-measurement",
+      "ordinal": 58,
+      "start": 184497.19999998808,
+      "end": 184668.60000002384,
+      "timeOrigin": 1794671188548.6,
+      "done": true,
+      "counterfactual": ".rich-block table{border-collapse:separate!important;border-spacing:0!important}",
+      "cells": 5000,
+      "borders": [
+        "separate"
+      ],
+      "spacing": [
+        "0px"
+      ],
+      "value": 171.4000000357628
+    },
+    {
+      "at": "2026-11-14T15:49:36.223Z",
+      "ms": 192455.5956,
+      "event": "sort-measurement",
+      "ordinal": 59,
+      "start": 187143.5,
+      "end": 187317.90000003576,
+      "timeOrigin": 1794671188548.6,
+      "done": true,
+      "counterfactual": ".rich-block table{border-collapse:separate!important;border-spacing:0!important}",
+      "cells": 5000,
+      "borders": [
+        "separate"
+      ],
+      "spacing": [
+        "0px"
+      ],
+      "value": 174.4000000357628
+    },
+    {
+      "at": "2026-11-14T15:49:39.099Z",
+      "ms": 195331.8744,
+      "event": "sort-measurement",
+      "ordinal": 60,
+      "start": 190035.5,
+      "end": 190226.69999998808,
+      "timeOrigin": 1794671188548.6,
+      "done": true,
+      "counterfactual": ".rich-block table{border-collapse:collapse!important;border-spacing:0!important}",
+      "cells": 5000,
+      "borders": [
+        "collapse"
+      ],
+      "spacing": [
+        "0px"
+      ],
+      "value": 191.19999998807907
+    },
+    {
+      "at": "2026-11-14T15:49:41.715Z",
+      "ms": 197948.3405,
+      "event": "sort-measurement",
+      "ordinal": 61,
+      "start": 192608.10000002384,
+      "end": 192788,
+      "timeOrigin": 1794671188548.6,
+      "done": true,
+      "counterfactual": ".rich-block table{border-collapse:collapse!important;border-spacing:0!important}",
+      "cells": 5000,
+      "borders": [
+        "collapse"
+      ],
+      "spacing": [
+        "0px"
+      ],
+      "value": 179.89999997615814
+    },
+    {
+      "at": "2026-11-14T15:49:45.461Z",
+      "ms": 201693.8457,
+      "event": "sort-measurement",
+      "ordinal": 62,
+      "start": 195752.5,
+      "end": 196146.60000002384,
+      "timeOrigin": 1794671188548.6,
+      "done": true,
+      "counterfactual": ".rich-block table{border-collapse:separate!important;border-spacing:0!important}",
+      "cells": 5000,
+      "borders": [
+        "separate"
+      ],
+      "spacing": [
+        "0px"
+      ],
+      "value": 394.10000002384186
+    },
+    {
+      "at": "2026-11-14T15:49:48.846Z",
+      "ms": 205079.5018,
+      "event": "sort-measurement",
+      "ordinal": 63,
+      "start": 199776.69999998808,
+      "end": 199951.30000001192,
+      "timeOrigin": 1794671188548.6,
+      "done": true,
+      "counterfactual": ".rich-block table{border-collapse:separate!important;border-spacing:0!important}",
+      "cells": 5000,
+      "borders": [
+        "separate"
+      ],
+      "spacing": [
+        "0px"
+      ],
+      "value": 174.60000002384186
+    },
+    {
+      "at": "2026-11-14T15:49:51.625Z",
+      "ms": 207858.2529,
+      "event": "sort-measurement",
+      "ordinal": 64,
+      "start": 202529.19999998808,
+      "end": 202713.5,
+      "timeOrigin": 1794671188548.6,
+      "done": true,
+      "counterfactual": ".rich-block table{border-collapse:collapse!important;border-spacing:0!important}",
+      "cells": 5000,
+      "borders": [
+        "collapse"
+      ],
+      "spacing": [
+        "0px"
+      ],
+      "value": 184.30000001192093
+    },
+    {
+      "at": "2026-11-14T15:49:54.192Z",
+      "ms": 210425.4768,
+      "event": "sort-measurement",
+      "ordinal": 65,
+      "start": 205072.5,
+      "end": 205276.19999998808,
+      "timeOrigin": 1794671188548.6,
+      "done": true,
+      "counterfactual": ".rich-block table{border-collapse:collapse!important;border-spacing:0!important}",
+      "cells": 5000,
+      "borders": [
+        "collapse"
+      ],
+      "spacing": [
+        "0px"
+      ],
+      "value": 203.69999998807907
+    },
+    {
+      "at": "2026-11-14T15:49:57.288Z",
+      "ms": 213521.2165,
+      "event": "sort-measurement",
+      "ordinal": 66,
+      "start": 208037.40000003576,
+      "end": 208365.5,
+      "timeOrigin": 1794671188548.6,
+      "done": true,
+      "counterfactual": ".rich-block table{border-collapse:separate!important;border-spacing:0!important}",
+      "cells": 5000,
+      "borders": [
+        "separate"
+      ],
+      "spacing": [
+        "0px"
+      ],
+      "value": 328.0999999642372
+    },
+    {
+      "at": "2026-11-14T15:49:59.986Z",
+      "ms": 216219.4191,
+      "event": "sort-measurement",
+      "ordinal": 67,
+      "start": 210960.69999998808,
+      "end": 211121,
+      "timeOrigin": 1794671188548.6,
+      "done": true,
+      "counterfactual": ".rich-block table{border-collapse:separate!important;border-spacing:0!important}",
+      "cells": 5000,
+      "borders": [
+        "separate"
+      ],
+      "spacing": [
+        "0px"
+      ],
+      "value": 160.30000001192093
+    },
+    {
+      "at": "2026-11-14T15:50:02.562Z",
+      "ms": 218794.7506,
+      "event": "sort-measurement",
+      "ordinal": 68,
+      "start": 213541,
+      "end": 213705.30000001192,
+      "timeOrigin": 1794671188548.6,
+      "done": true,
+      "counterfactual": ".rich-block table{border-collapse:collapse!important;border-spacing:0!important}",
+      "cells": 5000,
+      "borders": [
+        "collapse"
+      ],
+      "spacing": [
+        "0px"
+      ],
+      "value": 164.30000001192093
+    },
+    {
+      "at": "2026-11-14T15:50:05.213Z",
+      "ms": 221445.6689,
+      "event": "sort-measurement",
+      "ordinal": 69,
+      "start": 216168.5,
+      "end": 216346.30000001192,
+      "timeOrigin": 1794671188548.6,
+      "done": true,
+      "counterfactual": ".rich-block table{border-collapse:collapse!important;border-spacing:0!important}",
+      "cells": 5000,
+      "borders": [
+        "collapse"
+      ],
+      "spacing": [
+        "0px"
+      ],
+      "value": 177.80000001192093
+    },
+    {
+      "at": "2026-11-14T15:50:08.020Z",
+      "ms": 224252.9771,
+      "event": "sort-measurement",
+      "ordinal": 70,
+      "start": 218930.69999998808,
+      "end": 219109.80000001192,
+      "timeOrigin": 1794671188548.6,
+      "done": true,
+      "counterfactual": ".rich-block table{border-collapse:separate!important;border-spacing:0!important}",
+      "cells": 5000,
+      "borders": [
+        "separate"
+      ],
+      "spacing": [
+        "0px"
+      ],
+      "value": 179.10000002384186
+    },
+    {
+      "at": "2026-11-14T15:50:11.599Z",
+      "ms": 227831.6481,
+      "event": "sort-measurement",
+      "ordinal": 71,
+      "start": 222151.30000001192,
+      "end": 222398.30000001192,
+      "timeOrigin": 1794671188548.6,
+      "done": true,
+      "counterfactual": ".rich-block table{border-collapse:separate!important;border-spacing:0!important}",
+      "cells": 5000,
+      "borders": [
+        "separate"
+      ],
+      "spacing": [
+        "0px"
+      ],
+      "value": 247
+    },
+    {
+      "at": "2026-11-14T15:50:14.468Z",
+      "ms": 230701.477,
+      "event": "sort-measurement",
+      "ordinal": 72,
+      "start": 225387,
+      "end": 225580.19999998808,
+      "timeOrigin": 1794671188548.6,
+      "done": true,
+      "counterfactual": ".rich-block table{border-collapse:collapse!important;border-spacing:0!important}",
+      "cells": 5000,
+      "borders": [
+        "collapse"
+      ],
+      "spacing": [
+        "0px"
+      ],
+      "value": 193.19999998807907
+    },
+    {
+      "at": "2026-11-14T15:50:17.486Z",
+      "ms": 233719.2117,
+      "event": "sort-measurement",
+      "ordinal": 73,
+      "start": 228451.30000001192,
+      "end": 228637.10000002384,
+      "timeOrigin": 1794671188548.6,
+      "done": true,
+      "counterfactual": ".rich-block table{border-collapse:collapse!important;border-spacing:0!important}",
+      "cells": 5000,
+      "borders": [
+        "collapse"
+      ],
+      "spacing": [
+        "0px"
+      ],
+      "value": 185.80000001192093
+    },
+    {
+      "at": "2026-11-14T15:50:20.766Z",
+      "ms": 236998.77,
+      "event": "sort-measurement",
+      "ordinal": 74,
+      "start": 231708.69999998808,
+      "end": 231883.5,
+      "timeOrigin": 1794671188548.6,
+      "done": true,
+      "counterfactual": ".rich-block table{border-collapse:separate!important;border-spacing:0!important}",
+      "cells": 5000,
+      "borders": [
+        "separate"
+      ],
+      "spacing": [
+        "0px"
+      ],
+      "value": 174.80000001192093
+    },
+    {
+      "at": "2026-11-14T15:50:24.232Z",
+      "ms": 240464.6458,
+      "event": "sort-measurement",
+      "ordinal": 75,
+      "start": 235218.5,
+      "end": 235375.80000001192,
+      "timeOrigin": 1794671188548.6,
+      "done": true,
+      "counterfactual": ".rich-block table{border-collapse:separate!important;border-spacing:0!important}",
+      "cells": 5000,
+      "borders": [
+        "separate"
+      ],
+      "spacing": [
+        "0px"
+      ],
+      "value": 157.30000001192093
+    },
+    {
+      "at": "2026-11-14T15:50:27.720Z",
+      "ms": 243953.4104,
+      "event": "sort-measurement",
+      "ordinal": 76,
+      "start": 238498,
+      "end": 238700,
+      "timeOrigin": 1794671188548.6,
+      "done": true,
+      "counterfactual": ".rich-block table{border-collapse:collapse!important;border-spacing:0!important}",
+      "cells": 5000,
+      "borders": [
+        "collapse"
+      ],
+      "spacing": [
+        "0px"
+      ],
+      "value": 202
+    },
+    {
+      "at": "2026-11-14T15:50:30.849Z",
+      "ms": 247081.9638,
+      "event": "sort-measurement",
+      "ordinal": 77,
+      "start": 241879.80000001192,
+      "end": 242026.40000003576,
+      "timeOrigin": 1794671188548.6,
+      "done": true,
+      "counterfactual": ".rich-block table{border-collapse:collapse!important;border-spacing:0!important}",
+      "cells": 5000,
+      "borders": [
+        "collapse"
+      ],
+      "spacing": [
+        "0px"
+      ],
+      "value": 146.60000002384186
+    },
+    {
+      "at": "2026-11-14T15:50:34.045Z",
+      "ms": 250277.7115,
+      "event": "sort-measurement",
+      "ordinal": 78,
+      "start": 244912.40000003576,
+      "end": 245108.90000003576,
+      "timeOrigin": 1794671188548.6,
+      "done": true,
+      "counterfactual": ".rich-block table{border-collapse:separate!important;border-spacing:0!important}",
+      "cells": 5000,
+      "borders": [
+        "separate"
+      ],
+      "spacing": [
+        "0px"
+      ],
+      "value": 196.5
+    },
+    {
+      "at": "2026-11-14T15:50:37.642Z",
+      "ms": 253874.9458,
+      "event": "sort-measurement",
+      "ordinal": 79,
+      "start": 248582.69999998808,
+      "end": 248757.69999998808,
+      "timeOrigin": 1794671188548.6,
+      "done": true,
+      "counterfactual": ".rich-block table{border-collapse:separate!important;border-spacing:0!important}",
+      "cells": 5000,
+      "borders": [
+        "separate"
+      ],
+      "spacing": [
+        "0px"
+      ],
+      "value": 175
+    },
+    {
+      "at": "2026-11-14T15:50:42.334Z",
+      "ms": 258567.5879,
+      "event": "sort-measurement",
+      "ordinal": 80,
+      "start": 253328.80000001192,
+      "end": 253487.80000001192,
+      "timeOrigin": 1794671188548.6,
+      "done": true,
+      "counterfactual": ".rich-block table{border-collapse:collapse!important;border-spacing:0!important}",
+      "cells": 5000,
+      "borders": [
+        "collapse"
+      ],
+      "spacing": [
+        "0px"
+      ],
+      "value": 159
+    },
+    {
+      "at": "2026-11-14T15:50:45.947Z",
+      "ms": 262180.2496,
+      "event": "sort-measurement",
+      "ordinal": 81,
+      "start": 256903.10000002384,
+      "end": 257094.5,
+      "timeOrigin": 1794671188548.6,
+      "done": true,
+      "counterfactual": ".rich-block table{border-collapse:collapse!important;border-spacing:0!important}",
+      "cells": 5000,
+      "borders": [
+        "collapse"
+      ],
+      "spacing": [
+        "0px"
+      ],
+      "value": 191.39999997615814
+    },
+    {
+      "at": "2026-11-14T15:50:50.525Z",
+      "ms": 266758.5146,
+      "event": "sort-measurement",
+      "ordinal": 82,
+      "start": 261542.69999998808,
+      "end": 261689.30000001192,
+      "timeOrigin": 1794671188548.6,
+      "done": true,
+      "counterfactual": ".rich-block table{border-collapse:separate!important;border-spacing:0!important}",
+      "cells": 5000,
+      "borders": [
+        "separate"
+      ],
+      "spacing": [
+        "0px"
+      ],
+      "value": 146.60000002384186
+    },
+    {
+      "at": "2026-11-14T15:50:55.080Z",
+      "ms": 271312.9259,
+      "event": "sort-measurement",
+      "ordinal": 83,
+      "start": 265994.90000003576,
+      "end": 266148.1999999881,
+      "timeOrigin": 1794671188548.6,
+      "done": true,
+      "counterfactual": ".rich-block table{border-collapse:separate!important;border-spacing:0!important}",
+      "cells": 5000,
+      "borders": [
+        "separate"
+      ],
+      "spacing": [
+        "0px"
+      ],
+      "value": 153.29999995231628
+    },
+    {
+      "at": "2026-11-14T15:50:59.118Z",
+      "ms": 275351.3378,
+      "event": "sort-measurement",
+      "ordinal": 84,
+      "start": 270099.60000002384,
+      "end": 270270.40000003576,
+      "timeOrigin": 1794671188548.6,
+      "done": true,
+      "counterfactual": ".rich-block table{border-collapse:collapse!important;border-spacing:0!important}",
+      "cells": 5000,
+      "borders": [
+        "collapse"
+      ],
+      "spacing": [
+        "0px"
+      ],
+      "value": 170.80000001192093
+    },
+    {
+      "at": "2026-11-14T15:51:02.613Z",
+      "ms": 278845.9983,
+      "event": "sort-measurement",
+      "ordinal": 85,
+      "start": 273560.90000003576,
+      "end": 273720.10000002384,
+      "timeOrigin": 1794671188548.6,
+      "done": true,
+      "counterfactual": ".rich-block table{border-collapse:collapse!important;border-spacing:0!important}",
+      "cells": 5000,
+      "borders": [
+        "collapse"
+      ],
+      "spacing": [
+        "0px"
+      ],
+      "value": 159.19999998807907
+    },
+    {
+      "at": "2026-11-14T15:51:05.820Z",
+      "ms": 282053.5451,
+      "event": "sort-measurement",
+      "ordinal": 86,
+      "start": 276751.5,
+      "end": 276921,
+      "timeOrigin": 1794671188548.6,
+      "done": true,
+      "counterfactual": ".rich-block table{border-collapse:separate!important;border-spacing:0!important}",
+      "cells": 5000,
+      "borders": [
+        "separate"
+      ],
+      "spacing": [
+        "0px"
+      ],
+      "value": 169.5
+    },
+    {
+      "at": "2026-11-14T15:51:08.757Z",
+      "ms": 284990.0853,
+      "event": "sort-measurement",
+      "ordinal": 87,
+      "start": 279734.3000000119,
+      "end": 279897.6999999881,
+      "timeOrigin": 1794671188548.6,
+      "done": true,
+      "counterfactual": ".rich-block table{border-collapse:separate!important;border-spacing:0!important}",
+      "cells": 5000,
+      "borders": [
+        "separate"
+      ],
+      "spacing": [
+        "0px"
+      ],
+      "value": 163.39999997615814
+    },
+    {
+      "at": "2026-11-14T15:51:11.730Z",
+      "ms": 287963.3365,
+      "event": "sort-measurement",
+      "ordinal": 88,
+      "start": 282727.3000000119,
+      "end": 282887.10000002384,
+      "timeOrigin": 1794671188548.6,
+      "done": true,
+      "counterfactual": ".rich-block table{border-collapse:collapse!important;border-spacing:0!important}",
+      "cells": 5000,
+      "borders": [
+        "collapse"
+      ],
+      "spacing": [
+        "0px"
+      ],
+      "value": 159.80000001192093
+    },
+    {
+      "at": "2026-11-14T15:51:14.871Z",
+      "ms": 291103.9688,
+      "event": "sort-measurement",
+      "ordinal": 89,
+      "start": 285747.8000000119,
+      "end": 285945.90000003576,
+      "timeOrigin": 1794671188548.6,
+      "done": true,
+      "counterfactual": ".rich-block table{border-collapse:collapse!important;border-spacing:0!important}",
+      "cells": 5000,
+      "borders": [
+        "collapse"
+      ],
+      "spacing": [
+        "0px"
+      ],
+      "value": 198.10000002384186
+    },
+    {
+      "at": "2026-11-14T15:51:18.726Z",
+      "ms": 294959.4439,
+      "event": "sort-measurement",
+      "ordinal": 90,
+      "start": 289657.1999999881,
+      "end": 289823.90000003576,
+      "timeOrigin": 1794671188548.6,
+      "done": true,
+      "counterfactual": ".rich-block table{border-collapse:separate!important;border-spacing:0!important}",
+      "cells": 5000,
+      "borders": [
+        "separate"
+      ],
+      "spacing": [
+        "0px"
+      ],
+      "value": 166.70000004768372
+    },
+    {
+      "at": "2026-11-14T15:51:22.351Z",
+      "ms": 298584.5024,
+      "event": "sort-measurement",
+      "ordinal": 91,
+      "start": 293315.40000003576,
+      "end": 293499.60000002384,
+      "timeOrigin": 1794671188548.6,
+      "done": true,
+      "counterfactual": ".rich-block table{border-collapse:separate!important;border-spacing:0!important}",
+      "cells": 5000,
+      "borders": [
+        "separate"
+      ],
+      "spacing": [
+        "0px"
+      ],
+      "value": 184.19999998807907
+    },
+    {
+      "at": "2026-11-14T15:51:26.032Z",
+      "ms": 302265.5231,
+      "event": "sort-measurement",
+      "ordinal": 92,
+      "start": 296964.3000000119,
+      "end": 297149,
+      "timeOrigin": 1794671188548.6,
+      "done": true,
+      "counterfactual": ".rich-block table{border-collapse:collapse!important;border-spacing:0!important}",
+      "cells": 5000,
+      "borders": [
+        "collapse"
+      ],
+      "spacing": [
+        "0px"
+      ],
+      "value": 184.69999998807907
+    },
+    {
+      "at": "2026-11-14T15:51:29.696Z",
+      "ms": 305927.7676,
+      "event": "sort-measurement",
+      "ordinal": 93,
+      "start": 300617.60000002384,
+      "end": 300808,
+      "timeOrigin": 1794671188548.6,
+      "done": true,
+      "counterfactual": ".rich-block table{border-collapse:collapse!important;border-spacing:0!important}",
+      "cells": 5000,
+      "borders": [
+        "collapse"
+      ],
+      "spacing": [
+        "0px"
+      ],
+      "value": 190.39999997615814
+    },
+    {
+      "at": "2026-11-14T15:51:34.571Z",
+      "ms": 310803.4004,
+      "event": "sort-measurement",
+      "ordinal": 94,
+      "start": 305458.90000003576,
+      "end": 305662,
+      "timeOrigin": 1794671188548.6,
+      "done": true,
+      "counterfactual": ".rich-block table{border-collapse:separate!important;border-spacing:0!important}",
+      "cells": 5000,
+      "borders": [
+        "separate"
+      ],
+      "spacing": [
+        "0px"
+      ],
+      "value": 203.0999999642372
+    },
+    {
+      "at": "2026-11-14T15:51:40.433Z",
+      "ms": 316664.8104,
+      "event": "sort-measurement",
+      "ordinal": 95,
+      "start": 311186,
+      "end": 311431.6999999881,
+      "timeOrigin": 1794671188548.6,
+      "done": true,
+      "counterfactual": ".rich-block table{border-collapse:separate!important;border-spacing:0!important}",
+      "cells": 5000,
+      "borders": [
+        "separate"
+      ],
+      "spacing": [
+        "0px"
+      ],
+      "value": 245.69999998807907
+    },
+    {
+      "at": "2026-11-14T15:51:43.988Z",
+      "ms": 320220.339,
+      "event": "sort-measurement",
+      "ordinal": 96,
+      "start": 314875.5,
+      "end": 315056.40000003576,
+      "timeOrigin": 1794671188548.6,
+      "done": true,
+      "counterfactual": ".rich-block table{border-collapse:collapse!important;border-spacing:0!important}",
+      "cells": 5000,
+      "borders": [
+        "collapse"
+      ],
+      "spacing": [
+        "0px"
+      ],
+      "value": 180.9000000357628
+    },
+    {
+      "at": "2026-11-14T15:51:46.546Z",
+      "ms": 322778.3033,
+      "event": "sort-measurement",
+      "ordinal": 97,
+      "start": 317480,
+      "end": 317654.40000003576,
+      "timeOrigin": 1794671188548.6,
+      "done": true,
+      "counterfactual": ".rich-block table{border-collapse:collapse!important;border-spacing:0!important}",
+      "cells": 5000,
+      "borders": [
+        "collapse"
+      ],
+      "spacing": [
+        "0px"
+      ],
+      "value": 174.4000000357628
+    },
+    {
+      "at": "2026-11-14T15:51:49.160Z",
+      "ms": 325391.9672,
+      "event": "sort-measurement",
+      "ordinal": 98,
+      "start": 320102.40000003576,
+      "end": 320244.40000003576,
+      "timeOrigin": 1794671188548.6,
+      "done": true,
+      "counterfactual": ".rich-block table{border-collapse:separate!important;border-spacing:0!important}",
+      "cells": 5000,
+      "borders": [
+        "separate"
+      ],
+      "spacing": [
+        "0px"
+      ],
+      "value": 142
+    },
+    {
+      "at": "2026-11-14T15:51:51.593Z",
+      "ms": 327824.8538,
+      "event": "sort-measurement",
+      "ordinal": 99,
+      "start": 322576.40000003576,
+      "end": 322735.10000002384,
+      "timeOrigin": 1794671188548.6,
+      "done": true,
+      "counterfactual": ".rich-block table{border-collapse:separate!important;border-spacing:0!important}",
+      "cells": 5000,
+      "borders": [
+        "separate"
+      ],
+      "spacing": [
+        "0px"
+      ],
+      "value": 158.69999998807907
+    },
+    {
+      "at": "2026-11-14T15:51:54.038Z",
+      "ms": 330269.9522,
+      "event": "sort-measurement",
+      "ordinal": 100,
+      "start": 325055.6999999881,
+      "end": 325206.5,
+      "timeOrigin": 1794671188548.6,
+      "done": true,
+      "counterfactual": ".rich-block table{border-collapse:collapse!important;border-spacing:0!important}",
+      "cells": 5000,
+      "borders": [
+        "collapse"
+      ],
+      "spacing": [
+        "0px"
+      ],
+      "value": 150.80000001192093
+    },
+    {
+      "at": "2026-11-14T15:51:56.955Z",
+      "ms": 333186.4673,
+      "event": "sort-measurement",
+      "ordinal": 101,
+      "start": 327944.40000003576,
+      "end": 328112.1999999881,
+      "timeOrigin": 1794671188548.6,
+      "done": true,
+      "counterfactual": ".rich-block table{border-collapse:collapse!important;border-spacing:0!important}",
+      "cells": 5000,
+      "borders": [
+        "collapse"
+      ],
+      "spacing": [
+        "0px"
+      ],
+      "value": 167.79999995231628
+    },
+    {
+      "at": "2026-11-14T15:52:00.163Z",
+      "ms": 336394.7326,
+      "event": "sort-measurement",
+      "ordinal": 102,
+      "start": 331166.1999999881,
+      "end": 331322.8000000119,
+      "timeOrigin": 1794671188548.6,
+      "done": true,
+      "counterfactual": ".rich-block table{border-collapse:separate!important;border-spacing:0!important}",
+      "cells": 5000,
+      "borders": [
+        "separate"
+      ],
+      "spacing": [
+        "0px"
+      ],
+      "value": 156.60000002384186
+    },
+    {
+      "at": "2026-11-14T15:52:02.644Z",
+      "ms": 338875.844,
+      "event": "sort-measurement",
+      "ordinal": 103,
+      "start": 333550.3000000119,
+      "end": 333698.40000003576,
+      "timeOrigin": 1794671188548.6,
+      "done": true,
+      "counterfactual": ".rich-block table{border-collapse:separate!important;border-spacing:0!important}",
+      "cells": 5000,
+      "borders": [
+        "separate"
+      ],
+      "spacing": [
+        "0px"
+      ],
+      "value": 148.10000002384186
+    },
+    {
+      "at": "2026-11-14T15:52:05.184Z",
+      "ms": 341415.5147,
+      "event": "sort-measurement",
+      "ordinal": 104,
+      "start": 336145.3000000119,
+      "end": 336328.8000000119,
+      "timeOrigin": 1794671188548.6,
+      "done": true,
+      "counterfactual": ".rich-block table{border-collapse:collapse!important;border-spacing:0!important}",
+      "cells": 5000,
+      "borders": [
+        "collapse"
+      ],
+      "spacing": [
+        "0px"
+      ],
+      "value": 183.5
+    },
+    {
+      "at": "2026-11-14T15:52:07.693Z",
+      "ms": 343924.6944,
+      "event": "sort-measurement",
+      "ordinal": 105,
+      "start": 338667.60000002384,
+      "end": 338828.6999999881,
+      "timeOrigin": 1794671188548.6,
+      "done": true,
+      "counterfactual": ".rich-block table{border-collapse:collapse!important;border-spacing:0!important}",
+      "cells": 5000,
+      "borders": [
+        "collapse"
+      ],
+      "spacing": [
+        "0px"
+      ],
+      "value": 161.0999999642372
+    },
+    {
+      "at": "2026-11-14T15:52:10.774Z",
+      "ms": 347006.1325,
+      "event": "sort-measurement",
+      "ordinal": 106,
+      "start": 341723.8000000119,
+      "end": 341901.60000002384,
+      "timeOrigin": 1794671188548.6,
+      "done": true,
+      "counterfactual": ".rich-block table{border-collapse:separate!important;border-spacing:0!important}",
+      "cells": 5000,
+      "borders": [
+        "separate"
+      ],
+      "spacing": [
+        "0px"
+      ],
+      "value": 177.80000001192093
+    },
+    {
+      "at": "2026-11-14T15:52:13.947Z",
+      "ms": 350179.4019,
+      "event": "sort-measurement",
+      "ordinal": 107,
+      "start": 344884.5,
+      "end": 345039.40000003576,
+      "timeOrigin": 1794671188548.6,
+      "done": true,
+      "counterfactual": ".rich-block table{border-collapse:separate!important;border-spacing:0!important}",
+      "cells": 5000,
+      "borders": [
+        "separate"
+      ],
+      "spacing": [
+        "0px"
+      ],
+      "value": 154.9000000357628
+    },
+    {
+      "at": "2026-11-14T15:52:16.445Z",
+      "ms": 352677.3334,
+      "event": "sort-measurement",
+      "ordinal": 108,
+      "start": 347433.6999999881,
+      "end": 347585.10000002384,
+      "timeOrigin": 1794671188548.6,
+      "done": true,
+      "counterfactual": ".rich-block table{border-collapse:collapse!important;border-spacing:0!important}",
+      "cells": 5000,
+      "borders": [
+        "collapse"
+      ],
+      "spacing": [
+        "0px"
+      ],
+      "value": 151.4000000357628
+    }
+  ],
+  "R5": "FAIL_unknown_cause",
+  "CEM01": "unresolved"
+}

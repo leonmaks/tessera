@@ -1,0 +1,28 @@
+$ node --require ./scripts/windows-user-info-shim.cjs --import tsx ./node_modules/@cucumber/cucumber/bin/cucumber.js --config cucumber.mjs --fail-fast --tags @table-view-overlay
+(!) Your Vite config uses features that are unsupported by `configLoader: 'native'`, which is planned to become the default in a future major version of Vite:
+  - import "./scripts/editor-host" without a file extension (../../vite.config.ts:3:28). Add the file extension
+Set `VITE_CONFIG_NATIVE_IGNORE_WARNING=true` to suppress this warning.
+(node:35076) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+(Use `node --trace-warnings ...` to show where the warning was created)
+
+Failed scenarios:
+  1) TVP01 Reveal without changing the editor # tests\bdd\features\rich-table-view-overlay.feature:6
+       Given TVP: a table follows several paragraphs in an edited block # tests\bdd\steps\rich-table-view-overlay.steps.ts:8
+           Error: Command failed: E:\Program Files\nodejs\node.exe --require ./scripts/windows-user-info-shim.cjs ./node_modules/@playwright/test/cli.js test tests/e2e/rich-table-view-overlay.spec.ts --grep \bTVP01\b --workers=1 --max-failures=1 --retries=0 --reporter=json --output=.tmp/table-overlay-bdd-WqmuMy/TVP01-xvhIwz/artifacts
+           (!) Your Vite config uses features that are unsupported by `configLoader: 'native'`, which is planned to become the default in a future major version of Vite:
+             - import "./scripts/editor-host" without a file extension (../../vite.config.ts:3:28). Add the file extension
+           Set `VITE_CONFIG_NATIVE_IGNORE_WARNING=true` to suppress this warning.
+           (node:35076) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+           (Use `node --trace-warnings ...` to show where the warning was created)
+           
+               at genericNodeError (node:internal/errors:985:15)
+               at wrappedFn (node:internal/errors:539:14)
+               at checkExecSyncError (node:child_process:925:11)
+               at execFileSync (node:child_process:961:15)
+               at ParityWorld.<anonymous> (E:\dev\codex\tessera_2\tests\bdd\steps\rich-table-view-overlay.steps.ts:8:266)
+
+8 hooks (8 passed)
+15 scenarios (14 skipped, 1 failed)
+70 steps (1 passed, 68 skipped, 1 failed)
+0m 11.028s (0m 10.972s executing your code)
+[ELIFECYCLE] Command failed with exit code 1.

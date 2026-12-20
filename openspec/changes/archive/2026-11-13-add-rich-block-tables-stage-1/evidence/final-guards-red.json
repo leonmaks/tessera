@@ -1,0 +1,320 @@
+(!) Your Vite config uses features that are unsupported by `configLoader: 'native'`, which is planned to become the default in a future major version of Vite:
+  - import "./scripts/editor-host" without a file extension (../../vite.config.ts:3:28). Add the file extension
+Set `VITE_CONFIG_NATIVE_IGNORE_WARNING=true` to suppress this warning.
+{
+  "config": {
+    "argv": [
+      "E:\\Program Files\\nodejs\\node.exe",
+      "E:\\dev\\codex\\tessera_2\\node_modules\\@playwright\\test\\cli.js",
+      "test",
+      "tests/e2e/rich-block-tables.spec.ts",
+      "--grep",
+      "deeply nested|range copy|physical AltArrow|consecutive pending",
+      "--retries=0",
+      "--reporter=json",
+      "--output=openspec/changes/add-rich-block-tables-stage-1/evidence/final-guards-traces"
+    ],
+    "configFile": "E:\\dev\\codex\\tessera_2\\playwright.config.ts",
+    "rootDir": "E:/dev/codex/tessera_2/tests/e2e",
+    "failOnFlakyTests": false,
+    "forbidOnly": false,
+    "fullyParallel": false,
+    "globalSetup": "E:\\dev\\codex\\tessera_2\\tests\\e2e\\global-setup.ts",
+    "globalTeardown": null,
+    "globalTimeout": 0,
+    "grep": {},
+    "grepInvert": null,
+    "maxFailures": 0,
+    "metadata": {
+      "actualWorkers": 1
+    },
+    "preserveOutput": "always",
+    "projects": [
+      {
+        "outputDir": "E:/dev/codex/tessera_2/openspec/changes/add-rich-block-tables-stage-1/evidence/final-guards-traces",
+        "repeatEach": 1,
+        "retries": 0,
+        "metadata": {
+          "actualWorkers": 1
+        },
+        "id": "",
+        "name": "",
+        "testDir": "E:/dev/codex/tessera_2/tests/e2e",
+        "testIgnore": [],
+        "testMatch": [
+          "**/*.@(spec|test).?(c|m)[jt]s?(x)"
+        ],
+        "timeout": 30000
+      }
+    ],
+    "quiet": false,
+    "reporter": [
+      [
+        "json"
+      ]
+    ],
+    "reportSlowTests": {
+      "max": 5,
+      "threshold": 300000
+    },
+    "shard": null,
+    "tags": [],
+    "updateSnapshots": "missing",
+    "updateSourceMethod": "patch",
+    "version": "1.63.0",
+    "workers": 1,
+    "webServer": null
+  },
+  "suites": [
+    {
+      "title": "rich-block-tables.spec.ts",
+      "file": "rich-block-tables.spec.ts",
+      "column": 0,
+      "line": 0,
+      "specs": [
+        {
+          "title": "RBT15 rejects deeply nested HTML lists and oversized HTML tables before changing the draft",
+          "ok": false,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 30000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "",
+              "projectName": "",
+              "results": [
+                {
+                  "workerIndex": 0,
+                  "parallelIndex": 0,
+                  "status": "failed",
+                  "duration": 7097,
+                  "error": {
+                    "message": "Error: \u001b[2mexpect(\u001b[22m\u001b[31mlocator\u001b[39m\u001b[2m).\u001b[22mtoContainText\u001b[2m(\u001b[22m\u001b[32mexpected\u001b[39m\u001b[2m)\u001b[22m failed\n\nLocator: locator('[data-testid=block-row][data-uuid=\"55ceb598-c130-4e4c-8604-a4a8c7078053\"]').getByRole('alert')\nExpected substring: \u001b[32m\"8\"\u001b[39m\nTimeout: 5000ms\nError: element(s) not found\n\nCall log:\n\u001b[2m  - Expect \"toContainText\" locator('[data-testid=block-row][data-uuid=\"55ceb598-c130-4e4c-8604-a4a8c7078053\"]').getByRole('alert') with timeout 5000ms\u001b[22m\n\u001b[2m  - waiting for locator('[data-testid=block-row][data-uuid=\"55ceb598-c130-4e4c-8604-a4a8c7078053\"]').getByRole('alert')\u001b[22m\n",
+                    "stack": "Error: \u001b[2mexpect(\u001b[22m\u001b[31mlocator\u001b[39m\u001b[2m).\u001b[22mtoContainText\u001b[2m(\u001b[22m\u001b[32mexpected\u001b[39m\u001b[2m)\u001b[22m failed\n\nLocator: locator('[data-testid=block-row][data-uuid=\"55ceb598-c130-4e4c-8604-a4a8c7078053\"]').getByRole('alert')\nExpected substring: \u001b[32m\"8\"\u001b[39m\nTimeout: 5000ms\nError: element(s) not found\n\nCall log:\n\u001b[2m  - Expect \"toContainText\" locator('[data-testid=block-row][data-uuid=\"55ceb598-c130-4e4c-8604-a4a8c7078053\"]').getByRole('alert') with timeout 5000ms\u001b[22m\n\u001b[2m  - waiting for locator('[data-testid=block-row][data-uuid=\"55ceb598-c130-4e4c-8604-a4a8c7078053\"]').getByRole('alert')\u001b[22m\n\n    at E:\\dev\\codex\\tessera_2\\tests\\e2e\\rich-block-tables.spec.ts:251:159",
+                    "location": {
+                      "file": "E:\\dev\\codex\\tessera_2\\tests\\e2e\\rich-block-tables.spec.ts",
+                      "column": 159,
+                      "line": 251
+                    },
+                    "snippet": "  249 | test('RBT15 rejects deeply nested HTML lists and oversized HTML tables before changing the draft',async({page})=>{\n  250 |  const{editor,host}=await seed(page,documentOf([paragraph('Intro'),table(1,1),paragraph('Tail')]));await editor.locator('td p').click();const before=await editor.innerHTML();\n> 251 |  let html='<p>Deep</p>';for(let i=0;i<9;i++)html=`<ul><li><p>Item</p>${html}</li></ul>`;await paste(editor,'Deep',html);await expect(host.getByRole('alert')).toContainText('8');expect(await editor.innerHTML()).toBe(before);\n      |                                                                                                                                                               ^\n  252 |  await editor.press('Control+End');await paste(editor,'Large','<table>'+Array.from({length:101},()=>'<tr><td>Value</td></tr>').join('')+'</table>');await expect(host.getByRole('alert')).toContainText('100');expect(await editor.innerHTML()).toBe(before);\n  253 | });\n  254 | test('RBT13 RBT14 RBT15 range copy emits rich HTML plus TSV and mismatched paste is atomic',async({page})=>{"
+                  },
+                  "errors": [
+                    {
+                      "location": {
+                        "file": "E:\\dev\\codex\\tessera_2\\tests\\e2e\\rich-block-tables.spec.ts",
+                        "column": 159,
+                        "line": 251
+                      },
+                      "message": "Error: \u001b[2mexpect(\u001b[22m\u001b[31mlocator\u001b[39m\u001b[2m).\u001b[22mtoContainText\u001b[2m(\u001b[22m\u001b[32mexpected\u001b[39m\u001b[2m)\u001b[22m failed\n\nLocator: locator('[data-testid=block-row][data-uuid=\"55ceb598-c130-4e4c-8604-a4a8c7078053\"]').getByRole('alert')\nExpected substring: \u001b[32m\"8\"\u001b[39m\nTimeout: 5000ms\nError: element(s) not found\n\nCall log:\n\u001b[2m  - Expect \"toContainText\" locator('[data-testid=block-row][data-uuid=\"55ceb598-c130-4e4c-8604-a4a8c7078053\"]').getByRole('alert') with timeout 5000ms\u001b[22m\n\u001b[2m  - waiting for locator('[data-testid=block-row][data-uuid=\"55ceb598-c130-4e4c-8604-a4a8c7078053\"]').getByRole('alert')\u001b[22m\n\n\n  249 | test('RBT15 rejects deeply nested HTML lists and oversized HTML tables before changing the draft',async({page})=>{\n  250 |  const{editor,host}=await seed(page,documentOf([paragraph('Intro'),table(1,1),paragraph('Tail')]));await editor.locator('td p').click();const before=await editor.innerHTML();\n> 251 |  let html='<p>Deep</p>';for(let i=0;i<9;i++)html=`<ul><li><p>Item</p>${html}</li></ul>`;await paste(editor,'Deep',html);await expect(host.getByRole('alert')).toContainText('8');expect(await editor.innerHTML()).toBe(before);\n      |                                                                                                                                                               ^\n  252 |  await editor.press('Control+End');await paste(editor,'Large','<table>'+Array.from({length:101},()=>'<tr><td>Value</td></tr>').join('')+'</table>');await expect(host.getByRole('alert')).toContainText('100');expect(await editor.innerHTML()).toBe(before);\n  253 | });\n  254 | test('RBT13 RBT14 RBT15 range copy emits rich HTML plus TSV and mismatched paste is atomic',async({page})=>{\n    at E:\\dev\\codex\\tessera_2\\tests\\e2e\\rich-block-tables.spec.ts:251:159"
+                    }
+                  ],
+                  "stdout": [],
+                  "stderr": [],
+                  "retry": 0,
+                  "startTime": "2026-11-12T20:00:33.529Z",
+                  "annotations": [],
+                  "attachments": [
+                    {
+                      "name": "error-context",
+                      "contentType": "text/markdown",
+                      "path": "E:\\dev\\codex\\tessera_2\\openspec\\changes\\add-rich-block-tables-stage-1\\evidence\\final-guards-traces\\rich-block-tables-RBT15-re-c04af-s-before-changing-the-draft\\error-context.md"
+                    },
+                    {
+                      "name": "trace",
+                      "contentType": "application/zip",
+                      "path": "E:\\dev\\codex\\tessera_2\\openspec\\changes\\add-rich-block-tables-stage-1\\evidence\\final-guards-traces\\rich-block-tables-RBT15-re-c04af-s-before-changing-the-draft\\trace.zip"
+                    }
+                  ],
+                  "errorLocation": {
+                    "file": "E:\\dev\\codex\\tessera_2\\tests\\e2e\\rich-block-tables.spec.ts",
+                    "column": 159,
+                    "line": 251
+                  }
+                }
+              ],
+              "status": "unexpected"
+            }
+          ],
+          "id": "5c073e01528666e61326-762e92a45fe9302da2fb",
+          "file": "rich-block-tables.spec.ts",
+          "line": 1,
+          "column": 55
+        },
+        {
+          "title": "RBT13 RBT14 RBT15 range copy emits rich HTML plus TSV and mismatched paste is atomic",
+          "ok": true,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 30000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "",
+              "projectName": "",
+              "results": [
+                {
+                  "workerIndex": 1,
+                  "parallelIndex": 0,
+                  "status": "passed",
+                  "duration": 2264,
+                  "errors": [],
+                  "stdout": [],
+                  "stderr": [],
+                  "retry": 0,
+                  "startTime": "2026-11-12T20:00:42.051Z",
+                  "annotations": [],
+                  "attachments": []
+                }
+              ],
+              "status": "expected"
+            }
+          ],
+          "id": "5c073e01528666e61326-21854b5a7e6d001078bb",
+          "file": "rich-block-tables.spec.ts",
+          "line": 1,
+          "column": 55
+        },
+        {
+          "title": "RBT12 physical AltArrow inside a table moves the graph block with its complete document",
+          "ok": false,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 30000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "",
+              "projectName": "",
+              "results": [
+                {
+                  "workerIndex": 1,
+                  "parallelIndex": 0,
+                  "status": "failed",
+                  "duration": 1618,
+                  "error": {
+                    "message": "Error: [\n  {\n    \"code\": \"unrecognized_keys\",\n    \"keys\": [\n      \"before\"\n    ],\n    \"path\": [\n      \"command\"\n    ],\n    \"message\": \"Unrecognized key: \\\"before\\\"\"\n  }\n]",
+                    "stack": "Error: [\n  {\n    \"code\": \"unrecognized_keys\",\n    \"keys\": [\n      \"before\"\n    ],\n    \"path\": [\n      \"command\"\n    ],\n    \"message\": \"Unrecognized key: \\\"before\\\"\"\n  }\n]\n    at ProjectJournalDriver.call (E:\\dev\\codex\\tessera_2\\tests\\support\\project-journal-ui.ts:41:31)\n    at ProjectJournalDriver.legacy (E:\\dev\\codex\\tessera_2\\tests\\support\\project-journal-ui.ts:55:36)\n    at E:\\dev\\codex\\tessera_2\\tests\\e2e\\rich-block-tables.spec.ts:259:120",
+                    "location": {
+                      "file": "E:\\dev\\codex\\tessera_2\\tests\\support\\project-journal-ui.ts",
+                      "column": 31,
+                      "line": 41
+                    },
+                    "snippet": "\u001b[90m   at \u001b[39m..\\support\\project-journal-ui.ts:41\n\n  39 |     const response = await this.page.request.post('/local/editor', { data: JSON.stringify(payload), headers: { 'Content-Type': 'application/json' } });\n  40 |     const value: unknown = await response.json();\n> 41 |     if (!response.ok()) throw new Error(String(object(value).error)); return value;\n     |                               ^\n  42 |   }\n  43 |   async snapshot(): Promise<EditorSnapshot> { return editorReplySchema.parse(await this.call(null)).snapshot; }\n  44 |   async identity() { return parseWorkspaceProjection(await this.call({ kind: 'query', name: 'workspace.identity', input: {} })); }"
+                  },
+                  "errors": [
+                    {
+                      "location": {
+                        "file": "E:\\dev\\codex\\tessera_2\\tests\\support\\project-journal-ui.ts",
+                        "column": 31,
+                        "line": 41
+                      },
+                      "message": "Error: [\n  {\n    \"code\": \"unrecognized_keys\",\n    \"keys\": [\n      \"before\"\n    ],\n    \"path\": [\n      \"command\"\n    ],\n    \"message\": \"Unrecognized key: \\\"before\\\"\"\n  }\n]\n\n   at ..\\support\\project-journal-ui.ts:41\n\n  39 |     const response = await this.page.request.post('/local/editor', { data: JSON.stringify(payload), headers: { 'Content-Type': 'application/json' } });\n  40 |     const value: unknown = await response.json();\n> 41 |     if (!response.ok()) throw new Error(String(object(value).error)); return value;\n     |                               ^\n  42 |   }\n  43 |   async snapshot(): Promise<EditorSnapshot> { return editorReplySchema.parse(await this.call(null)).snapshot; }\n  44 |   async identity() { return parseWorkspaceProjection(await this.call({ kind: 'query', name: 'workspace.identity', input: {} })); }\n    at ProjectJournalDriver.call (E:\\dev\\codex\\tessera_2\\tests\\support\\project-journal-ui.ts:41:31)\n    at ProjectJournalDriver.legacy (E:\\dev\\codex\\tessera_2\\tests\\support\\project-journal-ui.ts:55:36)\n    at E:\\dev\\codex\\tessera_2\\tests\\e2e\\rich-block-tables.spec.ts:259:120"
+                    }
+                  ],
+                  "stdout": [],
+                  "stderr": [],
+                  "retry": 0,
+                  "startTime": "2026-11-12T20:00:44.651Z",
+                  "annotations": [],
+                  "attachments": [
+                    {
+                      "name": "error-context",
+                      "contentType": "text/markdown",
+                      "path": "E:\\dev\\codex\\tessera_2\\openspec\\changes\\add-rich-block-tables-stage-1\\evidence\\final-guards-traces\\rich-block-tables-RBT12-ph-b8add--with-its-complete-document\\error-context.md"
+                    },
+                    {
+                      "name": "trace",
+                      "contentType": "application/zip",
+                      "path": "E:\\dev\\codex\\tessera_2\\openspec\\changes\\add-rich-block-tables-stage-1\\evidence\\final-guards-traces\\rich-block-tables-RBT12-ph-b8add--with-its-complete-document\\trace.zip"
+                    }
+                  ],
+                  "errorLocation": {
+                    "file": "E:\\dev\\codex\\tessera_2\\tests\\support\\project-journal-ui.ts",
+                    "column": 31,
+                    "line": 41
+                  }
+                }
+              ],
+              "status": "unexpected"
+            }
+          ],
+          "id": "5c073e01528666e61326-100482c8b94354c1b949",
+          "file": "rich-block-tables.spec.ts",
+          "line": 1,
+          "column": 55
+        },
+        {
+          "title": "RBT21 consecutive pending creation undos do not resurrect cancelled tables after late save",
+          "ok": false,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 30000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "",
+              "projectName": "",
+              "results": [
+                {
+                  "workerIndex": 2,
+                  "parallelIndex": 0,
+                  "status": "timedOut",
+                  "duration": 30140,
+                  "error": {
+                    "message": "\u001b[31mTest timeout of 30000ms exceeded.\u001b[39m",
+                    "stack": "\u001b[31mTest timeout of 30000ms exceeded.\u001b[39m"
+                  },
+                  "errors": [
+                    {
+                      "message": "\u001b[31mTest timeout of 30000ms exceeded.\u001b[39m"
+                    },
+                    {
+                      "location": {
+                        "file": "E:\\dev\\codex\\tessera_2\\tests\\e2e\\rich-block-tables.spec.ts",
+                        "column": 739,
+                        "line": 263
+                      },
+                      "message": "Error: locator.press: Test timeout of 30000ms exceeded.\nCall log:\n\u001b[2m  - waiting for locator('[data-testid=block-row][data-uuid=\"eb5f8892-ae44-4ffb-a770-1a37ccf20ee2\"]').locator('[contenteditable=true].rich-block')\u001b[22m\n\n\n  261 | });\n  262 | test('RBT21 consecutive pending creation undos do not resurrect cancelled tables after late save',async({page})=>{\n> 263 |  const{d,id,editor,host}=await seed(page);await page.evaluate(()=>{const schedule=window.setTimeout.bind(window);window.setTimeout=((handler:TimerHandler,delay?:number,...args:unknown[])=>schedule(handler,delay===700?20000:delay,...args))as typeof window.setTimeout;});await editor.press('Control+End');await page.keyboard.insertText(' preceding');await menu(page);const insert=host.getByRole('button',{name:'Вставить таблицу',exact:true});await insert.click();await host.getByRole('button',{name:'После таблицы',exact:true}).click();await insert.click();await expect(editor.locator('table')).toHaveCount(2);await editor.press('Control+z');await editor.press('Control+z');await expect(editor.locator('table')).toHaveCount(0);await editor.press('Control+Enter');await expect.poll(async()=>(await d.snapshot()).blocks.find(b=>b.uuid===id)?.content).toBe('AlphaBeta preceding');\n      |                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                   ^\n  264 | });\n  265 |\n    at E:\\dev\\codex\\tessera_2\\tests\\e2e\\rich-block-tables.spec.ts:263:739"
+                    }
+                  ],
+                  "stdout": [],
+                  "stderr": [],
+                  "retry": 0,
+                  "startTime": "2026-11-12T20:00:47.335Z",
+                  "annotations": [],
+                  "attachments": [
+                    {
+                      "name": "error-context",
+                      "contentType": "text/markdown",
+                      "path": "E:\\dev\\codex\\tessera_2\\openspec\\changes\\add-rich-block-tables-stage-1\\evidence\\final-guards-traces\\rich-block-tables-RBT21-co-c4965-lled-tables-after-late-save\\error-context.md"
+                    },
+                    {
+                      "name": "trace",
+                      "contentType": "application/zip",
+                      "path": "E:\\dev\\codex\\tessera_2\\openspec\\changes\\add-rich-block-tables-stage-1\\evidence\\final-guards-traces\\rich-block-tables-RBT21-co-c4965-lled-tables-after-late-save\\trace.zip"
+                    }
+                  ]
+                }
+              ],
+              "status": "unexpected"
+            }
+          ],
+          "id": "5c073e01528666e61326-378b70a42809ebad230f",
+          "file": "rich-block-tables.spec.ts",
+          "line": 1,
+          "column": 55
+        }
+      ]
+    }
+  ],
+  "errors": [],
+  "stats": {
+    "startTime": "2026-11-12T20:00:31.893Z",
+    "duration": 46207.936,
+    "expected": 1,
+    "skipped": 0,
+    "unexpected": 3,
+    "flaky": 0
+  }
+}

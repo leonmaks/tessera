@@ -1,0 +1,56 @@
+[
+  {
+    "name": "r9-typed-focused",
+    "command": "pnpm test tests/unit/automatic-save-conflict.test.ts tests/unit/rich-table-draft-performance.test.ts tests/unit/table-view-coordinate-options.test.ts",
+    "exitCode": 0,
+    "status": "PASS",
+    "started": "2026-11-13T22:20:49.8649247Z",
+    "finished": "2026-11-13T22:21:00.2327228Z",
+    "log": "openspec/changes/compact-block-editor-menu/evidence/r9-typed-focused.log"
+  },
+  {
+    "name": "r9-focused-ui",
+    "command": "node --require ./scripts/windows-user-info-shim.cjs ./node_modules/@playwright/test/cli.js test tests/e2e/rich-block-tables.spec.ts tests/e2e/rich-block-table-views.spec.ts --grep \"RTS208|RBT20 stale|RBT26 RBT30 RBT31 HTML\" --retries=0 --max-failures=1 --output openspec/changes/compact-block-editor-menu/evidence/r9-focused-ui-artifacts --reporter=list,json",
+    "exitCode": 0,
+    "status": "PASS",
+    "started": "2026-11-13T22:21:00.2562640Z",
+    "finished": "2026-11-13T22:21:16.5504687Z",
+    "log": "openspec/changes/compact-block-editor-menu/evidence/r9-focused-ui.log"
+  },
+  {
+    "name": "r9-verify",
+    "command": "pnpm verify",
+    "exitCode": 0,
+    "status": "PASS",
+    "started": "2026-11-13T22:21:16.5540118Z",
+    "finished": "2026-11-13T22:25:08.9937564Z",
+    "log": "openspec/changes/compact-block-editor-menu/evidence/r9-verify.log"
+  },
+  {
+    "name": "r9-parity",
+    "command": "pnpm test:parity",
+    "exitCode": 0,
+    "status": "PASS",
+    "started": "2026-11-13T22:25:08.9947014Z",
+    "finished": "2026-11-13T22:26:20.8859272Z",
+    "log": "openspec/changes/compact-block-editor-menu/evidence/r9-parity.log"
+  },
+  {
+    "name": "r9-ui-collect",
+    "command": "node --require ./scripts/windows-user-info-shim.cjs ./node_modules/@playwright/test/cli.js test tests/e2e/rich-block-tables.spec.ts tests/e2e/rich-block-table-views.spec.ts tests/e2e/rich-typography.spec.ts tests/e2e/rich-section-insertion.spec.ts tests/e2e/rich-nested-sections.spec.ts tests/e2e/rich-editor-section.spec.ts tests/e2e/compact-editor-menu.spec.ts tests/e2e/editor-menu.spec.ts --list --reporter=json",
+    "exitCode": 0,
+    "status": "PASS",
+    "started": "2026-11-13T22:26:20.8869321Z",
+    "finished": "2026-11-13T22:26:22.3512175Z",
+    "log": "openspec/changes/compact-block-editor-menu/evidence/r9-ui-collect.log"
+  },
+  {
+    "name": "r9-sort-isolated",
+    "command": "node --require ./scripts/windows-user-info-shim.cjs ./node_modules/@playwright/test/cli.js test tests/e2e/rich-block-table-views.spec.ts --grep \"performance fixed 100x50\" --retries=0 --max-failures=1 --output openspec/changes/compact-block-editor-menu/evidence/r9-sort-isolated-artifacts --reporter=list,json",
+    "exitCode": 1,
+    "status": "FAIL",
+    "started": "2026-11-13T22:26:22.3521890Z",
+    "finished": "2026-11-13T22:32:23.4705307Z",
+    "log": "openspec/changes/compact-block-editor-menu/evidence/r9-sort-isolated.log"
+  }
+]

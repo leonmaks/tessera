@@ -1,0 +1,226 @@
+$ node --require ./scripts/windows-user-info-shim.cjs ./node_modules/@playwright/test/cli.js test tests/e2e/rich-block-table-views.spec.ts --grep zero-row.headerless --retries=0 --reporter=json --output=.tmp/stage2-r5-zero-navigation-v4
+(!) Your Vite config uses features that are unsupported by `configLoader: 'native'`, which is planned to become the default in a future major version of Vite:
+  - import "./scripts/editor-host" without a file extension (../../vite.config.ts:3:28). Add the file extension
+Set `VITE_CONFIG_NATIVE_IGNORE_WARNING=true` to suppress this warning.
+{
+  "config": {
+    "argv": [
+      "E:\\Program Files\\nodejs\\node.exe",
+      "E:\\dev\\codex\\tessera_2\\node_modules\\@playwright\\test\\cli.js",
+      "test",
+      "tests/e2e/rich-block-table-views.spec.ts",
+      "--grep",
+      "zero-row.headerless",
+      "--retries=0",
+      "--reporter=json",
+      "--output=.tmp/stage2-r5-zero-navigation-v4"
+    ],
+    "configFile": "E:\\dev\\codex\\tessera_2\\playwright.config.ts",
+    "rootDir": "E:/dev/codex/tessera_2/tests/e2e",
+    "failOnFlakyTests": false,
+    "forbidOnly": false,
+    "fullyParallel": false,
+    "globalSetup": "E:\\dev\\codex\\tessera_2\\tests\\e2e\\global-setup.ts",
+    "globalTeardown": null,
+    "globalTimeout": 0,
+    "grep": {},
+    "grepInvert": null,
+    "maxFailures": 0,
+    "metadata": {
+      "actualWorkers": 1
+    },
+    "preserveOutput": "always",
+    "projects": [
+      {
+        "outputDir": "E:/dev/codex/tessera_2/.tmp/stage2-r5-zero-navigation-v4",
+        "repeatEach": 1,
+        "retries": 0,
+        "metadata": {
+          "actualWorkers": 1
+        },
+        "id": "",
+        "name": "",
+        "testDir": "E:/dev/codex/tessera_2/tests/e2e",
+        "testIgnore": [],
+        "testMatch": [
+          "**/*.@(spec|test).?(c|m)[jt]s?(x)"
+        ],
+        "timeout": 30000
+      }
+    ],
+    "quiet": false,
+    "reporter": [
+      [
+        "json"
+      ]
+    ],
+    "reportSlowTests": {
+      "max": 5,
+      "threshold": 300000
+    },
+    "shard": null,
+    "tags": [],
+    "updateSnapshots": "missing",
+    "updateSourceMethod": "patch",
+    "version": "1.63.0",
+    "workers": 1,
+    "webServer": null
+  },
+  "suites": [
+    {
+      "title": "rich-block-table-views.spec.ts",
+      "file": "rich-block-table-views.spec.ts",
+      "column": 0,
+      "line": 0,
+      "specs": [
+        {
+          "title": "RTS233 hidden zero-row headerless root recovers modifier navigation without graph writes",
+          "ok": true,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 30000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "",
+              "projectName": "",
+              "results": [
+                {
+                  "workerIndex": 0,
+                  "parallelIndex": 0,
+                  "status": "passed",
+                  "duration": 3897,
+                  "errors": [],
+                  "stdout": [],
+                  "stderr": [],
+                  "retry": 0,
+                  "startTime": "2026-11-13T09:37:45.954Z",
+                  "annotations": [],
+                  "attachments": []
+                }
+              ],
+              "status": "expected"
+            }
+          ],
+          "id": "4a2de7a146d311f1879f-d41e42ba35626c30350e",
+          "file": "rich-block-table-views.spec.ts",
+          "line": 1,
+          "column": 68
+        },
+        {
+          "title": "RTS233 filtered zero-row headerless root recovers modifier navigation without graph writes",
+          "ok": true,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 30000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "",
+              "projectName": "",
+              "results": [
+                {
+                  "workerIndex": 0,
+                  "parallelIndex": 0,
+                  "status": "passed",
+                  "duration": 3093,
+                  "errors": [],
+                  "stdout": [],
+                  "stderr": [],
+                  "retry": 0,
+                  "startTime": "2026-11-13T09:37:50.168Z",
+                  "annotations": [],
+                  "attachments": []
+                }
+              ],
+              "status": "expected"
+            }
+          ],
+          "id": "4a2de7a146d311f1879f-7800db29dd53fdf98656",
+          "file": "rich-block-table-views.spec.ts",
+          "line": 1,
+          "column": 68
+        },
+        {
+          "title": "RTS233 only-table zero-row headerless root recovers modifier navigation without graph writes",
+          "ok": false,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 30000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "",
+              "projectName": "",
+              "results": [
+                {
+                  "workerIndex": 0,
+                  "parallelIndex": 0,
+                  "status": "failed",
+                  "duration": 8361,
+                  "error": {
+                    "message": "Error: \u001b[2mexpect(\u001b[22m\u001b[31mlocator\u001b[39m\u001b[2m).\u001b[22mtoBeFocused\u001b[2m(\u001b[22m\u001b[2m)\u001b[22m failed\n\nLocator:  locator('[data-testid=block-row][data-uuid=\"cc98672c-3d2e-47be-894c-abf80c68a13d\"]').locator('[data-rich-table-view-controls]').locator('summary')\nExpected: focused\nReceived: inactive\nTimeout:  5000ms\n\nCall log:\n\u001b[2m  - Expect \"toBeFocused\" locator('[data-testid=block-row][data-uuid=\"cc98672c-3d2e-47be-894c-abf80c68a13d\"]').locator('[data-rich-table-view-controls]').locator('summary') with timeout 5000ms\u001b[22m\n\u001b[2m  - waiting for locator('[data-testid=block-row][data-uuid=\"cc98672c-3d2e-47be-894c-abf80c68a13d\"]').locator('[data-rich-table-view-controls]').locator('summary')\u001b[22m\n\u001b[2m    14 × locator resolved to <summary>Вид таблицы 1</summary>\u001b[22m\n\u001b[2m       - unexpected value \"inactive\"\u001b[22m\n",
+                    "stack": "Error: \u001b[2mexpect(\u001b[22m\u001b[31mlocator\u001b[39m\u001b[2m).\u001b[22mtoBeFocused\u001b[2m(\u001b[22m\u001b[2m)\u001b[22m failed\n\nLocator:  locator('[data-testid=block-row][data-uuid=\"cc98672c-3d2e-47be-894c-abf80c68a13d\"]').locator('[data-rich-table-view-controls]').locator('summary')\nExpected: focused\nReceived: inactive\nTimeout:  5000ms\n\nCall log:\n\u001b[2m  - Expect \"toBeFocused\" locator('[data-testid=block-row][data-uuid=\"cc98672c-3d2e-47be-894c-abf80c68a13d\"]').locator('[data-rich-table-view-controls]').locator('summary') with timeout 5000ms\u001b[22m\n\u001b[2m  - waiting for locator('[data-testid=block-row][data-uuid=\"cc98672c-3d2e-47be-894c-abf80c68a13d\"]').locator('[data-rich-table-view-controls]').locator('summary')\u001b[22m\n\u001b[2m    14 × locator resolved to <summary>Вид таблицы 1</summary>\u001b[22m\n\u001b[2m       - unexpected value \"inactive\"\u001b[22m\n\n    at E:\\dev\\codex\\tessera_2\\tests\\e2e\\rich-block-table-views.spec.ts:22:121",
+                    "location": {
+                      "file": "E:\\dev\\codex\\tessera_2\\tests\\e2e\\rich-block-table-views.spec.ts",
+                      "column": 121,
+                      "line": 22
+                    },
+                    "snippet": "  20 | for(const mode of ['hidden','filtered','only-table'] as const)test(`RTS233 ${mode} zero-row headerless root recovers modifier navigation without graph writes`,async({page})=>{\n  21 |  const table=fixture(['a','b'],'none'),{d,id,root}=await seed(page,table);await d.legacy({kind:'block.content.set',uuid:id,document:{type:'doc',schema:1,content:mode==='only-table'?[table]:[table,paragraph('Reachable tail')]}});await d.go(`/pages/${root}`);await page.reload();const host=page.locator(`[data-testid=block-row][data-uuid=\"${id}\"]`);await host.locator('.rich-readonly td p').first().click();const editor=host.locator('.rich-block[contenteditable=true]'),panel=host.locator('[data-rich-table-view-controls]');await expect(editor).toBeVisible();await panel.locator('summary').click();const before=await d.snapshot();if(mode==='filtered')await filter(panel,'absent','text','contains');else for(let r=0;r<3;r++)await hide(panel,'row',r);await expect(editor.locator('tr:visible')).toHaveCount(0);\n> 22 |  if(mode==='only-table'){await editor.focus();await editor.press('Control+Home');await expect(panel.locator('summary')).toBeFocused();}else{await editor.locator(':scope > p').last().click();await editor.press('Control+Home');expect(await editor.evaluate(()=>window.getSelection()?.anchorNode?.parentElement?.closest('td,th'))).toBeNull();expect(await editor.evaluate(()=>window.getSelection()?.anchorNode?.parentElement?.closest('p')?.textContent)).toBe('Reachable tail');}\n     |                                                                                                                         ^\n  23 |  expect(await d.snapshot()).toEqual(before);await panel.getByRole('button',{name:'Показать всё',exact:true}).click();await expect(editor.locator('tr:visible')).toHaveCount(3);expect(await d.snapshot()).toEqual(before);\n  24 | });\n  25 |"
+                  },
+                  "errors": [
+                    {
+                      "location": {
+                        "file": "E:\\dev\\codex\\tessera_2\\tests\\e2e\\rich-block-table-views.spec.ts",
+                        "column": 121,
+                        "line": 22
+                      },
+                      "message": "Error: \u001b[2mexpect(\u001b[22m\u001b[31mlocator\u001b[39m\u001b[2m).\u001b[22mtoBeFocused\u001b[2m(\u001b[22m\u001b[2m)\u001b[22m failed\n\nLocator:  locator('[data-testid=block-row][data-uuid=\"cc98672c-3d2e-47be-894c-abf80c68a13d\"]').locator('[data-rich-table-view-controls]').locator('summary')\nExpected: focused\nReceived: inactive\nTimeout:  5000ms\n\nCall log:\n\u001b[2m  - Expect \"toBeFocused\" locator('[data-testid=block-row][data-uuid=\"cc98672c-3d2e-47be-894c-abf80c68a13d\"]').locator('[data-rich-table-view-controls]').locator('summary') with timeout 5000ms\u001b[22m\n\u001b[2m  - waiting for locator('[data-testid=block-row][data-uuid=\"cc98672c-3d2e-47be-894c-abf80c68a13d\"]').locator('[data-rich-table-view-controls]').locator('summary')\u001b[22m\n\u001b[2m    14 × locator resolved to <summary>Вид таблицы 1</summary>\u001b[22m\n\u001b[2m       - unexpected value \"inactive\"\u001b[22m\n\n\n  20 | for(const mode of ['hidden','filtered','only-table'] as const)test(`RTS233 ${mode} zero-row headerless root recovers modifier navigation without graph writes`,async({page})=>{\n  21 |  const table=fixture(['a','b'],'none'),{d,id,root}=await seed(page,table);await d.legacy({kind:'block.content.set',uuid:id,document:{type:'doc',schema:1,content:mode==='only-table'?[table]:[table,paragraph('Reachable tail')]}});await d.go(`/pages/${root}`);await page.reload();const host=page.locator(`[data-testid=block-row][data-uuid=\"${id}\"]`);await host.locator('.rich-readonly td p').first().click();const editor=host.locator('.rich-block[contenteditable=true]'),panel=host.locator('[data-rich-table-view-controls]');await expect(editor).toBeVisible();await panel.locator('summary').click();const before=await d.snapshot();if(mode==='filtered')await filter(panel,'absent','text','contains');else for(let r=0;r<3;r++)await hide(panel,'row',r);await expect(editor.locator('tr:visible')).toHaveCount(0);\n> 22 |  if(mode==='only-table'){await editor.focus();await editor.press('Control+Home');await expect(panel.locator('summary')).toBeFocused();}else{await editor.locator(':scope > p').last().click();await editor.press('Control+Home');expect(await editor.evaluate(()=>window.getSelection()?.anchorNode?.parentElement?.closest('td,th'))).toBeNull();expect(await editor.evaluate(()=>window.getSelection()?.anchorNode?.parentElement?.closest('p')?.textContent)).toBe('Reachable tail');}\n     |                                                                                                                         ^\n  23 |  expect(await d.snapshot()).toEqual(before);await panel.getByRole('button',{name:'Показать всё',exact:true}).click();await expect(editor.locator('tr:visible')).toHaveCount(3);expect(await d.snapshot()).toEqual(before);\n  24 | });\n  25 |\n    at E:\\dev\\codex\\tessera_2\\tests\\e2e\\rich-block-table-views.spec.ts:22:121"
+                    }
+                  ],
+                  "stdout": [],
+                  "stderr": [],
+                  "retry": 0,
+                  "startTime": "2026-11-13T09:37:53.275Z",
+                  "annotations": [],
+                  "attachments": [
+                    {
+                      "name": "error-context",
+                      "contentType": "text/markdown",
+                      "path": "E:\\dev\\codex\\tessera_2\\.tmp\\stage2-r5-zero-navigation-v4\\rich-block-table-views-RTS-80fd2-gation-without-graph-writes\\error-context.md"
+                    },
+                    {
+                      "name": "trace",
+                      "contentType": "application/zip",
+                      "path": "E:\\dev\\codex\\tessera_2\\.tmp\\stage2-r5-zero-navigation-v4\\rich-block-table-views-RTS-80fd2-gation-without-graph-writes\\trace.zip"
+                    }
+                  ],
+                  "errorLocation": {
+                    "file": "E:\\dev\\codex\\tessera_2\\tests\\e2e\\rich-block-table-views.spec.ts",
+                    "column": 121,
+                    "line": 22
+                  }
+                }
+              ],
+              "status": "unexpected"
+            }
+          ],
+          "id": "4a2de7a146d311f1879f-05aad5cdc36143c6fc99",
+          "file": "rich-block-table-views.spec.ts",
+          "line": 1,
+          "column": 68
+        }
+      ]
+    }
+  ],
+  "errors": [],
+  "stats": {
+    "startTime": "2026-11-13T09:37:44.466Z",
+    "duration": 17557.555,
+    "expected": 2,
+    "skipped": 0,
+    "unexpected": 1,
+    "flaky": 0
+  }
+}
+[ELIFECYCLE] Command failed with exit code 1.

@@ -1,0 +1,23 @@
+$ node --require ./scripts/windows-user-info-shim.cjs ./node_modules/vitest/vitest.mjs run tests/unit/rich-table-view-preferences.test.ts
+
+ RUN  v5.0.4 E:/dev/codex/tessera_2
+
+ ❯ tests/unit/rich-table-view-preferences.test.ts (6 tests | 1 failed) 40ms
+   × RTS217 exact root maps keep identical tables distinct and header removal drops invalid pins 21ms
+
+⎯⎯⎯⎯⎯⎯⎯ Failed Tests 1 ⎯⎯⎯⎯⎯⎯⎯
+
+ FAIL  tests/unit/rich-table-view-preferences.test.ts > RTS217 exact root maps keep identical tables distinct and header removal drops invalid pins
+TypeError: store.readdress is not a function
+ ❯ tests/unit/rich-table-view-preferences.test.ts:9:8
+
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/1]⎯
+
+
+ Test Files  1 failed (1)
+      Tests  1 failed | 5 passed (6)
+   Start at  06:57:19
+   Duration  692ms (import 66%, transform 23%, tests 9%, worker 2%)
+
+[ELIFECYCLE] Test failed. See above for more details.

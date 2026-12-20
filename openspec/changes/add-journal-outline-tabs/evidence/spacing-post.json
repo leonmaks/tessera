@@ -1,0 +1,108 @@
+{
+  "gateStatus": "PASS",
+  "reviewerContext": "fresh-read-only",
+  "reviewerModel": "GPT-6 (Codex frontier family)",
+  "implementationModel": "GPT-6 (Codex frontier family)",
+  "changeName": "add-journal-outline-tabs",
+  "phase": "07",
+  "reviewSession": "/root/journal_spacing_post",
+  "preconditions": [
+    "The frozen repository and Logseq baselines, all 11 PRE fingerprints, independent PRE, machine PRE and fail-before evidence were verified."
+  ],
+  "postconditions": [
+    "Automatic one-line notes, meetings and tasks meet the 31 CSS px step at root and nested depths in reading and editing with the toolbar hidden. Text line height is 24 CSS px, indentation is 31 CSS px, and the graph revision is preserved.",
+    "The component and browser evidence confirms fixed heights, multiline growth, resize, clipping and guides. The desktop build and four Electron cases passed, and the operator window was restarted gracefully in the same profile.",
+    "The broad browser run passed 23 cases. The single superseded padding assertion was corrected with its original tolerance and passed the no-retry recheck. Two BDD scenarios, 50 parity tests, and all 1058 tests in the clean full verification passed. The scope audit verified 101743 inherited paths.",
+    "The clean verification kept the original fixture, seed, sample count and timeout. It ran sequentially at AboveNormal launcher priority. The two earlier timeout logs remain evidence."
+  ],
+  "openSpecVerify": "PASS",
+  "machineGate": "PASS",
+  "parity": "PASS",
+  "archiveAllowed": true,
+  "verification": [
+    {
+      "command": "openspec validate add-journal-outline-tabs --strict",
+      "status": "PASS"
+    },
+    {
+      "command": "node scripts/phase-quality-gate.mjs --pre",
+      "status": "PASS"
+    },
+    {
+      "command": "node scripts/phase-quality-gate.mjs --audit",
+      "status": "PASS"
+    },
+    {
+      "command": "node openspec/changes/add-journal-outline-tabs/scope.mjs",
+      "status": "PASS"
+    },
+    {
+      "command": "Focused Vitest suite recorded in spacing-core-unit.txt",
+      "status": "PASS"
+    },
+    {
+      "command": "Focused Playwright spacing case recorded in spacing-core.txt",
+      "status": "PASS"
+    },
+    {
+      "command": "Playwright browser regression evidence in spacing-regression.txt and spacing-regression-recheck.txt",
+      "status": "PASS"
+    },
+    {
+      "command": "pnpm build:desktop",
+      "status": "PASS"
+    },
+    {
+      "command": "Playwright Electron cases recorded in spacing-desktop.txt",
+      "status": "PASS"
+    },
+    {
+      "command": "pnpm test:bdd --tags @journal-appearance-sidebar --name 'One-line journal rows|Sage blocks keep'",
+      "status": "PASS"
+    },
+    {
+      "command": "pnpm test:parity",
+      "status": "PASS"
+    },
+    {
+      "command": "pnpm verify, clean sequential run",
+      "status": "PASS"
+    }
+  ],
+  "reviewedArtifacts": {
+    "apps/web/src/basic-block-view.tsx": "3fcf090c817ccace9e585635448394e810dd9ea722c938f24eb9f1afaf272f70",
+    "apps/web/src/style.css": "2c580031c5726e25612d2c5909c2c3a04ee830cddb37964e34b95c223051ca4a",
+    "apps/web/src/journal-outline.css": "c3c78bd152f66f0fc595199526cf14bccacbe1da3f173a3f61e0207126e74f44",
+    "tests/e2e/journal-appearance-sidebar.spec.ts": "d02a4d789997fbcf44a9bacbee39a5da6bdb755ddd4fe8e62c9736dbd598cccb",
+    "tests/e2e/basic-journal-blocks.spec.ts": "ecc011bb70e1df85a428e3511093da10de8a47451f9913e68f03c87734e3dbac",
+    "tests/unit/basic-block-view.test.tsx": "2656dc9fc63681cf9cf1581cff8d6023d2c911c5d551885c3795dc06c7cb9b0c",
+    "tests/bdd/features/journal-appearance-sidebar.feature": "b5f11791c6f9a71e37de4defdd3d5e056c1d8ffa41a218f92990f7e0c4664d68",
+    "tests/bdd/steps/journal-appearance-sidebar.steps.ts": "688f9195246c2a221e437b12d1dc9fe70d1936864c58f5e46bf0811e634f2ee5",
+    "upstream/baseline.json": "59630cd9ee34ed05ba897a41c887c8d3f40ab08e0e33e05cb3c8e3331f44a4d8",
+    "openspec/changes/add-journal-outline-tabs/proposal.md": "211debc88e090ea44327cc2f66f2e30982d05bd773eb6576894f29e46e16ec6d",
+    "openspec/changes/add-journal-outline-tabs/design.md": "fd320ce1eda77049b677eb9e90b22982fd5d57ada87ac08190c1a41c4bd91660",
+    "openspec/changes/add-journal-outline-tabs/specs/editor-ui/spec.md": "61fe9c320021d829e270c472ae4b0cfca3eb1d9887661946d081a034672aec9a",
+    "openspec/changes/add-journal-outline-tabs/bdd/journal-outline-tabs.feature": "6a1909e8fadc5e4db46e61da74ec995a14d4f2e6844c767ae7d73b993cd2cf69",
+    "openspec/changes/add-journal-outline-tabs/scope.mjs": "3f6382fd6992f6e031393ff4775e325ebfc2575f68c0c3083b11963d6696e642",
+    "openspec/changes/add-journal-outline-tabs/scope-inventory.json": "f693d85b4be783db2ee109ac432c0a61f4e65411d3cfa32abc810091ac51394e",
+    "openspec/changes/add-journal-outline-tabs/evidence/spacing-browser-red.txt": "2440e96cd50829c3ccb786bfcd777e64deaeb224831346a429b1a4aeb2ab08a3",
+    "openspec/changes/add-journal-outline-tabs/evidence/spacing-core-unit.txt": "5f258fc82a73e6b744993ebb801e684c286a29976875f03261c3a795d9dcfe5a",
+    "openspec/changes/add-journal-outline-tabs/evidence/spacing-core.txt": "98f828bd7d9162f75d9fcf3a0c3269b6f092d2c06cfef1c5e621f45a601bd1e6",
+    "openspec/changes/add-journal-outline-tabs/evidence/spacing-desktop.txt": "12e6b332217b8684a224f15cd7e6fb6c87582d932072ea4d082ca5d43fa1d3e1",
+    "openspec/changes/add-journal-outline-tabs/evidence/spacing-machine-audit.txt": "f1daddb3dace9d1da650619c9886168ed28004c1d7cb58e1fc823c7ac12819c8",
+    "openspec/changes/add-journal-outline-tabs/evidence/spacing-machine-pre.txt": "b726c7a3a3b185c3fd2b3951a9ebc85a9c0aa2d4c8573717a7705e2a867c7fdf",
+    "openspec/changes/add-journal-outline-tabs/evidence/spacing-unit-red.txt": "3aed5ed4d64805e61d87fea0479fed0287333294017fee02a04d7cc07b51b612",
+    "openspec/changes/add-journal-outline-tabs/evidence/spacing-regression.txt": "0d9c1baab9472de0c6877adec53b1b3f0a88698e899f4b30f5a5890762b50dc7",
+    "openspec/changes/add-journal-outline-tabs/evidence/spacing-regression-recheck.txt": "2a4fc7d3867d109d87d10b8b2515b44acfe884b734f31dcb3f25368366dbfddf",
+    "openspec/changes/add-journal-outline-tabs/evidence/spacing-bdd.txt": "804e1a5e7eb95b075e02c2b7ce339e4804398367099baf585cf67d8816055359",
+    "openspec/changes/add-journal-outline-tabs/evidence/spacing-parity.txt": "9c3964c222e919791d9c5393a4ca587d13096616ddfd4b15fce13fe2260db9f3",
+    "openspec/changes/add-journal-outline-tabs/evidence/spacing-scope.txt": "af293b86c18536159dbaba60df7f934a87e4e0260cf14fcf183f009c99512d90",
+    "openspec/changes/add-journal-outline-tabs/evidence/spacing-verify.txt": "46b8c79e8160e8e07fef1530a111715dba382fc09e231ae76844564e264aff49",
+    "openspec/changes/add-journal-outline-tabs/evidence/spacing-property-recheck.txt": "3920aaa8279103ca0f64701b135cd055a8c8b9779f105fed5e73edc48e48fdd0",
+    "openspec/changes/add-journal-outline-tabs/evidence/spacing-pre.json": "a10f9cbb7d6fb6e5e3d0bdf1cccd198e0db6e0334e1a79eec99ef5d3ef7e393e",
+    "openspec/changes/add-journal-outline-tabs/evidence/spacing-planning-tasks.md": "3555248cf334638afc4dd0d919086075e903b937a1c8e043c532587d89042bc5",
+    "openspec/changes/add-journal-outline-tabs/evidence/spacing-verify-clean.txt": "d289ee488ab8979347c68a88a0e8acff05ef34f7ba729edb75adfaf5dd002028",
+    "openspec/changes/add-journal-outline-tabs/evidence/spacing-strict.txt": "303133b2908abdb061e826f0cae56a18bc3b7b6d8258ae01fd140383ba5ca4a6",
+    "openspec/changes/add-journal-outline-tabs/evidence/spacing-verification.md": "e3f9f7788865545e8a3e958ecb71b4664accc374e45b02b85df59c19d7a5f97d"
+  }
+}

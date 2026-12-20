@@ -1,0 +1,81 @@
+(!) Your Vite config uses features that are unsupported by `configLoader: 'native'`, which is planned to become the default in a future major version of Vite:
+  - import "./scripts/editor-host" without a file extension (../../vite.config.ts:3:28). Add the file extension
+Set `VITE_CONFIG_NATIVE_IGNORE_WARNING=true` to suppress this warning.
+00:34:19 [vite] (client) Re-optimizing dependencies because vite config has changed
+
+Running 47 tests using 1 worker
+
+(node:3616) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+(Use `node --trace-warnings ...` to show where the warning was created)
+
+
+[1/47] tests\e2e\rich-table-view-panel-space.spec.ts:1:55 › TVH01 form remains useful through150 frames and2500ms
+[2/47] tests\e2e\rich-table-view-panel-space.spec.ts:1:55 › TVH02 full window space above the pane needs no reserve
+[3/47] tests\e2e\rich-table-view-panel-space.spec.ts:1:55 › TVH03 exactly missing space keeps the table below the panel
+[4/47] tests\e2e\rich-table-view-panel-space.spec.ts:1:55 › TVH04 twenty close cycles completely restore layout and identity
+[5/47] tests\e2e\rich-table-view-panel-space.spec.ts:1:55 › TVH05 long filters and errors keep the body useful and draft intact
+[6/47] tests\e2e\rich-table-view-panel-space.spec.ts:1:55 › TVH06 replacement and route exit release all space
+[7/47] tests\e2e\rich-table-view-panel-space.spec.ts:1:55 › TVH07 explicit table switch owns only one reserve per pane
+[8/47] tests\e2e\rich-table-view-panel-space.spec.ts:1:55 › TVH08 closing after manual scroll keeps current context
+[9/47] tests\e2e\rich-table-view-panel-space.spec.ts:1:55 › TVH09 pinned viewport and typing survive sort and saved Undo
+[10/47] tests\e2e\rich-table-view-panel-space.spec.ts:1:55 › TVH10 empty table and canonical document exclude transient presentation
+  1) tests\e2e\rich-table-view-panel-space.spec.ts:1:55 › TVH10 empty table and canonical document exclude transient presentation 
+
+    Test timeout of 30000ms exceeded.
+
+    Error: locator.hover: Test timeout of 30000ms exceeded.
+    Call log:
+      - waiting for locator('[data-testid=block-row][data-uuid="a585dfb9-10eb-4014-86d2-7a04329ad54d"]').locator('table').first()
+        - locator resolved to <table>…</table>
+      - attempting hover action
+        2 × waiting for element to be visible and stable
+          - element is visible and stable
+          - scrolling into view if needed
+          - done scrolling
+          - <button type="button">Показать всё</button> from <div data-table-owner-index="0" class="rich-table-view-layer" data-rich-table-view-controls="true" data-table-owner-block="a585dfb9-10eb-4014-86d2-7a04329ad54d">…</div> subtree intercepts pointer events
+        - retrying hover action
+        - waiting 20ms
+        2 × waiting for element to be visible and stable
+          - element is visible and stable
+          - scrolling into view if needed
+          - done scrolling
+          - <button type="button">Показать всё</button> from <div data-table-owner-index="0" class="rich-table-view-layer" data-rich-table-view-controls="true" data-table-owner-block="a585dfb9-10eb-4014-86d2-7a04329ad54d">…</div> subtree intercepts pointer events
+        - retrying hover action
+          - waiting 100ms
+        53 × waiting for element to be visible and stable
+           - element is visible and stable
+           - scrolling into view if needed
+           - done scrolling
+           - <button type="button">Показать всё</button> from <div data-table-owner-index="0" class="rich-table-view-layer" data-rich-table-view-controls="true" data-table-owner-block="a585dfb9-10eb-4014-86d2-7a04329ad54d">…</div> subtree intercepts pointer events
+         - retrying hover action
+           - waiting 500ms
+
+
+      11 |  const host=page.locator(`[data-testid=block-row][data-uuid="${id}"]`);if(editing)await host.locator('.rich-readonly > p, .rich-readonly td p, .rich-readonly th p').first().click();else if(surface==='journal'&&!empty)await host.locator('.basic-text-disclosure > summary').click();
+      12 |  const editor=host.locator('.rich-block[contenteditable=true]'),tableDOM=host.locator('table').first(),wrapper=host.locator('.tableWrapper').first(),owned=page.locator(`[data-table-owner-block="${id}"][data-table-owner-index="${index}"]`),trigger=owned.locator('[data-table-view-trigger]'),panel=owned.getByRole('dialog');
+    > 13 |  if(editing)await tableDOM.locator('tr').nth(empty?0:1).locator('td,th').last().click();await tableDOM.hover({position:{x:5,y:5}});await expect(trigger).toBeVisible();return{d,id,path,index,host,editor,table:tableDOM,wrapper,owned,trigger,panel};
+         |                                                                                                        ^
+      14 | }
+      15 | async function rect(locator:ReturnType<Page['locator']>){const r=await locator.boundingBox();expect(r).not.toBeNull();return r!;}
+      16 | async function frames(page:Page){await page.evaluate(()=>new Promise<void>(done=>requestAnimationFrame(()=>requestAnimationFrame(()=>done()))));}
+        at seed (E:\dev\codex\tessera_2\tests\e2e\rich-table-view-panel-space.spec.ts:13:104)
+        at E:\dev\codex\tessera_2\tests\e2e\rich-table-view-panel-space.spec.ts:32:104
+
+    Error Context: openspec\changes\fix-rich-table-view-panel-space\evidence\ui-new-r1-artifacts\rich-table-view-panel-spac-e8fe3-lude-transient-presentation\error-context.md
+
+    attachment #2: trace (application/zip) ─────────────────────────────────────────────────────────
+    openspec\changes\fix-rich-table-view-panel-space\evidence\ui-new-r1-artifacts\rich-table-view-panel-spac-e8fe3-lude-transient-presentation\trace.zip
+    Usage:
+
+        npx playwright show-trace openspec\changes\fix-rich-table-view-panel-space\evidence\ui-new-r1-artifacts\rich-table-view-panel-spac-e8fe3-lude-transient-presentation\trace.zip
+
+    ────────────────────────────────────────────────────────────────────────────────────────────────
+
+
+Testing stopped early after 1 maximum allowed failures.
+
+  1 failed
+    tests\e2e\rich-table-view-panel-space.spec.ts:1:55 › TVH10 empty table and canonical document exclude transient presentation 
+  37 did not run
+  9 passed (1.2m)
+  1 error was not a part of any test, see above for details

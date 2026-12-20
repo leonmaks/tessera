@@ -1,0 +1,27 @@
+$ node --require ./scripts/windows-user-info-shim.cjs ./node_modules/vitest/vitest.mjs run tests/contracts/rich-block-table-views.test.ts --testNamePattern boundary.capture.stays.synchronous
+
+ RUN  v5.0.4 E:/dev/codex/tessera_2
+
+ ❯ tests/contracts/rich-block-table-views.test.ts (31 tests | 1 failed | 30 skipped) 19ms
+   × RTS207 boundary capture stays synchronous and preserves capture failures 16ms
+
+⎯⎯⎯⎯⎯⎯⎯ Failed Tests 1 ⎯⎯⎯⎯⎯⎯⎯
+
+ FAIL  tests/contracts/rich-block-table-views.test.ts > RTS207 boundary capture stays synchronous and preserves capture failures
+AssertionError: expected 'undefined' to be 'function' // Object.is equality
+
+Expected: "function"
+Received: "undefined"
+
+ ❯ tests/contracts/rich-block-table-views.test.ts:27:186
+
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/1]⎯
+
+
+ Test Files  1 failed (1)
+      Tests  1 failed | 30 skipped (31)
+   Start at  14:41:28
+   Duration  1.92s (import 75%, transform 23%, tests 1%, worker 1%)
+
+[ELIFECYCLE] Test failed. See above for more details.

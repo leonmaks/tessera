@@ -1,0 +1,54 @@
+{
+  "reviewer": {
+    "selectedModel": "gpt-6-astra",
+    "exactServingBuild": "unavailable",
+    "mode": "fresh read-only recovery disposition",
+    "writesTestsGatesBenchmarksExecuted": false
+  },
+  "resumeRemainingAcceptance": true,
+  "postApproval": false,
+  "archiveAuthorized": false,
+  "nextPhaseAuthorized": false,
+  "originalTimeoutCause": "UNRESOLVED",
+  "originalFailureRepaired": false,
+  "decision": "Permit the prepared remaining acceptance sequence against the unchanged R12 freeze. No additional speculative production repair or diagnostic rerun is required before that sequence.",
+  "reasoning": [
+    "The required failure stopped progression and received independent bounded diagnostic review. The subsequently authorized single full verification completed all preceding checks and all 216 files/1002 tests, with no automatic retries.",
+    "This accepts a separately recorded current complete verification result; it does not rewrite the failed result or certify the historical timeout repaired. CEM07 remains included with its original assertions, fixture and 30000ms limit.",
+    "The reported sole instrumentation difference is DEBUG=pw:api,pw:browser. Instrumentation can affect timing, so this PASS does not establish environmental causation or eliminate intermittent-failure risk.",
+    "No failed architecture, scope, parity or machine gate is being overridden. Remaining acceptance and final fresh POST remain required."
+  ],
+  "independentChecks": {
+    "reviewInputArtifactHashes": "All 14 matched",
+    "currentSourceAndSnapshotHashes": "All 41 source files and all corresponding snapshots matched R12 freeze",
+    "r11ToR12FrozenSourceDifference": "Only tests/support/rich-section-insertion.ts",
+    "cem07ImportsChangedInsertionHelper": false,
+    "collectorDifference": "Exactly one receipt-basename literal",
+    "retainedOriginalIsolatedPerformanceReports": "All three report PASS",
+    "retainedSixFunctionalReports": 268,
+    "newInsertionFunctionalReport": 17,
+    "functionalCasesComplete": 285,
+    "typographyFunctionalCasesOutstanding": 21
+  },
+  "conditions": [
+    "Persist this explicit disposition alongside the original failure and diagnostic evidence before continuation.",
+    "Preserve the original failed verify log, failed receipt ledger, diagnostic, instrumented log and receipt unchanged. Never describe the historical timeout as fixed or environmentally explained.",
+    "Use the reviewed continuation script and separate continuation receipt ledger; retain its source-freeze guard and stop immediately on any required failure.",
+    "Preserve all tests, assertions, fixtures, identities, inclusion, timeouts, thresholds, seeds and retry policies. No rerun-until-green loop is authorized.",
+    "Any repeated timeout requires trace analysis and a fresh specific recovery decision before another run or edit.",
+    "Complete typography, all required BDD groups, desktop build/seven suites, strict validation, audit, integrity, exact 309 identity union, linked raw BDD evidence and handler comparison.",
+    "Final fresh POST must explicitly assess this unresolved historical timeout and all completed acceptance evidence. Actual phase:post remains mandatory before archive."
+  ],
+  "sha256": {
+    "r12-continuation-review-inputs.json": "7db260a6d3d11f439c4fc480e8a4bc4dd65c88ef7dffae60d27cdcdf9ce2b23f",
+    "implementation-freeze-r12.json": "be34ed9f7aef861ccaa991375729864b1e5a7929f45d4376a2d1291c62bfd89f",
+    "tests/unit/table-view-coordinate-options.test.ts": "31cd58f00490826f03f870e0c174b7d3848f7d4b42066bba763b3da3d837ec73",
+    "r12-verify.log": "68d98d434a1c9a63eaabaa5fd532eecaa5fbd946b8c11035f854d08a16be0bae",
+    "repair-command-receipts-r12.json": "d6efd3c996ea6ee2cf8fac27f1f54d777c79dbb62896f7dee424726e8f072bed",
+    "r12-instrumented-verify.log": "b196212671d6e814d9a17c0a0891a45fc38ffa0ebd1fdd06ba73d3f9b71e3bfc",
+    "r12-instrumented-verify-receipt.json": "f6684a90f1b76995d01c4522b11355ccaddbd970c3b76be30d1b491ab6f649a1",
+    "run-remaining-after-verify-r12.ps1": "68a5c8e32f56b737a974f6a67659aa15eaa956daec68645bdcf312d456ea51d8",
+    "collect-bdd-linked-evidence-r12-continuation.mjs": "a977228bf642758698594125ab1bb4e1fdf5eb3b55d2c4013ee9cfa19b6e945a",
+    "check-current-r12-freeze.mjs": "f366c948003ea10eb4184d58f2181dee4d45c048c3adc5a3b87ec66e646544ad"
+  }
+}

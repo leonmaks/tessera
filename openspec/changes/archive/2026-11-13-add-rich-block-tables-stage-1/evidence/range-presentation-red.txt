@@ -1,0 +1,26 @@
+$ node --require ./scripts/windows-user-info-shim.cjs ./node_modules/vitest/vitest.mjs run tests/unit/rich-table-selection.test.ts
+
+ RUN  v5.0.4 E:/dev/codex/tessera_2
+
+stdout | tests/unit/rich-table-selection.test.ts > RBT16 a selected cell has a visible presentation distinct from its unselected state
+23:50:41 [vite] (client) Re-optimizing dependencies because vite config has changed
+
+ ❯ tests/unit/rich-table-selection.test.ts (3 tests | 1 failed) 4891ms
+   × RBT16 a selected cell has a visible presentation distinct from its unselected state 4886ms
+
+⎯⎯⎯⎯⎯⎯⎯ Failed Tests 1 ⎯⎯⎯⎯⎯⎯⎯
+
+ FAIL  tests/unit/rich-table-selection.test.ts > RBT16 a selected cell has a visible presentation distinct from its unselected state
+AssertionError: expected 'rgba(0, 0, 0, 0)' not to be 'rgba(0, 0, 0, 0)' // Object.is equality
+ ❯ tests/unit/rich-table-selection.test.ts:28:1038
+
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/1]⎯
+
+
+ Test Files  1 failed (1)
+      Tests  1 failed | 2 passed (3)
+   Start at  23:50:40
+   Duration  5.55s (tests 91%, import 7%, transform 2%)
+
+[ELIFECYCLE] Test failed. See above for more details.

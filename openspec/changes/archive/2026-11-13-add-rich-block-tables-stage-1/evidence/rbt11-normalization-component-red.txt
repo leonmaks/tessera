@@ -1,0 +1,65 @@
+$ node --require ./scripts/windows-user-info-shim.cjs ./node_modules/vitest/vitest.mjs run tests/unit/rich-table-keyboard.test.ts --testNamePattern 'cancelled boundary edit'
+
+ RUN  v5.0.4 E:/dev/codex/tessera_2
+
+stdout | tests/unit/rich-table-keyboard.test.ts > RBT11 RBT19 a cancelled boundary edit does not save an automatic trailing paragraph beside legacy content
+02:12:15 [vite] (client) Re-optimizing dependencies because vite config has changed
+
+ ❯ tests/unit/rich-table-keyboard.test.ts (4 tests | 1 failed | 3 skipped) 3756ms
+   × RBT11 RBT19 a cancelled boundary edit does not save an automatic trailing paragraph beside legacy content 3754ms
+
+⎯⎯⎯⎯⎯⎯⎯ Failed Tests 1 ⎯⎯⎯⎯⎯⎯⎯
+
+ FAIL  tests/unit/rich-table-keyboard.test.ts > RBT11 RBT19 a cancelled boundary edit does not save an automatic trailing paragraph beside legacy content
+AssertionError: expected { revision: 5, …(4) } to deeply equal { revision: 4, …(4) }
+
+- Expected
++ Received
+
+@@ -65,19 +65,23 @@
+                  "type": "column",
+                },
+              ],
+              "type": "columns",
+            },
++           {
++             "content": [],
++             "type": "paragraph",
++           },
+          ],
+          "schema": 1,
+          "type": "doc",
+        },
+        "kind": "block",
+        "order": "000000000000",
+        "page": "9462826a-fa2f-48e8-9911-61d3fc8ba805",
+        "parent": "9462826a-fa2f-48e8-9911-61d3fc8ba805",
+-       "updatedAt": 1794525137583,
++       "updatedAt": 1794525138571,
+        "uuid": "dac641d9-d956-4b90-92d9-08051c7acc56",
+      },
+    ],
+    "canRedo": false,
+    "canUndo": true,
+@@ -86,7 +90,7 @@
+        "content": "Cancelled legacy boundary",
+        "kind": "page",
+        "uuid": "9462826a-fa2f-48e8-9911-61d3fc8ba805",
+      },
+    ],
+-   "revision": 4,
++   "revision": 5,
+  }
+
+ ❯ tests/unit/rich-table-keyboard.test.ts:17:1259
+
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/1]⎯
+
+
+ Test Files  1 failed (1)
+      Tests  1 failed | 3 skipped (4)
+   Start at  02:12:14
+   Duration  4.13s (tests 94%, import 4%, transform 2%)
+
+[ELIFECYCLE] Test failed. See above for more details.

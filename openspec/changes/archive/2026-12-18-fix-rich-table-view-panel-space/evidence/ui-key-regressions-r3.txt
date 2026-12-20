@@ -1,0 +1,50 @@
+$ node --require ./scripts/windows-user-info-shim.cjs ./node_modules/@playwright/test/cli.js test tests/e2e/rich-table-view-overlay.spec.ts tests/e2e/rich-table-view-panel-space.spec.ts --grep 'clipping the focused|visual viewport|native select|keyboard focus|retargeted|wide table|TVH0|TVH12' --workers=1 --retries=0 --max-failures=1 --reporter=line,json --output=openspec/changes/fix-rich-table-view-panel-space/evidence/ui-key-regressions-r3-artifacts
+(!) Your Vite config uses features that are unsupported by `configLoader: 'native'`, which is planned to become the default in a future major version of Vite:
+  - import "./scripts/editor-host" without a file extension (../../vite.config.ts:3:28). Add the file extension
+Set `VITE_CONFIG_NATIVE_IGNORE_WARNING=true` to suppress this warning.
+01:01:53 [vite] (client) Re-optimizing dependencies because vite config has changed
+
+Running 17 tests using 1 worker
+
+(node:41628) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+
+(Use `node --trace-warnings ...` to show where the warning was created)
+
+[1/17] tests\e2e\rich-table-view-overlay.spec.ts:1:68 › TVP11 clipping the focused form closes it and keeps its unapplied draft
+[2/17] tests\e2e\rich-table-view-overlay.spec.ts:1:68 › TVP05 visual viewport reduction keeps settings within the visible keyboard area
+  1) tests\e2e\rich-table-view-overlay.spec.ts:1:68 › TVP05 visual viewport reduction keeps settings within the visible keyboard area 
+
+    Error: expect(received).not.toBeNull()
+
+    Received: null
+
+      12 |  return{driver,host,editor,table,trigger,panel,id};
+      13 | }
+    > 14 | async function box(locator:Locator){const b=await locator.boundingBox();expect(b).not.toBeNull();return b!;}
+         |                                                                                       ^
+      15 | async function settle(locator:Locator){await locator.evaluate(()=>new Promise<void>(done=>requestAnimationFrame(()=>requestAnimationFrame(()=>done()))));}
+      16 | async function addRoomAbove(host:Locator){await host.evaluate(el=>{el.style.paddingTop='420px';});await settle(host);}
+      17 | const reserveSpace=(table:Locator)=>table.evaluate(el=>parseFloat(getComputedStyle(el.closest('.tableWrapper')!).getPropertyValue('--rich-table-space'))||0);
+        at box (E:\dev\codex\tessera_2\tests\e2e\rich-table-view-overlay.spec.ts:14:87)
+        at E:\dev\codex\tessera_2\tests\e2e\rich-table-view-overlay.spec.ts:98:530
+        at E:\dev\codex\tessera_2\tests\e2e\rich-table-view-overlay.spec.ts:98:494
+
+    Error Context: openspec\changes\fix-rich-table-view-panel-space\evidence\ui-key-regressions-r3-artifacts\rich-table-view-overlay-TV-73e97-n-the-visible-keyboard-area\error-context.md
+
+    attachment #2: trace (application/zip) ─────────────────────────────────────────────────────────
+    openspec\changes\fix-rich-table-view-panel-space\evidence\ui-key-regressions-r3-artifacts\rich-table-view-overlay-TV-73e97-n-the-visible-keyboard-area\trace.zip
+    Usage:
+
+        pnpm exec playwright show-trace openspec\changes\fix-rich-table-view-panel-space\evidence\ui-key-regressions-r3-artifacts\rich-table-view-overlay-TV-73e97-n-the-visible-keyboard-area\trace.zip
+
+    ────────────────────────────────────────────────────────────────────────────────────────────────
+
+
+Testing stopped early after 1 maximum allowed failures.
+
+  1 failed
+    tests\e2e\rich-table-view-overlay.spec.ts:1:68 › TVP05 visual viewport reduction keeps settings within the visible keyboard area 
+  15 did not run
+  1 passed (10.5s)
+  1 error was not a part of any test, see above for details
+[ELIFECYCLE] Command failed with exit code 1.

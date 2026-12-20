@@ -1,0 +1,110 @@
+{
+  "gateStatus": "PASS",
+  "reviewerContext": "fresh-read-only",
+  "reviewerModel": "GPT-6 Astra (selected gpt-6-astra; hidden serving identity unavailable)",
+  "implementationModel": "GPT-6.1 Sol (selected gpt-6.1-sol; hidden serving identity unavailable)",
+  "changeName": "relocate-rich-table-view-controls",
+  "phase": "07",
+  "reviewSession": "table_overlay_final_post: independent read-only review; no writes, test execution, UI execution, gate execution or delegation",
+  "reviewedArtifacts": {
+    "openspec/changes/relocate-rich-table-view-controls/evidence/post-review-manifest.json": "fcc8329285c4ea9f1a2d82ad0fede4c8fb73b2db6c31b2c3fb58dcffb0da170a"
+  },
+  "preconditions": [
+    "The reviewed manifest SHA256 was independently recomputed and matches the requested fingerprint.",
+    "Every manifest input and its frozen snapshot were independently hashed against the manifest; no mismatches were found.",
+    "All 22969 historical evidence inventory entries were independently checked for size and SHA256; no mismatches were found.",
+    "AGENTS.md, phase07 roadmap exits, phase/workflow review policy, pinned baseline, delta requirements and relevant main-spec requirements were inspected.",
+    "Acceptance applies to the frozen implementation and the two explicitly qualified desktop test adaptations, not subsequent source edits."
+  ],
+  "verification": [
+    {
+      "command": "PowerShell Get-FileHash over manifest, all manifest inputs and snapshots",
+      "status": "PASS",
+      "execution": "Executed by this reviewer; no mismatches."
+    },
+    {
+      "command": "PowerShell size and SHA256 comparison over post-review-evidence-inventory.json entries",
+      "status": "PASS",
+      "execution": "Executed by this reviewer; all 22969 entries match."
+    },
+    {
+      "command": "node scripts/verify.mjs",
+      "status": "PASS",
+      "execution": "Existing acceptance-r8 native receipt, not rerun by reviewer; unfiltered verification reports 226 files and 1037 tests."
+    },
+    {
+      "command": "vitest run tests/parity --maxWorkers=1 --bail=1",
+      "status": "PASS",
+      "execution": "Existing acceptance-r8 ledger and native evidence; 49 passing tests. Includes provenance contracts and pinned native graph/Undo execution, not upstream overlay UI parity."
+    },
+    {
+      "command": "Playwright selected overlay, retained editor/table and Electron invocations",
+      "status": "PASS",
+      "execution": "Existing qualified native evidence and composite index: 80 new browser identities, 254 retained identities and 9 desktop identities. Selected identities have no retries, skips or flaky outcomes."
+    },
+    {
+      "command": "Cucumber @table-view-overlay, @rich-tables-stage-1 and @rich-tables-stage-2",
+      "status": "PASS",
+      "execution": "Existing acceptance-r8 ledger: all three invocations exit0; 15+43+33 scenarios."
+    },
+    {
+      "command": "Original performance-sort, performance-view and performance-tables invocations",
+      "status": "PASS",
+      "execution": "Existing acceptance-r8 native receipts; three unpartitioned cases, zero retries, unchanged budgets."
+    },
+    {
+      "command": "openspec validate --all --strict",
+      "status": "PASS",
+      "execution": "Existing fingerprinted validation evidence; 30 items, zero failures."
+    },
+    {
+      "command": "node scripts/phase-quality-gate.mjs --audit",
+      "status": "PASS",
+      "execution": "Existing final-phase-audit.txt explicitly records GATE_STATUS: PASS; this is the safe audit, not the pending machine POST transition."
+    },
+    {
+      "command": "Final fail-closed scope audit",
+      "status": "PASS",
+      "execution": "Existing final-scope-audit.json: 70225 inherited entries unchanged, 25 exact implementation paths, frozen HEAD, four Git layers and five original promotions. Reviewer did not rerun this audit."
+    }
+  ],
+  "openSpecVerify": "PASS",
+  "machineGate": "PASS",
+  "parity": "PASS",
+  "findings": [
+    {
+      "severity": "INFO",
+      "message": "Inspected pure placement, pane portal, focus restoration, composition deferral/cancellation, session-bound dispatch guards, draft retention, empty-result recovery, independent pin viewport measurement and main editor integration. No new graph authority, raw graph writes, RPC or schema changes were identified in the reviewed implementation."
+    },
+    {
+      "severity": "WARNING",
+      "message": "Sort local-paint maximum is 299.6ms against a 300ms budget: only0.4ms headroom. PASS establishes this measured run, not robust future performance margin."
+    },
+    {
+      "severity": "LIMITATION",
+      "message": "The108 retained editor identities passed in six sequential fresh-process batches. Preserved bootstrap ERR_NO_BUFFER_SPACE failures are not accepted subsets. This evidence does not establish the OS root cause or uninterrupted long-running browser stability."
+    },
+    {
+      "severity": "LIMITATION",
+      "message": "Review used static source inspection and existing native receipts; tests, UI and gates were not rerun. Hash integrity was independently exhaustive for the manifest and historical inventory; semantic inspection was targeted, not a claim of line-by-line examination of every historical artifact."
+    },
+    {
+      "severity": "LIMITATION",
+      "message": "Two-pane coverage uses actual controllers in isolated DOM panes; software-keyboard viewport reduction is simulated. No enabled application second-sidebar, real OS keyboard, human CX study or upstream overlay geometry equivalence is claimed."
+    },
+    {
+      "severity": "INFO",
+      "message": "The corrected performance assembler interpretation preserves100 measured stage1 inputs after20 warmups; failed assembler evidence remains preserved. No budget or native measurement adjustment is authorized."
+    }
+  ],
+  "postconditions": [
+    "Persist this review unchanged, then run the actual machine POST transition. Safe-audit PASS must not be substituted for machine POST.",
+    "Tasks6.4 and6.5 remain pending until their corresponding actions actually complete; their administrative sequencing is not waived.",
+    "After actual machine POST PASS, sync only the exact added editor-ui requirement blocks while preserving existing main-spec bytes.",
+    "Archive only through the reviewed closure plan, preserving historical bytes and checking25 source hashes,70225 inherited entries, original promoted snapshots and frozen Git state.",
+    "Obtain the separate fresh closure review and final closure audit before claiming archival completion.",
+    "Final control state must be HANDOFF_REQUIRED with NEXT_PHASE_ALLOWED=false and ARCHIVE_ALLOWED=false. No next phase, commit or push is authorized by this POST."
+  ],
+  "archiveAllowed": true,
+  "nextPhaseAllowed": false
+}

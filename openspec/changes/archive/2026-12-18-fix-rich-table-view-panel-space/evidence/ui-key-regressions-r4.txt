@@ -1,0 +1,28 @@
+$ node --require ./scripts/windows-user-info-shim.cjs ./node_modules/@playwright/test/cli.js test tests/e2e/rich-table-view-overlay.spec.ts tests/e2e/rich-table-view-panel-space.spec.ts --grep 'visual viewport|native select|keyboard focus|retargeted|wide table|TVH0|TVH12' --workers=1 --retries=0 --max-failures=1 --reporter=line,json --output=openspec/changes/fix-rich-table-view-panel-space/evidence/ui-key-regressions-r4-artifacts
+(!) Your Vite config uses features that are unsupported by `configLoader: 'native'`, which is planned to become the default in a future major version of Vite:
+  - import "./scripts/editor-host" without a file extension (../../vite.config.ts:3:28). Add the file extension
+Set `VITE_CONFIG_NATIVE_IGNORE_WARNING=true` to suppress this warning.
+
+Running 16 tests using 1 worker
+
+
+(node:42924) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+(Use `node --trace-warnings ...` to show where the warning was created)
+
+[1/16] tests\e2e\rich-table-view-overlay.spec.ts:1:68 › TVP05 visual viewport reduction keeps settings within the visible keyboard area
+[2/16] tests\e2e\rich-table-view-overlay.spec.ts:1:68 › TVP10 Escape dismisses the native select popup before the owned form
+[3/16] tests\e2e\rich-table-view-overlay.spec.ts:1:68 › TVP02 keyboard focus keeps the trigger visible after the hover grace expires
+[4/16] tests\e2e\rich-table-view-overlay.spec.ts:1:68 › TVP09 retargeted pointerout cannot hide a trigger while the pointer remains over the table
+[5/16] tests\e2e\rich-table-view-overlay.spec.ts:1:68 › TVP09 wide table remains invokable after returning from a width edit
+[6/16] tests\e2e\rich-table-view-panel-space.spec.ts:1:55 › TVH01 form remains useful through150 frames and2500ms
+[7/16] tests\e2e\rich-table-view-panel-space.spec.ts:1:55 › TVH02 full window space above the pane needs no reserve
+[8/16] tests\e2e\rich-table-view-panel-space.spec.ts:1:55 › TVH02 panel can occupy window space above its owner pane
+[9/16] tests\e2e\rich-table-view-panel-space.spec.ts:1:55 › TVH03 exactly missing space keeps the table below the panel
+[10/16] tests\e2e\rich-table-view-panel-space.spec.ts:1:55 › TVH04 twenty close cycles completely restore layout and identity
+[11/16] tests\e2e\rich-table-view-panel-space.spec.ts:1:55 › TVH05 long filters and errors keep the body useful and draft intact
+[12/16] tests\e2e\rich-table-view-panel-space.spec.ts:1:55 › TVH06 replacement and route exit release all space
+[13/16] tests\e2e\rich-table-view-panel-space.spec.ts:1:55 › TVH07 explicit table switch owns only one reserve per pane
+[14/16] tests\e2e\rich-table-view-panel-space.spec.ts:1:55 › TVH08 closing after manual scroll keeps current context
+[15/16] tests\e2e\rich-table-view-panel-space.spec.ts:1:55 › TVH09 pinned viewport and typing survive sort and saved Undo
+[16/16] tests\e2e\rich-table-view-panel-space.spec.ts:1:55 › TVH12 tiny window gives sequential access to a useful form and the table
+  16 passed (1.2m)

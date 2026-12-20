@@ -1,0 +1,22 @@
+import assert from'node:assert/strict';import{readFileSync,writeFileSync,mkdirSync,existsSync}from'node:fs';import{createHash}from'node:crypto';import path from'node:path';
+const e='openspec/changes/fix-cem07-coordinate-timeout/evidence/',json=file=>JSON.parse(readFileSync(file,'utf8')),hash=file=>createHash('sha256').update(readFileSync(file)).digest('hex');
+function cases(report){const result=[];function walk(suite){for(const spec of suite.specs??[])for(const test of spec.tests??[])result.push({id:spec.id+':'+test.projectId,title:spec.title,file:spec.file,test});for(const child of suite.suites??[])walk(child);}for(const suite of report.suites)walk(suite);return result;}
+const original=json(e+'browser.json'),current=json(e+'browser-current.json'),expected=cases(original),observed=cases(current);assert.equal(expected.length,88);assert.equal(observed.length,88);
+assert.deepEqual(observed.map(test=>test.id).sort(),expected.map(test=>test.id).sort());assert.equal(new Set(observed.map(test=>test.id)).size,88);assert.equal(current.errors.length,0);assert.equal(current.config.workers,1);
+for(const project of current.config.projects)assert.equal(project.retries,0);
+for(const {test}of observed){assert.equal(test.status,'expected');assert.equal(test.results.length,1);assert.equal(test.results[0].status,'passed');assert.equal(test.results[0].retry,0);}
+for(const key of['unexpected','skipped','flaky'])assert.equal(current.stats[key],0);assert.equal(current.stats.expected,88);
+const bdd=json(e+'bdd.json'),scenarios=bdd.flatMap(feature=>feature.elements??[]).filter(element=>element.type==='scenario'||element.keyword==='Scenario');assert.equal(scenarios.length,2);
+const linked=[];let visibleSteps=0,totalStepRecords=0;
+function attachments(value){if(!value||typeof value!=='object')return;for(const[key,child]of Object.entries(value)){
+ if(key==='embeddings'&&Array.isArray(child))for(const entry of child){if(typeof entry.data!=='string')continue;const candidate=existsSync(entry.data)?entry.data:Buffer.from(entry.data,'base64').toString('utf8');if(!candidate.startsWith('.tmp/')&&!candidate.startsWith('.tmp\\'))continue;assert(existsSync(candidate),candidate);const snapshot=e+'bdd-linked/'+path.basename(candidate);mkdirSync(path.dirname(snapshot),{recursive:true});writeFileSync(snapshot,readFileSync(candidate));const raw=json(candidate);assert.equal(raw.numPassedTests,2);assert.equal(raw.numFailedTests,0);assert.equal(raw.numPendingTests,0);const tests=raw.testResults.flatMap(file=>file.assertionResults);assert.equal(tests.length,2);assert(tests.every(test=>test.status==='passed'));linked.push({original:candidate,snapshot,sha256:hash(candidate),namedPassed:tests.map(test=>test.fullName)});}
+ if(Array.isArray(child))for(const item of child)attachments(item);else attachments(child);
+}}
+for(const scenario of scenarios){for(const step of scenario.steps){assert.equal(step.result.status,'passed');totalStepRecords++;if(!step.hidden)visibleSteps++;}attachments(scenario);}
+assert.equal(linked.length,2);
+const receipts=json(e+'acceptance-current-command-receipts.json');assert.equal(receipts.length,5);assert(receipts.every(item=>item.status==='PASS'&&item.exitCode===0&&item.debug===false));assert.equal(json(e+'integrity-after.json').status,'PASS');
+const cleanLog=file=>readFileSync(file,'utf8').replace(/\u001b\[[0-9;]*m/g,'');
+const verify=cleanLog(e+'verify-current.log');assert(/216 passed \(216\)/.test(verify));assert(/1003 passed \(1003\)/.test(verify));
+const parity=cleanLog(e+'parity-current.log');assert(/29 passed \(29\)/.test(parity));assert(/49 passed \(49\)/.test(parity));
+const result={status:'PASS',browser:{identities:88,expectedIdentitiesSHA256:createHash('sha256').update(expected.map(test=>test.id).sort().join('\n')).digest('hex'),allIncluded:true,onePassedResultEach:true,workers:1,retries:0,skipped:0,flaky:0,globalErrors:0,cases:observed.map(({id,title,file})=>({id,title,file}))},bdd:{scenarios:2,visibleSteps,totalStepRecords,linked},verify:{files:216,tests:1003,debug:false},parity:{files:29,tests:49},sourceFreezeSHA256:hash(e+'repair-freeze.json'),oldFailedRunRetained:true,loadFailureCause:'UNRESOLVED; original failure not claimed repaired; separately reviewed recovery permits this current complete result'};
+writeFileSync(e+'current-acceptance.json',JSON.stringify(result,null,2)+'\n');console.log(JSON.stringify({...result,browser:{...result.browser,cases:undefined},bdd:{...result.bdd,linked:undefined}},null,2));

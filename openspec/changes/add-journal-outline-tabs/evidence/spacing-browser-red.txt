@@ -1,0 +1,53 @@
+$ node --require ./scripts/windows-user-info-shim.cjs ./node_modules/@playwright/test/cli.js test tests/e2e/journal-appearance-sidebar.spec.ts --grep 'journal spacing:' --retries=0
+(!) Your Vite config uses features that are unsupported by `configLoader: 'native'`, which is planned to become the default in a future major version of Vite:
+  - import "./scripts/editor-host" without a file extension (../../vite.config.ts:3:28). Add the file extension
+Set `VITE_CONFIG_NATIVE_IGNORE_WARNING=true` to suppress this warning.
+13:08:23 [vite] (client) Re-optimizing dependencies because vite config has changed
+
+Running 1 test using 1 worker
+
+13:08:24 [vite] (client) [optimizer] scanning dependencies...
+(node:30624) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+(Use `node --trace-warnings ...` to show where the warning was created)
+  x  1 tests\e2e\journal-appearance-sidebar.spec.ts:1:55 › journal spacing: one-line siblings start 31px apart at each depth (11.4s)
+
+
+  1) tests\e2e\journal-appearance-sidebar.spec.ts:1:55 › journal spacing: one-line siblings start 31px apart at each depth 
+
+    Error: expect(locator).toHaveCSS(expected) failed
+
+    Locator:  locator('[data-testid=block-row][data-uuid="a1b28c42-b160-4d08-8fe8-7cdb70f2d404"]')
+    Expected: "31px"
+    Received: "37px"
+    Timeout:  5000ms
+
+    Call log:
+      - Expect "toHaveCSS" locator('[data-testid=block-row][data-uuid="a1b28c42-b160-4d08-8fe8-7cdb70f2d404"]') with timeout 5000ms
+      - waiting for locator('[data-testid=block-row][data-uuid="a1b28c42-b160-4d08-8fe8-7cdb70f2d404"]')
+        13 × locator resolved to <div data-depth="0" data-testid="block-row" class="block-row basic-block-row  " data-uuid="a1b28c42-b160-4d08-8fe8-7cdb70f2d404">…</div>
+           - unexpected value "37px"
+
+
+      100 |   for(const group of [root,nested]){
+      101 |    for(const item of group){
+    > 102 |     await expect(item.row).toHaveCSS('height','31px');
+          |                            ^
+      103 |     await expect(start(item)).toHaveCSS('line-height','24px');
+      104 |    }
+      105 |    for(let i=1;i<group.length;i++){
+        at expectLayout (E:\dev\codex\tessera_2\tests\e2e\journal-appearance-sidebar.spec.ts:102:28)
+        at E:\dev\codex\tessera_2\tests\e2e\journal-appearance-sidebar.spec.ts:112:8
+
+    Error Context: test-results\journal-appearance-sidebar-af627-rt-31px-apart-at-each-depth\error-context.md
+
+    attachment #2: trace (application/zip) ─────────────────────────────────────────────────────────
+    test-results\journal-appearance-sidebar-af627-rt-31px-apart-at-each-depth\trace.zip
+    Usage:
+
+        pnpm exec playwright show-trace test-results\journal-appearance-sidebar-af627-rt-31px-apart-at-each-depth\trace.zip
+
+    ────────────────────────────────────────────────────────────────────────────────────────────────
+
+  1 failed
+    tests\e2e\journal-appearance-sidebar.spec.ts:1:55 › journal spacing: one-line siblings start 31px apart at each depth 
+[ELIFECYCLE] Command failed with exit code 1.

@@ -1,0 +1,807 @@
+$ node --require ./scripts/windows-user-info-shim.cjs ./node_modules/@playwright/test/cli.js test tests/e2e/rich-section-insertion.spec.ts --workers=1 --retries=0 --output=test-results/section19-web
+(!) Your Vite config uses features that are unsupported by `configLoader: 'native'`, which is planned to become the default in a future major version of Vite:
+  - import "./scripts/editor-host" without a file extension (../../vite.config.ts:3:28). Add the file extension
+Set `VITE_CONFIG_NATIVE_IGNORE_WARNING=true` to suppress this warning.
+01:23:26 [vite] (client) Re-optimizing dependencies because vite config has changed
+
+Running 15 tests using 1 worker
+
+(node:28360) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+(Use `node --trace-warnings ...` to show where the warning was created)
+  x   1 tests\e2e\rich-section-insertion.spec.ts:1:42 › RES19-01 RES19-02 interior paragraph saves exact fragments and new section (7.5s)
+(node:37852) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+(Use `node --trace-warnings ...` to show where the warning was created)
+  x   2 tests\e2e\rich-section-insertion.spec.ts:1:42 › RES19-01 RES19-02 start saves exact fragments and new section (6.9s)
+(node:59528) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+(Use `node --trace-warnings ...` to show where the warning was created)
+  x   3 tests\e2e\rich-section-insertion.spec.ts:1:42 › RES19-01 RES19-02 end styled heading saves exact fragments and new section (6.9s)
+(node:21072) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+(Use `node --trace-warnings ...` to show where the warning was created)
+  ok  4 tests\e2e\rich-section-insertion.spec.ts:1:42 › RES19-01 RES19-02 empty styled heading saves exact fragments and new section (2.8s)
+  x   5 tests\e2e\rich-section-insertion.spec.ts:1:42 › RES19-01 RES19-02 middle of styled heading at depth3 saves exact fragments and new section (6.5s)
+(node:11000) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+(Use `node --trace-warnings ...` to show where the warning was created)
+  ok  6 tests\e2e\rich-section-insertion.spec.ts:1:42 › RES19-01 RES19-02 between hard breaks saves exact fragments and new section (2.9s)
+  x   7 tests\e2e\rich-section-insertion.spec.ts:1:42 › RES19-01 RES19-02 journal body saves exact fragments and new section (6.6s)
+(node:40768) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+(Use `node --trace-warnings ...` to show where the warning was created)
+  x   8 tests\e2e\rich-section-insertion.spec.ts:1:42 › RES19-01 RES19-02 event field body saves exact fragments and new section (6.9s)
+(node:56132) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+(Use `node --trace-warnings ...` to show where the warning was created)
+  x   9 tests\e2e\rich-section-insertion.spec.ts:1:42 › RES19-03 keyboard menu activation focuses independent title and types without source marks (7.0s)
+(node:51500) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+(Use `node --trace-warnings ...` to show where the warning was created)
+  ok 10 tests\e2e\rich-section-insertion.spec.ts:1:42 › RES19-05 title and a selected range stay unavailable without changes (3.0s)
+  x  11 tests\e2e\rich-section-insertion.spec.ts:1:42 › RES19-04 one semantic commit, reload and shared undo preserve block identity and graph descendants (6.8s)
+(node:10520) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+(Use `node --trace-warnings ...` to show where the warning was created)
+01:24:49 [vite] (client) [Unhandled error] TypeError: Cannot read properties of undefined (reading 'some')
+ > renderBlock src/rich-readonly-view.tsx:170:193
+    168 |      return (
+    169 |        <details key={key} open={node.attrs?.open===true} data-rich-section-read onMouseDown={event=>{if(event.target i...
+    170 |  ...l?fontFlags(summary.attrs):{})} aria-label={summary.content.some(inline=>inline.type==='text'?inline.text.trim().l...
+        |                                                                 ^
+    171 |          {rest.map((part, index) => <div key={`${key}-c${index}`}>{renderBlocks(part.content, `${key}-c${index}`)}</di...
+    172 |        </details>
+ > src/rich-readonly-view.tsx:139:38
+ > renderBlocks src/rich-readonly-view.tsx:139:17
+ > src/rich-readonly-view.tsx:171:66
+ > renderBlock src/rich-readonly-view.tsx:171:14
+ > src/rich-readonly-view.tsx:139:38
+ > renderBlocks src/rich-readonly-view.tsx:139:17
+
+01:24:49 [vite] (client) [console.warn] An error occurred in the <RichReadonlyView> component.
+
+Consider adding an error boundary to your tree to customize error handling behavior.
+Visit https://react.dev/link/error-boundaries to learn more about error boundaries.
+
+  x  12 tests\e2e\rich-section-insertion.spec.ts:1:42 › RES19-05 rejected save retains full nested draft and explicit retry saves it (8.0s)
+(node:43024) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+(Use `node --trace-warnings ...` to show where the warning was created)
+  x  13 tests\e2e\rich-section-insertion.spec.ts:1:42 › RES19-05 stale creation retains draft without overwriting foreign content (9.4s)
+(node:9016) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+(Use `node --trace-warnings ...` to show where the warning was created)
+  ok 14 tests\e2e\rich-section-insertion.spec.ts:1:42 › RES19-06 newly created title visits empty rows with stable native caret (4.7s)
+  ok 15 tests\e2e\rich-section-insertion.spec.ts:1:42 › RES19-06 newly created body visits empty rows with stable native caret (4.0s)
+
+
+  1) tests\e2e\rich-section-insertion.spec.ts:1:42 › RES19-01 RES19-02 interior paragraph saves exact fragments and new section 
+
+    Error: expect(received).toEqual(expected) // deep equality
+
+    - Expected  - 6
+    + Received  + 6
+
+    @@ -35,17 +35,17 @@
+                    },
+                    "content": Array [
+                      Object {
+                        "marks": Array [
+                          Object {
+    -                       "type": "bold",
+    -                     },
+    -                     Object {
+                            "attrs": Object {
+                              "href": "https://example.test/split",
+                            },
+                            "type": "link",
+    +                     },
+    +                     Object {
+    +                       "type": "bold",
+                          },
+                        ],
+                        "text": "Alpha",
+                        "type": "text",
+                      },
+    @@ -79,18 +79,18 @@
+                      },
+                    },
+                    "content": Array [
+                      Object {
+                        "marks": Array [
+    -                     Object {
+    -                       "type": "bold",
+    -                     },
+                          Object {
+                            "attrs": Object {
+                              "href": "https://example.test/split",
+                            },
+                            "type": "link",
+    +                     },
+    +                     Object {
+    +                       "type": "bold",
+                          },
+                        ],
+                        "text": "Beta",
+                        "type": "text",
+                      },
+
+    Call Log:
+    - Timeout 5000ms exceeded while waiting on the predicate
+
+       at ..\support\rich-section-insertion.ts:40
+
+      38 | export const savedCreation=async(f:CreationFixture)=>(await f.d.snapshot()).blocks.find(b=>b.uuid===f.id)!.document;
+      39 | export const creationContentSet=(v:unknown):v is {command:{kind:'block.content.set';document?:unknown}}=>!!v&&typeof v==='object'&&'command'in v&&!!v.command&&typeof v.command==='object'&&Reflect.get(v.command,'kind')==='block.content.set';
+    > 40 | export async function commitCreation(f:CreationFixture,title='',options=f.options){await f.editor.press('Control+Enter');await expect.poll(()=>savedCreation(f)).toEqual(creationDocument(options,true,title));await awaitSaved(f.page);}
+         |                                                                                                                                                                  ^
+      41 | export async function rejectCreationThenRetry(f:CreationFixture){
+      42 |  const {page}=f,before=await f.d.snapshot();let reject=true;
+      43 |  await page.route('**/local/editor',async route=>{
+        at commitCreation (E:\dev\codex\tessera_2\tests\support\rich-section-insertion.ts:40:162)
+        at E:\dev\codex\tessera_2\tests\e2e\rich-section-insertion.spec.ts:3:253
+
+    Error Context: test-results\section19-web\rich-section-insertion-RES-3b53b-t-fragments-and-new-section\error-context.md
+
+    attachment #2: trace (application/zip) ─────────────────────────────────────────────────────────
+    test-results\section19-web\rich-section-insertion-RES-3b53b-t-fragments-and-new-section\trace.zip
+    Usage:
+
+        pnpm exec playwright show-trace test-results\section19-web\rich-section-insertion-RES-3b53b-t-fragments-and-new-section\trace.zip
+
+    ────────────────────────────────────────────────────────────────────────────────────────────────
+
+  2) tests\e2e\rich-section-insertion.spec.ts:1:42 › RES19-01 RES19-02 start saves exact fragments and new section 
+
+    Error: expect(received).toEqual(expected) // deep equality
+
+    - Expected  - 3
+    + Received  + 3
+
+    @@ -53,17 +53,17 @@
+                    },
+                    "content": Array [
+                      Object {
+                        "marks": Array [
+                          Object {
+    -                       "type": "bold",
+    -                     },
+    -                     Object {
+                            "attrs": Object {
+                              "href": "https://example.test/split",
+                            },
+                            "type": "link",
+    +                     },
+    +                     Object {
+    +                       "type": "bold",
+                          },
+                        ],
+                        "text": "AlphaBeta",
+                        "type": "text",
+                      },
+
+    Call Log:
+    - Timeout 5000ms exceeded while waiting on the predicate
+
+       at ..\support\rich-section-insertion.ts:40
+
+      38 | export const savedCreation=async(f:CreationFixture)=>(await f.d.snapshot()).blocks.find(b=>b.uuid===f.id)!.document;
+      39 | export const creationContentSet=(v:unknown):v is {command:{kind:'block.content.set';document?:unknown}}=>!!v&&typeof v==='object'&&'command'in v&&!!v.command&&typeof v.command==='object'&&Reflect.get(v.command,'kind')==='block.content.set';
+    > 40 | export async function commitCreation(f:CreationFixture,title='',options=f.options){await f.editor.press('Control+Enter');await expect.poll(()=>savedCreation(f)).toEqual(creationDocument(options,true,title));await awaitSaved(f.page);}
+         |                                                                                                                                                                  ^
+      41 | export async function rejectCreationThenRetry(f:CreationFixture){
+      42 |  const {page}=f,before=await f.d.snapshot();let reject=true;
+      43 |  await page.route('**/local/editor',async route=>{
+        at commitCreation (E:\dev\codex\tessera_2\tests\support\rich-section-insertion.ts:40:162)
+        at E:\dev\codex\tessera_2\tests\e2e\rich-section-insertion.spec.ts:3:253
+
+    Error Context: test-results\section19-web\rich-section-insertion-RES-62b75-t-fragments-and-new-section\error-context.md
+
+    attachment #2: trace (application/zip) ─────────────────────────────────────────────────────────
+    test-results\section19-web\rich-section-insertion-RES-62b75-t-fragments-and-new-section\trace.zip
+    Usage:
+
+        pnpm exec playwright show-trace test-results\section19-web\rich-section-insertion-RES-62b75-t-fragments-and-new-section\trace.zip
+
+    ────────────────────────────────────────────────────────────────────────────────────────────────
+
+  3) tests\e2e\rich-section-insertion.spec.ts:1:42 › RES19-01 RES19-02 end styled heading saves exact fragments and new section 
+
+    Error: expect(received).toEqual(expected) // deep equality
+
+    - Expected  - 3
+    + Received  + 3
+
+    @@ -36,17 +36,17 @@
+                    },
+                    "content": Array [
+                      Object {
+                        "marks": Array [
+                          Object {
+    -                       "type": "bold",
+    -                     },
+    -                     Object {
+                            "attrs": Object {
+                              "href": "https://example.test/split",
+                            },
+                            "type": "link",
+    +                     },
+    +                     Object {
+    +                       "type": "bold",
+                          },
+                        ],
+                        "text": "AlphaBeta",
+                        "type": "text",
+                      },
+
+    Call Log:
+    - Timeout 5000ms exceeded while waiting on the predicate
+
+       at ..\support\rich-section-insertion.ts:40
+
+      38 | export const savedCreation=async(f:CreationFixture)=>(await f.d.snapshot()).blocks.find(b=>b.uuid===f.id)!.document;
+      39 | export const creationContentSet=(v:unknown):v is {command:{kind:'block.content.set';document?:unknown}}=>!!v&&typeof v==='object'&&'command'in v&&!!v.command&&typeof v.command==='object'&&Reflect.get(v.command,'kind')==='block.content.set';
+    > 40 | export async function commitCreation(f:CreationFixture,title='',options=f.options){await f.editor.press('Control+Enter');await expect.poll(()=>savedCreation(f)).toEqual(creationDocument(options,true,title));await awaitSaved(f.page);}
+         |                                                                                                                                                                  ^
+      41 | export async function rejectCreationThenRetry(f:CreationFixture){
+      42 |  const {page}=f,before=await f.d.snapshot();let reject=true;
+      43 |  await page.route('**/local/editor',async route=>{
+        at commitCreation (E:\dev\codex\tessera_2\tests\support\rich-section-insertion.ts:40:162)
+        at E:\dev\codex\tessera_2\tests\e2e\rich-section-insertion.spec.ts:3:253
+
+    Error Context: test-results\section19-web\rich-section-insertion-RES-d84e6-t-fragments-and-new-section\error-context.md
+
+    attachment #2: trace (application/zip) ─────────────────────────────────────────────────────────
+    test-results\section19-web\rich-section-insertion-RES-d84e6-t-fragments-and-new-section\trace.zip
+    Usage:
+
+        pnpm exec playwright show-trace test-results\section19-web\rich-section-insertion-RES-d84e6-t-fragments-and-new-section\trace.zip
+
+    ────────────────────────────────────────────────────────────────────────────────────────────────
+
+  4) tests\e2e\rich-section-insertion.spec.ts:1:42 › RES19-01 RES19-02 middle of styled heading at depth3 saves exact fragments and new section 
+
+    Error: expect(received).toEqual(expected) // deep equality
+
+    - Expected  - 6
+    + Received  + 6
+
+    @@ -86,17 +86,17 @@
+                                    },
+                                    "content": Array [
+                                      Object {
+                                        "marks": Array [
+                                          Object {
+    -                                       "type": "bold",
+    -                                     },
+    -                                     Object {
+                                            "attrs": Object {
+                                              "href": "https://example.test/split",
+                                            },
+                                            "type": "link",
+    +                                     },
+    +                                     Object {
+    +                                       "type": "bold",
+                                          },
+                                        ],
+                                        "text": "Alpha",
+                                        "type": "text",
+                                      },
+    @@ -131,18 +131,18 @@
+                                      },
+                                    },
+                                    "content": Array [
+                                      Object {
+                                        "marks": Array [
+    -                                     Object {
+    -                                       "type": "bold",
+    -                                     },
+                                          Object {
+                                            "attrs": Object {
+                                              "href": "https://example.test/split",
+                                            },
+                                            "type": "link",
+    +                                     },
+    +                                     Object {
+    +                                       "type": "bold",
+                                          },
+                                        ],
+                                        "text": "Beta",
+                                        "type": "text",
+                                      },
+
+    Call Log:
+    - Timeout 5000ms exceeded while waiting on the predicate
+
+       at ..\support\rich-section-insertion.ts:40
+
+      38 | export const savedCreation=async(f:CreationFixture)=>(await f.d.snapshot()).blocks.find(b=>b.uuid===f.id)!.document;
+      39 | export const creationContentSet=(v:unknown):v is {command:{kind:'block.content.set';document?:unknown}}=>!!v&&typeof v==='object'&&'command'in v&&!!v.command&&typeof v.command==='object'&&Reflect.get(v.command,'kind')==='block.content.set';
+    > 40 | export async function commitCreation(f:CreationFixture,title='',options=f.options){await f.editor.press('Control+Enter');await expect.poll(()=>savedCreation(f)).toEqual(creationDocument(options,true,title));await awaitSaved(f.page);}
+         |                                                                                                                                                                  ^
+      41 | export async function rejectCreationThenRetry(f:CreationFixture){
+      42 |  const {page}=f,before=await f.d.snapshot();let reject=true;
+      43 |  await page.route('**/local/editor',async route=>{
+        at commitCreation (E:\dev\codex\tessera_2\tests\support\rich-section-insertion.ts:40:162)
+        at E:\dev\codex\tessera_2\tests\e2e\rich-section-insertion.spec.ts:3:253
+
+    Error Context: test-results\section19-web\rich-section-insertion-RES-46cc1-t-fragments-and-new-section\error-context.md
+
+    attachment #2: trace (application/zip) ─────────────────────────────────────────────────────────
+    test-results\section19-web\rich-section-insertion-RES-46cc1-t-fragments-and-new-section\trace.zip
+    Usage:
+
+        pnpm exec playwright show-trace test-results\section19-web\rich-section-insertion-RES-46cc1-t-fragments-and-new-section\trace.zip
+
+    ────────────────────────────────────────────────────────────────────────────────────────────────
+
+  5) tests\e2e\rich-section-insertion.spec.ts:1:42 › RES19-01 RES19-02 journal body saves exact fragments and new section 
+
+    Error: expect(received).toEqual(expected) // deep equality
+
+    - Expected  - 6
+    + Received  + 6
+
+    @@ -35,17 +35,17 @@
+                    },
+                    "content": Array [
+                      Object {
+                        "marks": Array [
+                          Object {
+    -                       "type": "bold",
+    -                     },
+    -                     Object {
+                            "attrs": Object {
+                              "href": "https://example.test/split",
+                            },
+                            "type": "link",
+    +                     },
+    +                     Object {
+    +                       "type": "bold",
+                          },
+                        ],
+                        "text": "Alpha",
+                        "type": "text",
+                      },
+    @@ -79,18 +79,18 @@
+                      },
+                    },
+                    "content": Array [
+                      Object {
+                        "marks": Array [
+    -                     Object {
+    -                       "type": "bold",
+    -                     },
+                          Object {
+                            "attrs": Object {
+                              "href": "https://example.test/split",
+                            },
+                            "type": "link",
+    +                     },
+    +                     Object {
+    +                       "type": "bold",
+                          },
+                        ],
+                        "text": "Beta",
+                        "type": "text",
+                      },
+
+    Call Log:
+    - Timeout 5000ms exceeded while waiting on the predicate
+
+       at ..\support\rich-section-insertion.ts:40
+
+      38 | export const savedCreation=async(f:CreationFixture)=>(await f.d.snapshot()).blocks.find(b=>b.uuid===f.id)!.document;
+      39 | export const creationContentSet=(v:unknown):v is {command:{kind:'block.content.set';document?:unknown}}=>!!v&&typeof v==='object'&&'command'in v&&!!v.command&&typeof v.command==='object'&&Reflect.get(v.command,'kind')==='block.content.set';
+    > 40 | export async function commitCreation(f:CreationFixture,title='',options=f.options){await f.editor.press('Control+Enter');await expect.poll(()=>savedCreation(f)).toEqual(creationDocument(options,true,title));await awaitSaved(f.page);}
+         |                                                                                                                                                                  ^
+      41 | export async function rejectCreationThenRetry(f:CreationFixture){
+      42 |  const {page}=f,before=await f.d.snapshot();let reject=true;
+      43 |  await page.route('**/local/editor',async route=>{
+        at commitCreation (E:\dev\codex\tessera_2\tests\support\rich-section-insertion.ts:40:162)
+        at E:\dev\codex\tessera_2\tests\e2e\rich-section-insertion.spec.ts:3:253
+
+    Error Context: test-results\section19-web\rich-section-insertion-RES-12322-t-fragments-and-new-section\error-context.md
+
+    attachment #2: trace (application/zip) ─────────────────────────────────────────────────────────
+    test-results\section19-web\rich-section-insertion-RES-12322-t-fragments-and-new-section\trace.zip
+    Usage:
+
+        pnpm exec playwright show-trace test-results\section19-web\rich-section-insertion-RES-12322-t-fragments-and-new-section\trace.zip
+
+    ────────────────────────────────────────────────────────────────────────────────────────────────
+
+  6) tests\e2e\rich-section-insertion.spec.ts:1:42 › RES19-01 RES19-02 event field body saves exact fragments and new section 
+
+    Error: expect(received).toEqual(expected) // deep equality
+
+    - Expected  - 6
+    + Received  + 6
+
+    @@ -60,17 +60,17 @@
+                            },
+                            "content": Array [
+                              Object {
+                                "marks": Array [
+                                  Object {
+    -                               "type": "bold",
+    -                             },
+    -                             Object {
+                                    "attrs": Object {
+                                      "href": "https://example.test/split",
+                                    },
+                                    "type": "link",
+    +                             },
+    +                             Object {
+    +                               "type": "bold",
+                                  },
+                                ],
+                                "text": "Alpha",
+                                "type": "text",
+                              },
+    @@ -104,18 +104,18 @@
+                              },
+                            },
+                            "content": Array [
+                              Object {
+                                "marks": Array [
+    -                             Object {
+    -                               "type": "bold",
+    -                             },
+                                  Object {
+                                    "attrs": Object {
+                                      "href": "https://example.test/split",
+                                    },
+                                    "type": "link",
+    +                             },
+    +                             Object {
+    +                               "type": "bold",
+                                  },
+                                ],
+                                "text": "Beta",
+                                "type": "text",
+                              },
+
+    Call Log:
+    - Timeout 5000ms exceeded while waiting on the predicate
+
+       at ..\support\rich-section-insertion.ts:40
+
+      38 | export const savedCreation=async(f:CreationFixture)=>(await f.d.snapshot()).blocks.find(b=>b.uuid===f.id)!.document;
+      39 | export const creationContentSet=(v:unknown):v is {command:{kind:'block.content.set';document?:unknown}}=>!!v&&typeof v==='object'&&'command'in v&&!!v.command&&typeof v.command==='object'&&Reflect.get(v.command,'kind')==='block.content.set';
+    > 40 | export async function commitCreation(f:CreationFixture,title='',options=f.options){await f.editor.press('Control+Enter');await expect.poll(()=>savedCreation(f)).toEqual(creationDocument(options,true,title));await awaitSaved(f.page);}
+         |                                                                                                                                                                  ^
+      41 | export async function rejectCreationThenRetry(f:CreationFixture){
+      42 |  const {page}=f,before=await f.d.snapshot();let reject=true;
+      43 |  await page.route('**/local/editor',async route=>{
+        at commitCreation (E:\dev\codex\tessera_2\tests\support\rich-section-insertion.ts:40:162)
+        at E:\dev\codex\tessera_2\tests\e2e\rich-section-insertion.spec.ts:3:253
+
+    Error Context: test-results\section19-web\rich-section-insertion-RES-21a14-t-fragments-and-new-section\error-context.md
+
+    attachment #2: trace (application/zip) ─────────────────────────────────────────────────────────
+    test-results\section19-web\rich-section-insertion-RES-21a14-t-fragments-and-new-section\trace.zip
+    Usage:
+
+        pnpm exec playwright show-trace test-results\section19-web\rich-section-insertion-RES-21a14-t-fragments-and-new-section\trace.zip
+
+    ────────────────────────────────────────────────────────────────────────────────────────────────
+
+  7) tests\e2e\rich-section-insertion.spec.ts:1:42 › RES19-03 keyboard menu activation focuses independent title and types without source marks 
+
+    Error: expect(received).toEqual(expected) // deep equality
+
+    - Expected  - 6
+    + Received  + 6
+
+    @@ -61,17 +61,17 @@
+                            },
+                            "content": Array [
+                              Object {
+                                "marks": Array [
+                                  Object {
+    -                               "type": "bold",
+    -                             },
+    -                             Object {
+                                    "attrs": Object {
+                                      "href": "https://example.test/split",
+                                    },
+                                    "type": "link",
+    +                             },
+    +                             Object {
+    +                               "type": "bold",
+                                  },
+                                ],
+                                "text": "Alpha",
+                                "type": "text",
+                              },
+    @@ -111,18 +111,18 @@
+                              },
+                            },
+                            "content": Array [
+                              Object {
+                                "marks": Array [
+    -                             Object {
+    -                               "type": "bold",
+    -                             },
+                                  Object {
+                                    "attrs": Object {
+                                      "href": "https://example.test/split",
+                                    },
+                                    "type": "link",
+    +                             },
+    +                             Object {
+    +                               "type": "bold",
+                                  },
+                                ],
+                                "text": "Beta",
+                                "type": "text",
+                              },
+
+    Call Log:
+    - Timeout 5000ms exceeded while waiting on the predicate
+
+       at ..\support\rich-section-insertion.ts:40
+
+      38 | export const savedCreation=async(f:CreationFixture)=>(await f.d.snapshot()).blocks.find(b=>b.uuid===f.id)!.document;
+      39 | export const creationContentSet=(v:unknown):v is {command:{kind:'block.content.set';document?:unknown}}=>!!v&&typeof v==='object'&&'command'in v&&!!v.command&&typeof v.command==='object'&&Reflect.get(v.command,'kind')==='block.content.set';
+    > 40 | export async function commitCreation(f:CreationFixture,title='',options=f.options){await f.editor.press('Control+Enter');await expect.poll(()=>savedCreation(f)).toEqual(creationDocument(options,true,title));await awaitSaved(f.page);}
+         |                                                                                                                                                                  ^
+      41 | export async function rejectCreationThenRetry(f:CreationFixture){
+      42 |  const {page}=f,before=await f.d.snapshot();let reject=true;
+      43 |  await page.route('**/local/editor',async route=>{
+        at commitCreation (E:\dev\codex\tessera_2\tests\support\rich-section-insertion.ts:40:162)
+        at E:\dev\codex\tessera_2\tests\e2e\rich-section-insertion.spec.ts:4:365
+
+    Error Context: test-results\section19-web\rich-section-insertion-RES-1f40c--types-without-source-marks\error-context.md
+
+    attachment #2: trace (application/zip) ─────────────────────────────────────────────────────────
+    test-results\section19-web\rich-section-insertion-RES-1f40c--types-without-source-marks\trace.zip
+    Usage:
+
+        pnpm exec playwright show-trace test-results\section19-web\rich-section-insertion-RES-1f40c--types-without-source-marks\trace.zip
+
+    ────────────────────────────────────────────────────────────────────────────────────────────────
+
+  8) tests\e2e\rich-section-insertion.spec.ts:1:42 › RES19-04 one semantic commit, reload and shared undo preserve block identity and graph descendants 
+
+    Error: expect(received).toEqual(expected) // deep equality
+
+    - Expected  - 6
+    + Received  + 6
+
+    @@ -86,17 +86,17 @@
+                                    },
+                                    "content": Array [
+                                      Object {
+                                        "marks": Array [
+                                          Object {
+    -                                       "type": "bold",
+    -                                     },
+    -                                     Object {
+                                            "attrs": Object {
+                                              "href": "https://example.test/split",
+                                            },
+                                            "type": "link",
+    +                                     },
+    +                                     Object {
+    +                                       "type": "bold",
+                                          },
+                                        ],
+                                        "text": "Alpha",
+                                        "type": "text",
+                                      },
+    @@ -131,18 +131,18 @@
+                                      },
+                                    },
+                                    "content": Array [
+                                      Object {
+                                        "marks": Array [
+    -                                     Object {
+    -                                       "type": "bold",
+    -                                     },
+                                          Object {
+                                            "attrs": Object {
+                                              "href": "https://example.test/split",
+                                            },
+                                            "type": "link",
+    +                                     },
+    +                                     Object {
+    +                                       "type": "bold",
+                                          },
+                                        ],
+                                        "text": "Beta",
+                                        "type": "text",
+                                      },
+
+    Call Log:
+    - Timeout 5000ms exceeded while waiting on the predicate
+
+       at ..\support\rich-section-insertion.ts:40
+
+      38 | export const savedCreation=async(f:CreationFixture)=>(await f.d.snapshot()).blocks.find(b=>b.uuid===f.id)!.document;
+      39 | export const creationContentSet=(v:unknown):v is {command:{kind:'block.content.set';document?:unknown}}=>!!v&&typeof v==='object'&&'command'in v&&!!v.command&&typeof v.command==='object'&&Reflect.get(v.command,'kind')==='block.content.set';
+    > 40 | export async function commitCreation(f:CreationFixture,title='',options=f.options){await f.editor.press('Control+Enter');await expect.poll(()=>savedCreation(f)).toEqual(creationDocument(options,true,title));await awaitSaved(f.page);}
+         |                                                                                                                                                                  ^
+      41 | export async function rejectCreationThenRetry(f:CreationFixture){
+      42 |  const {page}=f,before=await f.d.snapshot();let reject=true;
+      43 |  await page.route('**/local/editor',async route=>{
+        at commitCreation (E:\dev\codex\tessera_2\tests\support\rich-section-insertion.ts:40:162)
+        at E:\dev\codex\tessera_2\tests\e2e\rich-section-insertion.spec.ts:6:567
+
+    Error Context: test-results\section19-web\rich-section-insertion-RES-5216b-ntity-and-graph-descendants\error-context.md
+
+    attachment #2: trace (application/zip) ─────────────────────────────────────────────────────────
+    test-results\section19-web\rich-section-insertion-RES-5216b-ntity-and-graph-descendants\trace.zip
+    Usage:
+
+        pnpm exec playwright show-trace test-results\section19-web\rich-section-insertion-RES-5216b-ntity-and-graph-descendants\trace.zip
+
+    ────────────────────────────────────────────────────────────────────────────────────────────────
+
+  9) tests\e2e\rich-section-insertion.spec.ts:1:42 › RES19-05 rejected save retains full nested draft and explicit retry saves it 
+
+    Error: expect(received).toEqual(expected) // deep equality
+
+    - Expected  - 6
+    + Received  + 6
+
+    @@ -60,17 +60,17 @@
+                            },
+                            "content": Array [
+                              Object {
+                                "marks": Array [
+                                  Object {
+    -                               "type": "bold",
+    -                             },
+    -                             Object {
+                                    "attrs": Object {
+                                      "href": "https://example.test/split",
+                                    },
+                                    "type": "link",
+    +                             },
+    +                             Object {
+    +                               "type": "bold",
+                                  },
+                                ],
+                                "text": "Alpha",
+                                "type": "text",
+                              },
+    @@ -104,18 +104,18 @@
+                              },
+                            },
+                            "content": Array [
+                              Object {
+                                "marks": Array [
+    -                             Object {
+    -                               "type": "bold",
+    -                             },
+                                  Object {
+                                    "attrs": Object {
+                                      "href": "https://example.test/split",
+                                    },
+                                    "type": "link",
+    +                             },
+    +                             Object {
+    +                               "type": "bold",
+                                  },
+                                ],
+                                "text": "Beta",
+                                "type": "text",
+                              },
+
+    Call Log:
+    - Timeout 5000ms exceeded while waiting on the predicate
+
+       at ..\support\rich-section-insertion.ts:52
+
+      50 |  expect(await f.d.snapshot()).toEqual(before);await expect(f.sections).toHaveCount((f.options.depth??1)+1);
+      51 |  reject=false;await page.getByRole('button',{name:/Повторить/}).first().click();
+    > 52 |  await expect.poll(()=>savedCreation(f)).toEqual(creationDocument(f.options,true));await awaitSaved(page);
+         |                                          ^
+      53 | }
+      54 | export async function assertStaleCreation(f:CreationFixture){
+      55 |  const {page}=f,hold=await holdRequest(page,creationContentSet);
+        at rejectCreationThenRetry (E:\dev\codex\tessera_2\tests\support\rich-section-insertion.ts:52:42)
+        at E:\dev\codex\tessera_2\tests\e2e\rich-section-insertion.spec.ts:7:101
+
+    Error Context: test-results\section19-web\rich-section-insertion-RES-2941c-and-explicit-retry-saves-it\error-context.md
+
+    attachment #2: trace (application/zip) ─────────────────────────────────────────────────────────
+    test-results\section19-web\rich-section-insertion-RES-2941c-and-explicit-retry-saves-it\trace.zip
+    Usage:
+
+        pnpm exec playwright show-trace test-results\section19-web\rich-section-insertion-RES-2941c-and-explicit-retry-saves-it\trace.zip
+
+    ────────────────────────────────────────────────────────────────────────────────────────────────
+
+  10) tests\e2e\rich-section-insertion.spec.ts:1:42 › RES19-05 stale creation retains draft without overwriting foreign content 
+
+    Error: expect(received).toEqual(expected) // deep equality
+
+    - Expected  - 7
+    + Received  + 6
+
+    @@ -60,17 +60,17 @@
+                            },
+                            "content": Array [
+                              Object {
+                                "marks": Array [
+                                  Object {
+    -                               "type": "bold",
+    -                             },
+    -                             Object {
+                                    "attrs": Object {
+                                      "href": "https://example.test/split",
+                                    },
+                                    "type": "link",
+    +                             },
+    +                             Object {
+    +                               "type": "bold",
+                                  },
+                                ],
+                                "text": "Alpha",
+                                "type": "text",
+                              },
+    @@ -89,11 +89,10 @@
+                                "type": "detailsSummary",
+                              },
+                              Object {
+                                "content": Array [
+                                  Object {
+    -                               "content": Array [],
+                                    "type": "paragraph",
+                                  },
+                                ],
+                                "type": "detailsContent",
+                              },
+    @@ -110,17 +109,17 @@
+                            },
+                            "content": Array [
+                              Object {
+                                "marks": Array [
+                                  Object {
+    -                               "type": "bold",
+    -                             },
+    -                             Object {
+                                    "attrs": Object {
+                                      "href": "https://example.test/split",
+                                    },
+                                    "type": "link",
+    +                             },
+    +                             Object {
+    +                               "type": "bold",
+                                  },
+                                ],
+                                "text": "Beta",
+                                "type": "text",
+                              },
+
+    Call Log:
+    - Timeout 5000ms exceeded while waiting on the predicate
+
+       at ..\support\rich-section-insertion.ts:73
+
+      71 |   });
+      72 |   await creationCaret(createdTitle(f),0);await page.keyboard.insertText('Retained');await expect(createdTitle(f)).toHaveText('Retained');
+    > 73 |   await expect.poll(()=>edited).toEqual(creationDocument(f.options,true,'Retained'));
+         |                                 ^
+      74 |   expect(await f.d.snapshot()).toEqual(foreign);
+      75 |  }finally{await hold.dispose();}
+      76 | }
+        at assertStaleCreation (E:\dev\codex\tessera_2\tests\support\rich-section-insertion.ts:73:33)
+        at E:\dev\codex\tessera_2\tests\e2e\rich-section-insertion.spec.ts:8:98
+
+    Error Context: test-results\section19-web\rich-section-insertion-RES-ecffb-overwriting-foreign-content\error-context.md
+
+    attachment #2: trace (application/zip) ─────────────────────────────────────────────────────────
+    test-results\section19-web\rich-section-insertion-RES-ecffb-overwriting-foreign-content\trace.zip
+    Usage:
+
+        pnpm exec playwright show-trace test-results\section19-web\rich-section-insertion-RES-ecffb-overwriting-foreign-content\trace.zip
+
+    ────────────────────────────────────────────────────────────────────────────────────────────────
+
+  10 failed
+    tests\e2e\rich-section-insertion.spec.ts:1:42 › RES19-01 RES19-02 interior paragraph saves exact fragments and new section 
+    tests\e2e\rich-section-insertion.spec.ts:1:42 › RES19-01 RES19-02 start saves exact fragments and new section 
+    tests\e2e\rich-section-insertion.spec.ts:1:42 › RES19-01 RES19-02 end styled heading saves exact fragments and new section 
+    tests\e2e\rich-section-insertion.spec.ts:1:42 › RES19-01 RES19-02 middle of styled heading at depth3 saves exact fragments and new section 
+    tests\e2e\rich-section-insertion.spec.ts:1:42 › RES19-01 RES19-02 journal body saves exact fragments and new section 
+    tests\e2e\rich-section-insertion.spec.ts:1:42 › RES19-01 RES19-02 event field body saves exact fragments and new section 
+    tests\e2e\rich-section-insertion.spec.ts:1:42 › RES19-03 keyboard menu activation focuses independent title and types without source marks 
+    tests\e2e\rich-section-insertion.spec.ts:1:42 › RES19-04 one semantic commit, reload and shared undo preserve block identity and graph descendants 
+    tests\e2e\rich-section-insertion.spec.ts:1:42 › RES19-05 rejected save retains full nested draft and explicit retry saves it 
+    tests\e2e\rich-section-insertion.spec.ts:1:42 › RES19-05 stale creation retains draft without overwriting foreign content 
+  5 passed (1.8m)
+[ELIFECYCLE] Command failed with exit code 1.

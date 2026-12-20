@@ -1,0 +1,61 @@
+(!) Your Vite config uses features that are unsupported by `configLoader: 'native'`, which is planned to become the default in a future major version of Vite:
+  - import "./scripts/editor-host" without a file extension (../../vite.config.ts:3:28). Add the file extension
+Set `VITE_CONFIG_NATIVE_IGNORE_WARNING=true` to suppress this warning.
+
+Running 20 tests using 1 worker
+
+(node:35672) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+(Use `node --trace-warnings ...` to show where the warning was created)
+  ok  1 tests\e2e\rich-block-table-views.spec.ts:1:57 › RTS210 filters apply to rich data rows locally with accurate counts (4.5s)
+  ok  2 tests\e2e\rich-block-table-views.spec.ts:1:57 › RTS211 zero matches exposes clear filters outside the hidden table data (3.2s)
+  ok  3 tests\e2e\rich-block-table-views.spec.ts:1:57 › RTS212 excessive conditions and oversized input are rejected without changing the view (3.3s)
+  ok  4 tests\e2e\rich-block-table-views.spec.ts:1:57 › RTS213 row and column restore retain the other hidden settings and filters (3.6s)
+  ok  5 tests\e2e\rich-block-table-views.spec.ts:1:57 › RTS214 header bands and the final visible column have explicit unavailable reasons (3.1s)
+  ok  6 tests\e2e\rich-block-table-views.spec.ts:1:57 › RTS215 Show all retains pins while reset view removes them without data loss (3.0s)
+  ok  7 tests\e2e\rich-block-table-views.spec.ts:1:57 › RTS216 accepted local preferences survive browser reload and remain table scoped (3.1s)
+14:19:11 [vite] (client) [console.warn] TextSelection endpoint not pointing into a node with inline content (table)
+  ok  8 tests\e2e\rich-block-table-views.spec.ts:1:57 › RTS217 local sort and saved Undo remap hidden rows without storing a second document (2.9s)
+  ok  9 tests\e2e\rich-block-table-views.spec.ts:1:57 › RTS218 foreign table replacement resets stale hiding and reveals full data (3.4s)
+  ok 10 tests\e2e\rich-block-table-views.spec.ts:1:57 › RTS219 storage corruption and quota errors retain usable memory-only view controls (2.6s)
+  x  11 tests\e2e\rich-block-table-views.spec.ts:1:57 › RTS216 restored applied predicates are inspectable and unrelated view actions preserve a draft filter (9.4s)
+Testing stopped early after 1 maximum allowed failures.
+
+
+  1) tests\e2e\rich-block-table-views.spec.ts:1:57 › RTS216 restored applied predicates are inspectable and unrelated view actions preserve a draft filter 
+
+    Error: expect(locator).toHaveValue(expected) failed
+
+    Locator: locator('[data-table-owner-block="6001ad11-5236-4364-8d19-f400705f4c31"]').filter({ has: locator('[data-table-view-trigger][aria-label="Вид таблицы 1"]').or(getByRole('dialog', { name: /^(Вид|Настройки) таблицы 1$/ })) }).getByLabel('Значение фильтра 1', { exact: true })
+    Expected: "1"
+    Timeout: 5000ms
+    Error: element(s) not found
+
+    Call log:
+      - Expect "toHaveValue" locator('[data-table-owner-block="6001ad11-5236-4364-8d19-f400705f4c31"]').filter({ has: locator('[data-table-view-trigger][aria-label="Вид таблицы 1"]').or(getByRole('dialog', { name: /^(Вид|Настройки) таблицы 1$/ })) }).getByLabel('Значение фильтра 1', { exact: true }) with timeout 5000ms
+      - waiting for locator('[data-table-owner-block="6001ad11-5236-4364-8d19-f400705f4c31"]').filter({ has: locator('[data-table-view-trigger][aria-label="Вид таблицы 1"]').or(getByRole('dialog', { name: /^(Вид|Настройки) таблицы 1$/ })) }).getByLabel('Значение фильтра 1', { exact: true })
+
+
+      128 | test('RTS216 restored applied predicates are inspectable and unrelated view actions preserve a draft filter',async({page})=>{
+      129 |  const{d,id,editor,panel}=await seed(page);await filter(panel,'1');await editor.press('Control+Enter');await awaitSaved(page);await page.reload();const host=page.locator(`[data-testid=block-row][data-uuid="${id}"]`),restored=viewRoot(page,id);await openView(restored,'Фильтры');await expect(restored.getByLabel('Столбец фильтра 1',{exact:true})).toHaveValue('1');await expect(restored.getByLabel('Тип фильтра 1',{exact:true})).toHaveValue('number');await expect(restored.getByLabel('Условие фильтра 1',{exact:true})).toHaveValue('gt');await expect(restored.getByLabel('Значение фильтра 1',{exact:true})).toHaveValue('1');
+    > 130 |  const before=await d.snapshot(),input=restored.getByLabel('Значение фильтра 1',{exact:true});await restored.getByRole('button',{name:'Применить фильтры',exact:true}).click();await expect(host.locator('tr:visible')).toHaveCount(3);expect(await d.snapshot()).toEqual(before);await input.fill('2');await openView(restored,'Закрепление');await restored.getByRole('button',{name:'Закрепить шапку сверху',exact:true}).click();await openView(restored,'Фильтры');await expect(input).toHaveValue('2');await expect(host.locator('tr:visible')).toHaveCount(3);await input.press('Escape');await expect(input).toHaveValue('1');expect(await d.snapshot()).toEqual(before);
+          |                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                      ^
+      131 |  await page.addInitScript(()=>{const original=crypto.subtle.digest.bind(crypto.subtle);let release!:()=>void;const gate=new Promise<void>(done=>{release=done;});(window as unknown as{releaseRichViewDigest:()=>void}).releaseRichViewDigest=release;crypto.subtle.digest=async(algorithm,data)=>{await gate;return original(algorithm,data);};});await page.reload();const pending=viewRoot(page,id);await openView(pending,'Фильтры');const draft=pending.getByLabel('Значение фильтра 1',{exact:true});await draft.fill('unfinished before restore');await page.evaluate(()=>(window as unknown as{releaseRichViewDigest:()=>void}).releaseRichViewDigest());await expect(host.locator('tr:visible')).toHaveCount(3);await expect(draft).toHaveValue('unfinished before restore');await draft.press('Escape');await expect(draft).toHaveValue('1');await expect(pending.getByLabel('Тип фильтра 1',{exact:true})).toHaveValue('number');expect(await d.snapshot()).toEqual(before);
+      132 | });
+      133 |
+        at E:\dev\codex\tessera_2\tests\e2e\rich-block-table-views.spec.ts:130:598
+
+    Error Context: openspec\changes\relocate-rich-table-view-controls\evidence\retained-filter-r3-artifacts\rich-block-table-views-RTS-1d3b1-ons-preserve-a-draft-filter\error-context.md
+
+    attachment #2: trace (application/zip) ─────────────────────────────────────────────────────────
+    openspec\changes\relocate-rich-table-view-controls\evidence\retained-filter-r3-artifacts\rich-block-table-views-RTS-1d3b1-ons-preserve-a-draft-filter\trace.zip
+    Usage:
+
+        pnpm exec playwright show-trace openspec\changes\relocate-rich-table-view-controls\evidence\retained-filter-r3-artifacts\rich-block-table-views-RTS-1d3b1-ons-preserve-a-draft-filter\trace.zip
+
+    ────────────────────────────────────────────────────────────────────────────────────────────────
+
+  1 failed
+    tests\e2e\rich-block-table-views.spec.ts:1:57 › RTS216 restored applied predicates are inspectable and unrelated view actions preserve a draft filter 
+  9 did not run
+  10 passed (45.6s)
+  1 error was not a part of any test, see above for details

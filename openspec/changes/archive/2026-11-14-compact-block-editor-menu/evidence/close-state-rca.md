@@ -1,0 +1,2 @@
+# Immediate close state
+The existing RTY07 BDD scenario uses a fast in-memory transport. It revealed that native hidePopover closes the surface before its queued toggle event updates React aria-expanded. Immediate repeated field entry could therefore read the old expanded flag. Explicit local hide paths now update the view flag in the same event, while native toggle remains the fallback for light dismissal. The shared navigation helper and all old expectations remain unchanged. CEM04 also checks the collapsed flag immediately after field cancellation.

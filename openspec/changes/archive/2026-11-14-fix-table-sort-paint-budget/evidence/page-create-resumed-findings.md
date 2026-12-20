@@ -1,0 +1,24 @@
+# Resumed investigation: measured outcomes and unresolved historical cause
+
+Operator resumed causalpage.create investigation/fix/fullacceptance after E:cleanup confirmation, then instructed continuation without further cleanup questions. Details not pursued further. No causalwaiver inferred.
+
+## New evidence
+
+1. Static runtime review: actualpage.create still traverses ownerloopbackfetch, graphworker and synchronousSQLite. Allthree15s timers compete; errorwinneralone doesnot identify slowboundary. No postcommit listener consumer is registered in actualeditorpath. Queuedread duration can include waitingbehind prioroperation.
+2. LabV1 ran transportcase once, expected15sTimeoutError andsinglecommittedpage, but strictobservationFAIL on auxiliaryworkerswithoutterminalrecords. Stopped beforeothercases/classification. PreserveFAIL.
+3. Freshly reviewedlabV2 scopesobserver to main/graphworkers, unchangedstrictchecker. AllthreequalificationsPASS. Both workerpostcommit andCOMMIT-boundary27swaits yield15sabort+~12squeuedread, matching oldexternalsignature. Therefore thatsignatureandEcleanup cannot exclusivelyidentifyoldcause. Syntheticwaitsarenotactualfsyncproof.
+4. OriginaldiagnosticV3 deniedbeforeexecution duecopiedoutputpath potentiallyoverwritingoldV2; nooutputcreated. Corrected/separatelyreviewedV4 completed19/19 originalorderedcases,threefilescollected,same2BDDprior,346completechains/122bracketedsamples. maxpage.create77.1061ms; maxobservedCOMMIT218.8004ms (threadCPU0/0 atcounterresolution,notproofspecificIO); mincommitheadroom4338212864bytes. No15stimeout. No faultinjection/acceptanceclaim.
+5. Furtherfullacceptance explicitlyDENIEDbyfreshreview: repairprerequisiteunmet, originalfull88 still18PASS/1FAIL/69unrun. DraftR4 preservesall309identities/limits/retries0butneverexecuted. Operator«Идивперед»notreadasqualitywaiver.
+6. Separatelyreviewednaturalcapture onexclusivebyteverifiedcopyofretainedrevision57graph completed150sequentialsemanticcreations,0retries,revision57→207,all≤107ms(mean46.5867ms),maxCOMMIT62.3012ms,153completeworkerchains/18nativebracketedsamples. No failure/automaticextension. ThisisAPI-onlyworkloadafterhistoricaloperation,notoriginalbrowserfixtureorhostconditions. Originalgraphsourcehash/frozenpacket/6sourcesverifiedafterward.
+
+## Integrity and scope
+
+Currentwholeinheritedaudit11:39:04.491Z verified53291immutableentries/frozenHEAD/upstream/originalbenchmarks/CEM01/nooutside. Thiswasbeforelaternaturalcapture; subsequenttargetedsource/hashchecksarenarrowercurrentproof,notnewwholebaselineaudit. Allnewwritesareownchangeevidence/testcopies. No productionpage.createpatch, test/assertion/deadline/seed/budget weakening, baseline move, Gitcommit, hostcleanup or durabilitychange performed.
+
+Originalsortrepairand264.4ms/300mssupplementalPASS remain limitedevidence. Requiredfullacceptance,parity/verify/desktop/POST/phasepost/archive remainincomplete/forbidden. Usergoalnotclaimedachieved. CEM01/CEM10historicalcaveatsretainedunchanged.
+
+## Remaining historical source and actual Windows authorization
+
+Normal queryjournal E: reportsretained32MiBUSNjournal (FirstUsn0x356000000,NextUsn0x35806d790 attheinitialquery). BoundedreadattemptsfailedError5AccessDenied; firstwrapperonlysavedgenericerror, secondretainsactualOSmessage. Nojournalmutationperformed. USNrows foroldexactSQLiteandrollbackjournal mayaddfilesystemtimestamps, but cannotbythemselvesproveCOMMITreturn/physicaldurability; rollovermayhave removedneededrecords.
+
+Exact-fileCSVfilterandstandardUACrequesthelperprepared forfreshscope review. Noelevatedreadhasoccurredatthisrecord. ActualWindowsoperatorconsentrequired; neverautoconfirm/bypassoraskforcredentials. If unavailable/declined, historicalcause remainsunresolvedfromavailableevidence. Noadditionalautomaticdiagnostic/acceptancerunispermittedbyconsumedpermissions.

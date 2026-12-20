@@ -1,0 +1,65 @@
+{
+  "gateStatus": "PASS",
+  "reviewType": "HANDOFF",
+  "changeName": "relocate-rich-table-view-controls",
+  "phase": "07",
+  "reviewerContext": "fresh-read-only",
+  "reviewerModel": "GPT-6 Astra (parent-declared selected gpt-6-astra; hidden serving variant unavailable)",
+  "implementationModel": "GPT-6.1 Sol (parent-declared selected gpt-6.1-sol; hidden serving variant unavailable)",
+  "reviewSession": "table_overlay_handoff_r3-2026-11-15",
+  "reviewedArtifacts": {
+    "openspec/changes/relocate-rich-table-view-controls/evidence/handoff-r3-manifest.json": "cbb5e1d7bc8809e64576c85cfa55b0dff6bf65da2fc1c819c84d8af05666d3d3"
+  },
+  "verification": {
+    "manifestFingerprint": "Independently matched.",
+    "snapshotAndOriginalFingerprints": "All 37 manifest inputs independently matched both their current originals and recorded snapshots.",
+    "head": "14bb4077f89d4c43be28e6ad2ed57914a8799fed",
+    "upstreamCommit": "be800f171172c259d4dd942346e4d247a0783738",
+    "implementationScopeCount": 24,
+    "authoritativeScope": "openspec/changes/relocate-rich-table-view-controls/evidence/scope-r2.json",
+    "authoritativeProposedControl": "openspec/changes/relocate-rich-table-view-controls/evidence/proposed-control-r2.md",
+    "inventoryEntries": 70252,
+    "unownedEntries": 70226,
+    "ownershipAccounting": "Independently computed all 70226 unowned inventory entries and confirmed each is listed in proposed-control-r2.md. Manifest scope equals scope-r2.json. Every existing implementation-scope file has a snapshot.",
+    "promotedDependencies": "All four promoted original hashes independently matched the initial inventory and manifest; snapshot/current-original verification also passed.",
+    "limitations": "Did not independently rehash every inherited inventory file. No tests, gates, browser actions, edits or delegation performed. This review establishes handoff eligibility, not implementation correctness or PRE PASS."
+  },
+  "findings": [
+    {
+      "id": "HANDOFF-01",
+      "status": "RESOLVED",
+      "assessment": "The exact scope now includes automatic-save-conflict, rts216-identity-restoration and table-view-coordinate-options regression files, with original snapshots and explicit retained-suite acceptance."
+    },
+    {
+      "id": "HANDOFF-02",
+      "status": "RESOLVED",
+      "assessment": "The renderer extension is explicitly promoted for replacing its two summary-based focus fallback targets. The design bounds this repair to contextual accessible focus while preserving all-hidden navigation, IME and graph semantics. TVP13 and retained RTS223/zero-result checks remain required."
+    },
+    {
+      "id": "HANDOFF-03",
+      "status": "RESOLVED",
+      "assessment": "The handoff repair, task 5.2 and acceptance explicitly permit target-scoped dialog lookup, section navigation and reopening after cell actions. They preserve assertions, causal schedules, identities, fixtures, expectations and budgets. No semantic assertion weakening is authorized."
+    },
+    {
+      "id": "HANDOFF-R3-01",
+      "status": "PRECONDITION_FOR_PRE",
+      "assessment": "Source inspection confirms the existing phase gate uses default execFileSync buffering and returns an empty changed-file list on enumeration errors. With this large inventory, machine gate PASS alone cannot establish scope integrity.",
+      "requiredAction": "Before fresh PRE, record and review an additional fail-closed scope and inherited-byte audit within this change's process evidence. Enumerate committed, staged, worktree and untracked changes with at least 64 MiB buffering or streaming; treat errors or truncation as failure. Verify unowned inherited bytes and reject new paths outside the owned scope. Require this audit before transition gates and final acceptance. The existing gate source is outside the approved implementation scope."
+    }
+  ],
+  "preconditions": [
+    "The preserved first HANDOFF FAIL and original evidence remain immutable historical records; old 20-path proposals are not authoritative.",
+    "Activation may copy the reviewed proposed-control-r2.md into CURRENT_PHASE.md as PLANNING only, preserving the frozen baseline, exact scope and false next-phase/archive flags.",
+    "Inherited paths listed for machine accounting remain read-only; their presence in PROCESS_CONTROL_SCOPE does not authorize modifying them.",
+    "Add the fail-closed scope audit requirement and its evidence before independent PRE; the fresh PRE must fingerprint the resulting planning and active control.",
+    "Freeze the exact retained test inventory before RED and preserve every retained semantic assertion and causal schedule.",
+    "Obtain a separate fresh read-only PRE review and actual phase:pre PASS before production implementation.",
+    "Any further scope expansion or failed required check requires explicit repair and fresh review."
+  ],
+  "activateProposedPlanningControlPermitted": true,
+  "proceedToSeparateIndependentPrePermitted": true,
+  "preImplementationApproved": false,
+  "productionImplementationPermitted": false,
+  "nextPhaseAllowed": false,
+  "archiveAllowed": false
+}

@@ -1,0 +1,110 @@
+{
+  "changeName": "rich-editor-section-01",
+  "phase": "07",
+  "recordedAt": "2026-11-04T22:52:02.502Z",
+  "qualification": "Final actual successful exits after both independent POST defects repaired regression-first. Sources unchanged after acceptance; final desktop assertion also typechecked. No overlapping suite counts summed. Failed reviews, all prior snapshots, scheduling timeout and exclusive rerun preserved.",
+  "baseCommit": "7f9417daae5af705e33eb17386fe169251679c41",
+  "verification": [
+    {
+      "command": "pnpm verify (exclusive final run)",
+      "status": "PASS",
+      "exitCode": 0,
+      "evidence": "openspec/changes/rich-editor-section-01/evidence/verify-shortcut-final.log",
+      "files": 183,
+      "tests": 753
+    },
+    {
+      "command": "pnpm test:bdd --tags @rich-editor-section-01",
+      "status": "PASS",
+      "exitCode": 0,
+      "evidence": "openspec/changes/rich-editor-section-01/evidence/bdd-post-r2-repair.log",
+      "scenarios": 57,
+      "steps": 361
+    },
+    {
+      "command": "pnpm test:e2e sections + article + unchanged menu",
+      "status": "PASS",
+      "exitCode": 0,
+      "evidence": "openspec/changes/rich-editor-section-01/evidence/web-shortcut-final.log",
+      "tests": 72
+    },
+    {
+      "command": "pnpm test:desktop actual shortcuts after isolated restart",
+      "status": "PASS",
+      "exitCode": 0,
+      "evidence": "openspec/changes/rich-editor-section-01/evidence/desktop-shortcut-final.log",
+      "tests": 1
+    },
+    {
+      "command": "pnpm test:parity",
+      "status": "PASS",
+      "exitCode": 0,
+      "evidence": "openspec/changes/rich-editor-section-01/evidence/parity-shortcut-final.log",
+      "files": 23,
+      "tests": 43
+    },
+    {
+      "command": "pnpm typecheck (final desktop assertions)",
+      "status": "PASS",
+      "exitCode": 0,
+      "evidence": "openspec/changes/rich-editor-section-01/evidence/typecheck-shortcut-final.log"
+    },
+    {
+      "command": "pnpm check:phase-gate",
+      "status": "PASS",
+      "exitCode": 0,
+      "evidence": "openspec/changes/rich-editor-section-01/evidence/audit-shortcut-final.log"
+    },
+    {
+      "command": "pnpm exec openspec validate rich-editor-section-01 --strict",
+      "status": "PASS",
+      "exitCode": 0,
+      "evidence": "openspec/changes/rich-editor-section-01/evidence/strict-shortcut-final.log"
+    }
+  ],
+  "sourceFingerprints": {
+    "packages/editor-ui/src/rich-block-editor.tsx": "695afab36beec78b71c4e5f5d23122cabc1f99d6e49f05099af6d722225b97eb",
+    "packages/editor-ui/src/index.ts": "34fc3fe8584ce31d37f5c9ffbd135d53c30911abd7d05632b48652ddfd7ba084",
+    "packages/editor-ui/src/rich-section-extension.ts": "af30805bc3dc15f3912bc35499b1b81f03ac723a6cb1a8a673488cb17f3346a5",
+    "packages/editor-ui/src/rich-section-style.ts": "54d8b52b7a4aecfd77f731f0642fbabcedcf99ecc98c693230ddf4f847091840",
+    "packages/editor-ui/package.json": "c1af7742873b541aeef4cbacff689030213ecb43eb93285b6389160c4d2f7dc0",
+    "packages/domain/src/rich-document.ts": "94d77d8be5935426afb17613ddadf2f4f0b04b72a783e52ec66cae10f2cdc898",
+    "apps/web/src/main.tsx": "fe2c15ab81d7a9ad662828235398c88672d815cd0770ec0ceb4c3f76ff5997ed",
+    "apps/web/src/rich-readonly-view.tsx": "1313b98528f09c0a03e7ed043b83fa6b6cf7e0a7ba20a049638b8e1ea745a3f4",
+    "apps/web/src/style.css": "2a64dbec46e89e8d38b3987dcb8846552ee885d8a6bc80276d6bfcef81cff453",
+    "pnpm-lock.yaml": "8e3f598069aa472ba4ca0349bdf432f893d85bc43e7463fda6729290e2963785",
+    "packages/editor-ui/src/rich-section-extension.test.ts": "bc35bdc02e0f1b3745e918ac00eadf738902560d8ffd1c67f89395ec43f589aa",
+    "packages/editor-ui/src/rich-section-style.test.ts": "365a1f6c8cee096d175ccf2a78218cc4b52574bb3ec83dde78b59d9609e61c5d",
+    "tests/unit/rich-section-style-codec.test.ts": "a4a249f3050f870d0e4f015914e95b530c3583b8ffc2fd594e16cada8b0dae8e",
+    "tests/unit/rich-editor-section-save.test.ts": "31d5fa31e8bd546690ab10452ae4f3242f90735f6c3958d5f0127d13101cbc90",
+    "tests/property/rich-editor-section.test.ts": "c98feb07604c54c3665c4d9f49dc35a39eab11f4808b23d0c87d33269cb8a6fe",
+    "tests/contracts/rich-editor-section.test.ts": "be19a0d059e7f4f4c4fd587e525ead48ceb1ff161fdecc9fa926954eee6ba3cf",
+    "tests/parity/rich-editor-section-invariants.test.ts": "a15b6fd693b06e54628c37bc5fc5a20f7c09c414342c9247e4307e3de0cbd1f9",
+    "tests/fixtures/editor/rich-editor-section-01.json": "d452c64df1cd7ec15f65218a92a425f70987592dea61cc2e1c9ca578d71e7c49",
+    "tests/fixtures/editor/rich-editor-section-caret-ack.json": "bb622602b21dbe5962235dcd5094211befdf82dabd3074fff52b290018abb1e2",
+    "tests/e2e/rich-editor-section.spec.ts": "1f99d06fef42ef4b9b6f028f0f262c7cf3cd03d42eb4f1b626e0c8cc42e7c90e",
+    "tests/desktop/rich-editor-section.spec.ts": "dab3b3dc50b5b406f7432761c912da1d41b62a20d30ffa834db0130673a98c12",
+    "tests/bdd/features/rich-editor-section-01.feature": "6962d382706028d15960f5974ea6951b54dfac01d6ee96d32dff5bfb8da3f860",
+    "tests/bdd/steps/rich-editor-section-01.steps.ts": "b79bdeaacfa142f20b53e987585476519401e8b6291c699da1628e64ff65d756",
+    "tests/fixtures/parity/rich-editor-section/compile-native.ps1": "0f1959143e936a8ad69a294325c70f1040c60aaed59604dc4a83cb2ff12e1d53",
+    "tests/fixtures/parity/rich-editor-section/fixture.json": "15e8c589a2f64ef38a029e1b8cdb55249fcaa7c8f1bf0ae784294e3a83f6bdd2",
+    "tests/fixtures/parity/rich-editor-section/native_oracle.cljs": "010631c4cd284f375d890086632c42e1289cb576da61d211ab827be40c7653cc",
+    "tests/fixtures/parity/rich-editor-section/run-native.mjs": "41a4d62d7ee787aa39c0b2ddcba9048e20bb78ad287b38af2a5884f6bce91726",
+    "tests/fixtures/parity/rich-editor-section/shadow-merge.edn": "4498dad5ea9b2c2df436434e1185ab9cfd5e6f93035953dd0fcf9b03dcee2157"
+  },
+  "implementationTasks": {
+    "complete": 18,
+    "total": 18
+  },
+  "workflowTasks": {
+    "complete": 18,
+    "total": 20,
+    "pending": [
+      "5.2 actual POST/machine gate",
+      "5.3 actual sync/archive"
+    ]
+  },
+  "administrativeClosure": "Only after real gates/actions may tasks/control/verification reports change. All reviewed snapshots and production/test bytes stay immutable through archive relocation.",
+  "priorFailedReview": "openspec/changes/rich-editor-section-01/evidence/post-implementation-gate-r2.json",
+  "repair": "openspec/changes/rich-editor-section-01/evidence/post-repair-r2.md"
+}

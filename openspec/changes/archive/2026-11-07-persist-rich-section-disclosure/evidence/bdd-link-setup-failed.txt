@@ -1,0 +1,16 @@
+$ node --require ./scripts/windows-user-info-shim.cjs --import tsx ./node_modules/@cucumber/cucumber/bin/cucumber.js --config cucumber.mjs --tags @rich-section-disclosure-layout
+20:32:40 [vite] (client) Re-optimizing dependencies because vite config has changed
+
+Failed scenarios:
+  1) RST08 Linked title keeps editing and link activation distinct # tests\bdd\features\rich-section-disclosure-layout.feature:59
+       Given a block with a linked nested Heading 2 title # tests\bdd\steps\rich-section-disclosure-layout.steps.ts:105
+           TypeError: Invalid URL
+               at new URL (node:internal/url:840:25)
+               at disclosureFixture (E:\dev\codex\tessera_2\tests\support\rich-section-disclosure-layout.ts:20:46)
+               at async ParityWorld.<anonymous> (E:\dev\codex\tessera_2\tests\bdd\steps\rich-section-disclosure-layout.steps.ts:107:38)
+
+7 hooks (7 passed)
+13 scenarios (12 passed, 1 failed)
+50 steps (48 passed, 1 skipped, 1 failed)
+0m 20.448s (0m 20.366s executing your code)
+[ELIFECYCLE] Command failed with exit code 1.

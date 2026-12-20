@@ -1,0 +1,7 @@
+# Target bootstrap path failure
+
+The reviewed target-only invocation exited1 before Playwright/test/browser startup: Node's NODE_OPTIONS parser consumed backslashes in the double-quoted Windows --require path, producing E:devcodextessera_2... and MODULE_NOT_FOUND. Preserve diagnostic-target.log/receipt; no diagnostic-target.json or browser data was produced. The CEM01 target has still not executed. This failure is in new owned launcher code, not evidence of the original CEM01 cause.
+
+Create a separate launcher revision that converts only the absolute preload path to forward slashes and uses new target-v2 log/JSON/artifact/receipt names. V2 observer bytes remain unchanged. Before its one target, run an explicit Node bootstrap preflight under the same NODE_OPTIONS; it loads the observer but performs no browser, app or test operation. The preflight must exit0 and identify the loaded observer; otherwise stop. No predecessor rerun/cache cleanup/prewarm/source/timeout/assertion changes. Obtain fresh specific read-only approval before either launcher execution. The old predecessor failure remains unwaived. This is not repair/PRE/POST/acceptance evidence.
+
+The preflight is an owned CJS file instead of an inline shell code string. It verifies require.cache plus the actual browser-launch and HTTP hooks, and explicitly reports browserExecuted:false. Only after that successful bootstrap may the one original target run.

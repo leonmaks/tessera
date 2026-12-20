@@ -1,0 +1,228 @@
+$ node --require ./scripts/windows-user-info-shim.cjs ./node_modules/@playwright/test/cli.js test tests/e2e/rich-block-tables.spec.ts --grep 'explains a reached row limit|protected header movement' --retries=0 --reporter=json --output=openspec/changes/add-rich-block-tables-stage-1/evidence/rbt11-r6-ui-red-traces
+(!) Your Vite config uses features that are unsupported by `configLoader: 'native'`, which is planned to become the default in a future major version of Vite:
+  - import "./scripts/editor-host" without a file extension (../../vite.config.ts:3:28). Add the file extension
+Set `VITE_CONFIG_NATIVE_IGNORE_WARNING=true` to suppress this warning.
+03:19:30 [vite] (client) Re-optimizing dependencies because vite config has changed
+{
+  "config": {
+    "argv": [
+      "E:\\Program Files\\nodejs\\node.exe",
+      "E:\\dev\\codex\\tessera_2\\node_modules\\@playwright\\test\\cli.js",
+      "test",
+      "tests/e2e/rich-block-tables.spec.ts",
+      "--grep",
+      "explains a reached row limit|protected header movement",
+      "--retries=0",
+      "--reporter=json",
+      "--output=openspec/changes/add-rich-block-tables-stage-1/evidence/rbt11-r6-ui-red-traces"
+    ],
+    "configFile": "E:\\dev\\codex\\tessera_2\\playwright.config.ts",
+    "rootDir": "E:/dev/codex/tessera_2/tests/e2e",
+    "failOnFlakyTests": false,
+    "forbidOnly": false,
+    "fullyParallel": false,
+    "globalSetup": "E:\\dev\\codex\\tessera_2\\tests\\e2e\\global-setup.ts",
+    "globalTeardown": null,
+    "globalTimeout": 0,
+    "grep": {},
+    "grepInvert": null,
+    "maxFailures": 0,
+    "metadata": {
+      "actualWorkers": 1
+    },
+    "preserveOutput": "always",
+    "projects": [
+      {
+        "outputDir": "E:/dev/codex/tessera_2/openspec/changes/add-rich-block-tables-stage-1/evidence/rbt11-r6-ui-red-traces",
+        "repeatEach": 1,
+        "retries": 0,
+        "metadata": {
+          "actualWorkers": 1
+        },
+        "id": "",
+        "name": "",
+        "testDir": "E:/dev/codex/tessera_2/tests/e2e",
+        "testIgnore": [],
+        "testMatch": [
+          "**/*.@(spec|test).?(c|m)[jt]s?(x)"
+        ],
+        "timeout": 30000
+      }
+    ],
+    "quiet": false,
+    "reporter": [
+      [
+        "json"
+      ]
+    ],
+    "reportSlowTests": {
+      "max": 5,
+      "threshold": 300000
+    },
+    "shard": null,
+    "tags": [],
+    "updateSnapshots": "missing",
+    "updateSourceMethod": "patch",
+    "version": "1.63.0",
+    "workers": 1,
+    "webServer": null
+  },
+  "suites": [
+    {
+      "title": "rich-block-tables.spec.ts",
+      "file": "rich-block-tables.spec.ts",
+      "column": 0,
+      "line": 0,
+      "specs": [
+        {
+          "title": "RBT11 final-cell Tab explains a reached row limit without saving or changing the draft",
+          "ok": false,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 30000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "",
+              "projectName": "",
+              "results": [
+                {
+                  "workerIndex": 0,
+                  "parallelIndex": 0,
+                  "status": "failed",
+                  "duration": 7487,
+                  "error": {
+                    "message": "Error: \u001b[2mexpect(\u001b[22m\u001b[31mlocator\u001b[39m\u001b[2m).\u001b[22mtoContainText\u001b[2m(\u001b[22m\u001b[32mexpected\u001b[39m\u001b[2m)\u001b[22m failed\n\nLocator: locator('[data-testid=block-row][data-uuid=\"da5b4fc6-63ab-4d2f-90da-8d3b65dfde14\"]').getByRole('alert')\nExpected substring: \u001b[32m\"100\"\u001b[39m\nTimeout: 5000ms\nError: element(s) not found\n\nCall log:\n\u001b[2m  - Expect \"toContainText\" locator('[data-testid=block-row][data-uuid=\"da5b4fc6-63ab-4d2f-90da-8d3b65dfde14\"]').getByRole('alert') with timeout 5000ms\u001b[22m\n\u001b[2m  - waiting for locator('[data-testid=block-row][data-uuid=\"da5b4fc6-63ab-4d2f-90da-8d3b65dfde14\"]').getByRole('alert')\u001b[22m\n",
+                    "stack": "Error: \u001b[2mexpect(\u001b[22m\u001b[31mlocator\u001b[39m\u001b[2m).\u001b[22mtoContainText\u001b[2m(\u001b[22m\u001b[32mexpected\u001b[39m\u001b[2m)\u001b[22m failed\n\nLocator: locator('[data-testid=block-row][data-uuid=\"da5b4fc6-63ab-4d2f-90da-8d3b65dfde14\"]').getByRole('alert')\nExpected substring: \u001b[32m\"100\"\u001b[39m\nTimeout: 5000ms\nError: element(s) not found\n\nCall log:\n\u001b[2m  - Expect \"toContainText\" locator('[data-testid=block-row][data-uuid=\"da5b4fc6-63ab-4d2f-90da-8d3b65dfde14\"]').getByRole('alert') with timeout 5000ms\u001b[22m\n\u001b[2m  - waiting for locator('[data-testid=block-row][data-uuid=\"da5b4fc6-63ab-4d2f-90da-8d3b65dfde14\"]').getByRole('alert')\u001b[22m\n\n    at E:\\dev\\codex\\tessera_2\\tests\\e2e\\rich-block-tables.spec.ts:12:300",
+                    "location": {
+                      "file": "E:\\dev\\codex\\tessera_2\\tests\\e2e\\rich-block-tables.spec.ts",
+                      "column": 300,
+                      "line": 12
+                    },
+                    "snippet": "  10 | const table=(rows=2,columns=2)=>({type:'table',content:Array.from({length:rows},(_,r)=>({type:'tableRow',content:Array.from({length:columns},(_,c)=>({type:'tableCell',content:[paragraph(`R${r}C${c}`)]}))}))});\n  11 | test('RBT11 final-cell Tab explains a reached row limit without saving or changing the draft',async({page})=>{\n> 12 |  const{d,host,editor}=await seed(page,documentOf([paragraph('Intro'),table(100,1),paragraph('Tail')]));await editor.locator('td p').last().click();await editor.press('End');const before=await d.snapshot(),html=await editor.innerHTML();await editor.press('Tab');await expect(host.getByRole('alert')).toContainText('100');await expect(host.getByRole('alert')).toContainText('5000');expect(await editor.innerHTML()).toBe(html);expect(await d.snapshot()).toEqual(before);await editor.press('Control+Enter');await awaitSaved(page);expect(await d.snapshot()).toEqual(before);\n     |                                                                                                                                                                                                                                                                                                            ^\n  13 | });\n  14 | test('RBT05 protected header movement and table boundaries expose reasons while data moves remain available',async({page})=>{\n  15 |  const{d,host,editor}=await seed(page,documentOf([paragraph('Intro'),createRichTable({rows:3,columns:3,headers:'both'}),paragraph('Tail')]));await editor.locator('th p').first().click();const before=await d.snapshot();await menu(page);"
+                  },
+                  "errors": [
+                    {
+                      "location": {
+                        "file": "E:\\dev\\codex\\tessera_2\\tests\\e2e\\rich-block-tables.spec.ts",
+                        "column": 300,
+                        "line": 12
+                      },
+                      "message": "Error: \u001b[2mexpect(\u001b[22m\u001b[31mlocator\u001b[39m\u001b[2m).\u001b[22mtoContainText\u001b[2m(\u001b[22m\u001b[32mexpected\u001b[39m\u001b[2m)\u001b[22m failed\n\nLocator: locator('[data-testid=block-row][data-uuid=\"da5b4fc6-63ab-4d2f-90da-8d3b65dfde14\"]').getByRole('alert')\nExpected substring: \u001b[32m\"100\"\u001b[39m\nTimeout: 5000ms\nError: element(s) not found\n\nCall log:\n\u001b[2m  - Expect \"toContainText\" locator('[data-testid=block-row][data-uuid=\"da5b4fc6-63ab-4d2f-90da-8d3b65dfde14\"]').getByRole('alert') with timeout 5000ms\u001b[22m\n\u001b[2m  - waiting for locator('[data-testid=block-row][data-uuid=\"da5b4fc6-63ab-4d2f-90da-8d3b65dfde14\"]').getByRole('alert')\u001b[22m\n\n\n  10 | const table=(rows=2,columns=2)=>({type:'table',content:Array.from({length:rows},(_,r)=>({type:'tableRow',content:Array.from({length:columns},(_,c)=>({type:'tableCell',content:[paragraph(`R${r}C${c}`)]}))}))});\n  11 | test('RBT11 final-cell Tab explains a reached row limit without saving or changing the draft',async({page})=>{\n> 12 |  const{d,host,editor}=await seed(page,documentOf([paragraph('Intro'),table(100,1),paragraph('Tail')]));await editor.locator('td p').last().click();await editor.press('End');const before=await d.snapshot(),html=await editor.innerHTML();await editor.press('Tab');await expect(host.getByRole('alert')).toContainText('100');await expect(host.getByRole('alert')).toContainText('5000');expect(await editor.innerHTML()).toBe(html);expect(await d.snapshot()).toEqual(before);await editor.press('Control+Enter');await awaitSaved(page);expect(await d.snapshot()).toEqual(before);\n     |                                                                                                                                                                                                                                                                                                            ^\n  13 | });\n  14 | test('RBT05 protected header movement and table boundaries expose reasons while data moves remain available',async({page})=>{\n  15 |  const{d,host,editor}=await seed(page,documentOf([paragraph('Intro'),createRichTable({rows:3,columns:3,headers:'both'}),paragraph('Tail')]));await editor.locator('th p').first().click();const before=await d.snapshot();await menu(page);\n    at E:\\dev\\codex\\tessera_2\\tests\\e2e\\rich-block-tables.spec.ts:12:300"
+                    }
+                  ],
+                  "stdout": [],
+                  "stderr": [],
+                  "retry": 0,
+                  "startTime": "2026-11-13T00:19:31.831Z",
+                  "annotations": [],
+                  "attachments": [
+                    {
+                      "name": "error-context",
+                      "contentType": "text/markdown",
+                      "path": "E:\\dev\\codex\\tessera_2\\openspec\\changes\\add-rich-block-tables-stage-1\\evidence\\rbt11-r6-ui-red-traces\\rich-block-tables-RBT11-fi-98217-aving-or-changing-the-draft\\error-context.md"
+                    },
+                    {
+                      "name": "trace",
+                      "contentType": "application/zip",
+                      "path": "E:\\dev\\codex\\tessera_2\\openspec\\changes\\add-rich-block-tables-stage-1\\evidence\\rbt11-r6-ui-red-traces\\rich-block-tables-RBT11-fi-98217-aving-or-changing-the-draft\\trace.zip"
+                    }
+                  ],
+                  "errorLocation": {
+                    "file": "E:\\dev\\codex\\tessera_2\\tests\\e2e\\rich-block-tables.spec.ts",
+                    "column": 300,
+                    "line": 12
+                  }
+                }
+              ],
+              "status": "unexpected"
+            }
+          ],
+          "id": "5c073e01528666e61326-e5be375620e00a08e81c",
+          "file": "rich-block-tables.spec.ts",
+          "line": 1,
+          "column": 55
+        },
+        {
+          "title": "RBT05 protected header movement and table boundaries expose reasons while data moves remain available",
+          "ok": false,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 30000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "",
+              "projectName": "",
+              "results": [
+                {
+                  "workerIndex": 1,
+                  "parallelIndex": 0,
+                  "status": "failed",
+                  "duration": 7188,
+                  "error": {
+                    "message": "Error: \u001b[2mexpect(\u001b[22m\u001b[31mlocator\u001b[39m\u001b[2m).\u001b[22mtoHaveAttribute\u001b[2m(\u001b[22m\u001b[32mexpected\u001b[39m\u001b[2m)\u001b[22m failed\n\nLocator: locator('[data-testid=block-row][data-uuid=\"4b90171f-335d-4e9a-9de9-f8dcb3f8d455\"]').getByRole('button', { name: 'Переместить строку ниже', exact: true })\nExpected pattern: \u001b[32m/заголов|шап/i\u001b[39m\nReceived string:  \u001b[31m\"Переместить строку ниже\"\u001b[39m\nTimeout: 5000ms\n\nCall log:\n\u001b[2m  - Expect \"toHaveAttribute\" locator('[data-testid=block-row][data-uuid=\"4b90171f-335d-4e9a-9de9-f8dcb3f8d455\"]').getByRole('button', { name: 'Переместить строку ниже', exact: true }) with timeout 5000ms\u001b[22m\n\u001b[2m  - waiting for locator('[data-testid=block-row][data-uuid=\"4b90171f-335d-4e9a-9de9-f8dcb3f8d455\"]').getByRole('button', { name: 'Переместить строку ниже', exact: true })\u001b[22m\n\u001b[2m    14 × locator resolved to <button disabled type=\"button\" data-rich-menu-focus=\"true\" title=\"Переместить строку ниже\" aria-label=\"Переместить строку ниже\">Переместить строку ниже</button>\u001b[22m\n\u001b[2m       - unexpected value \"Переместить строку ниже\"\u001b[22m\n",
+                    "stack": "Error: \u001b[2mexpect(\u001b[22m\u001b[31mlocator\u001b[39m\u001b[2m).\u001b[22mtoHaveAttribute\u001b[2m(\u001b[22m\u001b[32mexpected\u001b[39m\u001b[2m)\u001b[22m failed\n\nLocator: locator('[data-testid=block-row][data-uuid=\"4b90171f-335d-4e9a-9de9-f8dcb3f8d455\"]').getByRole('button', { name: 'Переместить строку ниже', exact: true })\nExpected pattern: \u001b[32m/заголов|шап/i\u001b[39m\nReceived string:  \u001b[31m\"Переместить строку ниже\"\u001b[39m\nTimeout: 5000ms\n\nCall log:\n\u001b[2m  - Expect \"toHaveAttribute\" locator('[data-testid=block-row][data-uuid=\"4b90171f-335d-4e9a-9de9-f8dcb3f8d455\"]').getByRole('button', { name: 'Переместить строку ниже', exact: true }) with timeout 5000ms\u001b[22m\n\u001b[2m  - waiting for locator('[data-testid=block-row][data-uuid=\"4b90171f-335d-4e9a-9de9-f8dcb3f8d455\"]').getByRole('button', { name: 'Переместить строку ниже', exact: true })\u001b[22m\n\u001b[2m    14 × locator resolved to <button disabled type=\"button\" data-rich-menu-focus=\"true\" title=\"Переместить строку ниже\" aria-label=\"Переместить строку ниже\">Переместить строку ниже</button>\u001b[22m\n\u001b[2m       - unexpected value \"Переместить строку ниже\"\u001b[22m\n\n    at E:\\dev\\codex\\tessera_2\\tests\\e2e\\rich-block-tables.spec.ts:16:190",
+                    "location": {
+                      "file": "E:\\dev\\codex\\tessera_2\\tests\\e2e\\rich-block-tables.spec.ts",
+                      "column": 190,
+                      "line": 16
+                    },
+                    "snippet": "  14 | test('RBT05 protected header movement and table boundaries expose reasons while data moves remain available',async({page})=>{\n  15 |  const{d,host,editor}=await seed(page,documentOf([paragraph('Intro'),createRichTable({rows:3,columns:3,headers:'both'}),paragraph('Tail')]));await editor.locator('th p').first().click();const before=await d.snapshot();await menu(page);\n> 16 |  for(const name of['Переместить строку ниже','Переместить столбец вправо']){const button=host.getByRole('button',{name,exact:true});await expect(button).toBeDisabled();await expect(button).toHaveAttribute('title',/заголов|шап/i);}\n     |                                                                                                                                                                                              ^\n  17 |  await editor.locator('tr').nth(1).locator('td p').first().click();for(const name of['Переместить строку ниже','Переместить столбец вправо'])await expect(host.getByRole('button',{name,exact:true})).toBeEnabled();\n  18 |  await editor.locator('tr').last().locator('td p').last().click();for(const name of['Переместить строку ниже','Переместить столбец вправо']){const button=host.getByRole('button',{name,exact:true});await expect(button).toBeDisabled();await expect(button).toHaveAttribute('title',/границ|послед/i);}expect(await d.snapshot()).toEqual(before);\n  19 | });"
+                  },
+                  "errors": [
+                    {
+                      "location": {
+                        "file": "E:\\dev\\codex\\tessera_2\\tests\\e2e\\rich-block-tables.spec.ts",
+                        "column": 190,
+                        "line": 16
+                      },
+                      "message": "Error: \u001b[2mexpect(\u001b[22m\u001b[31mlocator\u001b[39m\u001b[2m).\u001b[22mtoHaveAttribute\u001b[2m(\u001b[22m\u001b[32mexpected\u001b[39m\u001b[2m)\u001b[22m failed\n\nLocator: locator('[data-testid=block-row][data-uuid=\"4b90171f-335d-4e9a-9de9-f8dcb3f8d455\"]').getByRole('button', { name: 'Переместить строку ниже', exact: true })\nExpected pattern: \u001b[32m/заголов|шап/i\u001b[39m\nReceived string:  \u001b[31m\"Переместить строку ниже\"\u001b[39m\nTimeout: 5000ms\n\nCall log:\n\u001b[2m  - Expect \"toHaveAttribute\" locator('[data-testid=block-row][data-uuid=\"4b90171f-335d-4e9a-9de9-f8dcb3f8d455\"]').getByRole('button', { name: 'Переместить строку ниже', exact: true }) with timeout 5000ms\u001b[22m\n\u001b[2m  - waiting for locator('[data-testid=block-row][data-uuid=\"4b90171f-335d-4e9a-9de9-f8dcb3f8d455\"]').getByRole('button', { name: 'Переместить строку ниже', exact: true })\u001b[22m\n\u001b[2m    14 × locator resolved to <button disabled type=\"button\" data-rich-menu-focus=\"true\" title=\"Переместить строку ниже\" aria-label=\"Переместить строку ниже\">Переместить строку ниже</button>\u001b[22m\n\u001b[2m       - unexpected value \"Переместить строку ниже\"\u001b[22m\n\n\n  14 | test('RBT05 protected header movement and table boundaries expose reasons while data moves remain available',async({page})=>{\n  15 |  const{d,host,editor}=await seed(page,documentOf([paragraph('Intro'),createRichTable({rows:3,columns:3,headers:'both'}),paragraph('Tail')]));await editor.locator('th p').first().click();const before=await d.snapshot();await menu(page);\n> 16 |  for(const name of['Переместить строку ниже','Переместить столбец вправо']){const button=host.getByRole('button',{name,exact:true});await expect(button).toBeDisabled();await expect(button).toHaveAttribute('title',/заголов|шап/i);}\n     |                                                                                                                                                                                              ^\n  17 |  await editor.locator('tr').nth(1).locator('td p').first().click();for(const name of['Переместить строку ниже','Переместить столбец вправо'])await expect(host.getByRole('button',{name,exact:true})).toBeEnabled();\n  18 |  await editor.locator('tr').last().locator('td p').last().click();for(const name of['Переместить строку ниже','Переместить столбец вправо']){const button=host.getByRole('button',{name,exact:true});await expect(button).toBeDisabled();await expect(button).toHaveAttribute('title',/границ|послед/i);}expect(await d.snapshot()).toEqual(before);\n  19 | });\n    at E:\\dev\\codex\\tessera_2\\tests\\e2e\\rich-block-tables.spec.ts:16:190"
+                    }
+                  ],
+                  "stdout": [],
+                  "stderr": [],
+                  "retry": 0,
+                  "startTime": "2026-11-13T00:19:40.779Z",
+                  "annotations": [],
+                  "attachments": [
+                    {
+                      "name": "error-context",
+                      "contentType": "text/markdown",
+                      "path": "E:\\dev\\codex\\tessera_2\\openspec\\changes\\add-rich-block-tables-stage-1\\evidence\\rbt11-r6-ui-red-traces\\rich-block-tables-RBT05-pr-d2b29-data-moves-remain-available\\error-context.md"
+                    },
+                    {
+                      "name": "trace",
+                      "contentType": "application/zip",
+                      "path": "E:\\dev\\codex\\tessera_2\\openspec\\changes\\add-rich-block-tables-stage-1\\evidence\\rbt11-r6-ui-red-traces\\rich-block-tables-RBT05-pr-d2b29-data-moves-remain-available\\trace.zip"
+                    }
+                  ],
+                  "errorLocation": {
+                    "file": "E:\\dev\\codex\\tessera_2\\tests\\e2e\\rich-block-tables.spec.ts",
+                    "column": 190,
+                    "line": 16
+                  }
+                }
+              ],
+              "status": "unexpected"
+            }
+          ],
+          "id": "5c073e01528666e61326-aa79c19b178cb6797557",
+          "file": "rich-block-tables.spec.ts",
+          "line": 1,
+          "column": 55
+        }
+      ]
+    }
+  ],
+  "errors": [],
+  "stats": {
+    "startTime": "2026-11-13T00:19:30.010Z",
+    "duration": 18581.841,
+    "expected": 0,
+    "skipped": 0,
+    "unexpected": 2,
+    "flaky": 0
+  }
+}
+[ELIFECYCLE] Command failed with exit code 1.

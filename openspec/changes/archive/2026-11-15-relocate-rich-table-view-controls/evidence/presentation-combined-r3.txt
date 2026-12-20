@@ -1,0 +1,56 @@
+(!) Your Vite config uses features that are unsupported by `configLoader: 'native'`, which is planned to become the default in a future major version of Vite:
+  - import "./scripts/editor-host" without a file extension (../../vite.config.ts:3:28). Add the file extension
+Set `VITE_CONFIG_NATIVE_IGNORE_WARNING=true` to suppress this warning.
+
+Running 6 tests using 1 worker
+
+(node:8216) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+(Use `node --trace-warnings ...` to show where the warning was created)
+  ok 1 tests\e2e\rich-block-table-views.spec.ts:1:57 › RTS229 mouse sort controls retain focus and viewport while the inactive caret follows data (3.6s)
+  ok 2 tests\e2e\rich-block-table-views.spec.ts:1:57 › RTS229 keyboard sort controls retain focus and viewport while the inactive caret follows data (2.6s)
+  ok 3 tests\e2e\rich-block-table-views.spec.ts:1:57 › RTS222 a personal view change cancels an unfinished width preview without committing it (3.1s)
+  x  4 tests\e2e\rich-block-table-views.spec.ts:1:57 › RTS226 hidden resized pinned reader/editor geometry and keyboard focus at supported viewport and zoom (2.0m)
+Testing stopped early after 1 maximum allowed failures.
+
+
+  1) tests\e2e\rich-block-table-views.spec.ts:1:57 › RTS226 hidden resized pinned reader/editor geometry and keyboard focus at supported viewport and zoom 
+
+    Test timeout of 120000ms exceeded.
+
+    Error: locator.click: Test timeout of 120000ms exceeded.
+    Call log:
+      - waiting for locator('[data-table-owner-block="9f04e4f1-85e9-47fd-b390-e6b968146a02"]').filter({ has: locator('[data-table-view-trigger][aria-label="Вид таблицы 1"]').or(getByRole('dialog', { name: /^(Вид|Настройки) таблицы 1$/ })) }).getByRole('button', { name: 'Скрыть выбранный столбец', exact: true })
+        - locator resolved to <button title="" type="button">Скрыть выбранный столбец</button>
+      - attempting click action
+        - waiting for element to be visible, enabled and stable
+        - element is visible, enabled and stable
+        - scrolling into view if needed
+        - done scrolling
+      - element was detached from the DOM, retrying
+
+
+      23 | async function sort(panel:Locator,direction:'asc'|'desc'='asc',mode='number'){await openView(panel,'Сортировка');await panel.getByLabel('Столбец сортировки',{exact:true}).selectOption({value:'1'});await panel.getByLabel('Тип сортировки',{exact:true}).selectOption(mode);await panel.getByRole('button',{name:direction==='asc'?'Сортировать по возрастанию':'Сортировать по убыванию',exact:true}).click();}
+      24 | async function filter(panel:Locator,value:string,mode='number',operator='gt'){await openView(panel,'Фильтры');await panel.getByLabel('Столбец фильтра 1',{exact:true}).selectOption({value:'1'});await panel.getByLabel('Тип фильтра 1',{exact:true}).selectOption(mode);await panel.getByLabel('Условие фильтра 1',{exact:true}).selectOption(operator);await panel.getByLabel('Значение фильтра 1',{exact:true}).fill(value);await panel.getByRole('button',{name:'Применить фильтры',exact:true}).click();}
+    > 25 | async function hide(panel:Locator,axis:'row'|'column',index:number){await openView(panel,'Видимость');await panel.getByLabel(axis==='row'?'Скрыть строку':'Скрыть столбец',{exact:true}).selectOption({value:String(index)});await panel.getByRole('button',{name:axis==='row'?'Скрыть выбранную строку':'Скрыть выбранный столбец',exact:true}).click();}
+         |                                                                                                                                                                                                                                                                                                                                                  ^
+      26 | async function values(editor:Locator){return editor.locator('tr:visible').evaluateAll(rows=>rows.slice(1).map(row=>row.children[1]!.textContent));}
+      27 | async function saved(d:ProjectJournalDriver,id:string){const block=(await d.snapshot()).blocks.find(b=>b.uuid===id),doc=parseRichDocument(block?.document),table=doc.content.find(n=>n.type==='table');if(table?.type!=='table')throw Error('Missing saved table');return table;}
+      28 | async function copy(editor:Locator,mode:'full'|'visible',table=1){return editor.evaluate((element,detail)=>{element.dispatchEvent(new CustomEvent('tessera:table-copy-mode',{detail}));const data=new DataTransfer();element.dispatchEvent(new ClipboardEvent('copy',{clipboardData:data,bubbles:true,cancelable:true}));return{html:data.getData('text/html'),text:data.getData('text/plain')};},{mode,table});}
+        at hide (E:\dev\codex\tessera_2\tests\e2e\rich-block-table-views.spec.ts:25:338)
+        at E:\dev\codex\tessera_2\tests\e2e\rich-block-table-views.spec.ts:73:1045
+
+    Error Context: openspec\changes\relocate-rich-table-view-controls\evidence\presentation-combined-r3-artifacts\rich-block-table-views-RTS-554a1-supported-viewport-and-zoom\error-context.md
+
+    attachment #2: trace (application/zip) ─────────────────────────────────────────────────────────
+    openspec\changes\relocate-rich-table-view-controls\evidence\presentation-combined-r3-artifacts\rich-block-table-views-RTS-554a1-supported-viewport-and-zoom\trace.zip
+    Usage:
+
+        npx playwright show-trace openspec\changes\relocate-rich-table-view-controls\evidence\presentation-combined-r3-artifacts\rich-block-table-views-RTS-554a1-supported-viewport-and-zoom\trace.zip
+
+    ────────────────────────────────────────────────────────────────────────────────────────────────
+
+  1 failed
+    tests\e2e\rich-block-table-views.spec.ts:1:57 › RTS226 hidden resized pinned reader/editor geometry and keyboard focus at supported viewport and zoom 
+  2 did not run
+  3 passed (2.2m)
+  1 error was not a part of any test, see above for details

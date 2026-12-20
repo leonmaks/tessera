@@ -1,0 +1,47 @@
+$ node --require ./scripts/windows-user-info-shim.cjs ./node_modules/@playwright/test/cli.js test tests/e2e/rich-table-view-overlay.spec.ts --grep matrix --workers=1 --retries=0 --max-failures=1 --output=openspec/changes/relocate-rich-table-view-controls/evidence/matrix-r1-artifacts
+(!) Your Vite config uses features that are unsupported by `configLoader: 'native'`, which is planned to become the default in a future major version of Vite:
+  - import "./scripts/editor-host" without a file extension (../../vite.config.ts:3:28). Add the file extension
+Set `VITE_CONFIG_NATIVE_IGNORE_WARNING=true` to suppress this warning.
+
+Running 36 tests using 1 worker
+
+(node:7320) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+(Use `node --trace-warnings ...` to show where the warning was created)
+  ok  1 tests\e2e\rich-table-view-overlay.spec.ts:1:68 › TVP03 TVP05 TVP06 TVP10 matrix page reader 360 zoom0.5 (2.8s)
+  ok  2 tests\e2e\rich-table-view-overlay.spec.ts:1:68 › TVP03 TVP05 TVP06 TVP10 matrix page reader 360 zoom1 (2.1s)
+  ok  3 tests\e2e\rich-table-view-overlay.spec.ts:1:68 › TVP03 TVP05 TVP06 TVP10 matrix page reader 360 zoom2 (2.1s)
+  ok  4 tests\e2e\rich-table-view-overlay.spec.ts:1:68 › TVP03 TVP05 TVP06 TVP10 matrix page reader 1280 zoom0.5 (2.0s)
+  ok  5 tests\e2e\rich-table-view-overlay.spec.ts:1:68 › TVP03 TVP05 TVP06 TVP10 matrix page reader 1280 zoom1 (2.2s)
+  ok  6 tests\e2e\rich-table-view-overlay.spec.ts:1:68 › TVP03 TVP05 TVP06 TVP10 matrix page reader 1280 zoom2 (3.5s)
+  ok  7 tests\e2e\rich-table-view-overlay.spec.ts:1:68 › TVP03 TVP05 TVP06 TVP10 matrix page editor 360 zoom0.5 (2.3s)
+  ok  8 tests\e2e\rich-table-view-overlay.spec.ts:1:68 › TVP03 TVP05 TVP06 TVP10 matrix page editor 360 zoom1 (2.4s)
+  ok  9 tests\e2e\rich-table-view-overlay.spec.ts:1:68 › TVP03 TVP05 TVP06 TVP10 matrix page editor 360 zoom2 (2.4s)
+  ok 10 tests\e2e\rich-table-view-overlay.spec.ts:1:68 › TVP03 TVP05 TVP06 TVP10 matrix page editor 1280 zoom0.5 (2.5s)
+  ok 11 tests\e2e\rich-table-view-overlay.spec.ts:1:68 › TVP03 TVP05 TVP06 TVP10 matrix page editor 1280 zoom1 (2.4s)
+  ok 12 tests\e2e\rich-table-view-overlay.spec.ts:1:68 › TVP03 TVP05 TVP06 TVP10 matrix page editor 1280 zoom2 (3.8s)
+  ok 13 tests\e2e\rich-table-view-overlay.spec.ts:1:68 › TVP03 TVP05 TVP06 TVP10 matrix journal reader 360 zoom0.5 (2.4s)
+  ok 14 tests\e2e\rich-table-view-overlay.spec.ts:1:68 › TVP03 TVP05 TVP06 TVP10 matrix journal reader 360 zoom1 (2.3s)
+  ok 15 tests\e2e\rich-table-view-overlay.spec.ts:1:68 › TVP03 TVP05 TVP06 TVP10 matrix journal reader 360 zoom2 (2.4s)
+  ok 16 tests\e2e\rich-table-view-overlay.spec.ts:1:68 › TVP03 TVP05 TVP06 TVP10 matrix journal reader 1280 zoom0.5 (4.0s)
+  ok 17 tests\e2e\rich-table-view-overlay.spec.ts:1:68 › TVP03 TVP05 TVP06 TVP10 matrix journal reader 1280 zoom1 (4.6s)
+  ok 18 tests\e2e\rich-table-view-overlay.spec.ts:1:68 › TVP03 TVP05 TVP06 TVP10 matrix journal reader 1280 zoom2 (2.3s)
+  ok 19 tests\e2e\rich-table-view-overlay.spec.ts:1:68 › TVP03 TVP05 TVP06 TVP10 matrix journal editor 360 zoom0.5 (4.0s)
+  ok 20 tests\e2e\rich-table-view-overlay.spec.ts:1:68 › TVP03 TVP05 TVP06 TVP10 matrix journal editor 360 zoom1 (2.6s)
+  ok 21 tests\e2e\rich-table-view-overlay.spec.ts:1:68 › TVP03 TVP05 TVP06 TVP10 matrix journal editor 360 zoom2 (2.9s)
+  ok 22 tests\e2e\rich-table-view-overlay.spec.ts:1:68 › TVP03 TVP05 TVP06 TVP10 matrix journal editor 1280 zoom0.5 (4.5s)
+  ok 23 tests\e2e\rich-table-view-overlay.spec.ts:1:68 › TVP03 TVP05 TVP06 TVP10 matrix journal editor 1280 zoom1 (5.0s)
+  ok 24 tests\e2e\rich-table-view-overlay.spec.ts:1:68 › TVP03 TVP05 TVP06 TVP10 matrix journal editor 1280 zoom2 (2.8s)
+  ok 25 tests\e2e\rich-table-view-overlay.spec.ts:1:68 › TVP03 TVP05 TVP06 TVP10 matrix event reader 360 zoom0.5 (3.7s)
+  ok 26 tests\e2e\rich-table-view-overlay.spec.ts:1:68 › TVP03 TVP05 TVP06 TVP10 matrix event reader 360 zoom1 (4.1s)
+  ok 27 tests\e2e\rich-table-view-overlay.spec.ts:1:68 › TVP03 TVP05 TVP06 TVP10 matrix event reader 360 zoom2 (2.5s)
+  ok 28 tests\e2e\rich-table-view-overlay.spec.ts:1:68 › TVP03 TVP05 TVP06 TVP10 matrix event reader 1280 zoom0.5 (3.8s)
+  ok 29 tests\e2e\rich-table-view-overlay.spec.ts:1:68 › TVP03 TVP05 TVP06 TVP10 matrix event reader 1280 zoom1 (4.2s)
+  ok 30 tests\e2e\rich-table-view-overlay.spec.ts:1:68 › TVP03 TVP05 TVP06 TVP10 matrix event reader 1280 zoom2 (2.5s)
+  ok 31 tests\e2e\rich-table-view-overlay.spec.ts:1:68 › TVP03 TVP05 TVP06 TVP10 matrix event editor 360 zoom0.5 (4.1s)
+  ok 32 tests\e2e\rich-table-view-overlay.spec.ts:1:68 › TVP03 TVP05 TVP06 TVP10 matrix event editor 360 zoom1 (4.6s)
+  ok 33 tests\e2e\rich-table-view-overlay.spec.ts:1:68 › TVP03 TVP05 TVP06 TVP10 matrix event editor 360 zoom2 (2.6s)
+  ok 34 tests\e2e\rich-table-view-overlay.spec.ts:1:68 › TVP03 TVP05 TVP06 TVP10 matrix event editor 1280 zoom0.5 (4.2s)
+  ok 35 tests\e2e\rich-table-view-overlay.spec.ts:1:68 › TVP03 TVP05 TVP06 TVP10 matrix event editor 1280 zoom1 (4.6s)
+  ok 36 tests\e2e\rich-table-view-overlay.spec.ts:1:68 › TVP03 TVP05 TVP06 TVP10 matrix event editor 1280 zoom2 (2.6s)
+
+  36 passed (2.0m)

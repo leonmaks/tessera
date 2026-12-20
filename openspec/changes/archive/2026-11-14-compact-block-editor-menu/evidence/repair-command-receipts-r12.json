@@ -1,0 +1,29 @@
+[
+  {
+    "name": "r12-ui-collect",
+    "command": "node --require ./scripts/windows-user-info-shim.cjs ./node_modules/@playwright/test/cli.js test tests/e2e/rich-block-tables.spec.ts tests/e2e/rich-block-table-views.spec.ts tests/e2e/rich-typography.spec.ts tests/e2e/rich-section-insertion.spec.ts tests/e2e/rich-nested-sections.spec.ts tests/e2e/rich-editor-section.spec.ts tests/e2e/compact-editor-menu.spec.ts tests/e2e/editor-menu.spec.ts --list --reporter=json",
+    "exitCode": 0,
+    "status": "PASS",
+    "started": "2026-11-14T00:51:04.8611910Z",
+    "finished": "2026-11-14T00:51:06.3677397Z",
+    "log": "openspec/changes/compact-block-editor-menu/evidence/r12-ui-collect.log"
+  },
+  {
+    "name": "r12-functional-rich-section-insertion",
+    "command": "node --require ./scripts/windows-user-info-shim.cjs ./node_modules/@playwright/test/cli.js test tests/e2e/rich-section-insertion.spec.ts --grep-invert \"performance fixed\" --retries=0 --max-failures=1 --output openspec/changes/compact-block-editor-menu/evidence/r12-functional-rich-section-insertion-artifacts --reporter=list,json",
+    "exitCode": 0,
+    "status": "PASS",
+    "started": "2026-11-14T00:51:06.3850774Z",
+    "finished": "2026-11-14T00:51:53.7295411Z",
+    "log": "openspec/changes/compact-block-editor-menu/evidence/r12-functional-rich-section-insertion.log"
+  },
+  {
+    "name": "r12-verify",
+    "command": "pnpm verify",
+    "exitCode": 1,
+    "status": "FAIL",
+    "started": "2026-11-14T00:51:53.7326039Z",
+    "finished": "2026-11-14T00:55:47.3201663Z",
+    "log": "openspec/changes/compact-block-editor-menu/evidence/r12-verify.log"
+  }
+]

@@ -1,0 +1,9 @@
+# Performance repair plan R5
+
+Operator authorization: follow-up explicitly requests root cause, repair without weaker tests, and full acceptance. Classification: redundant derived projection/canonicalization work within Phase07, with host load affecting measured failure margins. No claim that the original failure was exclusively environmental.
+
+Read-only CDP sampling used the unchanged fixture in an isolated test graph. Instrumented mount was 1148ms (diagnostic only, not acceptance). During thirty native inputs, inclusive CPU samples attributed 586ms to onUpdate/publish, 467ms to complete transaction validation, 392ms to TableViewPanel and 360ms to the app draft boundary. Read-only mount projection rebuilt hundreds of milliseconds of JSX despite unchanged table content/settings. Profiles remain under profile-before; the diagnostic has no pass/fail performance threshold and cannot substitute for the original benchmark.
+
+Repair scope: existing immutable native canonical adapter for table onUpdate publication; full transaction filter remains unchanged. Memoize read-only derived render output on real immutable document, disclosure callback/state, view settings and viewport dependencies. No mutable external proof, no bypass of validation, no raw writes, no asynchronous draft loss, no hiding rows or reducing fixture work. Existing row-cache adapter will be checked for semantic equivalence, deep freezing and edit invalidation by a failing publication regression. Original benchmark will run with retries=0, unchanged thresholds and full samples.
+
+Before production: preserve repair-start bytes, update exact control scope and obtain new fresh read-only PRE R5. Before acceptance: benchmark plus affected table views/selection/typing/save/undo, compact menu, BDD, Electron, full parity/verify, OpenSpec verification, fresh POST and hard POST. Preserve all previous FAIL records; never rewrite them as PASS. Next phase remains disabled.

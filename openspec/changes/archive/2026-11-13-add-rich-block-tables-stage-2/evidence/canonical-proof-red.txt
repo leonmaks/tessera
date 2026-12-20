@@ -1,0 +1,23 @@
+$ node --require ./scripts/windows-user-info-shim.cjs ./node_modules/vitest/vitest.mjs run tests/contracts/rich-block-table-views.test.ts --maxWorkers=1
+
+ RUN  v5.0.4 E:/dev/codex/tessera_2
+
+ ❯ tests/contracts/rich-block-table-views.test.ts (13 tests | 1 failed) 95ms
+   × RTS207 canonical proof cannot be forged by frozen or cloned external payloads 4ms
+
+⎯⎯⎯⎯⎯⎯⎯ Failed Tests 1 ⎯⎯⎯⎯⎯⎯⎯
+
+ FAIL  tests/contracts/rich-block-table-views.test.ts > RTS207 canonical proof cannot be forged by frozen or cloned external payloads
+TypeError: isCanonicalRichTableDocument is not a function
+ ❯ tests/contracts/rich-block-table-views.test.ts:84:57
+
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/1]⎯
+
+
+ Test Files  1 failed (1)
+      Tests  1 failed | 12 passed (13)
+   Start at  09:42:28
+   Duration  964ms (import 64%, transform 23%, tests 13%, worker 1%)
+
+[ELIFECYCLE] Test failed. See above for more details.

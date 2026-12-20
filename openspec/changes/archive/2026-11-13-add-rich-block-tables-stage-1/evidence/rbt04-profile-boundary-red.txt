@@ -1,0 +1,29 @@
+$ node --require ./scripts/windows-user-info-shim.cjs ./node_modules/vitest/vitest.mjs run tests/unit/rich-table-clipboard.test.ts --testNamePattern 'HTML clipboard limits'
+
+ RUN  v5.0.4 E:/dev/codex/tessera_2
+
+stdout | tests/unit/rich-table-clipboard.test.ts > RBT15 HTML clipboard limits count logical spanned columns and rows and reject ragged geometry
+02:49:28 [vite] (client) Re-optimizing dependencies because vite config has changed
+
+ ❯ tests/unit/rich-table-clipboard.test.ts (6 tests | 1 failed | 5 skipped) 4843ms
+   × RBT15 HTML clipboard limits count logical spanned columns and rows and reject ragged geometry 4842ms
+
+⎯⎯⎯⎯⎯⎯⎯ Failed Tests 1 ⎯⎯⎯⎯⎯⎯⎯
+
+ FAIL  tests/unit/rich-table-clipboard.test.ts > RBT15 HTML clipboard limits count logical spanned columns and rows and reject ragged geometry
+TimeoutError: locator.waitFor: Timeout 1500ms exceeded.
+Call log:
+  - waiting for getByRole('alert') to be visible
+
+ ❯ tests/unit/rich-table-clipboard.test.ts:32:297
+
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/1]⎯
+
+
+ Test Files  1 failed (1)
+      Tests  1 failed | 5 skipped (6)
+   Start at  02:49:27
+   Duration  5.21s (tests 95%, import 3%, transform 1%)
+
+[ELIFECYCLE] Test failed. See above for more details.

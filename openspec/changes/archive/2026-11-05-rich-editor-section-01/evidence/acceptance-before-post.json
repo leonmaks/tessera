@@ -1,0 +1,131 @@
+{
+  "changeName": "rich-editor-section-01",
+  "phase": "07",
+  "recordedAt": "2026-11-04T22:17:27.273Z",
+  "qualification": "Actual successful tool exit codes and raw summaries; overlapping suites are not summed. Final production/test source signatures bind acceptance. Earlier failures and environment repair are retained. This is not independent POST approval.",
+  "baseCommit": "7f9417daae5af705e33eb17386fe169251679c41",
+  "verification": [
+    {
+      "command": "pnpm verify",
+      "status": "PASS",
+      "exitCode": 0,
+      "evidence": "openspec/changes/rich-editor-section-01/evidence/verify-acceptance-final.log",
+      "files": 183,
+      "tests": 749
+    },
+    {
+      "command": "pnpm test:parity",
+      "status": "PASS",
+      "exitCode": 0,
+      "evidence": "openspec/changes/rich-editor-section-01/evidence/parity-acceptance-final.log",
+      "files": 23,
+      "tests": 43
+    },
+    {
+      "command": "pnpm test:bdd --tags @rich-editor-section-01",
+      "status": "PASS",
+      "exitCode": 0,
+      "evidence": "openspec/changes/rich-editor-section-01/evidence/bdd-acceptance-final.log",
+      "scenarios": 56,
+      "steps": 352
+    },
+    {
+      "command": "pnpm test:bdd --tags @rich-editor-section-04 (focused acceptance)",
+      "status": "PASS",
+      "exitCode": 0,
+      "evidence": "openspec/changes/rich-editor-section-01/evidence/bdd-04-final.log",
+      "scenarios": 26,
+      "steps": 163
+    },
+    {
+      "command": "pnpm test:e2e section + article regression corpus",
+      "status": "PASS",
+      "exitCode": 0,
+      "evidence": "openspec/changes/rich-editor-section-01/evidence/web-final-r1.log",
+      "tests": 43
+    },
+    {
+      "command": "pnpm test:e2e unchanged editor-menu regression corpus",
+      "status": "PASS",
+      "exitCode": 0,
+      "evidence": "openspec/changes/rich-editor-section-01/evidence/menu-regression-final.log",
+      "tests": 25
+    },
+    {
+      "command": "pnpm test:e2e final accessibility and atomic-paste supplement",
+      "status": "PASS",
+      "exitCode": 0,
+      "evidence": "openspec/changes/rich-editor-section-01/evidence/a11y-green.log",
+      "tests": 5
+    },
+    {
+      "command": "pnpm test:e2e final RES04 guard/caret/style corpus",
+      "status": "PASS",
+      "exitCode": 0,
+      "evidence": "openspec/changes/rich-editor-section-01/evidence/bookmark-browser-final-r2.log",
+      "tests": 15
+    },
+    {
+      "command": "pnpm test:desktop final built section editor restart/keyboard/caret",
+      "status": "PASS",
+      "exitCode": 0,
+      "evidence": "openspec/changes/rich-editor-section-01/evidence/desktop-guard-final.log",
+      "tests": 1
+    },
+    {
+      "command": "pnpm check:phase-gate (safe audit before POST)",
+      "status": "PASS",
+      "exitCode": 0,
+      "evidence": "openspec/changes/rich-editor-section-01/evidence/audit-before-post.log"
+    },
+    {
+      "command": "pnpm exec openspec validate rich-editor-section-01 --strict",
+      "status": "PASS",
+      "exitCode": 0,
+      "evidence": "openspec/changes/rich-editor-section-01/evidence/strict-before-post.log"
+    }
+  ],
+  "sourceFingerprints": {
+    "packages/editor-ui/src/rich-block-editor.tsx": "5b67f34b98ac2008fb84886cd7bc1fcba6ffb1874133947e4aba8764b537d4c5",
+    "packages/editor-ui/src/index.ts": "34fc3fe8584ce31d37f5c9ffbd135d53c30911abd7d05632b48652ddfd7ba084",
+    "packages/editor-ui/src/rich-section-extension.ts": "78b0e6609b5bf7d4b44f0a887d3692adaae828f43291f4dae9aaf3f125ad3c9f",
+    "packages/editor-ui/src/rich-section-style.ts": "54d8b52b7a4aecfd77f731f0642fbabcedcf99ecc98c693230ddf4f847091840",
+    "packages/editor-ui/package.json": "c1af7742873b541aeef4cbacff689030213ecb43eb93285b6389160c4d2f7dc0",
+    "packages/domain/src/rich-document.ts": "94d77d8be5935426afb17613ddadf2f4f0b04b72a783e52ec66cae10f2cdc898",
+    "apps/web/src/main.tsx": "fe2c15ab81d7a9ad662828235398c88672d815cd0770ec0ceb4c3f76ff5997ed",
+    "apps/web/src/rich-readonly-view.tsx": "1313b98528f09c0a03e7ed043b83fa6b6cf7e0a7ba20a049638b8e1ea745a3f4",
+    "apps/web/src/style.css": "2a64dbec46e89e8d38b3987dcb8846552ee885d8a6bc80276d6bfcef81cff453",
+    "pnpm-lock.yaml": "8e3f598069aa472ba4ca0349bdf432f893d85bc43e7463fda6729290e2963785",
+    "packages/editor-ui/src/rich-section-extension.test.ts": "7328fbfcbafccd3b4a5cef427c9cb8adf0e0a1f64cdc2deb8edf7b5cf4ce0755",
+    "packages/editor-ui/src/rich-section-style.test.ts": "80bc53bf33d9988900785a0cdbe6e60b3162fc14f2f25ec28dfdbeee3c6cd924",
+    "tests/unit/rich-section-style-codec.test.ts": "a4a249f3050f870d0e4f015914e95b530c3583b8ffc2fd594e16cada8b0dae8e",
+    "tests/unit/rich-editor-section-save.test.ts": "31d5fa31e8bd546690ab10452ae4f3242f90735f6c3958d5f0127d13101cbc90",
+    "tests/property/rich-editor-section.test.ts": "c98feb07604c54c3665c4d9f49dc35a39eab11f4808b23d0c87d33269cb8a6fe",
+    "tests/contracts/rich-editor-section.test.ts": "be19a0d059e7f4f4c4fd587e525ead48ceb1ff161fdecc9fa926954eee6ba3cf",
+    "tests/parity/rich-editor-section-invariants.test.ts": "a15b6fd693b06e54628c37bc5fc5a20f7c09c414342c9247e4307e3de0cbd1f9",
+    "tests/fixtures/editor/rich-editor-section-01.json": "d452c64df1cd7ec15f65218a92a425f70987592dea61cc2e1c9ca578d71e7c49",
+    "tests/fixtures/editor/rich-editor-section-caret-ack.json": "bb622602b21dbe5962235dcd5094211befdf82dabd3074fff52b290018abb1e2",
+    "tests/e2e/rich-editor-section.spec.ts": "22e85b659420630da5b7c098ce2d25b00383e5137a978f4dcdc50e806d8b5ba1",
+    "tests/desktop/rich-editor-section.spec.ts": "6b98c8de680c44ee5b581cdadb27bc0f406c66bc88a55f5127e0ba23899e8508",
+    "tests/bdd/features/rich-editor-section-01.feature": "bcb668280247cc998823ebe132fe86da1c1a2c53c39a044ea4f2a43efa5d7cee",
+    "tests/bdd/steps/rich-editor-section-01.steps.ts": "c0407d40f2a93614542f16f4f9ba5d2f675f39dce5ce0a42a0a7455cba5ebcf3",
+    "tests/fixtures/parity/rich-editor-section/compile-native.ps1": "0f1959143e936a8ad69a294325c70f1040c60aaed59604dc4a83cb2ff12e1d53",
+    "tests/fixtures/parity/rich-editor-section/fixture.json": "15e8c589a2f64ef38a029e1b8cdb55249fcaa7c8f1bf0ae784294e3a83f6bdd2",
+    "tests/fixtures/parity/rich-editor-section/native_oracle.cljs": "010631c4cd284f375d890086632c42e1289cb576da61d211ab827be40c7653cc",
+    "tests/fixtures/parity/rich-editor-section/run-native.mjs": "41a4d62d7ee787aa39c0b2ddcba9048e20bb78ad287b38af2a5884f6bce91726",
+    "tests/fixtures/parity/rich-editor-section/shadow-merge.edn": "4498dad5ea9b2c2df436434e1185ab9cfd5e6f93035953dd0fcf9b03dcee2157"
+  },
+  "implementationTasks": {
+    "complete": 18,
+    "total": 18
+  },
+  "workflowTasks": {
+    "complete": 18,
+    "total": 20,
+    "pending": [
+      "5.2 actual POST/machine gate",
+      "5.3 actual sync/archive"
+    ]
+  },
+  "administrativeClosure": "Only after real gates/actions may tasks/control/verification reports change. All reviewed snapshots and production/test bytes stay immutable through archive relocation."
+}

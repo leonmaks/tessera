@@ -1,0 +1,11 @@
+$ node --require ./scripts/windows-user-info-shim.cjs ./node_modules/@playwright/test/cli.js test --config playwright.electron.config.ts tests/desktop/compact-table-view-wheel.spec.ts --workers=1 --retries=0 --reporter=line,json --output=.tmp/compact-wheel-r1
+
+Running 2 tests using 1 worker
+
+(node:45152) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+
+(Use `node --trace-warnings ...` to show where the warning was created)
+
+[1/2] tests\desktop\compact-table-view-wheel.spec.ts:9:2 › TVW01 wheel reaches the table and returns at a fixed pointer, then Escape restores layout
+[2/2] tests\desktop\compact-table-view-wheel.spec.ts:9:2 › TVW02 ordinary settings keep wheel scrolling in the form
+  2 passed (7.3s)

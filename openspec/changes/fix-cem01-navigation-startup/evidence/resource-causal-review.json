@@ -1,0 +1,23 @@
+{
+  "kind": "Fresh read-only causal advice, not PRE or POST",
+  "reviewer": "/root/cem01_resource_causal_review",
+  "selectedInterfaceModel": "gpt-6-astra",
+  "reviewerSelfAttestation": "Codex/GPT-6 as exposed by session instructions; exact model build unknown",
+  "executedTestsBrowsersGates": false,
+  "sourceWrites": false,
+  "historicalCause": "UNRESOLVED",
+  "findings": [
+    "Historical PowerShell OOM materially strengthens environmental explanation but proves allocation failure only in that PowerShell process.",
+    "Defender exception0xc0000409 does not prove OOM.",
+    "No contemporaneous commit/pagefile/browser-process memory links OOM to navigation; current values are later observations.",
+    "Target-only observed PASS changed timing/context and is not repair.",
+    "Baseline capture streams bytes through8 workers; aggregate file size is not resident-memory evidence.",
+    "Resource prerequisite hardening could be legitimate but is not presently a demonstrated CEM01 repair; arbitrary thresholds and a PASS would hide uncertainty."
+  ],
+  "nextCausalCheck": "Reconstruct available original process correlation; then separately reviewed bounded operation/resource diagnostic, without deliberately exhausting host.",
+  "reviewedSHA256": {
+    "historical-system-events.json": "d5ee7199d3822c61947acb7ceb1324b0a74bbb722281cfeda1de50000a93629f",
+    "memory-exhaustion-forensics.json": "46851ca5502bbfc088bfbcB8896cd0e059a0b2f8ae36e85779281de64f4e63c6",
+    "diagnostic-target-v2-receipt.json": "c3270619460aaeab08fedefab5c590a431851125977a1928c83090fa22b12fb9"
+  }
+}

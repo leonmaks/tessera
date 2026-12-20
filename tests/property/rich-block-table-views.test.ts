@@ -1,0 +1,19 @@
+import {it,expect} from 'vitest';
+import fc from 'fast-check';
+import {createRichTable,parseRichDocument,type RichTable} from '@tessera-ts/domain';
+import {sortRichTable,compareRichTableKeys,applyRichTableView,createRichTableView,remapRichTableView,visibleRichTable} from '../../packages/domain/src/rich-table-view.js';
+it('RTS201 RTS209 generated sorts preserve whole subtrees, headers, stable ties and immutable input',()=>{
+ fc.assert(fc.property(fc.array(fc.integer({min:-20,max:20}),{minLength:1,maxLength:12}),fc.boolean(),(values,descending)=>{
+  const base=createRichTable({rows:values.length+1,columns:2,headers:'both'}),table:RichTable={...base,content:base.content.map((row,i)=>i?{...row,content:row.content.map((cell,c)=>({...cell,content:[{type:'paragraph',content:[{type:'text',text:c?`Unique${i}`:String(values[i-1]),marks:[{type:'bold'}]}]}]}))}:row)},before=JSON.stringify(table),result=sortRichTable(table,0,'number',descending?'desc':'asc');
+  expect(result.table.content[0]).toBe(table.content[0]);expect([...result.permutation].sort((a,b)=>a-b)).toEqual(table.content.map((_,i)=>i));result.table.content.forEach((row,i)=>expect(row).toBe(table.content[result.permutation[i]!]));for(let i=1;i<result.permutation.length-1;i++){const a=result.permutation[i]!-1,b=result.permutation[i+1]!-1;expect(descending?values[a]!>=values[b]!:values[a]!<=values[b]!).toBe(true);if(values[a]===values[b])expect(a).toBeLessThan(b);}expect(JSON.stringify(table)).toBe(before);expect(parseRichDocument({type:'doc',schema:1,content:[result.table]}).content[0]).toEqual(result.table);
+ }),{seed:20261120,numRuns:100});
+});
+it('RTS204 RTS205 exact numeric comparisons are antisymmetric and transitive beyond float precision',()=>{
+ const integer=fc.bigInt({min:-(10n**30n),max:10n**30n});fc.assert(fc.property(integer,integer,integer,(a,b,c)=>{const cmp=(x:bigint,y:bigint)=>compareRichTableKeys(String(x),String(y),'number','asc');expect(cmp(a,b)).toBe(a<b?-1:a>b?1:0);expect(cmp(a,b)+cmp(b,a)).toBe(0);if(cmp(a,b)<=0&&cmp(b,c)<=0)expect(cmp(a,c)).toBeLessThanOrEqual(0);}),{seed:20261121,numRuns:150});
+});
+it('RTS213 RTS217 generated view permutations are invertible and visible copies preserve exact cells',()=>{
+ const permutation=fc.shuffledSubarray([0,1,2,3,4,5,6,7],{minLength:8,maxLength:8});fc.assert(fc.property(permutation,fc.uniqueArray(fc.integer({min:1,max:7}),{maxLength:6}),(map,hidden)=>{const table=createRichTable({rows:8,columns:8,headers:'none'}),view={...createRichTableView(),hiddenRows:[...hidden].sort((a,b)=>a-b),hiddenColumns:[...hidden].sort((a,b)=>a-b)},before=JSON.stringify(view),remapped=remapRichTableView(view,map,map),inverse=Array.from({length:8},(_,i)=>map.indexOf(i));expect(remapRichTableView(remapped,inverse,inverse)).toEqual(view);const visible=applyRichTableView(table,view),copy=visibleRichTable(table,view);expect(copy.content.length).toBe(visible.rows.length);expect(copy.content[0]!.content.length).toBe(visible.columns.length);copy.content.forEach((row,r)=>row.content.forEach((cell,c)=>expect(cell).toBe(table.content[visible.rows[r]!]!.content[visible.columns[c]!]!)));expect(JSON.stringify(view)).toBe(before);}),{seed:20261122,numRuns:100});
+});
+it('RTS210 RTS215 filtering and manual hiding never increase data or mutate the canonical document',()=>{
+ fc.assert(fc.property(fc.integer({min:1,max:30}),fc.string({maxLength:20}),(rows,needle)=>{const table=createRichTable({rows,columns:2,headers:'none'}),before=JSON.stringify(table),view={...createRichTableView(),filters:[{column:0,mode:'text' as const,operator:'contains' as const,value:needle}]},result=applyRichTableView(table,view);expect(new Set(result.rows).size).toBe(result.rows.length);expect(result.rows.every(i=>i>=0&&i<rows)).toBe(true);expect(applyRichTableView(table,createRichTableView()).rows).toEqual(Array.from({length:rows},(_,i)=>i));expect(JSON.stringify(table)).toBe(before);}),{seed:20261123,numRuns:100});
+});

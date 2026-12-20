@@ -1,0 +1,103 @@
+{
+  "feature": "rich-editor-section-18",
+  "change": "enable-saved-nested-sections",
+  "verification": [
+    {
+      "command": "pnpm verify (exclusive)",
+      "status": "PASS",
+      "exitCode": 0,
+      "evidence": "openspec/changes/enable-saved-nested-sections/evidence/verify-final.log"
+    },
+    {
+      "command": "Combined132 UI:45new and87unchanged section/typography/navigation",
+      "status": "PASS",
+      "exitCode": 0,
+      "evidence": "openspec/changes/enable-saved-nested-sections/evidence/ui-acceptance.log"
+    },
+    {
+      "command": "pnpm test:bdd --tags @rich-nested-sections (unchanged deadlines)",
+      "status": "PASS",
+      "exitCode": 0,
+      "evidence": "openspec/changes/enable-saved-nested-sections/evidence/bdd-repaired.log"
+    },
+    {
+      "command": "Final Electron title/body default/custom and restart",
+      "status": "PASS",
+      "exitCode": 0,
+      "evidence": "openspec/changes/enable-saved-nested-sections/evidence/desktop-acceptance.log"
+    },
+    {
+      "command": "Pinned native graph/candidate nested navigation",
+      "status": "PASS",
+      "exitCode": 0,
+      "evidence": "openspec/changes/enable-saved-nested-sections/evidence/native-parity.log"
+    },
+    {
+      "command": "pnpm test:parity --maxWorkers=1",
+      "status": "PASS",
+      "exitCode": 0,
+      "evidence": "openspec/changes/enable-saved-nested-sections/evidence/parity-all.log"
+    },
+    {
+      "command": "New unit/property and existing section unit tests",
+      "status": "PASS",
+      "exitCode": 0,
+      "evidence": "openspec/changes/enable-saved-nested-sections/evidence/unit-green.log"
+    },
+    {
+      "command": "Global BDD dry run:bindings only, not executed acceptance",
+      "status": "PASS",
+      "exitCode": 0,
+      "evidence": "openspec/changes/enable-saved-nested-sections/evidence/bdd-dry-run.log"
+    },
+    {
+      "command": "Safe phase audit",
+      "status": "PASS",
+      "exitCode": 0,
+      "evidence": "openspec/changes/enable-saved-nested-sections/evidence/audit-final.log"
+    },
+    {
+      "command": "Strict-all validation",
+      "status": "PASS",
+      "exitCode": 0,
+      "evidence": "openspec/changes/enable-saved-nested-sections/evidence/strict-all-before-post.log"
+    }
+  ],
+  "sourceFingerprints": {
+    "packages/editor-ui/src/rich-section-extension.ts": "5ddb147ce14ba762a2da7cc73f058bc57aeaff39f6127fe828c8071772073434",
+    "packages/editor-ui/src/rich-nested-sections.test.ts": "af22a8087ceb774f2d7dbfca146014552cb1c247d2be5fe55dae6b5085bed4bc",
+    "tests/support/rich-nested-sections.ts": "1a5dc8f12905675746f5ad7409fa309ae35b684d9dda539418df67a3f5d9222a",
+    "tests/e2e/rich-nested-sections.spec.ts": "a428a3af2ed64888e716d8bdc7a94aa31e27005c72c1e3b40f3d7bf8d0d96de9",
+    "tests/desktop/rich-nested-sections.spec.ts": "d7dced4c10342eb5a0315a42b31f47432ca5b8fe4818cc1d477fc78036f7ce08",
+    "tests/bdd/features/rich-nested-sections.feature": "7ba49d13877239117ea12d50a074879fd5aede4118dc9dde57963daff326239a",
+    "tests/bdd/steps/rich-nested-sections.steps.ts": "5d1818a4f3b5c9b78845bea66ed322ad66a6f601b872a8fc5619834fba832f51",
+    "tests/parity/rich-nested-sections.test.ts": "f1cee14dc7deee8370689a30f3a5c84ed7eb1ef70ba178ac7ec12f31fd070f06",
+    "tests/fixtures/parity/rich-nested-sections.json": "0cb8edc16e59e9cf6720e1cad75645d6596b3c94a7139fcfd798e20634e4d420",
+    "packages/domain/src/rich-document.ts": "71f57c406b4c1966ad095cd1b5284f031f0bc14d42f432c20a34136c1b300716",
+    "tests/unit/rich-nested-document.test.ts": "12f4c560bcb702285ffa453c9b9c87ef2085ff4ea6afb76aed90899d6ef53944",
+    "apps/web/src/style.css": "c2fb4c23dc67ce2eff52775d2fff196a1f8525eedeb2f97eb6cca80800b1e5ad"
+  },
+  "scopedImplementationVerify": {
+    "completed": 8,
+    "pending": 2,
+    "lifecycle": [
+      "4.1 actual POST",
+      "4.2 sync/archive/fresh archive check"
+    ]
+  },
+  "normalApp": {
+    "closedProcessId": 44160,
+    "processId": 59480,
+    "windowTitle": "2026-10-14 · Tessera",
+    "entry": "E:\\dev\\codex\\tessera_2\\dist\\desktop\\main.mjs",
+    "binary": "E:\\dev\\codex\\tessera_2\\node_modules\\electron\\dist\\electron.exe",
+    "restartedAtUtc": "2026-11-05T20:18:16.3584304Z",
+    "gracefulClose": true,
+    "forceKill": false,
+    "isolatedFixturesOnly": true,
+    "webHtmlSha256": "7b08451841dda1ca02930e7869942256f46005496897463616a6f3aac2f306c2",
+    "desktopMainSha256": "7f75d6058de14e2347f119a78d090054effb17f55985194f4407c30e52d8e88d",
+    "workerSha256": "d5f3c4c95ffab93b6ba7af3ba38865bc155f485859a57bf989c37e813bd42913"
+  },
+  "qualification": "Current production3files unchanged since PRE-R3/final original freeze. Exact2testhelper changes remove redundant initial navigation only for isolated BDD; original12map retained and r2map verified. Final132UI/14BDD/4Electron and fullverify preserve5000ms BDD deadline,1px tolerance, assertions, seeds and retries0. All failed runs/RCA/reviews retained. Native graph execution is genuine pinned provenance; native nested-editor keyboard equivalence is not claimed. User graph received no test fixtures; normal app only gracefully restarted, no unmeasured full-graph hash equality is claimed."
+}

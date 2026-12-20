@@ -1,0 +1,3 @@
+# Authorization evidence precision
+
+The consent receipts record successful normal Start-Process -VerbRunAs creation of the reviewed helper. This is evidence that Windows authorized the elevated process through its normal mechanism. The agent did not inspect the secure desktop or record a manual button click, and does not know whether an interactive prompt or existing Windows policy granted it. Earlier shorthand “consent granted” refers to that successful Windows authorization result, not separately observed human UI activity. No UAC bypass, automatic clicking, credential collection or security-setting change was performed. The operator's task authorized investigation; helper scope was separately reviewed before each ordinary Windows request.

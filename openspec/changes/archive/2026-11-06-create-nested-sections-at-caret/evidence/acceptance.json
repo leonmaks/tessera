@@ -1,0 +1,135 @@
+{
+  "feature": "rich-editor-section-19",
+  "change": "create-nested-sections-at-caret",
+  "verification": [
+    {
+      "command": "Focused Vitest: insertion, original sections, nested sections and canonical documents",
+      "status": "PASS",
+      "exitCode": 0,
+      "evidence": "openspec/changes/create-nested-sections-at-caret/evidence/unit-final.log.txt",
+      "sha256": "c912ce5d16c5c3229805e4c10188a553f243c1f31041c8b8dbc26ee672d46a9c"
+    },
+    {
+      "command": "pnpm typecheck",
+      "status": "PASS",
+      "exitCode": 0,
+      "evidence": "openspec/changes/create-nested-sections-at-caret/evidence/typecheck-acceptance.log.txt",
+      "sha256": "d66548006c5c7c54f315f252a8864713f539323f6c6187c23bb7db83274361fa"
+    },
+    {
+      "command": "Chromium: creation, marks, persistence, error recovery, preview and native caret",
+      "status": "PASS",
+      "exitCode": 0,
+      "evidence": "openspec/changes/create-nested-sections-at-caret/evidence/web-r4.log.txt",
+      "sha256": "94a56dc00aecddaf5de27c18fe7a6b4929da42269dab6b443867d74f0ef2d032"
+    },
+    {
+      "command": "BDD: nested creation and recovery",
+      "status": "PASS",
+      "exitCode": 0,
+      "evidence": "openspec/changes/create-nested-sections-at-caret/evidence/bdd-new.log.txt",
+      "sha256": "f0bc0c518363b18b8bc58d2508077e4ac37ab63d9bf10835d2e1e3fec792408c"
+    },
+    {
+      "command": "BDD: existing top-level insertion, unsupported contexts and independent title styles",
+      "status": "PASS",
+      "exitCode": 0,
+      "evidence": "openspec/changes/create-nested-sections-at-caret/evidence/bdd-existing.log.txt",
+      "sha256": "b0c4c8722b442576993e93d36ed726032277ba7c9ef7f19484230ae2f0c27261"
+    },
+    {
+      "command": "pnpm build:desktop",
+      "status": "PASS",
+      "exitCode": 0,
+      "evidence": "openspec/changes/create-nested-sections-at-caret/evidence/desktop-build.log.txt",
+      "sha256": "e1c9c514b7b6aedd3a5b4503033b3cb369c3904c88c555cf2e65abd5cdc7cf99"
+    },
+    {
+      "command": "Electron: two real nested insertions and restart",
+      "status": "PASS",
+      "exitCode": 0,
+      "evidence": "openspec/changes/create-nested-sections-at-caret/evidence/desktop.log.txt",
+      "sha256": "2dc78d97570274a88b4aff72ae3b72d77d76b8717942088c90e924b912c3b3ab"
+    },
+    {
+      "command": "Chromium: existing section and typography regression",
+      "status": "PASS",
+      "exitCode": 0,
+      "evidence": "openspec/changes/create-nested-sections-at-caret/evidence/web-existing.log.txt",
+      "sha256": "0424c54d6c1ec44af11661b50f8267c974e5d81ed4a484db4066c2738dab5183"
+    },
+    {
+      "command": "Focused pinned native graph differential",
+      "status": "PASS",
+      "exitCode": 0,
+      "evidence": "openspec/changes/create-nested-sections-at-caret/evidence/native-parity.log.txt",
+      "sha256": "7acf3654deca634d06051aaee87ba59015cb01dc351c1ec03383bc03b028cbe8"
+    },
+    {
+      "command": "pnpm test:parity --maxWorkers=1",
+      "status": "PASS",
+      "exitCode": 0,
+      "evidence": "openspec/changes/create-nested-sections-at-caret/evidence/parity-all.log.txt",
+      "sha256": "458d65c4f961db6ab20a3984bd109fa6f53ed089d7268bc450175fe0fe6585b7"
+    },
+    {
+      "command": "Global BDD dry-run: binding check only",
+      "status": "PASS",
+      "exitCode": 0,
+      "evidence": "openspec/changes/create-nested-sections-at-caret/evidence/bdd-dry-run.log.txt",
+      "sha256": "9379da2e9274e98ee969bc6d92f06f54f48a93c4560a05b58b5a5f9df32d15c0"
+    },
+    {
+      "command": "pnpm verify (exclusive)",
+      "status": "PASS",
+      "exitCode": 0,
+      "evidence": "openspec/changes/create-nested-sections-at-caret/evidence/verify-final.log",
+      "sha256": "f1d9db22d7308141d9cd3ccb0c45dad9b97c0344c00ad92476831c2171796757"
+    },
+    {
+      "command": "Strict validation before sync",
+      "status": "PASS",
+      "exitCode": 0,
+      "evidence": "openspec/changes/create-nested-sections-at-caret/evidence/strict-before-post.log.txt",
+      "sha256": "23b45805cbbc88f90c607a2789edc1eabfcd6adb107a8696be7d0d8c80622670"
+    },
+    {
+      "command": "Safe scope and model gate audit",
+      "status": "PASS",
+      "exitCode": 0,
+      "evidence": "openspec/changes/create-nested-sections-at-caret/evidence/audit-before-post.log.txt",
+      "sha256": "027619cea8a906afb9499ce0a924bca428d8fed3fb5cecfb69ab2dd1601d7620"
+    }
+  ],
+  "sourceFingerprints": {
+    "packages/editor-ui/src/rich-section-extension.ts": "2aea4279e11f68d128935a7625cb2ccc98a587e7f2b0198fed82d9599f82d8aa",
+    "apps/web/src/main.tsx": "48bf6d15e84492eab7acdc3d90ba8f78e4afed64fead8ef79662f8aabe2fa5aa",
+    "packages/editor-ui/src/rich-section-insertion.test.ts": "37d23375ec8053bcdfd55a4c419ca1e33eff366c7f8b5ea5b224eaa3ea83d875",
+    "tests/support/rich-section-insertion.ts": "e26a95ff94db7acad9fa700405b0f02b83c90265e36e4d9cfb8611ea9c67c055",
+    "tests/e2e/rich-section-insertion.spec.ts": "040c5531bc1aca8e8b5c3927c91c5e0c2a99993ec86d0bfb16ffdf8e396eee72",
+    "tests/desktop/rich-section-insertion.spec.ts": "2945c6f8a8fd5a782eea70a5e9dbbe3dff8d5d36c7487bb3c3fe0857dfd6319e",
+    "tests/bdd/features/rich-section-insertion.feature": "316208c3973d66b62571fac652879c7205efbdaf33f5b025de3bf060202fc61e",
+    "tests/bdd/steps/rich-section-insertion.steps.ts": "5638f4de26ef630962a3388614dd5274398a0d085839ee16a8feba8d84a8bb09",
+    "tests/parity/rich-section-insertion.test.ts": "e87e62c19d75ea04908456d29e0336a3031574ddc99fb8c15e6748b8a319b706",
+    "tests/fixtures/parity/rich-section-insertion.json": "78d73acec2490affe07d27df2aa5cfdfac393ab930c75f26702ac18a770cf33f",
+    "packages/editor-ui/src/rich-section-extension.test.ts": "f002e5b5b5fd922189f39deeea9a0fc1ea8cf059151054d10f07c34c3f7f2a87",
+    "packages/editor-ui/src/rich-nested-sections.test.ts": "a239050a4cc65f5a1af5b13e431c0bbf297d659ec0c50f3c796a4ce475a06214",
+    "tests/e2e/rich-editor-section.spec.ts": "95d3ed82aa587620445663dfbc4e36c6861c1440df43c3c5c0759ea6ac745278",
+    "tests/bdd/features/rich-editor-section-01.feature": "3ccf18c7a13705dfed9cab0278c51792d58f4c0572dd317870d5c52445adf870"
+  },
+  "scopedImplementationVerify": {
+    "completed": 7,
+    "pending": 2,
+    "lifecycle": [
+      "4.1 fresh POST and actual gate",
+      "4.2 sync/archive and separate archive verification"
+    ]
+  },
+  "desktopArtifactFingerprints": {
+    "dist/desktop/main.mjs": "7f75d6058de14e2347f119a78d090054effb17f55985194f4407c30e52d8e88d",
+    "dist/desktop/web/index.html": "fc678c664fa2c92b9849297b849d9a52d328b8ce08bfac1b4ed5938320b4a51d",
+    "dist/desktop/worker.mjs": "d5f3c4c95ffab93b6ba7af3ba38865bc155f485859a57bf989c37e813bd42913"
+  },
+  "parityQualification": "Actual menu insertion and shared undo compared to pinned native graph save/undo and graph-order semantics; no claim of Logseq nested-editor UI equivalence.",
+  "repairQualification": "Focused preview RED before fresh repair PRE. Exact mark assertions retained with source fixture ordered per pre-existing schema. Original failure, evidence and historical reviews preserved."
+}

@@ -1,0 +1,775 @@
+[
+  {
+    "description": "",
+    "elements": [
+      {
+        "description": "",
+        "id": "stable-table-settings-above-a-visible-table;tvh01-the-opened-form-does-not-collapse-over-time",
+        "keyword": "Scenario",
+        "line": 3,
+        "name": "TVH01 The opened form does not collapse over time",
+        "steps": [
+          {
+            "result": {
+              "status": "passed",
+              "duration": 785699
+            },
+            "keyword": "Before",
+            "hidden": true
+          },
+          {
+            "result": {
+              "status": "failed",
+              "duration": 10117060499,
+              "error_message": "Error: Command failed: E:\\Program Files\\nodejs\\node.exe --require ./scripts/windows-user-info-shim.cjs ./node_modules/@playwright/test/cli.js test tests/e2e/rich-table-view-panel-space.spec.ts --grep \\bTVH01\\b --workers=1 --retries=0 --max-failures=1 --reporter=json --output=.tmp/table-panel-space-bdd-KrHWgq/TVH01-VdTYki/artifacts\n(!) Your Vite config uses features that are unsupported by `configLoader: 'native'`, which is planned to become the default in a future major version of Vite:\n  - import \"./scripts/editor-host\" without a file extension (../../vite.config.ts:3:28). Add the file extension\nSet `VITE_CONFIG_NATIVE_IGNORE_WARNING=true` to suppress this warning.\n(node:33228) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.\n(Use `node --trace-warnings ...` to show where the warning was created)\n\n    at genericNodeError (node:internal/errors:985:15)\n    at wrappedFn (node:internal/errors:539:14)\n    at checkExecSyncError (node:child_process:925:11)\n    at execFileSync (node:child_process:961:15)\n    at ParityWorld.<anonymous> (E:\\dev\\codex\\tessera_2\\tests\\bdd\\steps\\rich-table-view-panel-space.steps.ts:4:259)"
+            },
+            "arguments": [],
+            "keyword": "Given ",
+            "line": 4,
+            "name": "TVH: a twenty-row table and the default sort form in a1280x900 window",
+            "match": {
+              "location": "tests\\bdd\\steps\\rich-table-view-panel-space.steps.ts:4"
+            }
+          },
+          {
+            "result": {
+              "status": "skipped",
+              "duration": 0
+            },
+            "arguments": [],
+            "keyword": "When ",
+            "line": 5,
+            "name": "TVH: settings remain idle for150 animation frames and at least2500ms",
+            "match": {
+              "location": "tests\\bdd\\steps\\rich-table-view-panel-space.steps.ts:4"
+            }
+          },
+          {
+            "result": {
+              "status": "skipped",
+              "duration": 0
+            },
+            "arguments": [],
+            "keyword": "Then ",
+            "line": 6,
+            "name": "TVH: height is stable within1CSS px, body is at least120CSS px and graph/history remain unchanged",
+            "match": {
+              "location": "tests\\bdd\\steps\\rich-table-view-panel-space.steps.ts:4"
+            }
+          }
+        ],
+        "tags": [
+          {
+            "name": "@table-panel-space",
+            "line": 1
+          }
+        ],
+        "type": "scenario"
+      },
+      {
+        "description": "",
+        "id": "stable-table-settings-above-a-visible-table;tvh02-use-the-window-area-over-application-chrome",
+        "keyword": "Scenario",
+        "line": 8,
+        "name": "TVH02 Use the window area over application chrome",
+        "steps": [
+          {
+            "result": {
+              "status": "skipped",
+              "duration": 0
+            },
+            "keyword": "Before",
+            "hidden": true
+          },
+          {
+            "result": {
+              "status": "skipped",
+              "duration": 0
+            },
+            "arguments": [],
+            "keyword": "Given ",
+            "line": 9,
+            "name": "TVH: enough room exists above the table in the window but not in its editor pane",
+            "match": {
+              "location": "tests\\bdd\\steps\\rich-table-view-panel-space.steps.ts:4"
+            }
+          },
+          {
+            "result": {
+              "status": "skipped",
+              "duration": 0
+            },
+            "arguments": [],
+            "keyword": "When ",
+            "line": 10,
+            "name": "TVH: settings open",
+            "match": {
+              "location": "tests\\bdd\\steps\\rich-table-view-panel-space.steps.ts:4"
+            }
+          },
+          {
+            "result": {
+              "status": "skipped",
+              "duration": 0
+            },
+            "arguments": [],
+            "keyword": "Then ",
+            "line": 11,
+            "name": "TVH: the full form overlaps preceding text and application chrome without shifting the table",
+            "match": {
+              "location": "tests\\bdd\\steps\\rich-table-view-panel-space.steps.ts:4"
+            }
+          }
+        ],
+        "tags": [
+          {
+            "name": "@table-panel-space",
+            "line": 1
+          }
+        ],
+        "type": "scenario"
+      },
+      {
+        "description": "",
+        "id": "stable-table-settings-above-a-visible-table;tvh03-reserve-exactly-the-missing-space-above-the-first-table",
+        "keyword": "Scenario",
+        "line": 13,
+        "name": "TVH03 Reserve exactly the missing space above the first table",
+        "steps": [
+          {
+            "result": {
+              "status": "skipped",
+              "duration": 0
+            },
+            "keyword": "Before",
+            "hidden": true
+          },
+          {
+            "result": {
+              "status": "skipped",
+              "duration": 0
+            },
+            "arguments": [],
+            "keyword": "Given ",
+            "line": 14,
+            "name": "TVH: the first table is near the top without room for the form",
+            "match": {
+              "location": "tests\\bdd\\steps\\rich-table-view-panel-space.steps.ts:4"
+            }
+          },
+          {
+            "result": {
+              "status": "skipped",
+              "duration": 0
+            },
+            "arguments": [],
+            "keyword": "When ",
+            "line": 15,
+            "name": "TVH: settings open",
+            "match": {
+              "location": "tests\\bdd\\steps\\rich-table-view-panel-space.steps.ts:4"
+            }
+          },
+          {
+            "result": {
+              "status": "skipped",
+              "duration": 0
+            },
+            "arguments": [],
+            "keyword": "Then ",
+            "line": 16,
+            "name": "TVH: only the missing presentation space shifts the table below the usable panel without a graph mutation",
+            "match": {
+              "location": "tests\\bdd\\steps\\rich-table-view-panel-space.steps.ts:4"
+            }
+          }
+        ],
+        "tags": [
+          {
+            "name": "@table-panel-space",
+            "line": 1
+          }
+        ],
+        "type": "scenario"
+      },
+      {
+        "description": "",
+        "id": "stable-table-settings-above-a-visible-table;tvh04-closing-reverses-temporary-layout",
+        "keyword": "Scenario",
+        "line": 18,
+        "name": "TVH04 Closing reverses temporary layout",
+        "steps": [
+          {
+            "result": {
+              "status": "skipped",
+              "duration": 0
+            },
+            "keyword": "Before",
+            "hidden": true
+          },
+          {
+            "result": {
+              "status": "skipped",
+              "duration": 0
+            },
+            "arguments": [],
+            "keyword": "Given ",
+            "line": 19,
+            "name": "TVH: the panel has shifted its table and the user has not scrolled",
+            "match": {
+              "location": "tests\\bdd\\steps\\rich-table-view-panel-space.steps.ts:4"
+            }
+          },
+          {
+            "result": {
+              "status": "skipped",
+              "duration": 0
+            },
+            "arguments": [],
+            "keyword": "When ",
+            "line": 20,
+            "name": "TVH: close, Escape and outside dismissal are exercised in repeated opening sessions",
+            "match": {
+              "location": "tests\\bdd\\steps\\rich-table-view-panel-space.steps.ts:4"
+            }
+          },
+          {
+            "result": {
+              "status": "skipped",
+              "duration": 0
+            },
+            "arguments": [],
+            "keyword": "Then ",
+            "line": 21,
+            "name": "TVH: original layout and offsets restore without accumulated space or lost input",
+            "match": {
+              "location": "tests\\bdd\\steps\\rich-table-view-panel-space.steps.ts:4"
+            }
+          }
+        ],
+        "tags": [
+          {
+            "name": "@table-panel-space",
+            "line": 1
+          }
+        ],
+        "type": "scenario"
+      },
+      {
+        "description": "",
+        "id": "stable-table-settings-above-a-visible-table;tvh05-long-filters-and-errors-retain-a-usable-stable-body",
+        "keyword": "Scenario",
+        "line": 23,
+        "name": "TVH05 Long filters and errors retain a usable stable body",
+        "steps": [
+          {
+            "result": {
+              "status": "skipped",
+              "duration": 0
+            },
+            "keyword": "Before",
+            "hidden": true
+          },
+          {
+            "result": {
+              "status": "skipped",
+              "duration": 0
+            },
+            "arguments": [],
+            "keyword": "Given ",
+            "line": 24,
+            "name": "TVH: ten conditions and an invalid operand in the filter form",
+            "match": {
+              "location": "tests\\bdd\\steps\\rich-table-view-panel-space.steps.ts:4"
+            }
+          },
+          {
+            "result": {
+              "status": "skipped",
+              "duration": 0
+            },
+            "arguments": [],
+            "keyword": "When ",
+            "line": 25,
+            "name": "TVH: content and selected section change",
+            "match": {
+              "location": "tests\\bdd\\steps\\rich-table-view-panel-space.steps.ts:4"
+            }
+          },
+          {
+            "result": {
+              "status": "skipped",
+              "duration": 0
+            },
+            "arguments": [],
+            "keyword": "Then ",
+            "line": 26,
+            "name": "TVH: the body stabilizes, drafts persist and close and Apply remain reachable",
+            "match": {
+              "location": "tests\\bdd\\steps\\rich-table-view-panel-space.steps.ts:4"
+            }
+          }
+        ],
+        "tags": [
+          {
+            "name": "@table-panel-space",
+            "line": 1
+          }
+        ],
+        "type": "scenario"
+      },
+      {
+        "description": "",
+        "id": "stable-table-settings-above-a-visible-table;tvh06-owner-loss-cleans-up-space-and-stale-work",
+        "keyword": "Scenario",
+        "line": 28,
+        "name": "TVH06 Owner loss cleans up space and stale work",
+        "steps": [
+          {
+            "result": {
+              "status": "skipped",
+              "duration": 0
+            },
+            "keyword": "Before",
+            "hidden": true
+          },
+          {
+            "result": {
+              "status": "skipped",
+              "duration": 0
+            },
+            "arguments": [],
+            "keyword": "Given ",
+            "line": 29,
+            "name": "TVH: an open shifted table with a pending asynchronous action",
+            "match": {
+              "location": "tests\\bdd\\steps\\rich-table-view-panel-space.steps.ts:4"
+            }
+          },
+          {
+            "result": {
+              "status": "skipped",
+              "duration": 0
+            },
+            "arguments": [],
+            "keyword": "When ",
+            "line": 30,
+            "name": "TVH: route, unmount, collapse or foreign replacement removes its session",
+            "match": {
+              "location": "tests\\bdd\\steps\\rich-table-view-panel-space.steps.ts:4"
+            }
+          },
+          {
+            "result": {
+              "status": "skipped",
+              "duration": 0
+            },
+            "arguments": [],
+            "keyword": "Then ",
+            "line": 31,
+            "name": "TVH: all owned space and resources disappear and stale callbacks cannot affect another table",
+            "match": {
+              "location": "tests\\bdd\\steps\\rich-table-view-panel-space.steps.ts:4"
+            }
+          }
+        ],
+        "tags": [
+          {
+            "name": "@table-panel-space",
+            "line": 1
+          }
+        ],
+        "type": "scenario"
+      },
+      {
+        "description": "",
+        "id": "stable-table-settings-above-a-visible-table;tvh07-table-switching-preserves-distinct-ownership",
+        "keyword": "Scenario",
+        "line": 33,
+        "name": "TVH07 Table switching preserves distinct ownership",
+        "steps": [
+          {
+            "result": {
+              "status": "skipped",
+              "duration": 0
+            },
+            "keyword": "Before",
+            "hidden": true
+          },
+          {
+            "result": {
+              "status": "skipped",
+              "duration": 0
+            },
+            "arguments": [],
+            "keyword": "Given ",
+            "line": 34,
+            "name": "TVH: two tables in one pane and another table in a second controller pane",
+            "match": {
+              "location": "tests\\bdd\\steps\\rich-table-view-panel-space.steps.ts:4"
+            }
+          },
+          {
+            "result": {
+              "status": "skipped",
+              "duration": 0
+            },
+            "arguments": [],
+            "keyword": "When ",
+            "line": 35,
+            "name": "TVH: the user explicitly switches targets",
+            "match": {
+              "location": "tests\\bdd\\steps\\rich-table-view-panel-space.steps.ts:4"
+            }
+          },
+          {
+            "result": {
+              "status": "skipped",
+              "duration": 0
+            },
+            "arguments": [],
+            "keyword": "Then ",
+            "line": 36,
+            "name": "TVH: space and drafts remain isolated and each pane has at most one owned reserve",
+            "match": {
+              "location": "tests\\bdd\\steps\\rich-table-view-panel-space.steps.ts:4"
+            }
+          }
+        ],
+        "tags": [
+          {
+            "name": "@table-panel-space",
+            "line": 1
+          }
+        ],
+        "type": "scenario"
+      },
+      {
+        "description": "",
+        "id": "stable-table-settings-above-a-visible-table;tvh08-user-scrolling-is-not-replaced-by-obsolete-offsets",
+        "keyword": "Scenario",
+        "line": 38,
+        "name": "TVH08 User scrolling is not replaced by obsolete offsets",
+        "steps": [
+          {
+            "result": {
+              "status": "skipped",
+              "duration": 0
+            },
+            "keyword": "Before",
+            "hidden": true
+          },
+          {
+            "result": {
+              "status": "skipped",
+              "duration": 0
+            },
+            "arguments": [],
+            "keyword": "Given ",
+            "line": 39,
+            "name": "TVH: space was reserved and the user has since scrolled",
+            "match": {
+              "location": "tests\\bdd\\steps\\rich-table-view-panel-space.steps.ts:4"
+            }
+          },
+          {
+            "result": {
+              "status": "skipped",
+              "duration": 0
+            },
+            "arguments": [],
+            "keyword": "When ",
+            "line": 40,
+            "name": "TVH: settings close or the user clicks a new cell",
+            "match": {
+              "location": "tests\\bdd\\steps\\rich-table-view-panel-space.steps.ts:4"
+            }
+          },
+          {
+            "result": {
+              "status": "skipped",
+              "duration": 0
+            },
+            "arguments": [],
+            "keyword": "Then ",
+            "line": 41,
+            "name": "TVH: current valid context and the new caret remain after space removal",
+            "match": {
+              "location": "tests\\bdd\\steps\\rich-table-view-panel-space.steps.ts:4"
+            }
+          }
+        ],
+        "tags": [
+          {
+            "name": "@table-panel-space",
+            "line": 1
+          }
+        ],
+        "type": "scenario"
+      },
+      {
+        "description": "",
+        "id": "stable-table-settings-above-a-visible-table;tvh09-pins-and-saved-undo-retain-existing-semantics",
+        "keyword": "Scenario",
+        "line": 43,
+        "name": "TVH09 Pins and saved Undo retain existing semantics",
+        "steps": [
+          {
+            "result": {
+              "status": "skipped",
+              "duration": 0
+            },
+            "keyword": "Before",
+            "hidden": true
+          },
+          {
+            "result": {
+              "status": "skipped",
+              "duration": 0
+            },
+            "arguments": [],
+            "keyword": "Given ",
+            "line": 44,
+            "name": "TVH: a shifted pinned matrix with hidden columns and pending cell typing",
+            "match": {
+              "location": "tests\\bdd\\steps\\rich-table-view-panel-space.steps.ts:4"
+            }
+          },
+          {
+            "result": {
+              "status": "skipped",
+              "duration": 0
+            },
+            "arguments": [],
+            "keyword": "When ",
+            "line": 45,
+            "name": "TVH: the user sorts, saves and undoes",
+            "match": {
+              "location": "tests\\bdd\\steps\\rich-table-view-panel-space.steps.ts:4"
+            }
+          },
+          {
+            "result": {
+              "status": "skipped",
+              "duration": 0
+            },
+            "arguments": [],
+            "keyword": "Then ",
+            "line": 46,
+            "name": "TVH: the internal viewport and typed content remain intact and only the sort is undone",
+            "match": {
+              "location": "tests\\bdd\\steps\\rich-table-view-panel-space.steps.ts:4"
+            }
+          }
+        ],
+        "tags": [
+          {
+            "name": "@table-panel-space",
+            "line": 1
+          }
+        ],
+        "type": "scenario"
+      },
+      {
+        "description": "",
+        "id": "stable-table-settings-above-a-visible-table;tvh10-copy-and-persistence-exclude-presentation-artifacts",
+        "keyword": "Scenario",
+        "line": 48,
+        "name": "TVH10 Copy and persistence exclude presentation artifacts",
+        "steps": [
+          {
+            "result": {
+              "status": "skipped",
+              "duration": 0
+            },
+            "keyword": "Before",
+            "hidden": true
+          },
+          {
+            "result": {
+              "status": "skipped",
+              "duration": 0
+            },
+            "arguments": [],
+            "keyword": "Given ",
+            "line": 49,
+            "name": "TVH: the open panel has reserved space above its table",
+            "match": {
+              "location": "tests\\bdd\\steps\\rich-table-view-panel-space.steps.ts:4"
+            }
+          },
+          {
+            "result": {
+              "status": "skipped",
+              "duration": 0
+            },
+            "arguments": [],
+            "keyword": "When ",
+            "line": 50,
+            "name": "TVH: full and visible copy, JSON, HTML and Markdown export and restart are inspected",
+            "match": {
+              "location": "tests\\bdd\\steps\\rich-table-view-panel-space.steps.ts:4"
+            }
+          },
+          {
+            "result": {
+              "status": "skipped",
+              "duration": 0
+            },
+            "arguments": [],
+            "keyword": "Then ",
+            "line": 51,
+            "name": "TVH: canonical data and applied settings retain their contracts without reserved-space markup or persistent open state",
+            "match": {
+              "location": "tests\\bdd\\steps\\rich-table-view-panel-space.steps.ts:4"
+            }
+          }
+        ],
+        "tags": [
+          {
+            "name": "@table-panel-space",
+            "line": 1
+          }
+        ],
+        "type": "scenario"
+      },
+      {
+        "description": "",
+        "id": "stable-table-settings-above-a-visible-table;tvh11-supported-surfaces-widths-zoom-and-block-heights",
+        "keyword": "Scenario",
+        "line": 53,
+        "name": "TVH11 Supported surfaces widths zoom and block heights",
+        "steps": [
+          {
+            "result": {
+              "status": "skipped",
+              "duration": 0
+            },
+            "keyword": "Before",
+            "hidden": true
+          },
+          {
+            "result": {
+              "status": "skipped",
+              "duration": 0
+            },
+            "arguments": [],
+            "keyword": "Given ",
+            "line": 54,
+            "name": "TVH: page journal and event tables in reading and editing at supported widths and zoom values",
+            "match": {
+              "location": "tests\\bdd\\steps\\rich-table-view-panel-space.steps.ts:4"
+            }
+          },
+          {
+            "result": {
+              "status": "skipped",
+              "duration": 0
+            },
+            "arguments": [],
+            "keyword": "When ",
+            "line": 55,
+            "name": "TVH: each available automatic fixed and full height mode opens and closes settings",
+            "match": {
+              "location": "tests\\bdd\\steps\\rich-table-view-panel-space.steps.ts:4"
+            }
+          },
+          {
+            "result": {
+              "status": "skipped",
+              "duration": 0
+            },
+            "arguments": [],
+            "keyword": "Then ",
+            "line": 56,
+            "name": "TVH: useful settings and table context are accessible and the original preferred mode restores",
+            "match": {
+              "location": "tests\\bdd\\steps\\rich-table-view-panel-space.steps.ts:4"
+            }
+          }
+        ],
+        "tags": [
+          {
+            "name": "@table-panel-space",
+            "line": 1
+          }
+        ],
+        "type": "scenario"
+      },
+      {
+        "description": "",
+        "id": "stable-table-settings-above-a-visible-table;tvh12-a-tiny-viewport-permits-sequential-workspace-access",
+        "keyword": "Scenario",
+        "line": 58,
+        "name": "TVH12 A tiny viewport permits sequential workspace access",
+        "steps": [
+          {
+            "result": {
+              "status": "skipped",
+              "duration": 0
+            },
+            "keyword": "Before",
+            "hidden": true
+          },
+          {
+            "result": {
+              "status": "skipped",
+              "duration": 0
+            },
+            "arguments": [],
+            "keyword": "Given ",
+            "line": 59,
+            "name": "TVH: a190CSS px viewport or simulated keyboard-area reduction",
+            "match": {
+              "location": "tests\\bdd\\steps\\rich-table-view-panel-space.steps.ts:4"
+            }
+          },
+          {
+            "result": {
+              "status": "skipped",
+              "duration": 0
+            },
+            "arguments": [],
+            "keyword": "When ",
+            "line": 60,
+            "name": "TVH: the user scrolls between the form and its table",
+            "match": {
+              "location": "tests\\bdd\\steps\\rich-table-view-panel-space.steps.ts:4"
+            }
+          },
+          {
+            "result": {
+              "status": "skipped",
+              "duration": 0
+            },
+            "arguments": [],
+            "keyword": "Then ",
+            "line": 61,
+            "name": "TVH: both parts and dismissal remain reachable without progressive one-line collapse",
+            "match": {
+              "location": "tests\\bdd\\steps\\rich-table-view-panel-space.steps.ts:4"
+            }
+          }
+        ],
+        "tags": [
+          {
+            "name": "@table-panel-space",
+            "line": 1
+          }
+        ],
+        "type": "scenario"
+      }
+    ],
+    "id": "stable-table-settings-above-a-visible-table",
+    "line": 2,
+    "keyword": "Feature",
+    "name": "Stable table settings above a visible table",
+    "tags": [
+      {
+        "name": "@table-panel-space",
+        "line": 1
+      }
+    ],
+    "uri": "tests\\bdd\\features\\rich-table-view-panel-space.feature"
+  }
+]

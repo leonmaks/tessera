@@ -1,0 +1,52 @@
+$ node --require ./scripts/windows-user-info-shim.cjs ./node_modules/@playwright/test/cli.js test tests/e2e/rich-section-insertion.spec.ts --grep 'interior paragraph' --workers=1 --retries=0 --output=test-results/section19-red
+(!) Your Vite config uses features that are unsupported by `configLoader: 'native'`, which is planned to become the default in a future major version of Vite:
+  - import "./scripts/editor-host" without a file extension (../../vite.config.ts:3:28). Add the file extension
+Set `VITE_CONFIG_NATIVE_IGNORE_WARNING=true` to suppress this warning.
+01:03:39 [vite] (client) Re-optimizing dependencies because vite config has changed
+
+Running 1 test using 1 worker
+
+(node:14148) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+(Use `node --trace-warnings ...` to show where the warning was created)
+  x  1 tests\e2e\rich-section-insertion.spec.ts:1:42 › RES19-01 RES19-02 interior paragraph saves exact fragments and new section (7.8s)
+
+
+  1) tests\e2e\rich-section-insertion.spec.ts:1:42 › RES19-01 RES19-02 interior paragraph saves exact fragments and new section 
+
+    Error: expect(locator).toBeEnabled() failed
+
+    Locator:  locator('[data-testid=block-row][data-uuid="ca05d58c-fed2-4aea-8aed-657b27a3d0dc"]').getByRole('button', { name: 'Вставить секцию', exact: true })
+    Expected: enabled
+    Received: disabled
+    Timeout:  5000ms
+
+    Call log:
+      - Expect "toBeEnabled" locator('[data-testid=block-row][data-uuid="ca05d58c-fed2-4aea-8aed-657b27a3d0dc"]').getByRole('button', { name: 'Вставить секцию', exact: true }) with timeout 5000ms
+      - waiting for locator('[data-testid=block-row][data-uuid="ca05d58c-fed2-4aea-8aed-657b27a3d0dc"]').getByRole('button', { name: 'Вставить секцию', exact: true })
+        14 × locator resolved to <button disabled type="button" data-rich-menu-focus="true" aria-label="Вставить секцию" title="Вставка доступна после абзаца верхнего уровня">＋ Секция</button>
+           - unexpected value "disabled"
+
+
+       at ..\support\rich-section-insertion.ts:32
+
+      30 | export type CreationFixture=Awaited<ReturnType<typeof creationFixture>>;
+      31 | export const createdTitle=(f:CreationFixture)=>f.sections.last().locator(':scope > div > [data-type=detailsSummary]');
+    > 32 | export async function chooseNestedCreation(f:CreationFixture,keyboard=false){await expect(f.insert).toBeEnabled();await expect(f.insert).toHaveAttribute('title',/позиции курсора/);if(keyboard){await f.insert.focus();await f.insert.press('Enter');}else await f.insert.click();await expect(f.sections).toHaveCount((f.options.depth??1)+1);const child=f.sections.last();await expect(child.locator(':scope > button')).toHaveAttribute('aria-expanded','true');const title=createdTitle(f);await expect(title).toHaveText('');await expect.poll(()=>title.evaluate(el=>!!getSelection()?.focusNode&&el.contains(getSelection()!.focusNode))).toBe(true);await expect(f.host.getByRole('combobox',{name:'Стиль строки',exact:true})).toHaveValue('0');await expect(f.host.getByRole('combobox',{name:'Шрифт',exact:true})).toHaveValue('Inter');await expect(f.host.getByRole('spinbutton',{name:'Размер шрифта',exact:true})).toHaveValue('14');}
+         |                                                                                                     ^
+      33 |
+        at chooseNestedCreation (E:\dev\codex\tessera_2\tests\support\rich-section-insertion.ts:32:101)
+        at E:\dev\codex\tessera_2\tests\e2e\rich-section-insertion.spec.ts:6:229
+
+    Error Context: test-results\section19-red\rich-section-insertion-RES-3b53b-t-fragments-and-new-section\error-context.md
+
+    attachment #2: trace (application/zip) ─────────────────────────────────────────────────────────
+    test-results\section19-red\rich-section-insertion-RES-3b53b-t-fragments-and-new-section\trace.zip
+    Usage:
+
+        pnpm exec playwright show-trace test-results\section19-red\rich-section-insertion-RES-3b53b-t-fragments-and-new-section\trace.zip
+
+    ────────────────────────────────────────────────────────────────────────────────────────────────
+
+  1 failed
+    tests\e2e\rich-section-insertion.spec.ts:1:42 › RES19-01 RES19-02 interior paragraph saves exact fragments and new section 
+[ELIFECYCLE] Command failed with exit code 1.

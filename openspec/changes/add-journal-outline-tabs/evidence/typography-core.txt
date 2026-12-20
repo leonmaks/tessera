@@ -1,0 +1,14 @@
+$ node --require ./scripts/windows-user-info-shim.cjs ./node_modules/@playwright/test/cli.js test tests/e2e/journal-appearance-sidebar.spec.ts tests/e2e/rich-typography.spec.ts --grep 'journal text:|journal size can override|typography:' --retries=0
+(!) Your Vite config uses features that are unsupported by `configLoader: 'native'`, which is planned to become the default in a future major version of Vite:
+  - import "./scripts/editor-host" without a file extension (../../vite.config.ts:3:28). Add the file extension
+Set `VITE_CONFIG_NATIVE_IGNORE_WARNING=true` to suppress this warning.
+
+Running 3 tests using 1 worker
+
+(node:43960) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+(Use `node --trace-warnings ...` to show where the warning was created)
+  ok 1 tests\e2e\journal-appearance-sidebar.spec.ts:1:55 › typography: offline local normal and italic Inter actually renders Cyrillic (11.9s)
+  ok 2 tests\e2e\journal-appearance-sidebar.spec.ts:1:55 › journal text: notes, meetings and tasks share 16px text and 24px lines (12.9s)
+  ok 3 tests\e2e\rich-typography.spec.ts:1:57 › journal size can override to 14px and return to the inherited 16px (7.2s)
+
+  3 passed (44.0s)

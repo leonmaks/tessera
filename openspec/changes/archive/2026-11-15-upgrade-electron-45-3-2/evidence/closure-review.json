@@ -1,0 +1,46 @@
+{
+  "gateStatus": "PASS",
+  "reviewerContext": "fresh-read-only",
+  "reviewSession": "/root/electron_closure",
+  "reviewerModel": "GPT-6 (Codex frontier model family; exact serving variant unavailable)",
+  "changeName": "upgrade-electron-45-3-2",
+  "phase": "11",
+  "auditType": "post-archive closure",
+  "preconditions": [
+    "Fresh dedicated read-only context; reviewer performed no writes/tests/gates/installers/archive commands.",
+    "Read contracts/policies/baseline/planning/final PRE+POST, acceptance and closure evidence; CLI archive exit0/specsUpdatedfalse independently corroborated by filesystem and saved list."
+  ],
+  "fingerprintVerification": {
+    "referencesChecked": 35,
+    "mismatches": [],
+    "rules": [
+      "Only original active-change prefix remapped to actual archived prefix.",
+      "Historical current-control references checked against control-archive-authorized.md; current final control separately hashed/inspected.",
+      "Every other root source hashed at original exact path."
+    ]
+  },
+  "reviewedArtifacts": {
+    "docs/phase-control/CURRENT_PHASE.md": "bf4556b913576ee386b914808890660f49925d9273d0ae4aea10e9b52f6a0084",
+    "upstream/baseline.json": "59630cd9ee34ed05ba897a41c887c8d3f40ab08e0e33e05cb3c8e3331f44a4d8",
+    "package.json": "afe865f95570b3b663c2ecb3a9e14de77c403775a58ce5bded51dbe091f7e103",
+    "pnpm-lock.yaml": "8dcd85a7148deca1993a88005bdb9a2cbde4c8af55e82bc91d4f75262bc06917",
+    "openspec/changes/archive/2026-11-15-upgrade-electron-45-3-2/evidence/pre-implementation-gate.json": "79441e5f423ff7337981397f8cb8c22d7bd18b25dec379c40b21b034bdd3e8c3",
+    "openspec/changes/archive/2026-11-15-upgrade-electron-45-3-2/evidence/post-implementation-gate.json": "cf20a5838cfb95720b33e4a232d65ec94f32b2ef8900a139dd6edbdd0042518a",
+    "openspec/changes/archive/2026-11-15-upgrade-electron-45-3-2/evidence/completion.md": "6082db35b8075e79ce2b7e3231e45f03413d92741daa82753fc339c11ad0d844",
+    "openspec/changes/archive/2026-11-15-upgrade-electron-45-3-2/evidence/closure-gate.log": "9300c3e1ef9adc6cf11e4511b65e9a789e1e34e5b4e60ec019219ddc6b7a4ff2",
+    "openspec/changes/archive/2026-11-15-upgrade-electron-45-3-2/evidence/closure-list.json": "17b73e85476b389829eb8c96966927549992fed63e4ad1c81c05296fbcf123ea",
+    "openspec/changes/archive/2026-11-15-upgrade-electron-45-3-2/evidence/post-hard-archive-authorized.log": "577ba44829b141cbf9de13406696fed739e339be12a2ef921cbe08ab9db24a01"
+  },
+  "postconditions": [
+    "Archive exists, active original absent, saved list excludes the change; actual hardPOST GATEPASS and final audit IMPLEMENTATION_LOCKEDtrue/GATEPASS.",
+    "Final control points to archive/2026-11-15-upgrade-electron-45-3-2, HANDOFF_REQUIRED/NEXTfalse/ARCHIVEfalse; exact expected closure transition verified against captured authorization control allowing line-ending normalization.",
+    "Native47PASS/parity29files49PASS/new packaged offline1PASS/actual packaged version45.3.2 verified from raw evidence.",
+    "Fullverify222files1017PASS with declared VITEST_MAX_WORKERS1+existingGitusrbinPATH. Original1004PASS13FAIL and both46PASS1FAIL native receipts retained; default16-worker success not claimed.",
+    "Inherited manifest/checker/wrapper/final-integrity receipt consistent with POST; reviewer did not rerun70140-path audit.",
+    "Frozen historical pending-lifecycle artifacts untouched; completion.md records actual subsequent lifecycle closure. HEAD14bb4077f89d4c43be28e6ad2ed57914a8799fed unchanged; no new phase/Gitcommit/unrelated repair authorized."
+  ],
+  "findings": [],
+  "archiveClosed": true,
+  "archiveAllowed": false,
+  "nextPhaseAllowed": false
+}

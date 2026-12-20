@@ -1,0 +1,224 @@
+$ node --require ./scripts/windows-user-info-shim.cjs ./node_modules/@playwright/test/cli.js test tests/e2e/rich-block-table-views.spec.ts --grep performance --retries=0 --reporter=json --output=openspec/changes/add-rich-block-tables-stage-2/evidence/performance-initial-traces
+(!) Your Vite config uses features that are unsupported by `configLoader: 'native'`, which is planned to become the default in a future major version of Vite:
+  - import "./scripts/editor-host" without a file extension (../../vite.config.ts:3:28). Add the file extension
+Set `VITE_CONFIG_NATIVE_IGNORE_WARNING=true` to suppress this warning.
+{
+  "config": {
+    "argv": [
+      "E:\\Program Files\\nodejs\\node.exe",
+      "E:\\dev\\codex\\tessera_2\\node_modules\\@playwright\\test\\cli.js",
+      "test",
+      "tests/e2e/rich-block-table-views.spec.ts",
+      "--grep",
+      "performance",
+      "--retries=0",
+      "--reporter=json",
+      "--output=openspec/changes/add-rich-block-tables-stage-2/evidence/performance-initial-traces"
+    ],
+    "configFile": "E:\\dev\\codex\\tessera_2\\playwright.config.ts",
+    "rootDir": "E:/dev/codex/tessera_2/tests/e2e",
+    "failOnFlakyTests": false,
+    "forbidOnly": false,
+    "fullyParallel": false,
+    "globalSetup": "E:\\dev\\codex\\tessera_2\\tests\\e2e\\global-setup.ts",
+    "globalTeardown": null,
+    "globalTimeout": 0,
+    "grep": {},
+    "grepInvert": null,
+    "maxFailures": 0,
+    "metadata": {
+      "actualWorkers": 1
+    },
+    "preserveOutput": "always",
+    "projects": [
+      {
+        "outputDir": "E:/dev/codex/tessera_2/openspec/changes/add-rich-block-tables-stage-2/evidence/performance-initial-traces",
+        "repeatEach": 1,
+        "retries": 0,
+        "metadata": {
+          "actualWorkers": 1
+        },
+        "id": "",
+        "name": "",
+        "testDir": "E:/dev/codex/tessera_2/tests/e2e",
+        "testIgnore": [],
+        "testMatch": [
+          "**/*.@(spec|test).?(c|m)[jt]s?(x)"
+        ],
+        "timeout": 30000
+      }
+    ],
+    "quiet": false,
+    "reporter": [
+      [
+        "json"
+      ]
+    ],
+    "reportSlowTests": {
+      "max": 5,
+      "threshold": 300000
+    },
+    "shard": null,
+    "tags": [],
+    "updateSnapshots": "missing",
+    "updateSourceMethod": "patch",
+    "version": "1.63.0",
+    "workers": 1,
+    "webServer": null
+  },
+  "suites": [
+    {
+      "title": "rich-block-table-views.spec.ts",
+      "file": "rich-block-table-views.spec.ts",
+      "column": 0,
+      "line": 0,
+      "specs": [
+        {
+          "title": "performance fixed 100x20 view actions and pinned scroll budgets",
+          "ok": false,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 180000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "",
+              "projectName": "",
+              "results": [
+                {
+                  "workerIndex": 0,
+                  "parallelIndex": 0,
+                  "status": "failed",
+                  "duration": 46839,
+                  "error": {
+                    "message": "Error: \u001b[2mexpect(\u001b[22m\u001b[31mreceived\u001b[39m\u001b[2m).\u001b[22mtoBeLessThanOrEqual\u001b[2m(\u001b[22m\u001b[32mexpected\u001b[39m\u001b[2m)\u001b[22m\n\nExpected: <= \u001b[32m150\u001b[39m\nReceived:    \u001b[31m185.5\u001b[39m",
+                    "stack": "Error: \u001b[2mexpect(\u001b[22m\u001b[31mreceived\u001b[39m\u001b[2m).\u001b[22mtoBeLessThanOrEqual\u001b[2m(\u001b[22m\u001b[32mexpected\u001b[39m\u001b[2m)\u001b[22m\n\nExpected: <= \u001b[32m150\u001b[39m\nReceived:    \u001b[31m185.5\u001b[39m\n    at E:\\dev\\codex\\tessera_2\\tests\\e2e\\rich-block-table-views.spec.ts:73:66",
+                    "location": {
+                      "file": "E:\\dev\\codex\\tessera_2\\tests\\e2e\\rich-block-table-views.spec.ts",
+                      "column": 66,
+                      "line": 73
+                    },
+                    "snippet": "  71 |  const scroll=await editor.locator('.tableWrapper').evaluate(async wrapper=>{const corner=wrapper.querySelector('th')!,base=corner.getBoundingClientRect(),frames:number[]=[],drifts:number[]=[];let last=performance.now();for(let i=0;i<120;i++){wrapper.scrollTop=(i%40)*10;wrapper.scrollLeft=(i%20)*8;await new Promise<void>(r=>requestAnimationFrame(()=>r()));const now=performance.now(),rect=corner.getBoundingClientRect();frames.push(now-last);last=now;drifts.push(Math.max(Math.abs(rect.top-base.top),Math.abs(rect.left-base.left)));}return{frames,drifts};});\n  72 |  const samples=all.slice(20),scrollSamples=scroll.frames.slice(20),drifts=scroll.drifts.slice(20);await rawPerformance('view-scroll',{host:process.platform,node:process.version,browserName,browserVersion:browser.version(),seed:20261113,fixture:{rows:100,columns:20,words:20,listPercent:10,sha256:createHash('sha256').update(JSON.stringify(input)).digest('hex')},warmup:20,samples:100,actions,allViewMs:all,viewP95:percentile95(samples),allScrollFrameMs:scroll.frames,allHeaderDriftCssPx:scroll.drifts,scrollP95:percentile95(scrollSamples),maxHeaderDrift:Math.max(...drifts),budgets:{viewP95:150,scrollP95:50,headerDrift:2}});\n> 73 |  expect(samples).toHaveLength(100);expect(percentile95(samples)).toBeLessThanOrEqual(150);expect(percentile95(scrollSamples)).toBeLessThanOrEqual(50);expect(Math.max(...drifts)).toBeLessThanOrEqual(2);expect(await d.snapshot()).toEqual(before);\n     |                                                                  ^\n  74 | });\n  75 | test('performance fixed 100x50 stable row sort click to local paint budget',async({page,browserName,browser})=>{\n  76 |  test.setTimeout(300000);const input=performanceFixture(50,10),{editor,panel}=await seed(page,input),all:number[]=[],acknowledgements:number[]=[];await panel.getByLabel('Столбец сортировки',{exact:true}).selectOption({value:'0'});await panel.getByLabel('Тип сортировки',{exact:true}).selectOption('text');"
+                  },
+                  "errors": [
+                    {
+                      "location": {
+                        "file": "E:\\dev\\codex\\tessera_2\\tests\\e2e\\rich-block-table-views.spec.ts",
+                        "column": 66,
+                        "line": 73
+                      },
+                      "message": "Error: \u001b[2mexpect(\u001b[22m\u001b[31mreceived\u001b[39m\u001b[2m).\u001b[22mtoBeLessThanOrEqual\u001b[2m(\u001b[22m\u001b[32mexpected\u001b[39m\u001b[2m)\u001b[22m\n\nExpected: <= \u001b[32m150\u001b[39m\nReceived:    \u001b[31m185.5\u001b[39m\n\n  71 |  const scroll=await editor.locator('.tableWrapper').evaluate(async wrapper=>{const corner=wrapper.querySelector('th')!,base=corner.getBoundingClientRect(),frames:number[]=[],drifts:number[]=[];let last=performance.now();for(let i=0;i<120;i++){wrapper.scrollTop=(i%40)*10;wrapper.scrollLeft=(i%20)*8;await new Promise<void>(r=>requestAnimationFrame(()=>r()));const now=performance.now(),rect=corner.getBoundingClientRect();frames.push(now-last);last=now;drifts.push(Math.max(Math.abs(rect.top-base.top),Math.abs(rect.left-base.left)));}return{frames,drifts};});\n  72 |  const samples=all.slice(20),scrollSamples=scroll.frames.slice(20),drifts=scroll.drifts.slice(20);await rawPerformance('view-scroll',{host:process.platform,node:process.version,browserName,browserVersion:browser.version(),seed:20261113,fixture:{rows:100,columns:20,words:20,listPercent:10,sha256:createHash('sha256').update(JSON.stringify(input)).digest('hex')},warmup:20,samples:100,actions,allViewMs:all,viewP95:percentile95(samples),allScrollFrameMs:scroll.frames,allHeaderDriftCssPx:scroll.drifts,scrollP95:percentile95(scrollSamples),maxHeaderDrift:Math.max(...drifts),budgets:{viewP95:150,scrollP95:50,headerDrift:2}});\n> 73 |  expect(samples).toHaveLength(100);expect(percentile95(samples)).toBeLessThanOrEqual(150);expect(percentile95(scrollSamples)).toBeLessThanOrEqual(50);expect(Math.max(...drifts)).toBeLessThanOrEqual(2);expect(await d.snapshot()).toEqual(before);\n     |                                                                  ^\n  74 | });\n  75 | test('performance fixed 100x50 stable row sort click to local paint budget',async({page,browserName,browser})=>{\n  76 |  test.setTimeout(300000);const input=performanceFixture(50,10),{editor,panel}=await seed(page,input),all:number[]=[],acknowledgements:number[]=[];await panel.getByLabel('Столбец сортировки',{exact:true}).selectOption({value:'0'});await panel.getByLabel('Тип сортировки',{exact:true}).selectOption('text');\n    at E:\\dev\\codex\\tessera_2\\tests\\e2e\\rich-block-table-views.spec.ts:73:66"
+                    }
+                  ],
+                  "stdout": [],
+                  "stderr": [],
+                  "retry": 0,
+                  "startTime": "2026-11-13T04:22:59.108Z",
+                  "annotations": [],
+                  "attachments": [
+                    {
+                      "name": "view-scroll",
+                      "contentType": "application/json",
+                      "path": "E:\\dev\\codex\\tessera_2\\openspec\\changes\\add-rich-block-tables-stage-2\\evidence\\performance-initial-traces\\rich-block-table-views-per-474b5-s-and-pinned-scroll-budgets\\attachments\\view-scroll-97ff4d3438abdad48e43d27ec167771153f7eb59.json"
+                    },
+                    {
+                      "name": "error-context",
+                      "contentType": "text/markdown",
+                      "path": "E:\\dev\\codex\\tessera_2\\openspec\\changes\\add-rich-block-tables-stage-2\\evidence\\performance-initial-traces\\rich-block-table-views-per-474b5-s-and-pinned-scroll-budgets\\error-context.md"
+                    },
+                    {
+                      "name": "trace",
+                      "contentType": "application/zip",
+                      "path": "E:\\dev\\codex\\tessera_2\\openspec\\changes\\add-rich-block-tables-stage-2\\evidence\\performance-initial-traces\\rich-block-table-views-per-474b5-s-and-pinned-scroll-budgets\\trace.zip"
+                    }
+                  ],
+                  "errorLocation": {
+                    "file": "E:\\dev\\codex\\tessera_2\\tests\\e2e\\rich-block-table-views.spec.ts",
+                    "column": 66,
+                    "line": 73
+                  }
+                }
+              ],
+              "status": "unexpected"
+            }
+          ],
+          "id": "4a2de7a146d311f1879f-58af4b0ce7168971b3d6",
+          "file": "rich-block-table-views.spec.ts",
+          "line": 1,
+          "column": 68
+        },
+        {
+          "title": "performance fixed 100x50 stable row sort click to local paint budget",
+          "ok": false,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 300000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "",
+              "projectName": "",
+              "results": [
+                {
+                  "workerIndex": 1,
+                  "parallelIndex": 0,
+                  "status": "timedOut",
+                  "duration": 303758,
+                  "error": {
+                    "message": "\u001b[31mTest timeout of 300000ms exceeded.\u001b[39m",
+                    "stack": "\u001b[31mTest timeout of 300000ms exceeded.\u001b[39m"
+                  },
+                  "errors": [
+                    {
+                      "message": "\u001b[31mTest timeout of 300000ms exceeded.\u001b[39m"
+                    },
+                    {
+                      "location": {
+                        "file": "E:\\dev\\codex\\tessera_2\\tests\\e2e\\rich-block-table-views.spec.ts",
+                        "column": 98,
+                        "line": 63
+                      },
+                      "message": "Error: page.waitForFunction: Test timeout of 300000ms exceeded.\n\n  61 |  await panel.evaluate((element,{action,reorder})=>{const button=Array.from(element.querySelectorAll('button')).find(b=>b.textContent===action);if(!button)throw Error('Missing measured button');const editor=element.parentElement!.querySelector('.rich-block')!,before=editor.querySelector('tr:nth-child(2)')?.textContent,metric={start:0,end:0,done:false};(window as unknown as{tableStage2Metric:ViewMetric}).tableStage2Metric=metric;\n  62 |   button.addEventListener('click',()=>{metric.start=performance.now();const paint=()=>requestAnimationFrame(()=>setTimeout(()=>{metric.end=performance.now();metric.done=true;},0));if(!reorder){paint();return;}const observer=new MutationObserver(()=>{if(editor.querySelector('tr:nth-child(2)')?.textContent!==before){observer.disconnect();paint();}});observer.observe(editor,{subtree:true,childList:true,characterData:true});},{once:true,capture:true});\n> 63 |  },{action,reorder});await panel.getByRole('button',{name:action,exact:true}).click();await page.waitForFunction(()=>(window as unknown as{tableStage2Metric:ViewMetric}).tableStage2Metric.done);return page.evaluate(()=>{const m=(window as unknown as{tableStage2Metric:ViewMetric}).tableStage2Metric;return m.end-m.start;});\n     |                                                                                                  ^\n  64 | }\n  65 | const percentile95=(values:number[])=>[...values].sort((a,b)=>a-b)[Math.ceil(values.length*.95)-1]!;\n  66 | async function rawPerformance(name:string,value:unknown){const path=test.info().outputPath(`${name}-raw.json`);mkdirSync(dirname(path),{recursive:true});writeFileSync(path,JSON.stringify(value,null,2));await test.info().attach(name,{path,contentType:'application/json'});}\n    at clickToPaint (E:\\dev\\codex\\tessera_2\\tests\\e2e\\rich-block-table-views.spec.ts:63:98)\n    at E:\\dev\\codex\\tessera_2\\tests\\e2e\\rich-block-table-views.spec.ts:77:34"
+                    }
+                  ],
+                  "stdout": [],
+                  "stderr": [],
+                  "retry": 0,
+                  "startTime": "2026-11-13T04:23:47.775Z",
+                  "annotations": [],
+                  "attachments": [
+                    {
+                      "name": "error-context",
+                      "contentType": "text/markdown",
+                      "path": "E:\\dev\\codex\\tessera_2\\openspec\\changes\\add-rich-block-tables-stage-2\\evidence\\performance-initial-traces\\rich-block-table-views-per-7d92f-click-to-local-paint-budget\\error-context.md"
+                    },
+                    {
+                      "name": "trace",
+                      "contentType": "application/zip",
+                      "path": "E:\\dev\\codex\\tessera_2\\openspec\\changes\\add-rich-block-tables-stage-2\\evidence\\performance-initial-traces\\rich-block-table-views-per-7d92f-click-to-local-paint-budget\\trace.zip"
+                    }
+                  ]
+                }
+              ],
+              "status": "unexpected"
+            }
+          ],
+          "id": "4a2de7a146d311f1879f-6547ac8d653fcb3fbdab",
+          "file": "rich-block-table-views.spec.ts",
+          "line": 1,
+          "column": 68
+        }
+      ]
+    }
+  ],
+  "errors": [],
+  "stats": {
+    "startTime": "2026-11-13T04:22:57.481Z",
+    "duration": 356821.191,
+    "expected": 0,
+    "skipped": 0,
+    "unexpected": 2,
+    "flaky": 0
+  }
+}
+[ELIFECYCLE] Command failed with exit code 1.

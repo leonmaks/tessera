@@ -1,0 +1,18 @@
+{
+  "result": "EXACT_REVIEWED_PRODUCTION_INSTALLED",
+  "production": {
+    "apps/web/src/main.tsx": "dbb77ac0e70ea2c61bb5864e10a6e16bfcb20542fb8e9676ca545c8639086b3f",
+    "packages/editor-ui/src/rich-document-validation.ts": "5ac7086a3d5080a4077b0c19df29810f42bc031d41d0a91d7c7e500575145e2f",
+    "packages/editor-ui/src/rich-section-extension.ts": "7d213186c8b67f707f9cc6f10d0a2a6b2b4231061516a0161428bf2683ff510e",
+    "packages/editor-ui/src/rich-table-view-extension.ts": "ba45e08a537c093684003d20da3d38aa65e1d15bd80dde5170d8981e368dacf3"
+  },
+  "testStrengthening": "Added actual native doc/table markup attribute schema assertion; no original assertions removed.",
+  "RED": "native-validation-red.txt is missing new module; semantic assertions did not execute before production.",
+  "GREEN": {
+    "stage2": 85,
+    "retained": 30,
+    "bddScenarios": 1,
+    "bddSteps": 5
+  },
+  "selectionDiagnostics": "First two BDD invocations selected zero scenarios and are not acceptance; corrected --name RTS207 executes one."
+}

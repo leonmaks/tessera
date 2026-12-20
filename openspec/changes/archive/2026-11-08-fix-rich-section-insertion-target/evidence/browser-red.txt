@@ -1,0 +1,219 @@
+$ node --require ./scripts/windows-user-info-shim.cjs ./node_modules/@playwright/test/cli.js test tests/e2e/rich-editor-section.spec.ts tests/e2e/rich-section-insertion.spec.ts --grep RES20- --workers=1 --retries=0
+(!) Your Vite config uses features that are unsupported by `configLoader: 'native'`, which is planned to become the default in a future major version of Vite:
+  - import "./scripts/editor-host" without a file extension (../../vite.config.ts:3:28). Add the file extension
+Set `VITE_CONFIG_NATIVE_IGNORE_WARNING=true` to suppress this warning.
+
+Running 5 tests using 1 worker
+
+(node:2548) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+(Use `node --trace-warnings ...` to show where the warning was created)
+  x  1 tests\e2e\rich-editor-section.spec.ts:1:68 › RES20-02 a top-level heading splits exactly at the caret and saves both styled fragments (7.8s)
+(node:31748) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+(Use `node --trace-warnings ...` to show where the warning was created)
+  x  2 tests\e2e\rich-editor-section.spec.ts:1:68 › RES20-01 a backwards multirow selection moves into the section body, then saved page Undo restores it (5.5s)
+(node:30376) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+(Use `node --trace-warnings ...` to show where the warning was created)
+  x  3 tests\e2e\rich-editor-section.spec.ts:1:68 › RES20-03 page immediate Undo cancels only creation and keeps earlier pending typing (7.5s)
+(node:23884) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+(Use `node --trace-warnings ...` to show where the warning was created)
+  x  4 tests\e2e\rich-editor-section.spec.ts:1:68 › RES20-03 block immediate Undo cancels only creation and keeps earlier pending typing (7.9s)
+(node:8644) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+(Use `node --trace-warnings ...` to show where the warning was created)
+  x  5 tests\e2e\rich-section-insertion.spec.ts:1:42 › RES20-01 wraps a live backwards range in a heading inside a third-level section body (5.6s)
+
+
+  1) tests\e2e\rich-editor-section.spec.ts:1:68 › RES20-02 a top-level heading splits exactly at the caret and saves both styled fragments 
+
+    Error: expect(locator).toHaveText(expected) failed
+
+    Locator: locator('[data-block="a168a1c7-502b-4ed3-a777-0b229a988d0e"][contenteditable=true]').locator(':scope > h2 strong')
+    Timeout: 5000ms
+    - Expected  - 2
+    + Received  + 1
+
+      Array [
+    -   "Alpha",
+    -   "Beta",
+    +   "AlphaBeta",
+      ]
+
+    Call log:
+      - Expect "toHaveText" locator('[data-block="a168a1c7-502b-4ed3-a777-0b229a988d0e"][contenteditable=true]').locator(':scope > h2 strong') with timeout 5000ms
+      - waiting for locator('[data-block="a168a1c7-502b-4ed3-a777-0b229a988d0e"][contenteditable=true]').locator(':scope > h2 strong')
+        14 × locator resolved to 1 element
+
+
+      27 |  await caret(editor.locator('h2'),5);
+      28 |  await host(page,id).getByRole('button',{name:'Вставить секцию',exact:true}).click();
+    > 29 |  await expect(editor.locator(':scope > h2 strong')).toHaveText(['Alpha','Beta']);
+         |                                                     ^
+      30 |  await expect(title(page,id)).toHaveText('');
+      31 |  await editor.press('Control+Enter');
+      32 |  const inserted={...section(''),content:[section('').content[0],{type:'detailsContent',content:[p('')]}]};
+        at E:\dev\codex\tessera_2\tests\e2e\rich-editor-section.spec.ts:29:53
+
+    Error Context: test-results\rich-editor-section-RES20--e6c49-saves-both-styled-fragments\error-context.md
+
+    attachment #2: trace (application/zip) ─────────────────────────────────────────────────────────
+    test-results\rich-editor-section-RES20--e6c49-saves-both-styled-fragments\trace.zip
+    Usage:
+
+        pnpm exec playwright show-trace test-results\rich-editor-section-RES20--e6c49-saves-both-styled-fragments\trace.zip
+
+    ────────────────────────────────────────────────────────────────────────────────────────────────
+
+  2) tests\e2e\rich-editor-section.spec.ts:1:68 › RES20-01 a backwards multirow selection moves into the section body, then saved page Undo restores it 
+
+    TimeoutError: locator.click: Timeout 3000ms exceeded.
+    Call log:
+      - waiting for locator('[data-testid=block-row][data-uuid="8dd38e63-031b-4f2b-850e-1e895d313dc9"]').getByRole('button', { name: 'Вставить секцию', exact: true })
+        - locator resolved to <button disabled type="button" data-rich-menu-focus="true" aria-label="Вставить секцию" title="Сначала установите курсор без выделения">＋ Секция</button>
+      - attempting click action
+        2 × waiting for element to be visible, enabled and stable
+          - element is not enabled
+        - retrying click action
+        - waiting 20ms
+        2 × waiting for element to be visible, enabled and stable
+          - element is not enabled
+        - retrying click action
+          - waiting 100ms
+        6 × waiting for element to be visible, enabled and stable
+          - element is not enabled
+        - retrying click action
+          - waiting 500ms
+
+
+      49 |   getSelection()!.setBaseAndExtent(rows[1]!.firstChild!,5,rows[0]!.firstChild!,5);
+      50 |  });
+    > 51 |  await host(page,id).getByRole('button',{name:'Вставить секцию',exact:true}).click({timeout:3000});
+         |                                                                              ^
+      52 |  await expect(body(page,id).locator('p')).toHaveText(['Beta','Gamma']);
+      53 |  await expect(editor.locator(':scope > p')).toHaveText(['Alpha','Delta','Tail']);
+      54 |  await editor.press('Control+Enter');
+        at E:\dev\codex\tessera_2\tests\e2e\rich-editor-section.spec.ts:51:78
+
+    Error Context: test-results\rich-editor-section-RES20--f403d-saved-page-Undo-restores-it\error-context.md
+
+    attachment #2: trace (application/zip) ─────────────────────────────────────────────────────────
+    test-results\rich-editor-section-RES20--f403d-saved-page-Undo-restores-it\trace.zip
+    Usage:
+
+        pnpm exec playwright show-trace test-results\rich-editor-section-RES20--f403d-saved-page-Undo-restores-it\trace.zip
+
+    ────────────────────────────────────────────────────────────────────────────────────────────────
+
+  3) tests\e2e\rich-editor-section.spec.ts:1:68 › RES20-03 page immediate Undo cancels only creation and keeps earlier pending typing 
+
+    Error: expect(locator).toBeFocused() failed
+
+    Locator: locator('[data-block="370dbe69-da44-43ea-9100-b9ccd03221e5"][contenteditable=true]')
+    Expected: focused
+    Timeout: 5000ms
+    Error: element(s) not found
+
+    Call log:
+      - Expect "toBeFocused" locator('[data-block="370dbe69-da44-43ea-9100-b9ccd03221e5"][contenteditable=true]') with timeout 5000ms
+      - waiting for locator('[data-block="370dbe69-da44-43ea-9100-b9ccd03221e5"][contenteditable=true]')
+
+
+      75 |   await page.getByRole('menuitem',{name:'Отменить действие',exact:true}).click();
+      76 |  }
+    > 77 |  await expect(editor).toBeFocused();
+         |                       ^
+      78 |  await expect(editor.locator('[data-rich-section]')).toHaveCount(0);
+      79 |  await expect(editor.locator(':scope > p')).toHaveText(['AlphaXBeta','Tail']);
+      80 |  await editor.press('Control+Enter');
+        at E:\dev\codex\tessera_2\tests\e2e\rich-editor-section.spec.ts:77:23
+
+    Error Context: test-results\rich-editor-section-RES20--91b1b-eeps-earlier-pending-typing\error-context.md
+
+    attachment #2: trace (application/zip) ─────────────────────────────────────────────────────────
+    test-results\rich-editor-section-RES20--91b1b-eeps-earlier-pending-typing\trace.zip
+    Usage:
+
+        pnpm exec playwright show-trace test-results\rich-editor-section-RES20--91b1b-eeps-earlier-pending-typing\trace.zip
+
+    ────────────────────────────────────────────────────────────────────────────────────────────────
+
+  4) tests\e2e\rich-editor-section.spec.ts:1:68 › RES20-03 block immediate Undo cancels only creation and keeps earlier pending typing 
+
+    Error: expect(locator).toHaveCount(expected) failed
+
+    Locator:  locator('[data-block="3be9cac6-d60b-4a37-848d-02fed413cb55"][contenteditable=true]').locator('[data-rich-section]')
+    Expected: 0
+    Received: 1
+    Timeout:  5000ms
+
+    Call log:
+      - Expect "toHaveCount" locator('[data-block="3be9cac6-d60b-4a37-848d-02fed413cb55"][contenteditable=true]').locator('[data-rich-section]') with timeout 5000ms
+      - waiting for locator('[data-block="3be9cac6-d60b-4a37-848d-02fed413cb55"][contenteditable=true]').locator('[data-rich-section]')
+        14 × locator resolved to 1 element
+           - unexpected value "1"
+
+
+      76 |  }
+      77 |  await expect(editor).toBeFocused();
+    > 78 |  await expect(editor.locator('[data-rich-section]')).toHaveCount(0);
+         |                                                      ^
+      79 |  await expect(editor.locator(':scope > p')).toHaveText(['AlphaXBeta','Tail']);
+      80 |  await editor.press('Control+Enter');
+      81 |  await expect.poll(()=>stored(d,id)).toEqual(doc([p('AlphaXBeta'),p('Tail')]));
+        at E:\dev\codex\tessera_2\tests\e2e\rich-editor-section.spec.ts:78:54
+
+    Error Context: test-results\rich-editor-section-RES20--2931a-eeps-earlier-pending-typing\error-context.md
+
+    attachment #2: trace (application/zip) ─────────────────────────────────────────────────────────
+    test-results\rich-editor-section-RES20--2931a-eeps-earlier-pending-typing\trace.zip
+    Usage:
+
+        pnpm exec playwright show-trace test-results\rich-editor-section-RES20--2931a-eeps-earlier-pending-typing\trace.zip
+
+    ────────────────────────────────────────────────────────────────────────────────────────────────
+
+  5) tests\e2e\rich-section-insertion.spec.ts:1:42 › RES20-01 wraps a live backwards range in a heading inside a third-level section body 
+
+    TimeoutError: locator.click: Timeout 3000ms exceeded.
+    Call log:
+      - waiting for locator('[data-testid=block-row][data-uuid="61b89674-fb06-4b9f-9c19-0a5d424e9d83"]').getByRole('button', { name: 'Вставить секцию', exact: true })
+        - locator resolved to <button disabled type="button" data-rich-menu-focus="true" aria-label="Вставить секцию" title="Сначала установите курсор без выделения">＋ Секция</button>
+      - attempting click action
+        2 × waiting for element to be visible, enabled and stable
+          - element is not enabled
+        - retrying click action
+        - waiting 20ms
+        2 × waiting for element to be visible, enabled and stable
+          - element is not enabled
+        - retrying click action
+          - waiting 100ms
+        6 × waiting for element to be visible, enabled and stable
+          - element is not enabled
+        - retrying click action
+          - waiting 500ms
+
+
+      4 |  await f.editor.press('Shift+ArrowLeft');
+      5 |  await f.editor.press('Shift+ArrowLeft');
+    > 6 |  await f.insert.click({timeout:3000});
+        |                 ^
+      7 |  await expect(f.sections).toHaveCount(4);
+      8 |  await expect(f.body.locator(':scope > h2')).toHaveText(['Alpha','ta']);
+      9 |  const inside=f.sections.last().locator('[data-type=detailsContent] h2 a strong');
+        at E:\dev\codex\tessera_2\tests\e2e\rich-section-insertion.spec.ts:6:17
+
+    Error Context: test-results\rich-section-insertion-RES-a0ab6--a-third-level-section-body\error-context.md
+
+    attachment #2: trace (application/zip) ─────────────────────────────────────────────────────────
+    test-results\rich-section-insertion-RES-a0ab6--a-third-level-section-body\trace.zip
+    Usage:
+
+        pnpm exec playwright show-trace test-results\rich-section-insertion-RES-a0ab6--a-third-level-section-body\trace.zip
+
+    ────────────────────────────────────────────────────────────────────────────────────────────────
+
+  5 failed
+    tests\e2e\rich-editor-section.spec.ts:1:68 › RES20-02 a top-level heading splits exactly at the caret and saves both styled fragments 
+    tests\e2e\rich-editor-section.spec.ts:1:68 › RES20-01 a backwards multirow selection moves into the section body, then saved page Undo restores it 
+    tests\e2e\rich-editor-section.spec.ts:1:68 › RES20-03 page immediate Undo cancels only creation and keeps earlier pending typing 
+    tests\e2e\rich-editor-section.spec.ts:1:68 › RES20-03 block immediate Undo cancels only creation and keeps earlier pending typing 
+    tests\e2e\rich-section-insertion.spec.ts:1:42 › RES20-01 wraps a live backwards range in a heading inside a third-level section body 
+[ELIFECYCLE] Command failed with exit code 1.

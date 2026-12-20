@@ -1,0 +1,16 @@
+(!) Your Vite config uses features that are unsupported by `configLoader: 'native'`, which is planned to become the default in a future major version of Vite:
+  - import "./scripts/editor-host" without a file extension (../../vite.config.ts:3:28). Add the file extension
+Set `VITE_CONFIG_NATIVE_IGNORE_WARNING=true` to suppress this warning.
+00:32:08 [vite] (client) Re-optimizing dependencies because vite config has changed
+
+Running 4 tests using 1 worker
+
+(node:40252) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+
+(Use `node --trace-warnings ...` to show where the warning was created)
+
+[1/4] tests\e2e\rich-table-view-panel-space.spec.ts:1:55 › TVH01 form remains useful through150 frames and2500ms
+[2/4] tests\e2e\rich-table-view-panel-space.spec.ts:1:55 › TVH02 full window space above the pane needs no reserve
+[3/4] tests\e2e\rich-table-view-panel-space.spec.ts:1:55 › TVH03 exactly missing space keeps the table below the panel
+[4/4] tests\e2e\rich-table-view-panel-space.spec.ts:1:55 › TVH04 twenty close cycles completely restore layout and identity
+  4 passed (20.1s)

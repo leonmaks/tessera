@@ -29,6 +29,7 @@ it('reopens acknowledged data after terminating and restarting the actual Node w
     expect(reopened.snapshot.blocks).toEqual(saved.snapshot.blocks);
     expect(reopened.snapshot.pages).toEqual(saved.snapshot.pages);
     expect(reopened.snapshot.revision).toBe(saved.snapshot.revision);
-    expect(reopened.snapshot.canUndo).toBe(false);
+    expect(reopened.snapshot.canUndo).toBe(true);
+    expect(reopened.snapshot.canRedo).toBe(false);
   } finally { await worker.terminate(); }
 }, 15000);

@@ -1,0 +1,17 @@
+(!) Your Vite config uses features that are unsupported by `configLoader: 'native'`, which is planned to become the default in a future major version of Vite:
+  - import "./scripts/editor-host" without a file extension (../../vite.config.ts:3:28). Add the file extension
+Set `VITE_CONFIG_NATIVE_IGNORE_WARNING=true` to suppress this warning.
+
+Running 7 tests using 1 worker
+
+(node:48740) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+(Use `node --trace-warnings ...` to show where the warning was created)
+  ok 1 tests\e2e\rich-table-view-overlay.spec.ts:1:68 › TVP03 complete block and neighboring content retain rectangles and scroll through open close (2.3s)
+  ok 2 tests\e2e\rich-table-view-overlay.spec.ts:1:68 › TVP04 real pane scrolling follows the top clamp and table bottom bound without reflow (2.1s)
+  ok 3 tests\e2e\rich-table-view-overlay.spec.ts:1:68 › TVP05 TVP10 journal reader fixed block clipping (2.2s)
+  ok 4 tests\e2e\rich-table-view-overlay.spec.ts:1:68 › TVP05 TVP10 journal reader full block clipping (2.1s)
+  ok 5 tests\e2e\rich-table-view-overlay.spec.ts:1:68 › TVP05 TVP10 journal editor fixed block clipping (2.6s)
+  ok 6 tests\e2e\rich-table-view-overlay.spec.ts:1:68 › TVP05 TVP10 journal editor full block clipping (2.2s)
+  ok 7 tests\e2e\rich-table-view-overlay.spec.ts:1:68 › TVP10 explicit cancel restores applied filters while Escape retains an unapplied draft (2.3s)
+
+  7 passed (17.9s)

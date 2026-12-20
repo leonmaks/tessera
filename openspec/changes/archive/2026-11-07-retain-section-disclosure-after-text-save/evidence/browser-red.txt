@@ -1,0 +1,94 @@
+(!) Your Vite config uses features that are unsupported by `configLoader: 'native'`, which is planned to become the default in a future major version of Vite:
+  - import "./scripts/editor-host" without a file extension (../../vite.config.ts:3:28). Add the file extension
+Set `VITE_CONFIG_NATIVE_IGNORE_WARNING=true` to suppress this warning.
+21:09:15 [vite] (client) Re-optimizing dependencies because vite config has changed
+
+Running 2 tests using 1 worker
+
+(node:17540) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+(Use `node --trace-warnings ...` to show where the warning was created)
+  x  1 tests\e2e\rich-section-disclosure-layout.spec.ts:1:48 › RST09 nested text and local disclosure survive reload after confirm (9.2s)
+(node:30156) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+(Use `node --trace-warnings ...` to show where the warning was created)
+  x  2 tests\e2e\rich-section-disclosure-layout.spec.ts:1:48 › RST09 nested text and local disclosure survive reload after autosave (9.4s)
+
+
+  1) tests\e2e\rich-section-disclosure-layout.spec.ts:1:48 › RST09 nested text and local disclosure survive reload after confirm 
+
+    Error: expect(locator).toHaveAttribute(expected) failed
+
+    Locator:  locator('[data-block="c2b619f4-9ad9-4acc-9e0b-4ff4fb590905"]').locator('[data-rich-section-read]').first()
+    Expected: ""
+    Received: serializes to the same string
+    Timeout:  5000ms
+
+    Call log:
+      - Expect "toHaveAttribute" locator('[data-block="c2b619f4-9ad9-4acc-9e0b-4ff4fb590905"]').locator('[data-rich-section-read]').first() with timeout 5000ms
+      - waiting for locator('[data-block="c2b619f4-9ad9-4acc-9e0b-4ff4fb590905"]').locator('[data-rich-section-read]').first()
+        14 × locator resolved to <details data-rich-section-read="true">…</details>
+           - unexpected value "null"
+
+
+       at ..\support\rich-section-disclosure-layout.ts:344
+
+      342 |
+      343 | export async function checkReloadedNestedText(f: DisclosureFixture) {
+    > 344 |   await expect(disclosureParts(f, 'reading', 0).section).toHaveAttribute('open', '');
+          |                                                          ^
+      345 |   const child = disclosureParts(f, 'reading', 1);
+      346 |   await expect(child.section).toHaveAttribute('open', '');
+      347 |   await expect(child.body).toHaveText('Child body updated');
+        at checkReloadedNestedText (E:\dev\codex\tessera_2\tests\support\rich-section-disclosure-layout.ts:344:58)
+        at E:\dev\codex\tessera_2\tests\e2e\rich-section-disclosure-layout.spec.ts:112:11
+
+    Error Context: test-results\section-after-save-red\rich-section-disclosure-la-d1443-urvive-reload-after-confirm\error-context.md
+
+    attachment #2: trace (application/zip) ─────────────────────────────────────────────────────────
+    test-results\section-after-save-red\rich-section-disclosure-la-d1443-urvive-reload-after-confirm\trace.zip
+    Usage:
+
+        npx playwright show-trace test-results\section-after-save-red\rich-section-disclosure-la-d1443-urvive-reload-after-confirm\trace.zip
+
+    ────────────────────────────────────────────────────────────────────────────────────────────────
+
+  2) tests\e2e\rich-section-disclosure-layout.spec.ts:1:48 › RST09 nested text and local disclosure survive reload after autosave 
+
+    Error: expect(locator).toHaveAttribute(expected) failed
+
+    Locator:  locator('[data-block="cc73de1a-c1cd-485c-a367-d6d6d95846ee"]').locator('[data-rich-section-read]').first()
+    Expected: ""
+    Received: serializes to the same string
+    Timeout:  5000ms
+
+    Call log:
+      - Expect "toHaveAttribute" locator('[data-block="cc73de1a-c1cd-485c-a367-d6d6d95846ee"]').locator('[data-rich-section-read]').first() with timeout 5000ms
+      - waiting for locator('[data-block="cc73de1a-c1cd-485c-a367-d6d6d95846ee"]').locator('[data-rich-section-read]').first()
+        14 × locator resolved to <details data-rich-section-read="true">…</details>
+           - unexpected value "null"
+
+
+       at ..\support\rich-section-disclosure-layout.ts:344
+
+      342 |
+      343 | export async function checkReloadedNestedText(f: DisclosureFixture) {
+    > 344 |   await expect(disclosureParts(f, 'reading', 0).section).toHaveAttribute('open', '');
+          |                                                          ^
+      345 |   const child = disclosureParts(f, 'reading', 1);
+      346 |   await expect(child.section).toHaveAttribute('open', '');
+      347 |   await expect(child.body).toHaveText('Child body updated');
+        at checkReloadedNestedText (E:\dev\codex\tessera_2\tests\support\rich-section-disclosure-layout.ts:344:58)
+        at E:\dev\codex\tessera_2\tests\e2e\rich-section-disclosure-layout.spec.ts:112:11
+
+    Error Context: test-results\section-after-save-red\rich-section-disclosure-la-8d2c0-rvive-reload-after-autosave\error-context.md
+
+    attachment #2: trace (application/zip) ─────────────────────────────────────────────────────────
+    test-results\section-after-save-red\rich-section-disclosure-la-8d2c0-rvive-reload-after-autosave\trace.zip
+    Usage:
+
+        npx playwright show-trace test-results\section-after-save-red\rich-section-disclosure-la-8d2c0-rvive-reload-after-autosave\trace.zip
+
+    ────────────────────────────────────────────────────────────────────────────────────────────────
+
+  2 failed
+    tests\e2e\rich-section-disclosure-layout.spec.ts:1:48 › RST09 nested text and local disclosure survive reload after confirm 
+    tests\e2e\rich-section-disclosure-layout.spec.ts:1:48 › RST09 nested text and local disclosure survive reload after autosave 

@@ -37,7 +37,7 @@ Browser React -> GraphClient -> same-origin /local/editor transport
 
 `scripts/editor-host.ts` adapts Vite dev/preview to the public desktop-runtime host. That host authenticates loopback requests, owns an exclusive graph lock and forwards validated commands to the sole SQLite worker. Compatible clients reuse its authenticated endpoint; legacy live PID locks fail safely. The HTTP adapter does not open SQLite or manufacture datoms. The worker validates semantic requests, rejects stale revisions and passes the request operation UUID into the graph transaction. Replies carry full snapshots; read-only polling discovers commits from other tabs. There is no parallel subscription publication for the same edit.
 
-Textarea drafts, caret, selection and collapse are non-authoritative renderer state. Pending drafts survive failed requests within the live tab; retry is explicit. This first local profile uses full snapshots and host-session undo history, not persistent history or incremental subscribed resources. The browser-only and other target profiles below remain distinct deliverables.
+Textarea drafts, caret, selection and collapse are non-authoritative renderer state. Pending drafts survive failed requests within the live tab. Retry is explicit. The portable local editor uses full snapshots. The graph worker restores committed editor undo and redo from versioned SQLite transaction metadata for the same graph.
 
 ### Browser
 
@@ -102,7 +102,7 @@ The portable editor owner now runs the existing EAV transaction core through syn
 
 Readiness initializes a durable graph UUID before clients receive the first snapshot. Workspace semantic commands use that identity, expected revision and one operation UUID on the existing serial owner queue. Same-transaction system receipts retain a payload digest and created owner UUIDs, without rich-text copies, and prevent restart replay from repeating effects or resurrecting undone creations. Feature metadata and canonical outliner changes share one commit and history lane. Candidate validation also protects generic edits and inverse history from invalid parents, cycles, field ownership or title collisions.
 
-Workspace projections execute bounded parameterized Datalog reads and return immutable graph/scope/revision metadata with a canonical snapshot at the same revision. An owner-local immutable read cache is invalidated by the actual database revision/schema version; it is not another mutable authority. Client context generations reject late or malformed replies before publication. Session v1 retains bounded pending operation metadata alongside the existing latest rich drafts; foreign, reversed or invalid intents retain copyable recovery input. Storage failure is explicit. This does not add persistent undo history or certify losslessness under every physical power-loss condition.
+Workspace projections execute bounded parameterized Datalog reads and return immutable graph/scope/revision metadata with a canonical snapshot at the same revision. The actual database revision and schema version invalidate an owner-local immutable read cache. Client context generations reject late or malformed replies before publication. Session v1 retains bounded pending operation metadata alongside the latest rich drafts. Foreign, reversed or invalid intents retain copyable recovery input. Editor history records commit with their graph facts and become available when the same graph reopens. Earlier transactions without history records do not populate the stacks.
 
 Trusted post-commit callbacks may consume committed reports or enqueue independent work; awaiting a queued operation on the same owner from such a callback is unsupported. A listener failure does not roll back an already committed transaction.
 
@@ -116,6 +116,8 @@ Universal fields provide disclosure and typed controls; Notes/Minutes render can
 
 ## Core invariants
 
+Rich block tables retain schema1 and the existing block document authority. Empty, validated table structure is meaningful content, so the shared structural predicate excludes it from empty-leaf settlement; empty text/sections retain their prior rules. Independent namespaced table-axis flags disambiguate degenerate top/left/matrix headers without adding graph entities. Cell/list editor metadata and opaque fallback nodes are view-only and restored at the canonical boundary. Resize previews affect only the node view's colgroup; one completed gesture enters the existing semantic save/history path. Rich HTML/GFM exchange is an explicit fragment profile with loss reporting and does not redefine legacy graph export. Fixed table layout and row paint isolation preserve the complete DOM and document, with no second graph authority or virtualization. Native rich-table row permutations additionally retain the existing row view descriptors and cell DOM when the complete bounded immutable row multiset and decorations match. A version-pinned prosemirror-view patch is opt-in through the table schema; changed row sets, composition, locked DOM and unmatched decorations retain native reconciliation. The pnpm patch covers shipped ESM/CJS and source, fails closed on dependency changes, and adds no graph authority or serialized state.
+
 1. One mutable graph authority per runtime graph.
 2. UUID is public identity.
 3. One semantic command produces one logical operation id.
@@ -128,3 +130,10 @@ Universal fields provide disclosure and typed controls; Notes/Minutes render can
 10. Renderer applies only monotonic revision-aware immutable deltas.
 11. Markdown/Org are compatibility formats, not the DB-first authority.
 12. Ordered sync rejects stale writes and requires pull/rebase.
+
+
+### Checked native row-permutation validation reuse (stage2)
+
+The section editor retains the complete section/canonical/schema validator for ordinary edits and all unproved documents. A private one-use proof checks a root-table permutation of the exact complete native row objects, unchanged first row, document/table markup and every other root node. The section filter alone owns a WeakSet of documents accepted by that validator; an unseen weakly referenced base is fully validated before reuse. Proofs retain no strong historical chain. This derived renderer validation cache does not authorize graph mutations; every semantic graph command retains strict worker validation.
+
+Validated native table sorts reuse an already-owned immutable canonical projection only when table markup and every ordered native row reference match. A bounded index of at most32 weak native/projection pairs avoids duplicating full-table serialization fragments for repeated unchanged orders without owning graph or history state. Edited rows or changed table metadata require a new projection; synchronous draft capture, semantic operations and worker validation remain unchanged.

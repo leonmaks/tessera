@@ -1,0 +1,112 @@
+{
+  "change": "fix-rich-editor-upward-empty-lines",
+  "feature": "rich-editor-section-17",
+  "qualification": "Final sources frozen; original93E2E/full25parity predated the final same-row-position guard, after which new25UI/17BDD/4Electron and fullverify repeated. Overlapping counts not summed. Native graph invariants are genuine pinned execution, not native UI key equivalence. Original and repair PREs, semanticREDs/RCA/failures preserved.",
+  "verification": [
+    {
+      "command": "pnpm verify exclusive final",
+      "status": "PASS",
+      "exitCode": 0,
+      "evidence": "openspec/changes/fix-rich-editor-upward-empty-lines/evidence/verify-final.log"
+    },
+    {
+      "command": "pnpm test package policy and lifecycle",
+      "status": "PASS",
+      "exitCode": 0,
+      "evidence": "openspec/changes/fix-rich-editor-upward-empty-lines/evidence/unit-acceptance.log"
+    },
+    {
+      "command": "pnpm test:e2e final native navigation",
+      "status": "PASS",
+      "exitCode": 0,
+      "evidence": "openspec/changes/fix-rich-editor-upward-empty-lines/evidence/ui-acceptance.log"
+    },
+    {
+      "command": "pnpm test:bdd --tags @rich-vertical-navigation",
+      "status": "PASS",
+      "exitCode": 0,
+      "evidence": "openspec/changes/fix-rich-editor-upward-empty-lines/evidence/bdd-acceptance.log"
+    },
+    {
+      "command": "Existing editor-menu,sections,article,typography E2E",
+      "status": "PASS",
+      "exitCode": 0,
+      "evidence": "openspec/changes/fix-rich-editor-upward-empty-lines/evidence/existing-ui-final.log"
+    },
+    {
+      "command": "Final rebuilt Electron navigation,typography,sections",
+      "status": "PASS",
+      "exitCode": 0,
+      "evidence": "openspec/changes/fix-rich-editor-upward-empty-lines/evidence/desktop-acceptance.log"
+    },
+    {
+      "command": "pnpm test:parity",
+      "status": "PASS",
+      "exitCode": 0,
+      "evidence": "openspec/changes/fix-rich-editor-upward-empty-lines/evidence/parity-final.log"
+    },
+    {
+      "command": "pnpm typecheck",
+      "status": "PASS",
+      "exitCode": 0,
+      "evidence": "openspec/changes/fix-rich-editor-upward-empty-lines/evidence/typecheck-acceptance.log"
+    },
+    {
+      "command": "Global BDD dry run (not executed acceptance)",
+      "status": "PASS",
+      "exitCode": 0,
+      "evidence": "openspec/changes/fix-rich-editor-upward-empty-lines/evidence/bdd-dry-run.log"
+    },
+    {
+      "command": "pnpm check:phase-gate",
+      "status": "PASS",
+      "exitCode": 0,
+      "evidence": "openspec/changes/fix-rich-editor-upward-empty-lines/evidence/audit-final.log"
+    },
+    {
+      "command": "pnpm exec openspec validate --all --strict",
+      "status": "PASS",
+      "exitCode": 0,
+      "evidence": "openspec/changes/fix-rich-editor-upward-empty-lines/evidence/strict-all-before-post.log"
+    }
+  ],
+  "actualUser": {
+    "evidence": "openspec/changes/fix-rich-editor-upward-empty-lines/evidence/actual-user-after.json",
+    "revision": 274,
+    "emptyRows": 3,
+    "font": "Inter",
+    "size": "14px",
+    "paintedHeights": [
+      22,
+      22,
+      22,
+      22,
+      22,
+      22,
+      22,
+      22,
+      22
+    ],
+    "unchangedSnapshot": true,
+    "normalAppReopened": {
+      "webHtmlSha256": "ba46f92887e6a8047c2f9f734765c7357aae38de1546e9dd8d612fd355c6be2a",
+      "desktopMainSha256": "3d77f8417a30b051aa837ca2691d598aa66877763ce5de3eba342f6370f42dd0",
+      "entry": "E:\\dev\\codex\\tessera_2\\dist\\desktop\\main.mjs",
+      "processId": 44160,
+      "openedAtUtc": "2026-11-05T05:38:55.9443302Z",
+      "purpose": "Leave rebuilt normal Tessera open after actual user-block read-only verification"
+    }
+  },
+  "sourceFingerprints": {
+    "packages/editor-ui/src/rich-vertical-navigation.ts": "bb7bde0184ef18965beb34492606a7e79dad7d11be50c5e1e749d4f1558b5430",
+    "packages/editor-ui/src/rich-block-editor.tsx": "bfcb273480c38296177e721e472084b61b9b8ed6c0e33e31418f74625ffa5a09",
+    "packages/editor-ui/src/rich-vertical-navigation.test.ts": "e295b61a67b5bf176688f4c10895d2ef1eb0f13a5b5c6afae5f14058062bb5e7",
+    "tests/support/rich-vertical-navigation.ts": "bc77846a3a91acbe752e2fc5a03823bf1c01d1b6f310e5db8a54729e8dad8714",
+    "tests/e2e/rich-vertical-navigation.spec.ts": "a3efa26b39777ba8234c582f0ae0dd845bf4eb74368ce4d786db2219b230c694",
+    "tests/desktop/rich-vertical-navigation.spec.ts": "5ffe24aace2acf9a970e68d626defbcd9fa7effaf67943422780c652429e5cf9",
+    "tests/bdd/features/rich-vertical-navigation.feature": "048c8bafc7589361a2a55397bd8371b4a8311b00cc836b88caf96715631f2f1b",
+    "tests/bdd/steps/rich-vertical-navigation.steps.ts": "fb2e9f18205e22bfda862ed9392f7214aa3c1738757c1ed9e8ca08f63142c3ff",
+    "tests/parity/rich-vertical-navigation-invariants.test.ts": "85c145ba6952fd84831ca46bf1952db42471542521f8773ced2272026313d1a0",
+    "tests/fixtures/parity/rich-vertical-navigation.json": "ba47bfff4ee77c28ef82beb090d4494adaab5276c38bd00d08809090144e4017"
+  }
+}

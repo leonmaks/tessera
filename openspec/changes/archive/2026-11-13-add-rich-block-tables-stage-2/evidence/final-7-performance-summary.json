@@ -1,0 +1,67 @@
+{
+  "sort-budget": {
+    "host": "win32",
+    "node": "v24.18.0",
+    "browserName": "chromium",
+    "browserVersion": "157.0.4341.46",
+    "seed": 20261113,
+    "fixture": {
+      "rows": 100,
+      "columns": 50,
+      "words": 10,
+      "listPercent": 10,
+      "sha256": "2bd7b45ebfb0940ba62b6451754a09e0c3d6cfec7134fe9c0dbcb9b958058ce5"
+    },
+    "warmup": 20,
+    "samples": 100,
+    "max": 265.09999999403954,
+    "budget": 300
+  },
+  "view-budget": {
+    "host": "win32",
+    "node": "v24.18.0",
+    "browserName": "chromium",
+    "browserVersion": "157.0.4341.46",
+    "seed": 20261113,
+    "fixture": {
+      "rows": 100,
+      "columns": 20,
+      "words": 20,
+      "listPercent": 10,
+      "sha256": "7bbd7807080097705151aeb4871190c14fde6504dbfc0beb8baef717771f6f90"
+    },
+    "warmup": 20,
+    "samples": 100,
+    "viewP95": 73.5,
+    "scrollP95": 17,
+    "maxHeaderDrift": 0.5,
+    "budgets": {
+      "viewP95": 150,
+      "scrollP95": 50,
+      "headerDrift": 2
+    }
+  },
+  "stage1-budget": {
+    "host": "win32",
+    "node": "v24.18.0",
+    "browserName": "chromium",
+    "input": "native-keydown",
+    "seed": 20261112,
+    "fixture": {
+      "rows": 100,
+      "columns": 20,
+      "words": 20,
+      "listPercent": 10
+    },
+    "warmup": 20,
+    "inputs": 100,
+    "mountMs": 1119,
+    "p95": 73.5,
+    "pasteMs": 309.19999998807907,
+    "budgets": {
+      "mount": 1500,
+      "p95": 100,
+      "paste": 1000
+    }
+  }
+}

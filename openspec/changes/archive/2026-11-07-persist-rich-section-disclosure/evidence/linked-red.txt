@@ -1,0 +1,253 @@
+(!) Your Vite config uses features that are unsupported by `configLoader: 'native'`, which is planned to become the default in a future major version of Vite:
+  - import "./scripts/editor-host" without a file extension (../../vite.config.ts:3:28). Add the file extension
+Set `VITE_CONFIG_NATIVE_IGNORE_WARNING=true` to suppress this warning.
+20:26:51 [vite] (client) Re-optimizing dependencies because vite config has changed
+
+Running 1 test using 1 worker
+
+(node:26204) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+(Use `node --trace-warnings ...` to show where the warning was created)
+  x  1 tests\e2e\rich-section-disclosure-layout.spec.ts:1:48 › RST08 linked Heading 2 still places the caret on ordinary click (14.0s)
+
+
+  1) tests\e2e\rich-section-disclosure-layout.spec.ts:1:48 › RST08 linked Heading 2 still places the caret on ordinary click 
+
+    Error: expect(locator).toHaveText(expected) failed
+
+    Locator: locator('body')
+    Timeout: 5000ms
+    - Expected  -   1
+    + Received  + 100
+
+    - Link target
+    +
+    +   
+    +     
+    +       
+    +         
+    +         
+    +           
+    +             Hmmm… can't reach this page
+    +           
+    +           
+    +             The connection was reset.
+    +           
+    +           
+    +
+    +           
+    +             
+    +               Try:
+    +               
+    +                 
+    +                   Checking the connection
+    +                 
+    +                   Checking the proxy and the firewall
+    +                 
+    +               
+    +             
+    +           
+    +
+    +           ERR_CONNECTION_RESET
+    +
+    +           
+    +         
+    +       
+    +       
+    +         
+    +           
+    +       
+    +         
+    +           Refresh
+    +         
+    +       
+    +         
+    +         
+    +         
+    +         
+    +       
+    +       
+    +         
+    +           
+    +             
+    +               Check your Internet connection
+    +               Check your network cables, modem, and routers.
+    +             
+    +           
+    +             
+    +               Allow Microsoft Edge to access the network in your firewall or antivirus
+    +           settings.
+    +               If it's already listed as a program allowed to access the network, try
+    +       removing it from the list, and adding it again.
+    +             
+    +           
+    +             
+    +               If you use a proxy server:
+    +               Go to
+    +           the Microsoft Edge menu >
+    +           Settings
+    +           >
+    +           System
+    +           >
+    +           Open your computer's proxy settings
+    +           >
+    +           LAN Settings
+    +           and deselect the "Use a proxy server for your LAN" checkbox.
+    +             
+    +           
+    +         
+    +       
+    +     
+    +     
+    +       
+    +         
+    +           
+    +             
+    +           
+    +           Microsoft Edge
+    +         
+    +       
+    +     
+    +     
+    +       
+    +         
+    +         
+    +         The connection was reset.
+    +         
+    +       
+    +     
+    +   
+    +
+    +
+    +
+    +
+
+    Call log:
+      - Expect "toHaveText" locator('body') with timeout 5000ms
+      - waiting for locator('body')
+        14 × locator resolved to <body>…</body>
+           - unexpected value "
+      
+        
+          
+            
+            
+              
+                Hmmm… can't reach this page
+              
+              
+                The connection was reset.
+              
+              
+    
+              
+                
+                  Try:
+                  
+                    
+                      Checking the connection
+                    
+                      Checking the proxy and the firewall
+                    
+                  
+                
+              
+    
+              ERR_CONNECTION_RESET
+    
+              
+            
+          
+          
+            
+              
+          
+            
+              Refresh
+            
+          
+            
+            
+            
+            
+          
+          
+            
+              
+                
+                  Check your Internet connection
+                  Check your network cables, modem, and routers.
+                
+              
+                
+                  Allow Microsoft Edge to access the network in your firewall or antivirus
+              settings.
+                  If it's already listed as a program allowed to access the network, try
+          removing it from the list, and adding it again.
+                
+              
+                
+                  If you use a proxy server:
+                  Go to
+              the Microsoft Edge menu >
+              Settings
+              >
+              System
+              >
+              Open your computer's proxy settings
+              >
+              LAN Settings
+              and deselect the "Use a proxy server for your LAN" checkbox.
+                
+              
+            
+          
+        
+        
+          
+            
+              
+                
+              
+              Microsoft Edge
+            
+          
+        
+        
+          
+            
+            
+            The connection was reset.
+            
+          
+        
+      
+    
+    
+    
+    "
+
+
+       at ..\support\rich-section-disclosure-layout.ts:302
+
+      300 |   for (const activate of [() => link.press('Enter'), () => link.click({ modifiers: ['Control'] })]) {
+      301 |     const [destination] = await Promise.all([context.waitForEvent('page'), activate()]);
+    > 302 |     await expect(destination.locator('body')).toHaveText('Link target');
+          |                                               ^
+      303 |     await destination.close();
+      304 |     await expect(f.block).toHaveClass(/rich-readonly/);
+      305 |   }
+        at checkLinkedTitle (E:\dev\codex\tessera_2\tests\support\rich-section-disclosure-layout.ts:302:47)
+        at E:\dev\codex\tessera_2\tests\e2e\rich-section-disclosure-layout.spec.ts:102:3
+
+    Error Context: test-results\section-persistence-linked-red\rich-section-disclosure-la-c1467-the-caret-on-ordinary-click\error-context.md
+
+    attachment #2: trace (application/zip) ─────────────────────────────────────────────────────────
+    test-results\section-persistence-linked-red\rich-section-disclosure-la-c1467-the-caret-on-ordinary-click\trace.zip
+    Usage:
+
+        npx playwright show-trace test-results\section-persistence-linked-red\rich-section-disclosure-la-c1467-the-caret-on-ordinary-click\trace.zip
+
+    ────────────────────────────────────────────────────────────────────────────────────────────────
+
+  1 failed
+    tests\e2e\rich-section-disclosure-layout.spec.ts:1:48 › RST08 linked Heading 2 still places the caret on ordinary click 

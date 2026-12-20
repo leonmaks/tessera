@@ -1,0 +1,40 @@
+{
+  "gateStatus": "PASS",
+  "reviewType": "PRE_ENVIRONMENT_RECOVERY",
+  "phase": "07",
+  "changeName": "add-rich-block-tables-stage-2",
+  "reviewerContext": "fresh-read-only",
+  "reviewerModel": "GPT-6 Astra (selected model gpt-6-astra; hidden serving variant unavailable)",
+  "implementationModel": "GPT-6 (Codex, frontier model family; exact serving variant unavailable)",
+  "reviewSession": "/root/stage2_network_recovery_pre",
+  "reviewedArtifacts": {
+    "openspec/changes/add-rich-block-tables-stage-2/evidence/network-recovery-manifest.json": "d8f954e6a9f9961cb3e72c60e554b7a80e6dfe21962828f3dffdeb90892f53fd"
+  },
+  "preconditions": [
+    "Fresh read-only review; no files edited, tests or gates executed, browser operated, or work delegated.",
+    "Read AGENTS.md, phase quality gates, workflow policy, Phase07 exit criteria, pinned upstream baseline, relevant change requirements and prior PRE lineage.",
+    "Independently verified all 58 manifest live inputs and their immutable copies against recorded SHA-256 fingerprints; zero mismatches.",
+    "Independently confirmed the proposed control changes only PHASE_STATUS from IMPLEMENTATION to PLANNING."
+  ],
+  "findings": [
+    "No blocking finding for this narrowly bounded operational recovery.",
+    "Both witness events exactly match events independently read from the retained original trace ZIP: the main.tsx script request failed with net::ERR_NO_BUFFER_SPACE.",
+    "Trace records the unchanged 5000 ms .topbar visibility failure in ProjectJournalDriver.go called from seed, before the scenario's sort/Undo assertions. The retained functional report records 54 expected tests, one unexpected failure, zero skipped and zero flaky tests.",
+    "The evidence supports classifying this occurrence as an application-startup network resource failure. Subsequent unchanged isolated execution supports recovery, but does not establish a specific host resource cause or eliminate recurrence. TCP port exhaustion is not established.",
+    "No production correction or timeout relaxation is justified by this evidence. The isolated diagnostic remains diagnostic only; final-7 remains failed acceptance.",
+    "The command ledger stops at the required UI failure. The reviewed runner provides a complete 14-command serial sequence, immutable-source checks, zero browser retries, original budgets, and separate evidence paths.",
+    "Prior reviewed scope promotion and the 146-identity inventory remain fingerprinted inputs. This review does not independently reapprove the complete implementation or assert its runtime correctness."
+  ],
+  "postconditions": [
+    "Preserve this report and all previous failures, traces, diagnostics, manifests and PRE lineage unchanged.",
+    "Persist fresh PRE evidence, install only the reviewed control transition, and obtain actual pnpm phase:pre PASS before renewed acceptance.",
+    "Run a complete NEW 14-command acceptance sequence from sort-budget on the identical 30-file freeze using fresh owned child processes. Do not resume selectively from the failed command or substitute the standalone diagnostic.",
+    "Retain all 146 UI identities and original assertions, fixtures, seeds, samples, timeouts, budgets and retries=0. No production, test or measurement-method edits are authorized.",
+    "Do not terminate user processes or modify OS/network settings under this approval.",
+    "Any new required failure is a hard stop requiring diagnosis and fresh review; recurring startup failure must not be dismissed through repeated acceptance attempts.",
+    "Require complete parity, pnpm verify, strict OpenSpec validation, scope and architecture checks, OpenSpec verification, fresh independent full POST, actual phase:post PASS and fresh archive review before closure.",
+    "This PASS authorizes only the reviewed recovery transition and renewed verification. It grants no runtime correctness, POST, archive or next-phase approval."
+  ],
+  "archiveAllowed": false,
+  "nextPhaseAllowed": false
+}

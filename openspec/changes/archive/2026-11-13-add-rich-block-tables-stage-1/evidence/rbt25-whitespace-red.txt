@@ -1,0 +1,89 @@
+$ node --require ./scripts/windows-user-info-shim.cjs ./node_modules/vitest/vitest.mjs run tests/unit/rich-table-interchange.test.ts tests/property/rich-block-tables.test.ts --maxWorkers=1
+
+ RUN  v5.0.4 E:/dev/codex/tessera_2
+
+ ❯ tests/property/rich-block-tables.test.ts (7 tests | 1 failed) 5475ms
+   × RBT25 GFM eligibility preserves whitespace entities autolinks and adjacent marked meaning through the actual article parser 1926ms
+ ❯ tests/unit/rich-table-interchange.test.ts (16 tests | 10 failed) 45ms
+   × RBT25 significant whitespace selects the lossless HTML profile: " A" 6ms
+   × RBT25 significant whitespace selects the lossless HTML profile: "A " 1ms
+   × RBT25 significant whitespace selects the lossless HTML profile: " " 1ms
+   × RBT25 significant whitespace selects the lossless HTML profile: "A  B" 1ms
+   × RBT25 significant whitespace selects the lossless HTML profile: "A\tB" 1ms
+   × RBT25 significant whitespace selects the lossless HTML profile: " A " 1ms
+   × RBT25 whitespace-flanked bold preserves text and mark through HTML 1ms
+   × RBT25 whitespace-flanked italic preserves text and mark through HTML 1ms
+   × RBT25 whitespace-flanked strike preserves text and mark through HTML 1ms
+   × RBT25 adjacent mixed marked runs use HTML while a simple marked word remains GFM 3ms
+
+⎯⎯⎯⎯⎯⎯ Failed Tests 11 ⎯⎯⎯⎯⎯⎯⎯
+
+ FAIL  tests/property/rich-block-tables.test.ts > RBT25 GFM eligibility preserves whitespace entities autolinks and adjacent marked meaning through the actual article parser
+AssertionError: expected [ { text: 'A', marks: [] } ] to deeply equal [ { text: ' ', marks: [] }, …(1) ]
+
+- Expected
++ Received
+
+  [
+    {
+      "marks": [],
+-     "text": " ",
+-   },
+-   {
+-     "marks": [],
+      "text": "A",
+    },
+  ]
+
+ ❯ tests/property/rich-block-tables.test.ts:98:149
+
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/11]⎯
+
+ FAIL  tests/unit/rich-table-interchange.test.ts > RBT25 significant whitespace selects the lossless HTML profile: " A"
+ FAIL  tests/unit/rich-table-interchange.test.ts > RBT25 significant whitespace selects the lossless HTML profile: "A "
+ FAIL  tests/unit/rich-table-interchange.test.ts > RBT25 significant whitespace selects the lossless HTML profile: " "
+ FAIL  tests/unit/rich-table-interchange.test.ts > RBT25 significant whitespace selects the lossless HTML profile: "A  B"
+ FAIL  tests/unit/rich-table-interchange.test.ts > RBT25 significant whitespace selects the lossless HTML profile: "A\tB"
+ FAIL  tests/unit/rich-table-interchange.test.ts > RBT25 significant whitespace selects the lossless HTML profile: " A "
+AssertionError: expected 'gfm' to be 'html' // Object.is equality
+
+Expected: "html"
+Received: "gfm"
+
+ ❯ tests/unit/rich-table-interchange.test.ts:38:209
+
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[2/11]⎯
+
+ FAIL  tests/unit/rich-table-interchange.test.ts > RBT25 whitespace-flanked bold preserves text and mark through HTML
+ FAIL  tests/unit/rich-table-interchange.test.ts > RBT25 whitespace-flanked italic preserves text and mark through HTML
+ FAIL  tests/unit/rich-table-interchange.test.ts > RBT25 whitespace-flanked strike preserves text and mark through HTML
+AssertionError: expected 'gfm' to be 'html' // Object.is equality
+
+Expected: "html"
+Received: "gfm"
+
+ ❯ tests/unit/rich-table-interchange.test.ts:41:230
+
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[3/11]⎯
+
+ FAIL  tests/unit/rich-table-interchange.test.ts > RBT25 adjacent mixed marked runs use HTML while a simple marked word remains GFM
+AssertionError: expected 'gfm' to be 'html' // Object.is equality
+
+Expected: "html"
+Received: "gfm"
+
+ ❯ tests/unit/rich-table-interchange.test.ts:44:278
+
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[4/11]⎯
+
+
+ Test Files  2 failed (2)
+      Tests  11 failed | 12 passed (23)
+   Start at  01:41:50
+   Duration  6.31s (tests 92%, import 7%, transform 2%)
+
+[ELIFECYCLE] Test failed. See above for more details.

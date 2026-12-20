@@ -1,0 +1,32 @@
+$ node --require ./scripts/windows-user-info-shim.cjs ./node_modules/vitest/vitest.mjs run tests/contracts/rich-block-table-views.test.ts -t 'pinning alone'
+
+ RUN  v5.0.4 E:/dev/codex/tessera_2
+
+ ❯ tests/contracts/rich-block-table-views.test.ts (5 tests | 1 failed | 4 skipped) 23ms
+   × RTS221 pinning alone retains ordinary paste expansion without treating new coordinates as hidden 22ms
+
+⎯⎯⎯⎯⎯⎯⎯ Failed Tests 1 ⎯⎯⎯⎯⎯⎯⎯
+
+ FAIL  tests/contracts/rich-block-table-views.test.ts > RTS221 pinning alone retains ordinary paste expansion without treating new coordinates as hidden
+Error: Некорректный диапазон ячеек.
+ ❯ fail packages/domain/src/rich-table-view.ts:14:43
+     12| export function createRichTableView():RichTableViewState{return{filter…
+     13| const object=(v:unknown):v is Record<string,unknown>=>v!==null&&typeof…
+     14| const fail=(message:string):never=>{throw Error(message);};
+       |                                           ^
+     15| const key=(value:string)=>value.normalize('NFC').trim();
+     16| const collator=new Intl.Collator('ru-RU',{usage:'sort',sensitivity:'ba…
+ ❯ rangeCrossesOmittedCells packages/domain/src/rich-table-view.ts:99:250
+ ❯ richTableRangeReason packages/editor-ui/src/rich-table-selection.ts:20:16
+ ❯ packages/editor-ui/src/rich-table-clipboard.ts:55:21
+ ❯ tests/contracts/rich-block-table-views.test.ts:36:363
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/1]⎯
+
+
+ Test Files  1 failed (1)
+      Tests  1 failed | 4 skipped (5)
+   Start at  06:31:21
+   Duration  785ms (import 75%, transform 20%, tests 4%, worker 1%)
+
+[ELIFECYCLE] Test failed. See above for more details.

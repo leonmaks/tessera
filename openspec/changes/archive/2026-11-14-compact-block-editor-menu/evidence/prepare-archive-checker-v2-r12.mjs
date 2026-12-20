@@ -1,0 +1,13 @@
+import {readFileSync,writeFileSync,renameSync,existsSync} from 'node:fs';
+import assert from 'node:assert/strict';
+const e='openspec/changes/compact-block-editor-menu/evidence/';
+const original=readFileSync(e+'check-archive-r12.mjs','utf8');
+const before="const body = delta.replace(/^## ADDED Requirements\\r?\\n/, '');";
+const after="const body = delta.replace(/^## ADDED Requirements\\r?\\n/, '').replace(/^[\\r\\n]+/, '');";
+assert.equal(original.split(before).length,2);
+assert(!existsSync(e+'check-archive-v2-r12.mjs'));
+writeFileSync(e+'check-archive-v2-r12.mjs',original.replace(before,after));
+assert(!existsSync(e+'archive-relocation-draft-r12.json'));
+renameSync(e+'archive-relocation-r12.json',e+'archive-relocation-draft-r12.json');
+writeFileSync(e+'archive-checker-review-r12.md','# Pre-move checker correction\n\nBefore any archive move or checker execution, static review found the checker must strip the blank separator after the delta header, matching the already verified sync algorithm. V2 changes only that body extraction. The original unexecuted checker and first draft manifest are preserved. Regenerate the final relocation manifest including both checker versions and the draft. This is archive verification tooling only; production, tests, thresholds and all acceptance evidence remain unchanged.\n');
+console.log('V2 checker prepared; first unused manifest retained as draft.');

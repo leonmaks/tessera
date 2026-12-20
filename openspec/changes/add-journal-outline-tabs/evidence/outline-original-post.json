@@ -1,0 +1,87 @@
+{
+  "gateStatus": "PASS",
+  "reviewerContext": "fresh-read-only",
+  "reviewerModel": "GPT-6 (Codex frontier family)",
+  "implementationModel": "GPT-6 (Codex frontier family)",
+  "changeName": "add-journal-outline-tabs",
+  "phase": "07",
+  "reviewSession": "/root/outline_post",
+  "reviewedArtifacts": {
+    "apps/web/src/main.tsx": "731be7838815b1f484d0268f6e67d24fc19c6315a6b2289b81caf70b176cb5a8",
+    "apps/web/src/basic-block-view.tsx": "9732bf374c4f2280a42cbb13a26b94ec3d63fb4edf147e9eea8c1aab46156a00",
+    "apps/web/src/basic-block-metadata.tsx": "2de136d55be8005b4e0f0f2177a9de8931927ecb12a4750fdf3d2907f4aee184",
+    "apps/web/src/block-actions-menu.tsx": "eb8365fd18c53bc85b5aea5edd0776d69c5d69686c549fd76ca04ffa78ee41bc",
+    "apps/web/src/journal-outline.ts": "0844d99d29fd802b30d067247d2df0b74aa9695456e49623e9e6a3c7e1a11135",
+    "apps/web/src/journal-tabs.tsx": "079e88f320e041c572844bf3cc0ffc358b5aed877743da7ba8fd9003c7b9198a",
+    "apps/web/src/journal-gutter.tsx": "e592da590b65f2542669b1a90eaef1e2c65398ce6c8d37cc31e53503f195f0c3",
+    "apps/web/src/style.css": "31f627675799aa42056e5c9147b0dd16e9bfdfa6e4305b1841dc43c9389e7890",
+    "apps/web/src/journal-outline.css": "9c9ff012e5a4f9222413fdbf90e0ccf4eafe37c9497b5242f412a813b72962fd",
+    "tests/e2e/journal-outline-tabs.spec.ts": "a06d8219ee36e9831aca630009bc56523c2181f18a5d8ad07162abd99d045ddb",
+    "tests/unit/journal-outline.test.ts": "ba7f637c5e481147b8e1aee62a010480e9954122b9c2f513a774408ab587c8a2",
+    "tests/parity/journal-outline.test.ts": "942f1a7117f50ea583e00a3a25b8dff2da307d80f31b580c3c47f7aa9fa93be0",
+    "tests/bdd/steps/journal-outline-tabs.steps.ts": "60ba36623fcb06ced499cc3979448d955d0de74505919811325003b44e722ed7"
+  },
+  "preconditions": [
+    "PRE PASS, strict validation, frozen baseline and scope, BDD and failing unit/browser tests before implementation."
+  ],
+  "postconditions": [
+    "No blocking findings. The journal outline, active ancestry, menu, ISO day tabs and single-block editor follow the approved change. The worker retains graph authority.",
+    "Browser tests cover rejected saves and keyboard focus. Final verification passed 1055 tests across 232 files, parity passed 50/50, focused BDD passed and all three desktop profiles passed. Earlier timeouts are documented.",
+    "The journal disclosure comparison uses a pinned source-derived fixture. The custom visual geometry and tabs have separate browser coverage.",
+    "Archive eligibility remains subject to machine POST PASS and reconciliation of superseded requirements during sync. Keep the next phase disabled."
+  ],
+  "openSpecVerify": "PASS",
+  "machineGate": "PASS",
+  "verification": [
+    {
+      "command": "openspec validate add-journal-outline-tabs --strict",
+      "status": "PASS"
+    },
+    {
+      "command": "pnpm phase:pre",
+      "status": "PASS"
+    },
+    {
+      "command": "pnpm typecheck",
+      "status": "PASS"
+    },
+    {
+      "command": "pnpm test tests/unit/editor-authority.test.ts tests/unit/journal-outline.test.ts",
+      "status": "PASS"
+    },
+    {
+      "command": "pnpm test:bdd --tags @journal-outline-tabs",
+      "status": "PASS"
+    },
+    {
+      "command": "pnpm test:e2e tests/e2e/journal-block-types.spec.ts tests/e2e/meeting-time-corrections.spec.ts tests/e2e/block-actions-menu.spec.ts tests/e2e/journal-outline-tabs.spec.ts --config .tmp/journal-tabs-check/playwright.config.ts --output .tmp/journal-tabs-check/results --retries=0",
+      "status": "PASS"
+    },
+    {
+      "command": "pnpm test:e2e tests/e2e/rich-editor-section.spec.ts tests/e2e/journal-height-modes.spec.ts tests/e2e/meeting-time-picker.spec.ts --grep \"RES20-03|RES20-05|RES01-17.*journal|automatic input|fixed drag|disclosure and keyboard|automatic tall|sage Inter\" --retries=0",
+      "status": "PASS"
+    },
+    {
+      "command": "pnpm build:desktop",
+      "status": "PASS"
+    },
+    {
+      "command": "pnpm test:desktop tests/desktop/rich-block-table-views.spec.ts --output .tmp/journal-tabs-check/electron",
+      "status": "PASS"
+    },
+    {
+      "command": "pnpm test:parity",
+      "status": "PASS"
+    },
+    {
+      "command": "pnpm verify",
+      "status": "PASS"
+    },
+    {
+      "command": "node openspec/changes/add-journal-outline-tabs/scope.mjs",
+      "status": "PASS"
+    }
+  ],
+  "archiveAllowed": true,
+  "parity": "PASS"
+}

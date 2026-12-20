@@ -1,0 +1,21 @@
+import assert from'node:assert/strict';import{createHash}from'node:crypto';import{createReadStream,readFileSync,writeFileSync,existsSync}from'node:fs';import{readdir,lstat}from'node:fs/promises';import path from'node:path';
+const oldRoot='openspec/changes/fix-cem07-coordinate-timeout',newRoot='openspec/changes/archive/2026-11-14-fix-cem07-coordinate-timeout',e=oldRoot+'/evidence',json=name=>JSON.parse(readFileSync(e+'/'+name,'utf8')),sha=bytes=>createHash('sha256').update(bytes).digest('hex');
+assert(!existsSync(newRoot),'Archive target exists');assert(!existsSync(e+'/archive-relocation.json'),'Manifest already exists');
+assert.equal(json('post-implementation-gate.json').gateStatus,'PASS');assert.equal(json('post-implementation-gate.json').archiveAllowed,true);assert.equal(json('phase-post-receipt.json').status,'PASS');assert.equal(json('phase-post-receipt.json').exitCode,0);
+assert(readFileSync(oldRoot+'/.openspec.yaml','utf8').includes('skip_specs: true'));
+for(const[file,entry]of Object.entries(json('repair-freeze.json').files)){assert.equal(sha(readFileSync(file)),entry.sha256);assert.equal(sha(readFileSync(entry.snapshot)),entry.sha256);}
+const controlPath='docs/phase-control/CURRENT_PHASE.md',controlBefore=readFileSync(controlPath);let controlAfter=controlBefore.toString('utf8');
+function replaceOnce(before,after){assert.equal(controlAfter.split(before).length,2,before);controlAfter=controlAfter.replace(before,after);}
+replaceOnce('# CEM07 test-driver synchronization repair — separately authorized Phase07 handoff','# CEM07 test-driver synchronization repair — accepted and archived Phase07');
+replaceOnce('ACTIVE_CHANGE: fix-cem07-coordinate-timeout','ACTIVE_CHANGE: archive/2026-11-14-fix-cem07-coordinate-timeout');
+replaceOnce('PHASE_STATUS: VERIFICATION','PHASE_STATUS: HANDOFF_REQUIRED');replaceOnce('ARCHIVE_ALLOWED: true','ARCHIVE_ALLOWED: false');
+replaceOnce('PRE_IMPLEMENTATION_GATE: '+oldRoot+'/','PRE_IMPLEMENTATION_GATE: '+newRoot+'/');replaceOnce('POST_IMPLEMENTATION_GATE: '+oldRoot+'/','POST_IMPLEMENTATION_GATE: '+newRoot+'/');replaceOnce('- '+oldRoot+'/**','- '+newRoot+'/**');
+assert(controlAfter.includes('NEXT_PHASE_ALLOWED: false'));
+const tasksBefore=readFileSync(oldRoot+'/tasks.md'),tasksAfter=tasksBefore.toString('utf8').replace('- [ ] 3.2 ','- [x] 3.2 ');assert.notEqual(tasksBefore.toString('utf8'),tasksAfter);assert.equal((tasksAfter.match(/^- \[x\]/gm)||[]).length,7);assert.equal((tasksAfter.match(/^- \[ \]/gm)||[]).length,0);
+writeFileSync(e+'/control-before-archive.md',controlBefore);writeFileSync(e+'/control-after-archive.expected.md',controlAfter);writeFileSync(e+'/tasks-after-archive.expected.md',tasksAfter);
+const immutableFiles={};let totalBytes=0;
+async function walk(dir){for(const item of await readdir(dir,{withFileTypes:true})){const file=dir+'/'+item.name,stat=await lstat(file);assert(!stat.isSymbolicLink(),file);if(item.isDirectory())await walk(file);else{assert(stat.isFile(),file);immutableFiles[file]=null;totalBytes+=stat.size;}}}
+await walk(oldRoot);const files=Object.keys(immutableFiles).sort();let cursor=0;
+await Promise.all(Array.from({length:8},async()=>{while(cursor<files.length){const file=files[cursor++],digest=createHash('sha256');for await(const bytes of createReadStream(file))digest.update(bytes);immutableFiles[file]=digest.digest('hex');}}));
+const result={status:'READY_FOR_RELOCATION',createdAt:new Date().toISOString(),oldRoot,newRoot,oldAbsolute:path.resolve(oldRoot),newAbsolute:path.resolve(newRoot),fileCount:files.length,totalBytes,immutableFiles,soleMutableExistingFile:oldRoot+'/tasks.md',tasksBeforeSHA256:sha(tasksBefore),tasksAfterSHA256:sha(Buffer.from(tasksAfter)),controlPath,controlBeforeSHA256:sha(controlBefore),controlAfterSHA256:sha(Buffer.from(controlAfter)),nextPhaseAllowed:false,gitCommitCreated:false,specSynchronization:'NOT_APPLICABLE: explicit skip_specs:true; main specs unchanged',embeddedPaths:'Historical paths remain verbatim; resolve old owned prefix through this relocation map, normalizing Windows separators. Other historical version hashes retain original snapshots.'};
+writeFileSync(e+'/archive-relocation.json',JSON.stringify(result,null,2)+'\n');console.log(JSON.stringify({...result,immutableFiles:undefined}));

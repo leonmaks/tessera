@@ -1,0 +1,48 @@
+(!) Your Vite config uses features that are unsupported by `configLoader: 'native'`, which is planned to become the default in a future major version of Vite:
+  - import "./scripts/editor-host" without a file extension (../../vite.config.ts:3:28). Add the file extension
+Set `VITE_CONFIG_NATIVE_IGNORE_WARNING=true` to suppress this warning.
+
+Running 1 test using 1 worker
+
+(node:18676) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+(Use `node --trace-warnings ...` to show where the warning was created)
+  x  1 tests\e2e\rich-table-view-overlay.spec.ts:1:68 › TVP13 native empty-result focus request reaches an available control while the form is open (7.8s)
+Testing stopped early after 1 maximum allowed failures.
+
+
+  1) tests\e2e\rich-table-view-overlay.spec.ts:1:68 › TVP13 native empty-result focus request reaches an available control while the form is open 
+
+    Error: expect(locator).toBeFocused() failed
+
+    Locator:  getByRole('dialog', { name: /^(Вид|Настройки) таблицы 1$/ }).getByRole('button', { name: /Закрыть|Вернуться/ }).first()
+    Expected: focused
+    Received: inactive
+    Timeout:  5000ms
+
+    Call log:
+      - Expect "toBeFocused" getByRole('dialog', { name: /^(Вид|Настройки) таблицы 1$/ }).getByRole('button', { name: /Закрыть|Вернуться/ }).first() with timeout 5000ms
+      - waiting for getByRole('dialog', { name: /^(Вид|Настройки) таблицы 1$/ }).getByRole('button', { name: /Закрыть|Вернуться/ }).first()
+        14 × locator resolved to <button type="button" aria-label="Закрыть вид таблицы">×</button>
+           - unexpected value "inactive"
+
+
+      61 | test('TVP11 TVP12 replacement cancels deferred IME opening without stealing editor focus',async({page})=>{const s=await seed(page,3);await s.editor.focus();await s.editor.dispatchEvent('compositionstart',{data:' composing'});await s.trigger.click();await s.driver.legacy({kind:'block.content.set',uuid:s.id,document:{type:'doc',schema:1,content:[paragraph('Foreign during IME'),createRichTable({rows:4,columns:2,headers:'top'}),paragraph('Tail')]}});const authoritative=await s.driver.snapshot();await expect(s.editor).toBeFocused();await s.editor.dispatchEvent('compositionend',{data:' composing'});await expect(s.panel).toHaveCount(0);expect(await s.driver.snapshot()).toEqual(authoritative);});
+      62 |
+    > 63 | test('TVP13 native empty-result focus request reaches an available control while the form is open',async({page})=>{const s=await seed(page,3);await s.trigger.click();await s.editor.focus();await s.host.evaluate(root=>root.dispatchEvent(new CustomEvent('tessera:table-focus-controls',{detail:0})));await expect(s.panel.getByRole('button',{name:/Закрыть|Вернуться/}).first()).toBeFocused();});
+         |                                                                                                                                                                                                                                                                                                                                                                                       ^
+      64 |
+        at E:\dev\codex\tessera_2\tests\e2e\rich-table-view-overlay.spec.ts:63:375
+
+    Error Context: openspec\changes\relocate-rich-table-view-controls\evidence\native-focus-red-artifacts\rich-table-view-overlay-TV-84bb2-trol-while-the-form-is-open\error-context.md
+
+    attachment #2: trace (application/zip) ─────────────────────────────────────────────────────────
+    openspec\changes\relocate-rich-table-view-controls\evidence\native-focus-red-artifacts\rich-table-view-overlay-TV-84bb2-trol-while-the-form-is-open\trace.zip
+    Usage:
+
+        pnpm exec playwright show-trace openspec\changes\relocate-rich-table-view-controls\evidence\native-focus-red-artifacts\rich-table-view-overlay-TV-84bb2-trol-while-the-form-is-open\trace.zip
+
+    ────────────────────────────────────────────────────────────────────────────────────────────────
+
+  1 failed
+    tests\e2e\rich-table-view-overlay.spec.ts:1:68 › TVP13 native empty-result focus request reaches an available control while the form is open 
+  1 error was not a part of any test, see above for details

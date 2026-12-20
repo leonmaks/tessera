@@ -1,0 +1,11 @@
+$ node --require ./scripts/windows-user-info-shim.cjs --import tsx ./node_modules/@cucumber/cucumber/bin/cucumber.js --config cucumber.mjs tests/bdd/features/rich-section-disclosure-layout.feature --dry-run
+You have specified paths in both your configuration file and as CLI arguments.
+In a future major version, the CLI argument will override the configuration file instead of being merged.
+To prepare for this change, see https://github.com/cucumber/cucumber-js/blob/main/docs/deprecations.md
+  Current result:     tests/bdd/features/**/*.feature, tests/bdd/features/rich-section-disclosure-layout.feature
+  Future result:      tests/bdd/features/rich-section-disclosure-layout.feature
+
+7 hooks (7 skipped)
+509 scenarios (509 skipped)
+2430 steps (2430 skipped)
+0m 0.766s (0m 0.000s executing your code)

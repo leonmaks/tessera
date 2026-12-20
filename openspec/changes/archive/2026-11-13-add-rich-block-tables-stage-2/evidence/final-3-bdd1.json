@@ -1,0 +1,2938 @@
+[
+  {
+    "description": "  Tables remain content of one authoritative graph block.",
+    "elements": [
+      {
+        "description": "",
+        "id": "document-tables-within-one-rich-graph-block;rbt01-insert-at-the-live-styled-caret",
+        "keyword": "Scenario",
+        "line": 6,
+        "name": "RBT01 Insert at the live styled caret",
+        "steps": [
+          {
+            "result": {
+              "status": "passed",
+              "duration": 610699
+            },
+            "keyword": "Before",
+            "hidden": true
+          },
+          {
+            "result": {
+              "status": "passed",
+              "duration": 6381364600
+            },
+            "arguments": [],
+            "keyword": "Given ",
+            "line": 7,
+            "name": "RBT: a caret between styled text A and B in the active block",
+            "match": {
+              "location": "tests\\bdd\\steps\\rich-block-tables-stage-1.steps.ts:22"
+            }
+          },
+          {
+            "result": {
+              "status": "passed",
+              "duration": 140100
+            },
+            "arguments": [],
+            "keyword": "When ",
+            "line": 8,
+            "name": "RBT: the user inserts a 3 by 3 table from the block editing menu",
+            "match": {
+              "location": "tests\\bdd\\steps\\rich-block-tables-stage-1.steps.ts:22"
+            }
+          },
+          {
+            "result": {
+              "status": "passed",
+              "duration": 58999
+            },
+            "arguments": [],
+            "keyword": "Then ",
+            "line": 9,
+            "name": "RBT: A, the table and B SHALL remain in that order with surrounding formatting intact and focus in the first data cell",
+            "match": {
+              "location": "tests\\bdd\\steps\\rich-block-tables-stage-1.steps.ts:22"
+            }
+          },
+          {
+            "result": {
+              "status": "passed",
+              "duration": 63399
+            },
+            "arguments": [],
+            "keyword": "And ",
+            "line": 10,
+            "name": "RBT: the graph block tree SHALL remain unchanged",
+            "match": {
+              "location": "tests\\bdd\\steps\\rich-block-tables-stage-1.steps.ts:22"
+            }
+          }
+        ],
+        "tags": [
+          {
+            "name": "@rich-tables-stage-1",
+            "line": 1
+          },
+          {
+            "name": "@RBT01",
+            "line": 5
+          }
+        ],
+        "type": "scenario"
+      },
+      {
+        "description": "",
+        "id": "document-tables-within-one-rich-graph-block;rbt02-reject-an-unsupported-insertion-target",
+        "keyword": "Scenario",
+        "line": 13,
+        "name": "RBT02 Reject an unsupported insertion target",
+        "steps": [
+          {
+            "result": {
+              "status": "passed",
+              "duration": 82200
+            },
+            "keyword": "Before",
+            "hidden": true
+          },
+          {
+            "result": {
+              "status": "passed",
+              "duration": 5775379699
+            },
+            "arguments": [],
+            "keyword": "Given ",
+            "line": 14,
+            "name": "RBT: a section title/body, cell, list, opaque node or noncollapsed selection is the live target",
+            "match": {
+              "location": "tests\\bdd\\steps\\rich-block-tables-stage-1.steps.ts:22"
+            }
+          },
+          {
+            "result": {
+              "status": "passed",
+              "duration": 91800
+            },
+            "arguments": [],
+            "keyword": "When ",
+            "line": 15,
+            "name": "RBT: table insertion is inspected or attempted",
+            "match": {
+              "location": "tests\\bdd\\steps\\rich-block-tables-stage-1.steps.ts:22"
+            }
+          },
+          {
+            "result": {
+              "status": "passed",
+              "duration": 76000
+            },
+            "arguments": [],
+            "keyword": "Then ",
+            "line": 16,
+            "name": "RBT: it SHALL be unavailable with a reason and SHALL leave content and selection unchanged",
+            "match": {
+              "location": "tests\\bdd\\steps\\rich-block-tables-stage-1.steps.ts:22"
+            }
+          }
+        ],
+        "tags": [
+          {
+            "name": "@rich-tables-stage-1",
+            "line": 1
+          },
+          {
+            "name": "@RBT02",
+            "line": 12
+          }
+        ],
+        "type": "scenario"
+      },
+      {
+        "description": "",
+        "id": "document-tables-within-one-rich-graph-block;rbt03-edit-formatted-list-content-in-a-cell",
+        "keyword": "Scenario",
+        "line": 19,
+        "name": "RBT03 Edit formatted list content in a cell",
+        "steps": [
+          {
+            "result": {
+              "status": "passed",
+              "duration": 46800
+            },
+            "keyword": "Before",
+            "hidden": true
+          },
+          {
+            "result": {
+              "status": "passed",
+              "duration": 8268006600
+            },
+            "arguments": [],
+            "keyword": "Given ",
+            "line": 20,
+            "name": "RBT: adjacent cells contain distinct text",
+            "match": {
+              "location": "tests\\bdd\\steps\\rich-block-tables-stage-1.steps.ts:22"
+            }
+          },
+          {
+            "result": {
+              "status": "passed",
+              "duration": 101900
+            },
+            "arguments": [],
+            "keyword": "When ",
+            "line": 21,
+            "name": "RBT: the user creates nested bulleted and numbered items, a heading and a safe link in one cell and saves",
+            "match": {
+              "location": "tests\\bdd\\steps\\rich-block-tables-stage-1.steps.ts:22"
+            }
+          },
+          {
+            "result": {
+              "status": "passed",
+              "duration": 69999
+            },
+            "arguments": [],
+            "keyword": "Then ",
+            "line": 22,
+            "name": "RBT: all supported content SHALL survive reopening in that cell alone with no graph child blocks",
+            "match": {
+              "location": "tests\\bdd\\steps\\rich-block-tables-stage-1.steps.ts:22"
+            }
+          }
+        ],
+        "tags": [
+          {
+            "name": "@rich-tables-stage-1",
+            "line": 1
+          },
+          {
+            "name": "@RBT03",
+            "line": 18
+          }
+        ],
+        "type": "scenario"
+      },
+      {
+        "description": "",
+        "id": "document-tables-within-one-rich-graph-block;rbt04-preserve-legacy-content",
+        "keyword": "Scenario",
+        "line": 25,
+        "name": "RBT04 Preserve legacy content",
+        "steps": [
+          {
+            "result": {
+              "status": "passed",
+              "duration": 47900
+            },
+            "keyword": "Before",
+            "hidden": true
+          },
+          {
+            "result": {
+              "status": "passed",
+              "duration": 23871186099
+            },
+            "arguments": [],
+            "keyword": "Given ",
+            "line": 26,
+            "name": "RBT: a table contains a future opaque cell descendant or content outside the editable subset",
+            "match": {
+              "location": "tests\\bdd\\steps\\rich-block-tables-stage-1.steps.ts:22"
+            }
+          },
+          {
+            "result": {
+              "status": "passed",
+              "duration": 80200
+            },
+            "arguments": [],
+            "keyword": "When ",
+            "line": 27,
+            "name": "RBT: the block is opened and another supported cell is edited",
+            "match": {
+              "location": "tests\\bdd\\steps\\rich-block-tables-stage-1.steps.ts:22"
+            }
+          },
+          {
+            "result": {
+              "status": "passed",
+              "duration": 52299
+            },
+            "arguments": [],
+            "keyword": "Then ",
+            "line": 28,
+            "name": "RBT: the unsupported subtree SHALL remain readable and byte-for-byte preserved",
+            "match": {
+              "location": "tests\\bdd\\steps\\rich-block-tables-stage-1.steps.ts:22"
+            }
+          },
+          {
+            "result": {
+              "status": "passed",
+              "duration": 40699
+            },
+            "arguments": [],
+            "keyword": "And ",
+            "line": 29,
+            "name": "RBT: actions that cannot preserve it SHALL be unavailable with a reason",
+            "match": {
+              "location": "tests\\bdd\\steps\\rich-block-tables-stage-1.steps.ts:22"
+            }
+          }
+        ],
+        "tags": [
+          {
+            "name": "@rich-tables-stage-1",
+            "line": 1
+          },
+          {
+            "name": "@RBT04",
+            "line": 24
+          }
+        ],
+        "type": "scenario"
+      },
+      {
+        "description": "",
+        "id": "document-tables-within-one-rich-graph-block;rbt05-change-orientation-without-data-loss",
+        "keyword": "Scenario",
+        "line": 32,
+        "name": "RBT05 Change orientation without data loss",
+        "steps": [
+          {
+            "result": {
+              "status": "passed",
+              "duration": 28400
+            },
+            "keyword": "Before",
+            "hidden": true
+          },
+          {
+            "result": {
+              "status": "passed",
+              "duration": 16489054799
+            },
+            "arguments": [],
+            "keyword": "Given ",
+            "line": 33,
+            "name": "RBT: a table with different content in every cell",
+            "match": {
+              "location": "tests\\bdd\\steps\\rich-block-tables-stage-1.steps.ts:22"
+            }
+          },
+          {
+            "result": {
+              "status": "passed",
+              "duration": 85099
+            },
+            "arguments": [],
+            "keyword": "When ",
+            "line": 34,
+            "name": "RBT: top, left and both header modes are enabled and undone",
+            "match": {
+              "location": "tests\\bdd\\steps\\rich-block-tables-stage-1.steps.ts:22"
+            }
+          },
+          {
+            "result": {
+              "status": "passed",
+              "duration": 36299
+            },
+            "arguments": [],
+            "keyword": "Then ",
+            "line": 35,
+            "name": "RBT: each mode SHALL retain all cell content and expose the appropriate row and column header relationships",
+            "match": {
+              "location": "tests\\bdd\\steps\\rich-block-tables-stage-1.steps.ts:22"
+            }
+          }
+        ],
+        "tags": [
+          {
+            "name": "@rich-tables-stage-1",
+            "line": 1
+          },
+          {
+            "name": "@RBT05",
+            "line": 31
+          }
+        ],
+        "type": "scenario"
+      },
+      {
+        "description": "",
+        "id": "document-tables-within-one-rich-graph-block;rbt06-move-a-whole-data-row-or-column",
+        "keyword": "Scenario",
+        "line": 38,
+        "name": "RBT06 Move a whole data row or column",
+        "steps": [
+          {
+            "result": {
+              "status": "passed",
+              "duration": 46499
+            },
+            "keyword": "Before",
+            "hidden": true
+          },
+          {
+            "result": {
+              "status": "passed",
+              "duration": 9525551099
+            },
+            "arguments": [],
+            "keyword": "Given ",
+            "line": 39,
+            "name": "RBT: a matrix with distinct formatted cells and column widths",
+            "match": {
+              "location": "tests\\bdd\\steps\\rich-block-tables-stage-1.steps.ts:22"
+            }
+          },
+          {
+            "result": {
+              "status": "passed",
+              "duration": 73799
+            },
+            "arguments": [],
+            "keyword": "When ",
+            "line": 40,
+            "name": "RBT: a data row moves up or a data column moves left and the action is undone",
+            "match": {
+              "location": "tests\\bdd\\steps\\rich-block-tables-stage-1.steps.ts:22"
+            }
+          },
+          {
+            "result": {
+              "status": "passed",
+              "duration": 28000
+            },
+            "arguments": [],
+            "keyword": "Then ",
+            "line": 41,
+            "name": "RBT: complete associated content SHALL move together and one undo SHALL restore its prior order and widths",
+            "match": {
+              "location": "tests\\bdd\\steps\\rich-block-tables-stage-1.steps.ts:22"
+            }
+          }
+        ],
+        "tags": [
+          {
+            "name": "@rich-tables-stage-1",
+            "line": 1
+          },
+          {
+            "name": "@RBT06",
+            "line": 37
+          }
+        ],
+        "type": "scenario"
+      },
+      {
+        "description": "",
+        "id": "document-tables-within-one-rich-graph-block;rbt07-delete-the-final-dimension-explicitly",
+        "keyword": "Scenario",
+        "line": 44,
+        "name": "RBT07 Delete the final dimension explicitly",
+        "steps": [
+          {
+            "result": {
+              "status": "passed",
+              "duration": 25600
+            },
+            "keyword": "Before",
+            "hidden": true
+          },
+          {
+            "result": {
+              "status": "passed",
+              "duration": 6331536699
+            },
+            "arguments": [],
+            "keyword": "Given ",
+            "line": 45,
+            "name": "RBT: a table with one remaining row or column",
+            "match": {
+              "location": "tests\\bdd\\steps\\rich-block-tables-stage-1.steps.ts:22"
+            }
+          },
+          {
+            "result": {
+              "status": "passed",
+              "duration": 92300
+            },
+            "arguments": [],
+            "keyword": "When ",
+            "line": 46,
+            "name": "RBT: that final dimension or the whole table is deleted",
+            "match": {
+              "location": "tests\\bdd\\steps\\rich-block-tables-stage-1.steps.ts:22"
+            }
+          },
+          {
+            "result": {
+              "status": "passed",
+              "duration": 30800
+            },
+            "arguments": [],
+            "keyword": "Then ",
+            "line": 47,
+            "name": "RBT: the table SHALL be removed with a reachable paragraph and one undo SHALL restore it",
+            "match": {
+              "location": "tests\\bdd\\steps\\rich-block-tables-stage-1.steps.ts:22"
+            }
+          }
+        ],
+        "tags": [
+          {
+            "name": "@rich-tables-stage-1",
+            "line": 1
+          },
+          {
+            "name": "@RBT07",
+            "line": 43
+          }
+        ],
+        "type": "scenario"
+      },
+      {
+        "description": "",
+        "id": "document-tables-within-one-rich-graph-block;rbt08-protect-legacy-merged-cells",
+        "keyword": "Scenario",
+        "line": 50,
+        "name": "RBT08 Protect legacy merged cells",
+        "steps": [
+          {
+            "result": {
+              "status": "passed",
+              "duration": 29500
+            },
+            "keyword": "Before",
+            "hidden": true
+          },
+          {
+            "result": {
+              "status": "passed",
+              "duration": 20721957599
+            },
+            "arguments": [],
+            "keyword": "Given ",
+            "line": 51,
+            "name": "RBT: a saved table contains a cell spanning rows or columns",
+            "match": {
+              "location": "tests\\bdd\\steps\\rich-block-tables-stage-1.steps.ts:22"
+            }
+          },
+          {
+            "result": {
+              "status": "passed",
+              "duration": 67399
+            },
+            "arguments": [],
+            "keyword": "When ",
+            "line": 52,
+            "name": "RBT: the user opens it and inspects structural actions",
+            "match": {
+              "location": "tests\\bdd\\steps\\rich-block-tables-stage-1.steps.ts:22"
+            }
+          },
+          {
+            "result": {
+              "status": "passed",
+              "duration": 29399
+            },
+            "arguments": [],
+            "keyword": "Then ",
+            "line": 53,
+            "name": "RBT: the spans SHALL remain intact, text editing SHALL remain available where safe and incompatible actions SHALL explain their unavailability",
+            "match": {
+              "location": "tests\\bdd\\steps\\rich-block-tables-stage-1.steps.ts:22"
+            }
+          }
+        ],
+        "tags": [
+          {
+            "name": "@rich-tables-stage-1",
+            "line": 1
+          },
+          {
+            "name": "@RBT08",
+            "line": 49
+          }
+        ],
+        "type": "scenario"
+      },
+      {
+        "description": "",
+        "id": "document-tables-within-one-rich-graph-block;rbt09-navigate-from-a-list-through-the-table",
+        "keyword": "Scenario",
+        "line": 56,
+        "name": "RBT09 Navigate from a list through the table",
+        "steps": [
+          {
+            "result": {
+              "status": "passed",
+              "duration": 28500
+            },
+            "keyword": "Before",
+            "hidden": true
+          },
+          {
+            "result": {
+              "status": "passed",
+              "duration": 5722920500
+            },
+            "arguments": [],
+            "keyword": "Given ",
+            "line": 57,
+            "name": "RBT: the caret is in a list in a table cell",
+            "match": {
+              "location": "tests\\bdd\\steps\\rich-block-tables-stage-1.steps.ts:22"
+            }
+          },
+          {
+            "result": {
+              "status": "passed",
+              "duration": 74799
+            },
+            "arguments": [],
+            "keyword": "When ",
+            "line": 58,
+            "name": "RBT: Tab, Shift+Tab and labelled list-indent controls are used",
+            "match": {
+              "location": "tests\\bdd\\steps\\rich-block-tables-stage-1.steps.ts:22"
+            }
+          },
+          {
+            "result": {
+              "status": "passed",
+              "duration": 30599
+            },
+            "arguments": [],
+            "keyword": "Then ",
+            "line": 59,
+            "name": "RBT: Tab SHALL navigate cells, indentation SHALL affect only the list and the graph tree SHALL remain unchanged",
+            "match": {
+              "location": "tests\\bdd\\steps\\rich-block-tables-stage-1.steps.ts:22"
+            }
+          }
+        ],
+        "tags": [
+          {
+            "name": "@rich-tables-stage-1",
+            "line": 1
+          },
+          {
+            "name": "@RBT09",
+            "line": 55
+          }
+        ],
+        "type": "scenario"
+      },
+      {
+        "description": "",
+        "id": "document-tables-within-one-rich-graph-block;rbt10-edit-list-lines-and-commit",
+        "keyword": "Scenario",
+        "line": 62,
+        "name": "RBT10 Edit list lines and commit",
+        "steps": [
+          {
+            "result": {
+              "status": "passed",
+              "duration": 38399
+            },
+            "keyword": "Before",
+            "hidden": true
+          },
+          {
+            "result": {
+              "status": "passed",
+              "duration": 7609717000
+            },
+            "arguments": [],
+            "keyword": "Given ",
+            "line": 63,
+            "name": "RBT: an ordinary cell paragraph and a list item",
+            "match": {
+              "location": "tests\\bdd\\steps\\rich-block-tables-stage-1.steps.ts:22"
+            }
+          },
+          {
+            "result": {
+              "status": "passed",
+              "duration": 97999
+            },
+            "arguments": [],
+            "keyword": "When ",
+            "line": 64,
+            "name": "RBT: Enter, Shift+Enter, empty-item Enter and Ctrl+Enter are used in their documented contexts",
+            "match": {
+              "location": "tests\\bdd\\steps\\rich-block-tables-stage-1.steps.ts:22"
+            }
+          },
+          {
+            "result": {
+              "status": "passed",
+              "duration": 30499
+            },
+            "arguments": [],
+            "keyword": "Then ",
+            "line": 65,
+            "name": "RBT: the requested break/item/list exit SHALL occur inside the cell and committing SHALL add no extra content",
+            "match": {
+              "location": "tests\\bdd\\steps\\rich-block-tables-stage-1.steps.ts:22"
+            }
+          }
+        ],
+        "tags": [
+          {
+            "name": "@rich-tables-stage-1",
+            "line": 1
+          },
+          {
+            "name": "@RBT10",
+            "line": 61
+          }
+        ],
+        "type": "scenario"
+      },
+      {
+        "description": "",
+        "id": "document-tables-within-one-rich-graph-block;rbt11-reach-table-boundaries-without-a-trap",
+        "keyword": "Scenario",
+        "line": 68,
+        "name": "RBT11 Reach table boundaries without a trap",
+        "steps": [
+          {
+            "result": {
+              "status": "passed",
+              "duration": 31000
+            },
+            "keyword": "Before",
+            "hidden": true
+          },
+          {
+            "result": {
+              "status": "passed",
+              "duration": 15581566099
+            },
+            "arguments": [],
+            "keyword": "Given ",
+            "line": 69,
+            "name": "RBT: the caret is in the first or final cell",
+            "match": {
+              "location": "tests\\bdd\\steps\\rich-block-tables-stage-1.steps.ts:22"
+            }
+          },
+          {
+            "result": {
+              "status": "passed",
+              "duration": 67500
+            },
+            "arguments": [],
+            "keyword": "When ",
+            "line": 70,
+            "name": "RBT: first-cell Shift+Tab, final-cell Tab or the after-table action is used",
+            "match": {
+              "location": "tests\\bdd\\steps\\rich-block-tables-stage-1.steps.ts:22"
+            }
+          },
+          {
+            "result": {
+              "status": "passed",
+              "duration": 25500
+            },
+            "arguments": [],
+            "keyword": "Then ",
+            "line": 71,
+            "name": "RBT: the caret SHALL reach the preceding paragraph, one appended row or the following paragraph respectively",
+            "match": {
+              "location": "tests\\bdd\\steps\\rich-block-tables-stage-1.steps.ts:22"
+            }
+          }
+        ],
+        "tags": [
+          {
+            "name": "@rich-tables-stage-1",
+            "line": 1
+          },
+          {
+            "name": "@RBT11",
+            "line": 67
+          }
+        ],
+        "type": "scenario"
+      },
+      {
+        "description": "",
+        "id": "document-tables-within-one-rich-graph-block;rbt12-retain-composition-and-outer-keyboard-contracts",
+        "keyword": "Scenario",
+        "line": 74,
+        "name": "RBT12 Retain composition and outer keyboard contracts",
+        "steps": [
+          {
+            "result": {
+              "status": "passed",
+              "duration": 17900
+            },
+            "keyword": "Before",
+            "hidden": true
+          },
+          {
+            "result": {
+              "status": "passed",
+              "duration": 12430345800
+            },
+            "arguments": [],
+            "keyword": "Given ",
+            "line": 75,
+            "name": "RBT: composition, a table popup/range selection, or text outside a table",
+            "match": {
+              "location": "tests\\bdd\\steps\\rich-block-tables-stage-1.steps.ts:22"
+            }
+          },
+          {
+            "result": {
+              "status": "passed",
+              "duration": 115799
+            },
+            "arguments": [],
+            "keyword": "When ",
+            "line": 76,
+            "name": "RBT: Enter, Escape or an existing outer key is received",
+            "match": {
+              "location": "tests\\bdd\\steps\\rich-block-tables-stage-1.steps.ts:22"
+            }
+          },
+          {
+            "result": {
+              "status": "passed",
+              "duration": 31799
+            },
+            "arguments": [],
+            "keyword": "Then ",
+            "line": 77,
+            "name": "RBT: only its documented context SHALL own the event and no unintended graph structural operation SHALL occur",
+            "match": {
+              "location": "tests\\bdd\\steps\\rich-block-tables-stage-1.steps.ts:22"
+            }
+          }
+        ],
+        "tags": [
+          {
+            "name": "@rich-tables-stage-1",
+            "line": 1
+          },
+          {
+            "name": "@RBT12",
+            "line": 73
+          }
+        ],
+        "type": "scenario"
+      },
+      {
+        "description": "",
+        "id": "document-tables-within-one-rich-graph-block;rbt13-paste-and-copy-a-spreadsheet-rectangle",
+        "keyword": "Scenario",
+        "line": 80,
+        "name": "RBT13 Paste and copy a spreadsheet rectangle",
+        "steps": [
+          {
+            "result": {
+              "status": "passed",
+              "duration": 17300
+            },
+            "keyword": "Before",
+            "hidden": true
+          },
+          {
+            "result": {
+              "status": "passed",
+              "duration": 12268586600
+            },
+            "arguments": [],
+            "keyword": "Given ",
+            "line": 81,
+            "name": "RBT: TSV or HTML representing a 2 by 3 rectangle including trailing empty cells",
+            "match": {
+              "location": "tests\\bdd\\steps\\rich-block-tables-stage-1.steps.ts:22"
+            }
+          },
+          {
+            "result": {
+              "status": "passed",
+              "duration": 80300
+            },
+            "arguments": [],
+            "keyword": "When ",
+            "line": 82,
+            "name": "RBT: it is pasted at a supported target, copied and pasted again",
+            "match": {
+              "location": "tests\\bdd\\steps\\rich-block-tables-stage-1.steps.ts:22"
+            }
+          },
+          {
+            "result": {
+              "status": "passed",
+              "duration": 32199
+            },
+            "arguments": [],
+            "keyword": "Then ",
+            "line": 83,
+            "name": "RBT: dimensions, cell order, supported rich content and empty positions SHALL survive and one undo SHALL reverse each paste",
+            "match": {
+              "location": "tests\\bdd\\steps\\rich-block-tables-stage-1.steps.ts:22"
+            }
+          }
+        ],
+        "tags": [
+          {
+            "name": "@rich-tables-stage-1",
+            "line": 1
+          },
+          {
+            "name": "@RBT13",
+            "line": 79
+          }
+        ],
+        "type": "scenario"
+      },
+      {
+        "description": "",
+        "id": "document-tables-within-one-rich-graph-block;rbt14-paste-into-an-existing-table",
+        "keyword": "Scenario",
+        "line": 86,
+        "name": "RBT14 Paste into an existing table",
+        "steps": [
+          {
+            "result": {
+              "status": "passed",
+              "duration": 17400
+            },
+            "keyword": "Before",
+            "hidden": true
+          },
+          {
+            "result": {
+              "status": "passed",
+              "duration": 8985829399
+            },
+            "arguments": [],
+            "keyword": "Given ",
+            "line": 87,
+            "name": "RBT: a matching selected range or a single active cell near the table edge",
+            "match": {
+              "location": "tests\\bdd\\steps\\rich-block-tables-stage-1.steps.ts:22"
+            }
+          },
+          {
+            "result": {
+              "status": "passed",
+              "duration": 69900
+            },
+            "arguments": [],
+            "keyword": "When ",
+            "line": 88,
+            "name": "RBT: a rectangular clipboard grid is pasted",
+            "match": {
+              "location": "tests\\bdd\\steps\\rich-block-tables-stage-1.steps.ts:22"
+            }
+          },
+          {
+            "result": {
+              "status": "passed",
+              "duration": 36800
+            },
+            "arguments": [],
+            "keyword": "Then ",
+            "line": 89,
+            "name": "RBT: it SHALL replace the matching range or grow trailing dimensions from the active cell without a nested table",
+            "match": {
+              "location": "tests\\bdd\\steps\\rich-block-tables-stage-1.steps.ts:22"
+            }
+          }
+        ],
+        "tags": [
+          {
+            "name": "@rich-tables-stage-1",
+            "line": 1
+          },
+          {
+            "name": "@RBT14",
+            "line": 85
+          }
+        ],
+        "type": "scenario"
+      },
+      {
+        "description": "",
+        "id": "document-tables-within-one-rich-graph-block;rbt15-reject-unsafe-or-incompatible-paste-atomically",
+        "keyword": "Scenario",
+        "line": 92,
+        "name": "RBT15 Reject unsafe or incompatible paste atomically",
+        "steps": [
+          {
+            "result": {
+              "status": "passed",
+              "duration": 16600
+            },
+            "keyword": "Before",
+            "hidden": true
+          },
+          {
+            "result": {
+              "status": "passed",
+              "duration": 16540577799
+            },
+            "arguments": [],
+            "keyword": "Given ",
+            "line": 93,
+            "name": "RBT: a mismatched range, malformed grid, unsafe markup or input exceeding any declared bound",
+            "match": {
+              "location": "tests\\bdd\\steps\\rich-block-tables-stage-1.steps.ts:22"
+            }
+          },
+          {
+            "result": {
+              "status": "passed",
+              "duration": 69300
+            },
+            "arguments": [],
+            "keyword": "When ",
+            "line": 94,
+            "name": "RBT: paste is attempted",
+            "match": {
+              "location": "tests\\bdd\\steps\\rich-block-tables-stage-1.steps.ts:22"
+            }
+          },
+          {
+            "result": {
+              "status": "passed",
+              "duration": 27600
+            },
+            "arguments": [],
+            "keyword": "Then ",
+            "line": 95,
+            "name": "RBT: unsafe markup SHALL be sanitized where supported and remaining invalid input SHALL be rejected before document mutation with an explanation",
+            "match": {
+              "location": "tests\\bdd\\steps\\rich-block-tables-stage-1.steps.ts:22"
+            }
+          }
+        ],
+        "tags": [
+          {
+            "name": "@rich-tables-stage-1",
+            "line": 1
+          },
+          {
+            "name": "@RBT15",
+            "line": 91
+          }
+        ],
+        "type": "scenario"
+      },
+      {
+        "description": "",
+        "id": "document-tables-within-one-rich-graph-block;rbt16-clear-a-range-without-deleting-the-table",
+        "keyword": "Scenario",
+        "line": 98,
+        "name": "RBT16 Clear a range without deleting the table",
+        "steps": [
+          {
+            "result": {
+              "status": "passed",
+              "duration": 14899
+            },
+            "keyword": "Before",
+            "hidden": true
+          },
+          {
+            "result": {
+              "status": "passed",
+              "duration": 8072162299
+            },
+            "arguments": [],
+            "keyword": "Given ",
+            "line": 99,
+            "name": "RBT: a selected rectangular cell range",
+            "match": {
+              "location": "tests\\bdd\\steps\\rich-block-tables-stage-1.steps.ts:22"
+            }
+          },
+          {
+            "result": {
+              "status": "passed",
+              "duration": 77099
+            },
+            "arguments": [],
+            "keyword": "When ",
+            "line": 100,
+            "name": "RBT: the labelled clear-content action is used",
+            "match": {
+              "location": "tests\\bdd\\steps\\rich-block-tables-stage-1.steps.ts:22"
+            }
+          },
+          {
+            "result": {
+              "status": "passed",
+              "duration": 29500
+            },
+            "arguments": [],
+            "keyword": "Then ",
+            "line": 101,
+            "name": "RBT: each selected cell SHALL become an empty paragraph, dimensions and unselected content SHALL remain and one undo SHALL restore the range",
+            "match": {
+              "location": "tests\\bdd\\steps\\rich-block-tables-stage-1.steps.ts:22"
+            }
+          }
+        ],
+        "tags": [
+          {
+            "name": "@rich-tables-stage-1",
+            "line": 1
+          },
+          {
+            "name": "@RBT16",
+            "line": 97
+          }
+        ],
+        "type": "scenario"
+      },
+      {
+        "description": "",
+        "id": "document-tables-within-one-rich-graph-block;rbt28-keep-explicit-plain-text-paste-literal-outside-a-table",
+        "keyword": "Scenario",
+        "line": 104,
+        "name": "RBT28 Keep explicit plain-text paste literal outside a table",
+        "steps": [
+          {
+            "result": {
+              "status": "passed",
+              "duration": 18199
+            },
+            "keyword": "Before",
+            "hidden": true
+          },
+          {
+            "result": {
+              "status": "passed",
+              "duration": 6207468499
+            },
+            "arguments": [],
+            "keyword": "Given ",
+            "line": 105,
+            "name": "RBT: clipboard text contains tabs, newlines and Markdown at a top-level text caret",
+            "match": {
+              "location": "tests\\bdd\\steps\\rich-block-tables-stage-1.steps.ts:22"
+            }
+          },
+          {
+            "result": {
+              "status": "passed",
+              "duration": 72199
+            },
+            "arguments": [],
+            "keyword": "When ",
+            "line": 106,
+            "name": "RBT: explicit plain-text paste is used, or the labelled paste-as-table action is separately chosen",
+            "match": {
+              "location": "tests\\bdd\\steps\\rich-block-tables-stage-1.steps.ts:22"
+            }
+          },
+          {
+            "result": {
+              "status": "passed",
+              "duration": 30999
+            },
+            "arguments": [],
+            "keyword": "Then ",
+            "line": 107,
+            "name": "RBT: explicit plain-text paste SHALL retain literal text and only the separately chosen table action SHALL interpret a valid TSV rectangle",
+            "match": {
+              "location": "tests\\bdd\\steps\\rich-block-tables-stage-1.steps.ts:22"
+            }
+          }
+        ],
+        "tags": [
+          {
+            "name": "@rich-tables-stage-1",
+            "line": 1
+          },
+          {
+            "name": "@RBT28",
+            "line": 103
+          }
+        ],
+        "type": "scenario"
+      },
+      {
+        "description": "",
+        "id": "document-tables-within-one-rich-graph-block;rbt29-keep-explicit-plain-text-paste-literal-inside-a-table",
+        "keyword": "Scenario",
+        "line": 110,
+        "name": "RBT29 Keep explicit plain-text paste literal inside a table",
+        "steps": [
+          {
+            "result": {
+              "status": "passed",
+              "duration": 17200
+            },
+            "keyword": "Before",
+            "hidden": true
+          },
+          {
+            "result": {
+              "status": "passed",
+              "duration": 5701904199
+            },
+            "arguments": [],
+            "keyword": "Given ",
+            "line": 111,
+            "name": "RBT: clipboard text contains a rectangular TSV grid and markup at a text caret inside one cell",
+            "match": {
+              "location": "tests\\bdd\\steps\\rich-block-tables-stage-1.steps.ts:22"
+            }
+          },
+          {
+            "result": {
+              "status": "passed",
+              "duration": 79800
+            },
+            "arguments": [],
+            "keyword": "When ",
+            "line": 112,
+            "name": "RBT: explicit plain-text paste is used",
+            "match": {
+              "location": "tests\\bdd\\steps\\rich-block-tables-stage-1.steps.ts:22"
+            }
+          },
+          {
+            "result": {
+              "status": "passed",
+              "duration": 38300
+            },
+            "arguments": [],
+            "keyword": "Then ",
+            "line": 113,
+            "name": "RBT: the exact literal characters SHALL remain in that cell without a new table or changes to adjacent cells",
+            "match": {
+              "location": "tests\\bdd\\steps\\rich-block-tables-stage-1.steps.ts:22"
+            }
+          }
+        ],
+        "tags": [
+          {
+            "name": "@rich-tables-stage-1",
+            "line": 1
+          },
+          {
+            "name": "@RBT29",
+            "line": 109
+          }
+        ],
+        "type": "scenario"
+      },
+      {
+        "description": "",
+        "id": "document-tables-within-one-rich-graph-block;rbt17-resize-and-cancel",
+        "keyword": "Scenario",
+        "line": 116,
+        "name": "RBT17 Resize and cancel",
+        "steps": [
+          {
+            "result": {
+              "status": "passed",
+              "duration": 19400
+            },
+            "keyword": "Before",
+            "hidden": true
+          },
+          {
+            "result": {
+              "status": "passed",
+              "duration": 15683090599
+            },
+            "arguments": [],
+            "keyword": "Given ",
+            "line": 117,
+            "name": "RBT: a saved table and a column width",
+            "match": {
+              "location": "tests\\bdd\\steps\\rich-block-tables-stage-1.steps.ts:22"
+            }
+          },
+          {
+            "result": {
+              "status": "passed",
+              "duration": 151700
+            },
+            "arguments": [],
+            "keyword": "When ",
+            "line": 118,
+            "name": "RBT: a resize is completed, undone or cancelled",
+            "match": {
+              "location": "tests\\bdd\\steps\\rich-block-tables-stage-1.steps.ts:22"
+            }
+          },
+          {
+            "result": {
+              "status": "passed",
+              "duration": 49999
+            },
+            "arguments": [],
+            "keyword": "Then ",
+            "line": 119,
+            "name": "RBT: completion SHALL retain the new width once, undo SHALL restore it and cancellation SHALL make no content change",
+            "match": {
+              "location": "tests\\bdd\\steps\\rich-block-tables-stage-1.steps.ts:22"
+            }
+          }
+        ],
+        "tags": [
+          {
+            "name": "@rich-tables-stage-1",
+            "line": 1
+          },
+          {
+            "name": "@RBT17",
+            "line": 115
+          }
+        ],
+        "type": "scenario"
+      },
+      {
+        "description": "",
+        "id": "document-tables-within-one-rich-graph-block;rbt18-read-edit-and-navigate-a-narrow-table-surface",
+        "keyword": "Scenario",
+        "line": 122,
+        "name": "RBT18 Read edit and navigate a narrow table surface",
+        "steps": [
+          {
+            "result": {
+              "status": "passed",
+              "duration": 18199
+            },
+            "keyword": "Before",
+            "hidden": true
+          },
+          {
+            "result": {
+              "status": "passed",
+              "duration": 35375684600
+            },
+            "arguments": [],
+            "keyword": "Given ",
+            "line": 123,
+            "name": "RBT: a wide formatted matrix in a page, journal or event field",
+            "match": {
+              "location": "tests\\bdd\\steps\\rich-block-tables-stage-1.steps.ts:22"
+            }
+          },
+          {
+            "result": {
+              "status": "passed",
+              "duration": 78399
+            },
+            "arguments": [],
+            "keyword": "When ",
+            "line": 124,
+            "name": "RBT: it is read and edited at a narrow viewport or supported zoom, and an empty cell is clicked",
+            "match": {
+              "location": "tests\\bdd\\steps\\rich-block-tables-stage-1.steps.ts:22"
+            }
+          },
+          {
+            "result": {
+              "status": "passed",
+              "duration": 31600
+            },
+            "arguments": [],
+            "keyword": "Then ",
+            "line": 125,
+            "name": "RBT: controls and all cells SHALL remain reachable, the main pane SHALL not scroll horizontally and the caret SHALL enter the clicked cell",
+            "match": {
+              "location": "tests\\bdd\\steps\\rich-block-tables-stage-1.steps.ts:22"
+            }
+          }
+        ],
+        "tags": [
+          {
+            "name": "@rich-tables-stage-1",
+            "line": 1
+          },
+          {
+            "name": "@RBT18",
+            "line": 121
+          }
+        ],
+        "type": "scenario"
+      },
+      {
+        "description": "",
+        "id": "document-tables-within-one-rich-graph-block;rbt19-save-once-and-reopen",
+        "keyword": "Scenario",
+        "line": 128,
+        "name": "RBT19 Save once and reopen",
+        "steps": [
+          {
+            "result": {
+              "status": "passed",
+              "duration": 15700
+            },
+            "keyword": "Before",
+            "hidden": true
+          },
+          {
+            "result": {
+              "status": "passed",
+              "duration": 20318858800
+            },
+            "arguments": [],
+            "keyword": "Given ",
+            "line": 129,
+            "name": "RBT: one pending formatted-table change and a subscribed block",
+            "match": {
+              "location": "tests\\bdd\\steps\\rich-block-tables-stage-1.steps.ts:22"
+            }
+          },
+          {
+            "result": {
+              "status": "passed",
+              "duration": 68200
+            },
+            "arguments": [],
+            "keyword": "When ",
+            "line": 130,
+            "name": "RBT: it is saved, repeated unchanged and reopened after reload or desktop restart",
+            "match": {
+              "location": "tests\\bdd\\steps\\rich-block-tables-stage-1.steps.ts:22"
+            }
+          },
+          {
+            "result": {
+              "status": "passed",
+              "duration": 27999
+            },
+            "arguments": [],
+            "keyword": "Then ",
+            "line": 131,
+            "name": "RBT: one effective transaction/publication SHALL occur and the accepted complete document and block identity SHALL survive",
+            "match": {
+              "location": "tests\\bdd\\steps\\rich-block-tables-stage-1.steps.ts:22"
+            }
+          }
+        ],
+        "tags": [
+          {
+            "name": "@rich-tables-stage-1",
+            "line": 1
+          },
+          {
+            "name": "@RBT19",
+            "line": 127
+          }
+        ],
+        "type": "scenario"
+      },
+      {
+        "description": "",
+        "id": "document-tables-within-one-rich-graph-block;rbt20-reject-stale-table-input-without-losing-it",
+        "keyword": "Scenario",
+        "line": 134,
+        "name": "RBT20 Reject stale table input without losing it",
+        "steps": [
+          {
+            "result": {
+              "status": "passed",
+              "duration": 19700
+            },
+            "keyword": "Before",
+            "hidden": true
+          },
+          {
+            "result": {
+              "status": "passed",
+              "duration": 7107820599
+            },
+            "arguments": [],
+            "keyword": "Given ",
+            "line": 135,
+            "name": "RBT: a full local table draft based on an older revision",
+            "match": {
+              "location": "tests\\bdd\\steps\\rich-block-tables-stage-1.steps.ts:22"
+            }
+          },
+          {
+            "result": {
+              "status": "passed",
+              "duration": 103000
+            },
+            "arguments": [],
+            "keyword": "When ",
+            "line": 136,
+            "name": "RBT: another writer commits and the local save is rejected",
+            "match": {
+              "location": "tests\\bdd\\steps\\rich-block-tables-stage-1.steps.ts:22"
+            }
+          },
+          {
+            "result": {
+              "status": "passed",
+              "duration": 38699
+            },
+            "arguments": [],
+            "keyword": "Then ",
+            "line": 137,
+            "name": "RBT: the foreign committed table SHALL remain authoritative and the complete local draft SHALL remain recoverable with the existing reload/retry explanation",
+            "match": {
+              "location": "tests\\bdd\\steps\\rich-block-tables-stage-1.steps.ts:22"
+            }
+          }
+        ],
+        "tags": [
+          {
+            "name": "@rich-tables-stage-1",
+            "line": 1
+          },
+          {
+            "name": "@RBT20",
+            "line": 133
+          }
+        ],
+        "type": "scenario"
+      },
+      {
+        "description": "",
+        "id": "document-tables-within-one-rich-graph-block;rbt21-undo-structure-independently-of-preceding-typing",
+        "keyword": "Scenario",
+        "line": 140,
+        "name": "RBT21 Undo structure independently of preceding typing",
+        "steps": [
+          {
+            "result": {
+              "status": "passed",
+              "duration": 15399
+            },
+            "keyword": "Before",
+            "hidden": true
+          },
+          {
+            "result": {
+              "status": "passed",
+              "duration": 44794378900
+            },
+            "arguments": [],
+            "keyword": "Given ",
+            "line": 141,
+            "name": "RBT: typing followed by table insertion, move, deletion, paste or a completed resize",
+            "match": {
+              "location": "tests\\bdd\\steps\\rich-block-tables-stage-1.steps.ts:22"
+            }
+          },
+          {
+            "result": {
+              "status": "passed",
+              "duration": 77900
+            },
+            "arguments": [],
+            "keyword": "When ",
+            "line": 142,
+            "name": "RBT: the action is undone before acknowledgement or after its saved acknowledgement",
+            "match": {
+              "location": "tests\\bdd\\steps\\rich-block-tables-stage-1.steps.ts:22"
+            }
+          },
+          {
+            "result": {
+              "status": "passed",
+              "duration": 28599
+            },
+            "arguments": [],
+            "keyword": "Then ",
+            "line": 143,
+            "name": "RBT: the appropriate local/shared undo SHALL reverse that action alone and SHALL retain preceding typing without resurrecting cancelled actions",
+            "match": {
+              "location": "tests\\bdd\\steps\\rich-block-tables-stage-1.steps.ts:22"
+            }
+          }
+        ],
+        "tags": [
+          {
+            "name": "@rich-tables-stage-1",
+            "line": 1
+          },
+          {
+            "name": "@RBT21",
+            "line": 139
+          }
+        ],
+        "type": "scenario"
+      },
+      {
+        "description": "",
+        "id": "document-tables-within-one-rich-graph-block;rbt22-retain-semantic-reference-meaning",
+        "keyword": "Scenario",
+        "line": 146,
+        "name": "RBT22 Retain semantic reference meaning",
+        "steps": [
+          {
+            "result": {
+              "status": "passed",
+              "duration": 14500
+            },
+            "keyword": "Before",
+            "hidden": true
+          },
+          {
+            "result": {
+              "status": "passed",
+              "duration": 944983800
+            },
+            "arguments": [],
+            "keyword": "Given ",
+            "line": 147,
+            "name": "RBT: different cells/lists contain genuine page/block references and code-marked reference-looking literals",
+            "match": {
+              "location": "tests\\bdd\\steps\\rich-block-tables-stage-1.steps.ts:22"
+            }
+          },
+          {
+            "result": {
+              "status": "passed",
+              "duration": 68400
+            },
+            "arguments": [],
+            "keyword": "When ",
+            "line": 148,
+            "name": "RBT: the table is saved or moved internally",
+            "match": {
+              "location": "tests\\bdd\\steps\\rich-block-tables-stage-1.steps.ts:22"
+            }
+          },
+          {
+            "result": {
+              "status": "passed",
+              "duration": 33599
+            },
+            "arguments": [],
+            "keyword": "Then ",
+            "line": 149,
+            "name": "RBT: genuine references alone SHALL be derived with existing semantics and cell boundaries SHALL not join unrelated reference fragments",
+            "match": {
+              "location": "tests\\bdd\\steps\\rich-block-tables-stage-1.steps.ts:22"
+            }
+          }
+        ],
+        "tags": [
+          {
+            "name": "@rich-tables-stage-1",
+            "line": 1
+          },
+          {
+            "name": "@RBT22",
+            "line": 145
+          }
+        ],
+        "type": "scenario"
+      },
+      {
+        "description": "",
+        "id": "document-tables-within-one-rich-graph-block;typed-and-erased-block-is-removed-on-commit",
+        "keyword": "Scenario",
+        "line": 152,
+        "name": "Typed and erased block is removed on commit",
+        "steps": [
+          {
+            "result": {
+              "status": "passed",
+              "duration": 14599
+            },
+            "keyword": "Before",
+            "hidden": true
+          },
+          {
+            "result": {
+              "status": "passed",
+              "duration": 5804493600
+            },
+            "arguments": [],
+            "keyword": "Given ",
+            "line": 153,
+            "name": "RBT: a childless block without a table or meaningful metadata was typed and erased",
+            "match": {
+              "location": "tests\\bdd\\steps\\rich-block-tables-stage-1.steps.ts:22"
+            }
+          },
+          {
+            "result": {
+              "status": "passed",
+              "duration": 64300
+            },
+            "arguments": [],
+            "keyword": "When ",
+            "line": 154,
+            "name": "RBT: its editing pass ends",
+            "match": {
+              "location": "tests\\bdd\\steps\\rich-block-tables-stage-1.steps.ts:22"
+            }
+          },
+          {
+            "result": {
+              "status": "passed",
+              "duration": 26400
+            },
+            "arguments": [],
+            "keyword": "Then ",
+            "line": 155,
+            "name": "RBT: it SHALL be removed, sibling order/identity SHALL remain and one undo SHALL restore it",
+            "match": {
+              "location": "tests\\bdd\\steps\\rich-block-tables-stage-1.steps.ts:22"
+            }
+          }
+        ],
+        "tags": [
+          {
+            "name": "@rich-tables-stage-1",
+            "line": 1
+          },
+          {
+            "name": "@settlement-regression",
+            "line": 151
+          }
+        ],
+        "type": "scenario"
+      },
+      {
+        "description": "",
+        "id": "document-tables-within-one-rich-graph-block;emptying-a-block-with-children-keeps-the-block",
+        "keyword": "Scenario",
+        "line": 158,
+        "name": "Emptying a block with children keeps the block",
+        "steps": [
+          {
+            "result": {
+              "status": "passed",
+              "duration": 12300
+            },
+            "keyword": "Before",
+            "hidden": true
+          },
+          {
+            "result": {
+              "status": "passed",
+              "duration": 6821190300
+            },
+            "arguments": [],
+            "keyword": "Given ",
+            "line": 159,
+            "name": "RBT: an edited block has descendants",
+            "match": {
+              "location": "tests\\bdd\\steps\\rich-block-tables-stage-1.steps.ts:22"
+            }
+          },
+          {
+            "result": {
+              "status": "passed",
+              "duration": 87600
+            },
+            "arguments": [],
+            "keyword": "When ",
+            "line": 160,
+            "name": "RBT: all its characters are erased and the pass ends",
+            "match": {
+              "location": "tests\\bdd\\steps\\rich-block-tables-stage-1.steps.ts:22"
+            }
+          },
+          {
+            "result": {
+              "status": "passed",
+              "duration": 29900
+            },
+            "arguments": [],
+            "keyword": "Then ",
+            "line": 161,
+            "name": "RBT: the block and its children SHALL remain with unchanged parent/order",
+            "match": {
+              "location": "tests\\bdd\\steps\\rich-block-tables-stage-1.steps.ts:22"
+            }
+          }
+        ],
+        "tags": [
+          {
+            "name": "@rich-tables-stage-1",
+            "line": 1
+          },
+          {
+            "name": "@settlement-regression",
+            "line": 157
+          }
+        ],
+        "type": "scenario"
+      },
+      {
+        "description": "",
+        "id": "document-tables-within-one-rich-graph-block;leaving-the-block-by-activating-another-one-also-settles-it",
+        "keyword": "Scenario",
+        "line": 164,
+        "name": "Leaving the block by activating another one also settles it",
+        "steps": [
+          {
+            "result": {
+              "status": "passed",
+              "duration": 14200
+            },
+            "keyword": "Before",
+            "hidden": true
+          },
+          {
+            "result": {
+              "status": "passed",
+              "duration": 6297006500
+            },
+            "arguments": [],
+            "keyword": "Given ",
+            "line": 165,
+            "name": "RBT: an edited childless block without structural table content or meaningful metadata was erased",
+            "match": {
+              "location": "tests\\bdd\\steps\\rich-block-tables-stage-1.steps.ts:22"
+            }
+          },
+          {
+            "result": {
+              "status": "passed",
+              "duration": 70500
+            },
+            "arguments": [],
+            "keyword": "When ",
+            "line": 166,
+            "name": "RBT: another block is activated or navigation leaves the page",
+            "match": {
+              "location": "tests\\bdd\\steps\\rich-block-tables-stage-1.steps.ts:22"
+            }
+          },
+          {
+            "result": {
+              "status": "passed",
+              "duration": 29199
+            },
+            "arguments": [],
+            "keyword": "Then ",
+            "line": 167,
+            "name": "RBT: empty-leaf settlement SHALL remove it as for explicit commit",
+            "match": {
+              "location": "tests\\bdd\\steps\\rich-block-tables-stage-1.steps.ts:22"
+            }
+          }
+        ],
+        "tags": [
+          {
+            "name": "@rich-tables-stage-1",
+            "line": 1
+          },
+          {
+            "name": "@settlement-regression",
+            "line": 163
+          }
+        ],
+        "type": "scenario"
+      },
+      {
+        "description": "",
+        "id": "document-tables-within-one-rich-graph-block;untouched-blocks-are-not-swept",
+        "keyword": "Scenario",
+        "line": 170,
+        "name": "Untouched blocks are not swept",
+        "steps": [
+          {
+            "result": {
+              "status": "passed",
+              "duration": 14599
+            },
+            "keyword": "Before",
+            "hidden": true
+          },
+          {
+            "result": {
+              "status": "passed",
+              "duration": 6119218599
+            },
+            "arguments": [],
+            "keyword": "Given ",
+            "line": 171,
+            "name": "RBT: empty blocks never activated in this session",
+            "match": {
+              "location": "tests\\bdd\\steps\\rich-block-tables-stage-1.steps.ts:22"
+            }
+          },
+          {
+            "result": {
+              "status": "passed",
+              "duration": 94400
+            },
+            "arguments": [],
+            "keyword": "When ",
+            "line": 172,
+            "name": "RBT: a different block is edited and settled",
+            "match": {
+              "location": "tests\\bdd\\steps\\rich-block-tables-stage-1.steps.ts:22"
+            }
+          },
+          {
+            "result": {
+              "status": "passed",
+              "duration": 29900
+            },
+            "arguments": [],
+            "keyword": "Then ",
+            "line": 173,
+            "name": "RBT: the untouched blocks SHALL remain",
+            "match": {
+              "location": "tests\\bdd\\steps\\rich-block-tables-stage-1.steps.ts:22"
+            }
+          }
+        ],
+        "tags": [
+          {
+            "name": "@rich-tables-stage-1",
+            "line": 1
+          },
+          {
+            "name": "@settlement-regression",
+            "line": 169
+          }
+        ],
+        "type": "scenario"
+      },
+      {
+        "description": "",
+        "id": "document-tables-within-one-rich-graph-block;autosave-inside-an-open-editing-pass-does-not-remove-the-block",
+        "keyword": "Scenario",
+        "line": 176,
+        "name": "Autosave inside an open editing pass does not remove the block",
+        "steps": [
+          {
+            "result": {
+              "status": "passed",
+              "duration": 13199
+            },
+            "keyword": "Before",
+            "hidden": true
+          },
+          {
+            "result": {
+              "status": "passed",
+              "duration": 6599081999
+            },
+            "arguments": [],
+            "keyword": "Given ",
+            "line": 177,
+            "name": "RBT: an erased block still has an open editing pass",
+            "match": {
+              "location": "tests\\bdd\\steps\\rich-block-tables-stage-1.steps.ts:22"
+            }
+          },
+          {
+            "result": {
+              "status": "passed",
+              "duration": 69700
+            },
+            "arguments": [],
+            "keyword": "When ",
+            "line": 178,
+            "name": "RBT: its autosave runs",
+            "match": {
+              "location": "tests\\bdd\\steps\\rich-block-tables-stage-1.steps.ts:22"
+            }
+          },
+          {
+            "result": {
+              "status": "passed",
+              "duration": 26199
+            },
+            "arguments": [],
+            "keyword": "Then ",
+            "line": 179,
+            "name": "RBT: removal SHALL wait for settlement",
+            "match": {
+              "location": "tests\\bdd\\steps\\rich-block-tables-stage-1.steps.ts:22"
+            }
+          }
+        ],
+        "tags": [
+          {
+            "name": "@rich-tables-stage-1",
+            "line": 1
+          },
+          {
+            "name": "@settlement-regression",
+            "line": 175
+          }
+        ],
+        "type": "scenario"
+      },
+      {
+        "description": "",
+        "id": "document-tables-within-one-rich-graph-block;content-that-cannot-be-projected-is-not-treated-as-empty",
+        "keyword": "Scenario",
+        "line": 182,
+        "name": "Content that cannot be projected is not treated as empty",
+        "steps": [
+          {
+            "result": {
+              "status": "passed",
+              "duration": 12600
+            },
+            "keyword": "Before",
+            "hidden": true
+          },
+          {
+            "result": {
+              "status": "passed",
+              "duration": 5598028500
+            },
+            "arguments": [],
+            "keyword": "Given ",
+            "line": 183,
+            "name": "RBT: the final document cannot be parsed or projected",
+            "match": {
+              "location": "tests\\bdd\\steps\\rich-block-tables-stage-1.steps.ts:22"
+            }
+          },
+          {
+            "result": {
+              "status": "passed",
+              "duration": 73200
+            },
+            "arguments": [],
+            "keyword": "When ",
+            "line": 184,
+            "name": "RBT: settlement is attempted",
+            "match": {
+              "location": "tests\\bdd\\steps\\rich-block-tables-stage-1.steps.ts:22"
+            }
+          },
+          {
+            "result": {
+              "status": "passed",
+              "duration": 32200
+            },
+            "arguments": [],
+            "keyword": "Then ",
+            "line": 185,
+            "name": "RBT: the block SHALL be retained and no removal SHALL replace its content",
+            "match": {
+              "location": "tests\\bdd\\steps\\rich-block-tables-stage-1.steps.ts:22"
+            }
+          }
+        ],
+        "tags": [
+          {
+            "name": "@rich-tables-stage-1",
+            "line": 1
+          },
+          {
+            "name": "@settlement-regression",
+            "line": 181
+          }
+        ],
+        "type": "scenario"
+      },
+      {
+        "description": "",
+        "id": "document-tables-within-one-rich-graph-block;a-malformed-settle-is-reported-like-any-rejected-save",
+        "keyword": "Scenario",
+        "line": 188,
+        "name": "A malformed settle is reported like any rejected save",
+        "steps": [
+          {
+            "result": {
+              "status": "passed",
+              "duration": 14399
+            },
+            "keyword": "Before",
+            "hidden": true
+          },
+          {
+            "result": {
+              "status": "passed",
+              "duration": 5921375700
+            },
+            "arguments": [],
+            "keyword": "Given ",
+            "line": 189,
+            "name": "RBT: a malformed settle payload",
+            "match": {
+              "location": "tests\\bdd\\steps\\rich-block-tables-stage-1.steps.ts:22"
+            }
+          },
+          {
+            "result": {
+              "status": "passed",
+              "duration": 68599
+            },
+            "arguments": [],
+            "keyword": "When ",
+            "line": 190,
+            "name": "RBT: the command is rejected",
+            "match": {
+              "location": "tests\\bdd\\steps\\rich-block-tables-stage-1.steps.ts:22"
+            }
+          },
+          {
+            "result": {
+              "status": "passed",
+              "duration": 26300
+            },
+            "arguments": [],
+            "keyword": "Then ",
+            "line": 191,
+            "name": "RBT: the visible reason and recoverable draft SHALL remain",
+            "match": {
+              "location": "tests\\bdd\\steps\\rich-block-tables-stage-1.steps.ts:22"
+            }
+          }
+        ],
+        "tags": [
+          {
+            "name": "@rich-tables-stage-1",
+            "line": 1
+          },
+          {
+            "name": "@settlement-regression",
+            "line": 187
+          }
+        ],
+        "type": "scenario"
+      },
+      {
+        "description": "",
+        "id": "document-tables-within-one-rich-graph-block;removed-block-returns-on-undo",
+        "keyword": "Scenario",
+        "line": 194,
+        "name": "Removed block returns on undo",
+        "steps": [
+          {
+            "result": {
+              "status": "passed",
+              "duration": 13500
+            },
+            "keyword": "Before",
+            "hidden": true
+          },
+          {
+            "result": {
+              "status": "passed",
+              "duration": 5840051399
+            },
+            "arguments": [],
+            "keyword": "Given ",
+            "line": 195,
+            "name": "RBT: a leaf was removed by empty settlement",
+            "match": {
+              "location": "tests\\bdd\\steps\\rich-block-tables-stage-1.steps.ts:22"
+            }
+          },
+          {
+            "result": {
+              "status": "passed",
+              "duration": 67800
+            },
+            "arguments": [],
+            "keyword": "When ",
+            "line": 196,
+            "name": "RBT: undo is executed once",
+            "match": {
+              "location": "tests\\bdd\\steps\\rich-block-tables-stage-1.steps.ts:22"
+            }
+          },
+          {
+            "result": {
+              "status": "passed",
+              "duration": 26699
+            },
+            "arguments": [],
+            "keyword": "Then ",
+            "line": 197,
+            "name": "RBT: the same block SHALL return in its preceding position",
+            "match": {
+              "location": "tests\\bdd\\steps\\rich-block-tables-stage-1.steps.ts:22"
+            }
+          }
+        ],
+        "tags": [
+          {
+            "name": "@rich-tables-stage-1",
+            "line": 1
+          },
+          {
+            "name": "@settlement-regression",
+            "line": 193
+          }
+        ],
+        "type": "scenario"
+      },
+      {
+        "description": "",
+        "id": "document-tables-within-one-rich-graph-block;rbt23-keep-an-empty-table-after-leaving-and-restarting",
+        "keyword": "Scenario",
+        "line": 200,
+        "name": "RBT23 Keep an empty table after leaving and restarting",
+        "steps": [
+          {
+            "result": {
+              "status": "passed",
+              "duration": 12500
+            },
+            "keyword": "Before",
+            "hidden": true
+          },
+          {
+            "result": {
+              "status": "passed",
+              "duration": 920011600
+            },
+            "arguments": [],
+            "keyword": "Given ",
+            "line": 201,
+            "name": "RBT: a childless block contains a valid empty 1 by 1 or multi-cell table without meaningful metadata",
+            "match": {
+              "location": "tests\\bdd\\steps\\rich-block-tables-stage-1.steps.ts:22"
+            }
+          },
+          {
+            "result": {
+              "status": "passed",
+              "duration": 67799
+            },
+            "arguments": [],
+            "keyword": "When ",
+            "line": 202,
+            "name": "RBT: it is settled by commit, activation of another block or navigation and the host restarts",
+            "match": {
+              "location": "tests\\bdd\\steps\\rich-block-tables-stage-1.steps.ts:22"
+            }
+          },
+          {
+            "result": {
+              "status": "passed",
+              "duration": 28300
+            },
+            "arguments": [],
+            "keyword": "Then ",
+            "line": 203,
+            "name": "RBT: the table and block SHALL survive with their dimensions and without synthetic placeholder text",
+            "match": {
+              "location": "tests\\bdd\\steps\\rich-block-tables-stage-1.steps.ts:22"
+            }
+          }
+        ],
+        "tags": [
+          {
+            "name": "@rich-tables-stage-1",
+            "line": 1
+          },
+          {
+            "name": "@RBT23",
+            "line": 199
+          }
+        ],
+        "type": "scenario"
+      },
+      {
+        "description": "",
+        "id": "document-tables-within-one-rich-graph-block;rbt24-restore-empty-leaf-behavior-after-explicit-table-removal",
+        "keyword": "Scenario",
+        "line": 206,
+        "name": "RBT24 Restore empty-leaf behavior after explicit table removal",
+        "steps": [
+          {
+            "result": {
+              "status": "passed",
+              "duration": 14699
+            },
+            "keyword": "Before",
+            "hidden": true
+          },
+          {
+            "result": {
+              "status": "passed",
+              "duration": 829986999
+            },
+            "arguments": [],
+            "keyword": "Given ",
+            "line": 207,
+            "name": "RBT: the only structural content is an empty table and there are no descendants or meaningful metadata",
+            "match": {
+              "location": "tests\\bdd\\steps\\rich-block-tables-stage-1.steps.ts:22"
+            }
+          },
+          {
+            "result": {
+              "status": "passed",
+              "duration": 66099
+            },
+            "arguments": [],
+            "keyword": "When ",
+            "line": 208,
+            "name": "RBT: the last table is explicitly removed and the pass ends",
+            "match": {
+              "location": "tests\\bdd\\steps\\rich-block-tables-stage-1.steps.ts:22"
+            }
+          },
+          {
+            "result": {
+              "status": "passed",
+              "duration": 31799
+            },
+            "arguments": [],
+            "keyword": "Then ",
+            "line": 209,
+            "name": "RBT: the empty leaf SHALL be removed reversibly while an empty section alone SHALL retain its existing settlement behavior",
+            "match": {
+              "location": "tests\\bdd\\steps\\rich-block-tables-stage-1.steps.ts:22"
+            }
+          }
+        ],
+        "tags": [
+          {
+            "name": "@rich-tables-stage-1",
+            "line": 1
+          },
+          {
+            "name": "@RBT24",
+            "line": 205
+          }
+        ],
+        "type": "scenario"
+      },
+      {
+        "description": "",
+        "id": "document-tables-within-one-rich-graph-block;escape-removes-an-empty-childless-block",
+        "keyword": "Scenario",
+        "line": 212,
+        "name": "Escape removes an empty childless block",
+        "steps": [
+          {
+            "result": {
+              "status": "passed",
+              "duration": 12600
+            },
+            "keyword": "Before",
+            "hidden": true
+          },
+          {
+            "result": {
+              "status": "passed",
+              "duration": 6201524900
+            },
+            "arguments": [],
+            "keyword": "Given ",
+            "line": 213,
+            "name": "RBT: an edited block with no content, table, children or meaningful metadata and closed menus",
+            "match": {
+              "location": "tests\\bdd\\steps\\rich-block-tables-stage-1.steps.ts:22"
+            }
+          },
+          {
+            "result": {
+              "status": "passed",
+              "duration": 80199
+            },
+            "arguments": [],
+            "keyword": "When ",
+            "line": 214,
+            "name": "RBT: Escape is pressed",
+            "match": {
+              "location": "tests\\bdd\\steps\\rich-block-tables-stage-1.steps.ts:22"
+            }
+          },
+          {
+            "result": {
+              "status": "passed",
+              "duration": 32700
+            },
+            "arguments": [],
+            "keyword": "Then ",
+            "line": 215,
+            "name": "RBT: the pass SHALL end, focus SHALL release, the block SHALL be removed and one undo SHALL restore it",
+            "match": {
+              "location": "tests\\bdd\\steps\\rich-block-tables-stage-1.steps.ts:22"
+            }
+          }
+        ],
+        "tags": [
+          {
+            "name": "@rich-tables-stage-1",
+            "line": 1
+          },
+          {
+            "name": "@settlement-regression",
+            "line": 211
+          }
+        ],
+        "type": "scenario"
+      },
+      {
+        "description": "",
+        "id": "document-tables-within-one-rich-graph-block;escape-keeps-an-emptied-block-that-still-has-children",
+        "keyword": "Scenario",
+        "line": 218,
+        "name": "Escape keeps an emptied block that still has children",
+        "steps": [
+          {
+            "result": {
+              "status": "passed",
+              "duration": 15200
+            },
+            "keyword": "Before",
+            "hidden": true
+          },
+          {
+            "result": {
+              "status": "passed",
+              "duration": 7073780299
+            },
+            "arguments": [],
+            "keyword": "Given ",
+            "line": 219,
+            "name": "RBT: an edited text-empty block has children and closed menus",
+            "match": {
+              "location": "tests\\bdd\\steps\\rich-block-tables-stage-1.steps.ts:22"
+            }
+          },
+          {
+            "result": {
+              "status": "passed",
+              "duration": 105800
+            },
+            "arguments": [],
+            "keyword": "When ",
+            "line": 220,
+            "name": "RBT: Escape is pressed",
+            "match": {
+              "location": "tests\\bdd\\steps\\rich-block-tables-stage-1.steps.ts:22"
+            }
+          },
+          {
+            "result": {
+              "status": "passed",
+              "duration": 52599
+            },
+            "arguments": [],
+            "keyword": "Then ",
+            "line": 221,
+            "name": "RBT: the pass SHALL end with children and parent/order retained",
+            "match": {
+              "location": "tests\\bdd\\steps\\rich-block-tables-stage-1.steps.ts:22"
+            }
+          }
+        ],
+        "tags": [
+          {
+            "name": "@rich-tables-stage-1",
+            "line": 1
+          },
+          {
+            "name": "@settlement-regression",
+            "line": 217
+          }
+        ],
+        "type": "scenario"
+      },
+      {
+        "description": "",
+        "id": "document-tables-within-one-rich-graph-block;escape-with-the-open-menu-closes-only-the-menu",
+        "keyword": "Scenario",
+        "line": 224,
+        "name": "Escape with the open menu closes only the menu",
+        "steps": [
+          {
+            "result": {
+              "status": "passed",
+              "duration": 20099
+            },
+            "keyword": "Before",
+            "hidden": true
+          },
+          {
+            "result": {
+              "status": "passed",
+              "duration": 8013107400
+            },
+            "arguments": [],
+            "keyword": "Given ",
+            "line": 225,
+            "name": "RBT: an open block editing menu",
+            "match": {
+              "location": "tests\\bdd\\steps\\rich-block-tables-stage-1.steps.ts:22"
+            }
+          },
+          {
+            "result": {
+              "status": "passed",
+              "duration": 95800
+            },
+            "arguments": [],
+            "keyword": "When ",
+            "line": 226,
+            "name": "RBT: Escape is pressed",
+            "match": {
+              "location": "tests\\bdd\\steps\\rich-block-tables-stage-1.steps.ts:22"
+            }
+          },
+          {
+            "result": {
+              "status": "passed",
+              "duration": 53099
+            },
+            "arguments": [],
+            "keyword": "Then ",
+            "line": 227,
+            "name": "RBT: only the menu SHALL close and the block SHALL not be deleted",
+            "match": {
+              "location": "tests\\bdd\\steps\\rich-block-tables-stage-1.steps.ts:22"
+            }
+          }
+        ],
+        "tags": [
+          {
+            "name": "@rich-tables-stage-1",
+            "line": 1
+          },
+          {
+            "name": "@settlement-regression",
+            "line": 223
+          }
+        ],
+        "type": "scenario"
+      },
+      {
+        "description": "",
+        "id": "document-tables-within-one-rich-graph-block;escape-leaves-a-non-empty-block-intact",
+        "keyword": "Scenario",
+        "line": 230,
+        "name": "Escape leaves a non-empty block intact",
+        "steps": [
+          {
+            "result": {
+              "status": "passed",
+              "duration": 18200
+            },
+            "keyword": "Before",
+            "hidden": true
+          },
+          {
+            "result": {
+              "status": "passed",
+              "duration": 6271857900
+            },
+            "arguments": [],
+            "keyword": "Given ",
+            "line": 231,
+            "name": "RBT: a block contains text or a validated empty table and no open popup/range/menu",
+            "match": {
+              "location": "tests\\bdd\\steps\\rich-block-tables-stage-1.steps.ts:22"
+            }
+          },
+          {
+            "result": {
+              "status": "passed",
+              "duration": 92500
+            },
+            "arguments": [],
+            "keyword": "When ",
+            "line": 232,
+            "name": "RBT: Escape is pressed",
+            "match": {
+              "location": "tests\\bdd\\steps\\rich-block-tables-stage-1.steps.ts:22"
+            }
+          },
+          {
+            "result": {
+              "status": "passed",
+              "duration": 26899
+            },
+            "arguments": [],
+            "keyword": "Then ",
+            "line": 233,
+            "name": "RBT: the block SHALL remain without a structural removal",
+            "match": {
+              "location": "tests\\bdd\\steps\\rich-block-tables-stage-1.steps.ts:22"
+            }
+          }
+        ],
+        "tags": [
+          {
+            "name": "@rich-tables-stage-1",
+            "line": 1
+          },
+          {
+            "name": "@settlement-regression",
+            "line": 229
+          }
+        ],
+        "type": "scenario"
+      },
+      {
+        "description": "",
+        "id": "document-tables-within-one-rich-graph-block;rbt25-round-trip-a-simple-table",
+        "keyword": "Scenario",
+        "line": 236,
+        "name": "RBT25 Round-trip a simple table",
+        "steps": [
+          {
+            "result": {
+              "status": "passed",
+              "duration": 12600
+            },
+            "keyword": "Before",
+            "hidden": true
+          },
+          {
+            "result": {
+              "status": "passed",
+              "duration": 5784592999
+            },
+            "arguments": [],
+            "keyword": "Given ",
+            "line": 237,
+            "name": "RBT: a representable simple top-header table containing pipes and backslashes",
+            "match": {
+              "location": "tests\\bdd\\steps\\rich-block-tables-stage-1.steps.ts:22"
+            }
+          },
+          {
+            "result": {
+              "status": "passed",
+              "duration": 70100
+            },
+            "arguments": [],
+            "keyword": "When ",
+            "line": 238,
+            "name": "RBT: it is exported and reimported through the Tessera rich profile",
+            "match": {
+              "location": "tests\\bdd\\steps\\rich-block-tables-stage-1.steps.ts:22"
+            }
+          },
+          {
+            "result": {
+              "status": "passed",
+              "duration": 27000
+            },
+            "arguments": [],
+            "keyword": "Then ",
+            "line": 239,
+            "name": "RBT: dimensions, text and header roles SHALL be semantically equal",
+            "match": {
+              "location": "tests\\bdd\\steps\\rich-block-tables-stage-1.steps.ts:22"
+            }
+          }
+        ],
+        "tags": [
+          {
+            "name": "@rich-tables-stage-1",
+            "line": 1
+          },
+          {
+            "name": "@RBT25",
+            "line": 235
+          }
+        ],
+        "type": "scenario"
+      },
+      {
+        "description": "",
+        "id": "document-tables-within-one-rich-graph-block;rbt26-round-trip-a-rich-matrix",
+        "keyword": "Scenario",
+        "line": 242,
+        "name": "RBT26 Round-trip a rich matrix",
+        "steps": [
+          {
+            "result": {
+              "status": "passed",
+              "duration": 13800
+            },
+            "keyword": "Before",
+            "hidden": true
+          },
+          {
+            "result": {
+              "status": "passed",
+              "duration": 8079239700
+            },
+            "arguments": [],
+            "keyword": "Given ",
+            "line": 243,
+            "name": "RBT: a matrix contains paragraphs, breaks, lists, headings, safe links, widths and supported typography",
+            "match": {
+              "location": "tests\\bdd\\steps\\rich-block-tables-stage-1.steps.ts:22"
+            }
+          },
+          {
+            "result": {
+              "status": "passed",
+              "duration": 68500
+            },
+            "arguments": [],
+            "keyword": "When ",
+            "line": 244,
+            "name": "RBT: it is exported as a Tessera HTML fragment and reimported",
+            "match": {
+              "location": "tests\\bdd\\steps\\rich-block-tables-stage-1.steps.ts:22"
+            }
+          },
+          {
+            "result": {
+              "status": "passed",
+              "duration": 27200
+            },
+            "arguments": [],
+            "keyword": "Then ",
+            "line": 245,
+            "name": "RBT: its supported semantics SHALL be equal without flattening cell content or headers",
+            "match": {
+              "location": "tests\\bdd\\steps\\rich-block-tables-stage-1.steps.ts:22"
+            }
+          }
+        ],
+        "tags": [
+          {
+            "name": "@rich-tables-stage-1",
+            "line": 1
+          },
+          {
+            "name": "@RBT26",
+            "line": 241
+          }
+        ],
+        "type": "scenario"
+      },
+      {
+        "description": "",
+        "id": "document-tables-within-one-rich-graph-block;rbt27-retain-an-empty-table-and-report-unsupported-semantics",
+        "keyword": "Scenario",
+        "line": 248,
+        "name": "RBT27 Retain an empty table and report unsupported semantics",
+        "steps": [
+          {
+            "result": {
+              "status": "passed",
+              "duration": 14499
+            },
+            "keyword": "Before",
+            "hidden": true
+          },
+          {
+            "result": {
+              "status": "passed",
+              "duration": 5659858799
+            },
+            "arguments": [],
+            "keyword": "Given ",
+            "line": 249,
+            "name": "RBT: an empty valid table or a legacy table with unsupported opaque semantics",
+            "match": {
+              "location": "tests\\bdd\\steps\\rich-block-tables-stage-1.steps.ts:22"
+            }
+          },
+          {
+            "result": {
+              "status": "passed",
+              "duration": 84499
+            },
+            "arguments": [],
+            "keyword": "When ",
+            "line": 250,
+            "name": "RBT: rich export is requested",
+            "match": {
+              "location": "tests\\bdd\\steps\\rich-block-tables-stage-1.steps.ts:22"
+            }
+          },
+          {
+            "result": {
+              "status": "passed",
+              "duration": 43799
+            },
+            "arguments": [],
+            "keyword": "Then ",
+            "line": 251,
+            "name": "RBT: the empty table SHALL round-trip and unsupported semantics SHALL be reported before a lossy export is accepted",
+            "match": {
+              "location": "tests\\bdd\\steps\\rich-block-tables-stage-1.steps.ts:22"
+            }
+          },
+          {
+            "result": {
+              "status": "passed",
+              "duration": 21799
+            },
+            "arguments": [],
+            "keyword": "And ",
+            "line": 252,
+            "name": "RBT: the source document and legacy profile fixtures SHALL remain unchanged",
+            "match": {
+              "location": "tests\\bdd\\steps\\rich-block-tables-stage-1.steps.ts:22"
+            }
+          }
+        ],
+        "tags": [
+          {
+            "name": "@rich-tables-stage-1",
+            "line": 1
+          },
+          {
+            "name": "@RBT27",
+            "line": 247
+          }
+        ],
+        "type": "scenario"
+      },
+      {
+        "description": "",
+        "id": "document-tables-within-one-rich-graph-block;rbt30-round-trip-a-resized-simple-table",
+        "keyword": "Scenario",
+        "line": 255,
+        "name": "RBT30 Round-trip a resized simple table",
+        "steps": [
+          {
+            "result": {
+              "status": "passed",
+              "duration": 12300
+            },
+            "keyword": "Before",
+            "hidden": true
+          },
+          {
+            "result": {
+              "status": "passed",
+              "duration": 5879759300
+            },
+            "arguments": [],
+            "keyword": "Given ",
+            "line": 256,
+            "name": "RBT: an otherwise GFM-compatible table has an explicit resized column width",
+            "match": {
+              "location": "tests\\bdd\\steps\\rich-block-tables-stage-1.steps.ts:22"
+            }
+          },
+          {
+            "result": {
+              "status": "passed",
+              "duration": 73800
+            },
+            "arguments": [],
+            "keyword": "When ",
+            "line": 257,
+            "name": "RBT: it is exported and reimported through the Tessera rich profile",
+            "match": {
+              "location": "tests\\bdd\\steps\\rich-block-tables-stage-1.steps.ts:22"
+            }
+          },
+          {
+            "result": {
+              "status": "passed",
+              "duration": 29800
+            },
+            "arguments": [],
+            "keyword": "Then ",
+            "line": 258,
+            "name": "RBT: HTML SHALL be selected and the width and supported table semantics SHALL remain equal",
+            "match": {
+              "location": "tests\\bdd\\steps\\rich-block-tables-stage-1.steps.ts:22"
+            }
+          }
+        ],
+        "tags": [
+          {
+            "name": "@rich-tables-stage-1",
+            "line": 1
+          },
+          {
+            "name": "@RBT30",
+            "line": 254
+          }
+        ],
+        "type": "scenario"
+      },
+      {
+        "description": "",
+        "id": "document-tables-within-one-rich-graph-block;rbt31-retain-lists-through-the-existing-public-document-export",
+        "keyword": "Scenario",
+        "line": 261,
+        "name": "RBT31 Retain lists through the existing public document export",
+        "steps": [
+          {
+            "result": {
+              "status": "passed",
+              "duration": 20600
+            },
+            "keyword": "Before",
+            "hidden": true
+          },
+          {
+            "result": {
+              "status": "passed",
+              "duration": 6036096199
+            },
+            "arguments": [],
+            "keyword": "Given ",
+            "line": 262,
+            "name": "RBT: a document contains a table with native bulleted and numbered lists and headings",
+            "match": {
+              "location": "tests\\bdd\\steps\\rich-block-tables-stage-1.steps.ts:22"
+            }
+          },
+          {
+            "result": {
+              "status": "passed",
+              "duration": 71300
+            },
+            "arguments": [],
+            "keyword": "When ",
+            "line": 263,
+            "name": "RBT: the existing public document-to-Markdown entry point is invoked",
+            "match": {
+              "location": "tests\\bdd\\steps\\rich-block-tables-stage-1.steps.ts:22"
+            }
+          },
+          {
+            "result": {
+              "status": "passed",
+              "duration": 44999
+            },
+            "arguments": [],
+            "keyword": "Then ",
+            "line": 264,
+            "name": "RBT: its table fragment SHALL use the shared rich table serializer and preserve the supported list/heading semantics on reimport",
+            "match": {
+              "location": "tests\\bdd\\steps\\rich-block-tables-stage-1.steps.ts:22"
+            }
+          }
+        ],
+        "tags": [
+          {
+            "name": "@rich-tables-stage-1",
+            "line": 1
+          },
+          {
+            "name": "@RBT31",
+            "line": 260
+          }
+        ],
+        "type": "scenario"
+      }
+    ],
+    "id": "document-tables-within-one-rich-graph-block",
+    "line": 2,
+    "keyword": "Feature",
+    "name": "Document tables within one rich graph block",
+    "tags": [
+      {
+        "name": "@rich-tables-stage-1",
+        "line": 1
+      }
+    ],
+    "uri": "tests\\bdd\\features\\rich-block-tables-stage-1.feature"
+  }
+]

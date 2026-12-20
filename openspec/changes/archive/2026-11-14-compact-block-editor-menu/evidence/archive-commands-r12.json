@@ -1,0 +1,12 @@
+{
+  "recordingBasis": "Actual completed tool invocations after native move exit0, not predicted commands",
+  "commands": [
+    {"command": "node openspec/changes/archive/2026-11-14-compact-block-editor-menu/evidence/check-archive-v3-r12.mjs", "exitCode": 0, "status": "PASS", "evidence": "archive-integrity-r12.json"},
+    {"command": "pnpm check:phase-gate", "exitCode": 0, "status": "PASS", "evidence": "archive-phase-audit-r12.log", "implementationLocked": true},
+    {"command": "pnpm exec openspec validate --all --strict", "exitCode": 0, "status": "PASS", "evidence": "archive-all-strict-r12.log", "passed": 28, "failed": 0},
+    {"command": "pnpm check:specs", "exitCode": 0, "status": "PASS", "evidence": "archive-check-specs-r12.log", "capabilities": 26},
+    {"command": "pnpm exec openspec list --json", "exitCode": 0, "status": "PASS", "evidence": "archive-active-changes-r12.json", "ownedChangeAbsentFromActiveList": true}
+  ],
+  "preservedFailedAttempts": ["archive-sequencing-failure-r12.md", "archive-path-resolution-failure-r12.md"],
+  "pending": "Fresh independent read-only archive closure review; no final archive acceptance is claimed by this implementer receipt."
+}

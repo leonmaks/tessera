@@ -1,0 +1,8 @@
+import {Before,defineStep,type World} from '@cucumber/cucumber';
+import {execFileSync} from 'node:child_process';
+import {mkdirSync,mkdtempSync,readFileSync} from 'node:fs';
+import assert from 'node:assert/strict';
+mkdirSync('.tmp',{recursive:true});const output=mkdtempSync('.tmp/table-overlay-bdd-');
+const scenarios=new WeakMap<object,{id:string;steps:readonly string[];seen:number;executed:boolean}>();
+Before({tags:'@table-view-overlay'},function(this:World,{pickle}){const id=pickle.name.match(/^TVP\d\d\b/)?.[0];assert(id);scenarios.set(this,{id,steps:pickle.steps.map(s=>s.text),seen:0,executed:false});});
+defineStep(/^TVP: (.*)$/,{timeout:180000},function(this:World,text:string){const s=scenarios.get(this);assert(s);assert.equal(s.steps[s.seen++],`TVP: ${text}`);if(s.executed)return;const directory=mkdtempSync(`${output}/${s.id}-`),report=`${directory}/report.json`;execFileSync(process.execPath,['--require','./scripts/windows-user-info-shim.cjs','./node_modules/@playwright/test/cli.js','test','tests/e2e/rich-table-view-overlay.spec.ts','--grep',`\\b${s.id}\\b`,'--workers=1','--max-failures=1','--retries=0','--reporter=json',`--output=${directory}/artifacts`],{encoding:'utf8',windowsHide:true,timeout:170000,maxBuffer:16*1024*1024,env:{...process.env,PLAYWRIGHT_JSON_OUTPUT_FILE:report}});const raw:unknown=JSON.parse(readFileSync(report,'utf8'));assert(raw&&typeof raw==='object'&&'stats'in raw&&raw.stats&&typeof raw.stats==='object');const stats=raw.stats;assert('expected'in stats&&typeof stats.expected==='number'&&stats.expected>0);for(const key of ['unexpected','flaky','skipped'])assert(key in stats&&Reflect.get(stats,key)===0);s.executed=true;});

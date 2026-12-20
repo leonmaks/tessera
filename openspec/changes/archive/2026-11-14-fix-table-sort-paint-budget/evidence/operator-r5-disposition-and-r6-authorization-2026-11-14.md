@@ -1,0 +1,15 @@
+# Explicit R5 disposition and one full acceptance R6
+
+Operator instruction received2026-11-14:
+
+«Исключи измерения page.create из тестирования меню блока!!! Здесь мы улучшаем меню - зачем ты тестируешь все на свете? Тем более время создания страницы, которое отношение к меню не имеет!!! Разрешаю один полный повтор приёмки без изменения проверок. Сохрани R5 как FAIL с неизвестной причиной, все доказательства и оговорку по CEM01. Проведи свежее ревью и при успешной приёмке заверши POST и архивирование по AGENTS.md.»
+
+R5 remains actual FAIL with unknown cause. The original historical R3 timeout remains NOT_REPRODUCED with unresolved cause. Neither is repaired or relabeled PASS. Previous DENY reports remain accurate for their dates. The operator explicitly supplies the disposition missing in acceptance-r5-disposition-review.md and authorizes one unchanged full acceptance attempt after fresh independent review.
+
+No page.create performance measurement, CPU/disk diagnostic, synthetic fault, USN retry, observer preload, cleanup or timeout investigation is part of R6. Existing semantic page creation needed to seed the original tests remains unchanged; R5 failed that setup, not a page.create performance assertion. Existing assertions, deadlines and setup failure handling are not weakened. No new page creation timing budget is introduced.
+
+Concrete R6: run-acceptance-r6.ps1 -Stage remaining, exclusive acceptance-r6-remaining. Same input benchmark, predecessor BDD, original88, remaining5 functional browser files, BDD/compatibility, full parity, normal verify, desktop build/7suites, strict OpenSpec and gate audit. Mandatory309-identity union is explicitly invoked. Source freeze and original limits remain unchanged, workers1/retries0/maxfailures1. Any new required failure stops this single attempt; no further retry permission is implied. Full successful verification, OpenSpec verification, fresh independent POST and actual phase:post remain prerequisites to owned archive; next phase disabled.
+
+Pre-execution launcher inspection found the R5 compatibility regex ends with a literal U+0008 backspace, despite its historical review describing a regex word boundary. R5 never reached that stage. R6 repairs only that encoding to the intended literal backslash-b so the unchanged validator can require exactly the same5 existing compatibility scenario names. Earlier launcher/review evidence is preserved. This changes neither scenario checks nor acceptance scope. Fresh R6 review must inspect the bytes and exact validator requirements.
+
+R6 clears INPUT_CPU_ROOT in addition to existing observation environment variables; no CPU diagnostic draft is executed. Fresh evidence-integrity PASS required before the one execution. Production/documentation/regression six-file freeze, frozen HEAD/upstream, all previous logs/traces/graphs/manifests and CEM01/CEM10 remain immutable. CEM01 is separate, unresolved and not proven fixed by later passes or C:/npm-cache cleanup. E:cleanup is recorded context, not a causal conclusion.

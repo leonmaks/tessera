@@ -1,0 +1,40 @@
+$ node --require ./scripts/windows-user-info-shim.cjs --import tsx ./node_modules/@cucumber/cucumber/bin/cucumber.js --config cucumber.mjs --tags @rich-section-disclosure-layout
+18:16:52 [vite] (client) Re-optimizing dependencies because vite config has changed
+
+Failed scenarios:
+  1) RSD01 RSD02 Icon, guide and indent track disclosure # tests\bdd\features\rich-section-disclosure-layout.feature:10
+       Then both sections use a shared text inset and their own centered guides # tests\bdd\steps\rich-section-disclosure-layout.steps.ts:18
+           page.evaluate: ReferenceError: __name is not defined
+               at eval (eval at evaluate (:311:30), <anonymous>:1:285)
+               at async <anonymous>:337:30
+               at eval (:311:30)
+               at async <anonymous>:337:30
+               at paintedIcon (E:\dev\codex\tessera_2\tests\support\rich-section-disclosure-layout.ts:70:29)
+               at async checkExpandedGutters (E:\dev\codex\tessera_2\tests\support\rich-section-disclosure-layout.ts:100:5)
+               at async ParityWorld.<anonymous> (E:\dev\codex\tessera_2\tests\bdd\steps\rich-section-disclosure-layout.steps.ts:19:28)
+  2) RSD01 RSD02 Icon, guide and indent track disclosure # tests\bdd\features\rich-section-disclosure-layout.feature:11
+       Then both sections use a shared text inset and their own centered guides # tests\bdd\steps\rich-section-disclosure-layout.steps.ts:18
+           page.evaluate: ReferenceError: __name is not defined
+               at eval (eval at evaluate (:311:30), <anonymous>:1:285)
+               at async <anonymous>:337:30
+               at eval (:311:30)
+               at async <anonymous>:337:30
+               at paintedIcon (E:\dev\codex\tessera_2\tests\support\rich-section-disclosure-layout.ts:70:29)
+               at async checkExpandedGutters (E:\dev\codex\tessera_2\tests\support\rich-section-disclosure-layout.ts:100:5)
+               at async ParityWorld.<anonymous> (E:\dev\codex\tessera_2\tests\bdd\steps\rich-section-disclosure-layout.steps.ts:19:28)
+  3) RSD03 Entering the editor preserves section formatting # tests\bdd\features\rich-section-disclosure-layout.feature:13
+       When I click the block to enter its editor # tests\bdd\steps\rich-section-disclosure-layout.steps.ts:24
+           page.evaluate: ReferenceError: __name is not defined
+               at eval (eval at evaluate (:311:30), <anonymous>:1:285)
+               at async <anonymous>:337:30
+               at eval (:311:30)
+               at async <anonymous>:337:30
+               at paintedIcon (E:\dev\codex\tessera_2\tests\support\rich-section-disclosure-layout.ts:70:29)
+               at async checkExpandedGutters (E:\dev\codex\tessera_2\tests\support\rich-section-disclosure-layout.ts:100:5)
+               at async ParityWorld.<anonymous> (E:\dev\codex\tessera_2\tests\bdd\steps\rich-section-disclosure-layout.steps.ts:25:31)
+
+7 hooks (7 passed)
+3 scenarios (3 failed)
+14 steps (8 passed, 3 skipped, 3 failed)
+0m 5.501s (0m 5.402s executing your code)
+[ELIFECYCLE] Command failed with exit code 1.

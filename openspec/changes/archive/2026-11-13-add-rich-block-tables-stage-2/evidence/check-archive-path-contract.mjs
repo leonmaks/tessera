@@ -1,0 +1,10 @@
+import {readFileSync} from 'node:fs';
+import {resolve} from 'node:path';
+import {createHash} from 'node:crypto';
+import {runInNewContext} from 'node:vm';
+import assert from 'node:assert/strict';
+const source='openspec/changes/add-rich-block-tables-stage-2/evidence/proposed-bdd-harness-archive.mjs',text=readFileSync(source,'utf8'),start=text.indexOf('relocate=value=>'),end=text.indexOf('return path;};',start)+'return path;};'.length;assert(start>=0&&end>start);
+const oldRoot='openspec/changes/add-rich-block-tables-stage-2',base='openspec/changes/archive/2026-11-13-add-rich-block-tables-stage-2',relocation={oldAbsoluteRoot:`X:/original-workspace/${oldRoot}`,newAbsoluteRoot:`X:/original-workspace/${base}`};
+const relocate=runInNewContext(`(()=>{let ${text.slice(start,end)}return relocate;})()`,{oldRoot,base,relocation,resolve});assert.equal(typeof relocate,'function');const absolute=resolve(base).split(String.fromCharCode(92)).join('/'),backslash=value=>value.split('/').join(String.fromCharCode(92));
+const cases=[[`${oldRoot}/evidence/run.json`,`${base}/evidence/run.json`],[backslash(`${oldRoot}/evidence/run.json`),`${base}/evidence/run.json`],[backslash(`${relocation.oldAbsoluteRoot}/evidence/run.json`),`${absolute}/evidence/run.json`],[`${relocation.newAbsoluteRoot}/evidence/run.json`,`${absolute}/evidence/run.json`],[`${base}/evidence/run.json`,`${base}/evidence/run.json`],[`prefix/${oldRoot}/evidence/run.json`,`prefix/${oldRoot}/evidence/run.json`],[`${oldRoot}-other/evidence/run.json`,`${oldRoot}-other/evidence/run.json`],['tests/unit/another.test.ts','tests/unit/another.test.ts']];
+for(const[input,expected]of cases)assert.equal(relocate(input),expected);console.log(JSON.stringify({result:'PASS',cases:cases.length,source,sourceSHA256:createHash('sha256').update(readFileSync(source)).digest('hex'),scope:'Exact proposed resolver only; no archive executed or report rewritten.'}));

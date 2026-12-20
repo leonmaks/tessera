@@ -1,0 +1,212 @@
+{
+  "trace": "openspec\\changes\\fix-table-sort-paint-budget\\evidence\\acceptance-r5-remaining\\input-artifacts\\rich-block-tables-performa-0b9b0-put-and-20x10-paste-budgets\\trace.zip",
+  "sha256": "65ea6496b9604657e3d861422c460ed11dd258297b44077b66c4f2b02bf02ee6",
+  "network": [
+    {
+      "source": "1-trace.network",
+      "startedDateTime": "2026-11-14T12:28:32.239Z",
+      "time": 39.382,
+      "timings": {
+        "dns": -1,
+        "connect": -1,
+        "ssl": -1,
+        "send": 0,
+        "wait": 38.477,
+        "receive": 0.905
+      },
+      "method": "POST",
+      "url": "http://127.0.0.1:4180/local/editor",
+      "request": null,
+      "status": 200,
+      "response": {
+        "snapshot": {
+          "revision": 1,
+          "pages": [],
+          "blocks": [],
+          "canUndo": false,
+          "canRedo": false
+        }
+      }
+    },
+    {
+      "source": "1-trace.network",
+      "startedDateTime": "2026-11-14T12:28:32.300Z",
+      "time": 24.808999999999997,
+      "timings": {
+        "dns": -1,
+        "connect": -1,
+        "ssl": -1,
+        "send": 0,
+        "wait": 23.912,
+        "receive": 0.897
+      },
+      "method": "POST",
+      "url": "http://127.0.0.1:4180/local/editor",
+      "request": {
+        "kind": "query",
+        "name": "workspace.identity",
+        "input": {}
+      },
+      "status": 200,
+      "response": {
+        "protocolVersion": 1,
+        "graphId": "08be9539-55e5-4785-96c6-d2392d5783ef",
+        "revision": 1,
+        "snapshot": {
+          "revision": 1,
+          "pages": [],
+          "blocks": [],
+          "canUndo": false,
+          "canRedo": false
+        },
+        "scope": {
+          "kind": "identity"
+        },
+        "capabilities": {
+          "projectJournalVersion": 1,
+          "createProject": true,
+          "capture": true
+        }
+      }
+    },
+    {
+      "source": "1-trace.network",
+      "startedDateTime": "2026-11-14T12:28:32.350Z",
+      "time": 15016.717,
+      "timings": {
+        "dns": -1,
+        "connect": -1,
+        "ssl": -1,
+        "send": 0,
+        "wait": 15015.744,
+        "receive": 0.973
+      },
+      "method": "POST",
+      "url": "http://127.0.0.1:4180/local/editor",
+      "request": {
+        "kind": "query",
+        "name": "workspace.identity",
+        "input": {}
+      },
+      "status": 400,
+      "response": {
+        "error": "The operation was aborted due to timeout"
+      }
+    },
+    {
+      "source": "1-trace.network",
+      "startedDateTime": "2026-11-14T12:28:47.369Z",
+      "time": -1,
+      "timings": {
+        "send": -1,
+        "wait": -1,
+        "receive": -1
+      },
+      "method": "POST",
+      "url": "http://127.0.0.1:4180/local/editor",
+      "request": null,
+      "status": -1,
+      "response": null
+    },
+    {
+      "source": "0-trace.network",
+      "startedDateTime": "2026-11-14T12:28:32.318Z",
+      "time": 20.842999999998938,
+      "timings": {
+        "send": 6.17200000000048,
+        "wait": 13.269999999999527,
+        "receive": 1.7039999999997235,
+        "dns": -1,
+        "connect": 5.868999999999687,
+        "ssl": -1,
+        "blocked": -1
+      },
+      "method": "POST",
+      "url": "http://127.0.0.1:4180/local/editor",
+      "request": null,
+      "status": 200,
+      "response": {
+        "snapshot": {
+          "revision": 1,
+          "pages": [],
+          "blocks": [],
+          "canUndo": false,
+          "canRedo": false
+        }
+      }
+    },
+    {
+      "source": "0-trace.network",
+      "startedDateTime": "2026-11-14T12:28:32.346Z",
+      "time": 15018.998,
+      "timings": {
+        "send": 0.8830000000007203,
+        "wait": 15018.597000000002,
+        "receive": 0.40099999999802094,
+        "dns": -1,
+        "connect": -1,
+        "ssl": -1,
+        "blocked": 0.6159999999999854
+      },
+      "method": "POST",
+      "url": "http://127.0.0.1:4180/local/editor",
+      "request": {
+        "operationId": "4e90669e-e3f7-49b9-a6f0-41548a4bc6f2",
+        "revision": 1,
+        "command": {
+          "kind": "page.create",
+          "title": "Table 1794659312312"
+        }
+      },
+      "status": 400,
+      "response": {
+        "error": "The operation was aborted due to timeout"
+      }
+    }
+  ],
+  "actions": [
+    {
+      "source": "1-trace.trace",
+      "type": "before",
+      "callId": "call@11",
+      "startTime": 4287.092,
+      "class": "Frame",
+      "method": "goto",
+      "params": {
+        "url": "/",
+        "waitUntil": "load"
+      },
+      "stepId": "pw:api@42"
+    }
+  ],
+  "errors": [
+    {
+      "source": "1-trace.trace",
+      "type": "console",
+      "messageType": "error",
+      "text": "Failed to load resource: the server responded with a status of 404 (Not Found)",
+      "args": [],
+      "location": {
+        "url": "http://127.0.0.1:4180/favicon.ico",
+        "lineNumber": 0,
+        "columnNumber": 0
+      },
+      "time": 6206.916,
+      "pageId": "page@dccc92bb6d3a023bfadeedaf477125a3"
+    },
+    {
+      "source": "1-trace.trace",
+      "type": "console",
+      "messageType": "error",
+      "text": "Failed to load resource: the server responded with a status of 400 (Bad Request)",
+      "args": [],
+      "location": {
+        "url": "http://127.0.0.1:4180/local/editor",
+        "lineNumber": 0,
+        "columnNumber": 0
+      },
+      "time": 21302.613,
+      "pageId": "page@dccc92bb6d3a023bfadeedaf477125a3"
+    }
+  ]
+}

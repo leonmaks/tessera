@@ -1,0 +1,30 @@
+$ node --require ./scripts/windows-user-info-shim.cjs ./node_modules/vitest/vitest.mjs run tests/unit/rich-table-commands.test.ts -t 'future inline descendant'
+
+ RUN  v5.0.4 E:/dev/codex/tessera_2
+
+ ❯ tests/unit/rich-table-commands.test.ts (32 tests | 1 failed | 31 skipped) 20ms
+   × RBT04 a future inline descendant keeps its complete cell paragraph readable and lossless 18ms
+
+⎯⎯⎯⎯⎯⎯⎯ Failed Tests 1 ⎯⎯⎯⎯⎯⎯⎯
+
+ FAIL  tests/unit/rich-table-commands.test.ts > RBT04 a future inline descendant keeps its complete cell paragraph readable and lossless
+AssertionError: expected [Function] to not throw an error but 'RangeError: Invalid content for node …' was thrown
+
+- Expected:
+undefined
+
++ Received:
+"RangeError: Invalid content for node paragraph: <\"Keep \", richTableOpaque>"
+
+ ❯ tests/unit/rich-table-commands.test.ts:167:36
+
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/1]⎯
+
+
+ Test Files  1 failed (1)
+      Tests  1 failed | 31 skipped (32)
+   Start at  03:02:51
+   Duration  817ms (import 75%, transform 20%, tests 3%, worker 1%)
+
+[ELIFECYCLE] Test failed. See above for more details.

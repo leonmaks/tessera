@@ -1,0 +1,70 @@
+$ node --require ./scripts/windows-user-info-shim.cjs ./node_modules/@playwright/test/cli.js test tests/e2e/basic-journal-blocks.spec.ts tests/e2e/journal-height-modes.spec.ts tests/e2e/journal-appearance-sidebar.spec.ts --grep-invert 'navigation:|typography:|journal text:' --retries=0
+(!) Your Vite config uses features that are unsupported by `configLoader: 'native'`, which is planned to become the default in a future major version of Vite:
+  - import "./scripts/editor-host" without a file extension (../../vite.config.ts:3:28). Add the file extension
+Set `VITE_CONFIG_NATIVE_IGNORE_WARNING=true` to suppress this warning.
+
+Running 24 tests using 1 worker
+
+(node:30452) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+(Use `node --trace-warnings ...` to show where the warning was created)
+  ok  1 tests\e2e\basic-journal-blocks.spec.ts:1:59 › descendant triangle center follows its own guide at every depth in reading editing and zoom (12.3s)
+  ok  2 tests\e2e\basic-journal-blocks.spec.ts:1:59 › OPFS timestamp projection persists authoritative block dates across replay and reopen (2.5s)
+  ok  3 tests\e2e\basic-journal-blocks.spec.ts:1:59 › block control panel stays absent and single block heading shows real timestamps (13.5s)
+  ok  4 tests\e2e\basic-journal-blocks.spec.ts:1:59 › chosen height and full-width square resize edge survive editing focus navigation and reload (9.5s)
+  ok  5 tests\e2e\basic-journal-blocks.spec.ts:1:59 › text-end triangle only for clipped text expands all and returns to chosen height in editing (4.8s)
+  ok  6 tests\e2e\basic-journal-blocks.spec.ts:1:59 › text-end disclosure tracks fitting content width font and editing without serializing controls (9.5s)
+  ok  7 tests\e2e\basic-journal-blocks.spec.ts:1:59 › keyboard presentation gestures inside an active rich block do not normalize its document (4.3s)
+  ok  8 tests\e2e\basic-journal-blocks.spec.ts:1:59 › restored journal selection and row drop are inert while ordinary page selection remains available (6.7s)
+  ok  9 tests\e2e\basic-journal-blocks.spec.ts:1:59 › inline event fields retain selection and their shortcut without reviving obsolete journal selection (8.5s)
+  ok 10 tests\e2e\basic-journal-blocks.spec.ts:1:59 › three text cases expose only inline clipped-text disclosure without graph commands (4.0s)
+  ok 11 tests\e2e\basic-journal-blocks.spec.ts:1:59 › native descendant triangles, guides and uniform hover include leaves at every depth (9.1s)
+  ok 12 tests\e2e\basic-journal-blocks.spec.ts:1:59 › bottom edge sizes with pointer capture, keyboard, cancellation and chosen-height restoration (6.9s)
+  ok 13 tests\e2e\basic-journal-blocks.spec.ts:1:59 › reading resize leaves an unrelated editing pass, caret and saved graph intact without block selection (4.7s)
+  ok 14 tests\e2e\basic-journal-blocks.spec.ts:1:59 › full editing, menu identity, autosave and rejected draft preserve rich content and prior height (8.5s)
+  x  15 tests\e2e\basic-journal-blocks.spec.ts:1:59 › width and UI zoom remeasure logical overflow; large full content scrolls only the main pane (10.5s)
+(node:45744) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+(Use `node --trace-warnings ...` to show where the warning was created)
+  ok 16 tests\e2e\basic-journal-blocks.spec.ts:1:59 › midpoint switches the last painted text line and marker together in reading editing and zoom (17.3s)
+  ok 17 tests\e2e\basic-journal-blocks.spec.ts:1:59 › journal straight rules match header, delay hover and first-line descendant control (16.0s)
+  ok 18 tests\e2e\basic-journal-blocks.spec.ts:1:59 › wrapped text midpoint uses painted line bounds after width and font changes (8.5s)
+  ok 19 tests\e2e\journal-appearance-sidebar.spec.ts:1:55 › appearance: neutral journal hover, 16px blocks and shared delayed edge accent (13.5s)
+  ok 20 tests\e2e\journal-appearance-sidebar.spec.ts:1:55 › journal spacing: one-line siblings start 31px apart at each depth (9.0s)
+  ok 21 tests\e2e\journal-height-modes.spec.ts:1:55 › automatic input grows on Enter wrapping rich paste and composition, shrinks and reopens full (12.3s)
+  ok 22 tests\e2e\journal-height-modes.spec.ts:1:55 › fixed drag height and neutral stroke persist through input double-click focus and reload (12.7s)
+  ok 23 tests\e2e\journal-height-modes.spec.ts:1:55 › disclosure and keyboard sizing preserve graph and preferred fixed height after editing exit (6.5s)
+  ok 24 tests\e2e\journal-height-modes.spec.ts:1:55 › automatic tall editing exceeds saved height cap and scrolls only the main pane (7.9s)
+
+
+  1) tests\e2e\basic-journal-blocks.spec.ts:1:59 › width and UI zoom remeasure logical overflow; large full content scrolls only the main pane 
+
+    Error: expect(received).toBeLessThan(expected)
+
+    Expected: < 1
+    Received:   4
+
+    Call Log:
+    - Timeout 5000ms exceeded while waiting on the predicate
+
+      377 |   await expect(toggle(page,width!)).toHaveCount(0);const sidebar=page.getByRole('button',{name:'Показать/скрыть левый сайдбар',exact:true});if(await sidebar.getAttribute('aria-expanded')==='true')await sidebar.click();await page.setViewportSize({width:400,height:850});await expect(toggle(page,width!)).toHaveAttribute('data-direction','right');
+      378 |   await page.addStyleTag({content:'.basic-block-view .rich-block{font-size:22px}'});
+    > 379 |   await expect.poll(()=>surface(page,width!).evaluate(el=>Math.abs((el as HTMLElement).offsetHeight-(parseFloat(getComputedStyle(el).lineHeight)+10)))).toBeLessThan(1);
+          |                                                                                                                                                         ^
+      380 |   await page.keyboard.press('Control+=');await page.keyboard.press('Control+=');const start=await surface(page,width!).evaluate(el=>({css:(el as HTMLElement).offsetHeight,scale:el.getBoundingClientRect().height/(el as HTMLElement).offsetHeight}));await dragEdge(page,width!,60);expect(await surface(page,width!).evaluate(el=>(el as HTMLElement).offsetHeight)).toBeCloseTo(start.css+60/start.scale,0);
+      381 |   await toggle(page,tall!).click();await expect(view(page,tall!)).toHaveAttribute('data-basic-mode','full');
+      382 |   const main=page.locator('main');
+        at E:\dev\codex\tessera_2\tests\e2e\basic-journal-blocks.spec.ts:379:153
+
+    Error Context: test-results\basic-journal-blocks-width-d4ab5--scrolls-only-the-main-pane\error-context.md
+
+    attachment #2: trace (application/zip) ─────────────────────────────────────────────────────────
+    test-results\basic-journal-blocks-width-d4ab5--scrolls-only-the-main-pane\trace.zip
+    Usage:
+
+        pnpm exec playwright show-trace test-results\basic-journal-blocks-width-d4ab5--scrolls-only-the-main-pane\trace.zip
+
+    ────────────────────────────────────────────────────────────────────────────────────────────────
+
+  1 failed
+    tests\e2e\basic-journal-blocks.spec.ts:1:59 › width and UI zoom remeasure logical overflow; large full content scrolls only the main pane 
+  23 passed (3.8m)
+[ELIFECYCLE] Command failed with exit code 1.

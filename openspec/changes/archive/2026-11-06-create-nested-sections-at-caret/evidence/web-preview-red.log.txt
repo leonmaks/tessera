@@ -1,0 +1,73 @@
+$ node --require ./scripts/windows-user-info-shim.cjs ./node_modules/@playwright/test/cli.js test tests/e2e/rich-section-insertion.spec.ts --grep 'pending empty-title' --workers=1 --retries=0 --output=test-results/section19-preview-red
+(!) Your Vite config uses features that are unsupported by `configLoader: 'native'`, which is planned to become the default in a future major version of Vite:
+  - import "./scripts/editor-host" without a file extension (../../vite.config.ts:3:28). Add the file extension
+Set `VITE_CONFIG_NATIVE_IGNORE_WARNING=true` to suppress this warning.
+
+Running 1 test using 1 worker
+
+(node:2860) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+(Use `node --trace-warnings ...` to show where the warning was created)
+01:28:47 [vite] (client) [Unhandled error] TypeError: Cannot read properties of undefined (reading 'some')
+ > renderBlock src/rich-readonly-view.tsx:170:193
+    168 |      return (
+    169 |        <details key={key} open={node.attrs?.open===true} data-rich-section-read onMouseDown={event=>{if(event.target i...
+    170 |  ...l?fontFlags(summary.attrs):{})} aria-label={summary.content.some(inline=>inline.type==='text'?inline.text.trim().l...
+        |                                                                 ^
+    171 |          {rest.map((part, index) => <div key={`${key}-c${index}`}>{renderBlocks(part.content, `${key}-c${index}`)}</di...
+    172 |        </details>
+ > src/rich-readonly-view.tsx:139:38
+ > renderBlocks src/rich-readonly-view.tsx:139:17
+ > src/rich-readonly-view.tsx:171:66
+ > renderBlock src/rich-readonly-view.tsx:171:14
+ > src/rich-readonly-view.tsx:139:38
+ > renderBlocks src/rich-readonly-view.tsx:139:17
+
+01:28:47 [vite] (client) [console.warn] An error occurred in the <RichReadonlyView> component.
+
+Consider adding an error boundary to your tree to customize error handling behavior.
+Visit https://react.dev/link/error-boundaries to learn more about error boundaries.
+
+  x  1 tests\e2e\rich-section-insertion.spec.ts:1:42 › RES19-04 pending empty-title section can render outside the editing pass before acknowledgement (9.2s)
+
+
+  1) tests\e2e\rich-section-insertion.spec.ts:1:42 › RES19-04 pending empty-title section can render outside the editing pass before acknowledgement 
+
+    Error: expect(locator).toHaveCount(expected) failed
+
+    Locator:  locator('[data-testid=block-row][data-uuid="a2a98f69-f402-4f29-9b2f-f0cd35f30dd0"]').locator('summary[aria-label="Секция без заголовка"]')
+    Expected: 1
+    Received: 0
+    Timeout:  5000ms
+
+    Call log:
+      - Expect "toHaveCount" locator('[data-testid=block-row][data-uuid="a2a98f69-f402-4f29-9b2f-f0cd35f30dd0"]').locator('summary[aria-label="Секция без заголовка"]') with timeout 5000ms
+      - waiting for locator('[data-testid=block-row][data-uuid="a2a98f69-f402-4f29-9b2f-f0cd35f30dd0"]').locator('summary[aria-label="Секция без заголовка"]')
+        14 × locator resolved to 0 elements
+           - unexpected value "0"
+
+
+       at ..\support\rich-section-insertion.ts:86
+
+      84 |   await expect(f.editor).toHaveCount(0);
+      85 |   const summary=f.host.locator('summary[aria-label="Секция без заголовка"]');
+    > 86 |   await expect(summary).toHaveCount(1);await expect(summary).toHaveText('');
+         |                         ^
+      87 |   expect(await f.d.snapshot()).toEqual(before);
+      88 |   hold.release();await expect.poll(()=>savedCreation(f)).toEqual(creationDocument(f.options,true));
+      89 |  }finally{await hold.dispose();}
+        at inspectPendingCreationPreview (E:\dev\codex\tessera_2\tests\support\rich-section-insertion.ts:86:25)
+        at E:\dev\codex\tessera_2\tests\e2e\rich-section-insertion.spec.ts:10:2
+
+    Error Context: test-results\section19-preview-red\rich-section-insertion-RES-7c72d-pass-before-acknowledgement\error-context.md
+
+    attachment #2: trace (application/zip) ─────────────────────────────────────────────────────────
+    test-results\section19-preview-red\rich-section-insertion-RES-7c72d-pass-before-acknowledgement\trace.zip
+    Usage:
+
+        pnpm exec playwright show-trace test-results\section19-preview-red\rich-section-insertion-RES-7c72d-pass-before-acknowledgement\trace.zip
+
+    ────────────────────────────────────────────────────────────────────────────────────────────────
+
+  1 failed
+    tests\e2e\rich-section-insertion.spec.ts:1:42 › RES19-04 pending empty-title section can render outside the editing pass before acknowledgement 
+[ELIFECYCLE] Command failed with exit code 1.

@@ -1,0 +1,30 @@
+(!) Your Vite config uses features that are unsupported by `configLoader: 'native'`, which is planned to become the default in a future major version of Vite:
+  - import "./scripts/editor-host" without a file extension (../../vite.config.ts:3:28). Add the file extension
+Set `VITE_CONFIG_NATIVE_IGNORE_WARNING=true` to suppress this warning.
+20:35:06 [vite] (client) Re-optimizing dependencies because vite config has changed
+
+Running 19 tests using 1 worker
+
+(node:17992) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+(Use `node --trace-warnings ...` to show where the warning was created)
+  ok  1 tests\e2e\rich-editor-section.spec.ts:1:68 › RES01-05 disclosure has no graph/save mutation reading (3.0s)
+  ok  2 tests\e2e\rich-editor-section.spec.ts:1:68 › RES01-05 disclosure has no graph/save mutation editing (2.0s)
+  ok  3 tests\e2e\rich-editor-section.spec.ts:1:68 › RES01-05 reading disclosure is named by its own title for assistive technology (1.7s)
+  ok  4 tests\e2e\rich-editor-section.spec.ts:1:68 › RES01-06 saved open true false and absent seed local presentation (2.0s)
+  ok  5 tests\e2e\rich-editor-section.spec.ts:1:68 › RES01-09 autosave and reload retain the edited section (3.9s)
+  ok  6 tests\e2e\rich-editor-section.spec.ts:1:68 › RES04-08 reload retains independent title and body heading semantics (3.2s)
+  ok  7 tests\e2e\rich-editor-section.spec.ts:1:68 › RES04-11 delayed acknowledgement keeps original caret (3.3s)
+  ok  8 tests\e2e\rich-editor-section.spec.ts:1:68 › RES04-11 delayed acknowledgement keeps newer manual caret (3.3s)
+  ok  9 tests\e2e\rich-editor-section.spec.ts:1:68 › RES01-12 rejected save retains independently styled draft and explicit Retry saves once (3.5s)
+  ok 10 tests\e2e\rich-editor-section.spec.ts:1:68 › RES01-13 stale save preserves foreign authority and recoverable styled draft (3.4s)
+  ok 11 tests\e2e\rich-editor-section.spec.ts:1:68 › RES01-17 independent disclosure and block presentation ordinary page (3.0s)
+  ok 12 tests\e2e\rich-editor-section.spec.ts:1:68 › RES01-17 independent disclosure and block presentation journal day (3.2s)
+  ok 13 tests\e2e\rich-editor-section.spec.ts:1:68 › RES01-17 independent disclosure and block presentation event field (2.6s)
+  ok 14 tests\e2e\rich-nested-sections.spec.ts:1:42 › RNS04 nested and parent disclosure preserve graph and relocate hidden caret; formatting remains independent (3.0s)
+  ok 15 tests\e2e\rich-section-insertion.spec.ts:1:42 › RES19-05 title and a selected range stay unavailable without changes (2.1s)
+  ok 16 tests\e2e\rich-section-insertion.spec.ts:1:42 › RES19-04 one semantic commit, reload and shared undo preserve block identity and graph descendants (4.1s)
+  ok 17 tests\e2e\rich-section-insertion.spec.ts:1:42 › RES19-05 rejected save retains full nested draft and explicit retry saves it (3.9s)
+  ok 18 tests\e2e\rich-section-insertion.spec.ts:1:42 › RES19-05 stale creation retains draft without overwriting foreign content (4.3s)
+  ok 19 tests\e2e\rich-section-insertion.spec.ts:1:42 › RES19-04 pending empty-title section can render outside the editing pass before acknowledgement (3.3s)
+
+  19 passed (1.0m)

@@ -1,0 +1,158 @@
+$ node --require ./scripts/windows-user-info-shim.cjs ./node_modules/@playwright/test/cli.js test tests/e2e/rich-block-table-views.spec.ts --grep RTS221 --retries=0 --reporter=json --output=openspec/changes/add-rich-block-tables-stage-2/evidence/visible-range-arrow-red-traces
+(!) Your Vite config uses features that are unsupported by `configLoader: 'native'`, which is planned to become the default in a future major version of Vite:
+  - import "./scripts/editor-host" without a file extension (../../vite.config.ts:3:28). Add the file extension
+Set `VITE_CONFIG_NATIVE_IGNORE_WARNING=true` to suppress this warning.
+{
+  "config": {
+    "argv": [
+      "E:\\Program Files\\nodejs\\node.exe",
+      "E:\\dev\\codex\\tessera_2\\node_modules\\@playwright\\test\\cli.js",
+      "test",
+      "tests/e2e/rich-block-table-views.spec.ts",
+      "--grep",
+      "RTS221",
+      "--retries=0",
+      "--reporter=json",
+      "--output=openspec/changes/add-rich-block-tables-stage-2/evidence/visible-range-arrow-red-traces"
+    ],
+    "configFile": "E:\\dev\\codex\\tessera_2\\playwright.config.ts",
+    "rootDir": "E:/dev/codex/tessera_2/tests/e2e",
+    "failOnFlakyTests": false,
+    "forbidOnly": false,
+    "fullyParallel": false,
+    "globalSetup": "E:\\dev\\codex\\tessera_2\\tests\\e2e\\global-setup.ts",
+    "globalTeardown": null,
+    "globalTimeout": 0,
+    "grep": {},
+    "grepInvert": null,
+    "maxFailures": 0,
+    "metadata": {
+      "actualWorkers": 1
+    },
+    "preserveOutput": "always",
+    "projects": [
+      {
+        "outputDir": "E:/dev/codex/tessera_2/openspec/changes/add-rich-block-tables-stage-2/evidence/visible-range-arrow-red-traces",
+        "repeatEach": 1,
+        "retries": 0,
+        "metadata": {
+          "actualWorkers": 1
+        },
+        "id": "",
+        "name": "",
+        "testDir": "E:/dev/codex/tessera_2/tests/e2e",
+        "testIgnore": [],
+        "testMatch": [
+          "**/*.@(spec|test).?(c|m)[jt]s?(x)"
+        ],
+        "timeout": 30000
+      }
+    ],
+    "quiet": false,
+    "reporter": [
+      [
+        "json"
+      ]
+    ],
+    "reportSlowTests": {
+      "max": 5,
+      "threshold": 300000
+    },
+    "shard": null,
+    "tags": [],
+    "updateSnapshots": "missing",
+    "updateSourceMethod": "patch",
+    "version": "1.63.0",
+    "workers": 1,
+    "webServer": null
+  },
+  "suites": [
+    {
+      "title": "rich-block-table-views.spec.ts",
+      "file": "rich-block-table-views.spec.ts",
+      "column": 0,
+      "line": 0,
+      "specs": [
+        {
+          "title": "RTS221 hidden-gap range paste cannot change hidden cell content",
+          "ok": false,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 30000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "",
+              "projectName": "",
+              "results": [
+                {
+                  "workerIndex": 0,
+                  "parallelIndex": 0,
+                  "status": "failed",
+                  "duration": 7937,
+                  "error": {
+                    "message": "Error: \u001b[2mexpect(\u001b[22m\u001b[31mlocator\u001b[39m\u001b[2m).\u001b[22mtoHaveCount\u001b[2m(\u001b[22m\u001b[32mexpected\u001b[39m\u001b[2m)\u001b[22m failed\n\nLocator:  locator('[data-testid=block-row][data-uuid=\"a526d887-d2e2-4b71-a287-5903c6c713e8\"]').locator('.rich-block[contenteditable=true]').locator('tr').last().locator('.selectedCell')\nExpected: \u001b[32m1\u001b[39m\nReceived: \u001b[31m0\u001b[39m\nTimeout:  5000ms\n\nCall log:\n\u001b[2m  - Expect \"toHaveCount\" locator('[data-testid=block-row][data-uuid=\"a526d887-d2e2-4b71-a287-5903c6c713e8\"]').locator('.rich-block[contenteditable=true]').locator('tr').last().locator('.selectedCell') with timeout 5000ms\u001b[22m\n\u001b[2m  - waiting for locator('[data-testid=block-row][data-uuid=\"a526d887-d2e2-4b71-a287-5903c6c713e8\"]').locator('.rich-block[contenteditable=true]').locator('tr').last().locator('.selectedCell')\u001b[22m\n\u001b[2m    14 × locator resolved to 0 elements\u001b[22m\n\u001b[2m       - unexpected value \"0\"\u001b[22m\n",
+                    "stack": "Error: \u001b[2mexpect(\u001b[22m\u001b[31mlocator\u001b[39m\u001b[2m).\u001b[22mtoHaveCount\u001b[2m(\u001b[22m\u001b[32mexpected\u001b[39m\u001b[2m)\u001b[22m failed\n\nLocator:  locator('[data-testid=block-row][data-uuid=\"a526d887-d2e2-4b71-a287-5903c6c713e8\"]').locator('.rich-block[contenteditable=true]').locator('tr').last().locator('.selectedCell')\nExpected: \u001b[32m1\u001b[39m\nReceived: \u001b[31m0\u001b[39m\nTimeout:  5000ms\n\nCall log:\n\u001b[2m  - Expect \"toHaveCount\" locator('[data-testid=block-row][data-uuid=\"a526d887-d2e2-4b71-a287-5903c6c713e8\"]').locator('.rich-block[contenteditable=true]').locator('tr').last().locator('.selectedCell') with timeout 5000ms\u001b[22m\n\u001b[2m  - waiting for locator('[data-testid=block-row][data-uuid=\"a526d887-d2e2-4b71-a287-5903c6c713e8\"]').locator('.rich-block[contenteditable=true]').locator('tr').last().locator('.selectedCell')\u001b[22m\n\u001b[2m    14 × locator resolved to 0 elements\u001b[22m\n\u001b[2m       - unexpected value \"0\"\u001b[22m\n\n    at E:\\dev\\codex\\tessera_2\\tests\\e2e\\rich-block-table-views.spec.ts:44:432",
+                    "location": {
+                      "file": "E:\\dev\\codex\\tessera_2\\tests\\e2e\\rich-block-table-views.spec.ts",
+                      "column": 432,
+                      "line": 44
+                    },
+                    "snippet": "  42 | test('RTS219 storage corruption and quota errors retain usable memory-only view controls',async({page})=>{await page.addInitScript(()=>{const original=Storage.prototype.setItem;Storage.prototype.setItem=function(key,value){if(key.startsWith('tessera.rich-table-view.v1:'))throw new DOMException('Quota','QuotaExceededError');return original.call(this,key,value);};});const{editor,panel}=await seed(page);await hide(panel,'column',2);await expect(editor.locator('tr').first().locator('th:visible')).toHaveCount(2);await expect(panel.getByRole('log')).toContainText(/сохран|хранилищ/);await panel.getByRole('button',{name:'Показать всё',exact:true}).click();await expect(editor.locator('tr').first().locator('th:visible')).toHaveCount(3);});\n  43 | test('RTS220 composition keeps an edited newly nonmatching row visible until leaving it',async({page})=>{const{editor,panel}=await seed(page);await filter(panel,'1');const cell=editor.locator('tr').nth(1).locator('td p').first();await cell.click();await editor.evaluate(el=>el.dispatchEvent(new CompositionEvent('compositionstart',{bubbles:true,data:''})));await editor.press('Home');await editor.press('Shift+End');await page.keyboard.insertText('0');await expect(editor.locator('tr').nth(1)).toBeVisible();await expect(panel.getByRole('log')).toContainText('временно');await editor.evaluate(el=>el.dispatchEvent(new CompositionEvent('compositionend',{bubbles:true,data:'0'})));await editor.locator('tr').last().locator('td p').first().click();await expect(editor.locator('tr').nth(1)).toBeHidden();await expect.poll(()=>values(editor)).toEqual(['3']);});\n> 44 | test('RTS221 hidden-gap range paste cannot change hidden cell content',async({page})=>{const{editor,panel,host}=await seed(page);await hide(panel,'row',2);await editor.locator('tr').nth(1).locator('td p').first().click();await editor.press('Alt+F10');await page.getByRole('button',{name:'Выделить ячейку',exact:true}).click();await editor.press('Shift+ArrowDown');await expect(editor.locator('tr').last().locator('.selectedCell')).toHaveCount(1);const before=await editor.innerHTML();await editor.evaluate(el=>{const data=new DataTransfer();data.setData('text/plain','A\\tB\\nC\\tD');el.dispatchEvent(new ClipboardEvent('paste',{clipboardData:data,bubbles:true,cancelable:true}));});await expect(host.getByRole('alert')).toContainText(/скрыт|невидим/);expect(await editor.innerHTML()).toBe(before);});\n     |                                                                                                                                                                                                                                                                                                                                                                                                                                                ^\n  45 | test('RTS222 hidden rows block destructive table actions while width changes retain complete columns',async({page})=>{const{editor,panel,host}=await seed(page);await hide(panel,'row',1);await editor.locator('tr').last().locator('td p').first().click();await editor.press('Control+Shift+P');const button=host.getByRole('button',{name:'Удалить строку',exact:true});await expect(button).toBeDisabled();await expect(button).toHaveAttribute('title',/Показать всё|скрыт/);const width=host.getByRole('spinbutton',{name:'Ширина столбца',exact:true});await width.fill('160');await width.press('Enter');await expect.poll(async()=>editor.locator('tr').nth(1).locator('td').first().getAttribute('colwidth')).toBe('160');});\n  46 | test('RTS223 explicitly hiding the caret row transfers focus without a save or discarded draft',async({page})=>{const{d,editor,panel}=await seed(page),before=await d.snapshot();await editor.locator('tr').nth(1).locator('td p').first().click();await hide(panel,'row',1);expect(await panel.evaluate(el=>el.contains(el.ownerDocument.activeElement))).toBe(true);expect(await d.snapshot()).toEqual(before);await expect(editor.locator('tr').nth(1)).toBeHidden();});\n  47 | test('RTS224 pin axes keep one semantic matrix corner while both table scroll axes move',async({page})=>{const{editor,panel}=await seed(page,fixture(Array.from({length:40},(_,i)=>String(i))));await panel.getByRole('button',{name:'Закрепить шапку сверху',exact:true}).click();await panel.getByRole('button',{name:'Закрепить шапку слева',exact:true}).click();const corner=editor.locator('th').first();await expect(corner).toHaveAttribute('scope','col');expect(await corner.evaluate(el=>getComputedStyle(el).position)).toBe('sticky');await editor.locator('.tableWrapper').evaluate(el=>{el.scrollTop=200;el.scrollLeft=50;});expect(await corner.evaluate(el=>getComputedStyle(el).zIndex)).toBe('4');await expect(editor.locator('table')).toHaveCount(1);});"
+                  },
+                  "errors": [
+                    {
+                      "location": {
+                        "file": "E:\\dev\\codex\\tessera_2\\tests\\e2e\\rich-block-table-views.spec.ts",
+                        "column": 432,
+                        "line": 44
+                      },
+                      "message": "Error: \u001b[2mexpect(\u001b[22m\u001b[31mlocator\u001b[39m\u001b[2m).\u001b[22mtoHaveCount\u001b[2m(\u001b[22m\u001b[32mexpected\u001b[39m\u001b[2m)\u001b[22m failed\n\nLocator:  locator('[data-testid=block-row][data-uuid=\"a526d887-d2e2-4b71-a287-5903c6c713e8\"]').locator('.rich-block[contenteditable=true]').locator('tr').last().locator('.selectedCell')\nExpected: \u001b[32m1\u001b[39m\nReceived: \u001b[31m0\u001b[39m\nTimeout:  5000ms\n\nCall log:\n\u001b[2m  - Expect \"toHaveCount\" locator('[data-testid=block-row][data-uuid=\"a526d887-d2e2-4b71-a287-5903c6c713e8\"]').locator('.rich-block[contenteditable=true]').locator('tr').last().locator('.selectedCell') with timeout 5000ms\u001b[22m\n\u001b[2m  - waiting for locator('[data-testid=block-row][data-uuid=\"a526d887-d2e2-4b71-a287-5903c6c713e8\"]').locator('.rich-block[contenteditable=true]').locator('tr').last().locator('.selectedCell')\u001b[22m\n\u001b[2m    14 × locator resolved to 0 elements\u001b[22m\n\u001b[2m       - unexpected value \"0\"\u001b[22m\n\n\n  42 | test('RTS219 storage corruption and quota errors retain usable memory-only view controls',async({page})=>{await page.addInitScript(()=>{const original=Storage.prototype.setItem;Storage.prototype.setItem=function(key,value){if(key.startsWith('tessera.rich-table-view.v1:'))throw new DOMException('Quota','QuotaExceededError');return original.call(this,key,value);};});const{editor,panel}=await seed(page);await hide(panel,'column',2);await expect(editor.locator('tr').first().locator('th:visible')).toHaveCount(2);await expect(panel.getByRole('log')).toContainText(/сохран|хранилищ/);await panel.getByRole('button',{name:'Показать всё',exact:true}).click();await expect(editor.locator('tr').first().locator('th:visible')).toHaveCount(3);});\n  43 | test('RTS220 composition keeps an edited newly nonmatching row visible until leaving it',async({page})=>{const{editor,panel}=await seed(page);await filter(panel,'1');const cell=editor.locator('tr').nth(1).locator('td p').first();await cell.click();await editor.evaluate(el=>el.dispatchEvent(new CompositionEvent('compositionstart',{bubbles:true,data:''})));await editor.press('Home');await editor.press('Shift+End');await page.keyboard.insertText('0');await expect(editor.locator('tr').nth(1)).toBeVisible();await expect(panel.getByRole('log')).toContainText('временно');await editor.evaluate(el=>el.dispatchEvent(new CompositionEvent('compositionend',{bubbles:true,data:'0'})));await editor.locator('tr').last().locator('td p').first().click();await expect(editor.locator('tr').nth(1)).toBeHidden();await expect.poll(()=>values(editor)).toEqual(['3']);});\n> 44 | test('RTS221 hidden-gap range paste cannot change hidden cell content',async({page})=>{const{editor,panel,host}=await seed(page);await hide(panel,'row',2);await editor.locator('tr').nth(1).locator('td p').first().click();await editor.press('Alt+F10');await page.getByRole('button',{name:'Выделить ячейку',exact:true}).click();await editor.press('Shift+ArrowDown');await expect(editor.locator('tr').last().locator('.selectedCell')).toHaveCount(1);const before=await editor.innerHTML();await editor.evaluate(el=>{const data=new DataTransfer();data.setData('text/plain','A\\tB\\nC\\tD');el.dispatchEvent(new ClipboardEvent('paste',{clipboardData:data,bubbles:true,cancelable:true}));});await expect(host.getByRole('alert')).toContainText(/скрыт|невидим/);expect(await editor.innerHTML()).toBe(before);});\n     |                                                                                                                                                                                                                                                                                                                                                                                                                                                ^\n  45 | test('RTS222 hidden rows block destructive table actions while width changes retain complete columns',async({page})=>{const{editor,panel,host}=await seed(page);await hide(panel,'row',1);await editor.locator('tr').last().locator('td p').first().click();await editor.press('Control+Shift+P');const button=host.getByRole('button',{name:'Удалить строку',exact:true});await expect(button).toBeDisabled();await expect(button).toHaveAttribute('title',/Показать всё|скрыт/);const width=host.getByRole('spinbutton',{name:'Ширина столбца',exact:true});await width.fill('160');await width.press('Enter');await expect.poll(async()=>editor.locator('tr').nth(1).locator('td').first().getAttribute('colwidth')).toBe('160');});\n  46 | test('RTS223 explicitly hiding the caret row transfers focus without a save or discarded draft',async({page})=>{const{d,editor,panel}=await seed(page),before=await d.snapshot();await editor.locator('tr').nth(1).locator('td p').first().click();await hide(panel,'row',1);expect(await panel.evaluate(el=>el.contains(el.ownerDocument.activeElement))).toBe(true);expect(await d.snapshot()).toEqual(before);await expect(editor.locator('tr').nth(1)).toBeHidden();});\n  47 | test('RTS224 pin axes keep one semantic matrix corner while both table scroll axes move',async({page})=>{const{editor,panel}=await seed(page,fixture(Array.from({length:40},(_,i)=>String(i))));await panel.getByRole('button',{name:'Закрепить шапку сверху',exact:true}).click();await panel.getByRole('button',{name:'Закрепить шапку слева',exact:true}).click();const corner=editor.locator('th').first();await expect(corner).toHaveAttribute('scope','col');expect(await corner.evaluate(el=>getComputedStyle(el).position)).toBe('sticky');await editor.locator('.tableWrapper').evaluate(el=>{el.scrollTop=200;el.scrollLeft=50;});expect(await corner.evaluate(el=>getComputedStyle(el).zIndex)).toBe('4');await expect(editor.locator('table')).toHaveCount(1);});\n    at E:\\dev\\codex\\tessera_2\\tests\\e2e\\rich-block-table-views.spec.ts:44:432"
+                    }
+                  ],
+                  "stdout": [],
+                  "stderr": [],
+                  "retry": 0,
+                  "startTime": "2026-11-13T05:24:20.130Z",
+                  "annotations": [],
+                  "attachments": [
+                    {
+                      "name": "error-context",
+                      "contentType": "text/markdown",
+                      "path": "E:\\dev\\codex\\tessera_2\\openspec\\changes\\add-rich-block-tables-stage-2\\evidence\\visible-range-arrow-red-traces\\rich-block-table-views-RTS-6e645--change-hidden-cell-content\\error-context.md"
+                    },
+                    {
+                      "name": "trace",
+                      "contentType": "application/zip",
+                      "path": "E:\\dev\\codex\\tessera_2\\openspec\\changes\\add-rich-block-tables-stage-2\\evidence\\visible-range-arrow-red-traces\\rich-block-table-views-RTS-6e645--change-hidden-cell-content\\trace.zip"
+                    }
+                  ],
+                  "errorLocation": {
+                    "file": "E:\\dev\\codex\\tessera_2\\tests\\e2e\\rich-block-table-views.spec.ts",
+                    "column": 432,
+                    "line": 44
+                  }
+                }
+              ],
+              "status": "unexpected"
+            }
+          ],
+          "id": "4a2de7a146d311f1879f-a84149cb2e2f3ec795c3",
+          "file": "rich-block-table-views.spec.ts",
+          "line": 1,
+          "column": 68
+        }
+      ]
+    }
+  ],
+  "errors": [],
+  "stats": {
+    "startTime": "2026-11-13T05:24:18.476Z",
+    "duration": 10223.747,
+    "expected": 0,
+    "skipped": 0,
+    "unexpected": 1,
+    "flaky": 0
+  }
+}
+[ELIFECYCLE] Command failed with exit code 1.

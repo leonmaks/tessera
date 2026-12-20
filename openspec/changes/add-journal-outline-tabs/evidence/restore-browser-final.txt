@@ -1,0 +1,20 @@
+$ node --require ./scripts/windows-user-info-shim.cjs ./node_modules/@playwright/test/cli.js test tests/e2e/journal-outline-tabs.spec.ts --retries=0
+(!) Your Vite config uses features that are unsupported by `configLoader: 'native'`, which is planned to become the default in a future major version of Vite:
+  - import "./scripts/editor-host" without a file extension (../../vite.config.ts:3:28). Add the file extension
+Set `VITE_CONFIG_NATIVE_IGNORE_WARNING=true` to suppress this warning.
+11:29:17 [vite] (client) Re-optimizing dependencies because vite config has changed
+
+Running 8 tests using 1 worker
+
+(node:14664) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+(Use `node --trace-warnings ...` to show where the warning was created)
+  ok 1 tests\e2e\journal-outline-tabs.spec.ts:1:55 › only the active ancestry follows the caret and disclosure is view-only (4.1s)
+  ok 2 tests\e2e\journal-outline-tabs.spec.ts:1:55 › context menu changes kind and a single block tab edits the original, exactly once (3.5s)
+  ok 3 tests\e2e\journal-outline-tabs.spec.ts:1:55 › calendar, retained single block and ISO tabs round trip across days (3.5s)
+  ok 4 tests\e2e\journal-outline-tabs.spec.ts:1:55 › refused save keeps solo editor and draft for retry (3.0s)
+  ok 5 tests\e2e\journal-outline-tabs.spec.ts:1:55 › restart restores ordered day and single block tabs and respects explicit addresses (5.9s)
+  ok 6 tests\e2e\journal-outline-tabs.spec.ts:1:55 › restart leaves closed journal tabs closed (4.9s)
+  ok 7 tests\e2e\journal-outline-tabs.spec.ts:1:55 › restart falls back to the remembered day when stored tab IDs are malformed (4.0s)
+  ok 8 tests\e2e\journal-outline-tabs.spec.ts:1:55 › restart prunes a deleted active block and keeps its surviving day tab (4.0s)
+
+  8 passed (36.5s)

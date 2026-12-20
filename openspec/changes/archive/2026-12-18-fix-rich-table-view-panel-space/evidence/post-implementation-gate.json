@@ -1,0 +1,96 @@
+{
+  "gateStatus": "PASS",
+  "reviewerContext": "fresh-read-only",
+  "reviewerModel": "GPT-6 (Codex frontier family; inherited gpt-6.2-sol)",
+  "implementationModel": "GPT-6 (Codex frontier family; exact serving variant unavailable)",
+  "changeName": "fix-rich-table-view-panel-space",
+  "phase": "07",
+  "reviewSession": "panel_space_post_final: independent read-only review; no file changes, test execution, UI execution, transition or delegation",
+  "reviewedArtifacts": {
+    "openspec/changes/fix-rich-table-view-panel-space/evidence/acceptance-manifest-final.json": "a1991cd314f06925db47ddd03a9f2eb554d4216f21a00b6a39030ed9ab912c26",
+    "openspec/changes/fix-rich-table-view-panel-space/evidence/openspec-verify-final.md": "37a8396a4e7f8c11e41c6a2aae69cef5e9ba4277bf61e8cc43ad09c246414dbc",
+    "openspec/changes/fix-rich-table-view-panel-space/evidence/scope-final.txt": "e17c79535f7ce0145e081f6b4117c9cc7388ef94e0c5cf276f5395dba606f0c1",
+    "openspec/changes/fix-rich-table-view-panel-space/evidence/perf-sort-focus-final-artifacts/rich-block-table-views-per-7d92f-click-to-local-paint-budget/sort-raw.json": "aecb199cdb13ee6dc416511dd181a53588a4eccf7e800a6e9b30b8e2399db44d",
+    "openspec/changes/fix-rich-table-view-panel-space/evidence/perf-view-focus-final-artifacts/rich-block-table-views-per-474b5-s-and-pinned-scroll-budgets/view-scroll-raw.json": "e54a2030ad65152ea7316ac00d1551e29c4e2036478694d3e7086dcf803edb72",
+    "openspec/changes/fix-rich-table-view-panel-space/evidence/perf-editor-focus-final-artifacts/rich-block-tables-performa-0b9b0-put-and-20x10-paste-budgets/performance-raw.json": "7bb42d63d3ed84e4e8f11b408b0b04954ac1b7cc31490d7c0c38db9145999dd1",
+    "openspec/changes/fix-rich-table-view-panel-space/evidence/live-launch.json": "15a0939b5c0a3ec9c95f6d1e7444395b08d82136812373d65a9da208d45a3759"
+  },
+  "preconditions": [
+    "Read AGENTS, the phase 07 roadmap exits, phase and model policy, relevant editor-ui requirements, the active delta and design, the implementation, and the scenario map.",
+    "Independently recomputed the three requested anchor hashes and all 32 final acceptance-manifest member hashes. All matched. Git HEAD is 14bb4077f89d4c43be28e6ad2ed57914a8799fed and the upstream pin is be800f171172c259d4dd942346e4d247a0783738.",
+    "The only implementation-list hash difference between the earlier and final manifests is the browser test containing the added compact workspace checks. Production hashes match across both manifests.",
+    "The existing scope auditor receipt records PASS for 93303 inherited paths and 14 scoped paths. I inspected the receipt and did not execute the auditor."
+  ],
+  "verification": [
+    {
+      "command": "pnpm verify",
+      "status": "PASS",
+      "evidence": "verify-focus-final.txt, 1046 tests"
+    },
+    {
+      "command": "pnpm test:parity",
+      "status": "PASS",
+      "evidence": "parity-focus-final.txt, 49 tests"
+    },
+    {
+      "command": "pnpm exec openspec validate --all --strict",
+      "status": "PASS",
+      "evidence": "strict-validation-final.txt, 31 items"
+    },
+    {
+      "command": "pnpm check:phase-gate",
+      "status": "PASS",
+      "evidence": "phase-audit-final.txt, safe audit only"
+    },
+    {
+      "command": "node openspec/changes/fix-rich-table-view-panel-space/evidence/audit-scope.mjs",
+      "status": "PASS",
+      "evidence": "scope-final.txt"
+    },
+    {
+      "command": "Playwright functional browser suites using --workers=1 --retries=0",
+      "status": "PASS",
+      "evidence": "ui-views-r2.json, ui-panel-focus-final.json, ui-tables-final.json and editor-final.json record 383 tests with no retries, skips or failures"
+    },
+    {
+      "command": "pnpm test:e2e tests/e2e/rich-table-view-panel-space.spec.ts --grep TVH12 --workers=1 --retries=0",
+      "status": "PASS",
+      "evidence": "ui-workspace-post-r3.json records two passing cases. Native wheel input moves between the form and the table, Escape dismisses settings with focus in its controls, and collapsing a journal block while settings are open removes the dialog and stylesheet."
+    },
+    {
+      "command": "pnpm test:desktop tests/desktop/rich-table-view-overlay.spec.ts tests/desktop/rich-table-view-panel-space.spec.ts tests/desktop/rich-block-table-views.spec.ts tests/desktop/rich-block-tables.spec.ts --retries=0",
+      "status": "PASS",
+      "evidence": "desktop-launch.json, 12 tests"
+    },
+    {
+      "command": "pnpm test:bdd --fail-fast --tags <each of @table-panel-space, @table-view-overlay, @rich-tables-stage-1, @rich-tables-stage-2>",
+      "status": "PASS",
+      "evidence": "Four logs record 12, 15, 43 and 33 passing scenarios. The first stage 1 failure remains recorded. The unchanged full rerun passed, and the original failure cause remains unestablished."
+    },
+    {
+      "command": "Playwright tests/e2e/rich-block-table-views.spec.ts --grep performance.fixed.100x50 --workers=1 --retries=0 --trace=off",
+      "status": "PASS",
+      "evidence": "perf-sort-focus-final.json. Recomputed 215.2 ms maximum after warmup against 300 ms, with 120 separate acknowledgement timings."
+    },
+    {
+      "command": "Playwright tests/e2e/rich-block-table-views.spec.ts --grep performance.fixed.100x20 --workers=1 --retries=0 --trace=off",
+      "status": "PASS",
+      "evidence": "perf-view-focus-final.json. Recomputed 86.5 ms view p95, 17 ms scroll p95 and 0.5 CSS px maximum drift."
+    },
+    {
+      "command": "Playwright tests/e2e/rich-block-tables.spec.ts --grep performance --workers=1 --retries=0 --trace=off",
+      "status": "PASS",
+      "evidence": "perf-editor-focus-final.json. Verified 991 ms mount, 67.4 ms input p95 and 333.5 ms paste."
+    }
+  ],
+  "openSpecVerify": "PASS",
+  "machineGate": "PASS",
+  "parity": "PASS",
+  "archiveAllowed": true,
+  "postconditions": [
+    "The three same-source benchmark receipts and both native compact workspace outcomes resolve the earlier POST evidence blockers. The previous report and unsuccessful attempts remain in the evidence.",
+    "The reviewed production change is confined to renderer presentation. The native table DOM, graph authority, history and persisted view preferences retain their established contracts.",
+    "The launch receipt identifies the rebuilt executable entry, and its SHA-256 matches the current built entry file.",
+    "Run the actual machine POST before syncing and archiving. The machineGate field records the prior safe audit result. Keep the next phase disabled."
+  ]
+}

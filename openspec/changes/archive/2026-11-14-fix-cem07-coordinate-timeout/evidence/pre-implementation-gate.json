@@ -1,0 +1,57 @@
+{
+  "gateStatus": "PASS",
+  "reviewStage": "PRE",
+  "reviewerContext": "fresh-read-only",
+  "reviewerModel": "gpt-6-astra (selected interface model; exact serving build unavailable)",
+  "implementationModel": "GPT-6 (Codex; frontier model family, exact serving variant unavailable)",
+  "changeName": "fix-cem07-coordinate-timeout",
+  "phase": "07",
+  "reviewSession": "/root/cem07_pre",
+  "preconditions": [
+    "Active control is PLANNING for this separate repair; archive and next-phase authorization are false.",
+    "HEAD remains 14bb4077f89d4c43be28e6ad2ed57914a8799fed; upstream remains be800f171172c259d4dd942346e4d247a0783738.",
+    "Independently recomputed all 34 packet fingerprints successfully; live planning matches all four frozen planning snapshots.",
+    "Read-only integrity execution passed: 47,017 immutable entries from the 47,018-entry baseline, 38 prior frozen sources, zero outside-scope additions, unchanged production, coordinate fixture and performance sources.",
+    "Read AGENTS, roadmap, phase/review policy, active control, proposal/design/tasks, repository-harness and relevant editor-ui contracts.",
+    "Reviewer performed no writes, tests, benchmarks or transition gates."
+  ],
+  "reviewedArtifacts": {
+    "openspec/changes/fix-cem07-coordinate-timeout/evidence/pre-review-inputs.json": "dc767f2f06d58f23dc8d108b3dd8e886cda9693b13a0260fc6e575b4f02c349e",
+    "openspec/changes/fix-cem07-coordinate-timeout/evidence/planning-pre/proposal.md": "404d0cd5028b7ed08e8e530bac16cda81ff551796c8b50e29da8f3397b5e25e4",
+    "openspec/changes/fix-cem07-coordinate-timeout/evidence/planning-pre/design.md": "68b9b294db38de6f1e1a00890f877140c1b49357136077229950f62642894e68",
+    "openspec/changes/fix-cem07-coordinate-timeout/evidence/planning-pre/tasks.md": "8d325b34ab8aefa44cb6bec2808bb39ee2f6886e9832d1d4e6ff23d691350792",
+    "openspec/changes/fix-cem07-coordinate-timeout/evidence/scope.json": "98937b8a7b0effef753b759c0348704b40e42d5c38b9aa344bd8f39bbb26b7ef",
+    "openspec/changes/fix-cem07-coordinate-timeout/evidence/proposed-coordinate-red.ts": "0fe1fa23a18812e47bc07c39269c69b2cc1985d4b32b44c74ebcfe344aeec5db",
+    "openspec/changes/fix-cem07-coordinate-timeout/evidence/proposed-coordinate-green.ts": "5d4bff5a85f943f11b4cac56c209a1c316f123a1ed0712a931e176c0a1fdd853",
+    "openspec/changes/fix-cem07-coordinate-timeout/evidence/proposed-repair-proof.json": "a569305526b6772ebcf5eb17f4210823f3a95da275e92756f9876d57df1e62c6",
+    "openspec/changes/fix-cem07-coordinate-timeout/evidence/proposed-table-toolbar-keyboard-race.ts": "7b927025f1bf608dd555fcfad9a7cd8750ca690a89edaeab3ae3e5157878ac63",
+    "openspec/changes/fix-cem07-coordinate-timeout/evidence/proposed-table-toolbar-keyboard-race.json": "add85e29aa0886cc68de69b1b36fc8fd80608a5eb12be9bc3e3d82f27a1f5fd3",
+    "openspec/changes/fix-cem07-coordinate-timeout/evidence/proposed-coordinate.feature": "47b4a93a4c4130609674b6cdfdf4d171f00dd5a8abcbfbd6f0d60a0687f74fb7",
+    "openspec/changes/fix-cem07-coordinate-timeout/evidence/proposed-coordinate.steps.ts": "40989af01cace21ec38451f3515ad32c046d1d424485c7b60ace3e164ae8ea11"
+  },
+  "findings": [
+    "No blocking planning defect found.",
+    "The two readiness assertions strengthen the existing driver precondition without changing product behavior, pointer navigation or coordinate assertions. skip_specs is appropriate for this bounded test-harness repair.",
+    "The scheduler retains the original callback, preserves other frames and cancellation, and has finite release. Runtime-validated counts, release reason, exact order and trusted-click assertions prevent a silently inactive intervention from passing.",
+    "Callback-source matching is deliberately brittle instrumentation: failure to capture must remain a test failure, never grounds to weaken the capture assertions.",
+    "BDD validates the exact two names and passed statuses as well as literal totals; unrelated passing tests cannot satisfy it.",
+    "The reproduced race explains a timeout at the historical persisted stage. Exact historical event ordering remains unproven and must remain described that way.",
+    "Broad inherited control entries are accounting only; independently verified baseline hashes remain mandatory."
+  ],
+  "exactAllowedScopes": {
+    "production": [],
+    "tests": ["tests/unit/table-view-coordinate-options.test.ts", "tests/bdd/features/table-view-coordinate-options.feature", "tests/bdd/steps/table-view-coordinate-options.steps.ts", "tests/support/table-toolbar-keyboard-race.ts", "tests/fixtures/editor/table-toolbar-keyboard-race.json"],
+    "process": ["openspec/changes/fix-cem07-coordinate-timeout/**", "docs/phase-control/CURRENT_PHASE.md"]
+  },
+  "requiredAcceptance": [
+    "Run actual pnpm phase:pre before test-source edits.",
+    "Install the reviewed RED scenario and fixture first. Require pointerdown release, exactly one callback execution and the hidden-Columns 30000ms timeout. PASS, deadline-only release or another failure is inconclusive and stops progression.",
+    "Only after expected RED, insert the two reviewed readiness assertions. Preserve original title, fixture, assertions, 30000ms limits and all general helper/application bytes.",
+    "Pass normal non-DEBUG focused CEM07 and CEM10 with all scheduling assertions.",
+    "Pass both BDD scenarios, all 86 specified browser cases with one worker and zero retries, full parity, normal pnpm verify, strict OpenSpec validation and phase audit.",
+    "Recheck complete inherited integrity and freeze exactly five repaired sources. Retain accepted performance evidence only with unchanged production and performance-source hashes.",
+    "Obtain fresh POST, actual hard POST, no-delta archive and independent closure review. Any required failure requires classification and the applicable fresh review, not repeated runs or weakened evidence."
+  ],
+  "nextPhaseAllowed": false,
+  "archiveAllowed": false
+}

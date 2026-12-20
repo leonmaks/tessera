@@ -1,0 +1,161 @@
+{
+  "gateStatus": "PASS",
+  "changeName": "retain-rich-section-view-on-edit",
+  "phase": "07",
+  "reviewerContext": "fresh-read-only",
+  "reviewSession": "/root/section_transition_post",
+  "reviewerModel": "GPT-6 (Codex, fresh read-only inherited frontier model family; exact serving variant unavailable)",
+  "implementationModel": "GPT-6 (Codex, inherited frontier model family; exact serving variant unavailable)",
+  "manifestSha256": "32094d9c13fea224c98289a255e9c73dee9fc7b834f3446205f9b4778e164755",
+  "reviewedArtifacts": {
+    "openspec/changes/retain-rich-section-view-on-edit/evidence/post-snapshots/apps/web/src/main.tsx": "2163a78263305eac6ef1324bb4d9bde93d88573a502b6c831c2bcca6223c0ab1",
+    "openspec/changes/retain-rich-section-view-on-edit/evidence/post-snapshots/apps/web/src/rich-readonly-view.tsx": "ba03f8844b81eb4b7b6cf9fc78a40869f2e5c6fc39711fbd65322f86aa8482ec",
+    "openspec/changes/retain-rich-section-view-on-edit/evidence/post-snapshots/apps/web/src/style.css": "b8a34b18412315d1261608c8db62ad5975329949ae4bff7d48802e64e7773b1e",
+    "openspec/changes/retain-rich-section-view-on-edit/evidence/post-snapshots/apps/web/src/basic-block-view.tsx": "230492b9d7816e46f87772f91b8b1d622541f73512f8bc5c2f1469506b29f41a",
+    "openspec/changes/retain-rich-section-view-on-edit/evidence/post-snapshots/apps/web/src/block-content-view.tsx": "28db0433c284d8f01eb6071a49bdb81680c2719542dd03c0ad3989f75b834623",
+    "openspec/changes/retain-rich-section-view-on-edit/evidence/post-snapshots/packages/editor-ui/src/rich-block-editor.tsx": "504427ca1e93d7ce00e531cc3846b0c72bbf68210864ea141e1caf3d3f54a25d",
+    "openspec/changes/retain-rich-section-view-on-edit/evidence/post-snapshots/packages/editor-ui/src/rich-section-extension.ts": "be3410a366e3231079e876388ac53bef429bdcfd340327bbb624bf20579f5017",
+    "openspec/changes/retain-rich-section-view-on-edit/evidence/post-snapshots/tests/unit/rich-readonly-view.test.tsx": "b5a493d04664fc6c6b49bd918751f4b877724f735560ef0df5e9d1bb43c2a537",
+    "openspec/changes/retain-rich-section-view-on-edit/evidence/post-snapshots/tests/support/rich-section-disclosure-layout.ts": "5017c51d0dafb24eaeecfdfab7b957a44229c391665f0432e3bf70040b5cb871",
+    "openspec/changes/retain-rich-section-view-on-edit/evidence/post-snapshots/tests/e2e/rich-section-disclosure-layout.spec.ts": "6a5e53cc406b0416ce330701008b3adcb9aae92f8b13c19c9f685b5d613095c7",
+    "openspec/changes/retain-rich-section-view-on-edit/evidence/post-snapshots/tests/bdd/features/rich-section-disclosure-layout.feature": "2a5fa838eef3ce333ed072b87fda193e081dc051d33fa6d06fc24b1fe9ea9e61",
+    "openspec/changes/retain-rich-section-view-on-edit/evidence/post-snapshots/tests/bdd/steps/rich-section-disclosure-layout.steps.ts": "86ac4446720143a083d62dcae968f2565eb9e59580a61e561810f95268ba3bfb",
+    "openspec/changes/retain-rich-section-view-on-edit/evidence/post-snapshots/AGENTS.md": "89d7cf8afbbe3541d4bb03373014855955a1717d8a89b2a483bc358a109d4201",
+    "openspec/changes/retain-rich-section-view-on-edit/evidence/post-snapshots/docs/IMPLEMENTATION-ROADMAP.md": "1451f2c6a954276c709307eadce77a0a63104c7aa51a4e5e01c7739949e13531",
+    "openspec/changes/retain-rich-section-view-on-edit/evidence/post-snapshots/docs/PHASE-QUALITY-GATES.md": "c8a262c4fe0f153ccfc80c01e15dc755d1c7a38c843d761599a14d1488222aa2",
+    "openspec/changes/retain-rich-section-view-on-edit/evidence/post-snapshots/docs/workflow-models.md": "236481daa18004f2f7bdea7a4185f58b31c73b43439ac75abdae573645412dfb",
+    "openspec/changes/retain-rich-section-view-on-edit/evidence/post-snapshots/upstream/baseline.json": "59630cd9ee34ed05ba897a41c887c8d3f40ab08e0e33e05cb3c8e3331f44a4d8",
+    "openspec/changes/retain-rich-section-view-on-edit/evidence/post-snapshots/docs/phase-control/CURRENT_PHASE.md": "48d816ba6079b9fa0174c42465ad9d9dca533adb8052a6bd0f5b59d3cc396692",
+    "openspec/changes/retain-rich-section-view-on-edit/evidence/post-snapshots/openspec/specs/editor-ui/spec.md": "fba056dcfe999c0fb1bd20174d5379358bdd5d089cb644d7737c5f5611cc5787",
+    "openspec/changes/retain-rich-section-view-on-edit/evidence/post-snapshots/change/.openspec.yaml": "cb72bd9217510d5461ddb5384ca197195a83da2d8dfbd237178f7ed662291c68",
+    "openspec/changes/retain-rich-section-view-on-edit/evidence/post-snapshots/change/proposal.md": "d662387cbef01472f83504874982f5c5f0583d6a483f7683524fdbc05b339e60",
+    "openspec/changes/retain-rich-section-view-on-edit/evidence/post-snapshots/change/design.md": "6285428975aa35e513865e66588b590de6eccbf2436edbb917b4c22f6ec6a7f8",
+    "openspec/changes/retain-rich-section-view-on-edit/evidence/post-snapshots/change/tasks.md": "ba4f38e74e6d3d739f4d560af0daf1f6ab108d1ca47ef0885d2b5dd49aa8106d",
+    "openspec/changes/retain-rich-section-view-on-edit/evidence/post-snapshots/change/specs/editor-ui/spec.md": "5cfd27c002680b5ba2e69471d6a7f31ddc4ad229b33c69b2e24a144eec71d666",
+    "openspec/changes/retain-rich-section-view-on-edit/evidence/post-snapshots/change/evidence/apply-before-post.json": "bc323f0e63cfe7970da0f79473811330d03e93576fe39dc13620b0a7f96721ae",
+    "openspec/changes/retain-rich-section-view-on-edit/evidence/post-snapshots/change/evidence/apply-implemented.json": "449bfba43f45cb3d5da97b2e3f2125e4b0ff000e860c728d82c09d875b593b85",
+    "openspec/changes/retain-rich-section-view-on-edit/evidence/post-snapshots/change/evidence/archive-and-lock.ps1": "80fda13bfe85340a58a3772947cb5cecc331f8271476cbbcb35e2789540b8247",
+    "openspec/changes/retain-rich-section-view-on-edit/evidence/post-snapshots/change/evidence/archive-instructions.json": "1a96f609b0a3685c9baf919afaae6514ae4fb416f3761af6e2dff9387d35e41c",
+    "openspec/changes/retain-rich-section-view-on-edit/evidence/post-snapshots/change/evidence/audit-post.txt": "027619cea8a906afb9499ce0a924bca428d8fed3fb5cecfb69ab2dd1601d7620",
+    "openspec/changes/retain-rich-section-view-on-edit/evidence/post-snapshots/change/evidence/audit-pre.txt": "027619cea8a906afb9499ce0a924bca428d8fed3fb5cecfb69ab2dd1601d7620",
+    "openspec/changes/retain-rich-section-view-on-edit/evidence/post-snapshots/change/evidence/bdd-bindings-r2.txt": "fa16fdf210263233a1cb93a7ba20d1abf9c402e8d92851a4261efe09ba59932e",
+    "openspec/changes/retain-rich-section-view-on-edit/evidence/post-snapshots/change/evidence/bdd-bindings.txt": "ed5972de0da2be3f670c48aa856043c60f89fa4ab61b21aee5be3ec176bed667",
+    "openspec/changes/retain-rich-section-view-on-edit/evidence/post-snapshots/change/evidence/bdd.txt": "3f73ae15b2386ca9132cf830bed11597cbc8ed44dd4aa8fda94a6ecd9a3431ea",
+    "openspec/changes/retain-rich-section-view-on-edit/evidence/post-snapshots/change/evidence/browser-green.txt": "e338fab7798adab4bae8af12706b0f85a3ebd558e509aa18aabfc0ef88124a0d",
+    "openspec/changes/retain-rich-section-view-on-edit/evidence/post-snapshots/change/evidence/browser-red-r2.txt": "6a01463b25e70a3258d3a06b288de36c1c523f4dc9c60ca6b94ad65b44aad872",
+    "openspec/changes/retain-rich-section-view-on-edit/evidence/post-snapshots/change/evidence/browser-red.txt": "e9c9ab9365e129f7b14e0e73f3d04482de78d782515bc926393bf560430bea1f",
+    "openspec/changes/retain-rich-section-view-on-edit/evidence/post-snapshots/change/evidence/browser-regression.txt": "2d9ac061ed60e664bba483c70c783d6f2b391482e7c18f40eb4a383f035dd124",
+    "openspec/changes/retain-rich-section-view-on-edit/evidence/post-snapshots/change/evidence/desktop-build.txt": "6a3877bd286daa4c68fc0777a3a57becc50b31b717f65195a685d93dc6e45bb0",
+    "openspec/changes/retain-rich-section-view-on-edit/evidence/post-snapshots/change/evidence/freeze.mjs": "7137eb527315c78a834cf6ba664f88e87f919f37441dea9d4a6bea4939e70c86",
+    "openspec/changes/retain-rich-section-view-on-edit/evidence/post-snapshots/change/evidence/live-check-r2.txt": "7cb21d18b99c7d6eaeffe9b71368ddf7d9e86ed09d935810eb6eed91925eb45d",
+    "openspec/changes/retain-rich-section-view-on-edit/evidence/post-snapshots/change/evidence/live-check-rca.md": "b876c12f5410c5028b0bbaa37eeee039b7c1f2d4fcaafd72af3c2d91da7d4dd2",
+    "openspec/changes/retain-rich-section-view-on-edit/evidence/post-snapshots/change/evidence/live-check.ps1": "64199b218931f10ae5db5da8cea6577bece9692567910828f58762fda1bd2fe8",
+    "openspec/changes/retain-rich-section-view-on-edit/evidence/post-snapshots/change/evidence/live-check.txt": "d852eddd5ad9a1c7314a93a17d62520d96afcb7855ba36995297a3b65e005418",
+    "openspec/changes/retain-rich-section-view-on-edit/evidence/post-snapshots/change/evidence/oracle-pin.txt": "fe3a934e12cc3bf9d65e7e13c7ac11777aa987d62941d5f85db3b532c347f471",
+    "openspec/changes/retain-rich-section-view-on-edit/evidence/post-snapshots/change/evidence/parity-sandbox.txt": "cdaf49ab70719a852e7b7475231ddaf01022a554d0d98fe9cad06fbaea7b2b95",
+    "openspec/changes/retain-rich-section-view-on-edit/evidence/post-snapshots/change/evidence/parity.txt": "c42fc2a899b54e767df9ecd836fae417d1a80075edde1749394ab3e9393baad9",
+    "openspec/changes/retain-rich-section-view-on-edit/evidence/post-snapshots/change/evidence/phase-pre.txt": "b726c7a3a3b185c3fd2b3951a9ebc85a9c0aa2d4c8573717a7705e2a867c7fdf",
+    "openspec/changes/retain-rich-section-view-on-edit/evidence/post-snapshots/change/evidence/pre-implementation-gate.json": "167380fa657ce298404d99bbcc13abcd661c11ea6e4ad2dd7a55d62c7320d6ee",
+    "openspec/changes/retain-rich-section-view-on-edit/evidence/post-snapshots/change/evidence/pre-manifest.json": "43d33fe8d259f7ad552395c4eb6025a1e0cb5cce0003d12021d03493b4416b57",
+    "openspec/changes/retain-rich-section-view-on-edit/evidence/post-snapshots/change/evidence/pre-r2-manifest.json": "40b35931406785f57954a8eb4fa98bc8c8e1a7b425aaaa0f9e1cb3659c4a7fc7",
+    "openspec/changes/retain-rich-section-view-on-edit/evidence/post-snapshots/change/evidence/pre-review-r1.md": "76a46067aa5c8f129f240d384cfb387e690fa4d50b1e6428fd7936017865377c",
+    "openspec/changes/retain-rich-section-view-on-edit/evidence/post-snapshots/change/evidence/run-verify.ps1": "abda86cb52d05248d0fb970534e16dfde7a091fd97b63b19b70f818f03ffc676",
+    "openspec/changes/retain-rich-section-view-on-edit/evidence/post-snapshots/change/evidence/status-pre.json": "8badf51bb8c9236a3d91599322748a82f6670958550434a35073d5a9a2731ad3",
+    "openspec/changes/retain-rich-section-view-on-edit/evidence/post-snapshots/change/evidence/strict-post.txt": "2fa5576b974a3c343778537e6078da358abcd221b8b6c3a0f0fd7d52db421b86",
+    "openspec/changes/retain-rich-section-view-on-edit/evidence/post-snapshots/change/evidence/strict-pre.txt": "5938bd3b8a33cfc4f59d0f05bded5f75fe0f55cee0b2cb286b0c1fd598440416",
+    "openspec/changes/retain-rich-section-view-on-edit/evidence/post-snapshots/change/evidence/sync-preview.json": "868c2c47d6a8dc62e4145fdc2e4372864451142114a0da00bf954ebaa5009d97",
+    "openspec/changes/retain-rich-section-view-on-edit/evidence/post-snapshots/change/evidence/sync.mjs": "e919f959ff548bb46abbb8e32b5918e79d10d330ee2ec0ac071ccdc208e20d0c",
+    "openspec/changes/retain-rich-section-view-on-edit/evidence/post-snapshots/change/evidence/typecheck-pre-r2.txt": "d66548006c5c7c54f315f252a8864713f539323f6c6187c23bb7db83274361fa",
+    "openspec/changes/retain-rich-section-view-on-edit/evidence/post-snapshots/change/evidence/typecheck-pre.txt": "d66548006c5c7c54f315f252a8864713f539323f6c6187c23bb7db83274361fa",
+    "openspec/changes/retain-rich-section-view-on-edit/evidence/post-snapshots/change/evidence/unit-green.txt": "2e767e1c8fd4fd16acf4e7f559d46cf6e12336ac2ddd1e2a27422467a3f44429",
+    "openspec/changes/retain-rich-section-view-on-edit/evidence/post-snapshots/change/evidence/unit-red.txt": "d7f75fa4235fdd80b80cc12fa7335a6ace2e0d08193e7b890a429d0fa49bad62",
+    "openspec/changes/retain-rich-section-view-on-edit/evidence/post-snapshots/change/evidence/verification-environment.md": "51f004d57bf9e1698b5092dd89a54d9a15099aec2bf270b025af0da70821a9dd",
+    "openspec/changes/retain-rich-section-view-on-edit/evidence/post-snapshots/change/evidence/verification-map.md": "b163464b495d887da6840a5450fc79b40ba80fd95c2bd300dd6f6e84b8ed13e4",
+    "openspec/changes/retain-rich-section-view-on-edit/evidence/post-snapshots/change/evidence/verify-archive.mjs": "ae9dc5335e3ff00d370bbedd356a752f043438898f530e7cc3076d8cd8247e7c",
+    "openspec/changes/retain-rich-section-view-on-edit/evidence/post-snapshots/change/evidence/verify-final.log.txt": "82948fa4d4c6e21eb7f12da835f4420a2816595a019eeb268c3c2dd57c375b8e",
+    "openspec/changes/retain-rich-section-view-on-edit/evidence/post-snapshots/change/evidence/verify-sandbox.log.txt": "1b4dc0801992874769b0798f7355906b0a7627f7881dc3c1a56a15bfd9b6a883"
+  },
+  "preconditions": [
+    "PRE R2 and machine PRE passed before production changes.",
+    "Phase, frozen inherited scope and pinned native oracle verified."
+  ],
+  "verification": [
+    {
+      "command": "Focused Vitest renderer and editor extension",
+      "status": "PASS",
+      "evidence": "openspec/changes/retain-rich-section-view-on-edit/evidence/unit-green.txt",
+      "sha256": "2e767e1c8fd4fd16acf4e7f559d46cf6e12336ac2ddd1e2a27422467a3f44429"
+    },
+    {
+      "command": "Focused Playwright disclosure and geometry",
+      "status": "PASS",
+      "evidence": "openspec/changes/retain-rich-section-view-on-edit/evidence/browser-green.txt",
+      "sha256": "e338fab7798adab4bae8af12706b0f85a3ebd558e509aa18aabfc0ef88124a0d"
+    },
+    {
+      "command": "Playwright existing section regressions",
+      "status": "PASS",
+      "evidence": "openspec/changes/retain-rich-section-view-on-edit/evidence/browser-regression.txt",
+      "sha256": "2d9ac061ed60e664bba483c70c783d6f2b391482e7c18f40eb4a383f035dd124"
+    },
+    {
+      "command": "Cucumber disclosure BDD",
+      "status": "PASS",
+      "evidence": "openspec/changes/retain-rich-section-view-on-edit/evidence/bdd.txt",
+      "sha256": "3f73ae15b2386ca9132cf830bed11597cbc8ed44dd4aa8fda94a6ecd9a3431ea"
+    },
+    {
+      "command": "pnpm build:desktop",
+      "status": "PASS",
+      "evidence": "openspec/changes/retain-rich-section-view-on-edit/evidence/desktop-build.txt",
+      "sha256": "6a3877bd286daa4c68fc0777a3a57becc50b31b717f65195a685d93dc6e45bb0"
+    },
+    {
+      "command": "Working profile Electron with guarded fixture undo",
+      "status": "PASS",
+      "evidence": "openspec/changes/retain-rich-section-view-on-edit/evidence/live-check-r2.txt",
+      "sha256": "7cb21d18b99c7d6eaeffe9b71368ddf7d9e86ed09d935810eb6eed91925eb45d"
+    },
+    {
+      "command": "Pinned upstream baseline identity",
+      "status": "PASS",
+      "evidence": "openspec/changes/retain-rich-section-view-on-edit/evidence/oracle-pin.txt",
+      "sha256": "fe3a934e12cc3bf9d65e7e13c7ac11777aa987d62941d5f85db3b532c347f471"
+    },
+    {
+      "command": "pnpm verify",
+      "status": "PASS",
+      "evidence": "openspec/changes/retain-rich-section-view-on-edit/evidence/verify-final.log",
+      "sha256": "82948fa4d4c6e21eb7f12da835f4420a2816595a019eeb268c3c2dd57c375b8e"
+    },
+    {
+      "command": "pnpm test:parity --maxWorkers=1",
+      "status": "PASS",
+      "evidence": "openspec/changes/retain-rich-section-view-on-edit/evidence/parity.txt",
+      "sha256": "c42fc2a899b54e767df9ecd836fae417d1a80075edde1749394ab3e9393baad9"
+    },
+    {
+      "command": "Strict OpenSpec validation",
+      "status": "PASS",
+      "evidence": "openspec/changes/retain-rich-section-view-on-edit/evidence/strict-post.txt",
+      "sha256": "2fa5576b974a3c343778537e6078da358abcd221b8b6c3a0f0fd7d52db421b86"
+    },
+    {
+      "command": "Machine audit",
+      "status": "PASS",
+      "evidence": "openspec/changes/retain-rich-section-view-on-edit/evidence/audit-post.txt",
+      "sha256": "027619cea8a906afb9499ce0a924bca428d8fed3fb5cecfb69ab2dd1601d7620"
+    }
+  ],
+  "openSpecVerify": "PASS",
+  "machineGate": "PASS",
+  "parity": "PASS",
+  "archiveAllowed": true,
+  "postconditions": [
+    "Fresh reviewer independently checked all 66 POST snapshot and live-source digests, both PRE manifests, 37 PRE fingerprints, 2211 inherited paths and the pinned native upstream commit.",
+    "Renderer-only same-document section handoff, decorative line ends excluded from caret offsets, 12 by 12 CSS px glyph and 1 CSS px stroke, existing target and centered 1 CSS px guide verified.",
+    "Focused unit 22, BDD 5/22, Chromium 6+102, verify 809, pinned parity 47, strict 29/29 and normal-profile test with matched geometry and guarded fixture undo.",
+    "Reviewed sync replaces exactly two requirements and preserves the other 134 byte-for-byte. Run actual POST before and after sync, then checked archive and locked handoff.",
+    "The OpenSpec pre-archive Git commit advice is advisory and inapplicable with the workspace's read-only .git. Verified fingerprints record the parity and regression evidence."
+  ]
+}

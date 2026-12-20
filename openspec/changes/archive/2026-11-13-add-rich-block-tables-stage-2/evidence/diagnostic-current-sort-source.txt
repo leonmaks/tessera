@@ -1,0 +1,8 @@
+// Diagnostic only: does not replace the frozen100-sample acceptance case.
+test('diagnostic current sort CPU without snapshots',async({page})=>{
+ test.setTimeout(180000);const{editor,panel}=await seed(page,performanceFixture(50,10));await panel.getByLabel('Столбец сортировки',{exact:true}).selectOption({value:'0'});await panel.getByLabel('Тип сортировки',{exact:true}).selectOption('text');
+ for(let i=0;i<20;i++){await clickToPaint(page,panel,i%2===0?'Сортировать по возрастанию':'Сортировать по убыванию',true);await awaitSaved(page);}
+ const session=await page.context().newCDPSession(page);await session.send('Profiler.enable');await session.send('Performance.enable');const profiles=[];
+ for(let i=0;i<3;i++){const metrics=await session.send('Performance.getMetrics');const clock=await page.evaluate(()=>({now:performance.now(),origin:performance.timeOrigin}));await session.send('Profiler.start');const sortMs=await clickToPaint(page,panel,i%2===0?'Сортировать по возрастанию':'Сортировать по убыванию',true);const timing=await page.evaluate(()=>(window as unknown as{tableStage2Metric:ViewMetric}).tableStage2Metric);const cpu=await session.send('Profiler.stop');profiles.push({sortMs,metrics,clock,timing,cpu});await awaitSaved(page);}
+ await rawPerformance('current-sort-cpu',{qualification:'Diagnostic only, three profiled operations after20warmups; no acceptance or budget waiver',profiles});expect(await editor.locator('td,th').count()).toBe(5000);
+});

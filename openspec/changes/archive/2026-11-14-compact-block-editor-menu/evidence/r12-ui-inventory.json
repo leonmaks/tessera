@@ -1,0 +1,6320 @@
+{
+  "config": {
+    "argv": [
+      "E:\\Program Files\\nodejs\\node.exe",
+      "E:\\dev\\codex\\tessera_2\\node_modules\\@playwright\\test\\cli.js",
+      "test",
+      "tests/e2e/rich-block-tables.spec.ts",
+      "tests/e2e/rich-block-table-views.spec.ts",
+      "tests/e2e/rich-typography.spec.ts",
+      "tests/e2e/rich-section-insertion.spec.ts",
+      "tests/e2e/rich-nested-sections.spec.ts",
+      "tests/e2e/rich-editor-section.spec.ts",
+      "tests/e2e/compact-editor-menu.spec.ts",
+      "tests/e2e/editor-menu.spec.ts",
+      "--list",
+      "--reporter=json"
+    ],
+    "configFile": "E:\\dev\\codex\\tessera_2\\playwright.config.ts",
+    "rootDir": "E:/dev/codex/tessera_2/tests/e2e",
+    "failOnFlakyTests": false,
+    "forbidOnly": false,
+    "fullyParallel": false,
+    "globalSetup": "E:\\dev\\codex\\tessera_2\\tests\\e2e\\global-setup.ts",
+    "globalTeardown": null,
+    "globalTimeout": 0,
+    "grep": {},
+    "grepInvert": null,
+    "maxFailures": 0,
+    "metadata": {},
+    "preserveOutput": "always",
+    "projects": [
+      {
+        "outputDir": "E:/dev/codex/tessera_2/test-results",
+        "repeatEach": 1,
+        "retries": 1,
+        "metadata": {},
+        "id": "",
+        "name": "",
+        "testDir": "E:/dev/codex/tessera_2/tests/e2e",
+        "testIgnore": [],
+        "testMatch": [
+          "**/*.@(spec|test).?(c|m)[jt]s?(x)"
+        ],
+        "timeout": 30000
+      }
+    ],
+    "quiet": false,
+    "reporter": [
+      [
+        "json"
+      ]
+    ],
+    "reportSlowTests": {
+      "max": 5,
+      "threshold": 300000
+    },
+    "shard": null,
+    "tags": [],
+    "updateSnapshots": "missing",
+    "updateSourceMethod": "patch",
+    "version": "1.63.0",
+    "workers": 1,
+    "webServer": null
+  },
+  "suites": [
+    {
+      "title": "compact-editor-menu.spec.ts",
+      "file": "compact-editor-menu.spec.ts",
+      "column": 0,
+      "line": 0,
+      "specs": [
+        {
+          "title": "CEM01 complete compact groups at 360px",
+          "ok": true,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 30000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "",
+              "projectName": "",
+              "results": [],
+              "status": "skipped"
+            }
+          ],
+          "id": "d0bfc74686ddd16b4c5a-ec03cc531c762c6878bf",
+          "file": "compact-editor-menu.spec.ts",
+          "line": 16,
+          "column": 34
+        },
+        {
+          "title": "CEM01 complete compact groups at 640px",
+          "ok": true,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 30000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "",
+              "projectName": "",
+              "results": [],
+              "status": "skipped"
+            }
+          ],
+          "id": "d0bfc74686ddd16b4c5a-aa038353222047500f1c",
+          "file": "compact-editor-menu.spec.ts",
+          "line": 16,
+          "column": 34
+        },
+        {
+          "title": "CEM01 complete compact groups at 799px",
+          "ok": true,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 30000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "",
+              "projectName": "",
+              "results": [],
+              "status": "skipped"
+            }
+          ],
+          "id": "d0bfc74686ddd16b4c5a-efd3de3ac04578463f74",
+          "file": "compact-editor-menu.spec.ts",
+          "line": 16,
+          "column": 34
+        },
+        {
+          "title": "CEM02 dropdown formatting retains selection editor identity and save semantics",
+          "ok": true,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 30000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "",
+              "projectName": "",
+              "results": [],
+              "status": "skipped"
+            }
+          ],
+          "id": "d0bfc74686ddd16b4c5a-dae038a86f037451098a",
+          "file": "compact-editor-menu.spec.ts",
+          "line": 34,
+          "column": 1
+        },
+        {
+          "title": "CEM03 nested keyboard Escape closes one layer and keeps editing",
+          "ok": true,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 30000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "",
+              "projectName": "",
+              "results": [],
+              "status": "skipped"
+            }
+          ],
+          "id": "d0bfc74686ddd16b4c5a-d6138e07a7b045e3ccb8",
+          "file": "compact-editor-menu.spec.ts",
+          "line": 43,
+          "column": 1
+        },
+        {
+          "title": "CEM04 zoom resize hints and invalid size stay recoverable",
+          "ok": true,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 30000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "",
+              "projectName": "",
+              "results": [],
+              "status": "skipped"
+            }
+          ],
+          "id": "d0bfc74686ddd16b4c5a-f8404c5ae21a88cbcca7",
+          "file": "compact-editor-menu.spec.ts",
+          "line": 51,
+          "column": 1
+        }
+      ]
+    },
+    {
+      "title": "editor-menu.spec.ts",
+      "file": "editor-menu.spec.ts",
+      "column": 0,
+      "line": 0,
+      "specs": [
+        {
+          "title": "MR surface: nested journal menu has a flush sage surface and retains sticky editing",
+          "ok": true,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 30000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "",
+              "projectName": "",
+              "results": [],
+              "status": "skipped"
+            }
+          ],
+          "id": "e067f66c6fffa462a699-cc1c791ef431c0878d13",
+          "file": "editor-menu.spec.ts",
+          "line": 44,
+          "column": 1
+        },
+        {
+          "title": "editor menu: a viewing block shows no menu and keeps an invisible 1px contour",
+          "ok": true,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 30000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "",
+              "projectName": "",
+              "results": [],
+              "status": "skipped"
+            }
+          ],
+          "id": "e067f66c6fffa462a699-89425fbe41c06269daeb",
+          "file": "editor-menu.spec.ts",
+          "line": 95,
+          "column": 1
+        },
+        {
+          "title": "editor menu: entering a block repaints its contour sage and keeps the menu closed",
+          "ok": true,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 30000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "",
+              "projectName": "",
+              "results": [],
+              "status": "skipped"
+            }
+          ],
+          "id": "e067f66c6fffa462a699-d5ab06ee5e71f7ba6822",
+          "file": "editor-menu.spec.ts",
+          "line": 110,
+          "column": 1
+        },
+        {
+          "title": "editor menu: Ctrl+Shift+P toggles the menu regardless of the character layer",
+          "ok": true,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 30000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "",
+              "projectName": "",
+              "results": [],
+              "status": "skipped"
+            }
+          ],
+          "id": "e067f66c6fffa462a699-9f53e3b641575e42ef19",
+          "file": "editor-menu.spec.ts",
+          "line": 125,
+          "column": 1
+        },
+        {
+          "title": "editor menu: the open menu spans the block at one line height above the first line",
+          "ok": true,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 30000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "",
+              "projectName": "",
+              "results": [],
+              "status": "skipped"
+            }
+          ],
+          "id": "e067f66c6fffa462a699-4debe0d96275dac0a812",
+          "file": "editor-menu.spec.ts",
+          "line": 145,
+          "column": 1
+        },
+        {
+          "title": "editor menu: showing the menu pushes the first line down by the menu height",
+          "ok": true,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 30000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "",
+              "projectName": "",
+              "results": [],
+              "status": "skipped"
+            }
+          ],
+          "id": "e067f66c6fffa462a699-d83118c50164ba100b00",
+          "file": "editor-menu.spec.ts",
+          "line": 168,
+          "column": 1
+        },
+        {
+          "title": "editor menu: the menu pins to the visible boundary over scrolled content",
+          "ok": true,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 30000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "",
+              "projectName": "",
+              "results": [],
+              "status": "skipped"
+            }
+          ],
+          "id": "e067f66c6fffa462a699-6fe27971d49a3084ada1",
+          "file": "editor-menu.spec.ts",
+          "line": 190,
+          "column": 1
+        },
+        {
+          "title": "editor menu: the caret never rests beneath the pinned menu",
+          "ok": true,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 30000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "",
+              "projectName": "",
+              "results": [],
+              "status": "skipped"
+            }
+          ],
+          "id": "e067f66c6fffa462a699-ca14475226e05ba14206",
+          "file": "editor-menu.spec.ts",
+          "line": 210,
+          "column": 1
+        },
+        {
+          "title": "editor menu: clicking another element closes the menu and ends the pass",
+          "ok": true,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 30000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "",
+              "projectName": "",
+              "results": [],
+              "status": "skipped"
+            }
+          ],
+          "id": "e067f66c6fffa462a699-a1cf77e138310c0abda3",
+          "file": "editor-menu.spec.ts",
+          "line": 247,
+          "column": 1
+        },
+        {
+          "title": "editor menu: re-entering the same block starts with the menu closed",
+          "ok": true,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 30000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "",
+              "projectName": "",
+              "results": [],
+              "status": "skipped"
+            }
+          ],
+          "id": "e067f66c6fffa462a699-0e4082cbc5ac5d82f4c0",
+          "file": "editor-menu.spec.ts",
+          "line": 266,
+          "column": 1
+        },
+        {
+          "title": "editor menu: using the menu buttons does not end the pass",
+          "ok": true,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 30000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "",
+              "projectName": "",
+              "results": [],
+              "status": "skipped"
+            }
+          ],
+          "id": "e067f66c6fffa462a699-e04a4fb5bffc8b4e18db",
+          "file": "editor-menu.spec.ts",
+          "line": 280,
+          "column": 1
+        },
+        {
+          "title": "editor menu: the shown menu is an integral element of the edited block",
+          "ok": true,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 30000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "",
+              "projectName": "",
+              "results": [],
+              "status": "skipped"
+            }
+          ],
+          "id": "e067f66c6fffa462a699-b55911e1a035f672514c",
+          "file": "editor-menu.spec.ts",
+          "line": 298,
+          "column": 1
+        },
+        {
+          "title": "editor menu: pressing the menu row itself keeps the editing pass intact",
+          "ok": true,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 30000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "",
+              "projectName": "",
+              "results": [],
+              "status": "skipped"
+            }
+          ],
+          "id": "e067f66c6fffa462a699-1804987b21a3ff2c964d",
+          "file": "editor-menu.spec.ts",
+          "line": 354,
+          "column": 1
+        },
+        {
+          "title": "editor menu: Escape closes only the menu and the pass continues",
+          "ok": true,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 30000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "",
+              "projectName": "",
+              "results": [],
+              "status": "skipped"
+            }
+          ],
+          "id": "e067f66c6fffa462a699-2bca40ed82bcd706d8b0",
+          "file": "editor-menu.spec.ts",
+          "line": 369,
+          "column": 1
+        },
+        {
+          "title": "editor menu: switching to another application leaves the pass, the menu and the contour untouched",
+          "ok": true,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 30000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "",
+              "projectName": "",
+              "results": [],
+              "status": "skipped"
+            }
+          ],
+          "id": "e067f66c6fffa462a699-516b0dd7f8da15fa7224",
+          "file": "editor-menu.spec.ts",
+          "line": 383,
+          "column": 1
+        },
+        {
+          "title": "editor menu: returning to the application restores focus to the edited block",
+          "ok": true,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 30000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "",
+              "projectName": "",
+              "results": [],
+              "status": "skipped"
+            }
+          ],
+          "id": "e067f66c6fffa462a699-936e04f454fcdaba830f",
+          "file": "editor-menu.spec.ts",
+          "line": 412,
+          "column": 1
+        },
+        {
+          "title": "editor menu: switching apps with the menu closed keeps the block contour and background",
+          "ok": true,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 30000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "",
+              "projectName": "",
+              "results": [],
+              "status": "skipped"
+            }
+          ],
+          "id": "e067f66c6fffa462a699-e3a198f03491b09a02dd",
+          "file": "editor-menu.spec.ts",
+          "line": 435,
+          "column": 1
+        },
+        {
+          "title": "editor menu: every focused element holds its styles across a switch and regains focus",
+          "ok": true,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 30000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "",
+              "projectName": "",
+              "results": [],
+              "status": "skipped"
+            }
+          ],
+          "id": "e067f66c6fffa462a699-46ea85c85e95f33eee66",
+          "file": "editor-menu.spec.ts",
+          "line": 466,
+          "column": 1
+        },
+        {
+          "title": "editor menu: a click on empty page space ends the pass into reading mode",
+          "ok": true,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 30000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "",
+              "projectName": "",
+              "results": [],
+              "status": "skipped"
+            }
+          ],
+          "id": "e067f66c6fffa462a699-f918bafaca15781e4cb1",
+          "file": "editor-menu.spec.ts",
+          "line": 522,
+          "column": 1
+        },
+        {
+          "title": "editor menu: a click outside with the shown menu closes the menu together with the pass",
+          "ok": true,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 30000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "",
+              "projectName": "",
+              "results": [],
+              "status": "skipped"
+            }
+          ],
+          "id": "e067f66c6fffa462a699-06fe41d15da0edbe9bc1",
+          "file": "editor-menu.spec.ts",
+          "line": 541,
+          "column": 1
+        },
+        {
+          "title": "editor menu: an uncommitted draft survives the outside click",
+          "ok": true,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 30000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "",
+              "projectName": "",
+              "results": [],
+              "status": "skipped"
+            }
+          ],
+          "id": "e067f66c6fffa462a699-a6f328a9513596220218",
+          "file": "editor-menu.spec.ts",
+          "line": 554,
+          "column": 1
+        },
+        {
+          "title": "editor menu: entering a child from a parent pass with the shown menu keeps the parent full height",
+          "ok": true,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 30000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "",
+              "projectName": "",
+              "results": [],
+              "status": "skipped"
+            }
+          ],
+          "id": "e067f66c6fffa462a699-9b84ca399e86b6adb88f",
+          "file": "editor-menu.spec.ts",
+          "line": 638,
+          "column": 1
+        },
+        {
+          "title": "editor menu: the outside-click exit with the shown menu keeps the same geometry",
+          "ok": true,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 30000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "",
+              "projectName": "",
+              "results": [],
+              "status": "skipped"
+            }
+          ],
+          "id": "e067f66c6fffa462a699-1cdc19fffb9477254fb9",
+          "file": "editor-menu.spec.ts",
+          "line": 662,
+          "column": 1
+        },
+        {
+          "title": "editor menu: no clipped or overlapping row remains anywhere after a cross-branch switch",
+          "ok": true,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 30000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "",
+              "projectName": "",
+              "results": [],
+              "status": "skipped"
+            }
+          ],
+          "id": "e067f66c6fffa462a699-618126bd49f7a0ffecee",
+          "file": "editor-menu.spec.ts",
+          "line": 682,
+          "column": 1
+        },
+        {
+          "title": "editor menu: toggling the menu inside a pass keeps the editing surface element",
+          "ok": true,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 30000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "",
+              "projectName": "",
+              "results": [],
+              "status": "skipped"
+            }
+          ],
+          "id": "e067f66c6fffa462a699-1f5d3719b6658feb393f",
+          "file": "editor-menu.spec.ts",
+          "line": 709,
+          "column": 1
+        }
+      ]
+    },
+    {
+      "title": "rich-block-table-views.spec.ts",
+      "file": "rich-block-table-views.spec.ts",
+      "column": 0,
+      "line": 0,
+      "specs": [
+        {
+          "title": "RTS229 mouse sort controls retain focus and viewport while the inactive caret follows data",
+          "ok": true,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 30000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "",
+              "projectName": "",
+              "results": [],
+              "status": "skipped"
+            }
+          ],
+          "id": "4a2de7a146d311f1879f-8a4e4e88a0952260d4cb",
+          "file": "rich-block-table-views.spec.ts",
+          "line": 21,
+          "column": 50
+        },
+        {
+          "title": "RTS229 keyboard sort controls retain focus and viewport while the inactive caret follows data",
+          "ok": true,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 30000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "",
+              "projectName": "",
+              "results": [],
+              "status": "skipped"
+            }
+          ],
+          "id": "4a2de7a146d311f1879f-3de64369d252f165723b",
+          "file": "rich-block-table-views.spec.ts",
+          "line": 21,
+          "column": 50
+        },
+        {
+          "title": "RTS233 hidden zero-row headerless root recovers modifier navigation without graph writes",
+          "ok": true,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 30000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "",
+              "projectName": "",
+              "results": [],
+              "status": "skipped"
+            }
+          ],
+          "id": "4a2de7a146d311f1879f-d41e42ba35626c30350e",
+          "file": "rich-block-table-views.spec.ts",
+          "line": 25,
+          "column": 63
+        },
+        {
+          "title": "RTS233 filtered zero-row headerless root recovers modifier navigation without graph writes",
+          "ok": true,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 30000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "",
+              "projectName": "",
+              "results": [],
+              "status": "skipped"
+            }
+          ],
+          "id": "4a2de7a146d311f1879f-7800db29dd53fdf98656",
+          "file": "rich-block-table-views.spec.ts",
+          "line": 25,
+          "column": 63
+        },
+        {
+          "title": "RTS233 only-table zero-row headerless root recovers modifier navigation without graph writes",
+          "ok": true,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 30000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "",
+              "projectName": "",
+              "results": [],
+              "status": "skipped"
+            }
+          ],
+          "id": "4a2de7a146d311f1879f-05aad5cdc36143c6fc99",
+          "file": "rich-block-table-views.spec.ts",
+          "line": 25,
+          "column": 63
+        },
+        {
+          "title": "RTS201 stable saved sort moves complete rich rows and keeps both header roles",
+          "ok": true,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 30000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "",
+              "projectName": "",
+              "results": [],
+              "status": "skipped"
+            }
+          ],
+          "id": "4a2de7a146d311f1879f-bf0ffaa23ff35f4ce051",
+          "file": "rich-block-table-views.spec.ts",
+          "line": 31,
+          "column": 1
+        },
+        {
+          "title": "RTS202 sorting includes manually hidden rows and carries their hiding to the new position",
+          "ok": true,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 30000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "",
+              "projectName": "",
+              "results": [],
+              "status": "skipped"
+            }
+          ],
+          "id": "4a2de7a146d311f1879f-d8eb0ebdb2a4ca33d5b1",
+          "file": "rich-block-table-views.spec.ts",
+          "line": 32,
+          "column": 1
+        },
+        {
+          "title": "RTS203 already sorted action leaves selection, document and graph revision unchanged",
+          "ok": true,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 30000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "",
+              "projectName": "",
+              "results": [],
+              "status": "skipped"
+            }
+          ],
+          "id": "4a2de7a146d311f1879f-37c2863b688823d60d46",
+          "file": "rich-block-table-views.spec.ts",
+          "line": 33,
+          "column": 1
+        },
+        {
+          "title": "RTS204 text sort ignores rich marks and keeps empty keys last in either direction",
+          "ok": true,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 30000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "",
+              "projectName": "",
+              "results": [],
+              "status": "skipped"
+            }
+          ],
+          "id": "4a2de7a146d311f1879f-b3cf5d9bdbc9eb2279d5",
+          "file": "rich-block-table-views.spec.ts",
+          "line": 34,
+          "column": 1
+        },
+        {
+          "title": "RTS205 invalid typed sorting reports the exact cell and cannot partially reorder",
+          "ok": true,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 30000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "",
+              "projectName": "",
+              "results": [],
+              "status": "skipped"
+            }
+          ],
+          "id": "4a2de7a146d311f1879f-c352800266d8ddb32e39",
+          "file": "rich-block-table-views.spec.ts",
+          "line": 35,
+          "column": 1
+        },
+        {
+          "title": "RTS206 invalid filter operands keep the last applied view correctable",
+          "ok": true,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 30000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "",
+              "projectName": "",
+              "results": [],
+              "status": "skipped"
+            }
+          ],
+          "id": "4a2de7a146d311f1879f-5cfe2c1f85838cc3c2f8",
+          "file": "rich-block-table-views.spec.ts",
+          "line": 36,
+          "column": 1
+        },
+        {
+          "title": "RTS207 local Undo keeps prior typing and reverses only the sort",
+          "ok": true,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 30000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "",
+              "projectName": "",
+              "results": [],
+              "status": "skipped"
+            }
+          ],
+          "id": "4a2de7a146d311f1879f-15f7e00206cf2ec41c0f",
+          "file": "rich-block-table-views.spec.ts",
+          "line": 37,
+          "column": 38
+        },
+        {
+          "title": "RTS207 saved Undo keeps prior typing and reverses only the sort",
+          "ok": true,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 30000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "",
+              "projectName": "",
+              "results": [],
+              "status": "skipped"
+            }
+          ],
+          "id": "4a2de7a146d311f1879f-dad230064b9ab25b5eed",
+          "file": "rich-block-table-views.spec.ts",
+          "line": 37,
+          "column": 38
+        },
+        {
+          "title": "RTS208 a stale sort retains its full draft and never overwrites foreign content",
+          "ok": true,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 30000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "",
+              "projectName": "",
+              "results": [],
+              "status": "skipped"
+            }
+          ],
+          "id": "4a2de7a146d311f1879f-411d610db7ca9a04fa6d",
+          "file": "rich-block-table-views.spec.ts",
+          "line": 40,
+          "column": 1
+        },
+        {
+          "title": "RTS209 sorting keeps graph UUIDs, parents, page membership and reference sets",
+          "ok": true,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 30000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "",
+              "projectName": "",
+              "results": [],
+              "status": "skipped"
+            }
+          ],
+          "id": "4a2de7a146d311f1879f-254abeb97be125f12080",
+          "file": "rich-block-table-views.spec.ts",
+          "line": 43,
+          "column": 1
+        },
+        {
+          "title": "RTS210 filters apply to rich data rows locally with accurate counts",
+          "ok": true,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 30000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "",
+              "projectName": "",
+              "results": [],
+              "status": "skipped"
+            }
+          ],
+          "id": "4a2de7a146d311f1879f-4a3f67ef693b932f1ca4",
+          "file": "rich-block-table-views.spec.ts",
+          "line": 44,
+          "column": 1
+        },
+        {
+          "title": "RTS211 zero matches exposes clear filters outside the hidden table data",
+          "ok": true,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 30000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "",
+              "projectName": "",
+              "results": [],
+              "status": "skipped"
+            }
+          ],
+          "id": "4a2de7a146d311f1879f-1cbaff7770f20eba9c62",
+          "file": "rich-block-table-views.spec.ts",
+          "line": 45,
+          "column": 1
+        },
+        {
+          "title": "RTS212 excessive conditions and oversized input are rejected without changing the view",
+          "ok": true,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 30000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "",
+              "projectName": "",
+              "results": [],
+              "status": "skipped"
+            }
+          ],
+          "id": "4a2de7a146d311f1879f-a7578708de46e5297e6c",
+          "file": "rich-block-table-views.spec.ts",
+          "line": 46,
+          "column": 1
+        },
+        {
+          "title": "RTS213 row and column restore retain the other hidden settings and filters",
+          "ok": true,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 30000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "",
+              "projectName": "",
+              "results": [],
+              "status": "skipped"
+            }
+          ],
+          "id": "4a2de7a146d311f1879f-ae0ec93eb400f82b0153",
+          "file": "rich-block-table-views.spec.ts",
+          "line": 47,
+          "column": 1
+        },
+        {
+          "title": "RTS214 header bands and the final visible column have explicit unavailable reasons",
+          "ok": true,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 30000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "",
+              "projectName": "",
+              "results": [],
+              "status": "skipped"
+            }
+          ],
+          "id": "4a2de7a146d311f1879f-45bd46e4589895de8ec5",
+          "file": "rich-block-table-views.spec.ts",
+          "line": 48,
+          "column": 1
+        },
+        {
+          "title": "RTS215 Show all retains pins while reset view removes them without data loss",
+          "ok": true,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 30000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "",
+              "projectName": "",
+              "results": [],
+              "status": "skipped"
+            }
+          ],
+          "id": "4a2de7a146d311f1879f-d2601fddbf0caf5a9646",
+          "file": "rich-block-table-views.spec.ts",
+          "line": 49,
+          "column": 1
+        },
+        {
+          "title": "RTS216 accepted local preferences survive browser reload and remain table scoped",
+          "ok": true,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 30000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "",
+              "projectName": "",
+              "results": [],
+              "status": "skipped"
+            }
+          ],
+          "id": "4a2de7a146d311f1879f-212726469c04e178e90e",
+          "file": "rich-block-table-views.spec.ts",
+          "line": 50,
+          "column": 1
+        },
+        {
+          "title": "RTS217 local sort and saved Undo remap hidden rows without storing a second document",
+          "ok": true,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 30000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "",
+              "projectName": "",
+              "results": [],
+              "status": "skipped"
+            }
+          ],
+          "id": "4a2de7a146d311f1879f-ad0b3f65634a069c863a",
+          "file": "rich-block-table-views.spec.ts",
+          "line": 51,
+          "column": 1
+        },
+        {
+          "title": "RTS218 foreign table replacement resets stale hiding and reveals full data",
+          "ok": true,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 30000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "",
+              "projectName": "",
+              "results": [],
+              "status": "skipped"
+            }
+          ],
+          "id": "4a2de7a146d311f1879f-d5d9c3efc9f567132f80",
+          "file": "rich-block-table-views.spec.ts",
+          "line": 52,
+          "column": 1
+        },
+        {
+          "title": "RTS219 storage corruption and quota errors retain usable memory-only view controls",
+          "ok": true,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 30000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "",
+              "projectName": "",
+              "results": [],
+              "status": "skipped"
+            }
+          ],
+          "id": "4a2de7a146d311f1879f-ab5917df56e94a94bb68",
+          "file": "rich-block-table-views.spec.ts",
+          "line": 53,
+          "column": 1
+        },
+        {
+          "title": "RTS220 composition keeps an edited newly nonmatching row visible until leaving it",
+          "ok": true,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 30000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "",
+              "projectName": "",
+              "results": [],
+              "status": "skipped"
+            }
+          ],
+          "id": "4a2de7a146d311f1879f-7ccd9a33131cfd94a6c4",
+          "file": "rich-block-table-views.spec.ts",
+          "line": 54,
+          "column": 1
+        },
+        {
+          "title": "RTS221 hidden-gap range paste cannot change hidden cell content",
+          "ok": true,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 30000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "",
+              "projectName": "",
+              "results": [],
+              "status": "skipped"
+            }
+          ],
+          "id": "4a2de7a146d311f1879f-a84149cb2e2f3ec795c3",
+          "file": "rich-block-table-views.spec.ts",
+          "line": 55,
+          "column": 1
+        },
+        {
+          "title": "RTS222 hidden rows block destructive table actions while width changes retain complete columns",
+          "ok": true,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 30000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "",
+              "projectName": "",
+              "results": [],
+              "status": "skipped"
+            }
+          ],
+          "id": "4a2de7a146d311f1879f-8c2611959906cef6e487",
+          "file": "rich-block-table-views.spec.ts",
+          "line": 56,
+          "column": 1
+        },
+        {
+          "title": "RTS223 explicitly hiding the caret row transfers focus without a save or discarded draft",
+          "ok": true,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 30000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "",
+              "projectName": "",
+              "results": [],
+              "status": "skipped"
+            }
+          ],
+          "id": "4a2de7a146d311f1879f-73b926658927481e41b8",
+          "file": "rich-block-table-views.spec.ts",
+          "line": 57,
+          "column": 1
+        },
+        {
+          "title": "RTS222 a personal view change cancels an unfinished width preview without committing it",
+          "ok": true,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 30000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "",
+              "projectName": "",
+              "results": [],
+              "status": "skipped"
+            }
+          ],
+          "id": "4a2de7a146d311f1879f-a07248363a4a76f5bc8b",
+          "file": "rich-block-table-views.spec.ts",
+          "line": 58,
+          "column": 1
+        },
+        {
+          "title": "RTS224 pin axes keep one semantic matrix corner while both table scroll axes move",
+          "ok": true,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 30000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "",
+              "projectName": "",
+              "results": [],
+              "status": "skipped"
+            }
+          ],
+          "id": "4a2de7a146d311f1879f-6616e4d62fe676c178d6",
+          "file": "rich-block-table-views.spec.ts",
+          "line": 59,
+          "column": 1
+        },
+        {
+          "title": "RTS225 absent header semantics make matching pin controls unavailable with explanations",
+          "ok": true,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 30000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "",
+              "projectName": "",
+              "results": [],
+              "status": "skipped"
+            }
+          ],
+          "id": "4a2de7a146d311f1879f-86f51518c94b001520b2",
+          "file": "rich-block-table-views.spec.ts",
+          "line": 60,
+          "column": 1
+        },
+        {
+          "title": "RTS224 pinned header stays above isolated data rows after scrolling",
+          "ok": true,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 30000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "",
+              "projectName": "",
+              "results": [],
+              "status": "skipped"
+            }
+          ],
+          "id": "4a2de7a146d311f1879f-5424108d4aba45c5c766",
+          "file": "rich-block-table-views.spec.ts",
+          "line": 61,
+          "column": 1
+        },
+        {
+          "title": "RTS226 pinning suspends in a pane too short for a header and data row and resumes without data changes",
+          "ok": true,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 30000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "",
+              "projectName": "",
+              "results": [],
+              "status": "skipped"
+            }
+          ],
+          "id": "4a2de7a146d311f1879f-09e988adbd61cd81c885",
+          "file": "rich-block-table-views.spec.ts",
+          "line": 62,
+          "column": 1
+        },
+        {
+          "title": "RTS226 hidden resized pinned reader/editor geometry and keyboard focus at supported viewport and zoom",
+          "ok": true,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 30000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "",
+              "projectName": "",
+              "results": [],
+              "status": "skipped"
+            }
+          ],
+          "id": "4a2de7a146d311f1879f-f5b1b8f29f141eb22b8f",
+          "file": "rich-block-table-views.spec.ts",
+          "line": 63,
+          "column": 1
+        },
+        {
+          "title": "RTS227 unsupported saved geometry and opaque content keep stage2 actions unavailable",
+          "ok": true,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 30000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "",
+              "projectName": "",
+              "results": [],
+              "status": "skipped"
+            }
+          ],
+          "id": "4a2de7a146d311f1879f-dd405871815b447b1997",
+          "file": "rich-block-table-views.spec.ts",
+          "line": 72,
+          "column": 1
+        },
+        {
+          "title": "RTS228 view-only operations keep an empty table and its graph revision on settlement",
+          "ok": true,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 30000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "",
+              "projectName": "",
+              "results": [],
+              "status": "skipped"
+            }
+          ],
+          "id": "4a2de7a146d311f1879f-c37d2a2c01078ae438ff",
+          "file": "rich-block-table-views.spec.ts",
+          "line": 73,
+          "column": 1
+        },
+        {
+          "title": "RTS229 keyboard controls announce active counts and Escape closes the inner filter first",
+          "ok": true,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 30000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "",
+              "projectName": "",
+              "results": [],
+              "status": "skipped"
+            }
+          ],
+          "id": "4a2de7a146d311f1879f-695116e13c08b895e95c",
+          "file": "rich-block-table-views.spec.ts",
+          "line": 74,
+          "column": 1
+        },
+        {
+          "title": "RTS230 full rich copy includes hidden canonical rows and columns with no personal metadata",
+          "ok": true,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 30000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "",
+              "projectName": "",
+              "results": [],
+              "status": "skipped"
+            }
+          ],
+          "id": "4a2de7a146d311f1879f-3fd8ca163a7a19315219",
+          "file": "rich-block-table-views.spec.ts",
+          "line": 75,
+          "column": 1
+        },
+        {
+          "title": "RTS231 visible table copy explicitly compresses physical gaps to a rich rectangle",
+          "ok": true,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 30000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "",
+              "projectName": "",
+              "results": [],
+              "status": "skipped"
+            }
+          ],
+          "id": "4a2de7a146d311f1879f-d2769c903f04f9624eab",
+          "file": "rich-block-table-views.spec.ts",
+          "line": 76,
+          "column": 1
+        },
+        {
+          "title": "RTS232 zero-result visible copy reports a reason before publishing clipboard data",
+          "ok": true,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 30000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "",
+              "projectName": "",
+              "results": [],
+              "status": "skipped"
+            }
+          ],
+          "id": "4a2de7a146d311f1879f-d07a1d14e103a856a63a",
+          "file": "rich-block-table-views.spec.ts",
+          "line": 77,
+          "column": 1
+        },
+        {
+          "title": "RTS233 visible-cell Tab skips omitted rows and exits without appending hidden data",
+          "ok": true,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 30000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "",
+              "projectName": "",
+              "results": [],
+              "status": "skipped"
+            }
+          ],
+          "id": "4a2de7a146d311f1879f-a39feb14c3cb61f8fd9c",
+          "file": "rich-block-table-views.spec.ts",
+          "line": 78,
+          "column": 1
+        },
+        {
+          "title": "RTS229 journal keyboard personal views remain usable at 360/1280 and zoom 0.5/1/2",
+          "ok": true,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 30000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "",
+              "projectName": "",
+              "results": [],
+              "status": "skipped"
+            }
+          ],
+          "id": "4a2de7a146d311f1879f-a3652c9dee15b8900697",
+          "file": "rich-block-table-views.spec.ts",
+          "line": 80,
+          "column": 51
+        },
+        {
+          "title": "RTS229 event keyboard personal views remain usable at 360/1280 and zoom 0.5/1/2",
+          "ok": true,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 30000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "",
+              "projectName": "",
+              "results": [],
+              "status": "skipped"
+            }
+          ],
+          "id": "4a2de7a146d311f1879f-f76608df3cedc62f54a5",
+          "file": "rich-block-table-views.spec.ts",
+          "line": 80,
+          "column": 51
+        },
+        {
+          "title": "performance fixed 100x20 view actions and pinned scroll budgets",
+          "ok": true,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 30000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "",
+              "projectName": "",
+              "results": [],
+              "status": "skipped"
+            }
+          ],
+          "id": "4a2de7a146d311f1879f-58af4b0ce7168971b3d6",
+          "file": "rich-block-table-views.spec.ts",
+          "line": 101,
+          "column": 1
+        },
+        {
+          "title": "performance fixed 100x50 stable row sort click to local paint budget",
+          "ok": true,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 30000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "",
+              "projectName": "",
+              "results": [],
+              "status": "skipped"
+            }
+          ],
+          "id": "4a2de7a146d311f1879f-6547ac8d653fcb3fbdab",
+          "file": "rich-block-table-views.spec.ts",
+          "line": 115,
+          "column": 1
+        },
+        {
+          "title": "RTS216 restored applied predicates are inspectable and unrelated view actions preserve a draft filter",
+          "ok": true,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 30000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "",
+              "projectName": "",
+              "results": [],
+              "status": "skipped"
+            }
+          ],
+          "id": "4a2de7a146d311f1879f-d2703c83b61605ded109",
+          "file": "rich-block-table-views.spec.ts",
+          "line": 121,
+          "column": 1
+        },
+        {
+          "title": "RTS217 local column-move Undo and Redo keep later hidden/filter settings on that column",
+          "ok": true,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 30000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "",
+              "projectName": "",
+              "results": [],
+              "status": "skipped"
+            }
+          ],
+          "id": "4a2de7a146d311f1879f-8be458bae483e598db88",
+          "file": "rich-block-table-views.spec.ts",
+          "line": 127,
+          "column": 1
+        },
+        {
+          "title": "RTS210 text number and date AND filters retain only independently expected rich rows",
+          "ok": true,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 30000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "",
+              "projectName": "",
+              "results": [],
+              "status": "skipped"
+            }
+          ],
+          "id": "4a2de7a146d311f1879f-f7fa7b2e16771faa0b27",
+          "file": "rich-block-table-views.spec.ts",
+          "line": 135,
+          "column": 1
+        },
+        {
+          "title": "RTS217 top history reveals protected or final-visible columns without renderer errors",
+          "ok": true,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 30000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "",
+              "projectName": "",
+              "results": [],
+              "status": "skipped"
+            }
+          ],
+          "id": "4a2de7a146d311f1879f-7cbe287a4a8e08678050",
+          "file": "rich-block-table-views.spec.ts",
+          "line": 140,
+          "column": 58
+        },
+        {
+          "title": "RTS217 left history reveals protected or final-visible columns without renderer errors",
+          "ok": true,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 30000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "",
+              "projectName": "",
+              "results": [],
+              "status": "skipped"
+            }
+          ],
+          "id": "4a2de7a146d311f1879f-442f3d8e0b2e7a5ca2af",
+          "file": "rich-block-table-views.spec.ts",
+          "line": 140,
+          "column": 58
+        },
+        {
+          "title": "RTS217 last-visible history reveals protected or final-visible columns without renderer errors",
+          "ok": true,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 30000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "",
+              "projectName": "",
+              "results": [],
+              "status": "skipped"
+            }
+          ],
+          "id": "4a2de7a146d311f1879f-e5fcb81c0dd5e5582fab",
+          "file": "rich-block-table-views.spec.ts",
+          "line": 140,
+          "column": 58
+        },
+        {
+          "title": "RTS217 saved top Undo preserves valid personal choices",
+          "ok": true,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 30000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "",
+              "projectName": "",
+              "results": [],
+              "status": "skipped"
+            }
+          ],
+          "id": "4a2de7a146d311f1879f-4fcae26839f19dfbaf2a",
+          "file": "rich-block-table-views.spec.ts",
+          "line": 149,
+          "column": 58
+        },
+        {
+          "title": "RTS217 saved left Undo preserves valid personal choices",
+          "ok": true,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 30000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "",
+              "projectName": "",
+              "results": [],
+              "status": "skipped"
+            }
+          ],
+          "id": "4a2de7a146d311f1879f-8ed638174b616928bfbb",
+          "file": "rich-block-table-views.spec.ts",
+          "line": 149,
+          "column": 58
+        },
+        {
+          "title": "RTS217 saved last-visible Undo preserves valid personal choices",
+          "ok": true,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 30000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "",
+              "projectName": "",
+              "results": [],
+              "status": "skipped"
+            }
+          ],
+          "id": "4a2de7a146d311f1879f-7d8856aa4bfd5de8be6f",
+          "file": "rich-block-table-views.spec.ts",
+          "line": 149,
+          "column": 58
+        },
+        {
+          "title": "RTS217 typing in the default view then saved Undo retains subsequently enabled hiding and pins",
+          "ok": true,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 30000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "",
+              "projectName": "",
+              "results": [],
+              "status": "skipped"
+            }
+          ],
+          "id": "4a2de7a146d311f1879f-40ff9325767ef242d683",
+          "file": "rich-block-table-views.spec.ts",
+          "line": 154,
+          "column": 1
+        },
+        {
+          "title": "RTS229 non-table journal menu closes its frame surface on Escape without replacing the editor",
+          "ok": true,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 30000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "",
+              "projectName": "",
+              "results": [],
+              "status": "skipped"
+            }
+          ],
+          "id": "4a2de7a146d311f1879f-42debf9d5d5c142d0392",
+          "file": "rich-block-table-views.spec.ts",
+          "line": 158,
+          "column": 1
+        }
+      ]
+    },
+    {
+      "title": "rich-block-tables.spec.ts",
+      "file": "rich-block-tables.spec.ts",
+      "column": 0,
+      "line": 0,
+      "specs": [
+        {
+          "title": "RBT11 final-cell Tab explains a reached row limit without saving or changing the draft",
+          "ok": true,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 30000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "",
+              "projectName": "",
+              "results": [],
+              "status": "skipped"
+            }
+          ],
+          "id": "5c073e01528666e61326-e5be375620e00a08e81c",
+          "file": "rich-block-tables.spec.ts",
+          "line": 12,
+          "column": 1
+        },
+        {
+          "title": "RBT05 protected header movement and table boundaries expose reasons while data moves remain available",
+          "ok": true,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 30000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "",
+              "projectName": "",
+              "results": [],
+              "status": "skipped"
+            }
+          ],
+          "id": "5c073e01528666e61326-aa79c19b178cb6797557",
+          "file": "rich-block-tables.spec.ts",
+          "line": 15,
+          "column": 1
+        },
+        {
+          "title": "RBT17 pointer width resize commits once and cancellation leaves the document unchanged",
+          "ok": true,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 30000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "",
+              "projectName": "",
+              "results": [],
+              "status": "skipped"
+            }
+          ],
+          "id": "5c073e01528666e61326-2e2c7312e7a81769d01e",
+          "file": "rich-block-tables.spec.ts",
+          "line": 36,
+          "column": 1
+        },
+        {
+          "title": "RBT25 simple GFM copy reimports as a table with a separator",
+          "ok": true,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 30000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "",
+              "projectName": "",
+              "results": [],
+              "status": "skipped"
+            }
+          ],
+          "id": "5c073e01528666e61326-7f987e9cfedd8d75de5e",
+          "file": "rich-block-tables.spec.ts",
+          "line": 46,
+          "column": 1
+        },
+        {
+          "title": "RBT26 RBT30 RBT31 HTML profile round-trips matrix headings lists typography and column widths",
+          "ok": true,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 30000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "",
+              "projectName": "",
+              "results": [],
+              "status": "skipped"
+            }
+          ],
+          "id": "5c073e01528666e61326-6a9db4858cb20f149581",
+          "file": "rich-block-tables.spec.ts",
+          "line": 50,
+          "column": 1
+        },
+        {
+          "title": "RBT27 unsupported export produces an explicit loss report and keeps the draft",
+          "ok": true,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 30000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "",
+              "projectName": "",
+              "results": [],
+              "status": "skipped"
+            }
+          ],
+          "id": "5c073e01528666e61326-7e2c49f414a6ee3d88ca",
+          "file": "rich-block-tables.spec.ts",
+          "line": 63,
+          "column": 1
+        },
+        {
+          "title": "RBT01 creates a matrix inside the same graph block and saves its dimensions",
+          "ok": true,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 30000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "",
+              "projectName": "",
+              "results": [],
+              "status": "skipped"
+            }
+          ],
+          "id": "5c073e01528666e61326-52ba4124820660741c91",
+          "file": "rich-block-tables.spec.ts",
+          "line": 67,
+          "column": 1
+        },
+        {
+          "title": "RBT09 Tab in an inner list navigates cells rather than indenting the graph or list",
+          "ok": true,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 30000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "",
+              "projectName": "",
+              "results": [],
+              "status": "skipped"
+            }
+          ],
+          "id": "5c073e01528666e61326-1ae0632660d03748361b",
+          "file": "rich-block-tables.spec.ts",
+          "line": 78,
+          "column": 1
+        },
+        {
+          "title": "RBT23 empty one-cell table survives explicit commit and browser reload",
+          "ok": true,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 30000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "",
+              "projectName": "",
+              "results": [],
+              "status": "skipped"
+            }
+          ],
+          "id": "5c073e01528666e61326-9aab1dfc55de7a393d6d",
+          "file": "rich-block-tables.spec.ts",
+          "line": 87,
+          "column": 1
+        },
+        {
+          "title": "RBT13 clipboard TSV grows a table and retains trailing empty cells and rows",
+          "ok": true,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 30000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "",
+              "projectName": "",
+              "results": [],
+              "status": "skipped"
+            }
+          ],
+          "id": "5c073e01528666e61326-cce697761099dffa3b97",
+          "file": "rich-block-tables.spec.ts",
+          "line": 95,
+          "column": 1
+        },
+        {
+          "title": "RBT15 clipboard ragged TSV is rejected before any document or graph change",
+          "ok": true,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 30000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "",
+              "projectName": "",
+              "results": [],
+              "status": "skipped"
+            }
+          ],
+          "id": "5c073e01528666e61326-fdbe204e2191ca969fb3",
+          "file": "rich-block-tables.spec.ts",
+          "line": 105,
+          "column": 1
+        },
+        {
+          "title": "RBT16 clears a selected cell range without deleting table dimensions",
+          "ok": true,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 30000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "",
+              "projectName": "",
+              "results": [],
+              "status": "skipped"
+            }
+          ],
+          "id": "5c073e01528666e61326-5ddab697a9c7bd98e25c",
+          "file": "rich-block-tables.spec.ts",
+          "line": 113,
+          "column": 1
+        },
+        {
+          "title": "RBT29 explicit literal clipboard paste stays in one cell with its markup and tabs",
+          "ok": true,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 30000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "",
+              "projectName": "",
+              "results": [],
+              "status": "skipped"
+            }
+          ],
+          "id": "5c073e01528666e61326-7471ff78b7753af2d146",
+          "file": "rich-block-tables.spec.ts",
+          "line": 123,
+          "column": 1
+        },
+        {
+          "title": "RBT18 matrix header relationships and clicked empty-cell focus survive reading to editing",
+          "ok": true,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 30000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "",
+              "projectName": "",
+              "results": [],
+              "status": "skipped"
+            }
+          ],
+          "id": "5c073e01528666e61326-898716f849a3bea7ac76",
+          "file": "rich-block-tables.spec.ts",
+          "line": 130,
+          "column": 1
+        },
+        {
+          "title": "RBT02 unavailable insertion targets preserve the document and revision",
+          "ok": true,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 30000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "",
+              "projectName": "",
+              "results": [],
+              "status": "skipped"
+            }
+          ],
+          "id": "5c073e01528666e61326-bf290f00e14d2033d575",
+          "file": "rich-block-tables.spec.ts",
+          "line": 142,
+          "column": 1
+        },
+        {
+          "title": "RBT03 lists headings links and marks persist within their own cell",
+          "ok": true,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 30000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "",
+              "projectName": "",
+              "results": [],
+              "status": "skipped"
+            }
+          ],
+          "id": "5c073e01528666e61326-4f0a1e412ae254154c51",
+          "file": "rich-block-tables.spec.ts",
+          "line": 147,
+          "column": 1
+        },
+        {
+          "title": "RBT04 an opaque cell is preserved while its supported neighbor is edited",
+          "ok": true,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 30000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "",
+              "projectName": "",
+              "results": [],
+              "status": "skipped"
+            }
+          ],
+          "id": "5c073e01528666e61326-93997ccc10bf29da3647",
+          "file": "rich-block-tables.spec.ts",
+          "line": 154,
+          "column": 1
+        },
+        {
+          "title": "RBT05 toggles independent top and left header modes without changing cell text",
+          "ok": true,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 30000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "",
+              "projectName": "",
+              "results": [],
+              "status": "skipped"
+            }
+          ],
+          "id": "5c073e01528666e61326-ca7a87b86b9f954749c8",
+          "file": "rich-block-tables.spec.ts",
+          "line": 162,
+          "column": 1
+        },
+        {
+          "title": "RBT06 menu movement retains complete row and column contents",
+          "ok": true,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 30000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "",
+              "projectName": "",
+              "results": [],
+              "status": "skipped"
+            }
+          ],
+          "id": "5c073e01528666e61326-aac45b81fa8ef93c6410",
+          "file": "rich-block-tables.spec.ts",
+          "line": 169,
+          "column": 1
+        },
+        {
+          "title": "RBT07 deleting the final dimension removes just the table and retains surrounding text",
+          "ok": true,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 30000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "",
+              "projectName": "",
+              "results": [],
+              "status": "skipped"
+            }
+          ],
+          "id": "5c073e01528666e61326-3793f0415e5ae5f42c0f",
+          "file": "rich-block-tables.spec.ts",
+          "line": 174,
+          "column": 1
+        },
+        {
+          "title": "RBT08 legacy merged cells remain editable with incompatible structural commands disabled",
+          "ok": true,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 30000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "",
+              "projectName": "",
+              "results": [],
+              "status": "skipped"
+            }
+          ],
+          "id": "5c073e01528666e61326-078efa58027cd04a1e86",
+          "file": "rich-block-tables.spec.ts",
+          "line": 178,
+          "column": 1
+        },
+        {
+          "title": "RBT10 list Enter and ShiftEnter stay within the cell and commit adds no extra item",
+          "ok": true,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 30000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "",
+              "projectName": "",
+              "results": [],
+              "status": "skipped"
+            }
+          ],
+          "id": "5c073e01528666e61326-9af90fcf3a0cf33c4c6e",
+          "file": "rich-block-tables.spec.ts",
+          "line": 183,
+          "column": 1
+        },
+        {
+          "title": "RBT11 table boundary keys and the after-table action have no keyboard trap",
+          "ok": true,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 30000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "",
+              "projectName": "",
+              "results": [],
+              "status": "skipped"
+            }
+          ],
+          "id": "5c073e01528666e61326-1cbd9187cc5257296d30",
+          "file": "rich-block-tables.spec.ts",
+          "line": 188,
+          "column": 1
+        },
+        {
+          "title": "RBT12 composition and Escape keep table data and outer key ownership intact",
+          "ok": true,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 30000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "",
+              "projectName": "",
+              "results": [],
+              "status": "skipped"
+            }
+          ],
+          "id": "5c073e01528666e61326-8d168e07bb81b8f32d86",
+          "file": "rich-block-tables.spec.ts",
+          "line": 193,
+          "column": 1
+        },
+        {
+          "title": "RBT14 a matching rectangular selection receives all pasted cells in order",
+          "ok": true,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 30000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "",
+              "projectName": "",
+              "results": [],
+              "status": "skipped"
+            }
+          ],
+          "id": "5c073e01528666e61326-7108d79c11995d79c35f",
+          "file": "rich-block-tables.spec.ts",
+          "line": 198,
+          "column": 1
+        },
+        {
+          "title": "RBT19 unchanged confirm reopen and confirm do not advance the graph revision",
+          "ok": true,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 30000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "",
+              "projectName": "",
+              "results": [],
+              "status": "skipped"
+            }
+          ],
+          "id": "5c073e01528666e61326-59921f6d34873a27b576",
+          "file": "rich-block-tables.spec.ts",
+          "line": 202,
+          "column": 1
+        },
+        {
+          "title": "RBT21 an unsaved table creation undoes locally without committing the cancelled table",
+          "ok": true,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 30000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "",
+              "projectName": "",
+              "results": [],
+              "status": "skipped"
+            }
+          ],
+          "id": "5c073e01528666e61326-124339682f45ddc0ef45",
+          "file": "rich-block-tables.spec.ts",
+          "line": 206,
+          "column": 1
+        },
+        {
+          "title": "RBT24 deleting the final empty table restores reversible leaf removal",
+          "ok": true,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 30000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "",
+              "projectName": "",
+              "results": [],
+              "status": "skipped"
+            }
+          ],
+          "id": "5c073e01528666e61326-1c25fdd3bde78f21aa40",
+          "file": "rich-block-tables.spec.ts",
+          "line": 211,
+          "column": 1
+        },
+        {
+          "title": "RBT28 explicit plain paste outside tables is literal and explicit TSV mode creates a table",
+          "ok": true,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 30000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "",
+              "projectName": "",
+              "results": [],
+              "status": "skipped"
+            }
+          ],
+          "id": "5c073e01528666e61326-15c3ab92726c366a0794",
+          "file": "rich-block-tables.spec.ts",
+          "line": 214,
+          "column": 1
+        },
+        {
+          "title": "RBT20 stale table save keeps foreign authority and the complete recoverable draft",
+          "ok": true,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 30000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "",
+              "projectName": "",
+              "results": [],
+              "status": "skipped"
+            }
+          ],
+          "id": "5c073e01528666e61326-6a6d8879f114c2cfb17b",
+          "file": "rich-block-tables.spec.ts",
+          "line": 218,
+          "column": 1
+        },
+        {
+          "title": "RBT21 typing table creation saved acknowledgement and shared undo preserve the preceding edit",
+          "ok": true,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 30000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "",
+              "projectName": "",
+              "results": [],
+              "status": "skipped"
+            }
+          ],
+          "id": "5c073e01528666e61326-f5adf4b0cb2b801ac164",
+          "file": "rich-block-tables.spec.ts",
+          "line": 223,
+          "column": 1
+        },
+        {
+          "title": "Typed and erased block is removed on commit",
+          "ok": true,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 30000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "",
+              "projectName": "",
+              "results": [],
+              "status": "skipped"
+            }
+          ],
+          "id": "5c073e01528666e61326-191bd1f3a22543380287",
+          "file": "rich-block-tables.spec.ts",
+          "line": 226,
+          "column": 496
+        },
+        {
+          "title": "Emptying a block with children keeps the block",
+          "ok": true,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 30000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "",
+              "projectName": "",
+              "results": [],
+              "status": "skipped"
+            }
+          ],
+          "id": "5c073e01528666e61326-54eff7c33f827a7a1afd",
+          "file": "rich-block-tables.spec.ts",
+          "line": 226,
+          "column": 496
+        },
+        {
+          "title": "Leaving the block by activating another one also settles it",
+          "ok": true,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 30000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "",
+              "projectName": "",
+              "results": [],
+              "status": "skipped"
+            }
+          ],
+          "id": "5c073e01528666e61326-c9a2642de7fce8b727bd",
+          "file": "rich-block-tables.spec.ts",
+          "line": 226,
+          "column": 496
+        },
+        {
+          "title": "Untouched blocks are not swept",
+          "ok": true,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 30000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "",
+              "projectName": "",
+              "results": [],
+              "status": "skipped"
+            }
+          ],
+          "id": "5c073e01528666e61326-6f2754bff36b6230427a",
+          "file": "rich-block-tables.spec.ts",
+          "line": 226,
+          "column": 496
+        },
+        {
+          "title": "Autosave inside an open editing pass does not remove the block",
+          "ok": true,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 30000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "",
+              "projectName": "",
+              "results": [],
+              "status": "skipped"
+            }
+          ],
+          "id": "5c073e01528666e61326-2663ea48875f92443d72",
+          "file": "rich-block-tables.spec.ts",
+          "line": 226,
+          "column": 496
+        },
+        {
+          "title": "Removed block returns on undo",
+          "ok": true,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 30000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "",
+              "projectName": "",
+              "results": [],
+              "status": "skipped"
+            }
+          ],
+          "id": "5c073e01528666e61326-24deadcb1ebbbfdea337",
+          "file": "rich-block-tables.spec.ts",
+          "line": 226,
+          "column": 496
+        },
+        {
+          "title": "Escape removes an empty childless block",
+          "ok": true,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 30000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "",
+              "projectName": "",
+              "results": [],
+              "status": "skipped"
+            }
+          ],
+          "id": "5c073e01528666e61326-fbc54d0d9bb775fea292",
+          "file": "rich-block-tables.spec.ts",
+          "line": 226,
+          "column": 496
+        },
+        {
+          "title": "Escape keeps an emptied block that still has children",
+          "ok": true,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 30000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "",
+              "projectName": "",
+              "results": [],
+              "status": "skipped"
+            }
+          ],
+          "id": "5c073e01528666e61326-9808ec9bad758d6235e9",
+          "file": "rich-block-tables.spec.ts",
+          "line": 226,
+          "column": 496
+        },
+        {
+          "title": "Escape with the open menu closes only the menu",
+          "ok": true,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 30000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "",
+              "projectName": "",
+              "results": [],
+              "status": "skipped"
+            }
+          ],
+          "id": "5c073e01528666e61326-d2f67f67bdf7d8bc042a",
+          "file": "rich-block-tables.spec.ts",
+          "line": 226,
+          "column": 496
+        },
+        {
+          "title": "Escape leaves a non-empty block intact",
+          "ok": true,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 30000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "",
+              "projectName": "",
+              "results": [],
+              "status": "skipped"
+            }
+          ],
+          "id": "5c073e01528666e61326-93ad47be8709967cbb00",
+          "file": "rich-block-tables.spec.ts",
+          "line": 226,
+          "column": 496
+        },
+        {
+          "title": "Content that cannot be projected is not treated as empty",
+          "ok": true,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 30000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "",
+              "projectName": "",
+              "results": [],
+              "status": "skipped"
+            }
+          ],
+          "id": "5c073e01528666e61326-7bfd95f46fcd3fdaf19b",
+          "file": "rich-block-tables.spec.ts",
+          "line": 241,
+          "column": 136
+        },
+        {
+          "title": "A malformed settle is reported like any rejected save",
+          "ok": true,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 30000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "",
+              "projectName": "",
+              "results": [],
+              "status": "skipped"
+            }
+          ],
+          "id": "5c073e01528666e61326-575076b4451841bbdbf9",
+          "file": "rich-block-tables.spec.ts",
+          "line": 241,
+          "column": 136
+        },
+        {
+          "title": "performance fixed 100x20 mixed table mount input and 20x10 paste budgets",
+          "ok": true,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 30000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "",
+              "projectName": "",
+              "results": [],
+              "status": "skipped"
+            }
+          ],
+          "id": "5c073e01528666e61326-d995c80ea99ff2828093",
+          "file": "rich-block-tables.spec.ts",
+          "line": 247,
+          "column": 1
+        },
+        {
+          "title": "RBT18 accessibility table controls at 360px zoom 0.5",
+          "ok": true,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 30000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "",
+              "projectName": "",
+              "results": [],
+              "status": "skipped"
+            }
+          ],
+          "id": "5c073e01528666e61326-18548bf48cbf5bb29ca5",
+          "file": "rich-block-tables.spec.ts",
+          "line": 260,
+          "column": 58
+        },
+        {
+          "title": "RBT18 accessibility table controls at 360px zoom 1",
+          "ok": true,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 30000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "",
+              "projectName": "",
+              "results": [],
+              "status": "skipped"
+            }
+          ],
+          "id": "5c073e01528666e61326-d27a17578abcba723ccf",
+          "file": "rich-block-tables.spec.ts",
+          "line": 260,
+          "column": 58
+        },
+        {
+          "title": "RBT18 accessibility table controls at 360px zoom 2",
+          "ok": true,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 30000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "",
+              "projectName": "",
+              "results": [],
+              "status": "skipped"
+            }
+          ],
+          "id": "5c073e01528666e61326-2b9511f1cb181dc724d3",
+          "file": "rich-block-tables.spec.ts",
+          "line": 260,
+          "column": 58
+        },
+        {
+          "title": "RBT18 accessibility table controls at 1280px zoom 0.5",
+          "ok": true,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 30000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "",
+              "projectName": "",
+              "results": [],
+              "status": "skipped"
+            }
+          ],
+          "id": "5c073e01528666e61326-2b4011774447b6322e92",
+          "file": "rich-block-tables.spec.ts",
+          "line": 260,
+          "column": 58
+        },
+        {
+          "title": "RBT18 accessibility table controls at 1280px zoom 1",
+          "ok": true,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 30000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "",
+              "projectName": "",
+              "results": [],
+              "status": "skipped"
+            }
+          ],
+          "id": "5c073e01528666e61326-5eef24caa9c8cb6f45b4",
+          "file": "rich-block-tables.spec.ts",
+          "line": 260,
+          "column": 58
+        },
+        {
+          "title": "RBT18 accessibility table controls at 1280px zoom 2",
+          "ok": true,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 30000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "",
+              "projectName": "",
+              "results": [],
+              "status": "skipped"
+            }
+          ],
+          "id": "5c073e01528666e61326-ca9cff842e7166847845",
+          "file": "rich-block-tables.spec.ts",
+          "line": 260,
+          "column": 58
+        },
+        {
+          "title": "RBT15 rejects deeply nested HTML lists and oversized HTML tables before changing the draft",
+          "ok": true,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 30000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "",
+              "projectName": "",
+              "results": [],
+              "status": "skipped"
+            }
+          ],
+          "id": "5c073e01528666e61326-762e92a45fe9302da2fb",
+          "file": "rich-block-tables.spec.ts",
+          "line": 266,
+          "column": 1
+        },
+        {
+          "title": "RBT13 RBT14 RBT15 range copy emits rich HTML plus TSV and mismatched paste is atomic",
+          "ok": true,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 30000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "",
+              "projectName": "",
+              "results": [],
+              "status": "skipped"
+            }
+          ],
+          "id": "5c073e01528666e61326-21854b5a7e6d001078bb",
+          "file": "rich-block-tables.spec.ts",
+          "line": 271,
+          "column": 1
+        },
+        {
+          "title": "RBT12 physical AltArrow inside a table moves the graph block with its complete document",
+          "ok": true,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 30000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "",
+              "projectName": "",
+              "results": [],
+              "status": "skipped"
+            }
+          ],
+          "id": "5c073e01528666e61326-100482c8b94354c1b949",
+          "file": "rich-block-tables.spec.ts",
+          "line": 275,
+          "column": 1
+        },
+        {
+          "title": "RBT21 consecutive local and shared undos do not resurrect cancelled tables",
+          "ok": true,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 30000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "",
+              "projectName": "",
+              "results": [],
+              "status": "skipped"
+            }
+          ],
+          "id": "5c073e01528666e61326-0365b73b7441e157110d",
+          "file": "rich-block-tables.spec.ts",
+          "line": 279,
+          "column": 1
+        },
+        {
+          "title": "RBT17 RBT18 explicit one-column width 50 matches in editor and reader",
+          "ok": true,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 30000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "",
+              "projectName": "",
+              "results": [],
+              "status": "skipped"
+            }
+          ],
+          "id": "5c073e01528666e61326-c3c192913cd8abd4951f",
+          "file": "rich-block-tables.spec.ts",
+          "line": 282,
+          "column": 33
+        },
+        {
+          "title": "RBT17 RBT18 explicit one-column width 180 matches in editor and reader",
+          "ok": true,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 30000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "",
+              "projectName": "",
+              "results": [],
+              "status": "skipped"
+            }
+          ],
+          "id": "5c073e01528666e61326-07469d1e78d05184a30e",
+          "file": "rich-block-tables.spec.ts",
+          "line": 282,
+          "column": 33
+        },
+        {
+          "title": "RBT17 RBT18 explicit one-column width 400 matches in editor and reader",
+          "ok": true,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 30000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "",
+              "projectName": "",
+              "results": [],
+              "status": "skipped"
+            }
+          ],
+          "id": "5c073e01528666e61326-243c2270dbe2792ad073",
+          "file": "rich-block-tables.spec.ts",
+          "line": 282,
+          "column": 33
+        },
+        {
+          "title": "RBT18 accessibility keyboard alone enters the table toolbar and reaches the exit action",
+          "ok": true,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 30000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "",
+              "projectName": "",
+              "results": [],
+              "status": "skipped"
+            }
+          ],
+          "id": "5c073e01528666e61326-f77da8ba111753029b09",
+          "file": "rich-block-tables.spec.ts",
+          "line": 285,
+          "column": 1
+        },
+        {
+          "title": "RBT12 Escape clears a selected range before closing the table toolbar",
+          "ok": true,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 30000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "",
+              "projectName": "",
+              "results": [],
+              "status": "skipped"
+            }
+          ],
+          "id": "5c073e01528666e61326-bad0b96a3b563a2d805d",
+          "file": "rich-block-tables.spec.ts",
+          "line": 288,
+          "column": 1
+        },
+        {
+          "title": "RBT21 native whole-table deletion undoes locally before acknowledgement",
+          "ok": true,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 30000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "",
+              "projectName": "",
+              "results": [],
+              "status": "skipped"
+            }
+          ],
+          "id": "5c073e01528666e61326-09ef891cabadbe193911",
+          "file": "rich-block-tables.spec.ts",
+          "line": 291,
+          "column": 1
+        },
+        {
+          "title": "RBT17 ending the pass during a resize commits the current gesture exactly once",
+          "ok": true,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 30000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "",
+              "projectName": "",
+              "results": [],
+              "status": "skipped"
+            }
+          ],
+          "id": "5c073e01528666e61326-7caeba111197093c51a9",
+          "file": "rich-block-tables.spec.ts",
+          "line": 294,
+          "column": 1
+        },
+        {
+          "title": "RBT17 resizing an explicit column previews visually without changing the authoritative document",
+          "ok": true,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 30000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "",
+              "projectName": "",
+              "results": [],
+              "status": "skipped"
+            }
+          ],
+          "id": "5c073e01528666e61326-acb435bf254788e1e69f",
+          "file": "rich-block-tables.spec.ts",
+          "line": 297,
+          "column": 1
+        },
+        {
+          "title": "RBT03 heading levels one through six format only the active cell paragraph",
+          "ok": true,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 30000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "",
+              "projectName": "",
+              "results": [],
+              "status": "skipped"
+            }
+          ],
+          "id": "5c073e01528666e61326-b0ade8032c2b01b93533",
+          "file": "rich-block-tables.spec.ts",
+          "line": 300,
+          "column": 1
+        },
+        {
+          "title": "RBT19 RBT21 a late acknowledgement keeps the table and does not resurrect undone typing",
+          "ok": true,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 30000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "",
+              "projectName": "",
+              "results": [],
+              "status": "skipped"
+            }
+          ],
+          "id": "5c073e01528666e61326-73bb266d9b81ef63a1e6",
+          "file": "rich-block-tables.spec.ts",
+          "line": 303,
+          "column": 1
+        },
+        {
+          "title": "RBT10 Enter on an empty list item exits the list inside the same cell",
+          "ok": true,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 30000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "",
+              "projectName": "",
+              "results": [],
+              "status": "skipped"
+            }
+          ],
+          "id": "5c073e01528666e61326-50f7403f390493dca932",
+          "file": "rich-block-tables.spec.ts",
+          "line": 307,
+          "column": 1
+        },
+        {
+          "title": "RBT16 pointer range selection spans cells without changing graph state",
+          "ok": true,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 30000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "",
+              "projectName": "",
+              "results": [],
+              "status": "skipped"
+            }
+          ],
+          "id": "5c073e01528666e61326-a8f712fae80c2fb1c848",
+          "file": "rich-block-tables.spec.ts",
+          "line": 310,
+          "column": 1
+        },
+        {
+          "title": "RBT13 RBT15 excel style HTML clipboard retains cells and safe header semantics",
+          "ok": true,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 30000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "",
+              "projectName": "",
+              "results": [],
+              "status": "skipped"
+            }
+          ],
+          "id": "5c073e01528666e61326-8774b00c420bcb463cb4",
+          "file": "rich-block-tables.spec.ts",
+          "line": 313,
+          "column": 40
+        },
+        {
+          "title": "RBT13 RBT15 sheets style HTML clipboard retains cells and safe header semantics",
+          "ok": true,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 30000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "",
+              "projectName": "",
+              "results": [],
+              "status": "skipped"
+            }
+          ],
+          "id": "5c073e01528666e61326-0c0376b97ecfdc457db0",
+          "file": "rich-block-tables.spec.ts",
+          "line": 313,
+          "column": 40
+        },
+        {
+          "title": "RBT12 clearing a range returns the caret into its existing first paragraph",
+          "ok": true,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 30000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "",
+              "projectName": "",
+              "results": [],
+              "status": "skipped"
+            }
+          ],
+          "id": "5c073e01528666e61326-42848ed5b6b0beddd35b",
+          "file": "rich-block-tables.spec.ts",
+          "line": 318,
+          "column": 1
+        },
+        {
+          "title": "RBT18 RBT19 browser journal table controls and save use the shared block owner",
+          "ok": true,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 30000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "",
+              "projectName": "",
+              "results": [],
+              "status": "skipped"
+            }
+          ],
+          "id": "5c073e01528666e61326-d3bf75c5b535805176b2",
+          "file": "rich-block-tables.spec.ts",
+          "line": 321,
+          "column": 42
+        },
+        {
+          "title": "RBT18 RBT19 browser event table controls and save use the shared block owner",
+          "ok": true,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 30000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "",
+              "projectName": "",
+              "results": [],
+              "status": "skipped"
+            }
+          ],
+          "id": "5c073e01528666e61326-3f6e06c4cf2a5d1983dd",
+          "file": "rich-block-tables.spec.ts",
+          "line": 321,
+          "column": 42
+        },
+        {
+          "title": "RBT21 saved paste isolates preceding unsaved typing",
+          "ok": true,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 30000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "",
+              "projectName": "",
+              "results": [],
+              "status": "skipped"
+            }
+          ],
+          "id": "5c073e01528666e61326-e6465c8e1cd23d58504b",
+          "file": "rich-block-tables.spec.ts",
+          "line": 326,
+          "column": 101
+        },
+        {
+          "title": "RBT21 saved tab isolates preceding unsaved typing",
+          "ok": true,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 30000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "",
+              "projectName": "",
+              "results": [],
+              "status": "skipped"
+            }
+          ],
+          "id": "5c073e01528666e61326-a76d7e4a5108560d0949",
+          "file": "rich-block-tables.spec.ts",
+          "line": 326,
+          "column": 101
+        },
+        {
+          "title": "RBT21 saved native-delete isolates preceding unsaved typing",
+          "ok": true,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 30000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "",
+              "projectName": "",
+              "results": [],
+              "status": "skipped"
+            }
+          ],
+          "id": "5c073e01528666e61326-b8179e8e371fd58e6e5a",
+          "file": "rich-block-tables.spec.ts",
+          "line": 326,
+          "column": 101
+        },
+        {
+          "title": "RBT21 saved cut isolates preceding unsaved typing",
+          "ok": true,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 30000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "",
+              "projectName": "",
+              "results": [],
+              "status": "skipped"
+            }
+          ],
+          "id": "5c073e01528666e61326-bb3a19cdd4168f7b1c7a",
+          "file": "rich-block-tables.spec.ts",
+          "line": 326,
+          "column": 101
+        },
+        {
+          "title": "RBT21 saved clear isolates preceding unsaved typing",
+          "ok": true,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 30000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "",
+              "projectName": "",
+              "results": [],
+              "status": "skipped"
+            }
+          ],
+          "id": "5c073e01528666e61326-bfc8ef6b1a7b2d3f47fc",
+          "file": "rich-block-tables.spec.ts",
+          "line": 326,
+          "column": 101
+        },
+        {
+          "title": "RBT21 saved article isolates preceding unsaved typing",
+          "ok": true,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 30000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "",
+              "projectName": "",
+              "results": [],
+              "status": "skipped"
+            }
+          ],
+          "id": "5c073e01528666e61326-e2d09f900db2512204a8",
+          "file": "rich-block-tables.spec.ts",
+          "line": 326,
+          "column": 101
+        },
+        {
+          "title": "RBT21 saved explicit-tsv isolates preceding unsaved typing",
+          "ok": true,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 30000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "",
+              "projectName": "",
+              "results": [],
+              "status": "skipped"
+            }
+          ],
+          "id": "5c073e01528666e61326-14e3ce08dca28ed59a7b",
+          "file": "rich-block-tables.spec.ts",
+          "line": 326,
+          "column": 101
+        },
+        {
+          "title": "RBT21 saved literal isolates preceding unsaved typing",
+          "ok": true,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 30000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "",
+              "projectName": "",
+              "results": [],
+              "status": "skipped"
+            }
+          ],
+          "id": "5c073e01528666e61326-751dfd0b1e1495c9ee41",
+          "file": "rich-block-tables.spec.ts",
+          "line": 326,
+          "column": 101
+        },
+        {
+          "title": "RBT11 RBT21 final-cell Tab in an untouched table saves one row append",
+          "ok": true,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 30000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "",
+              "projectName": "",
+              "results": [],
+              "status": "skipped"
+            }
+          ],
+          "id": "5c073e01528666e61326-885e5fc91b614fe0a5c1",
+          "file": "rich-block-tables.spec.ts",
+          "line": 346,
+          "column": 1
+        },
+        {
+          "title": "RBT15 RBT21 rejected table paste creates no predecessor or extra saved history",
+          "ok": true,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 30000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "",
+              "projectName": "",
+              "results": [],
+              "status": "skipped"
+            }
+          ],
+          "id": "5c073e01528666e61326-80a592cc93dae15e5b69",
+          "file": "rich-block-tables.spec.ts",
+          "line": 349,
+          "column": 1
+        },
+        {
+          "title": "RBT11 RBT19 RBT21 before table exit creates safe text beside a legacy atom and supports local and saved Undo",
+          "ok": true,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 30000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "",
+              "projectName": "",
+              "results": [],
+              "status": "skipped"
+            }
+          ],
+          "id": "5c073e01528666e61326-4ed6a2687836c8b8b950",
+          "file": "rich-block-tables.spec.ts",
+          "line": 352,
+          "column": 43
+        },
+        {
+          "title": "RBT11 RBT19 RBT21 after table exit creates safe text beside a legacy atom and supports local and saved Undo",
+          "ok": true,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 30000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "",
+              "projectName": "",
+              "results": [],
+              "status": "skipped"
+            }
+          ],
+          "id": "5c073e01528666e61326-447ef9e92445eafded02",
+          "file": "rich-block-tables.spec.ts",
+          "line": 352,
+          "column": 43
+        },
+        {
+          "title": "RBT04 RBT08 native editing preserves ragged legacy geometry while neighboring content remains editable",
+          "ok": true,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 30000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "",
+              "projectName": "",
+              "results": [],
+              "status": "skipped"
+            }
+          ],
+          "id": "5c073e01528666e61326-ff4ded936dcdc6df03e5",
+          "file": "rich-block-tables.spec.ts",
+          "line": 360,
+          "column": 2
+        },
+        {
+          "title": "RBT04 RBT08 native editing preserves overlong-rowspan legacy geometry while neighboring content remains editable",
+          "ok": true,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 30000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "",
+              "projectName": "",
+              "results": [],
+              "status": "skipped"
+            }
+          ],
+          "id": "5c073e01528666e61326-f5c118c5479eec567f7e",
+          "file": "rich-block-tables.spec.ts",
+          "line": 360,
+          "column": 2
+        },
+        {
+          "title": "RBT04 RBT08 native editing preserves collision legacy geometry while neighboring content remains editable",
+          "ok": true,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 30000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "",
+              "projectName": "",
+              "results": [],
+              "status": "skipped"
+            }
+          ],
+          "id": "5c073e01528666e61326-cdfaad4cc1b6bb28d338",
+          "file": "rich-block-tables.spec.ts",
+          "line": 360,
+          "column": 2
+        },
+        {
+          "title": "RBT04 RBT08 native editing preserves colwidth-mismatch legacy geometry while neighboring content remains editable",
+          "ok": true,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 30000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "",
+              "projectName": "",
+              "results": [],
+              "status": "skipped"
+            }
+          ],
+          "id": "5c073e01528666e61326-242d0c4159a9ed994ca9",
+          "file": "rich-block-tables.spec.ts",
+          "line": 360,
+          "column": 2
+        },
+        {
+          "title": "RBT04 RBT08 native editing preserves valid-merged legacy geometry while neighboring content remains editable",
+          "ok": true,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 30000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "",
+              "projectName": "",
+              "results": [],
+              "status": "skipped"
+            }
+          ],
+          "id": "5c073e01528666e61326-bcfe354eab0cc1e1f132",
+          "file": "rich-block-tables.spec.ts",
+          "line": 360,
+          "column": 2
+        },
+        {
+          "title": "RBT04 RBT26 heading-first legacy list survives actual profile paste and a neighboring cell edit",
+          "ok": true,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 30000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "",
+              "projectName": "",
+              "results": [],
+              "status": "skipped"
+            }
+          ],
+          "id": "5c073e01528666e61326-1d217bae863aaa50b577",
+          "file": "rich-block-tables.spec.ts",
+          "line": 366,
+          "column": 1
+        }
+      ]
+    },
+    {
+      "title": "rich-editor-section.spec.ts",
+      "file": "rich-editor-section.spec.ts",
+      "column": 0,
+      "line": 0,
+      "specs": [
+        {
+          "title": "RES20-02 a top-level heading splits exactly at the caret and saves both styled fragments",
+          "ok": true,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 30000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "",
+              "projectName": "",
+              "results": [],
+              "status": "skipped"
+            }
+          ],
+          "id": "32074ecff5964c17deeb-fcee89938d614c18e6c0",
+          "file": "rich-editor-section.spec.ts",
+          "line": 22,
+          "column": 1
+        },
+        {
+          "title": "RES20-01 a backwards multirow selection moves into the section body, then saved page Undo restores it",
+          "ok": true,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 30000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "",
+              "projectName": "",
+              "results": [],
+              "status": "skipped"
+            }
+          ],
+          "id": "32074ecff5964c17deeb-16a702250c9b82e9a86c",
+          "file": "rich-editor-section.spec.ts",
+          "line": 37,
+          "column": 1
+        },
+        {
+          "title": "RES20-03 page immediate Undo cancels only creation and keeps earlier pending typing",
+          "ok": true,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 30000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "",
+              "projectName": "",
+              "results": [],
+              "status": "skipped"
+            }
+          ],
+          "id": "32074ecff5964c17deeb-9530a90016d4a75e651a",
+          "file": "rich-editor-section.spec.ts",
+          "line": 64,
+          "column": 39
+        },
+        {
+          "title": "RES20-03 block immediate Undo cancels only creation and keeps earlier pending typing",
+          "ok": true,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 30000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "",
+              "projectName": "",
+              "results": [],
+              "status": "skipped"
+            }
+          ],
+          "id": "32074ecff5964c17deeb-d927fb881053bd6c0548",
+          "file": "rich-editor-section.spec.ts",
+          "line": 64,
+          "column": 39
+        },
+        {
+          "title": "RES20-04 Undo after autosave removes only creation even when earlier typing was pending",
+          "ok": true,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 30000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "",
+              "projectName": "",
+              "results": [],
+              "status": "skipped"
+            }
+          ],
+          "id": "32074ecff5964c17deeb-ff850cc5e990009d147a",
+          "file": "rich-editor-section.spec.ts",
+          "line": 85,
+          "column": 1
+        },
+        {
+          "title": "RES20-05 block-menu Undo shows the restored block after the section has autosaved",
+          "ok": true,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 30000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "",
+              "projectName": "",
+              "results": [],
+              "status": "skipped"
+            }
+          ],
+          "id": "32074ecff5964c17deeb-b770280d1bc71dc228de",
+          "file": "rich-editor-section.spec.ts",
+          "line": 103,
+          "column": 1
+        },
+        {
+          "title": "RES20-06 consecutive local undo removes cancelled sections from future graph history",
+          "ok": true,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 30000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "",
+              "projectName": "",
+              "results": [],
+              "status": "skipped"
+            }
+          ],
+          "id": "32074ecff5964c17deeb-3aed2ffdff8948b30a44",
+          "file": "rich-editor-section.spec.ts",
+          "line": 124,
+          "column": 1
+        },
+        {
+          "title": "RES20-07 Ctrl+Enter persists the same selected section recreated after worker Undo",
+          "ok": true,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 30000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "",
+              "projectName": "",
+              "results": [],
+              "status": "skipped"
+            }
+          ],
+          "id": "32074ecff5964c17deeb-e7804658e27fc114631d",
+          "file": "rich-editor-section.spec.ts",
+          "line": 152,
+          "column": 1
+        },
+        {
+          "title": "RES01-01 insert empty section between paragraphs without graph changes",
+          "ok": true,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 30000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "",
+              "projectName": "",
+              "results": [],
+              "status": "skipped"
+            }
+          ],
+          "id": "32074ecff5964c17deeb-59dc604fd8a30b836fb4",
+          "file": "rich-editor-section.spec.ts",
+          "line": 183,
+          "column": 1
+        },
+        {
+          "title": "RES01-02 section title insertion is disabled with reason",
+          "ok": true,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 30000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "",
+              "projectName": "",
+              "results": [],
+              "status": "skipped"
+            }
+          ],
+          "id": "32074ecff5964c17deeb-c7a3b44af36e897dffb8",
+          "file": "rich-editor-section.spec.ts",
+          "line": 184,
+          "column": 1
+        },
+        {
+          "title": "RES01-03 edit title and body with marks and breaks",
+          "ok": true,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 30000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "",
+              "projectName": "",
+              "results": [],
+              "status": "skipped"
+            }
+          ],
+          "id": "32074ecff5964c17deeb-880d660c32971c16455b",
+          "file": "rich-editor-section.spec.ts",
+          "line": 185,
+          "column": 1
+        },
+        {
+          "title": "RES01-04 legacy opaque and unusual section parts remain readable unchanged",
+          "ok": true,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 30000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "",
+              "projectName": "",
+              "results": [],
+              "status": "skipped"
+            }
+          ],
+          "id": "32074ecff5964c17deeb-b98af193e212a3986f17",
+          "file": "rich-editor-section.spec.ts",
+          "line": 186,
+          "column": 1
+        },
+        {
+          "title": "RES01-04 unsupported table paste inside a section is rejected atomically",
+          "ok": true,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 30000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "",
+              "projectName": "",
+              "results": [],
+              "status": "skipped"
+            }
+          ],
+          "id": "32074ecff5964c17deeb-8f92e9f72e58ca5c79d1",
+          "file": "rich-editor-section.spec.ts",
+          "line": 187,
+          "column": 1
+        },
+        {
+          "title": "RES01-05 disclosure has no graph/save mutation reading",
+          "ok": true,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 30000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "",
+              "projectName": "",
+              "results": [],
+              "status": "skipped"
+            }
+          ],
+          "id": "32074ecff5964c17deeb-0fe49964e78e4aad9163",
+          "file": "rich-editor-section.spec.ts",
+          "line": 188,
+          "column": 41
+        },
+        {
+          "title": "RES01-05 disclosure has no graph/save mutation editing",
+          "ok": true,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 30000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "",
+              "projectName": "",
+              "results": [],
+              "status": "skipped"
+            }
+          ],
+          "id": "32074ecff5964c17deeb-652ab9e3d06c7c598594",
+          "file": "rich-editor-section.spec.ts",
+          "line": 188,
+          "column": 41
+        },
+        {
+          "title": "RES01-05 reading disclosure is named by its own title for assistive technology",
+          "ok": true,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 30000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "",
+              "projectName": "",
+              "results": [],
+              "status": "skipped"
+            }
+          ],
+          "id": "32074ecff5964c17deeb-f0c4dab7e457b816a542",
+          "file": "rich-editor-section.spec.ts",
+          "line": 189,
+          "column": 1
+        },
+        {
+          "title": "RES01-06 saved open true false and absent seed local presentation",
+          "ok": true,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 30000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "",
+              "projectName": "",
+              "results": [],
+              "status": "skipped"
+            }
+          ],
+          "id": "32074ecff5964c17deeb-835765b1055a752e3903",
+          "file": "rich-editor-section.spec.ts",
+          "line": 190,
+          "column": 1
+        },
+        {
+          "title": "RES01-07 unwrap preserves ordered body marked title",
+          "ok": true,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 30000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "",
+              "projectName": "",
+              "results": [],
+              "status": "skipped"
+            }
+          ],
+          "id": "32074ecff5964c17deeb-1d4309e3ff7cea8fca2b",
+          "file": "rich-editor-section.spec.ts",
+          "line": 191,
+          "column": 33
+        },
+        {
+          "title": "RES01-08 unwrap preserves ordered body empty title",
+          "ok": true,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 30000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "",
+              "projectName": "",
+              "results": [],
+              "status": "skipped"
+            }
+          ],
+          "id": "32074ecff5964c17deeb-738c9edffb9bbfb2c01f",
+          "file": "rich-editor-section.spec.ts",
+          "line": 191,
+          "column": 33
+        },
+        {
+          "title": "RES01-09 autosave and reload retain the edited section",
+          "ok": true,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 30000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "",
+              "projectName": "",
+              "results": [],
+              "status": "skipped"
+            }
+          ],
+          "id": "32074ecff5964c17deeb-882b27105ef1163bdfa7",
+          "file": "rich-editor-section.spec.ts",
+          "line": 192,
+          "column": 1
+        },
+        {
+          "title": "RES01-14 title Enter and CtrlEnter save exactly one break",
+          "ok": true,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 30000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "",
+              "projectName": "",
+              "results": [],
+              "status": "skipped"
+            }
+          ],
+          "id": "32074ecff5964c17deeb-e432cec371c185de7e0f",
+          "file": "rich-editor-section.spec.ts",
+          "line": 193,
+          "column": 77
+        },
+        {
+          "title": "RES01-14 title Shift+Enter and CtrlEnter save exactly one break",
+          "ok": true,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 30000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "",
+              "projectName": "",
+              "results": [],
+              "status": "skipped"
+            }
+          ],
+          "id": "32074ecff5964c17deeb-cb952caec2ec142a3073",
+          "file": "rich-editor-section.spec.ts",
+          "line": 193,
+          "column": 77
+        },
+        {
+          "title": "RES01-14 body Enter and CtrlEnter save exactly one break",
+          "ok": true,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 30000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "",
+              "projectName": "",
+              "results": [],
+              "status": "skipped"
+            }
+          ],
+          "id": "32074ecff5964c17deeb-cbf7f3baba55d4336975",
+          "file": "rich-editor-section.spec.ts",
+          "line": 193,
+          "column": 77
+        },
+        {
+          "title": "RES01-14 body Shift+Enter and CtrlEnter save exactly one break",
+          "ok": true,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 30000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "",
+              "projectName": "",
+              "results": [],
+              "status": "skipped"
+            }
+          ],
+          "id": "32074ecff5964c17deeb-dbe8e2e851faf1f18b1e",
+          "file": "rich-editor-section.spec.ts",
+          "line": 193,
+          "column": 77
+        },
+        {
+          "title": "RES01-15 collapse body caret and keyboard reopen retain control focus",
+          "ok": true,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 30000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "",
+              "projectName": "",
+              "results": [],
+              "status": "skipped"
+            }
+          ],
+          "id": "32074ecff5964c17deeb-fb2cfbf367f817efc14a",
+          "file": "rich-editor-section.spec.ts",
+          "line": 194,
+          "column": 1
+        },
+        {
+          "title": "RES01-16 boundary Backspace preserves section and trailing paragraph accepts text",
+          "ok": true,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 30000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "",
+              "projectName": "",
+              "results": [],
+              "status": "skipped"
+            }
+          ],
+          "id": "32074ecff5964c17deeb-2023687afb7289dfd764",
+          "file": "rich-editor-section.spec.ts",
+          "line": 195,
+          "column": 1
+        },
+        {
+          "title": "RES04-01 one selector in the existing top menu has all seven styles",
+          "ok": true,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 30000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "",
+              "projectName": "",
+              "results": [],
+              "status": "skipped"
+            }
+          ],
+          "id": "32074ecff5964c17deeb-4c3ad33760d3f307f145",
+          "file": "rich-editor-section.spec.ts",
+          "line": 196,
+          "column": 1
+        },
+        {
+          "title": "RES04-01 existing heading shortcuts format only the caret title and consume multirow selection",
+          "ok": true,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 30000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "",
+              "projectName": "",
+              "results": [],
+              "status": "skipped"
+            }
+          ],
+          "id": "32074ecff5964c17deeb-3b0515b1690d2a095a17",
+          "file": "rich-editor-section.spec.ts",
+          "line": 197,
+          "column": 1
+        },
+        {
+          "title": "RES04-02 independent titles and new section default ordinary",
+          "ok": true,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 30000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "",
+              "projectName": "",
+              "results": [],
+              "status": "skipped"
+            }
+          ],
+          "id": "32074ecff5964c17deeb-a3055f481adda4a27608",
+          "file": "rich-editor-section.spec.ts",
+          "line": 198,
+          "column": 1
+        },
+        {
+          "title": "RES04-03 style only body row and preserve its marks",
+          "ok": true,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 30000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "",
+              "projectName": "",
+              "results": [],
+              "status": "skipped"
+            }
+          ],
+          "id": "32074ecff5964c17deeb-bafeb00a577b90f30f04",
+          "file": "rich-editor-section.spec.ts",
+          "line": 199,
+          "column": 1
+        },
+        {
+          "title": "RES04-04 selector follows caret without mutation pointer",
+          "ok": true,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 30000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "",
+              "projectName": "",
+              "results": [],
+              "status": "skipped"
+            }
+          ],
+          "id": "32074ecff5964c17deeb-3141861a85f145d99b78",
+          "file": "rich-editor-section.spec.ts",
+          "line": 200,
+          "column": 43
+        },
+        {
+          "title": "RES04-04 selector follows caret without mutation keyboard",
+          "ok": true,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 30000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "",
+              "projectName": "",
+              "results": [],
+              "status": "skipped"
+            }
+          ],
+          "id": "32074ecff5964c17deeb-d72f7e0f206ecfb82b13",
+          "file": "rich-editor-section.spec.ts",
+          "line": 200,
+          "column": 43
+        },
+        {
+          "title": "RES04-05 restore caret after menu formatting title",
+          "ok": true,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 30000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "",
+              "projectName": "",
+              "results": [],
+              "status": "skipped"
+            }
+          ],
+          "id": "32074ecff5964c17deeb-12fb52000ebe1d109a4e",
+          "file": "rich-editor-section.spec.ts",
+          "line": 201,
+          "column": 40
+        },
+        {
+          "title": "RES04-05 restore caret after menu formatting body row",
+          "ok": true,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 30000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "",
+              "projectName": "",
+              "results": [],
+              "status": "skipped"
+            }
+          ],
+          "id": "32074ecff5964c17deeb-541ecd09528366013496",
+          "file": "rich-editor-section.spec.ts",
+          "line": 201,
+          "column": 40
+        },
+        {
+          "title": "RES04-06 multi-row selection disables style without formatting previous target",
+          "ok": true,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 30000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "",
+              "projectName": "",
+              "results": [],
+              "status": "skipped"
+            }
+          ],
+          "id": "32074ecff5964c17deeb-6084188c404fc5dc486e",
+          "file": "rich-editor-section.spec.ts",
+          "line": 202,
+          "column": 1
+        },
+        {
+          "title": "RES04-07 repeated style is no-op and shared undo restores preceding document",
+          "ok": true,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 30000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "",
+              "projectName": "",
+              "results": [],
+              "status": "skipped"
+            }
+          ],
+          "id": "32074ecff5964c17deeb-92c8f0e4d024d5c92e3a",
+          "file": "rich-editor-section.spec.ts",
+          "line": 203,
+          "column": 1
+        },
+        {
+          "title": "RES04-08 reload retains independent title and body heading semantics",
+          "ok": true,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 30000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "",
+              "projectName": "",
+              "results": [],
+              "status": "skipped"
+            }
+          ],
+          "id": "32074ecff5964c17deeb-08b4540f6c9cee337293",
+          "file": "rich-editor-section.spec.ts",
+          "line": 204,
+          "column": 1
+        },
+        {
+          "title": "RES04-09 untouched legacy title is ordinary with no rewrite",
+          "ok": true,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 30000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "",
+              "projectName": "",
+              "results": [],
+              "status": "skipped"
+            }
+          ],
+          "id": "32074ecff5964c17deeb-86e330dd5af99fec3626",
+          "file": "rich-editor-section.spec.ts",
+          "line": 205,
+          "column": 1
+        },
+        {
+          "title": "RES04-10 unwrap H3 title retains level",
+          "ok": true,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 30000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "",
+              "projectName": "",
+              "results": [],
+              "status": "skipped"
+            }
+          ],
+          "id": "32074ecff5964c17deeb-0e6a315d397346edcc54",
+          "file": "rich-editor-section.spec.ts",
+          "line": 206,
+          "column": 1
+        },
+        {
+          "title": "RES01-07 unwrap continues typing in the first retained body text",
+          "ok": true,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 30000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "",
+              "projectName": "",
+              "results": [],
+              "status": "skipped"
+            }
+          ],
+          "id": "32074ecff5964c17deeb-7ae9fb30a55285fcf381",
+          "file": "rich-editor-section.spec.ts",
+          "line": 207,
+          "column": 1
+        },
+        {
+          "title": "RES04-11 delayed acknowledgement keeps original caret",
+          "ok": true,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 30000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "",
+              "projectName": "",
+              "results": [],
+              "status": "skipped"
+            }
+          ],
+          "id": "32074ecff5964c17deeb-aaf66eb7c96228625953",
+          "file": "rich-editor-section.spec.ts",
+          "line": 208,
+          "column": 32
+        },
+        {
+          "title": "RES04-11 delayed acknowledgement keeps newer manual caret",
+          "ok": true,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 30000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "",
+              "projectName": "",
+              "results": [],
+              "status": "skipped"
+            }
+          ],
+          "id": "32074ecff5964c17deeb-81afd312d4a111be52d6",
+          "file": "rich-editor-section.spec.ts",
+          "line": 208,
+          "column": 32
+        },
+        {
+          "title": "RES04-12 narrow wrapping and inline hardBreak keep the logical row target",
+          "ok": true,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 30000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "",
+              "projectName": "",
+              "results": [],
+              "status": "skipped"
+            }
+          ],
+          "id": "32074ecff5964c17deeb-e3a5e297ef94c12e1a3d",
+          "file": "rich-editor-section.spec.ts",
+          "line": 209,
+          "column": 1
+        },
+        {
+          "title": "RES01-12 rejected save retains independently styled draft and explicit Retry saves once",
+          "ok": true,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 30000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "",
+              "projectName": "",
+              "results": [],
+              "status": "skipped"
+            }
+          ],
+          "id": "32074ecff5964c17deeb-4df00bce23a29978d09e",
+          "file": "rich-editor-section.spec.ts",
+          "line": 210,
+          "column": 1
+        },
+        {
+          "title": "RES01-07 dirty unwrap uses editor undo and retains the same editing pass",
+          "ok": true,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 30000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "",
+              "projectName": "",
+              "results": [],
+              "status": "skipped"
+            }
+          ],
+          "id": "32074ecff5964c17deeb-779974ec04ef01c039f5",
+          "file": "rich-editor-section.spec.ts",
+          "line": 211,
+          "column": 1
+        },
+        {
+          "title": "RES01-13 stale save preserves foreign authority and recoverable styled draft",
+          "ok": true,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 30000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "",
+              "projectName": "",
+              "results": [],
+              "status": "skipped"
+            }
+          ],
+          "id": "32074ecff5964c17deeb-b5b13e65d67e8c08543f",
+          "file": "rich-editor-section.spec.ts",
+          "line": 212,
+          "column": 1
+        },
+        {
+          "title": "RES01-17 independent disclosure and block presentation ordinary page",
+          "ok": true,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 30000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "",
+              "projectName": "",
+              "results": [],
+              "status": "skipped"
+            }
+          ],
+          "id": "32074ecff5964c17deeb-b164d72d315e4ba8daaa",
+          "file": "rich-editor-section.spec.ts",
+          "line": 213,
+          "column": 68
+        },
+        {
+          "title": "RES01-17 independent disclosure and block presentation journal day",
+          "ok": true,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 30000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "",
+              "projectName": "",
+              "results": [],
+              "status": "skipped"
+            }
+          ],
+          "id": "32074ecff5964c17deeb-d1dd261228ccef8759bf",
+          "file": "rich-editor-section.spec.ts",
+          "line": 213,
+          "column": 68
+        },
+        {
+          "title": "RES01-17 independent disclosure and block presentation event field",
+          "ok": true,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 30000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "",
+              "projectName": "",
+              "results": [],
+              "status": "skipped"
+            }
+          ],
+          "id": "32074ecff5964c17deeb-5eedfbfda71827b70aa5",
+          "file": "rich-editor-section.spec.ts",
+          "line": 213,
+          "column": 68
+        }
+      ]
+    },
+    {
+      "title": "rich-nested-sections.spec.ts",
+      "file": "rich-nested-sections.spec.ts",
+      "column": 0,
+      "line": 0,
+      "specs": [
+        {
+          "title": "RNS02 depth1 title ordinary Inter all three blanks both ways and native caret",
+          "ok": true,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 30000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "",
+              "projectName": "",
+              "results": [],
+              "status": "skipped"
+            }
+          ],
+          "id": "a20a813064ee0f79416f-8bf9183311d0022a2781",
+          "file": "rich-nested-sections.spec.ts",
+          "line": 6,
+          "column": 138
+        },
+        {
+          "title": "RNS02 depth1 title ordinary serif20 zoom1.25 all three blanks both ways and native caret",
+          "ok": true,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 30000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "",
+              "projectName": "",
+              "results": [],
+              "status": "skipped"
+            }
+          ],
+          "id": "a20a813064ee0f79416f-d4b2d9c66dfc245ea3db",
+          "file": "rich-nested-sections.spec.ts",
+          "line": 6,
+          "column": 138
+        },
+        {
+          "title": "RNS02 depth1 title H2 Inter all three blanks both ways and native caret",
+          "ok": true,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 30000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "",
+              "projectName": "",
+              "results": [],
+              "status": "skipped"
+            }
+          ],
+          "id": "a20a813064ee0f79416f-efe9baa526c7978d6345",
+          "file": "rich-nested-sections.spec.ts",
+          "line": 6,
+          "column": 138
+        },
+        {
+          "title": "RNS02 depth1 title H2 serif20 zoom1.25 all three blanks both ways and native caret",
+          "ok": true,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 30000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "",
+              "projectName": "",
+              "results": [],
+              "status": "skipped"
+            }
+          ],
+          "id": "a20a813064ee0f79416f-360d1f9fd0fdd9473d21",
+          "file": "rich-nested-sections.spec.ts",
+          "line": 6,
+          "column": 138
+        },
+        {
+          "title": "RNS02 depth1 body ordinary Inter all three blanks both ways and native caret",
+          "ok": true,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 30000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "",
+              "projectName": "",
+              "results": [],
+              "status": "skipped"
+            }
+          ],
+          "id": "a20a813064ee0f79416f-b26a35f2e6e32f625018",
+          "file": "rich-nested-sections.spec.ts",
+          "line": 6,
+          "column": 138
+        },
+        {
+          "title": "RNS02 depth1 body ordinary serif20 zoom1.25 all three blanks both ways and native caret",
+          "ok": true,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 30000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "",
+              "projectName": "",
+              "results": [],
+              "status": "skipped"
+            }
+          ],
+          "id": "a20a813064ee0f79416f-6445d042ec62adf1f441",
+          "file": "rich-nested-sections.spec.ts",
+          "line": 6,
+          "column": 138
+        },
+        {
+          "title": "RNS02 depth1 body H2 Inter all three blanks both ways and native caret",
+          "ok": true,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 30000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "",
+              "projectName": "",
+              "results": [],
+              "status": "skipped"
+            }
+          ],
+          "id": "a20a813064ee0f79416f-32a74e4af5b39fe10554",
+          "file": "rich-nested-sections.spec.ts",
+          "line": 6,
+          "column": 138
+        },
+        {
+          "title": "RNS02 depth1 body H2 serif20 zoom1.25 all three blanks both ways and native caret",
+          "ok": true,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 30000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "",
+              "projectName": "",
+              "results": [],
+              "status": "skipped"
+            }
+          ],
+          "id": "a20a813064ee0f79416f-04f980d5e57a3ad24c4a",
+          "file": "rich-nested-sections.spec.ts",
+          "line": 6,
+          "column": 138
+        },
+        {
+          "title": "RNS02 depth2 title ordinary Inter all three blanks both ways and native caret",
+          "ok": true,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 30000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "",
+              "projectName": "",
+              "results": [],
+              "status": "skipped"
+            }
+          ],
+          "id": "a20a813064ee0f79416f-eb547ee0db206d184373",
+          "file": "rich-nested-sections.spec.ts",
+          "line": 6,
+          "column": 138
+        },
+        {
+          "title": "RNS02 depth2 title ordinary serif20 zoom1.25 all three blanks both ways and native caret",
+          "ok": true,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 30000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "",
+              "projectName": "",
+              "results": [],
+              "status": "skipped"
+            }
+          ],
+          "id": "a20a813064ee0f79416f-950d1f30b80036e4a33f",
+          "file": "rich-nested-sections.spec.ts",
+          "line": 6,
+          "column": 138
+        },
+        {
+          "title": "RNS02 depth2 title H2 Inter all three blanks both ways and native caret",
+          "ok": true,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 30000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "",
+              "projectName": "",
+              "results": [],
+              "status": "skipped"
+            }
+          ],
+          "id": "a20a813064ee0f79416f-8b8d82b50a8452cade77",
+          "file": "rich-nested-sections.spec.ts",
+          "line": 6,
+          "column": 138
+        },
+        {
+          "title": "RNS02 depth2 title H2 serif20 zoom1.25 all three blanks both ways and native caret",
+          "ok": true,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 30000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "",
+              "projectName": "",
+              "results": [],
+              "status": "skipped"
+            }
+          ],
+          "id": "a20a813064ee0f79416f-7835d23e4dcf3d014bad",
+          "file": "rich-nested-sections.spec.ts",
+          "line": 6,
+          "column": 138
+        },
+        {
+          "title": "RNS02 depth2 body ordinary Inter all three blanks both ways and native caret",
+          "ok": true,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 30000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "",
+              "projectName": "",
+              "results": [],
+              "status": "skipped"
+            }
+          ],
+          "id": "a20a813064ee0f79416f-5ff2fc4e0103facbf28e",
+          "file": "rich-nested-sections.spec.ts",
+          "line": 6,
+          "column": 138
+        },
+        {
+          "title": "RNS02 depth2 body ordinary serif20 zoom1.25 all three blanks both ways and native caret",
+          "ok": true,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 30000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "",
+              "projectName": "",
+              "results": [],
+              "status": "skipped"
+            }
+          ],
+          "id": "a20a813064ee0f79416f-962cf2c8e942ef0f3fb5",
+          "file": "rich-nested-sections.spec.ts",
+          "line": 6,
+          "column": 138
+        },
+        {
+          "title": "RNS02 depth2 body H2 Inter all three blanks both ways and native caret",
+          "ok": true,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 30000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "",
+              "projectName": "",
+              "results": [],
+              "status": "skipped"
+            }
+          ],
+          "id": "a20a813064ee0f79416f-c012622eafddc2758a69",
+          "file": "rich-nested-sections.spec.ts",
+          "line": 6,
+          "column": 138
+        },
+        {
+          "title": "RNS02 depth2 body H2 serif20 zoom1.25 all three blanks both ways and native caret",
+          "ok": true,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 30000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "",
+              "projectName": "",
+              "results": [],
+              "status": "skipped"
+            }
+          ],
+          "id": "a20a813064ee0f79416f-9d462d42cc81a30612e7",
+          "file": "rich-nested-sections.spec.ts",
+          "line": 6,
+          "column": 138
+        },
+        {
+          "title": "RNS02 depth3 title ordinary Inter all three blanks both ways and native caret",
+          "ok": true,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 30000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "",
+              "projectName": "",
+              "results": [],
+              "status": "skipped"
+            }
+          ],
+          "id": "a20a813064ee0f79416f-7664f66312b617a898cf",
+          "file": "rich-nested-sections.spec.ts",
+          "line": 6,
+          "column": 138
+        },
+        {
+          "title": "RNS02 depth3 title ordinary serif20 zoom1.25 all three blanks both ways and native caret",
+          "ok": true,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 30000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "",
+              "projectName": "",
+              "results": [],
+              "status": "skipped"
+            }
+          ],
+          "id": "a20a813064ee0f79416f-44b9940f7860930383f9",
+          "file": "rich-nested-sections.spec.ts",
+          "line": 6,
+          "column": 138
+        },
+        {
+          "title": "RNS02 depth3 title H2 Inter all three blanks both ways and native caret",
+          "ok": true,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 30000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "",
+              "projectName": "",
+              "results": [],
+              "status": "skipped"
+            }
+          ],
+          "id": "a20a813064ee0f79416f-2dc0861c1c774fcf1d08",
+          "file": "rich-nested-sections.spec.ts",
+          "line": 6,
+          "column": 138
+        },
+        {
+          "title": "RNS02 depth3 title H2 serif20 zoom1.25 all three blanks both ways and native caret",
+          "ok": true,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 30000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "",
+              "projectName": "",
+              "results": [],
+              "status": "skipped"
+            }
+          ],
+          "id": "a20a813064ee0f79416f-7175690487732c0b77e1",
+          "file": "rich-nested-sections.spec.ts",
+          "line": 6,
+          "column": 138
+        },
+        {
+          "title": "RNS02 depth3 body ordinary Inter all three blanks both ways and native caret",
+          "ok": true,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 30000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "",
+              "projectName": "",
+              "results": [],
+              "status": "skipped"
+            }
+          ],
+          "id": "a20a813064ee0f79416f-20040c6695e8a7761bb6",
+          "file": "rich-nested-sections.spec.ts",
+          "line": 6,
+          "column": 138
+        },
+        {
+          "title": "RNS02 depth3 body ordinary serif20 zoom1.25 all three blanks both ways and native caret",
+          "ok": true,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 30000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "",
+              "projectName": "",
+              "results": [],
+              "status": "skipped"
+            }
+          ],
+          "id": "a20a813064ee0f79416f-a6afc1cb0e477f02182d",
+          "file": "rich-nested-sections.spec.ts",
+          "line": 6,
+          "column": 138
+        },
+        {
+          "title": "RNS02 depth3 body H2 Inter all three blanks both ways and native caret",
+          "ok": true,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 30000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "",
+              "projectName": "",
+              "results": [],
+              "status": "skipped"
+            }
+          ],
+          "id": "a20a813064ee0f79416f-2623238cd6711131f4c5",
+          "file": "rich-nested-sections.spec.ts",
+          "line": 6,
+          "column": 138
+        },
+        {
+          "title": "RNS02 depth3 body H2 serif20 zoom1.25 all three blanks both ways and native caret",
+          "ok": true,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 30000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "",
+              "projectName": "",
+              "results": [],
+              "status": "skipped"
+            }
+          ],
+          "id": "a20a813064ee0f79416f-fd2c2513df5093e6bf3b",
+          "file": "rich-nested-sections.spec.ts",
+          "line": 6,
+          "column": 138
+        },
+        {
+          "title": "RNS02 nested body 1 blank rows",
+          "ok": true,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 30000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "",
+              "projectName": "",
+              "results": [],
+              "status": "skipped"
+            }
+          ],
+          "id": "a20a813064ee0f79416f-23ad777f768bdc722433",
+          "file": "rich-nested-sections.spec.ts",
+          "line": 7,
+          "column": 26
+        },
+        {
+          "title": "RNS02 nested body 4 blank rows",
+          "ok": true,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 30000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "",
+              "projectName": "",
+              "results": [],
+              "status": "skipped"
+            }
+          ],
+          "id": "a20a813064ee0f79416f-ca1f668e3085556c463f",
+          "file": "rich-nested-sections.spec.ts",
+          "line": 7,
+          "column": 26
+        },
+        {
+          "title": "RNS02 nested title leading ordinary default blank rows both ways",
+          "ok": true,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 30000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "",
+              "projectName": "",
+              "results": [],
+              "status": "skipped"
+            }
+          ],
+          "id": "a20a813064ee0f79416f-ee6c41565cef2285c7b8",
+          "file": "rich-nested-sections.spec.ts",
+          "line": 8,
+          "column": 160
+        },
+        {
+          "title": "RNS02 nested title leading ordinary custom blank rows both ways",
+          "ok": true,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 30000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "",
+              "projectName": "",
+              "results": [],
+              "status": "skipped"
+            }
+          ],
+          "id": "a20a813064ee0f79416f-8c503cf880568124ee36",
+          "file": "rich-nested-sections.spec.ts",
+          "line": 8,
+          "column": 160
+        },
+        {
+          "title": "RNS02 nested title leading H2 default blank rows both ways",
+          "ok": true,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 30000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "",
+              "projectName": "",
+              "results": [],
+              "status": "skipped"
+            }
+          ],
+          "id": "a20a813064ee0f79416f-c6fd00f71bd0d0082d03",
+          "file": "rich-nested-sections.spec.ts",
+          "line": 8,
+          "column": 160
+        },
+        {
+          "title": "RNS02 nested title leading H2 custom blank rows both ways",
+          "ok": true,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 30000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "",
+              "projectName": "",
+              "results": [],
+              "status": "skipped"
+            }
+          ],
+          "id": "a20a813064ee0f79416f-6a1fd4e06bb0638aa85d",
+          "file": "rich-nested-sections.spec.ts",
+          "line": 8,
+          "column": 160
+        },
+        {
+          "title": "RNS02 nested title trailing ordinary default blank rows both ways",
+          "ok": true,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 30000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "",
+              "projectName": "",
+              "results": [],
+              "status": "skipped"
+            }
+          ],
+          "id": "a20a813064ee0f79416f-95d9a263328270d55896",
+          "file": "rich-nested-sections.spec.ts",
+          "line": 8,
+          "column": 160
+        },
+        {
+          "title": "RNS02 nested title trailing ordinary custom blank rows both ways",
+          "ok": true,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 30000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "",
+              "projectName": "",
+              "results": [],
+              "status": "skipped"
+            }
+          ],
+          "id": "a20a813064ee0f79416f-5119a30d543d2b795c6a",
+          "file": "rich-nested-sections.spec.ts",
+          "line": 8,
+          "column": 160
+        },
+        {
+          "title": "RNS02 nested title trailing H2 default blank rows both ways",
+          "ok": true,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 30000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "",
+              "projectName": "",
+              "results": [],
+              "status": "skipped"
+            }
+          ],
+          "id": "a20a813064ee0f79416f-3ed821eac097916b177e",
+          "file": "rich-nested-sections.spec.ts",
+          "line": 8,
+          "column": 160
+        },
+        {
+          "title": "RNS02 nested title trailing H2 custom blank rows both ways",
+          "ok": true,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 30000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "",
+              "projectName": "",
+              "results": [],
+              "status": "skipped"
+            }
+          ],
+          "id": "a20a813064ee0f79416f-f3a1a621f6400a84e8c3",
+          "file": "rich-nested-sections.spec.ts",
+          "line": 8,
+          "column": 160
+        },
+        {
+          "title": "RNS02 nested body leading ordinary default blank rows both ways",
+          "ok": true,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 30000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "",
+              "projectName": "",
+              "results": [],
+              "status": "skipped"
+            }
+          ],
+          "id": "a20a813064ee0f79416f-7fc3110ae39779e6c5ec",
+          "file": "rich-nested-sections.spec.ts",
+          "line": 8,
+          "column": 160
+        },
+        {
+          "title": "RNS02 nested body leading ordinary custom blank rows both ways",
+          "ok": true,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 30000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "",
+              "projectName": "",
+              "results": [],
+              "status": "skipped"
+            }
+          ],
+          "id": "a20a813064ee0f79416f-5cd271be03e77ab59213",
+          "file": "rich-nested-sections.spec.ts",
+          "line": 8,
+          "column": 160
+        },
+        {
+          "title": "RNS02 nested body leading H2 default blank rows both ways",
+          "ok": true,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 30000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "",
+              "projectName": "",
+              "results": [],
+              "status": "skipped"
+            }
+          ],
+          "id": "a20a813064ee0f79416f-b7040956b0edc3ce5839",
+          "file": "rich-nested-sections.spec.ts",
+          "line": 8,
+          "column": 160
+        },
+        {
+          "title": "RNS02 nested body leading H2 custom blank rows both ways",
+          "ok": true,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 30000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "",
+              "projectName": "",
+              "results": [],
+              "status": "skipped"
+            }
+          ],
+          "id": "a20a813064ee0f79416f-a62b89b751334cf04ea4",
+          "file": "rich-nested-sections.spec.ts",
+          "line": 8,
+          "column": 160
+        },
+        {
+          "title": "RNS02 nested body trailing ordinary default blank rows both ways",
+          "ok": true,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 30000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "",
+              "projectName": "",
+              "results": [],
+              "status": "skipped"
+            }
+          ],
+          "id": "a20a813064ee0f79416f-a518ce00296c99fedf00",
+          "file": "rich-nested-sections.spec.ts",
+          "line": 8,
+          "column": 160
+        },
+        {
+          "title": "RNS02 nested body trailing ordinary custom blank rows both ways",
+          "ok": true,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 30000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "",
+              "projectName": "",
+              "results": [],
+              "status": "skipped"
+            }
+          ],
+          "id": "a20a813064ee0f79416f-36b9ea549d0a29e63833",
+          "file": "rich-nested-sections.spec.ts",
+          "line": 8,
+          "column": 160
+        },
+        {
+          "title": "RNS02 nested body trailing H2 default blank rows both ways",
+          "ok": true,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 30000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "",
+              "projectName": "",
+              "results": [],
+              "status": "skipped"
+            }
+          ],
+          "id": "a20a813064ee0f79416f-4cd7a4ff61eddeb88ff2",
+          "file": "rich-nested-sections.spec.ts",
+          "line": 8,
+          "column": 160
+        },
+        {
+          "title": "RNS02 nested body trailing H2 custom blank rows both ways",
+          "ok": true,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 30000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "",
+              "projectName": "",
+              "results": [],
+              "status": "skipped"
+            }
+          ],
+          "id": "a20a813064ee0f79416f-7a6b672db23c65f24a78",
+          "file": "rich-nested-sections.spec.ts",
+          "line": 8,
+          "column": 160
+        },
+        {
+          "title": "RNS03 nested title insertion on reached blank saves reloads and undoes",
+          "ok": true,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 30000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "",
+              "projectName": "",
+              "results": [],
+              "status": "skipped"
+            }
+          ],
+          "id": "a20a813064ee0f79416f-8cbcc828946a37080550",
+          "file": "rich-nested-sections.spec.ts",
+          "line": 9,
+          "column": 44
+        },
+        {
+          "title": "RNS03 nested body insertion on reached blank saves reloads and undoes",
+          "ok": true,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 30000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "",
+              "projectName": "",
+              "results": [],
+              "status": "skipped"
+            }
+          ],
+          "id": "a20a813064ee0f79416f-d55e89cbed93a1bb3bd1",
+          "file": "rich-nested-sections.spec.ts",
+          "line": 9,
+          "column": 44
+        },
+        {
+          "title": "RNS04 nested and parent disclosure preserve graph and relocate hidden caret; formatting remains independent",
+          "ok": true,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 30000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "",
+              "projectName": "",
+              "results": [],
+              "status": "skipped"
+            }
+          ],
+          "id": "a20a813064ee0f79416f-e21885359c360b615e6c",
+          "file": "rich-nested-sections.spec.ts",
+          "line": 10,
+          "column": 1
+        }
+      ]
+    },
+    {
+      "title": "rich-section-insertion.spec.ts",
+      "file": "rich-section-insertion.spec.ts",
+      "column": 0,
+      "line": 0,
+      "specs": [
+        {
+          "title": "RES20-01 wraps a live backwards range in a heading inside a third-level section body",
+          "ok": true,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 30000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "",
+              "projectName": "",
+              "results": [],
+              "status": "skipped"
+            }
+          ],
+          "id": "bf9d3c2cab4b23531d27-54fdd66ebe88c9c34ffc",
+          "file": "rich-section-insertion.spec.ts",
+          "line": 3,
+          "column": 1
+        },
+        {
+          "title": "RES19-01 RES19-02 interior paragraph saves exact fragments and new section",
+          "ok": true,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 30000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "",
+              "projectName": "",
+              "results": [],
+              "status": "skipped"
+            }
+          ],
+          "id": "bf9d3c2cab4b23531d27-c7ecf6cefeb9c3cb94af",
+          "file": "rich-section-insertion.spec.ts",
+          "line": 18,
+          "column": 33
+        },
+        {
+          "title": "RES19-01 RES19-02 start saves exact fragments and new section",
+          "ok": true,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 30000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "",
+              "projectName": "",
+              "results": [],
+              "status": "skipped"
+            }
+          ],
+          "id": "bf9d3c2cab4b23531d27-8e051b531a474bf45390",
+          "file": "rich-section-insertion.spec.ts",
+          "line": 18,
+          "column": 33
+        },
+        {
+          "title": "RES19-01 RES19-02 end styled heading saves exact fragments and new section",
+          "ok": true,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 30000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "",
+              "projectName": "",
+              "results": [],
+              "status": "skipped"
+            }
+          ],
+          "id": "bf9d3c2cab4b23531d27-33231f35010c0ba949cf",
+          "file": "rich-section-insertion.spec.ts",
+          "line": 18,
+          "column": 33
+        },
+        {
+          "title": "RES19-01 RES19-02 empty styled heading saves exact fragments and new section",
+          "ok": true,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 30000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "",
+              "projectName": "",
+              "results": [],
+              "status": "skipped"
+            }
+          ],
+          "id": "bf9d3c2cab4b23531d27-5e29debbaaf7e1cc0160",
+          "file": "rich-section-insertion.spec.ts",
+          "line": 18,
+          "column": 33
+        },
+        {
+          "title": "RES19-01 RES19-02 middle of styled heading at depth3 saves exact fragments and new section",
+          "ok": true,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 30000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "",
+              "projectName": "",
+              "results": [],
+              "status": "skipped"
+            }
+          ],
+          "id": "bf9d3c2cab4b23531d27-4723dfbaf27fccdfe004",
+          "file": "rich-section-insertion.spec.ts",
+          "line": 18,
+          "column": 33
+        },
+        {
+          "title": "RES19-01 RES19-02 between hard breaks saves exact fragments and new section",
+          "ok": true,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 30000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "",
+              "projectName": "",
+              "results": [],
+              "status": "skipped"
+            }
+          ],
+          "id": "bf9d3c2cab4b23531d27-a9262047d0e316208cab",
+          "file": "rich-section-insertion.spec.ts",
+          "line": 18,
+          "column": 33
+        },
+        {
+          "title": "RES19-01 RES19-02 journal body saves exact fragments and new section",
+          "ok": true,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 30000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "",
+              "projectName": "",
+              "results": [],
+              "status": "skipped"
+            }
+          ],
+          "id": "bf9d3c2cab4b23531d27-d27684f5796ae3e00a3d",
+          "file": "rich-section-insertion.spec.ts",
+          "line": 18,
+          "column": 33
+        },
+        {
+          "title": "RES19-01 RES19-02 event field body saves exact fragments and new section",
+          "ok": true,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 30000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "",
+              "projectName": "",
+              "results": [],
+              "status": "skipped"
+            }
+          ],
+          "id": "bf9d3c2cab4b23531d27-4938fadf8d531a9a1ca9",
+          "file": "rich-section-insertion.spec.ts",
+          "line": 18,
+          "column": 33
+        },
+        {
+          "title": "RES19-03 keyboard menu activation focuses independent title and types without source marks",
+          "ok": true,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 30000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "",
+              "projectName": "",
+              "results": [],
+              "status": "skipped"
+            }
+          ],
+          "id": "bf9d3c2cab4b23531d27-0a1788d836b7ba392a93",
+          "file": "rich-section-insertion.spec.ts",
+          "line": 19,
+          "column": 1
+        },
+        {
+          "title": "RES19-05 title and a cross-body range stay unavailable without changes",
+          "ok": true,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 30000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "",
+              "projectName": "",
+              "results": [],
+              "status": "skipped"
+            }
+          ],
+          "id": "bf9d3c2cab4b23531d27-5ec08c7fca57e30d1669",
+          "file": "rich-section-insertion.spec.ts",
+          "line": 20,
+          "column": 1
+        },
+        {
+          "title": "RES19-04 one semantic commit, reload and shared undo preserve block identity and graph descendants",
+          "ok": true,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 30000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "",
+              "projectName": "",
+              "results": [],
+              "status": "skipped"
+            }
+          ],
+          "id": "bf9d3c2cab4b23531d27-c5ff03d2d2f4ef030274",
+          "file": "rich-section-insertion.spec.ts",
+          "line": 21,
+          "column": 1
+        },
+        {
+          "title": "RES19-05 rejected save retains full nested draft and explicit retry saves it",
+          "ok": true,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 30000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "",
+              "projectName": "",
+              "results": [],
+              "status": "skipped"
+            }
+          ],
+          "id": "bf9d3c2cab4b23531d27-764ebff5dd99308d2c1e",
+          "file": "rich-section-insertion.spec.ts",
+          "line": 22,
+          "column": 1
+        },
+        {
+          "title": "RES19-05 stale creation retains draft without overwriting foreign content",
+          "ok": true,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 30000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "",
+              "projectName": "",
+              "results": [],
+              "status": "skipped"
+            }
+          ],
+          "id": "bf9d3c2cab4b23531d27-56b2d88c283e8ed2a0ca",
+          "file": "rich-section-insertion.spec.ts",
+          "line": 23,
+          "column": 1
+        },
+        {
+          "title": "RES19-04 pending empty-title section can render outside the editing pass before acknowledgement",
+          "ok": true,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 30000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "",
+              "projectName": "",
+              "results": [],
+              "status": "skipped"
+            }
+          ],
+          "id": "bf9d3c2cab4b23531d27-16ae03ac045777759744",
+          "file": "rich-section-insertion.spec.ts",
+          "line": 24,
+          "column": 1
+        },
+        {
+          "title": "RES19-06 newly created title visits empty rows with stable native caret",
+          "ok": true,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 30000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "",
+              "projectName": "",
+              "results": [],
+              "status": "skipped"
+            }
+          ],
+          "id": "bf9d3c2cab4b23531d27-41c8d7e717260d0609f1",
+          "file": "rich-section-insertion.spec.ts",
+          "line": 27,
+          "column": 44
+        },
+        {
+          "title": "RES19-06 newly created body visits empty rows with stable native caret",
+          "ok": true,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 30000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "",
+              "projectName": "",
+              "results": [],
+              "status": "skipped"
+            }
+          ],
+          "id": "bf9d3c2cab4b23531d27-f7cf54950630ed1030e0",
+          "file": "rich-section-insertion.spec.ts",
+          "line": 27,
+          "column": 44
+        }
+      ]
+    },
+    {
+      "title": "rich-typography.spec.ts",
+      "file": "rich-typography.spec.ts",
+      "column": 0,
+      "line": 0,
+      "specs": [
+        {
+          "title": "RTY01 existing menu shows effective font and size without a save",
+          "ok": true,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 30000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "",
+              "projectName": "",
+              "results": [],
+              "status": "skipped"
+            }
+          ],
+          "id": "73719638a8a8577f3245-ad48fed17a261504e2e4",
+          "file": "rich-typography.spec.ts",
+          "line": 14,
+          "column": 1
+        },
+        {
+          "title": "RTY08 native painted caret keeps font height between two hard breaks",
+          "ok": true,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 30000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "",
+              "projectName": "",
+              "results": [],
+              "status": "skipped"
+            }
+          ],
+          "id": "73719638a8a8577f3245-604744e9458b07d8e416",
+          "file": "rich-typography.spec.ts",
+          "line": 15,
+          "column": 1
+        },
+        {
+          "title": "RTY04 size16 keeps H2 and actual Heading2 selection restores standard size",
+          "ok": true,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 30000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "",
+              "projectName": "",
+              "results": [],
+              "status": "skipped"
+            }
+          ],
+          "id": "73719638a8a8577f3245-d29b2dd31962ee2c4316",
+          "file": "rich-typography.spec.ts",
+          "line": 16,
+          "column": 1
+        },
+        {
+          "title": "RTY03 independent paragraph typography and continued typing",
+          "ok": true,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 30000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "",
+              "projectName": "",
+              "results": [],
+              "status": "skipped"
+            }
+          ],
+          "id": "73719638a8a8577f3245-6c115b169ccc3f7b4382",
+          "file": "rich-typography.spec.ts",
+          "line": 17,
+          "column": 60
+        },
+        {
+          "title": "RTY03 independent heading typography and continued typing",
+          "ok": true,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 30000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "",
+              "projectName": "",
+              "results": [],
+              "status": "skipped"
+            }
+          ],
+          "id": "73719638a8a8577f3245-7a69c59570eee95c3b73",
+          "file": "rich-typography.spec.ts",
+          "line": 17,
+          "column": 60
+        },
+        {
+          "title": "RTY03 independent title typography and continued typing",
+          "ok": true,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 30000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "",
+              "projectName": "",
+              "results": [],
+              "status": "skipped"
+            }
+          ],
+          "id": "73719638a8a8577f3245-838e0bb8110a4d5c0116",
+          "file": "rich-typography.spec.ts",
+          "line": 17,
+          "column": 60
+        },
+        {
+          "title": "RTY03 independent body typography and continued typing",
+          "ok": true,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 30000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "",
+              "projectName": "",
+              "results": [],
+              "status": "skipped"
+            }
+          ],
+          "id": "73719638a8a8577f3245-08c03762c79eafeaa7ee",
+          "file": "rich-typography.spec.ts",
+          "line": 17,
+          "column": 60
+        },
+        {
+          "title": "RTY05 empty summary font survives reload without placeholder text",
+          "ok": true,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 30000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "",
+              "projectName": "",
+              "results": [],
+              "status": "skipped"
+            }
+          ],
+          "id": "73719638a8a8577f3245-24b79cda51f9a1664387",
+          "file": "rich-typography.spec.ts",
+          "line": 18,
+          "column": 1
+        },
+        {
+          "title": "RTY06 numeric rejection and multirow target leave document unchanged",
+          "ok": true,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 30000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "",
+              "projectName": "",
+              "results": [],
+              "status": "skipped"
+            }
+          ],
+          "id": "73719638a8a8577f3245-537034fc5e669dd5b1a7",
+          "file": "rich-typography.spec.ts",
+          "line": 19,
+          "column": 1
+        },
+        {
+          "title": "RTY07 Escape cancels; Enter applies once at reversed selection; Tab stays usable",
+          "ok": true,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 30000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "",
+              "projectName": "",
+              "results": [],
+              "status": "skipped"
+            }
+          ],
+          "id": "73719638a8a8577f3245-f14d2108347c7eef374e",
+          "file": "rich-typography.spec.ts",
+          "line": 20,
+          "column": 1
+        },
+        {
+          "title": "RTY02 mixed font marks display mixed and preserve other font property and link",
+          "ok": true,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 30000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "",
+              "projectName": "",
+              "results": [],
+              "status": "skipped"
+            }
+          ],
+          "id": "73719638a8a8577f3245-c08b15df090e00fd0e26",
+          "file": "rich-typography.spec.ts",
+          "line": 21,
+          "column": 1
+        },
+        {
+          "title": "RTY12 narrow menu retains reachable fields and push-down content",
+          "ok": true,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 30000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "",
+              "projectName": "",
+              "results": [],
+              "status": "skipped"
+            }
+          ],
+          "id": "73719638a8a8577f3245-57a66bc6cd35f18a0cf3",
+          "file": "rich-typography.spec.ts",
+          "line": 22,
+          "column": 1
+        },
+        {
+          "title": "RTY09 identical font value is a no-op and shared undo restores the saved row",
+          "ok": true,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 30000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "",
+              "projectName": "",
+              "results": [],
+              "status": "skipped"
+            }
+          ],
+          "id": "73719638a8a8577f3245-755c2a5db8ea8894d70e",
+          "file": "rich-typography.spec.ts",
+          "line": 23,
+          "column": 1
+        },
+        {
+          "title": "RTY10 rejected typography save keeps full styled draft and Retry saves it",
+          "ok": true,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 30000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "",
+              "projectName": "",
+              "results": [],
+              "status": "skipped"
+            }
+          ],
+          "id": "73719638a8a8577f3245-e6d878ac59e17ba85a10",
+          "file": "rich-typography.spec.ts",
+          "line": 24,
+          "column": 1
+        },
+        {
+          "title": "RTY10 stale typography save preserves foreign authority and retained styled draft",
+          "ok": true,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 30000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "",
+              "projectName": "",
+              "results": [],
+              "status": "skipped"
+            }
+          ],
+          "id": "73719638a8a8577f3245-6b71670985c1f6d8a124",
+          "file": "rich-typography.spec.ts",
+          "line": 25,
+          "column": 1
+        },
+        {
+          "title": "RTY07 delayed acknowledgement preserves a newer manual caret after typography",
+          "ok": true,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 30000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "",
+              "projectName": "",
+              "results": [],
+              "status": "skipped"
+            }
+          ],
+          "id": "73719638a8a8577f3245-22783a921a0fc40430e3",
+          "file": "rich-typography.spec.ts",
+          "line": 26,
+          "column": 1
+        },
+        {
+          "title": "RTY03 existing colors font marks and hard-break typing remain intact",
+          "ok": true,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 30000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "",
+              "projectName": "",
+              "results": [],
+              "status": "skipped"
+            }
+          ],
+          "id": "73719638a8a8577f3245-8d72d404c89a9c27d54c",
+          "file": "rich-typography.spec.ts",
+          "line": 27,
+          "column": 1
+        },
+        {
+          "title": "RTY08 native caret custom size and zoom in paragraph",
+          "ok": true,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 30000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "",
+              "projectName": "",
+              "results": [],
+              "status": "skipped"
+            }
+          ],
+          "id": "73719638a8a8577f3245-0a7906a57bb625ca77ee",
+          "file": "rich-typography.spec.ts",
+          "line": 28,
+          "column": 32
+        },
+        {
+          "title": "RTY08 native caret custom size and zoom in section body",
+          "ok": true,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 30000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "",
+              "projectName": "",
+              "results": [],
+              "status": "skipped"
+            }
+          ],
+          "id": "73719638a8a8577f3245-985fe938605413753006",
+          "file": "rich-typography.spec.ts",
+          "line": 28,
+          "column": 32
+        },
+        {
+          "title": "RTY08 pointer and arrow navigation type between the original two breaks",
+          "ok": true,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 30000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "",
+              "projectName": "",
+              "results": [],
+              "status": "skipped"
+            }
+          ],
+          "id": "73719638a8a8577f3245-88e82270a424ba3df474",
+          "file": "rich-typography.spec.ts",
+          "line": 29,
+          "column": 1
+        },
+        {
+          "title": "RTY11 standard headings keep identical read edit and inspected sizes",
+          "ok": true,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 30000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "",
+              "projectName": "",
+              "results": [],
+              "status": "skipped"
+            }
+          ],
+          "id": "73719638a8a8577f3245-68138bf0f3839d181ec3",
+          "file": "rich-typography.spec.ts",
+          "line": 31,
+          "column": 1
+        }
+      ]
+    }
+  ],
+  "errors": [],
+  "stats": {
+    "startTime": "2026-11-14T00:51:05.680Z",
+    "duration": 594.212,
+    "expected": 0,
+    "skipped": 309,
+    "unexpected": 0,
+    "flaky": 0
+  }
+}

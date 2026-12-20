@@ -1,0 +1,19 @@
+{
+  "type": "metadata-correction-addendum",
+  "reviewSession": "/root/explicit_retry_pre_r12; 2026-11-14",
+  "originalGateStatus": "FAIL",
+  "originalReportPreserved": true,
+  "approvalGranted": false,
+  "correction": "The original report incorrectly attributed the collector fingerprint to its blocked pre-fix version. The initial source inspection showed repair-command-receipts-r11.json, but fingerprint collection occurred after the implementer corrected that path. Thus the fingerprint captured the corrected version. The original fingerprintNote is inaccurate.",
+  "independentReadOnlyVerification": {
+    "path": "openspec/changes/compact-block-editor-menu/evidence/collect-bdd-linked-evidence-r12.mjs",
+    "currentReceiptPath": "repair-command-receipts-r12.json",
+    "currentSHA256": "8860fe3afe0133ac589219484c00b3675ab407c2535dc9cbc98965de61bf10cf",
+    "lineEndings": "35 CRLF lines",
+    "reconstructedPreviousSHA256": "254386e802ee82988f5a2052c8f87f31778355ef3ad056f82d6bd3cb52387652",
+    "reconstructionMethod": "In memory only, replace repair-command-receipts-r12.json with repair-command-receipts-r11.json in current bytes.",
+    "reconstructionLimitation": "This is a reconstruction of the initially observed path variant, not an independently preserved pre-fix file."
+  },
+  "disposition": "Preserve the original FAIL and this correction together. A fresh read-only PRE review must assess the corrected package. This addendum supplies no PRE approval.",
+  "writesOrTestsExecuted": false
+}

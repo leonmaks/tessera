@@ -1,0 +1,46 @@
+$ node --require ./scripts/windows-user-info-shim.cjs ./node_modules/@playwright/test/cli.js test --config playwright.electron.config.ts tests/desktop/compact-table-view-wheel.spec.ts --grep TVW01 --retries=0 --reporter=line,json --output=.tmp/compact-wheel-red
+
+Running 1 test using 1 worker
+
+(node:40124) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+(Use `node --trace-warnings ...` to show where the warning was created)
+
+
+[1/1] tests\desktop\compact-table-view-wheel.spec.ts:9:2 › TVW01 wheel reaches the table and returns at a fixed pointer, then Escape restores layout
+  1) tests\desktop\compact-table-view-wheel.spec.ts:9:2 › TVW01 wheel reaches the table and returns at a fixed pointer, then Escape restores layout 
+
+    Error: Wheel at the end of settings must move the document pane
+
+    Wheel at the end of settings must move the document pane
+
+    expect(received).toBe(expected) // Object.is equality
+
+    Expected: 318
+    Received: 165
+
+    Call Log:
+    - Timeout 10000ms exceeded while waiting on the predicate
+
+      82 |    await page.mouse.wheel(0,delta);
+      83 |    if (compact) {
+    > 84 |     await expect.poll(scroll,{message:'Wheel at the end of settings must move the document pane'}).toBe(openingScroll+delta);
+         |                                                                                                    ^
+      85 |     await expect(grid).toBeInViewport({ratio:.7});
+      86 |     expect(await scrollBody()).toBe(maxBody);
+      87 |     await screenshot('3-table-at-same-pointer');
+        at E:\dev\codex\tessera_2\tests\desktop\compact-table-view-wheel.spec.ts:84:100
+
+    Error Context: .tmp\compact-wheel-red\compact-table-view-wheel-T-185aa-then-Escape-restores-layout\error-context.md
+
+    attachment #2: trace (application/zip) ─────────────────────────────────────────────────────────
+    .tmp\compact-wheel-red\compact-table-view-wheel-T-185aa-then-Escape-restores-layout\trace.zip
+    Usage:
+
+        pnpm exec playwright show-trace .tmp\compact-wheel-red\compact-table-view-wheel-T-185aa-then-Escape-restores-layout\trace.zip
+
+    ────────────────────────────────────────────────────────────────────────────────────────────────
+
+
+  1 failed
+    tests\desktop\compact-table-view-wheel.spec.ts:9:2 › TVW01 wheel reaches the table and returns at a fixed pointer, then Escape restores layout 
+[ELIFECYCLE] Command failed with exit code 1.

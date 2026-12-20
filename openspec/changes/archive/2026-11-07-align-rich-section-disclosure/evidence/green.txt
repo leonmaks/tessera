@@ -1,0 +1,14 @@
+$ node --require ./scripts/windows-user-info-shim.cjs ./node_modules/@playwright/test/cli.js test tests/e2e/rich-section-disclosure-layout.spec.ts --workers=1 --retries=0 --output=test-results/section-layout-hit-green
+(!) Your Vite config uses features that are unsupported by `configLoader: 'native'`, which is planned to become the default in a future major version of Vite:
+  - import "./scripts/editor-host" without a file extension (../../vite.config.ts:3:28). Add the file extension
+Set `VITE_CONFIG_NATIVE_IGNORE_WARNING=true` to suppress this warning.
+
+Running 3 tests using 1 worker
+
+(node:26720) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+(Use `node --trace-warnings ...` to show where the warning was created)
+  ok 1 tests\e2e\rich-section-disclosure-layout.spec.ts:1:48 › RSD01 RSD02 reading uses circle icons and centered per-section gutters (4.1s)
+  ok 2 tests\e2e\rich-section-disclosure-layout.spec.ts:1:48 › RSD01 RSD02 editing uses circle icons and centered per-section gutters (2.9s)
+  ok 3 tests\e2e\rich-section-disclosure-layout.spec.ts:1:48 › RSD03 entering the editor keeps section formatting and geometry (2.7s)
+
+  3 passed (12.0s)

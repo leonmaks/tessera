@@ -1,0 +1,37 @@
+{
+  "gateStatus": "PASS",
+  "reviewType": "PRE_MENU_FRAME_REPAIR",
+  "phase": "07",
+  "changeName": "add-rich-block-tables-stage-2",
+  "reviewerContext": "fresh-read-only",
+  "reviewerModel": "GPT-6 Astra (selected model gpt-6-astra; hidden serving variant unavailable)",
+  "implementationModel": "GPT-6 (Codex, frontier model family; exact serving variant unavailable)",
+  "reviewSession": "/root/stage2_menu_frame_pre",
+  "reviewedArtifacts": {
+    "openspec/changes/add-rich-block-tables-stage-2/evidence/menu-repair-manifest.json": "a634b51664419f296ca6c70640b7e493d76d9d971b77d8aba24a5f1abdca932b"
+  },
+  "preconditions": [
+    "Read AGENTS.md, phase quality gates, workflow policy, Phase07 roadmap exit criteria, relevant editor specifications and pinned upstream baseline.",
+    "Independently verified the manifest SHA and all 65 live-input and immutable-snapshot fingerprint pairs: zero mismatches.",
+    "Review used read-only source, artifact and diff inspection; no edits, tests, transition gates, browser execution or delegation.",
+    "Baseline, model assignments, implementation scope and disabled archive/next-phase flags remain unchanged."
+  ],
+  "findings": [
+    "No blocking finding within this narrow repair.",
+    "The retained final-6 report records 107 expected tests and one genuine failure: nested journal Escape leaves rich-block-wrap--menu. The command ledger stops at that failure without parity or verify execution.",
+    "The new RTS229 regression is genuinely RED at its initial closed-frame assertion. It additionally requires visible toolbar/open frame, Escape closure, retained focus and DOM editor identity, and unchanged graph snapshot.",
+    "Source confirms the root cause: an unconditional React fragment makes editing.menu truthy while BasicBlockView derives its frame class from that truthiness. editorMenu itself is null when closed.",
+    "The proposed production diff changes exactly one expression in apps/web/src/main.tsx: retain the fragment for actual tables and otherwise pass editorMenu directly. BasicBlockView and the retained editor-menu regression remain unchanged.",
+    "RTS229 specification, design and BDD additions agree. Existing scenario-ID dispatch selects the new regression together with existing RTS229 coverage.",
+    "Independently verified inventory growth from 145 to 146 with every previous identity preserved and exactly the new regression added. The proposed collector changes only the selected inventory filename; acceptance checks remain intact.",
+    "The proposed control diff changes only IMPLEMENTATION to PLANNING. Existing native-validation scope promotion, performance contracts and verification method remain unchanged."
+  ],
+  "postconditions": [
+    "Install the reviewed planning/process updates and obtain actual phase:pre PASS before applying the exact one-expression production repair.",
+    "Tests-only setup corrections may remain within the observable contracts; weakening assertions, budgets, fixtures or retained coverage is not approved.",
+    "Preserve final-6 failure reports and traces as failed evidence.",
+    "Run the focused regression and retained failing case, then freeze the repaired implementation and execute the complete fresh 14-command acceptance sequence, including unchanged performance budgets, parity and pnpm verify.",
+    "Require complete evidence, fresh full POST review, actual phase:post PASS and fresh archive review before archive.",
+    "This report authorizes neither archive nor next-phase progression."
+  ]
+}

@@ -1,0 +1,1 @@
+The first final BDD run used a newly created `about:blank` page as the base for its linked-title fixture. Playwright had already navigated its page. The BDD step now explicitly opens the same local app entry before constructing the fixture. Assertions, expected link URL, and production source are unchanged.

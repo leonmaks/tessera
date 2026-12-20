@@ -1,0 +1,44 @@
+{
+  "status": "OBSERVATION_COMPLETE_NATIVE_FAIL",
+  "kind": "read-only DOM analysis, not acceptance",
+  "nativeExit": 1,
+  "failedTests": 2,
+  "snapshots": [
+    {
+      "file": "01-context1-closing.json",
+      "sha256": "01e17a7cdbe99d776c074400de4f2fea12be413fa3d9850609edd846660e8e5d"
+    },
+    {
+      "file": "02-context2-before-commit.json",
+      "sha256": "5d0365b01f942f600fe3a6fae916d47a1957675a39cafb87a821dec582a30ccc"
+    },
+    {
+      "file": "03-context2-after-commit.json",
+      "sha256": "17622c44b1a4ba081663607f9942fde423feea341fd5cb14c54b3bcdf102d497"
+    },
+    {
+      "file": "04-context2-before-clear.json",
+      "sha256": "a90f03602ad5028bee947dd9dcebe4606c266c02da67ee62edbb06986cfc138c"
+    },
+    {
+      "file": "05-context2-after-clear.json",
+      "sha256": "cbc065675f3b2d5691c43dbed82661b9fad08eae15eb3b3bdf4a8f6162cce1eb"
+    },
+    {
+      "file": "06-context2-closing.json",
+      "sha256": "894989173849604b63e01dd63d6642717218c921015d1c1bba6bb646945fdcb0"
+    }
+  ],
+  "editorCountBeforeClear": 0,
+  "readerCountBeforeClear": 1,
+  "visibleRowsBefore": 3,
+  "visibleRowsAfter": 3,
+  "alertBefore": false,
+  "alertAfter": "[tiptap error]: The editor view is not available. Cannot access view['dom']. The editor may not be mounted yet.",
+  "firstClearOnly": true,
+  "causalBoundary": "destroyed captured editor view access throws before store.set",
+  "limitations": [
+    "Observation changes timing; original RED3 is independent failing evidence.",
+    "R3 unresolved nonreproduction, R5 FAIL/unknown, CEM01/CEM10 preserved."
+  ]
+}

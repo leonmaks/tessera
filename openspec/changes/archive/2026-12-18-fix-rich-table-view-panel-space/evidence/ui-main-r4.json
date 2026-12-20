@@ -1,0 +1,536 @@
+{
+  "config": {
+    "argv": [
+      "E:\\Program Files\\nodejs\\node.exe",
+      "E:\\dev\\codex\\tessera_2\\node_modules\\@playwright\\test\\cli.js",
+      "test",
+      "tests/e2e/rich-table-view-panel-space.spec.ts",
+      "--grep-invert",
+      "TVH11",
+      "--workers=1",
+      "--retries=0",
+      "--max-failures=1",
+      "--reporter=line,json",
+      "--output=openspec/changes/fix-rich-table-view-panel-space/evidence/ui-main-r4-artifacts"
+    ],
+    "configFile": "E:\\dev\\codex\\tessera_2\\playwright.config.ts",
+    "rootDir": "E:/dev/codex/tessera_2/tests/e2e",
+    "failOnFlakyTests": false,
+    "forbidOnly": false,
+    "fullyParallel": false,
+    "globalSetup": "E:\\dev\\codex\\tessera_2\\tests\\e2e\\global-setup.ts",
+    "globalTeardown": null,
+    "globalTimeout": 0,
+    "grep": {},
+    "grepInvert": null,
+    "maxFailures": 1,
+    "metadata": {
+      "actualWorkers": 1
+    },
+    "preserveOutput": "always",
+    "projects": [
+      {
+        "outputDir": "E:/dev/codex/tessera_2/openspec/changes/fix-rich-table-view-panel-space/evidence/ui-main-r4-artifacts",
+        "repeatEach": 1,
+        "retries": 0,
+        "metadata": {
+          "actualWorkers": 1
+        },
+        "id": "",
+        "name": "",
+        "testDir": "E:/dev/codex/tessera_2/tests/e2e",
+        "testIgnore": [],
+        "testMatch": [
+          "**/*.@(spec|test).?(c|m)[jt]s?(x)"
+        ],
+        "timeout": 30000
+      }
+    ],
+    "quiet": false,
+    "reporter": [
+      [
+        "line"
+      ],
+      [
+        "json"
+      ]
+    ],
+    "reportSlowTests": {
+      "max": 5,
+      "threshold": 300000
+    },
+    "shard": null,
+    "tags": [],
+    "updateSnapshots": "missing",
+    "updateSourceMethod": "patch",
+    "version": "1.63.0",
+    "workers": 1,
+    "webServer": null
+  },
+  "suites": [
+    {
+      "title": "rich-table-view-panel-space.spec.ts",
+      "file": "rich-table-view-panel-space.spec.ts",
+      "column": 0,
+      "line": 0,
+      "specs": [
+        {
+          "title": "TVH01 form remains useful through150 frames and2500ms",
+          "ok": true,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 30000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "",
+              "projectName": "",
+              "results": [
+                {
+                  "workerIndex": 0,
+                  "parallelIndex": 0,
+                  "status": "passed",
+                  "duration": 5720,
+                  "errors": [],
+                  "stdout": [],
+                  "stderr": [],
+                  "retry": 0,
+                  "startTime": "2026-12-17T21:49:00.216Z",
+                  "annotations": [],
+                  "attachments": []
+                }
+              ],
+              "status": "expected"
+            }
+          ],
+          "id": "81948111014624d56c83-b1787b43954b8d1a4cd6",
+          "file": "rich-table-view-panel-space.spec.ts",
+          "line": 1,
+          "column": 55
+        },
+        {
+          "title": "TVH02 full window space above the pane needs no reserve",
+          "ok": true,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 30000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "",
+              "projectName": "",
+              "results": [
+                {
+                  "workerIndex": 0,
+                  "parallelIndex": 0,
+                  "status": "passed",
+                  "duration": 2218,
+                  "errors": [],
+                  "stdout": [],
+                  "stderr": [],
+                  "retry": 0,
+                  "startTime": "2026-12-17T21:49:06.277Z",
+                  "annotations": [],
+                  "attachments": []
+                }
+              ],
+              "status": "expected"
+            }
+          ],
+          "id": "81948111014624d56c83-fa139410f32f5fa54206",
+          "file": "rich-table-view-panel-space.spec.ts",
+          "line": 1,
+          "column": 55
+        },
+        {
+          "title": "TVH02 panel can occupy window space above its owner pane",
+          "ok": true,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 30000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "",
+              "projectName": "",
+              "results": [
+                {
+                  "workerIndex": 0,
+                  "parallelIndex": 0,
+                  "status": "passed",
+                  "duration": 2332,
+                  "errors": [],
+                  "stdout": [],
+                  "stderr": [],
+                  "retry": 0,
+                  "startTime": "2026-12-17T21:49:08.516Z",
+                  "annotations": [],
+                  "attachments": []
+                }
+              ],
+              "status": "expected"
+            }
+          ],
+          "id": "81948111014624d56c83-7a04ccc99fe0075bf811",
+          "file": "rich-table-view-panel-space.spec.ts",
+          "line": 1,
+          "column": 55
+        },
+        {
+          "title": "TVH03 exactly missing space keeps the table below the panel",
+          "ok": true,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 30000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "",
+              "projectName": "",
+              "results": [
+                {
+                  "workerIndex": 0,
+                  "parallelIndex": 0,
+                  "status": "passed",
+                  "duration": 2443,
+                  "errors": [],
+                  "stdout": [],
+                  "stderr": [],
+                  "retry": 0,
+                  "startTime": "2026-12-17T21:49:10.861Z",
+                  "annotations": [],
+                  "attachments": []
+                }
+              ],
+              "status": "expected"
+            }
+          ],
+          "id": "81948111014624d56c83-b8b9088aa99caef5ce0e",
+          "file": "rich-table-view-panel-space.spec.ts",
+          "line": 1,
+          "column": 55
+        },
+        {
+          "title": "TVH04 twenty close cycles completely restore layout and identity",
+          "ok": true,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 30000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "",
+              "projectName": "",
+              "results": [
+                {
+                  "workerIndex": 0,
+                  "parallelIndex": 0,
+                  "status": "passed",
+                  "duration": 8433,
+                  "errors": [],
+                  "stdout": [],
+                  "stderr": [],
+                  "retry": 0,
+                  "startTime": "2026-12-17T21:49:13.318Z",
+                  "annotations": [],
+                  "attachments": []
+                }
+              ],
+              "status": "expected"
+            }
+          ],
+          "id": "81948111014624d56c83-e65aa8e6ea8336c16d5f",
+          "file": "rich-table-view-panel-space.spec.ts",
+          "line": 1,
+          "column": 55
+        },
+        {
+          "title": "TVH05 long filters and errors keep the body useful and draft intact",
+          "ok": true,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 30000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "",
+              "projectName": "",
+              "results": [
+                {
+                  "workerIndex": 0,
+                  "parallelIndex": 0,
+                  "status": "passed",
+                  "duration": 7214,
+                  "errors": [],
+                  "stdout": [],
+                  "stderr": [],
+                  "retry": 0,
+                  "startTime": "2026-12-17T21:49:21.772Z",
+                  "annotations": [],
+                  "attachments": []
+                }
+              ],
+              "status": "expected"
+            }
+          ],
+          "id": "81948111014624d56c83-20398af513d6e5b47ed8",
+          "file": "rich-table-view-panel-space.spec.ts",
+          "line": 1,
+          "column": 55
+        },
+        {
+          "title": "TVH06 replacement and route exit release all space",
+          "ok": true,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 30000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "",
+              "projectName": "",
+              "results": [
+                {
+                  "workerIndex": 0,
+                  "parallelIndex": 0,
+                  "status": "passed",
+                  "duration": 5399,
+                  "errors": [],
+                  "stdout": [],
+                  "stderr": [],
+                  "retry": 0,
+                  "startTime": "2026-12-17T21:49:29.008Z",
+                  "annotations": [],
+                  "attachments": []
+                }
+              ],
+              "status": "expected"
+            }
+          ],
+          "id": "81948111014624d56c83-8663ce8f64f80feb5941",
+          "file": "rich-table-view-panel-space.spec.ts",
+          "line": 1,
+          "column": 55
+        },
+        {
+          "title": "TVH07 explicit table switch owns only one reserve per pane",
+          "ok": true,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 30000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "",
+              "projectName": "",
+              "results": [
+                {
+                  "workerIndex": 0,
+                  "parallelIndex": 0,
+                  "status": "passed",
+                  "duration": 4411,
+                  "errors": [],
+                  "stdout": [],
+                  "stderr": [],
+                  "retry": 0,
+                  "startTime": "2026-12-17T21:49:34.434Z",
+                  "annotations": [],
+                  "attachments": []
+                }
+              ],
+              "status": "expected"
+            }
+          ],
+          "id": "81948111014624d56c83-8824fd2ca21580ed22e4",
+          "file": "rich-table-view-panel-space.spec.ts",
+          "line": 1,
+          "column": 55
+        },
+        {
+          "title": "TVH08 closing after manual scroll keeps current context",
+          "ok": true,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 30000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "",
+              "projectName": "",
+              "results": [
+                {
+                  "workerIndex": 0,
+                  "parallelIndex": 0,
+                  "status": "passed",
+                  "duration": 2752,
+                  "errors": [],
+                  "stdout": [],
+                  "stderr": [],
+                  "retry": 0,
+                  "startTime": "2026-12-17T21:49:38.874Z",
+                  "annotations": [],
+                  "attachments": []
+                }
+              ],
+              "status": "expected"
+            }
+          ],
+          "id": "81948111014624d56c83-562ee7f7930b765efb78",
+          "file": "rich-table-view-panel-space.spec.ts",
+          "line": 1,
+          "column": 55
+        },
+        {
+          "title": "TVH09 pinned viewport and typing survive sort and saved Undo",
+          "ok": true,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 30000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "",
+              "projectName": "",
+              "results": [
+                {
+                  "workerIndex": 0,
+                  "parallelIndex": 0,
+                  "status": "passed",
+                  "duration": 4777,
+                  "errors": [],
+                  "stdout": [],
+                  "stderr": [],
+                  "retry": 0,
+                  "startTime": "2026-12-17T21:49:41.644Z",
+                  "annotations": [],
+                  "attachments": []
+                }
+              ],
+              "status": "expected"
+            }
+          ],
+          "id": "81948111014624d56c83-93c91d3098fad6f5f3d7",
+          "file": "rich-table-view-panel-space.spec.ts",
+          "line": 1,
+          "column": 55
+        },
+        {
+          "title": "TVH10 empty table and canonical document exclude transient presentation",
+          "ok": true,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 30000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "",
+              "projectName": "",
+              "results": [
+                {
+                  "workerIndex": 0,
+                  "parallelIndex": 0,
+                  "status": "passed",
+                  "duration": 3231,
+                  "errors": [],
+                  "stdout": [],
+                  "stderr": [],
+                  "retry": 0,
+                  "startTime": "2026-12-17T21:49:46.440Z",
+                  "annotations": [],
+                  "attachments": []
+                }
+              ],
+              "status": "expected"
+            }
+          ],
+          "id": "81948111014624d56c83-60f7a29d3354aa026f9c",
+          "file": "rich-table-view-panel-space.spec.ts",
+          "line": 1,
+          "column": 55
+        },
+        {
+          "title": "TVH12 tiny window gives sequential access to a useful form and the table",
+          "ok": false,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 30000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "",
+              "projectName": "",
+              "results": [
+                {
+                  "workerIndex": 0,
+                  "parallelIndex": 0,
+                  "status": "failed",
+                  "duration": 10388,
+                  "error": {
+                    "message": "Error: \u001b[2mexpect(\u001b[22m\u001b[31mlocator\u001b[39m\u001b[2m).\u001b[22mtoBeInViewport\u001b[2m(\u001b[22m\u001b[2m)\u001b[22m failed\n\nLocator:  locator('[data-testid=block-row][data-uuid=\"6507264e-c73b-4ff2-9865-8bf7cca4142d\"]').locator('table').first()\nExpected: in viewport\nReceived: viewport ratio 0\nTimeout:  5000ms\n\nCall log:\n\u001b[2m  - Expect \"toBeInViewport\" locator('[data-testid=block-row][data-uuid=\"6507264e-c73b-4ff2-9865-8bf7cca4142d\"]').locator('table').first() with timeout 5000ms\u001b[22m\n\u001b[2m  - waiting for locator('[data-testid=block-row][data-uuid=\"6507264e-c73b-4ff2-9865-8bf7cca4142d\"]').locator('table').first()\u001b[22m\n\u001b[2m    14 × locator resolved to <table>…</table>\u001b[22m\n\u001b[2m       - unexpected value \"viewport ratio 0\"\u001b[22m\n",
+                    "stack": "Error: \u001b[2mexpect(\u001b[22m\u001b[31mlocator\u001b[39m\u001b[2m).\u001b[22mtoBeInViewport\u001b[2m(\u001b[22m\u001b[2m)\u001b[22m failed\n\nLocator:  locator('[data-testid=block-row][data-uuid=\"6507264e-c73b-4ff2-9865-8bf7cca4142d\"]').locator('table').first()\nExpected: in viewport\nReceived: viewport ratio 0\nTimeout:  5000ms\n\nCall log:\n\u001b[2m  - Expect \"toBeInViewport\" locator('[data-testid=block-row][data-uuid=\"6507264e-c73b-4ff2-9865-8bf7cca4142d\"]').locator('table').first() with timeout 5000ms\u001b[22m\n\u001b[2m  - waiting for locator('[data-testid=block-row][data-uuid=\"6507264e-c73b-4ff2-9865-8bf7cca4142d\"]').locator('table').first()\u001b[22m\n\u001b[2m    14 × locator resolved to <table>…</table>\u001b[22m\n\u001b[2m       - unexpected value \"viewport ratio 0\"\u001b[22m\n\n    at E:\\dev\\codex\\tessera_2\\tests\\e2e\\rich-table-view-panel-space.spec.ts:53:24",
+                    "location": {
+                      "file": "E:\\dev\\codex\\tessera_2\\tests\\e2e\\rich-table-view-panel-space.spec.ts",
+                      "column": 24,
+                      "line": 53
+                    },
+                    "snippet": "  51 |  await close.press('Escape');await frames(page);\n  52 |  expect(await space(s)).toBe(0);\n> 53 |  await expect(s.table).toBeInViewport();\n     |                        ^\n  54 |  expect(await s.d.snapshot()).toEqual(before);\n  55 | });\n  56 | for(const editing of [false,true])for(const mode of ['fixed','full'] as const)test(`TVH11 journal ${editing?'editor':'reader'} ${mode} restores preferred height`,async({page})=>{const s=await seed(page,{rows:3,surface:'journal',editing}),height=s.host.getByRole('button',{name:'Изменить высоту блока',exact:true});await height.press('Home');if(mode==='full')await height.press('End');else for(let i=0;i<6;i++)await height.press('Shift+ArrowDown');const basic=s.host.locator('.basic-block-view'),original={mode:await basic.getAttribute('data-basic-mode'),height:await basic.getAttribute('data-basic-height-mode')};await s.table.hover({position:{x:5,y:5}});await s.trigger.click();await frames(page);await expect(s.panel).toBeVisible();await page.keyboard.press('Escape');await frames(page);expect(await space(s)).toBe(0);expect(await basic.getAttribute('data-basic-mode')).toBe(original.mode);expect(await basic.getAttribute('data-basic-height-mode')).toBe(original.height);});"
+                  },
+                  "errors": [
+                    {
+                      "location": {
+                        "file": "E:\\dev\\codex\\tessera_2\\tests\\e2e\\rich-table-view-panel-space.spec.ts",
+                        "column": 24,
+                        "line": 53
+                      },
+                      "message": "Error: \u001b[2mexpect(\u001b[22m\u001b[31mlocator\u001b[39m\u001b[2m).\u001b[22mtoBeInViewport\u001b[2m(\u001b[22m\u001b[2m)\u001b[22m failed\n\nLocator:  locator('[data-testid=block-row][data-uuid=\"6507264e-c73b-4ff2-9865-8bf7cca4142d\"]').locator('table').first()\nExpected: in viewport\nReceived: viewport ratio 0\nTimeout:  5000ms\n\nCall log:\n\u001b[2m  - Expect \"toBeInViewport\" locator('[data-testid=block-row][data-uuid=\"6507264e-c73b-4ff2-9865-8bf7cca4142d\"]').locator('table').first() with timeout 5000ms\u001b[22m\n\u001b[2m  - waiting for locator('[data-testid=block-row][data-uuid=\"6507264e-c73b-4ff2-9865-8bf7cca4142d\"]').locator('table').first()\u001b[22m\n\u001b[2m    14 × locator resolved to <table>…</table>\u001b[22m\n\u001b[2m       - unexpected value \"viewport ratio 0\"\u001b[22m\n\n\n  51 |  await close.press('Escape');await frames(page);\n  52 |  expect(await space(s)).toBe(0);\n> 53 |  await expect(s.table).toBeInViewport();\n     |                        ^\n  54 |  expect(await s.d.snapshot()).toEqual(before);\n  55 | });\n  56 | for(const editing of [false,true])for(const mode of ['fixed','full'] as const)test(`TVH11 journal ${editing?'editor':'reader'} ${mode} restores preferred height`,async({page})=>{const s=await seed(page,{rows:3,surface:'journal',editing}),height=s.host.getByRole('button',{name:'Изменить высоту блока',exact:true});await height.press('Home');if(mode==='full')await height.press('End');else for(let i=0;i<6;i++)await height.press('Shift+ArrowDown');const basic=s.host.locator('.basic-block-view'),original={mode:await basic.getAttribute('data-basic-mode'),height:await basic.getAttribute('data-basic-height-mode')};await s.table.hover({position:{x:5,y:5}});await s.trigger.click();await frames(page);await expect(s.panel).toBeVisible();await page.keyboard.press('Escape');await frames(page);expect(await space(s)).toBe(0);expect(await basic.getAttribute('data-basic-mode')).toBe(original.mode);expect(await basic.getAttribute('data-basic-height-mode')).toBe(original.height);});\n    at E:\\dev\\codex\\tessera_2\\tests\\e2e\\rich-table-view-panel-space.spec.ts:53:24"
+                    }
+                  ],
+                  "stdout": [],
+                  "stderr": [],
+                  "retry": 0,
+                  "startTime": "2026-12-17T21:49:49.690Z",
+                  "annotations": [],
+                  "attachments": [
+                    {
+                      "name": "error-context",
+                      "contentType": "text/markdown",
+                      "path": "E:\\dev\\codex\\tessera_2\\openspec\\changes\\fix-rich-table-view-panel-space\\evidence\\ui-main-r4-artifacts\\rich-table-view-panel-spac-15292-a-useful-form-and-the-table\\error-context.md"
+                    },
+                    {
+                      "name": "trace",
+                      "contentType": "application/zip",
+                      "path": "E:\\dev\\codex\\tessera_2\\openspec\\changes\\fix-rich-table-view-panel-space\\evidence\\ui-main-r4-artifacts\\rich-table-view-panel-spac-15292-a-useful-form-and-the-table\\trace.zip"
+                    }
+                  ],
+                  "errorLocation": {
+                    "file": "E:\\dev\\codex\\tessera_2\\tests\\e2e\\rich-table-view-panel-space.spec.ts",
+                    "column": 24,
+                    "line": 53
+                  }
+                }
+              ],
+              "status": "unexpected"
+            }
+          ],
+          "id": "81948111014624d56c83-7e45c15b277acf68e9aa",
+          "file": "rich-table-view-panel-space.spec.ts",
+          "line": 1,
+          "column": 55
+        }
+      ]
+    }
+  ],
+  "errors": [
+    {
+      "message": "\u001b[31mTesting stopped early after 1 maximum allowed failures.\u001b[39m"
+    }
+  ],
+  "stats": {
+    "startTime": "2026-12-17T21:48:58.512Z",
+    "duration": 85135.058,
+    "expected": 11,
+    "skipped": 0,
+    "unexpected": 1,
+    "flaky": 0
+  }
+}

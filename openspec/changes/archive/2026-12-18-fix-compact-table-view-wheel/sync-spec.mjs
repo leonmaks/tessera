@@ -1,0 +1,21 @@
+import assert from 'node:assert/strict';
+import {createHash} from 'node:crypto';
+import {readFileSync,writeFileSync} from 'node:fs';
+
+const change='openspec/changes/fix-compact-table-view-wheel';
+const path='openspec/specs/editor-ui/spec.md';
+const data=readFileSync(path);
+const frozen=JSON.parse(readFileSync(change+'/scope-inventory.json','utf8'));
+assert.equal(createHash('sha256').update(data).digest('hex'),frozen.original[path]);
+const delta=readFileSync(change+'/specs/editor-ui/spec.md','utf8');
+const header='## ADDED Requirements';
+assert(delta.startsWith(header));
+const requirement=delta.slice(header.length).trim();
+assert.match(requirement,/^### Requirement: Compact table view settings continue wheel scrolling into the document/);
+assert.equal((requirement.match(/^### Requirement:/gm)??[]).length,1);
+const text=data.toString('utf8');
+assert(!text.includes(requirement.split(/\r?\n/,1)[0]));
+const newline=text.includes('\r\n')?'\r\n':'\n';
+const appended=(text.endsWith(newline)?newline:newline+newline)+requirement.replace(/\r?\n/g,newline)+newline;
+writeFileSync(path,Buffer.concat([data,Buffer.from(appended)]));
+console.log('PASS: appended one editor-ui requirement. Original main spec preserved byte for byte.');

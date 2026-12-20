@@ -1,0 +1,49 @@
+(!) Your Vite config uses features that are unsupported by `configLoader: 'native'`, which is planned to become the default in a future major version of Vite:
+  - import "./scripts/editor-host" without a file extension (../../vite.config.ts:3:28). Add the file extension
+Set `VITE_CONFIG_NATIVE_IGNORE_WARNING=true` to suppress this warning.
+14:47:55 [vite] (client) Re-optimizing dependencies because vite config has changed
+
+Running 1 test using 1 worker
+
+(node:42348) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+(Use `node --trace-warnings ...` to show where the warning was created)
+  x  1 tests\e2e\journal-outline-tabs.spec.ts:1:55 › bullet geometry matches measured Logseq sizes and keeps the guide aligned (7.5s)
+
+
+  1) tests\e2e\journal-outline-tabs.spec.ts:1:55 › bullet geometry matches measured Logseq sizes and keeps the guide aligned 
+
+    Error: expect(received).toMatchObject(expected)
+
+    - Expected  - 1
+    + Received  + 1
+
+      Object {
+    -   "dot": 6,
+    +   "dot": 6.39,
+        "hitWidth": 16,
+      }
+
+    Call Log:
+    - Timeout 5000ms exceeded while waiting on the predicate
+
+      39 |     });
+      40 |     await page.mouse.move(0,0);
+    > 41 |     await expect.poll(measure).toMatchObject({dot:6,hitWidth:16});
+         |                                ^
+      42 |     const position=await dot.boundingBox();
+      43 |     await dot.hover();
+      44 |     await expect.poll(measure).toEqual({dot:7.2,halo:14,hitWidth:16});
+        at E:\dev\codex\tessera_2\tests\e2e\journal-outline-tabs.spec.ts:41:32
+
+    Error Context: test-results\journal-outline-tabs-bulle-0b5c4-and-keeps-the-guide-aligned\error-context.md
+
+    attachment #2: trace (application/zip) ─────────────────────────────────────────────────────────
+    test-results\journal-outline-tabs-bulle-0b5c4-and-keeps-the-guide-aligned\trace.zip
+    Usage:
+
+        npx playwright show-trace test-results\journal-outline-tabs-bulle-0b5c4-and-keeps-the-guide-aligned\trace.zip
+
+    ────────────────────────────────────────────────────────────────────────────────────────────────
+
+  1 failed
+    tests\e2e\journal-outline-tabs.spec.ts:1:55 › bullet geometry matches measured Logseq sizes and keeps the guide aligned 

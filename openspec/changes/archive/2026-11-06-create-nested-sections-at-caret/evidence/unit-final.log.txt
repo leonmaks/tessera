@@ -1,0 +1,13 @@
+$ node --require ./scripts/windows-user-info-shim.cjs ./node_modules/vitest/vitest.mjs run packages/editor-ui/src/rich-section-insertion.test.ts packages/editor-ui/src/rich-section-extension.test.ts packages/editor-ui/src/rich-nested-sections.test.ts tests/unit/rich-nested-document.test.ts --maxWorkers=1
+
+ RUN  v5.0.4 E:/dev/codex/tessera_2
+
+
+ Test Files  4 passed (4)
+      Tests  32 passed (32)
+   Start at  01:31:49
+   Duration  7.36s (import 53%, tests 42%, transform 4%, worker 1%)
+
+    Isolate  4 workers spawned · ~343ms startup each (spawn + environment, per file)
+             at least ~1.03s faster with isolate: false — reuses workers across files instead of one per file
+

@@ -1,0 +1,191 @@
+(!) Your Vite config uses features that are unsupported by `configLoader: 'native'`, which is planned to become the default in a future major version of Vite:
+  - import "./scripts/editor-host" without a file extension (../../vite.config.ts:3:28). Add the file extension
+Set `VITE_CONFIG_NATIVE_IGNORE_WARNING=true` to suppress this warning.
+
+Running 5 tests using 1 worker
+
+(node:29052) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+(Use `node --trace-warnings ...` to show where the warning was created)
+  ok 1 tests\e2e\empty-row-click.spec.ts:1:40 › RCE01 click and type on the plain blank row (3.4s)
+  x  2 tests\e2e\empty-row-click.spec.ts:1:40 › RCE01 click and type on the consecutive blank row (6.2s)
+(node:29328) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+(Use `node --trace-warnings ...` to show where the warning was created)
+  ok 3 tests\e2e\empty-row-click.spec.ts:1:40 › RCE01 click and type on the paragraph blank row (2.4s)
+  x  4 tests\e2e\empty-row-click.spec.ts:1:40 › RCE01 click and type on the nested-title blank row (6.0s)
+(node:23716) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+(Use `node --trace-warnings ...` to show where the warning was created)
+  x  5 tests\e2e\empty-row-click.spec.ts:1:40 › RCE01 click and type on the nested-body blank row (6.2s)
+
+
+  1) tests\e2e\empty-row-click.spec.ts:1:40 › RCE01 click and type on the consecutive blank row ────
+
+    Error: expect(received).toEqual(expected) // deep equality
+
+    - Expected  - 5
+    + Received  + 1
+
+    @@ -13,22 +13,18 @@
+            "attrs": Object {
+              "align": "left",
+            },
+            "content": Array [
+              Object {
+    -           "text": "Start",
+    +           "text": "StXart",
+                "type": "text",
+              },
+              Object {
+                "type": "hardBreak",
+              },
+              Object {
+                "type": "hardBreak",
+    -         },
+    -         Object {
+    -           "text": "X",
+    -           "type": "text",
+              },
+              Object {
+                "type": "hardBreak",
+              },
+              Object {
+
+    Call Log:
+    - Timeout 5000ms exceeded while waiting on the predicate
+
+       at ..\support\empty-row-click.ts:77
+
+      75 |   await f.page.keyboard.insertText('X');
+      76 |   await f.page.keyboard.press('Control+Enter');
+    > 77 |   await expect.poll(async () => (await f.driver.snapshot()).blocks.find(block => block.uuid === f.id)?.document).toEqual(f.expected);
+         |                                                                                                                  ^
+      78 | }
+      79 |
+        at typeOnClickedEmptyRow (E:\dev\codex\tessera_2\tests\support\empty-row-click.ts:77:114)
+        at E:\dev\codex\tessera_2\tests\e2e\empty-row-click.spec.ts:11:5
+
+    Error Context: test-results\empty-row-click-green\empty-row-click-RCE01-clic-a4f20-n-the-consecutive-blank-row\error-context.md
+
+    attachment #2: trace (application/zip) ─────────────────────────────────────────────────────────
+    test-results\empty-row-click-green\empty-row-click-RCE01-clic-a4f20-n-the-consecutive-blank-row\trace.zip
+    Usage:
+
+        npx playwright show-trace test-results\empty-row-click-green\empty-row-click-RCE01-clic-a4f20-n-the-consecutive-blank-row\trace.zip
+
+    ────────────────────────────────────────────────────────────────────────────────────────────────
+
+  2) tests\e2e\empty-row-click.spec.ts:1:40 › RCE01 click and type on the nested-title blank row ───
+
+    Error: expect(received).toEqual(expected) // deep equality
+
+    - Expected  - 5
+    + Received  + 1
+
+    @@ -26,11 +26,11 @@
+              Object {
+                "content": Array [
+                  Object {
+                    "content": Array [
+                      Object {
+    -                   "text": "Parent body",
+    +                   "text": "Parent bodyX",
+                        "type": "text",
+                      },
+                    ],
+                    "type": "paragraph",
+                  },
+    @@ -55,14 +55,10 @@
+                          Object {
+                            "type": "hardBreak",
+                          },
+                          Object {
+                            "type": "hardBreak",
+    -                     },
+    -                     Object {
+    -                       "text": "X",
+    -                       "type": "text",
+                          },
+                        ],
+                        "type": "detailsSummary",
+                      },
+                      Object {
+
+    Call Log:
+    - Timeout 5000ms exceeded while waiting on the predicate
+
+       at ..\support\empty-row-click.ts:77
+
+      75 |   await f.page.keyboard.insertText('X');
+      76 |   await f.page.keyboard.press('Control+Enter');
+    > 77 |   await expect.poll(async () => (await f.driver.snapshot()).blocks.find(block => block.uuid === f.id)?.document).toEqual(f.expected);
+         |                                                                                                                  ^
+      78 | }
+      79 |
+        at typeOnClickedEmptyRow (E:\dev\codex\tessera_2\tests\support\empty-row-click.ts:77:114)
+        at E:\dev\codex\tessera_2\tests\e2e\empty-row-click.spec.ts:11:5
+
+    Error Context: test-results\empty-row-click-green\empty-row-click-RCE01-clic-b7a51--the-nested-title-blank-row\error-context.md
+
+    attachment #2: trace (application/zip) ─────────────────────────────────────────────────────────
+    test-results\empty-row-click-green\empty-row-click-RCE01-clic-b7a51--the-nested-title-blank-row\trace.zip
+    Usage:
+
+        npx playwright show-trace test-results\empty-row-click-green\empty-row-click-RCE01-clic-b7a51--the-nested-title-blank-row\trace.zip
+
+    ────────────────────────────────────────────────────────────────────────────────────────────────
+
+  3) tests\e2e\empty-row-click.spec.ts:1:40 › RCE01 click and type on the nested-body blank row ────
+
+    Error: expect(received).toEqual(expected) // deep equality
+
+    - Expected  - 3
+    + Received  + 3
+
+    @@ -58,15 +58,15 @@
+                      Object {
+                        "content": Array [
+                          Object {
+                            "content": Array [
+                              Object {
+    -                           "type": "hardBreak",
+    -                         },
+    -                         Object {
+                                "text": "X",
+                                "type": "text",
+    +                         },
+    +                         Object {
+    +                           "type": "hardBreak",
+                              },
+                              Object {
+                                "type": "hardBreak",
+                              },
+                              Object {
+
+    Call Log:
+    - Timeout 5000ms exceeded while waiting on the predicate
+
+       at ..\support\empty-row-click.ts:77
+
+      75 |   await f.page.keyboard.insertText('X');
+      76 |   await f.page.keyboard.press('Control+Enter');
+    > 77 |   await expect.poll(async () => (await f.driver.snapshot()).blocks.find(block => block.uuid === f.id)?.document).toEqual(f.expected);
+         |                                                                                                                  ^
+      78 | }
+      79 |
+        at typeOnClickedEmptyRow (E:\dev\codex\tessera_2\tests\support\empty-row-click.ts:77:114)
+        at E:\dev\codex\tessera_2\tests\e2e\empty-row-click.spec.ts:11:5
+
+    Error Context: test-results\empty-row-click-green\empty-row-click-RCE01-clic-af13a-n-the-nested-body-blank-row\error-context.md
+
+    attachment #2: trace (application/zip) ─────────────────────────────────────────────────────────
+    test-results\empty-row-click-green\empty-row-click-RCE01-clic-af13a-n-the-nested-body-blank-row\trace.zip
+    Usage:
+
+        npx playwright show-trace test-results\empty-row-click-green\empty-row-click-RCE01-clic-af13a-n-the-nested-body-blank-row\trace.zip
+
+    ────────────────────────────────────────────────────────────────────────────────────────────────
+
+  3 failed
+    tests\e2e\empty-row-click.spec.ts:1:40 › RCE01 click and type on the consecutive blank row ─────
+    tests\e2e\empty-row-click.spec.ts:1:40 › RCE01 click and type on the nested-title blank row ────
+    tests\e2e\empty-row-click.spec.ts:1:40 › RCE01 click and type on the nested-body blank row ─────
+  2 passed (30.9s)

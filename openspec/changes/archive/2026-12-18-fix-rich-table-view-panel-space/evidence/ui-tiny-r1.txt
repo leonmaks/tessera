@@ -1,0 +1,52 @@
+$ node --require ./scripts/windows-user-info-shim.cjs ./node_modules/@playwright/test/cli.js test tests/e2e/rich-table-view-panel-space.spec.ts --grep TVH12 --workers=1 --retries=0 --max-failures=1 --reporter=line,json --output=openspec/changes/fix-rich-table-view-panel-space/evidence/ui-tiny-r1-artifacts
+(!) Your Vite config uses features that are unsupported by `configLoader: 'native'`, which is planned to become the default in a future major version of Vite:
+  - import "./scripts/editor-host" without a file extension (../../vite.config.ts:3:28). Add the file extension
+Set `VITE_CONFIG_NATIVE_IGNORE_WARNING=true` to suppress this warning.
+
+Running 1 test using 1 worker
+
+
+(node:40244) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+(Use `node --trace-warnings ...` to show where the warning was created)
+
+[1/1] tests\e2e\rich-table-view-panel-space.spec.ts:1:55 › TVH12 tiny window gives sequential access to a useful form and the table
+  1) tests\e2e\rich-table-view-panel-space.spec.ts:1:55 › TVH12 tiny window gives sequential access to a useful form and the table 
+
+    Error: expect(locator).toBeInViewport() failed
+
+    Locator: locator('[data-table-owner-block="af2ca423-8955-4913-8678-1db11385920e"][data-table-owner-index="1"]').getByRole('dialog').getByRole('button', { name: 'Закрыть вид таблицы', exact: true })
+    Expected: in viewport
+    Timeout: 5000ms
+    Error: element(s) not found
+
+    Call log:
+      - Expect "toBeInViewport" locator('[data-table-owner-block="af2ca423-8955-4913-8678-1db11385920e"][data-table-owner-index="1"]').getByRole('dialog').getByRole('button', { name: 'Закрыть вид таблицы', exact: true }) with timeout 5000ms
+      - waiting for locator('[data-table-owner-block="af2ca423-8955-4913-8678-1db11385920e"][data-table-owner-index="1"]').getByRole('dialog').getByRole('button', { name: 'Закрыть вид таблицы', exact: true })
+
+
+      48 |  expect(Math.abs((await rect(s.panel)).height-height)).toBeLessThanOrEqual(1);
+      49 |  await s.table.evaluate((el,top)=>{el.closest('main')!.scrollTop=top;},paneStart);
+    > 50 |  await expect(close).toBeInViewport();
+         |                      ^
+      51 |  await close.press('Escape');await frames(page);
+      52 |  expect(await space(s)).toBe(0);
+      53 |  await expect(s.table).toBeInViewport();
+        at E:\dev\codex\tessera_2\tests\e2e\rich-table-view-panel-space.spec.ts:50:22
+
+    Error Context: openspec\changes\fix-rich-table-view-panel-space\evidence\ui-tiny-r1-artifacts\rich-table-view-panel-spac-15292-a-useful-form-and-the-table\error-context.md
+
+    attachment #2: trace (application/zip) ─────────────────────────────────────────────────────────
+    openspec\changes\fix-rich-table-view-panel-space\evidence\ui-tiny-r1-artifacts\rich-table-view-panel-spac-15292-a-useful-form-and-the-table\trace.zip
+    Usage:
+
+        pnpm exec playwright show-trace openspec\changes\fix-rich-table-view-panel-space\evidence\ui-tiny-r1-artifacts\rich-table-view-panel-spac-15292-a-useful-form-and-the-table\trace.zip
+
+    ────────────────────────────────────────────────────────────────────────────────────────────────
+
+
+Testing stopped early after 1 maximum allowed failures.
+
+  1 failed
+    tests\e2e\rich-table-view-panel-space.spec.ts:1:55 › TVH12 tiny window gives sequential access to a useful form and the table 
+  1 error was not a part of any test, see above for details
+[ELIFECYCLE] Command failed with exit code 1.

@@ -45,6 +45,15 @@ export function BasicBlockMetadata({value,onChange}:BasicBlockMetadataProps){
  const [range,setRange]=useState(()=>createMeetingRange()),manualPosition=useRef<PopoverPosition|null>(null),placeRef=useRef<()=>void>(()=>{}),drag=useRef<{pointerId:number;x:number;y:number;left:number;top:number;zoom:number}|null>(null);
  const retained=useRef<Partial<Record<JournalBlockMetadata['kind'],{draft:typeof draft;range:typeof range;error:string}>>>({});
  const focusAfterReset=useRef(false);
+ const restoreKindFocus=useRef(false);
+ useLayoutEffect(()=>{
+  if(busy||!restoreKindFocus.current)return;
+  restoreKindFocus.current=false;
+  // Temporarily disabling the select while saving moves keyboard focus to body.
+  if(document.activeElement===document.body&&root.current?.closest(':popover-open')){
+   root.current.querySelector('select')?.focus({preventScroll:true});
+  }
+ },[busy]);
  useLayoutEffect(()=>{if(!busy&&!open&&focusAfterReset.current){focusAfterReset.current=false;trigger.current?.focus();}},[busy,open]);
  const pending=useRef(false),current=useRef({value,draft,range,open,onChange});current.current={value,draft,range,open,onChange};
  const pair=(v:JournalBlockMetadata)=>v.kind==='meeting'?{start:v.meetingStart??'',end:v.meetingEnd??''}:{start:v.taskFrom??'',end:v.taskTo??''};
@@ -57,6 +66,7 @@ export function BasicBlockMetadata({value,onChange}:BasicBlockMetadataProps){
   const candidate:Record<string,unknown>={...c.value};for(const[k,v]of Object.entries(patch)){if(v===null)delete candidate[k];else if(v!==undefined)candidate[k]=v;}
   const result=journalBlockMetadataSchema.safeParse(candidate);
   if(!result.success){report(result.error.issues.map(issue=>issue.message).join('. '));return;}
+  restoreKindFocus.current=!!kind&&document.activeElement===root.current?.querySelector('select');
   pending.current=true;setBusy(true);setError('');setActionError('');
   try{if(Object.keys(patch).length)await c.onChange(patch);if(c.open)delete retained.current[c.value.kind];setOpen(false);if(!kind)trigger.current?.focus();}
   catch(e){report(e instanceof Error?e.message:'Не удалось сохранить. Повторите.');}

@@ -1,0 +1,70 @@
+{
+  "gateStatus": "PASS",
+  "reviewType": "PRE",
+  "changeName": "relocate-rich-table-view-controls",
+  "phase": "07",
+  "reviewerContext": "fresh-read-only",
+  "reviewerModel": "GPT-6 Astra (parent-declared selected gpt-6-astra; hidden serving variant unavailable)",
+  "implementationModel": "GPT-6.1 Sol (parent-declared selected gpt-6.1-sol; hidden serving variant unavailable)",
+  "reviewSession": "table_overlay_pre-2026-11-15",
+  "reviewedArtifacts": {
+    "openspec/changes/relocate-rich-table-view-controls/evidence/pre-manifest.json": "b7a769673ce6c1b67335641b21d2fc2c40bc40fc327345d2c8e7b9e234f04a00",
+    "openspec/changes/relocate-rich-table-view-controls/evidence/pre-snapshots/openspec/changes/relocate-rich-table-view-controls/evidence/pre-transition-contract.md": "7df04907b12e89240e6cb9aea26f553d8aabf51f0dd7b517e2a3206845498cc8",
+    "openspec/changes/relocate-rich-table-view-controls/evidence/pre-snapshots/openspec/changes/relocate-rich-table-view-controls/evidence/scope-r2.json": "6e0af12c29f9a747bedcf9dc9f85e765764c6fb3a310910a7ad1ad513f677a48",
+    "openspec/changes/relocate-rich-table-view-controls/evidence/pre-snapshots/docs/phase-control/CURRENT_PHASE.md": "c55cc1282a814413fdf6ed625465474954f1947495f9419b78973f3262f4ede5"
+  },
+  "verification": {
+    "manifest": "Independently matched the entry manifest SHA-256 and all 43 input hashes against both current sources and snapshot copies.",
+    "baseCommit": "14bb4077f89d4c43be28e6ad2ed57914a8799fed",
+    "upstreamCommit": "be800f171172c259d4dd942346e4d247a0783738",
+    "implementationScope": "Independently confirmed the exact 24 paths equal CURRENT_PHASE implementation scope. All 15 existing scoped files match initial-inventory hashes; all nine proposed new files remain absent.",
+    "control": "CURRENT_PHASE independently matches approved proposed-control-r2 bytes and remains PLANNING, with next-phase and archive authorization false.",
+    "scopeAudit": "Read the fail-closed auditor and fingerprinted PASS evidence: 70226 inherited unowned paths, 64 MiB Git enumeration, all four Git layers, rejection of unexpected unowned paths, and promoted dependency snapshot verification.",
+    "limitations": "Did not independently rehash all inherited unowned files or rerun the scope audit. No tests, gates, browser actions, edits or delegation were performed. This is planning approval, not implementation acceptance."
+  },
+  "preconditions": [
+    "Run the fingerprinted fail-closed audit-scope.mjs immediately before actual PRE transition and require exit 0 and PASS; machine gate PASS alone is insufficient for scope integrity.",
+    "Obtain actual pnpm phase:pre PASS before production implementation. This report alone does not authorize starting production edits.",
+    "Implement only the 24 exact implementation paths and owned process artifacts defined by scope-r2.json. Inherited paths listed in CURRENT_PHASE for accounting remain read-only.",
+    "Preserve the failed HANDOFF report, repaired HANDOFF report, initial inventory and all historical snapshots without rewriting evidence.",
+    "Freeze the exact retained test inventory before RED, then create executable TVP01–15 bindings and smallest failing unit/property/contract/browser checks before corresponding production edits.",
+    "Preserve retained assertions, causal schedules, identities, fixtures, seeds and performance budgets. Allowed test adaptations are scoped invocation, accessible dialog lookup, section navigation and reopening.",
+    "Any behavioral, scope or policy change, required-check failure or newly discovered predecessor repair requires explicit planning repair and fresh review."
+  ],
+  "findings": [
+    {
+      "id": "PRE-01",
+      "status": "SATISFIED",
+      "assessment": "Proposal, design, delta specification, BDD and acceptance coherently define candidate-only renderer geometry and lifecycle while preserving worker authority, existing semantic sorting/save/Undo and local preference contracts."
+    },
+    {
+      "id": "PRE-02",
+      "status": "SATISFIED",
+      "assessment": "The four dependencies identified by HANDOFF FAIL are explicitly scoped and snapshotted. Source inspection confirms both stale editor summary focus selectors and all three browser-backed unit callers. Repairs remain narrowly bounded and retained assertions are explicitly protected."
+    },
+    {
+      "id": "PRE-03",
+      "status": "SATISFIED",
+      "assessment": "Geometry specifies pane intersection, visible table-host bounds, lower-bound precedence, short-table fallback order, stable placement and independent pinned viewport measurement. Focus commitments include deferred IME activation, innermost Escape, mapped return selection, preservation of new cell clicks, safe clipped-focus dismissal and pane-confined modal fallback."
+    },
+    {
+      "id": "PRE-04",
+      "status": "SATISFIED",
+      "assessment": "The test plan includes observable BDD before implementation, fixed-seed geometry properties, command/revision isolation contracts, browser and desktop coverage, retained performance budgets, native parity, full verify and phase-07 boundary/integration exits. Existing evidence does not claim those future checks have already passed."
+    },
+    {
+      "id": "PRE-05",
+      "status": "SATISFIED_WITH_MANDATORY_PRECONDITION",
+      "assessment": "The independent fail-closed scope auditor addresses the inherited gate enumeration-buffer weakness without expanding gate-source scope. Its execution remains mandatory before transitions and final acceptance."
+    }
+  ],
+  "postconditions": [
+    "PRE planning review passes for bounded implementation only after the required scope audit and actual machine PRE both pass.",
+    "Task completion and authorized lifecycle transitions may update live tasks/control while reviewed snapshots remain immutable; behavior, scope and policy changes require fresh review.",
+    "Full acceptance, fresh independent POST and actual machine POST remain outstanding.",
+    "This review authorizes neither archive nor another phase."
+  ],
+  "productionImplementationPermittedBeforeMachinePre": false,
+  "archiveAllowed": false,
+  "nextPhaseAllowed": false
+}

@@ -1,0 +1,13 @@
+$ node --require ./scripts/windows-user-info-shim.cjs ./node_modules/@playwright/test/cli.js test --config playwright.electron.config.ts tests/desktop/rich-editor-section.spec.ts tests/desktop/rich-section-insertion.spec.ts --workers=1 --output=.tmp/section-target-electron
+
+Running 3 tests using 1 worker
+
+(node:34316) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+(Use `node --trace-warnings ...` to show where the warning was created)
+section desktop: launching
+section desktop: launched
+  ok 1 tests\desktop\rich-editor-section.spec.ts:7:1 › RES01-09 RES04-04 RES04-05 RES04-08 RES04-11 desktop native menu caret autosave and restart retain independent styles (5.1s)
+  ok 2 tests\desktop\rich-section-insertion.spec.ts:2:35 › RES19-04 Electron creates nested paragraph at caret and persists restart (3.5s)
+  ok 3 tests\desktop\rich-section-insertion.spec.ts:2:35 › RES19-04 Electron creates nested styled heading at caret and persists restart (3.4s)
+
+  3 passed (13.6s)

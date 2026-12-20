@@ -115,7 +115,7 @@ character edit SHALL change persisted content only at the caret.
 - **AND** the stored block document SHALL NOT have gained or lost structural nodes during the round-trip
 
 ### Requirement: Local editor provides usable page and tree controls
-Users SHALL create, rename, search and navigate pages, select and move blocks, collapse/expand descendants, download page Markdown and undo/redo session edits. Rename applies to ordinary pages: a journal day page has an auto-generated title and is not a rename target — the editor offers no editable title control for it, and a semantic rename of a journal day page SHALL be rejected by the graph worker without a graph change (see `tasks-journals`). Editor snapshots SHALL identify a journal day page with its canonical date so consumers can render the read-only title without a second authority.
+Users SHALL create, rename, search and navigate pages, select and move blocks, collapse/expand descendants, download page Markdown and undo/redo committed editor changes on the same local graph across application restarts. Rename applies to ordinary pages: a journal day page has an auto-generated title and is not a rename target — the editor offers no editable title control for it, and a semantic rename of a journal day page SHALL be rejected by the graph worker without a graph change (see `tasks-journals`). Editor snapshots SHALL identify a journal day page with its canonical date so consumers can render the read-only title without a second authority.
 
 Collapse/expand SHALL remain local interface state and SHALL NOT be written to the authoritative graph or synchronized through graph transactions. This is the explicitly accepted product deviation `TESSERA-LOCAL-COLLAPSE` from DB-Logseq.
 
@@ -140,6 +140,12 @@ Collapse/expand SHALL remain local interface state and SHALL NOT be written to t
 - **WHEN** a consumer inspects that page entry
 - **THEN** the entry SHALL expose that the page is a journal day with date D
 - **AND** a non-journal page entry SHALL carry no journal date
+
+#### Scenario: Undo a restored empty table after full restart
+- **GIVEN** a committed empty headerless one-cell table block was deleted and subsequently restored by undo
+- **WHEN** the desktop reopens the same graph in a new process and the user presses Ctrl+Z from document-body focus
+- **THEN** the restored block SHALL be removed again in one history operation
+- **AND** the same page SHALL open without the block after another restart
 
 ### Requirement: Failed saves remain visible and recoverable
 The editor SHALL display pending, saved and failed save states. Stale writes SHALL be rejected before mutation and SHALL retain the draft for explicit retry after authoritative reload.
@@ -249,66 +255,57 @@ rejected content SHALL remain editable with its rejection reason visible.
   SHALL NOT re-commit the same content
 
 ### Requirement: An editing pass never leaves an empty leaf block behind
-Activating a block for editing SHALL open an editing pass over that block, and ending the pass — with the
-explicit commit key, by activating another block, or by navigating away from the page — SHALL settle the
-block's final content through one semantic command. The settle SHALL be issued for the block that was edited
-whenever its pass ends, whether or not a draft is still queued for saving at that moment: a draft that a
-background save already persisted is still an editing pass that has to end. A block whose final content holds no characters and which
-has no descendant blocks SHALL be removed instead of being stored empty. A block that still has descendant
-blocks SHALL be kept even when it is emptied, so no subtree is orphaned or reparented. Blocks that received no
-edit during the pass SHALL NOT be touched. Emptiness SHALL be decided only from a content projection that was
-actually read successfully: when the final content cannot be projected or parsed, the block SHALL be treated as
-non-empty and SHALL be kept. A settle whose payload is rejected by the protocol schema SHALL be reported in the
-same visible channel as any other rejected block save, so a malformed command cannot become a silent no-op.
-Settling non-empty content SHALL preserve the existing prompt
-persistence contract, including coalescing content that is already saved into zero graph transactions, and a
-rejected non-empty save SHALL stay visible and recoverable. Removal of an empty leaf block SHALL be reversible
-with undo and SHALL NOT change any other block.
+Activating a block for editing SHALL open an editing pass over that block, and ending the pass — with the explicit commit key, by activating another block, or by navigating away — SHALL settle its final content through one semantic command whenever an edited pass ends, including content already autosaved. A block with no projected characters and no descendants SHALL be removed unless it contains a validated rich table or is retained by an existing meaningful-metadata exception. A validated rich table SHALL count as structural content even when all its cells contain empty paragraphs; this exception SHALL apply equally to one-cell and multi-cell tables and SHALL NOT depend on textual separator characters. Empty text/list/section placeholders alone SHALL NOT qualify. Explicitly deleting the last table SHALL restore the established empty-leaf behavior. A block with descendants SHALL be kept without orphaning or reparenting them. Untouched blocks SHALL NOT be swept. Failed parsing/projection SHALL never be interpreted as emptiness. Invalid settle payloads SHALL use the visible failed-save channel and retain the draft. Repeated accepted content SHALL coalesce to zero additional graph transactions; empty-leaf removal SHALL remain reversible and isolated.
 
 #### Scenario: Typed and erased block is removed on commit
-- **GIVEN** the user creates a block, types text into it and deletes all of it
-- **WHEN** the user ends the edit with the explicit commit key
-- **THEN** the block SHALL no longer be present on the page
-- **AND** its sibling blocks SHALL keep their order and identity
+- **GIVEN** a childless block without a table or meaningful metadata was typed and erased
+- **WHEN** its editing pass ends
+- **THEN** it SHALL be removed, sibling order/identity SHALL remain and one undo SHALL restore it
 
 #### Scenario: Emptying a block with children keeps the block
-- **GIVEN** a block has at least one child block
-- **WHEN** the user deletes all characters of that block and ends the edit
-- **THEN** the block SHALL still exist with empty content
-- **AND** its children SHALL keep their parent and order
+- **GIVEN** an edited block has descendants
+- **WHEN** all its characters are erased and the pass ends
+- **THEN** the block and its children SHALL remain with unchanged parent/order
 
 #### Scenario: Leaving the block by activating another one also settles it
-- **GIVEN** the user typed text into a block and erased all of it
-- **WHEN** the user activates a different block or navigates to another page instead of using the commit key
-- **THEN** the emptied block SHALL be settled the same way as with the commit key
+- **GIVEN** an edited childless block without structural table content or meaningful metadata was erased
+- **WHEN** another block is activated or navigation leaves the page
+- **THEN** empty-leaf settlement SHALL remove it as for explicit commit
 
 #### Scenario: Untouched blocks are not swept
-- **GIVEN** a page contains empty blocks that were never activated for editing in this session
-- **WHEN** the user edits another block and ends the edit
-- **THEN** those untouched blocks SHALL remain present
+- **GIVEN** empty blocks never activated in this session
+- **WHEN** a different block is edited and settled
+- **THEN** the untouched blocks SHALL remain
 
 #### Scenario: Autosave inside an open editing pass does not remove the block
-- **GIVEN** the user erased all characters of a block and the editing pass over that block is still open
-- **WHEN** the background save of the draft runs on its own timer
-- **THEN** the block SHALL still exist
-- **AND** the removal SHALL wait until the editing pass ends
+- **GIVEN** an erased block still has an open editing pass
+- **WHEN** its autosave runs
+- **THEN** removal SHALL wait for settlement
 
 #### Scenario: Content that cannot be projected is not treated as empty
-- **GIVEN** the final content of an edited block cannot be projected to plain text or parsed
-- **WHEN** the editing pass ends
-- **THEN** the block SHALL be kept
-- **AND** its stored content SHALL NOT be replaced by a removal
+- **GIVEN** the final document cannot be parsed or projected
+- **WHEN** settlement is attempted
+- **THEN** the block SHALL be retained and no removal SHALL replace its content
 
 #### Scenario: A malformed settle is reported like any rejected save
-- **GIVEN** a settle command for an edited block carries a payload the editor protocol schema rejects
+- **GIVEN** a malformed settle payload
 - **WHEN** the command is rejected
-- **THEN** the failure SHALL be reported through the visible failed-save channel
-- **AND** the user's draft SHALL remain recoverable
+- **THEN** the visible reason and recoverable draft SHALL remain
 
 #### Scenario: Removed block returns on undo
-- **GIVEN** a block was removed because the user left it empty
+- **GIVEN** a leaf was removed by empty settlement
 - **WHEN** undo is executed once
-- **THEN** the block SHALL be live again in its previous position
+- **THEN** the same block SHALL return in its preceding position
+
+#### Scenario: RBT23 Keep an empty table after leaving and restarting
+- **GIVEN** a childless block contains a valid empty 1 by 1 or multi-cell table without meaningful metadata
+- **WHEN** it is settled by commit, activation of another block or navigation and the host restarts
+- **THEN** the table and block SHALL survive with their dimensions and without synthetic placeholder text
+
+#### Scenario: RBT24 Restore empty-leaf behavior after explicit table removal
+- **GIVEN** the only structural content is an empty table and there are no descendants or meaningful metadata
+- **WHEN** the last table is explicitly removed and the pass ends
+- **THEN** the empty leaf SHALL be removed reversibly while an empty section alone SHALL retain its existing settlement behavior
 
 ### Requirement: Editor navigation uses shareable first-party page URLs
 The editor SHALL address pages through first-party URLs and navigation controls SHALL be anchors
@@ -890,8 +887,12 @@ While shown, the menu SHALL render inside the edited block's own visual box: the
 contour wraps the menu together with the text surface as one outline, the menu SHALL never paint
 over that contour line — its side edges touch the contour's inner edge from inside — and all four
 of the menu's corners SHALL be square, because the panel begins exactly where the block's rounded
-corners end. The menu row SHALL keep the push-down contract of the flow geometry requirement, and
-interacting with the menu itself SHALL never steal the edited surface's focus.
+corners end. The menu row SHALL keep the push-down contract of the flow geometry requirement.
+Pressing menu background SHALL retain the text surface's DOM focus. Labelled keyboard-accessible
+formatting/section controls SHALL be allowed to receive DOM focus without ending the editing pass,
+losing the logical text selection or changing another block's target. Applying their action SHALL
+return focus to the mapped text selection. This narrow TESSERA-FOCUSABLE-RICH-MENU decision
+supersedes the former blanket prohibition on menu DOM focus; all geometry and other focus rules remain.
 
 #### Scenario: One contour wraps the menu and the text
 - **GIVEN** a block is being edited with the menu shown
@@ -928,36 +929,27 @@ interacting with the menu itself SHALL never steal the edited surface's focus.
 - **AND** Ctrl+Shift+P shows the menu again in the same pass
 
 ### Requirement: Escape removes an empty childless block and releases focus
-With the menu closed, Escape in an editing pass over a block without content SHALL end the pass
-and release focus; the block SHALL be removed when it also has no children — the established
-reversible empty-leaf settle — and SHALL survive emptied when it still has children. When the
-menu is shown, Escape SHALL close only the menu, leaving the pass intact; a block holding
-content SHALL NOT change structurally on Escape.
+With no inner table popup/range selection and the block menu closed, Escape in an editing pass without content SHALL end the pass and release focus; a childless block SHALL be removed by reversible empty-leaf settlement unless it contains a validated rich table or an existing meaningful-metadata exception. A block with children SHALL remain. A table SHALL count as content even when its cells have no text. With the block menu shown, Escape SHALL close only that menu and retain the pass. A block with content SHALL NOT change structurally merely from Escape.
 
 #### Scenario: Escape removes an empty childless block
-- **GIVEN** an editing pass over a block whose content projects to nothing and which has no
-  children, with the menu closed
+- **GIVEN** an edited block with no content, table, children or meaningful metadata and closed menus
 - **WHEN** Escape is pressed
-- **THEN** the pass ends, focus is released, and the block no longer appears on the page
-- **AND** one undo restores the block
+- **THEN** the pass SHALL end, focus SHALL release, the block SHALL be removed and one undo SHALL restore it
 
 #### Scenario: Escape keeps an emptied block that still has children
-- **GIVEN** an editing pass over a block whose content projects to nothing but which has child
-  blocks, with the menu closed
+- **GIVEN** an edited text-empty block has children and closed menus
 - **WHEN** Escape is pressed
-- **THEN** the pass ends and focus is released
-- **AND** the block remains on the page with its children unchanged
+- **THEN** the pass SHALL end with children and parent/order retained
 
 #### Scenario: Escape with the open menu closes only the menu
-- **GIVEN** an editing pass with the editor menu shown, whether or not the block's content is
-  empty
+- **GIVEN** an open block editing menu
 - **WHEN** Escape is pressed
-- **THEN** the menu hides while the pass continues and the block is not deleted
+- **THEN** only the menu SHALL close and the block SHALL not be deleted
 
 #### Scenario: Escape leaves a non-empty block intact
-- **GIVEN** an editing pass over a block whose content holds characters, with the menu closed
+- **GIVEN** a block contains text or a validated empty table and no open popup/range/menu
 - **WHEN** Escape is pressed
-- **THEN** no structural change happens: the block remains with its content and its position
+- **THEN** the block SHALL remain without a structural removal
 
 ### Requirement: A click outside the block ends the editing pass
 While an editing pass is open, pressing the primary pointer button anywhere inside the
@@ -2199,3 +2191,1175 @@ The help dialog SHALL remain within the visual viewport through mouse/pointer dr
 - **GIVEN** a block is being edited with a non-empty or untouched-empty draft and a caret/selection
 - **WHEN** help opens, search receives structural/editing/save key chords, Tab cycles, and Escape or Close dismisses help
 - **THEN** the same editor instance and document SHALL remain, the caret SHALL return, no note SHALL be removed or saved by the help gestures, and the route and graph revision SHALL remain unchanged
+
+### Requirement: Rich section creation stays inside one graph block
+
+The editor SHALL provide «Вставить секцию» for a live text selection or caret in a paragraph or heading directly under the document or under the same editable section body, including recursively nested bodies. A collapsed caret SHALL insert an empty section on its own row at the caret. A non-collapsed selection SHALL move the selected fragments into the section body in document order, preserving row type, attributes, text, marks, links and hard breaks. Unselected left and right fragments SHALL remain outside the section with their formatting. There SHALL be no redundant empty left row. A collapsed caret at a nested row end or in an empty nested row SHALL retain exactly one empty styled right continuation. A top-level insertion at the document end SHALL retain a following editable paragraph. The new section SHALL have one empty ordinary title, a body and local expanded state. An empty body SHALL have one empty ordinary paragraph. New empty text SHALL use independent default typography. Focus SHALL move to the new title, and other local disclosure SHALL remain intact. The action SHALL be unavailable with a reason when a target enters a title, table, list, column or opaque node, crosses section boundaries, includes a non-text block or has no supported live selection. The action SHALL use only the active editing pass. Placeholder labels SHALL NOT become saved text. The graph block UUID, metadata, descendants and membership SHALL remain unchanged.
+
+#### Scenario: RES01-01 Insert between existing paragraphs
+- **GIVEN** one graph block contains paragraphs A and B with the caret at the end of A
+- **WHEN** the user chooses «Вставить секцию»
+- **THEN** its content order SHALL be A, the expanded empty section, B
+- **AND** the caret SHALL be in the section title and no graph block SHALL be created
+
+#### Scenario: RES01-02 Unsupported insertion preserves content
+- **GIVEN** the selection is inside a section title, table, list, column or opaque node, or crosses different bodies
+- **WHEN** the user inspects or attempts the insertion action
+- **THEN** it SHALL be unavailable with a reason and the document SHALL remain identical
+
+#### Scenario: RES19-01 Insert at the nested body caret
+- **GIVEN** a supported body row contains marked and independently styled text Alpha|Beta in a section at depth1,2 or3
+- **WHEN** the user chooses the existing «Вставить секцию» action from the block editing menu
+- **THEN** its nearest body SHALL contain the unchanged styled Alpha fragment, a new nested section and the unchanged styled Beta fragment in order
+- **AND** no ancestor, sibling, graph block identity or graph membership SHALL change
+
+#### Scenario: RES19-01a Use the latest caret and editing pass
+- **GIVEN** the menu was opened at one supported body caret
+- **WHEN** the user moves the caret while the menu is open, or ends that pass and opens the menu in a different block
+- **THEN** insertion SHALL use only the latest eligible caret in the active block
+- **AND** an ended editing pass SHALL never supply the insertion target
+
+#### Scenario: RES19-02 Handle row boundaries and empty rows
+- **GIVEN** the caret is at the beginning, end, or inside an empty body paragraph/heading
+- **WHEN** a nested section is inserted
+- **THEN** the original text SHALL remain in order and there SHALL be no extra empty left fragment
+- **AND** an empty styled right continuation SHALL exist exactly once when required
+
+#### Scenario: RES19-03 Focus and format the new section independently
+- **GIVEN** the source body row is a styled heading with inline marks
+- **WHEN** a nested section is created with mouse or keyboard menu activation
+- **THEN** it SHALL be expanded locally with an empty ordinary title and empty paragraph body, and the caret SHALL be in its title
+- **AND** typing SHALL use the new title's ordinary typography without source marks while both original row fragments retain their styles
+- **AND** a saved closed ancestor locally opened before insertion SHALL remain locally open without changing its saved disclosure
+
+#### Scenario: RES19-04 Undo and persist one semantic creation
+- **GIVEN** a nested section was created at the body caret
+- **WHEN** immediate editor undo is used, or the content is saved and shared undo is used
+- **THEN** one corresponding history intention SHALL restore the complete preceding document
+- **AND** a saved creation SHALL survive reload or desktop restart without creating graph blocks or duplicate content commits
+- **AND** if editing ends while saving, a still-empty title SHALL render safely in the pending preview with an accessible empty-title label and no placeholder text in the document
+
+#### Scenario: RES19-05 Recover a failed nested creation save
+- **GIVEN** the editor has a complete newly nested draft
+- **WHEN** its save is rejected or stale
+- **THEN** authoritative content SHALL remain unchanged by the rejected operation and the complete nested draft SHALL remain editable with the existing error/retry behavior
+
+#### Scenario: RES19-06 Retain cursor navigation and typography after creation
+- **GIVEN** the newly created title or body contains text and blank hard-break rows
+- **WHEN** the user moves through those blanks with ordinary vertical arrows
+- **THEN** each blank row SHALL be visited in both directions with unchanged effective font/size and native painted caret height within1 device pixel
+
+#### Scenario: RES20-01 Wrap the selected text
+- **GIVEN** the user selects fragments of one or more consecutive supported rows in the same body
+- **WHEN** the user clicks «Вставить секцию»
+- **THEN** the selected fragments SHALL move into the expanded section body in their original order and formatting
+- **AND** the surrounding unselected content SHALL remain outside and focus SHALL be in the new title
+
+#### Scenario: RES20-02 Insert at the root caret
+- **GIVEN** the caret is in the middle of a top-level styled row
+- **WHEN** the user clicks «Вставить секцию»
+- **THEN** the row SHALL split at the caret and its two fragments SHALL retain their original formatting around the new section
+
+#### Scenario: RES20-03 Cancel section creation
+- **GIVEN** a section was just created with the block menu
+- **WHEN** the user chooses «Отменить» or «Отменить действие» before acknowledgement
+- **THEN** a single editor undo SHALL restore the exact preceding draft and selection
+
+#### Scenario: RES20-04 Preserve earlier typing after a saved undo
+- **GIVEN** the user typed in the block before creating a section and both changes have been saved
+- **WHEN** the user chooses «Отменить»
+- **THEN** graph history SHALL undo only the section creation, retaining the earlier typing
+
+#### Scenario: RES20-05 Undo a saved creation from the block menu
+- **GIVEN** the live editor still displays a section after its creation was saved
+- **WHEN** the user chooses «Отменить действие» in the block menu
+- **THEN** the graph and visible block SHALL both show the restored document
+
+#### Scenario: RES20-06 Cancel consecutive pending creations
+- **GIVEN** the block has pending typing followed by two newly created sections
+- **WHEN** two local Undo actions cancel those creations before the save
+- **THEN** saving SHALL retain the earlier typing alone without saving either cancelled section
+- **AND** the next graph Undo SHALL undo the typing without resurrecting a section
+
+#### Scenario: RES20-07 Recreate the same section after graph undo
+- **GIVEN** a saved creation was undone and the user opens the restored block
+- **WHEN** the user wraps the same text again and immediately confirms the block
+- **THEN** the recreated section SHALL be saved with the selected content
+
+### Requirement: Rich section text is editable and retained
+
+The editor SHALL allow editing a section title and body within the same block editing pass, preserving supported inline marks and hard breaks. A new title SHALL default to ordinary text independently of surrounding styles; its ordinary/Heading1–6 style SHALL be configurable through the caret-row contract below. The body SHALL support the paragraph/heading and inline content accepted by the canonical schema. The canonical save boundary SHALL accept recursively well-formed nested details using the same strict known-node attributes and inline validation, without reclassifying invalid known nodes as opaque. Already-saved recursively well-formed nested sections whose bodies contain paragraphs, headings or similarly safe sections SHALL also be editable. If any descendant has an unsafe legacy shape or opaque content, the enclosing unsafe section SHALL remain read-only and preserve its complete canonical subtree. Nested creation from the block editing menu SHALL follow the live body-caret insertion contract; creating section structures through paste remains unavailable. Unsupported formatting or paste SHALL NOT leave a draft the graph boundary rejects or silently drop existing nodes. A well-formed previously saved section SHALL remain editable; a schema-valid legacy shape that cannot safely be edited SHALL remain readable and preserved with an explanation rather than being normalized destructively.
+
+#### Scenario: RES01-03 Edit title and body
+- **GIVEN** an expanded section with title «Обоснование» and body «Первый вариант»
+- **WHEN** the user edits the title and body and applies supported bold formatting
+- **THEN** the same section SHALL retain the new text, hard breaks and bold marks in its canonical document
+
+#### Scenario: RES01-04 Existing unusual content is preserved
+- **GIVEN** a schema-valid legacy section contains an opaque node or an unusual title/body arrangement
+- **WHEN** the block is opened for editing and saved without changing that section
+- **THEN** its canonical subtree SHALL be preserved without loss
+- **AND** an uneditable section SHALL stay readable with a visible explanation
+
+#### Scenario: RNS01 Edit saved nested sections safely
+- **GIVEN** a saved three-level section containing ordinary and heading titles and body rows
+- **WHEN** the block is opened for editing
+- **THEN** all safe nested titles and bodies SHALL accept text editing without dropping section boundaries or styles
+- **AND** an unsafe descendant SHALL keep the enclosing subtree readable and preserved without destructive normalization
+
+### Requirement: Rich section disclosure is a local presentation action
+
+The user SHALL be able to expand/collapse a section in reading and editing using a labelled control separate from its editable title. Disclosure SHALL NOT change canonical content, graph revision, updatedAt, save queue or undo history. For a fresh mount of an existing section, an explicit saved boolean open value SHALL seed initial visibility; absent open SHALL mean closed. A newly inserted section SHALL open locally. Toggling SHALL NOT rewrite any saved open value. On entry to editing from the same block’s reading surface, the editor SHALL seed disclosure from the current reading state for each supported section, including nested sections. On exit from editing to reading of the same block and document, the reader SHALL seed disclosure from the editor’s current local state for each supported section, including nested sections. Fresh mounts SHALL restore matching local profile disclosure for the same graph, block and canonical document, including nested sections. Without a matching local preference or handoff, saved defaults SHALL apply.
+
+#### Scenario: RES01-05 Toggle without graph mutation
+- **GIVEN** a saved section in reading or editing and its current canonical bytes, revision and history
+- **WHEN** its disclosure control is activated twice
+- **THEN** the body SHALL hide then reappear with those bytes, revision and history unchanged
+- **AND** editing SHALL not be entered merely by expanding a section in reading mode
+
+#### Scenario: RES01-06 Honour legacy initial state
+- **GIVEN** sections saved with open true, open false and no open value
+- **WHEN** each section receives a fresh mount without a matching local preference
+- **THEN** their initial body visibility SHALL respectively be expanded, collapsed and collapsed
+- **AND** no save intention SHALL be emitted by mounting
+
+#### Scenario: RST01 Transfer mixed local disclosure into editing
+- **GIVEN** a reading block with a saved-closed parent and a saved-open nested section
+- **WHEN** the user expands the parent, collapses the child and enters editing by pointer or keyboard
+- **THEN** the parent SHALL stay expanded and the child SHALL stay collapsed
+- **AND** canonical bytes and graph revision SHALL remain unchanged.
+
+#### Scenario: RST04 Transfer local disclosure into reading on exit
+- **GIVEN** a block whose saved parent is closed and whose saved nested section is open
+- **WHEN** the user opens the parent, closes the child in editing and leaves by confirming or focusing another block
+- **THEN** the reading parent SHALL be open and the child SHALL be closed
+- **AND** the same local state SHALL seed the next editing pass without a graph write.
+
+#### Scenario: RST05 Disclosure remains local while saving content edits
+- **GIVEN** a block with a local editor disclosure change and an actual text edit
+- **WHEN** the user confirms and the updated document is shown in reading
+- **THEN** the reading disclosure SHALL match the editor’s local state for that document
+- **AND** the saved open attributes SHALL remain unchanged.
+
+#### Scenario: RST06 Restore independent disclosure after restart
+- **GIVEN** a parent and nested sections with locally changed disclosure in reading or editing
+- **WHEN** the application is restarted in the same profile
+- **THEN** the matching block SHALL restore each local state including explicit closed values
+- **AND** the canonical document and graph revision SHALL remain unchanged by disclosure.
+
+#### Scenario: RST07 Ignore a preference for a different document
+- **GIVEN** a stored local preference and a block whose document is then replaced
+- **WHEN** the replaced document is rendered in the existing reader or opened after restart without a matching preference
+- **THEN** the replacement sections SHALL use their own saved defaults.
+
+#### Scenario: RST09 Restore local disclosure after a nested text save and restart
+- **GIVEN** an open parent, an open nested section and a closed nested sibling, with a draft that contains an empty paragraph
+- **WHEN** the user edits the open nested body, saves by confirmation or autosave and restarts the application
+- **THEN** the saved text and all three local states SHALL be restored
+- **AND** the exact disclosure key SHALL match the validated saved document, including canonical empty paragraph defaults
+- **AND** the saved section open attributes and unrelated graph content SHALL remain unchanged.
+
+### Requirement: Removing a rich section wrapper retains its contents
+
+The editor SHALL expose «Убрать секцию» when a section is the current editing target. It SHALL replace the section with a paragraph for an ordinary title or a heading of the same level for a heading title, followed by its body nodes in their original order, preserving inline marks, line breaks and surrounding content. A title with no content SHALL add no empty title paragraph. It SHALL NOT delete the body, graph block or descendants. The caret SHALL move to the first retained body text, or to the retained title when the body has no text. One undo SHALL restore the complete preceding section for the relevant editor/shared-history stage.
+
+#### Scenario: RES01-07 Unwrap a populated section
+- **GIVEN** A, a section with marked ordinary title T and body paragraphs C and D, then B
+- **WHEN** «Убрать секцию» is activated
+- **THEN** the content SHALL become A, paragraph T, C, D, B with marks and hard breaks preserved
+- **AND** undo SHALL restore the original section and surrounding content
+
+#### Scenario: RES01-08 Unwrap an empty title
+- **GIVEN** a section has an empty title and a nonempty body
+- **WHEN** its wrapper is removed
+- **THEN** the body SHALL remain in place without an additional title paragraph
+
+### Requirement: Section saves use the existing semantic operation boundary
+
+Section content changes SHALL use the current revision-aware semantic block-content save/settle flow. One accepted pending content batch SHALL commit atomically with one operationId and revision, with no separate subscription/response application. A repeated save of the same acknowledged document SHALL be a no-op. After autosave and web reload or desktop host restart the title, body and section boundaries SHALL remain. An empty section's placeholders SHALL NOT exempt the block from existing empty-leaf settlement rules.
+
+#### Scenario: RES01-09 Save and reopen
+- **GIVEN** a block whose newly created section has nonempty title and body
+- **WHEN** autosave completes and the page reloads or desktop host restarts
+- **THEN** the same block SHALL contain the saved section structure, text and marks
+
+#### Scenario: RES01-10 Save exactly once and undo
+- **GIVEN** one pending section-content batch and a subscribed block
+- **WHEN** save succeeds, the same content is saved again, and shared undo is executed
+- **THEN** only the first save SHALL commit and publish once
+- **AND** undo SHALL restore the preceding complete document without changing graph identity or membership
+
+#### Scenario: RES01-11 Empty section follows empty-block settlement
+- **GIVEN** an edited leaf block contains only an empty section and placeholder labels
+- **WHEN** its editing pass ends
+- **THEN** the existing empty-leaf deletion rule SHALL apply and undo SHALL restore the block
+- **AND** a block with graph descendants SHALL instead remain present
+
+### Requirement: Failed section saves remain recoverable
+
+A rejected or stale section save SHALL leave authoritative content unchanged and preserve the complete local draft with an actionable error. Retry SHALL use the existing authoritative reload/retry semantics and SHALL NOT silently overwrite an intervening edit. Invalid input SHALL NOT produce a partial graph update.
+
+#### Scenario: RES01-12 Recover after rejected save
+- **GIVEN** a pending edit with an H2 section title and an H4 body row and a save adapter that rejects the write
+- **WHEN** autosave is attempted
+- **THEN** the unsaved complete section SHALL stay editable with its rejection reason
+- **AND** explicit successful retry SHALL persist that draft and its independent H2/H4 styles exactly once
+
+#### Scenario: RES01-13 Stale edit is not overwritten
+- **GIVEN** a pending section draft with independent title/body styles based on revision R and another writer has committed R+1
+- **WHEN** the stale draft is submitted
+- **THEN** it SHALL be rejected without changing graph state
+- **AND** reload SHALL retain both the authoritative content and the recoverable styled draft without automatic overwriting
+
+### Requirement: Section keyboard and focus preserve the rich-block contract
+
+Enter and Shift+Enter in editable title/body SHALL insert a hard break inside the same graph block; Ctrl+Enter SHALL settle without adding a character. Ordinary Backspace/Delete SHALL edit text without implicitly removing a section boundary or merging graph blocks at title/body boundaries. Disclosure using a control SHALL support keyboard Enter/Space and expose its expanded state. If collapsing hides the caret, focus SHALL move to the section's disclosure control. Text navigation SHALL allow reaching title, body and following block content without a keyboard trap; after a last section an empty trailing paragraph SHALL be available for continued writing.
+
+#### Scenario: RES01-14 Enter and commit preserve text
+- **GIVEN** the caret is inside a section title or body
+- **WHEN** Enter or Shift+Enter is pressed and then Ctrl+Enter is pressed
+- **THEN** exactly one requested hard break SHALL be saved and no graph split or commit-time extra break SHALL occur
+
+#### Scenario: RES01-15 Collapse with a body caret
+- **GIVEN** the caret is inside the body of an expanded section
+- **WHEN** the user collapses it using the disclosure control
+- **THEN** focus SHALL be on that control with expanded false and no hidden editable selection
+- **AND** keyboard activation SHALL reopen it without a graph mutation
+
+#### Scenario: RES01-16 Continue after a final section
+- **GIVEN** a section is the last substantive content inside a block
+- **WHEN** the user navigates beyond its body
+- **THEN** a following empty paragraph SHALL accept ordinary text in the same graph block
+- **AND** Backspace at a section title/body boundary SHALL not implicitly delete its wrapper or merge graph blocks
+
+### Requirement: Sections coexist with block presentation and semantic references
+
+Section interaction SHALL remain usable in ordinary pages, canonical journal basic blocks and owned event rich fields, including fixed-height/fullscreen presentation. The section control SHALL be distinct from own-block sizing and graph-descendant disclosure. Hidden section content SHALL still participate in existing text projection and semantic reference extraction; code-marked reference-looking text SHALL remain literal. Disclosure controls SHALL not serialize into document text.
+
+#### Scenario: RES01-17 Presentation controls stay independent
+- **GIVEN** a block has a section, graph descendants and a fixed-height or fullscreen presentation
+- **WHEN** its section is opened/closed and block sizing or descendant disclosure is changed
+- **THEN** each action SHALL affect only its intended presentation and the complete document SHALL remain accessible in full/editing view
+
+#### Scenario: RES01-18 Hidden references retain their meaning
+- **GIVEN** a closed section contains a genuine page reference and a code-marked page-looking literal
+- **WHEN** the document is saved and its reference projection is read
+- **THEN** only the genuine reference SHALL be materialized
+- **AND** closed body text SHALL remain in the plain-text projection without control labels
+
+### Requirement: The block editing menu owns the caret-row style selector
+
+The editor SHALL expose one selector «Стиль строки» with «Обычный текст» and «Heading 1» through «Heading 6» in the existing «Меню редактирования» panel at the top of the current block. There SHALL NOT be a second section-style panel, a selector beside every section or a style setting applied to all sections of the graph block. Existing formatting shortcuts and retained heading controls SHALL target the same current-row intention. Changing heading style SHALL NOT create a section or change its disclosure state.
+
+#### Scenario: RES04-01 Choose style from the existing menu
+- **GIVEN** a block with two sections is being edited and its editing menu is open
+- **WHEN** the user inspects the style controls
+- **THEN** the existing top panel SHALL contain one current-row selector offering ordinary text and all six heading levels
+- **AND** no per-section selector or block-wide section-style control SHALL be present
+
+#### Scenario: RES04-01 Existing shortcuts share the current-row command
+- **GIVEN** the caret is in one section title
+- **WHEN** existing ordinary/Heading1–6 formatting shortcuts are used
+- **THEN** only that title SHALL receive the chosen style with its selection retained
+- **AND** a shortcut over multiple logical rows SHALL leave every row unchanged
+
+### Requirement: Heading style affects only the logical row at the caret
+
+The style action SHALL target the paragraph, heading or section title containing the caret. This rich-text formatting unit is called a logical row; soft wrapping and inline hard breaks SHALL NOT create another target. Enter/Shift+Enter SHALL retain their existing editing contract. Formatting a title SHALL affect only that section title; formatting a body row SHALL affect only that body paragraph/heading. Text, inline marks, links, hard breaks, other row styles, section boundaries and outer block identity/metadata/descendants SHALL be preserved. A section's style SHALL NOT be inherited by newly created sections.
+
+#### Scenario: RES04-02 Style section titles independently
+- **GIVEN** sections A and B have ordinary titles and body paragraphs
+- **WHEN** the user sets A's title to H2 and B's title to H3 using the caret-row selector
+- **THEN** A SHALL retain H2 and B SHALL retain H3 independently and their bodies SHALL remain unchanged
+- **AND** a subsequently created section SHALL have an ordinary title
+
+#### Scenario: RES04-03 Style one body row
+- **GIVEN** a section body contains paragraphs P1, P2 and P3 and the caret is in P2
+- **WHEN** the user selects H4 in the block editing menu
+- **THEN** only P2 SHALL become a level4 heading with its text and inline marks preserved
+- **AND** P1, P3, the section title and sibling sections SHALL retain their preceding content and styles
+
+#### Scenario: RES04-12 Wrapping does not change the target
+- **GIVEN** one logical row contains a hard break and wraps onto additional visual lines in a narrow window
+- **WHEN** the user changes its style from a caret in a wrapped fragment
+- **THEN** the style SHALL apply to that logical rich-text row and preserve its hard break
+- **AND** resizing or zoom SHALL neither move the target to another row nor change another row's style
+
+### Requirement: The style selector follows the actual editing selection
+
+Moving the caret by pointer or keyboard between supported logical rows SHALL update the selector to that row's actual ordinary/heading style without changing the document, graph revision, timestamps, draft queue or history. A selection wholly within one supported row SHALL target that row. Read-only mode, no valid current caret target, an opaque/nontext target, a selection spanning multiple rows or an ended/changed editing pass SHALL make the action unavailable with a reason. An action SHALL NOT reuse a stale target from another block or editing pass.
+
+#### Scenario: RES04-04 Follow the caret without mutation
+- **GIVEN** row A is H2, row B is H3 and row C is ordinary text
+- **WHEN** the caret moves between A, B and C by pointer and keyboard
+- **THEN** the selector SHALL respectively show H2, H3 and ordinary text
+- **AND** the moves and menu synchronization SHALL produce no document/save/history change
+
+#### Scenario: RES04-06 Invalid target does not reuse an old row
+- **GIVEN** a previously valid formatting target is followed by a multi-row selection, unsupported target, read-only context or ended editing pass
+- **WHEN** the user inspects or attempts the style action
+- **THEN** it SHALL be unavailable with a reason and no row SHALL change
+- **AND** a target remembered from another block or editing pass SHALL not be formatted
+
+### Requirement: Menu formatting retains caret and editing continuity
+
+Opening/using the block editing menu SHALL retain the supported logical target and caret or same-row selection while DOM focus is on the menu. Applying a style SHALL restore that selection in the same row and allow typing at the original logical text offset. Supported marks, link targets and selection direction SHALL remain. A matching save acknowledgement or unchanged authoritative snapshot SHALL NOT reset the caret, rebuild the editing pass, duplicate the style action or replace a newer manual caret placement.
+
+#### Scenario: RES04-05 Continue typing at the original position
+- **GIVEN** the caret is at `Alpha |Beta Gamma` inside a section title or body row
+- **WHEN** the user selects H2 from the block editing menu and types X
+- **THEN** that row SHALL contain `Alpha XBeta Gamma` and retain the caret after X
+- **AND** every other row SHALL retain its preceding content and style
+
+#### Scenario: RES04-11 Save acknowledgement preserves the latest caret
+- **GIVEN** the user changed the current row style with the caret at `Alpha |Beta Gamma`
+- **WHEN** its save is acknowledged or an unchanged snapshot is published and the user types X
+- **THEN** the same row SHALL contain `Alpha XBeta Gamma` without an extra mutation from the acknowledgement
+- **AND** a newer manual caret placement made before acknowledgement SHALL take precedence
+
+### Requirement: Independent section styles persist through semantic saves
+
+Each section title's ordinary/heading level SHALL be retained as its own semantic document content, independently from disclosure and other sections. Save, reload, desktop restart and reading/editing transitions SHALL preserve title/body levels and render matching semantics. One effective formatting action SHALL be one undoable editor intention and follow the existing atomic semantic save boundary; selecting an already active style SHALL be a no-op. A rejected or stale formatting save SHALL keep the complete styled draft and follow existing retry semantics.
+
+#### Scenario: RES04-07 Change and undo one row style
+- **GIVEN** a saved block with independently styled sections
+- **WHEN** one effective row-style action is saved, the same style is selected again and that effective action is undone
+- **THEN** only the effective change SHALL produce a save operation and the repeated selection SHALL be a no-op
+- **AND** undo SHALL restore only the changed row's preceding style and selection-stage document without losing any content
+
+#### Scenario: RES04-08 Reopen independent styles
+- **GIVEN** one section title is H2, another title is H3 and a body row is H4
+- **WHEN** their save completes and the user reloads or restarts the host and returns to reading/editing
+- **THEN** all three levels SHALL remain independent and reading/editing SHALL show the same heading semantics
+
+### Requirement: Styled titles retain legacy compatibility and safe unwrapping
+
+A legacy section title without a declared heading level SHALL remain ordinary text and SHALL NOT be rewritten merely by loading or moving the caret. Invalid supplied heading levels SHALL be rejected atomically with the existing failed-save explanation and recoverable input. Removing a styled section wrapper SHALL retain the title as a heading of the same level followed by its unchanged body, while an ordinary title SHALL become a paragraph. Title style SHALL NOT affect plain-text/reference meaning or create graph entities.
+
+#### Scenario: RES04-09 Read a legacy ordinary title
+- **GIVEN** a legacy document whose section title has no stored heading level
+- **WHEN** it is loaded and the caret is placed in its title
+- **THEN** it SHALL render as ordinary text and the selector SHALL show ordinary text without a save or document rewrite
+
+#### Scenario: RES04-10 Unwrap a heading title
+- **GIVEN** a section title is H3 with inline marks and a following body
+- **WHEN** «Убрать секцию» is executed
+- **THEN** the title SHALL become an H3 heading with those marks followed by the same body nodes
+- **AND** undo SHALL restore the section with its individual title level
+
+#### Scenario: RES04-13 Reject an invalid heading level
+- **GIVEN** a saved valid section and an incoming document with a non-integer, non-numeric or out-of-range title heading level
+- **WHEN** that document is submitted to save
+- **THEN** it SHALL be rejected before any graph mutation with a visible reason and recoverable input
+- **AND** existing content, revision and history SHALL be unchanged
+
+### Requirement: Block menu exposes effective row typography
+The existing block editing menu SHALL contain labelled Font and Font size controls for the current supported paragraph, heading or section title. The default SHALL remain locally bundled Inter14px; explicit heading and legacy font styles SHALL be represented consistently in reading/editing. Cursor movement and inspection SHALL show effective insertion typography without graph/draft/history changes. Soft wraps and hardBreak SHALL not create a new formatting target. Same-row mixed selections SHALL be identified as mixed rather than reported as a false uniform value.
+
+#### Scenario: RTY01 Inspect current values
+- **GIVEN** unformatted text, an empty hard-break line and independently styled sections
+- **WHEN** the caret moves between them and the menu is inspected
+- **THEN** its fields SHALL show the effective font and CSS pixel size for each target without a content mutation
+
+#### Scenario: RTY02 Inspect mixed inline typography
+- **GIVEN** a same-row selection includes different canonical font marks
+- **WHEN** the typography fields are inspected
+- **THEN** differing properties SHALL be reported as mixed and existing marks SHALL remain intact
+
+### Requirement: Typography actions affect one logical row
+A valid typography action SHALL apply only the requested font property to the current logical row, including empty paragraphs/titles. The corresponding inline font overrides in that row SHALL be normalized, preserving other font properties, marks, links, text, breaks, neighboring rows and section disclosure. Font changes SHALL not alter heading semantic level. Selecting a heading style SHALL restore its standard size for that row while retaining its family.
+
+#### Scenario: RTY03 Set independent row typography
+- **GIVEN** two sections and a body row with different typography
+- **WHEN** the current row's family or size is changed
+- **THEN** only that property of that row SHALL change and its text/selection/other formatting SHALL remain
+
+#### Scenario: RTY04 Resize a semantic heading
+- **GIVEN** a heading has semantic level H2
+- **WHEN** its font size becomes16px and the document is saved/reopened
+- **THEN** it SHALL remain an H2 rendered at16px in reading/editing
+- **AND** choosing H2 explicitly again SHALL restore its standard size without changing siblings
+
+#### Scenario: RTY05 Configure an empty title
+- **GIVEN** an empty section title
+- **WHEN** its font and size are changed and it is saved/reopened
+- **THEN** its typography SHALL persist without placeholder text becoming content
+
+### Requirement: Typography controls preserve safe editing continuity
+Typography actions SHALL use the same live block/pass and mapped row selection contract as heading formatting. Invalid multirow/opaque/read-only/destroyed/foreign/stale/deleted targets SHALL be unavailable and never fall back to another row. Size input SHALL accept only integer1…512 CSS px, apply once on Enter or valid blur, cancel on Escape, and visibly reject invalid input without mutation. Enter confirmation SHALL restore the original text selection; keyboard traversal SHALL remain usable. Save acknowledgements SHALL not remount or reset a newer caret.
+
+#### Scenario: RTY06 Reject invalid values and targets
+- **GIVEN** an invalid size or invalid/stale editing target
+- **WHEN** typography application is attempted
+- **THEN** no document/history/graph mutation SHALL occur and a reason SHALL be available
+
+#### Scenario: RTY07 Confirm or cancel menu input
+- **GIVEN** a caret or reversed selection within one row
+- **WHEN** the user confirms valid size input, cancels with Escape or traverses controls
+- **THEN** only confirmed input SHALL apply once and the intended selection/editing pass SHALL be retained
+
+### Requirement: Empty hard-break caret matches effective typography
+With equal effective font and size, the native caret SHALL have consistent painted height on text and the immediately following empty hard-break line. Fixing this display defect SHALL preserve line spacing, document bytes, selection mapping and typing behavior. Service DOM elements SHALL not become canonical content.
+
+#### Scenario: RTY08 Navigate into the empty line
+- **GIVEN** long unformatted text followed by two hardBreak and further text in one paragraph
+- **WHEN** the caret moves to the first empty line and text is typed
+- **THEN** typography SHALL remain Inter14px, painted caret height SHALL match within1 device px, and the text SHALL appear between the existing breaks
+- **AND** navigation and the display fix alone SHALL create no save/history operation
+
+### Requirement: Typography persists through existing semantic commands
+Typography SHALL persist losslessly through JSON save/reload/restart, with the worker remaining the sole graph authority. Each effective pending content batch SHALL commit atomically with one operationId/revision/publication. Uniform repeated values SHALL be no-ops. Undo SHALL restore preceding content at the existing editor/shared-history stage. Rejected/stale saves SHALL preserve complete recoverable styled input and existing Retry semantics.
+
+#### Scenario: RTY09 Save repeat and undo
+- **GIVEN** one effective row typography edit and a subscribed block
+- **WHEN** it is saved, the same uniform value is reapplied and undo is executed
+- **THEN** the effective batch alone SHALL commit/publish once and undo SHALL restore the original document/identity
+
+#### Scenario: RTY10 Reopen or recover a styled draft
+- **GIVEN** independently styled title/body rows
+- **WHEN** save succeeds and the host restarts or a save is rejected/stale
+- **THEN** accepted typography SHALL reopen unchanged and rejected input SHALL remain recoverable without overwriting foreign content
+
+### Requirement: Typography codec additions preserve existing contracts
+The additive font-size override and section title typography SHALL not change existing heading-size-to-level interpretation, plain-text/reference meaning, graph identity or old valid documents. New invalid overrides SHALL be rejected atomically; mounting legacy content SHALL not rewrite it. Existing canonical font marks SHALL remain readable and retained through editing.
+
+#### Scenario: RTY11 Preserve legacy and reject invalid overrides
+- **GIVEN** valid legacy font data or a supplied invalid typography override
+- **WHEN** the document is edited unchanged or submitted to save
+- **THEN** valid data SHALL round-trip without loss and invalid input SHALL be rejected before graph mutation
+
+#### Scenario: RTY12 Fit typography controls in narrow editors
+- **GIVEN** the block menu is open in a narrow journal/page/event editor
+- **WHEN** fonts, sizes and heading controls are used with pointer/keyboard
+- **THEN** controls SHALL remain readable/reachable without covering text, clipping content or duplicating the toolbar
+
+### Requirement: Vertical rich-editor navigation visits empty hard-break rows
+Within a supported paragraph, heading or section title, plain ArrowUp and ArrowDown SHALL move through each empty visual row produced by consecutive hardBreak, one row per key event in both directions. Wrapped text SHALL retain normal browser vertical movement. Leading and trailing empty rows SHALL remain reachable. Repeated plain arrow events SHALL follow the same rule.
+
+#### Scenario: RVN01 Move upward through empty rows
+- **GIVEN** one or several empty hard-break rows above the first visual line of text
+- **WHEN** ArrowUp is pressed repeatedly
+- **THEN** each empty row SHALL receive the caret before the previous text row
+
+#### Scenario: RVN02 Move downward through empty rows
+- **GIVEN** one or several empty hard-break rows below a wrapped text row
+- **WHEN** ArrowDown is pressed repeatedly
+- **THEN** each empty row SHALL receive the caret before the following text row
+
+#### Scenario: RVN03 Reach leading and trailing empty rows
+- **GIVEN** a supported text row begins or ends with consecutive hardBreak
+- **WHEN** the caret moves vertically toward those empty rows
+- **THEN** they SHALL be visited individually without escaping the editing block
+
+### Requirement: Vertical navigation preserves typography and graph content
+Vertical movement alone SHALL leave canonical text, breaks, marks, section state, graph identities, revision and history unchanged. The current font and size SHALL remain accurate and the native caret height SHALL stay consistent with equal effective typography, including custom size and zoom. Typing on an empty row reached by ArrowUp SHALL insert exactly there through the existing semantic save/undo path.
+
+#### Scenario: RVN04 Inspect unchanged typography on an empty row
+- **GIVEN** equal font and size on text and the adjacent empty row
+- **WHEN** the caret moves between them using vertical arrows
+- **THEN** the menu SHALL report the same effective font/size and native painted caret height SHALL differ by at most1 device pixel
+
+#### Scenario: RVN05 Navigate without saving
+- **GIVEN** a saved rich document and an authoritative snapshot
+- **WHEN** the user traverses the empty rows in both directions
+- **THEN** the full snapshot, document and revision SHALL be unchanged
+
+#### Scenario: RVN06 Type on the reached empty row
+- **GIVEN** ArrowUp reached an empty row between existing breaks
+- **WHEN** a character is typed, saved and undone
+- **THEN** only that insertion SHALL be saved and undo SHALL restore the preceding document and identity
+
+### Requirement: Empty-row arrow repair retains existing key ownership
+The repair SHALL apply only to plain vertical arrows in supported editable text contexts with empty hard-break rows. Modifier shortcuts, Shift selection, composition, read-only editors, noncollapsed selections, tables/lists/opaque contexts and textblock boundary navigation SHALL retain their existing handlers. It SHALL not prevent the browser default movement, manufacture text/graph transactions or replace native caret drawing.
+
+#### Scenario: RVN07 Retain modifiers and unsupported contexts
+- **GIVEN** a modifier/composition/selection/control or unsupported editor context
+- **WHEN** its navigation event is delivered
+- **THEN** the empty-row repair SHALL decline ownership and leave existing behavior intact
+
+#### Scenario: RVN08 Retain textblock boundaries
+- **GIVEN** a caret at a visual textblock boundary or a row without empty hard-break lines
+- **WHEN** a vertical arrow is pressed
+- **THEN** existing native/editor boundary behavior SHALL remain responsible and content SHALL stay unchanged
+
+### Requirement: Nested section navigation preserves each visual empty row and typography
+Plain ArrowUp and ArrowDown inside an expanded saved section at any supported nesting depth SHALL visit each empty hard-break row in ordinary or heading titles and body rows before reaching neighboring text. With equal effective typography, each text and empty position SHALL report the same font/size and native painted caret height within1 device pixel, including explicit typography and zoom. Leading and trailing empty rows SHALL follow the same rule. Correcting caret display SHALL preserve line spacing and visible text geometry. Movement SHALL not change canonical content, styles, disclosure, graph revision or history. Intentionally different row styles SHALL remain independent.
+
+#### Scenario: RNS02 Traverse nested title and body blanks
+- **GIVEN** expanded sections at depths1,2,3 with one or several empty lines in titles and bodies
+- **WHEN** the user moves vertically in both directions
+- **THEN** every empty row SHALL receive the caret once per arrow event and font/size/painted caret SHALL remain consistent within that row
+- **AND** canonical document and authoritative snapshot SHALL be unchanged
+
+#### Scenario: RNS03 Edit and persist the reached nested row
+- **GIVEN** a nested title or body empty row reached with ArrowUp
+- **WHEN** the user types, saves, reloads or restarts the desktop host and undoes the edit
+- **THEN** insertion SHALL be at that exact row, saved nesting/styles SHALL survive reopening and undo SHALL restore the preceding complete document
+
+#### Scenario: RNS04 Local disclosure and independent styles
+- **GIVEN** parent and child sections with independently styled titles and bodies
+- **WHEN** the child is toggled twice, the parent is toggled twice and a child row is formatted
+- **THEN** disclosure alone SHALL leave graph state unchanged, hidden caret focus SHALL move to the owning control and formatting SHALL affect only the current child row
+
+### Requirement: Rich section icons and text share one disclosure gutter
+
+In reading and editing, a collapsed rich section SHALL show the supplied circle-plus SVG geometry. An expanded section SHALL show circle-minus and SHALL draw one vertical guide below the icon, centered on its horizontal midpoint. A collapsed section SHALL draw no guide. Both decorative glyphs SHALL occupy 12 by 12 CSS px with a rendered 1 CSS px stroke, using the existing keyboard disclosure control. In reading, the 12 CSS px icon SHALL be the pointer disclosure target and display the pointer cursor. The rest of the title row SHALL display the text cursor and activate normal block editing on primary pointer input. In editing the existing larger disclosure target SHALL remain available. The vertical guide SHALL retain its 1 CSS px width. At each supported nesting level, the title and body SHALL start at the same horizontal text inset, before any explicit alignment of text. Disclosure icons SHALL remain decorative parts of the existing mouse and keyboard controls and SHALL NOT enter editable text.
+
+#### Scenario: RSD01 Match the icon and line to local disclosure
+- **GIVEN** a collapsed rich section in reading or editing
+- **WHEN** the user expands it and collapses it again
+- **THEN** the icon SHALL change from circle-plus to circle-minus and back
+- **AND** the guide SHALL be present only while open and share the icon center axis
+- **AND** the canonical graph snapshot SHALL remain unchanged
+
+#### Scenario: RSD02 Align title and body at each depth
+- **GIVEN** an ordinary section containing a nested section with a Heading 2 title
+- **WHEN** both sections are expanded
+- **THEN** the title and the body text in each section SHALL have the same horizontal origin
+- **AND** changing the child disclosure SHALL leave the parent guide and icon intact
+
+#### Scenario: RSD03 Preserve section formatting when entering the editor
+- **GIVEN** expanded sections in a block with an ordinary title and a nested Heading 2 title
+- **WHEN** clicking the block opens its editor
+- **THEN** sections in the same disclosure state SHALL retain their text positions, font family, font size, line spacing, icon position and guide geometry
+
+#### Scenario: RST02 Preserve blank line boxes on entry to editing
+- **GIVEN** paragraphs before and inside expanded sections containing terminal hard breaks or empty rows, followed by a nested Heading 2 section
+- **WHEN** the user enters editing
+- **THEN** blank rows, subsequent section positions and section heights SHALL match the reading surface
+- **AND** a decorative line end SHALL add no logical caret offset.
+
+#### Scenario: RST03 Render compact glyphs at every section depth
+- **GIVEN** an ordinary section and a nested section in reading or editing
+- **WHEN** the sections are expanded or collapsed
+- **THEN** the circle-minus and circle-plus glyphs SHALL render at the specified dimensions and stroke
+- **AND** the guide SHALL remain centered and retain its width when shown.
+
+#### Scenario: RST08 Split the reading icon and title actions
+- **GIVEN** ordinary and nested section titles in reading
+- **WHEN** the user clicks directly on an icon
+- **THEN** its section SHALL toggle and stay in reading
+- **AND** an unmodified primary click on title text, including linked text, SHALL enter editing without toggling that section
+- **AND** linked text SHALL retain modified-pointer and keyboard link activation
+- **AND** the native named disclosure control SHALL remain keyboard operable.
+
+### Requirement: Pointer activation preserves the clicked empty row
+
+An ordinary primary click on a rendered empty line in a readable rich block SHALL enter editing and place the caret in that exact line. This applies to standalone empty paragraphs and empty lines produced by stored hard breaks, including leading, consecutive and trailing lines in supported ordinary and nested section bodies and titles. Decorative reader line ends SHALL add no logical offset. Existing text clicks, disclosure controls, keyboard focus and numeric command/session offsets SHALL retain their behavior. Activation alone SHALL leave the graph and document unchanged.
+
+#### Scenario: RCE01 Insert in the clicked empty line
+- **GIVEN** a visible blank line in plain text, a rich paragraph, an empty paragraph or a nested section title or body
+- **WHEN** the user clicks that line in reading and types in the mounted editor
+- **THEN** the text SHALL appear on the clicked line with its surrounding breaks, content and styles preserved
+- **AND** the click alone SHALL leave the graph unchanged.
+
+### Requirement: Rich tables are document content within one graph block
+The editor SHALL create and edit document tables at a collapsed caret in a top-level paragraph or heading of the active rich block. It SHALL preserve the surrounding styled text in order, provide a trailing editable paragraph, focus the first data cell (or first available cell if no data cell exists) and expose labelled row/column counts with defaults of 3 by 3. It SHALL offer top-header, left-header and matrix templates. Creation SHALL be unavailable with a reason in a section, cell, list, column, opaque node or noncollapsed selection. New tables SHALL contain at least one row and one column. A table action SHALL NOT create graph blocks, change block UUID, page, parent, descendants or graph order.
+
+#### Scenario: RBT01 Insert at the live styled caret
+- **GIVEN** a caret between styled text A and B in the active block
+- **WHEN** the user inserts a 3 by 3 table from the block editing menu
+- **THEN** A, the table and B SHALL remain in that order with surrounding formatting intact and focus in the first data cell
+- **AND** the graph block tree SHALL remain unchanged
+
+#### Scenario: RBT02 Reject an unsupported insertion target
+- **GIVEN** a section title/body, cell, list, opaque node or noncollapsed selection is the live target
+- **WHEN** table insertion is inspected or attempted
+- **THEN** it SHALL be unavailable with a reason and SHALL leave content and selection unchanged
+
+### Requirement: Rich table cells support existing document formatting
+Ordinary and header cells SHALL support paragraphs, hard breaks, existing inline marks and safe links, H1–H6, bulleted and numbered lists with up to eight nesting levels for newly authored content. Formatting SHALL affect only the selected cell text or current inner paragraph/list item, not adjacent cells. Graph-level list/block commands SHALL NOT be used for cell lists. Existing saved content beyond this editable subset SHALL remain readable and preserved without reinterpretation or an implicit save.
+
+#### Scenario: RBT03 Edit formatted list content in a cell
+- **GIVEN** adjacent cells contain distinct text
+- **WHEN** the user creates nested bulleted and numbered items, a heading and a safe link in one cell and saves
+- **THEN** all supported content SHALL survive reopening in that cell alone with no graph child blocks
+
+#### Scenario: RBT04 Preserve legacy content
+- **GIVEN** a table contains a future opaque cell descendant or content outside the editable subset
+- **WHEN** the block is opened and another supported cell is edited
+- **THEN** the unsupported subtree SHALL remain readable and byte-for-byte preserved
+- **AND** actions that cannot preserve it SHALL be unavailable with a reason
+
+### Requirement: Rich table headers independently identify both axes
+The first row and first column SHALL independently toggle header semantics, including both together for a matrix. Toggling SHALL preserve content and dimensions, be undoable and never rotate text. Reading and editing SHALL distinguish row and column header relationships accessibly. Adding or moving data rows/columns SHALL retain the configured header band at the first position; header-band moves SHALL be unavailable with a reason.
+
+#### Scenario: RBT05 Change orientation without data loss
+- **GIVEN** a table with different content in every cell
+- **WHEN** top, left and both header modes are enabled and undone
+- **THEN** each mode SHALL retain all cell content and expose the appropriate row and column header relationships
+
+### Requirement: Rich table structural actions are reversible
+The editor SHALL offer labelled insert-before/after and delete actions for rows and columns, whole-table deletion and single-step row-up/down and column-left/right movement. Movement SHALL preserve complete cell subtrees and widths associated with moved columns. A boundary move SHALL be unavailable and SHALL create no history or save operation. Deleting the last row or column SHALL remove the table and focus an adjacent editable paragraph. Each structural action SHALL be one undoable intention with an immediately preceding history boundary so earlier typing is retained. Legacy spanning cells SHALL be preserved; structural changes to a table containing spans SHALL be unavailable with a reason in this stage, except whole-table deletion.
+
+#### Scenario: RBT06 Move a whole data row or column
+- **GIVEN** a matrix with distinct formatted cells and column widths
+- **WHEN** a data row moves up or a data column moves left and the action is undone
+- **THEN** complete associated content SHALL move together and one undo SHALL restore its prior order and widths
+
+#### Scenario: RBT07 Delete the final dimension explicitly
+- **GIVEN** a table with one remaining row or column
+- **WHEN** that final dimension or the whole table is deleted
+- **THEN** the table SHALL be removed with a reachable paragraph and one undo SHALL restore it
+
+#### Scenario: RBT08 Protect legacy merged cells
+- **GIVEN** a saved table contains a cell spanning rows or columns
+- **WHEN** the user opens it and inspects structural actions
+- **THEN** the spans SHALL remain intact, text editing SHALL remain available where safe and incompatible actions SHALL explain their unavailability
+
+### Requirement: Rich table keys have explicit ownership
+Inside a table, Tab and Shift+Tab SHALL move between cells in row-major order, including when the caret is in an inner list; list indentation SHALL remain available through labelled controls. Tab in the final cell SHALL append one row within the creation limits. Shift+Tab in the first cell SHALL reach a preceding text paragraph in the same block, creating an empty paragraph only if absent. Enter in ordinary cell text SHALL insert a hard break, Enter in a list item SHALL create the next item, and Enter in an empty item SHALL exit that list level within the same cell. Shift+Enter SHALL insert a hard break. A labelled new-paragraph action SHALL create a paragraph inside the cell. Ctrl+Enter SHALL settle without adding content. A labelled action SHALL reach the paragraph after the table without adding a row. Arrow keys SHALL navigate text/cells without graph mutations. Escape SHALL first close the innermost table popup or clear a cell-range selection, then retain the existing block-menu/pass behavior. Composition SHALL not trigger structural commands. Physical Alt-arrow block commands SHALL retain their existing ownership. These cell-specific rules override list Tab ownership only within a table; outside tables existing keys SHALL remain unchanged.
+
+In a personal view that omits rows or columns, table navigation SHALL skip omitted cells and final-visible-cell Tab SHALL exit to the following paragraph without appending a table row, reusing an existing paragraph or creating one undoable paragraph only when absent. With no omitted items the existing rules SHALL remain unchanged.
+
+#### Scenario: RBT09 Navigate from a list through the table
+- **GIVEN** the caret is in a list in a table cell
+- **WHEN** Tab, Shift+Tab and labelled list-indent controls are used
+- **THEN** Tab SHALL navigate cells, indentation SHALL affect only the list and the graph tree SHALL remain unchanged
+
+#### Scenario: RBT10 Edit list lines and commit
+- **GIVEN** an ordinary cell paragraph and a list item
+- **WHEN** Enter, Shift+Enter, empty-item Enter and Ctrl+Enter are used in their documented contexts
+- **THEN** the requested break/item/list exit SHALL occur inside the cell and committing SHALL add no extra content
+
+#### Scenario: RBT11 Reach table boundaries without a trap
+- **GIVEN** the caret is in the first or final cell
+- **WHEN** first-cell Shift+Tab, final-cell Tab or the after-table action is used
+- **THEN** the caret SHALL reach the preceding paragraph, one appended row or the following paragraph respectively
+
+#### Scenario: RBT12 Retain composition and outer keyboard contracts
+- **GIVEN** composition, a table popup/range selection, or text outside a table
+- **WHEN** Enter, Escape or an existing outer key is received
+- **THEN** only its documented context SHALL own the event and no unintended graph structural operation SHALL occur
+
+#### Scenario: RTS233 Navigate visible cells without appending hidden data
+- **GIVEN** a table has omitted rows or columns and an existing following paragraph
+- **WHEN** Tab or Shift+Tab traverses its visible cells
+- **THEN** omitted cells SHALL be skipped and final-visible-cell Tab SHALL reach the following paragraph without a graph edit
+- **AND** after Show all the original append-last-row rule SHALL apply again
+- **AND** contextual Shift+Tab help SHALL explicitly identify the first cell among visible cells and the paragraph before the table
+
+### Requirement: Rich table selection and clipboard preserve rectangles
+Users SHALL select a rectangular cell range with pointer or Shift+Arrow, copy it as safe HTML and TSV, and clear its contents without deleting rows/columns. Within a table, normal paste SHALL prefer HTML and otherwise interpret a rectangular TSV grid. Explicit plain-text paste SHALL retain literal characters within a single text target both inside and outside tables, without distributing cells or interpreting markup. Outside tables the existing normal HTML/Markdown paste SHALL remain responsible; TSV-only input SHALL create a table only through the labelled paste-as-table action at a supported insertion target. A one-cell TSV paste SHALL insert text normally. A rectangular paste SHALL replace a matching selected rectangle, or fill from the active cell and append missing trailing rows/columns when no range is selected. A mismatched selected rectangle SHALL be rejected with a visible reason. HTML table paste inside a cell SHALL distribute cells rather than create a nested table. Trailing empty cells and rows SHALL be retained; external spreadsheet HTML SHALL not import scripts or event handlers. A paste SHALL be one local undo unit. Unsafe, nonrectangular, unsupported or oversized input SHALL fail before any document change with recoverable input and an explanation. Newly created/pasted tables SHALL be limited to 100 rows, 50 columns and 5000 logical cells, with the existing 1,000,000-character/100-level clipboard bounds retained. Legacy larger schema-valid tables SHALL not be truncated merely by loading.
+
+#### Scenario: RBT13 Paste and copy a spreadsheet rectangle
+- **GIVEN** TSV or HTML representing a 2 by 3 rectangle including trailing empty cells
+- **WHEN** it is pasted at a supported target, copied and pasted again
+- **THEN** dimensions, cell order, supported rich content and empty positions SHALL survive and one undo SHALL reverse each paste
+
+#### Scenario: RBT14 Paste into an existing table
+- **GIVEN** a matching selected range or a single active cell near the table edge
+- **WHEN** a rectangular clipboard grid is pasted
+- **THEN** it SHALL replace the matching range or grow trailing dimensions from the active cell without a nested table
+
+#### Scenario: RBT15 Reject unsafe or incompatible paste atomically
+- **GIVEN** a mismatched range, malformed grid, unsafe markup or input exceeding any declared bound
+- **WHEN** paste is attempted
+- **THEN** unsafe markup SHALL be sanitized where supported and remaining invalid input SHALL be rejected before document mutation with an explanation
+
+#### Scenario: RBT16 Clear a range without deleting the table
+- **GIVEN** a selected rectangular cell range
+- **WHEN** the labelled clear-content action is used
+- **THEN** each selected cell SHALL become an empty paragraph, dimensions and unselected content SHALL remain and one undo SHALL restore the range
+
+#### Scenario: RBT28 Keep explicit plain-text paste literal outside a table
+- **GIVEN** clipboard text contains tabs, newlines and Markdown at a top-level text caret
+- **WHEN** explicit plain-text paste is used, or the labelled paste-as-table action is separately chosen
+- **THEN** explicit plain-text paste SHALL retain literal text and only the separately chosen table action SHALL interpret a valid TSV rectangle
+
+#### Scenario: RBT29 Keep explicit plain-text paste literal inside a table
+- **GIVEN** clipboard text contains a rectangular TSV grid and markup at a text caret inside one cell
+- **WHEN** explicit plain-text paste is used
+- **THEN** the exact literal characters SHALL remain in that cell without a new table or changes to adjacent cells
+
+### Requirement: Rich table layout and focus remain usable in each block surface
+Users SHALL resize columns with pointer and a labelled numeric width control. Previewing a resize SHALL remain local; completing a changed width SHALL produce one undoable content intention and cancelling SHALL restore the preceding width. Widths SHALL be positive bounded values accepted by the existing document contract. Wide tables SHALL scroll horizontally inside their wrapper without horizontally scrolling the main pane. Table controls SHALL remain reachable by keyboard at a 360 CSS-pixel viewport and at existing supported zoom levels, in ordinary pages, journal basic blocks and owned event fields. Reading and editing SHALL retain header, list, width and content semantics. Pointer activation SHALL address the clicked cell/inner text or empty position in the same block without relying on a global DOM index. Opening menus, selection and scrolling alone SHALL cause no save/history/revision changes; ending a pass while a resize is active SHALL finish that resize exactly once before settlement.
+
+#### Scenario: RBT17 Resize and cancel
+- **GIVEN** a saved table and a column width
+- **WHEN** a resize is completed, undone or cancelled
+- **THEN** completion SHALL retain the new width once, undo SHALL restore it and cancellation SHALL make no content change
+
+#### Scenario: RBT18 Read edit and navigate a narrow table surface
+- **GIVEN** a wide formatted matrix in a page, journal or event field
+- **WHEN** it is read and edited at a narrow viewport or supported zoom, and an empty cell is clicked
+- **THEN** controls and all cells SHALL remain reachable, the main pane SHALL not scroll horizontally and the caret SHALL enter the clicked cell
+
+### Requirement: Rich table saves retain authority history and references
+Each accepted pending table-content batch SHALL use the existing revision-aware semantic save/settle path and publish once with one operationId and monotonic revision. Re-saving the acknowledged document SHALL be a no-op. Structural table actions SHALL flush preceding pending typing, create their own history boundary and serialize subsequent saves so a saved undo reverses that action alone. Unsaved table actions SHALL undo locally. Stale/rejected saves SHALL retain the complete draft without overwriting authoritative foreign content. No automatic stale rebase is introduced. Accepted table structure, text, marks, headers and widths SHALL survive reload and desktop host restart. Reference extraction SHALL retain existing semantic non-code references and exclude code-marked literals throughout cells/lists without manufacturing references across cell boundaries.
+
+#### Scenario: RBT19 Save once and reopen
+- **GIVEN** one pending formatted-table change and a subscribed block
+- **WHEN** it is saved, repeated unchanged and reopened after reload or desktop restart
+- **THEN** one effective transaction/publication SHALL occur and the accepted complete document and block identity SHALL survive
+
+#### Scenario: RBT20 Reject stale table input without losing it
+- **GIVEN** a full local table draft based on an older revision
+- **WHEN** another writer commits and the local save is rejected
+- **THEN** the foreign committed table SHALL remain authoritative and the complete local draft SHALL remain recoverable with the existing reload/retry explanation
+
+#### Scenario: RBT21 Undo structure independently of preceding typing
+- **GIVEN** typing followed by table insertion, move, deletion, paste or a completed resize
+- **WHEN** the action is undone before acknowledgement or after its saved acknowledgement
+- **THEN** the appropriate local/shared undo SHALL reverse that action alone and SHALL retain preceding typing without resurrecting cancelled actions
+
+#### Scenario: RBT22 Retain semantic reference meaning
+- **GIVEN** different cells/lists contain genuine page/block references and code-marked reference-looking literals
+- **WHEN** the table is saved or moved internally
+- **THEN** genuine references alone SHALL be derived with existing semantics and cell boundaries SHALL not join unrelated reference fragments
+
+### Requirement: Rich table sorting changes complete saved rows
+The DB-graph Tessera editor SHALL offer ascending and descending stable sorting of all data rows by one chosen column, including filtered and manually hidden rows. The first top-header row SHALL remain fixed; left-header cells SHALL move with their whole rows. Complete cell subtrees, marks, lists, spans-free dimensions, widths and unrelated document content SHALL be preserved. The control SHALL explicitly state that hidden rows participate. Already sorted input SHALL create no operation.
+
+#### Scenario: RTS201 Stable whole-row sort
+- **GIVEN** a rectangular matrix contains duplicate keys and distinct formatted rows
+- **WHEN** ascending and descending sorting are applied
+- **THEN** equal keys SHALL retain their preceding relative order in both directions; the top header SHALL remain first and left headers SHALL travel with their complete rows
+
+#### Scenario: RTS202 Include hidden records without dropping them
+- **GIVEN** some rows are filtered out or manually hidden
+- **WHEN** the user sorts the table
+- **THEN** all data rows SHALL participate once, no row SHALL disappear from storage and hidden-row settings SHALL follow their rows
+
+#### Scenario: RTS203 Repeat an already satisfied sort
+- **GIVEN** the selected ordering already holds
+- **WHEN** the same sort is requested
+- **THEN** document, selection, graph revision, history and publication count SHALL remain unchanged
+
+### Requirement: Rich table comparison modes are explicit and bounded
+Sorting and filters SHALL use semantic plain cell text in document order, with block and hard-break separators, ignoring presentation marks but preserving original content. Text comparison SHALL use explicit ru-RU collation with numeric comparison off and case-insensitive keys; equivalent keys SHALL be stable. Numbers SHALL be complete finite decimal strings with optional sign and dot decimal separator, without grouping, currency or exponent notation. Dates SHALL be valid Gregorian YYYY-MM-DD values. Outer whitespace SHALL be ignored in keys; whitespace-only keys SHALL be empty. Empty sort keys SHALL be last in both directions. Nonempty invalid numeric/date sort keys SHALL reject the entire sort before mutation and identify the first invalid cell. Filter predicates SHALL treat invalid typed cell values as nonmatches; invalid filter operands SHALL reject applying the new filter while retaining the previous view.
+
+#### Scenario: RTS204 Compare rich and empty cells
+- **GIVEN** keys occur in paragraphs, headings and lists with marks, whitespace and empty cells
+- **WHEN** text sorting runs
+- **THEN** semantic text alone SHALL decide order, equivalent keys SHALL be stable and empties SHALL remain last without rewriting content
+
+#### Scenario: RTS205 Reject ambiguous typed sorting
+- **GIVEN** a numeric column contains 12, 2 and 1,000 or a date column contains an impossible date
+- **WHEN** the matching typed sort is requested
+- **THEN** the complete document SHALL stay unchanged with an accessible reason naming the invalid cell
+
+#### Scenario: RTS206 Validate filter operands
+- **GIVEN** an existing valid filter is active
+- **WHEN** an invalid date or numeric operand is applied
+- **THEN** the prior filter and data SHALL remain intact and the input SHALL remain correctable
+
+### Requirement: Rich table sorting retains semantic history and stale recovery
+An effective sort SHALL flush preceding pending typing through the existing semantic save queue, use one subsequent content intention and one operationId per committed sort, and publish once at a monotonic revision. Local and saved Undo SHALL reverse only the sort, retaining preceding typing. Sort SHALL NOT manufacture graph entities or change block UUID, hierarchy, graph order, page membership or reference meaning. Failed predecessor saves SHALL prevent the sort; stale sort saves SHALL retain the complete draft without overwriting foreign committed data or automatically rebasing.
+
+#### Scenario: RTS207 Undo before and after acknowledgement
+- **GIVEN** typing precedes an effective sort
+- **WHEN** the sort is undone locally or after saved acknowledgement
+- **THEN** one Undo SHALL restore the prior row order and keep preceding typing without duplicate publication
+- **AND** row-permutation validation SHALL preserve the existing full-document acceptance and rejection behavior
+
+#### Scenario: RTS208 Reject stale sorting
+- **GIVEN** a predecessor save fails or a foreign writer advances revision
+- **WHEN** a sort is requested or its save is rejected
+- **THEN** the predecessor failure SHALL prevent applying the sort, or the stale complete draft SHALL stay recoverable without overwriting the foreign commit
+
+#### Scenario: RTS209 Keep graph and reference identity
+- **GIVEN** cells contain real references and code-marked reference-like literals
+- **WHEN** a sort saves and is undone
+- **THEN** only canonical row order and derived text order SHALL change while UUID/tree/page and semantic reference sets remain intact
+
+### Requirement: Rich table filters are local and reversible
+Users SHALL apply up to ten AND-combined conditions on chosen columns: text contains/equals, empty/not-empty, number equals/less/greater, and ISO date equals/before/after. Text operands SHALL be case-insensitive NFC normalized, bounded to 1000 characters, with no regex or executable expressions. Top-header rows SHALL be excluded from filtering. Controls SHALL show matched, manually hidden and total data-row counts and active conditions. No matches SHALL produce an accessible empty-result message and a clear-filters action outside the omitted rows. Clearing filters SHALL retain manual hiding and pin settings. Filtering SHALL NOT change canonical data, graph history/revision, references or graph sync traffic.
+
+#### Scenario: RTS210 Combine text numeric and date predicates
+- **GIVEN** a rich table has a header and matching, invalid typed and empty data values
+- **WHEN** several valid AND conditions are applied
+- **THEN** only matching data rows SHALL be displayed, invalid typed values SHALL not match and header/data counts SHALL be correct
+
+#### Scenario: RTS211 Recover from zero results
+- **GIVEN** a filter matches no data rows
+- **WHEN** the user inspects the table and clears filters
+- **THEN** an empty-result message and keyboard-reachable recovery control SHALL be shown and all manually unhidden rows SHALL return without a graph mutation
+
+#### Scenario: RTS212 Reject excessive filter input
+- **GIVEN** ten conditions or a 1000-character operand is already present
+- **WHEN** an eleventh condition or oversized operand is submitted
+- **THEN** the operation SHALL be rejected accessibly before changing the active view
+
+### Requirement: Rich table hiding retains discoverability and recovery
+Users SHALL hide and restore individual data rows and columns through labelled controls in reader and editor. The configured top-header row and left-header column SHALL not be hideable; at least one column SHALL remain visible. All data rows SHALL be allowed to be omitted, with an accessible explanation and recovery control. Hidden counts and restore controls SHALL remain outside hidden content. Show all SHALL clear filters and manual hiding while retaining pin choices; reset view SHALL also clear pin choices. These actions SHALL cause no graph command, revision, content history or data deletion.
+
+#### Scenario: RTS213 Hide and restore independently
+- **GIVEN** a table has manually hidden rows and columns and active filters
+- **WHEN** one row or column is restored
+- **THEN** the restored item SHALL still obey active filters and all other hiding settings SHALL remain unchanged
+
+#### Scenario: RTS214 Protect headers and last visible column
+- **GIVEN** a matrix has both header bands or only one column remains visible
+- **WHEN** hiding a header band or the last visible column is attempted
+- **THEN** it SHALL be unavailable with a specific reason and no state or graph change
+
+#### Scenario: RTS215 Recover every omitted item
+- **GIVEN** all data rows have been omitted and some columns are hidden
+- **WHEN** Show all and then reset view are used
+- **THEN** the complete data SHALL reappear, Show all SHALL retain pins and reset view SHALL restore the default unpinned view
+
+### Requirement: Rich table personal preferences are safely scoped
+Filters, hiding and pins SHALL be personal device preferences scoped by graph UUID, block UUID and the addressed table, restored across reload and desktop restart only when their canonical-table baseline still matches. They SHALL not be exported or graph-synchronized. Known local edits and exact row/column permutations SHALL preserve or explicitly remap settings; acknowledged local edits SHALL update the preference baseline. Ambiguous external edits, table replacement or address changes SHALL reveal the complete affected table and reset its view with an explanation, rather than attach hidden coordinates to different content. Duplicate-looking tables and different graphs SHALL not share settings. Invalid, unavailable or quota-exhausted local storage SHALL retain usable in-memory controls and never prevent graph editing.
+
+#### Scenario: RTS216 Restore only the matching personal view
+- **GIVEN** a saved view belongs to one unchanged table in one graph
+- **WHEN** the browser reloads or the desktop host restarts
+- **THEN** that table alone SHALL restore its view and other tables, graphs and devices SHALL stay independent
+
+#### Scenario: RTS217 Remap known local changes
+- **GIVEN** rows or columns have personal hiding and filter settings
+- **WHEN** a local sort, explicit dimension edit or its Undo is accepted
+- **THEN** exactly mapped preferences SHALL follow surviving items and newly inserted items SHALL start manually unhidden
+
+#### Scenario: RTS218 Fail open on foreign replacement
+- **GIVEN** a preference baseline or table address no longer matches after a foreign change
+- **WHEN** the affected table is read or edited
+- **THEN** its complete content SHALL be visible, stale preferences SHALL not hide different items and the reset SHALL be announced
+
+#### Scenario: RTS219 Survive broken preference storage
+- **GIVEN** storage is corrupt, unavailable or full
+- **WHEN** a view is changed or loaded
+- **THEN** the table SHALL remain usable with a nonblocking explanation and no graph write
+
+### Requirement: Rich table filtered editing protects hidden content and focus
+Reading and editing SHALL apply the same personal view without deleting native document nodes. Navigation SHALL skip omitted cells. While rows or columns are omitted, reaching the last visible cell with Tab SHALL exit to the following paragraph without appending a table row; a missing following paragraph SHALL be created as one undoable document intention under the existing boundary contract; unfiltered complete-grid navigation SHALL retain the stage1 rules. A currently edited row SHALL remain temporarily visible until the user leaves it, with an explanation if it no longer matches; IME SHALL finish without losing composition or moving focus. Explicitly hiding the active row or column SHALL first move focus to an accessible table control without committing or discarding the draft. Cell-range mutation or copying across physically omitted coordinates SHALL be rejected before dispatch with a reveal-first reason. Single visible-cell edits and width changes SHALL retain full-document semantics. Structural actions other than sorting and resizing SHALL require Show all when any item is omitted, with an explanation.
+
+#### Scenario: RTS220 Retain an edited nonmatching row
+- **GIVEN** a matching row is actively edited with IME
+- **WHEN** its value stops matching the applied filter
+- **THEN** composition and the draft SHALL survive, the row SHALL remain visible until the user leaves it and then the view/counts SHALL update
+
+#### Scenario: RTS221 Reject a range crossing hidden cells
+- **GIVEN** visible selected endpoints span an omitted physical row or column
+- **WHEN** paste, clear, cut or rectangular copy is requested
+- **THEN** the operation SHALL fail before dispatch with a reveal-first reason and hidden data, selection and history SHALL stay intact
+
+#### Scenario: RTS222 Reveal before destructive structure
+- **GIVEN** a table omits data and a resize or row/column deletion is requested
+- **WHEN** the controls are inspected or used
+- **THEN** resizing SHALL preserve widths across the full canonical column and deletion SHALL remain unavailable until Show all
+
+#### Scenario: RTS223 Hide the focused cell accessibly
+- **GIVEN** the caret is in a row or column chosen for manual hiding
+- **WHEN** hide is applied
+- **THEN** focus SHALL move to a labelled table control and the draft SHALL remain recoverable without an extra graph save
+
+### Requirement: Rich table header pins remain local and accessible
+Users SHALL independently pin the existing top-header row and left-header column in reading and editing. A missing corresponding header SHALL disable pinning with a reason; pinning SHALL not create header semantics. Both axes together SHALL keep one semantic corner with correct row/column scope and opaque stacking backgrounds. Pinned cells SHALL remain within a table-local horizontal/vertical viewport whose height is bounded by the available main pane, with reachable toolbar, room for at least one data row when data rows exist, and visible focus. Pin offsets SHALL follow actual resized widths, hidden columns and zoom, with no duplicated editable content or second focus targets. Pin changes, scrolling and opening controls SHALL cause no graph mutation. When usable table width cannot fit the actual left header plus 24 CSS px for another visible column, the left sticky effect SHALL temporarily suspend with an accessible explanation while its requested preference remains unchanged. With only the left column visible the required width SHALL be that header alone. Top pinning SHALL remain independently effective when height permits, the table viewport SHALL remain stable, and sufficient width SHALL automatically restore left pinning in reader and editor. Responsive viewport flags SHALL remain ephemeral.
+
+#### Scenario: RTS224 Pin each axis and the matrix corner
+- **GIVEN** a matrix has both header bands
+- **WHEN** top, left and both pin modes are used while scrolling in both directions
+- **THEN** only the requested bands SHALL stay visible, the corner SHALL remain readable with correct scopes and data SHALL remain unchanged
+
+#### Scenario: RTS225 Explain absent headers
+- **GIVEN** a table has no top or left header semantics
+- **WHEN** pin controls are inspected
+- **THEN** the corresponding controls SHALL be disabled with reasons and SHALL not manufacture headers
+
+#### Scenario: RTS226 Resize zoom and focus under pins
+- **GIVEN** a pinned table has hidden columns and resized widths
+- **WHEN** it is read, edited and keyboard-navigated at 360/1280px and zoom 0.5/1/2
+- **THEN** offsets SHALL remain aligned, focused cells and controls SHALL remain visible and the main pane SHALL not scroll horizontally
+- **AND** insufficient width SHALL suspend only the left sticky effect with an explanation, retain the requested pin choice and restore it automatically when sufficient width returns
+
+### Requirement: Rich table views retain safety and lifecycle limits
+Stage2 operations SHALL be enabled only for validated rectangular stage1-authorable tables within 100 rows, 50 columns and 5000 cells and without spans or opaque cell payloads. Unsupported saved tables SHALL remain readable and unchanged, with an unavailable reason. View controls and no-op actions SHALL not cause settlement or empty-table deletion. Page, journal-basic and owned-event surfaces SHALL retain their stage1 behavior and identity. Contextual controls SHALL expose active state, blocked reasons and a live result-count announcement, and all actions SHALL be keyboard reachable with Escape closing only the innermost popup first.
+
+#### Scenario: RTS227 Retain unsupported legacy tables
+- **GIVEN** a saved table is ragged, merged, opaque or exceeds authoring bounds
+- **WHEN** stage2 controls are inspected or invoked
+- **THEN** they SHALL explain unavailability and the original table SHALL remain readable and byte-preserved
+
+#### Scenario: RTS228 Keep empty-table settlement and local view semantics
+- **GIVEN** an empty 1x1 table is viewed on a page, journal or event surface
+- **WHEN** view controls, Escape and settlement are used
+- **THEN** view-only actions SHALL leave graph/history unchanged and the existing empty-table preservation contract SHALL hold
+
+#### Scenario: RTS229 Reach controls without a pointer
+- **GIVEN** a keyboard user has an active view and an open filter popup
+- **WHEN** the user changes settings, inspects blocked actions and presses Escape
+- **THEN** names, states, reasons and result counts SHALL be accessible and only the innermost popup SHALL close
+- **AND** non-table journal menu closure SHALL restore the existing frame appearance and preserve editor focus and identity
+
+
+### Requirement: Editor commands remain reachable in a compact grouped toolbar
+The editor menu SHALL retain every existing command, context restriction, field value, disabled reason and semantic result while grouping less frequent actions into labelled dropdowns. Bold and italic SHALL remain direct actions. Text, insertion and contextual table groups SHALL provide the complete current inventory. All action icons SHALL occupy the same 16×16 box and carry accessible names, hover/focus explanations and visible text inside dropdowns. Active formatting SHALL be distinguishable. Opening, switching or dismissing groups SHALL not mutate graph state or replace the editor.
+
+#### Scenario: CEM01 Compact complete inventory
+- **GIVEN** a block is being edited at window widths 360, 640 or 799 px
+- **WHEN** the editor menu and its groups are opened
+- **THEN** the toolbar and every group SHALL fit the viewport without horizontal scrolling and commands SHALL be reachable without scrolling the toolbar
+- **AND** table subgroups SHALL keep their complete action inventory and unchanged unavailable reasons
+
+#### Scenario: CEM02 Preserve semantic actions and selection
+- **GIVEN** a text selection or table caret with an active draft
+- **WHEN** a grouped formatting, insertion or table action is invoked
+- **THEN** the same existing command SHALL act on that selection and retain UUID, descendants, save/undo behavior and editor identity
+- **AND** group navigation alone SHALL not advance graph revision
+
+### Requirement: Editor dropdowns retain focus and fit the visible window
+Dropdowns SHALL remain reachable by pointer and keyboard, display opaque unclipped content, and reposition inside the visible viewport after scrolling, resizing and application zoom. Escape SHALL close only the innermost open dropdown and return focus to its trigger before the existing toolbar Escape behavior. Clicks and focus inside a dropdown SHALL remain inside the editing pass. Dismissal SHALL not lose field drafts or silently apply rejected values. The existing sticky one-line toolbar, menu toggle and caret visibility contracts SHALL remain.
+
+#### Scenario: CEM03 Keyboard and nested dismissal
+- **GIVEN** a table subgroup is open from the keyboard
+- **WHEN** Escape is pressed once
+- **THEN** only that subgroup SHALL close and its trigger SHALL regain focus
+- **AND** further Escape SHALL close its parent before closing the toolbar
+
+#### Scenario: CEM04 Viewport and explanations
+- **GIVEN** a narrow or zoomed window and an unavailable action
+- **WHEN** groups are opened near a viewport edge and controls hovered or focused
+- **THEN** panels SHALL remain within the window and show the action description or specific unavailable reason
+- **AND** no content or graph state SHALL change
+
+### Requirement: Large table editing retains fixed performance and semantic contracts
+The fixed existing 100 by 20 mixed table benchmark SHALL retain its seed 20261112, twenty words per cell, ten percent lists, twenty warmup inputs, one hundred measured native inputs, and 20 by 10 paste. Mount SHALL remain at most 1500ms, key-to-next-paint p95 at most 100ms, and paste at most 1000ms. Optimizations SHALL reuse only immutable derived content with correct invalidation. Complete transaction validation, unknown-node preservation, synchronous draft capture, semantic save/undo, worker validation and all table-view changes SHALL remain observable as before.
+
+#### Scenario: CEM05 Large table editing without redundant whole-document work
+- **GIVEN** the unchanged fixed mixed 100 by 20 table benchmark and its existing budgets
+- **WHEN** the editor opens, accepts native text input and receives the fixed paste
+- **THEN** all original performance assertions SHALL pass without retries or relaxed tolerances
+- **AND** canonical draft content, identity, history, personal views and saved content SHALL retain their existing contracts
+
+#### Scenario: CEM08 Native default sharing retains exact table semantics
+- **GIVEN** immutable native table input with default cells, headers, explicit widths, spans, lists and opaque content
+- **WHEN** the rich editor constructs its native document
+- **THEN** native serialization and canonical content SHALL equal the existing construction and the input SHALL remain unchanged
+- **AND** default-only cells may share the native schema defaults while every nondefault attribute remains intact
+
+#### Scenario: CEM09 Empty native section rows retain nonempty block projection
+- **GIVEN** a nonempty native section draft containing a newly inserted empty paragraph with its seeded graph descendants already observed by the renderer, and an empty-only section draft
+- **WHEN** draft publication or Ctrl+Enter captures the canonical document
+- **THEN** schema defaults SHALL be materialized without content loss and the nonempty draft SHALL keep its exact text projection
+- **AND** the nonempty insertion SHALL use one existing content-set command and revision while the empty-only section SHALL retain existing empty-leaf settlement
+
+### Requirement: Queued background saves preserve rejected draft recovery
+An automatic save task SHALL check the existing rejected-save state when it reaches the serialized action barrier. If a predecessor was rejected, the automatic task SHALL issue no graph command, create no new operationId or revision, and SHALL NOT clear the error or discard the local draft. Explicit user Retry SHALL retain the existing semantic-save path and submit the latest complete edited retained draft. Local editing after rejection SHALL remain recoverable without itself authorizing a fresh-revision background overwrite. A stale rejection SHALL never silently become a fresh-revision background overwrite of foreign data.
+
+#### Scenario: CEM06 Autosave queued behind a stale explicit save
+- **GIVEN** an explicit table save is held and its700ms autosave task has been queued behind it
+- **WHEN** another writer commits, the held save is rejected as stale and the queued autosave reaches execution
+- **THEN** foreign content and revision SHALL remain unchanged and the rejected local draft and conflict SHALL remain recoverable
+- **AND** only an explicit user retry SHALL apply that draft through the existing semantic command path
+
+### Requirement: Personal table-view coordinate choices track physical dimensions
+Row and column choice controls SHALL expose exactly the existing physical coordinate values and labels for the current table. Sorting or text-only edits SHALL NOT change those choices. Adding or removing a dimension SHALL update the choices immediately. Presentation reuse SHALL NOT retain stale dimension choices or alter selected field values, command semantics, hidden-data behavior or graph authority.
+
+#### Scenario: CEM07 Numeric choices survive sort and follow structural dimensions
+- **GIVEN** a table with the permanent coordinate-choice fixture and its personal-view controls
+- **WHEN** it is sorted and a row and column are inserted and removed
+- **THEN** every coordinate list SHALL retain its exact values after sorting and track each growth and shrink
+- **AND** the original data SHALL remain in its existing sorted order
+
+### Requirement: Table view controls have a contextual table trigger
+Rich-table view controls SHALL be invoked by an accessible button beside their own table in reading and editing on page, journal-basic and owned-event surfaces. Hover, selection/caret within the table, or focus within its controls SHALL reveal the button without opening the form or changing selection/content. Touch and keyboard SHALL have an explicit reachable invocation. The button SHALL align to the visible left table edge, prefer placement8 CSS px above it and remain bounded by the pane and table while scrolling. Active omitted-data indicators and zero-result recovery SHALL remain discoverable without hover.
+
+#### Scenario: TVP01 Reveal without changing the editor
+- **GIVEN** a table follows several paragraphs in an edited block
+- **WHEN** the user hovers it or puts the caret in any cell
+- **THEN** its labelled button SHALL appear beside that table and its settings SHALL stay closed
+- **AND** hover SHALL not move selection, scroll, graph revision or history
+
+#### Scenario: TVP02 Reach controls without a mouse
+- **GIVEN** a visible table on a touch device or a keyboard caret in that table
+- **WHEN** the user taps its button or invokes the named current-table action from the existing keyboard toolbar
+- **THEN** its settings SHALL open with accessible focus and existing cell Tab navigation SHALL remain unchanged
+
+### Requirement: Table settings preserve ownership focus and drafts
+At most one settings panel SHALL be open in an application pane, bound to its selected table session. Hovering another table SHALL NOT retarget it. Explicit switching SHALL preserve unapplied filter drafts in memory, release the previous table's temporary space and measure the new target without inheriting that space. Escape SHALL close the innermost popup first, then dismiss the panel and release its space without applying drafts or settling the block. Pointer interaction with the panel SHALL not trigger outer block mutation/settlement. Returning SHALL preserve the mapped selection; a new click into a cell SHALL retain that new selection. Lost or ambiguous targets SHALL release controls and temporary space without dispatching against another table. Focus SHALL never remain in an invisible panel. UI-owned scroll adjustments SHALL be reversible; dismissal after manual scrolling SHALL preserve current valid context rather than restoring an obsolete starting offset. IME composition SHALL not be interrupted and deferred focus-moving activation SHALL be cancelled on target loss.
+
+#### Scenario: TVP09 Retain hover and explicit table ownership
+- **GIVEN** settings of table A are open and table B is nearby
+- **WHEN** the pointer crosses the gap and hovers B
+- **THEN** A's form and reserved space SHALL continue to target A
+- **AND** only explicit activation of B SHALL switch the form and release A's space
+
+#### Scenario: TVP10 Close and reopen without applying draft filters
+- **GIVEN** an unapplied filter draft and existing table selection
+- **WHEN** Escape closes an inner popup and then the panel, which is reopened in the same session
+- **THEN** the applied view SHALL remain unchanged, the draft SHALL return and space SHALL be released then recalculated without graph/history operations
+- **AND** explicit return SHALL restore valid mapped selection while another-cell clicks retain their new caret
+
+#### Scenario: TVP11 Handle focus clipping and target removal
+- **GIVEN** an open form with unapplied input
+- **WHEN** the owner becomes unavailable or the table is deleted or ambiguously replaced
+- **THEN** the panel and temporary space SHALL be removed with safe focus and no stale dispatch
+- **AND** a retained draft SHALL not attach to another table session
+
+#### Scenario: TVP12 Retain composition and action errors
+- **GIVEN** an active IME composition or invalid filter operand
+- **WHEN** settings activation or filter application is attempted respectively
+- **THEN** composition SHALL finish before focus moves, or validation SHALL preserve a usable form and its input
+- **AND** cell content SHALL remain unchanged by these presentation actions
+
+#### Scenario: TVH06 Clean up on every ownership exit
+- **GIVEN** an open shifted table
+- **WHEN** route change, unmount, collapse or foreign replacement removes its owning session
+- **THEN** its space, observers and handlers SHALL be released and a stale asynchronous callback SHALL not affect a new session
+
+#### Scenario: TVH07 Switch tables and retain pane independence
+- **GIVEN** two tables in one pane and another table in a second controller pane
+- **WHEN** targets are explicitly switched
+- **THEN** only the current target in each pane SHALL retain its own space and independent draft
+
+#### Scenario: TVH08 Dismiss after user scrolling
+- **GIVEN** an open form has created space and the user has then scrolled
+- **WHEN** it is dismissed or the user clicks another cell
+- **THEN** space SHALL be removed while preserving current valid scroll/caret context instead of restoring the session's obsolete starting scroll position
+
+### Requirement: Contextual settings retain recovery and existing table semantics
+The panel SHALL expose existing sorting, filtering, visibility, pinning, full/visible copy and recovery actions with labelled sections, active state, disabled reasons and live result counts. Controls SHALL remain available when all data rows are hidden, with recovery outside omitted rows. Unsupported saved tables SHALL retain readable content and unavailable reasons. Opening, section changes, repositioning, temporary space and dismissal SHALL not change graph data, applied preferences, canonical document, cell widths, internal table scroll offsets or pinned viewport dimensions. Temporary presentation space SHALL not appear in serialization, clipboard, Markdown/HTML export or persisted preferences, and SHALL not remount the native editor/table. Persisted sorting SHALL retain the existing atomic complete-row save and Undo contract. This renderer behavior SHALL introduce no legacy file-graph parsing or protocol change.
+
+#### Scenario: TVP13 Recover an entirely omitted table
+- **GIVEN** a headerless table whose data rows are hidden or filtered out
+- **WHEN** the user opens its local settings and activates Show all
+- **THEN** an accessible recovery region SHALL restore omitted data without a graph mutation
+
+#### Scenario: TVP14 Preserve pins and saved operations through the new controls
+- **GIVEN** a pinned matrix with hidden columns, resized widths and prior typing
+- **WHEN** settings reserve space, change section, sort rows and close, then sort is undone
+- **THEN** internal viewport dimensions and pin requests SHALL remain unchanged by presentation and Undo SHALL reverse only sorting
+- **AND** stale or pending operations SHALL retain the existing recovery path without duplicate commands
+
+#### Scenario: TVP15 Preserve unsupported content and lifecycle
+- **GIVEN** unsupported content or a supported empty1x1 table
+- **WHEN** controls open/close or the application restarts
+- **THEN** content and applied personal views SHALL retain their existing contracts while open state and temporary space do not persist
+
+#### Scenario: TVH09 Sort and undo with temporary space
+- **GIVEN** a shifted pinned table with earlier cell typing
+- **WHEN** a whole-row sort is saved and undone
+- **THEN** only the sort SHALL undo, previous typing SHALL remain and presentation SHALL not introduce a graph operation or resize the internal viewport
+
+#### Scenario: TVH10 Copy and export without presentation artifacts
+- **GIVEN** an open panel with temporary space
+- **WHEN** the user copies or exports the full or visible table
+- **THEN** only the original supported data SHALL be serialized and all graph/history snapshots SHALL remain unaffected by layout
+
+### Requirement: Table view panel size remains stable and usable
+The table view panel SHALL derive its usable size from its content and visible application window without repeatedly shrinking as a consequence of its previously assigned size. With unchanged content, section, width and viewport, its height SHALL remain stable within1 CSS px for at least150 consecutive animation frames and2500ms after opening. When content requires it and the window can fit the form and table context, the scrollable body SHALL have at least120 CSS px of usable height. A change of section, validation message, condition count or viewport SHALL produce a new stable size. Internal scrolling SHALL expose content exceeding the available height and SHALL NOT replace a usable form with an automatically collapsing one-line body.
+
+#### Scenario: TVH01 Open settings and leave them idle
+- **GIVEN** the default sort form of a twenty-row table at1280×900
+- **WHEN** the user opens settings and leaves the window and contents unchanged for150 frames and at least2500ms
+- **THEN** panel height SHALL remain stable within1 CSS px and its body SHALL remain usable with at least120 CSS px
+- **AND** graph revision, history, content and applied personal view SHALL remain unchanged
+
+#### Scenario: TVH05 Edit a long filter form and validation error
+- **GIVEN** an open form with ten filter conditions or a validation message
+- **WHEN** its natural content height changes and the user reaches Apply by internal scrolling
+- **THEN** the form SHALL settle at a stable usable size and retain all draft values and reachable close/apply actions
+
+### Requirement: Table view overlays use the application viewport
+The panel SHALL open only on explicit activation above its target table, using the visible client viewport of the application window up to its upper edge. It SHALL be allowed to overlap preceding text, other blocks, application headings and menus, without being vertically clipped to its editor pane or block. Horizontal placement SHALL remain within the target pane's visible horizontal band and the window. When sufficient space exists above the table, opening and closing SHALL leave document layout and scroll offsets unchanged. Otherwise the panel SHALL use only the reversible presentation space defined for its table. The panel SHALL retain a stable usable height during scrolling; a lower table boundary SHALL move or dismiss the panel as a whole rather than shrink its body. Actual target availability SHALL still account for owner-pane visibility, nested clipping and collapse. Full loss of the target or its temporary workspace SHALL close the panel without applying drafts or reopening automatically on return.
+
+#### Scenario: TVP03 Open above a table without reflow when room exists
+- **GIVEN** sufficient window space above a table for its complete usable panel and8 CSS px gap
+- **WHEN** settings are opened and closed
+- **THEN** the panel bottom SHALL align8 CSS px above the table and table/block rectangles and scroll offsets SHALL remain unchanged
+
+#### Scenario: TVP04 Retain usable size while leaving with the table
+- **GIVEN** a long table and an open panel
+- **WHEN** the table scrolls toward the upper window edge and its bottom approaches the panel
+- **THEN** the panel SHALL keep its usable height while moving or closing according to target visibility
+- **AND** returning the table into view SHALL NOT reopen the panel automatically
+
+#### Scenario: TVP05 Respect target visibility independently of overlay height bounds
+- **GIVEN** a wide table inside a clipped block under application chrome
+- **WHEN** nested/horizontal scrolling, resize, zoom or collapse occurs
+- **THEN** controls SHALL retain their original target and horizontal window/pane bounds
+- **AND** the form SHALL be allowed above the pane and over application chrome while controls of an unavailable collapsed table disappear
+
+#### Scenario: TVH02 Use space above the editor pane
+- **GIVEN** enough space exists up to the window top but not within the editor pane above the table
+- **WHEN** the user opens settings
+- **THEN** the usable panel SHALL occupy that space over preceding blocks or application headings/menus without shifting the table
+
+### Requirement: Table view settings reserve reversible space above their table
+If a usable panel cannot fit above its table, the application SHALL temporarily create only the missing presentation space before that table so that the form is above it and table context remains visible below in a normally sized window. It SHALL NOT substitute automatic side/below placement or a modal covering the table for this behavior. When the window can fit them and they are in the current context, table context SHALL include the header and first data row; at least44 CSS px of current table context SHALL be preserved when possible. Opening on an already scrolled long table SHALL retain its current rows and caret rather than compensating offscreen rows or returning to the table start. Space SHALL be owned by the exact table session and removed completely on dismissal, switching targets, target loss, route change, collapse or unmount. Repeated geometry updates SHALL NOT accumulate or oscillate the space. On a physically insufficient window, the usable form followed by its table SHALL be reachable through a temporary vertically scrollable workspace rather than an automatically collapsed one-line form. Preferred block height modes and persisted data SHALL not be changed by that workspace.
+
+#### Scenario: TVP06 Open a short table near the top
+- **GIVEN** a short table has insufficient space above it
+- **WHEN** settings open
+- **THEN** temporary space SHALL place the usable form above the table, even if side space exists
+- **AND** the table SHALL remain visible below it when the window can fit both
+
+#### Scenario: TVP07 Use the full window height on a narrow pane
+- **GIVEN** a narrow pane and a form taller than the original space above its table
+- **WHEN** settings open
+- **THEN** missing space SHALL be reserved above the table and overflowing form content SHALL be internally scrollable without horizontal overflow
+
+#### Scenario: TVP08 Keep both parts reachable in a tiny window
+- **GIVEN** the window cannot simultaneously fit a usable form and table context
+- **WHEN** settings open or a software keyboard reduces the viewport
+- **THEN** the form followed by the table SHALL be reachable in a temporary vertical workspace with an available dismissal action
+- **AND** the form SHALL NOT progressively collapse or automatically become a modal obscuring the table
+
+#### Scenario: TVH03 Reserve missing space for the first table
+- **GIVEN** a table is near the top of the visible window with no room for settings
+- **WHEN** the user opens the panel
+- **THEN** the table SHALL move down by exactly the missing space and the panel SHALL be usable above it
+- **AND** earlier document content SHALL stay at its original layout position and no graph/history mutation SHALL occur
+
+#### Scenario: TVH04 Restore layout after dismissal
+- **GIVEN** settings have temporarily shifted a table and the user has not scrolled
+- **WHEN** the panel is closed by its close action, Escape or an outside action
+- **THEN** all temporary space SHALL disappear and original layout and scroll offsets SHALL restore within1 CSS px
+- **AND** reopen/close cycles SHALL not accumulate space
+
+#### Scenario: TVH11 Preserve surface and block-height variants
+- **GIVEN** reading or editing on page, journal-basic or owned-event surfaces, including existing fixed/full journal height modes
+- **WHEN** settings reserve and release space across supported widths and zoom values
+- **THEN** the table SHALL remain accessible and the original preferred block-height mode SHALL restore unchanged
+
+#### Scenario: TVH12 Navigate a reduced viewport without one-line collapse
+- **GIVEN** a190 CSS px high viewport or equivalent visible keyboard-area reduction
+- **WHEN** the user scrolls the temporary workspace between settings and table
+- **THEN** both SHALL remain reachable without changing their data or shrinking the form recursively
+
+### Requirement: Compact table view settings continue wheel scrolling into the document
+
+The compact table settings workspace SHALL let a user reach the table by continuing to scroll down with the pointer in the settings after the settings body has reached the end. When the user scrolls up with the pointer over the returned settings, the owning pane SHALL first return to its opening position and subsequent wheel input inside the settings body SHALL scroll that body. Escape SHALL dismiss the settings and release their temporary space. When the user has returned to the original pane position, dismissal SHALL restore the original table position. Ordinary table settings retain their existing scroll behavior.
+
+#### Scenario: TVW01 Keep the pointer fixed through both directions and dismiss with Escape
+- **GIVEN** a short table in a compact workspace and an open settings form with an internal scrollbar
+- **WHEN** the user scrolls the form to the bottom and continues scrolling down at the same pointer coordinates
+- **THEN** the owning pane SHALL scroll until the table can be seen
+- **WHEN** the user reverses the wheel and returns to the form at the same pointer coordinates
+- **THEN** the pane SHALL return to its original offset and further upward wheel input SHALL scroll the form
+- **AND** Escape SHALL remove the panel and space and restore the table's opening position without changing the graph
+
+#### Scenario: TVW02 Ordinary settings keep wheel scrolling within the form
+- **GIVEN** open settings outside the compact workspace and enough content to scroll their body
+- **WHEN** the user reaches the body's lower boundary and keeps scrolling over the body
+- **THEN** the settings SHALL NOT move the owning document pane
+
+### Requirement: Page redo is available by keyboard
+
+On a page with available redo, Ctrl+Shift+Z outside an active text editor, data-entry control, dialog or menu SHALL perform the same semantic page history action as «Повторить». The chord SHALL use the physical Z key and ignore held repeats, composition, AltGraph, and already handled events. The keyboard reference SHALL distinguish page redo and local text redo.
+
+#### Scenario: Repeat a saved empty-table block removal
+
+- **GIVEN** a childless block contains only an empty headerless 1 × 1 table and its saved removal was undone with Ctrl+Z
+- **WHEN** the user presses Ctrl+Shift+Z with focus on the page outside editable content
+- **THEN** the restored block SHALL be removed again in one history operation
+- **AND** the same page SHALL open without that block after a full Tessera restart
+
+#### Scenario: Keep shortcut ownership while editing
+
+- **GIVEN** the page has an available redo operation and an editable or modal control owns keyboard focus
+- **WHEN** the user presses Ctrl+Shift+Z
+- **THEN** the page SHALL leave the chord to that control and SHALL NOT dispatch graph redo
+
+### Requirement: Page undo works from document-body focus
+
+On a page with available undo, Ctrl+Z from document-body focus SHALL invoke the existing page undo action. The existing physical-key, repeat, composition, AltGraph, and handled-event guards SHALL apply. Focused controls retain their existing undo behavior.
+
+#### Scenario: Undo a repeated empty-table block removal
+
+- **GIVEN** Ctrl+Shift+Z has repeated the saved removal of a block containing an empty headerless 1 × 1 table and focus is on the document body
+- **WHEN** the user presses Ctrl+Z without moving focus
+- **THEN** the same block SHALL return at its original position with the same empty headerless table in one history operation
+- **AND** the block and its table SHALL still be present after a full Tessera restart

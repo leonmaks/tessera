@@ -1,0 +1,19 @@
+{
+  "status": "PASS",
+  "originalMatcherSitesPreserved": 4,
+  "originalNavigationAndSemanticIntentSitesPreserved": 16,
+  "sharedOriginalScenarioInvocations": 2,
+  "tests": [
+    {
+      "name": "CEM07 personal-view numeric choices retain values after sort and update for growth and shrink of both axes",
+      "timeout": "30000"
+    },
+    {
+      "name": "CEM10 delayed keyboard menu opening cannot race a pointer toggle during CEM07",
+      "timeout": "30000"
+    }
+  ],
+  "soleRepairInsertion": "await browserExpect(host.locator('[data-editor-menu-group=\"Таблица\"] > button')).toHaveAttribute('aria-expanded','true');await browserExpect(host.getByRole('dialog',{name:'Таблица',exact:true})).toBeVisible();",
+  "originalFixtureChanges": 0,
+  "productionChanges": 0
+}

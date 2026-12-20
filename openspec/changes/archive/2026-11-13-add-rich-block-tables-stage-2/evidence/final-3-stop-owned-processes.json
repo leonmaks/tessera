@@ -1,0 +1,66 @@
+{
+  "reason": "Required sort maximum331.2ms exceeds300ms; stop this failed acceptance before production repair. Partial UI remains incomplete, never PASS.",
+  "rootPid": 41664,
+  "processes": [
+    {
+      "ProcessId": 41664,
+      "ParentProcessId": 24156,
+      "Name": "node.exe",
+      "CommandLine": "node  --require ./scripts/windows-user-info-shim.cjs ./node_modules/@playwright/test/cli.js test tests/e2e/rich-block-table-views.spec.ts tests/e2e/rich-block-tables.spec.ts --retries=0 --reporter=json --output=openspec/changes/add-rich-block-tables-stage-2/evidence/final-3-ui-artifacts"
+    },
+    {
+      "ProcessId": 39640,
+      "ParentProcessId": 41664,
+      "Name": "node.exe",
+      "CommandLine": "\"E:\\Program Files\\nodejs\\node.exe\" --require ./scripts/windows-user-info-shim.cjs E:\\dev\\codex\\tessera_2\\node_modules\\.pnpm\\playwright@1.63.0\\node_modules\\playwright\\lib\\worker\\workerProcessEntry.js"
+    },
+    {
+      "ProcessId": 16772,
+      "ParentProcessId": 39640,
+      "Name": "msedge.exe",
+      "CommandLine": "\"C:\\Program Files (x86)\\Microsoft\\Edge\\Application\\msedge.exe\" --disable-field-trial-config --disable-background-networking --disable-background-timer-throttling --disable-backgrounding-occluded-windows --disable-back-forward-cache --disable-breakpad --disable-client-side-phishing-detection --disable-component-extensions-with-background-pages --disable-component-update --no-default-browser-check --disable-default-apps --disable-dev-shm-usage --disable-edgeupdater --disable-extensions --disable-features=AvoidUnnecessaryBeforeUnloadCheckSync,DestroyProfileOnBrowserClose,DialMediaRouteProvider,GlobalMediaControls,HttpsUpgrades,LensOverlay,MediaRouter,PaintHolding,ThirdPartyStoragePartitioning,BlockOriginHeaderModificationOnRedirect,Translate,AutoDeElevate,OptimizationHints,msForceBrowserSignIn,msEdgeUpdateLaunchServicesPreferredVersion --enable-features=CDPScreenshotNewSurface --allow-pre-commit-input --disable-hang-monitor --disable-ipc-flooding-protection --disable-popup-blocking --disable-prompt-on-repost --disable-renderer-backgrounding --disable-updater-scheduler --force-color-profile=srgb --metrics-recording-only --no-first-run --password-store=basic --use-mock-keychain --no-service-autorun --export-tagged-pdf --disable-search-engine-choice-screen --unsafely-disable-devtools-self-xss-warnings --edge-skip-compat-layer-relaunch --disable-infobars --disable-search-engine-choice-screen --disable-sync --enable-unsafe-swiftshader --headless --hide-scrollbars --mute-audio --blink-settings=primaryHoverType=2,availableHoverTypes=2,primaryPointerType=4,availablePointerTypes=4 --no-sandbox --user-data-dir=C:\\Users\\NVISEN\\AppData\\Local\\Temp\\playwright_chromiumdev_profile-zr1KJ5 --remote-debugging-pipe --no-startup-window"
+    },
+    {
+      "ProcessId": 12348,
+      "ParentProcessId": 16772,
+      "Name": "msedge.exe",
+      "CommandLine": "\"C:\\Program Files (x86)\\Microsoft\\Edge\\Application\\msedge.exe\" --type=crashpad-handler --user-data-dir=C:\\Users\\NVISEN\\AppData\\Local\\Temp\\playwright_chromiumdev_profile-zr1KJ5 /prefetch:4 --monitor-self-annotation=ptype=crashpad-handler --user-stream-region=380,65568 --database=C:\\Users\\NVISEN\\AppData\\Local\\Temp\\playwright_chromiumdev_profile-zr1KJ5\\Crashpad --metrics-dir=C:\\Users\\NVISEN\\AppData\\Local\\Temp\\playwright_chromiumdev_profile-zr1KJ5 --annotation=IsOfficialBuild=1 --annotation=channel= --annotation=chromium-version=157.0.8103.39 \"--annotation=exe=C:\\Program Files (x86)\\Microsoft\\Edge\\Application\\msedge.exe\" --annotation=plat=Win64 --annotation=prod=Edge --annotation=ver=157.0.4341.46 --initial-client-data=0x1c4,0x1c8,0x1cc,0x19c,0x1d4,0x7ffbd72fb3a0,0x7ffbd72fb3b0,0x7ffbd72fb3c0"
+    },
+    {
+      "ProcessId": 43988,
+      "ParentProcessId": 16772,
+      "Name": "msedge.exe",
+      "CommandLine": "\"C:\\Program Files (x86)\\Microsoft\\Edge\\Application\\msedge.exe\" --type=gpu-process --gpu-recent-crash-count=0 --no-sandbox --disable-breakpad --headless --enable-unsafe-swiftshader --noerrdialogs --user-data-dir=\"C:\\Users\\NVISEN\\AppData\\Local\\Temp\\playwright_chromiumdev_profile-zr1KJ5\" --gpu-preferences=WAAAAAAAAABgAAACAAAAAAAAAAAAAGAAQAAAAAAAAAADAAAAAAAAADgAAAAAAAAAAAAAAAAAAAABAAAAAAAAAAAAAAAAAAAAKAAAAAAAAAAoAAAAAAAAAAgAAAAAAAAAEAAAAAIAAAABAAAAAAAAAAgAAAAAAAAACAAAAAAAAAA= --startup-read-main-dll --field-trial-handle=2040,i,8323699594692771921,5608431091506744212,262144 --enable-features=CDPScreenshotNewSurface --disable-features=AutoDeElevate,AvoidUnnecessaryBeforeUnloadCheckSync,BlockOriginHeaderModificationOnRedirect,DestroyProfileOnBrowserClose,DialMediaRouteProvider,GlobalMediaControls,HttpsUpgrades,LensOverlay,MediaRouter,OptimizationHints,PaintHolding,ThirdPartyStoragePartitioning,Translate,msEdgeUpdateLaunchServicesPreferredVersion,msForceBrowserSignIn --variations-seed-version --pseudonymization-salt-handle=2056,i,5070153353687328818,8545249114146819543,4 --trace-process-track-uuid=3190708988185955192 --mojo-platform-channel-handle=2012 /prefetch:2"
+    },
+    {
+      "ProcessId": 41012,
+      "ParentProcessId": 16772,
+      "Name": "msedge.exe",
+      "CommandLine": "\"C:\\Program Files (x86)\\Microsoft\\Edge\\Application\\msedge.exe\" --type=utility --utility-sub-type=network.mojom.NetworkService --lang=en-US --service-sandbox-type=none --no-sandbox --mute-audio --noerrdialogs --user-data-dir=\"C:\\Users\\NVISEN\\AppData\\Local\\Temp\\playwright_chromiumdev_profile-zr1KJ5\" --startup-read-main-dll --field-trial-handle=2040,i,8323699594692771921,5608431091506744212,262144 --enable-features=CDPScreenshotNewSurface --disable-features=AutoDeElevate,AvoidUnnecessaryBeforeUnloadCheckSync,BlockOriginHeaderModificationOnRedirect,DestroyProfileOnBrowserClose,DialMediaRouteProvider,GlobalMediaControls,HttpsUpgrades,LensOverlay,MediaRouter,OptimizationHints,PaintHolding,ThirdPartyStoragePartitioning,Translate,msEdgeUpdateLaunchServicesPreferredVersion,msForceBrowserSignIn --variations-seed-version --pseudonymization-salt-handle=2056,i,5070153353687328818,8545249114146819543,4 --trace-process-track-uuid=3190708989122997041 --mojo-platform-channel-handle=2368 /prefetch:11"
+    },
+    {
+      "ProcessId": 33784,
+      "ParentProcessId": 16772,
+      "Name": "msedge.exe",
+      "CommandLine": "\"C:\\Program Files (x86)\\Microsoft\\Edge\\Application\\msedge.exe\" --type=utility --utility-sub-type=storage.mojom.StorageService --lang=en-US --service-sandbox-type=service --no-sandbox --mute-audio --noerrdialogs --user-data-dir=\"C:\\Users\\NVISEN\\AppData\\Local\\Temp\\playwright_chromiumdev_profile-zr1KJ5\" --startup-read-main-dll --field-trial-handle=2040,i,8323699594692771921,5608431091506744212,262144 --enable-features=CDPScreenshotNewSurface --disable-features=AutoDeElevate,AvoidUnnecessaryBeforeUnloadCheckSync,BlockOriginHeaderModificationOnRedirect,DestroyProfileOnBrowserClose,DialMediaRouteProvider,GlobalMediaControls,HttpsUpgrades,LensOverlay,MediaRouter,OptimizationHints,PaintHolding,ThirdPartyStoragePartitioning,Translate,msEdgeUpdateLaunchServicesPreferredVersion,msForceBrowserSignIn --variations-seed-version --pseudonymization-salt-handle=2056,i,5070153353687328818,8545249114146819543,4 --trace-process-track-uuid=3190708990060038890 --mojo-platform-channel-handle=2644 /prefetch:13"
+    },
+    {
+      "ProcessId": 14144,
+      "ParentProcessId": 16772,
+      "Name": "msedge.exe",
+      "CommandLine": "\"C:\\Program Files (x86)\\Microsoft\\Edge\\Application\\msedge.exe\" --type=utility --utility-sub-type=entity_extraction_service.mojom.Extractor --lang=en-US --service-sandbox-type=entity_extraction --no-sandbox --mute-audio --onnx-enabled-for-ee --noerrdialogs --user-data-dir=\"C:\\Users\\NVISEN\\AppData\\Local\\Temp\\playwright_chromiumdev_profile-zr1KJ5\" --skip-read-main-dll --field-trial-handle=2040,i,8323699594692771921,5608431091506744212,262144 --enable-features=CDPScreenshotNewSurface --disable-features=AutoDeElevate,AvoidUnnecessaryBeforeUnloadCheckSync,BlockOriginHeaderModificationOnRedirect,DestroyProfileOnBrowserClose,DialMediaRouteProvider,GlobalMediaControls,HttpsUpgrades,LensOverlay,MediaRouter,OptimizationHints,PaintHolding,ThirdPartyStoragePartitioning,Translate,msEdgeUpdateLaunchServicesPreferredVersion,msForceBrowserSignIn --variations-seed-version --pseudonymization-salt-handle=2056,i,5070153353687328818,8545249114146819543,4 --trace-process-track-uuid=3190708992871164437 --mojo-platform-channel-handle=5560 /prefetch:14"
+    },
+    {
+      "ProcessId": 45440,
+      "ParentProcessId": 16772,
+      "Name": "msedge.exe",
+      "CommandLine": "\"C:\\Program Files (x86)\\Microsoft\\Edge\\Application\\msedge.exe\" --type=renderer --noerrdialogs --user-data-dir=\"C:\\Users\\NVISEN\\AppData\\Local\\Temp\\playwright_chromiumdev_profile-zr1KJ5\" --pdf-upsell-enabled --no-sandbox --disable-back-forward-cache --disable-background-timer-throttling --disable-breakpad --force-color-profile=srgb --remote-debugging-pipe --allow-pre-commit-input --blink-settings=primaryHoverType=2,availableHoverTypes=2,primaryPointerType=4,availablePointerTypes=4 --video-capture-use-gpu-memory-buffer --lang=en-US --device-scale-factor=1 --num-raster-threads=4 --enable-main-frame-before-activation --renderer-client-id=19 --skip-read-main-dll --launch-time-ticks=190384805689 --field-trial-handle=2040,i,8323699594692771921,5608431091506744212,262144 --enable-features=CDPScreenshotNewSurface --disable-features=AutoDeElevate,AvoidUnnecessaryBeforeUnloadCheckSync,BlockOriginHeaderModificationOnRedirect,DestroyProfileOnBrowserClose,DialMediaRouteProvider,GlobalMediaControls,HttpsUpgrades,LensOverlay,MediaRouter,OptimizationHints,PaintHolding,ThirdPartyStoragePartitioning,Translate,msEdgeUpdateLaunchServicesPreferredVersion,msForceBrowserSignIn --variations-seed-version --pseudonymization-salt-handle=2056,i,5070153353687328818,8545249114146819543,4 --trace-process-track-uuid=3190709004115666625 --mojo-platform-channel-handle=6564 /prefetch:1"
+    },
+    {
+      "ProcessId": 30588,
+      "ParentProcessId": 16772,
+      "Name": "msedge.exe",
+      "CommandLine": "\"C:\\Program Files (x86)\\Microsoft\\Edge\\Application\\msedge.exe\" --type=renderer --noerrdialogs --user-data-dir=\"C:\\Users\\NVISEN\\AppData\\Local\\Temp\\playwright_chromiumdev_profile-zr1KJ5\" --pdf-upsell-enabled --no-sandbox --disable-back-forward-cache --disable-background-timer-throttling --disable-breakpad --force-color-profile=srgb --remote-debugging-pipe --allow-pre-commit-input --blink-settings=primaryHoverType=2,availableHoverTypes=2,primaryPointerType=4,availablePointerTypes=4 --video-capture-use-gpu-memory-buffer --lang=en-US --device-scale-factor=1 --num-raster-threads=4 --enable-main-frame-before-activation --renderer-client-id=18 --skip-read-main-dll --launch-time-ticks=190384852079 --field-trial-handle=2040,i,8323699594692771921,5608431091506744212,262144 --enable-features=CDPScreenshotNewSurface --disable-features=AutoDeElevate,AvoidUnnecessaryBeforeUnloadCheckSync,BlockOriginHeaderModificationOnRedirect,DestroyProfileOnBrowserClose,DialMediaRouteProvider,GlobalMediaControls,HttpsUpgrades,LensOverlay,MediaRouter,OptimizationHints,PaintHolding,ThirdPartyStoragePartitioning,Translate,msEdgeUpdateLaunchServicesPreferredVersion,msForceBrowserSignIn --variations-seed-version --pseudonymization-salt-handle=2056,i,5070153353687328818,8545249114146819543,4 --trace-process-track-uuid=3190709003178624776 --mojo-platform-channel-handle=5200 /prefetch:1"
+    }
+  ]
+}

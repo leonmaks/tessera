@@ -1,0 +1,48 @@
+{
+  "gateStatus": "PASS",
+  "reviewType": "ARCHIVE_CLOSURE",
+  "changeName": "add-rich-block-tables-stage-2",
+  "reviewerContext": "fresh-read-only",
+  "reviewerModel": "GPT-6 Astra; selected gpt-6-astra; hidden serving variant unavailable",
+  "reviewSession": "/root/stage2_archive_review",
+  "reviewedArtifacts": {
+    "openspec/changes/archive/2026-11-13-add-rich-block-tables-stage-2/evidence/archive-review-manifest.json": "c815cbcdd5f23d7962451a1b2dba5e93da6892cedf1361ed4a72d9371a61bc3e"
+  },
+  "independentChecks": [
+    "Recomputed all 54 entry-manifest snapshots against both current files and preserved snapshot copies: no mismatches.",
+    "Recomputed all 2636 immutable relocated files: no byte drift.",
+    "Recomputed all 31 frozen implementation fingerprints: no drift.",
+    "Recomputed 11450 inherited entries against the initial inventory, excluding approved ownership: no drift.",
+    "Checked both promoted inherited paths and the independent PASS approval-to-manifest-to-scope hash chains.",
+    "Enumerated all 14183 Git changed paths with core.longpaths=true, core.fsmonitor=false and a 64 MiB buffer: no unknown paths outside frozen implementation, inherited inventory, process files or change/archive roots.",
+    "Verified HEAD 14bb4077f89d4c43be28e6ad2ed57914a8799fed and pinned upstream baseline be800f171172c259d4dd942346e4d247a0783738.",
+    "Inspected independent POST PASS and actual machine POST GATE_STATUS: PASS.",
+    "Verified merged main-spec hashes and unique occurrence of each merged requirement; reviewed the preserved idempotent merge result.",
+    "Independently located the pre-relocation source-map bytes by hash and verified the current file differs only by literal change-root prefix relocation.",
+    "Verified archived ACTIVE_CHANGE, HANDOFF_REQUIRED, NEXT_PHASE_ALLOWED=false and ARCHIVE_ALLOWED=false.",
+    "Inspected preserved strict validation output: 28 passed, zero failed; locked phase audit PASS; archived change absent from active list.",
+    "Verified task 8.4 is the only unchecked task.",
+    "Inspected frozen final-10 acceptance and performance evidence; prior independent FULL_POST remains the implementation review authority. No tests, gates or browser sessions were rerun."
+  ],
+  "findings": [],
+  "blockers": [],
+  "warnings": [
+    "This is conditional archive closure at 25/26 tasks, not final completion.",
+    "Historical final-9 RBT02 timeout trace remains unavailable; retained raw failure reports and final-10 acceptance do not recover that trace.",
+    "The empty self-referential integrity capture remains preserved; corrected integrity invocation records PASS. No historical evidence was rewritten.",
+    "Sort performance measures click-to-local-paint, not authoritative save acknowledgement latency.",
+    "No human CX acceptance or upstream rich-table UI equivalence is asserted.",
+    "One reviewer enumeration initially attempted an obsolete active-root inventory path and stopped with ENOENT. Corrected read-only ownership-aware enumeration completed with zero mismatches; no files were modified."
+  ],
+  "archiveAllowed": {
+    "conditional": true,
+    "onlyPermittedNextActions": [
+      "Mark task 8.4 complete.",
+      "Run actual archive integrity verification against that final state.",
+      "Obtain this fresh read-only reviewer's final confirmation against the exact new final manifest and 26/26 task state."
+    ],
+    "finalClosureApproved": false
+  },
+  "nextPhaseAllowed": false,
+  "gitCommitAuthorized": false
+}

@@ -1,0 +1,227 @@
+{
+  "status": "PASS",
+  "commands": [
+    {
+      "name": "r11-parity",
+      "command": "pnpm test:parity",
+      "exitCode": 0,
+      "status": "PASS",
+      "started": "2026-11-13T23:51:31.1880768Z",
+      "finished": "2026-11-13T23:52:40.6643211Z",
+      "log": "openspec/changes/compact-block-editor-menu/evidence/r11-parity.log"
+    },
+    {
+      "name": "r11-sort-isolated",
+      "command": "node --require ./scripts/windows-user-info-shim.cjs ./node_modules/@playwright/test/cli.js test tests/e2e/rich-block-table-views.spec.ts --grep \"performance fixed 100x50\" --retries=0 --max-failures=1 --output openspec/changes/compact-block-editor-menu/evidence/r11-sort-isolated-artifacts --reporter=list,json",
+      "exitCode": 0,
+      "status": "PASS",
+      "started": "2026-11-13T23:52:42.1322039Z",
+      "finished": "2026-11-13T23:57:54.7493296Z",
+      "log": "openspec/changes/compact-block-editor-menu/evidence/r11-sort-isolated.log"
+    },
+    {
+      "name": "r11-input-isolated",
+      "command": "node --require ./scripts/windows-user-info-shim.cjs ./node_modules/@playwright/test/cli.js test tests/e2e/rich-block-tables.spec.ts --grep \"performance fixed\" --retries=0 --max-failures=1 --output openspec/changes/compact-block-editor-menu/evidence/r11-input-isolated-artifacts --reporter=list,json",
+      "exitCode": 0,
+      "status": "PASS",
+      "started": "2026-11-13T23:57:54.7503327Z",
+      "finished": "2026-11-13T23:58:14.1473011Z",
+      "log": "openspec/changes/compact-block-editor-menu/evidence/r11-input-isolated.log"
+    },
+    {
+      "name": "r11-views-isolated",
+      "command": "node --require ./scripts/windows-user-info-shim.cjs ./node_modules/@playwright/test/cli.js test tests/e2e/rich-block-table-views.spec.ts --grep \"performance fixed 100x20\" --retries=0 --max-failures=1 --output openspec/changes/compact-block-editor-menu/evidence/r11-views-isolated-artifacts --reporter=list,json",
+      "exitCode": 0,
+      "status": "PASS",
+      "started": "2026-11-13T23:58:14.1483409Z",
+      "finished": "2026-11-13T23:58:58.0511800Z",
+      "log": "openspec/changes/compact-block-editor-menu/evidence/r11-views-isolated.log"
+    },
+    {
+      "name": "r11-functional-compact-editor-menu",
+      "command": "node --require ./scripts/windows-user-info-shim.cjs ./node_modules/@playwright/test/cli.js test tests/e2e/compact-editor-menu.spec.ts --grep-invert \"performance fixed\" --retries=0 --max-failures=1 --output openspec/changes/compact-block-editor-menu/evidence/r11-functional-compact-editor-menu-artifacts --reporter=list,json",
+      "exitCode": 0,
+      "status": "PASS",
+      "started": "2026-11-13T23:58:58.0521443Z",
+      "finished": "2026-11-13T23:59:18.1633602Z",
+      "log": "openspec/changes/compact-block-editor-menu/evidence/r11-functional-compact-editor-menu.log"
+    },
+    {
+      "name": "r11-functional-editor-menu",
+      "command": "node --require ./scripts/windows-user-info-shim.cjs ./node_modules/@playwright/test/cli.js test tests/e2e/editor-menu.spec.ts --grep-invert \"performance fixed\" --retries=0 --max-failures=1 --output openspec/changes/compact-block-editor-menu/evidence/r11-functional-editor-menu-artifacts --reporter=list,json",
+      "exitCode": 0,
+      "status": "PASS",
+      "started": "2026-11-13T23:59:18.1645585Z",
+      "finished": "2026-11-14T00:00:15.1267307Z",
+      "log": "openspec/changes/compact-block-editor-menu/evidence/r11-functional-editor-menu.log"
+    },
+    {
+      "name": "r11-functional-rich-block-tables",
+      "command": "node --require ./scripts/windows-user-info-shim.cjs ./node_modules/@playwright/test/cli.js test tests/e2e/rich-block-tables.spec.ts --grep-invert \"performance fixed\" --retries=0 --max-failures=1 --output openspec/changes/compact-block-editor-menu/evidence/r11-functional-rich-block-tables-artifacts --reporter=list,json",
+      "exitCode": 0,
+      "status": "PASS",
+      "started": "2026-11-14T00:00:15.1276812Z",
+      "finished": "2026-11-14T00:04:06.8589781Z",
+      "log": "openspec/changes/compact-block-editor-menu/evidence/r11-functional-rich-block-tables.log"
+    },
+    {
+      "name": "r11-functional-rich-block-table-views",
+      "command": "node --require ./scripts/windows-user-info-shim.cjs ./node_modules/@playwright/test/cli.js test tests/e2e/rich-block-table-views.spec.ts --grep-invert \"performance fixed\" --retries=0 --max-failures=1 --output openspec/changes/compact-block-editor-menu/evidence/r11-functional-rich-block-table-views-artifacts --reporter=list,json",
+      "exitCode": 0,
+      "status": "PASS",
+      "started": "2026-11-14T00:04:06.8599369Z",
+      "finished": "2026-11-14T00:07:15.0061667Z",
+      "log": "openspec/changes/compact-block-editor-menu/evidence/r11-functional-rich-block-table-views.log"
+    },
+    {
+      "name": "r11-functional-rich-editor-section",
+      "command": "node --require ./scripts/windows-user-info-shim.cjs ./node_modules/@playwright/test/cli.js test tests/e2e/rich-editor-section.spec.ts --grep-invert \"performance fixed\" --retries=0 --max-failures=1 --output openspec/changes/compact-block-editor-menu/evidence/r11-functional-rich-editor-section-artifacts --reporter=list,json",
+      "exitCode": 0,
+      "status": "PASS",
+      "started": "2026-11-14T00:07:15.0073349Z",
+      "finished": "2026-11-14T00:09:42.4166626Z",
+      "log": "openspec/changes/compact-block-editor-menu/evidence/r11-functional-rich-editor-section.log"
+    },
+    {
+      "name": "r11-functional-rich-nested-sections",
+      "command": "node --require ./scripts/windows-user-info-shim.cjs ./node_modules/@playwright/test/cli.js test tests/e2e/rich-nested-sections.spec.ts --grep-invert \"performance fixed\" --retries=0 --max-failures=1 --output openspec/changes/compact-block-editor-menu/evidence/r11-functional-rich-nested-sections-artifacts --reporter=list,json",
+      "exitCode": 0,
+      "status": "PASS",
+      "started": "2026-11-14T00:09:42.4177043Z",
+      "finished": "2026-11-14T00:13:07.6335408Z",
+      "log": "openspec/changes/compact-block-editor-menu/evidence/r11-functional-rich-nested-sections.log"
+    },
+    {
+      "name": "r12-functional-rich-section-insertion",
+      "command": "node --require ./scripts/windows-user-info-shim.cjs ./node_modules/@playwright/test/cli.js test tests/e2e/rich-section-insertion.spec.ts --grep-invert \"performance fixed\" --retries=0 --max-failures=1 --output openspec/changes/compact-block-editor-menu/evidence/r12-functional-rich-section-insertion-artifacts --reporter=list,json",
+      "exitCode": 0,
+      "status": "PASS",
+      "started": "2026-11-14T00:51:06.3850774Z",
+      "finished": "2026-11-14T00:51:53.7295411Z",
+      "log": "openspec/changes/compact-block-editor-menu/evidence/r12-functional-rich-section-insertion.log"
+    },
+    {
+      "name": "r12-functional-rich-typography",
+      "command": "node --require ./scripts/windows-user-info-shim.cjs ./node_modules/@playwright/test/cli.js test tests/e2e/rich-typography.spec.ts --grep-invert \"performance fixed\" --retries=0 --max-failures=1 --output openspec/changes/compact-block-editor-menu/evidence/r12-functional-rich-typography-artifacts --reporter=list,json",
+      "exitCode": 0,
+      "status": "PASS",
+      "started": "2026-11-14T01:13:30.3493496Z",
+      "finished": "2026-11-14T01:14:32.3436354Z",
+      "log": "openspec/changes/compact-block-editor-menu/evidence/r12-functional-rich-typography.log"
+    },
+    {
+      "name": "r12-bdd",
+      "command": "node --require ./scripts/windows-user-info-shim.cjs --import tsx ./node_modules/@cucumber/cucumber/bin/cucumber.js --config cucumber.mjs --tags \"@compact-editor-menu or @large-table-performance or @automatic-save-conflict or @table-view-coordinate-options\" --fail-fast --format summary --format json:openspec/changes/compact-block-editor-menu/evidence/r12-bdd.json",
+      "exitCode": 0,
+      "status": "PASS",
+      "started": "2026-11-14T01:14:32.3585119Z",
+      "finished": "2026-11-14T01:15:34.8625055Z",
+      "log": "openspec/changes/compact-block-editor-menu/evidence/r12-bdd.log"
+    },
+    {
+      "name": "r12-bdd-compat",
+      "command": "node --require ./scripts/windows-user-info-shim.cjs --import tsx ./node_modules/@cucumber/cucumber/bin/cucumber.js --config cucumber.mjs --name \"^(RES01-01|RES04-01|RTY07|RVN07)\\b\" --fail-fast --format summary --format json:openspec/changes/compact-block-editor-menu/evidence/r12-bdd-compat.json",
+      "exitCode": 0,
+      "status": "PASS",
+      "started": "2026-11-14T01:15:34.9081332Z",
+      "finished": "2026-11-14T01:15:49.0401399Z",
+      "log": "openspec/changes/compact-block-editor-menu/evidence/r12-bdd-compat.log"
+    },
+    {
+      "name": "r12-bdd-section-insertion",
+      "command": "node --require ./scripts/windows-user-info-shim.cjs --import tsx ./node_modules/@cucumber/cucumber/bin/cucumber.js --config cucumber.mjs --tags \"@rich-section-insertion\" --fail-fast --format summary --format json:openspec/changes/compact-block-editor-menu/evidence/r12-bdd-section-insertion.json",
+      "exitCode": 0,
+      "status": "PASS",
+      "started": "2026-11-14T01:15:49.0409972Z",
+      "finished": "2026-11-14T01:16:16.6438061Z",
+      "log": "openspec/changes/compact-block-editor-menu/evidence/r12-bdd-section-insertion.log"
+    },
+    {
+      "name": "r12-build-desktop",
+      "command": "pnpm build:desktop",
+      "exitCode": 0,
+      "status": "PASS",
+      "started": "2026-11-14T01:16:16.6446144Z",
+      "finished": "2026-11-14T01:16:18.4457924Z",
+      "log": "openspec/changes/compact-block-editor-menu/evidence/r12-build-desktop.log"
+    },
+    {
+      "name": "r12-desktop",
+      "command": "node --require ./scripts/windows-user-info-shim.cjs ./node_modules/@playwright/test/cli.js test --config playwright.electron.config.ts tests/desktop/rich-block-tables.spec.ts tests/desktop/rich-block-table-views.spec.ts tests/desktop/rich-typography.spec.ts tests/desktop/rich-section-insertion.spec.ts tests/desktop/rich-nested-sections.spec.ts tests/desktop/rich-editor-section.spec.ts tests/desktop/rich-vertical-navigation.spec.ts --retries=0 --output openspec/changes/compact-block-editor-menu/evidence/r12-desktop-artifacts --reporter=list",
+      "exitCode": 0,
+      "status": "PASS",
+      "started": "2026-11-14T01:16:18.4465040Z",
+      "finished": "2026-11-14T01:17:23.3315751Z",
+      "log": "openspec/changes/compact-block-editor-menu/evidence/r12-desktop.log"
+    },
+    {
+      "name": "r12-strict",
+      "command": "pnpm exec openspec validate --all --strict",
+      "exitCode": 0,
+      "status": "PASS",
+      "started": "2026-11-14T01:17:23.3322613Z",
+      "finished": "2026-11-14T01:17:24.8938190Z",
+      "log": "openspec/changes/compact-block-editor-menu/evidence/r12-strict.log"
+    },
+    {
+      "name": "r12-audit",
+      "command": "pnpm check:phase-gate",
+      "exitCode": 0,
+      "status": "PASS",
+      "started": "2026-11-14T01:17:24.8946599Z",
+      "finished": "2026-11-14T01:17:26.3292296Z",
+      "log": "openspec/changes/compact-block-editor-menu/evidence/r12-audit.log"
+    },
+    {
+      "name": "r12-integrity-check",
+      "command": "node openspec/changes/compact-block-editor-menu/evidence/check-r12-integrity.mjs",
+      "exitCode": 0,
+      "status": "PASS",
+      "started": "2026-11-14T01:17:26.3301543Z",
+      "finished": "2026-11-14T01:17:32.6137708Z",
+      "log": "openspec/changes/compact-block-editor-menu/evidence/r12-integrity-check.log"
+    },
+    {
+      "name": "r12-identity-union",
+      "command": "node openspec/changes/compact-block-editor-menu/evidence/check-ui-identity-union-r12.mjs",
+      "exitCode": 0,
+      "status": "PASS",
+      "started": "2026-11-14T01:17:32.6145549Z",
+      "finished": "2026-11-14T01:17:33.0170845Z",
+      "log": "openspec/changes/compact-block-editor-menu/evidence/r12-identity-union.log"
+    },
+    {
+      "name": "r12-bdd-linked-evidence",
+      "command": "node openspec/changes/compact-block-editor-menu/evidence/collect-bdd-linked-evidence-r12-continuation.mjs",
+      "exitCode": 0,
+      "status": "PASS",
+      "started": "2026-11-14T01:17:33.0178433Z",
+      "finished": "2026-11-14T01:17:33.4198004Z",
+      "log": "openspec/changes/compact-block-editor-menu/evidence/r12-bdd-linked-evidence.log"
+    },
+    {
+      "name": "r12-handler-comparison",
+      "command": "node openspec/changes/compact-block-editor-menu/evidence/compare-handlers-r12.mjs",
+      "exitCode": 0,
+      "status": "PASS",
+      "started": "2026-11-14T01:17:33.4205787Z",
+      "finished": "2026-11-14T01:17:34.2018099Z",
+      "log": "openspec/changes/compact-block-editor-menu/evidence/r12-handler-comparison.log"
+    },
+    {
+      "name": "r12-current-verify",
+      "command": "pnpm verify",
+      "status": "PASS",
+      "exitCode": 0,
+      "environmentDifference": {
+        "DEBUG": "pw:api,pw:browser"
+      },
+      "log": "openspec/changes/compact-block-editor-menu/evidence/r12-instrumented-verify.log",
+      "receipt": "openspec\\changes\\compact-block-editor-menu\\evidence\\r12-instrumented-verify-receipt.json",
+      "explicitRecovery": "openspec\\changes\\compact-block-editor-menu\\evidence\\r12-coordinate-recovery-disposition.json"
+    }
+  ],
+  "historicalFailedRunsPreserved": true,
+  "currentVerificationSource": "instrumented R12 full verify under explicit recovery disposition",
+  "notClaimedRepaired": "historical CEM07 timeout"
+}

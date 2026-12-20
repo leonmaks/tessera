@@ -1,0 +1,199 @@
+{
+  "config": {
+    "argv": [
+      "E:\\Program Files\\nodejs\\node.exe",
+      "E:\\dev\\codex\\tessera_2\\node_modules\\@playwright\\test\\cli.js",
+      "test",
+      "--config",
+      "playwright.electron.config.ts",
+      "tests/desktop/rich-table-view-overlay.spec.ts",
+      "--workers=1",
+      "--retries=0",
+      "--max-failures=1",
+      "--reporter=json",
+      "--output=openspec/changes/relocate-rich-table-view-controls/evidence/desktop-new-diagnostic-artifacts"
+    ],
+    "configFile": "E:\\dev\\codex\\tessera_2\\playwright.electron.config.ts",
+    "rootDir": "E:/dev/codex/tessera_2/tests/desktop",
+    "failOnFlakyTests": false,
+    "forbidOnly": false,
+    "fullyParallel": false,
+    "globalSetup": null,
+    "globalTeardown": null,
+    "globalTimeout": 0,
+    "grep": {},
+    "grepInvert": null,
+    "maxFailures": 1,
+    "metadata": {
+      "actualWorkers": 1
+    },
+    "preserveOutput": "always",
+    "projects": [
+      {
+        "outputDir": "E:/dev/codex/tessera_2/openspec/changes/relocate-rich-table-view-controls/evidence/desktop-new-diagnostic-artifacts",
+        "repeatEach": 1,
+        "retries": 0,
+        "metadata": {
+          "actualWorkers": 1
+        },
+        "id": "",
+        "name": "",
+        "testDir": "E:/dev/codex/tessera_2/tests/desktop",
+        "testIgnore": [],
+        "testMatch": [
+          "**/*.@(spec|test).?(c|m)[jt]s?(x)"
+        ],
+        "timeout": 60000
+      }
+    ],
+    "quiet": false,
+    "reporter": [
+      [
+        "json"
+      ]
+    ],
+    "reportSlowTests": {
+      "max": 5,
+      "threshold": 300000
+    },
+    "shard": null,
+    "tags": [],
+    "updateSnapshots": "missing",
+    "updateSourceMethod": "patch",
+    "version": "1.63.0",
+    "workers": 1,
+    "webServer": null
+  },
+  "suites": [
+    {
+      "title": "rich-table-view-overlay.spec.ts",
+      "file": "rich-table-view-overlay.spec.ts",
+      "column": 0,
+      "line": 0,
+      "specs": [
+        {
+          "title": "TVP15 isolated desktop page retains personal view and empty table but discards the open overlay and draft",
+          "ok": false,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 60000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "",
+              "projectName": "",
+              "results": [
+                {
+                  "workerIndex": 0,
+                  "parallelIndex": 0,
+                  "status": "failed",
+                  "duration": 11549,
+                  "error": {
+                    "message": "Error: \u001b[2mexpect(\u001b[22m\u001b[31mreceived\u001b[39m\u001b[2m).\u001b[22mtoBe\u001b[2m(\u001b[22m\u001b[32mexpected\u001b[39m\u001b[2m) // Object.is equality\u001b[22m\n\nExpected: \u001b[32mtrue\u001b[39m\nReceived: \u001b[31mfalse\u001b[39m\n\nCall Log:\n- Timeout 10000ms exceeded while waiting on the predicate",
+                    "stack": "Error: \u001b[2mexpect(\u001b[22m\u001b[31mreceived\u001b[39m\u001b[2m).\u001b[22mtoBe\u001b[2m(\u001b[22m\u001b[32mexpected\u001b[39m\u001b[2m) // Object.is equality\u001b[22m\n\nExpected: \u001b[32mtrue\u001b[39m\nReceived: \u001b[31mfalse\u001b[39m\n\nCall Log:\n- Timeout 10000ms exceeded while waiting on the predicate\n    at E:\\dev\\codex\\tessera_2\\tests\\desktop\\rich-table-view-overlay.spec.ts:19:180",
+                    "location": {
+                      "file": "E:\\dev\\codex\\tessera_2\\tests\\desktop\\rich-table-view-overlay.spec.ts",
+                      "column": 180,
+                      "line": 19
+                    },
+                    "snippet": "  17 |   await host().locator('td p').first().click();await owned().locator('[data-table-view-trigger]').focus();await owned().locator('[data-table-view-trigger]').press('Enter');\n  18 |   await owned().getByRole('button',{name:'\\u0412\\u0438\\u0434\\u0438\\u043c\\u043e\\u0441\\u0442\\u044c',exact:true}).click();await owned().getByLabel('\\u0421\\u043a\\u0440\\u044b\\u0442\\u044c \\u0441\\u0442\\u043e\\u043b\\u0431\\u0435\\u0446',{exact:true}).selectOption('2');await owned().getByRole('button',{name:'\\u0421\\u043a\\u0440\\u044b\\u0442\\u044c \\u0432\\u044b\\u0431\\u0440\\u0430\\u043d\\u043d\\u044b\\u0439 \\u0441\\u0442\\u043e\\u043b\\u0431\\u0435\\u0446',exact:true}).click();\n> 19 |   await expect.poll(()=>page.evaluate(()=>Object.entries(localStorage).some(([key,value])=>key.startsWith('tessera.rich-table-view.v1:')&&value.includes('\"hiddenColumns\":[2]')))).toBe(true);\n     |                                                                                                                                                                                    ^\n  20 |   await owned().getByRole('button',{name:'\\u0424\\u0438\\u043b\\u044c\\u0442\\u0440\\u044b',exact:true}).click();await owned().getByLabel('\\u0417\\u043d\\u0430\\u0447\\u0435\\u043d\\u0438\\u0435 \\u0444\\u0438\\u043b\\u044c\\u0442\\u0440\\u0430 1',{exact:true}).fill('UNAPPLIED-DESKTOP-DRAFT');const before=await d.snapshot();await app.close();\n  21 |   app=await launch();page=await app.firstWindow();await expect(page.locator('.topbar')).toBeVisible();d=new ProjectJournalDriver(page);await d.go(`tessera://app${path}`);await expect(page.getByRole('dialog')).toHaveCount(0);await expect(host().locator('tr').first().locator('th:visible')).toHaveCount(2);expect(await d.snapshot()).toEqual(before);\n  22 |   await host().locator('table').hover();await owned().locator('[data-table-view-trigger]').click();await owned().getByRole('button',{name:'\\u0424\\u0438\\u043b\\u044c\\u0442\\u0440\\u044b',exact:true}).click();await expect(owned().getByLabel('\\u0417\\u043d\\u0430\\u0447\\u0435\\u043d\\u0438\\u0435 \\u0444\\u0438\\u043b\\u044c\\u0442\\u0440\\u0430 1',{exact:true})).toHaveValue('');await page.keyboard.press('Escape');expect(await d.snapshot()).toEqual(before);"
+                  },
+                  "errors": [
+                    {
+                      "location": {
+                        "file": "E:\\dev\\codex\\tessera_2\\tests\\desktop\\rich-table-view-overlay.spec.ts",
+                        "column": 180,
+                        "line": 19
+                      },
+                      "message": "Error: \u001b[2mexpect(\u001b[22m\u001b[31mreceived\u001b[39m\u001b[2m).\u001b[22mtoBe\u001b[2m(\u001b[22m\u001b[32mexpected\u001b[39m\u001b[2m) // Object.is equality\u001b[22m\n\nExpected: \u001b[32mtrue\u001b[39m\nReceived: \u001b[31mfalse\u001b[39m\n\nCall Log:\n- Timeout 10000ms exceeded while waiting on the predicate\n\n  17 |   await host().locator('td p').first().click();await owned().locator('[data-table-view-trigger]').focus();await owned().locator('[data-table-view-trigger]').press('Enter');\n  18 |   await owned().getByRole('button',{name:'\\u0412\\u0438\\u0434\\u0438\\u043c\\u043e\\u0441\\u0442\\u044c',exact:true}).click();await owned().getByLabel('\\u0421\\u043a\\u0440\\u044b\\u0442\\u044c \\u0441\\u0442\\u043e\\u043b\\u0431\\u0435\\u0446',{exact:true}).selectOption('2');await owned().getByRole('button',{name:'\\u0421\\u043a\\u0440\\u044b\\u0442\\u044c \\u0432\\u044b\\u0431\\u0440\\u0430\\u043d\\u043d\\u044b\\u0439 \\u0441\\u0442\\u043e\\u043b\\u0431\\u0435\\u0446',exact:true}).click();\n> 19 |   await expect.poll(()=>page.evaluate(()=>Object.entries(localStorage).some(([key,value])=>key.startsWith('tessera.rich-table-view.v1:')&&value.includes('\"hiddenColumns\":[2]')))).toBe(true);\n     |                                                                                                                                                                                    ^\n  20 |   await owned().getByRole('button',{name:'\\u0424\\u0438\\u043b\\u044c\\u0442\\u0440\\u044b',exact:true}).click();await owned().getByLabel('\\u0417\\u043d\\u0430\\u0447\\u0435\\u043d\\u0438\\u0435 \\u0444\\u0438\\u043b\\u044c\\u0442\\u0440\\u0430 1',{exact:true}).fill('UNAPPLIED-DESKTOP-DRAFT');const before=await d.snapshot();await app.close();\n  21 |   app=await launch();page=await app.firstWindow();await expect(page.locator('.topbar')).toBeVisible();d=new ProjectJournalDriver(page);await d.go(`tessera://app${path}`);await expect(page.getByRole('dialog')).toHaveCount(0);await expect(host().locator('tr').first().locator('th:visible')).toHaveCount(2);expect(await d.snapshot()).toEqual(before);\n  22 |   await host().locator('table').hover();await owned().locator('[data-table-view-trigger]').click();await owned().getByRole('button',{name:'\\u0424\\u0438\\u043b\\u044c\\u0442\\u0440\\u044b',exact:true}).click();await expect(owned().getByLabel('\\u0417\\u043d\\u0430\\u0447\\u0435\\u043d\\u0438\\u0435 \\u0444\\u0438\\u043b\\u044c\\u0442\\u0440\\u0430 1',{exact:true})).toHaveValue('');await page.keyboard.press('Escape');expect(await d.snapshot()).toEqual(before);\n    at E:\\dev\\codex\\tessera_2\\tests\\desktop\\rich-table-view-overlay.spec.ts:19:180"
+                    }
+                  ],
+                  "stdout": [],
+                  "stderr": [],
+                  "retry": 0,
+                  "startTime": "2026-11-15T13:40:25.307Z",
+                  "annotations": [],
+                  "attachments": [
+                    {
+                      "name": "error-context",
+                      "contentType": "text/markdown",
+                      "path": "E:\\dev\\codex\\tessera_2\\openspec\\changes\\relocate-rich-table-view-controls\\evidence\\desktop-new-diagnostic-artifacts\\rich-table-view-overlay-TV-00331--the-open-overlay-and-draft\\error-context.md"
+                    },
+                    {
+                      "name": "trace",
+                      "contentType": "application/zip",
+                      "path": "E:\\dev\\codex\\tessera_2\\openspec\\changes\\relocate-rich-table-view-controls\\evidence\\desktop-new-diagnostic-artifacts\\rich-table-view-overlay-TV-00331--the-open-overlay-and-draft\\trace.zip"
+                    }
+                  ],
+                  "errorLocation": {
+                    "file": "E:\\dev\\codex\\tessera_2\\tests\\desktop\\rich-table-view-overlay.spec.ts",
+                    "column": 180,
+                    "line": 19
+                  }
+                }
+              ],
+              "status": "unexpected"
+            }
+          ],
+          "id": "016f050f6229a3dae1d9-e7f766302c23d9cce92e",
+          "file": "rich-table-view-overlay.spec.ts",
+          "line": 8,
+          "column": 49
+        },
+        {
+          "title": "TVP15 isolated desktop journal retains personal view and empty table but discards the open overlay and draft",
+          "ok": true,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 60000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "",
+              "projectName": "",
+              "results": [],
+              "status": "skipped"
+            }
+          ],
+          "id": "016f050f6229a3dae1d9-ee238b3d5afca631dfbb",
+          "file": "rich-table-view-overlay.spec.ts",
+          "line": 8,
+          "column": 49
+        },
+        {
+          "title": "TVP15 isolated desktop event retains personal view and empty table but discards the open overlay and draft",
+          "ok": true,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 60000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "",
+              "projectName": "",
+              "results": [],
+              "status": "skipped"
+            }
+          ],
+          "id": "016f050f6229a3dae1d9-499ff57a7fcd41216fd0",
+          "file": "rich-table-view-overlay.spec.ts",
+          "line": 8,
+          "column": 49
+        }
+      ]
+    }
+  ],
+  "errors": [
+    {
+      "message": "\u001b[31mTesting stopped early after 1 maximum allowed failures.\u001b[39m"
+    }
+  ],
+  "stats": {
+    "startTime": "2026-11-15T13:40:24.272Z",
+    "duration": 12667.283000000001,
+    "expected": 0,
+    "skipped": 2,
+    "unexpected": 1,
+    "flaky": 0
+  }
+}

@@ -1,0 +1,97 @@
+{
+  "trace": "openspec/changes/add-rich-block-tables-stage-2/evidence/final-7-ui-stage2-artifacts/rich-block-table-views-RTS-29e25-rves-valid-personal-choices/trace.zip",
+  "sha256": "b8f7e07101e1818d0459313fce7fa355bd5ebe66bf1cb7724481fce28597758e",
+  "events": [
+    {
+      "member": "1-trace.trace",
+      "event": {
+        "type": "console",
+        "messageType": "error",
+        "text": "Failed to load resource: net::ERR_NO_BUFFER_SPACE",
+        "args": [],
+        "location": {
+          "url": "http://127.0.0.1:4180/src/main.tsx",
+          "lineNumber": 0,
+          "columnNumber": 0
+        },
+        "time": 208670.471,
+        "pageId": "page@f4de8baa12ef89cdbce08870b2bbc72c"
+      }
+    },
+    {
+      "member": "1-trace.network",
+      "event": {
+        "type": "resource-snapshot",
+        "snapshot": {
+          "pageref": "page@f4de8baa12ef89cdbce08870b2bbc72c",
+          "startedDateTime": "2026-11-13T13:26:17.841Z",
+          "time": 6.085999999981141,
+          "request": {
+            "method": "GET",
+            "url": "http://127.0.0.1:4180/src/main.tsx",
+            "httpVersion": "HTTP/1.1",
+            "cookies": [],
+            "headers": [
+              {
+                "name": "Origin",
+                "value": "http://127.0.0.1:4180"
+              },
+              {
+                "name": "sec-ch-ua-platform",
+                "value": "\"Windows\""
+              },
+              {
+                "name": "Referer",
+                "value": "http://127.0.0.1:4180/"
+              },
+              {
+                "name": "User-Agent",
+                "value": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) HeadlessChrome/157.0.0.0 Safari/537.36 Edg/157.0.0.0"
+              },
+              {
+                "name": "sec-ch-ua",
+                "value": "\"Not-A.Brand\";v=\"99\", \"Microsoft Edge\";v=\"157\", \"Chromium\";v=\"157\""
+              },
+              {
+                "name": "Accept-Language",
+                "value": "en-US"
+              },
+              {
+                "name": "sec-ch-ua-mobile",
+                "value": "?0"
+              }
+            ],
+            "queryString": [],
+            "headersSize": -1,
+            "bodySize": 0
+          },
+          "response": {
+            "status": -1,
+            "statusText": "",
+            "httpVersion": "HTTP/1.1",
+            "cookies": [],
+            "headers": [],
+            "content": {
+              "size": -1,
+              "mimeType": "x-unknown"
+            },
+            "headersSize": -1,
+            "bodySize": -1,
+            "redirectURL": "",
+            "_transferSize": -1,
+            "_failureText": "net::ERR_NO_BUFFER_SPACE"
+          },
+          "cache": {},
+          "timings": {
+            "send": -1,
+            "wait": -1,
+            "receive": -1
+          },
+          "_frameref": "frame@339863a6884288b1fb49234498862b6b",
+          "_monotonicTime": 208664.102,
+          "_resourceType": "script"
+        }
+      }
+    }
+  ]
+}

@@ -1,0 +1,38 @@
+$ node --require ./scripts/windows-user-info-shim.cjs ./node_modules/@playwright/test/cli.js test tests/e2e/basic-journal-blocks.spec.ts tests/e2e/rich-typography.spec.ts tests/e2e/rich-section-insertion.spec.ts --grep 'RTY|RES19.*(journal|RVN)|descendant triangle center|midpoint|straight rules|three text cases' --retries=0
+(!) Your Vite config uses features that are unsupported by `configLoader: 'native'`, which is planned to become the default in a future major version of Vite:
+  - import "./scripts/editor-host" without a file extension (../../vite.config.ts:3:28). Add the file extension
+Set `VITE_CONFIG_NATIVE_IGNORE_WARNING=true` to suppress this warning.
+
+Running 27 tests using 1 worker
+
+(node:3884) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+(Use `node --trace-warnings ...` to show where the warning was created)
+  ok  1 tests\e2e\basic-journal-blocks.spec.ts:1:59 › descendant triangle center follows its own guide at every depth in reading editing and zoom (9.4s)
+  ok  2 tests\e2e\basic-journal-blocks.spec.ts:1:59 › three text cases expose only inline clipped-text disclosure without graph commands (2.5s)
+  ok  3 tests\e2e\basic-journal-blocks.spec.ts:1:59 › midpoint switches the last painted text line and marker together in reading editing and zoom (11.0s)
+  ok  4 tests\e2e\basic-journal-blocks.spec.ts:1:59 › journal straight rules match header, delay hover and first-line descendant control (6.9s)
+  ok  5 tests\e2e\basic-journal-blocks.spec.ts:1:59 › wrapped text midpoint uses painted line bounds after width and font changes (4.0s)
+  ok  6 tests\e2e\rich-section-insertion.spec.ts:2:42 › RES19-01 RES19-02 journal body saves exact fragments and new section (3.3s)
+  ok  7 tests\e2e\rich-typography.spec.ts:1:57 › RTY01 existing menu shows effective font and size without a save (2.3s)
+  ok  8 tests\e2e\rich-typography.spec.ts:1:57 › RTY08 native painted caret keeps font height between two hard breaks (2.8s)
+  ok  9 tests\e2e\rich-typography.spec.ts:1:57 › RTY04 size16 keeps H2 and actual Heading2 selection restores standard size (3.2s)
+  ok 10 tests\e2e\rich-typography.spec.ts:1:57 › RTY03 independent paragraph typography and continued typing (4.1s)
+  ok 11 tests\e2e\rich-typography.spec.ts:1:57 › RTY03 independent heading typography and continued typing (5.6s)
+  ok 12 tests\e2e\rich-typography.spec.ts:1:57 › RTY03 independent title typography and continued typing (5.8s)
+  ok 13 tests\e2e\rich-typography.spec.ts:1:57 › RTY03 independent body typography and continued typing (4.6s)
+  ok 14 tests\e2e\rich-typography.spec.ts:1:57 › RTY05 empty summary font survives reload without placeholder text (4.1s)
+  ok 15 tests\e2e\rich-typography.spec.ts:1:57 › RTY06 numeric rejection and multirow target leave document unchanged (4.7s)
+  ok 16 tests\e2e\rich-typography.spec.ts:1:57 › RTY07 Escape cancels; Enter applies once at reversed selection; Tab stays usable (6.6s)
+  ok 17 tests\e2e\rich-typography.spec.ts:1:57 › RTY02 mixed font marks display mixed and preserve other font property and link (5.0s)
+  ok 18 tests\e2e\rich-typography.spec.ts:1:57 › RTY12 narrow menu retains reachable fields and push-down content (5.3s)
+  ok 19 tests\e2e\rich-typography.spec.ts:1:57 › RTY09 identical font value is a no-op and shared undo restores the saved row (4.6s)
+  ok 20 tests\e2e\rich-typography.spec.ts:1:57 › RTY10 rejected typography save keeps full styled draft and Retry saves it (5.3s)
+  ok 21 tests\e2e\rich-typography.spec.ts:1:57 › RTY10 stale typography save preserves foreign authority and retained styled draft (4.0s)
+  ok 22 tests\e2e\rich-typography.spec.ts:1:57 › RTY07 delayed acknowledgement preserves a newer manual caret after typography (3.8s)
+  ok 23 tests\e2e\rich-typography.spec.ts:1:57 › RTY03 existing colors font marks and hard-break typing remain intact (3.8s)
+  ok 24 tests\e2e\rich-typography.spec.ts:1:57 › RTY08 native caret custom size and zoom in paragraph (5.1s)
+  ok 25 tests\e2e\rich-typography.spec.ts:1:57 › RTY08 native caret custom size and zoom in section body (5.1s)
+  ok 26 tests\e2e\rich-typography.spec.ts:1:57 › RTY08 pointer and arrow navigation type between the original two breaks (3.9s)
+  ok 27 tests\e2e\rich-typography.spec.ts:1:57 › RTY11 standard headings keep identical read edit and inspected sizes (4.9s)
+
+  27 passed (2.3m)

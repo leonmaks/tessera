@@ -1,0 +1,53 @@
+$ node --require ./scripts/windows-user-info-shim.cjs ./node_modules/@playwright/test/cli.js test tests/e2e/rich-table-view-overlay.spec.ts --grep 'TVP0[1-3]' --workers=1 --retries=0 --max-failures=1 --output=openspec/changes/relocate-rich-table-view-controls/evidence/focused-overlay-r3-artifacts
+(!) Your Vite config uses features that are unsupported by `configLoader: 'native'`, which is planned to become the default in a future major version of Vite:
+  - import "./scripts/editor-host" without a file extension (../../vite.config.ts:3:28). Add the file extension
+Set `VITE_CONFIG_NATIVE_IGNORE_WARNING=true` to suppress this warning.
+
+Running 3 tests using 1 worker
+
+(node:48388) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+(Use `node --trace-warnings ...` to show where the warning was created)
+  ok 1 tests\e2e\rich-table-view-overlay.spec.ts:1:68 › TVP01 reveal at the selected table without hover mutation (3.2s)
+  ok 2 tests\e2e\rich-table-view-overlay.spec.ts:1:68 › TVP02 keyboard invocation preserves table navigation (1.9s)
+  x  3 tests\e2e\rich-table-view-overlay.spec.ts:1:68 › TVP03 opening leaves document rectangles unchanged (7.7s)
+Testing stopped early after 1 maximum allowed failures.
+
+
+  1) tests\e2e\rich-table-view-overlay.spec.ts:1:68 › TVP03 opening leaves document rectangles unchanged 
+
+    Error: expect(locator).toBeVisible() failed
+
+    Locator: getByRole('dialog', { name: /^(Вид|Настройки) таблицы 1$/ })
+    Expected: visible
+    Timeout: 5000ms
+    Error: element(s) not found
+
+    Call log:
+      - Expect "toBeVisible" getByRole('dialog', { name: /^(Вид|Настройки) таблицы 1$/ }) with timeout 5000ms
+      - waiting for getByRole('dialog', { name: /^(Вид|Настройки) таблицы 1$/ })
+
+
+      13 | test('TVP01 reveal at the selected table without hover mutation',async({page})=>{const s=await seed(page),before=await s.driver.snapshot();await s.table.hover();await expect(s.trigger).toBeVisible();await expect(s.panel).toHaveCount(0);expect(await s.driver.snapshot()).toEqual(before);});
+      14 | test('TVP02 keyboard invocation preserves table navigation',async({page})=>{const s=await seed(page);await s.trigger.focus();await page.keyboard.press('Enter');await expect(s.panel).toBeVisible();await expect(s.panel.getByRole('button',{name:/Закрыть|Вернуться/}).first()).toBeFocused();});
+    > 15 | test('TVP03 opening leaves document rectangles unchanged',async({page})=>{const s=await seed(page),before=await box(s.table);await s.trigger.click();await expect(s.panel).toBeVisible();const after=await box(s.table);for(const key of ['x','y','width','height'] as const)expect(Math.abs(before[key]-after[key])).toBeLessThanOrEqual(1);});
+         |                                                                                                                                                                            ^
+      16 | test('TVP04 table disappearance closes without reopening',async({page})=>{const s=await seed(page);await s.trigger.click();await expect(s.panel).toBeVisible();await s.table.evaluate(el=>{el.closest('[data-testid=block-row]')!.scrollIntoView({block:'end'});window.scrollBy(0,3000);});await expect(s.panel).toHaveCount(0);await s.table.scrollIntoViewIfNeeded();await expect(s.panel).toHaveCount(0);});
+      17 | test('TVP05 panel fits horizontal pane after zoom',async({page})=>{const s=await seed(page);await page.setViewportSize({width:360,height:900});await s.trigger.click();const p=await box(s.panel);expect(p.x).toBeGreaterThanOrEqual(0);expect(p.x+p.width).toBeLessThanOrEqual(360);});
+      18 | test('TVP06 short table has a nonoverlapping alternative',async({page})=>{const s=await seed(page,2);await s.trigger.click();const t=await box(s.table),p=await box(s.panel);expect(p.x+p.width<=t.x||p.x>=t.x+t.width||p.y+p.height<=t.y||p.y>=t.y+t.height).toBe(true);});
+        at E:\dev\codex\tessera_2\tests\e2e\rich-table-view-overlay.spec.ts:15:172
+
+    Error Context: openspec\changes\relocate-rich-table-view-controls\evidence\focused-overlay-r3-artifacts\rich-table-view-overlay-TV-6a04c-cument-rectangles-unchanged\error-context.md
+
+    attachment #2: trace (application/zip) ─────────────────────────────────────────────────────────
+    openspec\changes\relocate-rich-table-view-controls\evidence\focused-overlay-r3-artifacts\rich-table-view-overlay-TV-6a04c-cument-rectangles-unchanged\trace.zip
+    Usage:
+
+        pnpm exec playwright show-trace openspec\changes\relocate-rich-table-view-controls\evidence\focused-overlay-r3-artifacts\rich-table-view-overlay-TV-6a04c-cument-rectangles-unchanged\trace.zip
+
+    ────────────────────────────────────────────────────────────────────────────────────────────────
+
+  1 failed
+    tests\e2e\rich-table-view-overlay.spec.ts:1:68 › TVP03 opening leaves document rectangles unchanged 
+  2 passed (15.3s)
+  1 error was not a part of any test, see above for details
+[ELIFECYCLE] Command failed with exit code 1.

@@ -1,0 +1,37 @@
+import {expect,test} from 'vitest';
+import {readFileSync} from 'node:fs';
+import {createContext,runInContext} from 'node:vm';
+import ts from 'typescript';
+import {transformSync} from 'esbuild';
+
+test('desktop content gate survives keepNames serialization and holds only the selected semantic request',async()=>{
+  const source=readFileSync('tests/desktop/rich-block-table-views.spec.ts','utf8');
+  const ast=ts.createSourceFile('desktop.ts',source,ts.ScriptTarget.Latest,true,ts.ScriptKind.TS);
+  const helper=ast.statements.find(node=>ts.isFunctionDeclaration(node)&&node.name?.text==='holdDesktopContent');
+  if(!helper)throw new Error('Real desktop gate helper missing');
+  const transformed=transformSync(helper.getText(ast),{loader:'ts',keepNames:true,target:'es2023'}).code;
+  const calls:string[]=[];
+  const browserWindow={fetch:async(input:unknown,_init?:{body?:string})=>{calls.push(String(input));return 'response:'+String(input);}};
+  const realm=createContext({window:browserWindow});
+  const page={evaluate:async(callback:unknown,argument?:unknown):Promise<unknown>=>{
+    if(typeof callback!=='function')throw new Error('Expected callback');
+    Reflect.set(realm,'argument',argument);
+    return runInContext('('+callback.toString()+')(argument)',realm) as unknown;
+  }};
+  const createGate:unknown=runInContext(transformed+';holdDesktopContent',createContext({}));
+  if(typeof createGate!=='function')throw new Error('Expected compiled helper');
+  const gate=await createGate(page,'selected') as {entered():Promise<boolean>;release():void;dispose():Promise<void>};
+  const request=(uuid:string)=>({body:JSON.stringify({command:{kind:'block.content.set',uuid}})});
+  expect(await browserWindow.fetch('unrelated',request('other'))).toBe('response:unrelated');
+  let settled=false;
+  const pending=browserWindow.fetch('selected',request('selected')).then(value=>{settled=true;return value;});
+  expect(await gate.entered()).toBe(true);
+  expect(settled).toBe(false);
+  expect(calls).toEqual(['unrelated']);
+  gate.release();
+  expect(await pending).toBe('response:selected');
+  expect(calls).toEqual(['unrelated','selected']);
+  await gate.dispose();
+  expect(await browserWindow.fetch('restored',request('selected'))).toBe('response:restored');
+  expect(calls).toEqual(['unrelated','selected','restored']);
+});

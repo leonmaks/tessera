@@ -1,0 +1,32 @@
+$ node --require ./scripts/windows-user-info-shim.cjs ./node_modules/vitest/vitest.mjs run tests/unit/section-disclosure-preferences.test.ts --maxWorkers=1
+
+ RUN  v5.0.4 E:/dev/codex/tessera_2
+
+ ❯ tests/unit/section-disclosure-preferences.test.ts (1 test | 1 failed) 25ms
+   × uses the acknowledged canonical key for a draft with empty paragraph defaults 24ms
+
+⎯⎯⎯⎯⎯⎯⎯ Failed Tests 1 ⎯⎯⎯⎯⎯⎯⎯
+
+ FAIL  tests/unit/section-disclosure-preferences.test.ts > uses the acknowledged canonical key for a draft with empty paragraph defaults
+AssertionError: expected '{"content":[{"content":[{"content":[{…' to be '{"content":[{"content":[{"content":[{…' // Object.is equality
+
+Expected: "{"content":[{"content":[{"content":[{"text":"Section","type":"text"}],"type":"detailsSummary"},{"content":[{"content":[],"type":"paragraph"}],"type":"detailsContent"}],"type":"details"},{"content":[],"type":"paragraph"}],"schema":1,"type":"doc"}"
+Received: "{"content":[{"content":[{"content":[{"text":"Section","type":"text"}],"type":"detailsSummary"},{"content":[{"type":"paragraph"}],"type":"detailsContent"}],"type":"details"},{"type":"paragraph"}],"schema":1,"type":"doc"}"
+
+ ❯ tests/unit/section-disclosure-preferences.test.ts:21:47
+     19|   };
+     20|   const saved = parseRichDocument(draft);
+     21|   expect(sectionDisclosureDocumentKey(draft)).toBe(stableJson(saved));
+       |                                               ^
+     22|   expect(sectionDisclosureDocumentKey(saved)).toBe(sectionDisclosureDo…
+     23|   expect(sectionDisclosureDocumentKey({ ...saved, content: saved.conte…
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/1]⎯
+
+
+ Test Files  1 failed (1)
+      Tests  1 failed (1)
+   Start at  21:10:09
+   Duration  499ms (import 67%, transform 21%, tests 9%, worker 2%)
+
+[ELIFECYCLE] Test failed. See above for more details.

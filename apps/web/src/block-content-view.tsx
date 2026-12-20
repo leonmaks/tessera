@@ -1,11 +1,11 @@
-import { useLayoutEffect, useRef, useState, type MouseEvent, type ReactNode } from 'react';
+import { useLayoutEffect, useRef, useState, type FocusEvent, type MouseEvent, type ReactNode } from 'react';
 import { contentViewMode, type ContentProjection } from './block-content-folding.js';
 import { RichReadonlyView } from './rich-readonly-view.js';
 import { DirectionalArrowIcon } from './icons.js';
 
 export function BlockContentView({ uuid, projection, folded, max, full, onToggle, onMouseDown, onActivate }: {
   uuid: string; projection: ContentProjection; folded: boolean; max: boolean; full: ReactNode;
-  onToggle: () => void; onMouseDown: (event: MouseEvent<HTMLDivElement>) => void; onActivate: () => void;
+  onToggle: () => void; onMouseDown: (event: MouseEvent<HTMLDivElement>) => void; onActivate: (event: FocusEvent<HTMLDivElement>) => void;
 }): ReactNode {
   const surface = useRef<HTMLDivElement>(null);
   const probe = useRef<HTMLDivElement>(null);

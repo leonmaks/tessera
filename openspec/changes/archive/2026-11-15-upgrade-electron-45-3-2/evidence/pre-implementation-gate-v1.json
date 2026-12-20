@@ -1,0 +1,31 @@
+{
+  "gateStatus": "PASS",
+  "reviewerContext": "fresh-read-only",
+  "reviewSession": "/root/electron_pre",
+  "reviewerModel": "GPT-6 (Codex frontier model family; fresh read-only context; exact serving variant unavailable)",
+  "implementationModel": "GPT-6 (Codex frontier model family; exact serving variant unavailable)",
+  "changeName": "upgrade-electron-45-3-2",
+  "phase": "11",
+  "preconditions": [
+    "Separate operator-requested Phase11 Electron maintenance handoff, not roadmap progression or inherited Phase07 approval.",
+    "Fresh read-only reviewer read AGENTS, roadmap, gate/model policy, current control, pin, relevant specs and change planning.",
+    "HEAD is 14bb4077f89d4c43be28e6ad2ed57914a8799fed; read-only inherited integrity audit PASS for70140 paths, exit0.",
+    "Current three dependency/packager files match rollback captures; version remains44.7.0 and planned live tests do not exist.",
+    "Hard PRE must precede BDD/TDD edits; expected44.7.0 RED must precede dependency edits.",
+    "Inherited CEM01/native-timeout/table-performance failures are preserved and not waived. Any required failure forbids POST/archive.",
+    "Only package.json, pnpm-lock.yaml, scripts/package-desktop.mjs and the three named upgrade tests are implementation scope. Inherited entries are accounting only.",
+    "Task checkboxes may change; reviewed scope and acceptance may not. Control fingerprint changes require fresh review before a subsequent hard gate."
+  ],
+  "reviewedArtifacts": {
+    "docs/phase-control/CURRENT_PHASE.md": "fc8f61817cf1790773327344b550345207880889f3fb7889608f4fdcfb557f38",
+    "upstream/baseline.json": "59630cd9ee34ed05ba897a41c887c8d3f40ab08e0e33e05cb3c8e3331f44a4d8",
+    "openspec/changes/upgrade-electron-45-3-2/proposal.md": "d6f511d684c0bd3771fd56a3a258e2dffcfbfc5692499855e8c2572db36e485c",
+    "openspec/changes/upgrade-electron-45-3-2/design.md": "210fde3839a2431c85a29b3fefa0d701bac755eda93fb17dcdc47998804ea5f6",
+    "openspec/changes/upgrade-electron-45-3-2/evidence/planning-tasks.md": "66320e4ab5f062e8017fd52de41d7049b888e7cfe90930ed6a2f9124b75b8851",
+    "openspec/changes/upgrade-electron-45-3-2/evidence/integrity.mjs": "8922d0458d8d6cf5d4a85b091feab7c5f4a2c11fb3ac8c6c48d319f8a39b01dc",
+    "openspec/changes/upgrade-electron-45-3-2/evidence/inherited.json": "f3b03b3b493b2854c205055fe5aac15369dce5b145818a2a5115f5d750a04caa"
+  },
+  "reviewerExecutedChecks": [{"command":"node openspec/changes/upgrade-electron-45-3-2/evidence/integrity.mjs","status":"PASS","exitCode":0}],
+  "archiveAllowed": false,
+  "nextPhaseAllowed": false
+}

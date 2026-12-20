@@ -1,0 +1,13 @@
+# Fresh read-only causal recovery disposition
+
+Reviewer: gpt-6-astra (selected interface model; exact serving build unavailable). Session: /root/cem07_causal_review. No writes, tests, benchmarks or gates executed by reviewer.
+
+**PASS for diagnosis recovery and final planning only; not PRE approval.** A reproduced keyboard-opening/helper-click race explains a30000ms timeout at the same persisted stage as the archived failure; the archived run lacks an action trace, so its exact event ordering remains unproven. Do not infer the precise closing instant from transient React aria microtask logs.
+
+The reviewer independently confirmed call@110 false, call@112 parent pointer click, call@116 unfinished hidden Columns click and matching revision-six sorted3×2 state. Approved minimal test-local barrier requires both Table aria-expanded=true and actual dialog visible after Alt+F10, before existing real pointer navigation. No production or general helper repair is justified.
+
+The permanent finite250ms scheduling intervention must capture only the second keyboard opening callback, retain every other frame, cancellation and single execution, record capture/execution counts and release ordering, and clear its fallback after pointerdown release. Expected RED must show pointerdown release and hidden-Columns wait; fallback-only original PASS is inconclusive, not a reason to increase delay. GREEN must prove capture, fallback release, navigation without a parent pointer toggle and the entire original scenario. Original CEM07 title, fixture, assertions and30000ms timeout remain mandatory. BDD wrapper must verify both named passed tests, not count alone.
+
+Proceed only to final planning and fresh specific PRE/hard PRE before adding the permanent RED, then the reviewed bounded GREEN. A different failure requires classification before another edit/run. All original archives remain immutable. This disposition is not archive or phase acceptance.
+
+Independently checked fingerprints include: original CEM07 31cd58f00490826f03f870e0c174b7d3848f7d4b42066bba763b3da3d837ec73; menu helper414680e2c651b51a423f05926b23253acf8c128bca72c6b81552112df248ce1e; main.tsx2a2a8b2d3e6393531674eb9ee911553257a09d523524f36a9e8de760033c3270; causal plan2832a3ab50abc88b5caa2ef087faabdac8b5a4cb7cb18709b0d49656a51748b7; causal timeout log f0fd8d28ff9169152f00b2073bf300595312da9be55ba94c87e90bd56269a7bd; trace9af6b7bc08e1a4b349fef6b31f39a7edcd2f08a97ec7ed4acafd68a294c2c109; intervention e8c4310c128c7605ce510f0f509fc3f760e29eff75afdd1aa8f01db2576c59d7; historical SQLite b496789baa07966984d0b171e4f6dca1b94bc8fa481f5bce9f061fe5ec6b94ed; state acba23f097f57043d255edefba31771adae8b642526cc2afe211a225b2927c84.

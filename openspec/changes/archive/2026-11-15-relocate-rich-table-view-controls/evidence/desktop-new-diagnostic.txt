@@ -1,0 +1,44 @@
+
+Running 3 tests using 1 worker
+
+
+
+(node:48376) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+(Use `node --trace-warnings ...` to show where the warning was created)
+[1/3] tests\desktop\rich-table-view-overlay.spec.ts:8:49 › TVP15 isolated desktop page retains personal view and empty table but discards the open overlay and draft
+  1) tests\desktop\rich-table-view-overlay.spec.ts:8:49 › TVP15 isolated desktop page retains personal view and empty table but discards the open overlay and draft 
+
+    Error: expect(received).toBe(expected) // Object.is equality
+
+    Expected: true
+    Received: false
+
+    Call Log:
+    - Timeout 10000ms exceeded while waiting on the predicate
+
+      17 |   await host().locator('td p').first().click();await owned().locator('[data-table-view-trigger]').focus();await owned().locator('[data-table-view-trigger]').press('Enter');
+      18 |   await owned().getByRole('button',{name:'\u0412\u0438\u0434\u0438\u043c\u043e\u0441\u0442\u044c',exact:true}).click();await owned().getByLabel('\u0421\u043a\u0440\u044b\u0442\u044c \u0441\u0442\u043e\u043b\u0431\u0435\u0446',{exact:true}).selectOption('2');await owned().getByRole('button',{name:'\u0421\u043a\u0440\u044b\u0442\u044c \u0432\u044b\u0431\u0440\u0430\u043d\u043d\u044b\u0439 \u0441\u0442\u043e\u043b\u0431\u0435\u0446',exact:true}).click();
+    > 19 |   await expect.poll(()=>page.evaluate(()=>Object.entries(localStorage).some(([key,value])=>key.startsWith('tessera.rich-table-view.v1:')&&value.includes('"hiddenColumns":[2]')))).toBe(true);
+         |                                                                                                                                                                                    ^
+      20 |   await owned().getByRole('button',{name:'\u0424\u0438\u043b\u044c\u0442\u0440\u044b',exact:true}).click();await owned().getByLabel('\u0417\u043d\u0430\u0447\u0435\u043d\u0438\u0435 \u0444\u0438\u043b\u044c\u0442\u0440\u0430 1',{exact:true}).fill('UNAPPLIED-DESKTOP-DRAFT');const before=await d.snapshot();await app.close();
+      21 |   app=await launch();page=await app.firstWindow();await expect(page.locator('.topbar')).toBeVisible();d=new ProjectJournalDriver(page);await d.go(`tessera://app${path}`);await expect(page.getByRole('dialog')).toHaveCount(0);await expect(host().locator('tr').first().locator('th:visible')).toHaveCount(2);expect(await d.snapshot()).toEqual(before);
+      22 |   await host().locator('table').hover();await owned().locator('[data-table-view-trigger]').click();await owned().getByRole('button',{name:'\u0424\u0438\u043b\u044c\u0442\u0440\u044b',exact:true}).click();await expect(owned().getByLabel('\u0417\u043d\u0430\u0447\u0435\u043d\u0438\u0435 \u0444\u0438\u043b\u044c\u0442\u0440\u0430 1',{exact:true})).toHaveValue('');await page.keyboard.press('Escape');expect(await d.snapshot()).toEqual(before);
+        at E:\dev\codex\tessera_2\tests\desktop\rich-table-view-overlay.spec.ts:19:180
+
+    Error Context: openspec\changes\relocate-rich-table-view-controls\evidence\desktop-new-diagnostic-artifacts\rich-table-view-overlay-TV-00331--the-open-overlay-and-draft\error-context.md
+
+    attachment #2: trace (application/zip) ─────────────────────────────────────────────────────────
+    openspec\changes\relocate-rich-table-view-controls\evidence\desktop-new-diagnostic-artifacts\rich-table-view-overlay-TV-00331--the-open-overlay-and-draft\trace.zip
+    Usage:
+
+        npx playwright show-trace openspec\changes\relocate-rich-table-view-controls\evidence\desktop-new-diagnostic-artifacts\rich-table-view-overlay-TV-00331--the-open-overlay-and-draft\trace.zip
+
+    ────────────────────────────────────────────────────────────────────────────────────────────────
+
+
+Testing stopped early after 1 maximum allowed failures.
+
+  1 failed
+    tests\desktop\rich-table-view-overlay.spec.ts:8:49 › TVP15 isolated desktop page retains personal view and empty table but discards the open overlay and draft 
+  2 did not run
+  1 error was not a part of any test, see above for details

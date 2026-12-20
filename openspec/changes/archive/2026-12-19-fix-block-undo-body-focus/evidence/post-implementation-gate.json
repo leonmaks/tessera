@@ -1,0 +1,78 @@
+{
+  "gateStatus": "PASS",
+  "changeName": "fix-block-undo-body-focus",
+  "phase": "07",
+  "reviewerContext": "fresh-read-only",
+  "reviewerModel": "GPT-6 (Codex frontier family)",
+  "implementationModel": "GPT-6 (Codex frontier family)",
+  "reviewSession": "/root/undo_body_post",
+  "reviewedArtifacts": {
+    "openspec/changes/fix-block-undo-body-focus/verify-change.md": "685bc664b81b6b082ac5f12f0894869d89f19dcd732825af7ed06d22d3d2db46",
+    "openspec/changes/fix-block-undo-body-focus/evidence/phase-pre.txt": "b726c7a3a3b185c3fd2b3951a9ebc85a9c0aa2d4c8573717a7705e2a867c7fdf",
+    "openspec/changes/fix-block-undo-body-focus/evidence/desktop-red.txt": "999ba74319d49957bc3b0c12475921adaf3d82c1aae801a2c47981249b6b0965",
+    "openspec/changes/fix-block-undo-body-focus/evidence/focused.txt": "67d6cdda6ae38058f0aa8c5cdb8e201267ca36db977cfb7f9977ad989f0388d7",
+    "openspec/changes/fix-block-undo-body-focus/evidence/build.txt": "c8a7b6d1add1d4525b56cbdd280b2a1e14a740e06c4aded5fb01438f705009b0",
+    "openspec/changes/fix-block-undo-body-focus/evidence/desktop-green.txt": "5909546f4d0e49bf9b3e40ff51f998822646019ad5acb3b814a71ad42148395e",
+    "openspec/changes/fix-block-undo-body-focus/evidence/manual-electron.txt": "67a493345f36a7c1e5526e9306348499019324180f7ee8532b986918cf241310",
+    "openspec/changes/fix-block-undo-body-focus/evidence/verify.txt": "792610a07309373b6e78fad88392acd5dba4895a5eb22106668a82a7db758fe1",
+    "openspec/changes/fix-block-undo-body-focus/evidence/openspec-validation.txt": "784eef213c4d785bc3e35989f6a5d852d646464ac7c1eaea898a49c3746d8b3e",
+    "openspec/changes/fix-block-undo-body-focus/evidence/scope-audit.txt": "cc37096051737d841d3e6ef941f673e473d893eaab6e56da0c4e8977a7b43847",
+    "openspec/changes/fix-block-undo-body-focus/evidence/parity.txt": "a6ca623f7652e844f15aaa69d85a742298810e744dbdc0c5c9e44231997ab38e",
+    "apps/web/src/main.tsx": "6b04a6510593d465f7711935702535ff5de72febb14b220cbbe92877d95d381b",
+    "tests/desktop/block-redo-shortcut.spec.ts": "1903624fdb6daaed5ad8cf57e6c9b137488236bfef843543dd802dfe1cd2bb68"
+  },
+  "preconditions": [
+    "Phase 07 is VERIFICATION. Base HEAD 14bb4077f89d4c43be28e6ad2ed57914a8799fed and upstream pin be800f171172c259d4dd942346e4d247a0783738, five planning fingerprints, frozen implementation baseline and machine PRE verified. RED captured before the production edit at the missing second Ctrl+Z cell assertion."
+  ],
+  "verification": [
+    {
+      "command": "pnpm phase:pre",
+      "status": "PASS",
+      "evidence": "phase-pre.txt"
+    },
+    {
+      "command": "pnpm build:desktop",
+      "status": "PASS",
+      "evidence": "build.txt"
+    },
+    {
+      "command": "pnpm test tests/unit/block-actions.test.ts tests/unit/block-actions-menu.test.tsx tests/property/block-actions.test.ts",
+      "status": "PASS",
+      "evidence": "focused.txt"
+    },
+    {
+      "command": "pnpm test:desktop tests/desktop/block-redo-shortcut.spec.ts tests/desktop/rich-block-tables.spec.ts --workers=1 --retries=0 --output .tmp/undo-body-green",
+      "status": "PASS",
+      "evidence": "desktop-green.txt"
+    },
+    {
+      "command": "pnpm verify",
+      "status": "PASS",
+      "evidence": "verify.txt"
+    },
+    {
+      "command": "pnpm test:parity",
+      "status": "PASS",
+      "evidence": "parity.txt"
+    },
+    {
+      "command": "pnpm exec openspec validate --all --strict",
+      "status": "PASS",
+      "evidence": "openspec-validation.txt"
+    },
+    {
+      "command": "node openspec/changes/fix-block-undo-body-focus/scope.mjs",
+      "status": "PASS",
+      "evidence": "scope-audit.txt"
+    }
+  ],
+  "openSpecVerify": "PASS",
+  "machineGate": "PASS",
+  "parity": "PASS",
+  "archiveAllowed": true,
+  "postconditions": [
+    "The document-body branch reuses the physical Ctrl+Z resolver and toolbar undo availability and action. Focused root/block ownership and prior redo behavior are retained.",
+    "The permanent Electron tests retain a redo-only process restart and verify the second Ctrl+Z from uninterrupted body focus, one revision, original UUID/page/parent/order/document and empty headerless 1×1 after confirmed process replacement.",
+    "The 760×190 screenshots use the previous fixture directly, with no recreation or button focus. Reviewer did not write files."
+  ]
+}

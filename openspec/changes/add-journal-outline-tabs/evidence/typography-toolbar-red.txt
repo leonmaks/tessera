@@ -1,0 +1,50 @@
+$ node --require ./scripts/windows-user-info-shim.cjs ./node_modules/@playwright/test/cli.js test tests/e2e/rich-typography.spec.ts --grep 'journal size can override' --retries=0
+(!) Your Vite config uses features that are unsupported by `configLoader: 'native'`, which is planned to become the default in a future major version of Vite:
+  - import "./scripts/editor-host" without a file extension (../../vite.config.ts:3:28). Add the file extension
+Set `VITE_CONFIG_NATIVE_IGNORE_WARNING=true` to suppress this warning.
+
+Running 1 test using 1 worker
+
+(node:40316) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+(Use `node --trace-warnings ...` to show where the warning was created)
+  x  1 tests\e2e\rich-typography.spec.ts:1:57 › journal size can override to 14px and return to the inherited 16px (9.0s)
+
+
+  1) tests\e2e\rich-typography.spec.ts:1:57 › journal size can override to 14px and return to the inherited 16px 
+
+    Error: expect(locator).toHaveValue(expected) failed
+
+    Locator:  locator('[data-testid=block-row][data-uuid="3bc1ac46-5138-44ca-8e55-c2123ffa3084"]').getByRole('spinbutton', { name: 'Размер шрифта', exact: true, includeHidden: true })
+    Expected: "16"
+    Received: "14"
+    Timeout:  5000ms
+
+    Call log:
+      - Expect "toHaveValue" locator('[data-testid=block-row][data-uuid="3bc1ac46-5138-44ca-8e55-c2123ffa3084"]').getByRole('spinbutton', { name: 'Размер шрифта', exact: true, includeHidden: true }) with timeout 5000ms
+      - waiting for locator('[data-testid=block-row][data-uuid="3bc1ac46-5138-44ca-8e55-c2123ffa3084"]').getByRole('spinbutton', { name: 'Размер шрифта', exact: true, includeHidden: true })
+        13 × locator resolved to <input min="1" step="1" max="512" value="14" type="number" inputmode="numeric" aria-invalid="false" placeholder="Смешанный" aria-label="Размер шрифта" data-rich-menu-focus="true" title="Размер текущей строки в пикселях"/>
+           - unexpected value "14"
+
+
+      18 |  await menu(editor);
+      19 |  await caret(paragraph);
+    > 20 |  await expect(size(host)).toHaveValue('16');
+         |                           ^
+      21 |  await setSize(host,'14');
+      22 |  await expect(paragraph).toHaveCSS('font-size','14px');
+      23 |  await expect(paragraph).toHaveAttribute('data-rich-font-size','');
+        at E:\dev\codex\tessera_2\tests\e2e\rich-typography.spec.ts:20:27
+
+    Error Context: test-results\rich-typography-journal-si-5f1ee-eturn-to-the-inherited-16px\error-context.md
+
+    attachment #2: trace (application/zip) ─────────────────────────────────────────────────────────
+    test-results\rich-typography-journal-si-5f1ee-eturn-to-the-inherited-16px\trace.zip
+    Usage:
+
+        pnpm exec playwright show-trace test-results\rich-typography-journal-si-5f1ee-eturn-to-the-inherited-16px\trace.zip
+
+    ────────────────────────────────────────────────────────────────────────────────────────────────
+
+  1 failed
+    tests\e2e\rich-typography.spec.ts:1:57 › journal size can override to 14px and return to the inherited 16px 
+[ELIFECYCLE] Command failed with exit code 1.

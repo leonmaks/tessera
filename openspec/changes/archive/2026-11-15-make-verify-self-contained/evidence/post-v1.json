@@ -1,0 +1,66 @@
+{
+  "gateStatus": "PASS",
+  "reviewerContext": "fresh-read-only",
+  "reviewerModel": "GPT-6 (Codex frontier family; exact serving variant unavailable)",
+  "implementationModel": "GPT-6 (Codex frontier family; exact serving variant unavailable)",
+  "changeName": "make-verify-self-contained",
+  "phase": "00",
+  "reviewSession": "/root/verify_post-2026-11-15",
+  "preconditions": [
+    "Read contracts/policies/baseline/planning/PRE, actual implementation and accepted receipts; fresh reviewer performed no writes/tests/gates/installers/implementation.",
+    "Four implementation/test files exactly match PRE proposals; package snapshot differs only in scripts.verify. Original PRE authority preserved; control revalidation administrative only."
+  ],
+  "postconditions": [
+    "Exact five stages, shell:false/unfiltered tests/fail-fast exit/child-only environment preserved; no blocker.",
+    "ExpectedmissingrunnerRED beforeGREEN; unit/property5PASS/BDD3PASS; ordinarypnpmverify223files1022PASS from caller externalWorkersnull/shunavail/16CPUs.",
+    "Dedicatedparity29files49PASS; inherited70208PASS; strictOpenSpec/audit/OpenSpecVerifyPASS; no tests/timeouts/seed/assertion/config/lock change.",
+    "Tasks differ only by completion marks; mandatoryPOST/hardPOST/archive/closure remain separate. Control solely PLANNINGtoVERIFICATION, baseline/scope/models/ARCHIVEfalse/NEXTfalse unchanged.",
+    "Archive eligible only after actual hardPOST and currentfingerprints; no Gitcommit/nextphase."
+  ],
+  "verification": [
+    {
+      "command": "focused unit/property and tagged BDD",
+      "status": "PASS",
+      "exitCode": 0
+    },
+    {
+      "command": "ordinary pnpm verify without external PATH/worker setup",
+      "status": "PASS",
+      "exitCode": 0,
+      "tests": 1022,
+      "files": 223
+    },
+    {
+      "command": "pnpm test:parity",
+      "status": "PASS",
+      "exitCode": 0,
+      "tests": 49
+    },
+    {
+      "command": "strictOpenSpec/finalmachineaudit/inheritedintegrity",
+      "status": "PASS",
+      "exitCode": 0
+    }
+  ],
+  "openSpecVerify": "PASS",
+  "machineGate": "PASS",
+  "parity": "PASS",
+  "archiveAllowed": true,
+  "nextPhaseAllowed": false,
+  "reviewedArtifacts": {
+    "docs/phase-control/CURRENT_PHASE.md": "f7ca05c43fe2a33d97447cfa3ca7760947ad04673f3e00a6dacd71529cd5ea39",
+    "package.json": "159d905c11055ccf29da9b348961b7b066ee51826de12769e224d559910e0052",
+    "scripts/verify.mjs": "9ccf1fe4a4d62582c4812a0cb229e625ed2d94bf1c6767da8b1310e64ad9e8d8",
+    "tests/unit/verify-runner.test.ts": "de9d350a67b8cf3bfdf69838cabb7fc351c484fa1994cf83a150063c8dded7ed",
+    "tests/bdd/features/verify-runner.feature": "142ff3409977fba5f2391796a9a2131766f84e6a799b4ef855507b432641bc6b",
+    "tests/bdd/steps/verify-runner.steps.ts": "50f96b0054a26a9b98f5952524cb3c098b74e4d530a2387e5a5def9eef1c604e",
+    "openspec/changes/make-verify-self-contained/evidence/implementation-tasks-final.md": "96f6d7478022a4e02bd615a67eaf4814f2d97fa6117d9cbea0e367f267445dc3",
+    "openspec/changes/make-verify-self-contained/evidence/openspec-verify.md": "3622ba426433dca0d8b22a5b3a5aaed9b124d2ed79aef4b1992125d49eac8692",
+    "openspec/changes/make-verify-self-contained/evidence/verify.log": "7358fe7dd6b3dbecc4ee2d7fbbc1af3b9a56cb66e330d0afc735cf775cec917e",
+    "openspec/changes/make-verify-self-contained/evidence/parity.log": "6bc55e2f14622abc03d40b868e06b00c594129cdc43fac66a82969fd51109bc7",
+    "openspec/changes/make-verify-self-contained/evidence/caller.json": "3bc85b7ef03f7c624dd8af4679c8f6da6bb7c7105932f07ad8f24c3eeeab39e0",
+    "openspec/changes/make-verify-self-contained/evidence/integrity-final.log": "e8911c0cc3759e27b39bf40780987eb6312e58b62267814e14d73bd0f29e53aa",
+    "openspec/changes/make-verify-self-contained/evidence/validate-final.log": "3153809a5316904aecd6f2df22fed48f017929ec7a6785f953b2061f7d9fa069",
+    "openspec/changes/make-verify-self-contained/evidence/audit-final.log": "695eee6c78278389b82dca844a872e153c48f4bc265b08b68d60f0e9c7e612c8"
+  }
+}

@@ -1,0 +1,358 @@
+{
+  "changeName": "add-rich-block-tables-stage-2",
+  "reviewTarget": "PRE_NATIVE_VALIDATION_REPAIR: exact previous-phase scope promotion, conservative validation reuse and pass-presence memo; no runtime, POST or archive approval.",
+  "inputs": {
+    "packages/domain/src/index.ts": {
+      "snapshot": "openspec/changes/add-rich-block-tables-stage-2/evidence/pre-native-validation-reviewed/packages/domain/src/index.ts",
+      "sha256": "4cc728c7042f4b05641ea9d7d14af036ee41dfcc6dedbf56248355e9b0d19c66"
+    },
+    "packages/editor-ui/src/index.ts": {
+      "snapshot": "openspec/changes/add-rich-block-tables-stage-2/evidence/pre-native-validation-reviewed/packages/editor-ui/src/index.ts",
+      "sha256": "6389671a2a0358f24abe657d0775ba959144ba64bfbf49d87400216d55087d97"
+    },
+    "packages/editor-ui/src/rich-block-editor.tsx": {
+      "snapshot": "openspec/changes/add-rich-block-tables-stage-2/evidence/pre-native-validation-reviewed/packages/editor-ui/src/rich-block-editor.tsx",
+      "sha256": "6a4fbd863dbb31f260de5d223f9f42582d54e670299e5d50fa947519a7843199"
+    },
+    "packages/editor-ui/src/rich-table-extension.ts": {
+      "snapshot": "openspec/changes/add-rich-block-tables-stage-2/evidence/pre-native-validation-reviewed/packages/editor-ui/src/rich-table-extension.ts",
+      "sha256": "f6169d3a727286ee4da5c90fc2b07582f356b3ae546d3f3ba11c0d99696f62bd"
+    },
+    "packages/editor-ui/src/rich-table-controls.tsx": {
+      "snapshot": "openspec/changes/add-rich-block-tables-stage-2/evidence/pre-native-validation-reviewed/packages/editor-ui/src/rich-table-controls.tsx",
+      "sha256": "38af2336532e1c781eb63ae43fe7639067f450ac8d5891e05471b488c09ecb8c"
+    },
+    "packages/editor-ui/src/rich-table-clipboard.ts": {
+      "snapshot": "openspec/changes/add-rich-block-tables-stage-2/evidence/pre-native-validation-reviewed/packages/editor-ui/src/rich-table-clipboard.ts",
+      "sha256": "d1c586e7f4e182d165bd8ab6653eda7d5bc3d146bf4df9b24215410c41fdc84f"
+    },
+    "packages/editor-ui/src/rich-table-selection.ts": {
+      "snapshot": "openspec/changes/add-rich-block-tables-stage-2/evidence/pre-native-validation-reviewed/packages/editor-ui/src/rich-table-selection.ts",
+      "sha256": "4b5b553dc8ca32762ddf467d606cb1bc690b4fa4fbb3b55f6ca4c8c42f9edaf2"
+    },
+    "packages/editor-ui/src/rich-table-view-extension.ts": {
+      "snapshot": "openspec/changes/add-rich-block-tables-stage-2/evidence/pre-native-validation-reviewed/packages/editor-ui/src/rich-table-view-extension.ts",
+      "sha256": "900c5658e272ff13b8e5b727893b365a0867141c64117889efcf4a663c3aa495"
+    },
+    "apps/web/src/main.tsx": {
+      "snapshot": "openspec/changes/add-rich-block-tables-stage-2/evidence/pre-native-validation-reviewed/apps/web/src/main.tsx",
+      "sha256": "9c72db7e662da497c525ea6be82abdf7c00b63bebb7ca03b5f9b7042c15cb33e"
+    },
+    "apps/web/src/rich-readonly-view.tsx": {
+      "snapshot": "openspec/changes/add-rich-block-tables-stage-2/evidence/pre-native-validation-reviewed/apps/web/src/rich-readonly-view.tsx",
+      "sha256": "99bfa1b6fbed8bd2c1c0ffb642f95a93179b674b1b99a5cd4ae1f0587d22bef6"
+    },
+    "apps/web/src/rich-readonly-caret.ts": {
+      "snapshot": "openspec/changes/add-rich-block-tables-stage-2/evidence/pre-native-validation-reviewed/apps/web/src/rich-readonly-caret.ts",
+      "sha256": "a036aa1052a9bf945dba5644d5ca0f671a714ad7b27a927451d8641541754a73"
+    },
+    "apps/web/src/keyboard-shortcuts.ts": {
+      "snapshot": "openspec/changes/add-rich-block-tables-stage-2/evidence/pre-native-validation-reviewed/apps/web/src/keyboard-shortcuts.ts",
+      "sha256": "fca7a2bef861ac572236ace93889ee9873541a083ec71fb1af674c8991e1d27e"
+    },
+    "apps/web/src/style.css": {
+      "snapshot": "openspec/changes/add-rich-block-tables-stage-2/evidence/pre-native-validation-reviewed/apps/web/src/style.css",
+      "sha256": "c406afb7c8a1657b53f24c64850acb93151934e8135c5c2d2d556a4eb0cf1cdd"
+    },
+    "apps/web/src/rich-table-view-preferences.ts": {
+      "snapshot": "openspec/changes/add-rich-block-tables-stage-2/evidence/pre-native-validation-reviewed/apps/web/src/rich-table-view-preferences.ts",
+      "sha256": "b75f9be508b4e6c355f1946b63327557a75da3ae3a5853f8d505ae8b4e32273e"
+    },
+    "apps/web/src/rich-table-view-controls.tsx": {
+      "snapshot": "openspec/changes/add-rich-block-tables-stage-2/evidence/pre-native-validation-reviewed/apps/web/src/rich-table-view-controls.tsx",
+      "sha256": "4db7b4edae68c0f8519714c1161c8df9f8e2b7dfe3aad650eb363812b6eb93c4"
+    },
+    "packages/domain/src/rich-table-view.ts": {
+      "snapshot": "openspec/changes/add-rich-block-tables-stage-2/evidence/pre-native-validation-reviewed/packages/domain/src/rich-table-view.ts",
+      "sha256": "4baf4b0fc9cc5615f734f06ac6ec64970d842e3dd290f72f8b32df5e786247ef"
+    },
+    "tests/unit/rich-table-sort.test.ts": {
+      "snapshot": "openspec/changes/add-rich-block-tables-stage-2/evidence/pre-native-validation-reviewed/tests/unit/rich-table-sort.test.ts",
+      "sha256": "e32a6aa7698fbd10e9e114a9dc4900790ac35f5eab7b90bf2f79e8bbf2a11aad"
+    },
+    "tests/unit/rich-table-view.test.ts": {
+      "snapshot": "openspec/changes/add-rich-block-tables-stage-2/evidence/pre-native-validation-reviewed/tests/unit/rich-table-view.test.ts",
+      "sha256": "c297f5a2072453488b11e3dbddef10bfa174b28297472de3aa1b928066dfe12f"
+    },
+    "tests/unit/rich-table-view-preferences.test.ts": {
+      "snapshot": "openspec/changes/add-rich-block-tables-stage-2/evidence/pre-native-validation-reviewed/tests/unit/rich-table-view-preferences.test.ts",
+      "sha256": "3a2f688c49a62a6b28fee43c74a51b3bfc544f486d5fc5624b1d85a05a626a76"
+    },
+    "tests/contracts/rich-block-table-views.test.ts": {
+      "snapshot": "openspec/changes/add-rich-block-tables-stage-2/evidence/pre-native-validation-reviewed/tests/contracts/rich-block-table-views.test.ts",
+      "sha256": "b98601e83af9afcf33ad853897ccd5f6a2ecc5f13b07dcb31f117be201e74852"
+    },
+    "tests/property/rich-block-table-views.test.ts": {
+      "snapshot": "openspec/changes/add-rich-block-tables-stage-2/evidence/pre-native-validation-reviewed/tests/property/rich-block-table-views.test.ts",
+      "sha256": "087fb2a062378d69a1b3f1a823ea9cd660cf2d149bfbce59fa310d51a5b36018"
+    },
+    "tests/e2e/rich-block-table-views.spec.ts": {
+      "snapshot": "openspec/changes/add-rich-block-tables-stage-2/evidence/pre-native-validation-reviewed/tests/e2e/rich-block-table-views.spec.ts",
+      "sha256": "72a7b238b204a79b4ce074801edc3f99c09ae7608b540c6c382f1c814758ed08"
+    },
+    "tests/desktop/rich-block-table-views.spec.ts": {
+      "snapshot": "openspec/changes/add-rich-block-tables-stage-2/evidence/pre-native-validation-reviewed/tests/desktop/rich-block-table-views.spec.ts",
+      "sha256": "a36f844e63b62628513e863967d56d8fc712bd737efa0cf74849b61323937baf"
+    },
+    "tests/parity/rich-block-table-views.test.ts": {
+      "snapshot": "openspec/changes/add-rich-block-tables-stage-2/evidence/pre-native-validation-reviewed/tests/parity/rich-block-table-views.test.ts",
+      "sha256": "6d64473899b91ea67e11132572028f33ec126e64845f93c01968e4680bc10689"
+    },
+    "tests/bdd/features/rich-block-tables-stage-2.feature": {
+      "snapshot": "openspec/changes/add-rich-block-tables-stage-2/evidence/pre-native-validation-reviewed/tests/bdd/features/rich-block-tables-stage-2.feature",
+      "sha256": "cdb4ddbcf0e14020b192d1e5fff0620bda8a594f39d69e85dcbc8f15f2ae044c"
+    },
+    "tests/bdd/steps/rich-block-tables-stage-2.steps.ts": {
+      "snapshot": "openspec/changes/add-rich-block-tables-stage-2/evidence/pre-native-validation-reviewed/tests/bdd/steps/rich-block-tables-stage-2.steps.ts",
+      "sha256": "660afa477c64f6d530a3c889d05b09b5a3dfbf06f754e406250f33379bd65b92"
+    },
+    "tests/fixtures/editor/rich-table-views/sort-regressions.json": {
+      "snapshot": "openspec/changes/add-rich-block-tables-stage-2/evidence/pre-native-validation-reviewed/tests/fixtures/editor/rich-table-views/sort-regressions.json",
+      "sha256": "ec4c945be89985eae0ee5cf5498fc08be906cad8546a8e609aa7698bce1b5b10"
+    },
+    "tests/fixtures/parity/rich-table-views/graph.json": {
+      "snapshot": "openspec/changes/add-rich-block-tables-stage-2/evidence/pre-native-validation-reviewed/tests/fixtures/parity/rich-table-views/graph.json",
+      "sha256": "697740d5484ae66b070237aff894dae949fbbcbec6d73b659748c597b4320f39"
+    },
+    "AGENTS.md": {
+      "snapshot": "openspec/changes/add-rich-block-tables-stage-2/evidence/pre-native-validation-reviewed/AGENTS.md",
+      "sha256": "89d7cf8afbbe3541d4bb03373014855955a1717d8a89b2a483bc358a109d4201"
+    },
+    "docs/IMPLEMENTATION-ROADMAP.md": {
+      "snapshot": "openspec/changes/add-rich-block-tables-stage-2/evidence/pre-native-validation-reviewed/docs/IMPLEMENTATION-ROADMAP.md",
+      "sha256": "1451f2c6a954276c709307eadce77a0a63104c7aa51a4e5e01c7739949e13531"
+    },
+    "docs/PHASE-QUALITY-GATES.md": {
+      "snapshot": "openspec/changes/add-rich-block-tables-stage-2/evidence/pre-native-validation-reviewed/docs/PHASE-QUALITY-GATES.md",
+      "sha256": "c8a262c4fe0f153ccfc80c01e15dc755d1c7a38c843d761599a14d1488222aa2"
+    },
+    "docs/workflow-models.md": {
+      "snapshot": "openspec/changes/add-rich-block-tables-stage-2/evidence/pre-native-validation-reviewed/docs/workflow-models.md",
+      "sha256": "236481daa18004f2f7bdea7a4185f58b31c73b43439ac75abdae573645412dfb"
+    },
+    "docs/ARCHITECTURE.md": {
+      "snapshot": "openspec/changes/add-rich-block-tables-stage-2/evidence/pre-native-validation-reviewed/docs/ARCHITECTURE.md",
+      "sha256": "aa44d6d97e5ed999ba8a7600f03e0a6f7c1869f0cab94c221a6d796306c46725"
+    },
+    "docs/phase-control/CURRENT_PHASE.md": {
+      "snapshot": "openspec/changes/add-rich-block-tables-stage-2/evidence/pre-native-validation-reviewed/docs/phase-control/CURRENT_PHASE.md",
+      "sha256": "9f443833cbab679d537ab501f8a70d43288c323bfc54e7689ae6c7ec25836d35"
+    },
+    "upstream/baseline.json": {
+      "snapshot": "openspec/changes/add-rich-block-tables-stage-2/evidence/pre-native-validation-reviewed/upstream/baseline.json",
+      "sha256": "59630cd9ee34ed05ba897a41c887c8d3f40ab08e0e33e05cb3c8e3331f44a4d8"
+    },
+    "openspec/specs/editor-ui/spec.md": {
+      "snapshot": "openspec/changes/add-rich-block-tables-stage-2/evidence/pre-native-validation-reviewed/openspec/specs/editor-ui/spec.md",
+      "sha256": "0c83b424f9ad97c52fb05b90c8c45e7ac247325bbb5698f20c596808e9f56158"
+    },
+    "openspec/specs/import-export/spec.md": {
+      "snapshot": "openspec/changes/add-rich-block-tables-stage-2/evidence/pre-native-validation-reviewed/openspec/specs/import-export/spec.md",
+      "sha256": "34816238f8e49c9d566f6bda4f369ed388c9060dc3b790562d7d26d3406de343"
+    },
+    "packages/editor-ui/src/rich-section-extension.ts": {
+      "snapshot": "openspec/changes/add-rich-block-tables-stage-2/evidence/pre-native-validation-reviewed/packages/editor-ui/src/rich-section-extension.ts",
+      "sha256": "45aabf32b0dcd5ab86a4540ae181c04ea3d9658423dc0b42d96ba29ce58e695c"
+    },
+    "openspec/changes/add-rich-block-tables-stage-2/design.md": {
+      "snapshot": "openspec/changes/add-rich-block-tables-stage-2/evidence/pre-native-validation-reviewed/openspec/changes/add-rich-block-tables-stage-2/design.md",
+      "sha256": "2f3c8f612b9c6aff48942f384b6660ab5902d94a3af2b65a1b6612301299d451"
+    },
+    "openspec/changes/add-rich-block-tables-stage-2/proposal.md": {
+      "snapshot": "openspec/changes/add-rich-block-tables-stage-2/evidence/pre-native-validation-reviewed/openspec/changes/add-rich-block-tables-stage-2/proposal.md",
+      "sha256": "de2f8d1c277ec6679b6caf7493f65fa6e62068b5c284c7f74b03bf972e261745"
+    },
+    "openspec/changes/add-rich-block-tables-stage-2/tasks.md": {
+      "snapshot": "openspec/changes/add-rich-block-tables-stage-2/evidence/pre-native-validation-reviewed/openspec/changes/add-rich-block-tables-stage-2/tasks.md",
+      "sha256": "c1546559e9ce24265a7f5de465933435542bf3e14c84ae603c121a95dc3e6fb5"
+    },
+    "openspec/changes/add-rich-block-tables-stage-2/traceability.md": {
+      "snapshot": "openspec/changes/add-rich-block-tables-stage-2/evidence/pre-native-validation-reviewed/openspec/changes/add-rich-block-tables-stage-2/traceability.md",
+      "sha256": "f17636e1274f2caec650e28deb145bc5111ae162a2fa310ff186a408aeebb0f2"
+    },
+    "openspec/changes/add-rich-block-tables-stage-2/specs/editor-ui/spec.md": {
+      "snapshot": "openspec/changes/add-rich-block-tables-stage-2/evidence/pre-native-validation-reviewed/openspec/changes/add-rich-block-tables-stage-2/specs/editor-ui/spec.md",
+      "sha256": "d293aac0a8f3e3e8da51a776310717843fbb1661e795041f5ec8b2171a74a5f7"
+    },
+    "openspec/changes/add-rich-block-tables-stage-2/specs/import-export/spec.md": {
+      "snapshot": "openspec/changes/add-rich-block-tables-stage-2/evidence/pre-native-validation-reviewed/openspec/changes/add-rich-block-tables-stage-2/specs/import-export/spec.md",
+      "sha256": "212c317a217813254ae18cd3744fc49103f59f1980c7fd9bd8218d7cdb120535"
+    },
+    "openspec/changes/add-rich-block-tables-stage-2/evidence/native-validation-repair-decision.md": {
+      "snapshot": "openspec/changes/add-rich-block-tables-stage-2/evidence/pre-native-validation-reviewed/openspec/changes/add-rich-block-tables-stage-2/evidence/native-validation-repair-decision.md",
+      "sha256": "53357f44fbc9890444b3c3254d535888969f177088a916d5c093446263c5aaca"
+    },
+    "openspec/changes/add-rich-block-tables-stage-2/evidence/native-validation-original-section.ts.txt": {
+      "snapshot": "openspec/changes/add-rich-block-tables-stage-2/evidence/pre-native-validation-reviewed/openspec/changes/add-rich-block-tables-stage-2/evidence/native-validation-original-section.ts.txt",
+      "sha256": "45aabf32b0dcd5ab86a4540ae181c04ea3d9658423dc0b42d96ba29ce58e695c"
+    },
+    "openspec/changes/add-rich-block-tables-stage-2/evidence/proposed-native-validation-scope.json": {
+      "snapshot": "openspec/changes/add-rich-block-tables-stage-2/evidence/pre-native-validation-reviewed/openspec/changes/add-rich-block-tables-stage-2/evidence/proposed-native-validation-scope.json",
+      "sha256": "c062b40264df20a58370065b83a0d98cc6fc5041ca2634dc22ca642cdf58f2f2"
+    },
+    "openspec/changes/add-rich-block-tables-stage-2/evidence/proposed-native-validation-control.md": {
+      "snapshot": "openspec/changes/add-rich-block-tables-stage-2/evidence/pre-native-validation-reviewed/openspec/changes/add-rich-block-tables-stage-2/evidence/proposed-native-validation-control.md",
+      "sha256": "4ed466349e7037aa24b6d1130dceae38941686b6ecd348d15e17bb636ad11e02"
+    },
+    "openspec/changes/add-rich-block-tables-stage-2/evidence/proposed-native-validation-audit.mjs": {
+      "snapshot": "openspec/changes/add-rich-block-tables-stage-2/evidence/pre-native-validation-reviewed/openspec/changes/add-rich-block-tables-stage-2/evidence/proposed-native-validation-audit.mjs",
+      "sha256": "69b2ff5fc629137474cffe3e02de8b46e34911e8a353e2ab85a39ce4b40f69d9"
+    },
+    "openspec/changes/add-rich-block-tables-stage-2/evidence/proposed-native-validation-collector.py": {
+      "snapshot": "openspec/changes/add-rich-block-tables-stage-2/evidence/pre-native-validation-reviewed/openspec/changes/add-rich-block-tables-stage-2/evidence/proposed-native-validation-collector.py",
+      "sha256": "8718ad83fb825ee5858e57462e8c63b889edcd1003c7072ba694f8ade52cb6f0"
+    },
+    "openspec/changes/add-rich-block-tables-stage-2/evidence/proposed-native-validation-archive.mjs": {
+      "snapshot": "openspec/changes/add-rich-block-tables-stage-2/evidence/pre-native-validation-reviewed/openspec/changes/add-rich-block-tables-stage-2/evidence/proposed-native-validation-archive.mjs",
+      "sha256": "32f4b8c351b2db8b6f7d364b8b3aecfdefa0622892ee2a42f702d0233d7a34d8"
+    },
+    "openspec/changes/add-rich-block-tables-stage-2/evidence/proposed-native-validation-architecture.md": {
+      "snapshot": "openspec/changes/add-rich-block-tables-stage-2/evidence/pre-native-validation-reviewed/openspec/changes/add-rich-block-tables-stage-2/evidence/proposed-native-validation-architecture.md",
+      "sha256": "4f86c1abb66f5022f6e388bc9652e5702ece4107cb2f13d1c2bc4278f46ab301"
+    },
+    "openspec/changes/add-rich-block-tables-stage-2/evidence/proposed-native-validation-contracts.ts.txt": {
+      "snapshot": "openspec/changes/add-rich-block-tables-stage-2/evidence/pre-native-validation-reviewed/openspec/changes/add-rich-block-tables-stage-2/evidence/proposed-native-validation-contracts.ts.txt",
+      "sha256": "cffba40ec4a4a548f0ff524b4ba7389dee82384a620170b8b6ec1e228c8121dd"
+    },
+    "openspec/changes/add-rich-block-tables-stage-2/evidence/proposed-render-repair-main.tsx.txt": {
+      "snapshot": "openspec/changes/add-rich-block-tables-stage-2/evidence/pre-native-validation-reviewed/openspec/changes/add-rich-block-tables-stage-2/evidence/proposed-render-repair-main.tsx.txt",
+      "sha256": "dbb77ac0e70ea2c61bb5864e10a6e16bfcb20542fb8e9676ca545c8639086b3f"
+    },
+    "openspec/changes/add-rich-block-tables-stage-2/evidence/proposed-rich-document-validation.ts.txt": {
+      "snapshot": "openspec/changes/add-rich-block-tables-stage-2/evidence/pre-native-validation-reviewed/openspec/changes/add-rich-block-tables-stage-2/evidence/proposed-rich-document-validation.ts.txt",
+      "sha256": "5ac7086a3d5080a4077b0c19df29810f42bc031d41d0a91d7c7e500575145e2f"
+    },
+    "openspec/changes/add-rich-block-tables-stage-2/evidence/proposed-rich-section-extension.ts.txt": {
+      "snapshot": "openspec/changes/add-rich-block-tables-stage-2/evidence/pre-native-validation-reviewed/openspec/changes/add-rich-block-tables-stage-2/evidence/proposed-rich-section-extension.ts.txt",
+      "sha256": "7d213186c8b67f707f9cc6f10d0a2a6b2b4231061516a0161428bf2683ff510e"
+    },
+    "openspec/changes/add-rich-block-tables-stage-2/evidence/proposed-validation-table-extension.ts.txt": {
+      "snapshot": "openspec/changes/add-rich-block-tables-stage-2/evidence/pre-native-validation-reviewed/openspec/changes/add-rich-block-tables-stage-2/evidence/proposed-validation-table-extension.ts.txt",
+      "sha256": "ba45e08a537c093684003d20da3d38aa65e1d15bd80dde5170d8981e368dacf3"
+    },
+    "openspec/changes/add-rich-block-tables-stage-2/evidence/native-validation-proposed-typecheck.txt": {
+      "snapshot": "openspec/changes/add-rich-block-tables-stage-2/evidence/pre-native-validation-reviewed/openspec/changes/add-rich-block-tables-stage-2/evidence/native-validation-proposed-typecheck.txt",
+      "sha256": "9f419269f39ad5103c22673ea7fafa2290dbfce24568c5aa7097ab9e62fadf07"
+    },
+    "openspec/changes/add-rich-block-tables-stage-2/evidence/native-validation-openspec.txt": {
+      "snapshot": "openspec/changes/add-rich-block-tables-stage-2/evidence/pre-native-validation-reviewed/openspec/changes/add-rich-block-tables-stage-2/evidence/native-validation-openspec.txt",
+      "sha256": "466476206f8906001b587b500621c6ed106ac22994405ac3b3d7225d9a6ca233"
+    },
+    "openspec/changes/add-rich-block-tables-stage-2/evidence/native-validation-scope-before.txt": {
+      "snapshot": "openspec/changes/add-rich-block-tables-stage-2/evidence/pre-native-validation-reviewed/openspec/changes/add-rich-block-tables-stage-2/evidence/native-validation-scope-before.txt",
+      "sha256": "a938349d014f3ed2ba891466c4427c24eb69e636f20fa049231186b5425964bd"
+    },
+    "openspec/changes/add-rich-block-tables-stage-2/evidence/render-repair-hypotheses.md": {
+      "snapshot": "openspec/changes/add-rich-block-tables-stage-2/evidence/pre-native-validation-reviewed/openspec/changes/add-rich-block-tables-stage-2/evidence/render-repair-hypotheses.md",
+      "sha256": "761a84c39a0fa8868b85235c71ad12c0c2ef1b9ab9484b25fc3d1758bc6408d7"
+    },
+    "openspec/changes/add-rich-block-tables-stage-2/evidence/diagnostic-current-sort-summary.json": {
+      "snapshot": "openspec/changes/add-rich-block-tables-stage-2/evidence/pre-native-validation-reviewed/openspec/changes/add-rich-block-tables-stage-2/evidence/diagnostic-current-sort-summary.json",
+      "sha256": "6ddd37b524f255fc2f5ebc0132b4a5465b4f05db5cb1a2a4b16f91f33c89e27e"
+    },
+    "openspec/changes/add-rich-block-tables-stage-2/evidence/cold-fragment-cache-stack.json": {
+      "snapshot": "openspec/changes/add-rich-block-tables-stage-2/evidence/pre-native-validation-reviewed/openspec/changes/add-rich-block-tables-stage-2/evidence/cold-fragment-cache-stack.json",
+      "sha256": "efc97045763595071dc515908fdde843d55d4bbf9be4ae7646c821f0c1ce7b94"
+    },
+    "openspec/changes/add-rich-block-tables-stage-2/evidence/final-5-sort-budget.txt": {
+      "snapshot": "openspec/changes/add-rich-block-tables-stage-2/evidence/pre-native-validation-reviewed/openspec/changes/add-rich-block-tables-stage-2/evidence/final-5-sort-budget.txt",
+      "sha256": "2fe2fbe7fd38c25b9367c005e281b0694bb59b3bce3a8eb5395962026f551cdb"
+    },
+    "openspec/changes/add-rich-block-tables-stage-2/evidence/performance-contract.json": {
+      "snapshot": "openspec/changes/add-rich-block-tables-stage-2/evidence/pre-native-validation-reviewed/openspec/changes/add-rich-block-tables-stage-2/evidence/performance-contract.json",
+      "sha256": "bb4bedca894ca23e3dd38d39242392e3f8302b8ecf410f91909e3d4759f785b6"
+    },
+    "openspec/changes/add-rich-block-tables-stage-2/evidence/pre-implementation-gate-before-render-repair.json": {
+      "snapshot": "openspec/changes/add-rich-block-tables-stage-2/evidence/pre-native-validation-reviewed/openspec/changes/add-rich-block-tables-stage-2/evidence/pre-implementation-gate-before-render-repair.json",
+      "sha256": "2ba8b53887d844905e6841a99052895a338e738775d5cae6533fac47bf387f44"
+    },
+    "openspec/changes/add-rich-block-tables-stage-2/evidence/measurement-amendment-manifest.json": {
+      "snapshot": "openspec/changes/add-rich-block-tables-stage-2/evidence/pre-native-validation-reviewed/openspec/changes/add-rich-block-tables-stage-2/evidence/measurement-amendment-manifest.json",
+      "sha256": "74196b91f0114b1a3b7e0a9121f0ce10faee4715b020124749d194de106ca5ce"
+    },
+    "openspec/changes/add-rich-block-tables-stage-2/evidence/pre-measurement-review.json": {
+      "snapshot": "openspec/changes/add-rich-block-tables-stage-2/evidence/pre-native-validation-reviewed/openspec/changes/add-rich-block-tables-stage-2/evidence/pre-measurement-review.json",
+      "sha256": "2ba8b53887d844905e6841a99052895a338e738775d5cae6533fac47bf387f44"
+    },
+    "openspec/changes/add-rich-block-tables-stage-2/evidence/phase-pre-measurement.txt": {
+      "snapshot": "openspec/changes/add-rich-block-tables-stage-2/evidence/pre-native-validation-reviewed/openspec/changes/add-rich-block-tables-stage-2/evidence/phase-pre-measurement.txt",
+      "sha256": "b726c7a3a3b185c3fd2b3951a9ebc85a9c0aa2d4c8573717a7705e2a867c7fdf"
+    },
+    "openspec/changes/add-rich-block-tables-stage-2/evidence/pre-manifest.json": {
+      "snapshot": "openspec/changes/add-rich-block-tables-stage-2/evidence/pre-native-validation-reviewed/openspec/changes/add-rich-block-tables-stage-2/evidence/pre-manifest.json",
+      "sha256": "fd23036def3705dc725663dc0b67d3cdababce9b08763467d248e6a03feb4d44"
+    },
+    "openspec/changes/add-rich-block-tables-stage-2/evidence/pre-implementation-gate-before-width.json": {
+      "snapshot": "openspec/changes/add-rich-block-tables-stage-2/evidence/pre-native-validation-reviewed/openspec/changes/add-rich-block-tables-stage-2/evidence/pre-implementation-gate-before-width.json",
+      "sha256": "e8b5a8a6797be1083d7a346e918bd1f516dedca1ce790f1122aa48438b06edde"
+    },
+    "openspec/changes/add-rich-block-tables-stage-2/evidence/pre-width-fallback-review.json": {
+      "snapshot": "openspec/changes/add-rich-block-tables-stage-2/evidence/pre-native-validation-reviewed/openspec/changes/add-rich-block-tables-stage-2/evidence/pre-width-fallback-review.json",
+      "sha256": "d67798903de7e22bdbf6642bd714bef793440f734d53399a418cf2616c1984be"
+    },
+    "openspec/changes/add-rich-block-tables-stage-2/evidence/frozen-implementation.json": {
+      "snapshot": "openspec/changes/add-rich-block-tables-stage-2/evidence/pre-native-validation-reviewed/openspec/changes/add-rich-block-tables-stage-2/evidence/frozen-implementation.json",
+      "sha256": "29e358e30a14f981f0bce3fa492c3a69d4863c77e8c4e7fc3bf545b8fa969f91"
+    },
+    "openspec/changes/add-rich-block-tables-stage-2/evidence/complete-ui-inventory-r9.json": {
+      "snapshot": "openspec/changes/add-rich-block-tables-stage-2/evidence/pre-native-validation-reviewed/openspec/changes/add-rich-block-tables-stage-2/evidence/complete-ui-inventory-r9.json",
+      "sha256": "33d919bc7dd5b593f31a2e6c1c8db7c0cafabfd3840a4dc4cb4cc64d01e6c0b3"
+    },
+    "openspec/changes/add-rich-block-tables-stage-2/evidence/complete-ui-inventory-r7.json": {
+      "snapshot": "openspec/changes/add-rich-block-tables-stage-2/evidence/pre-native-validation-reviewed/openspec/changes/add-rich-block-tables-stage-2/evidence/complete-ui-inventory-r7.json",
+      "sha256": "da0d241b966c95e5f75b0ddd058cf8b97ea5ae560e3ef142da673bcb1b9c93b9"
+    },
+    "openspec/changes/add-rich-block-tables-stage-2/evidence/render-repair-inventory.json": {
+      "snapshot": "openspec/changes/add-rich-block-tables-stage-2/evidence/pre-native-validation-reviewed/openspec/changes/add-rich-block-tables-stage-2/evidence/render-repair-inventory.json",
+      "sha256": "ca6867b39cc0860142c540d3737f42660ffdf37bf510d84eee5412dafa0fce45"
+    },
+    "openspec/changes/add-rich-block-tables-stage-2/evidence/source-review-r7b-inputs.json": {
+      "snapshot": "openspec/changes/add-rich-block-tables-stage-2/evidence/pre-native-validation-reviewed/openspec/changes/add-rich-block-tables-stage-2/evidence/source-review-r7b-inputs.json",
+      "sha256": "4b0e9095cce6a01add84f5508f35e5379b0ff2403fb1621ac8b55369a9091b5f"
+    },
+    "openspec/changes/add-rich-block-tables-stage-2/evidence/source-review-r7b-frozen.json": {
+      "snapshot": "openspec/changes/add-rich-block-tables-stage-2/evidence/pre-native-validation-reviewed/openspec/changes/add-rich-block-tables-stage-2/evidence/source-review-r7b-frozen.json",
+      "sha256": "29e358e30a14f981f0bce3fa492c3a69d4863c77e8c4e7fc3bf545b8fa969f91"
+    },
+    "openspec/changes/add-rich-block-tables-stage-2/evidence/collect-acceptance.py": {
+      "snapshot": "openspec/changes/add-rich-block-tables-stage-2/evidence/pre-native-validation-reviewed/openspec/changes/add-rich-block-tables-stage-2/evidence/collect-acceptance.py",
+      "sha256": "0a352d5db0d2baf3c63e2302c5e828083709b5b414b1cdf61adab9c97b5a7dbe"
+    },
+    "openspec/changes/add-rich-block-tables-stage-2/evidence/check-archive-integrity.mjs": {
+      "snapshot": "openspec/changes/add-rich-block-tables-stage-2/evidence/pre-native-validation-reviewed/openspec/changes/add-rich-block-tables-stage-2/evidence/check-archive-integrity.mjs",
+      "sha256": "50b8bc7413beefd88a2b6b6633f42520a947c9386e7dd250ee09128de6e315fd"
+    },
+    "openspec/changes/add-rich-block-tables-stage-2/evidence/audit-scope.mjs": {
+      "snapshot": "openspec/changes/add-rich-block-tables-stage-2/evidence/pre-native-validation-reviewed/openspec/changes/add-rich-block-tables-stage-2/evidence/audit-scope.mjs",
+      "sha256": "a6a8ad45854a20ccaaf5fa3e7390aa9ad7214f1604ead483b310bab9179f329c"
+    },
+    "openspec/changes/add-rich-block-tables-stage-2/evidence/run-acceptance.ps1": {
+      "snapshot": "openspec/changes/add-rich-block-tables-stage-2/evidence/pre-native-validation-reviewed/openspec/changes/add-rich-block-tables-stage-2/evidence/run-acceptance.ps1",
+      "sha256": "e02d10714ca2f3306c71aa2ca4196502d6ff85932fecfcaef5a881544ea4ab0d"
+    },
+    "openspec/changes/add-rich-block-tables-stage-2/evidence/prepare-native-validation-review.py": {
+      "snapshot": "openspec/changes/add-rich-block-tables-stage-2/evidence/pre-native-validation-reviewed/openspec/changes/add-rich-block-tables-stage-2/evidence/prepare-native-validation-review.py",
+      "sha256": "bc9a178f3145b40bc88312d8a49111625dc11fefb7b502a48cc92315746e0d6f"
+    },
+    "openspec/changes/add-rich-block-tables-stage-2/evidence/typecheck-native-validation-proposal.mjs": {
+      "snapshot": "openspec/changes/add-rich-block-tables-stage-2/evidence/pre-native-validation-reviewed/openspec/changes/add-rich-block-tables-stage-2/evidence/typecheck-native-validation-proposal.mjs",
+      "sha256": "1ff43f5f2f1b0e60641c507668020edab5a725607e236c5cd98cabe67f841dfe"
+    },
+    "openspec/changes/add-rich-block-tables-stage-2/evidence/handoff/inherited-dirty-inventory.json": {
+      "snapshot": "openspec/changes/add-rich-block-tables-stage-2/evidence/pre-native-validation-reviewed/openspec/changes/add-rich-block-tables-stage-2/evidence/handoff/inherited-dirty-inventory.json",
+      "sha256": "b7e22bee6ee76779df3572649034d690b1dd035581e5b61d94ec4f6f55b3bc3d"
+    },
+    "openspec/changes/add-rich-block-tables-stage-2/evidence/handoff/proposed-control.md": {
+      "snapshot": "openspec/changes/add-rich-block-tables-stage-2/evidence/pre-native-validation-reviewed/openspec/changes/add-rich-block-tables-stage-2/evidence/handoff/proposed-control.md",
+      "sha256": "11b0825786da64af12affa9b5012a3fdea420eef8860fb616df667e1d88d1a3a"
+    },
+    "openspec/changes/add-rich-block-tables-stage-2/evidence/handoff-manifest.json": {
+      "snapshot": "openspec/changes/add-rich-block-tables-stage-2/evidence/pre-native-validation-reviewed/openspec/changes/add-rich-block-tables-stage-2/evidence/handoff-manifest.json",
+      "sha256": "af6723ae297d6441e8a85fdaa518eb5a26bc1784ac3b208f18ff649014a4a424"
+    },
+    "openspec/changes/add-rich-block-tables-stage-2/evidence/handoff/snapshots.json": {
+      "snapshot": "openspec/changes/add-rich-block-tables-stage-2/evidence/pre-native-validation-reviewed/openspec/changes/add-rich-block-tables-stage-2/evidence/handoff/snapshots.json",
+      "sha256": "cda2cec794d2c92b33261d16efb1bf853adfbf1c8246fda2d919b65802f579e2"
+    }
+  }
+}

@@ -1,0 +1,67 @@
+{
+  "gateStatus": "PASS",
+  "reviewType": "PRE_SESSION_REPAIR",
+  "changeName": "relocate-rich-table-view-controls",
+  "phase": "07",
+  "reviewerContext": "fresh-read-only",
+  "reviewerModel": "GPT-6 Astra (parent-declared selected gpt-6-astra; hidden serving variant unavailable)",
+  "implementationModel": "GPT-6.1 Sol (parent-declared selected gpt-6.1-sol; hidden serving variant unavailable)",
+  "reviewSession": "table_overlay_session_pre-2026-11-15",
+  "reviewedArtifacts": {
+    "openspec/changes/relocate-rich-table-view-controls/evidence/session-repair-r2-manifest.json": "a5b0aac417ce43d3f0a0398dad5e28db2bbec786a7cb630622d1d52a19a9853a"
+  },
+  "verification": {
+    "manifest": "Independently verified the r2 manifest SHA-256 and all 34 referenced input snapshot hashes.",
+    "originals": "Independently verified all five originalSnapshots against their declared hashes and original inherited-inventory hashes.",
+    "scope": "Confirmed 25 implementation paths. The additional predecessor repair is limited to rich-table-view-preferences.ts.",
+    "runtime": "Inspected preferences, controls and overlay source, original lifecycle design, TVP11 specification and retained replacement failure.",
+    "auditor": "Read audit-session-scope-r2.mjs: checks frozen HEAD, 70225 unowned entries, four Git layers with 64 MiB buffers, unexpected paths and five original promotion snapshots. Current partial implementation snapshots are correctly separated from predecessor originals.",
+    "limitations": "No edits, tests, executable gates, browser actions or delegation performed. Did not independently rehash all 70225 unowned entries. This is bounded planning approval, not implementation acceptance."
+  },
+  "preconditions": [
+    "Preserve the original canonical PRE report byte-for-byte in immutable history before replacing its canonical location; retain original PRE manifest, actual gate evidence and r1 session artifacts.",
+    "Before additional production edits, install the reviewed 25-path planning scope, verify its agreement with the immutable r2 proposal, run audit-session-scope-r2.mjs successfully, and obtain actual pnpm phase:pre PASS.",
+    "Use the r2 auditor for subsequent transitions. The historical r1 auditor is not eligible.",
+    "Add permanent failing contract or browser regressions before the accessor implementation for replacement invalidation and known-local continuity. Preserve the existing replacement RED evidence.",
+    "Keep the added accessor ephemeral and read-only with respect to table preferences, persisted envelopes and authoritative graph state; do not change storage format, RPC or graph behavior.",
+    "Guard stale actions synchronously before preference changes, sorting, copy/reveal and selection restoration, and recheck session validity after asynchronous prepare. React dismissal effects alone are insufficient.",
+    "Maintain original retained test assertions, identities, fixtures, schedules, seeds and performance budgets."
+  ],
+  "findings": [
+    {
+      "id": "SESSION-PRE-01",
+      "status": "SATISFIED",
+      "assessment": "Entry identity plus existing lineage distinguishes foreign replacement and removed/recreated entries while preserving ordinary preference updates, exact local coordinate maps, known saved acknowledgements and recognized Undo history. A WeakMap-backed opaque identifier requires no persisted identity or second graph authority."
+    },
+    {
+      "id": "SESSION-PRE-02",
+      "status": "SATISFIED_WITH_MANDATORY_PRECONDITION",
+      "assessment": "The repair plan explicitly treats initial absent-to-present identity as initialization. Regression coverage must prove it does not close or remount an already open initializing form; subsequent identity loss or replacement must invalidate the old session and draft."
+    },
+    {
+      "id": "SESSION-PRE-03",
+      "status": "SATISFIED_WITH_MANDATORY_PRECONDITION",
+      "assessment": "The current same-address form remains mounted because panel identity is index-based. Observing explicit session changes and clearing drafts addresses TVP11, provided stale captured handlers and delayed work cannot act on the replacement. Tests must include a replacement while prepare is pending and a stale preference action."
+    },
+    {
+      "id": "SESSION-PRE-04",
+      "status": "SATISFIED",
+      "assessment": "The r2 manifest repairs the evidence distinction between original promoted dependencies and current partial implementation without rewriting earlier history. No new preference accessor implementation is claimed."
+    },
+    {
+      "id": "SESSION-PRE-05",
+      "status": "SATISFIED_WITH_MANDATORY_PRECONDITION",
+      "assessment": "Permanent coverage must preserve draft and open-form continuity across ordinary preference updates, local sort and recognized Undo; separately verify deletion, same-root foreign replacement and ambiguous readdress invalidate ownership without dispatch or graph mutation."
+    }
+  ],
+  "postconditions": [
+    "Eligibility is limited to the reviewed session repair within the 25-path scope after the r2 audit and actual machine PRE pass.",
+    "Full acceptance must use the updated 25-path freeze and current r2 auditor, with focused regressions, retained suites, pnpm verify, required parity and phase-07 exits.",
+    "Fresh independent POST and actual machine POST remain required; earlier partial test results do not establish completion.",
+    "Live task and control progression may change after authorized transitions while reviewed snapshots and historical reports remain immutable.",
+    "This report authorizes neither archive nor advancement to another phase."
+  ],
+  "productionImplementationPermittedBeforeMachinePre": false,
+  "archiveAllowed": false,
+  "nextPhaseAllowed": false
+}

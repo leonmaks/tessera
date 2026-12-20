@@ -1,0 +1,162 @@
+{
+  "config": {
+    "argv": [
+      "E:\\Program Files\\nodejs\\node.exe",
+      "E:\\dev\\codex\\tessera_2\\node_modules\\@playwright\\test\\cli.js",
+      "test",
+      "tests/e2e/rich-block-table-views.spec.ts",
+      "--grep",
+      "performance fixed 100x50",
+      "--retries=0",
+      "--max-failures=1",
+      "--output",
+      "openspec/changes/compact-block-editor-menu/evidence/r10-sort-isolated-artifacts",
+      "--reporter=list,json"
+    ],
+    "configFile": "E:\\dev\\codex\\tessera_2\\playwright.config.ts",
+    "rootDir": "E:/dev/codex/tessera_2/tests/e2e",
+    "failOnFlakyTests": false,
+    "forbidOnly": false,
+    "fullyParallel": false,
+    "globalSetup": "E:\\dev\\codex\\tessera_2\\tests\\e2e\\global-setup.ts",
+    "globalTeardown": null,
+    "globalTimeout": 0,
+    "grep": {},
+    "grepInvert": null,
+    "maxFailures": 1,
+    "metadata": {
+      "actualWorkers": 1
+    },
+    "preserveOutput": "always",
+    "projects": [
+      {
+        "outputDir": "E:/dev/codex/tessera_2/openspec/changes/compact-block-editor-menu/evidence/r10-sort-isolated-artifacts",
+        "repeatEach": 1,
+        "retries": 0,
+        "metadata": {
+          "actualWorkers": 1
+        },
+        "id": "",
+        "name": "",
+        "testDir": "E:/dev/codex/tessera_2/tests/e2e",
+        "testIgnore": [],
+        "testMatch": [
+          "**/*.@(spec|test).?(c|m)[jt]s?(x)"
+        ],
+        "timeout": 30000
+      }
+    ],
+    "quiet": false,
+    "reporter": [
+      [
+        "list"
+      ],
+      [
+        "json"
+      ]
+    ],
+    "reportSlowTests": {
+      "max": 5,
+      "threshold": 300000
+    },
+    "shard": null,
+    "tags": [],
+    "updateSnapshots": "missing",
+    "updateSourceMethod": "patch",
+    "version": "1.63.0",
+    "workers": 1,
+    "webServer": null
+  },
+  "suites": [
+    {
+      "title": "rich-block-table-views.spec.ts",
+      "file": "rich-block-table-views.spec.ts",
+      "column": 0,
+      "line": 0,
+      "specs": [
+        {
+          "title": "performance fixed 100x50 stable row sort click to local paint budget",
+          "ok": false,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 600000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "",
+              "projectName": "",
+              "results": [
+                {
+                  "workerIndex": 0,
+                  "parallelIndex": 0,
+                  "status": "failed",
+                  "duration": 5768,
+                  "error": {
+                    "message": "Error: \u001b[2mexpect(\u001b[22m\u001b[31mlocator\u001b[39m\u001b[2m).\u001b[22mtoBeVisible\u001b[2m(\u001b[22m\u001b[2m)\u001b[22m failed\n\nLocator: locator('.topbar')\nExpected: visible\nTimeout: 5000ms\nError: element(s) not found\n\nCall log:\n\u001b[2m  - Expect \"toBeVisible\" locator('.topbar') with timeout 5000ms\u001b[22m\n\u001b[2m  - waiting for locator('.topbar')\u001b[22m\n",
+                    "stack": "Error: \u001b[2mexpect(\u001b[22m\u001b[31mlocator\u001b[39m\u001b[2m).\u001b[22mtoBeVisible\u001b[2m(\u001b[22m\u001b[2m)\u001b[22m failed\n\nLocator: locator('.topbar')\nExpected: visible\nTimeout: 5000ms\nError: element(s) not found\n\nCall log:\n\u001b[2m  - Expect \"toBeVisible\" locator('.topbar') with timeout 5000ms\u001b[22m\n\u001b[2m  - waiting for locator('.topbar')\u001b[22m\n\n    at ProjectJournalDriver.go (E:\\dev\\codex\\tessera_2\\tests\\support\\project-journal-ui.ts:74:48)\n    at seed (E:\\dev\\codex\\tessera_2\\tests\\e2e\\rich-block-table-views.spec.ts:12:41)\n    at E:\\dev\\codex\\tessera_2\\tests\\e2e\\rich-block-table-views.spec.ts:116:79",
+                    "location": {
+                      "file": "E:\\dev\\codex\\tessera_2\\tests\\support\\project-journal-ui.ts",
+                      "column": 48,
+                      "line": 74
+                    },
+                    "snippet": "\u001b[90m   at \u001b[39m..\\support\\project-journal-ui.ts:74\n\n  72 |   async go(path: string) {\n  73 |     await this.page.goto(path.startsWith('/') && this.page.url().startsWith('tessera://') ? `tessera://app${path}` : path);\n> 74 |     await expect(this.page.locator('.topbar')).toBeVisible();\n     |                                                ^\n  75 |   }\n  76 |   async follow(path: string) {\n  77 |     // A real native anchor, including the application's delegated save-before-transition."
+                  },
+                  "errors": [
+                    {
+                      "location": {
+                        "file": "E:\\dev\\codex\\tessera_2\\tests\\support\\project-journal-ui.ts",
+                        "column": 48,
+                        "line": 74
+                      },
+                      "message": "Error: \u001b[2mexpect(\u001b[22m\u001b[31mlocator\u001b[39m\u001b[2m).\u001b[22mtoBeVisible\u001b[2m(\u001b[22m\u001b[2m)\u001b[22m failed\n\nLocator: locator('.topbar')\nExpected: visible\nTimeout: 5000ms\nError: element(s) not found\n\nCall log:\n\u001b[2m  - Expect \"toBeVisible\" locator('.topbar') with timeout 5000ms\u001b[22m\n\u001b[2m  - waiting for locator('.topbar')\u001b[22m\n\n\n   at ..\\support\\project-journal-ui.ts:74\n\n  72 |   async go(path: string) {\n  73 |     await this.page.goto(path.startsWith('/') && this.page.url().startsWith('tessera://') ? `tessera://app${path}` : path);\n> 74 |     await expect(this.page.locator('.topbar')).toBeVisible();\n     |                                                ^\n  75 |   }\n  76 |   async follow(path: string) {\n  77 |     // A real native anchor, including the application's delegated save-before-transition.\n    at ProjectJournalDriver.go (E:\\dev\\codex\\tessera_2\\tests\\support\\project-journal-ui.ts:74:48)\n    at seed (E:\\dev\\codex\\tessera_2\\tests\\e2e\\rich-block-table-views.spec.ts:12:41)\n    at E:\\dev\\codex\\tessera_2\\tests\\e2e\\rich-block-table-views.spec.ts:116:79"
+                    }
+                  ],
+                  "stdout": [],
+                  "stderr": [],
+                  "retry": 0,
+                  "startTime": "2026-11-13T22:56:41.859Z",
+                  "annotations": [],
+                  "attachments": [
+                    {
+                      "name": "error-context",
+                      "contentType": "text/markdown",
+                      "path": "E:\\dev\\codex\\tessera_2\\openspec\\changes\\compact-block-editor-menu\\evidence\\r10-sort-isolated-artifacts\\rich-block-table-views-per-7d92f-click-to-local-paint-budget\\error-context.md"
+                    },
+                    {
+                      "name": "trace",
+                      "contentType": "application/zip",
+                      "path": "E:\\dev\\codex\\tessera_2\\openspec\\changes\\compact-block-editor-menu\\evidence\\r10-sort-isolated-artifacts\\rich-block-table-views-per-7d92f-click-to-local-paint-budget\\trace.zip"
+                    }
+                  ],
+                  "errorLocation": {
+                    "file": "E:\\dev\\codex\\tessera_2\\tests\\support\\project-journal-ui.ts",
+                    "column": 48,
+                    "line": 74
+                  }
+                }
+              ],
+              "status": "unexpected"
+            }
+          ],
+          "id": "4a2de7a146d311f1879f-6547ac8d653fcb3fbdab",
+          "file": "rich-block-table-views.spec.ts",
+          "line": 1,
+          "column": 57
+        }
+      ]
+    }
+  ],
+  "errors": [
+    {
+      "message": "\u001b[31mTesting stopped early after 1 maximum allowed failures.\u001b[39m"
+    }
+  ],
+  "stats": {
+    "startTime": "2026-11-13T22:56:40.170Z",
+    "duration": 8013.221,
+    "expected": 0,
+    "skipped": 0,
+    "unexpected": 1,
+    "flaky": 0
+  }
+}

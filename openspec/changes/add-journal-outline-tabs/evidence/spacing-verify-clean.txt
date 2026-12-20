@@ -1,0 +1,20 @@
+$ node scripts/verify.mjs
+verify: one isolated test worker; POSIX shell D:\Program Files\Git\usr\bin\sh.exe
+Architecture boundaries: OK
+Specs: OK (26 capabilities)
+MODEL_RECOMMENDATION: implementation=GPT-6 (Codex frontier family); test/fix=GPT-6 (Codex frontier family); review=GPT-6 (Codex frontier family)
+GATE_STATUS: PASS
+
+ RUN  v5.0.4 E:/dev/codex/tessera_2
+
+(node:5520) [DEP0190] DeprecationWarning: Passing args to a child process with shell option true can lead to security vulnerabilities, as the arguments are not escaped, only concatenated.
+(Use `node --trace-deprecation ...` to show where the warning was created)
+
+ Test Files  232 passed (232)
+      Tests  1058 passed (1058)
+   Start at  13:26:42
+   Duration  283.75s (tests 84%, import 15%, worker 1%)
+
+    Isolate  232 workers spawned · ~155ms startup each (spawn + environment, per file)
+             at least ~35.82s faster with isolate: false — reuses workers across files instead of one per file
+

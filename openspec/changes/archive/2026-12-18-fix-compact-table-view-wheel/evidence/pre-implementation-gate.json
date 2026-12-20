@@ -1,0 +1,26 @@
+{
+  "gateStatus": "PASS",
+  "changeName": "fix-compact-table-view-wheel",
+  "phase": "07",
+  "reviewerContext": "fresh-read-only",
+  "reviewerModel": "GPT-6 (Codex frontier family; gpt-6.2-sol)",
+  "implementationModel": "GPT-6 (Codex frontier family; gpt-6.2-sol)",
+  "reviewSession": "/root/compact_wheel_pre",
+  "reviewedArtifacts": {
+    "openspec/changes/fix-compact-table-view-wheel/proposal.md": "79194e16aa1bdaa1f4f1f16214ff2d35b4d0668c98aff9c495bdd0273c9aa3d2",
+    "openspec/changes/fix-compact-table-view-wheel/design.md": "7a6868f989b74c497b58d6a03bb5815d7fc82833e1d1c3904773c883d01829d8",
+    "openspec/changes/fix-compact-table-view-wheel/specs/editor-ui/spec.md": "b7f2cdfea37d2d034226ff0563899c902b51d4da61cbdc910daba7a44e2df346",
+    "openspec/changes/fix-compact-table-view-wheel/scope.mjs": "b1eafd99a352ee9a57d4a47ea41ffff06756df3cbd1a5ac42101105517119872"
+  },
+  "preconditions": [
+    "Complete and retain the handoff inventory at HEAD 14bb4077f89d4c43be28e6ad2ed57914a8799fed, preserve the pinned upstream baseline, and pass the machine PRE before production changes.",
+    "Record the native Electron regression failing on the current implementation before changing the overlay. Keep the two BDD scenarios and assert body and pane offsets, temporary space release, and graph snapshot stability.",
+    "Limit implementation to the scoped overlay and focused tests. Treat the older archive and inherited dirty paths as read-only, and run the prescribed scope audit, verification and pinned parity before fresh POST."
+  ],
+  "findings": [
+    "The portal sits outside the owning pane, so the existing browser scroll chain cannot continue into that pane. A disposable non-passive listener limited to the compact form fits the observed failure without affecting ordinary settings.",
+    "The bidirectional ordering is coherent. Downward wheel input scrolls the form to its lower boundary and then moves the pane. On reversal, the pane returns toward the opening offset before upward input resumes scrolling the form. Escape can reuse the existing dismissal and focus paths.",
+    "Test fixed coordinates below the top bar and incremental wheel input. Exercise the reversal while the pointer still hits the form and after the form scrolls out of the way. Check that the pane stops at its opening offset and the form then scrolls upward. Preserve native modifier gestures and control interactions.",
+    "The change concerns Tessera presentation. The native Electron scenarios directly verify the new behavior, and the unchanged upstream parity suite guards existing compatibility."
+  ]
+}

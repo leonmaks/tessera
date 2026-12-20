@@ -1,5 +1,5 @@
 @unit-card-journal
-Feature: Journal blocks use the Unit Card surface
+Feature: Journal blocks use the bullet outline
   Scenario: Native hierarchy controls share the journal block without legacy selection
     Given the journal has parent and leaf blocks and an ordinary page exists
     When the native hierarchy controls are used in reading and editing

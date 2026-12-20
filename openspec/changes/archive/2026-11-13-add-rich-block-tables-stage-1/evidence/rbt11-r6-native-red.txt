@@ -1,0 +1,56 @@
+$ node --require ./scripts/windows-user-info-shim.cjs ./node_modules/vitest/vitest.mjs run tests/unit/rich-table-commands.test.ts -t 'both table exits|final-cell Tab at'
+
+ RUN  v5.0.4 E:/dev/codex/tessera_2
+
+ ❯ tests/unit/rich-table-commands.test.ts (40 tests | 4 failed | 35 skipped) 87ms
+   × RBT11 both table exits reach a paragraph and preserve their heading neighbor and prior typing 22ms
+   × RBT11 both table exits reach a paragraph and preserve their codeBlock neighbor and prior typing 5ms
+   × RBT11 final-cell Tab at 100 rows and 1 columns explains the limit without a document, selection or history change 15ms
+   × RBT11 final-cell Tab at 100 rows and 50 columns explains the limit without a document, selection or history change 38ms
+
+⎯⎯⎯⎯⎯⎯⎯ Failed Tests 4 ⎯⎯⎯⎯⎯⎯⎯
+
+ FAIL  tests/unit/rich-table-commands.test.ts > RBT11 both table exits reach a paragraph and preserve their heading neighbor and prior typing
+AssertionError: expected 'heading' to be 'paragraph' // Object.is equality
+
+Expected: "paragraph"
+Received: "heading"
+
+ ❯ tests/unit/rich-table-commands.test.ts:34:94
+
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/4]⎯
+
+ FAIL  tests/unit/rich-table-commands.test.ts > RBT11 both table exits reach a paragraph and preserve their codeBlock neighbor and prior typing
+AssertionError: expected 'codeBlock' to be 'paragraph' // Object.is equality
+
+Expected: "paragraph"
+Received: "codeBlock"
+
+ ❯ tests/unit/rich-table-commands.test.ts:34:94
+
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[2/4]⎯
+
+ FAIL  tests/unit/rich-table-commands.test.ts > RBT11 final-cell Tab at 100 rows and 1 columns explains the limit without a document, selection or history change
+ FAIL  tests/unit/rich-table-commands.test.ts > RBT11 final-cell Tab at 100 rows and 50 columns explains the limit without a document, selection or history change
+AssertionError: expected [] to deep equally contain StringMatching /100.*5000/
+
+- Expected:
+StringMatching /100.*5000/
+
++ Received:
+[]
+
+ ❯ tests/unit/rich-table-commands.test.ts:42:187
+
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[3/4]⎯
+
+
+ Test Files  1 failed (1)
+      Tests  4 failed | 1 passed | 35 skipped (40)
+   Start at  03:18:36
+   Duration  876ms (import 67%, transform 19%, tests 13%, worker 1%)
+
+[ELIFECYCLE] Test failed. See above for more details.

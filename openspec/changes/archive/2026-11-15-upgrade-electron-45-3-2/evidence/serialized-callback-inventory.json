@@ -1,0 +1,10 @@
+{
+  "scannedCallbacks": 87,
+  "findings": [
+    {
+      "path": "tests/desktop/rich-block-tables.spec.ts",
+      "line": 23,
+      "source": "uuid=>{const original=window.fetch.bind(window);let release!:()=>void;const gate=new Promise<void>(done=>{release=done;});const state={entered:false,release,restore:()=>{window.fetch=original;}};(window as unknown as {rbtGate:typeof state}).rbtGate=state;window.fetch=async(input,init)=>{let payload:unknown;try{payload=typeof init?.body==='string'?JSON.parse(init.body):undefined;}catch{/* Not a JSON command. */}if(!state.entered&&payload&&typeof payload==='object'&&'command'in payload&&payload.command&&typeof payload.command==='object'&&'kind'in payload.command&&payload.command.kind==='block.content.set'&&'uuid'in payload.command&&payload.command.uuid===uuid){state.entered=true;await gate;}return original(input,init);};}"
+    }
+  ]
+}

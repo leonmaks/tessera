@@ -1,0 +1,26 @@
+{
+  "status": "PASS",
+  "testOnly": true,
+  "source": "tests/support/rich-section-insertion.ts",
+  "originalSnapshot": "openspec/changes/compact-block-editor-menu/evidence/repair-start-r12/tests/support/rich-section-insertion.ts",
+  "proposed": "openspec/changes/compact-block-editor-menu/evidence/r12-proposed-rich-section-insertion.ts",
+  "beforeSHA256": "6ac5b60803051f8e85b580ee7cf284269f76c1b9a9b758d6b06801f8e099c989",
+  "afterSHA256": "46a9c62142933d1bb7e60afe088aae76bfd1917953baf016e757ede86cd973fd",
+  "outsideFunctionByteIdentical": true,
+  "allOriginalAssertionsVerbatim": [
+    "await expect.poll(hold.entered).toBe(true);",
+    "await expect(groupedControl(page,'alert').filter({hasText:/STALE/})).toBeVisible();",
+    "await expect(f.sections).toHaveCount((f.options.depth??1)+1);",
+    "expect(await f.d.snapshot()).toEqual(foreign);",
+    "await expect(createdTitle(f)).toHaveText('Retained');",
+    "await expect.poll(()=>edited===undefined?undefined:parseRichDocument(edited)).toEqual(creationDocument(f.options,true,'Retained'));",
+    "expect(await f.d.snapshot()).toEqual(foreign);"
+  ],
+  "additionalAssertions": [
+    "await expect(groupedControl(page,'button',{name:/Повторить/}).first()).toBeVisible();",
+    "await expect(groupedControl(page,'alert').filter({hasText:'keep foreign state for inspection'})).toBeVisible();",
+    "expect(submitted.length).toBeGreaterThan(0);",
+    "expect(parseRichDocument(document)).toEqual(creationDocument(f.options,true,'Retained'));",
+    "expect(await f.d.snapshot()).toEqual(foreign);"
+  ]
+}

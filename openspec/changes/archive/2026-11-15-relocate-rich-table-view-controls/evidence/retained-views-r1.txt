@@ -1,0 +1,50 @@
+$ node --require ./scripts/windows-user-info-shim.cjs ./node_modules/@playwright/test/cli.js test tests/e2e/rich-block-table-views.spec.ts --grep-invert performance --workers=1 --retries=0 --max-failures=1 --output=openspec/changes/relocate-rich-table-view-controls/evidence/retained-views-r1-artifacts
+(!) Your Vite config uses features that are unsupported by `configLoader: 'native'`, which is planned to become the default in a future major version of Vite:
+  - import "./scripts/editor-host" without a file extension (../../vite.config.ts:3:28). Add the file extension
+Set `VITE_CONFIG_NATIVE_IGNORE_WARNING=true` to suppress this warning.
+
+Running 55 tests using 1 worker
+
+(node:38804) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+(Use `node --trace-warnings ...` to show where the warning was created)
+  x   1 tests\e2e\rich-block-table-views.spec.ts:1:57 › RTS229 mouse sort controls retain focus and viewport while the inactive caret follows data (3.3s)
+Testing stopped early after 1 maximum allowed failures.
+
+
+  1) tests\e2e\rich-block-table-views.spec.ts:1:57 › RTS229 mouse sort controls retain focus and viewport while the inactive caret follows data 
+
+    Error: expect(received).toEqual(expected) // deep equality
+
+    - Expected  - 1
+    + Received  + 1
+
+      Object {
+    -   "main": 0,
+    +   "main": 2582,
+        "window": 0,
+      }
+
+      27 |
+      28 | for(const input of ['mouse','keyboard'] as const)test(`RTS229 ${input} sort controls retain focus and viewport while the inactive caret follows data`,async({page})=>{
+    > 29 |  const{editor,panel}=await seed(page,fixture(Array.from({length:80},(_,i)=>String(80-i))));await panel.getByLabel('Столбец сортировки',{exact:true}).selectOption({value:'1'});await panel.getByLabel('Тип сортировки',{exact:true}).selectOption('number');const button=panel.getByRole('button',{name:'Сортировать по возрастанию',exact:true});await button.scrollIntoViewIfNeeded();await button.focus();const position=()=>page.evaluate(()=>({window:window.scrollY,main:document.querySelector('main')?.scrollTop??0})),before=await position();if(input==='mouse')await button.click();else await page.keyboard.press('Enter');await expect.poll(async()=>(await values(editor))[0]).toBe('1');await expect(button).toBeFocused();await expect(button).toBeInViewport();expect(await position()).toEqual(before);await editor.locator('tr').nth(1).locator('td p').first().click();await expect(editor).toBeFocused();
+         |                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                          ^
+      30 | });
+      31 |
+      32 | for(const mode of ['hidden','filtered','only-table'] as const)test(`RTS233 ${mode} zero-row headerless root recovers modifier navigation without graph writes`,async({page})=>{
+        at E:\dev\codex\tessera_2\tests\e2e\rich-block-table-views.spec.ts:29:778
+
+    Error Context: openspec\changes\relocate-rich-table-view-controls\evidence\retained-views-r1-artifacts\rich-block-table-views-RTS-0b871-inactive-caret-follows-data\error-context.md
+
+    attachment #2: trace (application/zip) ─────────────────────────────────────────────────────────
+    openspec\changes\relocate-rich-table-view-controls\evidence\retained-views-r1-artifacts\rich-block-table-views-RTS-0b871-inactive-caret-follows-data\trace.zip
+    Usage:
+
+        pnpm exec playwright show-trace openspec\changes\relocate-rich-table-view-controls\evidence\retained-views-r1-artifacts\rich-block-table-views-RTS-0b871-inactive-caret-follows-data\trace.zip
+
+    ────────────────────────────────────────────────────────────────────────────────────────────────
+
+  1 failed
+    tests\e2e\rich-block-table-views.spec.ts:1:57 › RTS229 mouse sort controls retain focus and viewport while the inactive caret follows data 
+  54 did not run
+  1 error was not a part of any test, see above for details
+[ELIFECYCLE] Command failed with exit code 1.

@@ -1,0 +1,57 @@
+$ node --require ./scripts/windows-user-info-shim.cjs ./node_modules/@playwright/test/cli.js test tests/e2e/rich-editor-section.spec.ts tests/e2e/rich-section-insertion.spec.ts --grep 'RES20-|RES19-05 title|RES01-16' --workers=1 --retries=0
+(!) Your Vite config uses features that are unsupported by `configLoader: 'native'`, which is planned to become the default in a future major version of Vite:
+  - import "./scripts/editor-host" without a file extension (../../vite.config.ts:3:28). Add the file extension
+Set `VITE_CONFIG_NATIVE_IGNORE_WARNING=true` to suppress this warning.
+
+Running 7 tests using 1 worker
+
+(node:25436) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+(Use `node --trace-warnings ...` to show where the warning was created)
+  ok 1 tests\e2e\rich-editor-section.spec.ts:1:68 › RES20-02 a top-level heading splits exactly at the caret and saves both styled fragments (3.0s)
+  ok 2 tests\e2e\rich-editor-section.spec.ts:1:68 › RES20-01 a backwards multirow selection moves into the section body, then saved page Undo restores it (2.2s)
+  ok 3 tests\e2e\rich-editor-section.spec.ts:1:68 › RES20-03 page immediate Undo cancels only creation and keeps earlier pending typing (2.0s)
+  ok 4 tests\e2e\rich-editor-section.spec.ts:1:68 › RES20-03 block immediate Undo cancels only creation and keeps earlier pending typing (2.0s)
+  ok 5 tests\e2e\rich-editor-section.spec.ts:1:68 › RES01-16 boundary Backspace preserves section and trailing paragraph accepts text (2.0s)
+  ok 6 tests\e2e\rich-section-insertion.spec.ts:1:42 › RES20-01 wraps a live backwards range in a heading inside a third-level section body (2.2s)
+  x  7 tests\e2e\rich-section-insertion.spec.ts:1:42 › RES19-05 title and a cross-body range stay unavailable without changes (7.2s)
+
+
+  1) tests\e2e\rich-section-insertion.spec.ts:1:42 › RES19-05 title and a cross-body range stay unavailable without changes 
+
+    Error: expect(locator).toHaveAttribute(expected) failed
+
+    Locator: locator('[data-testid=block-row][data-uuid="a03785d8-d10d-4a2b-9afe-89c69fa2adb2"]').getByRole('button', { name: 'Вставить секцию', exact: true })
+    Expected pattern: /выделен/
+    Received string:  "Выделение должно содержать только абзацы и заголовки одного блока или тела секции"
+    Timeout: 5000ms
+
+    Call log:
+      - Expect "toHaveAttribute" locator('[data-testid=block-row][data-uuid="a03785d8-d10d-4a2b-9afe-89c69fa2adb2"]').getByRole('button', { name: 'Вставить секцию', exact: true }) with timeout 5000ms
+      - waiting for locator('[data-testid=block-row][data-uuid="a03785d8-d10d-4a2b-9afe-89c69fa2adb2"]').getByRole('button', { name: 'Вставить секцию', exact: true })
+        14 × locator resolved to <button disabled type="button" data-rich-menu-focus="true" aria-label="Вставить секцию" title="Выделение должно содержать только абзацы и заголовки одного блока или тела секции">＋ Секция</button>
+           - unexpected value "Выделение должно содержать только абзацы и заголовки одного блока или тела секции"
+
+
+      17 | for(const[name,options]of cases)test(`RES19-01 RES19-02 ${name} saves exact fragments and new section`,async({page})=>{const f=await creationFixture(page,new ProjectJournalDriver(page),options),before=await f.d.snapshot();await chooseNestedCreation(f);await commit(f);const after=await f.d.snapshot();expect(after.revision).toBe(before.revision+1);expect(after.blocks.map(b=>[b.uuid,b.parent,b.page])).toEqual(before.blocks.map(b=>[b.uuid,b.parent,b.page]));expect(after.blocks.filter(b=>b.uuid!==f.id)).toEqual(before.blocks.filter(b=>b.uuid!==f.id));});
+      18 | test('RES19-03 keyboard menu activation focuses independent title and types without source marks',async({page})=>{const f=await creationFixture(page,new ProjectJournalDriver(page),{depth:2,heading:true});await chooseNestedCreation(f,true);await expect(f.editor).toBeFocused();await page.keyboard.type('Created');await expect(createdTitle(f)).toHaveText('Created');await commit(f,'Created');});
+    > 19 | test('RES19-05 title and a cross-body range stay unavailable without changes',async({page})=>{const f=await creationFixture(page,new ProjectJournalDriver(page),{depth:2}),before=await f.d.snapshot();await creationCaret(f.parentSection.locator(':scope > div > [data-type=detailsSummary]'),2);await expect(f.insert).toBeDisabled();await expect(f.insert).toHaveAttribute('title',/тел[ео]/);await creationCaret(f.row,5);await f.editor.evaluate(root=>{const from=root.querySelector(':scope > p')!.firstChild!,to=getSelection()!.focusNode!;getSelection()!.setBaseAndExtent(from,1,to,getSelection()!.focusOffset);});await expect(f.insert).toBeDisabled();await expect(f.insert).toHaveAttribute('title',/выделен/);expect(await f.d.snapshot()).toEqual(before);});
+         |                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                               ^
+      20 | test('RES19-04 one semantic commit, reload and shared undo preserve block identity and graph descendants',async({page})=>{const f=await creationFixture(page,new ProjectJournalDriver(page),{depth:3,heading:true});const child=(await f.d.legacy({kind:'block.insert',parent:f.id,content:'Graph descendant'})).focus!,before=await f.d.snapshot();const commands:unknown[]=[];await page.route('**/local/editor',async route=>{const value:unknown=route.request().postDataJSON();if(contentSet(value))commands.push(value);await route.continue();});await chooseNestedCreation(f);await commit(f);const after=await f.d.snapshot();expect(commands).toHaveLength(1);expect(after.revision).toBe(before.revision+1);expect(after.blocks.find(b=>b.uuid===child)).toEqual(before.blocks.find(b=>b.uuid===child));await page.reload();await page.locator(`[data-block="${f.id}"] p`).first().click();await expect(f.sections).toHaveCount(4);const toggle=f.sections.last().locator(':scope > button');await expect(toggle).toHaveAttribute('aria-expanded','false');await toggle.press('Space');await expect(toggle).toHaveAttribute('aria-expanded','true');expect(await f.d.snapshot()).toEqual(after);await f.d.legacy({kind:'history.undo'});expect(await saved(f)).toEqual(creationDocument(f.options));});
+      21 | test('RES19-05 rejected save retains full nested draft and explicit retry saves it',async({page})=>{await rejectCreationThenRetry(await creationFixture(page,new ProjectJournalDriver(page),{depth:2}));});
+      22 | test('RES19-05 stale creation retains draft without overwriting foreign content',async({page})=>{await assertStaleCreation(await creationFixture(page,new ProjectJournalDriver(page),{depth:2}));});
+        at E:\dev\codex\tessera_2\tests\e2e\rich-section-insertion.spec.ts:19:671
+
+    Error Context: test-results\rich-section-insertion-RES-ac752-unavailable-without-changes\error-context.md
+
+    attachment #2: trace (application/zip) ─────────────────────────────────────────────────────────
+    test-results\rich-section-insertion-RES-ac752-unavailable-without-changes\trace.zip
+    Usage:
+
+        pnpm exec playwright show-trace test-results\rich-section-insertion-RES-ac752-unavailable-without-changes\trace.zip
+
+    ────────────────────────────────────────────────────────────────────────────────────────────────
+
+  1 failed
+    tests\e2e\rich-section-insertion.spec.ts:1:42 › RES19-05 title and a cross-body range stay unavailable without changes 
+  6 passed (23.4s)
+[ELIFECYCLE] Command failed with exit code 1.

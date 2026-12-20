@@ -1,3 +1,4 @@
+import {openJournalMenu} from '../support/journal-bullet.js';
 import {expect,test,type Page} from '@playwright/test';import type {EditorSnapshot} from '@tessera-ts/domain';
 import {ProjectJournalDriver} from '../support/project-journal-ui.js';import {awaitSaved} from '../support/save-state.js';
 const row=(p:Page,id:string)=>p.locator(`[data-testid=block-row][data-uuid="${id}"]`),menu=(p:Page)=>p.getByRole('menu',{name:'Действия блока',exact:true});
@@ -9,7 +10,7 @@ const caret=(p:Page)=>p.evaluate(()=>({text:document.getSelection()?.focusNode?.
 function preserve(before:EditorSnapshot,after:EditorSnapshot,moved:string,parent:string){expect(after.blocks).toHaveLength(before.blocks.length);for(const original of before.blocks){const current=after.blocks.find(x=>x.uuid===original.uuid)!;for(const field of ['uuid','page','content','document','metadata']as const)expect(current[field]).toEqual(original[field]);expect(current.parent).toBe(original.uuid===moved?parent:original.parent);}}
 
 test('UM01 menu and page hint display Alt-only nesting with ten unchanged actions and no graph write',async({page})=>{
- const{d,b}=await seed(page,'2035-01-01'),before=await d.snapshot();await row(page,b).getByRole('button',{name:'Действия блока',exact:true}).click();await expect(menu(page).getByRole('menuitem')).toHaveCount(10);
+ const{d,b}=await seed(page,'2035-01-01'),before=await d.snapshot();await row(page,b).locator('.journal-bullet').click({button:'right'});await expect(menu(page).getByRole('menuitem')).toHaveCount(10);
  for(const [label,key]of [['Вложить в предыдущий соседний блок','Alt+→'],['Вывести на уровень выше','Alt+←']]as const){await expect(menu(page).getByRole('menuitem',{name:label,exact:true})).toHaveAttribute('title',`${label} · ${key}`);await expect(menu(page).getByText(key,{exact:true})).toBeVisible();}
  await expect(page.locator('.hints')).toContainText('Вложенность — Alt+→ / ←.');await expect(page.locator('.hints')).not.toContainText('Alt+Shift+→');expect(await d.snapshot()).toEqual(before);await page.keyboard.press('Escape');expect(await d.snapshot()).toEqual(before);
 });
@@ -21,7 +22,7 @@ test('UM02 AltRight Left move the whole rich subtree with stable caret metadata 
  await activate(page,a);const boundary=await d.snapshot();await page.keyboard.press('Alt+ArrowRight');await page.keyboard.press('Alt+ArrowLeft');expect(await d.snapshot()).toEqual(boundary);
 });
 test('UM03 retired Shift arrows and protected forms do not move while localized physical Alt arrows work',async({page})=>{
- const{d,root,a,b,c}=await seed(page,'2035-01-03');await row(page,b).getByRole('button',{name:'Время встречи',exact:true}).click();const dialog=row(page,b).getByRole('dialog'),start=dialog.getByLabel('Начало',{exact:true}),before=await d.snapshot();await expect(start).toBeVisible();await start.press('Alt+ArrowRight');expect(await d.snapshot()).toEqual(before);await dialog.getByRole('button',{name:'Закрыть',exact:true}).click();await activate(page,b);
+ const{d,root,a,b,c}=await seed(page,'2035-01-03');await openJournalMenu(row(page,b));await row(page,b).getByRole('button',{name:'Время встречи',exact:true}).click();const dialog=row(page,b).getByRole('dialog'),start=dialog.getByLabel('Начало',{exact:true}),before=await d.snapshot();await expect(start).toBeVisible();await start.press('Alt+ArrowRight');expect(await d.snapshot()).toEqual(before);await dialog.getByRole('button',{name:'Закрыть',exact:true}).click();await activate(page,b);
  await page.keyboard.press('Alt+Shift+ArrowRight');await page.keyboard.press('Alt+Shift+ArrowLeft');expect(await d.snapshot()).toEqual(before);
  for(const extra of [{repeat:true},{isComposing:true},{ctrlKey:true},{metaKey:true}])await page.evaluate(extra=>document.activeElement?.dispatchEvent(new KeyboardEvent('keydown',{code:'ArrowRight',key:'任意',altKey:true,bubbles:true,cancelable:true,...extra})),extra);expect(await d.snapshot()).toEqual(before);
  await page.evaluate(()=>document.activeElement?.dispatchEvent(new KeyboardEvent('keydown',{code:'ArrowRight',key:'я',altKey:true,bubbles:true,cancelable:true})));await expect.poll(async()=>(await d.snapshot()).blocks.find(x=>x.uuid===b)?.parent).toBe(a);await expect(row(page,b).locator('[contenteditable=true]')).toBeFocused();await awaitSaved(page);

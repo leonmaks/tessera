@@ -1,0 +1,50 @@
+(!) Your Vite config uses features that are unsupported by `configLoader: 'native'`, which is planned to become the default in a future major version of Vite:
+  - import "./scripts/editor-host" without a file extension (../../vite.config.ts:3:28). Add the file extension
+Set `VITE_CONFIG_NATIVE_IGNORE_WARNING=true` to suppress this warning.
+
+Running 1 test using 1 worker
+
+(node:44828) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+(Use `node --trace-warnings ...` to show where the warning was created)
+  x  1 tests\e2e\rich-block-table-views.spec.ts:1:57 › RTS226 hidden resized pinned reader/editor geometry and keyboard focus at supported viewport and zoom (18.3s)
+Testing stopped early after 1 maximum allowed failures.
+
+
+  1) tests\e2e\rich-block-table-views.spec.ts:1:57 › RTS226 hidden resized pinned reader/editor geometry and keyboard focus at supported viewport and zoom 
+
+    Error: expect(locator).toBeFocused() failed
+
+    Locator:  locator('[data-table-owner-block="50af69d9-d364-44f6-a5f0-05d7964dd15f"]').filter({ has: locator('[data-table-view-trigger][aria-label="Вид таблицы 1"]').or(getByRole('dialog', { name: /^(Вид|Настройки) таблицы 1$/ })) }).locator('[data-table-view-trigger]')
+    Expected: focused
+    Received: inactive
+    Timeout:  5000ms
+
+    Call log:
+      - Expect "toBeFocused" locator('[data-table-owner-block="50af69d9-d364-44f6-a5f0-05d7964dd15f"]').filter({ has: locator('[data-table-view-trigger][aria-label="Вид таблицы 1"]').or(getByRole('dialog', { name: /^(Вид|Настройки) таблицы 1$/ })) }).locator('[data-table-view-trigger]') with timeout 5000ms
+      - waiting for locator('[data-table-owner-block="50af69d9-d364-44f6-a5f0-05d7964dd15f"]').filter({ has: locator('[data-table-view-trigger][aria-label="Вид таблицы 1"]').or(getByRole('dialog', { name: /^(Вид|Настройки) таблицы 1$/ })) }).locator('[data-table-view-trigger]')
+        14 × locator resolved to <button aria-expanded="false" aria-haspopup="dialog" aria-label="Вид таблицы 1" data-table-view-trigger="true" class="rich-table-view-trigger" aria-describedby="table-view-status-50af69d9-d364-44f6-a5f0-05d7964dd15f-1">…</button>
+           - unexpected value "inactive"
+
+
+      76 |   const reader=host.locator('.rich-readonly');await reader.locator('.tableWrapper').scrollIntoViewIfNeeded();await expect.poll(async()=>(await geometry(reader)).pinned).toBe(true);await expect.poll(async()=>{const g=await geometry(reader);return g.effectiveLeft===g.expectedLeft;}).toBe(true);if(!(await geometry(reader)).expectedLeft)await expect(panel.getByRole('log')).toContainText('ширины');await reader.locator('.tableWrapper').evaluate(wrapper=>{wrapper.scrollTop=180;wrapper.scrollLeft=120;});await expect.poll(()=>geometry(reader)).toMatchObject({tables:1,pinned:true,hidden:true,cornerInside:true,overflow:true});const read=await geometry(reader);expect(read.alignment).toBeLessThanOrEqual(2);expect(Math.abs(read.resizedWidth-260)).toBeLessThanOrEqual(2);expect(await d.snapshot()).toEqual(before);await host.locator('.rich-readonly > p').first().click();editor=host.locator('.rich-block[contenteditable=true]');await expect(editor).toBeVisible();
+      77 |  }
+    > 78 |  await page.setViewportSize({width:440,height:1400});await page.evaluate(()=>{document.documentElement.style.zoom='2';});await expect.poll(async()=>{const g=await geometry(editor);return g.pinned&&!g.effectiveLeft&&!g.expectedLeft;}).toBe(true);const narrow=await geometry(editor);expect(narrow.clientWidthCss).toBeGreaterThanOrEqual(narrow.leftWidthCss);expect(narrow.clientWidthCss).toBeLessThan(narrow.leftWidthCss+24);if(!await panel.getByRole('dialog').count())await openView(panel);for(let c=1;c<16;c++)if(c!==2)await hide(panel,'column',c);await closeView(panel);await expect.poll(async()=>{const g=await geometry(editor);return g.pinned&&g.effectiveLeft&&g.expectedLeft;}).toBe(true);await expect(panel.locator('[data-table-view-trigger]')).toBeFocused();await expect(panel.getByRole('log')).not.toContainText('ширины');await openView(panel);await panel.getByRole('button',{name:'Показать всё',exact:true}).click();await closeView(panel);await expect.poll(async()=>{const g=await geometry(editor);return g.pinned&&!g.effectiveLeft&&!g.expectedLeft;}).toBe(true);await expect(panel.locator('[data-table-view-trigger]')).toBeFocused();await requestedPin(panel,'Закрепить шапку слева','true');await expect(panel.getByRole('log')).toContainText('ширины');expect(await d.snapshot()).toEqual(before);
+         |                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                        ^
+      79 | });
+      80 | test('RTS227 unsupported saved geometry and opaque content keep stage2 actions unavailable',async({page})=>{const t=fixture(),legacy={...t,content:t.content.map((r,i)=>i===1?{...r,content:r.content.map((c,j)=>j===1?{...c,content:[{type:'futureWidget',content:[paragraph('Keep future')]}]}:c)}:r)}, {d,id,panel}=await seed(page,legacy),before=await d.snapshot();await expect(panel.getByRole('button',{name:'Сортировать по возрастанию',exact:true})).toBeDisabled();expect(await d.snapshot()).toEqual(before);expect(JSON.stringify((await saved(d,id)).content)).toContain('Keep future');});
+      81 | test('RTS228 view-only operations keep an empty table and its graph revision on settlement',async({page})=>{const{d,id,editor,panel}=await seed(page,createRichTable({rows:1,columns:1,headers:'none'})),before=await d.snapshot();await openView(panel);await panel.getByRole('button',{name:'Сбросить вид',exact:true}).click();await editor.press('Control+Enter');await awaitSaved(page);expect(await d.snapshot()).toEqual(before);expect((await saved(d,id)).content).toHaveLength(1);});
+        at E:\dev\codex\tessera_2\tests\e2e\rich-block-table-views.spec.ts:78:1128
+
+    Error Context: openspec\changes\relocate-rich-table-view-controls\evidence\pin-geometry-r3-artifacts\rich-block-table-views-RTS-554a1-supported-viewport-and-zoom\error-context.md
+
+    attachment #8: trace (application/zip) ─────────────────────────────────────────────────────────
+    openspec\changes\relocate-rich-table-view-controls\evidence\pin-geometry-r3-artifacts\rich-block-table-views-RTS-554a1-supported-viewport-and-zoom\trace.zip
+    Usage:
+
+        npx playwright show-trace openspec\changes\relocate-rich-table-view-controls\evidence\pin-geometry-r3-artifacts\rich-block-table-views-RTS-554a1-supported-viewport-and-zoom\trace.zip
+
+    ────────────────────────────────────────────────────────────────────────────────────────────────
+
+  1 failed
+    tests\e2e\rich-block-table-views.spec.ts:1:57 › RTS226 hidden resized pinned reader/editor geometry and keyboard focus at supported viewport and zoom 
+  1 error was not a part of any test, see above for details

@@ -1,0 +1,5 @@
+# POST R2 repair within approved scope
+
+Fresh POST R2 found one missed approved behavior: Ctrl+Alt+0…6 used stock Tiptap commands, which did not format a detailsSummary and could format multiple rows. Formal FAIL,97snapshots+2additionalinputs remain unchanged. Unwrap repair was independently accepted; no other implementation blocker found. Existing rich-block-editor/style tests/BDD/UI scope covers the repair; no public contract or cross-phase expansion.
+
+Added explicit shortcut outcome/scenario under existing RES04-01 and permanent real registered-handler tests, real keyboard browser case and actual BDD. RED before production: shortcut-red.log (missing binding), shortcut-bdd-red.log (requested1, actual0). Existing assertions/fixtures/baselines not relaxed. High-priority rowStyleShortcuts intercepts Mod-Alt-0…6, calls the same setRowStyle as menu for editable rows, and consumes invalid/readonly targets so StarterKit cannot format other rows. Tests cover all seven styles, repeat no-op, original selection, independent sibling/body and multirow rejection. Focused GREEN3files20tests. Full suites and fresh POST required before any transition/archive.

@@ -1,0 +1,21 @@
+{
+  "gateStatus": "PASS",
+  "changeName": "fix-block-undo-body-focus",
+  "phase": "07",
+  "reviewerContext": "fresh-read-only",
+  "reviewerModel": "GPT-6 (Codex frontier family)",
+  "implementationModel": "GPT-6 (Codex frontier family)",
+  "reviewSession": "/root/undo_body_pre",
+  "reviewedArtifacts": {
+    "openspec/changes/fix-block-undo-body-focus/proposal.md": "d593c8b987e440fda02e9a19c4c407f7ab559de9f755a65dcd303c3553e9141a",
+    "openspec/changes/fix-block-undo-body-focus/design.md": "17b8ce2221747f1e5c96568fd4f3fbf1927f12d30dd83f468400ecc63fd55975",
+    "openspec/changes/fix-block-undo-body-focus/specs/editor-ui/spec.md": "3b3a9a67d9e23bd7fac81a4d441ad65d046bb4453b0711c3045d5fef2553fe17",
+    "openspec/changes/fix-block-undo-body-focus/bdd/block-undo-body-focus.feature": "a7334114c9f746ac806f6f8210495e0d56a97a749b5bfba55c4fa59246c4d45e",
+    "openspec/changes/fix-block-undo-body-focus/scope.mjs": "b031fb999f9f5f3f813f6f25db5b271fe7c9e7b740b89331f33a9e539647983b"
+  },
+  "preconditions": [
+    "Activate only this change in Phase 07 at frozen HEAD, preserve the upstream pin and inherited files, complete scope capture and pass pnpm phase:pre before production edits.",
+    "Record RED on the original desktop build at the second Ctrl+Z with actual body focus and no intervening focus change, then require exactly one graph revision, same UUID/page/parent/order, empty headerless table document and native restart durability. Preserve the existing redo-only restart assertion in a separate branch.",
+    "Limit production to the existing document listener's body-targeted undo path, reuse physical resolver and existing semantic undo action and availability with no duplicate dispatch, leave focused root/block/editor and redo behaviors intact. Run focused, typecheck/full verify, pinned parity, scope and strict OpenSpec checks before independent POST."
+  ]
+}

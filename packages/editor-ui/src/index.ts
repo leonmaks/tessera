@@ -98,5 +98,18 @@ function renderBlock(node: unknown): string {
 export { RichBlockEditor, richBlockExtensions, textOffsetToPosition } from "./rich-block-editor.js";
 export type { RichBlockEditorProps, RichBlockCommit, RichEditorInstance } from "./rich-block-editor.js";
 export { editorDocumentToCanonical, canonicalDocumentToEditor, richHeadingLevel } from './rich-document-adapter.js';
-export {insertRichSection,unwrapRichSection,sectionAtSelection,sectionInsertionReason,sectionDocumentFromEditor} from './rich-section-extension.js';
+export {insertRichSection,unwrapRichSection,sectionAtSelection,sectionInsertionReason,sectionDocumentFromEditor,editorSectionDisclosure} from './rich-section-extension.js';
+export type { RichEmptyRowCaret } from './rich-section-extension.js';
 export {rowStyleContext,setRowStyle,captureRowStyleIntent} from './rich-section-style.js';
+export {rowTypographyContext,setRowTypography,captureRowTypographyIntent} from './rich-typography.js';
+export {fontFamilies,rowFontPresentation,typographyHTMLAttributes} from './rich-typography-attributes.js';
+export {insertRichTable,tableInsertionReason,changeRichTable,toggleRichTableHeader,richTableAtSelection,tableActionReason,tableHeaderModes,setRichTableColumnWidth,exitRichTable,tableEditMeta,tableHistoryKey} from './rich-table-extension.js';
+export type {RichTableAction,RichTableContext} from './rich-table-extension.js';
+export {RichTableControls} from './rich-table-controls.js';
+export {EditorMenuGroup} from './editor-menu-popover.js';
+export {EditorMenuIcon} from './editor-menu-icons.js';
+export type {RichTableCaret} from './rich-table-selection.js';
+export {sortRichTableCommand,cachedRichTableAt} from './rich-table-view-extension.js';
+export type {RichTableViewOptions} from './rich-table-view-extension.js';
+
+export {isCanonicalRichTableDocument} from './rich-table-selection.js';

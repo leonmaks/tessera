@@ -1,0 +1,48 @@
+$ node --require ./scripts/windows-user-info-shim.cjs ./node_modules/@playwright/test/cli.js test --config playwright.electron.config.ts tests/desktop/block-redo-shortcut.spec.ts tests/desktop/rich-block-tables.spec.ts --workers=1 --retries=0 --output .tmp/block-redo-native-green
+
+Running 4 tests using 1 worker
+
+(node:21072) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+(Use `node --trace-warnings ...` to show where the warning was created)
+  x  1 tests\desktop\block-redo-shortcut.spec.ts:23:1 › page Ctrl+Shift+Z repeats removal of an empty table block and survives restart (53.0s)
+(node:30284) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+(Use `node --trace-warnings ...` to show where the warning was created)
+  ok 2 tests\desktop\rich-block-tables.spec.ts:9:49 › RBT18 RBT19 RBT20 RBT23 desktop page pending close restart empty table and stale recovery (6.3s)
+  ok 3 tests\desktop\rich-block-tables.spec.ts:9:49 › RBT18 RBT19 RBT20 RBT23 desktop journal pending close restart empty table and stale recovery (6.7s)
+  ok 4 tests\desktop\rich-block-tables.spec.ts:9:49 › RBT18 RBT19 RBT20 RBT23 desktop event pending close restart empty table and stale recovery (6.8s)
+
+
+  1) tests\desktop\block-redo-shortcut.spec.ts:23:1 › page Ctrl+Shift+Z repeats removal of an empty table block and survives restart 
+
+    TimeoutError: page.goto: Timeout 30000ms exceeded.
+    Call log:
+      - navigating to "tessera://app/pages/2d535847-4dc2-4e65-853e-5e92df94b3a6", waiting until "load"
+
+
+       at ..\support\project-journal-ui.ts:73
+
+      71 |   }
+      72 |   async go(path: string) {
+    > 73 |     await this.page.goto(path.startsWith('/') && this.page.url().startsWith('tessera://') ? `tessera://app${path}` : path);
+         |                     ^
+      74 |     await expect(this.page.locator('.topbar')).toBeVisible();
+      75 |   }
+      76 |   async follow(path: string) {
+        at ProjectJournalDriver.go (E:\dev\codex\tessera_2\tests\support\project-journal-ui.ts:73:21)
+        at openPage (E:\dev\codex\tessera_2\tests\desktop\block-redo-shortcut.spec.ts:16:40)
+        at E:\dev\codex\tessera_2\tests\desktop\block-redo-shortcut.spec.ts:81:22
+
+    Error Context: .tmp\block-redo-native-green\block-redo-shortcut-page-C-bf3f2--block-and-survives-restart\error-context.md
+
+    attachment #2: trace (application/zip) ─────────────────────────────────────────────────────────
+    .tmp\block-redo-native-green\block-redo-shortcut-page-C-bf3f2--block-and-survives-restart\trace.zip
+    Usage:
+
+        pnpm exec playwright show-trace .tmp\block-redo-native-green\block-redo-shortcut-page-C-bf3f2--block-and-survives-restart\trace.zip
+
+    ────────────────────────────────────────────────────────────────────────────────────────────────
+
+  1 failed
+    tests\desktop\block-redo-shortcut.spec.ts:23:1 › page Ctrl+Shift+Z repeats removal of an empty table block and survives restart 
+  3 passed (1.3m)
+[ELIFECYCLE] Command failed with exit code 1.

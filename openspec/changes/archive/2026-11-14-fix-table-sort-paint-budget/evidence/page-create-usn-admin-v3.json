@@ -1,0 +1,54 @@
+{
+  "status": "READ_FAILED_OR_INCOMPLETE",
+  "at": "2026-11-14T12:06:12.275Z",
+  "query": "Usn Journal ID   : 0x01dbfa5cef5b5be7\r\nFirst Usn        : 0x0000000356800000\r\nNext Usn         : 0x0000000358841458\r\nLowest Valid Usn : 0x0000000000000000\r\nMax Usn          : 0x00000fffffff0000\r\nMaximum Size     : 0x0000000002000000 (32,0 MB)\r\nAllocation Delta : 0x0000000000800000 ( 8,0 MB)\r\nMinimum record version supported : 2\r\nMaximum record version supported : 4\r\nWrite range tracking: Disabled\r\n",
+  "args": [
+    "usn",
+    "readjournal",
+    "E:",
+    "startusn=0x0000000356800000",
+    "csv"
+  ],
+  "rawBytes": 733,
+  "rawSha256": "8f5c5808364fc70842a4ae861f4e4167b5664b98ba118390893a0e7503a36751",
+  "header": [
+    "Usn",
+    "File name",
+    "File name length",
+    "Reason #",
+    "Reason",
+    "Time stamp",
+    "File attributes #",
+    "File attributes",
+    "File ID",
+    "Parent file ID",
+    "Source info #",
+    "Source info",
+    "Security ID",
+    "Major version",
+    "Minor version",
+    "Record length",
+    "Number of extents",
+    "Remaining extents",
+    "Extent",
+    "Offset",
+    "Length"
+  ],
+  "matches": [],
+  "rowsProcessed": 0,
+  "problem": "COLUMN_COUNT_MISMATCH",
+  "nativeExit": {
+    "code": null,
+    "signal": "SIGTERM"
+  },
+  "stderrBytes": 0,
+  "limits": {
+    "queryMs": 5000,
+    "readMs": 30000,
+    "rawTextBytes": 134217728,
+    "lineChars": 1048576,
+    "matchBytes": 2097152,
+    "matches": 4096
+  },
+  "limitation": "Streaming read of existing journal only; exact two-name allowlist. Unknown/partial formats remain incomplete. Missing records/rollover are not absence and USN is not COMMIT-return/durability evidence."
+}

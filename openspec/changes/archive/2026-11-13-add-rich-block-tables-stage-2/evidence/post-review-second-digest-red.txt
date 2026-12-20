@@ -1,0 +1,39 @@
+$ node --require ./scripts/windows-user-info-shim.cjs ./node_modules/vitest/vitest.mjs run tests/unit/rich-table-view-preferences.test.ts --maxWorkers=1
+
+ RUN  v5.0.4 E:/dev/codex/tessera_2
+
+ ❯ tests/unit/rich-table-view-preferences.test.ts (15 tests | 3 failed) 57ms
+   × RTS218 stale second-digest resolve cannot reset a newer view or reused table address 9ms
+   × RTS218 stale second-digest reject cannot reset a newer view or reused table address 1ms
+   × RTS218 stale second-digest replace cannot reset a newer view or reused table address 1ms
+
+⎯⎯⎯⎯⎯⎯⎯ Failed Tests 3 ⎯⎯⎯⎯⎯⎯⎯
+
+ FAIL  tests/unit/rich-table-view-preferences.test.ts > RTS218 stale second-digest resolve cannot reset a newer view or reused table address
+ FAIL  tests/unit/rich-table-view-preferences.test.ts > RTS218 stale second-digest reject cannot reset a newer view or reused table address
+ FAIL  tests/unit/rich-table-view-preferences.test.ts > RTS218 stale second-digest replace cannot reset a newer view or reused table address
+AssertionError: expected false to be true // Object.is equality
+
+- Expected
++ Received
+
+- true
++ false
+
+ ❯ tests/unit/rich-table-view-preferences.test.ts:57:32
+     55|  await store.set(0,foreign,{...createRichTableView(),hiddenRows:[2],pi…
+     56|  if(outcome==='reject')reject(new Error('Deferred stale digest failure…
+     57|  expect(store.same(0,foreign)).toBe(true);expect(store.read(0).hiddenR…
+       |                                ^
+     58| });
+     59|
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/3]⎯
+
+
+ Test Files  1 failed (1)
+      Tests  3 failed | 12 passed (15)
+   Start at  10:14:32
+   Duration  660ms (import 60%, transform 24%, tests 14%, worker 2%)
+
+[ELIFECYCLE] Test failed. See above for more details.

@@ -1,0 +1,40 @@
+[
+  {
+    "log": "System",
+    "status": "READ",
+    "maximum": 50,
+    "events": [
+      {
+        "Id": 7031,
+        "ProviderName": "Service Control Manager",
+        "TimeCreated": "2026-11-14T07:04:06.1251731+03:00",
+        "Message": "The Microsoft Defender Antivirus Network Inspection Service service terminated unexpectedly.  It has done this 1 time(s).  The following corrective action will be taken in 60000 milliseconds: Restart the service."
+      }
+    ]
+  },
+  {
+    "log": "Application",
+    "status": "READ",
+    "maximum": 50,
+    "events": [
+      {
+        "Id": 1000,
+        "ProviderName": "Application Error",
+        "TimeCreated": "2026-11-14T07:03:47.9773458+03:00",
+        "Message": "Faulting application name: NisSrv.exe, version: 4.18.26100.4, time stamp: 0x5bb8116e\r\nFaulting module name: NisSrv.exe, version: 4.18.26100.4, time stamp: 0x5bb8116e\r\nException code: 0xc0000409\r\nFault offset: 0x0000000000197a79\r\nFaulting process id: 0x24F0\r\nFaulting application start time: 0x1DD719E24C28E54\r\nFaulting application path: C:\\ProgramData\\Microsoft\\Windows Defender\\Platform\\4.18.26100.4-0\\NisSrv.exe\r\nFaulting module path: C:\\ProgramData\\Microsoft\\Windows Defender\\Platform\\4.18.26100.4-0\\NisSrv.exe\r\nReport Id: 815fd4f2-4f30-4578-9f31-096833b0db3e\r\nFaulting package full name: \r\nFaulting package-relative application ID: "
+      },
+      {
+        "Id": 1000,
+        "ProviderName": "Application Error",
+        "TimeCreated": "2026-11-14T07:03:47.9181245+03:00",
+        "Message": "Faulting application name: pwsh.exe, version: 7.6.9.500, time stamp: 0x6ada0000\r\nFaulting module name: Microsoft.PowerShell.ConsoleHost.dll, version: 7.6.9.500, time stamp: 0x9a64a54b\r\nException code: 0x80131623\r\nFault offset: 0x000000000004caa2\r\nFaulting process id: 0xA4B8\r\nFaulting application start time: 0x1DD73ED1FF32B5F\r\nFaulting application path: C:\\Program Files\\WindowsApps\\OpenAI.CodexPrimaryRuntime.v26-1110-778-0_26.1110.778.0_x64__3k8sg7r9htsxt\\dependencies\\native\\powershell\\pwsh.exe\r\nFaulting module path: C:\\Program Files\\WindowsApps\\OpenAI.CodexPrimaryRuntime.v26-1110-778-0_26.1110.778.0_x64__3k8sg7r9htsxt\\dependencies\\native\\powershell\\Microsoft.PowerShell.ConsoleHost.dll\r\nReport Id: 1160293f-e812-485b-86f9-99de235cb6eb\r\nFaulting package full name: \r\nFaulting package-relative application ID: "
+      },
+      {
+        "Id": 1025,
+        "ProviderName": ".NET Runtime",
+        "TimeCreated": "2026-11-14T07:03:37.7136196+03:00",
+        "Message": "Application: pwsh.exe\nCoreCLR Version: 10.0.1426.52326\n.NET Version: 10.0.14\nDescription: The application requested process termination through System.Environment.FailFast.\nMessage: Exception of type 'System.OutOfMemoryException' was thrown.\nDescription: The process was terminated due to an unhandled exception.System.OutOfMemoryException: Exception of type 'System.OutOfMemoryException' was thrown.\r\n   at System.Array.Sort[T](T[] array, Int32 index, Int32 length, IComparer`1 comparer)\r\n   at System.Array.Sort[TKey,TValue](TKey[] keys, TValue[] items, Int32 index, Int32 length, IComparer`1 comparer)\r\n   at System.Enum.EnumInfo`1..ctor(Boolean hasFlagsAttribute, TStorage[] values, String[] names)\r\n   at System.Enum.EnumInfo`1.Create(RuntimeType type, Boolean getNames)\r\n   at System.RuntimeType.IGenericCacheEntry`1.CreateAndCache(RuntimeType type)\r\n   at System.Enum.<GetEnumInfo>g__InitializeEnumInfo|5_0[TStorage](RuntimeType enumType, Boolean getNames)\r\n   at System.Enum.IsDefinedPrimitive[TStorage](RuntimeType enumType, TStorage value)\r\n   at System.RuntimeType.IsEnumDefined(Object value)\r\n   at Microsoft.Win32.RegistryKey.GetValueKind(String name)\r\n   at System.Management.Automation.Platform.get_IsIoT()\r\n   at System.Management.Automation.Platform.get_IsWindowsDesktop()\r\n   at Microsoft.PowerShell.TaskbarJumpList.CreateRunAsAdministratorJumpList()\r\n   at Microsoft.PowerShell.ConsoleHost.Start(String bannerText, String helpText, Boolean issProvidedExternally)\r\n   at Microsoft.PowerShell.UnmanagedPSEntry.Start(String[] args, Int32 argc)\nStack:\n   at System.Environment.FailFast(System.Runtime.CompilerServices.StackCrawlMarkHandle, System.String, System.Runtime.CompilerServices.ObjectHandleOnStack, System.String)\n   at System.Environment.FailFast(System.Threading.StackCrawlMark ByRef, System.String, System.Exception, System.String)\n   at System.Environment.FailFast(System.String, System.Exception)\n   at Microsoft.PowerShell.UnmanagedPSEntry.Start(System.String[], Int32)\n   at Microsoft.PowerShell.ManagedPSEntry.Main(System.String[])\n"
+      }
+    ]
+  }
+]

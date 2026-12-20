@@ -32,7 +32,7 @@
     "package:desktop": "pnpm build:desktop && node scripts/package-desktop.mjs",
     "test:desktop": "node --require ./scripts/windows-user-info-shim.cjs ./node_modules/@playwright/test/cli.js test --config playwright.electron.config.ts",
     "dev:web": "node --require ./scripts/windows-user-info-shim.cjs ./node_modules/vite/bin/vite.js apps/web --config vite.config.ts --host 127.0.0.1 --port 4173 --strictPort",
-    "verify": "pnpm check:boundaries && pnpm check:specs && pnpm check:phase-gate && pnpm typecheck && pnpm test",
+    "verify": "node scripts/verify.mjs",
     "codex:next": "node scripts/next-phase.mjs"
   },
   "devDependencies": {
@@ -44,7 +44,7 @@
     "@types/node": "22.20.5",
     "@types/react": "19.3.0",
     "@types/react-dom": "19.3.0",
-    "electron": "44.7.0",
+    "electron": "45.3.2",
     "esbuild": "0.28.2",
     "fast-check": "4.10.2",
     "tsx": "4.23.15",

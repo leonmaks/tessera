@@ -1,0 +1,13 @@
+$ node --require ./scripts/windows-user-info-shim.cjs ./node_modules/vitest/vitest.mjs run tests/parity --maxWorkers=1
+
+ RUN  v5.0.4 E:/dev/codex/tessera_2
+
+
+ Test Files  27 passed (27)
+      Tests  47 passed (47)
+   Start at  00:14:32
+   Duration  92.36s (tests 93%, import 7%)
+
+    Isolate  27 workers spawned · ~187ms startup each (spawn + environment, per file)
+             at least ~4.87s faster with isolate: false — reuses workers across files instead of one per file
+

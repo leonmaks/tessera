@@ -1,0 +1,165 @@
+$ node --require ./scripts/windows-user-info-shim.cjs ./node_modules/@playwright/test/cli.js test tests/e2e/rich-block-table-views.spec.ts --grep diagnostic --retries=0 --reporter=json --output=openspec/changes/add-rich-block-tables-stage-2/evidence/col-descriptors-traces
+(!) Your Vite config uses features that are unsupported by `configLoader: 'native'`, which is planned to become the default in a future major version of Vite:
+  - import "./scripts/editor-host" without a file extension (../../vite.config.ts:3:28). Add the file extension
+Set `VITE_CONFIG_NATIVE_IGNORE_WARNING=true` to suppress this warning.
+{
+  "config": {
+    "argv": [
+      "E:\\Program Files\\nodejs\\node.exe",
+      "E:\\dev\\codex\\tessera_2\\node_modules\\@playwright\\test\\cli.js",
+      "test",
+      "tests/e2e/rich-block-table-views.spec.ts",
+      "--grep",
+      "diagnostic",
+      "--retries=0",
+      "--reporter=json",
+      "--output=openspec/changes/add-rich-block-tables-stage-2/evidence/col-descriptors-traces"
+    ],
+    "configFile": "E:\\dev\\codex\\tessera_2\\playwright.config.ts",
+    "rootDir": "E:/dev/codex/tessera_2/tests/e2e",
+    "failOnFlakyTests": false,
+    "forbidOnly": false,
+    "fullyParallel": false,
+    "globalSetup": "E:\\dev\\codex\\tessera_2\\tests\\e2e\\global-setup.ts",
+    "globalTeardown": null,
+    "globalTimeout": 0,
+    "grep": {},
+    "grepInvert": null,
+    "maxFailures": 0,
+    "metadata": {
+      "actualWorkers": 1
+    },
+    "preserveOutput": "always",
+    "projects": [
+      {
+        "outputDir": "E:/dev/codex/tessera_2/openspec/changes/add-rich-block-tables-stage-2/evidence/col-descriptors-traces",
+        "repeatEach": 1,
+        "retries": 0,
+        "metadata": {
+          "actualWorkers": 1
+        },
+        "id": "",
+        "name": "",
+        "testDir": "E:/dev/codex/tessera_2/tests/e2e",
+        "testIgnore": [],
+        "testMatch": [
+          "**/*.@(spec|test).?(c|m)[jt]s?(x)"
+        ],
+        "timeout": 30000
+      }
+    ],
+    "quiet": false,
+    "reporter": [
+      [
+        "json"
+      ]
+    ],
+    "reportSlowTests": {
+      "max": 5,
+      "threshold": 300000
+    },
+    "shard": null,
+    "tags": [],
+    "updateSnapshots": "missing",
+    "updateSourceMethod": "patch",
+    "version": "1.63.0",
+    "workers": 1,
+    "webServer": null
+  },
+  "suites": [
+    {
+      "title": "rich-block-table-views.spec.ts",
+      "file": "rich-block-table-views.spec.ts",
+      "column": 0,
+      "line": 0,
+      "specs": [
+        {
+          "title": "diagnostic hidden-column settlement stack",
+          "ok": false,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 30000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "",
+              "projectName": "",
+              "results": [
+                {
+                  "workerIndex": 0,
+                  "parallelIndex": 0,
+                  "status": "timedOut",
+                  "duration": 35614,
+                  "error": {
+                    "message": "\u001b[31mTest timeout of 30000ms exceeded.\u001b[39m",
+                    "stack": "\u001b[31mTest timeout of 30000ms exceeded.\u001b[39m"
+                  },
+                  "errors": [
+                    {
+                      "message": "\u001b[31mTest timeout of 30000ms exceeded.\u001b[39m"
+                    },
+                    {
+                      "location": {
+                        "file": "E:\\dev\\codex\\tessera_2\\tests\\e2e\\rich-block-table-views.spec.ts",
+                        "column": 880,
+                        "line": 56
+                      },
+                      "message": "TimeoutError: locator.press: Timeout 6000ms exceeded.\nCall log:\n\u001b[2m  - waiting for locator('[data-testid=block-row][data-uuid=\"43af594a-508c-48a3-8dbe-1d730b321618\"]').locator('.rich-block[contenteditable=true]')\u001b[22m\n\u001b[2m    - locator resolved to <div tabindex=\"0\" role=\"textbox\" translate=\"no\" contenteditable=\"true\" aria-label=\"Rich текст блока\" class=\"tiptap ProseMirror rich-block\" data-block=\"43af594a-508c-48a3-8dbe-1d730b321618\">…</div>\u001b[22m\n\u001b[2m  - elementHandle.press(\"Control+Enter\")\u001b[22m\n\n\n  54 |\n  55 | test('diagnostic hidden-column settlement stack',async({page})=>{\n> 56 |  const{editor,panel}=await seed(page);await hide(panel,'column',2);await test.info().attach('col-descriptors',{body:JSON.stringify(await editor.evaluate(el=>{const col=el.querySelectorAll('col')[2]!;const rows=[];for(let n:Node|null=col;n;n=n.parentNode){const d=Reflect.get(n,'pmViewDesc') as Record<string,unknown>|undefined;if(d){const spec=d.spec as Record<string,unknown>|undefined,ignore=spec?.ignoreMutation;rows.push({tag:n.nodeName,desc:Reflect.get(d,'constructor')?.name,spec:spec&&Reflect.get(spec,'constructor')?.name,content:(d.contentDOM as Element|undefined)?.tagName,ignored:typeof ignore==='function'?Reflect.apply(ignore,spec,[{type:'attributes',target:col,attributeName:'style'}]):null});}}return rows;})),contentType:'application/json'});const cdp=await page.context().newCDPSession(page);await cdp.send('Debugger.enable');let done=false;const pending=editor.press('Control+Enter',{timeout:6000}).finally(()=>{done=true;});await new Promise(r=>setTimeout(r,2000));if(!done){const paused=new Promise<unknown>(r=>cdp.once('Debugger.paused',r));await cdp.send('Debugger.pause');const value=await paused as {callFrames:{callFrameId:string;functionName:string}[]};const details=[];for(const frame of value.callFrames.filter(f=>['flush','readDOMChange','DOMObserver.observer'].includes(f.functionName))){details.push({name:frame.functionName,value:await cdp.send('Debugger.evaluateOnCallFrame',{callFrameId:frame.callFrameId,expression: \"JSON.stringify(typeof mutations!=='undefined'?Array.from(mutations,m=>({type:m.type,attribute:m.attributeName,target:m.target.outerHTML?.slice(0,900)})):[])\",returnByValue:true})});}await test.info().attach('paused-mutations',{body:JSON.stringify(details),contentType:'application/json'});await test.info().attach('paused-stack',{body:JSON.stringify(value),contentType:'application/json'});await cdp.send('Debugger.resume');}await pending;\n     |                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                ^\n  57 | });\n  58 |\n    at E:\\dev\\codex\\tessera_2\\tests\\e2e\\rich-block-table-views.spec.ts:56:880"
+                    }
+                  ],
+                  "stdout": [],
+                  "stderr": [],
+                  "retry": 0,
+                  "startTime": "2026-11-13T04:08:24.597Z",
+                  "annotations": [],
+                  "attachments": [
+                    {
+                      "name": "col-descriptors",
+                      "contentType": "application/json",
+                      "body": "W3sidGFnIjoiRElWIiwiZGVzYyI6IkN1c3RvbU5vZGVWaWV3RGVzYyIsInNwZWMiOiJSaWNoVGFibGVWaWV3IiwiY29udGVudCI6IlRCT0RZIiwiaWdub3JlZCI6dHJ1ZX0seyJ0YWciOiJESVYiLCJkZXNjIjoiTm9kZVZpZXdEZXNjIiwiY29udGVudCI6IkRJViIsImlnbm9yZWQiOm51bGx9XQ=="
+                    },
+                    {
+                      "name": "paused-mutations",
+                      "contentType": "application/json",
+                      "body": "W3sibmFtZSI6ImZsdXNoIiwidmFsdWUiOnsicmVzdWx0Ijp7InR5cGUiOiJvYmplY3QiLCJzdWJ0eXBlIjoiZXJyb3IiLCJjbGFzc05hbWUiOiJSZWZlcmVuY2VFcnJvciIsImRlc2NyaXB0aW9uIjoiUmVmZXJlbmNlRXJyb3I6IEZhaWxlZCB0byByZWFkIHRoZSAnbXV0YXRpb25zJyBwcm9wZXJ0eSBmcm9tICdPYmplY3QnOiBDYW5ub3QgYWNjZXNzICdtdXRhdGlvbnMnIGZyb20gZGVidWdnZXJcbiAgICBhdCBldmFsIChldmFsIGF0IGdldCBlbXB0eSAoaHR0cDovLzEyNy4wLjAuMTo0MTgwL0Bmcy9FOi9kZXYvY29kZXgvdGVzc2VyYV8yL25vZGVfbW9kdWxlcy8udml0ZS9kZXBzL2Rpc3QtRE5sU0puX0IuanM/dj00M2I5ZWQ1YToxOjEpLCA8YW5vbnltb3VzPjoxOjYpXG4gICAgYXQgZ2V0IGVtcHR5IChodHRwOi8vMTI3LjAuMC4xOjQxODAvQGZzL0U6L2Rldi9jb2RleC90ZXNzZXJhXzIvbm9kZV9tb2R1bGVzLy52aXRlL2RlcHMvZGlzdC1ETmxTSm5fQi5qcz92PTQzYjllZDVhOjE5MjA6MjEpXG4gICAgYXQgRWRpdG9yVmlldy51cGRhdGVTdGF0ZUlubmVyIChodHRwOi8vMTI3LjAuMC4xOjQxODAvQGZzL0U6L2Rldi9jb2RleC90ZXNzZXJhXzIvbm9kZV9tb2R1bGVzLy52aXRlL2RlcHMvZGlzdC03eU1WQ1JoNC5qcz92PTQzYjllZDVhOjQzNDc6OTEpXG4gICAgYXQgRWRpdG9yVmlldy51cGRhdGVTdGF0ZSAoaHR0cDovLzEyNy4wLjAuMTo0MTgwL0Bmcy9FOi9kZXYvY29kZXgvdGVzc2VyYV8yL25vZGVfbW9kdWxlcy8udml0ZS9kZXBzL2Rpc3QtN3lNVkNSaDQuanM/dj00M2I5ZWQ1YTo0MzE5OjgpXG4gICAgYXQgRE9NT2JzZXJ2ZXIuZmx1c2ggKGh0dHA6Ly8xMjcuMC4wLjE6NDE4MC9AZnMvRTovZGV2L2NvZGV4L3Rlc3NlcmFfMi9ub2RlX21vZHVsZXMvLnZpdGUvZGVwcy9kaXN0LTd5TVZDUmg0LmpzP3Y9NDNiOWVkNWE6Mzc5MTo0OSlcbiAgICBhdCBET01PYnNlcnZlci5vYnNlcnZlciAoaHR0cDovLzEyNy4wLjAuMTo0MTgwL0Bmcy9FOi9kZXYvY29kZXgvdGVzc2VyYV8yL25vZGVfbW9kdWxlcy8udml0ZS9kZXBzL2Rpc3QtN3lNVkNSaDQuanM/dj00M2I5ZWQ1YTozNjQ2OjE2KSIsIm9iamVjdElkIjoiNjIzMzcxODA5MTI0NjI2OTA5MS41LjI4In0sImV4Y2VwdGlvbkRldGFpbHMiOnsiZXhjZXB0aW9uSWQiOjEsInRleHQiOiJVbmNhdWdodCIsImxpbmVOdW1iZXIiOjAsImNvbHVtbk51bWJlciI6NSwic2NyaXB0SWQiOiIyNDYiLCJzdGFja1RyYWNlIjp7ImNhbGxGcmFtZXMiOlt7ImZ1bmN0aW9uTmFtZSI6ImV2YWwiLCJzY3JpcHRJZCI6IjI0NiIsInVybCI6IiIsImxpbmVOdW1iZXIiOjAsImNvbHVtbk51bWJlciI6NX0seyJmdW5jdGlvbk5hbWUiOiJnZXQgZW1wdHkiLCJzY3JpcHRJZCI6IjEwMSIsInVybCI6Imh0dHA6Ly8xMjcuMC4wLjE6NDE4MC9AZnMvRTovZGV2L2NvZGV4L3Rlc3NlcmFfMi9ub2RlX21vZHVsZXMvLnZpdGUvZGVwcy9kaXN0LURObFNKbl9CLmpzP3Y9NDNiOWVkNWEiLCJsaW5lTnVtYmVyIjoxOTE5LCJjb2x1bW5OdW1iZXIiOjIwfSx7ImZ1bmN0aW9uTmFtZSI6InVwZGF0ZVN0YXRlSW5uZXIiLCJzY3JpcHRJZCI6IjEwOCIsInVybCI6Imh0dHA6Ly8xMjcuMC4wLjE6NDE4MC9AZnMvRTovZGV2L2NvZGV4L3Rlc3NlcmFfMi9ub2RlX21vZHVsZXMvLnZpdGUvZGVwcy9kaXN0LTd5TVZDUmg0LmpzP3Y9NDNiOWVkNWEiLCJsaW5lTnVtYmVyIjo0MzQ2LCJjb2x1bW5OdW1iZXIiOjkwfSx7ImZ1bmN0aW9uTmFtZSI6InVwZGF0ZVN0YXRlIiwic2NyaXB0SWQiOiIxMDgiLCJ1cmwiOiJodHRwOi8vMTI3LjAuMC4xOjQxODAvQGZzL0U6L2Rldi9jb2RleC90ZXNzZXJhXzIvbm9kZV9tb2R1bGVzLy52aXRlL2RlcHMvZGlzdC03eU1WQ1JoNC5qcz92PTQzYjllZDVhIiwibGluZU51bWJlciI6NDMxOCwiY29sdW1uTnVtYmVyIjo3fSx7ImZ1bmN0aW9uTmFtZSI6ImZsdXNoIiwic2NyaXB0SWQiOiIxMDgiLCJ1cmwiOiJodHRwOi8vMTI3LjAuMC4xOjQxODAvQGZzL0U6L2Rldi9jb2RleC90ZXNzZXJhXzIvbm9kZV9tb2R1bGVzLy52aXRlL2RlcHMvZGlzdC03eU1WQ1JoNC5qcz92PTQzYjllZDVhIiwibGluZU51bWJlciI6Mzc5MCwiY29sdW1uTnVtYmVyIjo0OH0seyJmdW5jdGlvbk5hbWUiOiJET01PYnNlcnZlci5vYnNlcnZlciIsInNjcmlwdElkIjoiMTA4IiwidXJsIjoiaHR0cDovLzEyNy4wLjAuMTo0MTgwL0Bmcy9FOi9kZXYvY29kZXgvdGVzc2VyYV8yL25vZGVfbW9kdWxlcy8udml0ZS9kZXBzL2Rpc3QtN3lNVkNSaDQuanM/dj00M2I5ZWQ1YSIsImxpbmVOdW1iZXIiOjM2NDUsImNvbHVtbk51bWJlciI6MTV9XX0sImV4Y2VwdGlvbiI6eyJ0eXBlIjoib2JqZWN0Iiwic3VidHlwZSI6ImVycm9yIiwiY2xhc3NOYW1lIjoiUmVmZXJlbmNlRXJyb3IiLCJkZXNjcmlwdGlvbiI6IlJlZmVyZW5jZUVycm9yOiBGYWlsZWQgdG8gcmVhZCB0aGUgJ211dGF0aW9ucycgcHJvcGVydHkgZnJvbSAnT2JqZWN0JzogQ2Fubm90IGFjY2VzcyAnbXV0YXRpb25zJyBmcm9tIGRlYnVnZ2VyXG4gICAgYXQgZXZhbCAoZXZhbCBhdCBnZXQgZW1wdHkgKGh0dHA6Ly8xMjcuMC4wLjE6NDE4MC9AZnMvRTovZGV2L2NvZGV4L3Rlc3NlcmFfMi9ub2RlX21vZHVsZXMvLnZpdGUvZGVwcy9kaXN0LURObFNKbl9CLmpzP3Y9NDNiOWVkNWE6MToxKSwgPGFub255bW91cz46MTo2KVxuICAgIGF0IGdldCBlbXB0eSAoaHR0cDovLzEyNy4wLjAuMTo0MTgwL0Bmcy9FOi9kZXYvY29kZXgvdGVzc2VyYV8yL25vZGVfbW9kdWxlcy8udml0ZS9kZXBzL2Rpc3QtRE5sU0puX0IuanM/dj00M2I5ZWQ1YToxOTIwOjIxKVxuICAgIGF0IEVkaXRvclZpZXcudXBkYXRlU3RhdGVJbm5lciAoaHR0cDovLzEyNy4wLjAuMTo0MTgwL0Bmcy9FOi9kZXYvY29kZXgvdGVzc2VyYV8yL25vZGVfbW9kdWxlcy8udml0ZS9kZXBzL2Rpc3QtN3lNVkNSaDQuanM/dj00M2I5ZWQ1YTo0MzQ3OjkxKVxuICAgIGF0IEVkaXRvclZpZXcudXBkYXRlU3RhdGUgKGh0dHA6Ly8xMjcuMC4wLjE6NDE4MC9AZnMvRTovZGV2L2NvZGV4L3Rlc3NlcmFfMi9ub2RlX21vZHVsZXMvLnZpdGUvZGVwcy9kaXN0LTd5TVZDUmg0LmpzP3Y9NDNiOWVkNWE6NDMxOTo4KVxuICAgIGF0IERPTU9ic2VydmVyLmZsdXNoIChodHRwOi8vMTI3LjAuMC4xOjQxODAvQGZzL0U6L2Rldi9jb2RleC90ZXNzZXJhXzIvbm9kZV9tb2R1bGVzLy52aXRlL2RlcHMvZGlzdC03eU1WQ1JoNC5qcz92PTQzYjllZDVhOjM3OTE6NDkpXG4gICAgYXQgRE9NT2JzZXJ2ZXIub2JzZXJ2ZXIgKGh0dHA6Ly8xMjcuMC4wLjE6NDE4MC9AZnMvRTovZGV2L2NvZGV4L3Rlc3NlcmFfMi9ub2RlX21vZHVsZXMvLnZpdGUvZGVwcy9kaXN0LTd5TVZDUmg0LmpzP3Y9NDNiOWVkNWE6MzY0NjoxNikiLCJvYmplY3RJZCI6IjYyMzM3MTgwOTEyNDYyNjkwOTEuNS4yOSJ9fX19LHsibmFtZSI6IkRPTU9ic2VydmVyLm9ic2VydmVyIiwidmFsdWUiOnsicmVzdWx0Ijp7InR5cGUiOiJzdHJpbmciLCJ2YWx1ZSI6Ilt7XCJ0eXBlXCI6XCJhdHRyaWJ1dGVzXCIsXCJhdHRyaWJ1dGVcIjpcInN0eWxlXCIsXCJ0YXJnZXRcIjpcIjxjb2wgc3R5bGU9XFxcIm1pbi13aWR0aDogMTEwcHg7IGRpc3BsYXk6IG5vbmU7XFxcIj5cIn1dIn19fV0="
+                    },
+                    {
+                      "name": "paused-stack",
+                      "contentType": "application/json",
+                      "body": "eyJjYWxsRnJhbWVzIjpbeyJjYWxsRnJhbWVJZCI6IjYyMzM3MTgwOTEyNDYyNjkwOTEuNS4wIiwiZnVuY3Rpb25OYW1lIjoiZ2V0IGVtcHR5IiwiZnVuY3Rpb25Mb2NhdGlvbiI6eyJzY3JpcHRJZCI6IjEwMSIsImxpbmVOdW1iZXIiOjE5MTgsImNvbHVtbk51bWJlciI6MTB9LCJsb2NhdGlvbiI6eyJzY3JpcHRJZCI6IjEwMSIsImxpbmVOdW1iZXIiOjE5MTksImNvbHVtbk51bWJlciI6MjB9LCJ1cmwiOiIiLCJzY29wZUNoYWluIjpbeyJ0eXBlIjoibG9jYWwiLCJvYmplY3QiOnsidHlwZSI6Im9iamVjdCIsImNsYXNzTmFtZSI6Ik9iamVjdCIsImRlc2NyaXB0aW9uIjoiT2JqZWN0Iiwib2JqZWN0SWQiOiI2MjMzNzE4MDkxMjQ2MjY5MDkxLjUuMSJ9LCJuYW1lIjoiZ2V0IGVtcHR5Iiwic3RhcnRMb2NhdGlvbiI6eyJzY3JpcHRJZCI6IjEwMSIsImxpbmVOdW1iZXIiOjE5MTgsImNvbHVtbk51bWJlciI6MTB9LCJlbmRMb2NhdGlvbiI6eyJzY3JpcHRJZCI6IjEwMSIsImxpbmVOdW1iZXIiOjE5MjIsImNvbHVtbk51bWJlciI6Mn0sImVtcHR5UmVhc29uIjoiYWxsLXVuYXZhaWxhYmxlIn0seyJ0eXBlIjoiYmxvY2siLCJvYmplY3QiOnsidHlwZSI6Im9iamVjdCIsImNsYXNzTmFtZSI6Ik9iamVjdCIsImRlc2NyaXB0aW9uIjoiT2JqZWN0Iiwib2JqZWN0SWQiOiI2MjMzNzE4MDkxMjQ2MjY5MDkxLjUuMiJ9LCJzdGFydExvY2F0aW9uIjp7InNjcmlwdElkIjoiMTAxIiwibGluZU51bWJlciI6MTg2OCwiY29sdW1uTnVtYmVyIjoxNn0sImVuZExvY2F0aW9uIjp7InNjcmlwdElkIjoiMTAxIiwibGluZU51bWJlciI6MjAzNiwiY29sdW1uTnVtYmVyIjoxfSwiZW1wdHlSZWFzb24iOiJuby12YXJpYWJsZXMifSx7InR5cGUiOiJtb2R1bGUiLCJvYmplY3QiOnsidHlwZSI6Im9iamVjdCIsImNsYXNzTmFtZSI6Ik9iamVjdCIsImRlc2NyaXB0aW9uIjoiT2JqZWN0Iiwib2JqZWN0SWQiOiI2MjMzNzE4MDkxMjQ2MjY5MDkxLjUuMyJ9LCJzdGFydExvY2F0aW9uIjp7InNjcmlwdElkIjoiMTAxIiwibGluZU51bWJlciI6MCwiY29sdW1uTnVtYmVyIjowfSwiZW5kTG9jYXRpb24iOnsic2NyaXB0SWQiOiIxMDEiLCJsaW5lTnVtYmVyIjoyODIzLCJjb2x1bW5OdW1iZXIiOjI0NjY1MH19LHsidHlwZSI6Imdsb2JhbCIsIm9iamVjdCI6eyJ0eXBlIjoib2JqZWN0IiwiY2xhc3NOYW1lIjoiV2luZG93IiwiZGVzY3JpcHRpb24iOiJXaW5kb3ciLCJvYmplY3RJZCI6IjYyMzM3MTgwOTEyNDYyNjkwOTEuNS40In19XSwidGhpcyI6eyJ0eXBlIjoib2JqZWN0IiwiY2xhc3NOYW1lIjoiVGV4dFNlbGVjdGlvbiIsImRlc2NyaXB0aW9uIjoiVGV4dFNlbGVjdGlvbiIsIm9iamVjdElkIjoiNjIzMzcxODA5MTI0NjI2OTA5MS41LjUifSwiY2FuQmVSZXN0YXJ0ZWQiOnRydWV9LHsiY2FsbEZyYW1lSWQiOiI2MjMzNzE4MDkxMjQ2MjY5MDkxLjUuMSIsImZ1bmN0aW9uTmFtZSI6InVwZGF0ZVN0YXRlSW5uZXIiLCJmdW5jdGlvbkxvY2F0aW9uIjp7InNjcmlwdElkIjoiMTA4IiwibGluZU51bWJlciI6NDMyMCwiY29sdW1uTnVtYmVyIjoxN30sImxvY2F0aW9uIjp7InNjcmlwdElkIjoiMTA4IiwibGluZU51bWJlciI6NDM0NiwiY29sdW1uTnVtYmVyIjo5MH0sInVybCI6IiIsInNjb3BlQ2hhaW4iOlt7InR5cGUiOiJibG9jayIsIm9iamVjdCI6eyJ0eXBlIjoib2JqZWN0IiwiY2xhc3NOYW1lIjoiT2JqZWN0IiwiZGVzY3JpcHRpb24iOiJPYmplY3QiLCJvYmplY3RJZCI6IjYyMzM3MTgwOTEyNDYyNjkwOTEuNS42In0sIm5hbWUiOiJ1cGRhdGVTdGF0ZUlubmVyIiwic3RhcnRMb2NhdGlvbiI6eyJzY3JpcHRJZCI6IjEwOCIsImxpbmVOdW1iZXIiOjQzNDQsImNvbHVtbk51bWJlciI6MTd9LCJlbmRMb2NhdGlvbiI6eyJzY3JpcHRJZCI6IjEwOCIsImxpbmVOdW1iZXIiOjQzNjQsImNvbHVtbk51bWJlciI6M30sImVtcHR5UmVhc29uIjoiYWxsLXVuYXZhaWxhYmxlIn0seyJ0eXBlIjoibG9jYWwiLCJvYmplY3QiOnsidHlwZSI6Im9iamVjdCIsImNsYXNzTmFtZSI6Ik9iamVjdCIsImRlc2NyaXB0aW9uIjoiT2JqZWN0Iiwib2JqZWN0SWQiOiI2MjMzNzE4MDkxMjQ2MjY5MDkxLjUuNyJ9LCJuYW1lIjoidXBkYXRlU3RhdGVJbm5lciIsInN0YXJ0TG9jYXRpb24iOnsic2NyaXB0SWQiOiIxMDgiLCJsaW5lTnVtYmVyIjo0MzIwLCJjb2x1bW5OdW1iZXIiOjE3fSwiZW5kTG9jYXRpb24iOnsic2NyaXB0SWQiOiIxMDgiLCJsaW5lTnVtYmVyIjo0MzcwLCJjb2x1bW5OdW1iZXIiOjJ9fSx7InR5cGUiOiJibG9jayIsIm9iamVjdCI6eyJ0eXBlIjoib2JqZWN0IiwiY2xhc3NOYW1lIjoiT2JqZWN0IiwiZGVzY3JpcHRpb24iOiJPYmplY3QiLCJvYmplY3RJZCI6IjYyMzM3MTgwOTEyNDYyNjkwOTEuNS44In0sInN0YXJ0TG9jYXRpb24iOnsic2NyaXB0SWQiOiIxMDgiLCJsaW5lTnVtYmVyIjo0MTk4LCJjb2x1bW5OdW1iZXIiOjE3fSwiZW5kTG9jYXRpb24iOnsic2NyaXB0SWQiOiIxMDgiLCJsaW5lTnVtYmVyIjo0NjI0LCJjb2x1bW5OdW1iZXIiOjF9LCJlbXB0eVJlYXNvbiI6Im5vLXZhcmlhYmxlcyJ9LHsidHlwZSI6Im1vZHVsZSIsIm9iamVjdCI6eyJ0eXBlIjoib2JqZWN0IiwiY2xhc3NOYW1lIjoiT2JqZWN0IiwiZGVzY3JpcHRpb24iOiJPYmplY3QiLCJvYmplY3RJZCI6IjYyMzM3MTgwOTEyNDYyNjkwOTEuNS45In0sInN0YXJ0TG9jYXRpb24iOnsic2NyaXB0SWQiOiIxMDgiLCJsaW5lTnVtYmVyIjowLCJjb2x1bW5OdW1iZXIiOjB9LCJlbmRMb2NhdGlvbiI6eyJzY3JpcHRJZCI6IjEwOCIsImxpbmVOdW1iZXIiOjQ2OTEsImNvbHVtbk51bWJlciI6NTEyMjg2fX0seyJ0eXBlIjoiZ2xvYmFsIiwib2JqZWN0Ijp7InR5cGUiOiJvYmplY3QiLCJjbGFzc05hbWUiOiJXaW5kb3ciLCJkZXNjcmlwdGlvbiI6IldpbmRvdyIsIm9iamVjdElkIjoiNjIzMzcxODA5MTI0NjI2OTA5MS41LjEwIn19XSwidGhpcyI6eyJ0eXBlIjoib2JqZWN0IiwiY2xhc3NOYW1lIjoiRWRpdG9yVmlldyIsImRlc2NyaXB0aW9uIjoiRWRpdG9yVmlldyIsIm9iamVjdElkIjoiNjIzMzcxODA5MTI0NjI2OTA5MS41LjExIn0sImNhbkJlUmVzdGFydGVkIjp0cnVlfSx7ImNhbGxGcmFtZUlkIjoiNjIzMzcxODA5MTI0NjI2OTA5MS41LjIiLCJmdW5jdGlvbk5hbWUiOiJ1cGRhdGVTdGF0ZSIsImZ1bmN0aW9uTG9jYXRpb24iOnsic2NyaXB0SWQiOiIxMDgiLCJsaW5lTnVtYmVyIjo0MzE3LCJjb2x1bW5OdW1iZXIiOjEyfSwibG9jYXRpb24iOnsic2NyaXB0SWQiOiIxMDgiLCJsaW5lTnVtYmVyIjo0MzE4LCJjb2x1bW5OdW1iZXIiOjd9LCJ1cmwiOiIiLCJzY29wZUNoYWluIjpbeyJ0eXBlIjoibG9jYWwiLCJvYmplY3QiOnsidHlwZSI6Im9iamVjdCIsImNsYXNzTmFtZSI6Ik9iamVjdCIsImRlc2NyaXB0aW9uIjoiT2JqZWN0Iiwib2JqZWN0SWQiOiI2MjMzNzE4MDkxMjQ2MjY5MDkxLjUuMTIifSwibmFtZSI6InVwZGF0ZVN0YXRlIiwic3RhcnRMb2NhdGlvbiI6eyJzY3JpcHRJZCI6IjEwOCIsImxpbmVOdW1iZXIiOjQzMTcsImNvbHVtbk51bWJlciI6MTJ9LCJlbmRMb2NhdGlvbiI6eyJzY3JpcHRJZCI6IjEwOCIsImxpbmVOdW1iZXIiOjQzMTksImNvbHVtbk51bWJlciI6Mn19LHsidHlwZSI6ImJsb2NrIiwib2JqZWN0Ijp7InR5cGUiOiJvYmplY3QiLCJjbGFzc05hbWUiOiJPYmplY3QiLCJkZXNjcmlwdGlvbiI6Ik9iamVjdCIsIm9iamVjdElkIjoiNjIzMzcxODA5MTI0NjI2OTA5MS41LjEzIn0sInN0YXJ0TG9jYXRpb24iOnsic2NyaXB0SWQiOiIxMDgiLCJsaW5lTnVtYmVyIjo0MTk4LCJjb2x1bW5OdW1iZXIiOjE3fSwiZW5kTG9jYXRpb24iOnsic2NyaXB0SWQiOiIxMDgiLCJsaW5lTnVtYmVyIjo0NjI0LCJjb2x1bW5OdW1iZXIiOjF9LCJlbXB0eVJlYXNvbiI6Im5vLXZhcmlhYmxlcyJ9LHsidHlwZSI6Im1vZHVsZSIsIm9iamVjdCI6eyJ0eXBlIjoib2JqZWN0IiwiY2xhc3NOYW1lIjoiT2JqZWN0IiwiZGVzY3JpcHRpb24iOiJPYmplY3QiLCJvYmplY3RJZCI6IjYyMzM3MTgwOTEyNDYyNjkwOTEuNS4xNCJ9LCJzdGFydExvY2F0aW9uIjp7InNjcmlwdElkIjoiMTA4IiwibGluZU51bWJlciI6MCwiY29sdW1uTnVtYmVyIjowfSwiZW5kTG9jYXRpb24iOnsic2NyaXB0SWQiOiIxMDgiLCJsaW5lTnVtYmVyIjo0NjkxLCJjb2x1bW5OdW1iZXIiOjUxMjI4Nn19LHsidHlwZSI6Imdsb2JhbCIsIm9iamVjdCI6eyJ0eXBlIjoib2JqZWN0IiwiY2xhc3NOYW1lIjoiV2luZG93IiwiZGVzY3JpcHRpb24iOiJXaW5kb3ciLCJvYmplY3RJZCI6IjYyMzM3MTgwOTEyNDYyNjkwOTEuNS4xNSJ9fV0sInRoaXMiOnsidHlwZSI6Im9iamVjdCIsImNsYXNzTmFtZSI6IkVkaXRvclZpZXciLCJkZXNjcmlwdGlvbiI6IkVkaXRvclZpZXciLCJvYmplY3RJZCI6IjYyMzM3MTgwOTEyNDYyNjkwOTEuNS4xNiJ9LCJjYW5CZVJlc3RhcnRlZCI6dHJ1ZX0seyJjYWxsRnJhbWVJZCI6IjYyMzM3MTgwOTEyNDYyNjkwOTEuNS4zIiwiZnVuY3Rpb25OYW1lIjoiZmx1c2giLCJmdW5jdGlvbkxvY2F0aW9uIjp7InNjcmlwdElkIjoiMTA4IiwibGluZU51bWJlciI6MzczMywiY29sdW1uTnVtYmVyIjo2fSwibG9jYXRpb24iOnsic2NyaXB0SWQiOiIxMDgiLCJsaW5lTnVtYmVyIjozNzkwLCJjb2x1bW5OdW1iZXIiOjQ4fSwidXJsIjoiIiwic2NvcGVDaGFpbiI6W3sidHlwZSI6ImxvY2FsIiwib2JqZWN0Ijp7InR5cGUiOiJvYmplY3QiLCJjbGFzc05hbWUiOiJPYmplY3QiLCJkZXNjcmlwdGlvbiI6Ik9iamVjdCIsIm9iamVjdElkIjoiNjIzMzcxODA5MTI0NjI2OTA5MS41LjE3In0sIm5hbWUiOiJmbHVzaCIsInN0YXJ0TG9jYXRpb24iOnsic2NyaXB0SWQiOiIxMDgiLCJsaW5lTnVtYmVyIjozNzMzLCJjb2x1bW5OdW1iZXIiOjZ9LCJlbmRMb2NhdGlvbiI6eyJzY3JpcHRJZCI6IjEwOCIsImxpbmVOdW1iZXIiOjM3OTQsImNvbHVtbk51bWJlciI6Mn19LHsidHlwZSI6ImJsb2NrIiwib2JqZWN0Ijp7InR5cGUiOiJvYmplY3QiLCJjbGFzc05hbWUiOiJPYmplY3QiLCJkZXNjcmlwdGlvbiI6Ik9iamVjdCIsIm9iamVjdElkIjoiNjIzMzcxODA5MTI0NjI2OTA5MS41LjE4In0sInN0YXJ0TG9jYXRpb24iOnsic2NyaXB0SWQiOiIxMDgiLCJsaW5lTnVtYmVyIjozNjI4LCJjb2x1bW5OdW1iZXIiOjE4fSwiZW5kTG9jYXRpb24iOnsic2NyaXB0SWQiOiIxMDgiLCJsaW5lTnVtYmVyIjozODM2LCJjb2x1bW5OdW1iZXIiOjF9LCJlbXB0eVJlYXNvbiI6Im5vLXZhcmlhYmxlcyJ9LHsidHlwZSI6Im1vZHVsZSIsIm9iamVjdCI6eyJ0eXBlIjoib2JqZWN0IiwiY2xhc3NOYW1lIjoiT2JqZWN0IiwiZGVzY3JpcHRpb24iOiJPYmplY3QiLCJvYmplY3RJZCI6IjYyMzM3MTgwOTEyNDYyNjkwOTEuNS4xOSJ9LCJzdGFydExvY2F0aW9uIjp7InNjcmlwdElkIjoiMTA4IiwibGluZU51bWJlciI6MCwiY29sdW1uTnVtYmVyIjowfSwiZW5kTG9jYXRpb24iOnsic2NyaXB0SWQiOiIxMDgiLCJsaW5lTnVtYmVyIjo0NjkxLCJjb2x1bW5OdW1iZXIiOjUxMjI4Nn19LHsidHlwZSI6Imdsb2JhbCIsIm9iamVjdCI6eyJ0eXBlIjoib2JqZWN0IiwiY2xhc3NOYW1lIjoiV2luZG93IiwiZGVzY3JpcHRpb24iOiJXaW5kb3ciLCJvYmplY3RJZCI6IjYyMzM3MTgwOTEyNDYyNjkwOTEuNS4yMCJ9fV0sInRoaXMiOnsidHlwZSI6Im9iamVjdCIsImNsYXNzTmFtZSI6IkRPTU9ic2VydmVyIiwiZGVzY3JpcHRpb24iOiJET01PYnNlcnZlciIsIm9iamVjdElkIjoiNjIzMzcxODA5MTI0NjI2OTA5MS41LjIxIn0sImNhbkJlUmVzdGFydGVkIjp0cnVlfSx7ImNhbGxGcmFtZUlkIjoiNjIzMzcxODA5MTI0NjI2OTA5MS41LjQiLCJmdW5jdGlvbk5hbWUiOiJET01PYnNlcnZlci5vYnNlcnZlciIsImZ1bmN0aW9uTG9jYXRpb24iOnsic2NyaXB0SWQiOiIxMDgiLCJsaW5lTnVtYmVyIjozNjM5LCJjb2x1bW5OdW1iZXIiOjczfSwibG9jYXRpb24iOnsic2NyaXB0SWQiOiIxMDgiLCJsaW5lTnVtYmVyIjozNjQ1LCJjb2x1bW5OdW1iZXIiOjE1fSwidXJsIjoiIiwic2NvcGVDaGFpbiI6W3sidHlwZSI6ImxvY2FsIiwib2JqZWN0Ijp7InR5cGUiOiJvYmplY3QiLCJjbGFzc05hbWUiOiJPYmplY3QiLCJkZXNjcmlwdGlvbiI6Ik9iamVjdCIsIm9iamVjdElkIjoiNjIzMzcxODA5MTI0NjI2OTA5MS41LjIyIn0sIm5hbWUiOiJET01PYnNlcnZlci5vYnNlcnZlciIsInN0YXJ0TG9jYXRpb24iOnsic2NyaXB0SWQiOiIxMDgiLCJsaW5lTnVtYmVyIjozNjM5LCJjb2x1bW5OdW1iZXIiOjczfSwiZW5kTG9jYXRpb24iOnsic2NyaXB0SWQiOiIxMDgiLCJsaW5lTnVtYmVyIjozNjQ2LCJjb2x1bW5OdW1iZXIiOjN9fSx7InR5cGUiOiJjbG9zdXJlIiwib2JqZWN0Ijp7InR5cGUiOiJvYmplY3QiLCJjbGFzc05hbWUiOiJPYmplY3QiLCJkZXNjcmlwdGlvbiI6Ik9iamVjdCIsIm9iamVjdElkIjoiNjIzMzcxODA5MTI0NjI2OTA5MS41LjIzIn0sIm5hbWUiOiJET01PYnNlcnZlciIsInN0YXJ0TG9jYXRpb24iOnsic2NyaXB0SWQiOiIxMDgiLCJsaW5lTnVtYmVyIjozNjI5LCJjb2x1bW5OdW1iZXIiOjEyfSwiZW5kTG9jYXRpb24iOnsic2NyaXB0SWQiOiIxMDgiLCJsaW5lTnVtYmVyIjozNjU2LCJjb2x1bW5OdW1iZXIiOjJ9fSx7InR5cGUiOiJibG9jayIsIm9iamVjdCI6eyJ0eXBlIjoib2JqZWN0IiwiY2xhc3NOYW1lIjoiT2JqZWN0IiwiZGVzY3JpcHRpb24iOiJPYmplY3QiLCJvYmplY3RJZCI6IjYyMzM3MTgwOTEyNDYyNjkwOTEuNS4yNCJ9LCJzdGFydExvY2F0aW9uIjp7InNjcmlwdElkIjoiMTA4IiwibGluZU51bWJlciI6MzYyOCwiY29sdW1uTnVtYmVyIjoxOH0sImVuZExvY2F0aW9uIjp7InNjcmlwdElkIjoiMTA4IiwibGluZU51bWJlciI6MzgzNiwiY29sdW1uTnVtYmVyIjoxfSwiZW1wdHlSZWFzb24iOiJuby12YXJpYWJsZXMifSx7InR5cGUiOiJtb2R1bGUiLCJvYmplY3QiOnsidHlwZSI6Im9iamVjdCIsImNsYXNzTmFtZSI6Ik9iamVjdCIsImRlc2NyaXB0aW9uIjoiT2JqZWN0Iiwib2JqZWN0SWQiOiI2MjMzNzE4MDkxMjQ2MjY5MDkxLjUuMjUifSwic3RhcnRMb2NhdGlvbiI6eyJzY3JpcHRJZCI6IjEwOCIsImxpbmVOdW1iZXIiOjAsImNvbHVtbk51bWJlciI6MH0sImVuZExvY2F0aW9uIjp7InNjcmlwdElkIjoiMTA4IiwibGluZU51bWJlciI6NDY5MSwiY29sdW1uTnVtYmVyIjo1MTIyODZ9fSx7InR5cGUiOiJnbG9iYWwiLCJvYmplY3QiOnsidHlwZSI6Im9iamVjdCIsImNsYXNzTmFtZSI6IldpbmRvdyIsImRlc2NyaXB0aW9uIjoiV2luZG93Iiwib2JqZWN0SWQiOiI2MjMzNzE4MDkxMjQ2MjY5MDkxLjUuMjYifX1dLCJ0aGlzIjp7InR5cGUiOiJvYmplY3QiLCJjbGFzc05hbWUiOiJET01PYnNlcnZlciIsImRlc2NyaXB0aW9uIjoiRE9NT2JzZXJ2ZXIiLCJvYmplY3RJZCI6IjYyMzM3MTgwOTEyNDYyNjkwOTEuNS4yNyJ9LCJjYW5CZVJlc3RhcnRlZCI6dHJ1ZX1dLCJyZWFzb24iOiJvdGhlciIsImhpdEJyZWFrcG9pbnRzIjpbXX0="
+                    },
+                    {
+                      "name": "error-context",
+                      "contentType": "text/markdown",
+                      "path": "E:\\dev\\codex\\tessera_2\\openspec\\changes\\add-rich-block-tables-stage-2\\evidence\\col-descriptors-traces\\rich-block-table-views-dia-091b1-den-column-settlement-stack\\error-context.md"
+                    },
+                    {
+                      "name": "trace",
+                      "contentType": "application/zip",
+                      "path": "E:\\dev\\codex\\tessera_2\\openspec\\changes\\add-rich-block-tables-stage-2\\evidence\\col-descriptors-traces\\rich-block-table-views-dia-091b1-den-column-settlement-stack\\trace.zip"
+                    }
+                  ]
+                }
+              ],
+              "status": "unexpected"
+            }
+          ],
+          "id": "4a2de7a146d311f1879f-fe7d593aaaee77cfe7a2",
+          "file": "rich-block-table-views.spec.ts",
+          "line": 1,
+          "column": 68
+        }
+      ]
+    }
+  ],
+  "errors": [],
+  "stats": {
+    "startTime": "2026-11-13T04:08:23.000Z",
+    "duration": 37787.163,
+    "expected": 0,
+    "skipped": 0,
+    "unexpected": 1,
+    "flaky": 0
+  }
+}
+[ELIFECYCLE] Command failed with exit code 1.

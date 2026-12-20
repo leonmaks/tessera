@@ -1,0 +1,10 @@
+import assert from'node:assert/strict';import{readFileSync,writeFileSync}from'node:fs';
+const e='openspec/changes/fix-cem07-coordinate-timeout/evidence/';
+let script=readFileSync(e+'run-acceptance.ps1','utf8');
+const bdd="Invoke-Cem07Check 'bdd' @('test:bdd','--tags','@table-view-coordinate-options','--format','summary','--format',('json:'+$cem07Evidence+'/bdd.json'))\n";
+assert.equal(script.split(bdd).length,2);script=script.replace(bdd,'');
+for(const name of['browser','parity','verify','strict','audit'])script=script.replace("Invoke-Cem07Check '"+name+"'","Invoke-Cem07Check '"+name+"-current'");
+script=script.replace("'/browser.json'","'/browser-current.json'").replace("'/browser-artifacts'","'/browser-current-artifacts'").replace("'/acceptance-command-receipts.json'","'/acceptance-current-command-receipts.json'").replaceAll("'/integrity-after.log'","'/integrity-after-current.log'");
+script=script.replace("Invoke-Cem07Check 'browser-current'","& node ($cem07Evidence+'/assert-frozen.mjs')\nif ($LASTEXITCODE -ne 0) { throw 'Frozen sources changed; stop before acceptance.' }\nInvoke-Cem07Check 'browser-current'");
+writeFileSync(e+'run-acceptance-continuation.ps1',script);
+console.log('Prepared separate remaining-command ledger and fresh output paths; not executed.');

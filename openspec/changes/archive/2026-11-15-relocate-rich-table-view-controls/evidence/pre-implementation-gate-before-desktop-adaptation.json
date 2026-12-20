@@ -1,0 +1,55 @@
+{
+  "gateStatus": "PASS",
+  "reviewType": "PRE_EDITOR_BATCH_REPAIR",
+  "changeName": "relocate-rich-table-view-controls",
+  "phase": "07",
+  "reviewerContext": "fresh-read-only",
+  "reviewerModel": "GPT-6 Astra (parent-declared selected gpt-6-astra; hidden serving identity unavailable)",
+  "implementationModel": "GPT-6.1 Sol (parent-declared selected gpt-6.1-sol; hidden serving identity unavailable)",
+  "reviewSession": "table_overlay_editor_batch_pre-2026-11-15",
+  "reviewedArtifacts": {
+    "openspec/changes/relocate-rich-table-view-controls/evidence/editor-batch-pre-manifest.json": "b82e3fbe2c481e48a280390081c5b709dc2715cef08dd02c25a7c141b0c260a9"
+  },
+  "verification": {
+    "integrity": "Independently recomputed manifest SHA-256, all 56 referenced snapshot hashes and corresponding current input hashes: all matched. All 25 implementation scope hashes match acceptance-r5.",
+    "receipts": "Independently checked all four qualified report hashes and original ledger log hashes. Read qualification script: incomplete retained-editor receipt is excluded.",
+    "failure": "Inspected native trace archive directly. Script request /src/draft-boundary.ts failed with net::ERR_NO_BUFFER_SPACE. Native log locates failure in initial go('/') bootstrap before the formatting action; 71 passed, one failed, 36 did not run.",
+    "executor": "Read executor: native collection is compared against frozen 108 identities; sequential groups contain at most 20 identities; each invocation uses existing configuration/globalSetup with workers=1 and retries=0; per-batch and final identity comparisons reject omissions, extras and duplicates, while result checks reject skips, flaky results and retries. Native reports remain separate from labelled composite.",
+    "policy": "Read AGENTS, phase quality gates, workflow model policy, pinned upstream baseline and fail-closed r2 auditor. Existing globalSetup creates its ordinary isolated SQLite profile and Vite lifetime.",
+    "limitations": "Read-only inspection only: no tests, UI, gates, delegation or file writes. Did not independently audit all 70225 inherited entries. Precise exhausted resource and effectiveness of lifetime partitioning remain unproven. This is bounded execution-plan approval, not implementation acceptance."
+  },
+  "findings": [
+    {
+      "id": "EDITOR-BATCH-PRE-01",
+      "status": "SATISFIED_WITH_MANDATORY_PRECONDITION",
+      "assessment": "Full-corpus execution isolation is admissible with unchanged test bodies and fixtures. It must not be described as proving the root cause or uninterrupted long-lived runtime stability."
+    },
+    {
+      "id": "EDITOR-BATCH-PRE-02",
+      "status": "SATISFIED",
+      "assessment": "The executor reruns all 108 native identities rather than selectively retrying the failed suffix, retains native zero-retry evidence, and labels aggregate acceptance honestly."
+    },
+    {
+      "id": "EDITOR-BATCH-PRE-03",
+      "status": "SATISFIED_WITH_MANDATORY_PRECONDITION",
+      "assessment": "Four complete prior receipts may qualify only for the unchanged implementation freeze with preserved raw evidence. The 71 partial editor passes are not acceptance."
+    }
+  ],
+  "preconditions": [
+    "Preserve prior canonical PRE report byte-for-byte before replacement; preserve all prior reports, logs, traces, manifests and snapshots, including the failed editor run.",
+    "Before executor use, obtain current fail-closed audit-session-scope-r2.mjs PASS and actual machine pnpm phase:pre PASS.",
+    "Retain the unchanged 25-path implementation scope and all inherited protections. No production, configuration, test-source, fixture, dependency, timeout, assertion, schedule, seed or budget changes are authorized.",
+    "Execute all 108 exact frozen native editor identities once across reviewed sequential batches, with no missing, extra, duplicate, skipped, flaky or retried cases. Stop on any required failure.",
+    "Qualify only focused20, retainedviews55, overlay80 and retainedtables88 after verifying unchanged 25-source hashes and preserved raw report/log integrity; exclude incomplete editor71.",
+    "Keep all three performance invocations unpartitioned with unchanged methodology and budgets.",
+    "Treat shorter process lifetime as a hypothesis-driven mitigation, not a proven OS root-cause repair or evidence that long-running resource behavior is sound."
+  ],
+  "postconditions": [
+    "Independent POST must inspect the exact 108-identity union, native batch results, source and fixture integrity, receipt qualification and remaining runtime limitation.",
+    "Fresh full verification, dedicated native parity, desktop, BDD, performance, strict OpenSpec validation, inherited audit, phase exit criteria and actual machine POST remain mandatory.",
+    "This PRE does not accept complete implementation or authorize archive or phase advancement."
+  ],
+  "productionImplementationPermittedBeforeMachinePre": false,
+  "archiveAllowed": false,
+  "nextPhaseAllowed": false
+}

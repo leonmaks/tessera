@@ -1,0 +1,55 @@
+$ node --require ./scripts/windows-user-info-shim.cjs ./node_modules/@playwright/test/cli.js test tests/e2e/rich-table-view-panel-space.spec.ts --grep TVH12 --workers=1 --retries=0 --max-failures=1 --reporter=line,json --output=openspec/changes/fix-rich-table-view-panel-space/evidence/ui-workspace-post-r2-artifacts
+(!) Your Vite config uses features that are unsupported by `configLoader: 'native'`, which is planned to become the default in a future major version of Vite:
+  - import "./scripts/editor-host" without a file extension (../../vite.config.ts:3:28). Add the file extension
+Set `VITE_CONFIG_NATIVE_IGNORE_WARNING=true` to suppress this warning.
+
+Running 2 tests using 1 worker
+
+(node:37704) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+
+(Use `node --trace-warnings ...` to show where the warning was created)
+
+[1/2] tests\e2e\rich-table-view-panel-space.spec.ts:1:55 › TVH12 tiny window gives sequential access to a useful form and the table
+  1) tests\e2e\rich-table-view-panel-space.spec.ts:1:55 › TVH12 tiny window gives sequential access to a useful form and the table 
+
+    Error: expect(locator).toBeFocused() failed
+
+    Locator:  locator('[data-table-owner-block="c57eb538-77d1-4aa0-9759-cad0d96d9c3f"][data-table-owner-index="1"]')
+    Expected: focused
+    Received: inactive
+    Timeout:  5000ms
+
+    Call log:
+      - Expect "toBeFocused" locator('[data-table-owner-block="c57eb538-77d1-4aa0-9759-cad0d96d9c3f"][data-table-owner-index="1"]') with timeout 5000ms
+      - waiting for locator('[data-table-owner-block="c57eb538-77d1-4aa0-9759-cad0d96d9c3f"][data-table-owner-index="1"]')
+        14 × locator resolved to <div tabindex="-1" data-table-owner-index="1" class="rich-table-view-layer" data-rich-table-view-controls="true" data-table-owner-block="c57eb538-77d1-4aa0-9759-cad0d96d9c3f">…</div>
+           - unexpected value "inactive"
+
+
+      60 |  await expect(s.panel).toHaveCount(1);
+      61 |  expect(Math.abs((await rect(s.panel)).height-height)).toBeLessThanOrEqual(1);
+    > 62 |  await expect(s.owned).toBeFocused();
+         |                        ^
+      63 |  await page.mouse.move(point.x,point.y);
+      64 |  await page.mouse.wheel(0,-delta);
+      65 |  await expect(close).toBeInViewport();
+        at E:\dev\codex\tessera_2\tests\e2e\rich-table-view-panel-space.spec.ts:62:24
+
+    Error Context: openspec\changes\fix-rich-table-view-panel-space\evidence\ui-workspace-post-r2-artifacts\rich-table-view-panel-spac-15292-a-useful-form-and-the-table\error-context.md
+
+    attachment #2: trace (application/zip) ─────────────────────────────────────────────────────────
+    openspec\changes\fix-rich-table-view-panel-space\evidence\ui-workspace-post-r2-artifacts\rich-table-view-panel-spac-15292-a-useful-form-and-the-table\trace.zip
+    Usage:
+
+        pnpm exec playwright show-trace openspec\changes\fix-rich-table-view-panel-space\evidence\ui-workspace-post-r2-artifacts\rich-table-view-panel-spac-15292-a-useful-form-and-the-table\trace.zip
+
+    ────────────────────────────────────────────────────────────────────────────────────────────────
+
+
+Testing stopped early after 1 maximum allowed failures.
+
+  1 failed
+    tests\e2e\rich-table-view-panel-space.spec.ts:1:55 › TVH12 tiny window gives sequential access to a useful form and the table 
+  1 did not run
+  1 error was not a part of any test, see above for details
+[ELIFECYCLE] Command failed with exit code 1.

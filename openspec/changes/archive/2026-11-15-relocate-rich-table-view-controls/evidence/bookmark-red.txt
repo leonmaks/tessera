@@ -1,0 +1,39 @@
+(!) Your Vite config uses features that are unsupported by `configLoader: 'native'`, which is planned to become the default in a future major version of Vite:
+  - import "./scripts/editor-host" without a file extension (../../vite.config.ts:3:28). Add the file extension
+Set `VITE_CONFIG_NATIVE_IGNORE_WARNING=true` to suppress this warning.
+
+Running 1 test using 1 worker
+
+(node:42872) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+(Use `node --trace-warnings ...` to show where the warning was created)
+  x  1 tests\e2e\rich-table-view-overlay.spec.ts:1:68 › TVP10 TVP14 explicit return follows the original cell through a whole-row sort (5.2s)
+Testing stopped early after 1 maximum allowed failures.
+
+
+  1) tests\e2e\rich-table-view-overlay.spec.ts:1:68 › TVP10 TVP14 explicit return follows the original cell through a whole-row sort 
+
+    Error: expect(received).toBe(expected) // Object.is equality
+
+    Expected: "b"
+    Received: "a"
+
+      84 | });
+      85 |
+    > 86 | test('TVP10 TVP14 explicit return follows the original cell through a whole-row sort',async({page})=>{const s=await seed(page,3);await s.table.locator('tr').nth(1).locator('td,th').first().locator('p').fill('b');await s.table.locator('tr').nth(2).locator('td,th').first().locator('p').fill('a');await s.table.locator('tr').nth(1).locator('td,th').first().locator('p').click();await s.trigger.click();await s.panel.getByRole('button',{name:'\u0421\u043e\u0440\u0442\u0438\u0440\u043e\u0432\u0430\u0442\u044c \u043f\u043e \u0432\u043e\u0437\u0440\u0430\u0441\u0442\u0430\u043d\u0438\u044e',exact:true}).click();await expect(s.table.locator('tr').nth(1).locator('td,th').first()).toHaveText('a');await s.panel.getByRole('button',{name:'\u0412\u0435\u0440\u043d\u0443\u0442\u044c\u0441\u044f \u043a \u044f\u0447\u0435\u0439\u043a\u0435',exact:true}).click();await expect(s.editor).toBeFocused();expect(await s.editor.evaluate(()=>window.getSelection()?.anchorNode?.parentElement?.closest('td,th')?.textContent)).toBe('b');});
+         |                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                 ^
+      87 |
+        at E:\dev\codex\tessera_2\tests\e2e\rich-table-view-overlay.spec.ts:86:1009
+
+    Error Context: openspec\changes\relocate-rich-table-view-controls\evidence\bookmark-red-artifacts\rich-table-view-overlay-TV-1b9a3-ll-through-a-whole-row-sort\error-context.md
+
+    attachment #2: trace (application/zip) ─────────────────────────────────────────────────────────
+    openspec\changes\relocate-rich-table-view-controls\evidence\bookmark-red-artifacts\rich-table-view-overlay-TV-1b9a3-ll-through-a-whole-row-sort\trace.zip
+    Usage:
+
+        npx playwright show-trace openspec\changes\relocate-rich-table-view-controls\evidence\bookmark-red-artifacts\rich-table-view-overlay-TV-1b9a3-ll-through-a-whole-row-sort\trace.zip
+
+    ────────────────────────────────────────────────────────────────────────────────────────────────
+
+  1 failed
+    tests\e2e\rich-table-view-overlay.spec.ts:1:68 › TVP10 TVP14 explicit return follows the original cell through a whole-row sort 
+  1 error was not a part of any test, see above for details

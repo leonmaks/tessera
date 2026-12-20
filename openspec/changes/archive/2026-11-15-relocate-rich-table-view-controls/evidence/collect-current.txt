@@ -1,0 +1,256 @@
+Listing tests:
+  block-structure-keys.spec.ts:63:1 › structure keys: Alt+Shift+Down creates the next sibling below and takes focus
+  block-structure-keys.spec.ts:90:1 › structure keys: Alt+Shift+Down creates a sibling after the complete existing subtree
+  block-structure-keys.spec.ts:112:1 › structure keys: Alt+Shift+Up creates the block above and takes focus
+  block-structure-keys.spec.ts:130:1 › structure keys: a collapsed parent stays collapsed while its new sibling is visible
+  block-structure-keys.spec.ts:152:1 › structure keys: the insertion keys ignore the character layer
+  block-structure-keys.spec.ts:171:1 › structure keys: Escape removes an empty childless block and one undo restores it
+  block-structure-keys.spec.ts:185:1 › structure keys: Escape keeps an emptied block that still has children
+  block-structure-keys.spec.ts:202:1 › structure keys: Escape with the shown menu closes only the menu
+  block-structure-keys.spec.ts:215:1 › structure keys: Escape leaves a non-empty block intact
+  block-structure-keys.spec.ts:227:1 › structure keys: Alt+Right nests the block under its previous sibling and keeps the surface
+  block-structure-keys.spec.ts:261:1 › structure keys: Alt+Left raises the block after its former parent
+  block-structure-keys.spec.ts:278:1 › structure keys: Alt+Right on the block without a previous sibling changes nothing
+  block-structure-keys.spec.ts:291:1 › structure keys: Alt+Left on a top-level block changes nothing
+  editor-menu.spec.ts:44:1 › MR surface: nested journal menu has a flush sage surface and retains sticky editing
+  editor-menu.spec.ts:95:1 › editor menu: a viewing block shows no menu and keeps an invisible 1px contour
+  editor-menu.spec.ts:110:1 › editor menu: entering a block repaints its contour sage and keeps the menu closed
+  editor-menu.spec.ts:125:1 › editor menu: Ctrl+Shift+P toggles the menu regardless of the character layer
+  editor-menu.spec.ts:145:1 › editor menu: the open menu spans the block at one line height above the first line
+  editor-menu.spec.ts:168:1 › editor menu: showing the menu pushes the first line down by the menu height
+  editor-menu.spec.ts:190:1 › editor menu: the menu pins to the visible boundary over scrolled content
+  editor-menu.spec.ts:210:1 › editor menu: the caret never rests beneath the pinned menu
+  editor-menu.spec.ts:247:1 › editor menu: clicking another element closes the menu and ends the pass
+  editor-menu.spec.ts:266:1 › editor menu: re-entering the same block starts with the menu closed
+  editor-menu.spec.ts:280:1 › editor menu: using the menu buttons does not end the pass
+  editor-menu.spec.ts:298:1 › editor menu: the shown menu is an integral element of the edited block
+  editor-menu.spec.ts:354:1 › editor menu: pressing the menu row itself keeps the editing pass intact
+  editor-menu.spec.ts:369:1 › editor menu: Escape closes only the menu and the pass continues
+  editor-menu.spec.ts:383:1 › editor menu: switching to another application leaves the pass, the menu and the contour untouched
+  editor-menu.spec.ts:412:1 › editor menu: returning to the application restores focus to the edited block
+  editor-menu.spec.ts:435:1 › editor menu: switching apps with the menu closed keeps the block contour and background
+  editor-menu.spec.ts:466:1 › editor menu: every focused element holds its styles across a switch and regains focus
+  editor-menu.spec.ts:522:1 › editor menu: a click on empty page space ends the pass into reading mode
+  editor-menu.spec.ts:541:1 › editor menu: a click outside with the shown menu closes the menu together with the pass
+  editor-menu.spec.ts:554:1 › editor menu: an uncommitted draft survives the outside click
+  editor-menu.spec.ts:638:1 › editor menu: entering a child from a parent pass with the shown menu keeps the parent full height
+  editor-menu.spec.ts:662:1 › editor menu: the outside-click exit with the shown menu keeps the same geometry
+  editor-menu.spec.ts:682:1 › editor menu: no clipped or overlapping row remains anywhere after a cross-branch switch
+  editor-menu.spec.ts:709:1 › editor menu: toggling the menu inside a pass keeps the editing surface element
+  rich-block-table-views.spec.ts:28:50 › RTS229 mouse sort controls retain focus and viewport while the inactive caret follows data
+  rich-block-table-views.spec.ts:28:50 › RTS229 keyboard sort controls retain focus and viewport while the inactive caret follows data
+  rich-block-table-views.spec.ts:32:63 › RTS233 hidden zero-row headerless root recovers modifier navigation without graph writes
+  rich-block-table-views.spec.ts:32:63 › RTS233 filtered zero-row headerless root recovers modifier navigation without graph writes
+  rich-block-table-views.spec.ts:32:63 › RTS233 only-table zero-row headerless root recovers modifier navigation without graph writes
+  rich-block-table-views.spec.ts:38:1 › RTS201 stable saved sort moves complete rich rows and keeps both header roles
+  rich-block-table-views.spec.ts:39:1 › RTS202 sorting includes manually hidden rows and carries their hiding to the new position
+  rich-block-table-views.spec.ts:40:1 › RTS203 already sorted action leaves selection, document and graph revision unchanged
+  rich-block-table-views.spec.ts:41:1 › RTS204 text sort ignores rich marks and keeps empty keys last in either direction
+  rich-block-table-views.spec.ts:42:1 › RTS205 invalid typed sorting reports the exact cell and cannot partially reorder
+  rich-block-table-views.spec.ts:43:1 › RTS206 invalid filter operands keep the last applied view correctable
+  rich-block-table-views.spec.ts:44:38 › RTS207 local Undo keeps prior typing and reverses only the sort
+  rich-block-table-views.spec.ts:44:38 › RTS207 saved Undo keeps prior typing and reverses only the sort
+  rich-block-table-views.spec.ts:47:1 › RTS208 a stale sort retains its full draft and never overwrites foreign content
+  rich-block-table-views.spec.ts:50:1 › RTS209 sorting keeps graph UUIDs, parents, page membership and reference sets
+  rich-block-table-views.spec.ts:51:1 › RTS210 filters apply to rich data rows locally with accurate counts
+  rich-block-table-views.spec.ts:52:1 › RTS211 zero matches exposes clear filters outside the hidden table data
+  rich-block-table-views.spec.ts:53:1 › RTS212 excessive conditions and oversized input are rejected without changing the view
+  rich-block-table-views.spec.ts:54:1 › RTS213 row and column restore retain the other hidden settings and filters
+  rich-block-table-views.spec.ts:55:1 › RTS214 header bands and the final visible column have explicit unavailable reasons
+  rich-block-table-views.spec.ts:56:1 › RTS215 Show all retains pins while reset view removes them without data loss
+  rich-block-table-views.spec.ts:57:1 › RTS216 accepted local preferences survive browser reload and remain table scoped
+  rich-block-table-views.spec.ts:58:1 › RTS217 local sort and saved Undo remap hidden rows without storing a second document
+  rich-block-table-views.spec.ts:59:1 › RTS218 foreign table replacement resets stale hiding and reveals full data
+  rich-block-table-views.spec.ts:60:1 › RTS219 storage corruption and quota errors retain usable memory-only view controls
+  rich-block-table-views.spec.ts:61:1 › RTS220 composition keeps an edited newly nonmatching row visible until leaving it
+  rich-block-table-views.spec.ts:62:1 › RTS221 hidden-gap range paste cannot change hidden cell content
+  rich-block-table-views.spec.ts:63:1 › RTS222 hidden rows block destructive table actions while width changes retain complete columns
+  rich-block-table-views.spec.ts:64:1 › RTS223 explicitly hiding the caret row transfers focus without a save or discarded draft
+  rich-block-table-views.spec.ts:65:1 › RTS222 a personal view change cancels an unfinished width preview without committing it
+  rich-block-table-views.spec.ts:66:1 › RTS224 pin axes keep one semantic matrix corner while both table scroll axes move
+  rich-block-table-views.spec.ts:67:1 › RTS225 absent header semantics make matching pin controls unavailable with explanations
+  rich-block-table-views.spec.ts:68:1 › RTS224 pinned header stays above isolated data rows after scrolling
+  rich-block-table-views.spec.ts:69:1 › RTS226 pinning suspends in a pane too short for a header and data row and resumes without data changes
+  rich-block-table-views.spec.ts:70:1 › RTS226 hidden resized pinned reader/editor geometry and keyboard focus at supported viewport and zoom
+  rich-block-table-views.spec.ts:79:1 › RTS227 unsupported saved geometry and opaque content keep stage2 actions unavailable
+  rich-block-table-views.spec.ts:80:1 › RTS228 view-only operations keep an empty table and its graph revision on settlement
+  rich-block-table-views.spec.ts:81:1 › RTS229 keyboard controls announce active counts and Escape closes the inner filter first
+  rich-block-table-views.spec.ts:82:1 › RTS230 full rich copy includes hidden canonical rows and columns with no personal metadata
+  rich-block-table-views.spec.ts:83:1 › RTS231 visible table copy explicitly compresses physical gaps to a rich rectangle
+  rich-block-table-views.spec.ts:84:1 › RTS232 zero-result visible copy reports a reason before publishing clipboard data
+  rich-block-table-views.spec.ts:85:1 › RTS233 visible-cell Tab skips omitted rows and exits without appending hidden data
+  rich-block-table-views.spec.ts:87:51 › RTS229 journal keyboard personal views remain usable at 360/1280 and zoom 0.5/1/2
+  rich-block-table-views.spec.ts:87:51 › RTS229 event keyboard personal views remain usable at 360/1280 and zoom 0.5/1/2
+  rich-block-table-views.spec.ts:108:1 › performance fixed 100x20 view actions and pinned scroll budgets
+  rich-block-table-views.spec.ts:122:1 › performance fixed 100x50 stable row sort click to local paint budget
+  rich-block-table-views.spec.ts:128:1 › RTS216 restored applied predicates are inspectable and unrelated view actions preserve a draft filter
+  rich-block-table-views.spec.ts:134:1 › RTS217 local column-move Undo and Redo keep later hidden/filter settings on that column
+  rich-block-table-views.spec.ts:142:1 › RTS210 text number and date AND filters retain only independently expected rich rows
+  rich-block-table-views.spec.ts:147:58 › RTS217 top history reveals protected or final-visible columns without renderer errors
+  rich-block-table-views.spec.ts:147:58 › RTS217 left history reveals protected or final-visible columns without renderer errors
+  rich-block-table-views.spec.ts:147:58 › RTS217 last-visible history reveals protected or final-visible columns without renderer errors
+  rich-block-table-views.spec.ts:156:58 › RTS217 saved top Undo preserves valid personal choices
+  rich-block-table-views.spec.ts:156:58 › RTS217 saved left Undo preserves valid personal choices
+  rich-block-table-views.spec.ts:156:58 › RTS217 saved last-visible Undo preserves valid personal choices
+  rich-block-table-views.spec.ts:161:1 › RTS217 typing in the default view then saved Undo retains subsequently enabled hiding and pins
+  rich-block-table-views.spec.ts:165:1 › RTS229 non-table journal menu closes its frame surface on Escape without replacing the editor
+  rich-block-tables.spec.ts:12:1 › RBT11 final-cell Tab explains a reached row limit without saving or changing the draft
+  rich-block-tables.spec.ts:15:1 › RBT05 protected header movement and table boundaries expose reasons while data moves remain available
+  rich-block-tables.spec.ts:36:1 › RBT17 pointer width resize commits once and cancellation leaves the document unchanged
+  rich-block-tables.spec.ts:46:1 › RBT25 simple GFM copy reimports as a table with a separator
+  rich-block-tables.spec.ts:50:1 › RBT26 RBT30 RBT31 HTML profile round-trips matrix headings lists typography and column widths
+  rich-block-tables.spec.ts:63:1 › RBT27 unsupported export produces an explicit loss report and keeps the draft
+  rich-block-tables.spec.ts:67:1 › RBT01 creates a matrix inside the same graph block and saves its dimensions
+  rich-block-tables.spec.ts:78:1 › RBT09 Tab in an inner list navigates cells rather than indenting the graph or list
+  rich-block-tables.spec.ts:87:1 › RBT23 empty one-cell table survives explicit commit and browser reload
+  rich-block-tables.spec.ts:95:1 › RBT13 clipboard TSV grows a table and retains trailing empty cells and rows
+  rich-block-tables.spec.ts:105:1 › RBT15 clipboard ragged TSV is rejected before any document or graph change
+  rich-block-tables.spec.ts:113:1 › RBT16 clears a selected cell range without deleting table dimensions
+  rich-block-tables.spec.ts:123:1 › RBT29 explicit literal clipboard paste stays in one cell with its markup and tabs
+  rich-block-tables.spec.ts:130:1 › RBT18 matrix header relationships and clicked empty-cell focus survive reading to editing
+  rich-block-tables.spec.ts:142:1 › RBT02 unavailable insertion targets preserve the document and revision
+  rich-block-tables.spec.ts:147:1 › RBT03 lists headings links and marks persist within their own cell
+  rich-block-tables.spec.ts:154:1 › RBT04 an opaque cell is preserved while its supported neighbor is edited
+  rich-block-tables.spec.ts:162:1 › RBT05 toggles independent top and left header modes without changing cell text
+  rich-block-tables.spec.ts:169:1 › RBT06 menu movement retains complete row and column contents
+  rich-block-tables.spec.ts:174:1 › RBT07 deleting the final dimension removes just the table and retains surrounding text
+  rich-block-tables.spec.ts:178:1 › RBT08 legacy merged cells remain editable with incompatible structural commands disabled
+  rich-block-tables.spec.ts:183:1 › RBT10 list Enter and ShiftEnter stay within the cell and commit adds no extra item
+  rich-block-tables.spec.ts:188:1 › RBT11 table boundary keys and the after-table action have no keyboard trap
+  rich-block-tables.spec.ts:193:1 › RBT12 composition and Escape keep table data and outer key ownership intact
+  rich-block-tables.spec.ts:198:1 › RBT14 a matching rectangular selection receives all pasted cells in order
+  rich-block-tables.spec.ts:202:1 › RBT19 unchanged confirm reopen and confirm do not advance the graph revision
+  rich-block-tables.spec.ts:206:1 › RBT21 an unsaved table creation undoes locally without committing the cancelled table
+  rich-block-tables.spec.ts:211:1 › RBT24 deleting the final empty table restores reversible leaf removal
+  rich-block-tables.spec.ts:214:1 › RBT28 explicit plain paste outside tables is literal and explicit TSV mode creates a table
+  rich-block-tables.spec.ts:218:1 › RBT20 stale table save keeps foreign authority and the complete recoverable draft
+  rich-block-tables.spec.ts:223:1 › RBT21 typing table creation saved acknowledgement and shared undo preserve the preceding edit
+  rich-block-tables.spec.ts:226:496 › Typed and erased block is removed on commit
+  rich-block-tables.spec.ts:226:496 › Emptying a block with children keeps the block
+  rich-block-tables.spec.ts:226:496 › Leaving the block by activating another one also settles it
+  rich-block-tables.spec.ts:226:496 › Untouched blocks are not swept
+  rich-block-tables.spec.ts:226:496 › Autosave inside an open editing pass does not remove the block
+  rich-block-tables.spec.ts:226:496 › Removed block returns on undo
+  rich-block-tables.spec.ts:226:496 › Escape removes an empty childless block
+  rich-block-tables.spec.ts:226:496 › Escape keeps an emptied block that still has children
+  rich-block-tables.spec.ts:226:496 › Escape with the open menu closes only the menu
+  rich-block-tables.spec.ts:226:496 › Escape leaves a non-empty block intact
+  rich-block-tables.spec.ts:241:136 › Content that cannot be projected is not treated as empty
+  rich-block-tables.spec.ts:241:136 › A malformed settle is reported like any rejected save
+  rich-block-tables.spec.ts:247:1 › performance fixed 100x20 mixed table mount input and 20x10 paste budgets
+  rich-block-tables.spec.ts:260:58 › RBT18 accessibility table controls at 360px zoom 0.5
+  rich-block-tables.spec.ts:260:58 › RBT18 accessibility table controls at 360px zoom 1
+  rich-block-tables.spec.ts:260:58 › RBT18 accessibility table controls at 360px zoom 2
+  rich-block-tables.spec.ts:260:58 › RBT18 accessibility table controls at 1280px zoom 0.5
+  rich-block-tables.spec.ts:260:58 › RBT18 accessibility table controls at 1280px zoom 1
+  rich-block-tables.spec.ts:260:58 › RBT18 accessibility table controls at 1280px zoom 2
+  rich-block-tables.spec.ts:266:1 › RBT15 rejects deeply nested HTML lists and oversized HTML tables before changing the draft
+  rich-block-tables.spec.ts:271:1 › RBT13 RBT14 RBT15 range copy emits rich HTML plus TSV and mismatched paste is atomic
+  rich-block-tables.spec.ts:275:1 › RBT12 physical AltArrow inside a table moves the graph block with its complete document
+  rich-block-tables.spec.ts:279:1 › RBT21 consecutive local and shared undos do not resurrect cancelled tables
+  rich-block-tables.spec.ts:282:33 › RBT17 RBT18 explicit one-column width 50 matches in editor and reader
+  rich-block-tables.spec.ts:282:33 › RBT17 RBT18 explicit one-column width 180 matches in editor and reader
+  rich-block-tables.spec.ts:282:33 › RBT17 RBT18 explicit one-column width 400 matches in editor and reader
+  rich-block-tables.spec.ts:285:1 › RBT18 accessibility keyboard alone enters the table toolbar and reaches the exit action
+  rich-block-tables.spec.ts:288:1 › RBT12 Escape clears a selected range before closing the table toolbar
+  rich-block-tables.spec.ts:291:1 › RBT21 native whole-table deletion undoes locally before acknowledgement
+  rich-block-tables.spec.ts:294:1 › RBT17 ending the pass during a resize commits the current gesture exactly once
+  rich-block-tables.spec.ts:297:1 › RBT17 resizing an explicit column previews visually without changing the authoritative document
+  rich-block-tables.spec.ts:300:1 › RBT03 heading levels one through six format only the active cell paragraph
+  rich-block-tables.spec.ts:303:1 › RBT19 RBT21 a late acknowledgement keeps the table and does not resurrect undone typing
+  rich-block-tables.spec.ts:307:1 › RBT10 Enter on an empty list item exits the list inside the same cell
+  rich-block-tables.spec.ts:310:1 › RBT16 pointer range selection spans cells without changing graph state
+  rich-block-tables.spec.ts:313:40 › RBT13 RBT15 excel style HTML clipboard retains cells and safe header semantics
+  rich-block-tables.spec.ts:313:40 › RBT13 RBT15 sheets style HTML clipboard retains cells and safe header semantics
+  rich-block-tables.spec.ts:318:1 › RBT12 clearing a range returns the caret into its existing first paragraph
+  rich-block-tables.spec.ts:321:42 › RBT18 RBT19 browser journal table controls and save use the shared block owner
+  rich-block-tables.spec.ts:321:42 › RBT18 RBT19 browser event table controls and save use the shared block owner
+  rich-block-tables.spec.ts:326:101 › RBT21 saved paste isolates preceding unsaved typing
+  rich-block-tables.spec.ts:326:101 › RBT21 saved tab isolates preceding unsaved typing
+  rich-block-tables.spec.ts:326:101 › RBT21 saved native-delete isolates preceding unsaved typing
+  rich-block-tables.spec.ts:326:101 › RBT21 saved cut isolates preceding unsaved typing
+  rich-block-tables.spec.ts:326:101 › RBT21 saved clear isolates preceding unsaved typing
+  rich-block-tables.spec.ts:326:101 › RBT21 saved article isolates preceding unsaved typing
+  rich-block-tables.spec.ts:326:101 › RBT21 saved explicit-tsv isolates preceding unsaved typing
+  rich-block-tables.spec.ts:326:101 › RBT21 saved literal isolates preceding unsaved typing
+  rich-block-tables.spec.ts:346:1 › RBT11 RBT21 final-cell Tab in an untouched table saves one row append
+  rich-block-tables.spec.ts:349:1 › RBT15 RBT21 rejected table paste creates no predecessor or extra saved history
+  rich-block-tables.spec.ts:352:43 › RBT11 RBT19 RBT21 before table exit creates safe text beside a legacy atom and supports local and saved Undo
+  rich-block-tables.spec.ts:352:43 › RBT11 RBT19 RBT21 after table exit creates safe text beside a legacy atom and supports local and saved Undo
+  rich-block-tables.spec.ts:360:2 › RBT04 RBT08 native editing preserves ragged legacy geometry while neighboring content remains editable
+  rich-block-tables.spec.ts:360:2 › RBT04 RBT08 native editing preserves overlong-rowspan legacy geometry while neighboring content remains editable
+  rich-block-tables.spec.ts:360:2 › RBT04 RBT08 native editing preserves collision legacy geometry while neighboring content remains editable
+  rich-block-tables.spec.ts:360:2 › RBT04 RBT08 native editing preserves colwidth-mismatch legacy geometry while neighboring content remains editable
+  rich-block-tables.spec.ts:360:2 › RBT04 RBT08 native editing preserves valid-merged legacy geometry while neighboring content remains editable
+  rich-block-tables.spec.ts:366:1 › RBT04 RBT26 heading-first legacy list survives actual profile paste and a neighboring cell edit
+  rich-editor-section.spec.ts:22:1 › RES20-02 a top-level heading splits exactly at the caret and saves both styled fragments
+  rich-editor-section.spec.ts:37:1 › RES20-01 a backwards multirow selection moves into the section body, then saved page Undo restores it
+  rich-editor-section.spec.ts:64:39 › RES20-03 page immediate Undo cancels only creation and keeps earlier pending typing
+  rich-editor-section.spec.ts:64:39 › RES20-03 block immediate Undo cancels only creation and keeps earlier pending typing
+  rich-editor-section.spec.ts:85:1 › RES20-04 Undo after autosave removes only creation even when earlier typing was pending
+  rich-editor-section.spec.ts:103:1 › RES20-05 block-menu Undo shows the restored block after the section has autosaved
+  rich-editor-section.spec.ts:124:1 › RES20-06 consecutive local undo removes cancelled sections from future graph history
+  rich-editor-section.spec.ts:152:1 › RES20-07 Ctrl+Enter persists the same selected section recreated after worker Undo
+  rich-editor-section.spec.ts:183:1 › RES01-01 insert empty section between paragraphs without graph changes
+  rich-editor-section.spec.ts:184:1 › RES01-02 section title insertion is disabled with reason
+  rich-editor-section.spec.ts:185:1 › RES01-03 edit title and body with marks and breaks
+  rich-editor-section.spec.ts:186:1 › RES01-04 legacy opaque and unusual section parts remain readable unchanged
+  rich-editor-section.spec.ts:187:1 › RES01-04 unsupported table paste inside a section is rejected atomically
+  rich-editor-section.spec.ts:188:41 › RES01-05 disclosure has no graph/save mutation reading
+  rich-editor-section.spec.ts:188:41 › RES01-05 disclosure has no graph/save mutation editing
+  rich-editor-section.spec.ts:189:1 › RES01-05 reading disclosure is named by its own title for assistive technology
+  rich-editor-section.spec.ts:190:1 › RES01-06 saved open true false and absent seed local presentation
+  rich-editor-section.spec.ts:191:33 › RES01-07 unwrap preserves ordered body marked title
+  rich-editor-section.spec.ts:191:33 › RES01-08 unwrap preserves ordered body empty title
+  rich-editor-section.spec.ts:192:1 › RES01-09 autosave and reload retain the edited section
+  rich-editor-section.spec.ts:193:77 › RES01-14 title Enter and CtrlEnter save exactly one break
+  rich-editor-section.spec.ts:193:77 › RES01-14 title Shift+Enter and CtrlEnter save exactly one break
+  rich-editor-section.spec.ts:193:77 › RES01-14 body Enter and CtrlEnter save exactly one break
+  rich-editor-section.spec.ts:193:77 › RES01-14 body Shift+Enter and CtrlEnter save exactly one break
+  rich-editor-section.spec.ts:194:1 › RES01-15 collapse body caret and keyboard reopen retain control focus
+  rich-editor-section.spec.ts:195:1 › RES01-16 boundary Backspace preserves section and trailing paragraph accepts text
+  rich-editor-section.spec.ts:196:1 › RES04-01 one selector in the existing top menu has all seven styles
+  rich-editor-section.spec.ts:197:1 › RES04-01 existing heading shortcuts format only the caret title and consume multirow selection
+  rich-editor-section.spec.ts:198:1 › RES04-02 independent titles and new section default ordinary
+  rich-editor-section.spec.ts:199:1 › RES04-03 style only body row and preserve its marks
+  rich-editor-section.spec.ts:200:43 › RES04-04 selector follows caret without mutation pointer
+  rich-editor-section.spec.ts:200:43 › RES04-04 selector follows caret without mutation keyboard
+  rich-editor-section.spec.ts:201:40 › RES04-05 restore caret after menu formatting title
+  rich-editor-section.spec.ts:201:40 › RES04-05 restore caret after menu formatting body row
+  rich-editor-section.spec.ts:202:1 › RES04-06 multi-row selection disables style without formatting previous target
+  rich-editor-section.spec.ts:203:1 › RES04-07 repeated style is no-op and shared undo restores preceding document
+  rich-editor-section.spec.ts:204:1 › RES04-08 reload retains independent title and body heading semantics
+  rich-editor-section.spec.ts:205:1 › RES04-09 untouched legacy title is ordinary with no rewrite
+  rich-editor-section.spec.ts:206:1 › RES04-10 unwrap H3 title retains level
+  rich-editor-section.spec.ts:207:1 › RES01-07 unwrap continues typing in the first retained body text
+  rich-editor-section.spec.ts:208:32 › RES04-11 delayed acknowledgement keeps original caret
+  rich-editor-section.spec.ts:208:32 › RES04-11 delayed acknowledgement keeps newer manual caret
+  rich-editor-section.spec.ts:209:1 › RES04-12 narrow wrapping and inline hardBreak keep the logical row target
+  rich-editor-section.spec.ts:210:1 › RES01-12 rejected save retains independently styled draft and explicit Retry saves once
+  rich-editor-section.spec.ts:211:1 › RES01-07 dirty unwrap uses editor undo and retains the same editing pass
+  rich-editor-section.spec.ts:212:1 › RES01-13 stale save preserves foreign authority and recoverable styled draft
+  rich-editor-section.spec.ts:213:68 › RES01-17 independent disclosure and block presentation ordinary page
+  rich-editor-section.spec.ts:213:68 › RES01-17 independent disclosure and block presentation journal day
+  rich-editor-section.spec.ts:213:68 › RES01-17 independent disclosure and block presentation event field
+  rich-typography.spec.ts:14:1 › RTY01 existing menu shows effective font and size without a save
+  rich-typography.spec.ts:15:1 › RTY08 native painted caret keeps font height between two hard breaks
+  rich-typography.spec.ts:16:1 › RTY04 size16 keeps H2 and actual Heading2 selection restores standard size
+  rich-typography.spec.ts:17:60 › RTY03 independent paragraph typography and continued typing
+  rich-typography.spec.ts:17:60 › RTY03 independent heading typography and continued typing
+  rich-typography.spec.ts:17:60 › RTY03 independent title typography and continued typing
+  rich-typography.spec.ts:17:60 › RTY03 independent body typography and continued typing
+  rich-typography.spec.ts:18:1 › RTY05 empty summary font survives reload without placeholder text
+  rich-typography.spec.ts:19:1 › RTY06 numeric rejection and multirow target leave document unchanged
+  rich-typography.spec.ts:20:1 › RTY07 Escape cancels; Enter applies once at reversed selection; Tab stays usable
+  rich-typography.spec.ts:21:1 › RTY02 mixed font marks display mixed and preserve other font property and link
+  rich-typography.spec.ts:22:1 › RTY12 narrow menu retains reachable fields and push-down content
+  rich-typography.spec.ts:23:1 › RTY09 identical font value is a no-op and shared undo restores the saved row
+  rich-typography.spec.ts:24:1 › RTY10 rejected typography save keeps full styled draft and Retry saves it
+  rich-typography.spec.ts:25:1 › RTY10 stale typography save preserves foreign authority and retained styled draft
+  rich-typography.spec.ts:26:1 › RTY07 delayed acknowledgement preserves a newer manual caret after typography
+  rich-typography.spec.ts:27:1 › RTY03 existing colors font marks and hard-break typing remain intact
+  rich-typography.spec.ts:28:32 › RTY08 native caret custom size and zoom in paragraph
+  rich-typography.spec.ts:28:32 › RTY08 native caret custom size and zoom in section body
+  rich-typography.spec.ts:29:1 › RTY08 pointer and arrow navigation type between the original two breaks
+  rich-typography.spec.ts:31:1 › RTY11 standard headings keep identical read edit and inspected sizes
+Total: 254 tests in 6 files

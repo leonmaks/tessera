@@ -1,0 +1,162 @@
+{
+  "config": {
+    "argv": [
+      "E:\\Program Files\\nodejs\\node.exe",
+      "E:\\dev\\codex\\tessera_2\\node_modules\\@playwright\\test\\cli.js",
+      "test",
+      "tests/e2e/rich-section-insertion.spec.ts",
+      "--grep",
+      "RES19-04 one semantic",
+      "--retries=0",
+      "--max-failures=1",
+      "--output",
+      "openspec/changes/compact-block-editor-menu/evidence/r11-section-commit-red-artifacts",
+      "--reporter=list,json"
+    ],
+    "configFile": "E:\\dev\\codex\\tessera_2\\playwright.config.ts",
+    "rootDir": "E:/dev/codex/tessera_2/tests/e2e",
+    "failOnFlakyTests": false,
+    "forbidOnly": false,
+    "fullyParallel": false,
+    "globalSetup": "E:\\dev\\codex\\tessera_2\\tests\\e2e\\global-setup.ts",
+    "globalTeardown": null,
+    "globalTimeout": 0,
+    "grep": {},
+    "grepInvert": null,
+    "maxFailures": 1,
+    "metadata": {
+      "actualWorkers": 1
+    },
+    "preserveOutput": "always",
+    "projects": [
+      {
+        "outputDir": "E:/dev/codex/tessera_2/openspec/changes/compact-block-editor-menu/evidence/r11-section-commit-red-artifacts",
+        "repeatEach": 1,
+        "retries": 0,
+        "metadata": {
+          "actualWorkers": 1
+        },
+        "id": "",
+        "name": "",
+        "testDir": "E:/dev/codex/tessera_2/tests/e2e",
+        "testIgnore": [],
+        "testMatch": [
+          "**/*.@(spec|test).?(c|m)[jt]s?(x)"
+        ],
+        "timeout": 30000
+      }
+    ],
+    "quiet": false,
+    "reporter": [
+      [
+        "list"
+      ],
+      [
+        "json"
+      ]
+    ],
+    "reportSlowTests": {
+      "max": 5,
+      "threshold": 300000
+    },
+    "shard": null,
+    "tags": [],
+    "updateSnapshots": "missing",
+    "updateSourceMethod": "patch",
+    "version": "1.63.0",
+    "workers": 1,
+    "webServer": null
+  },
+  "suites": [
+    {
+      "title": "rich-section-insertion.spec.ts",
+      "file": "rich-section-insertion.spec.ts",
+      "column": 0,
+      "line": 0,
+      "specs": [
+        {
+          "title": "RES19-04 one semantic commit, reload and shared undo preserve block identity and graph descendants",
+          "ok": false,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 30000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "",
+              "projectName": "",
+              "results": [
+                {
+                  "workerIndex": 0,
+                  "parallelIndex": 0,
+                  "status": "failed",
+                  "duration": 7212,
+                  "error": {
+                    "message": "Error: \u001b[2mexpect(\u001b[22m\u001b[31mreceived\u001b[39m\u001b[2m).\u001b[22mtoEqual\u001b[2m(\u001b[22m\u001b[32mexpected\u001b[39m\u001b[2m) // deep equality\u001b[22m\n\n\u001b[32m- Expected  - 47\u001b[39m\n\u001b[31m+ Received  +  1\u001b[39m\n\n\u001b[33m@@ -95,57 +95,11 @@\u001b[39m\n\u001b[2m                                      },\u001b[22m\n\u001b[2m                                      Object {\u001b[22m\n\u001b[2m                                        \"type\": \"bold\",\u001b[22m\n\u001b[2m                                      },\u001b[22m\n\u001b[2m                                    ],\u001b[22m\n\u001b[32m-                                   \"text\": \"Alpha\",\u001b[39m\n\u001b[32m-                                   \"type\": \"text\",\u001b[39m\n\u001b[32m-                                 },\u001b[39m\n\u001b[32m-                               ],\u001b[39m\n\u001b[32m-                               \"type\": \"heading\",\u001b[39m\n\u001b[32m-                             },\u001b[39m\n\u001b[32m-                             Object {\u001b[39m\n\u001b[32m-                               \"content\": Array [\u001b[39m\n\u001b[32m-                                 Object {\u001b[39m\n\u001b[32m-                                   \"content\": Array [],\u001b[39m\n\u001b[32m-                                   \"type\": \"detailsSummary\",\u001b[39m\n\u001b[32m-                                 },\u001b[39m\n\u001b[32m-                                 Object {\u001b[39m\n\u001b[32m-                                   \"content\": Array [\u001b[39m\n\u001b[32m-                                     Object {\u001b[39m\n\u001b[32m-                                       \"content\": Array [],\u001b[39m\n\u001b[32m-                                       \"type\": \"paragraph\",\u001b[39m\n\u001b[32m-                                     },\u001b[39m\n\u001b[32m-                                   ],\u001b[39m\n\u001b[32m-                                   \"type\": \"detailsContent\",\u001b[39m\n\u001b[32m-                                 },\u001b[39m\n\u001b[32m-                               ],\u001b[39m\n\u001b[32m-                               \"type\": \"details\",\u001b[39m\n\u001b[32m-                             },\u001b[39m\n\u001b[32m-                             Object {\u001b[39m\n\u001b[32m-                               \"attrs\": Object {\u001b[39m\n\u001b[32m-                                 \"align\": \"center\",\u001b[39m\n\u001b[32m-                                 \"style\": Object {\u001b[39m\n\u001b[32m-                                   \"fontFamily\": \"serif\",\u001b[39m\n\u001b[32m-                                   \"fontSize\": 24,\u001b[39m\n\u001b[32m-                                   \"fontSizeOverride\": 20,\u001b[39m\n\u001b[32m-                                 },\u001b[39m\n\u001b[32m-                               },\u001b[39m\n\u001b[32m-                               \"content\": Array [\u001b[39m\n\u001b[32m-                                 Object {\u001b[39m\n\u001b[32m-                                   \"marks\": Array [\u001b[39m\n\u001b[32m-                                     Object {\u001b[39m\n\u001b[32m-                                       \"attrs\": Object {\u001b[39m\n\u001b[32m-                                         \"href\": \"https://example.test/split\",\u001b[39m\n\u001b[32m-                                       },\u001b[39m\n\u001b[32m-                                       \"type\": \"link\",\u001b[39m\n\u001b[32m-                                     },\u001b[39m\n\u001b[32m-                                     Object {\u001b[39m\n\u001b[32m-                                       \"type\": \"bold\",\u001b[39m\n\u001b[32m-                                     },\u001b[39m\n\u001b[32m-                                   ],\u001b[39m\n\u001b[32m-                                   \"text\": \"Beta\",\u001b[39m\n\u001b[31m+                                   \"text\": \"AlphaBeta\",\u001b[39m\n\u001b[2m                                    \"type\": \"text\",\u001b[22m\n\u001b[2m                                  },\u001b[22m\n\u001b[2m                                ],\u001b[22m\n\u001b[2m                                \"type\": \"heading\",\u001b[22m\n\u001b[2m                              },\u001b[22m\n\nCall Log:\n- Timeout 5000ms exceeded while waiting on the predicate",
+                    "stack": "Error: \u001b[2mexpect(\u001b[22m\u001b[31mreceived\u001b[39m\u001b[2m).\u001b[22mtoEqual\u001b[2m(\u001b[22m\u001b[32mexpected\u001b[39m\u001b[2m) // deep equality\u001b[22m\n\n\u001b[32m- Expected  - 47\u001b[39m\n\u001b[31m+ Received  +  1\u001b[39m\n\n\u001b[33m@@ -95,57 +95,11 @@\u001b[39m\n\u001b[2m                                      },\u001b[22m\n\u001b[2m                                      Object {\u001b[22m\n\u001b[2m                                        \"type\": \"bold\",\u001b[22m\n\u001b[2m                                      },\u001b[22m\n\u001b[2m                                    ],\u001b[22m\n\u001b[32m-                                   \"text\": \"Alpha\",\u001b[39m\n\u001b[32m-                                   \"type\": \"text\",\u001b[39m\n\u001b[32m-                                 },\u001b[39m\n\u001b[32m-                               ],\u001b[39m\n\u001b[32m-                               \"type\": \"heading\",\u001b[39m\n\u001b[32m-                             },\u001b[39m\n\u001b[32m-                             Object {\u001b[39m\n\u001b[32m-                               \"content\": Array [\u001b[39m\n\u001b[32m-                                 Object {\u001b[39m\n\u001b[32m-                                   \"content\": Array [],\u001b[39m\n\u001b[32m-                                   \"type\": \"detailsSummary\",\u001b[39m\n\u001b[32m-                                 },\u001b[39m\n\u001b[32m-                                 Object {\u001b[39m\n\u001b[32m-                                   \"content\": Array [\u001b[39m\n\u001b[32m-                                     Object {\u001b[39m\n\u001b[32m-                                       \"content\": Array [],\u001b[39m\n\u001b[32m-                                       \"type\": \"paragraph\",\u001b[39m\n\u001b[32m-                                     },\u001b[39m\n\u001b[32m-                                   ],\u001b[39m\n\u001b[32m-                                   \"type\": \"detailsContent\",\u001b[39m\n\u001b[32m-                                 },\u001b[39m\n\u001b[32m-                               ],\u001b[39m\n\u001b[32m-                               \"type\": \"details\",\u001b[39m\n\u001b[32m-                             },\u001b[39m\n\u001b[32m-                             Object {\u001b[39m\n\u001b[32m-                               \"attrs\": Object {\u001b[39m\n\u001b[32m-                                 \"align\": \"center\",\u001b[39m\n\u001b[32m-                                 \"style\": Object {\u001b[39m\n\u001b[32m-                                   \"fontFamily\": \"serif\",\u001b[39m\n\u001b[32m-                                   \"fontSize\": 24,\u001b[39m\n\u001b[32m-                                   \"fontSizeOverride\": 20,\u001b[39m\n\u001b[32m-                                 },\u001b[39m\n\u001b[32m-                               },\u001b[39m\n\u001b[32m-                               \"content\": Array [\u001b[39m\n\u001b[32m-                                 Object {\u001b[39m\n\u001b[32m-                                   \"marks\": Array [\u001b[39m\n\u001b[32m-                                     Object {\u001b[39m\n\u001b[32m-                                       \"attrs\": Object {\u001b[39m\n\u001b[32m-                                         \"href\": \"https://example.test/split\",\u001b[39m\n\u001b[32m-                                       },\u001b[39m\n\u001b[32m-                                       \"type\": \"link\",\u001b[39m\n\u001b[32m-                                     },\u001b[39m\n\u001b[32m-                                     Object {\u001b[39m\n\u001b[32m-                                       \"type\": \"bold\",\u001b[39m\n\u001b[32m-                                     },\u001b[39m\n\u001b[32m-                                   ],\u001b[39m\n\u001b[32m-                                   \"text\": \"Beta\",\u001b[39m\n\u001b[31m+                                   \"text\": \"AlphaBeta\",\u001b[39m\n\u001b[2m                                    \"type\": \"text\",\u001b[22m\n\u001b[2m                                  },\u001b[22m\n\u001b[2m                                ],\u001b[22m\n\u001b[2m                                \"type\": \"heading\",\u001b[22m\n\u001b[2m                              },\u001b[22m\n\nCall Log:\n- Timeout 5000ms exceeded while waiting on the predicate\n    at commitCreation (E:\\dev\\codex\\tessera_2\\tests\\support\\rich-section-insertion.ts:43:162)\n    at E:\\dev\\codex\\tessera_2\\tests\\e2e\\rich-section-insertion.spec.ts:21:567",
+                    "location": {
+                      "file": "E:\\dev\\codex\\tessera_2\\tests\\support\\rich-section-insertion.ts",
+                      "column": 162,
+                      "line": 43
+                    },
+                    "snippet": "\u001b[90m   at \u001b[39m..\\support\\rich-section-insertion.ts:43\n\n  41 | export const savedCreation=async(f:CreationFixture)=>(await f.d.snapshot()).blocks.find(b=>b.uuid===f.id)!.document;\n  42 | export const creationContentSet=(v:unknown):v is {command:{kind:'block.content.set';document?:unknown}}=>!!v&&typeof v==='object'&&'command'in v&&!!v.command&&typeof v.command==='object'&&Reflect.get(v.command,'kind')==='block.content.set';\n> 43 | export async function commitCreation(f:CreationFixture,title='',options=f.options){await f.editor.press('Control+Enter');await expect.poll(()=>savedCreation(f)).toEqual(creationDocument(options,true,title));await awaitSaved(f.page);}\n     |                                                                                                                                                                  ^\n  44 | export async function rejectCreationThenRetry(f:CreationFixture){\n  45 |  const {page}=f,before=await f.d.snapshot();let reject=true;\n  46 |  await page.route('**/local/editor',async route=>{"
+                  },
+                  "errors": [
+                    {
+                      "location": {
+                        "file": "E:\\dev\\codex\\tessera_2\\tests\\support\\rich-section-insertion.ts",
+                        "column": 162,
+                        "line": 43
+                      },
+                      "message": "Error: \u001b[2mexpect(\u001b[22m\u001b[31mreceived\u001b[39m\u001b[2m).\u001b[22mtoEqual\u001b[2m(\u001b[22m\u001b[32mexpected\u001b[39m\u001b[2m) // deep equality\u001b[22m\n\n\u001b[32m- Expected  - 47\u001b[39m\n\u001b[31m+ Received  +  1\u001b[39m\n\n\u001b[33m@@ -95,57 +95,11 @@\u001b[39m\n\u001b[2m                                      },\u001b[22m\n\u001b[2m                                      Object {\u001b[22m\n\u001b[2m                                        \"type\": \"bold\",\u001b[22m\n\u001b[2m                                      },\u001b[22m\n\u001b[2m                                    ],\u001b[22m\n\u001b[32m-                                   \"text\": \"Alpha\",\u001b[39m\n\u001b[32m-                                   \"type\": \"text\",\u001b[39m\n\u001b[32m-                                 },\u001b[39m\n\u001b[32m-                               ],\u001b[39m\n\u001b[32m-                               \"type\": \"heading\",\u001b[39m\n\u001b[32m-                             },\u001b[39m\n\u001b[32m-                             Object {\u001b[39m\n\u001b[32m-                               \"content\": Array [\u001b[39m\n\u001b[32m-                                 Object {\u001b[39m\n\u001b[32m-                                   \"content\": Array [],\u001b[39m\n\u001b[32m-                                   \"type\": \"detailsSummary\",\u001b[39m\n\u001b[32m-                                 },\u001b[39m\n\u001b[32m-                                 Object {\u001b[39m\n\u001b[32m-                                   \"content\": Array [\u001b[39m\n\u001b[32m-                                     Object {\u001b[39m\n\u001b[32m-                                       \"content\": Array [],\u001b[39m\n\u001b[32m-                                       \"type\": \"paragraph\",\u001b[39m\n\u001b[32m-                                     },\u001b[39m\n\u001b[32m-                                   ],\u001b[39m\n\u001b[32m-                                   \"type\": \"detailsContent\",\u001b[39m\n\u001b[32m-                                 },\u001b[39m\n\u001b[32m-                               ],\u001b[39m\n\u001b[32m-                               \"type\": \"details\",\u001b[39m\n\u001b[32m-                             },\u001b[39m\n\u001b[32m-                             Object {\u001b[39m\n\u001b[32m-                               \"attrs\": Object {\u001b[39m\n\u001b[32m-                                 \"align\": \"center\",\u001b[39m\n\u001b[32m-                                 \"style\": Object {\u001b[39m\n\u001b[32m-                                   \"fontFamily\": \"serif\",\u001b[39m\n\u001b[32m-                                   \"fontSize\": 24,\u001b[39m\n\u001b[32m-                                   \"fontSizeOverride\": 20,\u001b[39m\n\u001b[32m-                                 },\u001b[39m\n\u001b[32m-                               },\u001b[39m\n\u001b[32m-                               \"content\": Array [\u001b[39m\n\u001b[32m-                                 Object {\u001b[39m\n\u001b[32m-                                   \"marks\": Array [\u001b[39m\n\u001b[32m-                                     Object {\u001b[39m\n\u001b[32m-                                       \"attrs\": Object {\u001b[39m\n\u001b[32m-                                         \"href\": \"https://example.test/split\",\u001b[39m\n\u001b[32m-                                       },\u001b[39m\n\u001b[32m-                                       \"type\": \"link\",\u001b[39m\n\u001b[32m-                                     },\u001b[39m\n\u001b[32m-                                     Object {\u001b[39m\n\u001b[32m-                                       \"type\": \"bold\",\u001b[39m\n\u001b[32m-                                     },\u001b[39m\n\u001b[32m-                                   ],\u001b[39m\n\u001b[32m-                                   \"text\": \"Beta\",\u001b[39m\n\u001b[31m+                                   \"text\": \"AlphaBeta\",\u001b[39m\n\u001b[2m                                    \"type\": \"text\",\u001b[22m\n\u001b[2m                                  },\u001b[22m\n\u001b[2m                                ],\u001b[22m\n\u001b[2m                                \"type\": \"heading\",\u001b[22m\n\u001b[2m                              },\u001b[22m\n\nCall Log:\n- Timeout 5000ms exceeded while waiting on the predicate\n\n   at ..\\support\\rich-section-insertion.ts:43\n\n  41 | export const savedCreation=async(f:CreationFixture)=>(await f.d.snapshot()).blocks.find(b=>b.uuid===f.id)!.document;\n  42 | export const creationContentSet=(v:unknown):v is {command:{kind:'block.content.set';document?:unknown}}=>!!v&&typeof v==='object'&&'command'in v&&!!v.command&&typeof v.command==='object'&&Reflect.get(v.command,'kind')==='block.content.set';\n> 43 | export async function commitCreation(f:CreationFixture,title='',options=f.options){await f.editor.press('Control+Enter');await expect.poll(()=>savedCreation(f)).toEqual(creationDocument(options,true,title));await awaitSaved(f.page);}\n     |                                                                                                                                                                  ^\n  44 | export async function rejectCreationThenRetry(f:CreationFixture){\n  45 |  const {page}=f,before=await f.d.snapshot();let reject=true;\n  46 |  await page.route('**/local/editor',async route=>{\n    at commitCreation (E:\\dev\\codex\\tessera_2\\tests\\support\\rich-section-insertion.ts:43:162)\n    at E:\\dev\\codex\\tessera_2\\tests\\e2e\\rich-section-insertion.spec.ts:21:567"
+                    }
+                  ],
+                  "stdout": [],
+                  "stderr": [],
+                  "retry": 0,
+                  "startTime": "2026-11-13T23:37:21.291Z",
+                  "annotations": [],
+                  "attachments": [
+                    {
+                      "name": "error-context",
+                      "contentType": "text/markdown",
+                      "path": "E:\\dev\\codex\\tessera_2\\openspec\\changes\\compact-block-editor-menu\\evidence\\r11-section-commit-red-artifacts\\rich-section-insertion-RES-5216b-ntity-and-graph-descendants\\error-context.md"
+                    },
+                    {
+                      "name": "trace",
+                      "contentType": "application/zip",
+                      "path": "E:\\dev\\codex\\tessera_2\\openspec\\changes\\compact-block-editor-menu\\evidence\\r11-section-commit-red-artifacts\\rich-section-insertion-RES-5216b-ntity-and-graph-descendants\\trace.zip"
+                    }
+                  ],
+                  "errorLocation": {
+                    "file": "E:\\dev\\codex\\tessera_2\\tests\\support\\rich-section-insertion.ts",
+                    "column": 162,
+                    "line": 43
+                  }
+                }
+              ],
+              "status": "unexpected"
+            }
+          ],
+          "id": "bf9d3c2cab4b23531d27-c5ff03d2d2f4ef030274",
+          "file": "rich-section-insertion.spec.ts",
+          "line": 2,
+          "column": 42
+        }
+      ]
+    }
+  ],
+  "errors": [
+    {
+      "message": "\u001b[31mTesting stopped early after 1 maximum allowed failures.\u001b[39m"
+    }
+  ],
+  "stats": {
+    "startTime": "2026-11-13T23:37:19.371Z",
+    "duration": 10035.607,
+    "expected": 0,
+    "skipped": 0,
+    "unexpected": 1,
+    "flaky": 0
+  }
+}

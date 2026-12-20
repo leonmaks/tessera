@@ -1,0 +1,11 @@
+# Source-review R3 repair
+
+Preserved independent source R3 FAIL verbatim with its original freeze and all28 immutable reviewed source copies. No final3 acceptance was started before this source checkpoint; final1/final2 remain superseded partial runs. Baseline, allowed paths, upstream, fixtures, seeds and budgets remain unchanged.
+
+Native-history view reconciliation: local() now removes hiding from restored protected header bands and reveals remaining columns when an inverse map would remove the only visible column. Other valid hiding, filters and pins remain intact. Removed-coordinate settings and missing-header pins are pruned with accessible status messages. Reconciliation precedes strict validation/publication; no graph mutation or history snapshot of preferences is introduced. Actual native-editor+preference integration regressions first reproduced all three failures (top, left, last-visible), then passed Undo/Redo with no rejected publication promises. Real browser cases verify both header axes, only-visible insertion Undo/Redo, retained unrelated hiding/pins, accessible reveal messages and absence of renderer errors.
+
+RTS210 coverage: the prior single-numeric UI case alone did not execute its full specification. Added an independently expected rich-list/NFC text + decimal + strict Gregorian date AND dataset, negative controls for each individual predicate, invalid numeric/date cells and empty dates. Unit and real UI assert only the two intended rows, forced header visibility, exact counts and unchanged graph after settlement. Existing RTS210 BDD selector executes both original and new conjunction cases. No filter production algorithm change was needed; this was an acceptance-coverage repair.
+
+Focused GREEN:57 tests/5 files and TypeScript; expanded UI7/7 without retries/skips. The first expanded UI last-visible case used the first td as physical column1 in a headerless table; retained driver RCA explains why this actually selected0. Correct physical-child selection exercises the intended insertion/removal case without weakening expectations or changing production code.
+
+Freeze again, obtain fresh complete source clearance, then repeat all mandatory acceptance on those bytes. No POST or archive approval is claimed here.

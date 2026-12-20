@@ -1,0 +1,9 @@
+# Fifth independent POST rejection: insertion endpoint
+
+post-review-r5-fail.json and post-r5-failed-inputs-manifest.json retain the independent finding and all four exact reviewed input bytes. The owned final pipeline was stopped by confirmed PID tree before production edits. Its actual full verify206files/899tests PASS is historical; native parity was interrupted and the remaining final exits were not established.
+
+The smallest native-schema regression inserts from an empty paragraph and a styled paragraph endpoint immediately before each table, list and atomic legacy node. rbt01-trailing-red.txt records three failing test cases: the immediate successor was the structural neighbor instead of an editable paragraph. No expected values were relaxed. The existing condition appended a paragraph only at document end. Removing that endpoint-only guard makes the existing single insertion transaction always provide an empty paragraph when its right text fragment is empty.
+
+The regression additionally creates real preceding typing using the installed public ProseMirror history plugin. First Undo removes exactly the table plus its required paragraph while retaining preceding text/marks and untouched neighbor bytes; a second Undo reverses only the preceding typing. Empty-source insertion is one Undo with no extra history. Existing nonempty styled right-fragment behavior is retained. No graph command, schema or dependency change was needed.
+
+rbt01-trailing-green.txt is a preserved unsuccessful mixed runner attempt: the35native command cases passed, but three component tests could not launch Edge inside the sandbox. That infrastructure failure is not an implementation PASS. The correctly permitted rerun is rbt01-trailing-focused-green.txt and typecheck is rbt01-trailing-typecheck.txt. All final checks are required again on the new39-file freeze, followed by a sixth fresh read-only POST. No earlier failed verdict or partial acceptance authorizes archive.

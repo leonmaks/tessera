@@ -1,0 +1,69 @@
+(!) Your Vite config uses features that are unsupported by `configLoader: 'native'`, which is planned to become the default in a future major version of Vite:
+  - import "./scripts/editor-host" without a file extension (../../vite.config.ts:3:28). Add the file extension
+Set `VITE_CONFIG_NATIVE_IGNORE_WARNING=true` to suppress this warning.
+
+Running 10 tests using 1 worker
+
+(node:40224) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+(Use `node --trace-warnings ...` to show where the warning was created)
+  ok  1 tests\e2e\rich-table-view-overlay.spec.ts:1:68 › TVP11 removal invalidates the open table target (4.5s)
+  ok  2 tests\e2e\rich-table-view-overlay.spec.ts:1:68 › TVP11 replacement at the same root address cannot inherit an open form draft (4.0s)
+  ok  3 tests\e2e\rich-table-view-overlay.spec.ts:1:68 › TVP12 invalid filter retains input and error (2.4s)
+  ok  4 tests\e2e\rich-table-view-overlay.spec.ts:1:68 › TVP13 zero results retain local recovery (3.2s)
+  ok  5 tests\e2e\rich-table-view-overlay.spec.ts:1:68 › TVP13 reader view initializes its session and filters without activating editing (2.0s)
+  ok  6 tests\e2e\rich-table-view-overlay.spec.ts:1:68 › TVP12 composition retains editor focus until deferred opening is safe (2.1s)
+  ok  7 tests\e2e\rich-table-view-overlay.spec.ts:1:68 › TVP13 closed personal view still exposes its live result counts (2.3s)
+14:05:37 [vite] (client) [Unhandled rejection] Error: STALE: граф изменился в другой вкладке. Повторите сохранение.
+ > request ../../packages/graph-client/src/editor-client.ts:32:28
+    30 |      const response = await fetch('/local/editor', { method: 'POST', headers: { 'Content-Type': 'application/json' }, ...
+    31 |      const raw: unknown = await response.json();
+    32 |      if (!response.ok) throw new Error(raw && typeof raw === 'object' && 'error' in raw ? String(raw.error) : 'Сервер ...
+       |                              ^
+    33 |      const reply = editorReplySchema.parse(raw);
+    34 |      // Revisions are monotonic — one committed transaction advances exactly one step — so an equal
+ > ../../packages/graph-client/src/editor-client.ts:55:19
+
+  x   8 tests\e2e\rich-table-view-overlay.spec.ts:1:68 › TVP11 replacement while sort preparation waits cannot dispatch the captured sort (7.5s)
+Testing stopped early after 1 maximum allowed failures.
+
+
+  1) tests\e2e\rich-table-view-overlay.spec.ts:1:68 › TVP11 replacement while sort preparation waits cannot dispatch the captured sort 
+
+    Error: expect(locator).toHaveCount(expected) failed
+
+    Locator:  getByRole('dialog', { name: /^(Вид|Настройки) таблицы 1$/ })
+    Expected: 0
+    Received: 1
+    Timeout:  5000ms
+
+    Call log:
+      - Expect "toHaveCount" getByRole('dialog', { name: /^(Вид|Настройки) таблицы 1$/ }) with timeout 5000ms
+      - waiting for getByRole('dialog', { name: /^(Вид|Настройки) таблицы 1$/ })
+        14 × locator resolved to 1 element
+           - unexpected value "1"
+
+
+      55 |  try{
+      56 |   await s.table.locator('tr').nth(1).locator('td,th').first().locator('p').fill('b');await s.table.locator('tr').nth(2).locator('td,th').first().locator('p').fill('a');await s.trigger.click();await s.panel.getByRole('button',{name:'Сортировать по возрастанию',exact:true}).click();await expect.poll(hold.entered).toBe(true);
+    > 57 |   await s.driver.legacy({kind:'block.content.set',uuid:s.id,document:{type:'doc',schema:1,content:[paragraph('Foreign while preparing'),createRichTable({rows:4,columns:2,headers:'top'}),paragraph('Tail')]}});const authoritative=await s.driver.snapshot();await expect(s.panel).toHaveCount(0);hold.release();await page.waitForLoadState('networkidle');expect(await s.driver.snapshot()).toEqual(authoritative);await expect(s.table.locator('tr').nth(1).locator('td,th').first()).toHaveText('b');await expect(s.table.locator('tr').nth(2).locator('td,th').first()).toHaveText('a');
+         |                                                                                                                                                                                                                                                                                     ^
+      58 |  }finally{await hold.dispose();}
+      59 | });
+      60 |
+        at E:\dev\codex\tessera_2\tests\e2e\rich-table-view-overlay.spec.ts:57:277
+
+    Error Context: openspec\changes\relocate-rich-table-view-controls\evidence\session-focus-current-artifacts\rich-table-view-overlay-TV-aaede--dispatch-the-captured-sort\error-context.md
+
+    attachment #2: trace (application/zip) ─────────────────────────────────────────────────────────
+    openspec\changes\relocate-rich-table-view-controls\evidence\session-focus-current-artifacts\rich-table-view-overlay-TV-aaede--dispatch-the-captured-sort\trace.zip
+    Usage:
+
+        pnpm exec playwright show-trace openspec\changes\relocate-rich-table-view-controls\evidence\session-focus-current-artifacts\rich-table-view-overlay-TV-aaede--dispatch-the-captured-sort\trace.zip
+
+    ────────────────────────────────────────────────────────────────────────────────────────────────
+
+  1 failed
+    tests\e2e\rich-table-view-overlay.spec.ts:1:68 › TVP11 replacement while sort preparation waits cannot dispatch the captured sort 
+  2 did not run
+  7 passed (30.5s)
+  1 error was not a part of any test, see above for details

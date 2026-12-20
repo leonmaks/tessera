@@ -1,0 +1,41 @@
+$ node --require ./scripts/windows-user-info-shim.cjs ./node_modules/@playwright/test/cli.js test --config playwright.electron.config.ts tests/desktop/block-redo-shortcut.spec.ts --workers=1 --retries=0 --output .tmp/block-redo-native-red
+
+Running 1 test using 1 worker
+
+(node:41624) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+(Use `node --trace-warnings ...` to show where the warning was created)
+  x  1 tests\desktop\block-redo-shortcut.spec.ts:23:1 › page Ctrl+Shift+Z repeats removal of an empty table block and survives restart (11.7s)
+
+
+  1) tests\desktop\block-redo-shortcut.spec.ts:23:1 › page Ctrl+Shift+Z repeats removal of an empty table block and survives restart 
+
+    Error: expect(received).toBe(expected) // Object.is equality
+
+    Expected: false
+    Received: true
+
+    Call Log:
+    - Timeout 10000ms exceeded while waiting on the predicate
+
+      70 |     await expect.poll(() => page.evaluate(() => document.activeElement === document.body)).toBe(true);
+      71 |     await page.keyboard.press('Control+Shift+z');
+    > 72 |     await expect.poll(async () => (await state()).blocks.some(block => block.uuid === id)).toBe(false);
+         |                                                                                            ^
+      73 |     expect((await state()).revision).toBe(beforeRedo.revision + 1);
+      74 |     await expect(outline.getByTestId('block-row')).toHaveCount(0);
+      75 |
+        at E:\dev\codex\tessera_2\tests\desktop\block-redo-shortcut.spec.ts:72:92
+
+    Error Context: .tmp\block-redo-native-red\block-redo-shortcut-page-C-bf3f2--block-and-survives-restart\error-context.md
+
+    attachment #2: trace (application/zip) ─────────────────────────────────────────────────────────
+    .tmp\block-redo-native-red\block-redo-shortcut-page-C-bf3f2--block-and-survives-restart\trace.zip
+    Usage:
+
+        pnpm exec playwright show-trace .tmp\block-redo-native-red\block-redo-shortcut-page-C-bf3f2--block-and-survives-restart\trace.zip
+
+    ────────────────────────────────────────────────────────────────────────────────────────────────
+
+  1 failed
+    tests\desktop\block-redo-shortcut.spec.ts:23:1 › page Ctrl+Shift+Z repeats removal of an empty table block and survives restart 
+[ELIFECYCLE] Command failed with exit code 1.

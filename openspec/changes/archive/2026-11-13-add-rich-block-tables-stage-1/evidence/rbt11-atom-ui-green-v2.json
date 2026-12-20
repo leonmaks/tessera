@@ -1,0 +1,192 @@
+$ node --require ./scripts/windows-user-info-shim.cjs ./node_modules/@playwright/test/cli.js test tests/e2e/rich-block-tables.spec.ts --grep 'exit creates safe text' --retries=0 --reporter=json --output=openspec/changes/add-rich-block-tables-stage-1/evidence/rbt11-atom-green-v2-traces
+(!) Your Vite config uses features that are unsupported by `configLoader: 'native'`, which is planned to become the default in a future major version of Vite:
+  - import "./scripts/editor-host" without a file extension (../../vite.config.ts:3:28). Add the file extension
+Set `VITE_CONFIG_NATIVE_IGNORE_WARNING=true` to suppress this warning.
+{
+  "config": {
+    "argv": [
+      "E:\\Program Files\\nodejs\\node.exe",
+      "E:\\dev\\codex\\tessera_2\\node_modules\\@playwright\\test\\cli.js",
+      "test",
+      "tests/e2e/rich-block-tables.spec.ts",
+      "--grep",
+      "exit creates safe text",
+      "--retries=0",
+      "--reporter=json",
+      "--output=openspec/changes/add-rich-block-tables-stage-1/evidence/rbt11-atom-green-v2-traces"
+    ],
+    "configFile": "E:\\dev\\codex\\tessera_2\\playwright.config.ts",
+    "rootDir": "E:/dev/codex/tessera_2/tests/e2e",
+    "failOnFlakyTests": false,
+    "forbidOnly": false,
+    "fullyParallel": false,
+    "globalSetup": "E:\\dev\\codex\\tessera_2\\tests\\e2e\\global-setup.ts",
+    "globalTeardown": null,
+    "globalTimeout": 0,
+    "grep": {},
+    "grepInvert": null,
+    "maxFailures": 0,
+    "metadata": {
+      "actualWorkers": 1
+    },
+    "preserveOutput": "always",
+    "projects": [
+      {
+        "outputDir": "E:/dev/codex/tessera_2/openspec/changes/add-rich-block-tables-stage-1/evidence/rbt11-atom-green-v2-traces",
+        "repeatEach": 1,
+        "retries": 0,
+        "metadata": {
+          "actualWorkers": 1
+        },
+        "id": "",
+        "name": "",
+        "testDir": "E:/dev/codex/tessera_2/tests/e2e",
+        "testIgnore": [],
+        "testMatch": [
+          "**/*.@(spec|test).?(c|m)[jt]s?(x)"
+        ],
+        "timeout": 30000
+      }
+    ],
+    "quiet": false,
+    "reporter": [
+      [
+        "json"
+      ]
+    ],
+    "reportSlowTests": {
+      "max": 5,
+      "threshold": 300000
+    },
+    "shard": null,
+    "tags": [],
+    "updateSnapshots": "missing",
+    "updateSourceMethod": "patch",
+    "version": "1.63.0",
+    "workers": 1,
+    "webServer": null
+  },
+  "suites": [
+    {
+      "title": "rich-block-tables.spec.ts",
+      "file": "rich-block-tables.spec.ts",
+      "column": 0,
+      "line": 0,
+      "specs": [
+        {
+          "title": "RBT11 RBT21 before table exit creates safe text beside a legacy atom and supports local and saved Undo",
+          "ok": true,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 30000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "",
+              "projectName": "",
+              "results": [
+                {
+                  "workerIndex": 0,
+                  "parallelIndex": 0,
+                  "status": "passed",
+                  "duration": 2982,
+                  "errors": [],
+                  "stdout": [],
+                  "stderr": [],
+                  "retry": 0,
+                  "startTime": "2026-11-12T23:04:16.286Z",
+                  "annotations": [],
+                  "attachments": []
+                }
+              ],
+              "status": "expected"
+            }
+          ],
+          "id": "5c073e01528666e61326-6379089ef3d9a45772d6",
+          "file": "rich-block-tables.spec.ts",
+          "line": 1,
+          "column": 55
+        },
+        {
+          "title": "RBT11 RBT21 after table exit creates safe text beside a legacy atom and supports local and saved Undo",
+          "ok": false,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 30000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "",
+              "projectName": "",
+              "results": [
+                {
+                  "workerIndex": 0,
+                  "parallelIndex": 0,
+                  "status": "failed",
+                  "duration": 2617,
+                  "error": {
+                    "message": "Error: \u001b[2mexpect(\u001b[22m\u001b[31mreceived\u001b[39m\u001b[2m).\u001b[22mtoBe\u001b[2m(\u001b[22m\u001b[32mexpected\u001b[39m\u001b[2m) // Object.is equality\u001b[22m\n\nExpected: \u001b[32m10\u001b[39m\nReceived: \u001b[31m11\u001b[39m",
+                    "stack": "Error: \u001b[2mexpect(\u001b[22m\u001b[31mreceived\u001b[39m\u001b[2m).\u001b[22mtoBe\u001b[2m(\u001b[22m\u001b[32mexpected\u001b[39m\u001b[2m) // Object.is equality\u001b[22m\n\nExpected: \u001b[32m10\u001b[39m\nReceived: \u001b[31m11\u001b[39m\n    at E:\\dev\\codex\\tessera_2\\tests\\e2e\\rich-block-tables.spec.ts:339:495",
+                    "location": {
+                      "file": "E:\\dev\\codex\\tessera_2\\tests\\e2e\\rich-block-tables.spec.ts",
+                      "column": 495,
+                      "line": 339
+                    },
+                    "snippet": "  337 |  await page.addInitScript(()=>{const original=window.setTimeout.bind(window);window.setTimeout=((handler:TimerHandler,delay?:number,...args:unknown[])=>original(handler,delay===700?20000:delay,...args)) as typeof window.setTimeout;});const legacy={type:'columns',content:[{type:'column',content:[paragraph('Keep left')]},{type:'column',content:[paragraph('Keep right')]}]},initial=documentOf(direction==='before'?[legacy,table(1,1),paragraph('Tail')]:[paragraph('Intro'),table(1,1),legacy]),{d,id,editor,host}=await seed(page,initial),before=await d.snapshot();\n  338 |  const initialParagraphs=await editor.locator(':scope > p').count();const exit=async()=>{await editor.locator('td p').click();if(direction==='before')await page.keyboard.press('Shift+Tab');else{await menu(page);await host.getByRole('button',{name:'После таблицы',exact:true}).click();}await expect(editor.locator(':scope > p')).toHaveCount(initialParagraphs+1);expect(await editor.evaluate((element,direction)=>{const node=getSelection()?.anchorNode,holder=node instanceof Element?node:node?.parentElement,p=holder?.closest('p');return p?.parentElement===element&&(direction==='before'?p.previousElementSibling:p.nextElementSibling)?.hasAttribute('data-section-fallback');},direction)).toBe(true);};\n> 339 |  await exit();await page.keyboard.press('Control+z');await expect(editor.locator(':scope > p')).toHaveCount(initialParagraphs);expect((await d.snapshot()).revision).toBe(before.revision);if(direction==='after')await page.keyboard.press('Escape');await exit();await page.keyboard.insertText('Safe');await expect(editor.locator('[data-section-fallback]')).toContainText('Keep left');await editor.press('Control+Enter');await awaitSaved(page);const saved=await d.snapshot();expect(saved.revision).toBe(before.revision+1);expect(parseRichDocument(saved.blocks.find(block=>block.uuid===id)?.document).content.find(node=>node.type==='columns')).toEqual(legacy);await page.getByRole('button',{name:'↶ Отменить',exact:true}).click();await awaitSaved(page);expect(semantics((await d.snapshot()).blocks.find(block=>block.uuid===id)?.document)).toEqual(semantics(parseRichDocument(initial)));\n      |                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                               ^\n  340 | });\n  341 |"
+                  },
+                  "errors": [
+                    {
+                      "location": {
+                        "file": "E:\\dev\\codex\\tessera_2\\tests\\e2e\\rich-block-tables.spec.ts",
+                        "column": 495,
+                        "line": 339
+                      },
+                      "message": "Error: \u001b[2mexpect(\u001b[22m\u001b[31mreceived\u001b[39m\u001b[2m).\u001b[22mtoBe\u001b[2m(\u001b[22m\u001b[32mexpected\u001b[39m\u001b[2m) // Object.is equality\u001b[22m\n\nExpected: \u001b[32m10\u001b[39m\nReceived: \u001b[31m11\u001b[39m\n\n  337 |  await page.addInitScript(()=>{const original=window.setTimeout.bind(window);window.setTimeout=((handler:TimerHandler,delay?:number,...args:unknown[])=>original(handler,delay===700?20000:delay,...args)) as typeof window.setTimeout;});const legacy={type:'columns',content:[{type:'column',content:[paragraph('Keep left')]},{type:'column',content:[paragraph('Keep right')]}]},initial=documentOf(direction==='before'?[legacy,table(1,1),paragraph('Tail')]:[paragraph('Intro'),table(1,1),legacy]),{d,id,editor,host}=await seed(page,initial),before=await d.snapshot();\n  338 |  const initialParagraphs=await editor.locator(':scope > p').count();const exit=async()=>{await editor.locator('td p').click();if(direction==='before')await page.keyboard.press('Shift+Tab');else{await menu(page);await host.getByRole('button',{name:'После таблицы',exact:true}).click();}await expect(editor.locator(':scope > p')).toHaveCount(initialParagraphs+1);expect(await editor.evaluate((element,direction)=>{const node=getSelection()?.anchorNode,holder=node instanceof Element?node:node?.parentElement,p=holder?.closest('p');return p?.parentElement===element&&(direction==='before'?p.previousElementSibling:p.nextElementSibling)?.hasAttribute('data-section-fallback');},direction)).toBe(true);};\n> 339 |  await exit();await page.keyboard.press('Control+z');await expect(editor.locator(':scope > p')).toHaveCount(initialParagraphs);expect((await d.snapshot()).revision).toBe(before.revision);if(direction==='after')await page.keyboard.press('Escape');await exit();await page.keyboard.insertText('Safe');await expect(editor.locator('[data-section-fallback]')).toContainText('Keep left');await editor.press('Control+Enter');await awaitSaved(page);const saved=await d.snapshot();expect(saved.revision).toBe(before.revision+1);expect(parseRichDocument(saved.blocks.find(block=>block.uuid===id)?.document).content.find(node=>node.type==='columns')).toEqual(legacy);await page.getByRole('button',{name:'↶ Отменить',exact:true}).click();await awaitSaved(page);expect(semantics((await d.snapshot()).blocks.find(block=>block.uuid===id)?.document)).toEqual(semantics(parseRichDocument(initial)));\n      |                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                               ^\n  340 | });\n  341 |\n    at E:\\dev\\codex\\tessera_2\\tests\\e2e\\rich-block-tables.spec.ts:339:495"
+                    }
+                  ],
+                  "stdout": [],
+                  "stderr": [],
+                  "retry": 0,
+                  "startTime": "2026-11-12T23:04:19.609Z",
+                  "annotations": [],
+                  "attachments": [
+                    {
+                      "name": "error-context",
+                      "contentType": "text/markdown",
+                      "path": "E:\\dev\\codex\\tessera_2\\openspec\\changes\\add-rich-block-tables-stage-1\\evidence\\rbt11-atom-green-v2-traces\\rich-block-tables-RBT11-RB-55d59-pports-local-and-saved-Undo\\error-context.md"
+                    },
+                    {
+                      "name": "trace",
+                      "contentType": "application/zip",
+                      "path": "E:\\dev\\codex\\tessera_2\\openspec\\changes\\add-rich-block-tables-stage-1\\evidence\\rbt11-atom-green-v2-traces\\rich-block-tables-RBT11-RB-55d59-pports-local-and-saved-Undo\\trace.zip"
+                    }
+                  ],
+                  "errorLocation": {
+                    "file": "E:\\dev\\codex\\tessera_2\\tests\\e2e\\rich-block-tables.spec.ts",
+                    "column": 495,
+                    "line": 339
+                  }
+                }
+              ],
+              "status": "unexpected"
+            }
+          ],
+          "id": "5c073e01528666e61326-9a353a9d1226d42fe270",
+          "file": "rich-block-tables.spec.ts",
+          "line": 1,
+          "column": 55
+        }
+      ]
+    }
+  ],
+  "errors": [],
+  "stats": {
+    "startTime": "2026-11-12T23:04:14.338Z",
+    "duration": 8324.068000000001,
+    "expected": 1,
+    "skipped": 0,
+    "unexpected": 1,
+    "flaky": 0
+  }
+}
+[ELIFECYCLE] Command failed with exit code 1.

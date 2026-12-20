@@ -1,0 +1,79 @@
+$ node --require ./scripts/windows-user-info-shim.cjs ./node_modules/vitest/vitest.mjs run tests/unit/rich-table-commands.test.ts tests/unit/rich-table-interchange.test.ts tests/unit/rich-roundtrip.test.ts tests/unit/rich-opaque.test.ts tests/property/rich-block-tables.test.ts
+
+ RUN  v5.0.4 E:/dev/codex/tessera_2
+
+ ❯ tests/property/rich-block-tables.test.ts (7 tests | 2 failed) 12872ms
+   × RBT25 RBT26 RBT30 RBT31 generated HTML/GFM fragments reimport through real browser semantic parsers 11675ms
+   × RBT25 GFM eligibility preserves whitespace entities autolinks and adjacent marked meaning through the actual article parser 794ms
+
+⎯⎯⎯⎯⎯⎯⎯ Failed Tests 2 ⎯⎯⎯⎯⎯⎯⎯
+
+ FAIL  tests/property/rich-block-tables.test.ts > RBT25 RBT26 RBT30 RBT31 generated HTML/GFM fragments reimport through real browser semantic parsers
+Error: browserType.launch: Target page, context or browser has been closed
+Browser logs:
+
+<launching> C:\Program Files (x86)\Microsoft\Edge\Application\msedge.exe --disable-field-trial-config --disable-background-networking --disable-background-timer-throttling --disable-backgrounding-occluded-windows --disable-back-forward-cache --disable-breakpad --disable-client-side-phishing-detection --disable-component-extensions-with-background-pages --disable-component-update --no-default-browser-check --disable-default-apps --disable-dev-shm-usage --disable-edgeupdater --disable-extensions --disable-features=AvoidUnnecessaryBeforeUnloadCheckSync,DestroyProfileOnBrowserClose,DialMediaRouteProvider,GlobalMediaControls,HttpsUpgrades,LensOverlay,MediaRouter,PaintHolding,ThirdPartyStoragePartitioning,BlockOriginHeaderModificationOnRedirect,Translate,AutoDeElevate,OptimizationHints,msForceBrowserSignIn,msEdgeUpdateLaunchServicesPreferredVersion --enable-features=CDPScreenshotNewSurface --allow-pre-commit-input --disable-hang-monitor --disable-ipc-flooding-protection --disable-popup-blocking --disable-prompt-on-repost --disable-renderer-backgrounding --disable-updater-scheduler --force-color-profile=srgb --metrics-recording-only --no-first-run --password-store=basic --use-mock-keychain --no-service-autorun --export-tagged-pdf --disable-search-engine-choice-screen --unsafely-disable-devtools-self-xss-warnings --edge-skip-compat-layer-relaunch --disable-infobars --disable-search-engine-choice-screen --disable-sync --enable-unsafe-swiftshader --headless --hide-scrollbars --mute-audio --blink-settings=primaryHoverType=2,availableHoverTypes=2,primaryPointerType=4,availablePointerTypes=4 --no-sandbox --user-data-dir=C:\Users\NVISEN\AppData\Local\Packages\openai.codex_2p2nqsd0c76g0\AC\#!sandbox.{dfcacd46-2846-4c66-b8d0-ebd2e246cd63}\Temp\playwright_chromiumdev_profile-OSxOlT --remote-debugging-pipe --no-startup-window
+<launched> pid=43728
+[pid=43728][err] [1113/030042.776:ERROR:third_party\crashpad\crashpad\util\win\registration_protocol_win.cc:136] TransactNamedPipe: The pipe has been ended. (0x6D)
+Call log:
+  - <launching> C:\Program Files (x86)\Microsoft\Edge\Application\msedge.exe --disable-field-trial-config --disable-background-networking --disable-background-timer-throttling --disable-backgrounding-occluded-windows --disable-back-forward-cache --disable-breakpad --disable-client-side-phishing-detection --disable-component-extensions-with-background-pages --disable-component-update --no-default-browser-check --disable-default-apps --disable-dev-shm-usage --disable-edgeupdater --disable-extensions --disable-features=AvoidUnnecessaryBeforeUnloadCheckSync,DestroyProfileOnBrowserClose,DialMediaRouteProvider,GlobalMediaControls,HttpsUpgrades,LensOverlay,MediaRouter,PaintHolding,ThirdPartyStoragePartitioning,BlockOriginHeaderModificationOnRedirect,Translate,AutoDeElevate,OptimizationHints,msForceBrowserSignIn,msEdgeUpdateLaunchServicesPreferredVersion --enable-features=CDPScreenshotNewSurface --allow-pre-commit-input --disable-hang-monitor --disable-ipc-flooding-protection --disable-popup-blocking --disable-prompt-on-repost --disable-renderer-backgrounding --disable-updater-scheduler --force-color-profile=srgb --metrics-recording-only --no-first-run --password-store=basic --use-mock-keychain --no-service-autorun --export-tagged-pdf --disable-search-engine-choice-screen --unsafely-disable-devtools-self-xss-warnings --edge-skip-compat-layer-relaunch --disable-infobars --disable-search-engine-choice-screen --disable-sync --enable-unsafe-swiftshader --headless --hide-scrollbars --mute-audio --blink-settings=primaryHoverType=2,availableHoverTypes=2,primaryPointerType=4,availablePointerTypes=4 --no-sandbox --user-data-dir=C:\Users\NVISEN\AppData\Local\Packages\openai.codex_2p2nqsd0c76g0\AC\#!sandbox.{dfcacd46-2846-4c66-b8d0-ebd2e246cd63}\Temp\playwright_chromiumdev_profile-OSxOlT --remote-debugging-pipe --no-startup-window
+  - <launched> pid=43728
+  - [pid=43728][err] [1113/030042.776:ERROR:third_party\crashpad\crashpad\util\win\registration_protocol_win.cc:136] TransactNamedPipe: The pipe has been ended. (0x6D)
+  - [pid=43728] <gracefully close start>
+  - [pid=43728] <kill>
+  - [pid=43728] <will force kill>
+  - [pid=43728] taskkill stderr: ERROR: The user name or password is incorrect.
+  - [pid=43728] <process did exit: exitCode=0, signal=null>
+  - [pid=43728] starting temporary directories cleanup
+  - [pid=43728] finished temporary directories cleanup
+  - [pid=43728] <gracefully close end>
+
+ ❯ openProjectJournalBdd tests/support/project-journal-ui.ts:162:33
+    160|     await bddServer.listen();
+    161|   }
+    162|   bddBrowser ??= await chromium.launch({ channel: 'msedge' });
+       |                                 ^
+    163|   const baseURL = bddServer.resolvedUrls?.local[0]; if (!baseURL) thro…
+    164|   const context = await bddBrowser.newContext({ baseURL }); const page…
+ ❯ tests/property/rich-block-tables.test.ts:71:113
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/2]⎯
+
+ FAIL  tests/property/rich-block-tables.test.ts > RBT25 GFM eligibility preserves whitespace entities autolinks and adjacent marked meaning through the actual article parser
+Error: browserType.launch: Target page, context or browser has been closed
+Browser logs:
+
+<launching> C:\Program Files (x86)\Microsoft\Edge\Application\msedge.exe --disable-field-trial-config --disable-background-networking --disable-background-timer-throttling --disable-backgrounding-occluded-windows --disable-back-forward-cache --disable-breakpad --disable-client-side-phishing-detection --disable-component-extensions-with-background-pages --disable-component-update --no-default-browser-check --disable-default-apps --disable-dev-shm-usage --disable-edgeupdater --disable-extensions --disable-features=AvoidUnnecessaryBeforeUnloadCheckSync,DestroyProfileOnBrowserClose,DialMediaRouteProvider,GlobalMediaControls,HttpsUpgrades,LensOverlay,MediaRouter,PaintHolding,ThirdPartyStoragePartitioning,BlockOriginHeaderModificationOnRedirect,Translate,AutoDeElevate,OptimizationHints,msForceBrowserSignIn,msEdgeUpdateLaunchServicesPreferredVersion --enable-features=CDPScreenshotNewSurface --allow-pre-commit-input --disable-hang-monitor --disable-ipc-flooding-protection --disable-popup-blocking --disable-prompt-on-repost --disable-renderer-backgrounding --disable-updater-scheduler --force-color-profile=srgb --metrics-recording-only --no-first-run --password-store=basic --use-mock-keychain --no-service-autorun --export-tagged-pdf --disable-search-engine-choice-screen --unsafely-disable-devtools-self-xss-warnings --edge-skip-compat-layer-relaunch --disable-infobars --disable-search-engine-choice-screen --disable-sync --enable-unsafe-swiftshader --headless --hide-scrollbars --mute-audio --blink-settings=primaryHoverType=2,availableHoverTypes=2,primaryPointerType=4,availablePointerTypes=4 --no-sandbox --user-data-dir=C:\Users\NVISEN\AppData\Local\Packages\openai.codex_2p2nqsd0c76g0\AC\#!sandbox.{dfcacd46-2846-4c66-b8d0-ebd2e246cd63}\Temp\playwright_chromiumdev_profile-ThybGL --remote-debugging-pipe --no-startup-window
+<launched> pid=42280
+[pid=42280][err] [1113/030053.522:ERROR:third_party\crashpad\crashpad\util\win\registration_protocol_win.cc:136] TransactNamedPipe: The pipe has been ended. (0x6D)
+Call log:
+  - <launching> C:\Program Files (x86)\Microsoft\Edge\Application\msedge.exe --disable-field-trial-config --disable-background-networking --disable-background-timer-throttling --disable-backgrounding-occluded-windows --disable-back-forward-cache --disable-breakpad --disable-client-side-phishing-detection --disable-component-extensions-with-background-pages --disable-component-update --no-default-browser-check --disable-default-apps --disable-dev-shm-usage --disable-edgeupdater --disable-extensions --disable-features=AvoidUnnecessaryBeforeUnloadCheckSync,DestroyProfileOnBrowserClose,DialMediaRouteProvider,GlobalMediaControls,HttpsUpgrades,LensOverlay,MediaRouter,PaintHolding,ThirdPartyStoragePartitioning,BlockOriginHeaderModificationOnRedirect,Translate,AutoDeElevate,OptimizationHints,msForceBrowserSignIn,msEdgeUpdateLaunchServicesPreferredVersion --enable-features=CDPScreenshotNewSurface --allow-pre-commit-input --disable-hang-monitor --disable-ipc-flooding-protection --disable-popup-blocking --disable-prompt-on-repost --disable-renderer-backgrounding --disable-updater-scheduler --force-color-profile=srgb --metrics-recording-only --no-first-run --password-store=basic --use-mock-keychain --no-service-autorun --export-tagged-pdf --disable-search-engine-choice-screen --unsafely-disable-devtools-self-xss-warnings --edge-skip-compat-layer-relaunch --disable-infobars --disable-search-engine-choice-screen --disable-sync --enable-unsafe-swiftshader --headless --hide-scrollbars --mute-audio --blink-settings=primaryHoverType=2,availableHoverTypes=2,primaryPointerType=4,availablePointerTypes=4 --no-sandbox --user-data-dir=C:\Users\NVISEN\AppData\Local\Packages\openai.codex_2p2nqsd0c76g0\AC\#!sandbox.{dfcacd46-2846-4c66-b8d0-ebd2e246cd63}\Temp\playwright_chromiumdev_profile-ThybGL --remote-debugging-pipe --no-startup-window
+  - <launched> pid=42280
+  - [pid=42280][err] [1113/030053.522:ERROR:third_party\crashpad\crashpad\util\win\registration_protocol_win.cc:136] TransactNamedPipe: The pipe has been ended. (0x6D)
+  - [pid=42280] <gracefully close start>
+  - [pid=42280] <kill>
+  - [pid=42280] <will force kill>
+  - [pid=42280] taskkill stderr: ERROR: The user name or password is incorrect.
+  - [pid=42280] <process did exit: exitCode=0, signal=null>
+  - [pid=42280] starting temporary directories cleanup
+  - [pid=42280] finished temporary directories cleanup
+  - [pid=42280] <gracefully close end>
+
+ ❯ openProjectJournalBdd tests/support/project-journal-ui.ts:162:33
+    160|     await bddServer.listen();
+    161|   }
+    162|   bddBrowser ??= await chromium.launch({ channel: 'msedge' });
+       |                                 ^
+    163|   const baseURL = bddServer.resolvedUrls?.local[0]; if (!baseURL) thro…
+    164|   const context = await bddBrowser.newContext({ baseURL }); const page…
+ ❯ tests/property/rich-block-tables.test.ts:92:113
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[2/2]⎯
+
+
+ Test Files  1 failed | 4 passed (5)
+      Tests  2 failed | 69 passed (71)
+   Start at  03:00:38
+   Duration  16.06s (tests 87%, import 12%, transform 1%)
+
+[ELIFECYCLE] Test failed. See above for more details.

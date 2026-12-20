@@ -1,0 +1,5 @@
+import{readFileSync,writeFileSync,mkdirSync,existsSync,copyFileSync}from'node:fs';import{dirname}from'node:path';import{createHash}from'node:crypto';
+const root='openspec/changes/compact-block-editor-menu/evidence',target=root+'/implementation-freeze-r6.json';if(existsSync(target))throw Error('Implementation freeze exists');
+const hash=p=>createHash('sha256').update(readFileSync(p)).digest('hex'),parent=JSON.parse(readFileSync(root+'/implementation-freeze-r5.json','utf8')),file='tests/e2e/rich-block-tables.spec.ts',snapshot=root+'/implementation-r6/'+file;
+for(const[p,entry]of Object.entries(parent.files))if(p!==file&&hash(p)!==entry.sha256)throw Error('Unapproved source change '+p);mkdirSync(dirname(snapshot),{recursive:true});copyFileSync(file,snapshot);
+writeFileSync(target,JSON.stringify({productionFrozen:true,date:new Date().toISOString(),parent:root+'/implementation-freeze-r5.json',parentSHA256:hash(root+'/implementation-freeze-r5.json'),files:{...parent.files,[file]:{sha256:hash(file),snapshot}}},null,2)+'\n');console.log(JSON.stringify({frozenFiles:Object.keys(parent.files).length,productionChanged:false,onlyTestCallback:'RBT26'}));

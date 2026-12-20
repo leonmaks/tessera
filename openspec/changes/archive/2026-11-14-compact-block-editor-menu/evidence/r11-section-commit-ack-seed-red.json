@@ -1,0 +1,162 @@
+{
+  "config": {
+    "argv": [
+      "E:\\Program Files\\nodejs\\node.exe",
+      "E:\\dev\\codex\\tessera_2\\node_modules\\@playwright\\test\\cli.js",
+      "test",
+      "tests/e2e/rich-section-insertion.spec.ts",
+      "--grep",
+      "RES19-04 one semantic",
+      "--retries=0",
+      "--max-failures=1",
+      "--output",
+      "openspec/changes/compact-block-editor-menu/evidence/r11-section-commit-ack-seed-red-artifacts",
+      "--reporter=list,json"
+    ],
+    "configFile": "E:\\dev\\codex\\tessera_2\\playwright.config.ts",
+    "rootDir": "E:/dev/codex/tessera_2/tests/e2e",
+    "failOnFlakyTests": false,
+    "forbidOnly": false,
+    "fullyParallel": false,
+    "globalSetup": "E:\\dev\\codex\\tessera_2\\tests\\e2e\\global-setup.ts",
+    "globalTeardown": null,
+    "globalTimeout": 0,
+    "grep": {},
+    "grepInvert": null,
+    "maxFailures": 1,
+    "metadata": {
+      "actualWorkers": 1
+    },
+    "preserveOutput": "always",
+    "projects": [
+      {
+        "outputDir": "E:/dev/codex/tessera_2/openspec/changes/compact-block-editor-menu/evidence/r11-section-commit-ack-seed-red-artifacts",
+        "repeatEach": 1,
+        "retries": 0,
+        "metadata": {
+          "actualWorkers": 1
+        },
+        "id": "",
+        "name": "",
+        "testDir": "E:/dev/codex/tessera_2/tests/e2e",
+        "testIgnore": [],
+        "testMatch": [
+          "**/*.@(spec|test).?(c|m)[jt]s?(x)"
+        ],
+        "timeout": 30000
+      }
+    ],
+    "quiet": false,
+    "reporter": [
+      [
+        "list"
+      ],
+      [
+        "json"
+      ]
+    ],
+    "reportSlowTests": {
+      "max": 5,
+      "threshold": 300000
+    },
+    "shard": null,
+    "tags": [],
+    "updateSnapshots": "missing",
+    "updateSourceMethod": "patch",
+    "version": "1.63.0",
+    "workers": 1,
+    "webServer": null
+  },
+  "suites": [
+    {
+      "title": "rich-section-insertion.spec.ts",
+      "file": "rich-section-insertion.spec.ts",
+      "column": 0,
+      "line": 0,
+      "specs": [
+        {
+          "title": "RES19-04 one semantic commit, reload and shared undo preserve block identity and graph descendants",
+          "ok": false,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 30000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "",
+              "projectName": "",
+              "results": [
+                {
+                  "workerIndex": 0,
+                  "parallelIndex": 0,
+                  "status": "failed",
+                  "duration": 4609,
+                  "error": {
+                    "message": "Error: \u001b[2mexpect(\u001b[22m\u001b[31mreceived\u001b[39m\u001b[2m).\u001b[22mtoHaveLength\u001b[2m(\u001b[22m\u001b[32mexpected\u001b[39m\u001b[2m)\u001b[22m\n\nExpected length: \u001b[32m1\u001b[39m\nReceived length: \u001b[31m0\u001b[39m\nReceived array:  \u001b[31m[]\u001b[39m",
+                    "stack": "Error: \u001b[2mexpect(\u001b[22m\u001b[31mreceived\u001b[39m\u001b[2m).\u001b[22mtoHaveLength\u001b[2m(\u001b[22m\u001b[32mexpected\u001b[39m\u001b[2m)\u001b[22m\n\nExpected length: \u001b[32m1\u001b[39m\nReceived length: \u001b[31m0\u001b[39m\nReceived array:  \u001b[31m[]\u001b[39m\n    at E:\\dev\\codex\\tessera_2\\tests\\e2e\\rich-section-insertion.spec.ts:21:729",
+                    "location": {
+                      "file": "E:\\dev\\codex\\tessera_2\\tests\\e2e\\rich-section-insertion.spec.ts",
+                      "column": 729,
+                      "line": 21
+                    },
+                    "snippet": "  19 | test('RES19-03 keyboard menu activation focuses independent title and types without source marks',async({page})=>{const f=await creationFixture(page,new ProjectJournalDriver(page),{depth:2,heading:true});await chooseNestedCreation(f,true);await expect(f.editor).toBeFocused();await page.keyboard.type('Created');await expect(createdTitle(f)).toHaveText('Created');await commit(f,'Created');});\n  20 | test('RES19-05 title and a cross-body range stay unavailable without changes',async({page})=>{const f=await creationFixture(page,new ProjectJournalDriver(page),{depth:2}),before=await f.d.snapshot();await creationCaret(f.parentSection.locator(':scope > div > [data-type=detailsSummary]'),2);await expect(f.insert).toBeDisabled();await expect(f.insert).toHaveAttribute('title',/тел[ео]/);await creationCaret(f.row,5);await f.editor.evaluate(root=>{const from=root.querySelector(':scope > p')!.firstChild!,to=getSelection()!.focusNode!;getSelection()!.setBaseAndExtent(from,1,to,getSelection()!.focusOffset);});await expect(f.insert).toBeDisabled();await expect(f.insert).toHaveAttribute('title',/Выделение должно содержать только абзацы и заголовки/);expect(await f.d.snapshot()).toEqual(before);});\n> 21 | test('RES19-04 one semantic commit, reload and shared undo preserve block identity and graph descendants',async({page})=>{const f=await creationFixture(page,new ProjectJournalDriver(page),{depth:3,heading:true});const child=(await f.d.legacy({kind:'block.insert',parent:f.id,content:'Graph descendant'})).focus!;await expect(page.locator(`[data-testid=block-row][data-uuid=\"${child}\"]`)).toBeVisible();const before=await f.d.snapshot();const commands:unknown[]=[];await page.route('**/local/editor',async route=>{const value:unknown=route.request().postDataJSON();if(contentSet(value))commands.push(value);await route.continue();});await chooseNestedCreation(f);await commit(f);const after=await f.d.snapshot();expect(commands).toHaveLength(1);expect(after.revision).toBe(before.revision+1);expect(after.blocks.find(b=>b.uuid===child)).toEqual(before.blocks.find(b=>b.uuid===child));await page.reload();await page.locator(`[data-block=\"${f.id}\"] p`).first().click();await expect(f.sections).toHaveCount(4);const toggle=f.sections.last().locator(':scope > button');await expect(toggle).toHaveAttribute('aria-expanded','false');await toggle.press('Space');await expect(toggle).toHaveAttribute('aria-expanded','true');expect(await f.d.snapshot()).toEqual(after);await f.d.legacy({kind:'history.undo'});expect(await saved(f)).toEqual(creationDocument(f.options));});\n     |                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                         ^\n  22 | test('RES19-05 rejected save retains full nested draft and explicit retry saves it',async({page})=>{await rejectCreationThenRetry(await creationFixture(page,new ProjectJournalDriver(page),{depth:2}));});\n  23 | test('RES19-05 stale creation retains draft without overwriting foreign content',async({page})=>{await assertStaleCreation(await creationFixture(page,new ProjectJournalDriver(page),{depth:2}));});\n  24 | test('RES19-04 pending empty-title section can render outside the editing pass before acknowledgement',async({page})=>{"
+                  },
+                  "errors": [
+                    {
+                      "location": {
+                        "file": "E:\\dev\\codex\\tessera_2\\tests\\e2e\\rich-section-insertion.spec.ts",
+                        "column": 729,
+                        "line": 21
+                      },
+                      "message": "Error: \u001b[2mexpect(\u001b[22m\u001b[31mreceived\u001b[39m\u001b[2m).\u001b[22mtoHaveLength\u001b[2m(\u001b[22m\u001b[32mexpected\u001b[39m\u001b[2m)\u001b[22m\n\nExpected length: \u001b[32m1\u001b[39m\nReceived length: \u001b[31m0\u001b[39m\nReceived array:  \u001b[31m[]\u001b[39m\n\n  19 | test('RES19-03 keyboard menu activation focuses independent title and types without source marks',async({page})=>{const f=await creationFixture(page,new ProjectJournalDriver(page),{depth:2,heading:true});await chooseNestedCreation(f,true);await expect(f.editor).toBeFocused();await page.keyboard.type('Created');await expect(createdTitle(f)).toHaveText('Created');await commit(f,'Created');});\n  20 | test('RES19-05 title and a cross-body range stay unavailable without changes',async({page})=>{const f=await creationFixture(page,new ProjectJournalDriver(page),{depth:2}),before=await f.d.snapshot();await creationCaret(f.parentSection.locator(':scope > div > [data-type=detailsSummary]'),2);await expect(f.insert).toBeDisabled();await expect(f.insert).toHaveAttribute('title',/тел[ео]/);await creationCaret(f.row,5);await f.editor.evaluate(root=>{const from=root.querySelector(':scope > p')!.firstChild!,to=getSelection()!.focusNode!;getSelection()!.setBaseAndExtent(from,1,to,getSelection()!.focusOffset);});await expect(f.insert).toBeDisabled();await expect(f.insert).toHaveAttribute('title',/Выделение должно содержать только абзацы и заголовки/);expect(await f.d.snapshot()).toEqual(before);});\n> 21 | test('RES19-04 one semantic commit, reload and shared undo preserve block identity and graph descendants',async({page})=>{const f=await creationFixture(page,new ProjectJournalDriver(page),{depth:3,heading:true});const child=(await f.d.legacy({kind:'block.insert',parent:f.id,content:'Graph descendant'})).focus!;await expect(page.locator(`[data-testid=block-row][data-uuid=\"${child}\"]`)).toBeVisible();const before=await f.d.snapshot();const commands:unknown[]=[];await page.route('**/local/editor',async route=>{const value:unknown=route.request().postDataJSON();if(contentSet(value))commands.push(value);await route.continue();});await chooseNestedCreation(f);await commit(f);const after=await f.d.snapshot();expect(commands).toHaveLength(1);expect(after.revision).toBe(before.revision+1);expect(after.blocks.find(b=>b.uuid===child)).toEqual(before.blocks.find(b=>b.uuid===child));await page.reload();await page.locator(`[data-block=\"${f.id}\"] p`).first().click();await expect(f.sections).toHaveCount(4);const toggle=f.sections.last().locator(':scope > button');await expect(toggle).toHaveAttribute('aria-expanded','false');await toggle.press('Space');await expect(toggle).toHaveAttribute('aria-expanded','true');expect(await f.d.snapshot()).toEqual(after);await f.d.legacy({kind:'history.undo'});expect(await saved(f)).toEqual(creationDocument(f.options));});\n     |                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                         ^\n  22 | test('RES19-05 rejected save retains full nested draft and explicit retry saves it',async({page})=>{await rejectCreationThenRetry(await creationFixture(page,new ProjectJournalDriver(page),{depth:2}));});\n  23 | test('RES19-05 stale creation retains draft without overwriting foreign content',async({page})=>{await assertStaleCreation(await creationFixture(page,new ProjectJournalDriver(page),{depth:2}));});\n  24 | test('RES19-04 pending empty-title section can render outside the editing pass before acknowledgement',async({page})=>{\n    at E:\\dev\\codex\\tessera_2\\tests\\e2e\\rich-section-insertion.spec.ts:21:729"
+                    }
+                  ],
+                  "stdout": [],
+                  "stderr": [],
+                  "retry": 0,
+                  "startTime": "2026-11-13T23:41:04.423Z",
+                  "annotations": [],
+                  "attachments": [
+                    {
+                      "name": "error-context",
+                      "contentType": "text/markdown",
+                      "path": "E:\\dev\\codex\\tessera_2\\openspec\\changes\\compact-block-editor-menu\\evidence\\r11-section-commit-ack-seed-red-artifacts\\rich-section-insertion-RES-5216b-ntity-and-graph-descendants\\error-context.md"
+                    },
+                    {
+                      "name": "trace",
+                      "contentType": "application/zip",
+                      "path": "E:\\dev\\codex\\tessera_2\\openspec\\changes\\compact-block-editor-menu\\evidence\\r11-section-commit-ack-seed-red-artifacts\\rich-section-insertion-RES-5216b-ntity-and-graph-descendants\\trace.zip"
+                    }
+                  ],
+                  "errorLocation": {
+                    "file": "E:\\dev\\codex\\tessera_2\\tests\\e2e\\rich-section-insertion.spec.ts",
+                    "column": 729,
+                    "line": 21
+                  }
+                }
+              ],
+              "status": "unexpected"
+            }
+          ],
+          "id": "bf9d3c2cab4b23531d27-c5ff03d2d2f4ef030274",
+          "file": "rich-section-insertion.spec.ts",
+          "line": 2,
+          "column": 42
+        }
+      ]
+    }
+  ],
+  "errors": [
+    {
+      "message": "\u001b[31mTesting stopped early after 1 maximum allowed failures.\u001b[39m"
+    }
+  ],
+  "stats": {
+    "startTime": "2026-11-13T23:41:02.764Z",
+    "duration": 6921.213000000001,
+    "expected": 0,
+    "skipped": 0,
+    "unexpected": 1,
+    "flaky": 0
+  }
+}

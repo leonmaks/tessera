@@ -1,0 +1,11 @@
+import assert from'node:assert/strict';import{readFileSync,writeFileSync,existsSync,statSync}from'node:fs';import{createHash}from'node:crypto';
+const root='openspec/changes/fix-cem07-coordinate-timeout',e=root+'/evidence',json=name=>JSON.parse(readFileSync(e+'/'+name,'utf8')),hash=file=>createHash('sha256').update(readFileSync(file)).digest('hex');
+const pre=json('pre-implementation-gate.json');assert.equal(pre.gateStatus,'PASS');for(const[file,expected]of Object.entries(pre.reviewedArtifacts))assert.equal(hash(file),expected,file);
+assert(readFileSync(e+'/phase-pre.log','utf8').includes('GATE_STATUS: PASS'));
+assert.equal(hash('tests/unit/table-view-coordinate-options.test.ts'),json('proposed-repair-proof.json').originalSHA256);
+const pairs=[['proposed-coordinate.feature','tests/bdd/features/table-view-coordinate-options.feature'],['proposed-coordinate.steps.ts','tests/bdd/steps/table-view-coordinate-options.steps.ts'],['proposed-table-toolbar-keyboard-race.ts','tests/support/table-toolbar-keyboard-race.ts'],['proposed-table-toolbar-keyboard-race.json','tests/fixtures/editor/table-toolbar-keyboard-race.json'],['proposed-coordinate-red.ts','tests/unit/table-view-coordinate-options.test.ts']];
+for(const[file,target]of pairs){if(target.includes('table-toolbar-keyboard-race'))assert(!existsSync(target),target);writeFileSync(target,readFileSync(e+'/'+file));}
+const control=readFileSync('docs/phase-control/CURRENT_PHASE.md','utf8');assert(control.includes('PHASE_STATUS: PLANNING'));writeFileSync('docs/phase-control/CURRENT_PHASE.md',control.replace('PHASE_STATUS: PLANNING','PHASE_STATUS: IMPLEMENTATION'));
+const tasks=readFileSync(root+'/tasks.md','utf8');assert(tasks.includes('- [ ] 1.3 '));writeFileSync(root+'/tasks.md',tasks.replace('- [ ] 1.3 ','- [x] 1.3 '));
+writeFileSync(e+'/phase-pre-receipt.json',JSON.stringify({command:'pnpm phase:pre',exitCode:0,status:'PASS',completedAt:statSync(e+'/phase-pre.log').mtime.toISOString(),log:e+'/phase-pre.log',sourceEditsOnlyAfterGate:true},null,2)+'\n');
+writeFileSync(e+'/installed-red.json',JSON.stringify({installedAt:new Date().toISOString(),preSession:pre.reviewSession,files:Object.fromEntries(pairs.map(([,target])=>[target,hash(target)])),productionChanges:0},null,2)+'\n');console.log('Reviewed BDD and permanent RED installed after actual PRE.');

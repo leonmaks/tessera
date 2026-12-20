@@ -1,0 +1,3 @@
+# First diagnostic launch boundary
+
+The first observed command exited1 in3564ms at chromium.launch with Edge crashpad TransactNamedPipe0x6D in the Codex sandbox profile, before context/page creation. events.jsonl records launch-start and no launch-done; no CEM07 UI operation ran. This is a newly observed sandbox launch failure, not evidence for the archived30000ms timeout cause. Preserve diagnostic-original.log and observer output. Execute the same diagnostic once outside the sandbox using the tool approval mechanism, with separate output; unchanged source/config/timeout/assertions. This is an execution-boundary correction, not a test retry counted as acceptance.

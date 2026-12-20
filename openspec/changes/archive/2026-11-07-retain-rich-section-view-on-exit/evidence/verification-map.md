@@ -1,0 +1,9 @@
+# OpenSpec verification map
+
+| Contract | Implementation | Acceptance |
+| --- | --- | --- |
+| RST04 exit to reading and re-entry | Both app focus transitions capture local editor state before unmount. The editor exports open and closed flags with the same supported section paths used for incoming handoff. The native reader initializes from the matching document snapshot. | Vitest verifies native markup for an open parent, a closed child and a canonical-default sibling. Chromium and Cucumber cover Ctrl+Enter and a switch to the adjacent block, with exact graph snapshot equality. Chromium checks re-entry. |
+| RST05 content edit with disclosure | The return snapshot is keyed to the live canonical content after editing, using the existing draft adapter. For untouched content the fixed entry document is used. Local flags stay outside all saved attributes and graph requests. | Chromium and Cucumber check the actual updated text and exact saved document including original open flags. Existing stale, delayed and rejected save regressions exercise the unchanged save and focus flow. |
+| Working profile | Normal Tessera on 2026-10-14 in the existing long block. | The existing section preserves state in both directions. A temporary parent and two nested Heading 2 sections show independent open and closed overrides on Ctrl+Enter, re-entry and focus leaving the editor. Exact graph checks guard undo and verify the original document, plain text and surrounding tree. |
+
+The recorded task left pending at the time of POST is the ordered closure itself. The reviewed sync preview changes one requirement and preserves the 135 other requirements byte-for-byte. The OpenSpec pre-archive Git advice is advisory. The workspace grants read-only access to `.git`; the retained manifests fingerprint the regression and parity evidence.

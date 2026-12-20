@@ -1,0 +1,49 @@
+(!) Your Vite config uses features that are unsupported by `configLoader: 'native'`, which is planned to become the default in a future major version of Vite:
+  - import "./scripts/editor-host" without a file extension (../../vite.config.ts:3:28). Add the file extension
+Set `VITE_CONFIG_NATIVE_IGNORE_WARNING=true` to suppress this warning.
+
+Running 2 tests using 1 worker
+
+(node:30496) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+(Use `node --trace-warnings ...` to show where the warning was created)
+  x  1 tests\e2e\rich-block-table-views.spec.ts:1:57 › RTS229 journal keyboard personal views remain usable at 360/1280 and zoom 0.5/1/2 (7.9s)
+Testing stopped early after 1 maximum allowed failures.
+
+
+  1) tests\e2e\rich-block-table-views.spec.ts:1:57 › RTS229 journal keyboard personal views remain usable at 360/1280 and zoom 0.5/1/2 
+
+    Error: expect(locator).toHaveValue(expected) failed
+
+    Locator: locator('[data-table-owner-block="f3d6e1cf-c44b-4144-8059-48105d3a4c8e"]').filter({ has: locator('[data-table-view-trigger][aria-label="Вид таблицы 1"]').or(getByRole('dialog', { name: /^(Вид|Настройки) таблицы 1$/ })) }).getByLabel('Значение фильтра 1', { exact: true })
+    Expected: ""
+    Timeout: 5000ms
+    Error: element(s) not found
+
+    Call log:
+      - Expect "toHaveValue" locator('[data-table-owner-block="f3d6e1cf-c44b-4144-8059-48105d3a4c8e"]').filter({ has: locator('[data-table-view-trigger][aria-label="Вид таблицы 1"]').or(getByRole('dialog', { name: /^(Вид|Настройки) таблицы 1$/ })) }).getByLabel('Значение фильтра 1', { exact: true }) with timeout 5000ms
+      - waiting for locator('[data-table-owner-block="f3d6e1cf-c44b-4144-8059-48105d3a4c8e"]').filter({ has: locator('[data-table-view-trigger][aria-label="Вид таблицы 1"]').or(getByRole('dialog', { name: /^(Вид|Настройки) таблицы 1$/ })) }).getByLabel('Значение фильтра 1', { exact: true })
+
+
+      90 |   await page.setViewportSize({width,height:720});await page.evaluate(z=>{document.documentElement.style.zoom=String(z);},zoom);
+      91 |   await openView(panel,'Закрепление');const button=panel.getByRole('button',{name:'Закрепить шапку сверху',exact:true});await button.focus();await page.keyboard.press('Enter');await expect(button).toHaveAttribute('aria-pressed','true');
+    > 92 |   await openView(panel,'Фильтры');const input=panel.getByLabel('Значение фильтра 1',{exact:true});await input.focus();await input.fill('abandoned');await input.press('Escape');await expect(input).toHaveValue('');
+         |                                                                                                                                                                                                     ^
+      93 |   const reset=panel.getByRole('button',{name:'Сбросить вид',exact:true});await reset.focus();await page.keyboard.press('Enter');await openView(panel,'Закрепление');await expect(button).toHaveAttribute('aria-pressed','false');await expect(panel.getByRole('log')).toContainText('3 из 3');
+      94 |   expect(await page.evaluate(()=>document.documentElement.scrollWidth<=document.documentElement.clientWidth+1)).toBe(true);await expect(editor.locator('table')).toHaveCount(1);
+      95 |  }
+        at E:\dev\codex\tessera_2\tests\e2e\rich-block-table-views.spec.ts:92:197
+
+    Error Context: openspec\changes\relocate-rich-table-view-controls\evidence\legacy-cancel-loop-red-r2-artifacts\rich-block-table-views-RTS-8d092-t-360-1280-and-zoom-0-5-1-2\error-context.md
+
+    attachment #2: trace (application/zip) ─────────────────────────────────────────────────────────
+    openspec\changes\relocate-rich-table-view-controls\evidence\legacy-cancel-loop-red-r2-artifacts\rich-block-table-views-RTS-8d092-t-360-1280-and-zoom-0-5-1-2\trace.zip
+    Usage:
+
+        npx playwright show-trace openspec\changes\relocate-rich-table-view-controls\evidence\legacy-cancel-loop-red-r2-artifacts\rich-block-table-views-RTS-8d092-t-360-1280-and-zoom-0-5-1-2\trace.zip
+
+    ────────────────────────────────────────────────────────────────────────────────────────────────
+
+  1 failed
+    tests\e2e\rich-block-table-views.spec.ts:1:57 › RTS229 journal keyboard personal views remain usable at 360/1280 and zoom 0.5/1/2 
+  1 did not run
+  1 error was not a part of any test, see above for details

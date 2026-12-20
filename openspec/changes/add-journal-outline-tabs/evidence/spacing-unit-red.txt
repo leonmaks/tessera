@@ -1,0 +1,32 @@
+$ node --require ./scripts/windows-user-info-shim.cjs ./node_modules/vitest/vitest.mjs run tests/unit/basic-block-view.test.tsx
+
+ RUN  v5.0.4 E:/dev/codex/tessera_2
+
+ ❯ tests/unit/basic-block-view.test.tsx (5 tests | 1 failed) 34ms
+   × renders full rich content safely inside a height-constrained viewport without legacy buttons 27ms
+
+⎯⎯⎯⎯⎯⎯⎯ Failed Tests 1 ⎯⎯⎯⎯⎯⎯⎯
+
+ FAIL  tests/unit/basic-block-view.test.tsx > renders full rich content safely inside a height-constrained viewport without legacy buttons
+AssertionError: expected '<div class="rich-block-wrap basic-blo…' to contain '--basic-height:30px'
+
+Expected: "--basic-height:30px"
+Received: "<div class="rich-block-wrap basic-block-view" data-basic-kind="multiline" data-basic-mode="line" data-basic-height-mode="auto"><div class="journal-gutter" contentEditable="false"></div><div id="block-content-example" class="basic-content-slot" style="--basic-clip-bottom:0px;--basic-height:38px"><div class="rich-block rich-readonly basic-read" data-block="example" data-content-folded="true" role="textbox" aria-label="Текст блока" tabindex="0"><p><strong>&lt;script&gt;First&lt;/script&gt;</strong></p></div></div><button type="button" class="basic-resize-edge" data-basic-resize="example" aria-label="Изменить высоту блока" aria-describedby="resize-help-example"></button><span class="basic-resize-help" id="resize-help-example">Автоматическая высота: одна строка при чтении, весь текст при редактировании. Двойной клик или Enter — автоматическая / фиксированная высота. Вверх/вниз — высота, Shift — три строки, Home — автоматическая, End — весь текст.</span></div>"
+
+ ❯ tests/unit/basic-block-view.test.tsx:16:70
+     14|   expect(html).toContain('<strong>&lt;script&gt;First&lt;/script&gt;</…
+     15|   expect(html).not.toContain('<script>');expect(html).not.toContain('c…
+     16|   expect(html).toContain('data-basic-resize="example"');expect(html).t…
+       |                                                                      ^
+     17| });
+     18| it('chosen height identifies fixed sizing with an accessible descripti…
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/1]⎯
+
+
+ Test Files  1 failed (1)
+      Tests  1 failed | 4 passed (5)
+   Start at  13:08:14
+   Duration  797ms (import 64%, transform 26%, tests 7%, worker 2%)
+
+[ELIFECYCLE] Test failed. See above for more details.

@@ -1,0 +1,91 @@
+$ node --require ./scripts/windows-user-info-shim.cjs ./node_modules/@playwright/test/cli.js test tests/e2e/rich-editor-section.spec.ts --grep RES20-07 --workers=1 --retries=0 --output=.tmp/section-target-r4-red
+(!) Your Vite config uses features that are unsupported by `configLoader: 'native'`, which is planned to become the default in a future major version of Vite:
+  - import "./scripts/editor-host" without a file extension (../../vite.config.ts:3:28). Add the file extension
+Set `VITE_CONFIG_NATIVE_IGNORE_WARNING=true` to suppress this warning.
+00:20:44 [vite] (client) Re-optimizing dependencies because vite config has changed
+
+Running 1 test using 1 worker
+
+(node:25016) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+(Use `node --trace-warnings ...` to show where the warning was created)
+  x  1 tests\e2e\rich-editor-section.spec.ts:1:68 › RES20-07 Ctrl+Enter persists the same selected section recreated after worker Undo (7.5s)
+
+
+  1) tests\e2e\rich-editor-section.spec.ts:1:68 › RES20-07 Ctrl+Enter persists the same selected section recreated after worker Undo 
+
+    Error: expect(received).toEqual(expected) // deep equality
+
+    - Expected  - 33
+    + Received  +  1
+
+    @@ -1,43 +1,11 @@
+      Object {
+        "content": Array [
+          Object {
+            "content": Array [
+              Object {
+    -           "text": "Alpha",
+    -           "type": "text",
+    -         },
+    -       ],
+    -       "type": "paragraph",
+    -     },
+    -     Object {
+    -       "content": Array [
+    -         Object {
+    -           "content": Array [],
+    -           "type": "detailsSummary",
+    -         },
+    -         Object {
+    -           "content": Array [
+    -             Object {
+    -               "content": Array [
+    -                 Object {
+    -                   "text": "Pick",
+    -                   "type": "text",
+    -                 },
+    -               ],
+    -               "type": "paragraph",
+    -             },
+    -           ],
+    -           "type": "detailsContent",
+    -         },
+    -       ],
+    -       "type": "details",
+    -     },
+    -     Object {
+    -       "content": Array [
+    -         Object {
+    -           "text": "Omega",
+    +           "text": "AlphaPickOmega",
+                "type": "text",
+              },
+            ],
+            "type": "paragraph",
+          },
+
+    Call Log:
+    - Timeout 5000ms exceeded while waiting on the predicate
+
+      172 |  await expect.poll(()=>stored(d,id)).toEqual(original);
+      173 |  await create();
+    > 174 |  await expect.poll(()=>stored(d,id)).toEqual(created);
+          |                                      ^
+      175 | });
+      176 |
+      177 | test('RES01-01 insert empty section between paragraphs without graph changes',async({page})=>{const{d,id}=await seed(page,doc([p('A'),p('B')]));const before=await d.snapshot();await activate(page,id);await caret(surface(page,id).locator('p').first(),1);await menu(page,id);await host(page,id).getByRole('button',{name:'Вставить секцию',exact:true}).click();await expect(title(page,id)).toHaveText('');await expect(body(page,id)).toBeVisible();expect(await title(page,id).evaluate(el=>el.contains(getSelection()?.anchorNode??null))).toBe(true);await page.keyboard.type('Created');await page.keyboard.press('Control+Enter');await awaitSaved(page);const after=await d.snapshot();expect(after.blocks.map(b=>b.uuid)).toEqual(before.blocks.map(b=>b.uuid));expect(JSON.stringify(await stored(d,id))).toContain('Created');});
+        at E:\dev\codex\tessera_2\tests\e2e\rich-editor-section.spec.ts:174:38
+
+    Error Context: .tmp\section-target-r4-red\rich-editor-section-RES20--aac9d-recreated-after-worker-Undo\error-context.md
+
+    attachment #2: trace (application/zip) ─────────────────────────────────────────────────────────
+    .tmp\section-target-r4-red\rich-editor-section-RES20--aac9d-recreated-after-worker-Undo\trace.zip
+    Usage:
+
+        pnpm exec playwright show-trace .tmp\section-target-r4-red\rich-editor-section-RES20--aac9d-recreated-after-worker-Undo\trace.zip
+
+    ────────────────────────────────────────────────────────────────────────────────────────────────
+
+  1 failed
+    tests\e2e\rich-editor-section.spec.ts:1:68 › RES20-07 Ctrl+Enter persists the same selected section recreated after worker Undo 
+[ELIFECYCLE] Command failed with exit code 1.

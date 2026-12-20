@@ -1,0 +1,15 @@
+import fs from 'node:fs';
+const e='openspec/changes/fix-table-sort-paint-budget/evidence';
+const plan=JSON.parse(fs.readFileSync(e+'/acceptance.json','utf8'));plan.historicalBrowserFiles=['tests/e2e/compact-editor-menu.spec.ts','tests/e2e/editor-menu.spec.ts','tests/e2e/rich-block-table-views.spec.ts'];
+fs.writeFileSync(e+'/acceptance-r2.json',JSON.stringify(plan,null,2)+'\n',{flag:'wx'});
+let script=fs.readFileSync(e+'/run-acceptance.ps1','utf8').replace("'acceptance.json'","'acceptance-r2.json'");
+script=script.replace("$sortOutput=Join-Path $sortEvidence ('acceptance-'+$Stage)","$sortRelative='openspec/changes/fix-table-sort-paint-budget/evidence/acceptance-'+$Stage\n$sortOutput=Join-Path (Get-Location).Path $sortRelative");
+script=script.replaceAll("('json:'+ (Join-Path $sortOutput", "('json:'+ (Join-Path $sortRelative");
+script=script.replace('[string]$File,[string[]]$Filter','[string[]]$Files,[string[]]$Filter').replace("(@('test:e2e',$File)+$Filter", "(@('test:e2e')+$Files+$Filter");
+const before=" Invoke-SortBrowser 'views' 'tests/e2e/rich-block-table-views.spec.ts' @('--grep=performance fixed 100x20')\n foreach($sortFile in $sortPlan.browserFiles){";
+const after=" Invoke-SortAcceptance 'bdd-predecessor' @('test:bdd','--tags','@table-view-coordinate-options','--format','summary','--format',('json:'+ (Join-Path $sortRelative 'bdd-predecessor-report.json')))\n Invoke-SortBrowser 'original88' $sortPlan.historicalBrowserFiles @()\n foreach($sortFile in @($sortPlan.browserFiles | Where-Object {$_ -notin $sortPlan.historicalBrowserFiles})){";
+if(!script.includes(before))throw Error('Missing acceptance anchor');script=script.replace(before,after);
+fs.writeFileSync(e+'/run-acceptance-r2.ps1',script,{flag:'wx'});
+const scope=fs.readFileSync(e+'/repair-scope.md','utf8').replaceAll('acceptance.json','acceptance-r2.json').replaceAll('run-acceptance.ps1','run-acceptance-r2.ps1');
+fs.writeFileSync(e+'/repair-scope-r2.md',scope+'\n## R2 superseding acceptance partition\n\nPreserve every R1 diagnostic/limitation and the exact production/regression proposal. Fix only Cucumber formatter paths (relative paths); preserve unexecuted R1 launcher. The 309 identity union is the full historical three-file88 (after original @table-view-coordinate-options BDD predecessor), plus five other functional files and the original100×20 input benchmark. The100×20 view and100×50 sort benchmarks remain in their original88 order without exclusion. The initial isolated sort remains an additional focused acceptance and is excluded from this union to avoid duplicate identities. Preserve its result independently. All cases use1worker/0retries/maxfailures1; no CPU/CSS observer in acceptance. See pre-r1-followup.md for the honest review-model metadata distinction. Fresh PRE before all source installation remains mandatory.\n',{flag:'wx'});
+console.log('Prepared versioned R2 acceptance; no test/browser or production execution.');

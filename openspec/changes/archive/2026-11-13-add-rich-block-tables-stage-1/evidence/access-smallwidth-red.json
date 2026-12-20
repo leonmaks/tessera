@@ -1,0 +1,225 @@
+(!) Your Vite config uses features that are unsupported by `configLoader: 'native'`, which is planned to become the default in a future major version of Vite:
+  - import "./scripts/editor-host" without a file extension (../../vite.config.ts:3:28). Add the file extension
+Set `VITE_CONFIG_NATIVE_IGNORE_WARNING=true` to suppress this warning.
+{
+  "config": {
+    "argv": [
+      "E:\\Program Files\\nodejs\\node.exe",
+      "E:\\dev\\codex\\tessera_2\\node_modules\\@playwright\\test\\cli.js",
+      "test",
+      "tests/e2e/rich-block-tables.spec.ts",
+      "--grep",
+      "one-column width 50|keyboard alone",
+      "--retries=0",
+      "--reporter=json",
+      "--output=openspec/changes/add-rich-block-tables-stage-1/evidence/access-smallwidth-red-trace"
+    ],
+    "configFile": "E:\\dev\\codex\\tessera_2\\playwright.config.ts",
+    "rootDir": "E:/dev/codex/tessera_2/tests/e2e",
+    "failOnFlakyTests": false,
+    "forbidOnly": false,
+    "fullyParallel": false,
+    "globalSetup": "E:\\dev\\codex\\tessera_2\\tests\\e2e\\global-setup.ts",
+    "globalTeardown": null,
+    "globalTimeout": 0,
+    "grep": {},
+    "grepInvert": null,
+    "maxFailures": 0,
+    "metadata": {
+      "actualWorkers": 1
+    },
+    "preserveOutput": "always",
+    "projects": [
+      {
+        "outputDir": "E:/dev/codex/tessera_2/openspec/changes/add-rich-block-tables-stage-1/evidence/access-smallwidth-red-trace",
+        "repeatEach": 1,
+        "retries": 0,
+        "metadata": {
+          "actualWorkers": 1
+        },
+        "id": "",
+        "name": "",
+        "testDir": "E:/dev/codex/tessera_2/tests/e2e",
+        "testIgnore": [],
+        "testMatch": [
+          "**/*.@(spec|test).?(c|m)[jt]s?(x)"
+        ],
+        "timeout": 30000
+      }
+    ],
+    "quiet": false,
+    "reporter": [
+      [
+        "json"
+      ]
+    ],
+    "reportSlowTests": {
+      "max": 5,
+      "threshold": 300000
+    },
+    "shard": null,
+    "tags": [],
+    "updateSnapshots": "missing",
+    "updateSourceMethod": "patch",
+    "version": "1.63.0",
+    "workers": 1,
+    "webServer": null
+  },
+  "suites": [
+    {
+      "title": "rich-block-tables.spec.ts",
+      "file": "rich-block-tables.spec.ts",
+      "column": 0,
+      "line": 0,
+      "specs": [
+        {
+          "title": "RBT17 RBT18 explicit one-column width 50 matches in editor and reader",
+          "ok": false,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 30000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "",
+              "projectName": "",
+              "results": [
+                {
+                  "workerIndex": 0,
+                  "parallelIndex": 0,
+                  "status": "failed",
+                  "duration": 2800,
+                  "error": {
+                    "message": "Error: \u001b[2mexpect(\u001b[22m\u001b[31mreceived\u001b[39m\u001b[2m).\u001b[22mtoBeCloseTo\u001b[2m(\u001b[22m\u001b[32mexpected\u001b[39m\u001b[2m, \u001b[22mprecision\u001b[2m)\u001b[22m\n\nExpected: \u001b[32m50\u001b[39m\nReceived: \u001b[31m110\u001b[39m\n\nExpected precision:    0\nExpected difference: < \u001b[32m0.5\u001b[39m\nReceived difference:   \u001b[31m60\u001b[39m",
+                    "stack": "Error: \u001b[2mexpect(\u001b[22m\u001b[31mreceived\u001b[39m\u001b[2m).\u001b[22mtoBeCloseTo\u001b[2m(\u001b[22m\u001b[32mexpected\u001b[39m\u001b[2m, \u001b[22mprecision\u001b[2m)\u001b[22m\n\nExpected: \u001b[32m50\u001b[39m\nReceived: \u001b[31m110\u001b[39m\n\nExpected precision:    0\nExpected difference: < \u001b[32m0.5\u001b[39m\nReceived difference:   \u001b[31m60\u001b[39m\n    at E:\\dev\\codex\\tessera_2\\tests\\e2e\\rich-block-tables.spec.ts:266:304",
+                    "location": {
+                      "file": "E:\\dev\\codex\\tessera_2\\tests\\e2e\\rich-block-tables.spec.ts",
+                      "column": 304,
+                      "line": 266
+                    },
+                    "snippet": "  264 | });\n  265 | for(const width of [50,180,400])test(`RBT17 RBT18 explicit one-column width ${width} matches in editor and reader`,async({page})=>{\n> 266 |  const input={type:'table',content:[{type:'tableRow',content:[{type:'tableCell',attrs:{width},content:[paragraph('Fixed')]}]}]};const{editor,host}=await seed(page,documentOf([paragraph('Intro'),input,paragraph('Tail')]));expect(await editor.locator('td').evaluate(el=>el.getBoundingClientRect().width)).toBeCloseTo(width,0);await editor.press('Control+Enter');expect(await host.locator('.rich-readonly td').evaluate(el=>el.getBoundingClientRect().width)).toBeCloseTo(width,0);\n      |                                                                                                                                                                                                                                                                                                                ^\n  267 | });\n  268 | test('RBT18 accessibility keyboard alone enters the table toolbar and reaches the exit action',async({page})=>{\n  269 |  const{editor,host}=await seed(page,documentOf([paragraph('Intro'),table(),paragraph('Tail')]));await editor.locator('td p').first().click();await page.keyboard.press('Alt+F10');const first=host.getByRole('spinbutton',{name:'Строк в новой таблице',exact:true});await expect(first).toBeFocused();for(let i=0;i<60;i++){if(await host.getByRole('button',{name:'После таблицы',exact:true}).evaluate(el=>el===document.activeElement))break;await page.keyboard.press('Tab');}await expect(host.getByRole('button',{name:'После таблицы',exact:true})).toBeFocused();await page.keyboard.press('Enter');await expect(editor).toBeFocused();"
+                  },
+                  "errors": [
+                    {
+                      "location": {
+                        "file": "E:\\dev\\codex\\tessera_2\\tests\\e2e\\rich-block-tables.spec.ts",
+                        "column": 304,
+                        "line": 266
+                      },
+                      "message": "Error: \u001b[2mexpect(\u001b[22m\u001b[31mreceived\u001b[39m\u001b[2m).\u001b[22mtoBeCloseTo\u001b[2m(\u001b[22m\u001b[32mexpected\u001b[39m\u001b[2m, \u001b[22mprecision\u001b[2m)\u001b[22m\n\nExpected: \u001b[32m50\u001b[39m\nReceived: \u001b[31m110\u001b[39m\n\nExpected precision:    0\nExpected difference: < \u001b[32m0.5\u001b[39m\nReceived difference:   \u001b[31m60\u001b[39m\n\n  264 | });\n  265 | for(const width of [50,180,400])test(`RBT17 RBT18 explicit one-column width ${width} matches in editor and reader`,async({page})=>{\n> 266 |  const input={type:'table',content:[{type:'tableRow',content:[{type:'tableCell',attrs:{width},content:[paragraph('Fixed')]}]}]};const{editor,host}=await seed(page,documentOf([paragraph('Intro'),input,paragraph('Tail')]));expect(await editor.locator('td').evaluate(el=>el.getBoundingClientRect().width)).toBeCloseTo(width,0);await editor.press('Control+Enter');expect(await host.locator('.rich-readonly td').evaluate(el=>el.getBoundingClientRect().width)).toBeCloseTo(width,0);\n      |                                                                                                                                                                                                                                                                                                                ^\n  267 | });\n  268 | test('RBT18 accessibility keyboard alone enters the table toolbar and reaches the exit action',async({page})=>{\n  269 |  const{editor,host}=await seed(page,documentOf([paragraph('Intro'),table(),paragraph('Tail')]));await editor.locator('td p').first().click();await page.keyboard.press('Alt+F10');const first=host.getByRole('spinbutton',{name:'Строк в новой таблице',exact:true});await expect(first).toBeFocused();for(let i=0;i<60;i++){if(await host.getByRole('button',{name:'После таблицы',exact:true}).evaluate(el=>el===document.activeElement))break;await page.keyboard.press('Tab');}await expect(host.getByRole('button',{name:'После таблицы',exact:true})).toBeFocused();await page.keyboard.press('Enter');await expect(editor).toBeFocused();\n    at E:\\dev\\codex\\tessera_2\\tests\\e2e\\rich-block-tables.spec.ts:266:304"
+                    }
+                  ],
+                  "stdout": [],
+                  "stderr": [],
+                  "retry": 0,
+                  "startTime": "2026-11-12T20:16:58.080Z",
+                  "annotations": [],
+                  "attachments": [
+                    {
+                      "name": "error-context",
+                      "contentType": "text/markdown",
+                      "path": "E:\\dev\\codex\\tessera_2\\openspec\\changes\\add-rich-block-tables-stage-1\\evidence\\access-smallwidth-red-trace\\rich-block-tables-RBT17-RB-ec1fe-atches-in-editor-and-reader\\error-context.md"
+                    },
+                    {
+                      "name": "trace",
+                      "contentType": "application/zip",
+                      "path": "E:\\dev\\codex\\tessera_2\\openspec\\changes\\add-rich-block-tables-stage-1\\evidence\\access-smallwidth-red-trace\\rich-block-tables-RBT17-RB-ec1fe-atches-in-editor-and-reader\\trace.zip"
+                    }
+                  ],
+                  "errorLocation": {
+                    "file": "E:\\dev\\codex\\tessera_2\\tests\\e2e\\rich-block-tables.spec.ts",
+                    "column": 304,
+                    "line": 266
+                  }
+                }
+              ],
+              "status": "unexpected"
+            }
+          ],
+          "id": "5c073e01528666e61326-c3c192913cd8abd4951f",
+          "file": "rich-block-tables.spec.ts",
+          "line": 1,
+          "column": 55
+        },
+        {
+          "title": "RBT18 accessibility keyboard alone enters the table toolbar and reaches the exit action",
+          "ok": false,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 30000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "",
+              "projectName": "",
+              "results": [
+                {
+                  "workerIndex": 1,
+                  "parallelIndex": 0,
+                  "status": "failed",
+                  "duration": 7615,
+                  "error": {
+                    "message": "Error: \u001b[2mexpect(\u001b[22m\u001b[31mlocator\u001b[39m\u001b[2m).\u001b[22mtoBeFocused\u001b[2m(\u001b[22m\u001b[2m)\u001b[22m failed\n\nLocator: locator('[data-testid=block-row][data-uuid=\"0a2846f6-5a8b-4549-a3d8-d2ac6ad541d8\"]').getByRole('spinbutton', { name: 'Строк в новой таблице', exact: true })\nExpected: focused\nTimeout: 5000ms\nError: element(s) not found\n\nCall log:\n\u001b[2m  - Expect \"toBeFocused\" locator('[data-testid=block-row][data-uuid=\"0a2846f6-5a8b-4549-a3d8-d2ac6ad541d8\"]').getByRole('spinbutton', { name: 'Строк в новой таблице', exact: true }) with timeout 5000ms\u001b[22m\n\u001b[2m  - waiting for locator('[data-testid=block-row][data-uuid=\"0a2846f6-5a8b-4549-a3d8-d2ac6ad541d8\"]').getByRole('spinbutton', { name: 'Строк в новой таблице', exact: true })\u001b[22m\n",
+                    "stack": "Error: \u001b[2mexpect(\u001b[22m\u001b[31mlocator\u001b[39m\u001b[2m).\u001b[22mtoBeFocused\u001b[2m(\u001b[22m\u001b[2m)\u001b[22m failed\n\nLocator: locator('[data-testid=block-row][data-uuid=\"0a2846f6-5a8b-4549-a3d8-d2ac6ad541d8\"]').getByRole('spinbutton', { name: 'Строк в новой таблице', exact: true })\nExpected: focused\nTimeout: 5000ms\nError: element(s) not found\n\nCall log:\n\u001b[2m  - Expect \"toBeFocused\" locator('[data-testid=block-row][data-uuid=\"0a2846f6-5a8b-4549-a3d8-d2ac6ad541d8\"]').getByRole('spinbutton', { name: 'Строк в новой таблице', exact: true }) with timeout 5000ms\u001b[22m\n\u001b[2m  - waiting for locator('[data-testid=block-row][data-uuid=\"0a2846f6-5a8b-4549-a3d8-d2ac6ad541d8\"]').getByRole('spinbutton', { name: 'Строк в новой таблице', exact: true })\u001b[22m\n\n    at E:\\dev\\codex\\tessera_2\\tests\\e2e\\rich-block-tables.spec.ts:269:282",
+                    "location": {
+                      "file": "E:\\dev\\codex\\tessera_2\\tests\\e2e\\rich-block-tables.spec.ts",
+                      "column": 282,
+                      "line": 269
+                    },
+                    "snippet": "  267 | });\n  268 | test('RBT18 accessibility keyboard alone enters the table toolbar and reaches the exit action',async({page})=>{\n> 269 |  const{editor,host}=await seed(page,documentOf([paragraph('Intro'),table(),paragraph('Tail')]));await editor.locator('td p').first().click();await page.keyboard.press('Alt+F10');const first=host.getByRole('spinbutton',{name:'Строк в новой таблице',exact:true});await expect(first).toBeFocused();for(let i=0;i<60;i++){if(await host.getByRole('button',{name:'После таблицы',exact:true}).evaluate(el=>el===document.activeElement))break;await page.keyboard.press('Tab');}await expect(host.getByRole('button',{name:'После таблицы',exact:true})).toBeFocused();await page.keyboard.press('Enter');await expect(editor).toBeFocused();\n      |                                                                                                                                                                                                                                                                                          ^\n  270 | });\n  271 | test('RBT17 ending the pass during a resize commits the current gesture exactly once',async({page})=>{\n  272 |  const{d,id,editor,host}=await seed(page,documentOf([paragraph('Intro'),table(),paragraph('Tail')]));await editor.locator('td p').first().click();await menu(page);const handle=host.getByRole('separator',{name:'Изменить ширину столбца'});await handle.scrollIntoViewIfNeeded();const box=await handle.boundingBox();await page.mouse.move(box!.x+10,box!.y+10);await page.mouse.down();await page.mouse.move(box!.x+80,box!.y+10);await page.keyboard.press('Control+Enter');await page.mouse.up();await expect.poll(async()=>{const doc=parseRichDocument((await d.snapshot()).blocks.find(b=>b.uuid===id)?.document),saved=doc.content.find(n=>n.type==='table');return saved?.type==='table'?saved.content[0]?.content[0]?.attrs?.width:undefined;}).toBeGreaterThan(0);const saved=await d.snapshot();await host.locator('.rich-readonly > p').first().click();await host.locator('[contenteditable=true]').press('Control+Enter');expect((await d.snapshot()).revision).toBe(saved.revision);"
+                  },
+                  "errors": [
+                    {
+                      "location": {
+                        "file": "E:\\dev\\codex\\tessera_2\\tests\\e2e\\rich-block-tables.spec.ts",
+                        "column": 282,
+                        "line": 269
+                      },
+                      "message": "Error: \u001b[2mexpect(\u001b[22m\u001b[31mlocator\u001b[39m\u001b[2m).\u001b[22mtoBeFocused\u001b[2m(\u001b[22m\u001b[2m)\u001b[22m failed\n\nLocator: locator('[data-testid=block-row][data-uuid=\"0a2846f6-5a8b-4549-a3d8-d2ac6ad541d8\"]').getByRole('spinbutton', { name: 'Строк в новой таблице', exact: true })\nExpected: focused\nTimeout: 5000ms\nError: element(s) not found\n\nCall log:\n\u001b[2m  - Expect \"toBeFocused\" locator('[data-testid=block-row][data-uuid=\"0a2846f6-5a8b-4549-a3d8-d2ac6ad541d8\"]').getByRole('spinbutton', { name: 'Строк в новой таблице', exact: true }) with timeout 5000ms\u001b[22m\n\u001b[2m  - waiting for locator('[data-testid=block-row][data-uuid=\"0a2846f6-5a8b-4549-a3d8-d2ac6ad541d8\"]').getByRole('spinbutton', { name: 'Строк в новой таблице', exact: true })\u001b[22m\n\n\n  267 | });\n  268 | test('RBT18 accessibility keyboard alone enters the table toolbar and reaches the exit action',async({page})=>{\n> 269 |  const{editor,host}=await seed(page,documentOf([paragraph('Intro'),table(),paragraph('Tail')]));await editor.locator('td p').first().click();await page.keyboard.press('Alt+F10');const first=host.getByRole('spinbutton',{name:'Строк в новой таблице',exact:true});await expect(first).toBeFocused();for(let i=0;i<60;i++){if(await host.getByRole('button',{name:'После таблицы',exact:true}).evaluate(el=>el===document.activeElement))break;await page.keyboard.press('Tab');}await expect(host.getByRole('button',{name:'После таблицы',exact:true})).toBeFocused();await page.keyboard.press('Enter');await expect(editor).toBeFocused();\n      |                                                                                                                                                                                                                                                                                          ^\n  270 | });\n  271 | test('RBT17 ending the pass during a resize commits the current gesture exactly once',async({page})=>{\n  272 |  const{d,id,editor,host}=await seed(page,documentOf([paragraph('Intro'),table(),paragraph('Tail')]));await editor.locator('td p').first().click();await menu(page);const handle=host.getByRole('separator',{name:'Изменить ширину столбца'});await handle.scrollIntoViewIfNeeded();const box=await handle.boundingBox();await page.mouse.move(box!.x+10,box!.y+10);await page.mouse.down();await page.mouse.move(box!.x+80,box!.y+10);await page.keyboard.press('Control+Enter');await page.mouse.up();await expect.poll(async()=>{const doc=parseRichDocument((await d.snapshot()).blocks.find(b=>b.uuid===id)?.document),saved=doc.content.find(n=>n.type==='table');return saved?.type==='table'?saved.content[0]?.content[0]?.attrs?.width:undefined;}).toBeGreaterThan(0);const saved=await d.snapshot();await host.locator('.rich-readonly > p').first().click();await host.locator('[contenteditable=true]').press('Control+Enter');expect((await d.snapshot()).revision).toBe(saved.revision);\n    at E:\\dev\\codex\\tessera_2\\tests\\e2e\\rich-block-tables.spec.ts:269:282"
+                    }
+                  ],
+                  "stdout": [],
+                  "stderr": [],
+                  "retry": 0,
+                  "startTime": "2026-11-12T20:17:02.529Z",
+                  "annotations": [],
+                  "attachments": [
+                    {
+                      "name": "error-context",
+                      "contentType": "text/markdown",
+                      "path": "E:\\dev\\codex\\tessera_2\\openspec\\changes\\add-rich-block-tables-stage-1\\evidence\\access-smallwidth-red-trace\\rich-block-tables-RBT18-ac-6b34e-and-reaches-the-exit-action\\error-context.md"
+                    },
+                    {
+                      "name": "trace",
+                      "contentType": "application/zip",
+                      "path": "E:\\dev\\codex\\tessera_2\\openspec\\changes\\add-rich-block-tables-stage-1\\evidence\\access-smallwidth-red-trace\\rich-block-tables-RBT18-ac-6b34e-and-reaches-the-exit-action\\trace.zip"
+                    }
+                  ],
+                  "errorLocation": {
+                    "file": "E:\\dev\\codex\\tessera_2\\tests\\e2e\\rich-block-tables.spec.ts",
+                    "column": 282,
+                    "line": 269
+                  }
+                }
+              ],
+              "status": "unexpected"
+            }
+          ],
+          "id": "5c073e01528666e61326-f77da8ba111753029b09",
+          "file": "rich-block-tables.spec.ts",
+          "line": 1,
+          "column": 55
+        }
+      ]
+    }
+  ],
+  "errors": [],
+  "stats": {
+    "startTime": "2026-11-12T20:16:55.711Z",
+    "duration": 15429.269,
+    "expected": 0,
+    "skipped": 0,
+    "unexpected": 2,
+    "flaky": 0
+  }
+}

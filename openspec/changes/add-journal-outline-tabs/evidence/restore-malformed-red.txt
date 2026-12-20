@@ -1,0 +1,37 @@
+$ node --require ./scripts/windows-user-info-shim.cjs ./node_modules/vitest/vitest.mjs run tests/unit/journal-outline.test.ts
+
+ RUN  v5.0.4 E:/dev/codex/tessera_2
+
+ ❯ tests/unit/journal-outline.test.ts (3 tests | 1 failed) 36ms
+   × round trips ordered tab IDs per graph and discards malformed or duplicate IDs 10ms
+
+⎯⎯⎯⎯⎯⎯⎯ Failed Tests 1 ⎯⎯⎯⎯⎯⎯⎯
+
+ FAIL  tests/unit/journal-outline.test.ts > round trips ordered tab IDs per graph and discards malformed or duplicate IDs
+AssertionError: expected { ids: [] } to be undefined
+
+- Expected:
+undefined
+
++ Received:
+{
+  "ids": [],
+}
+
+ ❯ tests/unit/journal-outline.test.ts:25:55
+     23|   expect(readJournalTabState(storage, 'first-graph')).toEqual({ ids: […
+     24|   entries.set(key, JSON.stringify({ version: 1, ids: ['bad'], active: …
+     25|   expect(readJournalTabState(storage, 'first-graph')).toBeUndefined();
+       |                                                       ^
+     26|   entries.set(key, JSON.stringify({ version: 1, ids: [] }));
+     27|   expect(readJournalTabState(storage, 'first-graph')).toEqual({ ids: […
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/1]⎯
+
+
+ Test Files  1 failed (1)
+      Tests  1 failed | 2 passed (3)
+   Start at  11:28:07
+   Duration  440ms (import 61%, transform 23%, tests 14%, worker 2%)
+
+[ELIFECYCLE] Test failed. See above for more details.

@@ -1,0 +1,43 @@
+{
+  "gateStatus": "FAIL",
+  "changeName": "add-rich-block-tables-stage-1",
+  "phase": "07",
+  "reviewerContext": "fresh-read-only",
+  "reviewerModel": "GPT-6 (Codex family; exact serving variant and numeric tier unavailable)",
+  "implementationModel": "GPT-6 (Codex, frontier model family; exact serving variant unavailable)",
+  "reviewSession": "/root/tables_post_review_r6",
+  "reviewedArtifacts": {
+    "openspec/changes/add-rich-block-tables-stage-1/evidence/frozen-implementation.json": "ab420e1e49963cd05657647deac23361dae5110ffe6102bcd812196c0fd85b5a",
+    "packages/editor-ui/src/rich-table-extension.ts": "fbdc1d79d2b169ec8e76fbdcfce9f3bc6cd6209870d05abc1786945fd0559052",
+    "packages/editor-ui/src/rich-table-controls.tsx": "99cbfb2ff841badc16328e02b429943dcb32e3aac661ada199dcec6b62706ba2",
+    "tests/unit/rich-table-commands.test.ts": "2affd0282b2608ccf5659ed7e3f0fc52e626ccd671c7a0c7b399c5fd22b9ee2d",
+    "openspec/changes/add-rich-block-tables-stage-1/evidence/post-review-request.md": "89c0cdea273685c0d91c5082800259e85137daf3c82931c5c98255a39bc8e017"
+  },
+  "preconditions": [
+    "Fresh independent read-only review; no files edited, tests or gates invoked, app mutations performed, or delegation used.",
+    "Reviewed governing instructions, roadmap, gate/model policy, pinned upstream baseline, approved control scope, original handoff/PRE, supplemental projection PRE, active planning/deltas/BDD, previous repair records and ordered closure.",
+    "Completed source and test review across all 39 frozen implementation files against all 11 requirements and 43 scenarios.",
+    "Independently recomputed all 39 frozen implementation hashes and all 47 original PRE artifact hashes. Independently verified 3719 unowned inherited entries unchanged and the original three rich-tables tests preserved verbatim."
+  ],
+  "findings": [
+    {"priority": "P2", "file": "packages/editor-ui/src/rich-table-extension.ts", "lines": [144, 148], "title": "Table exits can enter code blocks or headings instead of the required paragraph", "description": "Both boundary commands test isTextblock. Installed StarterKit codeBlock and heading nodes satisfy that test. With a codeBlock or heading immediately preceding a table, first-cell Shift+Tab enters that existing node; with one immediately following it, the labelled after-table action enters it. Neither command creates the paragraph required by RBT11 and design D4. Subsequent typing consequently edits the neighboring code or heading.", "requiredRepair": "Reuse an adjacent paragraph when present; otherwise insert a paragraph between the table and the unchanged neighboring node. Preserve the existing single history intention and checkpoint semantics.", "regressionCoverage": "Add native command cases for codeBlock and heading before and after a table. Assert root paragraph focus, untouched neighbor bytes, one local Undo and preservation of preceding typing. Retain ordinary-paragraph navigation as selection-only."},
+    {"priority": "P2", "file": "packages/editor-ui/src/rich-table-extension.ts", "lines": [151, 153], "title": "Final-cell Tab silently consumes the creation-limit rejection", "description": "At the 100-row or 5000-cell limit, addRowAfter returns false and navigateCell returns true without publishing any explanation. Design D4 explicitly requires explaining unavailability at the limit without partial insertion. The document stays safe, but the required observable explanation is absent.", "requiredRepair": "Surface a table-local accessible limit explanation when final-cell Tab cannot append a row, while preserving document, selection, history and graph revision.", "regressionCoverage": "Exercise native final-cell Tab at the row and logical-cell limits, assert the visible reason and unchanged document/history/revision, and retain successful within-limit append coverage."},
+    {"priority": "P2", "file": "packages/editor-ui/src/rich-table-controls.tsx", "lines": [71], "title": "Disabled header-band movement lacks an unavailable reason", "description": "For a selected top-header row or left-header column, changeRichTable rejects movement while tableActionReason remains empty. The disabled control therefore receives only its ordinary action label as title. The independent-header requirement explicitly requires header-band moves to be unavailable with a reason; the current label does not explain the restriction.", "requiredRepair": "Provide an action-specific unavailable explanation for protected header-band movement, retaining no-op behavior and avoiding save/history changes.", "regressionCoverage": "Assert explanatory unavailable text for top-header row and left-header column movement, unchanged content/history/revision, and continued availability of valid data-band movement."}
+  ],
+  "verification": [
+    {"command": "pnpm verify", "status": "PASS", "evidence": "Read final-verify-v11.txt: 206 test files and 902 tests passed. This does not override the source findings."},
+    {"command": "pnpm test:parity", "status": "INCOMPLETE", "evidence": "final-parity-v7.txt contained only the invocation and runner startup when inspected."},
+    {"command": "Remaining final desktop/browser/BDD/retained acceptance and performance verification", "status": "NOT_ACCEPTED", "evidence": "Completed immutable final post-manifest and full serial results were not available. No skipped, historical or incomplete execution is promoted to PASS."}
+  ],
+  "openSpecVerify": "FAIL",
+  "machineGate": "NOT_RUN",
+  "parity": "INCOMPLETE",
+  "archiveAllowed": false,
+  "postconditions": [
+    "Production/test source review is complete; no additional concrete source blockers were identified beyond these three findings.",
+    "The latest insertion-endpoint repair correctly adds its immediate trailing paragraph in the existing single transaction.",
+    "Preserve this failed verdict and its exact reviewed inputs. Repair within the active scope using regression-first tests.",
+    "Rerun required acceptance on the repaired frozen implementation and obtain a new fresh read-only POST.",
+    "No phase:post authorization, main-spec sync, archive, or next-phase progression is granted."
+  ]
+}

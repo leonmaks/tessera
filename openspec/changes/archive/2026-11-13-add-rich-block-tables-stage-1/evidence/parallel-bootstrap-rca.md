@@ -1,0 +1,9 @@
+# Concurrent browser bootstrap failures
+
+final-verify-v5.txt records204PASS files/871PASS tests and two failures among206files/873tests. Both failures precede their table assertions: ProjectJournalDriver.go cannot find the application's .topbar within its unchanged5000ms bootstrap deadline. They occur in real-browser generated interchange and visible-selection tests. Boundaries, specs, machine audit and TypeScript passed first.
+
+This run overlapped BDD's repeated Playwright/Vite startup and Electron build/lifecycle work. Each server uses the same repository's Vite dependency cache; the log records re-optimization during those starts. The observed failure class is app bootstrap, not an assertion of cell content/style or generated semantic equality. A shared development-server cache/startup conflict is the working diagnosis, to be checked by isolated execution before accepting a result. No deadline, seed, expected value, test or bootstrap helper is changed.
+
+The required repair is execution isolation: finish the current BDD/retained UI sequence, run both failed tests unchanged in isolation, then run pnpm verify and parity without any other browser/server/build job. The final full table UI/performance run also runs alone. A repeated deterministic failure under isolation requires renewed root-cause analysis rather than another retry or a tolerance change.
+
+Separately, BDD child JSON and benchmark raw output are runtime artifacts. The tests now write to ignored per-run temporary/Playwright output paths so future execution after archive cannot recreate an empty active change or overwrite immutable historical evidence. The final accepted command reports are copied into the change evidence explicitly. This changes report destinations only, leaving every test assertion and measurement unchanged.

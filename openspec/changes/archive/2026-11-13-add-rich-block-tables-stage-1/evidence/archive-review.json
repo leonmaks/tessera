@@ -1,0 +1,47 @@
+{
+  "gateStatus": "PASS",
+  "changeName": "add-rich-block-tables-stage-1",
+  "phase": "07",
+  "reviewerContext": "fresh-read-only",
+  "reviewerModel": "GPT-6 Astra, selected model gpt-6-astra; hidden serving variant and numeric tier unavailable",
+  "reviewSession": "/root/tables_archive_review_astra",
+  "reviewedArtifacts": {
+    "openspec/changes/archive/2026-11-13-add-rich-block-tables-stage-1/evidence/archive-review-manifest.json": "13944671e17ab13c15fab13fc96081b51374d2761da2d826d15e1ae05f86f5bf",
+    "openspec/changes/archive/2026-11-13-add-rich-block-tables-stage-1/evidence/model-gate-repair-manifest.json": "851b8e0edf894f7e32a2af267fbbd5a46b1a33431233082cd597b2dbe2a305d2"
+  },
+  "preconditions": [
+    "Fresh independent read-only archive review; no file edits, test runs, transition gates, application mutations or delegation.",
+    "Read AGENTS.md, closure plan, relevant model/lifecycle rules, control header, archive checker implementations and retained archive evidence.",
+    "Scope is archive and lifecycle integrity; production correctness relies on the preserved independent Astra POST review."
+  ],
+  "findings": [],
+  "verification": {
+    "finalManifestArtifacts": 18,
+    "immutableFinalSnapshotsMatchingCurrentFiles": 4,
+    "archiveIntegrityFingerprints": 422,
+    "historicalReportsAndManifestsPreserved": 31,
+    "postManifestArtifacts": 233,
+    "postSnapshotsIndependentlyHashed": 56,
+    "frozenImplementationFilesMatching": 39,
+    "supplementaryModelRepairSnapshots": 5,
+    "unownedInheritedEntriesUnchanged": 3719,
+    "tasks": "33/33",
+    "taskBytes": "Independently verified that tasks.md differs from tasks-before-archive.md only by the 10.3 checkbox byte.",
+    "historicalIntegrity": "Read-only integrity execution verified original PRE/POST reviewed-artifact maps and six failed-review snapshot maps using only exact leading-prefix relocation.",
+    "modelChronology": "Preserved R7 machine POST FAIL and replacement Astra machine POST PASS verified.",
+    "specs": "Both current main specifications match the exact merged hashes approved by Astra POST. Retained strict validation reports 28 passed and zero failed; custom validation reports 26 capabilities.",
+    "repair": "CRLF normalization failure and RCA preserved. Exact task-byte check passes; no checker weakening observed.",
+    "control": "HANDOFF_REQUIRED; IMPLEMENTATION_LOCKED audit PASS; original base commit retained; archive and next-phase flags false.",
+    "archive": "Old active root absent; archived metadata present; retained active list excludes the completed change.",
+    "qualification": "Inspected retained validation and machine-gate results rather than rerunning them. Executed only inspected archive integrity scripts with --read-only and independent read/hash checks."
+  },
+  "completionAllowed": true,
+  "archiveAllowed": false,
+  "nextPhaseAllowed": false,
+  "postconditions": [
+    "Persist this report verbatim and then create the planned completion record.",
+    "Do not start another phase or perform Git writes under this completion approval.",
+    "Any subsequent implementation or reviewed-input drift requires appropriate renewed verification."
+  ],
+  "reviewerVerdict": "ARCHIVE PASS. The concrete archived state satisfies the reviewed closeout conditions; completion may be recorded with the next phase disabled."
+}

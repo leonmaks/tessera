@@ -1,0 +1,19 @@
+$ node --require ./scripts/windows-user-info-shim.cjs ./node_modules/@playwright/test/cli.js test --config playwright.electron.config.ts tests/desktop/rich-typography.spec.ts tests/desktop/rich-vertical-navigation.spec.ts tests/desktop/cross-shell.spec.ts --output .tmp/journal-tabs-check/typography
+
+Running 5 tests using 1 worker
+
+(node:12820) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+(Use `node --trace-warnings ...` to show where the warning was created)
+(!) Your Vite config uses features that are unsupported by `configLoader: 'native'`, which is planned to become the default in a future major version of Vite:
+  - import "./scripts/editor-host" without a file extension (../../vite.config.ts:3:28). Add the file extension
+Set `VITE_CONFIG_NATIVE_IGNORE_WARNING=true` to suppress this warning.
+(node:12820) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+(Use `node --trace-warnings ...` to show where the warning was created)
+cross-shell web engine channel: msedge (engine version 159.0.4402.55)
+  ok 1 tests\desktop\cross-shell.spec.ts:130:1 › cross-shell: identical editing, history, movement, search, collapse and export (18.1s)
+  ok 2 tests\desktop\cross-shell.spec.ts:159:1 › desktop relaunch restores the active single-block journal tab and its day (4.7s)
+  ok 3 tests\desktop\rich-typography.spec.ts:5:1 › RTY03 RTY04 RTY08 RTY10 isolated Electron font fields native caret and restart (4.4s)
+  ok 4 tests\desktop\rich-vertical-navigation.spec.ts:3:51 › RVN01 RVN02 RVN04 RVN05 actual Electron paragraph and restart (5.5s)
+  ok 5 tests\desktop\rich-vertical-navigation.spec.ts:3:51 › RVN01 RVN02 RVN04 RVN05 actual Electron body and restart (6.0s)
+
+  5 passed (47.6s)

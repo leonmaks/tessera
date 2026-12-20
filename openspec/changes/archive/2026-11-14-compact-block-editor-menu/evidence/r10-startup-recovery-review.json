@@ -1,0 +1,44 @@
+{
+  "gateStatus": "PASS",
+  "reviewType": "execution-recovery-only",
+  "reviewerContext": "fresh-read-only",
+  "reviewerModel": "GPT-6 / Codex frontier model family; exact serving variant unavailable",
+  "implementationModel": "GPT-6 (Codex; frontier model family, exact serving variant unavailable)",
+  "changeName": "compact-block-editor-menu",
+  "phase": "07",
+  "reviewSession": "/root/startup_recovery_review; 2026-11-14",
+  "findings": [
+    "Independently verified all41 R10 frozen live sources and their snapshots: zero mismatches.",
+    "The first R10 sort invocation failed before fixture creation while waiting for .topbar. Its trace independently confirms net::ERR_NO_BUFFER_SPACE for src/main.tsx. No sort-raw.json exists and no performance sample was collected.",
+    "The original failed invocation has retries0, unexpected1 and flaky0. Its FAIL must remain visible and must not be relabeled as a performance PASS.",
+    "The specific owner and underlying cause of the Windows buffer error remain unproven. Vite dependency reoptimization alone does not establish causation.",
+    "The updated recovery runner includes an unchanged RTS208 startup check, separate original benchmark invocations with retries0, immediate stop on failure, complete UI recollection, remaining acceptance checks and identity-union validation.",
+    "The initially missing integrity-checker reference has been corrected to existing check-r10-integrity.mjs.",
+    "The retained R10 verify result is216 files/1001 tests PASS and parity is29 files/49 tests PASS on the independently confirmed unchanged freeze."
+  ],
+  "preconditions": [
+    "Allow one separate serial execution recovery using the reviewed runner on the unchanged R10 source/configuration freeze.",
+    "Require the startup check to pass before benchmark collection. Another startup failure stops progression and requires investigation rather than repeated automatic attempts.",
+    "Preserve repair-command-receipts-r10.json, r10-sort-isolated.json, its log and original trace bytes. Record recovery under distinct R10b receipt and artifact paths.",
+    "Execute every original benchmark operation, fixture, seed, warmup, sample count, assertion and budget unchanged, with retries0. No timeout adjustment, process termination, operating-system setting or test weakening is approved.",
+    "A measured performance-budget failure remains a hard blocker and cannot be replaced under this startup-recovery decision.",
+    "Collect all309 original UI identities through the reviewed functional-plus-isolated-benchmark union. Exclude the additional startup smoke from acceptance identity counting.",
+    "Run no concurrent fingerprint audits or unrelated test workloads during performance collection.",
+    "Complete all remaining acceptance checks, fresh independent POST and the actual phase:post gate before sync/archive. This bounded review grants neither POST approval nor archive eligibility."
+  ],
+  "reviewedArtifacts": {
+    "openspec/changes/compact-block-editor-menu/evidence/r10-startup-failure-rca.md": "720c635e3c1ddc9a5e2587447b622796a5f314d10bbbc9db6a4c45d9cfc6ad04",
+    "openspec/changes/compact-block-editor-menu/evidence/r10-sort-isolated.log": "62c657f74e546720e7cf27fc8e741bad20e652e415ae1060175d9eb11bf592c2",
+    "openspec/changes/compact-block-editor-menu/evidence/r10-sort-isolated.json": "159d9f7c0339e1b9ab2a363cc0e3023b62ebe4cce578909a8b2548755ff99823",
+    "openspec/changes/compact-block-editor-menu/evidence/r10-sort-isolated-artifacts/rich-block-table-views-per-7d92f-click-to-local-paint-budget/trace.zip": "764930ae35c716f03bfe941cf7108872ff3e629f65ac0d4df8b5868fd7fe745f",
+    "openspec/changes/compact-block-editor-menu/evidence/implementation-freeze-r10.json": "3543e24f9b8dc267999529c591007b722a5bc28ace9d03a1a4a1fe468e0c7c81",
+    "openspec/changes/compact-block-editor-menu/evidence/repair-command-receipts-r10.json": "8b96056335cf12d191232e7496fe15062442d1f6c79242c8becd09eb4405c588",
+    "openspec/changes/compact-block-editor-menu/evidence/run-remaining-acceptance-r10b.ps1": "bdf72a74af1e9114503211b246487a5f1053a07e805248710da76ea996aa6d81",
+    "openspec/changes/compact-block-editor-menu/evidence/check-r10-integrity.mjs": "ceac99292b767de59444a96002b1c1136c437c4667ad151688748cbfaf74ff03",
+    "openspec/changes/compact-block-editor-menu/evidence/check-ui-identity-union-r10b.mjs": "e8c8d1acd79b335a6fd81f8816b97a40660ebf6335858ae306833e1087a8bde8",
+    "openspec/changes/compact-block-editor-menu/evidence/r10-verify.log": "a7fa540149cddd1637dd75687ee75178a2afb8f61d8892f594545271317ba9ac",
+    "openspec/changes/compact-block-editor-menu/evidence/r10-parity.log": "a73c93455f57264a84050548a88f7bcd7f10431c0c9d34e9fc8288d2fd312145"
+  },
+  "postApproval": false,
+  "archiveAllowed": false
+}

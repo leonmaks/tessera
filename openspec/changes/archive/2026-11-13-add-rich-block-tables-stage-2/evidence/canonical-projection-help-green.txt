@@ -1,0 +1,35 @@
+$ node --require ./scripts/windows-user-info-shim.cjs ./node_modules/vitest/vitest.mjs run tests/contracts/rich-block-table-views.test.ts tests/unit/rich-table-view.test.ts tests/unit/rich-table-view-preferences.test.ts tests/unit/rich-table-sort.test.ts tests/property/rich-block-table-views.test.ts --maxWorkers=1
+
+ RUN  v5.0.4 E:/dev/codex/tessera_2
+
+ ❯ tests/contracts/rich-block-table-views.test.ts (12 tests | 1 failed) 92ms
+   × RTS207 two effective pending sorts require two independent Undo operations 8ms
+
+⎯⎯⎯⎯⎯⎯⎯ Failed Tests 1 ⎯⎯⎯⎯⎯⎯⎯
+
+ FAIL  tests/contracts/rich-block-table-views.test.ts > RTS207 two effective pending sorts require two independent Undo operations
+AssertionError: expected 'Headerpayload0apayload2bpayload1' to contain 'Prior'
+
+Expected: "Prior"
+Received: "Headerpayload0apayload2bpayload1"
+
+ ❯ tests/contracts/rich-block-table-views.test.ts:70:148
+     68|  expect(sortRichTableCommand(0,'text','asc')(state,dispatch)).toBe(tru…
+     69|  expect(sortRichTableCommand(0,'text','desc')(state,dispatch)).toBe(tr…
+     70|  expect(undo(state,dispatch)).toBe(true);expect(state.doc.eq(first)).t…
+       |                                                                                                                                                    ^
+     71|  expect(undo(state,dispatch)).toBe(true);expect(state.doc.eq(typed)).t…
+     72|  expect(undo(state,dispatch)).toBe(true);expect(state.doc.eq(doc)).toB…
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/1]⎯
+
+
+ Test Files  1 failed | 4 passed (5)
+      Tests  1 failed | 44 passed (45)
+   Start at  09:38:35
+   Duration  2.89s (import 61%, tests 26%, transform 11%, worker 2%)
+
+    Isolate  5 workers spawned · ~183ms startup each (spawn + environment, per file)
+             at least ~731ms faster with isolate: false — reuses workers across files instead of one per file
+
+[ELIFECYCLE] Test failed. See above for more details.

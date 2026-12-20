@@ -1,0 +1,5 @@
+import {readFileSync,writeFileSync} from 'node:fs';
+const files=['tests/unit/rich-table-keyboard.test.ts','tests/unit/rich-table-selection.test.ts','tests/bdd/steps/rich-editor-section-01.steps.ts','tests/bdd/steps/rich-typography.steps.ts','tests/bdd/steps/rich-vertical-navigation.steps.ts'];
+for(const path of files){let source=readFileSync(path,'utf8');source=source.replace(/((?:s\.f\.|f\.)?host(?:\([^)]*\))?|page(?:\([^)]*\))?)\.getByRole\(/g,'groupedControl($1,');const imported=path.startsWith('tests/unit/')?'../support/editor-menu.js':'../../support/editor-menu.js';writeFileSync(path,`import {groupedControl} from '${imported}';\n`+source);}
+const script='openspec/changes/compact-block-editor-menu/evidence/check-integrity.mjs';writeFileSync(script,readFileSync(script,'utf8').replace('scope-r2.json','scope-r3.json'));
+const control='docs/phase-control/CURRENT_PHASE.md';writeFileSync(control,readFileSync(control,'utf8').replace('PHASE_STATUS: PLANNING','PHASE_STATUS: IMPLEMENTATION'));

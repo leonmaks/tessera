@@ -1,0 +1,6 @@
+$ tsc -p tsconfig.json --noEmit
+tests/contracts/rich-table-view-overlay.test.ts(23,653): error TS2769: No overload matches this call.
+  The last overload gave the following error.
+    Argument of type '{ status: string; sessionIdentity: string; currentSession: () => boolean; block: string; index: number; ordinal: number; host: () => HTMLDivElement; editor: { current: null; }; active: true; empty: false; onReveal: () => void; }' is not assignable to parameter of type 'Attributes & Props'.
+      Property 'children' is missing in type '{ status: string; sessionIdentity: string; currentSession: () => boolean; block: string; index: number; ordinal: number; host: () => HTMLDivElement; editor: { current: null; }; active: true; empty: false; onReveal: () => void; }' but required in type 'Props'.
+[ELIFECYCLE] Command failed with exit code 2.

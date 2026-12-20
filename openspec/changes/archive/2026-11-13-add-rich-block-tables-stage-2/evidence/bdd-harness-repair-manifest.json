@@ -1,0 +1,790 @@
+{
+  "changeName": "add-rich-block-tables-stage-2",
+  "reviewTarget": "PRE_BDD_HARNESS_REPAIR: one explicit previous-phase test-binding scope promotion, no-retry/fail-fast/unique artifact directories, composed scope/evidence/archive integrity. No product or E2E fixture edit.",
+  "inputs": {
+    "packages/domain/src/index.ts": {
+      "snapshot": "openspec/changes/add-rich-block-tables-stage-2/evidence/pre-bdd-harness-reviewed/packages/domain/src/index.ts",
+      "sha256": "4cc728c7042f4b05641ea9d7d14af036ee41dfcc6dedbf56248355e9b0d19c66"
+    },
+    "packages/editor-ui/src/index.ts": {
+      "snapshot": "openspec/changes/add-rich-block-tables-stage-2/evidence/pre-bdd-harness-reviewed/packages/editor-ui/src/index.ts",
+      "sha256": "6389671a2a0358f24abe657d0775ba959144ba64bfbf49d87400216d55087d97"
+    },
+    "packages/editor-ui/src/rich-block-editor.tsx": {
+      "snapshot": "openspec/changes/add-rich-block-tables-stage-2/evidence/pre-bdd-harness-reviewed/packages/editor-ui/src/rich-block-editor.tsx",
+      "sha256": "6a4fbd863dbb31f260de5d223f9f42582d54e670299e5d50fa947519a7843199"
+    },
+    "packages/editor-ui/src/rich-table-extension.ts": {
+      "snapshot": "openspec/changes/add-rich-block-tables-stage-2/evidence/pre-bdd-harness-reviewed/packages/editor-ui/src/rich-table-extension.ts",
+      "sha256": "f6169d3a727286ee4da5c90fc2b07582f356b3ae546d3f3ba11c0d99696f62bd"
+    },
+    "packages/editor-ui/src/rich-table-controls.tsx": {
+      "snapshot": "openspec/changes/add-rich-block-tables-stage-2/evidence/pre-bdd-harness-reviewed/packages/editor-ui/src/rich-table-controls.tsx",
+      "sha256": "38af2336532e1c781eb63ae43fe7639067f450ac8d5891e05471b488c09ecb8c"
+    },
+    "packages/editor-ui/src/rich-table-clipboard.ts": {
+      "snapshot": "openspec/changes/add-rich-block-tables-stage-2/evidence/pre-bdd-harness-reviewed/packages/editor-ui/src/rich-table-clipboard.ts",
+      "sha256": "d1c586e7f4e182d165bd8ab6653eda7d5bc3d146bf4df9b24215410c41fdc84f"
+    },
+    "packages/editor-ui/src/rich-table-selection.ts": {
+      "snapshot": "openspec/changes/add-rich-block-tables-stage-2/evidence/pre-bdd-harness-reviewed/packages/editor-ui/src/rich-table-selection.ts",
+      "sha256": "4b5b553dc8ca32762ddf467d606cb1bc690b4fa4fbb3b55f6ca4c8c42f9edaf2"
+    },
+    "packages/editor-ui/src/rich-table-view-extension.ts": {
+      "snapshot": "openspec/changes/add-rich-block-tables-stage-2/evidence/pre-bdd-harness-reviewed/packages/editor-ui/src/rich-table-view-extension.ts",
+      "sha256": "ba45e08a537c093684003d20da3d38aa65e1d15bd80dde5170d8981e368dacf3"
+    },
+    "apps/web/src/main.tsx": {
+      "snapshot": "openspec/changes/add-rich-block-tables-stage-2/evidence/pre-bdd-harness-reviewed/apps/web/src/main.tsx",
+      "sha256": "15a09e6715f2fdf6012a04b0ea6217f5443dc60f36912f34a244b60ba026ff24"
+    },
+    "apps/web/src/rich-readonly-view.tsx": {
+      "snapshot": "openspec/changes/add-rich-block-tables-stage-2/evidence/pre-bdd-harness-reviewed/apps/web/src/rich-readonly-view.tsx",
+      "sha256": "99bfa1b6fbed8bd2c1c0ffb642f95a93179b674b1b99a5cd4ae1f0587d22bef6"
+    },
+    "apps/web/src/rich-readonly-caret.ts": {
+      "snapshot": "openspec/changes/add-rich-block-tables-stage-2/evidence/pre-bdd-harness-reviewed/apps/web/src/rich-readonly-caret.ts",
+      "sha256": "a036aa1052a9bf945dba5644d5ca0f671a714ad7b27a927451d8641541754a73"
+    },
+    "apps/web/src/keyboard-shortcuts.ts": {
+      "snapshot": "openspec/changes/add-rich-block-tables-stage-2/evidence/pre-bdd-harness-reviewed/apps/web/src/keyboard-shortcuts.ts",
+      "sha256": "256010354c1df3eb138c04c9c42d9d78fb0c0cc57df6d4ea7fcc12c6e12cf674"
+    },
+    "apps/web/src/style.css": {
+      "snapshot": "openspec/changes/add-rich-block-tables-stage-2/evidence/pre-bdd-harness-reviewed/apps/web/src/style.css",
+      "sha256": "c406afb7c8a1657b53f24c64850acb93151934e8135c5c2d2d556a4eb0cf1cdd"
+    },
+    "apps/web/src/rich-table-view-preferences.ts": {
+      "snapshot": "openspec/changes/add-rich-block-tables-stage-2/evidence/pre-bdd-harness-reviewed/apps/web/src/rich-table-view-preferences.ts",
+      "sha256": "b75f9be508b4e6c355f1946b63327557a75da3ae3a5853f8d505ae8b4e32273e"
+    },
+    "apps/web/src/rich-table-view-controls.tsx": {
+      "snapshot": "openspec/changes/add-rich-block-tables-stage-2/evidence/pre-bdd-harness-reviewed/apps/web/src/rich-table-view-controls.tsx",
+      "sha256": "4db7b4edae68c0f8519714c1161c8df9f8e2b7dfe3aad650eb363812b6eb93c4"
+    },
+    "packages/domain/src/rich-table-view.ts": {
+      "snapshot": "openspec/changes/add-rich-block-tables-stage-2/evidence/pre-bdd-harness-reviewed/packages/domain/src/rich-table-view.ts",
+      "sha256": "4baf4b0fc9cc5615f734f06ac6ec64970d842e3dd290f72f8b32df5e786247ef"
+    },
+    "tests/unit/rich-table-sort.test.ts": {
+      "snapshot": "openspec/changes/add-rich-block-tables-stage-2/evidence/pre-bdd-harness-reviewed/tests/unit/rich-table-sort.test.ts",
+      "sha256": "e32a6aa7698fbd10e9e114a9dc4900790ac35f5eab7b90bf2f79e8bbf2a11aad"
+    },
+    "tests/unit/rich-table-view.test.ts": {
+      "snapshot": "openspec/changes/add-rich-block-tables-stage-2/evidence/pre-bdd-harness-reviewed/tests/unit/rich-table-view.test.ts",
+      "sha256": "c297f5a2072453488b11e3dbddef10bfa174b28297472de3aa1b928066dfe12f"
+    },
+    "tests/unit/rich-table-view-preferences.test.ts": {
+      "snapshot": "openspec/changes/add-rich-block-tables-stage-2/evidence/pre-bdd-harness-reviewed/tests/unit/rich-table-view-preferences.test.ts",
+      "sha256": "3a2f688c49a62a6b28fee43c74a51b3bfc544f486d5fc5624b1d85a05a626a76"
+    },
+    "tests/contracts/rich-block-table-views.test.ts": {
+      "snapshot": "openspec/changes/add-rich-block-tables-stage-2/evidence/pre-bdd-harness-reviewed/tests/contracts/rich-block-table-views.test.ts",
+      "sha256": "121253e79d4fa6a2ef1fc284b29a1415292fd14439033b901e967cc9683db079"
+    },
+    "tests/property/rich-block-table-views.test.ts": {
+      "snapshot": "openspec/changes/add-rich-block-tables-stage-2/evidence/pre-bdd-harness-reviewed/tests/property/rich-block-table-views.test.ts",
+      "sha256": "087fb2a062378d69a1b3f1a823ea9cd660cf2d149bfbce59fa310d51a5b36018"
+    },
+    "tests/e2e/rich-block-table-views.spec.ts": {
+      "snapshot": "openspec/changes/add-rich-block-tables-stage-2/evidence/pre-bdd-harness-reviewed/tests/e2e/rich-block-table-views.spec.ts",
+      "sha256": "9e722e56f964e4f261018227d610486b22f469287d7887236a060b1be602ab1b"
+    },
+    "tests/desktop/rich-block-table-views.spec.ts": {
+      "snapshot": "openspec/changes/add-rich-block-tables-stage-2/evidence/pre-bdd-harness-reviewed/tests/desktop/rich-block-table-views.spec.ts",
+      "sha256": "a36f844e63b62628513e863967d56d8fc712bd737efa0cf74849b61323937baf"
+    },
+    "tests/parity/rich-block-table-views.test.ts": {
+      "snapshot": "openspec/changes/add-rich-block-tables-stage-2/evidence/pre-bdd-harness-reviewed/tests/parity/rich-block-table-views.test.ts",
+      "sha256": "6d64473899b91ea67e11132572028f33ec126e64845f93c01968e4680bc10689"
+    },
+    "tests/bdd/features/rich-block-tables-stage-2.feature": {
+      "snapshot": "openspec/changes/add-rich-block-tables-stage-2/evidence/pre-bdd-harness-reviewed/tests/bdd/features/rich-block-tables-stage-2.feature",
+      "sha256": "7ad73d5f9fb9b6bf1056bbb7f13ba1475b0696b4b73ac04d9f33aefc2d126484"
+    },
+    "tests/bdd/steps/rich-block-tables-stage-2.steps.ts": {
+      "snapshot": "openspec/changes/add-rich-block-tables-stage-2/evidence/pre-bdd-harness-reviewed/tests/bdd/steps/rich-block-tables-stage-2.steps.ts",
+      "sha256": "660afa477c64f6d530a3c889d05b09b5a3dfbf06f754e406250f33379bd65b92"
+    },
+    "tests/fixtures/editor/rich-table-views/sort-regressions.json": {
+      "snapshot": "openspec/changes/add-rich-block-tables-stage-2/evidence/pre-bdd-harness-reviewed/tests/fixtures/editor/rich-table-views/sort-regressions.json",
+      "sha256": "ec4c945be89985eae0ee5cf5498fc08be906cad8546a8e609aa7698bce1b5b10"
+    },
+    "tests/fixtures/parity/rich-table-views/graph.json": {
+      "snapshot": "openspec/changes/add-rich-block-tables-stage-2/evidence/pre-bdd-harness-reviewed/tests/fixtures/parity/rich-table-views/graph.json",
+      "sha256": "697740d5484ae66b070237aff894dae949fbbcbec6d73b659748c597b4320f39"
+    },
+    "packages/editor-ui/src/rich-section-extension.ts": {
+      "snapshot": "openspec/changes/add-rich-block-tables-stage-2/evidence/pre-bdd-harness-reviewed/packages/editor-ui/src/rich-section-extension.ts",
+      "sha256": "7d213186c8b67f707f9cc6f10d0a2a6b2b4231061516a0161428bf2683ff510e"
+    },
+    "packages/editor-ui/src/rich-document-validation.ts": {
+      "snapshot": "openspec/changes/add-rich-block-tables-stage-2/evidence/pre-bdd-harness-reviewed/packages/editor-ui/src/rich-document-validation.ts",
+      "sha256": "5ac7086a3d5080a4077b0c19df29810f42bc031d41d0a91d7c7e500575145e2f"
+    },
+    "AGENTS.md": {
+      "snapshot": "openspec/changes/add-rich-block-tables-stage-2/evidence/pre-bdd-harness-reviewed/AGENTS.md",
+      "sha256": "89d7cf8afbbe3541d4bb03373014855955a1717d8a89b2a483bc358a109d4201"
+    },
+    "docs/PHASE-QUALITY-GATES.md": {
+      "snapshot": "openspec/changes/add-rich-block-tables-stage-2/evidence/pre-bdd-harness-reviewed/docs/PHASE-QUALITY-GATES.md",
+      "sha256": "c8a262c4fe0f153ccfc80c01e15dc755d1c7a38c843d761599a14d1488222aa2"
+    },
+    "docs/workflow-models.md": {
+      "snapshot": "openspec/changes/add-rich-block-tables-stage-2/evidence/pre-bdd-harness-reviewed/docs/workflow-models.md",
+      "sha256": "236481daa18004f2f7bdea7a4185f58b31c73b43439ac75abdae573645412dfb"
+    },
+    "docs/IMPLEMENTATION-ROADMAP.md": {
+      "snapshot": "openspec/changes/add-rich-block-tables-stage-2/evidence/pre-bdd-harness-reviewed/docs/IMPLEMENTATION-ROADMAP.md",
+      "sha256": "1451f2c6a954276c709307eadce77a0a63104c7aa51a4e5e01c7739949e13531"
+    },
+    "docs/phase-control/CURRENT_PHASE.md": {
+      "snapshot": "openspec/changes/add-rich-block-tables-stage-2/evidence/pre-bdd-harness-reviewed/docs/phase-control/CURRENT_PHASE.md",
+      "sha256": "5c1de8a22ba0683cdf543056f4188e7c0f99b654ad694651f4302cd279e3b66c"
+    },
+    "upstream/baseline.json": {
+      "snapshot": "openspec/changes/add-rich-block-tables-stage-2/evidence/pre-bdd-harness-reviewed/upstream/baseline.json",
+      "sha256": "59630cd9ee34ed05ba897a41c887c8d3f40ab08e0e33e05cb3c8e3331f44a4d8"
+    },
+    "tests/bdd/steps/rich-block-tables-stage-1.steps.ts": {
+      "snapshot": "openspec/changes/add-rich-block-tables-stage-2/evidence/pre-bdd-harness-reviewed/tests/bdd/steps/rich-block-tables-stage-1.steps.ts",
+      "sha256": "a8f4e7e9e8e1ec7ea17fc21f480bf656344d6f5114c740110d7d3dcf9175d877"
+    },
+    "tests/e2e/rich-block-tables.spec.ts": {
+      "snapshot": "openspec/changes/add-rich-block-tables-stage-2/evidence/pre-bdd-harness-reviewed/tests/e2e/rich-block-tables.spec.ts",
+      "sha256": "49eab64e36add742988e432bf20298b24ca25dff1365a73a34eb4ee68203aa56"
+    },
+    "playwright.config.ts": {
+      "snapshot": "openspec/changes/add-rich-block-tables-stage-2/evidence/pre-bdd-harness-reviewed/playwright.config.ts",
+      "sha256": "28b0992dc0488cde58465e374c32095163ccde2fbd8ecabd607e7a201c11bedc"
+    },
+    "openspec/changes/add-rich-block-tables-stage-2/design.md": {
+      "snapshot": "openspec/changes/add-rich-block-tables-stage-2/evidence/pre-bdd-harness-reviewed/openspec/changes/add-rich-block-tables-stage-2/design.md",
+      "sha256": "48f89406bb32aa1e612ccdda7d03b190503bddc5fc27e5fbf798519694d8064b"
+    },
+    "openspec/changes/add-rich-block-tables-stage-2/tasks.md": {
+      "snapshot": "openspec/changes/add-rich-block-tables-stage-2/evidence/pre-bdd-harness-reviewed/openspec/changes/add-rich-block-tables-stage-2/tasks.md",
+      "sha256": "b9c67088e56c31d8c228e77be45619935abb8c4d78ebe373e098604b3c5515de"
+    },
+    "openspec/changes/add-rich-block-tables-stage-2/specs/editor-ui/spec.md": {
+      "snapshot": "openspec/changes/add-rich-block-tables-stage-2/evidence/pre-bdd-harness-reviewed/openspec/changes/add-rich-block-tables-stage-2/specs/editor-ui/spec.md",
+      "sha256": "b7dd5f0402e44c5a4422f8410872921b80013152b58a9188e46d4ea31448c696"
+    },
+    "openspec/changes/add-rich-block-tables-stage-2/evidence/bdd-harness-repair-decision.md": {
+      "snapshot": "openspec/changes/add-rich-block-tables-stage-2/evidence/pre-bdd-harness-reviewed/openspec/changes/add-rich-block-tables-stage-2/evidence/bdd-harness-repair-decision.md",
+      "sha256": "d0c384764d6e993cc0d2ec05a9212783367112ea2b8a69ef3751c6c877d79763"
+    },
+    "openspec/changes/add-rich-block-tables-stage-2/evidence/bdd-harness-original-stage1.steps.ts.txt": {
+      "snapshot": "openspec/changes/add-rich-block-tables-stage-2/evidence/pre-bdd-harness-reviewed/openspec/changes/add-rich-block-tables-stage-2/evidence/bdd-harness-original-stage1.steps.ts.txt",
+      "sha256": "a8f4e7e9e8e1ec7ea17fc21f480bf656344d6f5114c740110d7d3dcf9175d877"
+    },
+    "openspec/changes/add-rich-block-tables-stage-2/evidence/proposed-bdd-harness-scope.json": {
+      "snapshot": "openspec/changes/add-rich-block-tables-stage-2/evidence/pre-bdd-harness-reviewed/openspec/changes/add-rich-block-tables-stage-2/evidence/proposed-bdd-harness-scope.json",
+      "sha256": "4a023782f4d3296c6e2f01c1494b7cba59716397b1da090ff21668e4008c6fc2"
+    },
+    "openspec/changes/add-rich-block-tables-stage-2/evidence/proposed-bdd-harness-control.md": {
+      "snapshot": "openspec/changes/add-rich-block-tables-stage-2/evidence/pre-bdd-harness-reviewed/openspec/changes/add-rich-block-tables-stage-2/evidence/proposed-bdd-harness-control.md",
+      "sha256": "7c27343b828bc5a8435f3f2922a661c35106004abf10f0b1cc2a72ccc969ab92"
+    },
+    "openspec/changes/add-rich-block-tables-stage-2/evidence/proposed-bdd-harness-stage1.steps.ts.txt": {
+      "snapshot": "openspec/changes/add-rich-block-tables-stage-2/evidence/pre-bdd-harness-reviewed/openspec/changes/add-rich-block-tables-stage-2/evidence/proposed-bdd-harness-stage1.steps.ts.txt",
+      "sha256": "d6d4f30fee68e7374bfdd9c46fa4abb3a94f0361c88129437d3c6747d0ca2781"
+    },
+    "openspec/changes/add-rich-block-tables-stage-2/evidence/proposed-bdd-harness-stage2.steps.ts.txt": {
+      "snapshot": "openspec/changes/add-rich-block-tables-stage-2/evidence/pre-bdd-harness-reviewed/openspec/changes/add-rich-block-tables-stage-2/evidence/proposed-bdd-harness-stage2.steps.ts.txt",
+      "sha256": "da6092b5be8b9c1a123d6bff74e14999c2ae99e8e550465aa5587f4b1d567ead"
+    },
+    "openspec/changes/add-rich-block-tables-stage-2/evidence/proposed-bdd-harness-audit.mjs": {
+      "snapshot": "openspec/changes/add-rich-block-tables-stage-2/evidence/pre-bdd-harness-reviewed/openspec/changes/add-rich-block-tables-stage-2/evidence/proposed-bdd-harness-audit.mjs",
+      "sha256": "91d2a8ac65ad3db16266e1d837a0c582c0dd79e2b8d345af8580b46337b006d9"
+    },
+    "openspec/changes/add-rich-block-tables-stage-2/evidence/proposed-bdd-harness-complete-audit.mjs": {
+      "snapshot": "openspec/changes/add-rich-block-tables-stage-2/evidence/pre-bdd-harness-reviewed/openspec/changes/add-rich-block-tables-stage-2/evidence/proposed-bdd-harness-complete-audit.mjs",
+      "sha256": "00660b43be803f86d5266b0c4e4686fa2679fd679ebc260618fe55f69d99107c"
+    },
+    "openspec/changes/add-rich-block-tables-stage-2/evidence/proposed-bdd-harness-collector.py": {
+      "snapshot": "openspec/changes/add-rich-block-tables-stage-2/evidence/pre-bdd-harness-reviewed/openspec/changes/add-rich-block-tables-stage-2/evidence/proposed-bdd-harness-collector.py",
+      "sha256": "d140f23ec6ebe9c80087a758cabe8faff3aa6113d905aee9f0766ebb74766c4f"
+    },
+    "openspec/changes/add-rich-block-tables-stage-2/evidence/proposed-bdd-harness-archive.mjs": {
+      "snapshot": "openspec/changes/add-rich-block-tables-stage-2/evidence/pre-bdd-harness-reviewed/openspec/changes/add-rich-block-tables-stage-2/evidence/proposed-bdd-harness-archive.mjs",
+      "sha256": "c8e46664f6e80149850e326a1ac0e93fea9b1d27aeae9cdd29497d08b1ab1e0c"
+    },
+    "openspec/changes/add-rich-block-tables-stage-2/evidence/proposed-bdd-harness-prepare-archive.mjs": {
+      "snapshot": "openspec/changes/add-rich-block-tables-stage-2/evidence/pre-bdd-harness-reviewed/openspec/changes/add-rich-block-tables-stage-2/evidence/proposed-bdd-harness-prepare-archive.mjs",
+      "sha256": "6c95928d4445dd91706adf0d57480ed17846b1c144bd34a784c02eeb140586ab"
+    },
+    "openspec/changes/add-rich-block-tables-stage-2/evidence/proposed-bdd-harness-verification.mjs": {
+      "snapshot": "openspec/changes/add-rich-block-tables-stage-2/evidence/pre-bdd-harness-reviewed/openspec/changes/add-rich-block-tables-stage-2/evidence/proposed-bdd-harness-verification.mjs",
+      "sha256": "5d55244e016f45a437c7389602a8212c2a062a545cb76d87b2c50a72b69f16bf"
+    },
+    "openspec/changes/add-rich-block-tables-stage-2/evidence/proposed-bdd-harness-runner.ps1": {
+      "snapshot": "openspec/changes/add-rich-block-tables-stage-2/evidence/pre-bdd-harness-reviewed/openspec/changes/add-rich-block-tables-stage-2/evidence/proposed-bdd-harness-runner.ps1",
+      "sha256": "006dfa469bc11047a84cbd1f36181b4d4eadbba4cb881a78ec3d1fb7f44bffa5"
+    },
+    "openspec/changes/add-rich-block-tables-stage-2/evidence/check-bdd-harness-contract.py": {
+      "snapshot": "openspec/changes/add-rich-block-tables-stage-2/evidence/pre-bdd-harness-reviewed/openspec/changes/add-rich-block-tables-stage-2/evidence/check-bdd-harness-contract.py",
+      "sha256": "d3109fbec9159230b6ddfceb9920d9ffb190f7f4d055ad2915727d4fe229dbbe"
+    },
+    "openspec/changes/add-rich-block-tables-stage-2/evidence/check-archive-path-contract.mjs": {
+      "snapshot": "openspec/changes/add-rich-block-tables-stage-2/evidence/pre-bdd-harness-reviewed/openspec/changes/add-rich-block-tables-stage-2/evidence/check-archive-path-contract.mjs",
+      "sha256": "29e4ed0edfb1c5445630572be7424695f846c567a0e2a7b3cefbbbcbb7aec3e0"
+    },
+    "openspec/changes/add-rich-block-tables-stage-2/evidence/typecheck-bdd-harness-proposal.mjs": {
+      "snapshot": "openspec/changes/add-rich-block-tables-stage-2/evidence/pre-bdd-harness-reviewed/openspec/changes/add-rich-block-tables-stage-2/evidence/typecheck-bdd-harness-proposal.mjs",
+      "sha256": "e1ec6fbaa60d8cfc6ca91405e187ccbcf6ba6de72f81f007c94ce30299bd3dec"
+    },
+    "openspec/changes/add-rich-block-tables-stage-2/evidence/bdd-harness-contract-red.txt": {
+      "snapshot": "openspec/changes/add-rich-block-tables-stage-2/evidence/pre-bdd-harness-reviewed/openspec/changes/add-rich-block-tables-stage-2/evidence/bdd-harness-contract-red.txt",
+      "sha256": "d94375e8a31ef0fbf91c286e55c3ba8b956b133fe6809c3f0048e59d0a89057f"
+    },
+    "openspec/changes/add-rich-block-tables-stage-2/evidence/bdd-harness-diagnostic-artifact-contract.txt": {
+      "snapshot": "openspec/changes/add-rich-block-tables-stage-2/evidence/pre-bdd-harness-reviewed/openspec/changes/add-rich-block-tables-stage-2/evidence/bdd-harness-diagnostic-artifact-contract.txt",
+      "sha256": "e8adb66ef366f98734d960a2b41bde1b8591c0bc064bfa1b2c3ab3d23271d0d0"
+    },
+    "openspec/changes/add-rich-block-tables-stage-2/evidence/bdd-harness-diagnostic-carrier.json": {
+      "snapshot": "openspec/changes/add-rich-block-tables-stage-2/evidence/pre-bdd-harness-reviewed/openspec/changes/add-rich-block-tables-stage-2/evidence/bdd-harness-diagnostic-carrier.json",
+      "sha256": "1a02501a0c4dee3ac68d6ba01cb6150970b13bb21c55ab7c22558f461ebd8e6e"
+    },
+    "openspec/changes/add-rich-block-tables-stage-2/evidence/bdd-harness-old-artifact-gap.json": {
+      "snapshot": "openspec/changes/add-rich-block-tables-stage-2/evidence/pre-bdd-harness-reviewed/openspec/changes/add-rich-block-tables-stage-2/evidence/bdd-harness-old-artifact-gap.json",
+      "sha256": "ed4f35236c8e10829071b78626a201f57387bb233ccb15fd7e9c6efc40b78231"
+    },
+    "openspec/changes/add-rich-block-tables-stage-2/evidence/bdd-harness-before-source-check.json": {
+      "snapshot": "openspec/changes/add-rich-block-tables-stage-2/evidence/pre-bdd-harness-reviewed/openspec/changes/add-rich-block-tables-stage-2/evidence/bdd-harness-before-source-check.json",
+      "sha256": "86cf19958da37d59c689cab58aba06b6c6f49a637edfd5f317f6fef8e067ac79"
+    },
+    "openspec/changes/add-rich-block-tables-stage-2/evidence/bdd-harness-scope-before.txt": {
+      "snapshot": "openspec/changes/add-rich-block-tables-stage-2/evidence/pre-bdd-harness-reviewed/openspec/changes/add-rich-block-tables-stage-2/evidence/bdd-harness-scope-before.txt",
+      "sha256": "b9bdaef461dac7a658baef01f44b0b3062b562023819b897cb0728b787c888a4"
+    },
+    "openspec/changes/add-rich-block-tables-stage-2/evidence/bdd-harness-proposed-typecheck-v2.txt": {
+      "snapshot": "openspec/changes/add-rich-block-tables-stage-2/evidence/pre-bdd-harness-reviewed/openspec/changes/add-rich-block-tables-stage-2/evidence/bdd-harness-proposed-typecheck-v2.txt",
+      "sha256": "2f6ee6b6b35439b62e3e7dece891fe4579f76911758ddd7680f65f9183ab7cbc"
+    },
+    "openspec/changes/add-rich-block-tables-stage-2/evidence/bdd-harness-archive-path-contract.txt": {
+      "snapshot": "openspec/changes/add-rich-block-tables-stage-2/evidence/pre-bdd-harness-reviewed/openspec/changes/add-rich-block-tables-stage-2/evidence/bdd-harness-archive-path-contract.txt",
+      "sha256": "bd1e1506b4b1cbd53dddd0244ac5cc1c153a88657d8cde4f9494b98b05edc0f7"
+    },
+    "openspec/changes/add-rich-block-tables-stage-2/evidence/bdd-harness-process-syntax.txt": {
+      "snapshot": "openspec/changes/add-rich-block-tables-stage-2/evidence/pre-bdd-harness-reviewed/openspec/changes/add-rich-block-tables-stage-2/evidence/bdd-harness-process-syntax.txt",
+      "sha256": "531b5012e43a8ea33b69b105cb6acaf622cf6bae84760a6b6b2e47d1d3901d14"
+    },
+    "openspec/changes/add-rich-block-tables-stage-2/evidence/bdd-harness-openspec-final.txt": {
+      "snapshot": "openspec/changes/add-rich-block-tables-stage-2/evidence/pre-bdd-harness-reviewed/openspec/changes/add-rich-block-tables-stage-2/evidence/bdd-harness-openspec-final.txt",
+      "sha256": "466476206f8906001b587b500621c6ed106ac22994405ac3b3d7225d9a6ca233"
+    },
+    "openspec/changes/add-rich-block-tables-stage-2/evidence/RBT02-cold-start-diagnostic.txt": {
+      "snapshot": "openspec/changes/add-rich-block-tables-stage-2/evidence/pre-bdd-harness-reviewed/openspec/changes/add-rich-block-tables-stage-2/evidence/RBT02-cold-start-diagnostic.txt",
+      "sha256": "b31872e6a5b27a02dbd056d45004bf2b7f985a52a90bcbc1e0df5ca31f2cbca5"
+    },
+    "openspec/changes/add-rich-block-tables-stage-2/evidence/RBT02-cold-start-diagnostic-artifacts/runtime-report.json": {
+      "snapshot": "openspec/changes/add-rich-block-tables-stage-2/evidence/pre-bdd-harness-reviewed/openspec/changes/add-rich-block-tables-stage-2/evidence/RBT02-cold-start-diagnostic-artifacts/runtime-report.json",
+      "sha256": "e5f12d5e3060c1225d8810455ca6f9c1cede5e1f25d59a0b43f4e5b349423503"
+    },
+    "openspec/changes/add-rich-block-tables-stage-2/evidence/final-9-bdd1.json": {
+      "snapshot": "openspec/changes/add-rich-block-tables-stage-2/evidence/pre-bdd-harness-reviewed/openspec/changes/add-rich-block-tables-stage-2/evidence/final-9-bdd1.json",
+      "sha256": "e36ec4e140b5a93e9dc026b593a6b2cd9b6f244c6e5a7c66e802f44389aaa3c8"
+    },
+    "openspec/changes/add-rich-block-tables-stage-2/evidence/final-9-bdd1.txt": {
+      "snapshot": "openspec/changes/add-rich-block-tables-stage-2/evidence/pre-bdd-harness-reviewed/openspec/changes/add-rich-block-tables-stage-2/evidence/final-9-bdd1.txt",
+      "sha256": "69c8cb008688dbd7540a029a1eb653cd1a574e325254a298f335434a407348c8"
+    },
+    "openspec/changes/add-rich-block-tables-stage-2/evidence/final-9-verify.txt": {
+      "snapshot": "openspec/changes/add-rich-block-tables-stage-2/evidence/pre-bdd-harness-reviewed/openspec/changes/add-rich-block-tables-stage-2/evidence/final-9-verify.txt",
+      "sha256": "1ba71eec6a0374be33fe1a0aae1fa47285a85fae61c46c5315302da6ecc8b005"
+    },
+    "openspec/changes/add-rich-block-tables-stage-2/evidence/final-9-commands.jsonl": {
+      "snapshot": "openspec/changes/add-rich-block-tables-stage-2/evidence/pre-bdd-harness-reviewed/openspec/changes/add-rich-block-tables-stage-2/evidence/final-9-commands.jsonl",
+      "sha256": "e665b8bce2f44c3ce8954eaceff56c807e508b3ca15c34fbc7e8f6962143d60e"
+    },
+    "openspec/changes/add-rich-block-tables-stage-2/evidence/frozen-implementation-before-bdd-harness.json": {
+      "snapshot": "openspec/changes/add-rich-block-tables-stage-2/evidence/pre-bdd-harness-reviewed/openspec/changes/add-rich-block-tables-stage-2/evidence/frozen-implementation-before-bdd-harness.json",
+      "sha256": "c69259f81fd84e24c8c041a3937d6a9623c0a17f9c431bf5cac7c2cddca1cfe3"
+    },
+    "openspec/changes/add-rich-block-tables-stage-2/evidence/pre-implementation-gate-before-bdd-harness.json": {
+      "snapshot": "openspec/changes/add-rich-block-tables-stage-2/evidence/pre-bdd-harness-reviewed/openspec/changes/add-rich-block-tables-stage-2/evidence/pre-implementation-gate-before-bdd-harness.json",
+      "sha256": "5ece932a153fcfd89b7e2b49036e58af842f3607e2009e5b96cf5526a8ba032f"
+    },
+    "openspec/changes/add-rich-block-tables-stage-2/evidence/pre-shortcut-help-review.json": {
+      "snapshot": "openspec/changes/add-rich-block-tables-stage-2/evidence/pre-bdd-harness-reviewed/openspec/changes/add-rich-block-tables-stage-2/evidence/pre-shortcut-help-review.json",
+      "sha256": "5ece932a153fcfd89b7e2b49036e58af842f3607e2009e5b96cf5526a8ba032f"
+    },
+    "openspec/changes/add-rich-block-tables-stage-2/evidence/shortcut-help-repair-manifest.json": {
+      "snapshot": "openspec/changes/add-rich-block-tables-stage-2/evidence/pre-bdd-harness-reviewed/openspec/changes/add-rich-block-tables-stage-2/evidence/shortcut-help-repair-manifest.json",
+      "sha256": "6a408766db4410e48d7fd2bb360fc6004f844b35669724120e82946edb3e0901"
+    },
+    "openspec/changes/add-rich-block-tables-stage-2/evidence/phase-pre-shortcut-help.txt": {
+      "snapshot": "openspec/changes/add-rich-block-tables-stage-2/evidence/pre-bdd-harness-reviewed/openspec/changes/add-rich-block-tables-stage-2/evidence/phase-pre-shortcut-help.txt",
+      "sha256": "b726c7a3a3b185c3fd2b3951a9ebc85a9c0aa2d4c8573717a7705e2a867c7fdf"
+    },
+    "openspec/changes/add-rich-block-tables-stage-2/evidence/approved-native-validation-scope.json": {
+      "snapshot": "openspec/changes/add-rich-block-tables-stage-2/evidence/pre-bdd-harness-reviewed/openspec/changes/add-rich-block-tables-stage-2/evidence/approved-native-validation-scope.json",
+      "sha256": "c062b40264df20a58370065b83a0d98cc6fc5041ca2634dc22ca642cdf58f2f2"
+    },
+    "openspec/changes/add-rich-block-tables-stage-2/evidence/pre-native-validation-review.json": {
+      "snapshot": "openspec/changes/add-rich-block-tables-stage-2/evidence/pre-bdd-harness-reviewed/openspec/changes/add-rich-block-tables-stage-2/evidence/pre-native-validation-review.json",
+      "sha256": "823ed934c75a5c91f9ee6c5b4f98f2288c1bc2dbbd3a77df19f00196caca8fdc"
+    },
+    "openspec/changes/add-rich-block-tables-stage-2/evidence/native-validation-repair-manifest.json": {
+      "snapshot": "openspec/changes/add-rich-block-tables-stage-2/evidence/pre-bdd-harness-reviewed/openspec/changes/add-rich-block-tables-stage-2/evidence/native-validation-repair-manifest.json",
+      "sha256": "eca5320e8a147ed9bc7e218ab41e5921a81def851b53780038adb9f3556e404f"
+    },
+    "openspec/changes/add-rich-block-tables-stage-2/evidence/handoff/inherited-dirty-inventory.json": {
+      "snapshot": "openspec/changes/add-rich-block-tables-stage-2/evidence/pre-bdd-harness-reviewed/openspec/changes/add-rich-block-tables-stage-2/evidence/handoff/inherited-dirty-inventory.json",
+      "sha256": "b7e22bee6ee76779df3572649034d690b1dd035581e5b61d94ec4f6f55b3bc3d"
+    },
+    "openspec/changes/add-rich-block-tables-stage-2/evidence/handoff/proposed-control.md": {
+      "snapshot": "openspec/changes/add-rich-block-tables-stage-2/evidence/pre-bdd-harness-reviewed/openspec/changes/add-rich-block-tables-stage-2/evidence/handoff/proposed-control.md",
+      "sha256": "11b0825786da64af12affa9b5012a3fdea420eef8860fb616df667e1d88d1a3a"
+    },
+    "openspec/changes/add-rich-block-tables-stage-2/evidence/audit-scope.mjs": {
+      "snapshot": "openspec/changes/add-rich-block-tables-stage-2/evidence/pre-bdd-harness-reviewed/openspec/changes/add-rich-block-tables-stage-2/evidence/audit-scope.mjs",
+      "sha256": "69b2ff5fc629137474cffe3e02de8b46e34911e8a353e2ab85a39ce4b40f69d9"
+    },
+    "openspec/changes/add-rich-block-tables-stage-2/evidence/audit-complete-changes.mjs": {
+      "snapshot": "openspec/changes/add-rich-block-tables-stage-2/evidence/pre-bdd-harness-reviewed/openspec/changes/add-rich-block-tables-stage-2/evidence/audit-complete-changes.mjs",
+      "sha256": "75fa4d0e1c21722fb6ba5777782a6ed34bccc8b428c6bcb2fdeaf9de1fb2334f"
+    },
+    "openspec/changes/add-rich-block-tables-stage-2/evidence/collect-acceptance.py": {
+      "snapshot": "openspec/changes/add-rich-block-tables-stage-2/evidence/pre-bdd-harness-reviewed/openspec/changes/add-rich-block-tables-stage-2/evidence/collect-acceptance.py",
+      "sha256": "04e3782154fb21ad6755144ae4577db7df9f9c418ee8f0df3d2f743d4481e977"
+    },
+    "openspec/changes/add-rich-block-tables-stage-2/evidence/check-archive-integrity.mjs": {
+      "snapshot": "openspec/changes/add-rich-block-tables-stage-2/evidence/pre-bdd-harness-reviewed/openspec/changes/add-rich-block-tables-stage-2/evidence/check-archive-integrity.mjs",
+      "sha256": "32f4b8c351b2db8b6f7d364b8b3aecfdefa0622892ee2a42f702d0233d7a34d8"
+    },
+    "openspec/changes/add-rich-block-tables-stage-2/evidence/prepare-archive.mjs": {
+      "snapshot": "openspec/changes/add-rich-block-tables-stage-2/evidence/pre-bdd-harness-reviewed/openspec/changes/add-rich-block-tables-stage-2/evidence/prepare-archive.mjs",
+      "sha256": "74f60b81feddeb30683d9ce70a31610d57b209e09b37d2262fecd115530e4a6f"
+    },
+    "openspec/changes/add-rich-block-tables-stage-2/evidence/prepare-verification.mjs": {
+      "snapshot": "openspec/changes/add-rich-block-tables-stage-2/evidence/pre-bdd-harness-reviewed/openspec/changes/add-rich-block-tables-stage-2/evidence/prepare-verification.mjs",
+      "sha256": "1e0d27460e1799a61814f0f71734623e92ef2b50da225ce633a1be2d7358606c"
+    },
+    "openspec/changes/add-rich-block-tables-stage-2/evidence/run-acceptance.ps1": {
+      "snapshot": "openspec/changes/add-rich-block-tables-stage-2/evidence/pre-bdd-harness-reviewed/openspec/changes/add-rich-block-tables-stage-2/evidence/run-acceptance.ps1",
+      "sha256": "1b18a2cb673f19e6049646804d935ce5d5f0ed8b38124ea91674d9490e660ecb"
+    },
+    "openspec/changes/add-rich-block-tables-stage-2/evidence/performance-contract.json": {
+      "snapshot": "openspec/changes/add-rich-block-tables-stage-2/evidence/pre-bdd-harness-reviewed/openspec/changes/add-rich-block-tables-stage-2/evidence/performance-contract.json",
+      "sha256": "bb4bedca894ca23e3dd38d39242392e3f8302b8ecf410f91909e3d4759f785b6"
+    },
+    "openspec/changes/add-rich-block-tables-stage-2/evidence/complete-ui-inventory-r11.json": {
+      "snapshot": "openspec/changes/add-rich-block-tables-stage-2/evidence/pre-bdd-harness-reviewed/openspec/changes/add-rich-block-tables-stage-2/evidence/complete-ui-inventory-r11.json",
+      "sha256": "beeb0dfd13c724ee69b39b432f1ca96bc19d779ac365038fa0d394ea5542dde9"
+    },
+    "openspec/changes/add-rich-block-tables-stage-2/evidence/final-9-failed-bdd1-children/bdd-RBT01-8c05a77bf532.json": {
+      "snapshot": "openspec/changes/add-rich-block-tables-stage-2/evidence/pre-bdd-harness-reviewed/openspec/changes/add-rich-block-tables-stage-2/evidence/final-9-failed-bdd1-children/bdd-RBT01-8c05a77bf532.json",
+      "sha256": "ea6ab796c172a8e5aaf5e720235d50e40f02d250e54f219ff7da3c562fc8086e"
+    },
+    "openspec/changes/add-rich-block-tables-stage-2/evidence/final-9-failed-bdd1-children/bdd-RBT01-8c05a77bf532.json.stdout.txt": {
+      "snapshot": "openspec/changes/add-rich-block-tables-stage-2/evidence/pre-bdd-harness-reviewed/openspec/changes/add-rich-block-tables-stage-2/evidence/final-9-failed-bdd1-children/bdd-RBT01-8c05a77bf532.json.stdout.txt",
+      "sha256": "ccb8cfc957b1444018ab80c1454c9875cb3bc18ff49dcd0f5a91c34d1f8e9714"
+    },
+    "openspec/changes/add-rich-block-tables-stage-2/evidence/final-9-failed-bdd1-children/bdd-RBT02-a7a7c841702c.json": {
+      "snapshot": "openspec/changes/add-rich-block-tables-stage-2/evidence/pre-bdd-harness-reviewed/openspec/changes/add-rich-block-tables-stage-2/evidence/final-9-failed-bdd1-children/bdd-RBT02-a7a7c841702c.json",
+      "sha256": "75d7bbb6082d89c66be7e31b1a2707dd4044f023a1e4d0c0b130723b0f62cdb7"
+    },
+    "openspec/changes/add-rich-block-tables-stage-2/evidence/final-9-failed-bdd1-children/bdd-RBT02-a7a7c841702c.json.stdout.txt": {
+      "snapshot": "openspec/changes/add-rich-block-tables-stage-2/evidence/pre-bdd-harness-reviewed/openspec/changes/add-rich-block-tables-stage-2/evidence/final-9-failed-bdd1-children/bdd-RBT02-a7a7c841702c.json.stdout.txt",
+      "sha256": "e199b20ffc10cfaa0475915b2ca7264e2adaaa31da5295a0a00cff577072082b"
+    },
+    "openspec/changes/add-rich-block-tables-stage-2/evidence/final-9-failed-bdd1-children/bdd-RBT03-12700ef926e6.json": {
+      "snapshot": "openspec/changes/add-rich-block-tables-stage-2/evidence/pre-bdd-harness-reviewed/openspec/changes/add-rich-block-tables-stage-2/evidence/final-9-failed-bdd1-children/bdd-RBT03-12700ef926e6.json",
+      "sha256": "457f13597689a8a58ecfcb56533de32944364b2a345d9c089ed51d96780e4e02"
+    },
+    "openspec/changes/add-rich-block-tables-stage-2/evidence/final-9-failed-bdd1-children/bdd-RBT03-12700ef926e6.json.stdout.txt": {
+      "snapshot": "openspec/changes/add-rich-block-tables-stage-2/evidence/pre-bdd-harness-reviewed/openspec/changes/add-rich-block-tables-stage-2/evidence/final-9-failed-bdd1-children/bdd-RBT03-12700ef926e6.json.stdout.txt",
+      "sha256": "77d943e48165b55d52a54db9077abc95c4cfbc2df9facec3c37799d4e395f3c3"
+    },
+    "openspec/changes/add-rich-block-tables-stage-2/evidence/final-9-failed-bdd1-children/bdd-RBT04-5b21e68760dd.json": {
+      "snapshot": "openspec/changes/add-rich-block-tables-stage-2/evidence/pre-bdd-harness-reviewed/openspec/changes/add-rich-block-tables-stage-2/evidence/final-9-failed-bdd1-children/bdd-RBT04-5b21e68760dd.json",
+      "sha256": "253bac22e0d27a8d46c621dd21db3f7a1c81aae7274dc1223743f40a0e2b72ad"
+    },
+    "openspec/changes/add-rich-block-tables-stage-2/evidence/final-9-failed-bdd1-children/bdd-RBT04-5b21e68760dd.json.stdout.txt": {
+      "snapshot": "openspec/changes/add-rich-block-tables-stage-2/evidence/pre-bdd-harness-reviewed/openspec/changes/add-rich-block-tables-stage-2/evidence/final-9-failed-bdd1-children/bdd-RBT04-5b21e68760dd.json.stdout.txt",
+      "sha256": "433fe0b6007f9385456fdaccd3bb8ad009781e7e271667144e41f722e998e542"
+    },
+    "openspec/changes/add-rich-block-tables-stage-2/evidence/final-9-failed-bdd1-children/bdd-RBT05-46183093721c.json": {
+      "snapshot": "openspec/changes/add-rich-block-tables-stage-2/evidence/pre-bdd-harness-reviewed/openspec/changes/add-rich-block-tables-stage-2/evidence/final-9-failed-bdd1-children/bdd-RBT05-46183093721c.json",
+      "sha256": "0fa214b2cd09e4a3e5da16e12fd95cfe10de5cfafd89d7709f5ed54a402a1a90"
+    },
+    "openspec/changes/add-rich-block-tables-stage-2/evidence/final-9-failed-bdd1-children/bdd-RBT05-46183093721c.json.stdout.txt": {
+      "snapshot": "openspec/changes/add-rich-block-tables-stage-2/evidence/pre-bdd-harness-reviewed/openspec/changes/add-rich-block-tables-stage-2/evidence/final-9-failed-bdd1-children/bdd-RBT05-46183093721c.json.stdout.txt",
+      "sha256": "14e044f714b5a649fb4fda72797297b1a3c010ebaaee00c4ff260f66bd304f77"
+    },
+    "openspec/changes/add-rich-block-tables-stage-2/evidence/final-9-failed-bdd1-children/bdd-RBT06-c1d969070bfa.json": {
+      "snapshot": "openspec/changes/add-rich-block-tables-stage-2/evidence/pre-bdd-harness-reviewed/openspec/changes/add-rich-block-tables-stage-2/evidence/final-9-failed-bdd1-children/bdd-RBT06-c1d969070bfa.json",
+      "sha256": "540a8aa03a85d8e7f6068ac8be5c1375b6ca16a1a514778b6ed4ba89ce4db791"
+    },
+    "openspec/changes/add-rich-block-tables-stage-2/evidence/final-9-failed-bdd1-children/bdd-RBT06-c1d969070bfa.json.stdout.txt": {
+      "snapshot": "openspec/changes/add-rich-block-tables-stage-2/evidence/pre-bdd-harness-reviewed/openspec/changes/add-rich-block-tables-stage-2/evidence/final-9-failed-bdd1-children/bdd-RBT06-c1d969070bfa.json.stdout.txt",
+      "sha256": "ed6ff54e731e2d26c2e7fec688e7695d512ddae4bec8a2f879d24a2dbeefad97"
+    },
+    "openspec/changes/add-rich-block-tables-stage-2/evidence/final-9-failed-bdd1-children/bdd-RBT07-5dc636d17854.json": {
+      "snapshot": "openspec/changes/add-rich-block-tables-stage-2/evidence/pre-bdd-harness-reviewed/openspec/changes/add-rich-block-tables-stage-2/evidence/final-9-failed-bdd1-children/bdd-RBT07-5dc636d17854.json",
+      "sha256": "8e76ab2c6792c5484d192c3e5fc514fd2316c4786182d35598c2edb73568ebfd"
+    },
+    "openspec/changes/add-rich-block-tables-stage-2/evidence/final-9-failed-bdd1-children/bdd-RBT07-5dc636d17854.json.stdout.txt": {
+      "snapshot": "openspec/changes/add-rich-block-tables-stage-2/evidence/pre-bdd-harness-reviewed/openspec/changes/add-rich-block-tables-stage-2/evidence/final-9-failed-bdd1-children/bdd-RBT07-5dc636d17854.json.stdout.txt",
+      "sha256": "0c782ed340d501c48ebded5fa090fc2b2908c686b77dd769b59246aafbe83cd4"
+    },
+    "openspec/changes/add-rich-block-tables-stage-2/evidence/final-9-failed-bdd1-children/bdd-RBT08-5dc149e4b832.json": {
+      "snapshot": "openspec/changes/add-rich-block-tables-stage-2/evidence/pre-bdd-harness-reviewed/openspec/changes/add-rich-block-tables-stage-2/evidence/final-9-failed-bdd1-children/bdd-RBT08-5dc149e4b832.json",
+      "sha256": "789e42cb057b97266096efd4358c6e14f5c86f1d59f940ba38abd44fc8937bb3"
+    },
+    "openspec/changes/add-rich-block-tables-stage-2/evidence/final-9-failed-bdd1-children/bdd-RBT08-5dc149e4b832.json.stdout.txt": {
+      "snapshot": "openspec/changes/add-rich-block-tables-stage-2/evidence/pre-bdd-harness-reviewed/openspec/changes/add-rich-block-tables-stage-2/evidence/final-9-failed-bdd1-children/bdd-RBT08-5dc149e4b832.json.stdout.txt",
+      "sha256": "ff3e32b2a7daa153cc8dd426a34cc754a455e4658415d4975368e781d622bae2"
+    },
+    "openspec/changes/add-rich-block-tables-stage-2/evidence/final-9-failed-bdd1-children/bdd-RBT09-86ea3a98d9ee.json": {
+      "snapshot": "openspec/changes/add-rich-block-tables-stage-2/evidence/pre-bdd-harness-reviewed/openspec/changes/add-rich-block-tables-stage-2/evidence/final-9-failed-bdd1-children/bdd-RBT09-86ea3a98d9ee.json",
+      "sha256": "ea0a9cb548ea2d3262ec183f941d46c9ea6096d74bb47d57eeecf21ea6fbcb6a"
+    },
+    "openspec/changes/add-rich-block-tables-stage-2/evidence/final-9-failed-bdd1-children/bdd-RBT09-86ea3a98d9ee.json.stdout.txt": {
+      "snapshot": "openspec/changes/add-rich-block-tables-stage-2/evidence/pre-bdd-harness-reviewed/openspec/changes/add-rich-block-tables-stage-2/evidence/final-9-failed-bdd1-children/bdd-RBT09-86ea3a98d9ee.json.stdout.txt",
+      "sha256": "578e590b2a2d6ff137527bce15a39a22aec583a455d52b7205c38c8c97428be5"
+    },
+    "openspec/changes/add-rich-block-tables-stage-2/evidence/final-9-failed-bdd1-children/bdd-RBT10-221b37f0f4da.json": {
+      "snapshot": "openspec/changes/add-rich-block-tables-stage-2/evidence/pre-bdd-harness-reviewed/openspec/changes/add-rich-block-tables-stage-2/evidence/final-9-failed-bdd1-children/bdd-RBT10-221b37f0f4da.json",
+      "sha256": "c99a3f349f2ba293a909c021cc1b2850e7c9ffb32169c5d5ddf917a8a947c1d5"
+    },
+    "openspec/changes/add-rich-block-tables-stage-2/evidence/final-9-failed-bdd1-children/bdd-RBT10-221b37f0f4da.json.stdout.txt": {
+      "snapshot": "openspec/changes/add-rich-block-tables-stage-2/evidence/pre-bdd-harness-reviewed/openspec/changes/add-rich-block-tables-stage-2/evidence/final-9-failed-bdd1-children/bdd-RBT10-221b37f0f4da.json.stdout.txt",
+      "sha256": "1818efe43e73c9fe73766d41235242fd82b2a39c2ffdb8665685e437c8cf7c6d"
+    },
+    "openspec/changes/add-rich-block-tables-stage-2/evidence/final-9-failed-bdd1-children/bdd-RBT11-a10eebf8c9fb.json": {
+      "snapshot": "openspec/changes/add-rich-block-tables-stage-2/evidence/pre-bdd-harness-reviewed/openspec/changes/add-rich-block-tables-stage-2/evidence/final-9-failed-bdd1-children/bdd-RBT11-a10eebf8c9fb.json",
+      "sha256": "4ae26e277942a69317ec0bcae0f1e350fe6611083340766318b0171a81555cea"
+    },
+    "openspec/changes/add-rich-block-tables-stage-2/evidence/final-9-failed-bdd1-children/bdd-RBT11-a10eebf8c9fb.json.stdout.txt": {
+      "snapshot": "openspec/changes/add-rich-block-tables-stage-2/evidence/pre-bdd-harness-reviewed/openspec/changes/add-rich-block-tables-stage-2/evidence/final-9-failed-bdd1-children/bdd-RBT11-a10eebf8c9fb.json.stdout.txt",
+      "sha256": "a06a4199caa484fa8f98ec6b94330014e0900e1dfa674c9081ffbf88714d4706"
+    },
+    "openspec/changes/add-rich-block-tables-stage-2/evidence/final-9-failed-bdd1-children/bdd-RBT12-129d79f3cde5.json": {
+      "snapshot": "openspec/changes/add-rich-block-tables-stage-2/evidence/pre-bdd-harness-reviewed/openspec/changes/add-rich-block-tables-stage-2/evidence/final-9-failed-bdd1-children/bdd-RBT12-129d79f3cde5.json",
+      "sha256": "2873e984ca4c8f1defa0ddbdd26ab81fd45b07a118e4e1702cede1f1b43ccdcd"
+    },
+    "openspec/changes/add-rich-block-tables-stage-2/evidence/final-9-failed-bdd1-children/bdd-RBT12-129d79f3cde5.json.stdout.txt": {
+      "snapshot": "openspec/changes/add-rich-block-tables-stage-2/evidence/pre-bdd-harness-reviewed/openspec/changes/add-rich-block-tables-stage-2/evidence/final-9-failed-bdd1-children/bdd-RBT12-129d79f3cde5.json.stdout.txt",
+      "sha256": "d7fa8eb6e3001c7cce484255dc87dce64db3e2e78b618450d5419d17fa8084a4"
+    },
+    "openspec/changes/add-rich-block-tables-stage-2/evidence/final-9-failed-bdd1-children/bdd-RBT13-f79ff75c8587.json": {
+      "snapshot": "openspec/changes/add-rich-block-tables-stage-2/evidence/pre-bdd-harness-reviewed/openspec/changes/add-rich-block-tables-stage-2/evidence/final-9-failed-bdd1-children/bdd-RBT13-f79ff75c8587.json",
+      "sha256": "1a7d93a37431e325f25cf011d71499938c4dd870cc7338d912bbb8268d66f31a"
+    },
+    "openspec/changes/add-rich-block-tables-stage-2/evidence/final-9-failed-bdd1-children/bdd-RBT13-f79ff75c8587.json.stdout.txt": {
+      "snapshot": "openspec/changes/add-rich-block-tables-stage-2/evidence/pre-bdd-harness-reviewed/openspec/changes/add-rich-block-tables-stage-2/evidence/final-9-failed-bdd1-children/bdd-RBT13-f79ff75c8587.json.stdout.txt",
+      "sha256": "7c3d3a93da31399c2a9e94cf3557dacd953804ecc1552c680815d6207d077583"
+    },
+    "openspec/changes/add-rich-block-tables-stage-2/evidence/final-9-failed-bdd1-children/bdd-RBT14-dc8cb4fd54a5.json": {
+      "snapshot": "openspec/changes/add-rich-block-tables-stage-2/evidence/pre-bdd-harness-reviewed/openspec/changes/add-rich-block-tables-stage-2/evidence/final-9-failed-bdd1-children/bdd-RBT14-dc8cb4fd54a5.json",
+      "sha256": "c09f25386d1f33b6631229fbe29f7854f38ca5ccc93a7d28533fa8c9891f9200"
+    },
+    "openspec/changes/add-rich-block-tables-stage-2/evidence/final-9-failed-bdd1-children/bdd-RBT14-dc8cb4fd54a5.json.stdout.txt": {
+      "snapshot": "openspec/changes/add-rich-block-tables-stage-2/evidence/pre-bdd-harness-reviewed/openspec/changes/add-rich-block-tables-stage-2/evidence/final-9-failed-bdd1-children/bdd-RBT14-dc8cb4fd54a5.json.stdout.txt",
+      "sha256": "42cd02c1c12c5a6ed1970486a0cd5fefca4e3c126970545835cf9c55353f77ab"
+    },
+    "openspec/changes/add-rich-block-tables-stage-2/evidence/final-9-failed-bdd1-children/bdd-RBT15-c24a7cd16b5f.json": {
+      "snapshot": "openspec/changes/add-rich-block-tables-stage-2/evidence/pre-bdd-harness-reviewed/openspec/changes/add-rich-block-tables-stage-2/evidence/final-9-failed-bdd1-children/bdd-RBT15-c24a7cd16b5f.json",
+      "sha256": "1e9914d81d681fd297bfb9109438fa362c6803e19a9342a9cdfc9b8ac3e08bfb"
+    },
+    "openspec/changes/add-rich-block-tables-stage-2/evidence/final-9-failed-bdd1-children/bdd-RBT15-c24a7cd16b5f.json.stdout.txt": {
+      "snapshot": "openspec/changes/add-rich-block-tables-stage-2/evidence/pre-bdd-harness-reviewed/openspec/changes/add-rich-block-tables-stage-2/evidence/final-9-failed-bdd1-children/bdd-RBT15-c24a7cd16b5f.json.stdout.txt",
+      "sha256": "0b514363158e0fd0891209c1bc9e51a956ea299581112b20878f7001046e5b18"
+    },
+    "openspec/changes/add-rich-block-tables-stage-2/evidence/final-9-failed-bdd1-children/bdd-RBT16-216766ce7943.json": {
+      "snapshot": "openspec/changes/add-rich-block-tables-stage-2/evidence/pre-bdd-harness-reviewed/openspec/changes/add-rich-block-tables-stage-2/evidence/final-9-failed-bdd1-children/bdd-RBT16-216766ce7943.json",
+      "sha256": "746399cfb2d993fd46792dfeaf6c9a72de0aa7a3515217e1d759bc3b24d4e919"
+    },
+    "openspec/changes/add-rich-block-tables-stage-2/evidence/final-9-failed-bdd1-children/bdd-RBT16-216766ce7943.json.stdout.txt": {
+      "snapshot": "openspec/changes/add-rich-block-tables-stage-2/evidence/pre-bdd-harness-reviewed/openspec/changes/add-rich-block-tables-stage-2/evidence/final-9-failed-bdd1-children/bdd-RBT16-216766ce7943.json.stdout.txt",
+      "sha256": "a5c9faf684d47d3121379f6931acaf753fda9b6566df4692b6cbd2d077d8a9d2"
+    },
+    "openspec/changes/add-rich-block-tables-stage-2/evidence/final-9-failed-bdd1-children/bdd-RBT17-70f54196169e.json": {
+      "snapshot": "openspec/changes/add-rich-block-tables-stage-2/evidence/pre-bdd-harness-reviewed/openspec/changes/add-rich-block-tables-stage-2/evidence/final-9-failed-bdd1-children/bdd-RBT17-70f54196169e.json",
+      "sha256": "5e932117971b68d1e102930402faabfee5d88b5f9dde5f0bf853fe87f034907f"
+    },
+    "openspec/changes/add-rich-block-tables-stage-2/evidence/final-9-failed-bdd1-children/bdd-RBT17-70f54196169e.json.stdout.txt": {
+      "snapshot": "openspec/changes/add-rich-block-tables-stage-2/evidence/pre-bdd-harness-reviewed/openspec/changes/add-rich-block-tables-stage-2/evidence/final-9-failed-bdd1-children/bdd-RBT17-70f54196169e.json.stdout.txt",
+      "sha256": "d12a890e0926269c1ce044abf2c5da5aeef872d201e83772ed1c22629ae088c4"
+    },
+    "openspec/changes/add-rich-block-tables-stage-2/evidence/final-9-failed-bdd1-children/bdd-RBT18-1b8c2d5d97a4.json": {
+      "snapshot": "openspec/changes/add-rich-block-tables-stage-2/evidence/pre-bdd-harness-reviewed/openspec/changes/add-rich-block-tables-stage-2/evidence/final-9-failed-bdd1-children/bdd-RBT18-1b8c2d5d97a4.json",
+      "sha256": "a6429101dee25e900c38b77fcc7ab96e1abed4417b456377ee5cffc074ac8142"
+    },
+    "openspec/changes/add-rich-block-tables-stage-2/evidence/final-9-failed-bdd1-children/bdd-RBT18-1b8c2d5d97a4.json.stdout.txt": {
+      "snapshot": "openspec/changes/add-rich-block-tables-stage-2/evidence/pre-bdd-harness-reviewed/openspec/changes/add-rich-block-tables-stage-2/evidence/final-9-failed-bdd1-children/bdd-RBT18-1b8c2d5d97a4.json.stdout.txt",
+      "sha256": "30c227b16abb252f7ce71c498711bdad24c7ba2e26c10b714fd9772848970378"
+    },
+    "openspec/changes/add-rich-block-tables-stage-2/evidence/final-9-failed-bdd1-children/bdd-RBT19-83a4c74515a2.json": {
+      "snapshot": "openspec/changes/add-rich-block-tables-stage-2/evidence/pre-bdd-harness-reviewed/openspec/changes/add-rich-block-tables-stage-2/evidence/final-9-failed-bdd1-children/bdd-RBT19-83a4c74515a2.json",
+      "sha256": "d33c8e22215967eebfa0517961faa9742de3e3fed4fd7c0e0ed4b3fbaa5e810d"
+    },
+    "openspec/changes/add-rich-block-tables-stage-2/evidence/final-9-failed-bdd1-children/bdd-RBT19-83a4c74515a2.json.stdout.txt": {
+      "snapshot": "openspec/changes/add-rich-block-tables-stage-2/evidence/pre-bdd-harness-reviewed/openspec/changes/add-rich-block-tables-stage-2/evidence/final-9-failed-bdd1-children/bdd-RBT19-83a4c74515a2.json.stdout.txt",
+      "sha256": "5af01065e6d2456cb0414bcdaaf70412e09231b8ac18aa990039b1b916ec15ae"
+    },
+    "openspec/changes/add-rich-block-tables-stage-2/evidence/final-9-failed-bdd1-children/bdd-RBT20-4652178a0355.json": {
+      "snapshot": "openspec/changes/add-rich-block-tables-stage-2/evidence/pre-bdd-harness-reviewed/openspec/changes/add-rich-block-tables-stage-2/evidence/final-9-failed-bdd1-children/bdd-RBT20-4652178a0355.json",
+      "sha256": "72a96646bcd15a66b75cc0a8c7389be99b8c7292ef9a829d00a49d3ded0d6490"
+    },
+    "openspec/changes/add-rich-block-tables-stage-2/evidence/final-9-failed-bdd1-children/bdd-RBT20-4652178a0355.json.stdout.txt": {
+      "snapshot": "openspec/changes/add-rich-block-tables-stage-2/evidence/pre-bdd-harness-reviewed/openspec/changes/add-rich-block-tables-stage-2/evidence/final-9-failed-bdd1-children/bdd-RBT20-4652178a0355.json.stdout.txt",
+      "sha256": "9c2946281baa09aad489e34b2d825a26aae62db2cd1a9b2ce8141a184145a7fd"
+    },
+    "openspec/changes/add-rich-block-tables-stage-2/evidence/final-9-failed-bdd1-children/bdd-RBT21-e9aa1b844f9c.json": {
+      "snapshot": "openspec/changes/add-rich-block-tables-stage-2/evidence/pre-bdd-harness-reviewed/openspec/changes/add-rich-block-tables-stage-2/evidence/final-9-failed-bdd1-children/bdd-RBT21-e9aa1b844f9c.json",
+      "sha256": "021e491c574d72fdb7ec1731221cf860dfdfcb1b3fd5f6e1802c5c8a8c0b1b9a"
+    },
+    "openspec/changes/add-rich-block-tables-stage-2/evidence/final-9-failed-bdd1-children/bdd-RBT21-e9aa1b844f9c.json.stdout.txt": {
+      "snapshot": "openspec/changes/add-rich-block-tables-stage-2/evidence/pre-bdd-harness-reviewed/openspec/changes/add-rich-block-tables-stage-2/evidence/final-9-failed-bdd1-children/bdd-RBT21-e9aa1b844f9c.json.stdout.txt",
+      "sha256": "8005b874f3eaf89b6b60524a1ee8145cce9a478972565c83a64317eb8102023f"
+    },
+    "openspec/changes/add-rich-block-tables-stage-2/evidence/final-9-failed-bdd1-children/bdd-RBT22-ba6e43a29353.json": {
+      "snapshot": "openspec/changes/add-rich-block-tables-stage-2/evidence/pre-bdd-harness-reviewed/openspec/changes/add-rich-block-tables-stage-2/evidence/final-9-failed-bdd1-children/bdd-RBT22-ba6e43a29353.json",
+      "sha256": "f448b4336149138e3def295383a6ad4d158b7ff80945b93944aee1d3d599ead2"
+    },
+    "openspec/changes/add-rich-block-tables-stage-2/evidence/final-9-failed-bdd1-children/bdd-RBT23-245a31aecb68.json": {
+      "snapshot": "openspec/changes/add-rich-block-tables-stage-2/evidence/pre-bdd-harness-reviewed/openspec/changes/add-rich-block-tables-stage-2/evidence/final-9-failed-bdd1-children/bdd-RBT23-245a31aecb68.json",
+      "sha256": "5c27f8ba1d5fc2cb6cfb953844573f5baec1e3de80269a3008cf2e47794bddcd"
+    },
+    "openspec/changes/add-rich-block-tables-stage-2/evidence/final-9-failed-bdd1-children/bdd-RBT24-97cc9fd07151.json": {
+      "snapshot": "openspec/changes/add-rich-block-tables-stage-2/evidence/pre-bdd-harness-reviewed/openspec/changes/add-rich-block-tables-stage-2/evidence/final-9-failed-bdd1-children/bdd-RBT24-97cc9fd07151.json",
+      "sha256": "b71c1f3fe1b01c4e120e25c83677d9569929d2c9f7b3f49f97b39137f0fdba96"
+    },
+    "openspec/changes/add-rich-block-tables-stage-2/evidence/final-9-failed-bdd1-children/bdd-RBT25-77ac24d908fb.json": {
+      "snapshot": "openspec/changes/add-rich-block-tables-stage-2/evidence/pre-bdd-harness-reviewed/openspec/changes/add-rich-block-tables-stage-2/evidence/final-9-failed-bdd1-children/bdd-RBT25-77ac24d908fb.json",
+      "sha256": "acadcd0cb4539ba5f56d5594f8ac9e7682d99e13e8df0bd9936929f7e0dd6457"
+    },
+    "openspec/changes/add-rich-block-tables-stage-2/evidence/final-9-failed-bdd1-children/bdd-RBT25-77ac24d908fb.json.stdout.txt": {
+      "snapshot": "openspec/changes/add-rich-block-tables-stage-2/evidence/pre-bdd-harness-reviewed/openspec/changes/add-rich-block-tables-stage-2/evidence/final-9-failed-bdd1-children/bdd-RBT25-77ac24d908fb.json.stdout.txt",
+      "sha256": "6a424430fec6ef4ff2cc66da62af11c3b941b385677dbac74722141cbff44804"
+    },
+    "openspec/changes/add-rich-block-tables-stage-2/evidence/final-9-failed-bdd1-children/bdd-RBT26-c8a63e3b18f7.json": {
+      "snapshot": "openspec/changes/add-rich-block-tables-stage-2/evidence/pre-bdd-harness-reviewed/openspec/changes/add-rich-block-tables-stage-2/evidence/final-9-failed-bdd1-children/bdd-RBT26-c8a63e3b18f7.json",
+      "sha256": "4b6721fb4702f0b6f6b78b69c2efe263f4457f86157fd0945f6ac1ed98b60d79"
+    },
+    "openspec/changes/add-rich-block-tables-stage-2/evidence/final-9-failed-bdd1-children/bdd-RBT26-c8a63e3b18f7.json.stdout.txt": {
+      "snapshot": "openspec/changes/add-rich-block-tables-stage-2/evidence/pre-bdd-harness-reviewed/openspec/changes/add-rich-block-tables-stage-2/evidence/final-9-failed-bdd1-children/bdd-RBT26-c8a63e3b18f7.json.stdout.txt",
+      "sha256": "371af2eee95ffad1d3dcc1f1f2d077203c28fad7ee78437a1cc793f7784bcd7a"
+    },
+    "openspec/changes/add-rich-block-tables-stage-2/evidence/final-9-failed-bdd1-children/bdd-RBT27-bd867e548bcf.json": {
+      "snapshot": "openspec/changes/add-rich-block-tables-stage-2/evidence/pre-bdd-harness-reviewed/openspec/changes/add-rich-block-tables-stage-2/evidence/final-9-failed-bdd1-children/bdd-RBT27-bd867e548bcf.json",
+      "sha256": "ed2bb198b4587674e472d842beba2bdcff4677bc0e81e2693fb8f8b9b1d38c9b"
+    },
+    "openspec/changes/add-rich-block-tables-stage-2/evidence/final-9-failed-bdd1-children/bdd-RBT27-bd867e548bcf.json.stdout.txt": {
+      "snapshot": "openspec/changes/add-rich-block-tables-stage-2/evidence/pre-bdd-harness-reviewed/openspec/changes/add-rich-block-tables-stage-2/evidence/final-9-failed-bdd1-children/bdd-RBT27-bd867e548bcf.json.stdout.txt",
+      "sha256": "126f68db619ad6dde28fb955a5c03d124b2210b96b10aef2a4311e680f9c8f17"
+    },
+    "openspec/changes/add-rich-block-tables-stage-2/evidence/final-9-failed-bdd1-children/bdd-RBT28-21d6bca4cf98.json": {
+      "snapshot": "openspec/changes/add-rich-block-tables-stage-2/evidence/pre-bdd-harness-reviewed/openspec/changes/add-rich-block-tables-stage-2/evidence/final-9-failed-bdd1-children/bdd-RBT28-21d6bca4cf98.json",
+      "sha256": "7153222fe02d03d96c7acef177dc9fc07230cf02f6ba692e0b5d0a9ed3970ca3"
+    },
+    "openspec/changes/add-rich-block-tables-stage-2/evidence/final-9-failed-bdd1-children/bdd-RBT28-21d6bca4cf98.json.stdout.txt": {
+      "snapshot": "openspec/changes/add-rich-block-tables-stage-2/evidence/pre-bdd-harness-reviewed/openspec/changes/add-rich-block-tables-stage-2/evidence/final-9-failed-bdd1-children/bdd-RBT28-21d6bca4cf98.json.stdout.txt",
+      "sha256": "500bb67e429ec038cd1b7566231478ed61245990f5c551f9d40a849d3d54f817"
+    },
+    "openspec/changes/add-rich-block-tables-stage-2/evidence/final-9-failed-bdd1-children/bdd-RBT29-0ec332455859.json": {
+      "snapshot": "openspec/changes/add-rich-block-tables-stage-2/evidence/pre-bdd-harness-reviewed/openspec/changes/add-rich-block-tables-stage-2/evidence/final-9-failed-bdd1-children/bdd-RBT29-0ec332455859.json",
+      "sha256": "5f5ea192e749347daad2a998e96a84299cb4f22feaf97007b8fcc2ecfbcafdcc"
+    },
+    "openspec/changes/add-rich-block-tables-stage-2/evidence/final-9-failed-bdd1-children/bdd-RBT29-0ec332455859.json.stdout.txt": {
+      "snapshot": "openspec/changes/add-rich-block-tables-stage-2/evidence/pre-bdd-harness-reviewed/openspec/changes/add-rich-block-tables-stage-2/evidence/final-9-failed-bdd1-children/bdd-RBT29-0ec332455859.json.stdout.txt",
+      "sha256": "ba02f40c726e4dd8b7ccfa0db4b181878ab76eb295bc88067d161eff87e1d2b0"
+    },
+    "openspec/changes/add-rich-block-tables-stage-2/evidence/final-9-failed-bdd1-children/bdd-RBT30-4db1e9437dc0.json": {
+      "snapshot": "openspec/changes/add-rich-block-tables-stage-2/evidence/pre-bdd-harness-reviewed/openspec/changes/add-rich-block-tables-stage-2/evidence/final-9-failed-bdd1-children/bdd-RBT30-4db1e9437dc0.json",
+      "sha256": "53c87cdd64b0a08586c0f78f6b9a4731785cbda07a7caf7ba4d6fd1b21428ea3"
+    },
+    "openspec/changes/add-rich-block-tables-stage-2/evidence/final-9-failed-bdd1-children/bdd-RBT30-4db1e9437dc0.json.stdout.txt": {
+      "snapshot": "openspec/changes/add-rich-block-tables-stage-2/evidence/pre-bdd-harness-reviewed/openspec/changes/add-rich-block-tables-stage-2/evidence/final-9-failed-bdd1-children/bdd-RBT30-4db1e9437dc0.json.stdout.txt",
+      "sha256": "ba78a92cf4d830e7940e6480a81f71735835db3e861f6061e94b07455ea4e5eb"
+    },
+    "openspec/changes/add-rich-block-tables-stage-2/evidence/final-9-failed-bdd1-children/bdd-RBT31-40631fbbdcbe.json": {
+      "snapshot": "openspec/changes/add-rich-block-tables-stage-2/evidence/pre-bdd-harness-reviewed/openspec/changes/add-rich-block-tables-stage-2/evidence/final-9-failed-bdd1-children/bdd-RBT31-40631fbbdcbe.json",
+      "sha256": "278f2318badd797edbd587cef8f524b39de4e81c78a55abca53f34b7b15f2ac2"
+    },
+    "openspec/changes/add-rich-block-tables-stage-2/evidence/final-9-failed-bdd1-children/bdd-RBT31-40631fbbdcbe.json.stdout.txt": {
+      "snapshot": "openspec/changes/add-rich-block-tables-stage-2/evidence/pre-bdd-harness-reviewed/openspec/changes/add-rich-block-tables-stage-2/evidence/final-9-failed-bdd1-children/bdd-RBT31-40631fbbdcbe.json.stdout.txt",
+      "sha256": "7a5e20aa10498045528c2c1caab7723de3a852868cb572bf128d1bc502d9492f"
+    },
+    "openspec/changes/add-rich-block-tables-stage-2/evidence/final-9-failed-bdd1-children/bdd-settlement-regression-096a0fbc2bd2.json": {
+      "snapshot": "openspec/changes/add-rich-block-tables-stage-2/evidence/pre-bdd-harness-reviewed/openspec/changes/add-rich-block-tables-stage-2/evidence/final-9-failed-bdd1-children/bdd-settlement-regression-096a0fbc2bd2.json",
+      "sha256": "c12d08e95f6c76867a4eb477fcfea95a11e5ee68f1ee4e0567222e038e5d5779"
+    },
+    "openspec/changes/add-rich-block-tables-stage-2/evidence/final-9-failed-bdd1-children/bdd-settlement-regression-096a0fbc2bd2.json.stdout.txt": {
+      "snapshot": "openspec/changes/add-rich-block-tables-stage-2/evidence/pre-bdd-harness-reviewed/openspec/changes/add-rich-block-tables-stage-2/evidence/final-9-failed-bdd1-children/bdd-settlement-regression-096a0fbc2bd2.json.stdout.txt",
+      "sha256": "8cca67e9e2c6ccc73f4f87b06e8c320d3f97ec8c329c05a573e9ec3f0c9a25ef"
+    },
+    "openspec/changes/add-rich-block-tables-stage-2/evidence/final-9-failed-bdd1-children/bdd-settlement-regression-1eaf0ce84a79.json": {
+      "snapshot": "openspec/changes/add-rich-block-tables-stage-2/evidence/pre-bdd-harness-reviewed/openspec/changes/add-rich-block-tables-stage-2/evidence/final-9-failed-bdd1-children/bdd-settlement-regression-1eaf0ce84a79.json",
+      "sha256": "10a31f366a18d16c310d20659a17373d97361c5c8d161f1f39cac201f3bd789b"
+    },
+    "openspec/changes/add-rich-block-tables-stage-2/evidence/final-9-failed-bdd1-children/bdd-settlement-regression-1eaf0ce84a79.json.stdout.txt": {
+      "snapshot": "openspec/changes/add-rich-block-tables-stage-2/evidence/pre-bdd-harness-reviewed/openspec/changes/add-rich-block-tables-stage-2/evidence/final-9-failed-bdd1-children/bdd-settlement-regression-1eaf0ce84a79.json.stdout.txt",
+      "sha256": "328938ad009f7a36a53544a4b126e4737edf2aeda6ac20a11eba3d3118a34757"
+    },
+    "openspec/changes/add-rich-block-tables-stage-2/evidence/final-9-failed-bdd1-children/bdd-settlement-regression-242007267b7f.json": {
+      "snapshot": "openspec/changes/add-rich-block-tables-stage-2/evidence/pre-bdd-harness-reviewed/openspec/changes/add-rich-block-tables-stage-2/evidence/final-9-failed-bdd1-children/bdd-settlement-regression-242007267b7f.json",
+      "sha256": "ef7d439d5eaf53cadac63898249d62f2baad791ceb704b6572240dfc206facd4"
+    },
+    "openspec/changes/add-rich-block-tables-stage-2/evidence/final-9-failed-bdd1-children/bdd-settlement-regression-242007267b7f.json.stdout.txt": {
+      "snapshot": "openspec/changes/add-rich-block-tables-stage-2/evidence/pre-bdd-harness-reviewed/openspec/changes/add-rich-block-tables-stage-2/evidence/final-9-failed-bdd1-children/bdd-settlement-regression-242007267b7f.json.stdout.txt",
+      "sha256": "04ad0c43b458d83578991a7867a6e70ffd393d93109427fc6c5a3861247e35fb"
+    },
+    "openspec/changes/add-rich-block-tables-stage-2/evidence/final-9-failed-bdd1-children/bdd-settlement-regression-26313f46529b.json": {
+      "snapshot": "openspec/changes/add-rich-block-tables-stage-2/evidence/pre-bdd-harness-reviewed/openspec/changes/add-rich-block-tables-stage-2/evidence/final-9-failed-bdd1-children/bdd-settlement-regression-26313f46529b.json",
+      "sha256": "156707bc9cf640d70b0e05c37b3f517f85dcc75b81f912c8ba798ae3cf48f19c"
+    },
+    "openspec/changes/add-rich-block-tables-stage-2/evidence/final-9-failed-bdd1-children/bdd-settlement-regression-26313f46529b.json.stdout.txt": {
+      "snapshot": "openspec/changes/add-rich-block-tables-stage-2/evidence/pre-bdd-harness-reviewed/openspec/changes/add-rich-block-tables-stage-2/evidence/final-9-failed-bdd1-children/bdd-settlement-regression-26313f46529b.json.stdout.txt",
+      "sha256": "f906c30f27967ba689c457675486ba2fd158255beac566e47d91c5cb9f365659"
+    },
+    "openspec/changes/add-rich-block-tables-stage-2/evidence/final-9-failed-bdd1-children/bdd-settlement-regression-2db45ba6378f.json": {
+      "snapshot": "openspec/changes/add-rich-block-tables-stage-2/evidence/pre-bdd-harness-reviewed/openspec/changes/add-rich-block-tables-stage-2/evidence/final-9-failed-bdd1-children/bdd-settlement-regression-2db45ba6378f.json",
+      "sha256": "e1343beaf8eed36ce10926f3878a11953617219ad5ab1a635e5a71cb34c01cf0"
+    },
+    "openspec/changes/add-rich-block-tables-stage-2/evidence/final-9-failed-bdd1-children/bdd-settlement-regression-2db45ba6378f.json.stdout.txt": {
+      "snapshot": "openspec/changes/add-rich-block-tables-stage-2/evidence/pre-bdd-harness-reviewed/openspec/changes/add-rich-block-tables-stage-2/evidence/final-9-failed-bdd1-children/bdd-settlement-regression-2db45ba6378f.json.stdout.txt",
+      "sha256": "b5addebe7974d268b8eae1f31744db82f97c7bc8b9910864b2ffd825f9a516f0"
+    },
+    "openspec/changes/add-rich-block-tables-stage-2/evidence/final-9-failed-bdd1-children/bdd-settlement-regression-65f7f8b192b6.json": {
+      "snapshot": "openspec/changes/add-rich-block-tables-stage-2/evidence/pre-bdd-harness-reviewed/openspec/changes/add-rich-block-tables-stage-2/evidence/final-9-failed-bdd1-children/bdd-settlement-regression-65f7f8b192b6.json",
+      "sha256": "900ede04e52f348d1ab491f3c43ec0b4d0a9c5a50a92cd8d5cfede4ffc2e8c12"
+    },
+    "openspec/changes/add-rich-block-tables-stage-2/evidence/final-9-failed-bdd1-children/bdd-settlement-regression-65f7f8b192b6.json.stdout.txt": {
+      "snapshot": "openspec/changes/add-rich-block-tables-stage-2/evidence/pre-bdd-harness-reviewed/openspec/changes/add-rich-block-tables-stage-2/evidence/final-9-failed-bdd1-children/bdd-settlement-regression-65f7f8b192b6.json.stdout.txt",
+      "sha256": "05ef99b90b7cb508f4aca3e158e32ad6b75111c00178e8e908d97c9ee512b3f6"
+    },
+    "openspec/changes/add-rich-block-tables-stage-2/evidence/final-9-failed-bdd1-children/bdd-settlement-regression-78d2c3ec1aaf.json": {
+      "snapshot": "openspec/changes/add-rich-block-tables-stage-2/evidence/pre-bdd-harness-reviewed/openspec/changes/add-rich-block-tables-stage-2/evidence/final-9-failed-bdd1-children/bdd-settlement-regression-78d2c3ec1aaf.json",
+      "sha256": "1e0a4c0c1558b493ae50d72bc311b2c949f4b3a398aed8f174b92d2c62dc983b"
+    },
+    "openspec/changes/add-rich-block-tables-stage-2/evidence/final-9-failed-bdd1-children/bdd-settlement-regression-78d2c3ec1aaf.json.stdout.txt": {
+      "snapshot": "openspec/changes/add-rich-block-tables-stage-2/evidence/pre-bdd-harness-reviewed/openspec/changes/add-rich-block-tables-stage-2/evidence/final-9-failed-bdd1-children/bdd-settlement-regression-78d2c3ec1aaf.json.stdout.txt",
+      "sha256": "ff581ae1283931138c8a238b4a0b6eb4305aefdc3b318a5244f81df1af50a98a"
+    },
+    "openspec/changes/add-rich-block-tables-stage-2/evidence/final-9-failed-bdd1-children/bdd-settlement-regression-87f0c0171c64.json": {
+      "snapshot": "openspec/changes/add-rich-block-tables-stage-2/evidence/pre-bdd-harness-reviewed/openspec/changes/add-rich-block-tables-stage-2/evidence/final-9-failed-bdd1-children/bdd-settlement-regression-87f0c0171c64.json",
+      "sha256": "673dbefefb08b826f66da243dcedb9af144a25d50eeb94f4d66fe4b90f9d0b0d"
+    },
+    "openspec/changes/add-rich-block-tables-stage-2/evidence/final-9-failed-bdd1-children/bdd-settlement-regression-87f0c0171c64.json.stdout.txt": {
+      "snapshot": "openspec/changes/add-rich-block-tables-stage-2/evidence/pre-bdd-harness-reviewed/openspec/changes/add-rich-block-tables-stage-2/evidence/final-9-failed-bdd1-children/bdd-settlement-regression-87f0c0171c64.json.stdout.txt",
+      "sha256": "c46b266155eafbe6099d2228b0cf23cd92dc24959dff6f5176e780b97488c3a9"
+    },
+    "openspec/changes/add-rich-block-tables-stage-2/evidence/final-9-failed-bdd1-children/bdd-settlement-regression-8809e5d6fc80.json": {
+      "snapshot": "openspec/changes/add-rich-block-tables-stage-2/evidence/pre-bdd-harness-reviewed/openspec/changes/add-rich-block-tables-stage-2/evidence/final-9-failed-bdd1-children/bdd-settlement-regression-8809e5d6fc80.json",
+      "sha256": "f8d5ace68e1e6e94b05eb20800631af9176ba63dc5d9abab2c29e33b143e70ff"
+    },
+    "openspec/changes/add-rich-block-tables-stage-2/evidence/final-9-failed-bdd1-children/bdd-settlement-regression-8809e5d6fc80.json.stdout.txt": {
+      "snapshot": "openspec/changes/add-rich-block-tables-stage-2/evidence/pre-bdd-harness-reviewed/openspec/changes/add-rich-block-tables-stage-2/evidence/final-9-failed-bdd1-children/bdd-settlement-regression-8809e5d6fc80.json.stdout.txt",
+      "sha256": "8287a6301ab8f7c3d4e507b8abab52df77b3d266c791fb625e0ac6aaa415f573"
+    },
+    "openspec/changes/add-rich-block-tables-stage-2/evidence/final-9-failed-bdd1-children/bdd-settlement-regression-9daf50c9c443.json": {
+      "snapshot": "openspec/changes/add-rich-block-tables-stage-2/evidence/pre-bdd-harness-reviewed/openspec/changes/add-rich-block-tables-stage-2/evidence/final-9-failed-bdd1-children/bdd-settlement-regression-9daf50c9c443.json",
+      "sha256": "4b75e900eeeceb925ece42bb3e6a1d41086552e0cfaad8caa8398bf484379cff"
+    },
+    "openspec/changes/add-rich-block-tables-stage-2/evidence/final-9-failed-bdd1-children/bdd-settlement-regression-9daf50c9c443.json.stdout.txt": {
+      "snapshot": "openspec/changes/add-rich-block-tables-stage-2/evidence/pre-bdd-harness-reviewed/openspec/changes/add-rich-block-tables-stage-2/evidence/final-9-failed-bdd1-children/bdd-settlement-regression-9daf50c9c443.json.stdout.txt",
+      "sha256": "8211ac5c8dbe5896dd3c0ccf6439a258ba49c23713e70e8ea016763094666c5a"
+    },
+    "openspec/changes/add-rich-block-tables-stage-2/evidence/final-9-failed-bdd1-children/bdd-settlement-regression-a990852597b4.json": {
+      "snapshot": "openspec/changes/add-rich-block-tables-stage-2/evidence/pre-bdd-harness-reviewed/openspec/changes/add-rich-block-tables-stage-2/evidence/final-9-failed-bdd1-children/bdd-settlement-regression-a990852597b4.json",
+      "sha256": "177a262c6b75fd359f3ece29ebe29ae7e806b5948844546828e829efcd8e6091"
+    },
+    "openspec/changes/add-rich-block-tables-stage-2/evidence/final-9-failed-bdd1-children/bdd-settlement-regression-a990852597b4.json.stdout.txt": {
+      "snapshot": "openspec/changes/add-rich-block-tables-stage-2/evidence/pre-bdd-harness-reviewed/openspec/changes/add-rich-block-tables-stage-2/evidence/final-9-failed-bdd1-children/bdd-settlement-regression-a990852597b4.json.stdout.txt",
+      "sha256": "ba41dc3555fbfb79b51e5e160bfb60f4f1d02d0057ef74195ee057f293db7e89"
+    },
+    "openspec/changes/add-rich-block-tables-stage-2/evidence/final-9-failed-bdd1-children/bdd-settlement-regression-f615e913c765.json": {
+      "snapshot": "openspec/changes/add-rich-block-tables-stage-2/evidence/pre-bdd-harness-reviewed/openspec/changes/add-rich-block-tables-stage-2/evidence/final-9-failed-bdd1-children/bdd-settlement-regression-f615e913c765.json",
+      "sha256": "3e82b4724a4adc3762ed9d840da619b0bb1eb18490413290f1baff3507a936e8"
+    },
+    "openspec/changes/add-rich-block-tables-stage-2/evidence/final-9-failed-bdd1-children/bdd-settlement-regression-f615e913c765.json.stdout.txt": {
+      "snapshot": "openspec/changes/add-rich-block-tables-stage-2/evidence/pre-bdd-harness-reviewed/openspec/changes/add-rich-block-tables-stage-2/evidence/final-9-failed-bdd1-children/bdd-settlement-regression-f615e913c765.json.stdout.txt",
+      "sha256": "75e33652bec4112d9cd7c64fc0ae260094cad42a4e760a9c778c4c82f1a35440"
+    },
+    "openspec/changes/add-rich-block-tables-stage-2/evidence/RBT02-cold-start-diagnostic-artifacts/rich-block-tables-RBT02-un-7f13e-e-the-document-and-revision/trace.zip": {
+      "snapshot": "openspec/changes/add-rich-block-tables-stage-2/evidence/pre-bdd-harness-reviewed/openspec/changes/add-rich-block-tables-stage-2/evidence/RBT02-cold-start-diagnostic-artifacts/rich-block-tables-RBT02-un-7f13e-e-the-document-and-revision/trace.zip",
+      "sha256": "58cbd69f458f62b751a877a784d1bf72dbd19d842f7bc992562bd8df354b916b"
+    },
+    "openspec/changes/add-rich-block-tables-stage-2/evidence/RBT02-cold-start-diagnostic-artifacts/rich-block-tables-RBT02-un-7f13e-e-the-document-and-revision-repeat1/trace.zip": {
+      "snapshot": "openspec/changes/add-rich-block-tables-stage-2/evidence/pre-bdd-harness-reviewed/openspec/changes/add-rich-block-tables-stage-2/evidence/RBT02-cold-start-diagnostic-artifacts/rich-block-tables-RBT02-un-7f13e-e-the-document-and-revision-repeat1/trace.zip",
+      "sha256": "deb771eb154801d34bfd986737007cebdf16fa6285c932eb402ef3421c44381b"
+    },
+    "openspec/changes/add-rich-block-tables-stage-2/evidence/RBT02-cold-start-diagnostic-artifacts/rich-block-tables-RBT02-un-7f13e-e-the-document-and-revision-repeat10/trace.zip": {
+      "snapshot": "openspec/changes/add-rich-block-tables-stage-2/evidence/pre-bdd-harness-reviewed/openspec/changes/add-rich-block-tables-stage-2/evidence/RBT02-cold-start-diagnostic-artifacts/rich-block-tables-RBT02-un-7f13e-e-the-document-and-revision-repeat10/trace.zip",
+      "sha256": "6ce375dc40cd99549c2145639371c65504fa228a9fb79e1efa25f42f9b012822"
+    },
+    "openspec/changes/add-rich-block-tables-stage-2/evidence/RBT02-cold-start-diagnostic-artifacts/rich-block-tables-RBT02-un-7f13e-e-the-document-and-revision-repeat11/trace.zip": {
+      "snapshot": "openspec/changes/add-rich-block-tables-stage-2/evidence/pre-bdd-harness-reviewed/openspec/changes/add-rich-block-tables-stage-2/evidence/RBT02-cold-start-diagnostic-artifacts/rich-block-tables-RBT02-un-7f13e-e-the-document-and-revision-repeat11/trace.zip",
+      "sha256": "935f279a0e3f4731cac1d5e9ca07905ad9acfa352721c9fa8cb1d111c188ba17"
+    },
+    "openspec/changes/add-rich-block-tables-stage-2/evidence/RBT02-cold-start-diagnostic-artifacts/rich-block-tables-RBT02-un-7f13e-e-the-document-and-revision-repeat12/trace.zip": {
+      "snapshot": "openspec/changes/add-rich-block-tables-stage-2/evidence/pre-bdd-harness-reviewed/openspec/changes/add-rich-block-tables-stage-2/evidence/RBT02-cold-start-diagnostic-artifacts/rich-block-tables-RBT02-un-7f13e-e-the-document-and-revision-repeat12/trace.zip",
+      "sha256": "d5d8d6335a79263500f5b0888c1af6d203c1cd0549c1a35bef6b03a0ba0c4bb8"
+    },
+    "openspec/changes/add-rich-block-tables-stage-2/evidence/RBT02-cold-start-diagnostic-artifacts/rich-block-tables-RBT02-un-7f13e-e-the-document-and-revision-repeat13/trace.zip": {
+      "snapshot": "openspec/changes/add-rich-block-tables-stage-2/evidence/pre-bdd-harness-reviewed/openspec/changes/add-rich-block-tables-stage-2/evidence/RBT02-cold-start-diagnostic-artifacts/rich-block-tables-RBT02-un-7f13e-e-the-document-and-revision-repeat13/trace.zip",
+      "sha256": "70b446ac7eebf0c4dadc933c1f1e17450d470c221595132c4df90b7405f45b34"
+    },
+    "openspec/changes/add-rich-block-tables-stage-2/evidence/RBT02-cold-start-diagnostic-artifacts/rich-block-tables-RBT02-un-7f13e-e-the-document-and-revision-repeat14/trace.zip": {
+      "snapshot": "openspec/changes/add-rich-block-tables-stage-2/evidence/pre-bdd-harness-reviewed/openspec/changes/add-rich-block-tables-stage-2/evidence/RBT02-cold-start-diagnostic-artifacts/rich-block-tables-RBT02-un-7f13e-e-the-document-and-revision-repeat14/trace.zip",
+      "sha256": "30762a653c4c33b70171284cc2965e8b728afb8cc87828a7379805a884bacbc2"
+    },
+    "openspec/changes/add-rich-block-tables-stage-2/evidence/RBT02-cold-start-diagnostic-artifacts/rich-block-tables-RBT02-un-7f13e-e-the-document-and-revision-repeat15/trace.zip": {
+      "snapshot": "openspec/changes/add-rich-block-tables-stage-2/evidence/pre-bdd-harness-reviewed/openspec/changes/add-rich-block-tables-stage-2/evidence/RBT02-cold-start-diagnostic-artifacts/rich-block-tables-RBT02-un-7f13e-e-the-document-and-revision-repeat15/trace.zip",
+      "sha256": "a5cb3a949d93349a7e822d3d36f83b12625acfa52cdeddc8d4975942518b8ae4"
+    },
+    "openspec/changes/add-rich-block-tables-stage-2/evidence/RBT02-cold-start-diagnostic-artifacts/rich-block-tables-RBT02-un-7f13e-e-the-document-and-revision-repeat16/trace.zip": {
+      "snapshot": "openspec/changes/add-rich-block-tables-stage-2/evidence/pre-bdd-harness-reviewed/openspec/changes/add-rich-block-tables-stage-2/evidence/RBT02-cold-start-diagnostic-artifacts/rich-block-tables-RBT02-un-7f13e-e-the-document-and-revision-repeat16/trace.zip",
+      "sha256": "252ab78ec88c9677c2476104f3602703ec5588b0e350ddb735338adace72f50e"
+    },
+    "openspec/changes/add-rich-block-tables-stage-2/evidence/RBT02-cold-start-diagnostic-artifacts/rich-block-tables-RBT02-un-7f13e-e-the-document-and-revision-repeat17/trace.zip": {
+      "snapshot": "openspec/changes/add-rich-block-tables-stage-2/evidence/pre-bdd-harness-reviewed/openspec/changes/add-rich-block-tables-stage-2/evidence/RBT02-cold-start-diagnostic-artifacts/rich-block-tables-RBT02-un-7f13e-e-the-document-and-revision-repeat17/trace.zip",
+      "sha256": "534993239662749c5fa2684b1e7947b0d9a7f9f388c3599915ad08db3969ccc5"
+    },
+    "openspec/changes/add-rich-block-tables-stage-2/evidence/RBT02-cold-start-diagnostic-artifacts/rich-block-tables-RBT02-un-7f13e-e-the-document-and-revision-repeat18/trace.zip": {
+      "snapshot": "openspec/changes/add-rich-block-tables-stage-2/evidence/pre-bdd-harness-reviewed/openspec/changes/add-rich-block-tables-stage-2/evidence/RBT02-cold-start-diagnostic-artifacts/rich-block-tables-RBT02-un-7f13e-e-the-document-and-revision-repeat18/trace.zip",
+      "sha256": "34eb3feb00b031e3ddf6a647bbbf2f949cdce82ff6b93ebef28d4b6266b4c852"
+    },
+    "openspec/changes/add-rich-block-tables-stage-2/evidence/RBT02-cold-start-diagnostic-artifacts/rich-block-tables-RBT02-un-7f13e-e-the-document-and-revision-repeat19/trace.zip": {
+      "snapshot": "openspec/changes/add-rich-block-tables-stage-2/evidence/pre-bdd-harness-reviewed/openspec/changes/add-rich-block-tables-stage-2/evidence/RBT02-cold-start-diagnostic-artifacts/rich-block-tables-RBT02-un-7f13e-e-the-document-and-revision-repeat19/trace.zip",
+      "sha256": "07ed0f11290d96dcf495a4942585bd5b328e2bc89b40a3524c62b98388d3ff03"
+    },
+    "openspec/changes/add-rich-block-tables-stage-2/evidence/RBT02-cold-start-diagnostic-artifacts/rich-block-tables-RBT02-un-7f13e-e-the-document-and-revision-repeat2/trace.zip": {
+      "snapshot": "openspec/changes/add-rich-block-tables-stage-2/evidence/pre-bdd-harness-reviewed/openspec/changes/add-rich-block-tables-stage-2/evidence/RBT02-cold-start-diagnostic-artifacts/rich-block-tables-RBT02-un-7f13e-e-the-document-and-revision-repeat2/trace.zip",
+      "sha256": "ff167399d10d8e31306467ad80a55e23d8bd877752b73d7dcd3b9afa8b73e3f8"
+    },
+    "openspec/changes/add-rich-block-tables-stage-2/evidence/RBT02-cold-start-diagnostic-artifacts/rich-block-tables-RBT02-un-7f13e-e-the-document-and-revision-repeat3/trace.zip": {
+      "snapshot": "openspec/changes/add-rich-block-tables-stage-2/evidence/pre-bdd-harness-reviewed/openspec/changes/add-rich-block-tables-stage-2/evidence/RBT02-cold-start-diagnostic-artifacts/rich-block-tables-RBT02-un-7f13e-e-the-document-and-revision-repeat3/trace.zip",
+      "sha256": "83be1246a9953d9ab55dba23c9366f8ca2cf6e1cd1c16f8d1e0e4fa4dd954d40"
+    },
+    "openspec/changes/add-rich-block-tables-stage-2/evidence/RBT02-cold-start-diagnostic-artifacts/rich-block-tables-RBT02-un-7f13e-e-the-document-and-revision-repeat4/trace.zip": {
+      "snapshot": "openspec/changes/add-rich-block-tables-stage-2/evidence/pre-bdd-harness-reviewed/openspec/changes/add-rich-block-tables-stage-2/evidence/RBT02-cold-start-diagnostic-artifacts/rich-block-tables-RBT02-un-7f13e-e-the-document-and-revision-repeat4/trace.zip",
+      "sha256": "851bb4f077c0dc2b4114b48bba7e86c5dee9ba3a5c815e21923dfffdd6e40610"
+    },
+    "openspec/changes/add-rich-block-tables-stage-2/evidence/RBT02-cold-start-diagnostic-artifacts/rich-block-tables-RBT02-un-7f13e-e-the-document-and-revision-repeat5/trace.zip": {
+      "snapshot": "openspec/changes/add-rich-block-tables-stage-2/evidence/pre-bdd-harness-reviewed/openspec/changes/add-rich-block-tables-stage-2/evidence/RBT02-cold-start-diagnostic-artifacts/rich-block-tables-RBT02-un-7f13e-e-the-document-and-revision-repeat5/trace.zip",
+      "sha256": "afc6a75370dce57beb22ba3082a9b25b5fa293c600c9178bc9eba80ba0ea52f8"
+    },
+    "openspec/changes/add-rich-block-tables-stage-2/evidence/RBT02-cold-start-diagnostic-artifacts/rich-block-tables-RBT02-un-7f13e-e-the-document-and-revision-repeat6/trace.zip": {
+      "snapshot": "openspec/changes/add-rich-block-tables-stage-2/evidence/pre-bdd-harness-reviewed/openspec/changes/add-rich-block-tables-stage-2/evidence/RBT02-cold-start-diagnostic-artifacts/rich-block-tables-RBT02-un-7f13e-e-the-document-and-revision-repeat6/trace.zip",
+      "sha256": "fc85b7293b4d13e9740ed961b63e4ae10376767c8c1adfb140ee26f6ce0584e4"
+    },
+    "openspec/changes/add-rich-block-tables-stage-2/evidence/RBT02-cold-start-diagnostic-artifacts/rich-block-tables-RBT02-un-7f13e-e-the-document-and-revision-repeat7/trace.zip": {
+      "snapshot": "openspec/changes/add-rich-block-tables-stage-2/evidence/pre-bdd-harness-reviewed/openspec/changes/add-rich-block-tables-stage-2/evidence/RBT02-cold-start-diagnostic-artifacts/rich-block-tables-RBT02-un-7f13e-e-the-document-and-revision-repeat7/trace.zip",
+      "sha256": "61ab56eaf4e595dce59845661ee018b39e981afd7c27118a55c06534a494da7b"
+    },
+    "openspec/changes/add-rich-block-tables-stage-2/evidence/RBT02-cold-start-diagnostic-artifacts/rich-block-tables-RBT02-un-7f13e-e-the-document-and-revision-repeat8/trace.zip": {
+      "snapshot": "openspec/changes/add-rich-block-tables-stage-2/evidence/pre-bdd-harness-reviewed/openspec/changes/add-rich-block-tables-stage-2/evidence/RBT02-cold-start-diagnostic-artifacts/rich-block-tables-RBT02-un-7f13e-e-the-document-and-revision-repeat8/trace.zip",
+      "sha256": "4afe310de04a9efbcc79a4c45e203218118a81408e9922dfb6024c4e5979430a"
+    },
+    "openspec/changes/add-rich-block-tables-stage-2/evidence/RBT02-cold-start-diagnostic-artifacts/rich-block-tables-RBT02-un-7f13e-e-the-document-and-revision-repeat9/trace.zip": {
+      "snapshot": "openspec/changes/add-rich-block-tables-stage-2/evidence/pre-bdd-harness-reviewed/openspec/changes/add-rich-block-tables-stage-2/evidence/RBT02-cold-start-diagnostic-artifacts/rich-block-tables-RBT02-un-7f13e-e-the-document-and-revision-repeat9/trace.zip",
+      "sha256": "0134059a315e068cd63221e0e2a6c00cfc96348ce6c8d0ff04b2f71541cce83f"
+    }
+  }
+}

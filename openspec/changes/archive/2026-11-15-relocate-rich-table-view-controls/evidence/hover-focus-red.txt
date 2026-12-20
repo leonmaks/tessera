@@ -1,0 +1,83 @@
+(!) Your Vite config uses features that are unsupported by `configLoader: 'native'`, which is planned to become the default in a future major version of Vite:
+  - import "./scripts/editor-host" without a file extension (../../vite.config.ts:3:28). Add the file extension
+Set `VITE_CONFIG_NATIVE_IGNORE_WARNING=true` to suppress this warning.
+
+Running 2 tests using 1 worker
+
+(node:2652) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+(Use `node --trace-warnings ...` to show where the warning was created)
+  x  1 tests\e2e\rich-table-view-overlay.spec.ts:1:68 › TVP02 keyboard focus keeps the trigger visible after the hover grace expires (7.9s)
+(node:31796) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+(Use `node --trace-warnings ...` to show where the warning was created)
+  x  2 tests\e2e\rich-table-view-overlay.spec.ts:1:68 › TVP09 retargeted pointerout cannot hide a trigger while the pointer remains over the table (7.7s)
+Testing stopped early after 2 maximum allowed failures.
+
+
+  1) tests\e2e\rich-table-view-overlay.spec.ts:1:68 › TVP02 keyboard focus keeps the trigger visible after the hover grace expires 
+
+    Error: expect(locator).toBeVisible() failed
+
+    Locator: locator('[data-table-owner-block="d124e0ad-4ef8-4903-9217-4daf3dd48a69"]').getByRole('button', { name: 'Вид таблицы 1', exact: true })
+    Expected: visible
+    Timeout: 5000ms
+    Error: element(s) not found
+
+    Call log:
+      - Expect "toBeVisible" locator('[data-table-owner-block="d124e0ad-4ef8-4903-9217-4daf3dd48a69"]').getByRole('button', { name: 'Вид таблицы 1', exact: true }) with timeout 5000ms
+      - waiting for locator('[data-table-owner-block="d124e0ad-4ef8-4903-9217-4daf3dd48a69"]').getByRole('button', { name: 'Вид таблицы 1', exact: true })
+
+
+      94 | test('TVP10 Escape dismisses the native select popup before the owned form',async({page})=>{const s=await seed(page,3),before=await s.driver.snapshot();await s.trigger.click();await s.panel.locator('nav button').nth(1).click();await s.panel.locator('fieldset select').nth(1).click();await page.keyboard.press('Escape');await expect(s.panel).toBeVisible();await page.keyboard.press('Escape');await expect(s.panel).toHaveCount(0);expect(await s.driver.snapshot()).toEqual(before);});
+      95 |
+    > 96 | test('TVP02 keyboard focus keeps the trigger visible after the hover grace expires',async({page})=>{const s=await seed(page,3);await s.editor.locator(':scope > p').first().click();await s.table.hover();await expect(s.trigger).toBeVisible();await s.trigger.focus();await page.mouse.move(0,0);await page.waitForTimeout(250);/* Cross the intentional200ms hover grace. */await expect(s.trigger).toBeVisible();await expect(s.trigger).toBeFocused();await s.trigger.press('Enter');await expect(s.panel).toBeVisible();});
+         |                                                                                                                                                                                                                                                                                                                                                                                                        ^
+      97 |
+      98 | test('TVP09 retargeted pointerout cannot hide a trigger while the pointer remains over the table',async({page})=>{const s=await seed(page,3);await s.editor.locator(':scope > p').first().click();await s.table.hover();await expect(s.trigger).toBeVisible();await s.table.evaluate(el=>el.dispatchEvent(new PointerEvent('pointerout',{bubbles:true,relatedTarget:null})));await page.waitForTimeout(250);/* A removed hover target can leave pointerout without another pointerover. */await expect(s.trigger).toBeVisible();await s.trigger.click();await expect(s.panel).toBeVisible();});
+      99 |
+        at E:\dev\codex\tessera_2\tests\e2e\rich-table-view-overlay.spec.ts:96:392
+
+    Error Context: openspec\changes\relocate-rich-table-view-controls\evidence\hover-focus-red-artifacts\rich-table-view-overlay-TV-b66e1-ter-the-hover-grace-expires\error-context.md
+
+    attachment #2: trace (application/zip) ─────────────────────────────────────────────────────────
+    openspec\changes\relocate-rich-table-view-controls\evidence\hover-focus-red-artifacts\rich-table-view-overlay-TV-b66e1-ter-the-hover-grace-expires\trace.zip
+    Usage:
+
+        npx playwright show-trace openspec\changes\relocate-rich-table-view-controls\evidence\hover-focus-red-artifacts\rich-table-view-overlay-TV-b66e1-ter-the-hover-grace-expires\trace.zip
+
+    ────────────────────────────────────────────────────────────────────────────────────────────────
+
+  2) tests\e2e\rich-table-view-overlay.spec.ts:1:68 › TVP09 retargeted pointerout cannot hide a trigger while the pointer remains over the table 
+
+    Error: expect(locator).toBeVisible() failed
+
+    Locator: locator('[data-table-owner-block="02205ab6-ad92-4ee5-8d51-2652509036d2"]').getByRole('button', { name: 'Вид таблицы 1', exact: true })
+    Expected: visible
+    Timeout: 5000ms
+    Error: element(s) not found
+
+    Call log:
+      - Expect "toBeVisible" locator('[data-table-owner-block="02205ab6-ad92-4ee5-8d51-2652509036d2"]').getByRole('button', { name: 'Вид таблицы 1', exact: true }) with timeout 5000ms
+      - waiting for locator('[data-table-owner-block="02205ab6-ad92-4ee5-8d51-2652509036d2"]').getByRole('button', { name: 'Вид таблицы 1', exact: true })
+
+
+      96 | test('TVP02 keyboard focus keeps the trigger visible after the hover grace expires',async({page})=>{const s=await seed(page,3);await s.editor.locator(':scope > p').first().click();await s.table.hover();await expect(s.trigger).toBeVisible();await s.trigger.focus();await page.mouse.move(0,0);await page.waitForTimeout(250);/* Cross the intentional200ms hover grace. */await expect(s.trigger).toBeVisible();await expect(s.trigger).toBeFocused();await s.trigger.press('Enter');await expect(s.panel).toBeVisible();});
+      97 |
+    > 98 | test('TVP09 retargeted pointerout cannot hide a trigger while the pointer remains over the table',async({page})=>{const s=await seed(page,3);await s.editor.locator(':scope > p').first().click();await s.table.hover();await expect(s.trigger).toBeVisible();await s.table.evaluate(el=>el.dispatchEvent(new PointerEvent('pointerout',{bubbles:true,relatedTarget:null})));await page.waitForTimeout(250);/* A removed hover target can leave pointerout without another pointerover. */await expect(s.trigger).toBeVisible();await s.trigger.click();await expect(s.panel).toBeVisible();});
+         |                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                   ^
+      99 |
+        at E:\dev\codex\tessera_2\tests\e2e\rich-table-view-overlay.spec.ts:98:499
+
+    Error Context: openspec\changes\relocate-rich-table-view-controls\evidence\hover-focus-red-artifacts\rich-table-view-overlay-TV-648fd-nter-remains-over-the-table\error-context.md
+
+    attachment #2: trace (application/zip) ─────────────────────────────────────────────────────────
+    openspec\changes\relocate-rich-table-view-controls\evidence\hover-focus-red-artifacts\rich-table-view-overlay-TV-648fd-nter-remains-over-the-table\trace.zip
+    Usage:
+
+        npx playwright show-trace openspec\changes\relocate-rich-table-view-controls\evidence\hover-focus-red-artifacts\rich-table-view-overlay-TV-648fd-nter-remains-over-the-table\trace.zip
+
+    ────────────────────────────────────────────────────────────────────────────────────────────────
+
+  2 failed
+    tests\e2e\rich-table-view-overlay.spec.ts:1:68 › TVP02 keyboard focus keeps the trigger visible after the hover grace expires 
+    tests\e2e\rich-table-view-overlay.spec.ts:1:68 › TVP09 retargeted pointerout cannot hide a trigger while the pointer remains over the table 
+  1 error was not a part of any test, see above for details

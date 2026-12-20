@@ -1,0 +1,285 @@
+(!) Your Vite config uses features that are unsupported by `configLoader: 'native'`, which is planned to become the default in a future major version of Vite:
+  - import "./scripts/editor-host" without a file extension (../../vite.config.ts:3:28). Add the file extension
+Set `VITE_CONFIG_NATIVE_IGNORE_WARNING=true` to suppress this warning.
+{
+  "config": {
+    "argv": [
+      "E:\\Program Files\\nodejs\\node.exe",
+      "E:\\dev\\codex\\tessera_2\\node_modules\\@playwright\\test\\cli.js",
+      "test",
+      "tests/e2e/rich-block-tables.spec.ts",
+      "--grep",
+      "RBT13|RBT15|RBT16",
+      "--retries=0",
+      "--reporter=json"
+    ],
+    "configFile": "E:\\dev\\codex\\tessera_2\\playwright.config.ts",
+    "rootDir": "E:/dev/codex/tessera_2/tests/e2e",
+    "failOnFlakyTests": false,
+    "forbidOnly": false,
+    "fullyParallel": false,
+    "globalSetup": "E:\\dev\\codex\\tessera_2\\tests\\e2e\\global-setup.ts",
+    "globalTeardown": null,
+    "globalTimeout": 0,
+    "grep": {},
+    "grepInvert": null,
+    "maxFailures": 0,
+    "metadata": {
+      "actualWorkers": 1
+    },
+    "preserveOutput": "always",
+    "projects": [
+      {
+        "outputDir": "E:/dev/codex/tessera_2/test-results",
+        "repeatEach": 1,
+        "retries": 0,
+        "metadata": {
+          "actualWorkers": 1
+        },
+        "id": "",
+        "name": "",
+        "testDir": "E:/dev/codex/tessera_2/tests/e2e",
+        "testIgnore": [],
+        "testMatch": [
+          "**/*.@(spec|test).?(c|m)[jt]s?(x)"
+        ],
+        "timeout": 30000
+      }
+    ],
+    "quiet": false,
+    "reporter": [
+      [
+        "json"
+      ]
+    ],
+    "reportSlowTests": {
+      "max": 5,
+      "threshold": 300000
+    },
+    "shard": null,
+    "tags": [],
+    "updateSnapshots": "missing",
+    "updateSourceMethod": "patch",
+    "version": "1.63.0",
+    "workers": 1,
+    "webServer": null
+  },
+  "suites": [
+    {
+      "title": "rich-block-tables.spec.ts",
+      "file": "rich-block-tables.spec.ts",
+      "column": 0,
+      "line": 0,
+      "specs": [
+        {
+          "title": "RBT13 clipboard TSV grows a table and retains trailing empty cells and rows",
+          "ok": false,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 30000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "",
+              "projectName": "",
+              "results": [
+                {
+                  "workerIndex": 0,
+                  "parallelIndex": 0,
+                  "status": "failed",
+                  "duration": 7625,
+                  "error": {
+                    "message": "Error: \u001b[2mexpect(\u001b[22m\u001b[31mlocator\u001b[39m\u001b[2m).\u001b[22mtoHaveCount\u001b[2m(\u001b[22m\u001b[32mexpected\u001b[39m\u001b[2m)\u001b[22m failed\n\nLocator:  locator('[data-testid=block-row][data-uuid=\"00d18132-8a85-46f5-b1fd-6699d3e33bfe\"]').locator('[contenteditable=true].rich-block').locator('tr')\nExpected: \u001b[32m2\u001b[39m\nReceived: \u001b[31m1\u001b[39m\nTimeout:  5000ms\n\nCall log:\n\u001b[2m  - Expect \"toHaveCount\" locator('[data-testid=block-row][data-uuid=\"00d18132-8a85-46f5-b1fd-6699d3e33bfe\"]').locator('[contenteditable=true].rich-block').locator('tr') with timeout 5000ms\u001b[22m\n\u001b[2m  - waiting for locator('[data-testid=block-row][data-uuid=\"00d18132-8a85-46f5-b1fd-6699d3e33bfe\"]').locator('[contenteditable=true].rich-block').locator('tr')\u001b[22m\n\u001b[2m    14 × locator resolved to 1 element\u001b[22m\n\u001b[2m       - unexpected value \"1\"\u001b[22m\n",
+                    "stack": "Error: \u001b[2mexpect(\u001b[22m\u001b[31mlocator\u001b[39m\u001b[2m).\u001b[22mtoHaveCount\u001b[2m(\u001b[22m\u001b[32mexpected\u001b[39m\u001b[2m)\u001b[22m failed\n\nLocator:  locator('[data-testid=block-row][data-uuid=\"00d18132-8a85-46f5-b1fd-6699d3e33bfe\"]').locator('[contenteditable=true].rich-block').locator('tr')\nExpected: \u001b[32m2\u001b[39m\nReceived: \u001b[31m1\u001b[39m\nTimeout:  5000ms\n\nCall log:\n\u001b[2m  - Expect \"toHaveCount\" locator('[data-testid=block-row][data-uuid=\"00d18132-8a85-46f5-b1fd-6699d3e33bfe\"]').locator('[contenteditable=true].rich-block').locator('tr') with timeout 5000ms\u001b[22m\n\u001b[2m  - waiting for locator('[data-testid=block-row][data-uuid=\"00d18132-8a85-46f5-b1fd-6699d3e33bfe\"]').locator('[contenteditable=true].rich-block').locator('tr')\u001b[22m\n\u001b[2m    14 × locator resolved to 1 element\u001b[22m\n\u001b[2m       - unexpected value \"1\"\u001b[22m\n\n    at E:\\dev\\codex\\tessera_2\\tests\\e2e\\rich-block-tables.spec.ts:50:37",
+                    "location": {
+                      "file": "E:\\dev\\codex\\tessera_2\\tests\\e2e\\rich-block-tables.spec.ts",
+                      "column": 37,
+                      "line": 50
+                    },
+                    "snippet": "  48 |  const{d,id,editor}=await seed(page,documentOf([paragraph('Intro'),table(1,1),paragraph('Tail')]));\n  49 |  await editor.locator('td p').first().click();await paste(editor,'A\\tB\\t\\r\\n\\t\\t\\r\\n');\n> 50 |  await expect(editor.locator('tr')).toHaveCount(2);await expect(editor.locator('tr').first().locator('td')).toHaveCount(3);\n     |                                     ^\n  51 |  await page.keyboard.press('Control+Enter');\n  52 |  await expect.poll(async()=>JSON.stringify((await d.snapshot()).blocks.find(b=>b.uuid===id)?.document)).toContain('\"text\":\"B\"');\n  53 |  const saved=(await d.snapshot()).blocks.find(b=>b.uuid===id)?.document as {content:{type:string;content?:{content:unknown[]}[]}[]};"
+                  },
+                  "errors": [
+                    {
+                      "location": {
+                        "file": "E:\\dev\\codex\\tessera_2\\tests\\e2e\\rich-block-tables.spec.ts",
+                        "column": 37,
+                        "line": 50
+                      },
+                      "message": "Error: \u001b[2mexpect(\u001b[22m\u001b[31mlocator\u001b[39m\u001b[2m).\u001b[22mtoHaveCount\u001b[2m(\u001b[22m\u001b[32mexpected\u001b[39m\u001b[2m)\u001b[22m failed\n\nLocator:  locator('[data-testid=block-row][data-uuid=\"00d18132-8a85-46f5-b1fd-6699d3e33bfe\"]').locator('[contenteditable=true].rich-block').locator('tr')\nExpected: \u001b[32m2\u001b[39m\nReceived: \u001b[31m1\u001b[39m\nTimeout:  5000ms\n\nCall log:\n\u001b[2m  - Expect \"toHaveCount\" locator('[data-testid=block-row][data-uuid=\"00d18132-8a85-46f5-b1fd-6699d3e33bfe\"]').locator('[contenteditable=true].rich-block').locator('tr') with timeout 5000ms\u001b[22m\n\u001b[2m  - waiting for locator('[data-testid=block-row][data-uuid=\"00d18132-8a85-46f5-b1fd-6699d3e33bfe\"]').locator('[contenteditable=true].rich-block').locator('tr')\u001b[22m\n\u001b[2m    14 × locator resolved to 1 element\u001b[22m\n\u001b[2m       - unexpected value \"1\"\u001b[22m\n\n\n  48 |  const{d,id,editor}=await seed(page,documentOf([paragraph('Intro'),table(1,1),paragraph('Tail')]));\n  49 |  await editor.locator('td p').first().click();await paste(editor,'A\\tB\\t\\r\\n\\t\\t\\r\\n');\n> 50 |  await expect(editor.locator('tr')).toHaveCount(2);await expect(editor.locator('tr').first().locator('td')).toHaveCount(3);\n     |                                     ^\n  51 |  await page.keyboard.press('Control+Enter');\n  52 |  await expect.poll(async()=>JSON.stringify((await d.snapshot()).blocks.find(b=>b.uuid===id)?.document)).toContain('\"text\":\"B\"');\n  53 |  const saved=(await d.snapshot()).blocks.find(b=>b.uuid===id)?.document as {content:{type:string;content?:{content:unknown[]}[]}[]};\n    at E:\\dev\\codex\\tessera_2\\tests\\e2e\\rich-block-tables.spec.ts:50:37"
+                    }
+                  ],
+                  "stdout": [],
+                  "stderr": [],
+                  "retry": 0,
+                  "startTime": "2026-11-12T18:55:02.395Z",
+                  "annotations": [],
+                  "attachments": [
+                    {
+                      "name": "error-context",
+                      "contentType": "text/markdown",
+                      "path": "E:\\dev\\codex\\tessera_2\\test-results\\rich-block-tables-RBT13-cl-3082c-ailing-empty-cells-and-rows\\error-context.md"
+                    },
+                    {
+                      "name": "trace",
+                      "contentType": "application/zip",
+                      "path": "E:\\dev\\codex\\tessera_2\\test-results\\rich-block-tables-RBT13-cl-3082c-ailing-empty-cells-and-rows\\trace.zip"
+                    }
+                  ],
+                  "errorLocation": {
+                    "file": "E:\\dev\\codex\\tessera_2\\tests\\e2e\\rich-block-tables.spec.ts",
+                    "column": 37,
+                    "line": 50
+                  }
+                }
+              ],
+              "status": "unexpected"
+            }
+          ],
+          "id": "5c073e01528666e61326-cce697761099dffa3b97",
+          "file": "rich-block-tables.spec.ts",
+          "line": 1,
+          "column": 55
+        },
+        {
+          "title": "RBT15 clipboard ragged TSV is rejected before any document or graph change",
+          "ok": false,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 30000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "",
+              "projectName": "",
+              "results": [
+                {
+                  "workerIndex": 1,
+                  "parallelIndex": 0,
+                  "status": "failed",
+                  "duration": 7300,
+                  "error": {
+                    "message": "Error: \u001b[2mexpect(\u001b[22m\u001b[31mlocator\u001b[39m\u001b[2m).\u001b[22mtoContainText\u001b[2m(\u001b[22m\u001b[32mexpected\u001b[39m\u001b[2m)\u001b[22m failed\n\nLocator: locator('[data-testid=block-row][data-uuid=\"80bb8eb7-ff5d-4f91-8680-b19658250b7b\"]').getByRole('alert')\nExpected substring: \u001b[32m\"прямоуголь\"\u001b[39m\nTimeout: 5000ms\nError: element(s) not found\n\nCall log:\n\u001b[2m  - Expect \"toContainText\" locator('[data-testid=block-row][data-uuid=\"80bb8eb7-ff5d-4f91-8680-b19658250b7b\"]').getByRole('alert') with timeout 5000ms\u001b[22m\n\u001b[2m  - waiting for locator('[data-testid=block-row][data-uuid=\"80bb8eb7-ff5d-4f91-8680-b19658250b7b\"]').getByRole('alert')\u001b[22m\n",
+                    "stack": "Error: \u001b[2mexpect(\u001b[22m\u001b[31mlocator\u001b[39m\u001b[2m).\u001b[22mtoContainText\u001b[2m(\u001b[22m\u001b[32mexpected\u001b[39m\u001b[2m)\u001b[22m failed\n\nLocator: locator('[data-testid=block-row][data-uuid=\"80bb8eb7-ff5d-4f91-8680-b19658250b7b\"]').getByRole('alert')\nExpected substring: \u001b[32m\"прямоуголь\"\u001b[39m\nTimeout: 5000ms\nError: element(s) not found\n\nCall log:\n\u001b[2m  - Expect \"toContainText\" locator('[data-testid=block-row][data-uuid=\"80bb8eb7-ff5d-4f91-8680-b19658250b7b\"]').getByRole('alert') with timeout 5000ms\u001b[22m\n\u001b[2m  - waiting for locator('[data-testid=block-row][data-uuid=\"80bb8eb7-ff5d-4f91-8680-b19658250b7b\"]').getByRole('alert')\u001b[22m\n\n    at E:\\dev\\codex\\tessera_2\\tests\\e2e\\rich-block-tables.spec.ts:60:70",
+                    "location": {
+                      "file": "E:\\dev\\codex\\tessera_2\\tests\\e2e\\rich-block-tables.spec.ts",
+                      "column": 70,
+                      "line": 60
+                    },
+                    "snippet": "  58 |  const{d,id,host,editor}=await seed(page,documentOf([paragraph('Intro'),table(),paragraph('Tail')]));\n  59 |  await editor.locator('td p').first().click();const before=(await d.snapshot()).blocks.find(b=>b.uuid===id)?.document;\n> 60 |  await paste(editor,'A\\tB\\nC');await expect(host.getByRole('alert')).toContainText('прямоуголь');\n     |                                                                      ^\n  61 |  expect((await d.snapshot()).blocks.find(b=>b.uuid===id)?.document).toEqual(before);\n  62 |  await expect(editor.locator('td').first()).toHaveText('R0C0');\n  63 | });"
+                  },
+                  "errors": [
+                    {
+                      "location": {
+                        "file": "E:\\dev\\codex\\tessera_2\\tests\\e2e\\rich-block-tables.spec.ts",
+                        "column": 70,
+                        "line": 60
+                      },
+                      "message": "Error: \u001b[2mexpect(\u001b[22m\u001b[31mlocator\u001b[39m\u001b[2m).\u001b[22mtoContainText\u001b[2m(\u001b[22m\u001b[32mexpected\u001b[39m\u001b[2m)\u001b[22m failed\n\nLocator: locator('[data-testid=block-row][data-uuid=\"80bb8eb7-ff5d-4f91-8680-b19658250b7b\"]').getByRole('alert')\nExpected substring: \u001b[32m\"прямоуголь\"\u001b[39m\nTimeout: 5000ms\nError: element(s) not found\n\nCall log:\n\u001b[2m  - Expect \"toContainText\" locator('[data-testid=block-row][data-uuid=\"80bb8eb7-ff5d-4f91-8680-b19658250b7b\"]').getByRole('alert') with timeout 5000ms\u001b[22m\n\u001b[2m  - waiting for locator('[data-testid=block-row][data-uuid=\"80bb8eb7-ff5d-4f91-8680-b19658250b7b\"]').getByRole('alert')\u001b[22m\n\n\n  58 |  const{d,id,host,editor}=await seed(page,documentOf([paragraph('Intro'),table(),paragraph('Tail')]));\n  59 |  await editor.locator('td p').first().click();const before=(await d.snapshot()).blocks.find(b=>b.uuid===id)?.document;\n> 60 |  await paste(editor,'A\\tB\\nC');await expect(host.getByRole('alert')).toContainText('прямоуголь');\n     |                                                                      ^\n  61 |  expect((await d.snapshot()).blocks.find(b=>b.uuid===id)?.document).toEqual(before);\n  62 |  await expect(editor.locator('td').first()).toHaveText('R0C0');\n  63 | });\n    at E:\\dev\\codex\\tessera_2\\tests\\e2e\\rich-block-tables.spec.ts:60:70"
+                    }
+                  ],
+                  "stdout": [],
+                  "stderr": [],
+                  "retry": 0,
+                  "startTime": "2026-11-12T18:55:11.481Z",
+                  "annotations": [],
+                  "attachments": [
+                    {
+                      "name": "error-context",
+                      "contentType": "text/markdown",
+                      "path": "E:\\dev\\codex\\tessera_2\\test-results\\rich-block-tables-RBT15-cl-c7a4b-ny-document-or-graph-change\\error-context.md"
+                    },
+                    {
+                      "name": "trace",
+                      "contentType": "application/zip",
+                      "path": "E:\\dev\\codex\\tessera_2\\test-results\\rich-block-tables-RBT15-cl-c7a4b-ny-document-or-graph-change\\trace.zip"
+                    }
+                  ],
+                  "errorLocation": {
+                    "file": "E:\\dev\\codex\\tessera_2\\tests\\e2e\\rich-block-tables.spec.ts",
+                    "column": 70,
+                    "line": 60
+                  }
+                }
+              ],
+              "status": "unexpected"
+            }
+          ],
+          "id": "5c073e01528666e61326-fdbe204e2191ca969fb3",
+          "file": "rich-block-tables.spec.ts",
+          "line": 1,
+          "column": 55
+        },
+        {
+          "title": "RBT16 clears a selected cell range without deleting table dimensions",
+          "ok": false,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 30000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "",
+              "projectName": "",
+              "results": [
+                {
+                  "workerIndex": 2,
+                  "parallelIndex": 0,
+                  "status": "timedOut",
+                  "duration": 30126,
+                  "error": {
+                    "message": "\u001b[31mTest timeout of 30000ms exceeded.\u001b[39m",
+                    "stack": "\u001b[31mTest timeout of 30000ms exceeded.\u001b[39m"
+                  },
+                  "errors": [
+                    {
+                      "message": "\u001b[31mTest timeout of 30000ms exceeded.\u001b[39m"
+                    },
+                    {
+                      "location": {
+                        "file": "E:\\dev\\codex\\tessera_2\\tests\\e2e\\rich-block-tables.spec.ts",
+                        "column": 69,
+                        "line": 70
+                      },
+                      "message": "Error: locator.click: Test timeout of 30000ms exceeded.\nCall log:\n\u001b[2m  - waiting for locator('[data-testid=block-row][data-uuid=\"e6d93721-0ba9-422e-8610-ae4038b40a12\"]').getByRole('button', { name: 'Очистить ячейки', exact: true })\u001b[22m\n\n\n  68 |  await host.getByRole('button',{name:'Выделить ячейку',exact:true}).click();\n  69 |  await page.keyboard.press('Shift+ArrowRight');await page.keyboard.press('Shift+ArrowDown');\n> 70 |  await host.getByRole('button',{name:'Очистить ячейки',exact:true}).click();\n     |                                                                     ^\n  71 |  await expect(editor.locator('tr')).toHaveCount(2);await expect(editor.locator('td')).toHaveCount(4);\n  72 |  await expect(editor.locator('td')).toHaveText(['','','','']);\n  73 | });\n    at E:\\dev\\codex\\tessera_2\\tests\\e2e\\rich-block-tables.spec.ts:70:69"
+                    }
+                  ],
+                  "stdout": [],
+                  "stderr": [],
+                  "retry": 0,
+                  "startTime": "2026-11-12T18:55:20.157Z",
+                  "annotations": [],
+                  "attachments": [
+                    {
+                      "name": "error-context",
+                      "contentType": "text/markdown",
+                      "path": "E:\\dev\\codex\\tessera_2\\test-results\\rich-block-tables-RBT16-cl-f1b8d-t-deleting-table-dimensions\\error-context.md"
+                    },
+                    {
+                      "name": "trace",
+                      "contentType": "application/zip",
+                      "path": "E:\\dev\\codex\\tessera_2\\test-results\\rich-block-tables-RBT16-cl-f1b8d-t-deleting-table-dimensions\\trace.zip"
+                    }
+                  ]
+                }
+              ],
+              "status": "unexpected"
+            }
+          ],
+          "id": "5c073e01528666e61326-5ddab697a9c7bd98e25c",
+          "file": "rich-block-tables.spec.ts",
+          "line": 1,
+          "column": 55
+        }
+      ]
+    }
+  ],
+  "errors": [],
+  "stats": {
+    "startTime": "2026-11-12T18:55:00.489Z",
+    "duration": 50425.744,
+    "expected": 0,
+    "skipped": 0,
+    "unexpected": 3,
+    "flaky": 0
+  }
+}

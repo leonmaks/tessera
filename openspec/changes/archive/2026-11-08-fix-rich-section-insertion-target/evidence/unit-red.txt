@@ -1,0 +1,53 @@
+
+ RUN  v5.0.4 E:/dev/codex/tessera_2
+
+ ❯ packages/editor-ui/src/rich-section-extension.test.ts (14 tests | 2 failed) 749ms
+   × RES20-02 splits a top-level heading at the exact caret without changing its attributes or marks 19ms
+   × RES20-01 moves a backwards range across sibling rows, including an intervening empty row 4ms
+
+⎯⎯⎯⎯⎯⎯⎯ Failed Tests 2 ⎯⎯⎯⎯⎯⎯⎯
+
+ FAIL  packages/editor-ui/src/rich-section-extension.test.ts > RES20-02 splits a top-level heading at the exact caret without changing its attributes or marks
+AssertionError: expected 3 to be 4 // Object.is equality
+
+- Expected
++ Received
+
+- 4
++ 3
+
+ ❯ packages/editor-ui/src/rich-section-extension.test.ts:42:33
+     40|  const original=current.doc.firstChild!;
+     41|  expect(insertRichSection(current,tr=>{current=current.apply(tr);})).t…
+     42|  expect(current.doc.childCount).toBe(4);
+       |                                 ^
+     43|  expect(current.doc.child(0).eq(original.cut(0,5))).toBe(true);
+     44|  expect(current.doc.child(1).type.name).toBe('details');
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/2]⎯
+
+ FAIL  packages/editor-ui/src/rich-section-extension.test.ts > RES20-01 moves a backwards range across sibling rows, including an intervening empty row
+AssertionError: expected false to be true // Object.is equality
+
+- Expected
++ Received
+
+- true
++ false
+
+ ❯ packages/editor-ui/src/rich-section-extension.test.ts:56:70
+     54|  const range=TextSelection.create(original,first.nodeSize+original.chi…
+     55|  current=current.apply(current.tr.setSelection(range));
+     56|  expect(insertRichSection(current,tr=>{current=current.apply(tr);})).t…
+       |                                                                      ^
+     57|  const section=current.doc.child(1),body=section.child(1);
+     58|  expect(current.doc.child(0).eq(first.cut(0,2))).toBe(true);
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[2/2]⎯
+
+
+ Test Files  1 failed | 1 passed (2)
+      Tests  2 failed | 25 passed (27)
+   Start at  23:50:12
+   Duration  2.28s (import 48%, tests 42%, transform 9%, worker 1%)
+

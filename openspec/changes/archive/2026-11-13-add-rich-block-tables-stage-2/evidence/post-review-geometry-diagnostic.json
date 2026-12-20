@@ -1,0 +1,173 @@
+$ node --require ./scripts/windows-user-info-shim.cjs ./node_modules/@playwright/test/cli.js test tests/e2e/rich-block-table-views.spec.ts --grep 'RTS226 hidden resized' --retries=0 --reporter=json --output=.tmp/stage2-geometry-diagnostic
+(!) Your Vite config uses features that are unsupported by `configLoader: 'native'`, which is planned to become the default in a future major version of Vite:
+  - import "./scripts/editor-host" without a file extension (../../vite.config.ts:3:28). Add the file extension
+Set `VITE_CONFIG_NATIVE_IGNORE_WARNING=true` to suppress this warning.
+{
+  "config": {
+    "argv": [
+      "E:\\Program Files\\nodejs\\node.exe",
+      "E:\\dev\\codex\\tessera_2\\node_modules\\@playwright\\test\\cli.js",
+      "test",
+      "tests/e2e/rich-block-table-views.spec.ts",
+      "--grep",
+      "RTS226 hidden resized",
+      "--retries=0",
+      "--reporter=json",
+      "--output=.tmp/stage2-geometry-diagnostic"
+    ],
+    "configFile": "E:\\dev\\codex\\tessera_2\\playwright.config.ts",
+    "rootDir": "E:/dev/codex/tessera_2/tests/e2e",
+    "failOnFlakyTests": false,
+    "forbidOnly": false,
+    "fullyParallel": false,
+    "globalSetup": "E:\\dev\\codex\\tessera_2\\tests\\e2e\\global-setup.ts",
+    "globalTeardown": null,
+    "globalTimeout": 0,
+    "grep": {},
+    "grepInvert": null,
+    "maxFailures": 0,
+    "metadata": {
+      "actualWorkers": 1
+    },
+    "preserveOutput": "always",
+    "projects": [
+      {
+        "outputDir": "E:/dev/codex/tessera_2/.tmp/stage2-geometry-diagnostic",
+        "repeatEach": 1,
+        "retries": 0,
+        "metadata": {
+          "actualWorkers": 1
+        },
+        "id": "",
+        "name": "",
+        "testDir": "E:/dev/codex/tessera_2/tests/e2e",
+        "testIgnore": [],
+        "testMatch": [
+          "**/*.@(spec|test).?(c|m)[jt]s?(x)"
+        ],
+        "timeout": 30000
+      }
+    ],
+    "quiet": false,
+    "reporter": [
+      [
+        "json"
+      ]
+    ],
+    "reportSlowTests": {
+      "max": 5,
+      "threshold": 300000
+    },
+    "shard": null,
+    "tags": [],
+    "updateSnapshots": "missing",
+    "updateSourceMethod": "patch",
+    "version": "1.63.0",
+    "workers": 1,
+    "webServer": null
+  },
+  "suites": [
+    {
+      "title": "rich-block-table-views.spec.ts",
+      "file": "rich-block-table-views.spec.ts",
+      "column": 0,
+      "line": 0,
+      "specs": [
+        {
+          "title": "RTS226 hidden resized pinned reader/editor geometry and keyboard focus at supported viewport and zoom",
+          "ok": false,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 120000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "",
+              "projectName": "",
+              "results": [
+                {
+                  "workerIndex": 0,
+                  "parallelIndex": 0,
+                  "status": "failed",
+                  "duration": 10063,
+                  "error": {
+                    "message": "Error: \u001b[2mexpect(\u001b[22m\u001b[31mreceived\u001b[39m\u001b[2m).\u001b[22mtoMatchObject\u001b[2m(\u001b[22m\u001b[32mexpected\u001b[39m\u001b[2m)\u001b[22m\n\n\u001b[32m- Expected  - 1\u001b[39m\n\u001b[31m+ Received  + 1\u001b[39m\n\n\u001b[33m@@ -2,10 +2,10 @@\u001b[39m\n\u001b[2m    \"bottomClear\": true,\u001b[22m\n\u001b[2m    \"column\": 1,\u001b[22m\n\u001b[2m    \"hidden\": true,\u001b[22m\n\u001b[2m    \"leftClear\": true,\u001b[22m\n\u001b[2m    \"pinned\": true,\u001b[22m\n\u001b[32m-   \"rightClear\": true,\u001b[39m\n\u001b[31m+   \"rightClear\": false,\u001b[39m\n\u001b[2m    \"row\": 1,\u001b[22m\n\u001b[2m    \"tables\": 1,\u001b[22m\n\u001b[2m    \"topClear\": true,\u001b[22m\n\u001b[2m  }\u001b[22m\n\nCall Log:\n- Timeout 5000ms exceeded while waiting on the predicate",
+                    "stack": "Error: \u001b[2mexpect(\u001b[22m\u001b[31mreceived\u001b[39m\u001b[2m).\u001b[22mtoMatchObject\u001b[2m(\u001b[22m\u001b[32mexpected\u001b[39m\u001b[2m)\u001b[22m\n\n\u001b[32m- Expected  - 1\u001b[39m\n\u001b[31m+ Received  + 1\u001b[39m\n\n\u001b[33m@@ -2,10 +2,10 @@\u001b[39m\n\u001b[2m    \"bottomClear\": true,\u001b[22m\n\u001b[2m    \"column\": 1,\u001b[22m\n\u001b[2m    \"hidden\": true,\u001b[22m\n\u001b[2m    \"leftClear\": true,\u001b[22m\n\u001b[2m    \"pinned\": true,\u001b[22m\n\u001b[32m-   \"rightClear\": true,\u001b[39m\n\u001b[31m+   \"rightClear\": false,\u001b[39m\n\u001b[2m    \"row\": 1,\u001b[22m\n\u001b[2m    \"tables\": 1,\u001b[22m\n\u001b[2m    \"topClear\": true,\u001b[22m\n\u001b[2m  }\u001b[22m\n\nCall Log:\n- Timeout 5000ms exceeded while waiting on the predicate\n    at E:\\dev\\codex\\tessera_2\\tests\\e2e\\rich-block-table-views.spec.ts:56:821",
+                    "location": {
+                      "file": "E:\\dev\\codex\\tessera_2\\tests\\e2e\\rich-block-table-views.spec.ts",
+                      "column": 821,
+                      "line": 56
+                    },
+                    "snippet": "  54 |  const geometry=async(surface:Locator,focus=false)=>surface.evaluate((root,focus)=>{const table=root.querySelector('table')!,wrapper=table.closest<HTMLElement>('.tableWrapper')!,zoom=Number.parseFloat(getComputedStyle(document.documentElement).zoom)||1,corner=table.rows[0]!.cells[0]!,header=table.rows[0]!.cells[3]!.getBoundingClientRect(),body=table.rows[1]!.cells[3]!.getBoundingClientRect(),selection=window.getSelection(),range=selection?.rangeCount?selection.getRangeAt(0):undefined,cell=selection?.anchorNode?.parentElement?.closest<HTMLTableCellElement>('td,th'),caret=range?.getBoundingClientRect(),bounds=wrapper.getBoundingClientRect(),left=table.rows[cell?.parentElement instanceof HTMLTableRowElement?cell.parentElement.rowIndex:1]!.cells[0]!.getBoundingClientRect(),top=corner.getBoundingClientRect(),tolerance=2*zoom;return{zoom,wrapperWidthCss:bounds.width/zoom,leftWidthCss:left.width/zoom,scrollLeft:wrapper.scrollLeft,scrollTop:wrapper.scrollTop,caret:caret?{left:(caret.left-bounds.left)/zoom,right:(caret.right-bounds.left)/zoom,top:(caret.top-bounds.top)/zoom,bottom:(caret.bottom-bounds.top)/zoom,collapsed:range?.collapsed}:undefined,tables:root.querySelectorAll('table').length,pinned:getComputedStyle(corner).position==='sticky',hidden:getComputedStyle(table.rows[0]!.cells[2]!).display==='none',resizedWidth:table.rows[0]!.cells[1]!.getBoundingClientRect().width/zoom,alignment:Math.abs(header.left-body.left)/zoom,overflow:wrapper.scrollWidth>wrapper.clientWidth,cornerInside:Math.abs(top.left-bounds.left)<=tolerance&&Math.abs(top.top-bounds.top)<=tolerance,...(focus?{row:cell?.parentElement instanceof HTMLTableRowElement?cell.parentElement.rowIndex:-1,column:cell?.cellIndex,leftClear:!!caret&&caret.left>=left.right-tolerance,topClear:!!caret&&caret.top>=top.bottom-tolerance,rightClear:!!caret&&caret.right<=bounds.right+tolerance,bottomClear:!!caret&&caret.bottom<=bounds.bottom+tolerance}:{})};},focus);\n  55 |  for(const width of[360,1280])for(const zoom of[0.5,1,2]){\n> 56 |   await page.setViewportSize({width,height:900});await page.evaluate(z=>{document.documentElement.style.zoom=String(z);},zoom);if(await panel.locator('details').getAttribute('open')!==null)await panel.locator('summary').click();await editor.locator('.tableWrapper').scrollIntoViewIfNeeded();await expect.poll(async()=>(await geometry(editor)).pinned).toBe(true);await editor.locator('tr').nth(1).locator(':scope > *').first().locator('p').click();await editor.locator('.tableWrapper').evaluate(wrapper=>{wrapper.scrollLeft=80;wrapper.scrollTop=(wrapper.querySelectorAll('tr')[1] as HTMLTableRowElement).offsetTop;});await editor.press('Tab');await test.info().attach(`focus-${width}-${zoom}`,{body:JSON.stringify(await geometry(editor,true)),contentType:'application/json'});await expect.poll(()=>geometry(editor,true)).toMatchObject({tables:1,pinned:true,hidden:true,row:1,column:1,leftClear:true,topClear:true,rightClear:true,bottomClear:true});await editor.press('Tab');await expect.poll(()=>geometry(editor,true)).toMatchObject({row:1,column:3,leftClear:true,topClear:true,rightClear:true,bottomClear:true});const active=await geometry(editor);expect(active.alignment).toBeLessThanOrEqual(2);expect(Math.abs(active.resizedWidth-260)).toBeLessThanOrEqual(2);expect(active.overflow).toBe(true);await editor.press('Control+Enter');await awaitSaved(page);\n     |                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                     ^\n  57 |   const reader=host.locator('.rich-readonly');await reader.locator('.tableWrapper').scrollIntoViewIfNeeded();await expect.poll(async()=>(await geometry(reader)).pinned).toBe(true);await reader.locator('.tableWrapper').evaluate(wrapper=>{wrapper.scrollTop=180;wrapper.scrollLeft=120;});await expect.poll(()=>geometry(reader)).toMatchObject({tables:1,pinned:true,hidden:true,cornerInside:true,overflow:true});const read=await geometry(reader);expect(read.alignment).toBeLessThanOrEqual(2);expect(Math.abs(read.resizedWidth-260)).toBeLessThanOrEqual(2);expect(await d.snapshot()).toEqual(before);await host.locator('.rich-readonly > p').first().click();editor=host.locator('.rich-block[contenteditable=true]');await expect(editor).toBeVisible();\n  58 |  }\n  59 | });"
+                  },
+                  "errors": [
+                    {
+                      "location": {
+                        "file": "E:\\dev\\codex\\tessera_2\\tests\\e2e\\rich-block-table-views.spec.ts",
+                        "column": 821,
+                        "line": 56
+                      },
+                      "message": "Error: \u001b[2mexpect(\u001b[22m\u001b[31mreceived\u001b[39m\u001b[2m).\u001b[22mtoMatchObject\u001b[2m(\u001b[22m\u001b[32mexpected\u001b[39m\u001b[2m)\u001b[22m\n\n\u001b[32m- Expected  - 1\u001b[39m\n\u001b[31m+ Received  + 1\u001b[39m\n\n\u001b[33m@@ -2,10 +2,10 @@\u001b[39m\n\u001b[2m    \"bottomClear\": true,\u001b[22m\n\u001b[2m    \"column\": 1,\u001b[22m\n\u001b[2m    \"hidden\": true,\u001b[22m\n\u001b[2m    \"leftClear\": true,\u001b[22m\n\u001b[2m    \"pinned\": true,\u001b[22m\n\u001b[32m-   \"rightClear\": true,\u001b[39m\n\u001b[31m+   \"rightClear\": false,\u001b[39m\n\u001b[2m    \"row\": 1,\u001b[22m\n\u001b[2m    \"tables\": 1,\u001b[22m\n\u001b[2m    \"topClear\": true,\u001b[22m\n\u001b[2m  }\u001b[22m\n\nCall Log:\n- Timeout 5000ms exceeded while waiting on the predicate\n\n  54 |  const geometry=async(surface:Locator,focus=false)=>surface.evaluate((root,focus)=>{const table=root.querySelector('table')!,wrapper=table.closest<HTMLElement>('.tableWrapper')!,zoom=Number.parseFloat(getComputedStyle(document.documentElement).zoom)||1,corner=table.rows[0]!.cells[0]!,header=table.rows[0]!.cells[3]!.getBoundingClientRect(),body=table.rows[1]!.cells[3]!.getBoundingClientRect(),selection=window.getSelection(),range=selection?.rangeCount?selection.getRangeAt(0):undefined,cell=selection?.anchorNode?.parentElement?.closest<HTMLTableCellElement>('td,th'),caret=range?.getBoundingClientRect(),bounds=wrapper.getBoundingClientRect(),left=table.rows[cell?.parentElement instanceof HTMLTableRowElement?cell.parentElement.rowIndex:1]!.cells[0]!.getBoundingClientRect(),top=corner.getBoundingClientRect(),tolerance=2*zoom;return{zoom,wrapperWidthCss:bounds.width/zoom,leftWidthCss:left.width/zoom,scrollLeft:wrapper.scrollLeft,scrollTop:wrapper.scrollTop,caret:caret?{left:(caret.left-bounds.left)/zoom,right:(caret.right-bounds.left)/zoom,top:(caret.top-bounds.top)/zoom,bottom:(caret.bottom-bounds.top)/zoom,collapsed:range?.collapsed}:undefined,tables:root.querySelectorAll('table').length,pinned:getComputedStyle(corner).position==='sticky',hidden:getComputedStyle(table.rows[0]!.cells[2]!).display==='none',resizedWidth:table.rows[0]!.cells[1]!.getBoundingClientRect().width/zoom,alignment:Math.abs(header.left-body.left)/zoom,overflow:wrapper.scrollWidth>wrapper.clientWidth,cornerInside:Math.abs(top.left-bounds.left)<=tolerance&&Math.abs(top.top-bounds.top)<=tolerance,...(focus?{row:cell?.parentElement instanceof HTMLTableRowElement?cell.parentElement.rowIndex:-1,column:cell?.cellIndex,leftClear:!!caret&&caret.left>=left.right-tolerance,topClear:!!caret&&caret.top>=top.bottom-tolerance,rightClear:!!caret&&caret.right<=bounds.right+tolerance,bottomClear:!!caret&&caret.bottom<=bounds.bottom+tolerance}:{})};},focus);\n  55 |  for(const width of[360,1280])for(const zoom of[0.5,1,2]){\n> 56 |   await page.setViewportSize({width,height:900});await page.evaluate(z=>{document.documentElement.style.zoom=String(z);},zoom);if(await panel.locator('details').getAttribute('open')!==null)await panel.locator('summary').click();await editor.locator('.tableWrapper').scrollIntoViewIfNeeded();await expect.poll(async()=>(await geometry(editor)).pinned).toBe(true);await editor.locator('tr').nth(1).locator(':scope > *').first().locator('p').click();await editor.locator('.tableWrapper').evaluate(wrapper=>{wrapper.scrollLeft=80;wrapper.scrollTop=(wrapper.querySelectorAll('tr')[1] as HTMLTableRowElement).offsetTop;});await editor.press('Tab');await test.info().attach(`focus-${width}-${zoom}`,{body:JSON.stringify(await geometry(editor,true)),contentType:'application/json'});await expect.poll(()=>geometry(editor,true)).toMatchObject({tables:1,pinned:true,hidden:true,row:1,column:1,leftClear:true,topClear:true,rightClear:true,bottomClear:true});await editor.press('Tab');await expect.poll(()=>geometry(editor,true)).toMatchObject({row:1,column:3,leftClear:true,topClear:true,rightClear:true,bottomClear:true});const active=await geometry(editor);expect(active.alignment).toBeLessThanOrEqual(2);expect(Math.abs(active.resizedWidth-260)).toBeLessThanOrEqual(2);expect(active.overflow).toBe(true);await editor.press('Control+Enter');await awaitSaved(page);\n     |                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                     ^\n  57 |   const reader=host.locator('.rich-readonly');await reader.locator('.tableWrapper').scrollIntoViewIfNeeded();await expect.poll(async()=>(await geometry(reader)).pinned).toBe(true);await reader.locator('.tableWrapper').evaluate(wrapper=>{wrapper.scrollTop=180;wrapper.scrollLeft=120;});await expect.poll(()=>geometry(reader)).toMatchObject({tables:1,pinned:true,hidden:true,cornerInside:true,overflow:true});const read=await geometry(reader);expect(read.alignment).toBeLessThanOrEqual(2);expect(Math.abs(read.resizedWidth-260)).toBeLessThanOrEqual(2);expect(await d.snapshot()).toEqual(before);await host.locator('.rich-readonly > p').first().click();editor=host.locator('.rich-block[contenteditable=true]');await expect(editor).toBeVisible();\n  58 |  }\n  59 | });\n    at E:\\dev\\codex\\tessera_2\\tests\\e2e\\rich-block-table-views.spec.ts:56:821"
+                    }
+                  ],
+                  "stdout": [],
+                  "stderr": [],
+                  "retry": 0,
+                  "startTime": "2026-11-13T08:36:43.388Z",
+                  "annotations": [],
+                  "attachments": [
+                    {
+                      "name": "focus-360-0.5",
+                      "contentType": "application/json",
+                      "body": "eyJ6b29tIjowLjUsIndyYXBwZXJXaWR0aENzcyI6NTc5LCJsZWZ0V2lkdGhDc3MiOjYwLCJzY3JvbGxMZWZ0IjoxMCwic2Nyb2xsVG9wIjoxMCwiY2FyZXQiOnsibGVmdCI6NjEsInJpZ2h0Ijo2MSwidG9wIjo4Ny41LCJib3R0b20iOjEwNS41LCJjb2xsYXBzZWQiOnRydWV9LCJ0YWJsZXMiOjEsInBpbm5lZCI6dHJ1ZSwiaGlkZGVuIjp0cnVlLCJyZXNpemVkV2lkdGgiOjI2MCwiYWxpZ25tZW50IjowLCJvdmVyZmxvdyI6dHJ1ZSwiY29ybmVySW5zaWRlIjp0cnVlLCJyb3ciOjEsImNvbHVtbiI6MSwibGVmdENsZWFyIjp0cnVlLCJ0b3BDbGVhciI6dHJ1ZSwicmlnaHRDbGVhciI6dHJ1ZSwiYm90dG9tQ2xlYXIiOnRydWV9"
+                    },
+                    {
+                      "name": "focus-360-1",
+                      "contentType": "application/json",
+                      "body": "eyJ6b29tIjoxLCJ3cmFwcGVyV2lkdGhDc3MiOjIxOSwibGVmdFdpZHRoQ3NzIjo2MCwic2Nyb2xsTGVmdCI6OSwic2Nyb2xsVG9wIjo5LCJjYXJldCI6eyJsZWZ0Ijo2MSwicmlnaHQiOjYxLCJ0b3AiOjg3LjUsImJvdHRvbSI6MTA0LjUsImNvbGxhcHNlZCI6dHJ1ZX0sInRhYmxlcyI6MSwicGlubmVkIjp0cnVlLCJoaWRkZW4iOnRydWUsInJlc2l6ZWRXaWR0aCI6MjYwLCJhbGlnbm1lbnQiOjAsIm92ZXJmbG93Ijp0cnVlLCJjb3JuZXJJbnNpZGUiOnRydWUsInJvdyI6MSwiY29sdW1uIjoxLCJsZWZ0Q2xlYXIiOnRydWUsInRvcENsZWFyIjp0cnVlLCJyaWdodENsZWFyIjp0cnVlLCJib3R0b21DbGVhciI6dHJ1ZX0="
+                    },
+                    {
+                      "name": "focus-360-2",
+                      "contentType": "application/json",
+                      "body": "eyJ6b29tIjoyLCJ3cmFwcGVyV2lkdGhDc3MiOjM5LCJsZWZ0V2lkdGhDc3MiOjYwLCJzY3JvbGxMZWZ0Ijo5LCJzY3JvbGxUb3AiOjkuNSwiY2FyZXQiOnsibGVmdCI6NjEsInJpZ2h0Ijo2MSwidG9wIjo4Ny41LCJib3R0b20iOjEwNC41LCJjb2xsYXBzZWQiOnRydWV9LCJ0YWJsZXMiOjEsInBpbm5lZCI6dHJ1ZSwiaGlkZGVuIjp0cnVlLCJyZXNpemVkV2lkdGgiOjI2MCwiYWxpZ25tZW50IjowLCJvdmVyZmxvdyI6dHJ1ZSwiY29ybmVySW5zaWRlIjp0cnVlLCJyb3ciOjEsImNvbHVtbiI6MSwibGVmdENsZWFyIjp0cnVlLCJ0b3BDbGVhciI6dHJ1ZSwicmlnaHRDbGVhciI6ZmFsc2UsImJvdHRvbUNsZWFyIjp0cnVlfQ=="
+                    },
+                    {
+                      "name": "error-context",
+                      "contentType": "text/markdown",
+                      "path": "E:\\dev\\codex\\tessera_2\\.tmp\\stage2-geometry-diagnostic\\rich-block-table-views-RTS-554a1-supported-viewport-and-zoom\\error-context.md"
+                    },
+                    {
+                      "name": "trace",
+                      "contentType": "application/zip",
+                      "path": "E:\\dev\\codex\\tessera_2\\.tmp\\stage2-geometry-diagnostic\\rich-block-table-views-RTS-554a1-supported-viewport-and-zoom\\trace.zip"
+                    }
+                  ],
+                  "errorLocation": {
+                    "file": "E:\\dev\\codex\\tessera_2\\tests\\e2e\\rich-block-table-views.spec.ts",
+                    "column": 821,
+                    "line": 56
+                  }
+                }
+              ],
+              "status": "unexpected"
+            }
+          ],
+          "id": "4a2de7a146d311f1879f-f5b1b8f29f141eb22b8f",
+          "file": "rich-block-table-views.spec.ts",
+          "line": 1,
+          "column": 68
+        }
+      ]
+    }
+  ],
+  "errors": [],
+  "stats": {
+    "startTime": "2026-11-13T08:36:41.670Z",
+    "duration": 12729.190999999999,
+    "expected": 0,
+    "skipped": 0,
+    "unexpected": 1,
+    "flaky": 0
+  }
+}
+[ELIFECYCLE] Command failed with exit code 1.

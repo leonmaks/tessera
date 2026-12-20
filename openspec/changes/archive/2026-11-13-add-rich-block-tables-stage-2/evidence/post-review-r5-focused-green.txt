@@ -1,0 +1,67 @@
+$ node --require ./scripts/windows-user-info-shim.cjs ./node_modules/vitest/vitest.mjs run tests/unit/rich-table-sort.test.ts tests/unit/rich-table-view.test.ts tests/unit/rich-table-view-preferences.test.ts tests/contracts/rich-block-table-views.test.ts tests/property/rich-block-table-views.test.ts
+
+ RUN  v5.0.4 E:/dev/codex/tessera_2
+
+ ❯ tests/unit/rich-table-view-preferences.test.ts (20 tests | 3 failed) 325ms
+   × RTS217 saved top Undo reconciles visibility before publishing and retains unrelated choices 13ms
+   × RTS217 saved left Undo reconciles visibility before publishing and retains unrelated choices 2ms
+   × RTS217 saved last-visible Undo reconciles visibility before publishing and retains unrelated choices 2ms
+ ❯ tests/contracts/rich-block-table-views.test.ts (29 tests | 1 failed) 142ms
+   × RTS217 default-view typing saved before enabling preferences keeps its view through authoritative saved Undo 24ms
+
+⎯⎯⎯⎯⎯⎯⎯ Failed Tests 4 ⎯⎯⎯⎯⎯⎯⎯
+
+ FAIL  tests/contracts/rich-block-table-views.test.ts > RTS217 default-view typing saved before enabling preferences keeps its view through authoritative saved Undo
+AssertionError: expected [] to deeply equal [ 2 ]
+
+- Expected
++ Received
+
+- [
+-   2,
+- ]
++ []
+
+ ❯ tests/contracts/rich-block-table-views.test.ts:114:1586
+
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/4]⎯
+
+ FAIL  tests/unit/rich-table-view-preferences.test.ts > RTS217 saved top Undo reconciles visibility before publishing and retains unrelated choices
+ FAIL  tests/unit/rich-table-view-preferences.test.ts > RTS217 saved left Undo reconciles visibility before publishing and retains unrelated choices
+AssertionError: expected [] to deeply equal [ 2 ]
+
+- Expected
++ Received
+
+- [
+-   2,
+- ]
++ []
+
+ ❯ tests/unit/rich-table-view-preferences.test.ts:63:185
+
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[2/4]⎯
+
+ FAIL  tests/unit/rich-table-view-preferences.test.ts > RTS217 saved last-visible Undo reconciles visibility before publishing and retains unrelated choices
+AssertionError: expected undefined to be 1 // Object.is equality
+
+- Expected:
+1
+
++ Received:
+undefined
+
+ ❯ tests/unit/rich-table-view-preferences.test.ts:63:403
+
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[3/4]⎯
+
+
+ Test Files  2 failed | 3 passed (5)
+      Tests  4 failed | 67 passed (71)
+   Start at  12:32:26
+   Duration  1.30s (import 54%, tests 31%, transform 13%, worker 1%)
+
+[ELIFECYCLE] Test failed. See above for more details.

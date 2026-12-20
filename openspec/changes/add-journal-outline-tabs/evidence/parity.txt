@@ -1,0 +1,71 @@
+$ node --require ./scripts/windows-user-info-shim.cjs ./node_modules/vitest/vitest.mjs run tests/parity
+
+ RUN  v5.0.4 E:/dev/codex/tessera_2
+
+stdout | tests/parity/rich-section-insertion.test.ts > RES19-04 candidate menu insertion and shared undo match pinned native graph semantics
+10:46:33 [vite] (client) page reload src/main.tsx
+
+stdout | tests/parity/rich-section-insertion.test.ts > RES19-04 candidate menu insertion and shared undo match pinned native graph semantics
+10:46:33 [vite] (client) hmr update /src/journal-outline.css
+
+stdout | tests/parity/rich-section-insertion.test.ts > RES19-04 candidate menu insertion and shared undo match pinned native graph semantics
+10:46:33 [vite] (client) page reload src/journal-gutter.tsx
+
+stdout | tests/parity/rich-section-insertion.test.ts > RES19-04 candidate menu insertion and shared undo match pinned native graph semantics
+10:46:33 [vite] (client) page reload src/block-actions-menu.tsx
+
+ ❯ tests/parity/rich-section-insertion.test.ts (1 test | 1 failed) 28938ms
+   × RES19-04 candidate menu insertion and shared undo match pinned native graph semantics 28935ms
+ ❯ tests/parity/query-engine.test.ts (1 test | 1 failed) 33758ms
+   × matches a pinned upstream Datascript query over a persisted fixture 33755ms
+
+⎯⎯⎯⎯⎯⎯⎯ Failed Tests 2 ⎯⎯⎯⎯⎯⎯⎯
+
+ FAIL  tests/parity/query-engine.test.ts > matches a pinned upstream Datascript query over a persisted fixture
+Error: Test timed out in 30000ms.
+If this is a long-running test, pass a timeout value as the last argument or configure it globally with "testTimeout".
+ ❯ tests/parity/query-engine.test.ts:35:1
+     33|   return snapshot(JSON.parse(output.trim().split(/\r?\n/).at(-1) ?? "[…
+     34| } };
+     35| it("matches a pinned upstream Datascript query over a persisted fixtur…
+       | ^
+     36|   await expect(runParity(baseline, scenario, candidate, reference)).re…
+     37| }, 30_000);
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/2]⎯
+
+ FAIL  tests/parity/rich-section-insertion.test.ts > RES19-04 candidate menu insertion and shared undo match pinned native graph semantics
+Error: expect(locator).toBeVisible() failed
+
+Locator: locator('.topbar')
+Expected: visible
+Timeout: 5000ms
+Error: element(s) not found
+
+Call log:
+  - Expect "toBeVisible" locator('.topbar') with timeout 5000ms
+  - waiting for locator('.topbar')
+    - waiting for "http://127.0.0.1:61893/pages/9d077072-b19b-451c-b89f-a9cd600cf136" navigation to finish...
+    - navigated to "http://127.0.0.1:61893/pages/9d077072-b19b-451c-b89f-a9cd600cf136"
+
+ ❯ captureRawStack node_modules/.pnpm/playwright-core@1.63.0/node_modules/playwright-core/lib/coreBundle.js:8588:17
+ ❯ callMatcherAsStep node_modules/.pnpm/playwright@1.63.0/node_modules/playwright/lib/matchers/expect.js:13310:57
+ ❯ Object.toBeVisible node_modules/.pnpm/playwright@1.63.0/node_modules/playwright/lib/matchers/expect.js:13302:23
+ ❯ ProjectJournalDriver.go tests/support/project-journal-ui.ts:74:48
+     72|   async go(path: string) {
+     73|     await this.page.goto(path.startsWith('/') && this.page.url().start…
+     74|     await expect(this.page.locator('.topbar')).toBeVisible();
+       |                                                ^
+     75|   }
+     76|   async follow(path: string) {
+ ❯ tests/parity/rich-section-insertion.test.ts:77:5
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[2/2]⎯
+
+
+ Test Files  2 failed | 28 passed (30)
+      Tests  2 failed | 48 passed (50)
+   Start at  10:46:07
+   Duration  37.44s (tests 94%, import 6%, transform 1%)
+
+[ELIFECYCLE] Command failed with exit code 1.

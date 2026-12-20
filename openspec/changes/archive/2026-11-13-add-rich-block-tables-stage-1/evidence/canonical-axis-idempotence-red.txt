@@ -1,0 +1,75 @@
+$ node --require ./scripts/windows-user-info-shim.cjs ./node_modules/vitest/vitest.mjs run tests/unit/rich-table-commands.test.ts
+
+ RUN  v5.0.4 E:/dev/codex/tessera_2
+
+ ❯ tests/unit/rich-table-commands.test.ts (20 tests | 1 failed) 75ms
+   × RBT05 RBT13 canonical left-only single-column headers remain idempotent across repeated save boundaries 9ms
+
+⎯⎯⎯⎯⎯⎯⎯ Failed Tests 1 ⎯⎯⎯⎯⎯⎯⎯
+
+ FAIL  tests/unit/rich-table-commands.test.ts > RBT05 RBT13 canonical left-only single-column headers remain idempotent across repeated save boundaries
+AssertionError: expected { type: 'doc', schema: 1, …(1) } to deeply equal { type: 'doc', schema: 1, …(1) }
+
+- Expected
++ Received
+
+@@ -3,13 +3,10 @@
+      {
+        "content": [
+          {
+            "content": [
+              {
+-               "attrs": {
+-                 "header": true,
+-               },
+                "content": [
+                  {
+                    "content": [
+                      {
+                        "text": "A",
+@@ -20,18 +17,15 @@
+                  },
+                ],
+                "type": "tableCell",
+              },
+            ],
+-           "type": "tableRow",
++           "type": "tableHeaderRow",
+          },
+          {
+            "content": [
+              {
+-               "attrs": {
+-                 "header": true,
+-               },
+                "content": [
+                  {
+                    "content": [
+                      {
+                        "text": "B",
+@@ -42,11 +36,11 @@
+                  },
+                ],
+                "type": "tableCell",
+              },
+            ],
+-           "type": "tableRow",
++           "type": "tableHeaderRow",
+          },
+        ],
+        "type": "table",
+      },
+    ],
+
+ ❯ tests/unit/rich-table-commands.test.ts:43:61
+
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/1]⎯
+
+
+ Test Files  1 failed (1)
+      Tests  1 failed | 19 passed (20)
+   Start at  23:39:40
+   Duration  893ms (import 64%, transform 24%, tests 11%, worker 1%)
+
+[ELIFECYCLE] Test failed. See above for more details.

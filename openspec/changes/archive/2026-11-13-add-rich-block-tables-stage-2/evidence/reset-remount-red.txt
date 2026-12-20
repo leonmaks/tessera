@@ -1,0 +1,30 @@
+$ node --require ./scripts/windows-user-info-shim.cjs ./node_modules/vitest/vitest.mjs run tests/unit/rich-table-view-preferences.test.ts
+
+ RUN  v5.0.4 E:/dev/codex/tessera_2
+
+ ❯ tests/unit/rich-table-view-preferences.test.ts (7 tests | 1 failed) 33ms
+   × RTS218 reset explanation survives a reader remount and cannot revive the old hidden view 6ms
+
+⎯⎯⎯⎯⎯⎯⎯ Failed Tests 1 ⎯⎯⎯⎯⎯⎯⎯
+
+ FAIL  tests/unit/rich-table-view-preferences.test.ts > RTS218 reset explanation survives a reader remount and cannot revive the old hidden view
+AssertionError: expected '' to match /сброш|измен/
+
+- Expected:
+/сброш|измен/
+
++ Received:
+""
+
+ ❯ tests/unit/rich-table-view-preferences.test.ts:27:529
+
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/1]⎯
+
+
+ Test Files  1 failed (1)
+      Tests  1 failed | 6 passed (7)
+   Start at  07:07:23
+   Duration  449ms (import 62%, transform 24%, tests 12%, worker 2%)
+
+[ELIFECYCLE] Test failed. See above for more details.

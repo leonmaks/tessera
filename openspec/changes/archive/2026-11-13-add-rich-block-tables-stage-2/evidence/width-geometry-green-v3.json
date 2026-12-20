@@ -1,0 +1,168 @@
+$ node --require ./scripts/windows-user-info-shim.cjs ./node_modules/@playwright/test/cli.js test tests/e2e/rich-block-table-views.spec.ts --grep 'RTS226 hidden resized' --retries=0 --reporter=json --output=.tmp/stage2-width-geometry-green-v3
+(!) Your Vite config uses features that are unsupported by `configLoader: 'native'`, which is planned to become the default in a future major version of Vite:
+  - import "./scripts/editor-host" without a file extension (../../vite.config.ts:3:28). Add the file extension
+Set `VITE_CONFIG_NATIVE_IGNORE_WARNING=true` to suppress this warning.
+12:18:06 [vite] (client) [Unhandled error] Error: ResizeObserver loop completed with undelivered notifications.
+ > ../../../../../@vite/client:363:50
+
+12:18:12 [vite] (client) [Unhandled error] Error: ResizeObserver loop completed with undelivered notifications.
+ > ../../../../../@vite/client:363:50
+
+12:18:13 [vite] (client) [Unhandled error] Error: ResizeObserver loop completed with undelivered notifications.
+ > ../../../../../@vite/client:363:50
+
+12:18:13 [vite] (client) [Unhandled error] Error: ResizeObserver loop completed with undelivered notifications.
+ > ../../../../../@vite/client:363:50
+
+12:18:13 [vite] (client) [Unhandled error] Error: ResizeObserver loop completed with undelivered notifications.
+ > ../../../../../@vite/client:363:50
+
+{
+  "config": {
+    "argv": [
+      "E:\\Program Files\\nodejs\\node.exe",
+      "E:\\dev\\codex\\tessera_2\\node_modules\\@playwright\\test\\cli.js",
+      "test",
+      "tests/e2e/rich-block-table-views.spec.ts",
+      "--grep",
+      "RTS226 hidden resized",
+      "--retries=0",
+      "--reporter=json",
+      "--output=.tmp/stage2-width-geometry-green-v3"
+    ],
+    "configFile": "E:\\dev\\codex\\tessera_2\\playwright.config.ts",
+    "rootDir": "E:/dev/codex/tessera_2/tests/e2e",
+    "failOnFlakyTests": false,
+    "forbidOnly": false,
+    "fullyParallel": false,
+    "globalSetup": "E:\\dev\\codex\\tessera_2\\tests\\e2e\\global-setup.ts",
+    "globalTeardown": null,
+    "globalTimeout": 0,
+    "grep": {},
+    "grepInvert": null,
+    "maxFailures": 0,
+    "metadata": {
+      "actualWorkers": 1
+    },
+    "preserveOutput": "always",
+    "projects": [
+      {
+        "outputDir": "E:/dev/codex/tessera_2/.tmp/stage2-width-geometry-green-v3",
+        "repeatEach": 1,
+        "retries": 0,
+        "metadata": {
+          "actualWorkers": 1
+        },
+        "id": "",
+        "name": "",
+        "testDir": "E:/dev/codex/tessera_2/tests/e2e",
+        "testIgnore": [],
+        "testMatch": [
+          "**/*.@(spec|test).?(c|m)[jt]s?(x)"
+        ],
+        "timeout": 30000
+      }
+    ],
+    "quiet": false,
+    "reporter": [
+      [
+        "json"
+      ]
+    ],
+    "reportSlowTests": {
+      "max": 5,
+      "threshold": 300000
+    },
+    "shard": null,
+    "tags": [],
+    "updateSnapshots": "missing",
+    "updateSourceMethod": "patch",
+    "version": "1.63.0",
+    "workers": 1,
+    "webServer": null
+  },
+  "suites": [
+    {
+      "title": "rich-block-table-views.spec.ts",
+      "file": "rich-block-table-views.spec.ts",
+      "column": 0,
+      "line": 0,
+      "specs": [
+        {
+          "title": "RTS226 hidden resized pinned reader/editor geometry and keyboard focus at supported viewport and zoom",
+          "ok": true,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 120000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "",
+              "projectName": "",
+              "results": [
+                {
+                  "workerIndex": 0,
+                  "parallelIndex": 0,
+                  "status": "passed",
+                  "duration": 10694,
+                  "errors": [],
+                  "stdout": [],
+                  "stderr": [],
+                  "retry": 0,
+                  "startTime": "2026-11-13T09:18:02.846Z",
+                  "annotations": [],
+                  "attachments": [
+                    {
+                      "name": "focus-360-0.5",
+                      "contentType": "application/json",
+                      "body": "eyJlZmZlY3RpdmVMZWZ0Ijp0cnVlLCJleHBlY3RlZExlZnQiOnRydWUsImNsaWVudFdpZHRoQ3NzIjo1NzksInpvb20iOjAuNSwid3JhcHBlcldpZHRoQ3NzIjo1NzksImxlZnRXaWR0aENzcyI6NjAsInNjcm9sbExlZnQiOjEwLCJzY3JvbGxUb3AiOjEwLCJjYXJldCI6eyJsZWZ0Ijo2MSwicmlnaHQiOjYxLCJ0b3AiOjg3LjUsImJvdHRvbSI6MTA1LjUsImNvbGxhcHNlZCI6dHJ1ZX0sInRhYmxlcyI6MSwicGlubmVkIjp0cnVlLCJoaWRkZW4iOnRydWUsInJlc2l6ZWRXaWR0aCI6MjYwLCJhbGlnbm1lbnQiOjAsIm92ZXJmbG93Ijp0cnVlLCJjb3JuZXJJbnNpZGUiOnRydWUsInJvdyI6MSwiY29sdW1uIjoxLCJsZWZ0Q2xlYXIiOnRydWUsInRvcENsZWFyIjp0cnVlLCJyaWdodENsZWFyIjp0cnVlLCJib3R0b21DbGVhciI6dHJ1ZX0="
+                    },
+                    {
+                      "name": "focus-360-1",
+                      "contentType": "application/json",
+                      "body": "eyJlZmZlY3RpdmVMZWZ0Ijp0cnVlLCJleHBlY3RlZExlZnQiOnRydWUsImNsaWVudFdpZHRoQ3NzIjoyMTksInpvb20iOjEsIndyYXBwZXJXaWR0aENzcyI6MjE5LCJsZWZ0V2lkdGhDc3MiOjYwLCJzY3JvbGxMZWZ0Ijo5LCJzY3JvbGxUb3AiOjksImNhcmV0Ijp7ImxlZnQiOjYxLCJyaWdodCI6NjEsInRvcCI6ODcuNSwiYm90dG9tIjoxMDQuNSwiY29sbGFwc2VkIjp0cnVlfSwidGFibGVzIjoxLCJwaW5uZWQiOnRydWUsImhpZGRlbiI6dHJ1ZSwicmVzaXplZFdpZHRoIjoyNjAsImFsaWdubWVudCI6MCwib3ZlcmZsb3ciOnRydWUsImNvcm5lckluc2lkZSI6dHJ1ZSwicm93IjoxLCJjb2x1bW4iOjEsImxlZnRDbGVhciI6dHJ1ZSwidG9wQ2xlYXIiOnRydWUsInJpZ2h0Q2xlYXIiOnRydWUsImJvdHRvbUNsZWFyIjp0cnVlfQ=="
+                    },
+                    {
+                      "name": "focus-360-2",
+                      "contentType": "application/json",
+                      "body": "eyJlZmZlY3RpdmVMZWZ0IjpmYWxzZSwiZXhwZWN0ZWRMZWZ0IjpmYWxzZSwiY2xpZW50V2lkdGhDc3MiOjM5LCJ6b29tIjoyLCJ3cmFwcGVyV2lkdGhDc3MiOjM5LCJsZWZ0V2lkdGhDc3MiOjYwLCJzY3JvbGxMZWZ0Ijo2OSwic2Nyb2xsVG9wIjo5LjUsImNhcmV0Ijp7ImxlZnQiOjEsInJpZ2h0IjoxLCJ0b3AiOjg3LjUsImJvdHRvbSI6MTA0LjUsImNvbGxhcHNlZCI6dHJ1ZX0sInRhYmxlcyI6MSwicGlubmVkIjp0cnVlLCJoaWRkZW4iOnRydWUsInJlc2l6ZWRXaWR0aCI6MjYwLCJhbGlnbm1lbnQiOjAsIm92ZXJmbG93Ijp0cnVlLCJjb3JuZXJJbnNpZGUiOnRydWUsInJvdyI6MSwiY29sdW1uIjoxLCJsZWZ0Q2xlYXIiOnRydWUsInRvcENsZWFyIjp0cnVlLCJyaWdodENsZWFyIjp0cnVlLCJib3R0b21DbGVhciI6dHJ1ZX0="
+                    },
+                    {
+                      "name": "focus-1280-0.5",
+                      "contentType": "application/json",
+                      "body": "eyJlZmZlY3RpdmVMZWZ0Ijp0cnVlLCJleHBlY3RlZExlZnQiOnRydWUsImNsaWVudFdpZHRoQ3NzIjoyMTQzLCJ6b29tIjowLjUsIndyYXBwZXJXaWR0aENzcyI6MjE0MywibGVmdFdpZHRoQ3NzIjo2MCwic2Nyb2xsTGVmdCI6MTAsInNjcm9sbFRvcCI6MTAsImNhcmV0Ijp7ImxlZnQiOjYxLCJyaWdodCI6NjEsInRvcCI6ODcuNSwiYm90dG9tIjoxMDUuNSwiY29sbGFwc2VkIjp0cnVlfSwidGFibGVzIjoxLCJwaW5uZWQiOnRydWUsImhpZGRlbiI6dHJ1ZSwicmVzaXplZFdpZHRoIjoyNjAsImFsaWdubWVudCI6MCwib3ZlcmZsb3ciOnRydWUsImNvcm5lckluc2lkZSI6dHJ1ZSwicm93IjoxLCJjb2x1bW4iOjEsImxlZnRDbGVhciI6dHJ1ZSwidG9wQ2xlYXIiOnRydWUsInJpZ2h0Q2xlYXIiOnRydWUsImJvdHRvbUNsZWFyIjp0cnVlfQ=="
+                    },
+                    {
+                      "name": "focus-1280-1",
+                      "contentType": "application/json",
+                      "body": "eyJlZmZlY3RpdmVMZWZ0Ijp0cnVlLCJleHBlY3RlZExlZnQiOnRydWUsImNsaWVudFdpZHRoQ3NzIjo4NjMsInpvb20iOjEsIndyYXBwZXJXaWR0aENzcyI6ODYzLCJsZWZ0V2lkdGhDc3MiOjYwLCJzY3JvbGxMZWZ0Ijo5LCJzY3JvbGxUb3AiOjksImNhcmV0Ijp7ImxlZnQiOjYxLCJyaWdodCI6NjEsInRvcCI6ODcuNSwiYm90dG9tIjoxMDQuNSwiY29sbGFwc2VkIjp0cnVlfSwidGFibGVzIjoxLCJwaW5uZWQiOnRydWUsImhpZGRlbiI6dHJ1ZSwicmVzaXplZFdpZHRoIjoyNjAsImFsaWdubWVudCI6MCwib3ZlcmZsb3ciOnRydWUsImNvcm5lckluc2lkZSI6dHJ1ZSwicm93IjoxLCJjb2x1bW4iOjEsImxlZnRDbGVhciI6dHJ1ZSwidG9wQ2xlYXIiOnRydWUsInJpZ2h0Q2xlYXIiOnRydWUsImJvdHRvbUNsZWFyIjp0cnVlfQ=="
+                    },
+                    {
+                      "name": "focus-1280-2",
+                      "contentType": "application/json",
+                      "body": "eyJlZmZlY3RpdmVMZWZ0Ijp0cnVlLCJleHBlY3RlZExlZnQiOnRydWUsImNsaWVudFdpZHRoQ3NzIjoyMjMsInpvb20iOjIsIndyYXBwZXJXaWR0aENzcyI6MjIzLCJsZWZ0V2lkdGhDc3MiOjYwLCJzY3JvbGxMZWZ0Ijo5LCJzY3JvbGxUb3AiOjkuNSwiY2FyZXQiOnsibGVmdCI6NjEsInJpZ2h0Ijo2MSwidG9wIjo4Ny41LCJib3R0b20iOjEwNC41LCJjb2xsYXBzZWQiOnRydWV9LCJ0YWJsZXMiOjEsInBpbm5lZCI6dHJ1ZSwiaGlkZGVuIjp0cnVlLCJyZXNpemVkV2lkdGgiOjI2MCwiYWxpZ25tZW50IjowLCJvdmVyZmxvdyI6dHJ1ZSwiY29ybmVySW5zaWRlIjp0cnVlLCJyb3ciOjEsImNvbHVtbiI6MSwibGVmdENsZWFyIjp0cnVlLCJ0b3BDbGVhciI6dHJ1ZSwicmlnaHRDbGVhciI6dHJ1ZSwiYm90dG9tQ2xlYXIiOnRydWV9"
+                    }
+                  ]
+                }
+              ],
+              "status": "expected"
+            }
+          ],
+          "id": "4a2de7a146d311f1879f-f5b1b8f29f141eb22b8f",
+          "file": "rich-block-table-views.spec.ts",
+          "line": 1,
+          "column": 68
+        }
+      ]
+    }
+  ],
+  "errors": [],
+  "stats": {
+    "startTime": "2026-11-13T09:18:01.108Z",
+    "duration": 13093.527000000002,
+    "expected": 1,
+    "skipped": 0,
+    "unexpected": 0,
+    "flaky": 0
+  }
+}

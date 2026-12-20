@@ -1,0 +1,30 @@
+$ node --require ./scripts/windows-user-info-shim.cjs ./node_modules/vitest/vitest.mjs run tests/unit/rich-table-view-preferences.test.ts --maxWorkers=1 --testNamePattern RTS226
+
+ RUN  v5.0.4 E:/dev/codex/tessera_2
+
+ ❯ tests/unit/rich-table-view-preferences.test.ts (19 tests | 1 failed | 18 skipped) 21ms
+   × RTS226 responsive left-pin changes notify without persisting viewport flags or changing the pin choice 20ms
+
+⎯⎯⎯⎯⎯⎯⎯ Failed Tests 1 ⎯⎯⎯⎯⎯⎯⎯
+
+ FAIL  tests/unit/rich-table-view-preferences.test.ts > RTS226 responsive left-pin changes notify without persisting viewport flags or changing the pin choice
+AssertionError: expected true to be false // Object.is equality
+
+- Expected
++ Received
+
+- false
++ true
+
+ ❯ tests/unit/rich-table-view-preferences.test.ts:68:488
+
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/1]⎯
+
+
+ Test Files  1 failed (1)
+      Tests  1 failed | 18 skipped (19)
+   Start at  11:47:10
+   Duration  464ms (import 63%, transform 27%, tests 8%, worker 2%)
+
+[ELIFECYCLE] Test failed. See above for more details.

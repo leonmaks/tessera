@@ -1,0 +1,17 @@
+(!) Your Vite config uses features that are unsupported by `configLoader: 'native'`, which is planned to become the default in a future major version of Vite:
+  - import "./scripts/editor-host" without a file extension (../../vite.config.ts:3:28). Add the file extension
+Set `VITE_CONFIG_NATIVE_IGNORE_WARNING=true` to suppress this warning.
+
+Running 7 tests using 1 worker
+
+(node:10260) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+(Use `node --trace-warnings ...` to show where the warning was created)
+  ok 1 tests\e2e\rich-block-table-views.spec.ts:1:57 › RTS229 mouse sort controls retain focus and viewport while the inactive caret follows data (2.9s)
+  ok 2 tests\e2e\rich-block-table-views.spec.ts:1:57 › RTS229 keyboard sort controls retain focus and viewport while the inactive caret follows data (2.2s)
+  ok 3 tests\e2e\rich-block-table-views.spec.ts:1:57 › RTS222 a personal view change cancels an unfinished width preview without committing it (2.6s)
+  ok 4 tests\e2e\rich-block-table-views.spec.ts:1:57 › RTS226 hidden resized pinned reader/editor geometry and keyboard focus at supported viewport and zoom (14.5s)
+  ok 5 tests\e2e\rich-block-table-views.spec.ts:1:57 › RTS229 journal keyboard personal views remain usable at 360/1280 and zoom 0.5/1/2 (5.8s)
+  ok 6 tests\e2e\rich-block-table-views.spec.ts:1:57 › RTS229 event keyboard personal views remain usable at 360/1280 and zoom 0.5/1/2 (7.6s)
+  ok 7 tests\e2e\rich-table-view-overlay.spec.ts:1:68 › TVP09 wide table remains invokable after returning from a width edit (4.4s)
+
+  7 passed (42.7s)

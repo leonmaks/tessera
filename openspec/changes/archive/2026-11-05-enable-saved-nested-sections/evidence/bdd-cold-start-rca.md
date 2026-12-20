@@ -1,0 +1,3 @@
+# Cold BDD setup RCA
+
+ParallelBDD2setupFAIL; forcing own browser subtree to2CPUs worsened11FAIL and is rejected. Serialdefault13/14PASS, only firstcoldGiven timeout5000. Standalone instrumentation measured4358msfirst/2347…2723mssteady; extra Cucumber import/hook startup consumes remaining headroom. Initial go(/) loads full app then final go(journal) loads again; it is unnecessary for env.driver direct semantic transport. Add opt-in seedFirst only for isolated BDD; preserve web/Electron initialnavigation/auth. Use existing semantic commands before single finalbrowserload, preserving all observed Given assertions. No timeout/seed/tolerance/assertion/productcode changes. Preserve every failed log and old frozen12source record; updated source record new file only.

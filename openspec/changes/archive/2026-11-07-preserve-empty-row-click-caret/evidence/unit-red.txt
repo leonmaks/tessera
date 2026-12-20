@@ -1,0 +1,55 @@
+$ node --require ./scripts/windows-user-info-shim.cjs ./node_modules/vitest/vitest.mjs run packages/editor-ui/src/rich-caret-offset.test.ts --maxWorkers=1
+
+ RUN  v5.0.4 E:/dev/codex/tessera_2
+
+ ❯ packages/editor-ui/src/rich-caret-offset.test.ts (7 tests | 2 failed) 14ms
+   × distinguishes standalone empty paragraphs and consecutive blank rows 7ms
+   × resolves nested body and title rows while counting a fallback section slot 1ms
+
+⎯⎯⎯⎯⎯⎯⎯ Failed Tests 2 ⎯⎯⎯⎯⎯⎯⎯
+
+ FAIL  packages/editor-ui/src/rich-caret-offset.test.ts > distinguishes standalone empty paragraphs and consecutive blank rows
+AssertionError: expected 1 to be 4 // Object.is equality
+
+- Expected
++ Received
+
+- 4
++ 1
+
+ ❯ packages/editor-ui/src/rich-caret-offset.test.ts:83:81
+     81| it('distinguishes standalone empty paragraphs and consecutive blank ro…
+     82|   const node = doc(paragraph(text('A')), paragraph(), paragraph(hardBr…
+     83|   expect(emptyRowCaretToPosition(node, { sectionPath: '', row: 1, offs…
+       |                                                                                 ^
+     84|   expect(emptyRowCaretToPosition(node, { sectionPath: '', row: 2, offs…
+     85|   expect(emptyRowCaretToPosition(node, { sectionPath: '', row: 2, offs…
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/2]⎯
+
+ FAIL  packages/editor-ui/src/rich-caret-offset.test.ts > resolves nested body and title rows while counting a fallback section slot
+AssertionError: expected 3 to be 7 // Object.is equality
+
+- Expected
++ Received
+
+- 7
++ 3
+
+ ❯ packages/editor-ui/src/rich-caret-offset.test.ts:94:82
+     92|   const node = doc(schema.node('sectionFallback', { original: { type: …
+     93|     detail([text('H')], [paragraph(), detail([hardBreak(), text('S')],…
+     94|   expect(emptyRowCaretToPosition(node, { sectionPath: '1', row: 0, off…
+       |                                                                                  ^
+     95|   expect(emptyRowCaretToPosition(node, { sectionPath: '1.0', row: 'sum…
+     96|   expect(emptyRowCaretToPosition(node, { sectionPath: '0', row: 0, off…
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[2/2]⎯
+
+
+ Test Files  1 failed (1)
+      Tests  2 failed | 5 passed (7)
+   Start at  23:17:23
+   Duration  947ms (import 80%, transform 17%, tests 2%, worker 1%)
+
+[ELIFECYCLE] Test failed. See above for more details.

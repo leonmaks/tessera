@@ -1,0 +1,1305 @@
+$ node --require ./scripts/windows-user-info-shim.cjs ./node_modules/@playwright/test/cli.js test tests/e2e/rich-block-table-views.spec.ts --retries=0 --reporter=json --output=openspec/changes/add-rich-block-tables-stage-2/evidence/ui-all-v2-traces
+(!) Your Vite config uses features that are unsupported by `configLoader: 'native'`, which is planned to become the default in a future major version of Vite:
+  - import "./scripts/editor-host" without a file extension (../../vite.config.ts:3:28). Add the file extension
+Set `VITE_CONFIG_NATIVE_IGNORE_WARNING=true` to suppress this warning.
+{
+  "config": {
+    "argv": [
+      "E:\\Program Files\\nodejs\\node.exe",
+      "E:\\dev\\codex\\tessera_2\\node_modules\\@playwright\\test\\cli.js",
+      "test",
+      "tests/e2e/rich-block-table-views.spec.ts",
+      "--retries=0",
+      "--reporter=json",
+      "--output=openspec/changes/add-rich-block-tables-stage-2/evidence/ui-all-v2-traces"
+    ],
+    "configFile": "E:\\dev\\codex\\tessera_2\\playwright.config.ts",
+    "rootDir": "E:/dev/codex/tessera_2/tests/e2e",
+    "failOnFlakyTests": false,
+    "forbidOnly": false,
+    "fullyParallel": false,
+    "globalSetup": "E:\\dev\\codex\\tessera_2\\tests\\e2e\\global-setup.ts",
+    "globalTeardown": null,
+    "globalTimeout": 0,
+    "grep": {},
+    "grepInvert": null,
+    "maxFailures": 0,
+    "metadata": {
+      "actualWorkers": 1
+    },
+    "preserveOutput": "always",
+    "projects": [
+      {
+        "outputDir": "E:/dev/codex/tessera_2/openspec/changes/add-rich-block-tables-stage-2/evidence/ui-all-v2-traces",
+        "repeatEach": 1,
+        "retries": 0,
+        "metadata": {
+          "actualWorkers": 1
+        },
+        "id": "",
+        "name": "",
+        "testDir": "E:/dev/codex/tessera_2/tests/e2e",
+        "testIgnore": [],
+        "testMatch": [
+          "**/*.@(spec|test).?(c|m)[jt]s?(x)"
+        ],
+        "timeout": 30000
+      }
+    ],
+    "quiet": false,
+    "reporter": [
+      [
+        "json"
+      ]
+    ],
+    "reportSlowTests": {
+      "max": 5,
+      "threshold": 300000
+    },
+    "shard": null,
+    "tags": [],
+    "updateSnapshots": "missing",
+    "updateSourceMethod": "patch",
+    "version": "1.63.0",
+    "workers": 1,
+    "webServer": null
+  },
+  "suites": [
+    {
+      "title": "rich-block-table-views.spec.ts",
+      "file": "rich-block-table-views.spec.ts",
+      "column": 0,
+      "line": 0,
+      "specs": [
+        {
+          "title": "RTS201 stable saved sort moves complete rich rows and keeps both header roles",
+          "ok": true,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 30000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "",
+              "projectName": "",
+              "results": [
+                {
+                  "workerIndex": 0,
+                  "parallelIndex": 0,
+                  "status": "passed",
+                  "duration": 2518,
+                  "errors": [],
+                  "stdout": [],
+                  "stderr": [],
+                  "retry": 0,
+                  "startTime": "2026-11-13T03:56:07.312Z",
+                  "annotations": [],
+                  "attachments": []
+                }
+              ],
+              "status": "expected"
+            }
+          ],
+          "id": "4a2de7a146d311f1879f-bf0ffaa23ff35f4ce051",
+          "file": "rich-block-table-views.spec.ts",
+          "line": 1,
+          "column": 68
+        },
+        {
+          "title": "RTS202 sorting includes manually hidden rows and carries their hiding to the new position",
+          "ok": true,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 30000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "",
+              "projectName": "",
+              "results": [
+                {
+                  "workerIndex": 0,
+                  "parallelIndex": 0,
+                  "status": "passed",
+                  "duration": 2038,
+                  "errors": [],
+                  "stdout": [],
+                  "stderr": [],
+                  "retry": 0,
+                  "startTime": "2026-11-13T03:56:10.093Z",
+                  "annotations": [],
+                  "attachments": []
+                }
+              ],
+              "status": "expected"
+            }
+          ],
+          "id": "4a2de7a146d311f1879f-d8eb0ebdb2a4ca33d5b1",
+          "file": "rich-block-table-views.spec.ts",
+          "line": 1,
+          "column": 68
+        },
+        {
+          "title": "RTS203 already sorted action leaves selection, document and graph revision unchanged",
+          "ok": true,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 30000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "",
+              "projectName": "",
+              "results": [
+                {
+                  "workerIndex": 0,
+                  "parallelIndex": 0,
+                  "status": "passed",
+                  "duration": 1907,
+                  "errors": [],
+                  "stdout": [],
+                  "stderr": [],
+                  "retry": 0,
+                  "startTime": "2026-11-13T03:56:12.147Z",
+                  "annotations": [],
+                  "attachments": []
+                }
+              ],
+              "status": "expected"
+            }
+          ],
+          "id": "4a2de7a146d311f1879f-37c2863b688823d60d46",
+          "file": "rich-block-table-views.spec.ts",
+          "line": 1,
+          "column": 68
+        },
+        {
+          "title": "RTS204 text sort ignores rich marks and keeps empty keys last in either direction",
+          "ok": true,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 30000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "",
+              "projectName": "",
+              "results": [
+                {
+                  "workerIndex": 0,
+                  "parallelIndex": 0,
+                  "status": "passed",
+                  "duration": 2015,
+                  "errors": [],
+                  "stdout": [],
+                  "stderr": [],
+                  "retry": 0,
+                  "startTime": "2026-11-13T03:56:14.068Z",
+                  "annotations": [],
+                  "attachments": []
+                }
+              ],
+              "status": "expected"
+            }
+          ],
+          "id": "4a2de7a146d311f1879f-b3cf5d9bdbc9eb2279d5",
+          "file": "rich-block-table-views.spec.ts",
+          "line": 1,
+          "column": 68
+        },
+        {
+          "title": "RTS205 invalid typed sorting reports the exact cell and cannot partially reorder",
+          "ok": true,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 30000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "",
+              "projectName": "",
+              "results": [
+                {
+                  "workerIndex": 0,
+                  "parallelIndex": 0,
+                  "status": "passed",
+                  "duration": 1805,
+                  "errors": [],
+                  "stdout": [],
+                  "stderr": [],
+                  "retry": 0,
+                  "startTime": "2026-11-13T03:56:16.097Z",
+                  "annotations": [],
+                  "attachments": []
+                }
+              ],
+              "status": "expected"
+            }
+          ],
+          "id": "4a2de7a146d311f1879f-c352800266d8ddb32e39",
+          "file": "rich-block-table-views.spec.ts",
+          "line": 1,
+          "column": 68
+        },
+        {
+          "title": "RTS206 invalid filter operands keep the last applied view correctable",
+          "ok": true,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 30000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "",
+              "projectName": "",
+              "results": [
+                {
+                  "workerIndex": 0,
+                  "parallelIndex": 0,
+                  "status": "passed",
+                  "duration": 2063,
+                  "errors": [],
+                  "stdout": [],
+                  "stderr": [],
+                  "retry": 0,
+                  "startTime": "2026-11-13T03:56:17.914Z",
+                  "annotations": [],
+                  "attachments": []
+                }
+              ],
+              "status": "expected"
+            }
+          ],
+          "id": "4a2de7a146d311f1879f-5cfe2c1f85838cc3c2f8",
+          "file": "rich-block-table-views.spec.ts",
+          "line": 1,
+          "column": 68
+        },
+        {
+          "title": "RTS207 local Undo keeps prior typing and reverses only the sort",
+          "ok": true,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 30000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "",
+              "projectName": "",
+              "results": [
+                {
+                  "workerIndex": 0,
+                  "parallelIndex": 0,
+                  "status": "passed",
+                  "duration": 2132,
+                  "errors": [],
+                  "stdout": [],
+                  "stderr": [],
+                  "retry": 0,
+                  "startTime": "2026-11-13T03:56:19.989Z",
+                  "annotations": [],
+                  "attachments": []
+                }
+              ],
+              "status": "expected"
+            }
+          ],
+          "id": "4a2de7a146d311f1879f-15f7e00206cf2ec41c0f",
+          "file": "rich-block-table-views.spec.ts",
+          "line": 1,
+          "column": 68
+        },
+        {
+          "title": "RTS207 saved Undo keeps prior typing and reverses only the sort",
+          "ok": true,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 30000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "",
+              "projectName": "",
+              "results": [
+                {
+                  "workerIndex": 0,
+                  "parallelIndex": 0,
+                  "status": "passed",
+                  "duration": 2269,
+                  "errors": [],
+                  "stdout": [],
+                  "stderr": [],
+                  "retry": 0,
+                  "startTime": "2026-11-13T03:56:22.131Z",
+                  "annotations": [],
+                  "attachments": []
+                }
+              ],
+              "status": "expected"
+            }
+          ],
+          "id": "4a2de7a146d311f1879f-dad230064b9ab25b5eed",
+          "file": "rich-block-table-views.spec.ts",
+          "line": 1,
+          "column": 68
+        },
+        {
+          "title": "RTS208 a stale sort retains its full draft and never overwrites foreign content",
+          "ok": true,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 30000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "",
+              "projectName": "",
+              "results": [
+                {
+                  "workerIndex": 0,
+                  "parallelIndex": 0,
+                  "status": "passed",
+                  "duration": 2155,
+                  "errors": [],
+                  "stdout": [],
+                  "stderr": [],
+                  "retry": 0,
+                  "startTime": "2026-11-13T03:56:24.410Z",
+                  "annotations": [],
+                  "attachments": []
+                }
+              ],
+              "status": "expected"
+            }
+          ],
+          "id": "4a2de7a146d311f1879f-411d610db7ca9a04fa6d",
+          "file": "rich-block-table-views.spec.ts",
+          "line": 1,
+          "column": 68
+        },
+        {
+          "title": "RTS209 sorting keeps graph UUIDs, parents, page membership and reference sets",
+          "ok": true,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 30000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "",
+              "projectName": "",
+              "results": [
+                {
+                  "workerIndex": 0,
+                  "parallelIndex": 0,
+                  "status": "passed",
+                  "duration": 2056,
+                  "errors": [],
+                  "stdout": [],
+                  "stderr": [],
+                  "retry": 0,
+                  "startTime": "2026-11-13T03:56:26.577Z",
+                  "annotations": [],
+                  "attachments": []
+                }
+              ],
+              "status": "expected"
+            }
+          ],
+          "id": "4a2de7a146d311f1879f-254abeb97be125f12080",
+          "file": "rich-block-table-views.spec.ts",
+          "line": 1,
+          "column": 68
+        },
+        {
+          "title": "RTS210 filters apply to rich data rows locally with accurate counts",
+          "ok": true,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 30000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "",
+              "projectName": "",
+              "results": [
+                {
+                  "workerIndex": 0,
+                  "parallelIndex": 0,
+                  "status": "passed",
+                  "duration": 2053,
+                  "errors": [],
+                  "stdout": [],
+                  "stderr": [],
+                  "retry": 0,
+                  "startTime": "2026-11-13T03:56:28.645Z",
+                  "annotations": [],
+                  "attachments": []
+                }
+              ],
+              "status": "expected"
+            }
+          ],
+          "id": "4a2de7a146d311f1879f-4a3f67ef693b932f1ca4",
+          "file": "rich-block-table-views.spec.ts",
+          "line": 1,
+          "column": 68
+        },
+        {
+          "title": "RTS211 zero matches exposes clear filters outside the hidden table data",
+          "ok": true,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 30000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "",
+              "projectName": "",
+              "results": [
+                {
+                  "workerIndex": 0,
+                  "parallelIndex": 0,
+                  "status": "passed",
+                  "duration": 2038,
+                  "errors": [],
+                  "stdout": [],
+                  "stderr": [],
+                  "retry": 0,
+                  "startTime": "2026-11-13T03:56:30.707Z",
+                  "annotations": [],
+                  "attachments": []
+                }
+              ],
+              "status": "expected"
+            }
+          ],
+          "id": "4a2de7a146d311f1879f-1cbaff7770f20eba9c62",
+          "file": "rich-block-table-views.spec.ts",
+          "line": 1,
+          "column": 68
+        },
+        {
+          "title": "RTS212 excessive conditions and oversized input are rejected without changing the view",
+          "ok": true,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 30000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "",
+              "projectName": "",
+              "results": [
+                {
+                  "workerIndex": 0,
+                  "parallelIndex": 0,
+                  "status": "passed",
+                  "duration": 2336,
+                  "errors": [],
+                  "stdout": [],
+                  "stderr": [],
+                  "retry": 0,
+                  "startTime": "2026-11-13T03:56:32.755Z",
+                  "annotations": [],
+                  "attachments": []
+                }
+              ],
+              "status": "expected"
+            }
+          ],
+          "id": "4a2de7a146d311f1879f-a7578708de46e5297e6c",
+          "file": "rich-block-table-views.spec.ts",
+          "line": 1,
+          "column": 68
+        },
+        {
+          "title": "RTS213 row and column restore retain the other hidden settings and filters",
+          "ok": true,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 30000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "",
+              "projectName": "",
+              "results": [
+                {
+                  "workerIndex": 0,
+                  "parallelIndex": 0,
+                  "status": "passed",
+                  "duration": 2056,
+                  "errors": [],
+                  "stdout": [],
+                  "stderr": [],
+                  "retry": 0,
+                  "startTime": "2026-11-13T03:56:35.103Z",
+                  "annotations": [],
+                  "attachments": []
+                }
+              ],
+              "status": "expected"
+            }
+          ],
+          "id": "4a2de7a146d311f1879f-ae0ec93eb400f82b0153",
+          "file": "rich-block-table-views.spec.ts",
+          "line": 1,
+          "column": 68
+        },
+        {
+          "title": "RTS214 header bands and the final visible column have explicit unavailable reasons",
+          "ok": true,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 30000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "",
+              "projectName": "",
+              "results": [
+                {
+                  "workerIndex": 0,
+                  "parallelIndex": 0,
+                  "status": "passed",
+                  "duration": 1998,
+                  "errors": [],
+                  "stdout": [],
+                  "stderr": [],
+                  "retry": 0,
+                  "startTime": "2026-11-13T03:56:37.169Z",
+                  "annotations": [],
+                  "attachments": []
+                }
+              ],
+              "status": "expected"
+            }
+          ],
+          "id": "4a2de7a146d311f1879f-45bd46e4589895de8ec5",
+          "file": "rich-block-table-views.spec.ts",
+          "line": 1,
+          "column": 68
+        },
+        {
+          "title": "RTS215 Show all retains pins while reset view removes them without data loss",
+          "ok": true,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 30000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "",
+              "projectName": "",
+              "results": [
+                {
+                  "workerIndex": 0,
+                  "parallelIndex": 0,
+                  "status": "passed",
+                  "duration": 2593,
+                  "errors": [],
+                  "stdout": [],
+                  "stderr": [],
+                  "retry": 0,
+                  "startTime": "2026-11-13T03:56:39.176Z",
+                  "annotations": [],
+                  "attachments": []
+                }
+              ],
+              "status": "expected"
+            }
+          ],
+          "id": "4a2de7a146d311f1879f-d2601fddbf0caf5a9646",
+          "file": "rich-block-table-views.spec.ts",
+          "line": 1,
+          "column": 68
+        },
+        {
+          "title": "RTS216 accepted local preferences survive browser reload and remain table scoped",
+          "ok": false,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 30000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "",
+              "projectName": "",
+              "results": [
+                {
+                  "workerIndex": 0,
+                  "parallelIndex": 0,
+                  "status": "timedOut",
+                  "duration": 35607,
+                  "error": {
+                    "message": "\u001b[31mTest timeout of 30000ms exceeded.\u001b[39m",
+                    "stack": "\u001b[31mTest timeout of 30000ms exceeded.\u001b[39m"
+                  },
+                  "errors": [
+                    {
+                      "message": "\u001b[31mTest timeout of 30000ms exceeded.\u001b[39m"
+                    },
+                    {
+                      "location": {
+                        "file": "E:\\dev\\codex\\tessera_2\\tests\\e2e\\rich-block-table-views.spec.ts",
+                        "column": 192,
+                        "line": 36
+                      },
+                      "message": "Error: locator.press: Test timeout of 30000ms exceeded.\nCall log:\n\u001b[2m  - waiting for locator('[data-testid=block-row][data-uuid=\"78996974-21af-493b-b137-12f800e31eb1\"]').locator('.rich-block[contenteditable=true]')\u001b[22m\n\u001b[2m    - locator resolved to <div tabindex=\"0\" role=\"textbox\" translate=\"no\" contenteditable=\"true\" aria-label=\"Rich текст блока\" class=\"tiptap ProseMirror rich-block\" data-block=\"78996974-21af-493b-b137-12f800e31eb1\">…</div>\u001b[22m\n\u001b[2m  - elementHandle.press(\"Control+Enter\")\u001b[22m\n\n\n  34 | test('RTS214 header bands and the final visible column have explicit unavailable reasons',async({page})=>{const{panel}=await seed(page);await panel.getByLabel('Скрыть строку',{exact:true}).selectOption({value:'0'});await expect(panel.getByRole('button',{name:'Скрыть выбранную строку',exact:true})).toBeDisabled();await expect(panel.getByRole('button',{name:'Скрыть выбранную строку',exact:true})).toHaveAttribute('title',/заголов/);await hide(panel,'column',2);await hide(panel,'column',1);await panel.getByLabel('Скрыть столбец',{exact:true}).selectOption({value:'0'});await expect(panel.getByRole('button',{name:'Скрыть выбранный столбец',exact:true})).toBeDisabled();});\n  35 | test('RTS215 Show all retains pins while reset view removes them without data loss',async({page})=>{const{d,editor,panel}=await seed(page),before=await d.snapshot();await panel.getByRole('button',{name:'Закрепить шапку сверху',exact:true}).click();await filter(panel,'20');await panel.getByRole('button',{name:'Показать всё',exact:true}).click();await expect.poll(()=>values(editor)).toEqual(['2','1','3']);await expect(panel.getByRole('button',{name:'Закрепить шапку сверху',exact:true})).toHaveAttribute('aria-pressed','true');await panel.getByRole('button',{name:'Сбросить вид',exact:true}).click();await expect(panel.getByRole('button',{name:'Закрепить шапку сверху',exact:true})).toHaveAttribute('aria-pressed','false');expect(await d.snapshot()).toEqual(before);});\n> 36 | test('RTS216 accepted local preferences survive browser reload and remain table scoped',async({page})=>{const{host,editor,panel,id}=await seed(page);await hide(panel,'column',2);await editor.press('Control+Enter');await awaitSaved(page);await page.reload();const row=page.locator(`[data-testid=block-row][data-uuid=\"${id}\"]`);await expect(row.locator('.rich-readonly tr').first().locator('th:visible')).toHaveCount(2);await expect(host).toBeVisible();});\n     |                                                                                                                                                                                                ^\n  37 | test('RTS217 local sort and saved Undo remap hidden rows without storing a second document',async({page})=>{const{editor,panel}=await seed(page);await hide(panel,'row',1);await sort(panel);await expect.poll(()=>values(editor)).toEqual(['1','3']);await editor.press('Control+z');await expect.poll(()=>values(editor)).toEqual(['1','3']);await panel.getByRole('button',{name:'Показать строку 2',exact:true}).click();await expect.poll(()=>values(editor)).toEqual(['2','1','3']);const stored=await page.evaluate(()=>Object.entries(localStorage).filter(([key])=>key.startsWith('tessera.rich-table-view.v1:')));expect(stored.every(([,raw])=>!raw.includes('\"content\"'))).toBe(true);});\n  38 | test('RTS218 foreign table replacement resets stale hiding and reveals full data',async({page})=>{const{d,id,root,editor,panel}=await seed(page);await hide(panel,'row',1);await editor.press('Control+Enter');await awaitSaved(page);await d.legacy({kind:'block.content.set',uuid:id,document:{type:'doc',schema:1,content:[paragraph('Intro'),fixture(['9','8','7','6']),paragraph('Tail')]}});await d.go(`/pages/${root}`);const host=page.locator(`[data-testid=block-row][data-uuid=\"${id}\"]`);await expect(host.locator('.rich-readonly tr:visible')).toHaveCount(5);await expect(host).toContainText(/сброш|измени/i);});\n  39 | test('RTS219 storage corruption and quota errors retain usable memory-only view controls',async({page})=>{await page.addInitScript(()=>{const original=Storage.prototype.setItem;Storage.prototype.setItem=function(key,value){if(key.startsWith('tessera.rich-table-view.v1:'))throw new DOMException('Quota','QuotaExceededError');return original.call(this,key,value);};});const{editor,panel}=await seed(page);await hide(panel,'column',2);await expect(editor.locator('tr').first().locator('th:visible')).toHaveCount(2);await expect(panel.getByRole('log')).toContainText(/сохран|хранилищ/);await panel.getByRole('button',{name:'Показать всё',exact:true}).click();await expect(editor.locator('tr').first().locator('th:visible')).toHaveCount(3);});\n    at E:\\dev\\codex\\tessera_2\\tests\\e2e\\rich-block-table-views.spec.ts:36:192"
+                    }
+                  ],
+                  "stdout": [],
+                  "stderr": [],
+                  "retry": 0,
+                  "startTime": "2026-11-13T03:56:41.779Z",
+                  "annotations": [],
+                  "attachments": [
+                    {
+                      "name": "error-context",
+                      "contentType": "text/markdown",
+                      "path": "E:\\dev\\codex\\tessera_2\\openspec\\changes\\add-rich-block-tables-stage-2\\evidence\\ui-all-v2-traces\\rich-block-table-views-RTS-f9f2e-oad-and-remain-table-scoped\\error-context.md"
+                    },
+                    {
+                      "name": "trace",
+                      "contentType": "application/zip",
+                      "path": "E:\\dev\\codex\\tessera_2\\openspec\\changes\\add-rich-block-tables-stage-2\\evidence\\ui-all-v2-traces\\rich-block-table-views-RTS-f9f2e-oad-and-remain-table-scoped\\trace.zip"
+                    }
+                  ]
+                }
+              ],
+              "status": "unexpected"
+            }
+          ],
+          "id": "4a2de7a146d311f1879f-212726469c04e178e90e",
+          "file": "rich-block-table-views.spec.ts",
+          "line": 1,
+          "column": 68
+        },
+        {
+          "title": "RTS217 local sort and saved Undo remap hidden rows without storing a second document",
+          "ok": true,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 30000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "",
+              "projectName": "",
+              "results": [
+                {
+                  "workerIndex": 1,
+                  "parallelIndex": 0,
+                  "status": "passed",
+                  "duration": 3027,
+                  "errors": [],
+                  "stdout": [],
+                  "stderr": [],
+                  "retry": 0,
+                  "startTime": "2026-11-13T03:57:18.469Z",
+                  "annotations": [],
+                  "attachments": []
+                }
+              ],
+              "status": "expected"
+            }
+          ],
+          "id": "4a2de7a146d311f1879f-ad0b3f65634a069c863a",
+          "file": "rich-block-table-views.spec.ts",
+          "line": 1,
+          "column": 68
+        },
+        {
+          "title": "RTS218 foreign table replacement resets stale hiding and reveals full data",
+          "ok": false,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 30000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "",
+              "projectName": "",
+              "results": [
+                {
+                  "workerIndex": 1,
+                  "parallelIndex": 0,
+                  "status": "failed",
+                  "duration": 7720,
+                  "error": {
+                    "message": "Error: \u001b[2mexpect(\u001b[22m\u001b[31mlocator\u001b[39m\u001b[2m).\u001b[22mtoContainText\u001b[2m(\u001b[22m\u001b[32mexpected\u001b[39m\u001b[2m)\u001b[22m failed\n\nLocator: locator('[data-testid=block-row][data-uuid=\"698ebc9f-6699-47b6-87bc-d05e8f200573\"]')\nExpected pattern: \u001b[32m/сброш|измени/i\u001b[39m\nReceived string:  \u001b[31m\"•Вид таблицы 1Фильтры, скрытие и закрепление сохраняются только на этом устройстве. Сортировка меняет порядок строк для всех.Столбец сортировки123Тип сортировкиТекстЧислоДата ISOСортировать по возрастаниюСортировать по убываниюФильтры: все условия одновременноСтолбец123ТипТекстЧислоДата ISOУсловиеРавноСодержитПустоНе пустоЗначениеУбратьДобавить условиеПрименить фильтрыОчистить фильтрыСкрыть строку12345Скрыть выбранную строкуСкрыть столбец123Скрыть выбранный столбецЗакрепить шапку сверхуЗакрепить шапку слеваПоказать всёСбросить видКопировать всю таблицуКопировать видимую частьСовпало: 4 из 4. Скрыто вручную строк: 0, столбцов: 0. IntroNameValueNoteRow19Note1Row28Note2Row37Note3Row46Note4Tail\"\u001b[39m\nTimeout: 5000ms\n\nCall log:\n\u001b[2m  - Expect \"toContainText\" locator('[data-testid=block-row][data-uuid=\"698ebc9f-6699-47b6-87bc-d05e8f200573\"]') with timeout 5000ms\u001b[22m\n\u001b[2m  - waiting for locator('[data-testid=block-row][data-uuid=\"698ebc9f-6699-47b6-87bc-d05e8f200573\"]')\u001b[22m\n\u001b[2m    14 × locator resolved to <div data-depth=\"0\" class=\"block-row   \" data-testid=\"block-row\" data-uuid=\"698ebc9f-6699-47b6-87bc-d05e8f200573\">…</div>\u001b[22m\n\u001b[2m       - unexpected value \"•Вид таблицы 1Фильтры, скрытие и закрепление сохраняются только на этом устройстве. Сортировка меняет порядок строк для всех.Столбец сортировки123Тип сортировкиТекстЧислоДата ISOСортировать по возрастаниюСортировать по убываниюФильтры: все условия одновременноСтолбец123ТипТекстЧислоДата ISOУсловиеРавноСодержитПустоНе пустоЗначениеУбратьДобавить условиеПрименить фильтрыОчистить фильтрыСкрыть строку12345Скрыть выбранную строкуСкрыть столбец123Скрыть выбранный столбецЗакрепить шапку сверхуЗакрепить шапку слеваПоказать всёСбросить видКопировать всю таблицуКопировать видимую частьСовпало: 4 из 4. Скрыто вручную строк: 0, столбцов: 0. IntroNameValueNoteRow19Note1Row28Note2Row37Note3Row46Note4Tail\"\u001b[22m\n",
+                    "stack": "Error: \u001b[2mexpect(\u001b[22m\u001b[31mlocator\u001b[39m\u001b[2m).\u001b[22mtoContainText\u001b[2m(\u001b[22m\u001b[32mexpected\u001b[39m\u001b[2m)\u001b[22m failed\n\nLocator: locator('[data-testid=block-row][data-uuid=\"698ebc9f-6699-47b6-87bc-d05e8f200573\"]')\nExpected pattern: \u001b[32m/сброш|измени/i\u001b[39m\nReceived string:  \u001b[31m\"•Вид таблицы 1Фильтры, скрытие и закрепление сохраняются только на этом устройстве. Сортировка меняет порядок строк для всех.Столбец сортировки123Тип сортировкиТекстЧислоДата ISOСортировать по возрастаниюСортировать по убываниюФильтры: все условия одновременноСтолбец123ТипТекстЧислоДата ISOУсловиеРавноСодержитПустоНе пустоЗначениеУбратьДобавить условиеПрименить фильтрыОчистить фильтрыСкрыть строку12345Скрыть выбранную строкуСкрыть столбец123Скрыть выбранный столбецЗакрепить шапку сверхуЗакрепить шапку слеваПоказать всёСбросить видКопировать всю таблицуКопировать видимую частьСовпало: 4 из 4. Скрыто вручную строк: 0, столбцов: 0. IntroNameValueNoteRow19Note1Row28Note2Row37Note3Row46Note4Tail\"\u001b[39m\nTimeout: 5000ms\n\nCall log:\n\u001b[2m  - Expect \"toContainText\" locator('[data-testid=block-row][data-uuid=\"698ebc9f-6699-47b6-87bc-d05e8f200573\"]') with timeout 5000ms\u001b[22m\n\u001b[2m  - waiting for locator('[data-testid=block-row][data-uuid=\"698ebc9f-6699-47b6-87bc-d05e8f200573\"]')\u001b[22m\n\u001b[2m    14 × locator resolved to <div data-depth=\"0\" class=\"block-row   \" data-testid=\"block-row\" data-uuid=\"698ebc9f-6699-47b6-87bc-d05e8f200573\">…</div>\u001b[22m\n\u001b[2m       - unexpected value \"•Вид таблицы 1Фильтры, скрытие и закрепление сохраняются только на этом устройстве. Сортировка меняет порядок строк для всех.Столбец сортировки123Тип сортировкиТекстЧислоДата ISOСортировать по возрастаниюСортировать по убываниюФильтры: все условия одновременноСтолбец123ТипТекстЧислоДата ISOУсловиеРавноСодержитПустоНе пустоЗначениеУбратьДобавить условиеПрименить фильтрыОчистить фильтрыСкрыть строку12345Скрыть выбранную строкуСкрыть столбец123Скрыть выбранный столбецЗакрепить шапку сверхуЗакрепить шапку слеваПоказать всёСбросить видКопировать всю таблицуКопировать видимую частьСовпало: 4 из 4. Скрыто вручную строк: 0, столбцов: 0. IntroNameValueNoteRow19Note1Row28Note2Row37Note3Row46Note4Tail\"\u001b[22m\n\n    at E:\\dev\\codex\\tessera_2\\tests\\e2e\\rich-block-table-views.spec.ts:38:576",
+                    "location": {
+                      "file": "E:\\dev\\codex\\tessera_2\\tests\\e2e\\rich-block-table-views.spec.ts",
+                      "column": 576,
+                      "line": 38
+                    },
+                    "snippet": "  36 | test('RTS216 accepted local preferences survive browser reload and remain table scoped',async({page})=>{const{host,editor,panel,id}=await seed(page);await hide(panel,'column',2);await editor.press('Control+Enter');await awaitSaved(page);await page.reload();const row=page.locator(`[data-testid=block-row][data-uuid=\"${id}\"]`);await expect(row.locator('.rich-readonly tr').first().locator('th:visible')).toHaveCount(2);await expect(host).toBeVisible();});\n  37 | test('RTS217 local sort and saved Undo remap hidden rows without storing a second document',async({page})=>{const{editor,panel}=await seed(page);await hide(panel,'row',1);await sort(panel);await expect.poll(()=>values(editor)).toEqual(['1','3']);await editor.press('Control+z');await expect.poll(()=>values(editor)).toEqual(['1','3']);await panel.getByRole('button',{name:'Показать строку 2',exact:true}).click();await expect.poll(()=>values(editor)).toEqual(['2','1','3']);const stored=await page.evaluate(()=>Object.entries(localStorage).filter(([key])=>key.startsWith('tessera.rich-table-view.v1:')));expect(stored.every(([,raw])=>!raw.includes('\"content\"'))).toBe(true);});\n> 38 | test('RTS218 foreign table replacement resets stale hiding and reveals full data',async({page})=>{const{d,id,root,editor,panel}=await seed(page);await hide(panel,'row',1);await editor.press('Control+Enter');await awaitSaved(page);await d.legacy({kind:'block.content.set',uuid:id,document:{type:'doc',schema:1,content:[paragraph('Intro'),fixture(['9','8','7','6']),paragraph('Tail')]}});await d.go(`/pages/${root}`);const host=page.locator(`[data-testid=block-row][data-uuid=\"${id}\"]`);await expect(host.locator('.rich-readonly tr:visible')).toHaveCount(5);await expect(host).toContainText(/сброш|измени/i);});\n     |                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                ^\n  39 | test('RTS219 storage corruption and quota errors retain usable memory-only view controls',async({page})=>{await page.addInitScript(()=>{const original=Storage.prototype.setItem;Storage.prototype.setItem=function(key,value){if(key.startsWith('tessera.rich-table-view.v1:'))throw new DOMException('Quota','QuotaExceededError');return original.call(this,key,value);};});const{editor,panel}=await seed(page);await hide(panel,'column',2);await expect(editor.locator('tr').first().locator('th:visible')).toHaveCount(2);await expect(panel.getByRole('log')).toContainText(/сохран|хранилищ/);await panel.getByRole('button',{name:'Показать всё',exact:true}).click();await expect(editor.locator('tr').first().locator('th:visible')).toHaveCount(3);});\n  40 | test('RTS220 composition keeps an edited newly nonmatching row visible until leaving it',async({page})=>{const{editor,panel}=await seed(page);await filter(panel,'1');const cell=editor.locator('tr').nth(1).locator('td p').first();await cell.click();await editor.evaluate(el=>el.dispatchEvent(new CompositionEvent('compositionstart',{bubbles:true,data:''})));await editor.press('Home');await editor.press('Shift+End');await page.keyboard.insertText('0');await expect(editor.locator('tr').nth(1)).toBeVisible();await editor.evaluate(el=>el.dispatchEvent(new CompositionEvent('compositionend',{bubbles:true,data:'0'})));await editor.locator('tr').last().locator('td p').first().click();await expect(editor.locator('tr').nth(1)).toBeHidden();await expect.poll(()=>values(editor)).toEqual(['3']);});\n  41 | test('RTS221 hidden-gap range paste cannot change hidden cell content',async({page})=>{const{editor,panel,host}=await seed(page);await hide(panel,'row',2);await editor.locator('tr').nth(1).locator('td p').first().click();await editor.press('Alt+F10');await page.getByRole('button',{name:'Выделить ячейку',exact:true}).click();await editor.press('Shift+ArrowDown');const before=await editor.innerHTML();await editor.evaluate(el=>{const data=new DataTransfer();data.setData('text/plain','A\\tB\\nC\\tD');el.dispatchEvent(new ClipboardEvent('paste',{clipboardData:data,bubbles:true,cancelable:true}));});await expect(host.getByRole('alert')).toContainText(/скрыт|невидим/);expect(await editor.innerHTML()).toBe(before);});"
+                  },
+                  "errors": [
+                    {
+                      "location": {
+                        "file": "E:\\dev\\codex\\tessera_2\\tests\\e2e\\rich-block-table-views.spec.ts",
+                        "column": 576,
+                        "line": 38
+                      },
+                      "message": "Error: \u001b[2mexpect(\u001b[22m\u001b[31mlocator\u001b[39m\u001b[2m).\u001b[22mtoContainText\u001b[2m(\u001b[22m\u001b[32mexpected\u001b[39m\u001b[2m)\u001b[22m failed\n\nLocator: locator('[data-testid=block-row][data-uuid=\"698ebc9f-6699-47b6-87bc-d05e8f200573\"]')\nExpected pattern: \u001b[32m/сброш|измени/i\u001b[39m\nReceived string:  \u001b[31m\"•Вид таблицы 1Фильтры, скрытие и закрепление сохраняются только на этом устройстве. Сортировка меняет порядок строк для всех.Столбец сортировки123Тип сортировкиТекстЧислоДата ISOСортировать по возрастаниюСортировать по убываниюФильтры: все условия одновременноСтолбец123ТипТекстЧислоДата ISOУсловиеРавноСодержитПустоНе пустоЗначениеУбратьДобавить условиеПрименить фильтрыОчистить фильтрыСкрыть строку12345Скрыть выбранную строкуСкрыть столбец123Скрыть выбранный столбецЗакрепить шапку сверхуЗакрепить шапку слеваПоказать всёСбросить видКопировать всю таблицуКопировать видимую частьСовпало: 4 из 4. Скрыто вручную строк: 0, столбцов: 0. IntroNameValueNoteRow19Note1Row28Note2Row37Note3Row46Note4Tail\"\u001b[39m\nTimeout: 5000ms\n\nCall log:\n\u001b[2m  - Expect \"toContainText\" locator('[data-testid=block-row][data-uuid=\"698ebc9f-6699-47b6-87bc-d05e8f200573\"]') with timeout 5000ms\u001b[22m\n\u001b[2m  - waiting for locator('[data-testid=block-row][data-uuid=\"698ebc9f-6699-47b6-87bc-d05e8f200573\"]')\u001b[22m\n\u001b[2m    14 × locator resolved to <div data-depth=\"0\" class=\"block-row   \" data-testid=\"block-row\" data-uuid=\"698ebc9f-6699-47b6-87bc-d05e8f200573\">…</div>\u001b[22m\n\u001b[2m       - unexpected value \"•Вид таблицы 1Фильтры, скрытие и закрепление сохраняются только на этом устройстве. Сортировка меняет порядок строк для всех.Столбец сортировки123Тип сортировкиТекстЧислоДата ISOСортировать по возрастаниюСортировать по убываниюФильтры: все условия одновременноСтолбец123ТипТекстЧислоДата ISOУсловиеРавноСодержитПустоНе пустоЗначениеУбратьДобавить условиеПрименить фильтрыОчистить фильтрыСкрыть строку12345Скрыть выбранную строкуСкрыть столбец123Скрыть выбранный столбецЗакрепить шапку сверхуЗакрепить шапку слеваПоказать всёСбросить видКопировать всю таблицуКопировать видимую частьСовпало: 4 из 4. Скрыто вручную строк: 0, столбцов: 0. IntroNameValueNoteRow19Note1Row28Note2Row37Note3Row46Note4Tail\"\u001b[22m\n\n\n  36 | test('RTS216 accepted local preferences survive browser reload and remain table scoped',async({page})=>{const{host,editor,panel,id}=await seed(page);await hide(panel,'column',2);await editor.press('Control+Enter');await awaitSaved(page);await page.reload();const row=page.locator(`[data-testid=block-row][data-uuid=\"${id}\"]`);await expect(row.locator('.rich-readonly tr').first().locator('th:visible')).toHaveCount(2);await expect(host).toBeVisible();});\n  37 | test('RTS217 local sort and saved Undo remap hidden rows without storing a second document',async({page})=>{const{editor,panel}=await seed(page);await hide(panel,'row',1);await sort(panel);await expect.poll(()=>values(editor)).toEqual(['1','3']);await editor.press('Control+z');await expect.poll(()=>values(editor)).toEqual(['1','3']);await panel.getByRole('button',{name:'Показать строку 2',exact:true}).click();await expect.poll(()=>values(editor)).toEqual(['2','1','3']);const stored=await page.evaluate(()=>Object.entries(localStorage).filter(([key])=>key.startsWith('tessera.rich-table-view.v1:')));expect(stored.every(([,raw])=>!raw.includes('\"content\"'))).toBe(true);});\n> 38 | test('RTS218 foreign table replacement resets stale hiding and reveals full data',async({page})=>{const{d,id,root,editor,panel}=await seed(page);await hide(panel,'row',1);await editor.press('Control+Enter');await awaitSaved(page);await d.legacy({kind:'block.content.set',uuid:id,document:{type:'doc',schema:1,content:[paragraph('Intro'),fixture(['9','8','7','6']),paragraph('Tail')]}});await d.go(`/pages/${root}`);const host=page.locator(`[data-testid=block-row][data-uuid=\"${id}\"]`);await expect(host.locator('.rich-readonly tr:visible')).toHaveCount(5);await expect(host).toContainText(/сброш|измени/i);});\n     |                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                ^\n  39 | test('RTS219 storage corruption and quota errors retain usable memory-only view controls',async({page})=>{await page.addInitScript(()=>{const original=Storage.prototype.setItem;Storage.prototype.setItem=function(key,value){if(key.startsWith('tessera.rich-table-view.v1:'))throw new DOMException('Quota','QuotaExceededError');return original.call(this,key,value);};});const{editor,panel}=await seed(page);await hide(panel,'column',2);await expect(editor.locator('tr').first().locator('th:visible')).toHaveCount(2);await expect(panel.getByRole('log')).toContainText(/сохран|хранилищ/);await panel.getByRole('button',{name:'Показать всё',exact:true}).click();await expect(editor.locator('tr').first().locator('th:visible')).toHaveCount(3);});\n  40 | test('RTS220 composition keeps an edited newly nonmatching row visible until leaving it',async({page})=>{const{editor,panel}=await seed(page);await filter(panel,'1');const cell=editor.locator('tr').nth(1).locator('td p').first();await cell.click();await editor.evaluate(el=>el.dispatchEvent(new CompositionEvent('compositionstart',{bubbles:true,data:''})));await editor.press('Home');await editor.press('Shift+End');await page.keyboard.insertText('0');await expect(editor.locator('tr').nth(1)).toBeVisible();await editor.evaluate(el=>el.dispatchEvent(new CompositionEvent('compositionend',{bubbles:true,data:'0'})));await editor.locator('tr').last().locator('td p').first().click();await expect(editor.locator('tr').nth(1)).toBeHidden();await expect.poll(()=>values(editor)).toEqual(['3']);});\n  41 | test('RTS221 hidden-gap range paste cannot change hidden cell content',async({page})=>{const{editor,panel,host}=await seed(page);await hide(panel,'row',2);await editor.locator('tr').nth(1).locator('td p').first().click();await editor.press('Alt+F10');await page.getByRole('button',{name:'Выделить ячейку',exact:true}).click();await editor.press('Shift+ArrowDown');const before=await editor.innerHTML();await editor.evaluate(el=>{const data=new DataTransfer();data.setData('text/plain','A\\tB\\nC\\tD');el.dispatchEvent(new ClipboardEvent('paste',{clipboardData:data,bubbles:true,cancelable:true}));});await expect(host.getByRole('alert')).toContainText(/скрыт|невидим/);expect(await editor.innerHTML()).toBe(before);});\n    at E:\\dev\\codex\\tessera_2\\tests\\e2e\\rich-block-table-views.spec.ts:38:576"
+                    }
+                  ],
+                  "stdout": [],
+                  "stderr": [],
+                  "retry": 0,
+                  "startTime": "2026-11-13T03:57:21.802Z",
+                  "annotations": [],
+                  "attachments": [
+                    {
+                      "name": "error-context",
+                      "contentType": "text/markdown",
+                      "path": "E:\\dev\\codex\\tessera_2\\openspec\\changes\\add-rich-block-tables-stage-2\\evidence\\ui-all-v2-traces\\rich-block-table-views-RTS-afe97-iding-and-reveals-full-data\\error-context.md"
+                    },
+                    {
+                      "name": "trace",
+                      "contentType": "application/zip",
+                      "path": "E:\\dev\\codex\\tessera_2\\openspec\\changes\\add-rich-block-tables-stage-2\\evidence\\ui-all-v2-traces\\rich-block-table-views-RTS-afe97-iding-and-reveals-full-data\\trace.zip"
+                    }
+                  ],
+                  "errorLocation": {
+                    "file": "E:\\dev\\codex\\tessera_2\\tests\\e2e\\rich-block-table-views.spec.ts",
+                    "column": 576,
+                    "line": 38
+                  }
+                }
+              ],
+              "status": "unexpected"
+            }
+          ],
+          "id": "4a2de7a146d311f1879f-d5d9c3efc9f567132f80",
+          "file": "rich-block-table-views.spec.ts",
+          "line": 1,
+          "column": 68
+        },
+        {
+          "title": "RTS219 storage corruption and quota errors retain usable memory-only view controls",
+          "ok": true,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 30000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "",
+              "projectName": "",
+              "results": [
+                {
+                  "workerIndex": 2,
+                  "parallelIndex": 0,
+                  "status": "passed",
+                  "duration": 2434,
+                  "errors": [],
+                  "stdout": [],
+                  "stderr": [],
+                  "retry": 0,
+                  "startTime": "2026-11-13T03:57:30.544Z",
+                  "annotations": [],
+                  "attachments": []
+                }
+              ],
+              "status": "expected"
+            }
+          ],
+          "id": "4a2de7a146d311f1879f-ab5917df56e94a94bb68",
+          "file": "rich-block-table-views.spec.ts",
+          "line": 1,
+          "column": 68
+        },
+        {
+          "title": "RTS220 composition keeps an edited newly nonmatching row visible until leaving it",
+          "ok": true,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 30000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "",
+              "projectName": "",
+              "results": [
+                {
+                  "workerIndex": 2,
+                  "parallelIndex": 0,
+                  "status": "passed",
+                  "duration": 2280,
+                  "errors": [],
+                  "stdout": [],
+                  "stderr": [],
+                  "retry": 0,
+                  "startTime": "2026-11-13T03:57:33.252Z",
+                  "annotations": [],
+                  "attachments": []
+                }
+              ],
+              "status": "expected"
+            }
+          ],
+          "id": "4a2de7a146d311f1879f-7ccd9a33131cfd94a6c4",
+          "file": "rich-block-table-views.spec.ts",
+          "line": 1,
+          "column": 68
+        },
+        {
+          "title": "RTS221 hidden-gap range paste cannot change hidden cell content",
+          "ok": true,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 30000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "",
+              "projectName": "",
+              "results": [
+                {
+                  "workerIndex": 2,
+                  "parallelIndex": 0,
+                  "status": "passed",
+                  "duration": 2147,
+                  "errors": [],
+                  "stdout": [],
+                  "stderr": [],
+                  "retry": 0,
+                  "startTime": "2026-11-13T03:57:35.544Z",
+                  "annotations": [],
+                  "attachments": []
+                }
+              ],
+              "status": "expected"
+            }
+          ],
+          "id": "4a2de7a146d311f1879f-a84149cb2e2f3ec795c3",
+          "file": "rich-block-table-views.spec.ts",
+          "line": 1,
+          "column": 68
+        },
+        {
+          "title": "RTS222 hidden rows block destructive table actions while width changes retain complete columns",
+          "ok": true,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 30000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "",
+              "projectName": "",
+              "results": [
+                {
+                  "workerIndex": 2,
+                  "parallelIndex": 0,
+                  "status": "passed",
+                  "duration": 2140,
+                  "errors": [],
+                  "stdout": [],
+                  "stderr": [],
+                  "retry": 0,
+                  "startTime": "2026-11-13T03:57:37.701Z",
+                  "annotations": [],
+                  "attachments": []
+                }
+              ],
+              "status": "expected"
+            }
+          ],
+          "id": "4a2de7a146d311f1879f-8c2611959906cef6e487",
+          "file": "rich-block-table-views.spec.ts",
+          "line": 1,
+          "column": 68
+        },
+        {
+          "title": "RTS223 explicitly hiding the caret row transfers focus without a save or discarded draft",
+          "ok": true,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 30000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "",
+              "projectName": "",
+              "results": [
+                {
+                  "workerIndex": 2,
+                  "parallelIndex": 0,
+                  "status": "passed",
+                  "duration": 2171,
+                  "errors": [],
+                  "stdout": [],
+                  "stderr": [],
+                  "retry": 0,
+                  "startTime": "2026-11-13T03:57:39.852Z",
+                  "annotations": [],
+                  "attachments": []
+                }
+              ],
+              "status": "expected"
+            }
+          ],
+          "id": "4a2de7a146d311f1879f-73b926658927481e41b8",
+          "file": "rich-block-table-views.spec.ts",
+          "line": 1,
+          "column": 68
+        },
+        {
+          "title": "RTS224 pin axes keep one semantic matrix corner while both table scroll axes move",
+          "ok": true,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 30000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "",
+              "projectName": "",
+              "results": [
+                {
+                  "workerIndex": 2,
+                  "parallelIndex": 0,
+                  "status": "passed",
+                  "duration": 2609,
+                  "errors": [],
+                  "stdout": [],
+                  "stderr": [],
+                  "retry": 0,
+                  "startTime": "2026-11-13T03:57:42.036Z",
+                  "annotations": [],
+                  "attachments": []
+                }
+              ],
+              "status": "expected"
+            }
+          ],
+          "id": "4a2de7a146d311f1879f-6616e4d62fe676c178d6",
+          "file": "rich-block-table-views.spec.ts",
+          "line": 1,
+          "column": 68
+        },
+        {
+          "title": "RTS225 absent header semantics make matching pin controls unavailable with explanations",
+          "ok": true,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 30000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "",
+              "projectName": "",
+              "results": [
+                {
+                  "workerIndex": 2,
+                  "parallelIndex": 0,
+                  "status": "passed",
+                  "duration": 2331,
+                  "errors": [],
+                  "stdout": [],
+                  "stderr": [],
+                  "retry": 0,
+                  "startTime": "2026-11-13T03:57:44.655Z",
+                  "annotations": [],
+                  "attachments": []
+                }
+              ],
+              "status": "expected"
+            }
+          ],
+          "id": "4a2de7a146d311f1879f-86f51518c94b001520b2",
+          "file": "rich-block-table-views.spec.ts",
+          "line": 1,
+          "column": 68
+        },
+        {
+          "title": "RTS226 pinned controls and visible focus remain usable at narrow viewport and supported zoom",
+          "ok": true,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 30000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "",
+              "projectName": "",
+              "results": [
+                {
+                  "workerIndex": 2,
+                  "parallelIndex": 0,
+                  "status": "passed",
+                  "duration": 3235,
+                  "errors": [],
+                  "stdout": [],
+                  "stderr": [],
+                  "retry": 0,
+                  "startTime": "2026-11-13T03:57:46.999Z",
+                  "annotations": [],
+                  "attachments": []
+                }
+              ],
+              "status": "expected"
+            }
+          ],
+          "id": "4a2de7a146d311f1879f-8063b27f9e3849e8dcf4",
+          "file": "rich-block-table-views.spec.ts",
+          "line": 1,
+          "column": 68
+        },
+        {
+          "title": "RTS227 unsupported saved geometry and opaque content keep stage2 actions unavailable",
+          "ok": true,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 30000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "",
+              "projectName": "",
+              "results": [
+                {
+                  "workerIndex": 2,
+                  "parallelIndex": 0,
+                  "status": "passed",
+                  "duration": 2115,
+                  "errors": [],
+                  "stdout": [],
+                  "stderr": [],
+                  "retry": 0,
+                  "startTime": "2026-11-13T03:57:50.245Z",
+                  "annotations": [],
+                  "attachments": []
+                }
+              ],
+              "status": "expected"
+            }
+          ],
+          "id": "4a2de7a146d311f1879f-dd405871815b447b1997",
+          "file": "rich-block-table-views.spec.ts",
+          "line": 1,
+          "column": 68
+        },
+        {
+          "title": "RTS228 view-only operations keep an empty table and its graph revision on settlement",
+          "ok": true,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 30000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "",
+              "projectName": "",
+              "results": [
+                {
+                  "workerIndex": 2,
+                  "parallelIndex": 0,
+                  "status": "passed",
+                  "duration": 2262,
+                  "errors": [],
+                  "stdout": [],
+                  "stderr": [],
+                  "retry": 0,
+                  "startTime": "2026-11-13T03:57:52.370Z",
+                  "annotations": [],
+                  "attachments": []
+                }
+              ],
+              "status": "expected"
+            }
+          ],
+          "id": "4a2de7a146d311f1879f-c37d2a2c01078ae438ff",
+          "file": "rich-block-table-views.spec.ts",
+          "line": 1,
+          "column": 68
+        },
+        {
+          "title": "RTS229 keyboard controls announce active counts and Escape closes the inner filter first",
+          "ok": true,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 30000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "",
+              "projectName": "",
+              "results": [
+                {
+                  "workerIndex": 2,
+                  "parallelIndex": 0,
+                  "status": "passed",
+                  "duration": 2312,
+                  "errors": [],
+                  "stdout": [],
+                  "stderr": [],
+                  "retry": 0,
+                  "startTime": "2026-11-13T03:57:54.645Z",
+                  "annotations": [],
+                  "attachments": []
+                }
+              ],
+              "status": "expected"
+            }
+          ],
+          "id": "4a2de7a146d311f1879f-695116e13c08b895e95c",
+          "file": "rich-block-table-views.spec.ts",
+          "line": 1,
+          "column": 68
+        },
+        {
+          "title": "RTS230 full rich copy includes hidden canonical rows and columns with no personal metadata",
+          "ok": true,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 30000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "",
+              "projectName": "",
+              "results": [
+                {
+                  "workerIndex": 2,
+                  "parallelIndex": 0,
+                  "status": "passed",
+                  "duration": 2150,
+                  "errors": [],
+                  "stdout": [],
+                  "stderr": [],
+                  "retry": 0,
+                  "startTime": "2026-11-13T03:57:56.971Z",
+                  "annotations": [],
+                  "attachments": []
+                }
+              ],
+              "status": "expected"
+            }
+          ],
+          "id": "4a2de7a146d311f1879f-3fd8ca163a7a19315219",
+          "file": "rich-block-table-views.spec.ts",
+          "line": 1,
+          "column": 68
+        },
+        {
+          "title": "RTS231 visible table copy explicitly compresses physical gaps to a rich rectangle",
+          "ok": true,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 30000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "",
+              "projectName": "",
+              "results": [
+                {
+                  "workerIndex": 2,
+                  "parallelIndex": 0,
+                  "status": "passed",
+                  "duration": 2192,
+                  "errors": [],
+                  "stdout": [],
+                  "stderr": [],
+                  "retry": 0,
+                  "startTime": "2026-11-13T03:57:59.131Z",
+                  "annotations": [],
+                  "attachments": []
+                }
+              ],
+              "status": "expected"
+            }
+          ],
+          "id": "4a2de7a146d311f1879f-d2769c903f04f9624eab",
+          "file": "rich-block-table-views.spec.ts",
+          "line": 1,
+          "column": 68
+        },
+        {
+          "title": "RTS232 zero-result visible copy reports a reason before publishing clipboard data",
+          "ok": true,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 30000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "",
+              "projectName": "",
+              "results": [
+                {
+                  "workerIndex": 2,
+                  "parallelIndex": 0,
+                  "status": "passed",
+                  "duration": 2245,
+                  "errors": [],
+                  "stdout": [],
+                  "stderr": [],
+                  "retry": 0,
+                  "startTime": "2026-11-13T03:58:01.332Z",
+                  "annotations": [],
+                  "attachments": []
+                }
+              ],
+              "status": "expected"
+            }
+          ],
+          "id": "4a2de7a146d311f1879f-d07a1d14e103a856a63a",
+          "file": "rich-block-table-views.spec.ts",
+          "line": 1,
+          "column": 68
+        },
+        {
+          "title": "RTS233 visible-cell Tab skips omitted rows and exits without appending hidden data",
+          "ok": true,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 30000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "",
+              "projectName": "",
+              "results": [
+                {
+                  "workerIndex": 2,
+                  "parallelIndex": 0,
+                  "status": "passed",
+                  "duration": 2409,
+                  "errors": [],
+                  "stdout": [],
+                  "stderr": [],
+                  "retry": 0,
+                  "startTime": "2026-11-13T03:58:03.588Z",
+                  "annotations": [],
+                  "attachments": []
+                }
+              ],
+              "status": "expected"
+            }
+          ],
+          "id": "4a2de7a146d311f1879f-a39feb14c3cb61f8fd9c",
+          "file": "rich-block-table-views.spec.ts",
+          "line": 1,
+          "column": 68
+        }
+      ]
+    }
+  ],
+  "errors": [],
+  "stats": {
+    "startTime": "2026-11-13T03:56:05.698Z",
+    "duration": 120668.489,
+    "expected": 32,
+    "skipped": 0,
+    "unexpected": 2,
+    "flaky": 0
+  }
+}
+[ELIFECYCLE] Command failed with exit code 1.

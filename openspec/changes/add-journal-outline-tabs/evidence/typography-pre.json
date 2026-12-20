@@ -1,0 +1,25 @@
+{
+  "gateStatus": "PASS",
+  "reviewerContext": "fresh-read-only",
+  "reviewerModel": "GPT-6 (Codex frontier family)",
+  "implementationModel": "GPT-6 (Codex frontier family)",
+  "changeName": "add-journal-outline-tabs",
+  "phase": "07",
+  "reviewSession": "/root/journal_type_pre_repair",
+  "reviewedArtifacts": {
+    "openspec/changes/add-journal-outline-tabs/proposal.md": "9fa91318c25e7c698c3ce70378eedd52984c07c46d148234e00644ba27ae7315",
+    "openspec/changes/add-journal-outline-tabs/design.md": "f5d27979ee0179c1f5c3fd089b89dd0f1b3c4fd71d297a68182918fde32fa8c1",
+    "openspec/changes/add-journal-outline-tabs/specs/editor-ui/spec.md": "24ed7ad70b0cc9ce34c7b9f22208c3af85ca310ad85863e08716208aa7496750",
+    "openspec/changes/add-journal-outline-tabs/evidence/typography-planning-tasks.md": "f02909e907bbb0f715e243cbfa37b71ab1af6ca61340291f478d0971f1343c39",
+    "openspec/changes/add-journal-outline-tabs/bdd/journal-outline-tabs.feature": "6ffeeb5b16dbceb94180c6b0de6f9522777032ca681c60bf457421db3652dc1e",
+    "openspec/changes/add-journal-outline-tabs/scope.mjs": "3f6382fd6992f6e031393ff4775e325ebfc2575f68c0c3083b11963d6696e642",
+    "openspec/changes/add-journal-outline-tabs/scope-inventory.json": "f693d85b4be783db2ee109ac432c0a61f4e65411d3cfa32abc810091ac51394e",
+    "openspec/changes/add-journal-outline-tabs/evidence/typography-scope-baseline.json": "1c33fb73ac375bef3d7c6558b8ad3ab25460f34be0976997b905cfea2e700d69",
+    "upstream/baseline.json": "59630cd9ee34ed05ba897a41c887c8d3f40ab08e0e33e05cb3c8e3331f44a4d8"
+  },
+  "preconditions": [
+    "All eight scope expansion paths match live and frozen hashes. Existing graph authority, other surfaces and explicit typography stay in scope of their existing contracts.",
+    "Journal base 16 keeps toolbar inspection, explicit 14 and reset semantics aligned. Run machine PRE and RED before production.",
+    "Verify reading, editing, solo tabs, toolbar/revision semantics, BDD and pinned parity, full verify, scope and fresh POST."
+  ]
+}

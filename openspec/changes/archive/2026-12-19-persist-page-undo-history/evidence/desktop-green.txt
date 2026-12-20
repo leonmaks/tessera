@@ -1,0 +1,14 @@
+$ node --require ./scripts/windows-user-info-shim.cjs ./node_modules/@playwright/test/cli.js test --config playwright.electron.config.ts tests/desktop/persistent-editor-history.spec.ts tests/desktop/block-redo-shortcut.spec.ts tests/desktop/rich-table-view-overlay.spec.ts --output .tmp/persistent-history-green
+
+Running 6 tests using 1 worker
+
+(node:13456) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+(Use `node --trace-warnings ...` to show where the warning was created)
+  ok 1 tests\desktop\block-redo-shortcut.spec.ts:26:3 › page Ctrl+Shift+Z repeats removal of an empty table block and survives restart (3.8s)
+  ok 2 tests\desktop\block-redo-shortcut.spec.ts:26:3 › page Ctrl+Z without changing focus restores the same block after redo and restart (3.3s)
+  ok 3 tests\desktop\persistent-editor-history.spec.ts:26:1 › Ctrl+Z after a full restart re-removes the restored empty table block (5.1s)
+  ok 4 tests\desktop\rich-table-view-overlay.spec.ts:9:49 › TVP15 isolated desktop page retains personal view and empty table but discards the open overlay and draft (5.1s)
+  ok 5 tests\desktop\rich-table-view-overlay.spec.ts:9:49 › TVP15 isolated desktop journal retains personal view and empty table but discards the open overlay and draft (5.0s)
+  ok 6 tests\desktop\rich-table-view-overlay.spec.ts:9:49 › TVP15 isolated desktop event retains personal view and empty table but discards the open overlay and draft (5.0s)
+
+  6 passed (29.6s)

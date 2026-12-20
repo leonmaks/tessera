@@ -1,0 +1,34 @@
+$ node --require ./scripts/windows-user-info-shim.cjs ./node_modules/vitest/vitest.mjs run tests/parity/rich-block-table-views.test.ts tests/parity/rich-block-tables.test.ts
+
+ RUN  v5.0.4 E:/dev/codex/tessera_2
+
+ ❯ tests/parity/rich-block-table-views.test.ts (1 test | 1 failed) 3660ms
+   × RTS201 RTS209 native differential graph order identity atomicity and Undo; personal view remains candidate-only 3659ms
+
+⎯⎯⎯⎯⎯⎯⎯ Failed Tests 1 ⎯⎯⎯⎯⎯⎯⎯
+
+ FAIL  tests/parity/rich-block-table-views.test.ts > RTS201 RTS209 native differential graph order identity atomicity and Undo; personal view remains candidate-only
+AssertionError: expected 'Head | Value\nRowB | 1\nRowA | 2' to be 'Head\tValue\nRowB\t1\nRowA\t2' // Object.is equality
+
+- Expected
++ Received
+
+- Head	Value
++ Head | Value
+- RowB	1
++ RowB | 1
+- RowA	2
++ RowA | 2
+
+ ❯ tests/parity/rich-block-table-views.test.ts:35:99
+
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/1]⎯
+
+
+ Test Files  1 failed | 1 passed (2)
+      Tests  1 failed | 1 passed (2)
+   Start at  06:57:41
+   Duration  7.82s (tests 94%, import 5%, transform 1%)
+
+[ELIFECYCLE] Test failed. See above for more details.

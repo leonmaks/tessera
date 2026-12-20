@@ -1,0 +1,45 @@
+[
+  {
+    "name": "bdd",
+    "executable": "pnpm",
+    "arguments": [
+      "test:bdd",
+      "--tags",
+      "@table-view-coordinate-options",
+      "--format",
+      "summary",
+      "--format",
+      "json:openspec/changes/fix-cem07-coordinate-timeout/evidence/bdd.json"
+    ],
+    "started": "2026-11-14T04:03:04.0435326Z",
+    "finished": "2026-11-14T04:03:30.2992052Z",
+    "exitCode": 0,
+    "status": "PASS",
+    "log": "openspec\\changes\\fix-cem07-coordinate-timeout\\evidence\\bdd.log",
+    "debug": false,
+    "temp": "E:\\dev\\codex\\tessera_2\\.tmp\\cem07-temp"
+  },
+  {
+    "name": "browser",
+    "executable": "pnpm",
+    "arguments": [
+      "test:e2e",
+      "tests/e2e/compact-editor-menu.spec.ts",
+      "tests/e2e/editor-menu.spec.ts",
+      "tests/e2e/rich-block-table-views.spec.ts",
+      "--workers=1",
+      "--retries=0",
+      "--max-failures=1",
+      "--reporter=list,json",
+      "--output",
+      "openspec/changes/fix-cem07-coordinate-timeout/evidence/browser-artifacts"
+    ],
+    "started": "2026-11-14T04:03:30.3501653Z",
+    "finished": "2026-11-14T04:04:10.5015576Z",
+    "exitCode": 1,
+    "status": "FAIL",
+    "log": "openspec\\changes\\fix-cem07-coordinate-timeout\\evidence\\browser.log",
+    "debug": false,
+    "temp": "E:\\dev\\codex\\tessera_2\\.tmp\\cem07-temp"
+  }
+]

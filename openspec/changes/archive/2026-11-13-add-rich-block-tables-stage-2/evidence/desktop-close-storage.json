@@ -1,0 +1,167 @@
+$ node --require ./scripts/windows-user-info-shim.cjs ./node_modules/@playwright/test/cli.js test --config playwright.electron.config.ts tests/desktop/rich-block-table-views.spec.ts --grep page --retries=0 --reporter=json --output=openspec/changes/add-rich-block-tables-stage-2/evidence/desktop-close-storage-traces
+{
+  "config": {
+    "argv": [
+      "E:\\Program Files\\nodejs\\node.exe",
+      "E:\\dev\\codex\\tessera_2\\node_modules\\@playwright\\test\\cli.js",
+      "test",
+      "--config",
+      "playwright.electron.config.ts",
+      "tests/desktop/rich-block-table-views.spec.ts",
+      "--grep",
+      "page",
+      "--retries=0",
+      "--reporter=json",
+      "--output=openspec/changes/add-rich-block-tables-stage-2/evidence/desktop-close-storage-traces"
+    ],
+    "configFile": "E:\\dev\\codex\\tessera_2\\playwright.electron.config.ts",
+    "rootDir": "E:/dev/codex/tessera_2/tests/desktop",
+    "failOnFlakyTests": false,
+    "forbidOnly": false,
+    "fullyParallel": false,
+    "globalSetup": null,
+    "globalTeardown": null,
+    "globalTimeout": 0,
+    "grep": {},
+    "grepInvert": null,
+    "maxFailures": 0,
+    "metadata": {
+      "actualWorkers": 1
+    },
+    "preserveOutput": "always",
+    "projects": [
+      {
+        "outputDir": "E:/dev/codex/tessera_2/openspec/changes/add-rich-block-tables-stage-2/evidence/desktop-close-storage-traces",
+        "repeatEach": 1,
+        "retries": 0,
+        "metadata": {
+          "actualWorkers": 1
+        },
+        "id": "",
+        "name": "",
+        "testDir": "E:/dev/codex/tessera_2/tests/desktop",
+        "testIgnore": [],
+        "testMatch": [
+          "**/*.@(spec|test).?(c|m)[jt]s?(x)"
+        ],
+        "timeout": 60000
+      }
+    ],
+    "quiet": false,
+    "reporter": [
+      [
+        "json"
+      ]
+    ],
+    "reportSlowTests": {
+      "max": 5,
+      "threshold": 300000
+    },
+    "shard": null,
+    "tags": [],
+    "updateSnapshots": "missing",
+    "updateSourceMethod": "patch",
+    "version": "1.63.0",
+    "workers": 1,
+    "webServer": null
+  },
+  "suites": [
+    {
+      "title": "rich-block-table-views.spec.ts",
+      "file": "rich-block-table-views.spec.ts",
+      "column": 0,
+      "line": 0,
+      "specs": [
+        {
+          "title": "RTS216 RTS207 RTS208 isolated desktop page view restart sort Undo and stale draft",
+          "ok": false,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 120000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "",
+              "projectName": "",
+              "results": [
+                {
+                  "workerIndex": 0,
+                  "parallelIndex": 0,
+                  "status": "failed",
+                  "duration": 13183,
+                  "error": {
+                    "message": "Error: \u001b[2mexpect(\u001b[22m\u001b[31mlocator\u001b[39m\u001b[2m).\u001b[22mtoHaveCount\u001b[2m(\u001b[22m\u001b[32mexpected\u001b[39m\u001b[2m)\u001b[22m failed\n\nLocator:  locator('[data-block=\"bf8d169d-893e-4694-a0c7-cb1d9c356af2\"]').first().locator('tr').first().locator('th:visible')\nExpected: \u001b[32m2\u001b[39m\nReceived: \u001b[31m3\u001b[39m\nTimeout:  10000ms\n\nCall log:\n\u001b[2m  - Expect \"toHaveCount\" locator('[data-block=\"bf8d169d-893e-4694-a0c7-cb1d9c356af2\"]').first().locator('tr').first().locator('th:visible') with timeout 10000ms\u001b[22m\n\u001b[2m  - waiting for locator('[data-block=\"bf8d169d-893e-4694-a0c7-cb1d9c356af2\"]').first().locator('tr').first().locator('th:visible')\u001b[22m\n\u001b[2m    23 × locator resolved to 3 elements\u001b[22m\n\u001b[2m       - unexpected value \"3\"\u001b[22m\n",
+                    "stack": "Error: \u001b[2mexpect(\u001b[22m\u001b[31mlocator\u001b[39m\u001b[2m).\u001b[22mtoHaveCount\u001b[2m(\u001b[22m\u001b[32mexpected\u001b[39m\u001b[2m)\u001b[22m failed\n\nLocator:  locator('[data-block=\"bf8d169d-893e-4694-a0c7-cb1d9c356af2\"]').first().locator('tr').first().locator('th:visible')\nExpected: \u001b[32m2\u001b[39m\nReceived: \u001b[31m3\u001b[39m\nTimeout:  10000ms\n\nCall log:\n\u001b[2m  - Expect \"toHaveCount\" locator('[data-block=\"bf8d169d-893e-4694-a0c7-cb1d9c356af2\"]').first().locator('tr').first().locator('th:visible') with timeout 10000ms\u001b[22m\n\u001b[2m  - waiting for locator('[data-block=\"bf8d169d-893e-4694-a0c7-cb1d9c356af2\"]').first().locator('tr').first().locator('th:visible')\u001b[22m\n\u001b[2m    23 × locator resolved to 3 elements\u001b[22m\n\u001b[2m       - unexpected value \"3\"\u001b[22m\n\n    at E:\\dev\\codex\\tessera_2\\tests\\desktop\\rich-block-table-views.spec.ts:25:638",
+                    "location": {
+                      "file": "E:\\dev\\codex\\tessera_2\\tests\\desktop\\rich-block-table-views.spec.ts",
+                      "column": 638,
+                      "line": 25
+                    },
+                    "snippet": "  23 |   const host=()=>page.locator(`[data-block=\"${id}\"]`).first();await host().locator('td p').first().click();let editor=page.locator(`[data-block=\"${id}\"][contenteditable=true]`);let panel=page.getByRole('group',{name:'Личный вид таблицы 1',exact:true});await panel.locator('summary').click();const before=await d.snapshot();await panel.getByLabel('Скрыть столбец',{exact:true}).selectOption({value:'2'});await panel.getByRole('button',{name:'Скрыть выбранный столбец',exact:true}).click();await panel.getByRole('button',{name:'Закрепить шапку сверху',exact:true}).click();expect(await d.snapshot()).toEqual(before);\n  24 |   await panel.getByLabel('Столбец сортировки',{exact:true}).selectOption({value:'1'});await panel.getByLabel('Тип сортировки',{exact:true}).selectOption('number');await panel.getByRole('button',{name:'Сортировать по возрастанию',exact:true}).click();await expect(editor.locator('tr').nth(1).locator('td').first()).toHaveText('1');await test.info().attach('before-pending-close',{body:JSON.stringify(await page.evaluate(()=>({preferences:Object.entries(localStorage).filter(([key])=>key.startsWith('tessera.rich-table-view.v1:')),status:document.querySelector('[role=log]')?.textContent,columns:Array.from(document.querySelectorAll('tr')[0]?.cells??[]).filter(cell=>getComputedStyle(cell).display!=='none').length}))),contentType:'application/json'});await app.close();\n> 25 |   app=await launch();page=await app.firstWindow();await expect(page.locator('.topbar')).toBeVisible();d=new ProjectJournalDriver(page);await d.go(`tessera://app${path}`);await test.info().attach('after-pending-close',{body:JSON.stringify({writes:preferenceWrites,stored:await page.evaluate(()=>Object.entries(localStorage).filter(([key])=>key.startsWith('tessera.rich-table-view.v1:'))),saved:(await d.snapshot()).blocks.find(b=>b.uuid===id)?.document,status:await page.getByRole('log',{name:'Состояние личного вида'}).allTextContents()}),contentType:'application/json'});await expect(host().locator('tr').first().locator('th:visible')).toHaveCount(2);const committed=(await d.snapshot()).blocks.find(b=>b.uuid===id)!.document,rich=parseRichDocument(committed).content[1];if(rich?.type!=='table')throw Error('Missing table after restart');expect(rich.content.slice(1).map(r=>richTableCellText(r.content[1]))).toEqual(['1','2','3']);\n     |                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                              ^\n  26 |   // Verify saved Undo in the current session, including the accepted sorted predecessor.\n  27 |   await host().locator('td p').first().click();editor=page.locator(`[data-block=\"${id}\"][contenteditable=true]`);panel=page.getByRole('group',{name:'Личный вид таблицы 1',exact:true});await panel.locator('summary').click();await panel.getByLabel('Столбец сортировки',{exact:true}).selectOption({value:'1'});await panel.getByLabel('Тип сортировки',{exact:true}).selectOption('number');await panel.getByRole('button',{name:'Сортировать по убыванию',exact:true}).click();await editor.press('Control+Enter');await awaitSaved(page);await page.locator(`[data-testid=block-row][data-uuid=\"${id}\"]`).getByRole('button',{name:'Действия блока',exact:true}).press('Control+z');await awaitSaved(page);expect((await d.snapshot()).blocks.find(b=>b.uuid===id)?.document).toEqual(committed);\n  28 |   const beforeCorrupt=await d.snapshot();await page.evaluate(()=>{for(const key of Object.keys(localStorage))if(key.startsWith('tessera.rich-table-view.v1:'))localStorage.setItem(key,'{broken');});await page.reload();await expect(page.locator('.topbar')).toBeVisible();await expect(host().locator('tr').first().locator('th:visible')).toHaveCount(3);await expect(page.getByRole('log',{name:'Состояние личного вида'})).toContainText(/повреж|хранилищ/);expect(await d.snapshot()).toEqual(beforeCorrupt);"
+                  },
+                  "errors": [
+                    {
+                      "location": {
+                        "file": "E:\\dev\\codex\\tessera_2\\tests\\desktop\\rich-block-table-views.spec.ts",
+                        "column": 638,
+                        "line": 25
+                      },
+                      "message": "Error: \u001b[2mexpect(\u001b[22m\u001b[31mlocator\u001b[39m\u001b[2m).\u001b[22mtoHaveCount\u001b[2m(\u001b[22m\u001b[32mexpected\u001b[39m\u001b[2m)\u001b[22m failed\n\nLocator:  locator('[data-block=\"bf8d169d-893e-4694-a0c7-cb1d9c356af2\"]').first().locator('tr').first().locator('th:visible')\nExpected: \u001b[32m2\u001b[39m\nReceived: \u001b[31m3\u001b[39m\nTimeout:  10000ms\n\nCall log:\n\u001b[2m  - Expect \"toHaveCount\" locator('[data-block=\"bf8d169d-893e-4694-a0c7-cb1d9c356af2\"]').first().locator('tr').first().locator('th:visible') with timeout 10000ms\u001b[22m\n\u001b[2m  - waiting for locator('[data-block=\"bf8d169d-893e-4694-a0c7-cb1d9c356af2\"]').first().locator('tr').first().locator('th:visible')\u001b[22m\n\u001b[2m    23 × locator resolved to 3 elements\u001b[22m\n\u001b[2m       - unexpected value \"3\"\u001b[22m\n\n\n  23 |   const host=()=>page.locator(`[data-block=\"${id}\"]`).first();await host().locator('td p').first().click();let editor=page.locator(`[data-block=\"${id}\"][contenteditable=true]`);let panel=page.getByRole('group',{name:'Личный вид таблицы 1',exact:true});await panel.locator('summary').click();const before=await d.snapshot();await panel.getByLabel('Скрыть столбец',{exact:true}).selectOption({value:'2'});await panel.getByRole('button',{name:'Скрыть выбранный столбец',exact:true}).click();await panel.getByRole('button',{name:'Закрепить шапку сверху',exact:true}).click();expect(await d.snapshot()).toEqual(before);\n  24 |   await panel.getByLabel('Столбец сортировки',{exact:true}).selectOption({value:'1'});await panel.getByLabel('Тип сортировки',{exact:true}).selectOption('number');await panel.getByRole('button',{name:'Сортировать по возрастанию',exact:true}).click();await expect(editor.locator('tr').nth(1).locator('td').first()).toHaveText('1');await test.info().attach('before-pending-close',{body:JSON.stringify(await page.evaluate(()=>({preferences:Object.entries(localStorage).filter(([key])=>key.startsWith('tessera.rich-table-view.v1:')),status:document.querySelector('[role=log]')?.textContent,columns:Array.from(document.querySelectorAll('tr')[0]?.cells??[]).filter(cell=>getComputedStyle(cell).display!=='none').length}))),contentType:'application/json'});await app.close();\n> 25 |   app=await launch();page=await app.firstWindow();await expect(page.locator('.topbar')).toBeVisible();d=new ProjectJournalDriver(page);await d.go(`tessera://app${path}`);await test.info().attach('after-pending-close',{body:JSON.stringify({writes:preferenceWrites,stored:await page.evaluate(()=>Object.entries(localStorage).filter(([key])=>key.startsWith('tessera.rich-table-view.v1:'))),saved:(await d.snapshot()).blocks.find(b=>b.uuid===id)?.document,status:await page.getByRole('log',{name:'Состояние личного вида'}).allTextContents()}),contentType:'application/json'});await expect(host().locator('tr').first().locator('th:visible')).toHaveCount(2);const committed=(await d.snapshot()).blocks.find(b=>b.uuid===id)!.document,rich=parseRichDocument(committed).content[1];if(rich?.type!=='table')throw Error('Missing table after restart');expect(rich.content.slice(1).map(r=>richTableCellText(r.content[1]))).toEqual(['1','2','3']);\n     |                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                              ^\n  26 |   // Verify saved Undo in the current session, including the accepted sorted predecessor.\n  27 |   await host().locator('td p').first().click();editor=page.locator(`[data-block=\"${id}\"][contenteditable=true]`);panel=page.getByRole('group',{name:'Личный вид таблицы 1',exact:true});await panel.locator('summary').click();await panel.getByLabel('Столбец сортировки',{exact:true}).selectOption({value:'1'});await panel.getByLabel('Тип сортировки',{exact:true}).selectOption('number');await panel.getByRole('button',{name:'Сортировать по убыванию',exact:true}).click();await editor.press('Control+Enter');await awaitSaved(page);await page.locator(`[data-testid=block-row][data-uuid=\"${id}\"]`).getByRole('button',{name:'Действия блока',exact:true}).press('Control+z');await awaitSaved(page);expect((await d.snapshot()).blocks.find(b=>b.uuid===id)?.document).toEqual(committed);\n  28 |   const beforeCorrupt=await d.snapshot();await page.evaluate(()=>{for(const key of Object.keys(localStorage))if(key.startsWith('tessera.rich-table-view.v1:'))localStorage.setItem(key,'{broken');});await page.reload();await expect(page.locator('.topbar')).toBeVisible();await expect(host().locator('tr').first().locator('th:visible')).toHaveCount(3);await expect(page.getByRole('log',{name:'Состояние личного вида'})).toContainText(/повреж|хранилищ/);expect(await d.snapshot()).toEqual(beforeCorrupt);\n    at E:\\dev\\codex\\tessera_2\\tests\\desktop\\rich-block-table-views.spec.ts:25:638"
+                    }
+                  ],
+                  "stdout": [],
+                  "stderr": [],
+                  "retry": 0,
+                  "startTime": "2026-11-13T05:37:19.157Z",
+                  "annotations": [],
+                  "attachments": [
+                    {
+                      "name": "before-pending-close",
+                      "contentType": "application/json",
+                      "body": "eyJwcmVmZXJlbmNlcyI6W10sInN0YXR1cyI6ItCh0L7QstC/0LDQu9C+OiAzINC40LcgMy4g0KHQutGA0YvRgtC+INCy0YDRg9GH0L3Rg9GOINGB0YLRgNC+0Lo6IDAsINGB0YLQvtC70LHRhtC+0LI6IDEuICIsImNvbHVtbnMiOjJ9"
+                    },
+                    {
+                      "name": "after-pending-close",
+                      "contentType": "application/json",
+                      "body": "eyJ3cml0ZXMiOlsiX190YWJsZVByZWZfX3tcImtleVwiOlwidGVzc2VyYS5yaWNoLXRhYmxlLXZpZXcudjE6MDI1ZDFmMTAtZWI0My00Yzc0LWIzM2ItNmU4OTg5NWI1OTY3OmJmOGQxNjlkLTg5M2UtNDY5NC1hMGM3LWNiMWQ5YzM1NmFmMjoxXCIsXCJ2YWx1ZVwiOlwie1xcXCJ2ZXJzaW9uXFxcIjoxLFxcXCJncmFwaFV1aWRcXFwiOlxcXCIwMjVkMWYxMC1lYjQzLTRjNzQtYjMzYi02ZTg5ODk1YjU5NjdcXFwiLFxcXCJibG9ja1V1aWRcXFwiOlxcXCJiZjhkMTY5ZC04OTNlLTQ2OTQtYTBjNy1jYjFkOWMzNTZhZjJcXFwiLFxcXCJ0YWJsZVBhdGhcXFwiOjEsXFxcImNhbm9uaWNhbFRhYmxlU0hBMjU2XFxcIjpcXFwiMmY5ZGZhNmVlZjcyZDMzMWRkZGMwOGNmYzlkMTViYjhhM2Y2ZGI3MDVhMTg3YzMzZjcyNzJhYjkxOTkzZDFmZVxcXCIsXFxcInZpZXdcXFwiOntcXFwiZmlsdGVyc1xcXCI6W10sXFxcImhpZGRlblJvd3NcXFwiOltdLFxcXCJoaWRkZW5Db2x1bW5zXFxcIjpbXSxcXFwicGluVG9wXFxcIjpmYWxzZSxcXFwicGluTGVmdFxcXCI6ZmFsc2V9LFxcXCJyZXNldFJlYXNvblxcXCI6XFxcImV4dGVybmFsLWNoYW5nZVxcXCJ9XCJ9Il0sInN0b3JlZCI6W1sidGVzc2VyYS5yaWNoLXRhYmxlLXZpZXcudjE6MDI1ZDFmMTAtZWI0My00Yzc0LWIzM2ItNmU4OTg5NWI1OTY3OmJmOGQxNjlkLTg5M2UtNDY5NC1hMGM3LWNiMWQ5YzM1NmFmMjoxIiwie1widmVyc2lvblwiOjEsXCJncmFwaFV1aWRcIjpcIjAyNWQxZjEwLWViNDMtNGM3NC1iMzNiLTZlODk4OTViNTk2N1wiLFwiYmxvY2tVdWlkXCI6XCJiZjhkMTY5ZC04OTNlLTQ2OTQtYTBjNy1jYjFkOWMzNTZhZjJcIixcInRhYmxlUGF0aFwiOjEsXCJjYW5vbmljYWxUYWJsZVNIQTI1NlwiOlwiMmY5ZGZhNmVlZjcyZDMzMWRkZGMwOGNmYzlkMTViYjhhM2Y2ZGI3MDVhMTg3YzMzZjcyNzJhYjkxOTkzZDFmZVwiLFwidmlld1wiOntcImZpbHRlcnNcIjpbXSxcImhpZGRlblJvd3NcIjpbXSxcImhpZGRlbkNvbHVtbnNcIjpbXSxcInBpblRvcFwiOmZhbHNlLFwicGluTGVmdFwiOmZhbHNlfSxcInJlc2V0UmVhc29uXCI6XCJleHRlcm5hbC1jaGFuZ2VcIn0iXV0sInNhdmVkIjp7InR5cGUiOiJkb2MiLCJzY2hlbWEiOjEsImNvbnRlbnQiOlt7InR5cGUiOiJwYXJhZ3JhcGgiLCJjb250ZW50IjpbeyJ0eXBlIjoidGV4dCIsInRleHQiOiJJbnRybyJ9XX0seyJ0eXBlIjoidGFibGUiLCJhdHRycyI6eyJ0ZXNzZXJhSGVhZGVyUm93cyI6dHJ1ZSwidGVzc2VyYUhlYWRlckNvbHVtbnMiOnRydWV9LCJjb250ZW50IjpbeyJ0eXBlIjoidGFibGVIZWFkZXJSb3ciLCJjb250ZW50IjpbeyJ0eXBlIjoidGFibGVDZWxsIiwiY29udGVudCI6W3sidHlwZSI6InBhcmFncmFwaCIsImNvbnRlbnQiOlt7InR5cGUiOiJ0ZXh0IiwidGV4dCI6IkhlYWQwIn1dfV19LHsidHlwZSI6InRhYmxlQ2VsbCIsImNvbnRlbnQiOlt7InR5cGUiOiJwYXJhZ3JhcGgiLCJjb250ZW50IjpbeyJ0eXBlIjoidGV4dCIsInRleHQiOiJIZWFkMSJ9XX1dfSx7InR5cGUiOiJ0YWJsZUNlbGwiLCJjb250ZW50IjpbeyJ0eXBlIjoicGFyYWdyYXBoIiwiY29udGVudCI6W3sidHlwZSI6InRleHQiLCJ0ZXh0IjoiSGVhZDIifV19XX1dfSx7InR5cGUiOiJ0YWJsZVJvdyIsImNvbnRlbnQiOlt7InR5cGUiOiJ0YWJsZUNlbGwiLCJhdHRycyI6eyJoZWFkZXIiOnRydWV9LCJjb250ZW50IjpbeyJ0eXBlIjoicGFyYWdyYXBoIiwiY29udGVudCI6W3sidHlwZSI6InRleHQiLCJ0ZXh0IjoiUm93MiJ9XX1dfSx7InR5cGUiOiJ0YWJsZUNlbGwiLCJjb250ZW50IjpbeyJ0eXBlIjoicGFyYWdyYXBoIiwiY29udGVudCI6W3sidHlwZSI6InRleHQiLCJ0ZXh0IjoiMSJ9XX1dfSx7InR5cGUiOiJ0YWJsZUNlbGwiLCJjb250ZW50IjpbeyJ0eXBlIjoicGFyYWdyYXBoIiwiY29udGVudCI6W3sidHlwZSI6InRleHQiLCJ0ZXh0IjoiTm90ZTIifV19XX1dfSx7InR5cGUiOiJ0YWJsZVJvdyIsImNvbnRlbnQiOlt7InR5cGUiOiJ0YWJsZUNlbGwiLCJhdHRycyI6eyJoZWFkZXIiOnRydWV9LCJjb250ZW50IjpbeyJ0eXBlIjoicGFyYWdyYXBoIiwiY29udGVudCI6W3sidHlwZSI6InRleHQiLCJ0ZXh0IjoiUm93MSJ9XX1dfSx7InR5cGUiOiJ0YWJsZUNlbGwiLCJjb250ZW50IjpbeyJ0eXBlIjoicGFyYWdyYXBoIiwiY29udGVudCI6W3sidHlwZSI6InRleHQiLCJ0ZXh0IjoiMiJ9XX1dfSx7InR5cGUiOiJ0YWJsZUNlbGwiLCJjb250ZW50IjpbeyJ0eXBlIjoicGFyYWdyYXBoIiwiY29udGVudCI6W3sidHlwZSI6InRleHQiLCJ0ZXh0IjoiTm90ZTEifV19XX1dfSx7InR5cGUiOiJ0YWJsZVJvdyIsImNvbnRlbnQiOlt7InR5cGUiOiJ0YWJsZUNlbGwiLCJhdHRycyI6eyJoZWFkZXIiOnRydWV9LCJjb250ZW50IjpbeyJ0eXBlIjoicGFyYWdyYXBoIiwiY29udGVudCI6W3sidHlwZSI6InRleHQiLCJ0ZXh0IjoiUm93MyJ9XX1dfSx7InR5cGUiOiJ0YWJsZUNlbGwiLCJjb250ZW50IjpbeyJ0eXBlIjoicGFyYWdyYXBoIiwiY29udGVudCI6W3sidHlwZSI6InRleHQiLCJ0ZXh0IjoiMyJ9XX1dfSx7InR5cGUiOiJ0YWJsZUNlbGwiLCJjb250ZW50IjpbeyJ0eXBlIjoicGFyYWdyYXBoIiwiY29udGVudCI6W3sidHlwZSI6InRleHQiLCJ0ZXh0IjoiTm90ZTMifV19XX1dfV19LHsidHlwZSI6InBhcmFncmFwaCIsImNvbnRlbnQiOlt7InR5cGUiOiJ0ZXh0IiwidGV4dCI6IlRhaWwifV19XX0sInN0YXR1cyI6WyLQodC+0LLQv9Cw0LvQvjogMyDQuNC3IDMuINCh0LrRgNGL0YLQviDQstGA0YPRh9C90YPRjiDRgdGC0YDQvtC6OiAwLCDRgdGC0L7Qu9Cx0YbQvtCyOiAwLiDQm9C40YfQvdGL0Lkg0LLQuNC0INGB0LHRgNC+0YjQtdC9OiDQstC90LXRiNC90LXQtSDQuNC30LzQtdC90LXQvdC40LUg0YLQsNCx0LvQuNGG0YsuINCS0YHQtSDQtNCw0L3QvdGL0LUg0L/QvtC60LDQt9Cw0L3Riy4iXX0="
+                    },
+                    {
+                      "name": "error-context",
+                      "contentType": "text/markdown",
+                      "path": "E:\\dev\\codex\\tessera_2\\openspec\\changes\\add-rich-block-tables-stage-2\\evidence\\desktop-close-storage-traces\\rich-block-table-views-RTS-fac74-t-sort-Undo-and-stale-draft\\error-context.md"
+                    },
+                    {
+                      "name": "trace",
+                      "contentType": "application/zip",
+                      "path": "E:\\dev\\codex\\tessera_2\\openspec\\changes\\add-rich-block-tables-stage-2\\evidence\\desktop-close-storage-traces\\rich-block-table-views-RTS-fac74-t-sort-Undo-and-stale-draft\\trace.zip"
+                    }
+                  ],
+                  "errorLocation": {
+                    "file": "E:\\dev\\codex\\tessera_2\\tests\\desktop\\rich-block-table-views.spec.ts",
+                    "column": 638,
+                    "line": 25
+                  }
+                }
+              ],
+              "status": "unexpected"
+            }
+          ],
+          "id": "4a2de7a146d311f1879f-9f87fbb75029b20229e9",
+          "file": "rich-block-table-views.spec.ts",
+          "line": 14,
+          "column": 49
+        }
+      ]
+    }
+  ],
+  "errors": [],
+  "stats": {
+    "startTime": "2026-11-13T05:37:18.125Z",
+    "duration": 14347.000999999998,
+    "expected": 0,
+    "skipped": 0,
+    "unexpected": 1,
+    "flaky": 0
+  }
+}
+[ELIFECYCLE] Command failed with exit code 1.

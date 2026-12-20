@@ -1,0 +1,5 @@
+# V7 formatter configuration stop; V8 exact path correction
+
+V7 probes and native preflight passed, then original BDD command failed during configuration parsing before any scenario/browser because the newly chosen absolute JSON output had a Windows drive colon. Original archived command used a relative descriptor. Preserve original-v7/bdd.log and receipt; do not call this CEM01 or CEM10 failure.
+
+V8 changes only exclusive output root and the BDD JSON descriptor back to a literal relative path with exactly one format separator. Observer/check/probes/native sampler remain reviewed V7/V4 bytes. Request one corrected original BDD→full88 diagnostic, conditional on preflight/probes, same stop rules and limitations. No tests or browser from the authorized V7 target were executed; no source changes. Installed Cucumber split_format_descriptor implementation is inspected to confirm syntax, and actual parser preflight is proposed before the corrected invocation. No retry of a failed test occurs; the failed configuration evidence remains.

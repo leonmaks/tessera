@@ -6,7 +6,7 @@ Feature: Editable disclosure sections with independent caret-row styles
 
   Scenario: RES01-01 Insert between existing paragraphs
     Given an editable block contains top-level paragraphs "A" and "B"
-    And the collapsed caret is in paragraph "A"
+    And the collapsed caret is at the end of paragraph "A"
     When I choose "Вставить секцию"
     Then an expanded empty section appears between "A" and "B"
     And the caret is in its empty title and placeholders are not document text
@@ -19,10 +19,51 @@ Feature: Editable disclosure sections with independent caret-row styles
     And the canonical document is unchanged
     Examples:
       | selection              |
-      | non-collapsed           |
-      | inside another section  |
+      | inside a section title  |
       | inside a table cell     |
       | inside a column         |
+
+  @section-creation-target
+  Scenario: RES20-01 Selected text moves into the section body
+    Given a top-level Heading 2 with a backwards selection of its middle word
+    When I create a section around the selected fragment
+    Then the selected fragment moves inside and the unselected styled fragments stay outside
+
+  @section-creation-target
+  Scenario: RES20-02 A section splits the row at the caret
+    Given a top-level Heading 2 with a caret in its middle
+    When I create an empty section at that caret
+    Then both Heading 2 fragments survive on either side of the new section
+
+  @section-creation-target
+  Scenario: RES20-03 Named undo cancels the section creation
+    Given a block with a backwards text selection and the editing menu open
+    When I create a section and immediately click page Undo
+    Then the exact previous draft and backwards selection are restored
+
+  @section-creation-target
+  Scenario: RES20-04 Saved undo retains typing that preceded section creation
+    Given the editing menu is open and the block can accept typing at its caret
+    When I type, create a section, wait for its save and click page Undo
+    Then the section is removed and the previously typed text remains saved
+
+  @section-creation-target
+  Scenario: RES20-05 Saved block-menu undo replaces the visible document
+    Given the block editor remains active during section autosave
+    When I create a section, wait for its save and choose block Undo
+    Then both the graph and the visible block show the pre-creation content
+
+  @section-creation-target
+  Scenario: RES20-06 Two pending creations do not leave intermediate graph history
+    Given the editor holds typing that has yet to autosave
+    When I create and immediately cancel two sections before saving
+    Then saving keeps the earlier typing as the only graph history entry
+
+  @section-creation-target
+  Scenario: RES20-07 Recreating an undone section saves on confirmation
+    Given a block with an existing supported selection and the section button available
+    When I save the section, undo it, recreate it identically and confirm immediately
+    Then the recreated section is present in the worker document
 
   Scenario: RES01-03 Edit title and body
     Given an expanded section has title "Обоснование" and body "Первый вариант"
@@ -61,6 +102,7 @@ Feature: Editable disclosure sections with independent caret-row styles
     When I choose "Убрать секцию" on that section
     Then the document contains A then paragraph T then C then D then B
     And all marks and hard breaks are preserved
+    And the caret is at the start of the first retained body text
     When I undo the wrapper removal
     Then the complete original section and surrounding content are restored
 
@@ -169,6 +211,15 @@ Feature: Editable disclosure sections with independent caret-row styles
     Then title A is Heading 2 and title B is Heading 3 with both bodies unchanged
     When I create another section
     Then its title is ordinary text regardless of the previously selected heading style
+
+  @rich-editor-section-04
+  Scenario: RES04-01 Existing heading shortcuts share current-row formatting
+    Given two sections retain independent title and body styles
+    And the caret is inside the first section title
+    When I apply all existing heading shortcuts Ctrl+Alt+1 through Ctrl+Alt+6 and Ctrl+Alt+0
+    Then every shortcut changes only that title and keeps the selection
+    When I select multiple logical rows and use Ctrl+Alt+2
+    Then all selected rows remain unchanged and formatting is unavailable
 
   @rich-editor-section-04
   Scenario: RES04-03 Style one body row

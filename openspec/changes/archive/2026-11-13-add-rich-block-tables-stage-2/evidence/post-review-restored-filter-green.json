@@ -1,0 +1,162 @@
+$ node --require ./scripts/windows-user-info-shim.cjs ./node_modules/@playwright/test/cli.js test tests/e2e/rich-block-table-views.spec.ts --grep RTS216 --retries=0 --reporter=json --output=.tmp/stage2-post-review-restored-filter-green
+(!) Your Vite config uses features that are unsupported by `configLoader: 'native'`, which is planned to become the default in a future major version of Vite:
+  - import "./scripts/editor-host" without a file extension (../../vite.config.ts:3:28). Add the file extension
+Set `VITE_CONFIG_NATIVE_IGNORE_WARNING=true` to suppress this warning.
+{
+  "config": {
+    "argv": [
+      "E:\\Program Files\\nodejs\\node.exe",
+      "E:\\dev\\codex\\tessera_2\\node_modules\\@playwright\\test\\cli.js",
+      "test",
+      "tests/e2e/rich-block-table-views.spec.ts",
+      "--grep",
+      "RTS216",
+      "--retries=0",
+      "--reporter=json",
+      "--output=.tmp/stage2-post-review-restored-filter-green"
+    ],
+    "configFile": "E:\\dev\\codex\\tessera_2\\playwright.config.ts",
+    "rootDir": "E:/dev/codex/tessera_2/tests/e2e",
+    "failOnFlakyTests": false,
+    "forbidOnly": false,
+    "fullyParallel": false,
+    "globalSetup": "E:\\dev\\codex\\tessera_2\\tests\\e2e\\global-setup.ts",
+    "globalTeardown": null,
+    "globalTimeout": 0,
+    "grep": {},
+    "grepInvert": null,
+    "maxFailures": 0,
+    "metadata": {
+      "actualWorkers": 1
+    },
+    "preserveOutput": "always",
+    "projects": [
+      {
+        "outputDir": "E:/dev/codex/tessera_2/.tmp/stage2-post-review-restored-filter-green",
+        "repeatEach": 1,
+        "retries": 0,
+        "metadata": {
+          "actualWorkers": 1
+        },
+        "id": "",
+        "name": "",
+        "testDir": "E:/dev/codex/tessera_2/tests/e2e",
+        "testIgnore": [],
+        "testMatch": [
+          "**/*.@(spec|test).?(c|m)[jt]s?(x)"
+        ],
+        "timeout": 30000
+      }
+    ],
+    "quiet": false,
+    "reporter": [
+      [
+        "json"
+      ]
+    ],
+    "reportSlowTests": {
+      "max": 5,
+      "threshold": 300000
+    },
+    "shard": null,
+    "tags": [],
+    "updateSnapshots": "missing",
+    "updateSourceMethod": "patch",
+    "version": "1.63.0",
+    "workers": 1,
+    "webServer": null
+  },
+  "suites": [
+    {
+      "title": "rich-block-table-views.spec.ts",
+      "file": "rich-block-table-views.spec.ts",
+      "column": 0,
+      "line": 0,
+      "specs": [
+        {
+          "title": "RTS216 accepted local preferences survive browser reload and remain table scoped",
+          "ok": true,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 30000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "",
+              "projectName": "",
+              "results": [
+                {
+                  "workerIndex": 0,
+                  "parallelIndex": 0,
+                  "status": "passed",
+                  "duration": 2911,
+                  "errors": [],
+                  "stdout": [],
+                  "stderr": [],
+                  "retry": 0,
+                  "startTime": "2026-11-13T07:21:36.761Z",
+                  "annotations": [],
+                  "attachments": [
+                    {
+                      "name": "preferences-before-settle",
+                      "contentType": "application/json",
+                      "body": "W1sidGVzc2VyYS5yaWNoLXRhYmxlLXZpZXcudjE6ZDVlZDI3MWItMjFlYS00MTIwLTkyZjgtNmE5N2UxNTUzZjdjOjM4YzVjNGNhLTY5M2QtNDI5Yy04NjFkLWNhYzdjOTdjMWU5ZDoxIiwie1widmVyc2lvblwiOjEsXCJncmFwaFV1aWRcIjpcImQ1ZWQyNzFiLTIxZWEtNDEyMC05MmY4LTZhOTdlMTU1M2Y3Y1wiLFwiYmxvY2tVdWlkXCI6XCIzOGM1YzRjYS02OTNkLTQyOWMtODYxZC1jYWM3Yzk3YzFlOWRcIixcInRhYmxlUGF0aFwiOjEsXCJjYW5vbmljYWxUYWJsZVNIQTI1NlwiOlwiMjRmMWU4YjU5ZjQ4MTAwZGI4N2U5YTQxYzQ1NzUyOTU5YTQ0MTdhNTc0ZDRmODFmZDM4N2Y0ZjcxNjQ5YjBlY1wiLFwidmlld1wiOntcImZpbHRlcnNcIjpbXSxcImhpZGRlblJvd3NcIjpbXSxcImhpZGRlbkNvbHVtbnNcIjpbMl0sXCJwaW5Ub3BcIjpmYWxzZSxcInBpbkxlZnRcIjpmYWxzZX19Il1d"
+                    }
+                  ]
+                }
+              ],
+              "status": "expected"
+            }
+          ],
+          "id": "4a2de7a146d311f1879f-212726469c04e178e90e",
+          "file": "rich-block-table-views.spec.ts",
+          "line": 1,
+          "column": 68
+        },
+        {
+          "title": "RTS216 restored applied predicates are inspectable and unrelated view actions preserve a draft filter",
+          "ok": true,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 30000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "",
+              "projectName": "",
+              "results": [
+                {
+                  "workerIndex": 0,
+                  "parallelIndex": 0,
+                  "status": "passed",
+                  "duration": 3076,
+                  "errors": [],
+                  "stdout": [],
+                  "stderr": [],
+                  "retry": 0,
+                  "startTime": "2026-11-13T07:21:39.949Z",
+                  "annotations": [],
+                  "attachments": []
+                }
+              ],
+              "status": "expected"
+            }
+          ],
+          "id": "4a2de7a146d311f1879f-d2703c83b61605ded109",
+          "file": "rich-block-table-views.spec.ts",
+          "line": 1,
+          "column": 68
+        }
+      ]
+    }
+  ],
+  "errors": [],
+  "stats": {
+    "startTime": "2026-11-13T07:21:35.023Z",
+    "duration": 8283.303,
+    "expected": 2,
+    "skipped": 0,
+    "unexpected": 0,
+    "flaky": 0
+  }
+}

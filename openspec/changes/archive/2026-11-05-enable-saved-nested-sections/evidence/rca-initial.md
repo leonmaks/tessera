@@ -1,0 +1,3 @@
+# Acceptance stop and RCA
+
+UI run30pass3fail. Case26 failed in trace teardown ENOENT because independent UI/Electron runners shared default test-results output; never run shared output directories concurrently again, use distinct explicit --output folders. No behavior expectation changed. Two real leading-blank cases failed painted caret<=1 criterion by7/8devicepx. All24normal3blank matrix cases, count1, trailing, exactsave/reload/undo and disclosure/style passed. BDD10/40 and Electron4passed. No further production edit until RCA + updated scoped planning + fresh PRE. Preserve this failed log.

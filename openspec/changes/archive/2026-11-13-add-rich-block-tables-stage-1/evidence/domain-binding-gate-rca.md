@@ -1,0 +1,7 @@
+# Domain binding-name gate repair
+
+final-verify-v4.txt stopped at check:boundaries before typecheck/tests. The domain source checker intentionally rejects any Identifier named document, including a local parameter. assertRichTableProjection's argument had that name; it referenced only supplied rich data and used no browser API. The repair renames the binding and its uses to doc without altering the checker, schema, validation or control flow. check:boundaries then passed.
+
+The simultaneously running BDD v4 was explicitly cancelled before the source edit, after verifying exact node process identity, to avoid a Vite HMR interruption being mistaken for behavioral evidence. Its partial log remains retained and is not accepted as a final43-scenario PASS. Desktop v3 actually passed3tests but is rebuilt/repeated on the final source. Browser v4 actually passed all69, including mount1499/p9573.2/paste248.8; its bytes/results remain retained and a final run follows the binding repair. No result is silently promoted across an implementation hash change.
+
+The subsequent standalone typecheck caught a new test listener returning Array.push's number where the contract requires void/Promise<void>. Braces preserve its event capture and every assertion while returning void. final-typecheck-v2.txt then passed. This test-only repair occurred while the browser suite was running; its e2e inputs and production code remained unchanged. The final source/test freeze was refreshed before unit/contract/BDD/general acceptance.

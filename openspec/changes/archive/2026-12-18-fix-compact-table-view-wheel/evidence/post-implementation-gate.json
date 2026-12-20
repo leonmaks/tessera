@@ -1,0 +1,80 @@
+{
+  "gateStatus": "PASS",
+  "changeName": "fix-compact-table-view-wheel",
+  "phase": "07",
+  "reviewerContext": "fresh-read-only",
+  "reviewerModel": "GPT-6 (Codex frontier family; gpt-6.2-sol)",
+  "implementationModel": "GPT-6 (Codex frontier family; gpt-6.2-sol)",
+  "reviewSession": "/root/compact_wheel_post",
+  "reviewedArtifacts": {
+    "openspec/changes/fix-compact-table-view-wheel/verification-manifest.json": "f95425c46c8a574327746a36dc91d08fa6afaca74fcd41beb6f74258563d1ac5",
+    "openspec/changes/fix-compact-table-view-wheel/verify-change.md": "a6b93fda1915e801def4d76c395ed7d8364673720e9000b2c0af0f7e1b824d41"
+  },
+  "preconditions": [
+    "Reviewed AGENTS, the Phase 07 roadmap exits, the existing reversible table workspace requirement, the new proposal, design, delta, phase record, implementation and scoped tests.",
+    "Independently recomputed both anchor hashes, all 11 receipt hashes, all four scoped implementation hashes and all four independent PRE artifact hashes. All matched. Git HEAD is 14bb4077f89d4c43be28e6ad2ed57914a8799fed and the upstream pin remains be800f171172c259d4dd942346e4d247a0783738.",
+    "The archived panel-space change remains a dependency. The scope audit receipt reports 101602 inherited paths unchanged. The retained RED receipt documents the pane staying at 165px when native wheel should move it to 318px."
+  ],
+  "verification": [
+    {
+      "command": "pnpm phase:pre",
+      "status": "PASS",
+      "evidence": "phase-pre-r2.txt records machine PRE PASS after the review file was placed at the validator's expected path."
+    },
+    {
+      "command": "pnpm build:desktop",
+      "status": "PASS",
+      "evidence": "build.txt and the subsequent native Electron receipts for the rebuilt application."
+    },
+    {
+      "command": "pnpm test:desktop tests/desktop/compact-table-view-wheel.spec.ts --workers=1 --retries=0",
+      "status": "PASS",
+      "evidence": "desktop-r1.json, two native wheel scenarios."
+    },
+    {
+      "command": "pnpm test:bdd --fail-fast --tags @compact-table-view-wheel",
+      "status": "PASS",
+      "evidence": "bdd.txt, two scenarios and eight steps."
+    },
+    {
+      "command": "pnpm test:desktop tests/desktop/rich-table-view-panel-space.spec.ts tests/desktop/rich-table-view-overlay.spec.ts --workers=1 --retries=0",
+      "status": "PASS",
+      "evidence": "desktop-retained.json, six native desktop regressions."
+    },
+    {
+      "command": "Playwright tests/e2e/rich-table-view-panel-space.spec.ts tests/e2e/rich-table-view-overlay.spec.ts --grep 'TVH12|real pane scrolling|visual viewport reduction|TVH08' --workers=1 --retries=0",
+      "status": "PASS",
+      "evidence": "web-retained.json, five browser regressions."
+    },
+    {
+      "command": "pnpm verify",
+      "status": "PASS",
+      "evidence": "verify.txt, 1046 tests, plus architecture, specs, typing and safe phase audit."
+    },
+    {
+      "command": "pnpm test:parity",
+      "status": "PASS",
+      "evidence": "parity.txt, 49 tests against the unchanged baseline."
+    },
+    {
+      "command": "pnpm exec openspec validate --all --strict",
+      "status": "PASS",
+      "evidence": "validate.txt, 31 items."
+    },
+    {
+      "command": "node openspec/changes/fix-compact-table-view-wheel/scope.mjs",
+      "status": "PASS",
+      "evidence": "scope-audit.txt, four scoped implementation paths and 101602 inherited paths unchanged."
+    }
+  ],
+  "openSpecVerify": "PASS",
+  "machineGate": "PASS",
+  "parity": "PASS",
+  "archiveAllowed": true,
+  "postconditions": [
+    "The native compact scenario reaches the bottom of the form, continues downward into the document at fixed pointer coordinates, reverses first over the document and then the returned form, and verifies both Escape paths. The ordinary scenario preserves independent form scrolling. Graph snapshots and temporary reserve cleanup are asserted.",
+    "Only the compact portal form installs a disposable non-passive listener. It checks active pane ownership, respects native modifier and control input, and only updates the owning pane's scroll coordinate. No graph authority, raw write path or persistent schema changes.",
+    "The launch receipt records a responsive Tessera window and the rebuilt renderer name. This review did not execute tests, gates, or browser interactions and did not write files.",
+    "The machineGate field records the safe audit inside verify.txt. Run the actual hard POST with this report at evidence/post-implementation-gate.json before syncing and archiving, and leave the next phase disabled."
+  ]
+}

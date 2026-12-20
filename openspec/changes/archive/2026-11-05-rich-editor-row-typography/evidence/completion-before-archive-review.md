@@ -1,0 +1,3 @@
+# Observed closure before fresh archive check
+
+Actual fresh POST PASS and machine POST succeeded before archive enable; reviewed sole-delta sync added6 requirements with exact expected main SHA, strict validation and second actual machine POST PASS. Source moved to approved previously absent dated archive after absolute-path/reparse/same-filesystem/no-overwrite checks. Only then task5.2 checked,14/14 total. Original reports/snapshots preserved by exact prefix relocation; controlHANDOFF_REQUIRED bothflagsfalse. Separate fresh read-only archive check is pending, so this document does not claim final workflow completion. User app/graph not restarted or edited.

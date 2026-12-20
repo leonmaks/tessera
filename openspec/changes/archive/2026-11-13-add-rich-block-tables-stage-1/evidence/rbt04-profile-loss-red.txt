@@ -1,0 +1,32 @@
+$ node --require ./scripts/windows-user-info-shim.cjs ./node_modules/vitest/vitest.mjs run tests/unit/rich-table-interchange.test.ts --testNamePattern 'future data on an otherwise'
+
+ RUN  v5.0.4 E:/dev/codex/tessera_2
+
+ ❯ tests/unit/rich-table-interchange.test.ts (17 tests | 1 failed | 16 skipped) 20ms
+   × RBT27 future data on an otherwise recognized opaque list produces a loss report before export 19ms
+
+⎯⎯⎯⎯⎯⎯⎯ Failed Tests 1 ⎯⎯⎯⎯⎯⎯⎯
+
+ FAIL  tests/unit/rich-table-interchange.test.ts > RBT27 future data on an otherwise recognized opaque list produces a loss report before export
+AssertionError: expected [] to deep equally contain { Object (sample, inverse, ...) }
+
+- Expected:
+ObjectContaining {
+  "path": "table/0/0/0",
+}
+
++ Received:
+[]
+
+ ❯ tests/unit/rich-table-interchange.test.ts:47:341
+
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/1]⎯
+
+
+ Test Files  1 failed (1)
+      Tests  1 failed | 16 skipped (17)
+   Start at  02:53:00
+   Duration  436ms (import 67%, transform 23%, tests 8%, worker 2%)
+
+[ELIFECYCLE] Test failed. See above for more details.

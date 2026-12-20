@@ -1,0 +1,64 @@
+{
+  "gateStatus": "PASS",
+  "reviewType": "PRE_WIDTH_AMENDMENT",
+  "changeName": "add-rich-block-tables-stage-2",
+  "phase": "07",
+  "reviewerContext": "fresh-read-only",
+  "reviewerModel": "GPT-6 Astra (actual selected model gpt-6-astra; hidden serving variant and numeric tier unavailable)",
+  "implementationModel": "GPT-6 (Codex, frontier model family; exact serving variant unavailable)",
+  "reviewSession": "/root/stage2_width_pre_review",
+  "reviewedArtifacts": {
+    "openspec/changes/add-rich-block-tables-stage-2/evidence/width-amendment-manifest.json": "3d4eb42f7bc88020beb25d403fdc61bff63a345e277e42eb23a79d0fd1af23a9"
+  },
+  "preconditions": [
+    "Fresh independent read-only review. No files were edited, tests or transition gates executed, browsers or applications operated, implementation performed, or review delegated.",
+    "Approval is limited to the responsive-width planning amendment and return of this same active change to its exact proposed PLANNING control before actual machine PRE.",
+    "HEAD and frozen baseline remain 14bb4077f89d4c43be28e6ad2ed57914a8799fed. Upstream remains pinned to be800f171172c259d4dd942346e4d247a0783738.",
+    "The original PRE report and original PRE/handoff evidence chain remain preserved. Existing source-review failures and outstanding runtime acceptance are not superseded by this supplemental PRE.",
+    "The width-fallback production behavior has not been implemented in the reviewed snapshot; its notification RED and physical geometry RED remain recorded failures."
+  ],
+  "verification": {
+    "widthManifestInputsIndependentlyHashed": 33,
+    "widthManifestCopiesIndependentlyHashed": 33,
+    "widthManifestCurrentInputMatches": 33,
+    "originalPreManifestArtifactsIndependentlyHashed": 45,
+    "originalHandoffManifestEntriesIndependentlyHashed": 5,
+    "originalHandoffSnapshotsIndependentlyHashed": 39,
+    "fingerprintMismatches": [],
+    "originalPrePreservation": "pre-implementation-gate-before-width.json is byte-identical to the original canonical pre-implementation-gate.json at review time, SHA-256 e8b5a8a6797be1083d7a346e918bd1f516dedca1ce790f1122aa48438b06edde.",
+    "controlContinuity": "The proposed width-fallback PLANNING control is byte-identical to the originally approved PLANNING control, SHA-256 11b0825786da64af12affa9b5012a3fdea420eef8860fb616df667e1d88d1a3a. Its textual difference from current control is solely PHASE_STATUS: PLANNING versus IMPLEMENTATION. Baseline, phase, models, full scope and false archive/next-phase flags remain unchanged.",
+    "authorizationContinuity": "Original HANDOFF_ONLY and PRE_IMPLEMENTATION PASS reports retain their referenced manifests and immutable copies. The retained actual phase-pre output records GATE_STATUS: PASS. No additional phase, graph contract or production path is introduced by this amendment.",
+    "geometryEvidence": "Independently decoded the focus-360-2 attachment in the retained Playwright diagnostic output. At zoom 2 it records wrapperWidthCss 39, leftWidthCss 60, collapsed caret left/right 61, rightClear false, hidden column true, resizedWidth 260 and alignment 0. This supports the physical width conflict rather than a relaxed focus tolerance.",
+    "planningConsistency": "Proposal, design amendment, editor-ui delta and BDD preserve visible-focus and containment acceptance while adding a bounded responsive exception for the left sticky effect. The requested pin choice remains intact; top pinning remains independently subject to the existing height rule. The viewport remains bounded during the width fallback to avoid scrollbar feedback, and sufficient width restores left pinning automatically.",
+    "scope": "All six proposed width production paths are within the original sixteen approved production paths. No graph/schema/RPC/dependency/persistence-version/source-path expansion is authorized.",
+    "acceptancePreservation": "The original viewport/zoom matrix, hidden/resized reader/editor coverage, actual keyboard-caret geometry, main-pane containment, existing height fallback, frozen fixture sizes, seeds, sample counts and performance budgets remain mandatory. Other R4 source repairs remain outside this approval target.",
+    "evidenceQualification": "Retained strict change validation reports valid; retained BDD dry-run reports 33 scenarios and 134 steps, all skipped as expected for dry-run. Neither is runtime acceptance. The retained viewport notification test and geometry test remain RED. No checks were rerun by this reviewer.",
+    "reviewLimitations": "This is a bounded planning review, not a full implementation, inherited-worktree preservation or POST audit. An auxiliary diagnostic read initially treated command-prefixed output as pure JSON; the embedded attachment was subsequently extracted and decoded directly. An auxiliary diff print encountered the Windows output encoding and was repeated using explicit UTF-8."
+  },
+  "findings": [
+    {
+      "severity": "informational",
+      "blockingForThisPre": false,
+      "description": "The width threshold is a responsive policy, not evidence that focus is visible. Final acceptance must independently prove real caret visibility, effective pin bands, accessible fallback reason, unchanged requested preference and automatic restoration."
+    },
+    {
+      "severity": "informational",
+      "blockingForThisPre": false,
+      "description": "The original and supplemental R4 source reviews remain FAIL. This supplemental PRE provides no source clearance and resolves none of their implementation acceptance obligations."
+    }
+  ],
+  "postconditions": [
+    "Persist this report unchanged as a new PRE version and preserve the original PRE report, manifests, snapshots and all failed evidence.",
+    "Install the exact reviewed proposed PLANNING control and this new canonical PRE report in the required evidence-before-state order. Obtain actual successful pnpm phase:pre before width-fallback production work, then return only this same change to IMPLEMENTATION.",
+    "Implement the bounded ephemeral canPinLeft decision independently of height-based canPin. Use actual local viewport clientWidth and unzoomed left-header width, requiring an additional 24 CSS px only when another column is visible.",
+    "Retain the requested pin choice, suspend only the left sticky effect on width failure, keep the local viewport stable, retain top pinning when height permits, announce the reason accessibly and restore left pinning automatically. Do not persist or export viewport flags or send graph commands for these changes.",
+    "Before corresponding production changes, extend permanent failing tests to assert width fallback and restoration in both reader and editor, including preserved requested state, independent top behavior, control focus retention and the single-visible-column threshold. Retain direct geometry assertions rather than replacing them with flag-only checks.",
+    "Calculate focus occlusion from effective sticky bands and convert physical geometry to CSS scrolling units. Refresh may reveal an already focused table caret but must not steal focus from controls.",
+    "Retain all existing height-fallback, hidden/resized matrix, keyboard visibility, containment, performance fixture, sample-count, seed and budget requirements. Required failures remain hard stops; no assertion or evidence may be weakened merely to obtain PASS.",
+    "Complete the outstanding R4 repairs and all required focused, property, BDD, browser, Electron, stage1 regression, native parity, pnpm verify, strict OpenSpec and executable gate checks on the final implementation freeze.",
+    "Require fresh independent full POST and actual machine POST before any sync/archive approval. This report grants neither full-source acceptance, POST approval nor archive eligibility.",
+    "ARCHIVE_ALLOWED and NEXT_PHASE_ALLOWED remain false. No next phase may start without its separate reviewed handoff."
+  ],
+  "archiveAllowed": false,
+  "nextPhaseAllowed": false
+}

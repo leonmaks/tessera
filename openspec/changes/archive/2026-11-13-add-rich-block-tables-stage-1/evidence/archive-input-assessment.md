@@ -1,0 +1,7 @@
+# Current archive inputs and inline spec sync
+
+The resolved root is E:/dev/codex/tessera_2 and the exact selected change has32/33tasks. All four planning artifacts are done. The single remaining task10.3is the actual ordered sync/archive operation itself and will be marked only after the concrete move and checks. This closeout was explicitly authorized by the implementation plan and both independent POST reports, conditional on actual machine POST, which has now passed.
+
+Status artifactPaths.specs.existingOutputPaths contains exactly editor-ui/spec.md and import-export/spec.md. The reviewed agent merge previews apply8ADDED+2MODIFIEDeditor requirements and1ADDEDinterchange requirement. Current fetched rules require observable behavior, Given/When/Then scenarios and DB-vs-legacy qualification; the exact reviewed merges satisfy them. Titles, Purpose and unmentioned content stay preserved. The current rules snapshot is reused for this inline sync; it is not fetched again.
+
+Archive advisory context is compatible with the established semantic-command/worker-authority contract. The optional advice to wait for a Git commit is not applied: no Git commit is part of the authorized plan, and the workspace contains3719unowned inherited changes. Actual parity evidence and permanent regression fixtures are durably preserved and independently fingerprinted. No advisory input authorizes weakening a required exit or changing the selected root/paths.

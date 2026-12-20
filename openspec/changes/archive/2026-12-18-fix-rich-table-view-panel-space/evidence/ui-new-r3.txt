@@ -1,0 +1,48 @@
+$ node --require ./scripts/windows-user-info-shim.cjs ./node_modules/@playwright/test/cli.js test tests/e2e/rich-table-view-panel-space.spec.ts --workers=1 --retries=0 --max-failures=1 --reporter=line,json --output=openspec/changes/fix-rich-table-view-panel-space/evidence/ui-new-r3-artifacts
+(!) Your Vite config uses features that are unsupported by `configLoader: 'native'`, which is planned to become the default in a future major version of Vite:
+  - import "./scripts/editor-host" without a file extension (../../vite.config.ts:3:28). Add the file extension
+Set `VITE_CONFIG_NATIVE_IGNORE_WARNING=true` to suppress this warning.
+
+Running 52 tests using 1 worker
+
+
+(node:37184) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+(Use `node --trace-warnings ...` to show where the warning was created)
+
+[1/52] tests\e2e\rich-table-view-panel-space.spec.ts:1:55 › TVH01 form remains useful through150 frames and2500ms
+[2/52] tests\e2e\rich-table-view-panel-space.spec.ts:1:55 › TVH02 full window space above the pane needs no reserve
+  1) tests\e2e\rich-table-view-panel-space.spec.ts:1:55 › TVH02 full window space above the pane needs no reserve 
+
+    Error: expect(received).toBe(expected) // Object.is equality
+
+    Expected: 0
+    Received: 357.953125
+
+      23 |  const heights=samples.map(v=>v.h);expect(Math.max(...heights)-Math.min(...heights)).toBeLessThanOrEqual(1);expect(Math.min(...samples.map(v=>v.b))).toBeGreaterThanOrEqual(120);expect(await s.d.snapshot()).toEqual(before);
+      24 | });
+    > 25 | test('TVH02 full window space above the pane needs no reserve',async({page})=>{const s=await seed(page,{leading:8}),before=await rect(s.table),graph=await s.d.snapshot();await s.trigger.click();await frames(page);expect(await space(s)).toBe(0);const r=await rect(s.panel);expect(Math.abs(r.y+r.height+8-before.y)).toBeLessThanOrEqual(1);expect(await rect(s.table)).toEqual(before);expect(await s.d.snapshot()).toEqual(graph);});
+         |                                                                                                                                                                                                                                             ^
+      26 | test('TVH02 panel can occupy window space above its owner pane',async({page})=>{const s=await seed(page);await s.table.evaluate(el=>{el.closest<HTMLElement>('main')!.style.marginTop='200px';});await frames(page);await s.table.hover({position:{x:5,y:5}});const before=await rect(s.table),paneTop=await s.table.evaluate(el=>el.closest('main')!.getBoundingClientRect().top);await s.trigger.click();await frames(page);expect(await space(s)).toBe(0);expect((await rect(s.panel)).y).toBeLessThan(paneTop);expect(await rect(s.table)).toEqual(before);});
+      27 | test('TVH03 exactly missing space keeps the table below the panel',async({page})=>{const s=await seed(page),before=await rect(s.table),graph=await s.d.snapshot();await s.trigger.click();await frames(page);const r=await rect(s.panel),t=await rect(s.table),amount=await space(s);expect(amount).toBeGreaterThan(0);expect(Math.abs(t.y-before.y-amount)).toBeLessThanOrEqual(1);expect(Math.abs(t.y-r.y-r.height-8)).toBeLessThanOrEqual(1);expect(t.height).toBe(before.height);expect(t.width).toBe(before.width);expect(await s.d.snapshot()).toEqual(graph);});
+      28 | test('TVH04 twenty close cycles completely restore layout and identity',async({page})=>{const s=await seed(page,{rows:3}),before=await rect(s.table),graph=await s.d.snapshot();await s.table.evaluate(el=>Reflect.set(window,'__spaceOriginalTable',el));for(let i=0;i<20;i++){await s.table.hover({position:{x:5,y:5}});await s.trigger.click();await frames(page);await s.panel.getByRole('button',{name:'Закрыть вид таблицы',exact:true}).click();await frames(page);expect(await space(s)).toBe(0);const after=await rect(s.table);expect(Math.abs(after.y-before.y)).toBeLessThanOrEqual(1);}expect(await s.table.evaluate(el=>el===Reflect.get(window,'__spaceOriginalTable'))).toBe(true);expect(await s.d.snapshot()).toEqual(graph);});
+        at E:\dev\codex\tessera_2\tests\e2e\rich-table-view-panel-space.spec.ts:25:237
+
+    Error Context: openspec\changes\fix-rich-table-view-panel-space\evidence\ui-new-r3-artifacts\rich-table-view-panel-spac-7be34-e-the-pane-needs-no-reserve\error-context.md
+
+    attachment #2: trace (application/zip) ─────────────────────────────────────────────────────────
+    openspec\changes\fix-rich-table-view-panel-space\evidence\ui-new-r3-artifacts\rich-table-view-panel-spac-7be34-e-the-pane-needs-no-reserve\trace.zip
+    Usage:
+
+        pnpm exec playwright show-trace openspec\changes\fix-rich-table-view-panel-space\evidence\ui-new-r3-artifacts\rich-table-view-panel-spac-7be34-e-the-pane-needs-no-reserve\trace.zip
+
+    ────────────────────────────────────────────────────────────────────────────────────────────────
+
+
+Testing stopped early after 1 maximum allowed failures.
+
+  1 failed
+    tests\e2e\rich-table-view-panel-space.spec.ts:1:55 › TVH02 full window space above the pane needs no reserve 
+  50 did not run
+  1 passed (10.3s)
+  1 error was not a part of any test, see above for details
+[ELIFECYCLE] Command failed with exit code 1.

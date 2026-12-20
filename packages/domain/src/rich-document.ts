@@ -1,4 +1,5 @@
 import { z } from "zod";
+import {richTableMarkdown} from './rich-table-interchange.js';
 
 /**
  * Canonical rich-block document (ProseMirror-style JSON).
@@ -69,6 +70,7 @@ export const blockNodeSchema: z.ZodType<unknown> = z.lazy(() =>
       style: z.strictObject({
         fontFamily: z.string().min(1).max(128).optional(),
         fontSize: z.number().int().positive().max(512).optional(),
+        fontSizeOverride: z.number().int().positive().max(512).optional(),
         foreground: z.string().min(1).max(32).optional(),
         background: z.string().min(1).max(32).optional()
       }).optional()
@@ -78,6 +80,11 @@ export const blockNodeSchema: z.ZodType<unknown> = z.lazy(() =>
 );
 
 export const textNodeSchema = inlineText;
+
+// Reuse the exact strict details shape at every saved nesting level.
+const detailsNodeSchema: z.ZodType<unknown> = z.lazy(() =>
+  z.strictObject({ type: z.literal("details"), attrs: z.strictObject({ open: z.boolean().optional() }).optional(), content: z.array(z.lazy(() => z.union([z.strictObject({ type: z.literal("detailsSummary"), attrs: z.strictObject({level:z.number().int().min(1).max(6).optional(),style:z.strictObject({fontFamily:z.string().min(1).max(128).optional(),fontSizeOverride:z.number().int().positive().max(512).optional()}).optional()}).optional(), content: z.array(inlineContentSchema).default([]) }), z.strictObject({ type: z.literal("detailsContent"), content: z.array(z.union([blockNodeSchema, detailsNodeSchema, opaqueNodeSchema])).default([]) })]))).default([]) })
+);
 
 export const richDocumentSchema: z.ZodType<unknown> = z.lazy(() =>
   z.strictObject({
@@ -91,7 +98,7 @@ export const richDocumentSchema: z.ZodType<unknown> = z.lazy(() =>
           type: z.enum(["tableHeaderRow", "tableRow"]),
           content: z.array(z.strictObject({ type: z.literal("tableCell"), attrs: z.strictObject({ width: z.number().positive().max(100000).optional(), header: z.boolean().optional(), colspan: z.number().int().min(1).max(100).optional(), rowspan: z.number().int().min(1).max(1000).optional(), colwidth: z.array(z.number().int().positive().max(100000)).max(100).optional() }).optional(), content: z.array(z.union([blockNodeSchema, opaqueNodeSchema])).default([]) })).min(1).max(100)
         })).min(1).max(1000) }),
-        z.strictObject({ type: z.literal("details"), attrs: z.strictObject({ open: z.boolean().optional() }).optional(), content: z.array(z.lazy(() => z.union([z.strictObject({ type: z.literal("detailsSummary"), attrs: z.strictObject({level:z.number().int().min(1).max(6).optional()}).optional(), content: z.array(inlineContentSchema).default([]) }), z.strictObject({ type: z.literal("detailsContent"), content: z.array(z.union([blockNodeSchema, opaqueNodeSchema])).default([]) })]))).default([]) }),
+        detailsNodeSchema,
         z.strictObject({ type: z.literal("attachment"), attrs: z.strictObject({ asset: z.string().min(1).max(200), label: z.string().max(300).optional() }) }),
         z.strictObject({ type: z.literal("image"), attrs: z.strictObject({ asset: z.string().min(1).max(200), width: z.number().positive().max(100000).optional() }) }),
         opaqueNodeSchema
@@ -106,7 +113,7 @@ export type RichInlineNode =
   | { readonly type: "hardBreak" }
   | { readonly type: "attachment"; readonly attrs: { readonly asset: string; readonly label?: string } }
   | { readonly type: "image"; readonly attrs: { readonly asset: string; readonly width?: number } };
-export type RichParagraphNode = { readonly type: "paragraph" | "heading"; readonly attrs?: { readonly align?: "left" | "center" | "right" | "justify"; readonly style?: { readonly fontFamily?: string; readonly fontSize?: number; readonly foreground?: string; readonly background?: string } }; readonly content: readonly RichInlineNode[] };
+export type RichParagraphNode = { readonly type: "paragraph" | "heading"; readonly attrs?: { readonly align?: "left" | "center" | "right" | "justify"; readonly style?: { readonly fontFamily?: string; readonly fontSize?: number; readonly fontSizeOverride?: number; readonly foreground?: string; readonly background?: string } }; readonly content: readonly RichInlineNode[] };
 export type RichBlockNode =
   | RichParagraphNode
   | { readonly type: "columns"; readonly attrs?: { readonly columns?: number }; readonly content: readonly RichColumnNode[] }
@@ -116,7 +123,7 @@ export type RichBlockNode =
   | { readonly type: "image"; readonly attrs: { readonly asset: string; readonly width?: number } };
 export type RichColumnNode = { readonly type: "column"; readonly content: readonly RichBlockNode[] };
 export type RichTableRow = { readonly type: "tableHeaderRow" | "tableRow"; readonly content: readonly { readonly type: "tableCell"; readonly attrs?: { readonly width?: number; readonly header?: boolean; readonly colspan?: number; readonly rowspan?: number; readonly colwidth?: readonly number[] }; readonly content: readonly RichBlockNode[] }[] };
-export type RichDetailsPart = { readonly type: "detailsSummary"; readonly attrs?: {readonly level?:1|2|3|4|5|6}; readonly content: readonly RichInlineNode[] } | { readonly type: "detailsContent"; readonly content: readonly RichBlockNode[] };
+export type RichDetailsPart = { readonly type: "detailsSummary"; readonly attrs?: {readonly level?:1|2|3|4|5|6;readonly style?:{readonly fontFamily?:string;readonly fontSizeOverride?:number}}; readonly content: readonly RichInlineNode[] } | { readonly type: "detailsContent"; readonly content: readonly RichBlockNode[] };
 export type RichMarkAttrs = z.infer<typeof markSchema>;
 
 export function parseRichDocument(value: unknown): RichDocument {
@@ -371,9 +378,7 @@ function markdownBlock(node: RichBlockNode | RichColumnNode, depth: number): str
     }
     case "columns": return node.content.map(child => markdownBlock(child, depth)).join("\n\n");
     case "column": return node.content.map(child => markdownBlock(child, depth + 1)).join("\n\n");
-    case "table": return node.content.map(row =>
-      `| ${row.content.map(cell => cell.content.map(c => markdownBlock(c, depth + 1)).join(" ")).join(" | ")} |`
-    ).join("\n");
+    case "table": return richTableMarkdown(node);
     case "details": return node.content.map(part =>
       part.type === "detailsSummary" ? part.content.map(markdownLine).join("") : part.content.map(c => markdownBlock(c, depth)).join("\n")
     ).join("\n");
@@ -424,7 +429,7 @@ function styleAttr(attrs: RichParagraphNode["attrs"]): string {
   if (!style) return "";
   const parts: string[] = [];
   if (style.fontFamily) parts.push(`font-family:${style.fontFamily}`);
-  if (style.fontSize) parts.push(`font-size:${style.fontSize}px`);
+  if (style.fontSizeOverride ?? style.fontSize) parts.push(`font-size:${style.fontSizeOverride ?? style.fontSize}px`);
   if (style.foreground) parts.push(`color:${style.foreground}`);
   if (style.background) parts.push(`background-color:${style.background}`);
   return parts.length ? ` style="${parts.join(";")}"` : "";
@@ -486,9 +491,14 @@ function canonical(v: unknown): unknown {
     if (!object(mark)||mark.type!=='link'||!object(mark.attrs)) return mark;
     return {type:'link',attrs:{href:mark.attrs.href,...(typeof mark.attrs.title==='string'?{title:mark.attrs.title}:{})}};
   });
+  if (v.type === 'table' && object(v.attrs)) {
+    const {tesseraTableAttrsPresent,tesseraTableOriginalAttrs,tesseraHeaderRows,tesseraHeaderColumns,...rest}=v.attrs;
+    const attrs={...(object(tesseraTableOriginalAttrs)?tesseraTableOriginalAttrs:{}),...rest,...(typeof tesseraHeaderRows==='boolean'?{tesseraHeaderRows}:{}),...(typeof tesseraHeaderColumns==='boolean'?{tesseraHeaderColumns}:{})};
+    if(Object.keys(attrs).length||tesseraTableAttrsPresent===true)out.attrs=attrs;else delete out.attrs;
+  }
   if (v.type === 'table' && Array.isArray(v.content)) out.content=v.content.map(row=>{
     if(!object(row)||!Array.isArray(row.content))return canonical(row);
-    const allHeader=row.type==='tableHeaderRow'||row.content.every(cell=>object(cell)&&(cell.type==='tableHeader'||object(cell.attrs)&&cell.attrs.header===true));
+    const allHeader=row.type==='tableHeaderRow'||(!(object(row.attrs)&&row.attrs.tesseraHeaderRow===false)&&row.content.every(cell=>object(cell)&&cell.type==='tableHeader'));
     return {type:allHeader?'tableHeaderRow':'tableRow',content:row.content.map(cell=>{
       if(!object(cell))return cell;const attrs=object(cell.attrs)?cell.attrs:{},next:Json={};
       if(typeof attrs.width==='number')next.width=attrs.width;
@@ -506,11 +516,13 @@ function native(v: unknown): unknown {
   if(!object(v))return v;if(!KNOWN_NODE_TYPES.has(String(v.type))&&!editorContainerTypes.has(String(v.type)))return v;const out:Json={...v};if(Array.isArray(v.content))out.content=v.content.map(native);
   if(v.type==='doc')delete out.schema;
   if(v.type==='heading'&&object(v.attrs)){const attrs=v.attrs;out.attrs={...attrs,level:richHeadingLevel(object(attrs.style)?attrs.style.fontSize:undefined)};}
+  if(v.type==='table')out.attrs={...(object(v.attrs)?v.attrs:{}),tesseraTableAttrsPresent:object(v.attrs),tesseraTableOriginalAttrs:object(v.attrs)?v.attrs:null};
   if(v.type==='table'&&Array.isArray(v.content))out.content=v.content.map(row=>{
     if(!object(row)||!Array.isArray(row.content))return native(row);
-    return {type:'tableRow',content:row.content.map(cell=>{
+    const preserveIndividualHeaders=row.type==='tableRow'&&row.content.length>0&&row.content.every(cell=>object(cell)&&object(cell.attrs)&&cell.attrs.header===true);
+    return {type:'tableRow',...(preserveIndividualHeaders?{attrs:{tesseraHeaderRow:false}}:{}),content:row.content.map(cell=>{
       if(!object(cell))return cell;const attrs=object(cell.attrs)?cell.attrs:{};
-      return {type:row.type==='tableHeaderRow'||attrs.header===true?'tableHeader':'tableCell',attrs:{colspan:attrs.colspan??1,rowspan:attrs.rowspan??1,colwidth:attrs.colwidth??(typeof attrs.width==='number'?[attrs.width]:null),...(typeof attrs.width==='number'?{width:attrs.width}:{})},content:Array.isArray(cell.content)?cell.content.map(native):[]};
+      return {type:row.type==='tableHeaderRow'||attrs.header===true?'tableHeader':'tableCell',attrs:{colspan:attrs.colspan??1,rowspan:attrs.rowspan??1,colwidth:attrs.colwidth??(typeof attrs.width==='number'?[attrs.width]:null),...(typeof attrs.width==='number'?{width:attrs.width}:{}),...(row.type==='tableHeaderRow'?{scope:'col'}:attrs.header===true?{scope:'row'}:{})},content:Array.isArray(cell.content)?cell.content.map(native):[]};
     })};
   });return out;
 }

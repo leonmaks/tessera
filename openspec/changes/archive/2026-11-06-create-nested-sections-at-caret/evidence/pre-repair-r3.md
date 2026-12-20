@@ -1,0 +1,5 @@
+# Same-renderer and complete recovery evidence
+
+The second independent PRE required a pass switch without destroying the renderer, and a stronger stale-draft assertion. BDD now seeds two blocks on the same page before opening it, ends the first pass, verifies its menu and editor are gone, opens the second from its existing preview, and verifies unchanged performance.timeOrigin. The new save is compared against the exact second document with the distinct caret; the first authoritative block remains identical.
+
+Stale-save acceptance uses the real runtime to reject the stale revision. It verifies the graph is unchanged, types into the retained nested title, and inspects the subsequent semantic request for the exact complete document including both styled fragments, ancestor structure and changed title. The test adapter rejects this deliberate follow-up so it does not replace the foreign write. No production, existing assertions, deadlines, seeds, tolerances or earlier evidence were changed.

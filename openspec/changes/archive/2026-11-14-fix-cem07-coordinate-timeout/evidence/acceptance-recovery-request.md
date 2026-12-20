@@ -1,0 +1,9 @@
+# Specific recovery after the bounded CEM01 diagnostic
+
+The zero-test selector failure is preserved separately. The correctly selected single original CEM01 then passed once in4.9s with DEBUG only, unchanged assertions/30000ms limit/retries0. Browser profile is verified on workspace E: .tmp/cem07-temp; both navigations reached load. All five source hashes still match the accepted repair freeze. No manual cache intervention or source edit occurred; normal runtime/cache effects occurred and identical cold state is not claimed.
+
+The initial browser page.goto cause remains UNRESOLVED. No claim of environmental causation, repair or absence of intermittent risk follows from this diagnostic. It is distinct from the demonstrated and deterministically red/green repaired CEM07 keyboard/helper race. Tracing-format notes correct the earlier script-body inference. Failed browser artifacts and both diagnostic attempts remain immutable.
+
+Request fresh specific read-only disposition for one complete NORMAL non-DEBUG remaining acceptance sequence on the unchanged freeze: rerun all actual88 identities from the same three full files with workers1/retries0/maxfailures1 and new output/log/report paths (do not retain any partial failed passes); then full parity, normal pnpm verify, strict OpenSpec, safe audit and complete inherited integrity. Retain the already passed two-scenario BDD and focused CEM07/CEM10 only under source-hash proof. No retry-until-green, test exclusions, timeout/budget/assertion changes, source edits or prewarm/cleanup. Any required failure stops immediately for trace/classification and a fresh specific recovery decision before further runs/edits.
+
+Final actual independent POST must explicitly assess the original load-failure history and any current complete result before hard POST/archive. This request grants neither POST, archive nor next-phase authorization.

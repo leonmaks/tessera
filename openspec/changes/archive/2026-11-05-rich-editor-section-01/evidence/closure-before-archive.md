@@ -1,0 +1,7 @@
+# Actual closeout state before archive
+
+Fresh independent POST R3 PASS recorded before control entered VERIFICATION. Actual `pnpm phase:post` PASS, then task5.2 marked complete (CLI19/20). ARCHIVE_ALLOWED enabled only after actual machine PASS. Task5.3 remains open until the real archive action; user explicitly authorized completing the feature without further confirmation and the independent reviewer explicitly approved this ordered administrative closeout.
+
+Using openspec-sync-specs inline with the single status-resolved editor-ui delta and the once-fetched specs instructions:14ADDED/1MODIFIED,110 unrelated requirements and existing Purpose preserved. Five existing menu scenarios retained. Produced main SHA2566d879ec608715466b269615de3c99dd6c20d162e13e00e8d4fe44215939aab63 matches independent reviewer's expected hash. Strict main specs and strict all validation PASS (29items). Actual machine POST run again after sync:PASS. Planning artifacts all done; CLI19/20 consists solely of the archive task itself remaining open, not missing implementation. No checkbox is pre-completed.
+
+Archive skill's optional commit guidance is advisory. Independent review approved preserving immutable disk fingerprints/evidence without an agent Git write; original base and external checkpoint remain unchanged. Ordinary user app/profile has not been restarted. The approved local-date destination is exactly archive/2026-11-05-rich-editor-section-01; no next phase authorized.

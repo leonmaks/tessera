@@ -1,0 +1,33 @@
+[
+  {
+    "name": "archive-phase-audit",
+    "arguments": [
+      "check:phase-gate"
+    ],
+    "exitCode": 0,
+    "status": "PASS",
+    "log": "openspec\\changes\\archive\\2026-11-14-fix-cem07-coordinate-timeout\\evidence\\archive-phase-audit.log"
+  },
+  {
+    "name": "archive-strict",
+    "arguments": [
+      "exec",
+      "openspec",
+      "validate",
+      "--all",
+      "--strict"
+    ],
+    "exitCode": 0,
+    "status": "PASS",
+    "log": "openspec\\changes\\archive\\2026-11-14-fix-cem07-coordinate-timeout\\evidence\\archive-strict.log"
+  },
+  {
+    "name": "archive-specs",
+    "arguments": [
+      "check:specs"
+    ],
+    "exitCode": 0,
+    "status": "PASS",
+    "log": "openspec\\changes\\archive\\2026-11-14-fix-cem07-coordinate-timeout\\evidence\\archive-specs.log"
+  }
+]

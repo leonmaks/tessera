@@ -1,0 +1,146 @@
+{
+  "gateStatus": "PASS",
+  "changeName": "retain-section-disclosure-after-text-save",
+  "phase": "07",
+  "reviewerContext": "fresh-read-only",
+  "reviewSession": "/root/section_after_save_post",
+  "reviewerModel": "GPT-6 (Codex, fresh read-only inherited frontier model family; exact serving variant unavailable)",
+  "implementationModel": "GPT-6 (Codex, inherited frontier model family; exact serving variant unavailable)",
+  "manifestSha256": "0f974c2a7c29b5fe0084bd028a4000ab0f47b030c217d8d9b3aa0bc3bd5eb787",
+  "reviewedArtifacts": {
+    "openspec/changes/retain-section-disclosure-after-text-save/evidence/post-snapshots/apps/web/src/main.tsx": "e87e9599ce81337ed4a91fe705e9d9cb70063862f6add2cfeb16d8e49d503090",
+    "openspec/changes/retain-section-disclosure-after-text-save/evidence/post-snapshots/apps/web/src/section-disclosure-preferences.ts": "09dec0a63dc679fbe8de75977b96a7876b59dea69fe1b354ed13297dda5bba14",
+    "openspec/changes/retain-section-disclosure-after-text-save/evidence/post-snapshots/tests/unit/section-disclosure-preferences.test.ts": "58f172b20226a5373fa85050b0b076e313990d08477a629de8ead43a10683b01",
+    "openspec/changes/retain-section-disclosure-after-text-save/evidence/post-snapshots/tests/support/rich-section-disclosure-layout.ts": "97a1711f093921b60d6e602d0f3c813820e0097f0de3b4fc4dc0d16214445f6a",
+    "openspec/changes/retain-section-disclosure-after-text-save/evidence/post-snapshots/tests/e2e/rich-section-disclosure-layout.spec.ts": "624acbe00362ed0449c0b60c5317ff18fbbe3cf6ddab85247eb64f21f31f10b1",
+    "openspec/changes/retain-section-disclosure-after-text-save/evidence/post-snapshots/tests/bdd/features/rich-section-disclosure-layout.feature": "c68362e769ba63c8507080c59806c92030f126250b52cff6900bd130daf2cf37",
+    "openspec/changes/retain-section-disclosure-after-text-save/evidence/post-snapshots/tests/bdd/steps/rich-section-disclosure-layout.steps.ts": "37f46df491df7cad058c2989f3ce17d57177536c48d214700ce3aa095893ca71",
+    "openspec/changes/retain-section-disclosure-after-text-save/evidence/post-snapshots/AGENTS.md": "89d7cf8afbbe3541d4bb03373014855955a1717d8a89b2a483bc358a109d4201",
+    "openspec/changes/retain-section-disclosure-after-text-save/evidence/post-snapshots/docs/IMPLEMENTATION-ROADMAP.md": "1451f2c6a954276c709307eadce77a0a63104c7aa51a4e5e01c7739949e13531",
+    "openspec/changes/retain-section-disclosure-after-text-save/evidence/post-snapshots/docs/PHASE-QUALITY-GATES.md": "c8a262c4fe0f153ccfc80c01e15dc755d1c7a38c843d761599a14d1488222aa2",
+    "openspec/changes/retain-section-disclosure-after-text-save/evidence/post-snapshots/docs/workflow-models.md": "236481daa18004f2f7bdea7a4185f58b31c73b43439ac75abdae573645412dfb",
+    "openspec/changes/retain-section-disclosure-after-text-save/evidence/post-snapshots/upstream/baseline.json": "59630cd9ee34ed05ba897a41c887c8d3f40ab08e0e33e05cb3c8e3331f44a4d8",
+    "openspec/changes/retain-section-disclosure-after-text-save/evidence/post-snapshots/docs/phase-control/CURRENT_PHASE.md": "98e1c430f3fbdeaa2d56c5e146d88d9ed25f10713f281ee8437d73ec13d784b6",
+    "openspec/changes/retain-section-disclosure-after-text-save/evidence/post-snapshots/openspec/specs/editor-ui/spec.md": "c299d62410195a5d76536e364cafc73acac85d6267b5c13a0ee1ea0cc53a31e2",
+    "openspec/changes/retain-section-disclosure-after-text-save/evidence/post-snapshots/change/.openspec.yaml": "cb72bd9217510d5461ddb5384ca197195a83da2d8dfbd237178f7ed662291c68",
+    "openspec/changes/retain-section-disclosure-after-text-save/evidence/post-snapshots/change/proposal.md": "2e2f0f26a9d09a531123d7ca381cd8a8079a197790e0b564c188952e1f2b2620",
+    "openspec/changes/retain-section-disclosure-after-text-save/evidence/post-snapshots/change/design.md": "b062799faefdce21db26ddce02b7bc1c741dae88b33471d698ca1cee236bc25d",
+    "openspec/changes/retain-section-disclosure-after-text-save/evidence/post-snapshots/change/tasks.md": "c04d06f1b9ccbb2c66b5062138caa00e617d03deb537fc1277ffe0eda762f83f",
+    "openspec/changes/retain-section-disclosure-after-text-save/evidence/post-snapshots/change/specs/editor-ui/spec.md": "69943f3eb50580eeb67b747590d714b0166f85b7b882fe86d793753533baabd3",
+    "openspec/changes/retain-section-disclosure-after-text-save/evidence/post-snapshots/change/evidence/apply-before-post.json": "7799d111b57fcb4b0d8eb7625c0dcda27eeacdd6c864b9dbacaac6bb8314d9b1",
+    "openspec/changes/retain-section-disclosure-after-text-save/evidence/post-snapshots/change/evidence/apply-pre.json": "bd6b50f2f2ea6e38209235a290918133a7bb67960f604669a75796be42aedd8a",
+    "openspec/changes/retain-section-disclosure-after-text-save/evidence/post-snapshots/change/evidence/archive-and-lock.ps1": "7e1a3d86657e83e9c69a9dc0b5cc4e9849dc7ffa70aaeceae777995c36176286",
+    "openspec/changes/retain-section-disclosure-after-text-save/evidence/post-snapshots/change/evidence/archive-instructions.json": "613b6f5210dfef636d82a37f08a5165214820ccaaf9ad9187ff8bd157af4e79d",
+    "openspec/changes/retain-section-disclosure-after-text-save/evidence/post-snapshots/change/evidence/audit-post.txt": "027619cea8a906afb9499ce0a924bca428d8fed3fb5cecfb69ab2dd1601d7620",
+    "openspec/changes/retain-section-disclosure-after-text-save/evidence/post-snapshots/change/evidence/audit-pre.txt": "027619cea8a906afb9499ce0a924bca428d8fed3fb5cecfb69ab2dd1601d7620",
+    "openspec/changes/retain-section-disclosure-after-text-save/evidence/post-snapshots/change/evidence/bdd-pre.txt": "3001f4c18e3c4464fbeb452b19ee466fb3a41c29b63f1d7a45ff45e2063ae922",
+    "openspec/changes/retain-section-disclosure-after-text-save/evidence/post-snapshots/change/evidence/bdd.txt": "116d6f92a2a8963b7aa522b8547df42d050f13f37bbddf4b4c921f3fe88e0a33",
+    "openspec/changes/retain-section-disclosure-after-text-save/evidence/post-snapshots/change/evidence/browser-green.txt": "3a41a686a3c0d5bb2ee6db47d846c1d707ef3cfeb13efea9c56efab169428e10",
+    "openspec/changes/retain-section-disclosure-after-text-save/evidence/post-snapshots/change/evidence/browser-red.txt": "2a4d502321d7c516cdfc529e70047f62d6de677229c1d2110dae93bf8d21bcbe",
+    "openspec/changes/retain-section-disclosure-after-text-save/evidence/post-snapshots/change/evidence/browser-regression.txt": "b79edc377b37ab4360e683928d9ca32c9529a6f498f002110c9694b0af8ddaf5",
+    "openspec/changes/retain-section-disclosure-after-text-save/evidence/post-snapshots/change/evidence/desktop-build.txt": "bca9bfb1891b391caf8b32103ad2d7b101df6f985d040300f16439bc4d5327ed",
+    "openspec/changes/retain-section-disclosure-after-text-save/evidence/post-snapshots/change/evidence/freeze.mjs": "76c8afaffa762599f3c059f07c3b7efcf948ff6594a4f2b05494d811348ab5d0",
+    "openspec/changes/retain-section-disclosure-after-text-save/evidence/post-snapshots/change/evidence/live-check.ps1": "bab3855e5cc307aa400bfa5d3ce16da80305b449d0836c1a3856b31f072dcd70",
+    "openspec/changes/retain-section-disclosure-after-text-save/evidence/post-snapshots/change/evidence/live-green.txt": "e111bde61c02edc42a3ce8e2b490857170ffdb297d2906ed4914fbf9f70da443",
+    "openspec/changes/retain-section-disclosure-after-text-save/evidence/post-snapshots/change/evidence/normal-profile-red.txt": "b1358ee3c6e92897bca07f7e8bee7b7fffb1fff25a99d8f47644d7ff1669b40b",
+    "openspec/changes/retain-section-disclosure-after-text-save/evidence/post-snapshots/change/evidence/oracle-pin.txt": "fe3a934e12cc3bf9d65e7e13c7ac11777aa987d62941d5f85db3b532c347f471",
+    "openspec/changes/retain-section-disclosure-after-text-save/evidence/post-snapshots/change/evidence/parity.txt": "b6bcd663dc44fe6bcb4d8cf3deae5f2b1b89a2818a58ccf2d2b7490100c76d69",
+    "openspec/changes/retain-section-disclosure-after-text-save/evidence/post-snapshots/change/evidence/phase-pre.txt": "b726c7a3a3b185c3fd2b3951a9ebc85a9c0aa2d4c8573717a7705e2a867c7fdf",
+    "openspec/changes/retain-section-disclosure-after-text-save/evidence/post-snapshots/change/evidence/pre-implementation-gate.json": "8d72454feb2155fa150f89a3351e126cad365d38531d25b12dfbf259ebcb2452",
+    "openspec/changes/retain-section-disclosure-after-text-save/evidence/post-snapshots/change/evidence/pre-manifest.json": "aa436d1602b4ec9befe6a6dd601d8a69c8df2e0bddcdfb1183e14b6942f9f613",
+    "openspec/changes/retain-section-disclosure-after-text-save/evidence/post-snapshots/change/evidence/run-verify.ps1": "e98be30cc51b3a946e48d8a45f51c080b3c9bdd00b1101f201555cdff347dfca",
+    "openspec/changes/retain-section-disclosure-after-text-save/evidence/post-snapshots/change/evidence/strict-post.txt": "2083c42ca4525597056ad5cb1fb10f69681c6db1f67a651d62c3a8b35b5c9282",
+    "openspec/changes/retain-section-disclosure-after-text-save/evidence/post-snapshots/change/evidence/strict-pre.txt": "2a1db00be777fc956c536db28da82d39389e5e2595447a92e31e69ffcde7d36b",
+    "openspec/changes/retain-section-disclosure-after-text-save/evidence/post-snapshots/change/evidence/sync-preview.json": "c24b5f91f63fcd49c21c3419b3bb0c0b0eeb18e4d221ff41e78cff57aa2e4a5d",
+    "openspec/changes/retain-section-disclosure-after-text-save/evidence/post-snapshots/change/evidence/sync.mjs": "22d46c5c345fb6739a1e57e328ba8c87c5adda744e719c2064f76d6c1549a6c9",
+    "openspec/changes/retain-section-disclosure-after-text-save/evidence/post-snapshots/change/evidence/typecheck-pre.txt": "d66548006c5c7c54f315f252a8864713f539323f6c6187c23bb7db83274361fa",
+    "openspec/changes/retain-section-disclosure-after-text-save/evidence/post-snapshots/change/evidence/unit-green.txt": "2f4ff001eb398a6e89decfb010041e88036777498729a2594839dab2ec835cfc",
+    "openspec/changes/retain-section-disclosure-after-text-save/evidence/post-snapshots/change/evidence/unit-key-red.txt": "b9fa8f6028c47487b1c40d93e1aa07f1f4b787fe99560b85b241cc16e44ff17c",
+    "openspec/changes/retain-section-disclosure-after-text-save/evidence/post-snapshots/change/evidence/unit-red.txt": "a4f34ee696e57f8c4c2099181366198699e3131144cc38519b5c2707fb12a26c",
+    "openspec/changes/retain-section-disclosure-after-text-save/evidence/post-snapshots/change/evidence/verification-map.md": "9da91b2620b333134739332c0d1d4b93326d199ab1334fed651b3765c81458d7",
+    "openspec/changes/retain-section-disclosure-after-text-save/evidence/post-snapshots/change/evidence/verify-archive.mjs": "619af6d58a34867bd99a8406578040fa884665db578913ead6360ef8004cef4e",
+    "openspec/changes/retain-section-disclosure-after-text-save/evidence/post-snapshots/change/evidence/verify-final.log.txt": "0f17d4d91f4a6462a0cc218375270a0eabbbdad2577dd41816d85f394a7471a4"
+  },
+  "preconditions": [
+    "Fresh PRE and machine PRE passed before production changes.",
+    "Phase, frozen inherited scope and pinned native oracle verified."
+  ],
+  "verification": [
+    {
+      "command": "Focused Vitest renderer and editor extension",
+      "status": "PASS",
+      "evidence": "openspec/changes/retain-section-disclosure-after-text-save/evidence/unit-green.txt",
+      "sha256": "2f4ff001eb398a6e89decfb010041e88036777498729a2594839dab2ec835cfc"
+    },
+    {
+      "command": "Focused Playwright canonical save/reload and disclosure",
+      "status": "PASS",
+      "evidence": "openspec/changes/retain-section-disclosure-after-text-save/evidence/browser-green.txt",
+      "sha256": "3a41a686a3c0d5bb2ee6db47d846c1d707ef3cfeb13efea9c56efab169428e10"
+    },
+    {
+      "command": "Playwright existing disclosure and insertion regressions",
+      "status": "PASS",
+      "evidence": "openspec/changes/retain-section-disclosure-after-text-save/evidence/browser-regression.txt",
+      "sha256": "b79edc377b37ab4360e683928d9ca32c9529a6f498f002110c9694b0af8ddaf5"
+    },
+    {
+      "command": "Cucumber disclosure BDD",
+      "status": "PASS",
+      "evidence": "openspec/changes/retain-section-disclosure-after-text-save/evidence/bdd.txt",
+      "sha256": "116d6f92a2a8963b7aa522b8547df42d050f13f37bbddf4b4c921f3fe88e0a33"
+    },
+    {
+      "command": "pnpm build:desktop",
+      "status": "PASS",
+      "evidence": "openspec/changes/retain-section-disclosure-after-text-save/evidence/desktop-build.txt",
+      "sha256": "bca9bfb1891b391caf8b32103ad2d7b101df6f985d040300f16439bc4d5327ed"
+    },
+    {
+      "command": "Working profile Electron nested text save, restart and guarded restoration",
+      "status": "PASS",
+      "evidence": "openspec/changes/retain-section-disclosure-after-text-save/evidence/live-green.txt",
+      "sha256": "e111bde61c02edc42a3ce8e2b490857170ffdb297d2906ed4914fbf9f70da443"
+    },
+    {
+      "command": "Pinned upstream baseline identity",
+      "status": "PASS",
+      "evidence": "openspec/changes/retain-section-disclosure-after-text-save/evidence/oracle-pin.txt",
+      "sha256": "fe3a934e12cc3bf9d65e7e13c7ac11777aa987d62941d5f85db3b532c347f471"
+    },
+    {
+      "command": "pnpm verify",
+      "status": "PASS",
+      "evidence": "openspec/changes/retain-section-disclosure-after-text-save/evidence/verify-final.log",
+      "sha256": "0f17d4d91f4a6462a0cc218375270a0eabbbdad2577dd41816d85f394a7471a4"
+    },
+    {
+      "command": "pnpm test:parity --maxWorkers=1",
+      "status": "PASS",
+      "evidence": "openspec/changes/retain-section-disclosure-after-text-save/evidence/parity.txt",
+      "sha256": "b6bcd663dc44fe6bcb4d8cf3deae5f2b1b89a2818a58ccf2d2b7490100c76d69"
+    },
+    {
+      "command": "Strict OpenSpec validation",
+      "status": "PASS",
+      "evidence": "openspec/changes/retain-section-disclosure-after-text-save/evidence/strict-post.txt",
+      "sha256": "2083c42ca4525597056ad5cb1fb10f69681c6db1f67a651d62c3a8b35b5c9282"
+    },
+    {
+      "command": "Machine audit",
+      "status": "PASS",
+      "evidence": "openspec/changes/retain-section-disclosure-after-text-save/evidence/audit-post.txt",
+      "sha256": "027619cea8a906afb9499ce0a924bca428d8fed3fb5cecfb69ab2dd1601d7620"
+    }
+  ],
+  "openSpecVerify": "PASS",
+  "machineGate": "PASS",
+  "parity": "PASS",
+  "archiveAllowed": true,
+  "postconditions": [
+    "Fresh read-only review verified 52 final snapshots and live sources, 2898 inherited paths, frozen HEAD and pinned baseline.",
+    "One strict canonical key covers draft writes, both handoffs and lookup. Only a matching preference or explicit editor toggle migrates, preserving default insertion and exact foreign document isolation.",
+    "Focused unit25 Chromium17+19 BDD15/58, verify812, parity47, strict29/29, audit and normal-profile nested save and restart passed. The exact original content and preference were restored.",
+    "The reviewed synchronization changes one requirement and preserves 135 byte-for-byte. Run hard POST before and after sync, then archive and lock handoff."
+  ]
+}

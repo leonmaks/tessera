@@ -1,0 +1,54 @@
+{
+  "gateStatus": "FAIL",
+  "changeName": "add-rich-block-tables-stage-1",
+  "phase": "07",
+  "reviewerContext": "fresh-read-only",
+  "reviewerModel": "GPT-6 (Codex family; exact serving variant and numeric tier unavailable)",
+  "implementationModel": "GPT-6 (Codex, frontier model family; exact serving variant unavailable)",
+  "reviewSession": "/root/tables_post_review_r3",
+  "reviewedArtifacts": {
+    "openspec/changes/add-rich-block-tables-stage-1/evidence/frozen-implementation.json": "e2e9da54c61818ffe94fbe7bd1b13fc93951f1a213683f20a76c3042c6003efd",
+    "packages/editor-ui/src/rich-table-extension.ts": "41b94025842a9215b2d4260efbdba4358acee4105d50a7a335baf095366f3474",
+    "packages/editor-ui/src/rich-section-extension.ts": "45aabf32b0dcd5ab86a4540ae181c04ea3d9658423dc0b42d96ba29ce58e695c",
+    "tests/e2e/rich-block-tables.spec.ts": "535a7ba8a5daffb0ea5c0d20d9d9b693f6ce1b80ee03efd14b13d1338ea8a516",
+    "node_modules/.pnpm/prosemirror-state@1.4.4/node_modules/prosemirror-state/dist/index.js": "d4bd4e98520abd0bb0150436d84a3832d856aa59636ea23a59409d35929730a3"
+  },
+  "preconditions": [
+    "Distinct fresh read-only reviewer context; no file edits, tests, gates, browser operations or application mutations performed.",
+    "Read operating contract, roadmap, model/gate policies, upstream baseline, control scope, planning artifacts, delta specifications, scenario coverage, historical PRE and both preserved failed POST reviews.",
+    "Independently recomputed all 38 frozen implementation fingerprints; zero mismatches.",
+    "Independently checked all 3719 unowned inherited entries; existence and SHA-256 matched. Original three rich-tables tests remain verbatim as the current file prefix.",
+    "Reviewed repaired RBT21 checkpoint integration and RBT25 serializer/parser regressions without establishing another defect in those repairs.",
+    "Final immutable POST manifest had not arrived. Initial source clearance was preliminary; subsequent examination of a specific first-cell boundary established the blocker below."
+  ],
+  "findings": [{
+    "priority": 2,
+    "title": "Create a preceding paragraph when Shift+Tab encounters an atomic predecessor",
+    "locations": ["packages/editor-ui/src/rich-table-extension.ts:148", "packages/editor-ui/src/rich-section-extension.ts:202", "node_modules/.pnpm/prosemirror-state@1.4.4/node_modules/prosemirror-state/dist/index.js:139", "node_modules/.pnpm/prosemirror-state@1.4.4/node_modules/prosemirror-state/dist/index.js:444"],
+    "requirement": "Rich table keys have explicit ownership; RBT11",
+    "description": "The first-cell Shift+Tab branch inserts a preceding paragraph only when the table starts at document position zero. A supported saved document can instead project to [sectionFallback, table, trailing paragraph], with the fallback representing preserved legacy columns or an unsupported section. sectionFallback is an atomic, selectable node of size one. Here the table starts at position one, so the branch resolves position zero and calls TextSelection.near with backward bias. That method is inherited from Selection: it searches backward and then forward without textOnly. The backward search finds nothing, and the forward search returns a NodeSelection on sectionFallback. The command therefore selects a read-only atom and creates no preceding text paragraph, violating the explicit requirement to reach a preceding paragraph and create one when absent.",
+    "evidence": "Confirmed through the actual table command, fallback node definition and installed ProseMirror selection implementation. NodeSelection.isSelectable accepts nodes unless selectable is explicitly false. No executable reproduction was performed by this reviewer.",
+    "requiredRepair": [
+      "Add a permanent failing regression for first-cell Shift+Tab in a document with a preserved atomic predecessor and no preceding editable paragraph.",
+      "Ensure the command reaches an appropriate preceding editable paragraph, creating one when absent, while retaining the complete legacy subtree and graph identity.",
+      "Check consecutive tables and other non-text predecessors through the same boundary logic. Retain ordinary preceding-paragraph and document-start behavior.",
+      "Preserve failed review evidence, freeze repaired bytes, rerun affected and required acceptance checks, and obtain another fresh read-only POST review."
+    ]
+  }],
+  "verification": [
+    {"command": "Read-only frozen implementation and inherited inventory SHA-256 recomputation", "status": "PASS", "result": "38 implementation files matched; 3719 unowned inherited entries matched; original table tests retained."},
+    {"command": "pnpm verify", "status": "PASS observed in retained log", "evidence": "evidence/final-verify-v8.txt", "result": "206 test files and 885 tests passed. Reviewer did not execute this command; existing coverage does not resolve the identified boundary defect."},
+    {"command": "pnpm test:parity", "status": "PASS observed in retained log", "evidence": "evidence/final-parity-v4.txt", "result": "48 tests passed. Native graph/reference parity does not establish candidate-only rich-editor boundary behavior."}
+  ],
+  "openSpecVerify": {"status": "FAIL", "reason": "First-cell Shift+Tab can select a preserved read-only atom instead of reaching or creating a preceding paragraph, violating RBT11."},
+  "machineGate": {"status": "BLOCKED", "reason": "Independent POST FAIL prohibits phase:post, main-spec synchronization and archive. Reviewer invoked no gate."},
+  "parity": {"status": "NOT_FINALIZED_BY_THIS_REVIEW", "reason": "Observed native parity results remain qualified as graph/reference evidence. Complete immutable acceptance and transitive POST-manifest validation were not completed before the source blocker was confirmed."},
+  "postconditions": [
+    "Preserve this failed review and its original reviewed fingerprints alongside both earlier failed reviews.",
+    "Repair within the active RBT11 scope using regression-first workflow without weakening assertions, seeds, limits or performance budgets.",
+    "Do not run phase:post, synchronize main specs or archive until required exits pass and a new fresh read-only POST review accepts the repaired implementation.",
+    "Keep NEXT_PHASE_ALLOWED false."
+  ],
+  "archiveAllowed": false,
+  "reviewerVerdict": "POST FAIL: one confirmed first-cell backward-navigation defect blocks acceptance."
+}

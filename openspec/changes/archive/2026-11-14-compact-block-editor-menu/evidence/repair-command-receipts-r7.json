@@ -1,0 +1,20 @@
+[
+  {
+    "name": "r7-focused-ui",
+    "command": "node --require ./scripts/windows-user-info-shim.cjs ./node_modules/@playwright/test/cli.js test tests/e2e/rich-block-tables.spec.ts tests/e2e/rich-block-table-views.spec.ts --grep \"RTS208|RBT20 stale|RBT26 RBT30 RBT31 HTML\" --retries=0 --max-failures=1 --output openspec/changes/compact-block-editor-menu/evidence/r7-focused-ui-artifacts --reporter=list,json",
+    "exitCode": 0,
+    "status": "PASS",
+    "started": "2026-11-13T21:42:46.1852001Z",
+    "finished": "2026-11-13T21:43:02.7110165Z",
+    "log": "openspec/changes/compact-block-editor-menu/evidence/r7-focused-ui.log"
+  },
+  {
+    "name": "r7-verify",
+    "command": "pnpm verify",
+    "exitCode": 1,
+    "status": "FAIL",
+    "started": "2026-11-13T21:43:02.7410055Z",
+    "finished": "2026-11-13T21:43:39.6982561Z",
+    "log": "openspec/changes/compact-block-editor-menu/evidence/r7-verify.log"
+  }
+]

@@ -1,0 +1,72 @@
+$ node --require ./scripts/windows-user-info-shim.cjs ./node_modules/vitest/vitest.mjs run tests/unit/rich-table-view-preferences.test.ts tests/contracts/rich-block-table-views.test.ts
+
+ RUN  v5.0.4 E:/dev/codex/tessera_2
+
+ ❯ tests/unit/rich-table-view-preferences.test.ts (12 tests | 2 failed) 53ms
+   × RTS217 pending root maps preserve accepted storage until the complete root is acknowledged 9ms
+   × RTS218 a recovered pending permutation cannot inherit accepted-coordinate hiding without an exact map 3ms
+ ❯ tests/contracts/rich-block-table-views.test.ts (10 tests | 1 failed) 94ms
+   × RTS207 typing after a sort has its own native Undo intention 8ms
+
+⎯⎯⎯⎯⎯⎯⎯ Failed Tests 3 ⎯⎯⎯⎯⎯⎯⎯
+
+ FAIL  tests/contracts/rich-block-table-views.test.ts > RTS207 typing after a sort has its own native Undo intention
+AssertionError: expected false to be true // Object.is equality
+
+- Expected
++ Received
+
+- true
++ false
+
+ ❯ tests/contracts/rich-block-table-views.test.ts:46:535
+
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/3]⎯
+
+ FAIL  tests/unit/rich-table-view-preferences.test.ts > RTS217 pending root maps preserve accepted storage until the complete root is acknowledged
+AssertionError: expected [] to deeply equal [ [ …(2) ], [ …(2) ] ]
+
+- Expected
++ Received
+
+- [
+-   [
+-     "tessera.rich-table-view.v1:g:pending-root:0",
+-     "{\"version\":1,\"graphUuid\":\"g\",\"blockUuid\":\"pending-root\",\"tablePath\":0,\"canonicalTableSHA256\":\"438aa02e94ef14ec17f8994f28ea21d762ac99754708708be1111ff298f9d040\",\"view\":{\"filters\":[],\"hiddenRows\":[1],\"hiddenColumns\":[],\"pinTop\":false,\"pinLeft\":false}}",
+-   ],
+-   [
+-     "tessera.rich-table-view.v1:g:pending-root:1",
+-     "{\"version\":1,\"graphUuid\":\"g\",\"blockUuid\":\"pending-root\",\"tablePath\":1,\"canonicalTableSHA256\":\"438aa02e94ef14ec17f8994f28ea21d762ac99754708708be1111ff298f9d040\",\"view\":{\"filters\":[],\"hiddenRows\":[2],\"hiddenColumns\":[],\"pinTop\":false,\"pinLeft\":false}}",
+-   ],
+- ]
++ []
+
+ ❯ tests/unit/rich-table-view-preferences.test.ts:15:442
+
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[2/3]⎯
+
+ FAIL  tests/unit/rich-table-view-preferences.test.ts > RTS218 a recovered pending permutation cannot inherit accepted-coordinate hiding without an exact map
+AssertionError: expected [ 1 ] to deeply equal []
+
+- Expected
++ Received
+
+- []
++ [
++   1,
++ ]
+
+ ❯ tests/unit/rich-table-view-preferences.test.ts:18:654
+
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[3/3]⎯
+
+
+ Test Files  2 failed (2)
+      Tests  3 failed | 19 passed (22)
+   Start at  09:01:19
+   Duration  1.11s (import 63%, transform 24%, tests 12%, worker 1%)
+
+[ELIFECYCLE] Test failed. See above for more details.

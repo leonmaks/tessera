@@ -1,0 +1,42 @@
+{
+  "change": "fix-table-sort-paint-budget",
+  "phase": "07",
+  "production": [
+    "packages/editor-ui/src/rich-table-extension.ts",
+    "pnpm-workspace.yaml",
+    "pnpm-lock.yaml",
+    "patches/prosemirror-view@1.42.6.patch",
+    "docs/ARCHITECTURE.md"
+  ],
+  "tests": [
+    "tests/unit/table-row-dom-permutation.test.ts",
+    "packages/editor-ui/test/table-row-dom-permutation-browser.ts",
+    "tests/fixtures/editor/table-row-dom-permutation.json",
+    "tests/bdd/features/table-row-dom-permutation.feature",
+    "tests/bdd/steps/table-row-dom-permutation.steps.ts"
+  ],
+  "before": {
+    "packages/editor-ui/src/rich-table-extension.ts": "f6169d3a727286ee4da5c90fc2b07582f356b3ae546d3f3ba11c0d99696f62bd",
+    "pnpm-workspace.yaml": "4fe060d0c7029f0499e3edfc098b88e96953f8913e14a1090188aac02d2c7976",
+    "pnpm-lock.yaml": "8e3f598069aa472ba4ca0349bdf432f893d85bc43e7463fda6729290e2963785",
+    "patches/prosemirror-view@1.42.6.patch": null,
+    "docs/ARCHITECTURE.md": "444f8572326ed2ab08d78d2cebc2417c4bb425d49cf5b1490b93735ef7db0b7c"
+  },
+  "proposals": {
+    "tests/unit/table-row-dom-permutation.test.ts": "row-dom-proposed-unit.test.ts",
+    "packages/editor-ui/test/table-row-dom-permutation-browser.ts": "row-dom-proposed-browser.ts",
+    "tests/fixtures/editor/table-row-dom-permutation.json": "row-dom-proposed-fixture.json",
+    "tests/bdd/features/table-row-dom-permutation.feature": "row-dom-proposed.feature",
+    "tests/bdd/steps/table-row-dom-permutation.steps.ts": "row-dom-proposed.steps.ts",
+    "packages/editor-ui/src/rich-table-extension.ts": "row-dom-proposed-rich-table-extension.ts",
+    "patches/prosemirror-view@1.42.6.patch": "row-dom-proposed-prosemirror.patch",
+    "docs/ARCHITECTURE.md": "row-dom-proposed-ARCHITECTURE.md"
+  },
+  "historicalLiveException": [
+    "docs/ARCHITECTURE.md"
+  ],
+  "originalTwelveFrozenOtherwise": true,
+  "largeCapturesPaused": true,
+  "archiveAllowed": false,
+  "nextPhaseAllowed": false
+}

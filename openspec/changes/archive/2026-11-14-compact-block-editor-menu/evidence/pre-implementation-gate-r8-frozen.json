@@ -1,0 +1,39 @@
+{
+  "gateStatus": "PASS",
+  "reviewerContext": "fresh-read-only",
+  "reviewerModel": "GPT-6 / Codex frontier model family; exact serving variant unavailable",
+  "implementationModel": "GPT-6 (Codex; frontier model family, exact serving variant unavailable)",
+  "changeName": "compact-block-editor-menu",
+  "phase": "07",
+  "reviewSession": "/root/performance_pre_r8; 2026-11-14",
+  "preconditions": [
+    "R8 recertifies only the two concrete test typing repairs described in typecheck-repair-r8.md. No production, dependency, tsconfig, protocol, schema or baseline changes are authorized.",
+    "Independent comparison against implementation-r7 confirms exactly two changed test files, with one localized change each. All other 34 frozen live files and all 36 frozen snapshots match their recorded hashes.",
+    "The controlled browser timer map now deletes only numeric handles while forwarding every handle to the existing native clear function. Actual controlled DOM timer IDs remain numeric.",
+    "The unresolved root type-only import is replaced by a structural EditorState.create signature expressed through the already resolved RichEditorInstance state types. Runtime module resolution and execution remain unchanged.",
+    "Assertions, fixtures, expected values, timing budgets, timeouts, sample counts and retry policies remain unchanged. No any casts, suppressions or weakened compiler configuration were introduced.",
+    "Recorded R7 verification failed at strict typecheck before Vitest. Recorded pnpm typecheck after these repairs completed without errors; focused tests and complete pnpm verify must still be repeated.",
+    "The approved R7 production guard remains unchanged: automatic tasks check failedSave inside the serialized action callback before busy/action/success handling; skipped tasks preserve conflict and pending recovery. Explicit Retry retains its existing non-automatic semantic path.",
+    "CURRENT_PHASE is PLANNING and archive/next-phase eligibility remain false. Preserve the prior canonical R7 PRE report before publishing this newly reviewed R8 report for the actual phase:pre gate.",
+    "Create a new final freeze incorporating the two reviewed test changes without rewriting the R7 freeze or failed evidence. The complete inherited-state audit remains required at final acceptance; this bounded review did not repeat the 14217-file audit.",
+    "All three original isolated benchmarks and complete functional/UI, verify, parity, BDD, desktop, strict validation and OpenSpec verification remain required on the final freeze, followed by fresh independent POST and the actual hard phase:post gate before sync/archive.",
+    "This is PRE recertification, not POST approval or archive eligibility. Mutable task checkboxes and CURRENT_PHASE were reviewed but intentionally excluded from fingerprints."
+  ],
+  "reviewedArtifacts": {
+    "openspec/changes/compact-block-editor-menu/proposal.md": "918cbb7d3ade58c23d450c2752471fbaa9cdb78471803003c5270dbf9c33a242",
+    "openspec/changes/compact-block-editor-menu/design.md": "01de416791979f7c2909164924111034657b330cbca61061ab3a1958158f9adb",
+    "openspec/changes/compact-block-editor-menu/specs/editor-ui/spec.md": "f96fa0da082515888d1acc3ea580c609fdbd581c8addd55bae40bb43a9d489e7",
+    "openspec/changes/compact-block-editor-menu/evidence/typecheck-repair-r8.md": "cf14df78228a5808c90c9b41c911476a2851d1f9c36c1a6f83ef45e90a7dda20",
+    "openspec/changes/compact-block-editor-menu/evidence/scope-r7.json": "49313344155f0da061af952d57fc8c569e3eddf279828373f278022e73f9d47d",
+    "openspec/changes/compact-block-editor-menu/evidence/implementation-freeze-r7.json": "0554e726eea648adf0a869e2b0f6262b0ffa9d9f6e79dcd31f26d59adffbaef3",
+    "openspec/changes/compact-block-editor-menu/evidence/pre-implementation-gate-r7.json": "2d2f0c35948e3212b4cf2b9427e631a1ebc0bef913a74cedbef07f15d9297bd0",
+    "openspec/changes/compact-block-editor-menu/evidence/r7-verify.log": "31932a07f4b0516a15588f3d065c174143762ce751a5676e8868e38039e21914",
+    "openspec/changes/compact-block-editor-menu/evidence/typecheck-r8.log": "d66548006c5c7c54f315f252a8864713f539323f6c6187c23bb7db83274361fa",
+    "apps/web/src/main.tsx": "2a2a8b2d3e6393531674eb9ee911553257a09d523524f36a9e8de760033c3270",
+    "packages/editor-ui/src/rich-block-editor.tsx": "b40a90237b87e06d9382539f3c60b24e92347a883d4171c8166f9e6e23a663af",
+    "apps/web/src/rich-readonly-view.tsx": "a810f1b797ef902dbd6f92a052cd27741eb4967966833ec0e820f7e80338152b",
+    "tests/unit/automatic-save-conflict.test.ts": "2478a69c99899b1c738d10962505e3bcfd8372a33ec66ea35090aafdbbef4422",
+    "tests/unit/rich-table-draft-performance.test.ts": "9e01a9062b2c3c9280aba2d4b8f4a14890bb70aaf50fcfc2596fc39594b60a94",
+    "upstream/baseline.json": "59630cd9ee34ed05ba897a41c887c8d3f40ab08e0e33e05cb3c8e3331f44a4d8"
+  }
+}

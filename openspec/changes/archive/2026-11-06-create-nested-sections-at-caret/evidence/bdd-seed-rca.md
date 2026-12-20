@@ -1,0 +1,3 @@
+# BDD same-renderer fixture correction
+
+The first post-repair BDD run reached the same-renderer switch and saved the exact second split, but the first block's plain projection changed from the synthetic string "Seed" to the projection of its already-present rich document during untouched confirmation. The graph worker's semantic insert accepts content and document independently; the fixture had seeded contradictory values. Use documentToPlainText at seeding, as in the pinned differential. Keep the exact original block comparison and additionally assert that leaving the first pass does not change the authoritative snapshot at all. No deadline, tolerance, feature, product code or expected graph identity changed.

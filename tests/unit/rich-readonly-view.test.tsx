@@ -52,6 +52,46 @@ it('renders hard breaks as break elements', () => {
   expect(html).toContain('два');
 });
 
+it('renders one decorative line end for an empty row or terminal hard break', () => {
+  const document = doc([
+    { type: 'paragraph', content: [{ type: 'text', text: 'Start' }, { type: 'hardBreak' }, { type: 'hardBreak' }] },
+    { type: 'paragraph', content: [] },
+    { type: 'heading', attrs: { level: 2 }, content: [{ type: 'text', text: 'Title' }, { type: 'hardBreak' }] },
+    { type: 'paragraph', content: [{ type: 'text', text: 'Next' }] },
+  ]);
+  const before = JSON.stringify(document);
+  const html = renderToString(<RichReadonlyView document={document} />);
+  expect(html.match(/data-rich-read-line-end/g)).toHaveLength(3);
+  expect(html.match(/<br\/>/g)).toHaveLength(3);
+  expect(html).toContain('<p>Next</p>');
+  expect(JSON.stringify(document)).toBe(before);
+});
+
+it('uses local open and closed flags for matching direct and nested reader sections', () => {
+  const section = (title: string, open: boolean, body: unknown[]) => ({
+    type: 'details', attrs: { open }, content: [
+      { type: 'detailsSummary', content: [{ type: 'text', text: title }] },
+      { type: 'detailsContent', content: body },
+    ],
+  });
+  const p = { type: 'paragraph', content: [{ type: 'text', text: 'Text' }] };
+  const document = doc([section('Parent', false, [p, section('Child', true, [p])]), section('Sibling', true, [p])]);
+  const disclosure = new Map([['0', true], ['0.0', false]]);
+  const before = JSON.stringify(document);
+  const tags = renderToString(<RichReadonlyView {...{ document, disclosure }} />).match(/<details[^>]*>/g);
+  expect(tags?.map(tag => tag.includes('open=""'))).toEqual([true, false, true]);
+  expect(JSON.stringify(document)).toBe(before);
+});
+
+it('renders a decorative reader hit element inside the named native section control', () => {
+  const document = doc([{ type: 'details', content: [
+    { type: 'detailsSummary', content: [{ type: 'text', text: 'Section title' }] },
+    { type: 'detailsContent', content: [{ type: 'paragraph', content: [{ type: 'text', text: 'Body' }] }] },
+  ] }]);
+  const html = renderToString(<RichReadonlyView document={document} />);
+  expect(html).toMatch(/<summary[^>]*><span[^>]*data-rich-section-read-icon[^>]*aria-hidden="true"[^>]*><\/span>Section title<\/summary>/);
+});
+
 it('renders editor-native list containers (schema-opaque) as natural tags', () => {
   const html = renderToString(<RichReadonlyView document={doc([
     {

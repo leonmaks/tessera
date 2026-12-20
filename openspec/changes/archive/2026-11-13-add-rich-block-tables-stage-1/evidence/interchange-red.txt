@@ -1,0 +1,62 @@
+$ node --require ./scripts/windows-user-info-shim.cjs ./node_modules/vitest/vitest.mjs run tests/unit/rich-table-interchange.test.ts
+
+ RUN  v5.0.4 E:/dev/codex/tessera_2
+
+ ❯ tests/unit/rich-table-interchange.test.ts (4 tests | 4 failed) 17ms
+   × RBT25 GFM export has an escaped header and a real separator 10ms
+   × RBT26 RBT30 RBT31 rich matrix widths lists and typography use readable HTML 2ms
+   × RBT27 reports opaque losses without silently flattening content 1ms
+   × RBT30 an otherwise simple resized table and an empty one-cell matrix retain HTML metadata 2ms
+
+⎯⎯⎯⎯⎯⎯⎯ Failed Tests 4 ⎯⎯⎯⎯⎯⎯⎯
+
+ FAIL  tests/unit/rich-table-interchange.test.ts > RBT25 GFM export has an escaped header and a real separator
+Error: Cannot find module '/packages/domain/src/rich-table-interchange.js' imported from E:/dev/codex/tessera_2/tests/unit/rich-table-interchange.test.ts
+ ❯ tests/unit/rich-table-interchange.test.ts:8:16
+      6|  const table=createRichTable({rows:2,columns:2,headers:'top'});
+      7|  table.content[0]!.content[0]!.content=[{type:'paragraph',content:[{ty…
+      8|  const result=(await api()).serializeRichTable(table);
+       |                ^
+      9|  expect(result.format).toBe('gfm');expect(result.losses).toEqual([]);
+     10|  expect(result.text).toContain('A\\|B\\\\C');expect(result.text.split(…
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/4]⎯
+
+ FAIL  tests/unit/rich-table-interchange.test.ts > RBT26 RBT30 RBT31 rich matrix widths lists and typography use readable HTML
+Error: Cannot find module '/packages/domain/src/rich-table-interchange.js' imported from E:/dev/codex/tessera_2/tests/unit/rich-table-interchange.test.ts
+ ❯ tests/unit/rich-table-interchange.test.ts:17:16
+
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[2/4]⎯
+
+ FAIL  tests/unit/rich-table-interchange.test.ts > RBT27 reports opaque losses without silently flattening content
+Error: Cannot find module '/packages/domain/src/rich-table-interchange.js' imported from E:/dev/codex/tessera_2/tests/unit/rich-table-interchange.test.ts
+ ❯ tests/unit/rich-table-interchange.test.ts:24:16
+     22| it('RBT27 reports opaque losses without silently flattening content',a…
+     23|  const table=createRichTable({rows:1,columns:1,headers:'none'});table.…
+     24|  const result=(await api()).serializeRichTable(table);expect(result.lo…
+       |                ^
+     25|  expect(()=>documentToMarkdown({type:'doc',schema:1,content:[table]}))…
+     26| });
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[3/4]⎯
+
+ FAIL  tests/unit/rich-table-interchange.test.ts > RBT30 an otherwise simple resized table and an empty one-cell matrix retain HTML metadata
+Error: Cannot find module '/packages/domain/src/rich-table-interchange.js' imported from E:/dev/codex/tessera_2/tests/unit/rich-table-interchange.test.ts
+ ❯ tests/unit/rich-table-interchange.test.ts:29:16
+     27| it('RBT30 an otherwise simple resized table and an empty one-cell matr…
+     28|  const table=createRichTable({rows:1,columns:1,headers:'both'});table.…
+     29|  const result=(await api()).serializeRichTable(table);expect(result.fo…
+       |                ^
+     30| });
+     31|
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[4/4]⎯
+
+
+ Test Files  1 failed (1)
+      Tests  4 failed (4)
+   Start at  22:23:11
+   Duration  463ms (import 66%, transform 24%, tests 7%, worker 3%)
+
+[ELIFECYCLE] Test failed. See above for more details.

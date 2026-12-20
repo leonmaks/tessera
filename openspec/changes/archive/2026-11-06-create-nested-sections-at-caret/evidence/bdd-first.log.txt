@@ -1,0 +1,44 @@
+$ node --require ./scripts/windows-user-info-shim.cjs --import tsx ./node_modules/@cucumber/cucumber/bin/cucumber.js --config cucumber.mjs --tags @rich-section-insertion
+01:33:37 [vite] (client) Re-optimizing dependencies because vite config has changed
+
+Failed scenarios:
+  1) RES19-01 An ended editing pass cannot supply the target # tests\bdd\features\rich-section-insertion.feature:32
+       Then insertion changes only the active block and uses its caret # tests\bdd\steps\rich-section-insertion.steps.ts:31
+           Error: expect(received).toEqual(expected) // deep equality
+           
+           - Expected  - 2
+           + Received  + 6
+           
+           @@ -1,7 +1,11 @@
+             Object {
+           -   "content": "Seed",
+           +   "content": "Intro
+           + Parent title
+           + AlphaBeta
+           + Body tail
+           + Tail",
+               "createdAt": 1793918030748,
+               "document": Object {
+                 "content": Array [
+                   Object {
+                     "content": Array [
+           @@ -85,8 +89,8 @@
+               },
+               "kind": "block",
+               "order": "000000000000",
+               "page": "f3ffea6b-9b83-4b7e-a673-a9509c59af1c",
+               "parent": "f3ffea6b-9b83-4b7e-a673-a9509c59af1c",
+           -   "updatedAt": 1793918030748,
+           +   "updatedAt": 1793918031702,
+               "uuid": "bd0fad1c-d32d-4041-828d-3cd1e14664c4",
+             }
+               at captureRawStack (E:\dev\codex\tessera_2\node_modules\.pnpm\playwright-core@1.63.0\node_modules\playwright-core\lib\coreBundle.js:8588:17)
+               at callMatcherAsStep (E:\dev\codex\tessera_2\node_modules\.pnpm\playwright@1.63.0\node_modules\playwright\lib\matchers\expect.js:13310:57)
+               at Object.toEqual (E:\dev\codex\tessera_2\node_modules\.pnpm\playwright@1.63.0\node_modules\playwright\lib\matchers\expect.js:13302:23)
+               at ParityWorld.<anonymous> (E:\dev\codex\tessera_2\tests\bdd\steps\rich-section-insertion.steps.ts:31:394)
+
+6 hooks (6 passed)
+16 scenarios (15 passed, 1 failed)
+62 steps (61 passed, 1 failed)
+0m 29.509s (0m 29.428s executing your code)
+[ELIFECYCLE] Command failed with exit code 1.

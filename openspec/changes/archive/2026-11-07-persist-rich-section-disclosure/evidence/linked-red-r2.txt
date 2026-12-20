@@ -1,0 +1,50 @@
+(!) Your Vite config uses features that are unsupported by `configLoader: 'native'`, which is planned to become the default in a future major version of Vite:
+  - import "./scripts/editor-host" without a file extension (../../vite.config.ts:3:28). Add the file extension
+Set `VITE_CONFIG_NATIVE_IGNORE_WARNING=true` to suppress this warning.
+
+Running 1 test using 1 worker
+
+(node:29292) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+(Use `node --trace-warnings ...` to show where the warning was created)
+  x  1 tests\e2e\rich-section-disclosure-layout.spec.ts:1:48 › RST08 linked Heading 2 still places the caret on ordinary click (2.6s)
+
+
+  1) tests\e2e\rich-section-disclosure-layout.spec.ts:1:48 › RST08 linked Heading 2 still places the caret on ordinary click 
+
+    Error: expect(received).toEqual(expected) // deep equality
+
+    - Expected  - 1
+    + Received  + 1
+
+      Array [
+        "pointer",
+        "text",
+    -   "text",
+    +   "pointer",
+      ]
+
+       at ..\support\rich-section-disclosure-layout.ts:277
+
+      275 |     };
+      276 |   }, box);
+    > 277 |   expect(points.cursors).toEqual(['pointer', 'text', 'text']);
+          |                          ^
+      278 |   await f.page.mouse.click(box.x+12,box.y+12);
+      279 |   await expect(f.block).toHaveClass(/rich-readonly/);
+      280 |   await expect(read.body).toBeHidden();
+        at checkReadingHitTargets (E:\dev\codex\tessera_2\tests\support\rich-section-disclosure-layout.ts:277:26)
+        at checkLinkedTitle (E:\dev\codex\tessera_2\tests\support\rich-section-disclosure-layout.ts:306:3)
+        at E:\dev\codex\tessera_2\tests\e2e\rich-section-disclosure-layout.spec.ts:102:3
+
+    Error Context: test-results\section-persistence-linked-red-r2\rich-section-disclosure-la-c1467-the-caret-on-ordinary-click\error-context.md
+
+    attachment #2: trace (application/zip) ─────────────────────────────────────────────────────────
+    test-results\section-persistence-linked-red-r2\rich-section-disclosure-la-c1467-the-caret-on-ordinary-click\trace.zip
+    Usage:
+
+        npx playwright show-trace test-results\section-persistence-linked-red-r2\rich-section-disclosure-la-c1467-the-caret-on-ordinary-click\trace.zip
+
+    ────────────────────────────────────────────────────────────────────────────────────────────────
+
+  1 failed
+    tests\e2e\rich-section-disclosure-layout.spec.ts:1:48 › RST08 linked Heading 2 still places the caret on ordinary click 

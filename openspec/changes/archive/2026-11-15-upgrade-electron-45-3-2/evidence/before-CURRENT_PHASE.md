@@ -1,0 +1,304 @@
+# Archived Phase07 repair; separate reviewed handoff required before any next phase.
+# Implementation verification PASS; OpenSpecVerify/independentPOST/hardPOST/archive/closure pending. No next phase.
+# R10 BDD arity driver repair planning; production frozen, native2PASS retained.
+# ACCEPTANCE STOPPED: R9tail parity PD02/PD05 native timeout30782ms/30000ms; causeunknown; no retry/POST/archive.
+# R9 compatibility shell-argument repair PRE; prior failure retained; only unrun tail after fresh approval.
+# R9 focused validator-format repair PRE; native behavior PASS, old validatorFAIL retained, no source/test changes.
+# Installation guardV3 PRE: compare both pnpm12 lock documents; only frozen apply after fresh review/hardgate.
+# Installation guardV2 PRE required; prior installation PRE is FAIL. No installer before fresh PASS and hardgate.
+# Installation repair PRE: missing offline metadata; no policy bypass, exact pins only. See row-dom-installation-repair-scope.md.
+# Table sort and RTS216 repair — Phase07 native row DOM PRE planning
+# Reviewed sort322 diagnostic V3 stopped before sort at unchanged100x20 mount1741ms/1500ms; evidence/sort322-profile-v2 preserved. Acceptance blocked. Separately reviewed isolated sort profiling is investigation only, not acceptance or permission for production/POST/archive. See sort322-isolated-diagnostic-scope.md.
+ACTIVE_CHANGE: archive/2026-11-14-fix-table-sort-paint-budget
+ACTIVE_PHASE: 07
+PHASE_STATUS: HANDOFF_REQUIRED
+BASE_COMMIT: 14bb4077f89d4c43be28e6ad2ed57914a8799fed
+IMPLEMENTATION_MODEL: gpt-6.1-sol (frontier selected interface; exact serving build unavailable; RTS216 and native row DOM repair)
+TEST_FIX_MODEL: gpt-6.1-sol (frontier selected interface; exact serving build unavailable; RTS216 and native row DOM repair)
+REVIEW_MODEL: gpt-6-astra (frontier selected interface model; exact serving build unavailable); fresh read-only reviewer
+PRE_IMPLEMENTATION_GATE: openspec/changes/archive/2026-11-14-fix-table-sort-paint-budget/evidence/pre-implementation-gate.json
+POST_IMPLEMENTATION_GATE: openspec/changes/archive/2026-11-14-fix-table-sort-paint-budget/evidence/post-implementation-gate.json
+NEXT_PHASE_ALLOWED: false
+ARCHIVE_ALLOWED: false
+
+# R6 one authorized attempt consumed: input/predecessorBDD PASS; original88=77PASS/1FAIL/10unrun. Sort100x50 PASS max293.3ms/300ms. Functional RTS216 restored filter column expected1 received0 afterreload; see openspec/changes/fix-table-sort-paint-budget/evidence/acceptance-r6-outcome.md. Hard stop; remaining checks unrun, POST/archive forbidden. R3 NOT_REPRODUCED/cause unresolved and R5 FAIL/cause unknown retained; CEM01/CEM10 preserved. No page.create timing diagnostics or further retry; next phase disabled.
+# New explicit operator RTS216 repair request: causal identity-readiness scope in evidence/rts216-cause-and-repair-scope.md. Fresh PRE/phase:pre required before new test/main edits; old six sources frozen. No earlier FAIL is waived; POST/archive still conditional on complete successful verification.
+# First RTS216 PRE/phase:pre passed; first RED has expected identity failure plus new driver option ambiguity. Production main unchanged. V2 selects exact numeric value; fresh PRE/phase:pre and expected RED2 required, no assertion/budget changes. Prior RED/PRE preserved.
+
+# RED2 fixed targeting; unexpected legacy warning absence exposed table-ending fixture normalization. Stop/record RCA before V3: add original Tail and extra preservation assertion, retain all checks. Production unchanged; fresh PRE/phase:pre and expected RED3 mandatory. See rts216-red2-fixture-findings.md.
+
+IMPLEMENTATION_SCOPE:
+# Explicit Phase00 oracle adapter dependency repair: evidence/native-oracle-timeout/repair-decision.md; prior native/application scope stays frozen.
+- scripts/run-pinned-upstream.mjs
+- tests/unit/native-oracle-launch.test.ts
+- tests/fixtures/parity/native-oracle-launch.json
+- tests/bdd/features/native-oracle-launch.feature
+- tests/bdd/steps/native-oracle-launch.steps.ts
+# Explicit native renderer/dependency scope: evidence/row-dom-scope.json; old12 frozen except architecture note. No production before fresh PRE/phase:pre. Large captures paused.
+# Current: final PRE/phase:pre PASS; exact two RTS216 patches installed, newV3GREEN2/2; focused133units/originalRTS216/7sessiontests/2BDD PASS. R8fulloriginal88=76PASS/1FAIL/11unrun: sort322.9ms>300ms. Hard stop, remainingchecks/POST/archive notrun. See evidence/rts216-acceptance-outcome.md. Sourceold6+new6frozen; R5FAILunknown/CEM01/CEM10 preserved; nextphasefalse.
+- apps/web/src/rich-table-view-controls.tsx
+- apps/web/src/main.tsx
+- tests/unit/rts216-identity-restoration.test.ts
+- tests/fixtures/editor/rts216-identity-restoration.json
+- tests/bdd/features/rts216-identity-restoration.feature
+- tests/bdd/steps/rts216-identity-restoration.steps.ts
+- packages/editor-ui/src/rich-table-selection.ts
+- docs/ARCHITECTURE.md
+- tests/unit/table-sort-projection.test.ts
+- tests/fixtures/editor/table-sort-projection.json
+- tests/bdd/features/table-sort-projection.feature
+- tests/bdd/steps/table-sort-projection.steps.ts
+
+- packages/editor-ui/src/rich-table-extension.ts
+- pnpm-workspace.yaml
+- pnpm-lock.yaml
+- patches/prosemirror-view@1.42.6.patch
+- tests/unit/table-row-dom-permutation.test.ts
+- packages/editor-ui/test/table-row-dom-permutation-browser.ts
+- tests/fixtures/editor/table-row-dom-permutation.json
+- tests/bdd/features/table-row-dom-permutation.feature
+- tests/bdd/steps/table-row-dom-permutation.steps.ts
+
+PROCESS_CONTROL_SCOPE:
+# Inherited accounting only, never edit authorization. Baseline hashes enforced separately.
+- tests/unit/table-view-coordinate-options.test.ts
+- tests/bdd/features/table-view-coordinate-options.feature
+- tests/bdd/steps/table-view-coordinate-options.steps.ts
+- tests/support/table-toolbar-keyboard-race.ts
+- tests/fixtures/editor/table-toolbar-keyboard-race.json
+- openspec/changes/archive/2026-11-14-fix-cem07-coordinate-timeout/**
+- docs/phase-control/CURRENT_PHASE.md
+- openspec/changes/archive/**
+- apps/web/src/basic-block-view.tsx
+- apps/web/src/block-content-view.tsx
+- apps/web/src/keyboard-shortcuts.ts
+- apps/web/src/rich-readonly-view.tsx
+- apps/web/src/rich-readonly-caret.ts
+- apps/web/src/rich-table-view-controls.tsx
+- apps/web/src/rich-table-view-preferences.ts
+- apps/web/src/main.tsx
+- apps/web/src/section-disclosure-preferences.ts
+- docs/source-map.md
+- apps/web/src/style.css
+- openspec/changes/rich-editor-section-01/.openspec.yaml
+- openspec/changes/rich-editor-section-01/bdd/rich-editor-section-01.feature
+- openspec/changes/rich-editor-section-01/design.md
+- openspec/changes/rich-editor-section-01/evidence/bdd-protocol-RES01-10-7f6e836d9cc5.json
+- openspec/changes/rich-editor-section-01/evidence/bdd-protocol-RES01-11-d5745135ea8e.json
+- openspec/changes/rich-editor-section-01/evidence/bdd-protocol-RES01-11-f12586a99436.json
+- openspec/changes/rich-editor-section-01/evidence/bdd-protocol-RES01-18-156b9aa54b86.json
+- openspec/changes/rich-editor-section-01/evidence/bdd-protocol-RES04-13-010284a94527.json
+- openspec/changes/rich-editor-section-01/evidence/bdd-protocol-RES04-13-0ab361afff18.json
+- openspec/changes/rich-editor-section-01/evidence/bdd-protocol-RES04-13-68d3f577774e.json
+- openspec/changes/rich-editor-section-01/evidence/bdd-protocol-RES04-13-6facb427893a.json
+- openspec/changes/rich-editor-section-01/evidence/bdd-protocol-RES04-13-7600db7d4771.json
+- openspec/changes/rich-editor-section-01/evidence/bdd-protocol-RES04-13-8f02323f489f.json
+- openspec/changes/rich-editor-section-01/evidence/capture-pre-r2.mjs
+- openspec/changes/rich-editor-section-01/evidence/capture-pre-r3.mjs
+- openspec/changes/rich-editor-section-01/evidence/complete-longpath-baseline.mjs
+- openspec/changes/rich-editor-section-01/evidence/desktop-root-cause.md
+- openspec/changes/rich-editor-section-01/evidence/details-version.json
+- openspec/changes/rich-editor-section-01/evidence/first-red-summary.json
+- openspec/changes/rich-editor-section-01/evidence/inherited-control-before-handoff.md
+- openspec/changes/rich-editor-section-01/evidence/inherited-dirty-baseline.json
+- openspec/changes/rich-editor-section-01/evidence/inherited-longpaths-supplement.json
+- openspec/changes/rich-editor-section-01/evidence/java21-package.json
+- openspec/changes/rich-editor-section-01/evidence/native-runtime-feasibility.md
+- openspec/changes/rich-editor-section-01/evidence/obsolete-default-vitest-report.json
+- openspec/changes/rich-editor-section-01/evidence/pre-implementation-gate-r2.json
+- openspec/changes/rich-editor-section-01/evidence/pre-implementation-gate.json
+- openspec/changes/rich-editor-section-01/evidence/pre-r2-manifest.json
+- openspec/changes/rich-editor-section-01/evidence/pre-r2-snapshots/apps/web/src/main.tsx
+- openspec/changes/rich-editor-section-01/evidence/pre-r2-snapshots/apps/web/src/rich-readonly-view.tsx
+- openspec/changes/rich-editor-section-01/evidence/pre-r2-snapshots/apps/web/src/style.css
+- openspec/changes/rich-editor-section-01/evidence/pre-r2-snapshots/docs/phase-control/CURRENT_PHASE.md
+- openspec/changes/rich-editor-section-01/evidence/pre-r2-snapshots/openspec/changes/rich-editor-section-01/bdd/rich-editor-section-01.feature
+- openspec/changes/rich-editor-section-01/evidence/pre-r2-snapshots/openspec/changes/rich-editor-section-01/design.md
+- openspec/changes/rich-editor-section-01/evidence/pre-r2-snapshots/openspec/changes/rich-editor-section-01/evidence/details-version.json
+- openspec/changes/rich-editor-section-01/evidence/pre-r2-snapshots/openspec/changes/rich-editor-section-01/evidence/inherited-dirty-baseline.json
+- openspec/changes/rich-editor-section-01/evidence/pre-r2-snapshots/openspec/changes/rich-editor-section-01/evidence/inherited-longpaths-supplement.json
+- openspec/changes/rich-editor-section-01/evidence/pre-r2-snapshots/openspec/changes/rich-editor-section-01/evidence/java21-package.json
+- openspec/changes/rich-editor-section-01/evidence/pre-r2-snapshots/openspec/changes/rich-editor-section-01/evidence/native-runtime-feasibility.md
+- openspec/changes/rich-editor-section-01/evidence/pre-r2-snapshots/openspec/changes/rich-editor-section-01/proposal.md
+- openspec/changes/rich-editor-section-01/evidence/pre-r2-snapshots/openspec/changes/rich-editor-section-01/specs/editor-ui/spec.md
+- openspec/changes/rich-editor-section-01/evidence/pre-r2-snapshots/openspec/changes/rich-editor-section-01/tasks.md
+- openspec/changes/rich-editor-section-01/evidence/pre-r2-snapshots/openspec/changes/rich-editor-section-01/tdd.md
+- openspec/changes/rich-editor-section-01/evidence/pre-r2-snapshots/openspec/specs/editor-ui/spec.md
+- openspec/changes/rich-editor-section-01/evidence/pre-r2-snapshots/packages/domain/src/rich-document.ts
+- openspec/changes/rich-editor-section-01/evidence/pre-r2-snapshots/packages/editor-ui/package.json
+- openspec/changes/rich-editor-section-01/evidence/pre-r2-snapshots/packages/editor-ui/src/index.ts
+- openspec/changes/rich-editor-section-01/evidence/pre-r2-snapshots/packages/editor-ui/src/rich-block-editor.tsx
+- openspec/changes/rich-editor-section-01/evidence/pre-r2-snapshots/pnpm-lock.yaml
+- openspec/changes/rich-editor-section-01/evidence/pre-r2-snapshots/reference/logseq/src/main/frontend/worker/sync/apply_txs.cljs
+- openspec/changes/rich-editor-section-01/evidence/pre-r2-snapshots/reference/logseq/src/main/frontend/worker/undo_redo.cljs
+- openspec/changes/rich-editor-section-01/evidence/pre-r2-snapshots/reference/logseq/src/test/frontend/worker/undo_redo_test.cljs
+- openspec/changes/rich-editor-section-01/evidence/pre-r2-snapshots/upstream/baseline.json
+- openspec/changes/rich-editor-section-01/evidence/pre-r3-manifest.json
+- openspec/changes/rich-editor-section-01/evidence/pre-r3-snapshots/apps/web/src/main.tsx
+- openspec/changes/rich-editor-section-01/evidence/pre-r3-snapshots/apps/web/src/rich-readonly-view.tsx
+- openspec/changes/rich-editor-section-01/evidence/pre-r3-snapshots/apps/web/src/style.css
+- openspec/changes/rich-editor-section-01/evidence/pre-r3-snapshots/docs/phase-control/CURRENT_PHASE.md
+- openspec/changes/rich-editor-section-01/evidence/pre-r3-snapshots/openspec/changes/rich-editor-section-01/bdd/rich-editor-section-01.feature
+- openspec/changes/rich-editor-section-01/evidence/pre-r3-snapshots/openspec/changes/rich-editor-section-01/design.md
+- openspec/changes/rich-editor-section-01/evidence/pre-r3-snapshots/openspec/changes/rich-editor-section-01/evidence/bdd-r3.log.txt
+- openspec/changes/rich-editor-section-01/evidence/pre-r3-snapshots/openspec/changes/rich-editor-section-01/evidence/details-version.json
+- openspec/changes/rich-editor-section-01/evidence/pre-r3-snapshots/openspec/changes/rich-editor-section-01/evidence/inherited-dirty-baseline.json
+- openspec/changes/rich-editor-section-01/evidence/pre-r3-snapshots/openspec/changes/rich-editor-section-01/evidence/inherited-longpaths-supplement.json
+- openspec/changes/rich-editor-section-01/evidence/pre-r3-snapshots/openspec/changes/rich-editor-section-01/evidence/java21-package.json
+- openspec/changes/rich-editor-section-01/evidence/pre-r3-snapshots/openspec/changes/rich-editor-section-01/evidence/native-runtime-feasibility.md
+- openspec/changes/rich-editor-section-01/evidence/pre-r3-snapshots/openspec/changes/rich-editor-section-01/evidence/parity-full-r1.log.txt
+- openspec/changes/rich-editor-section-01/evidence/pre-r3-snapshots/openspec/changes/rich-editor-section-01/evidence/pre-implementation-gate.json
+- openspec/changes/rich-editor-section-01/evidence/pre-r3-snapshots/openspec/changes/rich-editor-section-01/evidence/process-repair-r3.md
+- openspec/changes/rich-editor-section-01/evidence/pre-r3-snapshots/openspec/changes/rich-editor-section-01/evidence/verify-r1.log.txt
+- openspec/changes/rich-editor-section-01/evidence/pre-r3-snapshots/openspec/changes/rich-editor-section-01/proposal.md
+- openspec/changes/rich-editor-section-01/evidence/pre-r3-snapshots/openspec/changes/rich-editor-section-01/specs/editor-ui/spec.md
+- openspec/changes/rich-editor-section-01/evidence/pre-r3-snapshots/openspec/changes/rich-editor-section-01/tasks.md
+- openspec/changes/rich-editor-section-01/evidence/pre-r3-snapshots/openspec/changes/rich-editor-section-01/tdd.md
+- openspec/changes/rich-editor-section-01/evidence/pre-r3-snapshots/openspec/specs/editor-ui/spec.md
+- openspec/changes/rich-editor-section-01/evidence/pre-r3-snapshots/packages/domain/src/rich-document.ts
+- openspec/changes/rich-editor-section-01/evidence/pre-r3-snapshots/packages/editor-ui/package.json
+- openspec/changes/rich-editor-section-01/evidence/pre-r3-snapshots/packages/editor-ui/src/index.ts
+- openspec/changes/rich-editor-section-01/evidence/pre-r3-snapshots/packages/editor-ui/src/rich-block-editor.tsx
+- openspec/changes/rich-editor-section-01/evidence/pre-r3-snapshots/packages/editor-ui/src/rich-section-extension.ts
+- openspec/changes/rich-editor-section-01/evidence/pre-r3-snapshots/packages/editor-ui/src/rich-section-style.ts
+- openspec/changes/rich-editor-section-01/evidence/pre-r3-snapshots/pnpm-lock.yaml
+- openspec/changes/rich-editor-section-01/evidence/pre-r3-snapshots/reference/logseq/src/main/frontend/worker/sync/apply_txs.cljs
+- openspec/changes/rich-editor-section-01/evidence/pre-r3-snapshots/reference/logseq/src/main/frontend/worker/undo_redo.cljs
+- openspec/changes/rich-editor-section-01/evidence/pre-r3-snapshots/reference/logseq/src/test/frontend/worker/undo_redo_test.cljs
+- openspec/changes/rich-editor-section-01/evidence/pre-r3-snapshots/tests/bdd/steps/rich-editor-section-01.steps.ts
+- openspec/changes/rich-editor-section-01/evidence/pre-r3-snapshots/upstream/baseline.json
+- openspec/changes/rich-editor-section-01/evidence/pre-review-r1.md
+- openspec/changes/rich-editor-section-01/evidence/prepare-control.mjs
+- openspec/changes/rich-editor-section-01/evidence/process-repair-r3.md
+- openspec/changes/rich-editor-section-01/evidence/record-pre-r2.mjs
+- openspec/changes/rich-editor-section-01/evidence/record-pre-r3.mjs
+- openspec/changes/rich-editor-section-01/evidence/verify-environment-repair.md
+- openspec/changes/rich-editor-section-01/proposal.md
+- openspec/changes/rich-editor-section-01/specs/editor-ui/spec.md
+- openspec/changes/rich-editor-section-01/tasks.md
+- openspec/changes/rich-editor-section-01/tdd.md
+- openspec/specs/import-export/spec.md
+- packages/domain/src/index.ts
+- packages/domain/src/rich-document.ts
+- packages/domain/src/rich-table-content.ts
+- packages/domain/src/rich-table-interchange.ts
+- openspec/specs/editor-ui/spec.md
+- packages/domain/src/rich-table-view.ts
+- packages/editor-ui/src/article-paste.ts
+- packages/editor-ui/src/editor-menu-popover.tsx
+- packages/editor-ui/src/editor-menu-icons.tsx
+- packages/editor-ui/src/index.ts
+- packages/editor-ui/src/rich-block-editor.tsx
+- packages/editor-ui/src/rich-caret-offset.test.ts
+- packages/editor-ui/src/rich-document-adapter.ts
+- packages/editor-ui/src/rich-document-validation.ts
+- packages/editor-ui/src/rich-nested-sections.test.ts
+- packages/editor-ui/src/rich-section-extension.test.ts
+- packages/editor-ui/src/rich-section-extension.ts
+- packages/editor-ui/src/rich-section-insertion.test.ts
+- packages/editor-ui/src/rich-section-style.test.ts
+- packages/editor-ui/src/rich-section-style.ts
+- packages/editor-ui/src/rich-table-clipboard.ts
+- packages/editor-ui/src/rich-table-controls.tsx
+- packages/editor-ui/src/rich-table-extension.ts
+- packages/editor-ui/src/rich-table-view-extension.ts
+- packages/editor-ui/src/rich-typography-attributes.ts
+- packages/editor-ui/src/rich-typography.test.ts
+- packages/editor-ui/src/rich-typography.ts
+- packages/editor-ui/src/rich-vertical-navigation.test.ts
+- packages/graph-worker/src/portable-editor-runtime.ts
+- packages/editor-ui/src/rich-vertical-navigation.ts
+- tests/bdd/features/automatic-save-conflict.feature
+- tests/bdd/features/compact-editor-menu.feature
+- tests/bdd/features/empty-row-click.feature
+- tests/bdd/features/large-table-performance.feature
+- tests/bdd/features/rich-block-tables-stage-1.feature
+- tests/bdd/features/rich-editor-section-01.feature
+- tests/bdd/features/rich-block-tables-stage-2.feature
+- tests/bdd/features/rich-nested-sections.feature
+- tests/bdd/features/rich-section-disclosure-layout.feature
+- tests/bdd/features/rich-section-insertion.feature
+- tests/bdd/features/rich-typography.feature
+- tests/bdd/features/rich-vertical-navigation.feature
+- tests/bdd/steps/automatic-save-conflict.steps.ts
+- tests/bdd/steps/compact-editor-menu.steps.ts
+- tests/bdd/steps/empty-row-click.steps.ts
+- tests/bdd/steps/large-table-performance.steps.ts
+- tests/bdd/steps/rich-block-tables-stage-1.steps.ts
+- tests/bdd/steps/rich-editor-section-01.steps.ts
+- tests/bdd/steps/rich-block-tables-stage-2.steps.ts
+- tests/bdd/steps/rich-nested-sections.steps.ts
+- tests/bdd/steps/rich-section-disclosure-layout.steps.ts
+- tests/bdd/steps/rich-section-insertion.steps.ts
+- tests/bdd/steps/rich-typography.steps.ts
+- tests/bdd/steps/rich-vertical-navigation.steps.ts
+- tests/contracts/rich-block-table-views.test.ts
+- tests/contracts/rich-block-tables.test.ts
+- tests/contracts/rich-typography.test.ts
+- tests/desktop/rich-block-table-views.spec.ts
+- tests/desktop/rich-block-tables.spec.ts
+- tests/desktop/rich-editor-section.spec.ts
+- tests/desktop/rich-nested-sections.spec.ts
+- tests/desktop/rich-section-insertion.spec.ts
+- tests/desktop/rich-typography.spec.ts
+- tests/desktop/rich-vertical-navigation.spec.ts
+- tests/e2e/compact-editor-menu.spec.ts
+- tests/e2e/empty-row-click.spec.ts
+- tests/e2e/rich-block-table-views.spec.ts
+- tests/e2e/rich-editor-section.spec.ts
+- tests/e2e/rich-block-tables.spec.ts
+- tests/e2e/rich-nested-sections.spec.ts
+- tests/e2e/rich-section-insertion.spec.ts
+- tests/e2e/rich-section-disclosure-layout.spec.ts
+- tests/e2e/rich-typography.spec.ts
+- tests/e2e/rich-vertical-navigation.spec.ts
+- tests/fixtures/editor/rich-tables/corpus.json
+- tests/fixtures/editor/rich-table-views/sort-regressions.json
+- tests/fixtures/editor/rich-tables/excel-style.html
+- tests/fixtures/editor/rich-tables/left-header-single-column.json
+- tests/fixtures/editor/rich-tables/legacy-geometry.json
+- tests/fixtures/editor/rich-tables/sheets-style.html
+- tests/fixtures/editor/rich-tables/trailing-empty-one-column.tsv
+- tests/fixtures/editor/table-view-coordinate-options.json
+- tests/fixtures/editor/rich-typography.json
+- tests/fixtures/parity/rich-nested-sections.json
+- tests/fixtures/parity/rich-section-insertion.json
+- tests/fixtures/parity/rich-table-views/graph.json
+- tests/fixtures/parity/rich-tables/graph.json
+- tests/fixtures/parity/rich-vertical-navigation.json
+- tests/parity/rich-block-table-views.test.ts
+- tests/parity/rich-block-tables.test.ts
+- tests/parity/rich-nested-sections.test.ts
+- tests/parity/rich-section-insertion.test.ts
+- tests/parity/rich-typography-invariants.test.ts
+- tests/parity/rich-vertical-navigation-invariants.test.ts
+- tests/property/rich-block-table-views.test.ts
+- tests/property/rich-block-tables.test.ts
+- tests/property/rich-typography.test.ts
+- tests/support/editor-menu.ts
+- tests/support/empty-row-click.ts
+- tests/support/rich-nested-sections.ts
+- tests/support/rich-section-disclosure-layout.ts
+- tests/support/rich-section-insertion.ts
+- tests/support/rich-vertical-navigation.ts
+- tests/unit/automatic-save-conflict.test.ts
+- tests/unit/compact-editor-menu.test.tsx
+- tests/unit/rich-editor-mark-coverage.test.ts
+- tests/unit/rich-nested-document.test.ts
+- tests/unit/rich-readonly-view.test.tsx
+- tests/unit/rich-table-clipboard.test.ts
+- tests/unit/rich-table-commands.test.ts
+- tests/unit/rich-table-draft-performance.test.ts
+- tests/unit/rich-table-interchange.test.ts
+- tests/unit/rich-table-keyboard.test.ts
+- tests/unit/rich-table-selection.test.ts
+- tests/unit/rich-table-settlement.test.ts
+- tests/unit/rich-table-sort.test.ts
+- tests/unit/rich-table-view-preferences.test.ts
+- tests/unit/rich-table-view.test.ts
+- tests/unit/rich-tables.test.ts
+- tests/unit/rich-typography-codec.test.ts
+- tests/unit/section-disclosure-preferences.test.ts
+- tests/unit/rich-typography-render.test.tsx
+- openspec/changes/archive/2026-11-14-fix-table-sort-paint-budget/**
+- openspec/changes/fix-cem01-navigation-startup/**

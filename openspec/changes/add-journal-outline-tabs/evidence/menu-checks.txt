@@ -1,0 +1,135 @@
+$ node --require ./scripts/windows-user-info-shim.cjs ./node_modules/@playwright/test/cli.js test tests/e2e/block-actions-menu.spec.ts tests/e2e/block-move-shortcuts.spec.ts tests/e2e/block-navigation.spec.ts tests/e2e/block-reorder-actions.spec.ts tests/e2e/journal-block-types.spec.ts tests/e2e/meeting-popover-interactions.spec.ts tests/e2e/meeting-time-corrections.spec.ts tests/e2e/meeting-time-picker.spec.ts tests/e2e/meeting-time-range.spec.ts tests/e2e/time-input-24.spec.ts tests/e2e/journal-appearance-sidebar.spec.ts --timeout=45000 --retries=0
+(!) Your Vite config uses features that are unsupported by `configLoader: 'native'`, which is planned to become the default in a future major version of Vite:
+  - import "./scripts/editor-host" without a file extension (../../vite.config.ts:3:28). Add the file extension
+Set `VITE_CONFIG_NATIVE_IGNORE_WARNING=true` to suppress this warning.
+
+Running 53 tests using 1 worker
+
+(node:26760) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+(Use `node --trace-warnings ...` to show where the warning was created)
+  ok  1 tests\e2e\block-actions-menu.spec.ts:1:61 › BA01 footer placement and complete discoverable shortcuts in reading and editing (4.2s)
+  ok  2 tests\e2e\block-actions-menu.spec.ts:1:61 › BA02 untouched empty leaf menu footer right-click and ShiftF10 never settle content (3.7s)
+  ok  3 tests\e2e\block-actions-menu.spec.ts:1:61 › BA03 after complete collapsed subtree and before use same-level sibling placement (4.2s)
+  ok  4 tests\e2e\block-actions-menu.spec.ts:1:61 › BA04 endpoint keys from nested blocks respect page and canonical owned-field roots (7.0s)
+  ok  5 tests\e2e\block-actions-menu.spec.ts:1:61 › BA05 nest raise preserve mounted editor caret identities and boundary no-ops (3.6s)
+  ok  6 tests\e2e\block-actions-menu.spec.ts:1:61 › BA06 subtree delete Cancel atomic commit and physical CtrlZ restore UUIDs once (5.5s)
+  ok  7 tests\e2e\block-actions-menu.spec.ts:1:61 › BA07 physical codes ignore localized characters and old structural bindings are retired (4.8s)
+  ok  8 tests\e2e\block-actions-menu.spec.ts:1:61 › BA08 metadata dialog IME repeats and plain text retain native behavior (3.4s)
+  ok  9 tests\e2e\block-actions-menu.spec.ts:1:61 › BA09 menu keyboard single-open Escape and narrow zoom positioning (5.8s)
+  ok 10 tests\e2e\block-actions-menu.spec.ts:1:61 › BA10 rejected action stays retryable without losing pending rich text (4.9s)
+  ok 11 tests\e2e\block-move-shortcuts.spec.ts:1:61 › UM01 menu and page hint display Alt-only nesting with ten unchanged actions and no graph write (2.5s)
+  ok 12 tests\e2e\block-move-shortcuts.spec.ts:1:61 › UM02 AltRight Left move the whole rich subtree with stable caret metadata undo and boundary no-ops (3.7s)
+  ok 13 tests\e2e\block-move-shortcuts.spec.ts:1:61 › UM03 retired Shift arrows and protected forms do not move while localized physical Alt arrows work (3.6s)
+  ok 14 tests\e2e\block-navigation.spec.ts:1:61 › BN01 CtrlPage sibling traversal skips children and stays within each parent (4.0s)
+  ok 15 tests\e2e\block-navigation.spec.ts:1:61 › BN02 full preorder reveals collapsed ancestors forward and backward without graph changes (4.5s)
+  ok 16 tests\e2e\block-navigation.spec.ts:1:61 › BN03 physical navigation ignores produced strings and protects forms modifiers and owned fields (5.0s)
+  ok 17 tests\e2e\block-navigation.spec.ts:1:61 › BN04 failed save retains source draft Retry succeeds and newer focus beats a held navigation (5.2s)
+  ok 18 tests\e2e\block-navigation.spec.ts:1:61 › BN05 untouched empties survive, edited-empty source settles, target scroll and max view stay usable (9.3s)
+  ok 19 tests\e2e\block-reorder-actions.spec.ts:1:61 › BR01 menu moves a collapsed whole subtree down and one undo restores exact identity (4.0s)
+  ok 20 tests\e2e\block-reorder-actions.spec.ts:1:61 › BR02 both keyboard directions on an ordinary page retain rich document mounted editor and caret (3.5s)
+  ok 21 tests\e2e\block-reorder-actions.spec.ts:1:61 › BR03 nested and canonical owned-root boundaries disable commands and do not escape ownership (5.1s)
+  ok 22 tests\e2e\block-reorder-actions.spec.ts:1:61 › BR04 physical Alt arrows ignore produced characters and preserve AltShift and form IME isolation (4.0s)
+  ok 23 tests\e2e\block-reorder-actions.spec.ts:1:61 › BR05 rejected move retains dirty rich text and authoritative order while keyboard Retry succeeds (5.1s)
+  ok 24 tests\e2e\journal-appearance-sidebar.spec.ts:1:55 › appearance: neutral journal hover, 14px blocks and shared delayed edge accent (16.0s)
+  ok 25 tests\e2e\journal-appearance-sidebar.spec.ts:1:55 › typography: offline local normal and italic Inter actually renders Cyrillic (13.0s)
+  ok 26 tests\e2e\journal-appearance-sidebar.spec.ts:1:55 › navigation: double-click restores chosen width and persists visibility without graph writes (8.8s)
+  ok 27 tests\e2e\journal-appearance-sidebar.spec.ts:1:55 › navigation: section widths, zoom, keyboard and blocked optional storage (5.0s)
+  ok 28 tests\e2e\journal-appearance-sidebar.spec.ts:1:55 › navigation: narrow overlay retains existing controls and omits divider (2.5s)
+  ok 29 tests\e2e\journal-block-types.spec.ts:1:61 › block types preserve text tree hidden times and dates across type switches and reload (7.8s)
+  ok 30 tests\e2e\journal-block-types.spec.ts:1:61 › popover keeps invalid or refused values and supports optional bounds retry dismissal and type change (11.3s)
+  x  31 tests\e2e\journal-block-types.spec.ts:1:61 › metadata controls keep pending text editor identity bullet alignment empty typed blocks and narrow popover (6.9s)
+(node:37296) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+(Use `node --trace-warnings ...` to show where the warning was created)
+  ok 32 tests\e2e\journal-block-types.spec.ts:1:61 › browser worker persists block types and inactive attributes through OPFS reopen (6.1s)
+  ok 33 tests\e2e\meeting-popover-interactions.spec.ts:1:61 › MP01 all four outer padding sides drag without changing the draft or graph (5.9s)
+  ok 34 tests\e2e\meeting-popover-interactions.spec.ts:1:61 › MP02 Close retains invalid raw draft separately by kind and block without saving (11.8s)
+  ok 35 tests\e2e\meeting-popover-interactions.spec.ts:1:61 › MP03 duration is an upward overlay with no geometry jump and independent dismissal (8.6s)
+  ok 36 tests\e2e\meeting-popover-interactions.spec.ts:1:61 › MP04 cached range and single popup reopening positions08 with visible cursor09 and no assigned value (7.8s)
+  ok 37 tests\e2e\meeting-time-corrections.spec.ts:1:61 › MT01 minute-first selects09:30 in range and single event without passive selection (8.8s)
+  ok 38 tests\e2e\meeting-time-corrections.spec.ts:1:61 › MT02 saved02:00–02:30 follows05:00 and later arbitrary/overnight start edits (9.3s)
+  ok 39 tests\e2e\meeting-time-corrections.spec.ts:1:61 › MT03 footer reset is atomic retryable clears offsets/cache and preserves content dates tree undo (9.0s)
+  x  40 tests\e2e\meeting-time-corrections.spec.ts:1:61 › MT04 rejected form error stays inside Close/reopen; correction and closed type failure remain recoverable (8.7s)
+(node:47012) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+(Use `node --trace-warnings ...` to show where the warning was created)
+  ok 41 tests\e2e\meeting-time-picker.spec.ts:1:61 › first opening alone loads native; delayed module preserves typed input and cannot reopen a closed dialog (9.5s)
+  ok 42 tests\e2e\meeting-time-picker.spec.ts:1:61 › real native columns and keyboard preserve independently optional HH24 bounds without reordering (11.6s)
+  ok 43 tests\e2e\meeting-time-picker.spec.ts:1:61 › failed module load keeps draft and explicit retry recovers native picker (4.2s)
+  ok 44 tests\e2e\meeting-time-picker.spec.ts:1:61 › single event time loads on focus and quick selection uses existing optional semantic save (7.7s)
+  ok 45 tests\e2e\meeting-time-picker.spec.ts:1:61 › sage Inter popup stays within top layer at narrow zoom and column clicks do not dismiss it (5.1s)
+  ok 46 tests\e2e\meeting-time-picker.spec.ts:1:61 › native listbox keyboard navigates without editing until activation and clear preserves other endpoint (4.9s)
+  ok 47 tests\e2e\meeting-time-range.spec.ts:1:61 › MR01 title drag retains draft/revision and manual placement survives lists resize zoom and reopen (6.3s)
+  ok 48 tests\e2e\meeting-time-range.spec.ts:1:61 › MR02 initial09 cursor with08 at top and only four quick minutes without losing arbitrary keyboard minutes (4.0s)
+  ok 49 tests\e2e\meeting-time-range.spec.ts:1:61 › MR03 MR04 MR06 presets manual input protection clearing and invalid duration are exact (6.7s)
+  ok 50 tests\e2e\meeting-time-range.spec.ts:1:61 › MR05 MR07 both midnight directions persist offsets content children hidden dates and derived duration (18.2s)
+10:46:32 [vite] (client) page reload src/main.tsx
+10:46:32 [vite] (client) hmr update /src/journal-outline.css
+10:46:32 [vite] (client) page reload src/journal-gutter.tsx
+10:46:32 [vite] (client) page reload src/block-actions-menu.tsx
+  ok 51 tests\e2e\meeting-time-range.spec.ts:1:61 › MR04 fallback calculates during delayed import and rejected save retains the whole range (13.5s)
+  ok 52 tests\e2e\time-input-24.spec.ts:1:61 › en-US journal meeting bounds stay24-hour and preserve invalid drafts optional clear and hidden dates (18.0s)
+  ok 53 tests\e2e\time-input-24.spec.ts:1:61 › en-US event time rejects partial drafts and renders canonical time in shared journal rows after reload (14.2s)
+
+
+  1) tests\e2e\journal-block-types.spec.ts:1:61 › metadata controls keep pending text editor identity bullet alignment empty typed blocks and narrow popover 
+
+    TypeError: Cannot read properties of null (reading 'x')
+
+      52 |  await b.getByRole('button',{name:'Время встречи',exact:true}).click();const dialog=b.getByRole('dialog');await dialog.getByLabel('Начало',{exact:true}).fill('09:00');await dialog.getByRole('button',{name:'Готово'}).click();
+      53 |  expect((await read(page)).snapshot.blocks.find(b=>b.uuid===parent)?.content).toBe('Последний несохранённый текст');
+    > 54 |  const x=(await type.boundingBox())!.x,childX=(await row(page,child).getByLabel('Тип блока',{exact:true}).boundingBox())!.x;expect(childX-x).toBeCloseTo(26,0);
+         |                                                                                                                           ^
+      55 |  const empty=(await send(page,{kind:'block.insert',parent:(await read(page)).snapshot.blocks.find(b=>b.uuid===parent)!.page,content:''})).focus!;await page.reload();const e=row(page,empty);await e.locator(`[data-block="${empty}"]`).click();await openJournalMenu(e);await e.getByLabel('Тип блока',{exact:true}).selectOption('task');await expect(e.getByLabel('Тип блока',{exact:true})).toHaveValue('task');await page.locator('h1').click();await page.reload();await expect(e).toBeVisible();
+      56 |  await page.setViewportSize({width:320,height:800});await page.evaluate(()=>{document.documentElement.style.zoom='1.1';});await openJournalMenu(e);await e.getByRole('button',{name:'Даты задачи',exact:true}).click();const box=(await e.getByRole('dialog').boundingBox())!;expect(box.x).toBeGreaterThanOrEqual(0);expect(box.x+box.width).toBeLessThanOrEqual(321);
+      57 |  await expect(page.locator('.basic-block-controls')).toHaveCount(0);
+        at E:\dev\codex\tessera_2\tests\e2e\journal-block-types.spec.ts:54:123
+
+    Error Context: test-results\journal-block-types-metada-d3212-d-blocks-and-narrow-popover\error-context.md
+
+    attachment #2: trace (application/zip) ─────────────────────────────────────────────────────────
+    test-results\journal-block-types-metada-d3212-d-blocks-and-narrow-popover\trace.zip
+    Usage:
+
+        pnpm exec playwright show-trace test-results\journal-block-types-metada-d3212-d-blocks-and-narrow-popover\trace.zip
+
+    ────────────────────────────────────────────────────────────────────────────────────────────────
+
+  2) tests\e2e\meeting-time-corrections.spec.ts:1:61 › MT04 rejected form error stays inside Close/reopen; correction and closed type failure remain recoverable 
+
+    Error: expect(locator).toContainText(expected) failed
+
+    Locator: locator('[data-testid=block-row][data-uuid="21693c68-882f-4a0e-8eab-975fef29c3c2"]').getByRole('dialog').getByRole('alert')
+    Expected substring: "раньше"
+    Received string:    "STALE: граф изменился в другой вкладке. Повторите сохранение."
+    Timeout: 5000ms
+
+    Call log:
+      - Expect "toContainText" locator('[data-testid=block-row][data-uuid="21693c68-882f-4a0e-8eab-975fef29c3c2"]').getByRole('dialog').getByRole('alert') with timeout 5000ms
+      - waiting for locator('[data-testid=block-row][data-uuid="21693c68-882f-4a0e-8eab-975fef29c3c2"]').getByRole('dialog').getByRole('alert')
+        13 × locator resolved to <div role="alert" class="basic-metadata-error">STALE: граф изменился в другой вкладке. Повторите…</div>
+           - unexpected value "STALE: граф изменился в другой вкладке. Повторите сохранение."
+
+
+      27 | });
+      28 | test('MT04 rejected form error stays inside Close/reopen; correction and closed type failure remain recoverable',async({page})=>{
+    > 29 |  const{d,id,block,summary,dialog,start,end,open,close,done}=await seed(page);await d.legacy({kind:'block.metadata.set',uuid:id,patch:{meetingStart:'09:45',meetingEnd:'10:45'}});const before=await d.snapshot();await open();await end.fill('09:00');await done.click();await expect(dialog.getByRole('alert')).toContainText('раньше');expect(await d.snapshot()).toEqual(before);await close.click();await expect(summary).toHaveText('09:45 — 10:45');await expect(block.locator('.basic-block-metadata > [role=alert]')).toHaveCount(0);
+         |                                                                                                                                                                                                                                                                                                                  ^
+      30 |  await open();await expect(start).toHaveValue('09:45');await expect(end).toHaveValue('09:00');await expect(dialog.getByRole('alert')).toContainText('раньше');await end.fill('11:00');await expect(dialog.getByRole('alert')).toHaveCount(0);await done.click();await expect(summary).toHaveText('09:45 — 11:00');
+      31 |  let reject=true;await page.route('**/local/editor',async route=>{const body=route.request().postDataJSON();if(reject&&body?.command?.patch?.kind==='note'){reject=false;await route.fulfill({status:409,contentType:'application/json',body:JSON.stringify({error:'STALE: повторите тип'})});}else await route.continue();});const type=block.getByLabel('Тип блока',{exact:true});await type.selectOption('note');await expect(block.locator('.basic-block-metadata > [role=alert]')).toContainText('STALE');await expect(type).toHaveValue('meeting');await type.selectOption('note');await expect(type).toHaveValue('note');await expect(block.locator('.basic-block-metadata > [role=alert]')).toHaveCount(0);
+      32 | });
+        at E:\dev\codex\tessera_2\tests\e2e\meeting-time-corrections.spec.ts:29:306
+
+    Error Context: test-results\meeting-time-corrections-M-a588d--failure-remain-recoverable\error-context.md
+
+    attachment #2: trace (application/zip) ─────────────────────────────────────────────────────────
+    test-results\meeting-time-corrections-M-a588d--failure-remain-recoverable\trace.zip
+    Usage:
+
+        pnpm exec playwright show-trace test-results\meeting-time-corrections-M-a588d--failure-remain-recoverable\trace.zip
+
+    ────────────────────────────────────────────────────────────────────────────────────────────────
+
+  2 failed
+    tests\e2e\journal-block-types.spec.ts:1:61 › metadata controls keep pending text editor identity bullet alignment empty typed blocks and narrow popover 
+    tests\e2e\meeting-time-corrections.spec.ts:1:61 › MT04 rejected form error stays inside Close/reopen; correction and closed type failure remain recoverable 
+  51 passed (6.5m)
+[ELIFECYCLE] Command failed with exit code 1.

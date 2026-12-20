@@ -1,5 +1,7 @@
 import { expect, it } from "vitest";
 import { markSchema } from "@tessera-ts/domain";
+import {editorDocumentToCanonical} from '@tessera-ts/domain';
+import {createRequire} from 'node:module';
 
 // Red baseline for TESSERA-RICH-SAVE-BOUNDARY (design D1): the editor must not be able to
 // produce any inline mark the canonical rich-document schema rejects. The allowed set is
@@ -42,6 +44,11 @@ it("every mark the block editor configuration can produce is representable in th
   // A configuration that registers no marks at all would vacuously satisfy the contract below;
   // the shipped editor is known to carry at least bold/italic/strike, so pin non-emptiness.
   expect(producible.length).toBeGreaterThan(0);
-  const unrepresented = producible.filter(name => !markSchema.safeParse(name === 'link' ? { type: name, attrs: { href: 'https://example.test/' } } : { type: name }).success);
+  // Construct real schema marks, including required/default attrs, then use the actual save adapter.
+  // The old attribute-free literal incorrectly treated canonical font marks as unrepresentable.
+  const localRequire=createRequire(new URL('../../packages/editor-ui/package.json',import.meta.url));
+  const {getSchema}=localRequire('@tiptap/core') as {getSchema:(extensions:readonly unknown[])=>{marks:Record<string,{create:(attrs?:Record<string,unknown>)=>{toJSON:()=>unknown}}>}};
+  const schema=getSchema(configured);
+  const unrepresented=producible.filter(name=>{const mark=schema.marks[name]!.create(name==='link'?{href:'https://example.test/'}:undefined).toJSON();const normalized=editorDocumentToCanonical({type:'doc',content:[{type:'paragraph',content:[{type:'text',text:'X',marks:[mark]}]}]}) as {content:{content:{marks:unknown[]}[]}[]};return!markSchema.safeParse(normalized.content[0]!.content[0]!.marks[0]).success;});
   expect(unrepresented).toEqual([]);
 });

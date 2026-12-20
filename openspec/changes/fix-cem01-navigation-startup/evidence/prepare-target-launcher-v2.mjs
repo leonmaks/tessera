@@ -1,0 +1,10 @@
+import{readFileSync,writeFileSync,existsSync}from'node:fs';import assert from'node:assert/strict';
+const e='openspec/changes/fix-cem01-navigation-startup/evidence/';let script=readFileSync(e+'run-target-diagnostic.ps1','utf8');
+const before="$cem01Preload = Join-Path (Get-Location).Path ($cem01Evidence+'/observe-startup-v2.cjs')";
+const after="$cem01Preload = (Join-Path (Get-Location).Path ($cem01Evidence+'/observe-startup-v2.cjs')).Replace('\\','/')";
+assert.equal(script.split(before).length,2);script=script.replace(before,after);
+script=script.replaceAll('diagnostic-target.json','diagnostic-target-v2.json').replaceAll('diagnostic-target-artifacts','diagnostic-target-v2-artifacts').replaceAll('diagnostic-target.log','diagnostic-target-v2.log').replaceAll('diagnostic-target-receipt.json','diagnostic-target-v2-receipt.json');
+const marker="$env:DEBUG = 'vite:deps,vite:deps-scan,vite:transform,vite:time'";
+assert.equal(script.split(marker).length,2);
+script=script.replace(marker,"pnpm exec node -e 'process.stdout.write(\"Observer bootstrap loaded: \"+process.env.NODE_OPTIONS+\"\\n\")' *> (Join-Path $cem01Evidence 'observer-bootstrap-preflight.log')\nif ($LASTEXITCODE -ne 0) { throw 'Observer preload bootstrap failed; stop before target.' }\n"+marker);
+assert(!existsSync(e+'run-target-diagnostic-v2.ps1'));writeFileSync(e+'run-target-diagnostic-v2.ps1',script);console.log('Prepared forward-slash preload launcher and no-test bootstrap preflight; not executed.');

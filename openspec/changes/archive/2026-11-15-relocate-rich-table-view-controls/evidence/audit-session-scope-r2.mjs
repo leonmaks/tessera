@@ -1,0 +1,10 @@
+import{readFileSync,existsSync}from'node:fs';import{createHash}from'node:crypto';import{execFileSync}from'node:child_process';
+const ev='openspec/changes/relocate-rich-table-view-controls/evidence',json=p=>JSON.parse(readFileSync(p,'utf8')),hash=p=>createHash('sha256').update(readFileSync(p)).digest('hex'),git=args=>execFileSync('git',['-c','core.fsmonitor=false','-c','core.longpaths=true',...args],{encoding:'utf8',maxBuffer:64*1024*1024});
+const initial=json(ev+'/inherited-dirty-inventory.json'),scope=json(ev+'/scope-session-proposal.json'),own=p=>[...scope.scope,...scope.processScope].some(s=>s.endsWith('/**')?p.startsWith(s.slice(0,-3)+'/'):p===s);
+if(git(['rev-parse','HEAD']).trim()!==initial.head)throw Error('Frozen HEAD drift');
+let unchanged=0;for(const e of initial.entries){if(own(e.path))continue;if(existsSync(e.path)!==e.exists||e.exists&&hash(e.path)!==e.sha256)throw Error('Inherited drift: '+e.path);unchanged++;}
+const known=new Set(initial.entries.map(e=>e.path)),changed=new Set([['diff','--name-only','-z',initial.head,'HEAD','--'],['diff','--cached','--name-only','-z','--'],['diff','--name-only','-z','--'],['ls-files','--others','--exclude-standard','-z']].flatMap(args=>git(args).split('\0').filter(Boolean)));
+for(const p of changed)if(!own(p)&&!known.has(p))throw Error('Unexpected scope path: '+p);
+for(const promotion of scope.promotedAdditional){const e=initial.entries.find(e=>e.path===promotion.path);if(!e||e.sha256!==promotion.originalSHA256)throw Error('Promotion original missing');const m=json(ev+'/session-repair-r2-manifest.json'),snapshot=m.originalSnapshots[promotion.path];if(!snapshot||hash(snapshot.destination)!==e.sha256)throw Error('Promotion snapshot drift');}
+if(unchanged!==70225)throw Error('Unexpected inherited ownership count');
+console.log(JSON.stringify({result:'PASS',head:initial.head,inheritedUnchanged:unchanged,exactImplementationPaths:scope.scope.length,changedPaths:changed.size,extraApprovedPromotions:scope.promotedAdditional.length,gitBufferBytes:64*1024*1024}));

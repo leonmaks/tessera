@@ -1,0 +1,52 @@
+$ node --require ./scripts/windows-user-info-shim.cjs ./node_modules/@playwright/test/cli.js test tests/e2e/journal-appearance-sidebar.spec.ts --grep 'journal text:' --retries=0
+(!) Your Vite config uses features that are unsupported by `configLoader: 'native'`, which is planned to become the default in a future major version of Vite:
+  - import "./scripts/editor-host" without a file extension (../../vite.config.ts:3:28). Add the file extension
+Set `VITE_CONFIG_NATIVE_IGNORE_WARNING=true` to suppress this warning.
+12:07:30 [vite] (client) Re-optimizing dependencies because vite config has changed
+
+Running 1 test using 1 worker
+
+(node:39336) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+(Use `node --trace-warnings ...` to show where the warning was created)
+  x  1 tests\e2e\journal-appearance-sidebar.spec.ts:1:55 › journal text: notes, meetings and tasks share 16px text and 24px lines (8.7s)
+
+
+  1) tests\e2e\journal-appearance-sidebar.spec.ts:1:55 › journal text: notes, meetings and tasks share 16px text and 24px lines 
+
+    Error: expect(locator).toHaveCSS(expected) failed
+
+    Locator:  locator('[data-testid=block-row][data-uuid="a50ec21d-713d-4d42-8318-f9cfb0db2114"]').locator('.rich-block.rich-readonly > p').first()
+    Expected: "16px"
+    Received: "14px"
+    Timeout:  5000ms
+
+    Call log:
+      - Expect "toHaveCSS" locator('[data-testid=block-row][data-uuid="a50ec21d-713d-4d42-8318-f9cfb0db2114"]').locator('.rich-block.rich-readonly > p').first() with timeout 5000ms
+      - waiting for locator('[data-testid=block-row][data-uuid="a50ec21d-713d-4d42-8318-f9cfb0db2114"]').locator('.rich-block.rich-readonly > p').first()
+        14 × locator resolved to <p>Кириллица: встреча и заметки 0</p>
+           - unexpected value "14px"
+
+
+      56 |    const text=row.locator(selector).first();
+      57 |    await expect(text).toHaveCSS('font-family','Inter');
+    > 58 |    await expect(text).toHaveCSS('font-size','16px');
+         |                       ^
+      59 |    await expect(text).toHaveCSS('line-height','24px');
+      60 |   };
+      61 |   await expectTypography(false);
+        at expectTypography (E:\dev\codex\tessera_2\tests\e2e\journal-appearance-sidebar.spec.ts:58:23)
+        at E:\dev\codex\tessera_2\tests\e2e\journal-appearance-sidebar.spec.ts:61:3
+
+    Error Context: test-results\journal-appearance-sidebar-b4633-re-16px-text-and-24px-lines\error-context.md
+
+    attachment #2: trace (application/zip) ─────────────────────────────────────────────────────────
+    test-results\journal-appearance-sidebar-b4633-re-16px-text-and-24px-lines\trace.zip
+    Usage:
+
+        pnpm exec playwright show-trace test-results\journal-appearance-sidebar-b4633-re-16px-text-and-24px-lines\trace.zip
+
+    ────────────────────────────────────────────────────────────────────────────────────────────────
+
+  1 failed
+    tests\e2e\journal-appearance-sidebar.spec.ts:1:55 › journal text: notes, meetings and tasks share 16px text and 24px lines 
+[ELIFECYCLE] Command failed with exit code 1.

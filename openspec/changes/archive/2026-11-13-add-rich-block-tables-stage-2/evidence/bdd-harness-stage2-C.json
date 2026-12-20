@@ -1,0 +1,94 @@
+[
+  {
+    "description": "",
+    "elements": [
+      {
+        "description": "",
+        "id": "saved-table-sorting-and-personal-table-views;rts207-undo-before-and-after-acknowledgement",
+        "keyword": "Scenario",
+        "line": 35,
+        "name": "RTS207 Undo before and after acknowledgement",
+        "steps": [
+          {
+            "result": {
+              "status": "passed",
+              "duration": 502100
+            },
+            "keyword": "Before",
+            "hidden": true
+          },
+          {
+            "result": {
+              "status": "passed",
+              "duration": 9465109500
+            },
+            "arguments": [],
+            "keyword": "Given ",
+            "line": 36,
+            "name": "RTS: typing precedes an effective sort",
+            "match": {
+              "location": "tests\\bdd\\steps\\rich-block-tables-stage-2.steps.ts:8"
+            }
+          },
+          {
+            "result": {
+              "status": "passed",
+              "duration": 158399
+            },
+            "arguments": [],
+            "keyword": "When ",
+            "line": 37,
+            "name": "RTS: the sort is undone locally or after saved acknowledgement",
+            "match": {
+              "location": "tests\\bdd\\steps\\rich-block-tables-stage-2.steps.ts:8"
+            }
+          },
+          {
+            "result": {
+              "status": "passed",
+              "duration": 57500
+            },
+            "arguments": [],
+            "keyword": "Then ",
+            "line": 38,
+            "name": "RTS: one Undo SHALL restore the prior row order and keep preceding typing without duplicate publication",
+            "match": {
+              "location": "tests\\bdd\\steps\\rich-block-tables-stage-2.steps.ts:8"
+            }
+          },
+          {
+            "result": {
+              "status": "passed",
+              "duration": 58600
+            },
+            "arguments": [],
+            "keyword": "And ",
+            "line": 39,
+            "name": "RTS: row-permutation validation SHALL preserve the existing full-document acceptance and rejection behavior",
+            "match": {
+              "location": "tests\\bdd\\steps\\rich-block-tables-stage-2.steps.ts:8"
+            }
+          }
+        ],
+        "tags": [
+          {
+            "name": "@rich-tables-stage-2",
+            "line": 2
+          }
+        ],
+        "type": "scenario"
+      }
+    ],
+    "id": "saved-table-sorting-and-personal-table-views",
+    "line": 3,
+    "keyword": "Feature",
+    "name": "Saved table sorting and personal table views",
+    "tags": [
+      {
+        "name": "@rich-tables-stage-2",
+        "line": 2
+      }
+    ],
+    "uri": "tests\\bdd\\features\\rich-block-tables-stage-2.feature"
+  }
+]

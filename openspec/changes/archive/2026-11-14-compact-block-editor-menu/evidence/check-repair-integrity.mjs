@@ -1,0 +1,12 @@
+import{readFileSync,writeFileSync,existsSync}from'node:fs';import{createHash}from'node:crypto';import{execFileSync}from'node:child_process';
+const dir='openspec/changes/compact-block-editor-menu/evidence',baseline=JSON.parse(readFileSync(dir+'/inherited-dirty-baseline.json','utf8')),scope=JSON.parse(readFileSync(dir+'/scope-r5.json','utf8')),extra=JSON.parse(readFileSync(dir+'/inherited-longpaths.json','utf8')),start=JSON.parse(readFileSync(dir+'/repair-start-r5.json','utf8'));
+const hash=p=>existsSync(p)?createHash('sha256').update(readFileSync(p)).digest('hex'):null,allowed=p=>[...scope.production,...scope.tests,...scope.process].some(s=>s.endsWith('/**')?p.startsWith(s.slice(0,-2)):s===p);
+if(hash(extra.anchor)!==baseline[extra.anchor]||extra.anchorSHA256!==baseline[extra.anchor])throw Error('Provenance anchor changed');
+const relocation=JSON.parse(readFileSync(extra.anchor,'utf8'));for(const[p,h]of Object.entries(extra.entries)){const original=relocation.oldRoot+p.slice(relocation.newRoot.length);if(!p.startsWith(relocation.newRoot+'/')||extra.provenanceKeys[p]!==original||relocation.immutableFiles[original]!==h)throw Error('Unproven supplement '+p);}
+const inherited={...baseline,...extra.entries},inheritedDrift=Object.entries(inherited).filter(([p,h])=>!allowed(p)&&hash(p)!==h).map(([p])=>p),repairPaths=['packages/editor-ui/src/rich-block-editor.tsx','apps/web/src/rich-readonly-view.tsx'];
+const priorImplementationDrift=Object.entries(start.hashes).filter(([p,h])=>!repairPaths.includes(p)&&hash(p)!==h).map(([p])=>p);
+for(const p of repairPaths)if(hash(dir+'/repair-start-r5/'+p)!==start.hashes[p])throw Error('Frozen repair snapshot changed '+p);
+const git=args=>execFileSync('git',['-c','core.fsmonitor=false','-c','core.longpaths=true',...args],{encoding:'utf8',maxBuffer:32*1024*1024});
+const changed=[...new Set([git(['diff','--name-only','-z','HEAD','--']),git(['ls-files','--others','--exclude-standard','-z'])].flatMap(s=>s.split('\0').filter(Boolean)))],outside=changed.filter(p=>!Object.hasOwn(inherited,p)&&!allowed(p));
+const result={inheritedFiles:Object.keys(inherited).length,provenLongPaths:Object.keys(extra.entries).length,inheritedDrift,priorImplementationDrift,outside,sha256:Object.fromEntries([...scope.production,...scope.tests].filter(existsSync).map(p=>[p,hash(p)]))};
+writeFileSync(dir+'/repair-integrity.json',JSON.stringify(result,null,2)+'\n');console.log(JSON.stringify({...result,sha256:undefined}));if(inheritedDrift.length||priorImplementationDrift.length||outside.length)process.exitCode=1;

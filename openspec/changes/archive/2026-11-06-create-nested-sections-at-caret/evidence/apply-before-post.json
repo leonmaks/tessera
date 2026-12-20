@@ -1,0 +1,83 @@
+{
+  "changeName": "create-nested-sections-at-caret",
+  "changeDir": "E:\\dev\\codex\\tessera_2\\openspec\\changes\\create-nested-sections-at-caret",
+  "schemaName": "spec-driven",
+  "contextFiles": {
+    "proposal": [
+      "E:\\dev\\codex\\tessera_2\\openspec\\changes\\create-nested-sections-at-caret\\proposal.md"
+    ],
+    "specs": [
+      "E:\\dev\\codex\\tessera_2\\openspec\\changes\\create-nested-sections-at-caret\\specs\\editor-ui\\spec.md"
+    ],
+    "design": [
+      "E:\\dev\\codex\\tessera_2\\openspec\\changes\\create-nested-sections-at-caret\\design.md"
+    ],
+    "tasks": [
+      "E:\\dev\\codex\\tessera_2\\openspec\\changes\\create-nested-sections-at-caret\\tasks.md"
+    ]
+  },
+  "progress": {
+    "total": 9,
+    "complete": 7,
+    "remaining": 2
+  },
+  "tasks": [
+    {
+      "id": "1",
+      "description": "1.1 Freeze the operator decision and exact scope; write SDD, BDD, TDD, and executable fixtures before production changes.",
+      "done": true
+    },
+    {
+      "id": "2",
+      "description": "1.2 Validate strict OpenSpec and safe audit; record failing Vitest and real menu Playwright cases, obtain fresh read-only PRE, then run `pnpm phase:pre`.",
+      "done": true
+    },
+    {
+      "id": "3",
+      "description": "2.1 Implement the nested insertion and live menu action in the two approved files. Run focused section Vitest and `pnpm typecheck`.",
+      "done": true
+    },
+    {
+      "id": "4",
+      "description": "2.2 Run `pnpm test:e2e tests/e2e/rich-section-insertion.spec.ts --workers=1 --retries=0` and the new plus relevant existing BDD scenarios.",
+      "done": true
+    },
+    {
+      "id": "5",
+      "description": "2.3 Run `pnpm build:desktop` and `pnpm test:desktop tests/desktop/rich-section-insertion.spec.ts --workers=1 --retries=0` on isolated fixtures.",
+      "done": true
+    },
+    {
+      "id": "6",
+      "description": "3.1 Run the new pinned native graph differential and `pnpm test:parity --maxWorkers=1`.",
+      "done": true
+    },
+    {
+      "id": "7",
+      "description": "3.2 Run existing section and typography UI tests, BDD dry-run, exclusive `pnpm verify` and strict OpenSpec validation.",
+      "done": true
+    },
+    {
+      "id": "8",
+      "description": "4.1 Verify implementation against OpenSpec, obtain distinct fresh read-only POST and run `pnpm phase:post`.",
+      "done": false
+    },
+    {
+      "id": "9",
+      "description": "4.2 Sync exactly the two modified requirements, rerun strict validation and POST, move to a checked non-existing archive path, obtain a separate fresh archive review, and leave HANDOFF_REQUIRED with both flags false.",
+      "done": false
+    }
+  ],
+  "taskTrackingConfigured": true,
+  "state": "ready",
+  "instruction": "Read context files, work through pending tasks, mark complete as you go.\nPause if you hit blockers or need clarification.",
+  "context": "Product: TypeScript behavioral reimplementation of current Logseq DB-first behavior.\nLanguage: specifications and design notes may be written in Russian; identifiers and source code use English.\nRuntime: Node.js >=22.20.0, TypeScript 5.9 strict ESM, pnpm.\nArchitecture: the graph worker is the sole mutable graph authority. UI/CLI/plugins/sync use semantic commands.\nPersistence: SQLite is authoritative local persistence; search/client-op stores are rebuildable.\nIdentity: UUID is public identity; numeric SQLite ids are internal.\nUI: React renderer consumes immutable snapshots and revision-aware render deltas.\nTesting: Gherkin/Cucumber for BDD, Vitest for TDD, fast-check for invariants, Playwright for UI, differential tests against a pinned Logseq baseline.\nCompatibility: preserve observable Logseq behavior, query semantics, import/export semantics, plugin-facing contracts, and sync ordering. Do not transliterate upstream source.\nLegal/clean-room: source may be studied to specify behavior, but implementation must be independently authored.\n",
+  "operationGuidance": [
+    "Never bypass a failing compatibility test with a hardcoded fixture-only path.",
+    "Run the narrowest tests after each red/green cycle, then run pnpm verify before completion."
+  ],
+  "root": {
+    "path": "E:\\dev\\codex\\tessera_2",
+    "source": "nearest"
+  }
+}

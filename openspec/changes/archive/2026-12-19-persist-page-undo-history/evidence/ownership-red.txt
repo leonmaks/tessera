@@ -1,0 +1,48 @@
+$ node --require ./scripts/windows-user-info-shim.cjs ./node_modules/vitest/vitest.mjs run tests/contracts/persistent-editor-history.test.ts -t 'missing ownership'
+
+ RUN  v5.0.4 E:/dev/codex/tessera_2
+
+ ❯ tests/contracts/persistent-editor-history.test.ts (5 tests | 1 failed | 4 skipped) 198ms
+   × rejects a persisted creation with missing ownership before an inverse can run 195ms
+
+⎯⎯⎯⎯⎯⎯⎯ Failed Tests 1 ⎯⎯⎯⎯⎯⎯⎯
+
+ FAIL  tests/contracts/persistent-editor-history.test.ts > rejects a persisted creation with missing ownership before an inverse can run
+AssertionError: promise resolved "{ revision: 2, …(4) }" instead of rejecting
+
+- Expected
++ Received
+
+- Error {
+-   "message": "rejected promise",
++ {
++   "blocks": [],
++   "canRedo": false,
++   "canUndo": true,
++   "pages": [
++     {
++       "content": "",
++       "kind": "page",
++       "uuid": "dc670809-006c-4bd6-88f7-3962467addfa",
++     },
++   ],
++   "revision": 2,
+  }
+
+ ❯ tests/contracts/persistent-editor-history.test.ts:140:34
+    138|   const reopened = createEditorRuntime(path);
+    139|   try {
+    140|     await expect(reopened.read()).rejects.toThrow('Invalid editor hist…
+       |                                  ^
+    141|   } finally { await reopened.close(); }
+    142| });
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/1]⎯
+
+
+ Test Files  1 failed (1)
+      Tests  1 failed | 4 skipped (5)
+   Start at  09:00:50
+   Duration  1.19s (import 48%, transform 27%, tests 24%, worker 1%)
+
+[ELIFECYCLE] Test failed. See above for more details.

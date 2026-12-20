@@ -1,0 +1,35 @@
+$ node --require ./scripts/windows-user-info-shim.cjs ./node_modules/vitest/vitest.mjs run tests/unit/rich-table-commands.test.ts
+
+ RUN  v5.0.4 E:/dev/codex/tessera_2
+
+ ❯ tests/unit/rich-table-commands.test.ts (19 tests | 1 failed) 112ms
+   × RBT08 guarded final row and column commands cannot implicitly delete opaque or merged legacy tables 14ms
+
+⎯⎯⎯⎯⎯⎯⎯ Failed Tests 1 ⎯⎯⎯⎯⎯⎯⎯
+
+ FAIL  tests/unit/rich-table-commands.test.ts > RBT08 guarded final row and column commands cannot implicitly delete opaque or merged legacy tables
+AssertionError: expected true to be false // Object.is equality
+
+- Expected
++ Received
+
+- false
++ true
+
+ ❯ tests/unit/rich-table-commands.test.ts:37:50
+     35|  for(const cell of [{type:'tableCell',attrs:{colspan:2},content:[{type…
+     36|   const state=editableState({type:'doc',schema:1,content:[{type:'table…
+     37|   expect(changeRichTable('deleteColumn')(state)).toBe(false);expect(ch…
+       |                                                  ^
+     38|  }
+     39| });
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/1]⎯
+
+
+ Test Files  1 failed (1)
+      Tests  1 failed | 18 passed (19)
+   Start at  23:14:32
+   Duration  1.17s (import 69%, transform 17%, tests 13%, worker 1%)
+
+[ELIFECYCLE] Test failed. See above for more details.

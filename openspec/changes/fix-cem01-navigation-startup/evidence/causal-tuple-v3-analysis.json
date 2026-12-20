@@ -1,0 +1,76 @@
+{
+  "kind": "Single bounded causal diagnostic; not repair or acceptance",
+  "receipt": {
+    "kind": "One specifically reviewed causal diagnostic tuple; not acceptance",
+    "started": "2026-11-14T05:44:03.5634381Z",
+    "samplerPid": 14512,
+    "bddExit": 0,
+    "targetExecuted": true,
+    "targetExit": 0,
+    "originalTimeout": 30000,
+    "retries": 0,
+    "sourceChanges": 0,
+    "acceptance": false,
+    "status": "STOPPED_AFTER_ONE_TARGET",
+    "finished": "2026-11-14T05:45:07.0037734Z"
+  },
+  "predecessor": [
+    {
+      "passed": 2,
+      "failed": 0,
+      "cases": [
+        {
+          "title": "CEM07 personal-view numeric choices retain values after sort and update for growth and shrink of both axes",
+          "status": "passed",
+          "duration": 5646.3562
+        },
+        {
+          "title": "CEM10 delayed keyboard menu opening cannot race a pointer toggle during CEM07",
+          "status": "passed",
+          "duration": 5918.720799999999
+        }
+      ]
+    },
+    {
+      "passed": 2,
+      "failed": 0,
+      "cases": [
+        {
+          "title": "CEM07 personal-view numeric choices retain values after sort and update for growth and shrink of both axes",
+          "status": "passed",
+          "duration": 9611.285800000001
+        },
+        {
+          "title": "CEM10 delayed keyboard menu opening cannot race a pointer toggle during CEM07",
+          "status": "passed",
+          "duration": 15447.8663
+        }
+      ]
+    }
+  ],
+  "target": [
+    {
+      "title": "CEM01 complete compact groups at 360px",
+      "timeout": 30000,
+      "status": "expected",
+      "results": [
+        {
+          "status": "passed",
+          "duration": 10412,
+          "retry": 0,
+          "errors": 0
+        }
+      ]
+    }
+  ],
+  "resourceRecords": 28,
+  "incompleteResourceRecords": 0,
+  "minimumNativeFreeVirtualKiB": 426516,
+  "minimumNativeFreePhysicalKiB": 8290344,
+  "minimumCFreeBytes": 68146786304,
+  "systemCommitCounter": "Separate CIM query timed out; no valid contemporaneous CommitLimit/CommittedBytes pair",
+  "historicalCause": "UNRESOLVED",
+  "predecessorHistoricalFailure": "UNRESOLVED; current PASS not repair",
+  "sourceEdits": 0,
+  "archiveEligible": false
+}

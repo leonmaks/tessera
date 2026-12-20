@@ -1,0 +1,6 @@
+$ tsc -p tsconfig.json --noEmit
+apps/web/src/rich-table-view-overlay.tsx(36,30): error TS2379: Argument of type '{ pane: Rect; table: Rect; panel: { width: number; height: number; }; reserve: number; previous: TableViewPlacement | undefined; buttonSize: number; }' is not assignable to parameter of type 'Input' with 'exactOptionalPropertyTypes: true'. Consider adding 'undefined' to the types of the target's properties.
+  Types of property 'previous' are incompatible.
+    Type 'TableViewPlacement | undefined' is not assignable to type 'TableViewPlacement'.
+      Type 'undefined' is not assignable to type 'TableViewPlacement'.
+[ELIFECYCLE] Command failed with exit code 2.

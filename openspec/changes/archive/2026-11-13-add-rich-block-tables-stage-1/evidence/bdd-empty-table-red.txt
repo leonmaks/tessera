@@ -1,0 +1,13 @@
+$ node --require ./scripts/windows-user-info-shim.cjs --import tsx ./node_modules/@cucumber/cucumber/bin/cucumber.js --config cucumber.mjs --tags '@rich-tables-stage-1 and @RBT23'
+
+Failed scenarios:
+  1) RBT23 Keep an empty table after leaving and restarting # tests\bdd\features\rich-block-tables-stage-1.feature:200
+       Given RBT: a childless block contains a valid empty 1 by 1 or multi-cell table without meaningful metadata # tests\bdd\steps\rich-block-tables-stage-1.steps.ts:19
+           Error: Acceptance RBT23 failed (tests/unit/rich-table-settlement.test.ts). Command failed: E:\Program Files\nodejs\node.exe --require ./scripts/windows-user-info-shim.cjs ./node_modules/vitest/vitest.mjs run tests/unit/rich-table-settlement.test.ts --testNamePattern ^RBT23  --maxWorkers=1 --reporter=json --outputFile=openspec/changes/add-rich-block-tables-stage-1/evidence/bdd-RBT23-245a31aecb68.json
+               at ParityWorld.<anonymous> (E:\dev\codex\tessera_2\tests\bdd\steps\rich-block-tables-stage-1.steps.ts:31:21)
+
+8 hooks (8 passed)
+1 scenario (1 failed)
+4 steps (1 passed, 2 skipped, 1 failed)
+0m 1.349s (0m 1.302s executing your code)
+[ELIFECYCLE] Command failed with exit code 1.

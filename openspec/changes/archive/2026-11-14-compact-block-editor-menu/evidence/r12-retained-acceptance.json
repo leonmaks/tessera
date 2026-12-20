@@ -1,0 +1,147 @@
+{
+  "status": "PASS",
+  "productionFrozen": true,
+  "sourceFreeze": "implementation-freeze-r11.json",
+  "sourceFreezeSHA256": "277a09ec35cd64acf06644c665671fdda127c8906a1cc78844fe4ec87ce200a4",
+  "all41CurrentSourcesMatch": true,
+  "onlyFutureException": "tests/support/rich-section-insertion.ts assertStaleCreation",
+  "retainedChecks": [
+    {
+      "name": "r11-verify",
+      "command": "pnpm verify",
+      "exitCode": 0,
+      "status": "PASS",
+      "started": "2026-11-13T23:47:55.1813447Z",
+      "finished": "2026-11-13T23:51:31.1869613Z",
+      "log": "openspec/changes/compact-block-editor-menu/evidence/r11-verify.log"
+    },
+    {
+      "name": "r11-parity",
+      "command": "pnpm test:parity",
+      "exitCode": 0,
+      "status": "PASS",
+      "started": "2026-11-13T23:51:31.1880768Z",
+      "finished": "2026-11-13T23:52:40.6643211Z",
+      "log": "openspec/changes/compact-block-editor-menu/evidence/r11-parity.log"
+    },
+    {
+      "name": "r11-sort-isolated",
+      "command": "node --require ./scripts/windows-user-info-shim.cjs ./node_modules/@playwright/test/cli.js test tests/e2e/rich-block-table-views.spec.ts --grep \"performance fixed 100x50\" --retries=0 --max-failures=1 --output openspec/changes/compact-block-editor-menu/evidence/r11-sort-isolated-artifacts --reporter=list,json",
+      "exitCode": 0,
+      "status": "PASS",
+      "started": "2026-11-13T23:52:42.1322039Z",
+      "finished": "2026-11-13T23:57:54.7493296Z",
+      "log": "openspec/changes/compact-block-editor-menu/evidence/r11-sort-isolated.log"
+    },
+    {
+      "name": "r11-input-isolated",
+      "command": "node --require ./scripts/windows-user-info-shim.cjs ./node_modules/@playwright/test/cli.js test tests/e2e/rich-block-tables.spec.ts --grep \"performance fixed\" --retries=0 --max-failures=1 --output openspec/changes/compact-block-editor-menu/evidence/r11-input-isolated-artifacts --reporter=list,json",
+      "exitCode": 0,
+      "status": "PASS",
+      "started": "2026-11-13T23:57:54.7503327Z",
+      "finished": "2026-11-13T23:58:14.1473011Z",
+      "log": "openspec/changes/compact-block-editor-menu/evidence/r11-input-isolated.log"
+    },
+    {
+      "name": "r11-views-isolated",
+      "command": "node --require ./scripts/windows-user-info-shim.cjs ./node_modules/@playwright/test/cli.js test tests/e2e/rich-block-table-views.spec.ts --grep \"performance fixed 100x20\" --retries=0 --max-failures=1 --output openspec/changes/compact-block-editor-menu/evidence/r11-views-isolated-artifacts --reporter=list,json",
+      "exitCode": 0,
+      "status": "PASS",
+      "started": "2026-11-13T23:58:14.1483409Z",
+      "finished": "2026-11-13T23:58:58.0511800Z",
+      "log": "openspec/changes/compact-block-editor-menu/evidence/r11-views-isolated.log"
+    },
+    {
+      "name": "r11-functional-compact-editor-menu",
+      "command": "node --require ./scripts/windows-user-info-shim.cjs ./node_modules/@playwright/test/cli.js test tests/e2e/compact-editor-menu.spec.ts --grep-invert \"performance fixed\" --retries=0 --max-failures=1 --output openspec/changes/compact-block-editor-menu/evidence/r11-functional-compact-editor-menu-artifacts --reporter=list,json",
+      "exitCode": 0,
+      "status": "PASS",
+      "started": "2026-11-13T23:58:58.0521443Z",
+      "finished": "2026-11-13T23:59:18.1633602Z",
+      "log": "openspec/changes/compact-block-editor-menu/evidence/r11-functional-compact-editor-menu.log"
+    },
+    {
+      "name": "r11-functional-editor-menu",
+      "command": "node --require ./scripts/windows-user-info-shim.cjs ./node_modules/@playwright/test/cli.js test tests/e2e/editor-menu.spec.ts --grep-invert \"performance fixed\" --retries=0 --max-failures=1 --output openspec/changes/compact-block-editor-menu/evidence/r11-functional-editor-menu-artifacts --reporter=list,json",
+      "exitCode": 0,
+      "status": "PASS",
+      "started": "2026-11-13T23:59:18.1645585Z",
+      "finished": "2026-11-14T00:00:15.1267307Z",
+      "log": "openspec/changes/compact-block-editor-menu/evidence/r11-functional-editor-menu.log"
+    },
+    {
+      "name": "r11-functional-rich-block-tables",
+      "command": "node --require ./scripts/windows-user-info-shim.cjs ./node_modules/@playwright/test/cli.js test tests/e2e/rich-block-tables.spec.ts --grep-invert \"performance fixed\" --retries=0 --max-failures=1 --output openspec/changes/compact-block-editor-menu/evidence/r11-functional-rich-block-tables-artifacts --reporter=list,json",
+      "exitCode": 0,
+      "status": "PASS",
+      "started": "2026-11-14T00:00:15.1276812Z",
+      "finished": "2026-11-14T00:04:06.8589781Z",
+      "log": "openspec/changes/compact-block-editor-menu/evidence/r11-functional-rich-block-tables.log"
+    },
+    {
+      "name": "r11-functional-rich-block-table-views",
+      "command": "node --require ./scripts/windows-user-info-shim.cjs ./node_modules/@playwright/test/cli.js test tests/e2e/rich-block-table-views.spec.ts --grep-invert \"performance fixed\" --retries=0 --max-failures=1 --output openspec/changes/compact-block-editor-menu/evidence/r11-functional-rich-block-table-views-artifacts --reporter=list,json",
+      "exitCode": 0,
+      "status": "PASS",
+      "started": "2026-11-14T00:04:06.8599369Z",
+      "finished": "2026-11-14T00:07:15.0061667Z",
+      "log": "openspec/changes/compact-block-editor-menu/evidence/r11-functional-rich-block-table-views.log"
+    },
+    {
+      "name": "r11-functional-rich-editor-section",
+      "command": "node --require ./scripts/windows-user-info-shim.cjs ./node_modules/@playwright/test/cli.js test tests/e2e/rich-editor-section.spec.ts --grep-invert \"performance fixed\" --retries=0 --max-failures=1 --output openspec/changes/compact-block-editor-menu/evidence/r11-functional-rich-editor-section-artifacts --reporter=list,json",
+      "exitCode": 0,
+      "status": "PASS",
+      "started": "2026-11-14T00:07:15.0073349Z",
+      "finished": "2026-11-14T00:09:42.4166626Z",
+      "log": "openspec/changes/compact-block-editor-menu/evidence/r11-functional-rich-editor-section.log"
+    },
+    {
+      "name": "r11-functional-rich-nested-sections",
+      "command": "node --require ./scripts/windows-user-info-shim.cjs ./node_modules/@playwright/test/cli.js test tests/e2e/rich-nested-sections.spec.ts --grep-invert \"performance fixed\" --retries=0 --max-failures=1 --output openspec/changes/compact-block-editor-menu/evidence/r11-functional-rich-nested-sections-artifacts --reporter=list,json",
+      "exitCode": 0,
+      "status": "PASS",
+      "started": "2026-11-14T00:09:42.4177043Z",
+      "finished": "2026-11-14T00:13:07.6335408Z",
+      "log": "openspec/changes/compact-block-editor-menu/evidence/r11-functional-rich-nested-sections.log"
+    }
+  ],
+  "artifactSHA256": {
+    "openspec/changes/compact-block-editor-menu/evidence/r11-verify.log": "110c426e1b86ed711e95f6d7b9c28e842c449ae2ce2defb1ed6e0c8d4f5eea1a",
+    "openspec/changes/compact-block-editor-menu/evidence/r11-parity.log": "48c69cd6d7fda60e606338b20fa0c12514df22969fb2c7362ea5cc673854152d",
+    "openspec/changes/compact-block-editor-menu/evidence/r11-sort-isolated.log": "d85793ae9141aee6ce1b56a4256da11dd31511a4ab33e9406691094bd4f18c20",
+    "openspec\\changes\\compact-block-editor-menu\\evidence\\r11-sort-isolated.json": "b376c87566e17e5a0ffadab959966ed0a36883c2c8b12246d0ebf92ba0730cca",
+    "openspec/changes/compact-block-editor-menu/evidence/r11-input-isolated.log": "012c55c8bdca766530968f61f729ad299e3ac2727876e782b8cf700f541ff500",
+    "openspec\\changes\\compact-block-editor-menu\\evidence\\r11-input-isolated.json": "2aac778dadbb89f4daf8c6f8c1e80df144445ccd3de7a776ddaf8ab5b63e962d",
+    "openspec/changes/compact-block-editor-menu/evidence/r11-views-isolated.log": "82f40ab3faced143b1f597b4baf0f96bda867a92e393914359c749fd4c2ec096",
+    "openspec\\changes\\compact-block-editor-menu\\evidence\\r11-views-isolated.json": "be384069d065330eeb8e20013184d22d0f24637e33f334361e4e854d47193346",
+    "openspec/changes/compact-block-editor-menu/evidence/r11-functional-compact-editor-menu.log": "d96b231d9a5639a5e20ceee72fbb4d33a848ead85c1da047038b9281a9ef8894",
+    "openspec\\changes\\compact-block-editor-menu\\evidence\\r11-functional-compact-editor-menu.json": "26171cc4674f04963d11e44657b4d9f588e4110dc8a56416016f887d56ca9e53",
+    "openspec/changes/compact-block-editor-menu/evidence/r11-functional-editor-menu.log": "f397773406c93adfb8861aa4269dbc711351d0381a7a19155afc0bb1952dbd29",
+    "openspec\\changes\\compact-block-editor-menu\\evidence\\r11-functional-editor-menu.json": "852492a622542bc6e63df26ee8c98ac13501416cc0f04cd9428eee6cf1ea8264",
+    "openspec/changes/compact-block-editor-menu/evidence/r11-functional-rich-block-tables.log": "188ecef15fa589195bb4d03270bdd4142ed816c688fd85dc34b470054d7556bb",
+    "openspec\\changes\\compact-block-editor-menu\\evidence\\r11-functional-rich-block-tables.json": "b1db6c8fd181a3d3a3c2761d1a518f7d71792043e0985479adc14399603be964",
+    "openspec/changes/compact-block-editor-menu/evidence/r11-functional-rich-block-table-views.log": "bdba4e8a05bb1fcca9ccb144370ecf03ab0185f6ec3f9373f3e2ccbb51655308",
+    "openspec\\changes\\compact-block-editor-menu\\evidence\\r11-functional-rich-block-table-views.json": "9190f8bcc21b1fa4c9b8287d45a8ea73b5d91ff4c05c99afaa8983d34b765cdf",
+    "openspec/changes/compact-block-editor-menu/evidence/r11-functional-rich-editor-section.log": "8ed418cbf20897909195015926901eab8acbe0c5d2acaff883b62b9d52f27ece",
+    "openspec\\changes\\compact-block-editor-menu\\evidence\\r11-functional-rich-editor-section.json": "4069b1d5bbca17f2ca8b775551107b244fa5e66c55116779d2c190775982db42",
+    "openspec/changes/compact-block-editor-menu/evidence/r11-functional-rich-nested-sections.log": "36026512e9b2e5789924dece94ac97273df0e0033e29d6d687cd82c525a895de",
+    "openspec\\changes\\compact-block-editor-menu\\evidence\\r11-functional-rich-nested-sections.json": "a228ef44299919dae85019a3fcb101c8ce4db11255d5b2b0e1afa285b0979a6a",
+    "openspec/changes/compact-block-editor-menu/evidence/r11-sort-isolated-artifacts/.last-run.json": "91d1c43004802cd49950d78eb11c8fa7d05da8ffffe219a8b13b2f561bc00903",
+    "openspec/changes/compact-block-editor-menu/evidence/r11-sort-isolated-artifacts/rich-block-table-views-per-7d92f-click-to-local-paint-budget/sort-progress.jsonl": "85d5f1f71f145f961865efe3e39dd4245d506b7b6215a8f6f3df2f035613463f",
+    "openspec/changes/compact-block-editor-menu/evidence/r11-sort-isolated-artifacts/rich-block-table-views-per-7d92f-click-to-local-paint-budget/sort-raw.json": "97572b70cbf8be3653eba1144e60e4eb9fd06a27edc472a611d9f8630b9472ca",
+    "openspec/changes/compact-block-editor-menu/evidence/r11-sort-isolated-artifacts/rich-block-table-views-per-7d92f-click-to-local-paint-budget/attachments/sort-c8392270b48c04c64d70de53a7c917a4f6f0a67a.json": "97572b70cbf8be3653eba1144e60e4eb9fd06a27edc472a611d9f8630b9472ca",
+    "openspec/changes/compact-block-editor-menu/evidence/r11-input-isolated-artifacts/.last-run.json": "91d1c43004802cd49950d78eb11c8fa7d05da8ffffe219a8b13b2f561bc00903",
+    "openspec/changes/compact-block-editor-menu/evidence/r11-input-isolated-artifacts/rich-block-tables-performa-0b9b0-put-and-20x10-paste-budgets/performance-raw.json": "cabf3052cf69794eb96a2625731e924ba36e35503e47ac88efeb0d4e2ca131cd",
+    "openspec/changes/compact-block-editor-menu/evidence/r11-input-isolated-artifacts/rich-block-tables-performa-0b9b0-put-and-20x10-paste-budgets/attachments/performance-raw-e53acb734c82aa110776c1b85c70ee4fa69bc6e8.json": "cabf3052cf69794eb96a2625731e924ba36e35503e47ac88efeb0d4e2ca131cd",
+    "openspec/changes/compact-block-editor-menu/evidence/r11-views-isolated-artifacts/.last-run.json": "91d1c43004802cd49950d78eb11c8fa7d05da8ffffe219a8b13b2f561bc00903",
+    "openspec/changes/compact-block-editor-menu/evidence/r11-views-isolated-artifacts/rich-block-table-views-per-474b5-s-and-pinned-scroll-budgets/view-progress.jsonl": "0d322b3926b92609bf8e75a39e18f2b172d835a9ae563b346d68dec2c1d11831",
+    "openspec/changes/compact-block-editor-menu/evidence/r11-views-isolated-artifacts/rich-block-table-views-per-474b5-s-and-pinned-scroll-budgets/view-scroll-raw.json": "b501916f8fceb18ecadd0411e3ee4854f560bedeb48516ca9ecc9bfa2a2b8e3a",
+    "openspec/changes/compact-block-editor-menu/evidence/r11-views-isolated-artifacts/rich-block-table-views-per-474b5-s-and-pinned-scroll-budgets/attachments/view-scroll-8dab544d4f0fa69da75e13659983cbe873284910.json": "b501916f8fceb18ecadd0411e3ee4854f560bedeb48516ca9ecc9bfa2a2b8e3a",
+    "openspec/changes/compact-block-editor-menu/evidence/repair-command-receipts-r11.json": "1db7dddb2b2c4582ffb146ba52f99499645d70c793640b105e8dcfac46379c4f",
+    "openspec/changes/compact-block-editor-menu/evidence/r11-ui-inventory.json": "78983a962e470c85f648a6ba599764e8064cb2a4ecbec67472bdb6f9e337714a"
+  },
+  "excludedFailedRun": "r11-functional-rich-section-insertion.json",
+  "excludedPartialPasses": 13,
+  "remainingFunctionalCases": 38
+}

@@ -1,0 +1,7 @@
+# DOM-only capture V2 — installation repair before execution
+
+V1 was denied without execution because installed Vitest rejects CLI setupFiles. Preserve V1 scripts/packet/review. V2 uses an isolated supported --config file which imports and merges the unchanged repository vitest.config.ts and adds only this observer setup file. Root, environment, includes, aliases, assertions, fixtures, deadlines and installed V3 source remain unchanged.
+
+Observer V2 additionally records browser-error overflow once and fails capture cleanup if any events exceeded32; it does not silently infer health from capped errors. Other bounds, existing-action-only DOM snapshots and fail-safe owned-process watchdog remain. Exclusive destination rts216-dom-capture-v2, one invocation, same2 V3 cases, workers1,60000ms each,outer180000ms. No prod/test/config modifications outside evidence, no page.create timing/HTTP/CPU/disk/USN profiling. The fixed fixture is small; serialization limits are persisted-size checks, not strict transient memory caps.
+
+Every obligation and limitation in rts216-dom-capture-scope.md remains. Any capture/test failure is preserved and stops; a test PASS is diagnostic only. Fresh read-only review of this concrete V2 packet is required before its one execution. No second clear click, timeout change, fixture patch, production/acceptance/archive permission. R5 FAIL/CEM01/allproof preserved.

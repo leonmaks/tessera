@@ -1,0 +1,12 @@
+$ node --require ./scripts/windows-user-info-shim.cjs ./node_modules/@playwright/test/cli.js test --config playwright.electron.config.ts tests/desktop/rich-table-view-panel-space.spec.ts --workers=1 --retries=0 --max-failures=1 --reporter=line,json --output=openspec/changes/fix-rich-table-view-panel-space/evidence/desktop-new-r4-artifacts
+
+Running 3 tests using 1 worker
+
+(node:44188) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+
+(Use `node --trace-warnings ...` to show where the warning was created)
+
+[1/3] tests\desktop\rich-table-view-panel-space.spec.ts:12:2 › TVH10 desktop page restores table position and keeps an empty table across restart
+[2/3] tests\desktop\rich-table-view-panel-space.spec.ts:12:2 › TVH10 desktop journal restores table position and keeps an empty table across restart
+[3/3] tests\desktop\rich-table-view-panel-space.spec.ts:12:2 › TVH10 desktop event restores table position and keeps an empty table across restart
+  3 passed (22.5s)

@@ -1,0 +1,113 @@
+{
+  "changeName": "fix-rich-table-view-panel-space",
+  "changeDir": "E:\\dev\\codex\\tessera_2\\openspec\\changes\\fix-rich-table-view-panel-space",
+  "schemaName": "spec-driven",
+  "contextFiles": {
+    "proposal": [
+      "E:\\dev\\codex\\tessera_2\\openspec\\changes\\fix-rich-table-view-panel-space\\proposal.md"
+    ],
+    "specs": [
+      "E:\\dev\\codex\\tessera_2\\openspec\\changes\\fix-rich-table-view-panel-space\\specs\\editor-ui\\spec.md"
+    ],
+    "design": [
+      "E:\\dev\\codex\\tessera_2\\openspec\\changes\\fix-rich-table-view-panel-space\\design.md"
+    ],
+    "tasks": [
+      "E:\\dev\\codex\\tessera_2\\openspec\\changes\\fix-rich-table-view-panel-space\\tasks.md"
+    ]
+  },
+  "progress": {
+    "total": 15,
+    "complete": 0,
+    "remaining": 15
+  },
+  "tasks": [
+    {
+      "id": "1",
+      "description": "1.1 Зафиксировать актуальный dirty inventory, HEAD/baseline, точные implementation/process allowlists и original snapshots. Предыдущие архивы read-only; presentation dependencies reader/editor/BasicBlockView и package exports включать только с явным основанием. Подготовить fail-closed scope audit четырёх Git layers с64MiB buffer, всех чужих bytes и новых unexpected paths. Проверка: `pnpm exec openspec validate fix-rich-table-view-panel-space --strict`; `node openspec/changes/fix-rich-table-view-panel-space/evidence/audit-scope.mjs`; `pnpm check:phase-gate`.",
+      "done": false
+    },
+    {
+      "id": "2",
+      "description": "1.2 Получить свежий независимый read-only PRE с hashes spec/design/BDD/scope, mapping старых противоречащих geometry expectations и честными model roles; после PASS провести actual transition. Проверка: `pnpm phase:pre`.",
+      "done": false
+    },
+    {
+      "id": "3",
+      "description": "2.1 Перенести bdd/panel-space.feature в tests/bdd/features/rich-table-view-panel-space.feature, добавить изолированные реальные bindings и постоянную browser regression TVH01:150rAF/≥2500ms, stable height±1CSS px, body≥120 при1280×900, graph/history equality. Сохранить исходный RED320→76/258→16, screenshot и корректный framework RED без undefined steps. Проверка: `pnpm test:bdd --fail-fast --tags @table-panel-space`; `pnpm test:e2e tests/e2e/rich-table-view-panel-space.spec.ts --grep TVH01 --workers=1 --retries=0`.",
+      "done": false
+    },
+    {
+      "id": "4",
+      "description": "2.2 Добавить RED unit/property tests независимых box metrics и placement: V окна, S0 при достаточном месте, точный недостающий S, T0 без собственного S, отсутствие0/S oscillation/accumulation, CSS zoom, zero/invalid rects. Seed20261115, минимум1000 cases. Проверка: `pnpm test tests/unit/rich-table-view-panel-space.test.ts tests/property/rich-table-view-panel-space.test.ts`.",
+      "done": false
+    },
+    {
+      "id": "5",
+      "description": "3.1 Устранить feedback constrained form.scrollHeight→assigned height, измеряя natural body/header/footer/box отдельно; сохранить meaningful body и resize/error/10-condition convergence. RED→GREEN TVH01/05, без timers/fixture-only path или отключения наблюдателей. Проверка: `pnpm test:e2e tests/e2e/rich-table-view-panel-space.spec.ts --grep 'TVH0[15]' --workers=1 --retries=0`; `pnpm test tests/unit/rich-table-view-panel-space.test.ts tests/property/rich-table-view-panel-space.test.ts`.",
+      "done": false
+    },
+    {
+      "id": "6",
+      "description": "3.2 Добавить RED→GREEN TVH02: pane-local ownership/target visibility отдельно от global VisualViewport вертикали; overlay над header/menu/предыдущими блоками при S0, horizontal containment и pointer/focus routing. Проверка: `pnpm test:e2e tests/e2e/rich-table-view-panel-space.spec.ts --grep TVH02 --workers=1 --retries=0`; `pnpm test tests/contracts/rich-table-view-panel-space.test.ts`.",
+      "done": false
+    },
+    {
+      "id": "7",
+      "description": "4.1 Сначала RED contracts/real UI TVH03/04/06/07/08, затем presentation-only reserve adapter reader/native editor: точный S, original DOM identity, no commands/revision/history, cleanup всех выходов, one owner per pane, no stale callback, no accumulation. Не вставлять произвольный DOM в contenteditable. Проверка: `pnpm test tests/contracts/rich-table-view-panel-space.test.ts`; `pnpm test:e2e tests/e2e/rich-table-view-panel-space.spec.ts --grep 'TVH0[34678]' --workers=1 --retries=0`.",
+      "done": false
+    },
+    {
+      "id": "8",
+      "description": "4.2 RED→GREEN матрица TVH11/12 page/journal/event, reader/editor,360/1280, zoom0.5/1/2, journal automatic/fixed/full,190px/VisualViewport keyboard-area: стабильная форма, достижимая таблица, temporary workspace fallback, исходный preferred mode после закрытия. Проверка: `pnpm test:e2e tests/e2e/rich-table-view-panel-space.spec.ts --grep 'TVH1[12]' --workers=1 --retries=0`.",
+      "done": false
+    },
+    {
+      "id": "9",
+      "description": "4.3 RED→GREEN TVH09/10: pinned viewport dimensions/internal scroll неизменны, typing→sort→saved Undo прежние, JSON/Markdown/HTML/clipboard без spacer, empty/unsupported data/restart без persisted layout. Добавить isolated desktop cases на три поверхности и cleanup. Проверка: `pnpm test:e2e tests/e2e/rich-table-view-panel-space.spec.ts --grep 'TVH(09|10)' --workers=1 --retries=0`; `pnpm build:desktop`; `pnpm test:desktop tests/desktop/rich-table-view-panel-space.spec.ts --retries=0`. В Windows запускать pipe-содержащий grep через direct node CLI без cmd parsing.",
+      "done": false
+    },
+    {
+      "id": "10",
+      "description": "5.1 По PRE-approved поимённым diffs адаптировать прежние geometry scenarios: no-reflow только S0, при S>0 точный ожидаемый сдвиг/обратимость, side/below/modal → новое above/reserve/workspace. Сохранить старые semantic/graph/selection/history/copy/stale assertions, exact identities и исходные snapshots; обновить source-map/help с candidate-only границей. Проверка: `pnpm test:e2e tests/e2e/rich-table-view-overlay.spec.ts tests/e2e/rich-block-table-views.spec.ts tests/e2e/rich-block-tables.spec.ts --grep-invert performance --workers=1 --retries=0`; `pnpm test tests/unit/automatic-save-conflict.test.ts tests/unit/rts216-identity-restoration.test.ts tests/unit/table-view-coordinate-options.test.ts`.",
+      "done": false
+    },
+    {
+      "id": "11",
+      "description": "5.2 На одном production freeze выполнить полные BDD3 прежних groups+новый, Editor/typography/section/key regressions, old/new Electron и точный inventory без skips/flaky/retries. Проверка: `pnpm test:bdd --fail-fast --tags @table-panel-space`; `pnpm test:bdd --fail-fast --tags @table-view-overlay`; `pnpm test:bdd --fail-fast --tags @rich-tables-stage-1`; `pnpm test:bdd --fail-fast --tags @rich-tables-stage-2`; `pnpm test:e2e tests/e2e/editor-menu.spec.ts tests/e2e/rich-typography.spec.ts tests/e2e/rich-editor-section.spec.ts tests/e2e/block-structure-keys.spec.ts --workers=1 --retries=0`; `pnpm test:desktop tests/desktop/rich-table-view-overlay.spec.ts tests/desktop/rich-table-view-panel-space.spec.ts tests/desktop/rich-block-table-views.spec.ts tests/desktop/rich-block-tables.spec.ts --retries=0`.",
+      "done": false
+    },
+    {
+      "id": "12",
+      "description": "5.3 Выполнить три прежних unpartitioned performance cases без изменения fixtures/seeds/sample method/budgets, сохранить raw samples и отделить worker ACK от local paint. Проверка: `pnpm test:e2e tests/e2e/rich-block-table-views.spec.ts --grep performance.fixed.100x50 --workers=1 --retries=0 --trace=off`; `pnpm test:e2e tests/e2e/rich-block-table-views.spec.ts --grep performance.fixed.100x20 --workers=1 --retries=0 --trace=off`; `pnpm test:e2e tests/e2e/rich-block-tables.spec.ts --grep performance --workers=1 --retries=0 --trace=off`.",
+      "done": false
+    },
+    {
+      "id": "13",
+      "description": "6.1 Подтвердить прежний pinned native oracle без изменений, полную проверку, strict OpenSpec, fail-closed scope и OpenSpec Verify с scenario mapping TVH01–12/TVP01–15. Любой required FAIL — hard stop, после двух неуспешных исправлений одинакового дефекта RCA до новой production правки. Проверка: `pnpm test:parity`; `pnpm verify`; `pnpm exec openspec validate --all --strict`; `node openspec/changes/fix-rich-table-view-panel-space/evidence/audit-scope.mjs`; `pnpm check:phase-gate`.",
+      "done": false
+    },
+    {
+      "id": "14",
+      "description": "6.2 Получить fresh independent POST exact freeze и actual machine POST, без самоподписания implementer. Проверка: `pnpm phase:post`.",
+      "done": false
+    },
+    {
+      "id": "15",
+      "description": "6.3 После всех exits синхронизировать только editor-ui delta, архивировать с byte-preserving historical evidence и fresh closure review; оставить HANDOFF_REQUIRED/NEXT_PHASE_ALLOWED=false, не запускать следующую фазу. Проверка: `pnpm exec openspec validate --all --strict`; `pnpm check:phase-gate`; `pnpm exec openspec list --json`.",
+      "done": false
+    }
+  ],
+  "taskTrackingConfigured": true,
+  "state": "ready",
+  "instruction": "Read context files, work through pending tasks, mark complete as you go.\nPause if you hit blockers or need clarification.",
+  "context": "Product: TypeScript behavioral reimplementation of current Logseq DB-first behavior.\nLanguage: specifications and design notes may be written in Russian; identifiers and source code use English.\nRuntime: Node.js >=22.20.0, TypeScript 5.9 strict ESM, pnpm.\nArchitecture: the graph worker is the sole mutable graph authority. UI/CLI/plugins/sync use semantic commands.\nPersistence: SQLite is authoritative local persistence; search/client-op stores are rebuildable.\nIdentity: UUID is public identity; numeric SQLite ids are internal.\nUI: React renderer consumes immutable snapshots and revision-aware render deltas.\nTesting: Gherkin/Cucumber for BDD, Vitest for TDD, fast-check for invariants, Playwright for UI, differential tests against a pinned Logseq baseline.\nCompatibility: preserve observable Logseq behavior, query semantics, import/export semantics, plugin-facing contracts, and sync ordering. Do not transliterate upstream source.\nLegal/clean-room: source may be studied to specify behavior, but implementation must be independently authored.\n",
+  "operationGuidance": [
+    "Never bypass a failing compatibility test with a hardcoded fixture-only path.",
+    "Run the narrowest tests after each red/green cycle, then run pnpm verify before completion."
+  ],
+  "root": {
+    "path": "E:\\dev\\codex\\tessera_2",
+    "source": "nearest"
+  }
+}

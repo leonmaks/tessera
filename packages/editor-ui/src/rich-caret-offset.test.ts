@@ -2,6 +2,7 @@ import { expect, it } from "vitest";
 import { Schema } from "@tiptap/pm/model";
 import type { Node as PMNode } from "@tiptap/pm/model";
 import { textOffsetToPosition } from "./rich-block-editor.js";
+import { emptyRowCaretToPosition } from "./rich-section-extension.js";
 
 // TESSERA-CARET-JUMPS-TO-START: every caret source on the shipped surface — the point of a mouse
 // click over the read-only surface, the offset in a command reply, the offset restored from the
@@ -19,6 +20,10 @@ const schema = new Schema({
     paragraph: { content: "inline*", group: "block" },
     bulletList: { content: "listItem+", group: "block" },
     listItem: { content: "paragraph+" },
+    details: { content: "detailsSummary detailsContent", group: "block" },
+    detailsSummary: { content: "inline*" },
+    detailsContent: { content: "(paragraph | details)+" },
+    sectionFallback: { group: "block", atom: true, attrs: { original: {} } },
     text: { group: "inline" },
     hardBreak: { inline: true, group: "inline" }
   },
@@ -66,4 +71,22 @@ it("still reaches into nested content when the offset lands inside it", () => {
   ]));
   expect(textOffsetToPosition(node, 0)).toBe(3);
   expect(textOffsetToPosition(node, 1)).toBe(4);
+});
+
+it('distinguishes standalone empty paragraphs and consecutive blank rows', () => {
+  const node = doc(paragraph(text('A')), paragraph(), paragraph(hardBreak(), hardBreak(), text('B')));
+  expect(emptyRowCaretToPosition(node, { sectionPath: '', row: 1, offset: 0 })).toBe(4);
+  expect(emptyRowCaretToPosition(node, { sectionPath: '', row: 2, offset: 1 })).toBe(7);
+  expect(emptyRowCaretToPosition(node, { sectionPath: '', row: 2, offset: 2 })).toBeUndefined();
+});
+
+it('resolves nested body and title rows while counting a fallback section slot', () => {
+  const detail = (summary: PMNode[], body: PMNode[]) => schema.node('details', null, [
+    schema.node('detailsSummary', null, summary), schema.node('detailsContent', null, body),
+  ]);
+  const node = doc(schema.node('sectionFallback', { original: { type: 'details' } }),
+    detail([text('H')], [paragraph(), detail([hardBreak(), text('S')], [paragraph()])]));
+  expect(emptyRowCaretToPosition(node, { sectionPath: '1', row: 0, offset: 0 })).toBe(7);
+  expect(emptyRowCaretToPosition(node, { sectionPath: '1.0', row: 'summary', offset: 0 })).toBe(10);
+  expect(emptyRowCaretToPosition(node, { sectionPath: '0', row: 0, offset: 0 })).toBeUndefined();
 });

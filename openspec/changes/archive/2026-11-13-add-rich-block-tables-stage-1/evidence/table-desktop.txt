@@ -1,0 +1,107 @@
+$ node --require ./scripts/windows-user-info-shim.cjs ./node_modules/@playwright/test/cli.js test --config playwright.electron.config.ts tests/desktop/rich-block-tables.spec.ts
+
+Running 3 tests using 1 worker
+
+(node:43732) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+(Use `node --trace-warnings ...` to show where the warning was created)
+  x  1 tests\desktop\rich-block-tables.spec.ts:9:49 › RBT18 RBT19 RBT20 RBT23 desktop page pending close restart empty table and stale recovery (15.3s)
+(node:42084) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+(Use `node --trace-warnings ...` to show where the warning was created)
+  x  2 tests\desktop\rich-block-tables.spec.ts:9:49 › RBT18 RBT19 RBT20 RBT23 desktop journal pending close restart empty table and stale recovery (13.7s)
+(node:44196) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+(Use `node --trace-warnings ...` to show where the warning was created)
+  x  3 tests\desktop\rich-block-tables.spec.ts:9:49 › RBT18 RBT19 RBT20 RBT23 desktop event pending close restart empty table and stale recovery (13.4s)
+
+
+  1) tests\desktop\rich-block-tables.spec.ts:9:49 › RBT18 RBT19 RBT20 RBT23 desktop page pending close restart empty table and stale recovery 
+
+    Error: expect(received).toBe(expected) // Object.is equality
+
+    Expected: true
+    Received: false
+
+    Call Log:
+    - Timeout 10000ms exceeded while waiting on the predicate
+
+      22 |   app=await launch();page=await app.firstWindow();await expect(page.locator('.topbar')).toBeVisible();d=new ProjectJournalDriver(page);await d.go(`tessera://app${path}`);expect((await d.snapshot()).blocks.find(b=>b.uuid===id)?.document).toEqual(saved.document);await page.locator(`[data-block="${id}"] th p`).click();editor=page.locator(`[data-block="${id}"][contenteditable=true]`);
+      23 |   const hold=await holdRequest(page,p=>p.command!==null&&typeof p.command==='object'&&Reflect.get(p.command,'kind')==='block.content.set'&&Reflect.get(p.command,'uuid')===id);
+    > 24 |   try{await page.keyboard.insertText('Recoverable desktop draft');await expect.poll(hold.entered).toBe(true);await d.legacy({kind:'block.update',uuid:id,content:'Foreign desktop writer'});const foreign=await d.snapshot();hold.release();await expect(page.getByRole('alert').filter({hasText:/STALE/})).toBeVisible();expect(await d.snapshot()).toEqual(foreign);await expect(editor).toContainText('Recoverable desktop draft');}finally{await hold.dispose();}
+         |                                                                                                   ^
+      25 |  }finally{try{await app.evaluate(({app})=>app.exit());}catch{/* Isolated application already closed. */}}
+      26 | });
+      27 |
+        at E:\dev\codex\tessera_2\tests\desktop\rich-block-tables.spec.ts:24:99
+
+    Error Context: test-results\rich-block-tables-RBT18-RB-715cd-ty-table-and-stale-recovery\error-context.md
+
+    attachment #2: trace (application/zip) ─────────────────────────────────────────────────────────
+    test-results\rich-block-tables-RBT18-RB-715cd-ty-table-and-stale-recovery\trace.zip
+    Usage:
+
+        pnpm exec playwright show-trace test-results\rich-block-tables-RBT18-RB-715cd-ty-table-and-stale-recovery\trace.zip
+
+    ────────────────────────────────────────────────────────────────────────────────────────────────
+
+  2) tests\desktop\rich-block-tables.spec.ts:9:49 › RBT18 RBT19 RBT20 RBT23 desktop journal pending close restart empty table and stale recovery 
+
+    Error: expect(received).toBe(expected) // Object.is equality
+
+    Expected: true
+    Received: false
+
+    Call Log:
+    - Timeout 10000ms exceeded while waiting on the predicate
+
+      22 |   app=await launch();page=await app.firstWindow();await expect(page.locator('.topbar')).toBeVisible();d=new ProjectJournalDriver(page);await d.go(`tessera://app${path}`);expect((await d.snapshot()).blocks.find(b=>b.uuid===id)?.document).toEqual(saved.document);await page.locator(`[data-block="${id}"] th p`).click();editor=page.locator(`[data-block="${id}"][contenteditable=true]`);
+      23 |   const hold=await holdRequest(page,p=>p.command!==null&&typeof p.command==='object'&&Reflect.get(p.command,'kind')==='block.content.set'&&Reflect.get(p.command,'uuid')===id);
+    > 24 |   try{await page.keyboard.insertText('Recoverable desktop draft');await expect.poll(hold.entered).toBe(true);await d.legacy({kind:'block.update',uuid:id,content:'Foreign desktop writer'});const foreign=await d.snapshot();hold.release();await expect(page.getByRole('alert').filter({hasText:/STALE/})).toBeVisible();expect(await d.snapshot()).toEqual(foreign);await expect(editor).toContainText('Recoverable desktop draft');}finally{await hold.dispose();}
+         |                                                                                                   ^
+      25 |  }finally{try{await app.evaluate(({app})=>app.exit());}catch{/* Isolated application already closed. */}}
+      26 | });
+      27 |
+        at E:\dev\codex\tessera_2\tests\desktop\rich-block-tables.spec.ts:24:99
+
+    Error Context: test-results\rich-block-tables-RBT18-RB-de821-ty-table-and-stale-recovery\error-context.md
+
+    attachment #2: trace (application/zip) ─────────────────────────────────────────────────────────
+    test-results\rich-block-tables-RBT18-RB-de821-ty-table-and-stale-recovery\trace.zip
+    Usage:
+
+        pnpm exec playwright show-trace test-results\rich-block-tables-RBT18-RB-de821-ty-table-and-stale-recovery\trace.zip
+
+    ────────────────────────────────────────────────────────────────────────────────────────────────
+
+  3) tests\desktop\rich-block-tables.spec.ts:9:49 › RBT18 RBT19 RBT20 RBT23 desktop event pending close restart empty table and stale recovery 
+
+    Error: expect(received).toBe(expected) // Object.is equality
+
+    Expected: true
+    Received: false
+
+    Call Log:
+    - Timeout 10000ms exceeded while waiting on the predicate
+
+      22 |   app=await launch();page=await app.firstWindow();await expect(page.locator('.topbar')).toBeVisible();d=new ProjectJournalDriver(page);await d.go(`tessera://app${path}`);expect((await d.snapshot()).blocks.find(b=>b.uuid===id)?.document).toEqual(saved.document);await page.locator(`[data-block="${id}"] th p`).click();editor=page.locator(`[data-block="${id}"][contenteditable=true]`);
+      23 |   const hold=await holdRequest(page,p=>p.command!==null&&typeof p.command==='object'&&Reflect.get(p.command,'kind')==='block.content.set'&&Reflect.get(p.command,'uuid')===id);
+    > 24 |   try{await page.keyboard.insertText('Recoverable desktop draft');await expect.poll(hold.entered).toBe(true);await d.legacy({kind:'block.update',uuid:id,content:'Foreign desktop writer'});const foreign=await d.snapshot();hold.release();await expect(page.getByRole('alert').filter({hasText:/STALE/})).toBeVisible();expect(await d.snapshot()).toEqual(foreign);await expect(editor).toContainText('Recoverable desktop draft');}finally{await hold.dispose();}
+         |                                                                                                   ^
+      25 |  }finally{try{await app.evaluate(({app})=>app.exit());}catch{/* Isolated application already closed. */}}
+      26 | });
+      27 |
+        at E:\dev\codex\tessera_2\tests\desktop\rich-block-tables.spec.ts:24:99
+
+    Error Context: test-results\rich-block-tables-RBT18-RB-09ed0-ty-table-and-stale-recovery\error-context.md
+
+    attachment #2: trace (application/zip) ─────────────────────────────────────────────────────────
+    test-results\rich-block-tables-RBT18-RB-09ed0-ty-table-and-stale-recovery\trace.zip
+    Usage:
+
+        pnpm exec playwright show-trace test-results\rich-block-tables-RBT18-RB-09ed0-ty-table-and-stale-recovery\trace.zip
+
+    ────────────────────────────────────────────────────────────────────────────────────────────────
+
+  3 failed
+    tests\desktop\rich-block-tables.spec.ts:9:49 › RBT18 RBT19 RBT20 RBT23 desktop page pending close restart empty table and stale recovery 
+    tests\desktop\rich-block-tables.spec.ts:9:49 › RBT18 RBT19 RBT20 RBT23 desktop journal pending close restart empty table and stale recovery 
+    tests\desktop\rich-block-tables.spec.ts:9:49 › RBT18 RBT19 RBT20 RBT23 desktop event pending close restart empty table and stale recovery 
+[ELIFECYCLE] Command failed with exit code 1.

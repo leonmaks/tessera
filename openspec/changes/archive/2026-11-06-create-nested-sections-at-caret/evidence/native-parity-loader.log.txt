@@ -1,0 +1,27 @@
+$ node --require ./scripts/windows-user-info-shim.cjs ./node_modules/vitest/vitest.mjs run tests/parity/rich-section-insertion.test.ts --maxWorkers=1
+
+ RUN  v5.0.4 E:/dev/codex/tessera_2
+
+ ❯ tests/parity/rich-section-insertion.test.ts (0 test)
+
+⎯⎯⎯⎯⎯⎯ Failed Suites 1 ⎯⎯⎯⎯⎯⎯⎯
+
+ FAIL  tests/parity/rich-section-insertion.test.ts [ tests/parity/rich-section-insertion.test.ts ]
+Error: Cannot find package '@tessera-ts/compatibility-oracle' imported from E:/dev/codex/tessera_2/tests/parity/rich-section-insertion.test.ts
+ ❯ tests/parity/rich-section-insertion.test.ts:8:1
+      6| import { z } from 'zod';
+      7| import { documentToPlainText, type EditorSnapshot } from '@tessera-ts/…
+      8| import { inspectPinnedUpstream } from '@tessera-ts/compatibility-oracl…
+       | ^
+      9| import { baseline, sha } from '../support/harness.js';
+     10| import { openProjectJournalBdd, closeProjectJournalBdd } from '../supp…
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/1]⎯
+
+
+ Test Files  1 failed (1)
+      Tests  no tests
+   Start at  01:38:17
+   Duration  394ms (worker 96%, environment 4%)
+
+[ELIFECYCLE] Test failed. See above for more details.

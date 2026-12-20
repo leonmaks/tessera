@@ -1,0 +1,5 @@
+# Unexpected RED launch, preserved
+
+The exact planned `pnpm test -- tests/unit/electron-version.test.ts` emitted `vitest.mjs run -- tests/unit/electron-version.test.ts`; the positional separator prevented the intended Vitest filtering. Numerous unrelated tests ran and failed. The run was interrupted through its tool session (exit1). Raw partial evidence remains red.log; it is not accepted as the expected upgrade RED or full verification. No Electron dependency or packager edit occurred.
+
+Classification: test invocation/argument forwarding integration error. Replace the focused command with the direct Node+shim Vitest invocation and use direct Node+shim Cucumber invocation for tagged BDD. Test source, existing budgets and expectations remain unchanged. A fresh PRE must review this planning correction before further execution/production. All unrelated observed failures remain unresolved; final verification remains mandatory and cannot be reported PASS from this run. No baseline recapture.

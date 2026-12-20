@@ -1,0 +1,76 @@
+$ node --require ./scripts/windows-user-info-shim.cjs --import tsx ./node_modules/@cucumber/cucumber/bin/cucumber.js --config cucumber.mjs --tags '@journal-outline-tabs or @block-control-panel or @descendant-marker-alignment or @journal-block-types'
+
+Failed scenarios:
+  1) Edit from an outline without a panel # tests\bdd\features\journal-outline-tabs.feature:3
+       Then only the selected ancestry lights up, the menu edits metadata and the solo tab saves back to its ISO day # tests\bdd\steps\journal-outline-tabs.steps.ts:6
+           AssertionError [ERR_ASSERTION]: 
+           Running 4 tests using 1 worker
+           
+             ok 1 tests\e2e\journal-outline-tabs.spec.ts:1:55 › only the active ancestry follows the caret and disclosure is view-only (4.7s)
+             x  2 tests\e2e\journal-outline-tabs.spec.ts:1:55 › context menu changes kind and a single block tab edits the original, exactly once (7.9s)
+             ok 3 tests\e2e\journal-outline-tabs.spec.ts:1:55 › calendar, retained single block and ISO tabs round trip across days (4.4s)
+             ok 4 tests\e2e\journal-outline-tabs.spec.ts:1:55 › refused save keeps solo editor and draft for retry (3.1s)
+           
+           
+             1) tests\e2e\journal-outline-tabs.spec.ts:1:55 › context menu changes kind and a single block tab edits the original, exactly once 
+           
+               Error: expect(locator).toBeHidden() failed
+           
+               Locator:  getByRole('menu', { name: 'Действия блока' })
+               Expected: hidden
+               Received: visible
+               Timeout:  5000ms
+           
+               Call log:
+                 - Expect "toBeHidden" getByRole('menu', { name: 'Действия блока' }) with timeout 5000ms
+                 - waiting for getByRole('menu', { name: 'Действия блока' })
+                   14 × locator resolved to <div role="menu" popover="manual" aria-busy="false" class="block-actions-menu" aria-label="Действия блока">…</div>
+                      - unexpected value "visible"
+           
+           
+                 66 |   await page.screenshot({path:test.info().outputPath('journal-menu.png')});
+                 67 |   await page.keyboard.press('Escape');
+               > 68 |   await expect(menu).toBeHidden();
+                    |                      ^
+                 69 |   await expect(page.getByRole('tab')).toHaveCount(1);
+                 70 |   await bullet.click();
+                 71 |   await expect(page.locator('[data-testid=block-row]')).toHaveCount(1);
+                   at E:\dev\codex\tessera_2\tests\e2e\journal-outline-tabs.spec.ts:68:22
+           
+               Error Context: test-results\journal-outline-tabs-conte-bcd71-s-the-original-exactly-once\error-context.md
+           
+               attachment #2: trace (application/zip) ─────────────────────────────────────────────────────────
+               test-results\journal-outline-tabs-conte-bcd71-s-the-original-exactly-once\trace.zip
+               Usage:
+           
+                   pnpm exec playwright show-trace test-results\journal-outline-tabs-conte-bcd71-s-the-original-exactly-once\trace.zip
+           
+               ────────────────────────────────────────────────────────────────────────────────────────────────
+           
+             1 failed
+               tests\e2e\journal-outline-tabs.spec.ts:1:55 › context menu changes kind and a single block tab edits the original, exactly once 
+             3 passed (24.6s)
+           (!) Your Vite config uses features that are unsupported by `configLoader: 'native'`, which is planned to become the default in a future major version of Vite:
+             - import "./scripts/editor-host" without a file extension (../../vite.config.ts:3:28). Add the file extension
+           Set `VITE_CONFIG_NATIVE_IGNORE_WARNING=true` to suppress this warning.
+           (node:39732) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+           (Use `node --trace-warnings ...` to show where the warning was created)
+           (node:45392) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+           (Use `node --trace-warnings ...` to show where the warning was created)
+           
+           
+           1 !== 0
+           
+               + expected - actual
+           
+               -1
+               +0
+           
+                   at E:\dev\codex\tessera_2\tests\e2e\journal-outline-tabs.spec.ts:68:22
+               at ParityWorld.<anonymous> (E:\dev\codex\tessera_2\tests\bdd\steps\journal-outline-tabs.steps.ts:8:10)
+
+8 hooks (8 passed)
+6 scenarios (5 passed, 1 failed)
+18 steps (17 passed, 1 failed)
+1m 41.295s (1m 41.208s executing your code)
+[ELIFECYCLE] Command failed with exit code 1.

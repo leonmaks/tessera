@@ -1,0 +1,57 @@
+$ node --require ./scripts/windows-user-info-shim.cjs ./node_modules/@playwright/test/cli.js test tests/e2e/journal-outline-tabs.spec.ts --grep 'restart restores ordered' --retries=0
+(!) Your Vite config uses features that are unsupported by `configLoader: 'native'`, which is planned to become the default in a future major version of Vite:
+  - import "./scripts/editor-host" without a file extension (../../vite.config.ts:3:28). Add the file extension
+Set `VITE_CONFIG_NATIVE_IGNORE_WARNING=true` to suppress this warning.
+11:20:44 [vite] (client) Re-optimizing dependencies because vite config has changed
+
+Running 1 test using 1 worker
+
+(node:48252) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+(Use `node --trace-warnings ...` to show where the warning was created)
+  x  1 tests\e2e\journal-outline-tabs.spec.ts:1:55 › restart restores ordered day and single block tabs and respects explicit addresses (10.3s)
+
+
+  1) tests\e2e\journal-outline-tabs.spec.ts:1:55 › restart restores ordered day and single block tabs and respects explicit addresses 
+
+    Error: expect(locator).toHaveText(expected) failed
+
+    Locator: getByRole('tab')
+    Timeout: 5000ms
+    - Expected  - 2
+    + Received  + 0
+
+      Array [
+        "2037-02-10",
+    -   "Маршрут",
+    -   "2037-02-11",
+      ]
+
+    Call log:
+      - Expect "toHaveText" getByRole('tab') with timeout 5000ms
+      - waiting for getByRole('tab')
+        - locator resolved to 0 elements
+        13 × locator resolved to 1 element
+
+
+      152 |
+      153 |   await page.goto('/');
+    > 154 |   await expect(page.getByRole('tab')).toHaveText(['2037-02-10','Маршрут','2037-02-11']);
+          |                                       ^
+      155 |   await expect(tab('Маршрут')).toHaveAttribute('aria-selected','true');
+      156 |   await expect(child.locator('[contenteditable=true]')).toBeFocused();
+      157 |   await expect(page.getByTestId('block-row')).toHaveCount(1);
+        at E:\dev\codex\tessera_2\tests\e2e\journal-outline-tabs.spec.ts:154:39
+
+    Error Context: test-results\journal-outline-tabs-resta-f2287-respects-explicit-addresses\error-context.md
+
+    attachment #2: trace (application/zip) ─────────────────────────────────────────────────────────
+    test-results\journal-outline-tabs-resta-f2287-respects-explicit-addresses\trace.zip
+    Usage:
+
+        pnpm exec playwright show-trace test-results\journal-outline-tabs-resta-f2287-respects-explicit-addresses\trace.zip
+
+    ────────────────────────────────────────────────────────────────────────────────────────────────
+
+  1 failed
+    tests\e2e\journal-outline-tabs.spec.ts:1:55 › restart restores ordered day and single block tabs and respects explicit addresses 
+[ELIFECYCLE] Command failed with exit code 1.

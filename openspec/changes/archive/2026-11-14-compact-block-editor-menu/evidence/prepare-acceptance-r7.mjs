@@ -1,0 +1,11 @@
+import{readFileSync,writeFileSync,existsSync}from'node:fs';
+const dir='openspec/changes/compact-block-editor-menu/evidence',output=dir+'/run-remaining-acceptance-r7.ps1';if(existsSync(output))throw Error('R7 runner exists');let runner=readFileSync(dir+'/run-remaining-acceptance-r5.ps1','utf8');
+runner=runner.replaceAll('repair-command-receipts.json','repair-command-receipts-r7.json').replaceAll('repair-', 'r7-');
+// Preserve real helper and collection filenames when prefixing current-run receipts.
+runner=runner.replace('r7-command-receipts-r7.json','repair-command-receipts-r7.json').replaceAll('check-r7-integrity.mjs','check-r7-integrity.mjs');
+const verify="Invoke-AcceptanceCheck 'r7-verify' 'pnpm verify'\nInvoke-AcceptanceCheck 'r7-parity' 'pnpm test:parity'\n";runner=runner.replace(verify,'');
+const position=runner.indexOf('$env:PLAYWRIGHT_JSON_OUTPUT_FILE = "$evidenceRoot/r7-ui-inventory.json"');runner=runner.slice(0,position)+verify+runner.slice(position);
+runner=runner.replaceAll('@compact-editor-menu or @large-table-performance','@compact-editor-menu or @large-table-performance or @automatic-save-conflict');
+runner=runner.replace("Invoke-AcceptanceCheck 'r7-integrity-check' 'node openspec/changes/compact-block-editor-menu/evidence/check-r7-integrity.mjs'", "Invoke-AcceptanceCheck 'r7-integrity-check' 'node openspec/changes/compact-block-editor-menu/evidence/check-r7-integrity.mjs'\nInvoke-AcceptanceCheck 'r7-identity-union' 'node openspec/changes/compact-block-editor-menu/evidence/check-ui-identity-union-r7.mjs'");
+runner=runner.replace("Invoke-AcceptanceCheck 'r7-verify'", "$env:PLAYWRIGHT_JSON_OUTPUT_FILE = \"$evidenceRoot/r7-focused-ui.json\"\nInvoke-AcceptanceCheck 'r7-focused-ui' 'node --require ./scripts/windows-user-info-shim.cjs ./node_modules/@playwright/test/cli.js test tests/e2e/rich-block-tables.spec.ts tests/e2e/rich-block-table-views.spec.ts --grep \"RTS208|RBT20 stale|RBT26 RBT30 RBT31 HTML\" --retries=0 --max-failures=1 --output openspec/changes/compact-block-editor-menu/evidence/r7-focused-ui-artifacts --reporter=list,json'\nRemove-Item Env:PLAYWRIGHT_JSON_OUTPUT_FILE\nInvoke-AcceptanceCheck 'r7-verify'");
+writeFileSync(output,runner);let union=readFileSync(dir+'/check-ui-identity-union.mjs','utf8').replaceAll('repair-','r7-');writeFileSync(dir+'/check-ui-identity-union-r7.mjs',union);

@@ -1,0 +1,98 @@
+{
+  "changeName": "compact-block-editor-menu",
+  "changeDir": "E:\\dev\\codex\\tessera_2\\openspec\\changes\\compact-block-editor-menu",
+  "schemaName": "spec-driven",
+  "contextFiles": {
+    "proposal": [
+      "E:\\dev\\codex\\tessera_2\\openspec\\changes\\compact-block-editor-menu\\proposal.md"
+    ],
+    "specs": [
+      "E:\\dev\\codex\\tessera_2\\openspec\\changes\\compact-block-editor-menu\\specs\\editor-ui\\spec.md"
+    ],
+    "design": [
+      "E:\\dev\\codex\\tessera_2\\openspec\\changes\\compact-block-editor-menu\\design.md"
+    ],
+    "tasks": [
+      "E:\\dev\\codex\\tessera_2\\openspec\\changes\\compact-block-editor-menu\\tasks.md"
+    ]
+  },
+  "progress": {
+    "total": 12,
+    "complete": 6,
+    "remaining": 6
+  },
+  "tasks": [
+    {
+      "id": "1",
+      "description": "1.1 Freeze inherited dirty state, exact scope and handoff; obtain independent PRE and run `pnpm phase:pre`.",
+      "done": true
+    },
+    {
+      "id": "2",
+      "description": "1.2 Add BDD scenarios and smallest failing placement/unit and browser checks before production; verify with `pnpm test tests/unit/compact-editor-menu.test.tsx` and `pnpm test:e2e tests/e2e/compact-editor-menu.spec.ts` (direct node equivalents recorded in evidence).",
+      "done": true
+    },
+    {
+      "id": "3",
+      "description": "2.1 Implement shared accessible popover and uniform SVG icons, grouped toolbar/table inventory without changing command handlers; run `pnpm test tests/unit/compact-editor-menu.test.tsx` and `pnpm test:e2e tests/e2e/compact-editor-menu.spec.ts tests/e2e/editor-menu.spec.ts`.",
+      "done": true
+    },
+    {
+      "id": "4",
+      "description": "2.2 Run executable BDD and typography/section/table navigation regressions, adapting navigation only where groups require it; run `pnpm test:bdd --tags @compact-editor-menu` and focused `pnpm test:e2e tests/e2e/rich-block-tables.spec.ts tests/e2e/rich-typography.spec.ts`.",
+      "done": false
+    },
+    {
+      "id": "5",
+      "description": "3.1 Run `pnpm test:parity`, `pnpm verify`, `pnpm exec openspec validate compact-block-editor-menu --strict`; record evidence and verify OpenSpec coverage.",
+      "done": false
+    },
+    {
+      "id": "6",
+      "description": "3.2 Obtain independent POST, run `pnpm phase:post`, then sync/archive only if every exit passes and leave next phase disabled.",
+      "done": false
+    },
+    {
+      "id": "7",
+      "description": "4.1 Record CPU diagnosis and immutable repair-start fingerprints; obtain fresh PRE R5 and pass `pnpm phase:pre` for the explicit inherited Phase07 repair scope.",
+      "done": true
+    },
+    {
+      "id": "8",
+      "description": "4.2 Add executable performance BDD and a failing native-draft regression before production; implement only redundant-work removal with unchanged validation/save behavior.",
+      "done": true
+    },
+    {
+      "id": "9",
+      "description": "4.3 Pass the original unchanged 100x20 benchmark without retries, focused unit/property/UI/BDD/desktop regressions, parity and `pnpm verify`; record fresh OpenSpec verification and POST evidence before sync/archive.",
+      "done": false
+    },
+    {
+      "id": "10",
+      "description": "4.4 Obtain fresh PRE R6 for the deterministic RBT26 held-save fixture; record red immediate-read failure, wait for existing save acknowledgement without changing equality assertions, and pass the complete acceptance identity union.",
+      "done": false
+    },
+    {
+      "id": "11",
+      "description": "4.5 Obtain fresh PRE R7; add deterministic CEM06 BDD and failing real-browser Vitest coverage, guard queued automatic saves after rejection in main.tsx, then rerun all original benchmarks and complete acceptance on the new freeze.",
+      "done": false
+    },
+    {
+      "id": "12",
+      "description": "4.6 Repair strict test-only timer narrowing and native-state type annotation reported by typecheck; retain assertions/production unchanged, obtain fresh PRE recertification and repeat strict verification.",
+      "done": true
+    }
+  ],
+  "taskTrackingConfigured": true,
+  "state": "ready",
+  "instruction": "Read context files, work through pending tasks, mark complete as you go.\nPause if you hit blockers or need clarification.",
+  "context": "Product: TypeScript behavioral reimplementation of current Logseq DB-first behavior.\nLanguage: specifications and design notes may be written in Russian; identifiers and source code use English.\nRuntime: Node.js >=22.20.0, TypeScript 5.9 strict ESM, pnpm.\nArchitecture: the graph worker is the sole mutable graph authority. UI/CLI/plugins/sync use semantic commands.\nPersistence: SQLite is authoritative local persistence; search/client-op stores are rebuildable.\nIdentity: UUID is public identity; numeric SQLite ids are internal.\nUI: React renderer consumes immutable snapshots and revision-aware render deltas.\nTesting: Gherkin/Cucumber for BDD, Vitest for TDD, fast-check for invariants, Playwright for UI, differential tests against a pinned Logseq baseline.\nCompatibility: preserve observable Logseq behavior, query semantics, import/export semantics, plugin-facing contracts, and sync ordering. Do not transliterate upstream source.\nLegal/clean-room: source may be studied to specify behavior, but implementation must be independently authored.\n",
+  "operationGuidance": [
+    "Never bypass a failing compatibility test with a hardcoded fixture-only path.",
+    "Run the narrowest tests after each red/green cycle, then run pnpm verify before completion."
+  ],
+  "root": {
+    "path": "E:\\dev\\codex\\tessera_2",
+    "source": "nearest"
+  }
+}

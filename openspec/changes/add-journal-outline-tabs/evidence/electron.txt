@@ -1,0 +1,9 @@
+$ node --require ./scripts/windows-user-info-shim.cjs ./node_modules/@playwright/test/cli.js test --config playwright.electron.config.ts tests/desktop/rich-block-table-views.spec.ts --grep journal --output .tmp/journal-tabs-check/electron
+
+Running 1 test using 1 worker
+
+(node:34544) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+(Use `node --trace-warnings ...` to show where the warning was created)
+  ok 1 tests\desktop\rich-block-table-views.spec.ts:14:49 › RTS216 RTS207 RTS208 isolated desktop journal view restart sort Undo and stale draft (7.2s)
+
+  1 passed (10.1s)

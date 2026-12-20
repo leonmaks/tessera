@@ -1,3 +1,4 @@
+import {openJournalMenu} from '../support/journal-bullet.js';
 import {expect,test,type Page,type Locator} from '@playwright/test';
 import {ProjectJournalDriver} from '../support/project-journal-ui.js';
 test.use({locale:'en-US'});
@@ -5,7 +6,7 @@ async function seed(page:Page){
  const d=new ProjectJournalDriver(page);await d.go('/');const day=(await d.legacy({kind:'journal.open',date:'2026-10-14'})).focus!,id=(await d.legacy({kind:'block.insert',parent:day,content:'Окно и сохранный черновик'})).focus!;
  await d.legacy({kind:'block.insert',parent:id,content:'Потомок'});await d.legacy({kind:'block.metadata.set',uuid:id,patch:{kind:'meeting',taskFrom:'2026-10-14',taskTo:'2026-10-16'}});await d.go('/journal/2026-10-14');
  const block=page.locator(`[data-testid=block-row][data-uuid="${id}"]`),summary=block.getByRole('button',{name:'Время встречи',exact:true}),dialog=block.getByRole('dialog');
- await summary.click();await expect(dialog.locator('.tessera-time-fields')).toBeVisible();
+ await openJournalMenu(block);await summary.click();await expect(dialog.locator('.tessera-time-fields')).toBeVisible();
  return{d,id,block,summary,dialog,start:dialog.getByLabel('Начало',{exact:true}),end:dialog.getByLabel('Завершение',{exact:true}),duration:dialog.getByLabel('Длительность',{exact:true})};
 }
 async function box(item:Locator){return(await item.boundingBox())!;}
@@ -23,8 +24,8 @@ test('MP02 Close retains invalid raw draft separately by kind and block without 
  await close.click();await expect(dialog).not.toBeVisible();await expect(summary).toBeFocused();expect(await d.snapshot()).toEqual(before);await summary.click();await expect(start).toHaveValue('13:');await expect(end).toHaveValue('02:10');await expect(duration).toHaveValue('0');await close.click();
  await block.getByLabel('Тип блока',{exact:true}).selectOption('task');await block.getByRole('button',{name:'Даты задачи',exact:true}).click();await dialog.getByLabel('С даты',{exact:true}).fill('2026-10-20');await close.click();await block.getByRole('button',{name:'Даты задачи',exact:true}).click();await expect(dialog.getByLabel('С даты',{exact:true})).toHaveValue('2026-10-20');await close.click();
  await block.getByLabel('Тип блока',{exact:true}).selectOption('meeting');await summary.click();await expect(start).toHaveValue('13:');await expect(duration).toHaveValue('0');await close.click();
- const other=(await d.legacy({kind:'block.insert',parent:before.blocks.find(b=>b.uuid===id)!.page,content:'Другой блок'})).focus!;await d.legacy({kind:'block.metadata.set',uuid:other,patch:{kind:'meeting'}});const otherBlock=page.locator(`[data-testid=block-row][data-uuid="${other}"]`);await otherBlock.getByRole('button',{name:'Время встречи',exact:true}).click();await expect(otherBlock.getByLabel('Начало',{exact:true})).toHaveValue('');await otherBlock.getByRole('button',{name:'Закрыть',exact:true}).click();
- await summary.click();await start.fill('10:00');await end.fill('11:00');await duration.fill('60');await done.click();await expect(summary).toHaveText('10:00 — 11:00');await summary.click();await expect(duration).toHaveValue('60');await close.click();
+ const other=(await d.legacy({kind:'block.insert',parent:before.blocks.find(b=>b.uuid===id)!.page,content:'Другой блок'})).focus!;await d.legacy({kind:'block.metadata.set',uuid:other,patch:{kind:'meeting'}});const otherBlock=page.locator(`[data-testid=block-row][data-uuid="${other}"]`);await openJournalMenu(otherBlock);await otherBlock.getByRole('button',{name:'Время встречи',exact:true}).click();await expect(otherBlock.getByLabel('Начало',{exact:true})).toHaveValue('');await otherBlock.getByRole('button',{name:'Закрыть',exact:true}).click();
+ await openJournalMenu(block);await summary.click();await start.fill('10:00');await end.fill('11:00');await duration.fill('60');await done.click();await expect(summary).toHaveText('10:00 — 11:00');await summary.click();await expect(duration).toHaveValue('60');await close.click();
  const saved=(await d.snapshot()).blocks.find(b=>b.uuid===id)!;expect(saved.metadata).toMatchObject({kind:'meeting',meetingStart:'10:00',meetingEnd:'11:00',taskFrom:'2026-10-14',taskTo:'2026-10-16'});expect(saved.content).toBe('Окно и сохранный черновик');
 });
 test('MP03 duration is an upward overlay with no geometry jump and independent dismissal',async({page})=>{

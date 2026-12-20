@@ -1,0 +1,29 @@
+$ node --require ./scripts/windows-user-info-shim.cjs ./node_modules/vitest/vitest.mjs run tests/property/rich-block-tables.test.ts
+
+ RUN  v5.0.4 E:/dev/codex/tessera_2
+
+stdout | tests/property/rich-block-tables.test.ts > RBT25 RBT26 RBT30 RBT31 generated HTML/GFM fragments reimport through real browser semantic parsers
+23:10:12 [vite] (client) Re-optimizing dependencies because vite config has changed
+
+ ❯ tests/property/rich-block-tables.test.ts (6 tests | 1 failed) 4157ms
+   × RBT25 RBT26 RBT30 RBT31 generated HTML/GFM fragments reimport through real browser semantic parsers 3754ms
+
+⎯⎯⎯⎯⎯⎯⎯ Failed Tests 1 ⎯⎯⎯⎯⎯⎯⎯
+
+ FAIL  tests/property/rich-block-tables.test.ts > RBT25 RBT26 RBT30 RBT31 generated HTML/GFM fragments reimport through real browser semantic parsers
+Error: page.evaluate: ReferenceError: __vite_ssr_dynamic_import__ is not defined
+    at eval (eval at evaluate (:311:30), <anonymous>:2:17)
+    at UtilityScript.evaluate (<anonymous>:313:16)
+    at UtilityScript.<anonymous> (<anonymous>:1:44)
+ ❯ tests/property/rich-block-tables.test.ts:78:68
+
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/1]⎯
+
+
+ Test Files  1 failed (1)
+      Tests  1 failed | 5 passed (6)
+   Start at  23:10:10
+   Duration  4.89s (tests 89%, import 7%, transform 4%)
+
+[ELIFECYCLE] Test failed. See above for more details.

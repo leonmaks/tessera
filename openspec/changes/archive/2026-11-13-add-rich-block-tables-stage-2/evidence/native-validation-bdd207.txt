@@ -1,0 +1,11 @@
+$ node --require ./scripts/windows-user-info-shim.cjs --import tsx ./node_modules/@cucumber/cucumber/bin/cucumber.js --config cucumber.mjs --tags --format json:openspec/changes/add-rich-block-tables-stage-2/evidence/native-validation-bdd207.json
+You have specified paths in both your configuration file and as CLI arguments.
+In a future major version, the CLI argument will override the configuration file instead of being merged.
+To prepare for this change, see https://github.com/cucumber/cucumber-js/blob/main/docs/deprecations.md
+  Current result:     tests/bdd/features/**/*.feature, json:openspec/changes/add-rich-block-tables-stage-2/evidence/native-validation-bdd207.json
+  Future result:      json:openspec/changes/add-rich-block-tables-stage-2/evidence/native-validation-bdd207.json
+
+8 hooks (8 passed)
+0 scenarios
+0 steps
+0m 0.002s (0m 0.000s executing your code)

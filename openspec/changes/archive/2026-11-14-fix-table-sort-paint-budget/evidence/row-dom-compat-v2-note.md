@@ -1,0 +1,3 @@
+# LauncherV2 syntax-only correction
+
+Fresh V1 PRE failed before execution: filter-identity qualification call had one extra closing parenthesis at line44. V1 script/packet/review FAIL remain immutable. V2 removes exactly that character; output destination, argument delivery, qualifications, exact five-name actual compatibility checker and every unrun required command remain identical. No test/native execution has occurred. V2 requires static PowerShell syntax PASS, refreshed packet, fresh independent PRE and actual hardPRE before its one execution. All prior source/behavior PASS and failures/caveats remain. No new production scope, retry of completed tests or weakened check.

@@ -1,0 +1,13 @@
+{
+  "status": "PASS",
+  "source": "tests/e2e/rich-section-insertion.spec.ts",
+  "originalSnapshot": "openspec/changes/compact-block-editor-menu/evidence/implementation-r10/tests/e2e/rich-section-insertion.spec.ts",
+  "beforeSHA256": "93083c78cb2b26992e470524535cb3f033084962453161b9d0873b51bd3c9c21",
+  "afterSHA256": "f680b7356d71b905f6ccbe6cb8a35c527c84742f7bf1dd677047f474b8baa7bb",
+  "onlyReplacement": {
+    "before": ")).focus!,before=await f.d.snapshot();const commands:unknown[]=[];",
+    "after": ")).focus!;await expect(page.locator(`[data-testid=block-row][data-uuid=\"${child}\"]`)).toBeVisible();const before=await f.d.snapshot();const commands:unknown[]=[];"
+  },
+  "originalAssertionsPreservedVerbatim": true,
+  "otherCallbacksAndOutsideBytesUnchanged": true
+}

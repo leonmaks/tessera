@@ -1,0 +1,37 @@
+$ node --require ./scripts/windows-user-info-shim.cjs ./node_modules/vitest/vitest.mjs run packages/editor-ui/src/rich-section-insertion.test.ts --maxWorkers=1
+
+ RUN  v5.0.4 E:/dev/codex/tessera_2
+
+ ❯ packages/editor-ui/src/rich-section-insertion.test.ts (13 tests | 1 failed) 555ms
+   × RES19-04 serializes an empty new title as an empty inline list for the pending preview 27ms
+
+⎯⎯⎯⎯⎯⎯⎯ Failed Tests 1 ⎯⎯⎯⎯⎯⎯⎯
+
+ FAIL  packages/editor-ui/src/rich-section-insertion.test.ts > RES19-04 serializes an empty new title as an empty inline list for the pending preview
+AssertionError: expected { type: 'detailsSummary' } to deeply equal { type: 'detailsSummary', content: [] }
+
+- Expected
++ Received
+
+  {
+-   "content": [],
+    "type": "detailsSummary",
+  }
+
+ ❯ packages/editor-ui/src/rich-section-insertion.test.ts:17:64
+     15|  const f=fixture(2);let state=f.state;expect(insertRichSection(state,t…
+     16|  const child=rows(state,f.bodyPosition).find(n=>n.type.name==='details…
+     17|  expect(sectionDocumentFromEditor(child.firstChild!.toJSON())).toEqual…
+       |                                                                ^
+     18| });
+     19| it.each([1,2,3])('RES19-01 enables the current paragraph body at depth…
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/1]⎯
+
+
+ Test Files  1 failed (1)
+      Tests  1 failed | 12 passed (13)
+   Start at  01:28:31
+   Duration  1.74s (import 50%, tests 39%, transform 10%, worker 1%)
+
+[ELIFECYCLE] Test failed. See above for more details.

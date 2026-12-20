@@ -1,0 +1,20 @@
+import {execFileSync} from 'node:child_process';
+import {readFileSync,writeFileSync,existsSync} from 'node:fs';
+import {createHash} from 'node:crypto';
+const b='openspec/changes/add-rich-block-tables-stage-2/evidence',json=p=>JSON.parse(readFileSync(p,'utf8').replace(/^\uFEFF/,'')),hash=p=>createHash('sha256').update(readFileSync(p)).digest('hex');
+const git=args=>execFileSync('git',['-c','core.fsmonitor=false','-c','core.longpaths=true',...args],{encoding:'utf8',maxBuffer:64*1024*1024});
+const inventory=json(`${b}/handoff/inherited-dirty-inventory.json`),head=git(['rev-parse','HEAD']).trim();if(head!==inventory.baseCommit)throw Error('Baseline HEAD changed');
+const control=readFileSync(`${b}/handoff/proposed-control.md`,'utf8'),scope=control.split('IMPLEMENTATION_SCOPE:')[1].split('PROCESS_CONTROL_SCOPE:')[0].split(/\r?\n/).filter(line=>line.startsWith('- ')).map(line=>line.slice(2));
+const extension=json(`${b}/approved-native-validation-scope.json`);scope.push(...extension.additionalPaths);
+const certificate=JSON.parse(execFileSync(process.execPath,[`${b}/audit-scope.mjs`,'--check'],{encoding:'utf8'}));if(certificate.result!=='PASS')throw Error('Missing scope approval');scope.push(...json(`${b}/approved-bdd-harness-scope.json`).additionalPaths);
+const processPaths=['docs/phase-control/CURRENT_PHASE.md','docs/source-map.md','docs/ARCHITECTURE.md','openspec/specs/editor-ui/spec.md','openspec/specs/import-export/spec.md'];
+const own=path=>scope.some(item=>item.endsWith('/**')?path.startsWith(item.slice(0,-3)+'/'):path===item)||processPaths.includes(path)||path.startsWith('openspec/changes/add-rich-block-tables-stage-2/');
+let inheritedVerified=0;const initial=new Map(inventory.entries.map(entry=>[entry.path,entry]));
+for(const entry of inventory.entries){if(own(entry.path))continue;if(existsSync(entry.path)!==entry.exists||entry.exists&&hash(entry.path)!==entry.sha256)throw Error(`Inherited drift: ${entry.path}`);inheritedVerified++;}
+if(inheritedVerified!==certificate.inheritedUnchanged)throw Error('Inherited count changed');
+const commands=[['diff','--name-only','-z',inventory.baseCommit,'HEAD','--'],['diff','--cached','--name-only','-z','--'],['diff','--name-only','-z','--'],['ls-files','--others','--exclude-standard','-z']];
+const paths=[...new Set(commands.flatMap(args=>git(args).split('\0').filter(Boolean).map(path=>path.replaceAll('\\','/'))))].sort();
+const unexpected=paths.filter(path=>!own(path)&&!initial.has(path));
+const frozen=json(`${b}/frozen-implementation.json`);for(const[path,sha]of Object.entries(frozen.fingerprints))if(!existsSync(path)||hash(path)!==sha)throw Error(`Frozen drift: ${path}`);
+const report={result:unexpected.length?'FAIL':'PASS',head,maxBufferBytes:64*1024*1024,commands,changedFiles:paths.length,ownedChanged:paths.filter(own).length,inheritedByteVerified:inheritedVerified,implementationFiles:Object.keys(frozen.fingerprints).length,unexpected,paths};
+writeFileSync(`${b}/complete-changed-file-audit.json`,JSON.stringify(report,null,2));console.log(JSON.stringify({...report,paths:undefined}));if(unexpected.length)process.exitCode=1;

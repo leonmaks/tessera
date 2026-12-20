@@ -1,0 +1,2 @@
+# Node BDD loader integration
+Cucumber imports the public editor-ui entrypoint through tsx. Its JSX loader evaluates the icon dictionary at module initialization using the classic React runtime, whereas browser/Vitest compilation supplies the automatic runtime. A type-only ReactNode import left React unavailable to this Node loader. The BDD run failed before executing any scenario. Import React explicitly in the independently authored icon module; no command, document or icon geometry changes. Re-run executable BDD before the final full verification.

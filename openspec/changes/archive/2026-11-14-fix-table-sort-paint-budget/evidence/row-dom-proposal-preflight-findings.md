@@ -1,0 +1,5 @@
+# Proposal preflight tool failures before production
+
+V1 andV2 virtual TypeScript checking reached the subsequent bundle stage without TS diagnostics. V1 esbuild stdin defaulted to JavaScript despite a .ts sourcefile label; import type rejected. V2 explicitly selected loader:ts, revealing a second harness issue: proposed permanent packages/editor-ui/test directory is deliberately absent before PRE, and esbuild cannot resolve from that nonexistent physical resolveDir. Preserve both FAIL receipts/logs, no production edit or failing-test waiver.
+
+V3 keeps identical virtual TS checking and proposals, but bundles in the existing packages/editor-ui directory, translating only the three ../src import prefixes to ./src in the temporary in-memory input. The permanent unit still bundles its actual installed entrypoint normally after PRE. No assertions, fixture or native implementation change. Print TS stage PASS before bundling so diagnostics are unambiguous. This is bounded RCA of the preflight tool, not another production patch attempt.

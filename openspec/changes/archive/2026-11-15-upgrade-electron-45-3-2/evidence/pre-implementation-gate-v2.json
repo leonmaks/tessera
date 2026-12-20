@@ -1,0 +1,38 @@
+{
+  "gateStatus": "PASS",
+  "reportRevision": 2,
+  "reviewerContext": "fresh-read-only",
+  "reviewSession": "/root/electron_pre",
+  "reviewerModel": "GPT-6 (Codex frontier model family; fresh read-only context; exact serving variant unavailable)",
+  "implementationModel": "GPT-6 (Codex frontier model family; exact serving variant unavailable)",
+  "changeName": "upgrade-electron-45-3-2",
+  "phase": "11",
+  "preconditions": [
+    "Separate operator-requested Phase11 Electron maintenance handoff, not roadmap progression or inherited Phase07 approval.",
+    "Fresh read-only reviewer read AGENTS, roadmap, gate/model policy, current control, pin, relevant specs and change planning.",
+    "HEAD is 14bb4077f89d4c43be28e6ad2ed57914a8799fed; read-only inherited integrity audit PASS for70140 paths, exit0.",
+    "Current three dependency/packager files match rollback captures; version remains44.7.0 and planned live tests do not exist.",
+    "PREv2 reviews command-repair.md and the three installed tests. Literal -- forwarded by pnpm launched unrelated failing suites; interrupted red.log remains unresolved evidence, not expected RED or verification. Root cause is argument-forwarding integration. Direct Node+shim Vitest/Cucumber commands repair invocation without weakening assertions.",
+    "Fresh hard PRE must precede corrected focused RED; intended44.7.0 failure must precede dependency edits. Three production files independently still match original captures. Inherited baseline/script hashes match prior read-only70140-path PASS; no second full audit claimed.",
+    "Inherited CEM01/native-timeout/table-performance failures are preserved and not waived. Any required failure forbids POST/archive.",
+    "Only package.json, pnpm-lock.yaml, scripts/package-desktop.mjs and the three named upgrade tests are implementation scope. Inherited entries are accounting only.",
+    "Task checkboxes may change; reviewed scope and acceptance may not. Control fingerprint changes require fresh review before a subsequent hard gate."
+  ],
+  "reviewedArtifacts": {
+    "docs/phase-control/CURRENT_PHASE.md": "fc8f61817cf1790773327344b550345207880889f3fb7889608f4fdcfb557f38",
+    "upstream/baseline.json": "59630cd9ee34ed05ba897a41c887c8d3f40ab08e0e33e05cb3c8e3331f44a4d8",
+    "openspec/changes/upgrade-electron-45-3-2/proposal.md": "d6f511d684c0bd3771fd56a3a258e2dffcfbfc5692499855e8c2572db36e485c",
+    "openspec/changes/upgrade-electron-45-3-2/design.md": "2ea8e4bcdd061a45cb415e9c491cf4a1c41d71533b2990490b909a25afe0ed77",
+    "openspec/changes/upgrade-electron-45-3-2/evidence/planning-tasks-v2.md": "cb47dd95134bec5b0f121c2105962ca73458084052e91fd65553b3757a3fb278",
+    "openspec/changes/upgrade-electron-45-3-2/evidence/command-repair.md": "ebfa0bb0d96a54053c0fc8f64e18753eff2f4704bfea0782662e52b71410ec16",
+    "openspec/changes/upgrade-electron-45-3-2/evidence/red.log": "2615eecb30165c18f797bf891528c414135dececc628021d5661f4c69ff9aef5",
+    "tests/unit/electron-version.test.ts": "09ade1d2f82de5c8e6cf5fc5c1b5e1c6f3bb708cc75fbbef1821b847316ab316",
+    "tests/bdd/features/electron-upgrade.feature": "7ee753cb199528293750ce2b9cf91941db2740fd187eeda6ff7c548d28f78873",
+    "tests/bdd/steps/electron-upgrade.steps.ts": "95b951f235bc93db0a6e34fa0e01357bc5f5ccc451c120ad2daa4f11e7183d0a",
+    "openspec/changes/upgrade-electron-45-3-2/evidence/integrity.mjs": "8922d0458d8d6cf5d4a85b091feab7c5f4a2c11fb3ac8c6c48d319f8a39b01dc",
+    "openspec/changes/upgrade-electron-45-3-2/evidence/inherited.json": "f3b03b3b493b2854c205055fe5aac15369dce5b145818a2a5115f5d750a04caa"
+  },
+  "reviewerExecutedChecks": [{"command":"node openspec/changes/upgrade-electron-45-3-2/evidence/integrity.mjs","status":"PASS","exitCode":0}],
+  "archiveAllowed": false,
+  "nextPhaseAllowed": false
+}

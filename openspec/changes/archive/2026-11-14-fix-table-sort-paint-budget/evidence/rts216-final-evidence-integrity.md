@@ -1,0 +1,5 @@
+# Final evidence audit — not acceptance
+
+check-rts216-integrity-v2.mjs --post completedPASS at2026-11-14T14:47:01.720Z. Of53294 original baseline entries,53289 immutable entries were verified after excluding the explicit mutable control and authorized repair source paths. All9091V7historical evidence entries were verified, with superseded planning/canonicalPRE bytes checked against their preserved before-copies. Original6sort sources and original tests/CEM01 remain unchanged. Both old6 and new6 source/snapshot freezes were independently verified by fresh outcome review. No outside-scope path or next-phase authorization.
+
+The complete current change tree is inventoried by evidence-manifest-v8.json, generated after the outcome review and this note, with stdout outside the inventoried tree. Older inventories, the V5 output-log caveat and all failed observations/reviews/REDs remain preserved. This does not turn R8 sortFAIL into acceptance or prove either historical timeout repaired. No POST/phase:post/archive performed; R5FAILunknown and CEM01/CEM10 remain explicit.

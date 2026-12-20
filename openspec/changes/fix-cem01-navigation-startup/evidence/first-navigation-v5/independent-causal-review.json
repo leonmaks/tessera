@@ -1,0 +1,33 @@
+{
+  "kind": "Fresh read-only causal assessment; not implementation PRE, POST or acceptance",
+  "reviewer": "/root/cem01_first_profile_causal_review",
+  "selectedInterfaceModel": "gpt-6-astra",
+  "selfAttestation": "Codex/GPT-6 per session instructions; exact build unknown",
+  "sourceWrites": false,
+  "testsBrowsersGatesExecuted": false,
+  "reviewed": "AGENTS, historical frontier/assessment, V5 aggregate, all three raw commit streams, observer events, CPU profiles, browser traces and run3 receipt; raw-data spot inspection and derived checks, not exhaustive integrity audit",
+  "supportedSourceDefect": false,
+  "supportedCausalIntervention": false,
+  "historicalCEM01": "UNRESOLVED",
+  "historicalPredecessorCEM10": "UNRESOLVED",
+  "findings": [
+    "Raw data confirms first profile preservation before second navigation and successful initial navigations.",
+    "Tuple minimum commit headroom is not necessarily navigation minimum; use aligned samples.",
+    "Run3 Inspector profile starts261181395575, navigationStart261181361058, Internal trace profile261181269754: standalone CPU starts34.5ms after navigationStart; browser Internal trace starts91.3ms before it.",
+    "Ordinary observed execution and this coverage difference do not establish an application defect.",
+    "Sampled counters cannot exclude intersample excursions, establish process attribution or retroactively prove historical exhaustion.",
+    "CommitPeak exceeding current CommitLimit is historical peak information, not proof of exhaustion in these runs."
+  ],
+  "disposition": "Read-only evidence clarification is warranted, not another campaign or speculative memory/threshold/retry/timeout/cache intervention. Naturally recurring failure with contemporaneous observation remains missing. No fix or acceptance claim supported.",
+  "rawSHA256": {
+    "run-1/commit.jsonl": "01d1106e7df8051ddab09af2b320d775b5f63895ecce98d05f2c3c89b1617906",
+    "run-2/commit.jsonl": "42d37ab4d5d17eb29c234ec3640f481f95953fdeeb16c5c08fbaff7307a59bd4",
+    "run-3/commit.jsonl": "6835c0ce57b0102f8f8ca0462db5c8def48ee0570f9e9b8fc46c21729f92caf4",
+    "run-1/observers/34660-quPJPb/first-navigation-cpu.json": "9eb157a84cac5834b9338a741f49036c442cc41221f765a94628f1e8ed15449e",
+    "run-2/observers/40868-GVYhep/first-navigation-cpu.json": "a84a65ec3036959631e6e32883eca5057415b0e8fe6f0ab41a79235c1180a2b0",
+    "run-3/observers/17308-EFuPJg/first-navigation-cpu.json": "b77b62b23cb47eed5e8f49a1fd5db61e8584959f53c524a9702a9891b37ba424",
+    "run-1/observers/34660-quPJPb/first-navigation-browser-trace.jsonl": "b246d45c968b1da12ab78e4bac2114c28a0d06751950c935b9566190b7122065",
+    "run-2/observers/40868-GVYhep/first-navigation-browser-trace.jsonl": "75d3575e296340493e047c65a3e31bffd51f013b29d83d04ab8245620724a1fc",
+    "run-3/observers/17308-EFuPJg/first-navigation-browser-trace.jsonl": "c5d30b4d8bb25834d681b18c1b7e4cf48425abe829bb4e1cfa2ce5f7c29219db"
+  }
+}

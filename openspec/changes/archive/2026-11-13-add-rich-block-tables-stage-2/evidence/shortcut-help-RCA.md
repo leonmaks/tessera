@@ -1,0 +1,7 @@
+# Retained Shift+Tab description regression
+
+final-8 passed all3 unchanged budgets (sortMAX222.3ms), desktop6, BDD33/136+43/175, tableUI55+88, retainedUI108 and native parity49. Full pnpm verify reached993tests:992PASS/1FAIL. The unchanged RBT09/RBT12 unit requires contextual previous-cell help to name the first cell explicitly. Stage2 shortened it to "из первой", losing the retained words "первой ячейки". This is a copy compatibility regression, not a navigation failure. Preserve the failed verify and full ledger; do not weaken the retained assertion.
+
+Exact source proposal expands only that phrase to "из первой ячейки среди видимых", preserving first-visible semantics and the paragraph-before-table boundary. The actual shortcut key dispatch is unchanged. Strengthen the owned RTS233 UI fixture to open the contextual shortcut dialog, assert first-cell/visible-cell/preceding-paragraph information, close it and retain editor focus and graph snapshot. Add the same observable BDD clause. Keep146 identities and all old assertions.
+
+Process repair moves full verify to the FIRST position, with the SAME14 commands and no option, fixture, budget, sample, seed, timeout or parity change. Default From becomes verify. The collector expects that exact order and a fresh146-identity listing. After focused RED/GREEN and fresh independent PRE/actualPRE, freeze and run the entire sequence. No partial old result replaces current acceptance. Scope remains30 and11451 inherited dependencies unchanged. Fresh full POST/actualPOST and archive review remain mandatory.

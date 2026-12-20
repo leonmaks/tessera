@@ -1,0 +1,3251 @@
+{
+  "kind": "audited-composite-acceptance-index",
+  "status": "PASS",
+  "productionFreeze": "openspec/changes/relocate-rich-table-view-controls/evidence/acceptance-r5/freeze.json",
+  "currentSources": {
+    "apps/web/src/rich-table-view-controls.tsx": "73afd18dc1ff238a342822baa21372c51f62dcc100b4a7c1b70fa4bfca554800",
+    "apps/web/src/rich-table-view-overlay.tsx": "eb0c02d359f65caaa17a96f5149b19d8f5f21e3192dc648c8d87c37e83d9ecc2",
+    "apps/web/src/rich-table-view-placement.ts": "0fa954a01f8460fc55e36714cc3c34d073b4d9ebe0f6d9f89cb938d976bb4d1e",
+    "apps/web/src/main.tsx": "00945389624b560b1206bc643020e9dd4e25168036b754d911c632e5031a2512",
+    "apps/web/src/style.css": "ca92a43abc0cec86aa69d5ffc49cff26e7eedd3f7ef78a14e956747f6f2a225f",
+    "apps/web/src/keyboard-shortcuts.ts": "9c2e976d86a1135e02a86506736002318e1268b4e53e7f38c073d0c2de6d8bd1",
+    "apps/web/src/rich-readonly-view.tsx": "a810f1b797ef902dbd6f92a052cd27741eb4967966833ec0e820f7e80338152b",
+    "tests/unit/rich-table-view-placement.test.ts": "67587da473d402e78db2b30515a96684cf9258641e60ee4ef4f8cdcc3f7a5bc0",
+    "tests/property/rich-table-view-placement.test.ts": "141260a85023cd9761b13c1c70cda4faeb1d39ec0985ac0d03072db5e00c0442",
+    "tests/contracts/rich-table-view-overlay.test.ts": "3d42cb327a468ec4ba732fa0a7b04c7350bcc3a612bb91c8597d77dc8d147c7e",
+    "tests/e2e/rich-table-view-overlay.spec.ts": "55a8efb430a56f31a834e743fee3f5c05d9eba64e090679c5b854dad70217952",
+    "tests/desktop/rich-table-view-overlay.spec.ts": "6f04d68d2f07fba4e83138e7bcb32826c5d5090d9fa716c7987fcc28449ce320",
+    "tests/bdd/features/rich-table-view-overlay.feature": "6997680e87ef6cb5c7f92809b3e242075b0d56cffd45ceca1d81cd7970228eb2",
+    "tests/bdd/steps/rich-table-view-overlay.steps.ts": "d57dc2407a36c27738cfcc7e64e5f3d5a2be30753355031df17565418864631a",
+    "tests/e2e/rich-block-table-views.spec.ts": "77591c411b1a727e698eab046e0fa2a9df0c43da94d55cd66a3b986b1c4e1bd1",
+    "tests/e2e/rich-block-tables.spec.ts": "2f925643e3313b7f2e5a62bf74134b2e07755dc26151be4b1046bc46a0cb143f",
+    "tests/desktop/rich-block-table-views.spec.ts": "b631d60db27dfe977b7394f417816f41c5da7f8fb9d310dc99636d631b404da5",
+    "tests/desktop/rich-block-tables.spec.ts": "3c98ecb0788d9dbf62ae4da4e316482ad3b1e1fec59a92d394679ed775f830a7",
+    "tests/bdd/steps/rich-block-tables-stage-1.steps.ts": "d6d4f30fee68e7374bfdd9c46fa4abb3a94f0361c88129437d3c6747d0ca2781",
+    "tests/bdd/steps/rich-block-tables-stage-2.steps.ts": "da6092b5be8b9c1a123d6bff74e14999c2ae99e8e550465aa5587f4b1d567ead",
+    "packages/editor-ui/src/rich-table-view-extension.ts": "acd5cb709730eaf7bd07d293bf5aa1a767d17d7d6f75b61f20e663e6a2c1aa61",
+    "tests/unit/automatic-save-conflict.test.ts": "f0501d4fa51476f0ffd0c2c0abd556a5333ae902fe16b98456f81112be448925",
+    "tests/unit/rts216-identity-restoration.test.ts": "e3edd36c024d137bb2d71b5e72ab5df08347a6bb4e6cb56aa335955f802c76f4",
+    "tests/unit/table-view-coordinate-options.test.ts": "46b3527ffa9caea2da01b33b3c89aa30aa03bca6c358bbbf5830934ed3fe3c69",
+    "apps/web/src/rich-table-view-preferences.ts": "6627996f9132e3001037b73d139ec47303aef7cc0a050a6f2a8c03e9a555b7c9"
+  },
+  "qualifiedPriorEvidence": {
+    "path": "openspec/changes/relocate-rich-table-view-controls/evidence/desktop-r2-qualified-prior-receipts.json",
+    "sha256": "3acf7062019df0da726bddb5a494b303ccaadfb590e436385b6f8686ea8b8926"
+  },
+  "remainingLedger": {
+    "path": "openspec/changes/relocate-rich-table-view-controls/evidence/acceptance-r8/ledger.json",
+    "sha256": "72619d599fb3b1f519e5ffe1221f3addcaaff06e39a6d6a166261bedd478d086"
+  },
+  "ui": {
+    "overlay": {
+      "passed": 80,
+      "identities": [
+        {
+          "id": "016f050f6229a3dae1d9-74fa4d26ba588763b627:",
+          "file": "rich-table-view-overlay.spec.ts",
+          "title": "TVP01 reveal at the selected table without hover mutation"
+        },
+        {
+          "id": "016f050f6229a3dae1d9-440bbde8484e2baa45b7:",
+          "file": "rich-table-view-overlay.spec.ts",
+          "title": "TVP01 keyboard selection alone reveals and hides the table trigger before first opening"
+        },
+        {
+          "id": "016f050f6229a3dae1d9-45b6e5fbf630c4af1fb4:",
+          "file": "rich-table-view-overlay.spec.ts",
+          "title": "TVP02 keyboard invocation preserves table navigation"
+        },
+        {
+          "id": "016f050f6229a3dae1d9-d326f1012c87a018c99f:",
+          "file": "rich-table-view-overlay.spec.ts",
+          "title": "TVP02 named toolbar action opens the current table view"
+        },
+        {
+          "id": "016f050f6229a3dae1d9-2bc19be8530667a173c0:",
+          "file": "rich-table-view-overlay.spec.ts",
+          "title": "TVP03 opening leaves document rectangles unchanged"
+        },
+        {
+          "id": "016f050f6229a3dae1d9-68f350525845425d7777:",
+          "file": "rich-table-view-overlay.spec.ts",
+          "title": "TVP04 table disappearance closes without reopening"
+        },
+        {
+          "id": "016f050f6229a3dae1d9-ab5277d7a5f3b10e27af:",
+          "file": "rich-table-view-overlay.spec.ts",
+          "title": "TVP05 panel fits horizontal pane after zoom"
+        },
+        {
+          "id": "016f050f6229a3dae1d9-230b34773d92106b063c:",
+          "file": "rich-table-view-overlay.spec.ts",
+          "title": "TVP06 short table has a nonoverlapping alternative"
+        },
+        {
+          "id": "016f050f6229a3dae1d9-d624974d69e4dd301d51:",
+          "file": "rich-table-view-overlay.spec.ts",
+          "title": "TVP07 long filter form keeps apply reachable"
+        },
+        {
+          "id": "016f050f6229a3dae1d9-7c8caf519836fc2f09c0:",
+          "file": "rich-table-view-overlay.spec.ts",
+          "title": "TVP08 tiny pane offers return from separate settings"
+        },
+        {
+          "id": "016f050f6229a3dae1d9-1935e8879bf0cfa2aecd:",
+          "file": "rich-table-view-overlay.spec.ts",
+          "title": "TVP09 pointer transit does not dismiss the owned form"
+        },
+        {
+          "id": "016f050f6229a3dae1d9-4275e7ae57f5d52fd214:",
+          "file": "rich-table-view-overlay.spec.ts",
+          "title": "TVP10 Escape retains unapplied filter draft"
+        },
+        {
+          "id": "016f050f6229a3dae1d9-3f4bfb50999baa4fcdff:",
+          "file": "rich-table-view-overlay.spec.ts",
+          "title": "TVP11 removal invalidates the open table target"
+        },
+        {
+          "id": "016f050f6229a3dae1d9-3b00b5b104eab2d358b0:",
+          "file": "rich-table-view-overlay.spec.ts",
+          "title": "TVP11 replacement at the same root address cannot inherit an open form draft"
+        },
+        {
+          "id": "016f050f6229a3dae1d9-81ae603ddbd11c7e3022:",
+          "file": "rich-table-view-overlay.spec.ts",
+          "title": "TVP12 invalid filter retains input and error"
+        },
+        {
+          "id": "016f050f6229a3dae1d9-a04b130159f6fb2ebfbc:",
+          "file": "rich-table-view-overlay.spec.ts",
+          "title": "TVP13 zero results retain local recovery"
+        },
+        {
+          "id": "016f050f6229a3dae1d9-0be25a65ba8623eea099:",
+          "file": "rich-table-view-overlay.spec.ts",
+          "title": "TVP14 form sections do not resize pinned table"
+        },
+        {
+          "id": "016f050f6229a3dae1d9-f35a84503cec18a150ed:",
+          "file": "rich-table-view-overlay.spec.ts",
+          "title": "TVP15 reopening does not persist open panel state"
+        },
+        {
+          "id": "016f050f6229a3dae1d9-41af27e6459f295e77f8:",
+          "file": "rich-table-view-overlay.spec.ts",
+          "title": "TVP15 reader controls survive settling ordinary cell typing in the default view"
+        },
+        {
+          "id": "016f050f6229a3dae1d9-f5e5bc100e576a603857:",
+          "file": "rich-table-view-overlay.spec.ts",
+          "title": "TVP13 reader view initializes its session and filters without activating editing"
+        },
+        {
+          "id": "016f050f6229a3dae1d9-ba1fb1733b49e11fdc91:",
+          "file": "rich-table-view-overlay.spec.ts",
+          "title": "TVP03 TVP05 TVP06 TVP10 matrix page reader 360 zoom0.5"
+        },
+        {
+          "id": "016f050f6229a3dae1d9-62aba34d913a67a47b66:",
+          "file": "rich-table-view-overlay.spec.ts",
+          "title": "TVP03 TVP05 TVP06 TVP10 matrix page reader 360 zoom1"
+        },
+        {
+          "id": "016f050f6229a3dae1d9-13b685dda98dd77e48bb:",
+          "file": "rich-table-view-overlay.spec.ts",
+          "title": "TVP03 TVP05 TVP06 TVP10 matrix page reader 360 zoom2"
+        },
+        {
+          "id": "016f050f6229a3dae1d9-21a7e7f75a28956f85b0:",
+          "file": "rich-table-view-overlay.spec.ts",
+          "title": "TVP03 TVP05 TVP06 TVP10 matrix page reader 1280 zoom0.5"
+        },
+        {
+          "id": "016f050f6229a3dae1d9-b3ad70bfb4cd745921ea:",
+          "file": "rich-table-view-overlay.spec.ts",
+          "title": "TVP03 TVP05 TVP06 TVP10 matrix page reader 1280 zoom1"
+        },
+        {
+          "id": "016f050f6229a3dae1d9-59de6942534c803aae13:",
+          "file": "rich-table-view-overlay.spec.ts",
+          "title": "TVP03 TVP05 TVP06 TVP10 matrix page reader 1280 zoom2"
+        },
+        {
+          "id": "016f050f6229a3dae1d9-bd1fd569388917d4fbbe:",
+          "file": "rich-table-view-overlay.spec.ts",
+          "title": "TVP03 TVP05 TVP06 TVP10 matrix page editor 360 zoom0.5"
+        },
+        {
+          "id": "016f050f6229a3dae1d9-e568aa45189312be7558:",
+          "file": "rich-table-view-overlay.spec.ts",
+          "title": "TVP03 TVP05 TVP06 TVP10 matrix page editor 360 zoom1"
+        },
+        {
+          "id": "016f050f6229a3dae1d9-55fa569c727411765013:",
+          "file": "rich-table-view-overlay.spec.ts",
+          "title": "TVP03 TVP05 TVP06 TVP10 matrix page editor 360 zoom2"
+        },
+        {
+          "id": "016f050f6229a3dae1d9-8879c4816acf9b6f14e5:",
+          "file": "rich-table-view-overlay.spec.ts",
+          "title": "TVP03 TVP05 TVP06 TVP10 matrix page editor 1280 zoom0.5"
+        },
+        {
+          "id": "016f050f6229a3dae1d9-afcbedeab194a76bfb53:",
+          "file": "rich-table-view-overlay.spec.ts",
+          "title": "TVP03 TVP05 TVP06 TVP10 matrix page editor 1280 zoom1"
+        },
+        {
+          "id": "016f050f6229a3dae1d9-7751dfa2dd33c4b17762:",
+          "file": "rich-table-view-overlay.spec.ts",
+          "title": "TVP03 TVP05 TVP06 TVP10 matrix page editor 1280 zoom2"
+        },
+        {
+          "id": "016f050f6229a3dae1d9-ded611206d8e64084473:",
+          "file": "rich-table-view-overlay.spec.ts",
+          "title": "TVP03 TVP05 TVP06 TVP10 matrix journal reader 360 zoom0.5"
+        },
+        {
+          "id": "016f050f6229a3dae1d9-9be83697bd38a6fc9df5:",
+          "file": "rich-table-view-overlay.spec.ts",
+          "title": "TVP03 TVP05 TVP06 TVP10 matrix journal reader 360 zoom1"
+        },
+        {
+          "id": "016f050f6229a3dae1d9-7a75226367d999cd39dc:",
+          "file": "rich-table-view-overlay.spec.ts",
+          "title": "TVP03 TVP05 TVP06 TVP10 matrix journal reader 360 zoom2"
+        },
+        {
+          "id": "016f050f6229a3dae1d9-f7fc56f2edac1b2f52af:",
+          "file": "rich-table-view-overlay.spec.ts",
+          "title": "TVP03 TVP05 TVP06 TVP10 matrix journal reader 1280 zoom0.5"
+        },
+        {
+          "id": "016f050f6229a3dae1d9-5a3012593a57921a8487:",
+          "file": "rich-table-view-overlay.spec.ts",
+          "title": "TVP03 TVP05 TVP06 TVP10 matrix journal reader 1280 zoom1"
+        },
+        {
+          "id": "016f050f6229a3dae1d9-7a172f41ed83dead2e03:",
+          "file": "rich-table-view-overlay.spec.ts",
+          "title": "TVP03 TVP05 TVP06 TVP10 matrix journal reader 1280 zoom2"
+        },
+        {
+          "id": "016f050f6229a3dae1d9-4058257871de7be44ef1:",
+          "file": "rich-table-view-overlay.spec.ts",
+          "title": "TVP03 TVP05 TVP06 TVP10 matrix journal editor 360 zoom0.5"
+        },
+        {
+          "id": "016f050f6229a3dae1d9-fbda9993675b5e278e71:",
+          "file": "rich-table-view-overlay.spec.ts",
+          "title": "TVP03 TVP05 TVP06 TVP10 matrix journal editor 360 zoom1"
+        },
+        {
+          "id": "016f050f6229a3dae1d9-b759cb21a295044000bd:",
+          "file": "rich-table-view-overlay.spec.ts",
+          "title": "TVP03 TVP05 TVP06 TVP10 matrix journal editor 360 zoom2"
+        },
+        {
+          "id": "016f050f6229a3dae1d9-8d2760532c3be9de8637:",
+          "file": "rich-table-view-overlay.spec.ts",
+          "title": "TVP03 TVP05 TVP06 TVP10 matrix journal editor 1280 zoom0.5"
+        },
+        {
+          "id": "016f050f6229a3dae1d9-1fd731562494f3c5cdbc:",
+          "file": "rich-table-view-overlay.spec.ts",
+          "title": "TVP03 TVP05 TVP06 TVP10 matrix journal editor 1280 zoom1"
+        },
+        {
+          "id": "016f050f6229a3dae1d9-229d2c1a8c83ee40c80c:",
+          "file": "rich-table-view-overlay.spec.ts",
+          "title": "TVP03 TVP05 TVP06 TVP10 matrix journal editor 1280 zoom2"
+        },
+        {
+          "id": "016f050f6229a3dae1d9-afe5f1af25ad02020c5b:",
+          "file": "rich-table-view-overlay.spec.ts",
+          "title": "TVP03 TVP05 TVP06 TVP10 matrix event reader 360 zoom0.5"
+        },
+        {
+          "id": "016f050f6229a3dae1d9-7df3c96bb211e97b55cd:",
+          "file": "rich-table-view-overlay.spec.ts",
+          "title": "TVP03 TVP05 TVP06 TVP10 matrix event reader 360 zoom1"
+        },
+        {
+          "id": "016f050f6229a3dae1d9-0e843f489f1eb2acf700:",
+          "file": "rich-table-view-overlay.spec.ts",
+          "title": "TVP03 TVP05 TVP06 TVP10 matrix event reader 360 zoom2"
+        },
+        {
+          "id": "016f050f6229a3dae1d9-b0c72a90d8508bd4997b:",
+          "file": "rich-table-view-overlay.spec.ts",
+          "title": "TVP03 TVP05 TVP06 TVP10 matrix event reader 1280 zoom0.5"
+        },
+        {
+          "id": "016f050f6229a3dae1d9-559ee8206c3b0fa286af:",
+          "file": "rich-table-view-overlay.spec.ts",
+          "title": "TVP03 TVP05 TVP06 TVP10 matrix event reader 1280 zoom1"
+        },
+        {
+          "id": "016f050f6229a3dae1d9-4d037664259adc490b3f:",
+          "file": "rich-table-view-overlay.spec.ts",
+          "title": "TVP03 TVP05 TVP06 TVP10 matrix event reader 1280 zoom2"
+        },
+        {
+          "id": "016f050f6229a3dae1d9-8adfec2bc691c3776912:",
+          "file": "rich-table-view-overlay.spec.ts",
+          "title": "TVP03 TVP05 TVP06 TVP10 matrix event editor 360 zoom0.5"
+        },
+        {
+          "id": "016f050f6229a3dae1d9-f3adce0c11011bfff7f0:",
+          "file": "rich-table-view-overlay.spec.ts",
+          "title": "TVP03 TVP05 TVP06 TVP10 matrix event editor 360 zoom1"
+        },
+        {
+          "id": "016f050f6229a3dae1d9-a61417f3996756b113f4:",
+          "file": "rich-table-view-overlay.spec.ts",
+          "title": "TVP03 TVP05 TVP06 TVP10 matrix event editor 360 zoom2"
+        },
+        {
+          "id": "016f050f6229a3dae1d9-fc245588053fc599906a:",
+          "file": "rich-table-view-overlay.spec.ts",
+          "title": "TVP03 TVP05 TVP06 TVP10 matrix event editor 1280 zoom0.5"
+        },
+        {
+          "id": "016f050f6229a3dae1d9-18029c7fd1e05b99ccb2:",
+          "file": "rich-table-view-overlay.spec.ts",
+          "title": "TVP03 TVP05 TVP06 TVP10 matrix event editor 1280 zoom1"
+        },
+        {
+          "id": "016f050f6229a3dae1d9-4469a0d19824d5e8596e:",
+          "file": "rich-table-view-overlay.spec.ts",
+          "title": "TVP03 TVP05 TVP06 TVP10 matrix event editor 1280 zoom2"
+        },
+        {
+          "id": "016f050f6229a3dae1d9-724bef2519fd6f821a00:",
+          "file": "rich-table-view-overlay.spec.ts",
+          "title": "TVP12 composition retains editor focus until deferred opening is safe"
+        },
+        {
+          "id": "016f050f6229a3dae1d9-cc6673c1d17efc4b8d07:",
+          "file": "rich-table-view-overlay.spec.ts",
+          "title": "TVP05 collapsed journal table cannot leave an orphan active-view trigger"
+        },
+        {
+          "id": "016f050f6229a3dae1d9-987c6950d00a3bdd614a:",
+          "file": "rich-table-view-overlay.spec.ts",
+          "title": "TVP13 closed personal view still exposes its live result counts"
+        },
+        {
+          "id": "016f050f6229a3dae1d9-ec33d1c24686e1a5d5e5:",
+          "file": "rich-table-view-overlay.spec.ts",
+          "title": "TVP10 TVP14 known local sort and native Undo retain the open form draft"
+        },
+        {
+          "id": "016f050f6229a3dae1d9-5000fe9018aee1e0373c:",
+          "file": "rich-table-view-overlay.spec.ts",
+          "title": "TVP09 explicit switching between two tables retains each private draft"
+        },
+        {
+          "id": "016f050f6229a3dae1d9-dd9c3ce6fd74acc8b22d:",
+          "file": "rich-table-view-overlay.spec.ts",
+          "title": "TVP11 replacement while sort preparation waits cannot dispatch the captured sort"
+        },
+        {
+          "id": "016f050f6229a3dae1d9-fbe025e9712bab432e71:",
+          "file": "rich-table-view-overlay.spec.ts",
+          "title": "TVP11 TVP12 replacement cancels deferred IME opening without stealing editor focus"
+        },
+        {
+          "id": "016f050f6229a3dae1d9-e93eba0e02900b36919c:",
+          "file": "rich-table-view-overlay.spec.ts",
+          "title": "TVP13 native empty-result focus request reaches an available control while the form is open"
+        },
+        {
+          "id": "016f050f6229a3dae1d9-aca3f72e030d613e007d:",
+          "file": "rich-table-view-overlay.spec.ts",
+          "title": "TVP03 complete block and neighboring content retain rectangles and scroll through open close"
+        },
+        {
+          "id": "016f050f6229a3dae1d9-c6e0c5e2a61382b06802:",
+          "file": "rich-table-view-overlay.spec.ts",
+          "title": "TVP04 real pane scrolling follows the top clamp and table bottom bound without reflow"
+        },
+        {
+          "id": "016f050f6229a3dae1d9-c276b959f7f7bc5a0342:",
+          "file": "rich-table-view-overlay.spec.ts",
+          "title": "TVP05 TVP10 journal reader fixed block clipping"
+        },
+        {
+          "id": "016f050f6229a3dae1d9-2559ad0c6c29acff4698:",
+          "file": "rich-table-view-overlay.spec.ts",
+          "title": "TVP05 TVP10 journal reader full block clipping"
+        },
+        {
+          "id": "016f050f6229a3dae1d9-9070d57d6fd1642fe297:",
+          "file": "rich-table-view-overlay.spec.ts",
+          "title": "TVP05 TVP10 journal editor fixed block clipping"
+        },
+        {
+          "id": "016f050f6229a3dae1d9-9db3db5bdf2abeb25412:",
+          "file": "rich-table-view-overlay.spec.ts",
+          "title": "TVP05 TVP10 journal editor full block clipping"
+        },
+        {
+          "id": "016f050f6229a3dae1d9-67c2e0852175ccbb0d50:",
+          "file": "rich-table-view-overlay.spec.ts",
+          "title": "TVP10 explicit cancel restores applied filters while Escape retains an unapplied draft"
+        },
+        {
+          "id": "016f050f6229a3dae1d9-374491e58968056cd19c:",
+          "file": "rich-table-view-overlay.spec.ts",
+          "title": "TVP10 TVP14 explicit return follows the original cell through a whole-row sort"
+        },
+        {
+          "id": "016f050f6229a3dae1d9-9e1470031e8db5982700:",
+          "file": "rich-table-view-overlay.spec.ts",
+          "title": "TVP10 clicking another cell keeps the new caret and the recoverable form draft"
+        },
+        {
+          "id": "016f050f6229a3dae1d9-4864f3a1b4d82bd51f48:",
+          "file": "rich-table-view-overlay.spec.ts",
+          "title": "TVP11 clipping the focused form closes it and keeps its unapplied draft"
+        },
+        {
+          "id": "016f050f6229a3dae1d9-53cd83273f4ef5c7acd8:",
+          "file": "rich-table-view-overlay.spec.ts",
+          "title": "TVP05 visual viewport reduction keeps settings within the visible keyboard area"
+        },
+        {
+          "id": "016f050f6229a3dae1d9-937e0d52069e41c72fd2:",
+          "file": "rich-table-view-overlay.spec.ts",
+          "title": "TVP10 Escape dismisses the native select popup before the owned form"
+        },
+        {
+          "id": "016f050f6229a3dae1d9-103c45a2324ee50c97d3:",
+          "file": "rich-table-view-overlay.spec.ts",
+          "title": "TVP02 keyboard focus keeps the trigger visible after the hover grace expires"
+        },
+        {
+          "id": "016f050f6229a3dae1d9-d3c293a8a6b544a741e9:",
+          "file": "rich-table-view-overlay.spec.ts",
+          "title": "TVP09 retargeted pointerout cannot hide a trigger while the pointer remains over the table"
+        },
+        {
+          "id": "016f050f6229a3dae1d9-92ddd3b22f806fe5dd8d:",
+          "file": "rich-table-view-overlay.spec.ts",
+          "title": "TVP09 wide table remains invokable after returning from a width edit"
+        },
+        {
+          "id": "016f050f6229a3dae1d9-a3d10687befce9626753:",
+          "file": "rich-table-view-overlay.spec.ts",
+          "title": "TVP02 touch trigger remains available without hover and has a44px target"
+        }
+      ]
+    },
+    "retainedViews": {
+      "passed": 55,
+      "identities": [
+        {
+          "id": "4a2de7a146d311f1879f-8a4e4e88a0952260d4cb:",
+          "file": "rich-block-table-views.spec.ts",
+          "title": "RTS229 mouse sort controls retain focus and viewport while the inactive caret follows data"
+        },
+        {
+          "id": "4a2de7a146d311f1879f-3de64369d252f165723b:",
+          "file": "rich-block-table-views.spec.ts",
+          "title": "RTS229 keyboard sort controls retain focus and viewport while the inactive caret follows data"
+        },
+        {
+          "id": "4a2de7a146d311f1879f-d41e42ba35626c30350e:",
+          "file": "rich-block-table-views.spec.ts",
+          "title": "RTS233 hidden zero-row headerless root recovers modifier navigation without graph writes"
+        },
+        {
+          "id": "4a2de7a146d311f1879f-7800db29dd53fdf98656:",
+          "file": "rich-block-table-views.spec.ts",
+          "title": "RTS233 filtered zero-row headerless root recovers modifier navigation without graph writes"
+        },
+        {
+          "id": "4a2de7a146d311f1879f-05aad5cdc36143c6fc99:",
+          "file": "rich-block-table-views.spec.ts",
+          "title": "RTS233 only-table zero-row headerless root recovers modifier navigation without graph writes"
+        },
+        {
+          "id": "4a2de7a146d311f1879f-bf0ffaa23ff35f4ce051:",
+          "file": "rich-block-table-views.spec.ts",
+          "title": "RTS201 stable saved sort moves complete rich rows and keeps both header roles"
+        },
+        {
+          "id": "4a2de7a146d311f1879f-d8eb0ebdb2a4ca33d5b1:",
+          "file": "rich-block-table-views.spec.ts",
+          "title": "RTS202 sorting includes manually hidden rows and carries their hiding to the new position"
+        },
+        {
+          "id": "4a2de7a146d311f1879f-37c2863b688823d60d46:",
+          "file": "rich-block-table-views.spec.ts",
+          "title": "RTS203 already sorted action leaves selection, document and graph revision unchanged"
+        },
+        {
+          "id": "4a2de7a146d311f1879f-b3cf5d9bdbc9eb2279d5:",
+          "file": "rich-block-table-views.spec.ts",
+          "title": "RTS204 text sort ignores rich marks and keeps empty keys last in either direction"
+        },
+        {
+          "id": "4a2de7a146d311f1879f-c352800266d8ddb32e39:",
+          "file": "rich-block-table-views.spec.ts",
+          "title": "RTS205 invalid typed sorting reports the exact cell and cannot partially reorder"
+        },
+        {
+          "id": "4a2de7a146d311f1879f-5cfe2c1f85838cc3c2f8:",
+          "file": "rich-block-table-views.spec.ts",
+          "title": "RTS206 invalid filter operands keep the last applied view correctable"
+        },
+        {
+          "id": "4a2de7a146d311f1879f-15f7e00206cf2ec41c0f:",
+          "file": "rich-block-table-views.spec.ts",
+          "title": "RTS207 local Undo keeps prior typing and reverses only the sort"
+        },
+        {
+          "id": "4a2de7a146d311f1879f-dad230064b9ab25b5eed:",
+          "file": "rich-block-table-views.spec.ts",
+          "title": "RTS207 saved Undo keeps prior typing and reverses only the sort"
+        },
+        {
+          "id": "4a2de7a146d311f1879f-411d610db7ca9a04fa6d:",
+          "file": "rich-block-table-views.spec.ts",
+          "title": "RTS208 a stale sort retains its full draft and never overwrites foreign content"
+        },
+        {
+          "id": "4a2de7a146d311f1879f-254abeb97be125f12080:",
+          "file": "rich-block-table-views.spec.ts",
+          "title": "RTS209 sorting keeps graph UUIDs, parents, page membership and reference sets"
+        },
+        {
+          "id": "4a2de7a146d311f1879f-4a3f67ef693b932f1ca4:",
+          "file": "rich-block-table-views.spec.ts",
+          "title": "RTS210 filters apply to rich data rows locally with accurate counts"
+        },
+        {
+          "id": "4a2de7a146d311f1879f-1cbaff7770f20eba9c62:",
+          "file": "rich-block-table-views.spec.ts",
+          "title": "RTS211 zero matches exposes clear filters outside the hidden table data"
+        },
+        {
+          "id": "4a2de7a146d311f1879f-a7578708de46e5297e6c:",
+          "file": "rich-block-table-views.spec.ts",
+          "title": "RTS212 excessive conditions and oversized input are rejected without changing the view"
+        },
+        {
+          "id": "4a2de7a146d311f1879f-ae0ec93eb400f82b0153:",
+          "file": "rich-block-table-views.spec.ts",
+          "title": "RTS213 row and column restore retain the other hidden settings and filters"
+        },
+        {
+          "id": "4a2de7a146d311f1879f-45bd46e4589895de8ec5:",
+          "file": "rich-block-table-views.spec.ts",
+          "title": "RTS214 header bands and the final visible column have explicit unavailable reasons"
+        },
+        {
+          "id": "4a2de7a146d311f1879f-d2601fddbf0caf5a9646:",
+          "file": "rich-block-table-views.spec.ts",
+          "title": "RTS215 Show all retains pins while reset view removes them without data loss"
+        },
+        {
+          "id": "4a2de7a146d311f1879f-212726469c04e178e90e:",
+          "file": "rich-block-table-views.spec.ts",
+          "title": "RTS216 accepted local preferences survive browser reload and remain table scoped"
+        },
+        {
+          "id": "4a2de7a146d311f1879f-ad0b3f65634a069c863a:",
+          "file": "rich-block-table-views.spec.ts",
+          "title": "RTS217 local sort and saved Undo remap hidden rows without storing a second document"
+        },
+        {
+          "id": "4a2de7a146d311f1879f-d5d9c3efc9f567132f80:",
+          "file": "rich-block-table-views.spec.ts",
+          "title": "RTS218 foreign table replacement resets stale hiding and reveals full data"
+        },
+        {
+          "id": "4a2de7a146d311f1879f-ab5917df56e94a94bb68:",
+          "file": "rich-block-table-views.spec.ts",
+          "title": "RTS219 storage corruption and quota errors retain usable memory-only view controls"
+        },
+        {
+          "id": "4a2de7a146d311f1879f-7ccd9a33131cfd94a6c4:",
+          "file": "rich-block-table-views.spec.ts",
+          "title": "RTS220 composition keeps an edited newly nonmatching row visible until leaving it"
+        },
+        {
+          "id": "4a2de7a146d311f1879f-a84149cb2e2f3ec795c3:",
+          "file": "rich-block-table-views.spec.ts",
+          "title": "RTS221 hidden-gap range paste cannot change hidden cell content"
+        },
+        {
+          "id": "4a2de7a146d311f1879f-8c2611959906cef6e487:",
+          "file": "rich-block-table-views.spec.ts",
+          "title": "RTS222 hidden rows block destructive table actions while width changes retain complete columns"
+        },
+        {
+          "id": "4a2de7a146d311f1879f-73b926658927481e41b8:",
+          "file": "rich-block-table-views.spec.ts",
+          "title": "RTS223 explicitly hiding the caret row transfers focus without a save or discarded draft"
+        },
+        {
+          "id": "4a2de7a146d311f1879f-a07248363a4a76f5bc8b:",
+          "file": "rich-block-table-views.spec.ts",
+          "title": "RTS222 a personal view change cancels an unfinished width preview without committing it"
+        },
+        {
+          "id": "4a2de7a146d311f1879f-6616e4d62fe676c178d6:",
+          "file": "rich-block-table-views.spec.ts",
+          "title": "RTS224 pin axes keep one semantic matrix corner while both table scroll axes move"
+        },
+        {
+          "id": "4a2de7a146d311f1879f-86f51518c94b001520b2:",
+          "file": "rich-block-table-views.spec.ts",
+          "title": "RTS225 absent header semantics make matching pin controls unavailable with explanations"
+        },
+        {
+          "id": "4a2de7a146d311f1879f-5424108d4aba45c5c766:",
+          "file": "rich-block-table-views.spec.ts",
+          "title": "RTS224 pinned header stays above isolated data rows after scrolling"
+        },
+        {
+          "id": "4a2de7a146d311f1879f-09e988adbd61cd81c885:",
+          "file": "rich-block-table-views.spec.ts",
+          "title": "RTS226 pinning suspends in a pane too short for a header and data row and resumes without data changes"
+        },
+        {
+          "id": "4a2de7a146d311f1879f-f5b1b8f29f141eb22b8f:",
+          "file": "rich-block-table-views.spec.ts",
+          "title": "RTS226 hidden resized pinned reader/editor geometry and keyboard focus at supported viewport and zoom"
+        },
+        {
+          "id": "4a2de7a146d311f1879f-dd405871815b447b1997:",
+          "file": "rich-block-table-views.spec.ts",
+          "title": "RTS227 unsupported saved geometry and opaque content keep stage2 actions unavailable"
+        },
+        {
+          "id": "4a2de7a146d311f1879f-c37d2a2c01078ae438ff:",
+          "file": "rich-block-table-views.spec.ts",
+          "title": "RTS228 view-only operations keep an empty table and its graph revision on settlement"
+        },
+        {
+          "id": "4a2de7a146d311f1879f-695116e13c08b895e95c:",
+          "file": "rich-block-table-views.spec.ts",
+          "title": "RTS229 keyboard controls announce active counts and Escape closes the inner filter first"
+        },
+        {
+          "id": "4a2de7a146d311f1879f-3fd8ca163a7a19315219:",
+          "file": "rich-block-table-views.spec.ts",
+          "title": "RTS230 full rich copy includes hidden canonical rows and columns with no personal metadata"
+        },
+        {
+          "id": "4a2de7a146d311f1879f-d2769c903f04f9624eab:",
+          "file": "rich-block-table-views.spec.ts",
+          "title": "RTS231 visible table copy explicitly compresses physical gaps to a rich rectangle"
+        },
+        {
+          "id": "4a2de7a146d311f1879f-d07a1d14e103a856a63a:",
+          "file": "rich-block-table-views.spec.ts",
+          "title": "RTS232 zero-result visible copy reports a reason before publishing clipboard data"
+        },
+        {
+          "id": "4a2de7a146d311f1879f-a39feb14c3cb61f8fd9c:",
+          "file": "rich-block-table-views.spec.ts",
+          "title": "RTS233 visible-cell Tab skips omitted rows and exits without appending hidden data"
+        },
+        {
+          "id": "4a2de7a146d311f1879f-a3652c9dee15b8900697:",
+          "file": "rich-block-table-views.spec.ts",
+          "title": "RTS229 journal keyboard personal views remain usable at 360/1280 and zoom 0.5/1/2"
+        },
+        {
+          "id": "4a2de7a146d311f1879f-f76608df3cedc62f54a5:",
+          "file": "rich-block-table-views.spec.ts",
+          "title": "RTS229 event keyboard personal views remain usable at 360/1280 and zoom 0.5/1/2"
+        },
+        {
+          "id": "4a2de7a146d311f1879f-d2703c83b61605ded109:",
+          "file": "rich-block-table-views.spec.ts",
+          "title": "RTS216 restored applied predicates are inspectable and unrelated view actions preserve a draft filter"
+        },
+        {
+          "id": "4a2de7a146d311f1879f-8be458bae483e598db88:",
+          "file": "rich-block-table-views.spec.ts",
+          "title": "RTS217 local column-move Undo and Redo keep later hidden/filter settings on that column"
+        },
+        {
+          "id": "4a2de7a146d311f1879f-f7fa7b2e16771faa0b27:",
+          "file": "rich-block-table-views.spec.ts",
+          "title": "RTS210 text number and date AND filters retain only independently expected rich rows"
+        },
+        {
+          "id": "4a2de7a146d311f1879f-7cbe287a4a8e08678050:",
+          "file": "rich-block-table-views.spec.ts",
+          "title": "RTS217 top history reveals protected or final-visible columns without renderer errors"
+        },
+        {
+          "id": "4a2de7a146d311f1879f-442f3d8e0b2e7a5ca2af:",
+          "file": "rich-block-table-views.spec.ts",
+          "title": "RTS217 left history reveals protected or final-visible columns without renderer errors"
+        },
+        {
+          "id": "4a2de7a146d311f1879f-e5fcb81c0dd5e5582fab:",
+          "file": "rich-block-table-views.spec.ts",
+          "title": "RTS217 last-visible history reveals protected or final-visible columns without renderer errors"
+        },
+        {
+          "id": "4a2de7a146d311f1879f-4fcae26839f19dfbaf2a:",
+          "file": "rich-block-table-views.spec.ts",
+          "title": "RTS217 saved top Undo preserves valid personal choices"
+        },
+        {
+          "id": "4a2de7a146d311f1879f-8ed638174b616928bfbb:",
+          "file": "rich-block-table-views.spec.ts",
+          "title": "RTS217 saved left Undo preserves valid personal choices"
+        },
+        {
+          "id": "4a2de7a146d311f1879f-7d8856aa4bfd5de8be6f:",
+          "file": "rich-block-table-views.spec.ts",
+          "title": "RTS217 saved last-visible Undo preserves valid personal choices"
+        },
+        {
+          "id": "4a2de7a146d311f1879f-40ff9325767ef242d683:",
+          "file": "rich-block-table-views.spec.ts",
+          "title": "RTS217 typing in the default view then saved Undo retains subsequently enabled hiding and pins"
+        },
+        {
+          "id": "4a2de7a146d311f1879f-42debf9d5d5c142d0392:",
+          "file": "rich-block-table-views.spec.ts",
+          "title": "RTS229 non-table journal menu closes its frame surface on Escape without replacing the editor"
+        }
+      ]
+    },
+    "retainedTables": {
+      "passed": 88,
+      "identities": [
+        {
+          "id": "5c073e01528666e61326-e5be375620e00a08e81c:",
+          "file": "rich-block-tables.spec.ts",
+          "title": "RBT11 final-cell Tab explains a reached row limit without saving or changing the draft"
+        },
+        {
+          "id": "5c073e01528666e61326-aa79c19b178cb6797557:",
+          "file": "rich-block-tables.spec.ts",
+          "title": "RBT05 protected header movement and table boundaries expose reasons while data moves remain available"
+        },
+        {
+          "id": "5c073e01528666e61326-2e2c7312e7a81769d01e:",
+          "file": "rich-block-tables.spec.ts",
+          "title": "RBT17 pointer width resize commits once and cancellation leaves the document unchanged"
+        },
+        {
+          "id": "5c073e01528666e61326-7f987e9cfedd8d75de5e:",
+          "file": "rich-block-tables.spec.ts",
+          "title": "RBT25 simple GFM copy reimports as a table with a separator"
+        },
+        {
+          "id": "5c073e01528666e61326-6a9db4858cb20f149581:",
+          "file": "rich-block-tables.spec.ts",
+          "title": "RBT26 RBT30 RBT31 HTML profile round-trips matrix headings lists typography and column widths"
+        },
+        {
+          "id": "5c073e01528666e61326-7e2c49f414a6ee3d88ca:",
+          "file": "rich-block-tables.spec.ts",
+          "title": "RBT27 unsupported export produces an explicit loss report and keeps the draft"
+        },
+        {
+          "id": "5c073e01528666e61326-52ba4124820660741c91:",
+          "file": "rich-block-tables.spec.ts",
+          "title": "RBT01 creates a matrix inside the same graph block and saves its dimensions"
+        },
+        {
+          "id": "5c073e01528666e61326-1ae0632660d03748361b:",
+          "file": "rich-block-tables.spec.ts",
+          "title": "RBT09 Tab in an inner list navigates cells rather than indenting the graph or list"
+        },
+        {
+          "id": "5c073e01528666e61326-9aab1dfc55de7a393d6d:",
+          "file": "rich-block-tables.spec.ts",
+          "title": "RBT23 empty one-cell table survives explicit commit and browser reload"
+        },
+        {
+          "id": "5c073e01528666e61326-cce697761099dffa3b97:",
+          "file": "rich-block-tables.spec.ts",
+          "title": "RBT13 clipboard TSV grows a table and retains trailing empty cells and rows"
+        },
+        {
+          "id": "5c073e01528666e61326-fdbe204e2191ca969fb3:",
+          "file": "rich-block-tables.spec.ts",
+          "title": "RBT15 clipboard ragged TSV is rejected before any document or graph change"
+        },
+        {
+          "id": "5c073e01528666e61326-5ddab697a9c7bd98e25c:",
+          "file": "rich-block-tables.spec.ts",
+          "title": "RBT16 clears a selected cell range without deleting table dimensions"
+        },
+        {
+          "id": "5c073e01528666e61326-7471ff78b7753af2d146:",
+          "file": "rich-block-tables.spec.ts",
+          "title": "RBT29 explicit literal clipboard paste stays in one cell with its markup and tabs"
+        },
+        {
+          "id": "5c073e01528666e61326-898716f849a3bea7ac76:",
+          "file": "rich-block-tables.spec.ts",
+          "title": "RBT18 matrix header relationships and clicked empty-cell focus survive reading to editing"
+        },
+        {
+          "id": "5c073e01528666e61326-bf290f00e14d2033d575:",
+          "file": "rich-block-tables.spec.ts",
+          "title": "RBT02 unavailable insertion targets preserve the document and revision"
+        },
+        {
+          "id": "5c073e01528666e61326-4f0a1e412ae254154c51:",
+          "file": "rich-block-tables.spec.ts",
+          "title": "RBT03 lists headings links and marks persist within their own cell"
+        },
+        {
+          "id": "5c073e01528666e61326-93997ccc10bf29da3647:",
+          "file": "rich-block-tables.spec.ts",
+          "title": "RBT04 an opaque cell is preserved while its supported neighbor is edited"
+        },
+        {
+          "id": "5c073e01528666e61326-ca7a87b86b9f954749c8:",
+          "file": "rich-block-tables.spec.ts",
+          "title": "RBT05 toggles independent top and left header modes without changing cell text"
+        },
+        {
+          "id": "5c073e01528666e61326-aac45b81fa8ef93c6410:",
+          "file": "rich-block-tables.spec.ts",
+          "title": "RBT06 menu movement retains complete row and column contents"
+        },
+        {
+          "id": "5c073e01528666e61326-3793f0415e5ae5f42c0f:",
+          "file": "rich-block-tables.spec.ts",
+          "title": "RBT07 deleting the final dimension removes just the table and retains surrounding text"
+        },
+        {
+          "id": "5c073e01528666e61326-078efa58027cd04a1e86:",
+          "file": "rich-block-tables.spec.ts",
+          "title": "RBT08 legacy merged cells remain editable with incompatible structural commands disabled"
+        },
+        {
+          "id": "5c073e01528666e61326-9af90fcf3a0cf33c4c6e:",
+          "file": "rich-block-tables.spec.ts",
+          "title": "RBT10 list Enter and ShiftEnter stay within the cell and commit adds no extra item"
+        },
+        {
+          "id": "5c073e01528666e61326-1cbd9187cc5257296d30:",
+          "file": "rich-block-tables.spec.ts",
+          "title": "RBT11 table boundary keys and the after-table action have no keyboard trap"
+        },
+        {
+          "id": "5c073e01528666e61326-8d168e07bb81b8f32d86:",
+          "file": "rich-block-tables.spec.ts",
+          "title": "RBT12 composition and Escape keep table data and outer key ownership intact"
+        },
+        {
+          "id": "5c073e01528666e61326-7108d79c11995d79c35f:",
+          "file": "rich-block-tables.spec.ts",
+          "title": "RBT14 a matching rectangular selection receives all pasted cells in order"
+        },
+        {
+          "id": "5c073e01528666e61326-59921f6d34873a27b576:",
+          "file": "rich-block-tables.spec.ts",
+          "title": "RBT19 unchanged confirm reopen and confirm do not advance the graph revision"
+        },
+        {
+          "id": "5c073e01528666e61326-124339682f45ddc0ef45:",
+          "file": "rich-block-tables.spec.ts",
+          "title": "RBT21 an unsaved table creation undoes locally without committing the cancelled table"
+        },
+        {
+          "id": "5c073e01528666e61326-1c25fdd3bde78f21aa40:",
+          "file": "rich-block-tables.spec.ts",
+          "title": "RBT24 deleting the final empty table restores reversible leaf removal"
+        },
+        {
+          "id": "5c073e01528666e61326-15c3ab92726c366a0794:",
+          "file": "rich-block-tables.spec.ts",
+          "title": "RBT28 explicit plain paste outside tables is literal and explicit TSV mode creates a table"
+        },
+        {
+          "id": "5c073e01528666e61326-6a6d8879f114c2cfb17b:",
+          "file": "rich-block-tables.spec.ts",
+          "title": "RBT20 stale table save keeps foreign authority and the complete recoverable draft"
+        },
+        {
+          "id": "5c073e01528666e61326-f5adf4b0cb2b801ac164:",
+          "file": "rich-block-tables.spec.ts",
+          "title": "RBT21 typing table creation saved acknowledgement and shared undo preserve the preceding edit"
+        },
+        {
+          "id": "5c073e01528666e61326-191bd1f3a22543380287:",
+          "file": "rich-block-tables.spec.ts",
+          "title": "Typed and erased block is removed on commit"
+        },
+        {
+          "id": "5c073e01528666e61326-54eff7c33f827a7a1afd:",
+          "file": "rich-block-tables.spec.ts",
+          "title": "Emptying a block with children keeps the block"
+        },
+        {
+          "id": "5c073e01528666e61326-c9a2642de7fce8b727bd:",
+          "file": "rich-block-tables.spec.ts",
+          "title": "Leaving the block by activating another one also settles it"
+        },
+        {
+          "id": "5c073e01528666e61326-6f2754bff36b6230427a:",
+          "file": "rich-block-tables.spec.ts",
+          "title": "Untouched blocks are not swept"
+        },
+        {
+          "id": "5c073e01528666e61326-2663ea48875f92443d72:",
+          "file": "rich-block-tables.spec.ts",
+          "title": "Autosave inside an open editing pass does not remove the block"
+        },
+        {
+          "id": "5c073e01528666e61326-24deadcb1ebbbfdea337:",
+          "file": "rich-block-tables.spec.ts",
+          "title": "Removed block returns on undo"
+        },
+        {
+          "id": "5c073e01528666e61326-fbc54d0d9bb775fea292:",
+          "file": "rich-block-tables.spec.ts",
+          "title": "Escape removes an empty childless block"
+        },
+        {
+          "id": "5c073e01528666e61326-9808ec9bad758d6235e9:",
+          "file": "rich-block-tables.spec.ts",
+          "title": "Escape keeps an emptied block that still has children"
+        },
+        {
+          "id": "5c073e01528666e61326-d2f67f67bdf7d8bc042a:",
+          "file": "rich-block-tables.spec.ts",
+          "title": "Escape with the open menu closes only the menu"
+        },
+        {
+          "id": "5c073e01528666e61326-93ad47be8709967cbb00:",
+          "file": "rich-block-tables.spec.ts",
+          "title": "Escape leaves a non-empty block intact"
+        },
+        {
+          "id": "5c073e01528666e61326-7bfd95f46fcd3fdaf19b:",
+          "file": "rich-block-tables.spec.ts",
+          "title": "Content that cannot be projected is not treated as empty"
+        },
+        {
+          "id": "5c073e01528666e61326-575076b4451841bbdbf9:",
+          "file": "rich-block-tables.spec.ts",
+          "title": "A malformed settle is reported like any rejected save"
+        },
+        {
+          "id": "5c073e01528666e61326-18548bf48cbf5bb29ca5:",
+          "file": "rich-block-tables.spec.ts",
+          "title": "RBT18 accessibility table controls at 360px zoom 0.5"
+        },
+        {
+          "id": "5c073e01528666e61326-d27a17578abcba723ccf:",
+          "file": "rich-block-tables.spec.ts",
+          "title": "RBT18 accessibility table controls at 360px zoom 1"
+        },
+        {
+          "id": "5c073e01528666e61326-2b9511f1cb181dc724d3:",
+          "file": "rich-block-tables.spec.ts",
+          "title": "RBT18 accessibility table controls at 360px zoom 2"
+        },
+        {
+          "id": "5c073e01528666e61326-2b4011774447b6322e92:",
+          "file": "rich-block-tables.spec.ts",
+          "title": "RBT18 accessibility table controls at 1280px zoom 0.5"
+        },
+        {
+          "id": "5c073e01528666e61326-5eef24caa9c8cb6f45b4:",
+          "file": "rich-block-tables.spec.ts",
+          "title": "RBT18 accessibility table controls at 1280px zoom 1"
+        },
+        {
+          "id": "5c073e01528666e61326-ca9cff842e7166847845:",
+          "file": "rich-block-tables.spec.ts",
+          "title": "RBT18 accessibility table controls at 1280px zoom 2"
+        },
+        {
+          "id": "5c073e01528666e61326-762e92a45fe9302da2fb:",
+          "file": "rich-block-tables.spec.ts",
+          "title": "RBT15 rejects deeply nested HTML lists and oversized HTML tables before changing the draft"
+        },
+        {
+          "id": "5c073e01528666e61326-21854b5a7e6d001078bb:",
+          "file": "rich-block-tables.spec.ts",
+          "title": "RBT13 RBT14 RBT15 range copy emits rich HTML plus TSV and mismatched paste is atomic"
+        },
+        {
+          "id": "5c073e01528666e61326-100482c8b94354c1b949:",
+          "file": "rich-block-tables.spec.ts",
+          "title": "RBT12 physical AltArrow inside a table moves the graph block with its complete document"
+        },
+        {
+          "id": "5c073e01528666e61326-0365b73b7441e157110d:",
+          "file": "rich-block-tables.spec.ts",
+          "title": "RBT21 consecutive local and shared undos do not resurrect cancelled tables"
+        },
+        {
+          "id": "5c073e01528666e61326-c3c192913cd8abd4951f:",
+          "file": "rich-block-tables.spec.ts",
+          "title": "RBT17 RBT18 explicit one-column width 50 matches in editor and reader"
+        },
+        {
+          "id": "5c073e01528666e61326-07469d1e78d05184a30e:",
+          "file": "rich-block-tables.spec.ts",
+          "title": "RBT17 RBT18 explicit one-column width 180 matches in editor and reader"
+        },
+        {
+          "id": "5c073e01528666e61326-243c2270dbe2792ad073:",
+          "file": "rich-block-tables.spec.ts",
+          "title": "RBT17 RBT18 explicit one-column width 400 matches in editor and reader"
+        },
+        {
+          "id": "5c073e01528666e61326-f77da8ba111753029b09:",
+          "file": "rich-block-tables.spec.ts",
+          "title": "RBT18 accessibility keyboard alone enters the table toolbar and reaches the exit action"
+        },
+        {
+          "id": "5c073e01528666e61326-bad0b96a3b563a2d805d:",
+          "file": "rich-block-tables.spec.ts",
+          "title": "RBT12 Escape clears a selected range before closing the table toolbar"
+        },
+        {
+          "id": "5c073e01528666e61326-09ef891cabadbe193911:",
+          "file": "rich-block-tables.spec.ts",
+          "title": "RBT21 native whole-table deletion undoes locally before acknowledgement"
+        },
+        {
+          "id": "5c073e01528666e61326-7caeba111197093c51a9:",
+          "file": "rich-block-tables.spec.ts",
+          "title": "RBT17 ending the pass during a resize commits the current gesture exactly once"
+        },
+        {
+          "id": "5c073e01528666e61326-acb435bf254788e1e69f:",
+          "file": "rich-block-tables.spec.ts",
+          "title": "RBT17 resizing an explicit column previews visually without changing the authoritative document"
+        },
+        {
+          "id": "5c073e01528666e61326-b0ade8032c2b01b93533:",
+          "file": "rich-block-tables.spec.ts",
+          "title": "RBT03 heading levels one through six format only the active cell paragraph"
+        },
+        {
+          "id": "5c073e01528666e61326-73bb266d9b81ef63a1e6:",
+          "file": "rich-block-tables.spec.ts",
+          "title": "RBT19 RBT21 a late acknowledgement keeps the table and does not resurrect undone typing"
+        },
+        {
+          "id": "5c073e01528666e61326-50f7403f390493dca932:",
+          "file": "rich-block-tables.spec.ts",
+          "title": "RBT10 Enter on an empty list item exits the list inside the same cell"
+        },
+        {
+          "id": "5c073e01528666e61326-a8f712fae80c2fb1c848:",
+          "file": "rich-block-tables.spec.ts",
+          "title": "RBT16 pointer range selection spans cells without changing graph state"
+        },
+        {
+          "id": "5c073e01528666e61326-8774b00c420bcb463cb4:",
+          "file": "rich-block-tables.spec.ts",
+          "title": "RBT13 RBT15 excel style HTML clipboard retains cells and safe header semantics"
+        },
+        {
+          "id": "5c073e01528666e61326-0c0376b97ecfdc457db0:",
+          "file": "rich-block-tables.spec.ts",
+          "title": "RBT13 RBT15 sheets style HTML clipboard retains cells and safe header semantics"
+        },
+        {
+          "id": "5c073e01528666e61326-42848ed5b6b0beddd35b:",
+          "file": "rich-block-tables.spec.ts",
+          "title": "RBT12 clearing a range returns the caret into its existing first paragraph"
+        },
+        {
+          "id": "5c073e01528666e61326-d3bf75c5b535805176b2:",
+          "file": "rich-block-tables.spec.ts",
+          "title": "RBT18 RBT19 browser journal table controls and save use the shared block owner"
+        },
+        {
+          "id": "5c073e01528666e61326-3f6e06c4cf2a5d1983dd:",
+          "file": "rich-block-tables.spec.ts",
+          "title": "RBT18 RBT19 browser event table controls and save use the shared block owner"
+        },
+        {
+          "id": "5c073e01528666e61326-e6465c8e1cd23d58504b:",
+          "file": "rich-block-tables.spec.ts",
+          "title": "RBT21 saved paste isolates preceding unsaved typing"
+        },
+        {
+          "id": "5c073e01528666e61326-a76d7e4a5108560d0949:",
+          "file": "rich-block-tables.spec.ts",
+          "title": "RBT21 saved tab isolates preceding unsaved typing"
+        },
+        {
+          "id": "5c073e01528666e61326-b8179e8e371fd58e6e5a:",
+          "file": "rich-block-tables.spec.ts",
+          "title": "RBT21 saved native-delete isolates preceding unsaved typing"
+        },
+        {
+          "id": "5c073e01528666e61326-bb3a19cdd4168f7b1c7a:",
+          "file": "rich-block-tables.spec.ts",
+          "title": "RBT21 saved cut isolates preceding unsaved typing"
+        },
+        {
+          "id": "5c073e01528666e61326-bfc8ef6b1a7b2d3f47fc:",
+          "file": "rich-block-tables.spec.ts",
+          "title": "RBT21 saved clear isolates preceding unsaved typing"
+        },
+        {
+          "id": "5c073e01528666e61326-e2d09f900db2512204a8:",
+          "file": "rich-block-tables.spec.ts",
+          "title": "RBT21 saved article isolates preceding unsaved typing"
+        },
+        {
+          "id": "5c073e01528666e61326-14e3ce08dca28ed59a7b:",
+          "file": "rich-block-tables.spec.ts",
+          "title": "RBT21 saved explicit-tsv isolates preceding unsaved typing"
+        },
+        {
+          "id": "5c073e01528666e61326-751dfd0b1e1495c9ee41:",
+          "file": "rich-block-tables.spec.ts",
+          "title": "RBT21 saved literal isolates preceding unsaved typing"
+        },
+        {
+          "id": "5c073e01528666e61326-885e5fc91b614fe0a5c1:",
+          "file": "rich-block-tables.spec.ts",
+          "title": "RBT11 RBT21 final-cell Tab in an untouched table saves one row append"
+        },
+        {
+          "id": "5c073e01528666e61326-80a592cc93dae15e5b69:",
+          "file": "rich-block-tables.spec.ts",
+          "title": "RBT15 RBT21 rejected table paste creates no predecessor or extra saved history"
+        },
+        {
+          "id": "5c073e01528666e61326-4ed6a2687836c8b8b950:",
+          "file": "rich-block-tables.spec.ts",
+          "title": "RBT11 RBT19 RBT21 before table exit creates safe text beside a legacy atom and supports local and saved Undo"
+        },
+        {
+          "id": "5c073e01528666e61326-447ef9e92445eafded02:",
+          "file": "rich-block-tables.spec.ts",
+          "title": "RBT11 RBT19 RBT21 after table exit creates safe text beside a legacy atom and supports local and saved Undo"
+        },
+        {
+          "id": "5c073e01528666e61326-ff4ded936dcdc6df03e5:",
+          "file": "rich-block-tables.spec.ts",
+          "title": "RBT04 RBT08 native editing preserves ragged legacy geometry while neighboring content remains editable"
+        },
+        {
+          "id": "5c073e01528666e61326-f5c118c5479eec567f7e:",
+          "file": "rich-block-tables.spec.ts",
+          "title": "RBT04 RBT08 native editing preserves overlong-rowspan legacy geometry while neighboring content remains editable"
+        },
+        {
+          "id": "5c073e01528666e61326-cdfaad4cc1b6bb28d338:",
+          "file": "rich-block-tables.spec.ts",
+          "title": "RBT04 RBT08 native editing preserves collision legacy geometry while neighboring content remains editable"
+        },
+        {
+          "id": "5c073e01528666e61326-242d0c4159a9ed994ca9:",
+          "file": "rich-block-tables.spec.ts",
+          "title": "RBT04 RBT08 native editing preserves colwidth-mismatch legacy geometry while neighboring content remains editable"
+        },
+        {
+          "id": "5c073e01528666e61326-bcfe354eab0cc1e1f132:",
+          "file": "rich-block-tables.spec.ts",
+          "title": "RBT04 RBT08 native editing preserves valid-merged legacy geometry while neighboring content remains editable"
+        },
+        {
+          "id": "5c073e01528666e61326-1d217bae863aaa50b577:",
+          "file": "rich-block-tables.spec.ts",
+          "title": "RBT04 RBT26 heading-first legacy list survives actual profile paste and a neighboring cell edit"
+        }
+      ]
+    },
+    "desktop": {
+      "passed": 9,
+      "identities": [
+        {
+          "id": "4a2de7a146d311f1879f-9f87fbb75029b20229e9:",
+          "file": "rich-block-table-views.spec.ts",
+          "title": "RTS216 RTS207 RTS208 isolated desktop page view restart sort Undo and stale draft"
+        },
+        {
+          "id": "4a2de7a146d311f1879f-1e75748c23a0249654f8:",
+          "file": "rich-block-table-views.spec.ts",
+          "title": "RTS216 RTS207 RTS208 isolated desktop journal view restart sort Undo and stale draft"
+        },
+        {
+          "id": "4a2de7a146d311f1879f-d4c365034cb180f8d7cd:",
+          "file": "rich-block-table-views.spec.ts",
+          "title": "RTS216 RTS207 RTS208 isolated desktop event view restart sort Undo and stale draft"
+        },
+        {
+          "id": "5c073e01528666e61326-93c8c56a8bf14971ddce:",
+          "file": "rich-block-tables.spec.ts",
+          "title": "RBT18 RBT19 RBT20 RBT23 desktop page pending close restart empty table and stale recovery"
+        },
+        {
+          "id": "5c073e01528666e61326-4bd718e704392d312ac8:",
+          "file": "rich-block-tables.spec.ts",
+          "title": "RBT18 RBT19 RBT20 RBT23 desktop journal pending close restart empty table and stale recovery"
+        },
+        {
+          "id": "5c073e01528666e61326-c8d0357ad9d9d83a9bb0:",
+          "file": "rich-block-tables.spec.ts",
+          "title": "RBT18 RBT19 RBT20 RBT23 desktop event pending close restart empty table and stale recovery"
+        },
+        {
+          "id": "016f050f6229a3dae1d9-e7f766302c23d9cce92e:",
+          "file": "rich-table-view-overlay.spec.ts",
+          "title": "TVP15 isolated desktop page retains personal view and empty table but discards the open overlay and draft"
+        },
+        {
+          "id": "016f050f6229a3dae1d9-ee238b3d5afca631dfbb:",
+          "file": "rich-table-view-overlay.spec.ts",
+          "title": "TVP15 isolated desktop journal retains personal view and empty table but discards the open overlay and draft"
+        },
+        {
+          "id": "016f050f6229a3dae1d9-499ff57a7fcd41216fd0:",
+          "file": "rich-table-view-overlay.spec.ts",
+          "title": "TVP15 isolated desktop event retains personal view and empty table but discards the open overlay and draft"
+        }
+      ]
+    }
+  },
+  "retainedEditor": {
+    "path": "openspec/changes/relocate-rich-table-view-controls/evidence/editor-batches-r1/acceptance.json",
+    "tests": 108,
+    "batches": 6,
+    "sha256": "bbbf409b78c35f5f9da75e77dc3a74a54a1507fd3773926778710b48ecebea91",
+    "limitation": "Exact sequential fresh-process union; uninterrupted full-corpus runtime stability and exhausted OS resource root cause are not established."
+  },
+  "performance": [
+    {
+      "path": "openspec/changes/relocate-rich-table-view-controls/evidence/acceptance-r8/performance-sort-artifacts/rich-block-table-views-per-7d92f-click-to-local-paint-budget/sort-raw.json",
+      "sha256": "427074a28e20ddf5b795ac91bb4f6838724c5cc9a340d66ca0df76766fc63df3",
+      "metrics": {
+        "host": "win32",
+        "node": "v24.18.0",
+        "browserName": "chromium",
+        "browserVersion": "157.0.4341.60",
+        "seed": 20261113,
+        "fixture": {
+          "rows": 100,
+          "columns": 50,
+          "words": 10,
+          "listPercent": 10,
+          "sha256": "2bd7b45ebfb0940ba62b6451754a09e0c3d6cfec7134fe9c0dbcb9b958058ce5"
+        },
+        "warmup": 20,
+        "samples": 100,
+        "allClickToLocalPaintMs": [
+          578.6999999880791,
+          317.39999997615814,
+          170.29999995231628,
+          157.5,
+          151,
+          171.10000002384186,
+          155.0999999642372,
+          161.5999999642372,
+          147.60000002384186,
+          144.5,
+          148.80000001192093,
+          164.39999997615814,
+          161.5,
+          163.39999997615814,
+          141.30000001192093,
+          157.30000001192093,
+          166,
+          160.19999998807907,
+          158.69999998807907,
+          140.69999998807907,
+          168.20000004768372,
+          166,
+          149.30000001192093,
+          156.89999997615814,
+          159.0999999642372,
+          156.5999999642372,
+          145.89999997615814,
+          154.5999999642372,
+          149.19999998807907,
+          147.69999998807907,
+          149.60000002384186,
+          163.80000001192093,
+          138.5,
+          159.29999995231628,
+          220.30000001192093,
+          155.19999998807907,
+          173.0999999642372,
+          180.10000002384186,
+          156,
+          209,
+          198.10000002384186,
+          175.30000001192093,
+          196.80000001192093,
+          180.19999998807907,
+          193.89999997615814,
+          202.80000001192093,
+          172.0999999642372,
+          189.5999999642372,
+          168.5,
+          222.0999999642372,
+          203.4000000357628,
+          207,
+          190.9000000357628,
+          218.69999998807907,
+          173.69999998807907,
+          299.5999999642372,
+          166.39999997615814,
+          177.4000000357628,
+          173.19999998807907,
+          169.5999999642372,
+          180.39999997615814,
+          187.10000002384186,
+          240.5,
+          156.5,
+          171.70000004768372,
+          182,
+          168.69999998807907,
+          176.60000002384186,
+          155.30000001192093,
+          183.5,
+          182.30000001192093,
+          150.70000004768372,
+          143.30000001192093,
+          161.5,
+          148.19999998807907,
+          149.79999995231628,
+          158.69999998807907,
+          150.69999998807907,
+          158.89999997615814,
+          184.30000001192093,
+          165.5,
+          143.39999997615814,
+          147.0999999642372,
+          179.69999998807907,
+          146.19999998807907,
+          146.30000001192093,
+          141.80000001192093,
+          160.19999998807907,
+          152.0999999642372,
+          137.80000001192093,
+          175,
+          192.19999998807907,
+          152.5,
+          148.4000000357628,
+          134.80000001192093,
+          153.19999998807907,
+          156.69999998807907,
+          142.89999997615814,
+          150.80000001192093,
+          149.9000000357628,
+          152,
+          149.20000004768372,
+          158.30000001192093,
+          153.0999999642372,
+          141.10000002384186,
+          144.39999997615814,
+          150.9000000357628,
+          169.60000002384186,
+          155.39999997615814,
+          157.89999997615814,
+          175.5,
+          148.60000002384186,
+          164.89999997615814,
+          155.19999998807907,
+          159.70000004768372,
+          158.39999997615814,
+          175.80000001192093,
+          158.5999999642372,
+          146.69999998807907,
+          161.89999997615814
+        ],
+        "acknowledgementAfterPaintMs": [
+          2777,
+          2001,
+          2013,
+          1997,
+          1999,
+          1977,
+          1983,
+          1996,
+          2014,
+          2519,
+          1989,
+          1980,
+          1989,
+          1980,
+          1987,
+          1995,
+          2010,
+          1989,
+          1989,
+          1981,
+          1999,
+          1991,
+          1995,
+          2012,
+          1999,
+          2088,
+          2103,
+          2085,
+          1992,
+          1993,
+          2080,
+          3060,
+          3039,
+          3135,
+          2660,
+          3044,
+          3763,
+          3084,
+          3185,
+          4185,
+          3756,
+          3724,
+          2078,
+          2108,
+          2621,
+          2749,
+          2183,
+          2153,
+          2783,
+          2240,
+          2276,
+          2246,
+          2621,
+          2194,
+          2094,
+          2591,
+          2149,
+          2130,
+          2096,
+          2075,
+          2200,
+          2217,
+          2777,
+          2140,
+          2095,
+          2145,
+          2137,
+          2152,
+          2569,
+          2575,
+          2032,
+          2007,
+          1994,
+          1982,
+          2029,
+          2020,
+          1989,
+          2000,
+          2009,
+          2012,
+          1993,
+          2061,
+          2011,
+          2050,
+          1985,
+          2045,
+          1994,
+          2009,
+          2004,
+          1998,
+          1999,
+          2006,
+          2002,
+          2050,
+          2172,
+          1988,
+          2053,
+          1994,
+          1981,
+          2001,
+          2031,
+          1986,
+          2079,
+          2023,
+          1978,
+          1986,
+          1993,
+          2101,
+          2020,
+          2032,
+          2059,
+          2002,
+          1992,
+          2005,
+          2136,
+          3180,
+          2523,
+          2549,
+          2626,
+          2524
+        ],
+        "max": 299.5999999642372,
+        "budget": 300
+      }
+    },
+    {
+      "path": "openspec/changes/relocate-rich-table-view-controls/evidence/acceptance-r8/performance-tables-artifacts/rich-block-tables-performa-0b9b0-put-and-20x10-paste-budgets/performance-raw.json",
+      "sha256": "0d78aedf3e442be5ec2529405c9d7dcbf32e64c3175df9780ab950a380187ca1",
+      "metrics": {
+        "host": "win32",
+        "node": "v24.18.0",
+        "browserName": "chromium",
+        "input": "native-keydown",
+        "seed": 20261112,
+        "fixture": {
+          "rows": 100,
+          "columns": 20,
+          "words": 20,
+          "listPercent": 10
+        },
+        "warmup": 20,
+        "inputs": 100,
+        "mountMs": 829,
+        "keyToNextPaintMs": [
+          42.69999998807907,
+          44.69999998807907,
+          49.10000002384186,
+          44.80000001192093,
+          47.39999997615814,
+          50.69999998807907,
+          51.40000003576279,
+          49,
+          46.90000003576279,
+          46.5,
+          46,
+          45.200000047683716,
+          43.299999952316284,
+          84,
+          43.5,
+          45.90000003576279,
+          44.60000002384186,
+          45.5,
+          45.80000001192093,
+          46.299999952316284,
+          45.60000002384186,
+          46.09999996423721,
+          46,
+          41.30000001192093,
+          45.10000002384186,
+          48,
+          48.60000002384186,
+          41.299999952316284,
+          43.90000003576279,
+          43.09999996423721,
+          40.89999997615814,
+          42.80000001192093,
+          43.39999997615814,
+          41.10000002384186,
+          44.5,
+          42.700000047683716,
+          44,
+          44,
+          41.39999997615814,
+          44.19999998807907,
+          45.80000001192093,
+          44.700000047683716,
+          39.60000002384186,
+          49.799999952316284,
+          44.60000002384186,
+          43.30000001192093,
+          63.69999998807907,
+          47.60000002384186,
+          45.799999952316284,
+          40.10000002384186,
+          39,
+          38.90000003576279,
+          40.40000003576279,
+          40.80000001192093,
+          39.40000003576279,
+          38.799999952316284,
+          83.30000001192093,
+          44.19999998807907,
+          39.30000001192093,
+          45.09999996423721,
+          45.59999996423721,
+          40.89999997615814,
+          42.89999997615814,
+          44.5,
+          38.80000001192093,
+          43.60000002384186,
+          42.700000047683716,
+          46.89999997615814,
+          45,
+          38.59999996423721,
+          39.5,
+          39.60000002384186,
+          41,
+          39.799999952316284,
+          41.5,
+          43.59999996423721,
+          43,
+          42.69999998807907,
+          41.200000047683716,
+          42.10000002384186,
+          43.60000002384186,
+          44.39999997615814,
+          50,
+          43.69999998807907,
+          42.5,
+          41.10000002384186,
+          42.40000003576279,
+          42.80000001192093,
+          38.40000003576279,
+          52.10000002384186,
+          44.10000002384186,
+          44.19999998807907,
+          42,
+          41.60000002384186,
+          42.5,
+          42.19999998807907,
+          41.69999998807907,
+          42.09999996423721,
+          41.19999998807907,
+          53.30000001192093
+        ],
+        "p95": 51.40000003576279,
+        "pasteMs": 310.30000001192093,
+        "budgets": {
+          "mount": 1500,
+          "p95": 100,
+          "paste": 1000
+        }
+      }
+    },
+    {
+      "path": "openspec/changes/relocate-rich-table-view-controls/evidence/acceptance-r8/performance-view-artifacts/rich-block-table-views-per-474b5-s-and-pinned-scroll-budgets/view-scroll-raw.json",
+      "sha256": "c0a2b22f2051bebfc01fe5e810eb978e57a96e5f1a1bf14e5c3253dcba6fca72",
+      "metrics": {
+        "host": "win32",
+        "node": "v24.18.0",
+        "browserName": "chromium",
+        "browserVersion": "157.0.4341.60",
+        "seed": 20261113,
+        "fixture": {
+          "rows": 100,
+          "columns": 20,
+          "words": 20,
+          "listPercent": 10,
+          "sha256": "7bbd7807080097705151aeb4871190c14fde6504dbfc0beb8baef717771f6f90"
+        },
+        "warmup": 20,
+        "samples": 100,
+        "actions": [
+          "Применить фильтры",
+          "Очистить фильтры",
+          "Скрыть выбранный столбец",
+          "Показать всё",
+          "Закрепить шапку сверху",
+          "Закрепить шапку слева"
+        ],
+        "allViewMs": [
+          102.09999996423721,
+          97.29999995231628,
+          36,
+          35.39999997615814,
+          20,
+          19.399999976158142,
+          18.69999998807907,
+          68.5,
+          36,
+          28.69999998807907,
+          15.5,
+          28.30000001192093,
+          17.5,
+          65.80000001192093,
+          39.299999952316284,
+          33.60000002384186,
+          17.399999976158142,
+          18.100000023841858,
+          16.30000001192093,
+          60.80000001192093,
+          32.59999996423721,
+          37.80000001192093,
+          15.699999988079071,
+          31.5,
+          17.200000047683716,
+          68.09999996423721,
+          39.90000003576279,
+          39,
+          27.099999964237213,
+          20.100000023841858,
+          22.100000023841858,
+          65.69999998807907,
+          37.40000003576279,
+          33.59999996423721,
+          16.69999998807907,
+          35.09999996423721,
+          17.69999998807907,
+          78.5,
+          35.80000001192093,
+          34.90000003576279,
+          16.899999976158142,
+          18,
+          15.900000035762787,
+          64.39999997615814,
+          32.200000047683716,
+          27.80000001192093,
+          16.100000023841858,
+          29,
+          15.800000011920929,
+          69.19999998807907,
+          35.299999952316284,
+          34.30000001192093,
+          18.400000035762787,
+          18.900000035762787,
+          15.900000035762787,
+          76.59999996423721,
+          38.799999952316284,
+          36.69999998807907,
+          16,
+          39.90000003576279,
+          22.5,
+          79.89999997615814,
+          42.89999997615814,
+          34.39999997615814,
+          20.400000035762787,
+          19,
+          17.80000001192093,
+          69.10000002384186,
+          30.30000001192093,
+          29.600000023841858,
+          16.19999998807907,
+          30.600000023841858,
+          16.30000001192093,
+          69.30000001192093,
+          34.19999998807907,
+          33.80000001192093,
+          17.099999964237213,
+          17.600000023841858,
+          16.19999998807907,
+          66.5,
+          29.599999964237213,
+          27.399999976158142,
+          15.600000023841858,
+          30.099999964237213,
+          16.5,
+          66.30000001192093,
+          31.899999976158142,
+          33.69999998807907,
+          17.100000023841858,
+          19.30000001192093,
+          16.899999976158142,
+          63,
+          30.19999998807907,
+          26.30000001192093,
+          14.100000023841858,
+          36.799999952316284,
+          15.600000023841858,
+          71.5,
+          34.40000003576279,
+          35.69999998807907,
+          17.100000023841858,
+          17.69999998807907,
+          16.299999952316284,
+          57.40000003576279,
+          28.599999964237213,
+          26.80000001192093,
+          15.5,
+          29.69999998807907,
+          16.100000023841858,
+          65.5,
+          45.80000001192093,
+          41.799999952316284,
+          19.400000035762787,
+          19.19999998807907,
+          17.80000001192093,
+          69.5,
+          34.60000002384186,
+          39.5,
+          15.699999988079071,
+          33.10000002384186
+        ],
+        "viewP95": 69.30000001192093,
+        "allScrollFrameMs": [
+          8.199999988079071,
+          16.400000035762787,
+          16.69999998807907,
+          16.5,
+          16.899999976158142,
+          16.5,
+          16.5,
+          16.69999998807907,
+          16.600000023841858,
+          17.100000023841858,
+          16.19999998807907,
+          16.80000001192093,
+          16.69999998807907,
+          16.5,
+          16.599999964237213,
+          16.80000001192093,
+          16.80000001192093,
+          16.5,
+          16.600000023841858,
+          16.799999952316284,
+          16.700000047683716,
+          16.599999964237213,
+          16.600000023841858,
+          16.80000001192093,
+          16.599999964237213,
+          16.600000023841858,
+          16.899999976158142,
+          16.600000023841858,
+          16.599999964237213,
+          16.600000023841858,
+          16.69999998807907,
+          16.600000023841858,
+          16.599999964237213,
+          16.80000001192093,
+          16.80000001192093,
+          16.600000023841858,
+          16.599999964237213,
+          16.600000023841858,
+          16.5,
+          16.80000001192093,
+          16.69999998807907,
+          16.69999998807907,
+          16.5,
+          16.899999976158142,
+          16.5,
+          16.600000023841858,
+          16.69999998807907,
+          16.600000023841858,
+          16.80000001192093,
+          16.599999964237213,
+          16.80000001192093,
+          16.80000001192093,
+          16.599999964237213,
+          16.600000023841858,
+          16.80000001192093,
+          16.69999998807907,
+          16.600000023841858,
+          16.899999976158142,
+          16.69999998807907,
+          16.30000001192093,
+          16.899999976158142,
+          16.5,
+          16.600000023841858,
+          16.80000001192093,
+          16.899999976158142,
+          16.30000001192093,
+          16.5,
+          16.69999998807907,
+          16.600000023841858,
+          16.899999976158142,
+          16.600000023841858,
+          16.69999998807907,
+          16.5,
+          16.69999998807907,
+          16.600000023841858,
+          16.69999998807907,
+          16.600000023841858,
+          16.799999952316284,
+          16.600000023841858,
+          16.69999998807907,
+          16.600000023841858,
+          16.80000001192093,
+          16.599999964237213,
+          16.69999998807907,
+          16.700000047683716,
+          16.5,
+          16.799999952316284,
+          16.700000047683716,
+          17.099999964237213,
+          16.100000023841858,
+          16.599999964237213,
+          17,
+          16.400000035762787,
+          16.69999998807907,
+          16.899999976158142,
+          16.80000001192093,
+          16.30000001192093,
+          16.80000001192093,
+          16.69999998807907,
+          16.600000023841858,
+          16.799999952316284,
+          16.5,
+          16.5,
+          16.80000001192093,
+          16.5,
+          16.600000023841858,
+          16.80000001192093,
+          16.799999952316284,
+          16.5,
+          17,
+          16.600000023841858,
+          16.600000023841858,
+          16.69999998807907,
+          16.5,
+          16.899999976158142,
+          16.69999998807907,
+          16.900000035762787,
+          16.5,
+          16.399999976158142,
+          16.80000001192093
+        ],
+        "allHeaderDriftCssPx": [
+          0,
+          0.5,
+          0.5,
+          0.5,
+          0.5,
+          0.5,
+          0.5,
+          0.5,
+          0.5,
+          0.5,
+          0.5,
+          0.5,
+          0.5,
+          0.5,
+          0.5,
+          0.5,
+          0.5,
+          0.5,
+          0.5,
+          0.5,
+          0.5,
+          0.5,
+          0.5,
+          0.5,
+          0.5,
+          0.5,
+          0.5,
+          0.5,
+          0.5,
+          0.5,
+          0.5,
+          0.5,
+          0.5,
+          0.5,
+          0.5,
+          0.5,
+          0.5,
+          0.5,
+          0.5,
+          0.5,
+          0,
+          0.5,
+          0.5,
+          0.5,
+          0.5,
+          0.5,
+          0.5,
+          0.5,
+          0.5,
+          0.5,
+          0.5,
+          0.5,
+          0.5,
+          0.5,
+          0.5,
+          0.5,
+          0.5,
+          0.5,
+          0.5,
+          0.5,
+          0.5,
+          0.5,
+          0.5,
+          0.5,
+          0.5,
+          0.5,
+          0.5,
+          0.5,
+          0.5,
+          0.5,
+          0.5,
+          0.5,
+          0.5,
+          0.5,
+          0.5,
+          0.5,
+          0.5,
+          0.5,
+          0.5,
+          0.5,
+          0,
+          0.5,
+          0.5,
+          0.5,
+          0.5,
+          0.5,
+          0.5,
+          0.5,
+          0.5,
+          0.5,
+          0.5,
+          0.5,
+          0.5,
+          0.5,
+          0.5,
+          0.5,
+          0.5,
+          0.5,
+          0.5,
+          0.5,
+          0.5,
+          0.5,
+          0.5,
+          0.5,
+          0.5,
+          0.5,
+          0.5,
+          0.5,
+          0.5,
+          0.5,
+          0.5,
+          0.5,
+          0.5,
+          0.5,
+          0.5,
+          0.5,
+          0.5,
+          0.5,
+          0.5,
+          0.5
+        ],
+        "scrollP95": 16.899999976158142,
+        "maxHeaderDrift": 0.5,
+        "budgets": {
+          "viewP95": 150,
+          "scrollP95": 50,
+          "headerDrift": 2
+        }
+      }
+    }
+  ],
+  "bdd": [
+    {
+      "tag": "table-view-overlay",
+      "path": "openspec/changes/relocate-rich-table-view-controls/evidence/acceptance-r8/bdd-table-view-overlay.json",
+      "sha256": "efce2ac5a7bb58f9c2e5abe40ce4f0859419e0944ab54811b6ae20a749e116b1",
+      "scenarios": [
+        "TVP01 Reveal without changing the editor",
+        "TVP02 Reach controls without a mouse",
+        "TVP03 Open above a table without reflow",
+        "TVP04 Stick then leave with the table",
+        "TVP05 Respect nested and horizontal viewports",
+        "TVP06 Use side space for a short table",
+        "TVP07 Use free vertical space on a narrow pane",
+        "TVP08 Enter a separate settings mode when space is insufficient",
+        "TVP09 Retain hover and explicit table ownership",
+        "TVP10 Close and reopen without applying draft filters",
+        "TVP11 Handle focus clipping and target removal",
+        "TVP12 Retain composition and action errors",
+        "TVP13 Recover an entirely omitted table",
+        "TVP14 Preserve pins and saved operations through the new controls",
+        "TVP15 Preserve unsupported content and lifecycle"
+      ]
+    },
+    {
+      "tag": "rich-tables-stage-1",
+      "path": "openspec/changes/relocate-rich-table-view-controls/evidence/acceptance-r8/bdd-rich-tables-stage-1.json",
+      "sha256": "374bad03bf357c1b43c044a4079fc7c27cdb9955e2e0f4b6af24cec66503a3d8",
+      "scenarios": [
+        "RBT01 Insert at the live styled caret",
+        "RBT02 Reject an unsupported insertion target",
+        "RBT03 Edit formatted list content in a cell",
+        "RBT04 Preserve legacy content",
+        "RBT05 Change orientation without data loss",
+        "RBT06 Move a whole data row or column",
+        "RBT07 Delete the final dimension explicitly",
+        "RBT08 Protect legacy merged cells",
+        "RBT09 Navigate from a list through the table",
+        "RBT10 Edit list lines and commit",
+        "RBT11 Reach table boundaries without a trap",
+        "RBT12 Retain composition and outer keyboard contracts",
+        "RBT13 Paste and copy a spreadsheet rectangle",
+        "RBT14 Paste into an existing table",
+        "RBT15 Reject unsafe or incompatible paste atomically",
+        "RBT16 Clear a range without deleting the table",
+        "RBT28 Keep explicit plain-text paste literal outside a table",
+        "RBT29 Keep explicit plain-text paste literal inside a table",
+        "RBT17 Resize and cancel",
+        "RBT18 Read edit and navigate a narrow table surface",
+        "RBT19 Save once and reopen",
+        "RBT20 Reject stale table input without losing it",
+        "RBT21 Undo structure independently of preceding typing",
+        "RBT22 Retain semantic reference meaning",
+        "Typed and erased block is removed on commit",
+        "Emptying a block with children keeps the block",
+        "Leaving the block by activating another one also settles it",
+        "Untouched blocks are not swept",
+        "Autosave inside an open editing pass does not remove the block",
+        "Content that cannot be projected is not treated as empty",
+        "A malformed settle is reported like any rejected save",
+        "Removed block returns on undo",
+        "RBT23 Keep an empty table after leaving and restarting",
+        "RBT24 Restore empty-leaf behavior after explicit table removal",
+        "Escape removes an empty childless block",
+        "Escape keeps an emptied block that still has children",
+        "Escape with the open menu closes only the menu",
+        "Escape leaves a non-empty block intact",
+        "RBT25 Round-trip a simple table",
+        "RBT26 Round-trip a rich matrix",
+        "RBT27 Retain an empty table and report unsupported semantics",
+        "RBT30 Round-trip a resized simple table",
+        "RBT31 Retain lists through the existing public document export"
+      ]
+    },
+    {
+      "tag": "rich-tables-stage-2",
+      "path": "openspec/changes/relocate-rich-table-view-controls/evidence/acceptance-r8/bdd-rich-tables-stage-2.json",
+      "sha256": "9c171e6011c3c3e396455f763a597fff314c8991fc25ced6dd61956e8114687b",
+      "scenarios": [
+        "RTS201 Stable whole-row sort",
+        "RTS202 Include hidden records without dropping them",
+        "RTS203 Repeat an already satisfied sort",
+        "RTS204 Compare rich and empty cells",
+        "RTS205 Reject ambiguous typed sorting",
+        "RTS206 Validate filter operands",
+        "RTS207 Undo before and after acknowledgement",
+        "RTS208 Reject stale sorting",
+        "RTS209 Keep graph and reference identity",
+        "RTS210 Combine text numeric and date predicates",
+        "RTS211 Recover from zero results",
+        "RTS212 Reject excessive filter input",
+        "RTS213 Hide and restore independently",
+        "RTS214 Protect headers and last visible column",
+        "RTS215 Recover every omitted item",
+        "RTS216 Restore only the matching personal view",
+        "RTS217 Remap known local changes",
+        "RTS218 Fail open on foreign replacement",
+        "RTS219 Survive broken preference storage",
+        "RTS220 Retain an edited nonmatching row",
+        "RTS221 Reject a range crossing hidden cells",
+        "RTS222 Reveal before destructive structure",
+        "RTS223 Hide the focused cell accessibly",
+        "RTS224 Pin each axis and the matrix corner",
+        "RTS225 Explain absent headers",
+        "RTS226 Resize zoom and focus under pins",
+        "RTS227 Retain unsupported legacy tables",
+        "RTS228 Keep empty-table settlement and local view semantics",
+        "RTS229 Reach controls without a pointer",
+        "RTS230 Export complete data from a restricted view",
+        "RTS231 Explicitly copy the visible rectangle",
+        "RTS232 Reject empty or unsupported visible export",
+        "RTS233 Navigate visible cells without appending hidden data"
+      ]
+    }
+  ],
+  "parity": {
+    "passed": 49,
+    "failed": 0,
+    "report": "openspec/changes/relocate-rich-table-view-controls/evidence/acceptance-r8/parity.json",
+    "sha256": "209680dbec06f51273e15365f9dd6c9c2afb344cba5faad3b7a1247d0acd8ac6"
+  },
+  "scenarioMapping": [
+    {
+      "id": "TVP01",
+      "nativeE2E": [
+        {
+          "id": "016f050f6229a3dae1d9-74fa4d26ba588763b627:",
+          "file": "rich-table-view-overlay.spec.ts",
+          "title": "TVP01 reveal at the selected table without hover mutation"
+        },
+        {
+          "id": "016f050f6229a3dae1d9-440bbde8484e2baa45b7:",
+          "file": "rich-table-view-overlay.spec.ts",
+          "title": "TVP01 keyboard selection alone reveals and hides the table trigger before first opening"
+        }
+      ],
+      "bdd": [
+        "TVP01 Reveal without changing the editor"
+      ]
+    },
+    {
+      "id": "TVP02",
+      "nativeE2E": [
+        {
+          "id": "016f050f6229a3dae1d9-45b6e5fbf630c4af1fb4:",
+          "file": "rich-table-view-overlay.spec.ts",
+          "title": "TVP02 keyboard invocation preserves table navigation"
+        },
+        {
+          "id": "016f050f6229a3dae1d9-d326f1012c87a018c99f:",
+          "file": "rich-table-view-overlay.spec.ts",
+          "title": "TVP02 named toolbar action opens the current table view"
+        },
+        {
+          "id": "016f050f6229a3dae1d9-103c45a2324ee50c97d3:",
+          "file": "rich-table-view-overlay.spec.ts",
+          "title": "TVP02 keyboard focus keeps the trigger visible after the hover grace expires"
+        },
+        {
+          "id": "016f050f6229a3dae1d9-a3d10687befce9626753:",
+          "file": "rich-table-view-overlay.spec.ts",
+          "title": "TVP02 touch trigger remains available without hover and has a44px target"
+        }
+      ],
+      "bdd": [
+        "TVP02 Reach controls without a mouse"
+      ]
+    },
+    {
+      "id": "TVP03",
+      "nativeE2E": [
+        {
+          "id": "016f050f6229a3dae1d9-2bc19be8530667a173c0:",
+          "file": "rich-table-view-overlay.spec.ts",
+          "title": "TVP03 opening leaves document rectangles unchanged"
+        },
+        {
+          "id": "016f050f6229a3dae1d9-ba1fb1733b49e11fdc91:",
+          "file": "rich-table-view-overlay.spec.ts",
+          "title": "TVP03 TVP05 TVP06 TVP10 matrix page reader 360 zoom0.5"
+        },
+        {
+          "id": "016f050f6229a3dae1d9-62aba34d913a67a47b66:",
+          "file": "rich-table-view-overlay.spec.ts",
+          "title": "TVP03 TVP05 TVP06 TVP10 matrix page reader 360 zoom1"
+        },
+        {
+          "id": "016f050f6229a3dae1d9-13b685dda98dd77e48bb:",
+          "file": "rich-table-view-overlay.spec.ts",
+          "title": "TVP03 TVP05 TVP06 TVP10 matrix page reader 360 zoom2"
+        },
+        {
+          "id": "016f050f6229a3dae1d9-21a7e7f75a28956f85b0:",
+          "file": "rich-table-view-overlay.spec.ts",
+          "title": "TVP03 TVP05 TVP06 TVP10 matrix page reader 1280 zoom0.5"
+        },
+        {
+          "id": "016f050f6229a3dae1d9-b3ad70bfb4cd745921ea:",
+          "file": "rich-table-view-overlay.spec.ts",
+          "title": "TVP03 TVP05 TVP06 TVP10 matrix page reader 1280 zoom1"
+        },
+        {
+          "id": "016f050f6229a3dae1d9-59de6942534c803aae13:",
+          "file": "rich-table-view-overlay.spec.ts",
+          "title": "TVP03 TVP05 TVP06 TVP10 matrix page reader 1280 zoom2"
+        },
+        {
+          "id": "016f050f6229a3dae1d9-bd1fd569388917d4fbbe:",
+          "file": "rich-table-view-overlay.spec.ts",
+          "title": "TVP03 TVP05 TVP06 TVP10 matrix page editor 360 zoom0.5"
+        },
+        {
+          "id": "016f050f6229a3dae1d9-e568aa45189312be7558:",
+          "file": "rich-table-view-overlay.spec.ts",
+          "title": "TVP03 TVP05 TVP06 TVP10 matrix page editor 360 zoom1"
+        },
+        {
+          "id": "016f050f6229a3dae1d9-55fa569c727411765013:",
+          "file": "rich-table-view-overlay.spec.ts",
+          "title": "TVP03 TVP05 TVP06 TVP10 matrix page editor 360 zoom2"
+        },
+        {
+          "id": "016f050f6229a3dae1d9-8879c4816acf9b6f14e5:",
+          "file": "rich-table-view-overlay.spec.ts",
+          "title": "TVP03 TVP05 TVP06 TVP10 matrix page editor 1280 zoom0.5"
+        },
+        {
+          "id": "016f050f6229a3dae1d9-afcbedeab194a76bfb53:",
+          "file": "rich-table-view-overlay.spec.ts",
+          "title": "TVP03 TVP05 TVP06 TVP10 matrix page editor 1280 zoom1"
+        },
+        {
+          "id": "016f050f6229a3dae1d9-7751dfa2dd33c4b17762:",
+          "file": "rich-table-view-overlay.spec.ts",
+          "title": "TVP03 TVP05 TVP06 TVP10 matrix page editor 1280 zoom2"
+        },
+        {
+          "id": "016f050f6229a3dae1d9-ded611206d8e64084473:",
+          "file": "rich-table-view-overlay.spec.ts",
+          "title": "TVP03 TVP05 TVP06 TVP10 matrix journal reader 360 zoom0.5"
+        },
+        {
+          "id": "016f050f6229a3dae1d9-9be83697bd38a6fc9df5:",
+          "file": "rich-table-view-overlay.spec.ts",
+          "title": "TVP03 TVP05 TVP06 TVP10 matrix journal reader 360 zoom1"
+        },
+        {
+          "id": "016f050f6229a3dae1d9-7a75226367d999cd39dc:",
+          "file": "rich-table-view-overlay.spec.ts",
+          "title": "TVP03 TVP05 TVP06 TVP10 matrix journal reader 360 zoom2"
+        },
+        {
+          "id": "016f050f6229a3dae1d9-f7fc56f2edac1b2f52af:",
+          "file": "rich-table-view-overlay.spec.ts",
+          "title": "TVP03 TVP05 TVP06 TVP10 matrix journal reader 1280 zoom0.5"
+        },
+        {
+          "id": "016f050f6229a3dae1d9-5a3012593a57921a8487:",
+          "file": "rich-table-view-overlay.spec.ts",
+          "title": "TVP03 TVP05 TVP06 TVP10 matrix journal reader 1280 zoom1"
+        },
+        {
+          "id": "016f050f6229a3dae1d9-7a172f41ed83dead2e03:",
+          "file": "rich-table-view-overlay.spec.ts",
+          "title": "TVP03 TVP05 TVP06 TVP10 matrix journal reader 1280 zoom2"
+        },
+        {
+          "id": "016f050f6229a3dae1d9-4058257871de7be44ef1:",
+          "file": "rich-table-view-overlay.spec.ts",
+          "title": "TVP03 TVP05 TVP06 TVP10 matrix journal editor 360 zoom0.5"
+        },
+        {
+          "id": "016f050f6229a3dae1d9-fbda9993675b5e278e71:",
+          "file": "rich-table-view-overlay.spec.ts",
+          "title": "TVP03 TVP05 TVP06 TVP10 matrix journal editor 360 zoom1"
+        },
+        {
+          "id": "016f050f6229a3dae1d9-b759cb21a295044000bd:",
+          "file": "rich-table-view-overlay.spec.ts",
+          "title": "TVP03 TVP05 TVP06 TVP10 matrix journal editor 360 zoom2"
+        },
+        {
+          "id": "016f050f6229a3dae1d9-8d2760532c3be9de8637:",
+          "file": "rich-table-view-overlay.spec.ts",
+          "title": "TVP03 TVP05 TVP06 TVP10 matrix journal editor 1280 zoom0.5"
+        },
+        {
+          "id": "016f050f6229a3dae1d9-1fd731562494f3c5cdbc:",
+          "file": "rich-table-view-overlay.spec.ts",
+          "title": "TVP03 TVP05 TVP06 TVP10 matrix journal editor 1280 zoom1"
+        },
+        {
+          "id": "016f050f6229a3dae1d9-229d2c1a8c83ee40c80c:",
+          "file": "rich-table-view-overlay.spec.ts",
+          "title": "TVP03 TVP05 TVP06 TVP10 matrix journal editor 1280 zoom2"
+        },
+        {
+          "id": "016f050f6229a3dae1d9-afe5f1af25ad02020c5b:",
+          "file": "rich-table-view-overlay.spec.ts",
+          "title": "TVP03 TVP05 TVP06 TVP10 matrix event reader 360 zoom0.5"
+        },
+        {
+          "id": "016f050f6229a3dae1d9-7df3c96bb211e97b55cd:",
+          "file": "rich-table-view-overlay.spec.ts",
+          "title": "TVP03 TVP05 TVP06 TVP10 matrix event reader 360 zoom1"
+        },
+        {
+          "id": "016f050f6229a3dae1d9-0e843f489f1eb2acf700:",
+          "file": "rich-table-view-overlay.spec.ts",
+          "title": "TVP03 TVP05 TVP06 TVP10 matrix event reader 360 zoom2"
+        },
+        {
+          "id": "016f050f6229a3dae1d9-b0c72a90d8508bd4997b:",
+          "file": "rich-table-view-overlay.spec.ts",
+          "title": "TVP03 TVP05 TVP06 TVP10 matrix event reader 1280 zoom0.5"
+        },
+        {
+          "id": "016f050f6229a3dae1d9-559ee8206c3b0fa286af:",
+          "file": "rich-table-view-overlay.spec.ts",
+          "title": "TVP03 TVP05 TVP06 TVP10 matrix event reader 1280 zoom1"
+        },
+        {
+          "id": "016f050f6229a3dae1d9-4d037664259adc490b3f:",
+          "file": "rich-table-view-overlay.spec.ts",
+          "title": "TVP03 TVP05 TVP06 TVP10 matrix event reader 1280 zoom2"
+        },
+        {
+          "id": "016f050f6229a3dae1d9-8adfec2bc691c3776912:",
+          "file": "rich-table-view-overlay.spec.ts",
+          "title": "TVP03 TVP05 TVP06 TVP10 matrix event editor 360 zoom0.5"
+        },
+        {
+          "id": "016f050f6229a3dae1d9-f3adce0c11011bfff7f0:",
+          "file": "rich-table-view-overlay.spec.ts",
+          "title": "TVP03 TVP05 TVP06 TVP10 matrix event editor 360 zoom1"
+        },
+        {
+          "id": "016f050f6229a3dae1d9-a61417f3996756b113f4:",
+          "file": "rich-table-view-overlay.spec.ts",
+          "title": "TVP03 TVP05 TVP06 TVP10 matrix event editor 360 zoom2"
+        },
+        {
+          "id": "016f050f6229a3dae1d9-fc245588053fc599906a:",
+          "file": "rich-table-view-overlay.spec.ts",
+          "title": "TVP03 TVP05 TVP06 TVP10 matrix event editor 1280 zoom0.5"
+        },
+        {
+          "id": "016f050f6229a3dae1d9-18029c7fd1e05b99ccb2:",
+          "file": "rich-table-view-overlay.spec.ts",
+          "title": "TVP03 TVP05 TVP06 TVP10 matrix event editor 1280 zoom1"
+        },
+        {
+          "id": "016f050f6229a3dae1d9-4469a0d19824d5e8596e:",
+          "file": "rich-table-view-overlay.spec.ts",
+          "title": "TVP03 TVP05 TVP06 TVP10 matrix event editor 1280 zoom2"
+        },
+        {
+          "id": "016f050f6229a3dae1d9-aca3f72e030d613e007d:",
+          "file": "rich-table-view-overlay.spec.ts",
+          "title": "TVP03 complete block and neighboring content retain rectangles and scroll through open close"
+        }
+      ],
+      "bdd": [
+        "TVP03 Open above a table without reflow"
+      ]
+    },
+    {
+      "id": "TVP04",
+      "nativeE2E": [
+        {
+          "id": "016f050f6229a3dae1d9-68f350525845425d7777:",
+          "file": "rich-table-view-overlay.spec.ts",
+          "title": "TVP04 table disappearance closes without reopening"
+        },
+        {
+          "id": "016f050f6229a3dae1d9-c6e0c5e2a61382b06802:",
+          "file": "rich-table-view-overlay.spec.ts",
+          "title": "TVP04 real pane scrolling follows the top clamp and table bottom bound without reflow"
+        }
+      ],
+      "bdd": [
+        "TVP04 Stick then leave with the table"
+      ]
+    },
+    {
+      "id": "TVP05",
+      "nativeE2E": [
+        {
+          "id": "016f050f6229a3dae1d9-ab5277d7a5f3b10e27af:",
+          "file": "rich-table-view-overlay.spec.ts",
+          "title": "TVP05 panel fits horizontal pane after zoom"
+        },
+        {
+          "id": "016f050f6229a3dae1d9-ba1fb1733b49e11fdc91:",
+          "file": "rich-table-view-overlay.spec.ts",
+          "title": "TVP03 TVP05 TVP06 TVP10 matrix page reader 360 zoom0.5"
+        },
+        {
+          "id": "016f050f6229a3dae1d9-62aba34d913a67a47b66:",
+          "file": "rich-table-view-overlay.spec.ts",
+          "title": "TVP03 TVP05 TVP06 TVP10 matrix page reader 360 zoom1"
+        },
+        {
+          "id": "016f050f6229a3dae1d9-13b685dda98dd77e48bb:",
+          "file": "rich-table-view-overlay.spec.ts",
+          "title": "TVP03 TVP05 TVP06 TVP10 matrix page reader 360 zoom2"
+        },
+        {
+          "id": "016f050f6229a3dae1d9-21a7e7f75a28956f85b0:",
+          "file": "rich-table-view-overlay.spec.ts",
+          "title": "TVP03 TVP05 TVP06 TVP10 matrix page reader 1280 zoom0.5"
+        },
+        {
+          "id": "016f050f6229a3dae1d9-b3ad70bfb4cd745921ea:",
+          "file": "rich-table-view-overlay.spec.ts",
+          "title": "TVP03 TVP05 TVP06 TVP10 matrix page reader 1280 zoom1"
+        },
+        {
+          "id": "016f050f6229a3dae1d9-59de6942534c803aae13:",
+          "file": "rich-table-view-overlay.spec.ts",
+          "title": "TVP03 TVP05 TVP06 TVP10 matrix page reader 1280 zoom2"
+        },
+        {
+          "id": "016f050f6229a3dae1d9-bd1fd569388917d4fbbe:",
+          "file": "rich-table-view-overlay.spec.ts",
+          "title": "TVP03 TVP05 TVP06 TVP10 matrix page editor 360 zoom0.5"
+        },
+        {
+          "id": "016f050f6229a3dae1d9-e568aa45189312be7558:",
+          "file": "rich-table-view-overlay.spec.ts",
+          "title": "TVP03 TVP05 TVP06 TVP10 matrix page editor 360 zoom1"
+        },
+        {
+          "id": "016f050f6229a3dae1d9-55fa569c727411765013:",
+          "file": "rich-table-view-overlay.spec.ts",
+          "title": "TVP03 TVP05 TVP06 TVP10 matrix page editor 360 zoom2"
+        },
+        {
+          "id": "016f050f6229a3dae1d9-8879c4816acf9b6f14e5:",
+          "file": "rich-table-view-overlay.spec.ts",
+          "title": "TVP03 TVP05 TVP06 TVP10 matrix page editor 1280 zoom0.5"
+        },
+        {
+          "id": "016f050f6229a3dae1d9-afcbedeab194a76bfb53:",
+          "file": "rich-table-view-overlay.spec.ts",
+          "title": "TVP03 TVP05 TVP06 TVP10 matrix page editor 1280 zoom1"
+        },
+        {
+          "id": "016f050f6229a3dae1d9-7751dfa2dd33c4b17762:",
+          "file": "rich-table-view-overlay.spec.ts",
+          "title": "TVP03 TVP05 TVP06 TVP10 matrix page editor 1280 zoom2"
+        },
+        {
+          "id": "016f050f6229a3dae1d9-ded611206d8e64084473:",
+          "file": "rich-table-view-overlay.spec.ts",
+          "title": "TVP03 TVP05 TVP06 TVP10 matrix journal reader 360 zoom0.5"
+        },
+        {
+          "id": "016f050f6229a3dae1d9-9be83697bd38a6fc9df5:",
+          "file": "rich-table-view-overlay.spec.ts",
+          "title": "TVP03 TVP05 TVP06 TVP10 matrix journal reader 360 zoom1"
+        },
+        {
+          "id": "016f050f6229a3dae1d9-7a75226367d999cd39dc:",
+          "file": "rich-table-view-overlay.spec.ts",
+          "title": "TVP03 TVP05 TVP06 TVP10 matrix journal reader 360 zoom2"
+        },
+        {
+          "id": "016f050f6229a3dae1d9-f7fc56f2edac1b2f52af:",
+          "file": "rich-table-view-overlay.spec.ts",
+          "title": "TVP03 TVP05 TVP06 TVP10 matrix journal reader 1280 zoom0.5"
+        },
+        {
+          "id": "016f050f6229a3dae1d9-5a3012593a57921a8487:",
+          "file": "rich-table-view-overlay.spec.ts",
+          "title": "TVP03 TVP05 TVP06 TVP10 matrix journal reader 1280 zoom1"
+        },
+        {
+          "id": "016f050f6229a3dae1d9-7a172f41ed83dead2e03:",
+          "file": "rich-table-view-overlay.spec.ts",
+          "title": "TVP03 TVP05 TVP06 TVP10 matrix journal reader 1280 zoom2"
+        },
+        {
+          "id": "016f050f6229a3dae1d9-4058257871de7be44ef1:",
+          "file": "rich-table-view-overlay.spec.ts",
+          "title": "TVP03 TVP05 TVP06 TVP10 matrix journal editor 360 zoom0.5"
+        },
+        {
+          "id": "016f050f6229a3dae1d9-fbda9993675b5e278e71:",
+          "file": "rich-table-view-overlay.spec.ts",
+          "title": "TVP03 TVP05 TVP06 TVP10 matrix journal editor 360 zoom1"
+        },
+        {
+          "id": "016f050f6229a3dae1d9-b759cb21a295044000bd:",
+          "file": "rich-table-view-overlay.spec.ts",
+          "title": "TVP03 TVP05 TVP06 TVP10 matrix journal editor 360 zoom2"
+        },
+        {
+          "id": "016f050f6229a3dae1d9-8d2760532c3be9de8637:",
+          "file": "rich-table-view-overlay.spec.ts",
+          "title": "TVP03 TVP05 TVP06 TVP10 matrix journal editor 1280 zoom0.5"
+        },
+        {
+          "id": "016f050f6229a3dae1d9-1fd731562494f3c5cdbc:",
+          "file": "rich-table-view-overlay.spec.ts",
+          "title": "TVP03 TVP05 TVP06 TVP10 matrix journal editor 1280 zoom1"
+        },
+        {
+          "id": "016f050f6229a3dae1d9-229d2c1a8c83ee40c80c:",
+          "file": "rich-table-view-overlay.spec.ts",
+          "title": "TVP03 TVP05 TVP06 TVP10 matrix journal editor 1280 zoom2"
+        },
+        {
+          "id": "016f050f6229a3dae1d9-afe5f1af25ad02020c5b:",
+          "file": "rich-table-view-overlay.spec.ts",
+          "title": "TVP03 TVP05 TVP06 TVP10 matrix event reader 360 zoom0.5"
+        },
+        {
+          "id": "016f050f6229a3dae1d9-7df3c96bb211e97b55cd:",
+          "file": "rich-table-view-overlay.spec.ts",
+          "title": "TVP03 TVP05 TVP06 TVP10 matrix event reader 360 zoom1"
+        },
+        {
+          "id": "016f050f6229a3dae1d9-0e843f489f1eb2acf700:",
+          "file": "rich-table-view-overlay.spec.ts",
+          "title": "TVP03 TVP05 TVP06 TVP10 matrix event reader 360 zoom2"
+        },
+        {
+          "id": "016f050f6229a3dae1d9-b0c72a90d8508bd4997b:",
+          "file": "rich-table-view-overlay.spec.ts",
+          "title": "TVP03 TVP05 TVP06 TVP10 matrix event reader 1280 zoom0.5"
+        },
+        {
+          "id": "016f050f6229a3dae1d9-559ee8206c3b0fa286af:",
+          "file": "rich-table-view-overlay.spec.ts",
+          "title": "TVP03 TVP05 TVP06 TVP10 matrix event reader 1280 zoom1"
+        },
+        {
+          "id": "016f050f6229a3dae1d9-4d037664259adc490b3f:",
+          "file": "rich-table-view-overlay.spec.ts",
+          "title": "TVP03 TVP05 TVP06 TVP10 matrix event reader 1280 zoom2"
+        },
+        {
+          "id": "016f050f6229a3dae1d9-8adfec2bc691c3776912:",
+          "file": "rich-table-view-overlay.spec.ts",
+          "title": "TVP03 TVP05 TVP06 TVP10 matrix event editor 360 zoom0.5"
+        },
+        {
+          "id": "016f050f6229a3dae1d9-f3adce0c11011bfff7f0:",
+          "file": "rich-table-view-overlay.spec.ts",
+          "title": "TVP03 TVP05 TVP06 TVP10 matrix event editor 360 zoom1"
+        },
+        {
+          "id": "016f050f6229a3dae1d9-a61417f3996756b113f4:",
+          "file": "rich-table-view-overlay.spec.ts",
+          "title": "TVP03 TVP05 TVP06 TVP10 matrix event editor 360 zoom2"
+        },
+        {
+          "id": "016f050f6229a3dae1d9-fc245588053fc599906a:",
+          "file": "rich-table-view-overlay.spec.ts",
+          "title": "TVP03 TVP05 TVP06 TVP10 matrix event editor 1280 zoom0.5"
+        },
+        {
+          "id": "016f050f6229a3dae1d9-18029c7fd1e05b99ccb2:",
+          "file": "rich-table-view-overlay.spec.ts",
+          "title": "TVP03 TVP05 TVP06 TVP10 matrix event editor 1280 zoom1"
+        },
+        {
+          "id": "016f050f6229a3dae1d9-4469a0d19824d5e8596e:",
+          "file": "rich-table-view-overlay.spec.ts",
+          "title": "TVP03 TVP05 TVP06 TVP10 matrix event editor 1280 zoom2"
+        },
+        {
+          "id": "016f050f6229a3dae1d9-cc6673c1d17efc4b8d07:",
+          "file": "rich-table-view-overlay.spec.ts",
+          "title": "TVP05 collapsed journal table cannot leave an orphan active-view trigger"
+        },
+        {
+          "id": "016f050f6229a3dae1d9-c276b959f7f7bc5a0342:",
+          "file": "rich-table-view-overlay.spec.ts",
+          "title": "TVP05 TVP10 journal reader fixed block clipping"
+        },
+        {
+          "id": "016f050f6229a3dae1d9-2559ad0c6c29acff4698:",
+          "file": "rich-table-view-overlay.spec.ts",
+          "title": "TVP05 TVP10 journal reader full block clipping"
+        },
+        {
+          "id": "016f050f6229a3dae1d9-9070d57d6fd1642fe297:",
+          "file": "rich-table-view-overlay.spec.ts",
+          "title": "TVP05 TVP10 journal editor fixed block clipping"
+        },
+        {
+          "id": "016f050f6229a3dae1d9-9db3db5bdf2abeb25412:",
+          "file": "rich-table-view-overlay.spec.ts",
+          "title": "TVP05 TVP10 journal editor full block clipping"
+        },
+        {
+          "id": "016f050f6229a3dae1d9-53cd83273f4ef5c7acd8:",
+          "file": "rich-table-view-overlay.spec.ts",
+          "title": "TVP05 visual viewport reduction keeps settings within the visible keyboard area"
+        }
+      ],
+      "bdd": [
+        "TVP05 Respect nested and horizontal viewports"
+      ]
+    },
+    {
+      "id": "TVP06",
+      "nativeE2E": [
+        {
+          "id": "016f050f6229a3dae1d9-230b34773d92106b063c:",
+          "file": "rich-table-view-overlay.spec.ts",
+          "title": "TVP06 short table has a nonoverlapping alternative"
+        },
+        {
+          "id": "016f050f6229a3dae1d9-ba1fb1733b49e11fdc91:",
+          "file": "rich-table-view-overlay.spec.ts",
+          "title": "TVP03 TVP05 TVP06 TVP10 matrix page reader 360 zoom0.5"
+        },
+        {
+          "id": "016f050f6229a3dae1d9-62aba34d913a67a47b66:",
+          "file": "rich-table-view-overlay.spec.ts",
+          "title": "TVP03 TVP05 TVP06 TVP10 matrix page reader 360 zoom1"
+        },
+        {
+          "id": "016f050f6229a3dae1d9-13b685dda98dd77e48bb:",
+          "file": "rich-table-view-overlay.spec.ts",
+          "title": "TVP03 TVP05 TVP06 TVP10 matrix page reader 360 zoom2"
+        },
+        {
+          "id": "016f050f6229a3dae1d9-21a7e7f75a28956f85b0:",
+          "file": "rich-table-view-overlay.spec.ts",
+          "title": "TVP03 TVP05 TVP06 TVP10 matrix page reader 1280 zoom0.5"
+        },
+        {
+          "id": "016f050f6229a3dae1d9-b3ad70bfb4cd745921ea:",
+          "file": "rich-table-view-overlay.spec.ts",
+          "title": "TVP03 TVP05 TVP06 TVP10 matrix page reader 1280 zoom1"
+        },
+        {
+          "id": "016f050f6229a3dae1d9-59de6942534c803aae13:",
+          "file": "rich-table-view-overlay.spec.ts",
+          "title": "TVP03 TVP05 TVP06 TVP10 matrix page reader 1280 zoom2"
+        },
+        {
+          "id": "016f050f6229a3dae1d9-bd1fd569388917d4fbbe:",
+          "file": "rich-table-view-overlay.spec.ts",
+          "title": "TVP03 TVP05 TVP06 TVP10 matrix page editor 360 zoom0.5"
+        },
+        {
+          "id": "016f050f6229a3dae1d9-e568aa45189312be7558:",
+          "file": "rich-table-view-overlay.spec.ts",
+          "title": "TVP03 TVP05 TVP06 TVP10 matrix page editor 360 zoom1"
+        },
+        {
+          "id": "016f050f6229a3dae1d9-55fa569c727411765013:",
+          "file": "rich-table-view-overlay.spec.ts",
+          "title": "TVP03 TVP05 TVP06 TVP10 matrix page editor 360 zoom2"
+        },
+        {
+          "id": "016f050f6229a3dae1d9-8879c4816acf9b6f14e5:",
+          "file": "rich-table-view-overlay.spec.ts",
+          "title": "TVP03 TVP05 TVP06 TVP10 matrix page editor 1280 zoom0.5"
+        },
+        {
+          "id": "016f050f6229a3dae1d9-afcbedeab194a76bfb53:",
+          "file": "rich-table-view-overlay.spec.ts",
+          "title": "TVP03 TVP05 TVP06 TVP10 matrix page editor 1280 zoom1"
+        },
+        {
+          "id": "016f050f6229a3dae1d9-7751dfa2dd33c4b17762:",
+          "file": "rich-table-view-overlay.spec.ts",
+          "title": "TVP03 TVP05 TVP06 TVP10 matrix page editor 1280 zoom2"
+        },
+        {
+          "id": "016f050f6229a3dae1d9-ded611206d8e64084473:",
+          "file": "rich-table-view-overlay.spec.ts",
+          "title": "TVP03 TVP05 TVP06 TVP10 matrix journal reader 360 zoom0.5"
+        },
+        {
+          "id": "016f050f6229a3dae1d9-9be83697bd38a6fc9df5:",
+          "file": "rich-table-view-overlay.spec.ts",
+          "title": "TVP03 TVP05 TVP06 TVP10 matrix journal reader 360 zoom1"
+        },
+        {
+          "id": "016f050f6229a3dae1d9-7a75226367d999cd39dc:",
+          "file": "rich-table-view-overlay.spec.ts",
+          "title": "TVP03 TVP05 TVP06 TVP10 matrix journal reader 360 zoom2"
+        },
+        {
+          "id": "016f050f6229a3dae1d9-f7fc56f2edac1b2f52af:",
+          "file": "rich-table-view-overlay.spec.ts",
+          "title": "TVP03 TVP05 TVP06 TVP10 matrix journal reader 1280 zoom0.5"
+        },
+        {
+          "id": "016f050f6229a3dae1d9-5a3012593a57921a8487:",
+          "file": "rich-table-view-overlay.spec.ts",
+          "title": "TVP03 TVP05 TVP06 TVP10 matrix journal reader 1280 zoom1"
+        },
+        {
+          "id": "016f050f6229a3dae1d9-7a172f41ed83dead2e03:",
+          "file": "rich-table-view-overlay.spec.ts",
+          "title": "TVP03 TVP05 TVP06 TVP10 matrix journal reader 1280 zoom2"
+        },
+        {
+          "id": "016f050f6229a3dae1d9-4058257871de7be44ef1:",
+          "file": "rich-table-view-overlay.spec.ts",
+          "title": "TVP03 TVP05 TVP06 TVP10 matrix journal editor 360 zoom0.5"
+        },
+        {
+          "id": "016f050f6229a3dae1d9-fbda9993675b5e278e71:",
+          "file": "rich-table-view-overlay.spec.ts",
+          "title": "TVP03 TVP05 TVP06 TVP10 matrix journal editor 360 zoom1"
+        },
+        {
+          "id": "016f050f6229a3dae1d9-b759cb21a295044000bd:",
+          "file": "rich-table-view-overlay.spec.ts",
+          "title": "TVP03 TVP05 TVP06 TVP10 matrix journal editor 360 zoom2"
+        },
+        {
+          "id": "016f050f6229a3dae1d9-8d2760532c3be9de8637:",
+          "file": "rich-table-view-overlay.spec.ts",
+          "title": "TVP03 TVP05 TVP06 TVP10 matrix journal editor 1280 zoom0.5"
+        },
+        {
+          "id": "016f050f6229a3dae1d9-1fd731562494f3c5cdbc:",
+          "file": "rich-table-view-overlay.spec.ts",
+          "title": "TVP03 TVP05 TVP06 TVP10 matrix journal editor 1280 zoom1"
+        },
+        {
+          "id": "016f050f6229a3dae1d9-229d2c1a8c83ee40c80c:",
+          "file": "rich-table-view-overlay.spec.ts",
+          "title": "TVP03 TVP05 TVP06 TVP10 matrix journal editor 1280 zoom2"
+        },
+        {
+          "id": "016f050f6229a3dae1d9-afe5f1af25ad02020c5b:",
+          "file": "rich-table-view-overlay.spec.ts",
+          "title": "TVP03 TVP05 TVP06 TVP10 matrix event reader 360 zoom0.5"
+        },
+        {
+          "id": "016f050f6229a3dae1d9-7df3c96bb211e97b55cd:",
+          "file": "rich-table-view-overlay.spec.ts",
+          "title": "TVP03 TVP05 TVP06 TVP10 matrix event reader 360 zoom1"
+        },
+        {
+          "id": "016f050f6229a3dae1d9-0e843f489f1eb2acf700:",
+          "file": "rich-table-view-overlay.spec.ts",
+          "title": "TVP03 TVP05 TVP06 TVP10 matrix event reader 360 zoom2"
+        },
+        {
+          "id": "016f050f6229a3dae1d9-b0c72a90d8508bd4997b:",
+          "file": "rich-table-view-overlay.spec.ts",
+          "title": "TVP03 TVP05 TVP06 TVP10 matrix event reader 1280 zoom0.5"
+        },
+        {
+          "id": "016f050f6229a3dae1d9-559ee8206c3b0fa286af:",
+          "file": "rich-table-view-overlay.spec.ts",
+          "title": "TVP03 TVP05 TVP06 TVP10 matrix event reader 1280 zoom1"
+        },
+        {
+          "id": "016f050f6229a3dae1d9-4d037664259adc490b3f:",
+          "file": "rich-table-view-overlay.spec.ts",
+          "title": "TVP03 TVP05 TVP06 TVP10 matrix event reader 1280 zoom2"
+        },
+        {
+          "id": "016f050f6229a3dae1d9-8adfec2bc691c3776912:",
+          "file": "rich-table-view-overlay.spec.ts",
+          "title": "TVP03 TVP05 TVP06 TVP10 matrix event editor 360 zoom0.5"
+        },
+        {
+          "id": "016f050f6229a3dae1d9-f3adce0c11011bfff7f0:",
+          "file": "rich-table-view-overlay.spec.ts",
+          "title": "TVP03 TVP05 TVP06 TVP10 matrix event editor 360 zoom1"
+        },
+        {
+          "id": "016f050f6229a3dae1d9-a61417f3996756b113f4:",
+          "file": "rich-table-view-overlay.spec.ts",
+          "title": "TVP03 TVP05 TVP06 TVP10 matrix event editor 360 zoom2"
+        },
+        {
+          "id": "016f050f6229a3dae1d9-fc245588053fc599906a:",
+          "file": "rich-table-view-overlay.spec.ts",
+          "title": "TVP03 TVP05 TVP06 TVP10 matrix event editor 1280 zoom0.5"
+        },
+        {
+          "id": "016f050f6229a3dae1d9-18029c7fd1e05b99ccb2:",
+          "file": "rich-table-view-overlay.spec.ts",
+          "title": "TVP03 TVP05 TVP06 TVP10 matrix event editor 1280 zoom1"
+        },
+        {
+          "id": "016f050f6229a3dae1d9-4469a0d19824d5e8596e:",
+          "file": "rich-table-view-overlay.spec.ts",
+          "title": "TVP03 TVP05 TVP06 TVP10 matrix event editor 1280 zoom2"
+        }
+      ],
+      "bdd": [
+        "TVP06 Use side space for a short table"
+      ]
+    },
+    {
+      "id": "TVP07",
+      "nativeE2E": [
+        {
+          "id": "016f050f6229a3dae1d9-d624974d69e4dd301d51:",
+          "file": "rich-table-view-overlay.spec.ts",
+          "title": "TVP07 long filter form keeps apply reachable"
+        }
+      ],
+      "bdd": [
+        "TVP07 Use free vertical space on a narrow pane"
+      ]
+    },
+    {
+      "id": "TVP08",
+      "nativeE2E": [
+        {
+          "id": "016f050f6229a3dae1d9-7c8caf519836fc2f09c0:",
+          "file": "rich-table-view-overlay.spec.ts",
+          "title": "TVP08 tiny pane offers return from separate settings"
+        }
+      ],
+      "bdd": [
+        "TVP08 Enter a separate settings mode when space is insufficient"
+      ]
+    },
+    {
+      "id": "TVP09",
+      "nativeE2E": [
+        {
+          "id": "016f050f6229a3dae1d9-1935e8879bf0cfa2aecd:",
+          "file": "rich-table-view-overlay.spec.ts",
+          "title": "TVP09 pointer transit does not dismiss the owned form"
+        },
+        {
+          "id": "016f050f6229a3dae1d9-5000fe9018aee1e0373c:",
+          "file": "rich-table-view-overlay.spec.ts",
+          "title": "TVP09 explicit switching between two tables retains each private draft"
+        },
+        {
+          "id": "016f050f6229a3dae1d9-d3c293a8a6b544a741e9:",
+          "file": "rich-table-view-overlay.spec.ts",
+          "title": "TVP09 retargeted pointerout cannot hide a trigger while the pointer remains over the table"
+        },
+        {
+          "id": "016f050f6229a3dae1d9-92ddd3b22f806fe5dd8d:",
+          "file": "rich-table-view-overlay.spec.ts",
+          "title": "TVP09 wide table remains invokable after returning from a width edit"
+        }
+      ],
+      "bdd": [
+        "TVP09 Retain hover and explicit table ownership"
+      ]
+    },
+    {
+      "id": "TVP10",
+      "nativeE2E": [
+        {
+          "id": "016f050f6229a3dae1d9-4275e7ae57f5d52fd214:",
+          "file": "rich-table-view-overlay.spec.ts",
+          "title": "TVP10 Escape retains unapplied filter draft"
+        },
+        {
+          "id": "016f050f6229a3dae1d9-ba1fb1733b49e11fdc91:",
+          "file": "rich-table-view-overlay.spec.ts",
+          "title": "TVP03 TVP05 TVP06 TVP10 matrix page reader 360 zoom0.5"
+        },
+        {
+          "id": "016f050f6229a3dae1d9-62aba34d913a67a47b66:",
+          "file": "rich-table-view-overlay.spec.ts",
+          "title": "TVP03 TVP05 TVP06 TVP10 matrix page reader 360 zoom1"
+        },
+        {
+          "id": "016f050f6229a3dae1d9-13b685dda98dd77e48bb:",
+          "file": "rich-table-view-overlay.spec.ts",
+          "title": "TVP03 TVP05 TVP06 TVP10 matrix page reader 360 zoom2"
+        },
+        {
+          "id": "016f050f6229a3dae1d9-21a7e7f75a28956f85b0:",
+          "file": "rich-table-view-overlay.spec.ts",
+          "title": "TVP03 TVP05 TVP06 TVP10 matrix page reader 1280 zoom0.5"
+        },
+        {
+          "id": "016f050f6229a3dae1d9-b3ad70bfb4cd745921ea:",
+          "file": "rich-table-view-overlay.spec.ts",
+          "title": "TVP03 TVP05 TVP06 TVP10 matrix page reader 1280 zoom1"
+        },
+        {
+          "id": "016f050f6229a3dae1d9-59de6942534c803aae13:",
+          "file": "rich-table-view-overlay.spec.ts",
+          "title": "TVP03 TVP05 TVP06 TVP10 matrix page reader 1280 zoom2"
+        },
+        {
+          "id": "016f050f6229a3dae1d9-bd1fd569388917d4fbbe:",
+          "file": "rich-table-view-overlay.spec.ts",
+          "title": "TVP03 TVP05 TVP06 TVP10 matrix page editor 360 zoom0.5"
+        },
+        {
+          "id": "016f050f6229a3dae1d9-e568aa45189312be7558:",
+          "file": "rich-table-view-overlay.spec.ts",
+          "title": "TVP03 TVP05 TVP06 TVP10 matrix page editor 360 zoom1"
+        },
+        {
+          "id": "016f050f6229a3dae1d9-55fa569c727411765013:",
+          "file": "rich-table-view-overlay.spec.ts",
+          "title": "TVP03 TVP05 TVP06 TVP10 matrix page editor 360 zoom2"
+        },
+        {
+          "id": "016f050f6229a3dae1d9-8879c4816acf9b6f14e5:",
+          "file": "rich-table-view-overlay.spec.ts",
+          "title": "TVP03 TVP05 TVP06 TVP10 matrix page editor 1280 zoom0.5"
+        },
+        {
+          "id": "016f050f6229a3dae1d9-afcbedeab194a76bfb53:",
+          "file": "rich-table-view-overlay.spec.ts",
+          "title": "TVP03 TVP05 TVP06 TVP10 matrix page editor 1280 zoom1"
+        },
+        {
+          "id": "016f050f6229a3dae1d9-7751dfa2dd33c4b17762:",
+          "file": "rich-table-view-overlay.spec.ts",
+          "title": "TVP03 TVP05 TVP06 TVP10 matrix page editor 1280 zoom2"
+        },
+        {
+          "id": "016f050f6229a3dae1d9-ded611206d8e64084473:",
+          "file": "rich-table-view-overlay.spec.ts",
+          "title": "TVP03 TVP05 TVP06 TVP10 matrix journal reader 360 zoom0.5"
+        },
+        {
+          "id": "016f050f6229a3dae1d9-9be83697bd38a6fc9df5:",
+          "file": "rich-table-view-overlay.spec.ts",
+          "title": "TVP03 TVP05 TVP06 TVP10 matrix journal reader 360 zoom1"
+        },
+        {
+          "id": "016f050f6229a3dae1d9-7a75226367d999cd39dc:",
+          "file": "rich-table-view-overlay.spec.ts",
+          "title": "TVP03 TVP05 TVP06 TVP10 matrix journal reader 360 zoom2"
+        },
+        {
+          "id": "016f050f6229a3dae1d9-f7fc56f2edac1b2f52af:",
+          "file": "rich-table-view-overlay.spec.ts",
+          "title": "TVP03 TVP05 TVP06 TVP10 matrix journal reader 1280 zoom0.5"
+        },
+        {
+          "id": "016f050f6229a3dae1d9-5a3012593a57921a8487:",
+          "file": "rich-table-view-overlay.spec.ts",
+          "title": "TVP03 TVP05 TVP06 TVP10 matrix journal reader 1280 zoom1"
+        },
+        {
+          "id": "016f050f6229a3dae1d9-7a172f41ed83dead2e03:",
+          "file": "rich-table-view-overlay.spec.ts",
+          "title": "TVP03 TVP05 TVP06 TVP10 matrix journal reader 1280 zoom2"
+        },
+        {
+          "id": "016f050f6229a3dae1d9-4058257871de7be44ef1:",
+          "file": "rich-table-view-overlay.spec.ts",
+          "title": "TVP03 TVP05 TVP06 TVP10 matrix journal editor 360 zoom0.5"
+        },
+        {
+          "id": "016f050f6229a3dae1d9-fbda9993675b5e278e71:",
+          "file": "rich-table-view-overlay.spec.ts",
+          "title": "TVP03 TVP05 TVP06 TVP10 matrix journal editor 360 zoom1"
+        },
+        {
+          "id": "016f050f6229a3dae1d9-b759cb21a295044000bd:",
+          "file": "rich-table-view-overlay.spec.ts",
+          "title": "TVP03 TVP05 TVP06 TVP10 matrix journal editor 360 zoom2"
+        },
+        {
+          "id": "016f050f6229a3dae1d9-8d2760532c3be9de8637:",
+          "file": "rich-table-view-overlay.spec.ts",
+          "title": "TVP03 TVP05 TVP06 TVP10 matrix journal editor 1280 zoom0.5"
+        },
+        {
+          "id": "016f050f6229a3dae1d9-1fd731562494f3c5cdbc:",
+          "file": "rich-table-view-overlay.spec.ts",
+          "title": "TVP03 TVP05 TVP06 TVP10 matrix journal editor 1280 zoom1"
+        },
+        {
+          "id": "016f050f6229a3dae1d9-229d2c1a8c83ee40c80c:",
+          "file": "rich-table-view-overlay.spec.ts",
+          "title": "TVP03 TVP05 TVP06 TVP10 matrix journal editor 1280 zoom2"
+        },
+        {
+          "id": "016f050f6229a3dae1d9-afe5f1af25ad02020c5b:",
+          "file": "rich-table-view-overlay.spec.ts",
+          "title": "TVP03 TVP05 TVP06 TVP10 matrix event reader 360 zoom0.5"
+        },
+        {
+          "id": "016f050f6229a3dae1d9-7df3c96bb211e97b55cd:",
+          "file": "rich-table-view-overlay.spec.ts",
+          "title": "TVP03 TVP05 TVP06 TVP10 matrix event reader 360 zoom1"
+        },
+        {
+          "id": "016f050f6229a3dae1d9-0e843f489f1eb2acf700:",
+          "file": "rich-table-view-overlay.spec.ts",
+          "title": "TVP03 TVP05 TVP06 TVP10 matrix event reader 360 zoom2"
+        },
+        {
+          "id": "016f050f6229a3dae1d9-b0c72a90d8508bd4997b:",
+          "file": "rich-table-view-overlay.spec.ts",
+          "title": "TVP03 TVP05 TVP06 TVP10 matrix event reader 1280 zoom0.5"
+        },
+        {
+          "id": "016f050f6229a3dae1d9-559ee8206c3b0fa286af:",
+          "file": "rich-table-view-overlay.spec.ts",
+          "title": "TVP03 TVP05 TVP06 TVP10 matrix event reader 1280 zoom1"
+        },
+        {
+          "id": "016f050f6229a3dae1d9-4d037664259adc490b3f:",
+          "file": "rich-table-view-overlay.spec.ts",
+          "title": "TVP03 TVP05 TVP06 TVP10 matrix event reader 1280 zoom2"
+        },
+        {
+          "id": "016f050f6229a3dae1d9-8adfec2bc691c3776912:",
+          "file": "rich-table-view-overlay.spec.ts",
+          "title": "TVP03 TVP05 TVP06 TVP10 matrix event editor 360 zoom0.5"
+        },
+        {
+          "id": "016f050f6229a3dae1d9-f3adce0c11011bfff7f0:",
+          "file": "rich-table-view-overlay.spec.ts",
+          "title": "TVP03 TVP05 TVP06 TVP10 matrix event editor 360 zoom1"
+        },
+        {
+          "id": "016f050f6229a3dae1d9-a61417f3996756b113f4:",
+          "file": "rich-table-view-overlay.spec.ts",
+          "title": "TVP03 TVP05 TVP06 TVP10 matrix event editor 360 zoom2"
+        },
+        {
+          "id": "016f050f6229a3dae1d9-fc245588053fc599906a:",
+          "file": "rich-table-view-overlay.spec.ts",
+          "title": "TVP03 TVP05 TVP06 TVP10 matrix event editor 1280 zoom0.5"
+        },
+        {
+          "id": "016f050f6229a3dae1d9-18029c7fd1e05b99ccb2:",
+          "file": "rich-table-view-overlay.spec.ts",
+          "title": "TVP03 TVP05 TVP06 TVP10 matrix event editor 1280 zoom1"
+        },
+        {
+          "id": "016f050f6229a3dae1d9-4469a0d19824d5e8596e:",
+          "file": "rich-table-view-overlay.spec.ts",
+          "title": "TVP03 TVP05 TVP06 TVP10 matrix event editor 1280 zoom2"
+        },
+        {
+          "id": "016f050f6229a3dae1d9-ec33d1c24686e1a5d5e5:",
+          "file": "rich-table-view-overlay.spec.ts",
+          "title": "TVP10 TVP14 known local sort and native Undo retain the open form draft"
+        },
+        {
+          "id": "016f050f6229a3dae1d9-c276b959f7f7bc5a0342:",
+          "file": "rich-table-view-overlay.spec.ts",
+          "title": "TVP05 TVP10 journal reader fixed block clipping"
+        },
+        {
+          "id": "016f050f6229a3dae1d9-2559ad0c6c29acff4698:",
+          "file": "rich-table-view-overlay.spec.ts",
+          "title": "TVP05 TVP10 journal reader full block clipping"
+        },
+        {
+          "id": "016f050f6229a3dae1d9-9070d57d6fd1642fe297:",
+          "file": "rich-table-view-overlay.spec.ts",
+          "title": "TVP05 TVP10 journal editor fixed block clipping"
+        },
+        {
+          "id": "016f050f6229a3dae1d9-9db3db5bdf2abeb25412:",
+          "file": "rich-table-view-overlay.spec.ts",
+          "title": "TVP05 TVP10 journal editor full block clipping"
+        },
+        {
+          "id": "016f050f6229a3dae1d9-67c2e0852175ccbb0d50:",
+          "file": "rich-table-view-overlay.spec.ts",
+          "title": "TVP10 explicit cancel restores applied filters while Escape retains an unapplied draft"
+        },
+        {
+          "id": "016f050f6229a3dae1d9-374491e58968056cd19c:",
+          "file": "rich-table-view-overlay.spec.ts",
+          "title": "TVP10 TVP14 explicit return follows the original cell through a whole-row sort"
+        },
+        {
+          "id": "016f050f6229a3dae1d9-9e1470031e8db5982700:",
+          "file": "rich-table-view-overlay.spec.ts",
+          "title": "TVP10 clicking another cell keeps the new caret and the recoverable form draft"
+        },
+        {
+          "id": "016f050f6229a3dae1d9-937e0d52069e41c72fd2:",
+          "file": "rich-table-view-overlay.spec.ts",
+          "title": "TVP10 Escape dismisses the native select popup before the owned form"
+        }
+      ],
+      "bdd": [
+        "TVP10 Close and reopen without applying draft filters"
+      ]
+    },
+    {
+      "id": "TVP11",
+      "nativeE2E": [
+        {
+          "id": "016f050f6229a3dae1d9-3f4bfb50999baa4fcdff:",
+          "file": "rich-table-view-overlay.spec.ts",
+          "title": "TVP11 removal invalidates the open table target"
+        },
+        {
+          "id": "016f050f6229a3dae1d9-3b00b5b104eab2d358b0:",
+          "file": "rich-table-view-overlay.spec.ts",
+          "title": "TVP11 replacement at the same root address cannot inherit an open form draft"
+        },
+        {
+          "id": "016f050f6229a3dae1d9-dd9c3ce6fd74acc8b22d:",
+          "file": "rich-table-view-overlay.spec.ts",
+          "title": "TVP11 replacement while sort preparation waits cannot dispatch the captured sort"
+        },
+        {
+          "id": "016f050f6229a3dae1d9-fbe025e9712bab432e71:",
+          "file": "rich-table-view-overlay.spec.ts",
+          "title": "TVP11 TVP12 replacement cancels deferred IME opening without stealing editor focus"
+        },
+        {
+          "id": "016f050f6229a3dae1d9-4864f3a1b4d82bd51f48:",
+          "file": "rich-table-view-overlay.spec.ts",
+          "title": "TVP11 clipping the focused form closes it and keeps its unapplied draft"
+        }
+      ],
+      "bdd": [
+        "TVP11 Handle focus clipping and target removal"
+      ]
+    },
+    {
+      "id": "TVP12",
+      "nativeE2E": [
+        {
+          "id": "016f050f6229a3dae1d9-81ae603ddbd11c7e3022:",
+          "file": "rich-table-view-overlay.spec.ts",
+          "title": "TVP12 invalid filter retains input and error"
+        },
+        {
+          "id": "016f050f6229a3dae1d9-724bef2519fd6f821a00:",
+          "file": "rich-table-view-overlay.spec.ts",
+          "title": "TVP12 composition retains editor focus until deferred opening is safe"
+        },
+        {
+          "id": "016f050f6229a3dae1d9-fbe025e9712bab432e71:",
+          "file": "rich-table-view-overlay.spec.ts",
+          "title": "TVP11 TVP12 replacement cancels deferred IME opening without stealing editor focus"
+        }
+      ],
+      "bdd": [
+        "TVP12 Retain composition and action errors"
+      ]
+    },
+    {
+      "id": "TVP13",
+      "nativeE2E": [
+        {
+          "id": "016f050f6229a3dae1d9-a04b130159f6fb2ebfbc:",
+          "file": "rich-table-view-overlay.spec.ts",
+          "title": "TVP13 zero results retain local recovery"
+        },
+        {
+          "id": "016f050f6229a3dae1d9-f5e5bc100e576a603857:",
+          "file": "rich-table-view-overlay.spec.ts",
+          "title": "TVP13 reader view initializes its session and filters without activating editing"
+        },
+        {
+          "id": "016f050f6229a3dae1d9-987c6950d00a3bdd614a:",
+          "file": "rich-table-view-overlay.spec.ts",
+          "title": "TVP13 closed personal view still exposes its live result counts"
+        },
+        {
+          "id": "016f050f6229a3dae1d9-e93eba0e02900b36919c:",
+          "file": "rich-table-view-overlay.spec.ts",
+          "title": "TVP13 native empty-result focus request reaches an available control while the form is open"
+        }
+      ],
+      "bdd": [
+        "TVP13 Recover an entirely omitted table"
+      ]
+    },
+    {
+      "id": "TVP14",
+      "nativeE2E": [
+        {
+          "id": "016f050f6229a3dae1d9-0be25a65ba8623eea099:",
+          "file": "rich-table-view-overlay.spec.ts",
+          "title": "TVP14 form sections do not resize pinned table"
+        },
+        {
+          "id": "016f050f6229a3dae1d9-ec33d1c24686e1a5d5e5:",
+          "file": "rich-table-view-overlay.spec.ts",
+          "title": "TVP10 TVP14 known local sort and native Undo retain the open form draft"
+        },
+        {
+          "id": "016f050f6229a3dae1d9-374491e58968056cd19c:",
+          "file": "rich-table-view-overlay.spec.ts",
+          "title": "TVP10 TVP14 explicit return follows the original cell through a whole-row sort"
+        }
+      ],
+      "bdd": [
+        "TVP14 Preserve pins and saved operations through the new controls"
+      ]
+    },
+    {
+      "id": "TVP15",
+      "nativeE2E": [
+        {
+          "id": "016f050f6229a3dae1d9-f35a84503cec18a150ed:",
+          "file": "rich-table-view-overlay.spec.ts",
+          "title": "TVP15 reopening does not persist open panel state"
+        },
+        {
+          "id": "016f050f6229a3dae1d9-41af27e6459f295e77f8:",
+          "file": "rich-table-view-overlay.spec.ts",
+          "title": "TVP15 reader controls survive settling ordinary cell typing in the default view"
+        }
+      ],
+      "bdd": [
+        "TVP15 Preserve unsupported content and lifecycle"
+      ]
+    }
+  ],
+  "limitations": [
+    "Two-pane independence uses actual controllers in isolated DOM panes; second app sidebar is disabled.",
+    "VisualViewport keyboard-area simulation; no real OS software-keyboard claim.",
+    "No human CX study or measured numerical UX improvement.",
+    "Candidate-only UI behavior; existing pinned native graph oracle remains unchanged."
+  ]
+}

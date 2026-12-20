@@ -1,0 +1,19 @@
+# V2 findings and bounded counterfactual plan
+
+Original V9 410ms >300ms remains unchanged. The isolated instrumented V2 original benchmark failed at445.7ms, six measured outliers (36,37,45,46,50,55), 120 operations, original20 warmups and100 measured. See browser.json, receipt.json, observation.json and raw profiles under profile-v2/. No production/test source was edited.
+
+Observation remains FAIL: trace export missed its unchanged5s deadline. tracing-complete arrived later before observer-exit with dataLossOccurred:false. The collector recorded zero dropped writes at exit, but its traceDropped field was sampled before late export; absence of event-limit loss is not completely certified. The saved86MB is below768MiB and all120 exact-duration marks are present; use only qualified causal localization, not complete on-time evidence or acceptance.
+
+Analysis.json recursive inclusive totals overcount identical callframes appearing at multiple depths. Preserve that report; supplement.json separately deduplicates frames per sample. CPU self and original timings were unaffected. Timeline categories nest; never add their totals as disjoint work.
+
+At ordinal46 one Layout spans108.782–318.509ms, outside the initial click dispatch ending104.114ms. It is an ordinary post-update layout, not a demonstrated synchronous scroll/geometry-read loop. It dirties15835 of17402 objects. Layout wall209.727ms, thread191.869ms. 102 Paint entries directly name document, rich-block-wrap, rich-block editor and TR nodes; row stacking is a concrete paint boundary. Layout/PrePaint/Paint union306.542ms (independent read-only reviewer calculation) exceeds300ms by itself. frozenJson is expensive on other slow clicks but cannot by itself explain/fix this maximum. No worker/graph/validation change is justified.
+
+Native samples:755 valid, maximum gap2332ms, minimum commit headroom500461568bytes. Nearest samples for slow36/37 had4.83/4.89GB, while45/46/50/55 had1.55/1.04/0.97/0.60GB. Memory pressure is a confounder, not proven cause. Periodic counters cannot exclude sub-sample pressure; renderer process private bytes near46 were862216192. No host cleanup or resource stress is authorized/planned.
+
+## Next single diagnostic, requiring specific fresh read-only permission
+
+One `run-isolation-v1.ps1` execution, exclusive output isolation-v1, after contract probe/native preflight. Same original benchmark source/fixture/120 operations/assertions/deadline and workers1/retries0/max-failures1. Temporary browser-only addInitScript injects exactly `.rich-block tr{isolation:auto!important}` before fixture creation. This is an explicitly labelled counterfactual, not unchanged production acceptance. No other CSS, DOM count, content, scrolling, selection, graph commands or test logic changes. Capture CPU/timeline/native exactly asV2; retain export deadlines and failure semantics. Record computed row isolation and5000 cells after every original completed metric; final tracing-complete also records final bytes/drop counters (strengthened completeness).
+
+Question: does removing per-row stacking materially reduce the identified paint boundary? Neither the counterfactual nor a PASS authorizes production. Original row paint isolation is an explicit architecture decision (ARCHITECTURE.md119); any repair must revise its exact scope with BDD/regression, pinned/sticky/focus/geometry coverage, fresh PRE and phase:pre. Do not remove scrollIntoView or optimize preference serialization speculatively. Stop after this one diagnostic on either outcome, retain every FAIL, compare raw intervals without retry-until-green.
+
+CEM01 remains unresolved after user-confirmed C: and npm-cache-only cleanup. This change cannot establish its historical cause; CEM10's predecessor diagnostic failure remains recorded. All old evidence and archives are immutable.

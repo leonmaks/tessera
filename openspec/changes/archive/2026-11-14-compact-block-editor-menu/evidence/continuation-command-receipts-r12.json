@@ -1,0 +1,110 @@
+[
+  {
+    "name": "r12-functional-rich-typography",
+    "command": "node --require ./scripts/windows-user-info-shim.cjs ./node_modules/@playwright/test/cli.js test tests/e2e/rich-typography.spec.ts --grep-invert \"performance fixed\" --retries=0 --max-failures=1 --output openspec/changes/compact-block-editor-menu/evidence/r12-functional-rich-typography-artifacts --reporter=list,json",
+    "exitCode": 0,
+    "status": "PASS",
+    "started": "2026-11-14T01:13:30.3493496Z",
+    "finished": "2026-11-14T01:14:32.3436354Z",
+    "log": "openspec/changes/compact-block-editor-menu/evidence/r12-functional-rich-typography.log"
+  },
+  {
+    "name": "r12-bdd",
+    "command": "node --require ./scripts/windows-user-info-shim.cjs --import tsx ./node_modules/@cucumber/cucumber/bin/cucumber.js --config cucumber.mjs --tags \"@compact-editor-menu or @large-table-performance or @automatic-save-conflict or @table-view-coordinate-options\" --fail-fast --format summary --format json:openspec/changes/compact-block-editor-menu/evidence/r12-bdd.json",
+    "exitCode": 0,
+    "status": "PASS",
+    "started": "2026-11-14T01:14:32.3585119Z",
+    "finished": "2026-11-14T01:15:34.8625055Z",
+    "log": "openspec/changes/compact-block-editor-menu/evidence/r12-bdd.log"
+  },
+  {
+    "name": "r12-bdd-compat",
+    "command": "node --require ./scripts/windows-user-info-shim.cjs --import tsx ./node_modules/@cucumber/cucumber/bin/cucumber.js --config cucumber.mjs --name \"^(RES01-01|RES04-01|RTY07|RVN07)\\b\" --fail-fast --format summary --format json:openspec/changes/compact-block-editor-menu/evidence/r12-bdd-compat.json",
+    "exitCode": 0,
+    "status": "PASS",
+    "started": "2026-11-14T01:15:34.9081332Z",
+    "finished": "2026-11-14T01:15:49.0401399Z",
+    "log": "openspec/changes/compact-block-editor-menu/evidence/r12-bdd-compat.log"
+  },
+  {
+    "name": "r12-bdd-section-insertion",
+    "command": "node --require ./scripts/windows-user-info-shim.cjs --import tsx ./node_modules/@cucumber/cucumber/bin/cucumber.js --config cucumber.mjs --tags \"@rich-section-insertion\" --fail-fast --format summary --format json:openspec/changes/compact-block-editor-menu/evidence/r12-bdd-section-insertion.json",
+    "exitCode": 0,
+    "status": "PASS",
+    "started": "2026-11-14T01:15:49.0409972Z",
+    "finished": "2026-11-14T01:16:16.6438061Z",
+    "log": "openspec/changes/compact-block-editor-menu/evidence/r12-bdd-section-insertion.log"
+  },
+  {
+    "name": "r12-build-desktop",
+    "command": "pnpm build:desktop",
+    "exitCode": 0,
+    "status": "PASS",
+    "started": "2026-11-14T01:16:16.6446144Z",
+    "finished": "2026-11-14T01:16:18.4457924Z",
+    "log": "openspec/changes/compact-block-editor-menu/evidence/r12-build-desktop.log"
+  },
+  {
+    "name": "r12-desktop",
+    "command": "node --require ./scripts/windows-user-info-shim.cjs ./node_modules/@playwright/test/cli.js test --config playwright.electron.config.ts tests/desktop/rich-block-tables.spec.ts tests/desktop/rich-block-table-views.spec.ts tests/desktop/rich-typography.spec.ts tests/desktop/rich-section-insertion.spec.ts tests/desktop/rich-nested-sections.spec.ts tests/desktop/rich-editor-section.spec.ts tests/desktop/rich-vertical-navigation.spec.ts --retries=0 --output openspec/changes/compact-block-editor-menu/evidence/r12-desktop-artifacts --reporter=list",
+    "exitCode": 0,
+    "status": "PASS",
+    "started": "2026-11-14T01:16:18.4465040Z",
+    "finished": "2026-11-14T01:17:23.3315751Z",
+    "log": "openspec/changes/compact-block-editor-menu/evidence/r12-desktop.log"
+  },
+  {
+    "name": "r12-strict",
+    "command": "pnpm exec openspec validate --all --strict",
+    "exitCode": 0,
+    "status": "PASS",
+    "started": "2026-11-14T01:17:23.3322613Z",
+    "finished": "2026-11-14T01:17:24.8938190Z",
+    "log": "openspec/changes/compact-block-editor-menu/evidence/r12-strict.log"
+  },
+  {
+    "name": "r12-audit",
+    "command": "pnpm check:phase-gate",
+    "exitCode": 0,
+    "status": "PASS",
+    "started": "2026-11-14T01:17:24.8946599Z",
+    "finished": "2026-11-14T01:17:26.3292296Z",
+    "log": "openspec/changes/compact-block-editor-menu/evidence/r12-audit.log"
+  },
+  {
+    "name": "r12-integrity-check",
+    "command": "node openspec/changes/compact-block-editor-menu/evidence/check-r12-integrity.mjs",
+    "exitCode": 0,
+    "status": "PASS",
+    "started": "2026-11-14T01:17:26.3301543Z",
+    "finished": "2026-11-14T01:17:32.6137708Z",
+    "log": "openspec/changes/compact-block-editor-menu/evidence/r12-integrity-check.log"
+  },
+  {
+    "name": "r12-identity-union",
+    "command": "node openspec/changes/compact-block-editor-menu/evidence/check-ui-identity-union-r12.mjs",
+    "exitCode": 0,
+    "status": "PASS",
+    "started": "2026-11-14T01:17:32.6145549Z",
+    "finished": "2026-11-14T01:17:33.0170845Z",
+    "log": "openspec/changes/compact-block-editor-menu/evidence/r12-identity-union.log"
+  },
+  {
+    "name": "r12-bdd-linked-evidence",
+    "command": "node openspec/changes/compact-block-editor-menu/evidence/collect-bdd-linked-evidence-r12-continuation.mjs",
+    "exitCode": 0,
+    "status": "PASS",
+    "started": "2026-11-14T01:17:33.0178433Z",
+    "finished": "2026-11-14T01:17:33.4198004Z",
+    "log": "openspec/changes/compact-block-editor-menu/evidence/r12-bdd-linked-evidence.log"
+  },
+  {
+    "name": "r12-handler-comparison",
+    "command": "node openspec/changes/compact-block-editor-menu/evidence/compare-handlers-r12.mjs",
+    "exitCode": 0,
+    "status": "PASS",
+    "started": "2026-11-14T01:17:33.4205787Z",
+    "finished": "2026-11-14T01:17:34.2018099Z",
+    "log": "openspec/changes/compact-block-editor-menu/evidence/r12-handler-comparison.log"
+  }
+]

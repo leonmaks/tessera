@@ -1,0 +1,19 @@
+$ node --require ./scripts/windows-user-info-shim.cjs ./node_modules/@playwright/test/cli.js test tests/e2e/rich-editor-section.spec.ts tests/e2e/rich-section-insertion.spec.ts --grep 'RES20-|RES19-05 title|RES01-16' --workers=1 --retries=0
+(!) Your Vite config uses features that are unsupported by `configLoader: 'native'`, which is planned to become the default in a future major version of Vite:
+  - import "./scripts/editor-host" without a file extension (../../vite.config.ts:3:28). Add the file extension
+Set `VITE_CONFIG_NATIVE_IGNORE_WARNING=true` to suppress this warning.
+
+Running 8 tests using 1 worker
+
+(node:26256) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+(Use `node --trace-warnings ...` to show where the warning was created)
+  ok 1 tests\e2e\rich-editor-section.spec.ts:1:68 › RES20-02 a top-level heading splits exactly at the caret and saves both styled fragments (3.4s)
+  ok 2 tests\e2e\rich-editor-section.spec.ts:1:68 › RES20-01 a backwards multirow selection moves into the section body, then saved page Undo restores it (3.3s)
+  ok 3 tests\e2e\rich-editor-section.spec.ts:1:68 › RES20-03 page immediate Undo cancels only creation and keeps earlier pending typing (2.5s)
+  ok 4 tests\e2e\rich-editor-section.spec.ts:1:68 › RES20-03 block immediate Undo cancels only creation and keeps earlier pending typing (2.6s)
+  ok 5 tests\e2e\rich-editor-section.spec.ts:1:68 › RES20-03 Undo after autosave removes only creation even when earlier typing was pending (3.3s)
+  ok 6 tests\e2e\rich-editor-section.spec.ts:1:68 › RES01-16 boundary Backspace preserves section and trailing paragraph accepts text (2.2s)
+  ok 7 tests\e2e\rich-section-insertion.spec.ts:1:42 › RES20-01 wraps a live backwards range in a heading inside a third-level section body (2.5s)
+  ok 8 tests\e2e\rich-section-insertion.spec.ts:1:42 › RES19-05 title and a cross-body range stay unavailable without changes (2.2s)
+
+  8 passed (25.1s)

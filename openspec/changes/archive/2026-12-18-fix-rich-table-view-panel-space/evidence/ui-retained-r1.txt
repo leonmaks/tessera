@@ -1,0 +1,148 @@
+$ node --require ./scripts/windows-user-info-shim.cjs ./node_modules/@playwright/test/cli.js test tests/e2e/rich-table-view-panel-space.spec.ts tests/e2e/rich-table-view-overlay.spec.ts tests/e2e/rich-block-table-views.spec.ts tests/e2e/rich-block-tables.spec.ts --grep-invert performance --workers=1 --retries=0 --max-failures=1 --reporter=line,json --output=openspec/changes/fix-rich-table-view-panel-space/evidence/ui-retained-r1-artifacts
+(!) Your Vite config uses features that are unsupported by `configLoader: 'native'`, which is planned to become the default in a future major version of Vite:
+  - import "./scripts/editor-host" without a file extension (../../vite.config.ts:3:28). Add the file extension
+Set `VITE_CONFIG_NATIVE_IGNORE_WARNING=true` to suppress this warning.
+00:50:49 [vite] (client) Re-optimizing dependencies because vite config has changed
+
+Running 275 tests using 1 worker
+
+(node:31652) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+
+(Use `node --trace-warnings ...` to show where the warning was created)
+
+[1/275] tests\e2e\rich-block-table-views.spec.ts:1:57 › RTS229 mouse sort controls retain focus and viewport while the inactive caret follows data
+[2/275] tests\e2e\rich-block-table-views.spec.ts:1:57 › RTS229 keyboard sort controls retain focus and viewport while the inactive caret follows data
+[3/275] tests\e2e\rich-block-table-views.spec.ts:1:57 › RTS233 hidden zero-row headerless root recovers modifier navigation without graph writes
+[4/275] tests\e2e\rich-block-table-views.spec.ts:1:57 › RTS233 filtered zero-row headerless root recovers modifier navigation without graph writes
+[5/275] tests\e2e\rich-block-table-views.spec.ts:1:57 › RTS233 only-table zero-row headerless root recovers modifier navigation without graph writes
+[6/275] tests\e2e\rich-block-table-views.spec.ts:1:57 › RTS201 stable saved sort moves complete rich rows and keeps both header roles
+[7/275] tests\e2e\rich-block-table-views.spec.ts:1:57 › RTS202 sorting includes manually hidden rows and carries their hiding to the new position
+[8/275] tests\e2e\rich-block-table-views.spec.ts:1:57 › RTS203 already sorted action leaves selection, document and graph revision unchanged
+[9/275] tests\e2e\rich-block-table-views.spec.ts:1:57 › RTS204 text sort ignores rich marks and keeps empty keys last in either direction
+[10/275] tests\e2e\rich-block-table-views.spec.ts:1:57 › RTS205 invalid typed sorting reports the exact cell and cannot partially reorder
+[11/275] tests\e2e\rich-block-table-views.spec.ts:1:57 › RTS206 invalid filter operands keep the last applied view correctable
+[12/275] tests\e2e\rich-block-table-views.spec.ts:1:57 › RTS207 local Undo keeps prior typing and reverses only the sort
+[13/275] tests\e2e\rich-block-table-views.spec.ts:1:57 › RTS207 saved Undo keeps prior typing and reverses only the sort
+  1) tests\e2e\rich-block-table-views.spec.ts:1:57 › RTS207 saved Undo keeps prior typing and reverses only the sort 
+
+    Test timeout of 30000ms exceeded.
+
+    Error: locator.click: Test timeout of 30000ms exceeded.
+    Call log:
+      - waiting for getByRole('button', { name: '↶ Отменить', exact: true })
+        - locator resolved to <button title="Ctrl+Z" data-page-undo="true">↶ Отменить</button>
+      - attempting click action
+        2 × waiting for element to be visible, enabled and stable
+          - element is visible, enabled and stable
+          - scrolling into view if needed
+          - done scrolling
+          - <label>…</label> from <div data-table-owner-index="1" class="rich-table-view-layer" data-rich-table-view-controls="true" data-table-owner-block="fff68b9e-1259-4f57-9516-fac8d1237434">…</div> subtree intercepts pointer events
+        - retrying click action
+        - waiting 20ms
+        - waiting for element to be visible, enabled and stable
+        - element is visible, enabled and stable
+        - scrolling into view if needed
+        - done scrolling
+        - <label>…</label> from <div data-table-owner-index="1" class="rich-table-view-layer" data-rich-table-view-controls="true" data-table-owner-block="fff68b9e-1259-4f57-9516-fac8d1237434">…</div> subtree intercepts pointer events
+      2 × retrying click action
+          - waiting 100ms
+          - waiting for element to be visible, enabled and stable
+          - element is visible, enabled and stable
+          - scrolling into view if needed
+          - done scrolling
+          - <div role="group" class="rich-table-view-panel" aria-label="Личный вид таблицы 1" data-rich-table-view-controls="true">…</div> from <div data-table-owner-index="1" class="rich-table-view-layer" data-rich-table-view-controls="true" data-table-owner-block="fff68b9e-1259-4f57-9516-fac8d1237434">…</div> subtree intercepts pointer events
+      5 × retrying click action
+          - waiting 500ms
+          - waiting for element to be visible, enabled and stable
+          - element is visible, enabled and stable
+          - scrolling into view if needed
+          - done scrolling
+          - <select aria-label="Столбец сортировки">…</select> from <div data-table-owner-index="1" class="rich-table-view-layer" data-rich-table-view-controls="true" data-table-owner-block="fff68b9e-1259-4f57-9516-fac8d1237434">…</div> subtree intercepts pointer events
+        - retrying click action
+          - waiting 500ms
+          - waiting for element to be visible, enabled and stable
+          - element is visible, enabled and stable
+          - scrolling into view if needed
+          - done scrolling
+          - <label>…</label> from <div data-table-owner-index="1" class="rich-table-view-layer" data-rich-table-view-controls="true" data-table-owner-block="fff68b9e-1259-4f57-9516-fac8d1237434">…</div> subtree intercepts pointer events
+        - retrying click action
+          - waiting 500ms
+          - waiting for element to be visible, enabled and stable
+          - element is visible, enabled and stable
+          - scrolling into view if needed
+          - done scrolling
+          - <button type="button" aria-pressed="false">Закрепление</button> from <div data-table-owner-index="1" class="rich-table-view-layer" data-rich-table-view-controls="true" data-table-owner-block="fff68b9e-1259-4f57-9516-fac8d1237434">…</div> subtree intercepts pointer events
+        - retrying click action
+          - waiting 500ms
+          - waiting for element to be visible, enabled and stable
+          - element is visible, enabled and stable
+          - scrolling into view if needed
+          - done scrolling
+          - <div role="group" class="rich-table-view-panel" aria-label="Личный вид таблицы 1" data-rich-table-view-controls="true">…</div> from <div data-table-owner-index="1" class="rich-table-view-layer" data-rich-table-view-controls="true" data-table-owner-block="fff68b9e-1259-4f57-9516-fac8d1237434">…</div> subtree intercepts pointer events
+      2 × retrying click action
+          - waiting 500ms
+          - waiting for element to be visible, enabled and stable
+          - element is visible, enabled and stable
+          - scrolling into view if needed
+          - done scrolling
+          - <label>…</label> from <div data-table-owner-index="1" class="rich-table-view-layer" data-rich-table-view-controls="true" data-table-owner-block="fff68b9e-1259-4f57-9516-fac8d1237434">…</div> subtree intercepts pointer events
+      6 × retrying click action
+          - waiting 500ms
+          - waiting for element to be visible, enabled and stable
+          - element is visible, enabled and stable
+          - scrolling into view if needed
+          - done scrolling
+          - <button type="button" aria-pressed="false">Закрепление</button> from <div data-table-owner-index="1" class="rich-table-view-layer" data-rich-table-view-controls="true" data-table-owner-block="fff68b9e-1259-4f57-9516-fac8d1237434">…</div> subtree intercepts pointer events
+        - retrying click action
+          - waiting 500ms
+          - waiting for element to be visible, enabled and stable
+          - element is visible, enabled and stable
+          - scrolling into view if needed
+          - done scrolling
+          - <div role="group" class="rich-table-view-panel" aria-label="Личный вид таблицы 1" data-rich-table-view-controls="true">…</div> from <div data-table-owner-index="1" class="rich-table-view-layer" data-rich-table-view-controls="true" data-table-owner-block="fff68b9e-1259-4f57-9516-fac8d1237434">…</div> subtree intercepts pointer events
+        - retrying click action
+          - waiting 500ms
+          - waiting for element to be visible, enabled and stable
+          - element is visible, enabled and stable
+          - scrolling into view if needed
+          - done scrolling
+          - <select aria-label="Столбец сортировки">…</select> from <div data-table-owner-index="1" class="rich-table-view-layer" data-rich-table-view-controls="true" data-table-owner-block="fff68b9e-1259-4f57-9516-fac8d1237434">…</div> subtree intercepts pointer events
+        - retrying click action
+          - waiting 500ms
+          - waiting for element to be visible, enabled and stable
+          - element is visible, enabled and stable
+          - scrolling into view if needed
+          - done scrolling
+          - <label>…</label> from <div data-table-owner-index="1" class="rich-table-view-layer" data-rich-table-view-controls="true" data-table-owner-block="fff68b9e-1259-4f57-9516-fac8d1237434">…</div> subtree intercepts pointer events
+      - retrying click action
+        - waiting 500ms
+
+
+      45 | test('RTS206 invalid filter operands keep the last applied view correctable',async({page})=>{const{editor,panel,host}=await seed(page);await filter(panel,'1');await expect.poll(()=>values(editor)).toEqual(['2','3']);await filter(panel,'oops');await expect(panel.getByRole('alert')).toContainText('чис');await expect.poll(()=>values(editor)).toEqual(['2','3']);await expect(panel.getByLabel('Значение фильтра 1',{exact:true})).toHaveValue('oops');});
+      46 | for(const savedAction of[false,true])test(`RTS207 ${savedAction?'saved':'local'} Undo keeps prior typing and reverses only the sort`,async({page})=>{
+    > 47 |  await page.addInitScript(()=>{const original=window.setTimeout.bind(window);window.setTimeout=((handler:TimerHandler,delay?:number,...args:unknown[])=>original(handler,delay===700?20000:delay,...args))as typeof window.setTimeout;});const{d,id,editor,panel}=await seed(page);await editor.locator(':scope > p').first().click();await editor.press('End');await page.keyboard.insertText('Prior');await sort(panel);await expect.poll(()=>values(editor)).toEqual(['1','2','3']);if(savedAction){await editor.press('Control+Enter');await awaitSaved(page);await groupedControl(page,'button',{name:'↶ Отменить',exact:true}).click();await awaitSaved(page);expect((await saved(d,id)).content.slice(1).map(r=>richTableCellText(r.content[1]))).toEqual(['2','1','3']);expect(JSON.stringify((await d.snapshot()).blocks.find(b=>b.uuid===id)?.document)).toContain('IntroPrior');}else{await editor.press('Control+z');await expect.poll(()=>values(editor)).toEqual(['2','1','3']);await expect(editor).toContainText('IntroPrior');}
+         |                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                      ^
+      48 | });
+      49 | test('RTS208 a stale sort retains its full draft and never overwrites foreign content',async({page})=>{
+      50 |  const{d,id,editor,panel}=await seed(page);const hold=await holdRequest(page,p=>p.command!==null&&typeof p.command==='object'&&Reflect.get(p.command,'kind')==='block.content.set'&&Reflect.get(p.command,'uuid')===id);try{await sort(panel);await editor.press('Control+Enter');await expect.poll(hold.entered).toBe(true);await d.legacy({kind:'block.content.set',uuid:id,document:{type:'doc',schema:1,content:[paragraph('Foreign canonical table change'),fixture(['8','9','7'])]}});hold.release();await expect(page.getByText(/измен|устар|конфликт/i).first()).toBeVisible();await expect.poll(async()=>JSON.stringify((await d.snapshot()).blocks.find(b=>b.uuid===id)?.document)).toContain('Foreign canonical table change');await expect(groupedControl(page,'textbox',{name:/измен|Rich текст/}).first()).toBeVisible();}finally{await hold.dispose();}
+        at E:\dev\codex\tessera_2\tests\e2e\rich-block-table-views.spec.ts:47:614
+
+    Error Context: openspec\changes\fix-rich-table-view-panel-space\evidence\ui-retained-r1-artifacts\rich-block-table-views-RTS-0c3e2--and-reverses-only-the-sort\error-context.md
+
+    attachment #2: trace (application/zip) ─────────────────────────────────────────────────────────
+    openspec\changes\fix-rich-table-view-panel-space\evidence\ui-retained-r1-artifacts\rich-block-table-views-RTS-0c3e2--and-reverses-only-the-sort\trace.zip
+    Usage:
+
+        pnpm exec playwright show-trace openspec\changes\fix-rich-table-view-panel-space\evidence\ui-retained-r1-artifacts\rich-block-table-views-RTS-0c3e2--and-reverses-only-the-sort\trace.zip
+
+    ────────────────────────────────────────────────────────────────────────────────────────────────
+
+
+Testing stopped early after 1 maximum allowed failures.
+
+  1 failed
+    tests\e2e\rich-block-table-views.spec.ts:1:57 › RTS207 saved Undo keeps prior typing and reverses only the sort 
+  262 did not run
+  12 passed (1.5m)
+  1 error was not a part of any test, see above for details
+[ELIFECYCLE] Command failed with exit code 1.

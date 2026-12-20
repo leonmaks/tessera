@@ -1,0 +1,41 @@
+$ node --require ./scripts/windows-user-info-shim.cjs ./node_modules/@playwright/test/cli.js test --config playwright.electron.config.ts tests/desktop/persistent-editor-history.spec.ts --output .tmp/persistent-history-red
+
+Running 1 test using 1 worker
+
+(node:29788) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+(Use `node --trace-warnings ...` to show where the warning was created)
+  x  1 tests\desktop\persistent-editor-history.spec.ts:26:1 › Ctrl+Z after a full restart re-removes the restored empty table block (19.5s)
+
+
+  1) tests\desktop\persistent-editor-history.spec.ts:26:1 › Ctrl+Z after a full restart re-removes the restored empty table block 
+
+    Error: expect(received).toBe(expected) // Object.is equality
+
+    Expected: true
+    Received: false
+
+    Call Log:
+    - Timeout 10000ms exceeded while waiting on the predicate
+
+      81 |     await expect(table.locator('td')).toHaveText('');
+      82 |     await expect(table.locator('th')).toHaveCount(0);
+    > 83 |     await expect.poll(async () => (await reopenedDriver.snapshot()).canUndo).toBe(true);
+         |                                                                              ^
+      84 |     expect(await reopenedDriver.snapshot()).toEqual(restored);
+      85 |     await table.evaluate(el => el.scrollIntoView({block:'center'}));
+      86 |     await expect(table).toBeInViewport({ratio:.99});
+        at E:\dev\codex\tessera_2\tests\desktop\persistent-editor-history.spec.ts:83:78
+
+    Error Context: .tmp\persistent-history-red\persistent-editor-history--94222--restored-empty-table-block\error-context.md
+
+    attachment #2: trace (application/zip) ─────────────────────────────────────────────────────────
+    .tmp\persistent-history-red\persistent-editor-history--94222--restored-empty-table-block\trace.zip
+    Usage:
+
+        pnpm exec playwright show-trace .tmp\persistent-history-red\persistent-editor-history--94222--restored-empty-table-block\trace.zip
+
+    ────────────────────────────────────────────────────────────────────────────────────────────────
+
+  1 failed
+    tests\desktop\persistent-editor-history.spec.ts:26:1 › Ctrl+Z after a full restart re-removes the restored empty table block 
+[ELIFECYCLE] Command failed with exit code 1.

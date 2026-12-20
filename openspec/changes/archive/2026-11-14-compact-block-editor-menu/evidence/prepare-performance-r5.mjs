@@ -1,0 +1,8 @@
+import{readFileSync,writeFileSync,mkdirSync,existsSync,copyFileSync}from'node:fs';import{dirname}from'node:path';import{createHash}from'node:crypto';
+const dir='openspec/changes/compact-block-editor-menu',scope=JSON.parse(readFileSync(dir+'/evidence/scope-r3.json','utf8'));
+const production=['packages/editor-ui/src/rich-block-editor.tsx','apps/web/src/rich-readonly-view.tsx'],tests=['tests/unit/rich-table-draft-performance.test.ts','tests/bdd/features/large-table-performance.feature','tests/bdd/steps/large-table-performance.steps.ts'];
+if(existsSync(dir+'/evidence/repair-start-r5.json'))throw Error('Repair baseline already frozen');
+const hashes={};for(const p of [...scope.production,...scope.tests,...production])if(existsSync(p)){const bytes=readFileSync(p);hashes[p]=createHash('sha256').update(bytes).digest('hex');if(production.includes(p)){const dest=dir+'/evidence/repair-start-r5/'+p;mkdirSync(dirname(dest),{recursive:true});copyFileSync(p,dest);}}
+writeFileSync(dir+'/evidence/repair-start-r5.json',JSON.stringify({date:new Date().toISOString(),baseCommit:'14bb4077f89d4c43be28e6ad2ed57914a8799fed',hashes},null,2)+'\n');
+writeFileSync(dir+'/evidence/scope-r5.json',JSON.stringify({...scope,production:[...scope.production,...production],tests:[...scope.tests,...tests]},null,2)+'\n');
+const control='docs/phase-control/CURRENT_PHASE.md';let text=readFileSync(control,'utf8').replace('PHASE_STATUS: VERIFICATION','PHASE_STATUS: PLAN').replace('PRE_IMPLEMENTATION_GATE: '+dir+'/evidence/pre-implementation-gate.json','PRE_IMPLEMENTATION_GATE: '+dir+'/evidence/pre-implementation-gate-r5.json');text=text.replace('IMPLEMENTATION_SCOPE:\n','IMPLEMENTATION_SCOPE:\n'+[...production,...tests].map(p=>'- '+p).join('\n')+'\n');writeFileSync(control,text);

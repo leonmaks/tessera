@@ -1,0 +1,48 @@
+(!) Your Vite config uses features that are unsupported by `configLoader: 'native'`, which is planned to become the default in a future major version of Vite:
+  - import "./scripts/editor-host" without a file extension (../../vite.config.ts:3:28). Add the file extension
+Set `VITE_CONFIG_NATIVE_IGNORE_WARNING=true` to suppress this warning.
+
+Running 1 test using 1 worker
+
+(node:49264) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+(Use `node --trace-warnings ...` to show where the warning was created)
+  x  1 tests\e2e\rich-table-view-overlay.spec.ts:1:68 › TVP15 reader controls survive settling ordinary cell typing in the default view (7.5s)
+Testing stopped early after 1 maximum allowed failures.
+
+
+  1) tests\e2e\rich-table-view-overlay.spec.ts:1:68 › TVP15 reader controls survive settling ordinary cell typing in the default view 
+
+    Error: expect(locator).toBeVisible() failed
+
+    Locator: locator('[data-table-owner-block="3a5265d3-58ea-4558-9f56-dd961e11d885"]').getByRole('button', { name: 'Вид таблицы 1', exact: true })
+    Expected: visible
+    Timeout: 5000ms
+    Error: element(s) not found
+
+    Call log:
+      - Expect "toBeVisible" locator('[data-table-owner-block="3a5265d3-58ea-4558-9f56-dd961e11d885"]').getByRole('button', { name: 'Вид таблицы 1', exact: true }) with timeout 5000ms
+      - waiting for locator('[data-table-owner-block="3a5265d3-58ea-4558-9f56-dd961e11d885"]').getByRole('button', { name: 'Вид таблицы 1', exact: true })
+
+
+      29 | test('TVP14 form sections do not resize pinned table',async({page})=>{const s=await seed(page);await s.trigger.click();await s.panel.getByRole('button',{name:'Закрепление',exact:true}).click();await s.panel.getByRole('button',{name:'Закрепить шапку сверху',exact:true}).click();const before=await box(s.table);await s.panel.getByRole('button',{name:'Фильтры',exact:true}).click();const after=await box(s.table);expect(after.height).toBe(before.height);expect(after.width).toBe(before.width);});
+      30 | test('TVP15 reopening does not persist open panel state',async({page})=>{const s=await seed(page,2);await s.trigger.click();await page.reload();await expect(s.panel).toHaveCount(0);await expect(s.host.locator('table')).toHaveCount(1);});
+    > 31 | test('TVP15 reader controls survive settling ordinary cell typing in the default view',async({page})=>{const s=await seed(page,3);await page.keyboard.insertText('Typed');await s.editor.press('Control+Enter');await expect(s.editor).toHaveCount(0);await expect(s.host.locator('.rich-readonly table')).toBeVisible();await s.host.locator('.rich-readonly table').hover();await expect(s.trigger).toBeVisible();await s.trigger.click();await expect(s.panel).toBeVisible();});
+         |                                                                                                                                                                                                                                                                                                                                                                                                       ^
+      32 |
+      33 | test('TVP13 reader view initializes its session and filters without activating editing',async({page})=>{const s=await seed(page,3,0,false);await s.table.hover();await s.trigger.click();await s.panel.getByRole('button',{name:'Фильтры',exact:true}).click();await s.panel.getByLabel('Значение фильтра 1',{exact:true}).fill('absent');await s.panel.getByRole('button',{name:'Применить фильтры',exact:true}).click();await expect(s.table.locator('tr:visible')).toHaveCount(1);await expect(s.editor).toHaveCount(0);await expect(s.panel).toBeVisible();});
+      34 |
+        at E:\dev\codex\tessera_2\tests\e2e\rich-table-view-overlay.spec.ts:31:391
+
+    Error Context: openspec\changes\relocate-rich-table-view-controls\evidence\reader-transition-new-red-artifacts\rich-table-view-overlay-TV-34aa8--typing-in-the-default-view\error-context.md
+
+    attachment #2: trace (application/zip) ─────────────────────────────────────────────────────────
+    openspec\changes\relocate-rich-table-view-controls\evidence\reader-transition-new-red-artifacts\rich-table-view-overlay-TV-34aa8--typing-in-the-default-view\trace.zip
+    Usage:
+
+        npx playwright show-trace openspec\changes\relocate-rich-table-view-controls\evidence\reader-transition-new-red-artifacts\rich-table-view-overlay-TV-34aa8--typing-in-the-default-view\trace.zip
+
+    ────────────────────────────────────────────────────────────────────────────────────────────────
+
+  1 failed
+    tests\e2e\rich-table-view-overlay.spec.ts:1:68 › TVP15 reader controls survive settling ordinary cell typing in the default view 
+  1 error was not a part of any test, see above for details

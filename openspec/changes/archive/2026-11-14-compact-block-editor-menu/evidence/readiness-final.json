@@ -1,0 +1,36 @@
+{
+  "gateStatus": "FAIL",
+  "readiness": "BLOCKED",
+  "reviewType": "final post-readiness assessment; not POST approval",
+  "reviewerContext": "fresh-read-only",
+  "reviewerModel": "GPT-6 / Codex frontier model family; exact serving variant unavailable",
+  "reviewSession": "/root/final_readonly_review; 2026-11-13; supplemental follow-up",
+  "changeName": "compact-block-editor-menu",
+  "phase": "07",
+  "archiveAllowed": false,
+  "nextPhaseAllowed": false,
+  "findings": [
+    "No production correctness blocker discovered; all 53 original labelled handlers unchanged",
+    "Current checks: 6 compact UI, 126 functional, 9 BDD scenarios, 995 verify tests, 4 Electron tests and 49 parity tests pass; strict change validation passes",
+    "Required unchanged performance budgets fail: mount 1720 > 1500ms and input p95 168.2 > 100ms",
+    "Original-version mount also failed; this does not exclude candidate regression",
+    "Independent follow-up: 14194 original plus 23 anchored supplemental inherited fingerprints; no drift or unauthorized outside paths",
+    "Exactly 23 accounting-only control entries match supplement; PRE/R2/R3/R4 fingerprints remain valid",
+    "Current production/test fingerprints match reviewed implementation; no POST PASS or archive approval"
+  ],
+  "reviewedProduction": {
+    "apps/web/src/main.tsx": "6b26b28ff80fadba7cf930607eb77205ea192a10a8997cab50482d4b8061bf4b",
+    "apps/web/src/style.css": "0fe09b8b56d71324f8b7d73e160cc414dcaf49da38d3aa821892d4a3f26aa6bc",
+    "packages/editor-ui/src/rich-table-controls.tsx": "116aa875cf1af587388ccc855ad4a5a36695a9395107bd1fa08d79e434bf7139",
+    "packages/editor-ui/src/editor-menu-popover.tsx": "4ba31142fedfa40a18128813768e9b6eba14502179c2c65f464aa2b93f776113",
+    "packages/editor-ui/src/editor-menu-icons.tsx": "e1686b24eb020cb8010b2ebab31c6d08fd752b05d28683f9da04e704522234e9",
+    "packages/editor-ui/src/index.ts": "775b97a7d0317add09ff2df942802f18dc3509d19142173d3dbf39c9a9edcf21"
+  },
+  "stableEvidence": {
+    "inherited-dirty-baseline.json": "e4e3a8ad0ea4202d4fdd1bec161cee7517caf7375bb8a3a47c9688c5c3dcf8e5",
+    "inherited-longpaths.json": "cc778cac93af32c0a1d1b82b17ea5cc18313e17ba84a3eca9cf3e7a81386e2ee",
+    "prove-longpaths.mjs": "6993624f849db47e9a1f608263fd9f800ee7845db3c6b70b62e5a9832166e6ef",
+    "check-integrity.mjs": "547ea3d56be9d546fbd637d0b89beb73acf16aa31397202600e1b2f63c3f85b1",
+    "longpaths-audit.md": "099508f65fb693285cf9c0edaad457f3bf5fb05bb8cc835ed1642a466429b65b"
+  }
+}

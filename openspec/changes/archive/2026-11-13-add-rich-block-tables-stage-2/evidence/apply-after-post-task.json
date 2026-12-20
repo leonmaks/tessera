@@ -1,0 +1,169 @@
+{
+  "changeName": "add-rich-block-tables-stage-2",
+  "changeDir": "E:\\dev\\codex\\tessera_2\\openspec\\changes\\add-rich-block-tables-stage-2",
+  "schemaName": "spec-driven",
+  "contextFiles": {
+    "proposal": [
+      "E:\\dev\\codex\\tessera_2\\openspec\\changes\\add-rich-block-tables-stage-2\\proposal.md"
+    ],
+    "specs": [
+      "E:\\dev\\codex\\tessera_2\\openspec\\changes\\add-rich-block-tables-stage-2\\specs\\editor-ui\\spec.md",
+      "E:\\dev\\codex\\tessera_2\\openspec\\changes\\add-rich-block-tables-stage-2\\specs\\import-export\\spec.md"
+    ],
+    "design": [
+      "E:\\dev\\codex\\tessera_2\\openspec\\changes\\add-rich-block-tables-stage-2\\design.md"
+    ],
+    "tasks": [
+      "E:\\dev\\codex\\tessera_2\\openspec\\changes\\add-rich-block-tables-stage-2\\tasks.md"
+    ]
+  },
+  "progress": {
+    "total": 26,
+    "complete": 25,
+    "remaining": 1
+  },
+  "tasks": [
+    {
+      "id": "1",
+      "description": "1.1 Зафиксировать текущий baseline, upstream pin, inherited dirty inventory и точный allow-list из design; подготовить отдельный handoff с Phase14 selection/Phase08 interchange dependencies и решениями пользователя. Проверка: `git -c core.fsmonitor=false status --short`; `git rev-parse HEAD`; `pnpm exec openspec validate add-rich-block-tables-stage-2 --strict`.",
+      "done": true
+    },
+    {
+      "id": "2",
+      "description": "1.2 Получить свежий независимый read-only PRE, freeze planning fingerprints, согласовать current control; честная идентификация выбранной модели должна распознаваться существующим classifier без его ослабления. Только после PASS открыть реализацию. Проверка: `pnpm phase:pre`; `pnpm check:phase-gate`.",
+      "done": true
+    },
+    {
+      "id": "3",
+      "description": "1.3 Перенести planning blueprint RTS201–233 в active tests/bdd feature и создать bindings к реальным independently asserted tests; сохранить stage1 bindings/assertions. Проверка: `pnpm test:bdd --tags @rich-tables-stage-2 --dry-run`; ожидаемый RED до production: `pnpm test:bdd --tags @rich-tables-stage-2`.",
+      "done": true
+    },
+    {
+      "id": "4",
+      "description": "2.1 Создать minimal RED для semantic rich keys, stable ties/empty-last, exact decimal/Gregorian validation, immutable input и legacy guard; добавить permanent fixtures. Проверка: `pnpm test tests/unit/rich-table-sort.test.ts tests/unit/rich-table-view.test.ts`.",
+      "done": true
+    },
+    {
+      "id": "5",
+      "description": "2.2 Реализовать pure keys/permutation/visibility helpers и публичные exports без platform imports; GREEN и текущий codec round-trip. Проверка: `pnpm test tests/unit/rich-table-sort.test.ts tests/unit/rich-table-view.test.ts tests/unit/rich-tables.test.ts`; `pnpm typecheck`; `pnpm check:boundaries`.",
+      "done": true
+    },
+    {
+      "id": "6",
+      "description": "2.3 Сначала RED, затем versioned local-preference adapter: validation, graph/block/table scope, SHA baseline, generation guard, storage failure, duplicate tables, foreign reset и own-edit acknowledgement/remap. Проверка: `pnpm test tests/unit/rich-table-view-preferences.test.ts tests/contracts/rich-block-table-views.test.ts`.",
+      "done": true
+    },
+    {
+      "id": "7",
+      "description": "2.4 Добавить fast-check permutation/comparator/visibility/inverse-map properties и неизменяемые seeds 20261120–20261123; обновить source-map evidence qualification для нового deviation. Проверка: `pnpm test tests/property/rich-block-table-views.test.ts`; `pnpm check:specs`; `pnpm exec openspec validate add-rich-block-tables-stage-2 --strict`.",
+      "done": true
+    },
+    {
+      "id": "8",
+      "description": "3.1 Добавить RED RTS201–209: оба направления, полные rich rows/headers/widths, hidden rows, no-op, invalid key, pending typing, local/saved Undo, two pending Undo/late ack и stale predecessor. Проверка: `pnpm test tests/unit/rich-table-sort.test.ts tests/contracts/rich-block-table-views.test.ts`; `pnpm test:e2e tests/e2e/rich-block-table-views.spec.ts --grep 'RTS20[1-9]'`.",
+      "done": true
+    },
+    {
+      "id": "9",
+      "description": "3.2 Подключить доступные sort controls и единственный tableEditMeta/semantic-save/history path, remap hidden row coordinates и caret; не вводить auto-resort. Проверка GREEN: `pnpm test tests/unit/rich-table-sort.test.ts tests/contracts/rich-block-table-views.test.ts`; `pnpm test:e2e tests/e2e/rich-block-table-views.spec.ts --grep 'RTS20[1-9]'`.",
+      "done": true
+    },
+    {
+      "id": "10",
+      "description": "3.3 Проверить identity/tree/page/reference invariants и настоящий native graph commit/Undo differential; создать candidate table fixture с отдельным provenance. Проверка: `pnpm test tests/parity/rich-block-table-views.test.ts tests/parity/rich-block-tables.test.ts`; `pnpm test tests/unit/editor-client-publish.test.ts tests/unit/editor-authority.test.ts`.",
+      "done": true
+    },
+    {
+      "id": "11",
+      "description": "4.1 Добавить RED RTS210–212/220: AND predicates, invalid operands, empty result, counts, max10/1000char и edited-row keep-visible/composition. Проверка: `pnpm test tests/unit/rich-table-view.test.ts`; `pnpm test:e2e tests/e2e/rich-block-table-views.spec.ts --grep 'RTS21[0-2]|RTS220'`.",
+      "done": true
+    },
+    {
+      "id": "12",
+      "description": "4.2 Реализовать Apply/Cancel filter form, общую reader/editor visibility projection, separate clear-filters/Show-all/reset actions и accessible counts; keep-active-row без мутации native model. Проверка GREEN: `pnpm test tests/unit/rich-table-view.test.ts tests/contracts/rich-block-table-views.test.ts`; `pnpm test:e2e tests/e2e/rich-block-table-views.spec.ts --grep 'RTS21[0-2]|RTS220'`.",
+      "done": true
+    },
+    {
+      "id": "13",
+      "description": "4.3 Закрепить zero graph-command/revision/history invariants, debounce/draft independence, пустую таблицу и preference restart/reset. Проверка: `pnpm test tests/contracts/rich-block-table-views.test.ts tests/unit/rich-table-view-preferences.test.ts`; `pnpm test:e2e tests/e2e/rich-block-table-views.spec.ts --grep 'RTS21[6-9]|RTS228'`.",
+      "done": true
+    },
+    {
+      "id": "14",
+      "description": "5.1 Добавить RED RTS213–215/221–223/233: hide/restore, header/last-column guards, all-data-hidden recovery, focus, physical range gaps, readonly legacy и view-aware keys. Проверка: `pnpm test tests/unit/rich-table-view.test.ts`; `pnpm test:e2e tests/e2e/rich-block-table-views.spec.ts --grep 'RTS21[3-5]|RTS22[1-3]|RTS233'`.",
+      "done": true
+    },
+    {
+      "id": "15",
+      "description": "5.2 Реализовать controls и hidden decorations, keyboard/caret guards и explicit action reasons, Show-all-before-structure; одиночный edit/resize сохраняет полный документ. Проверка GREEN: `pnpm test tests/contracts/rich-block-table-views.test.ts tests/property/rich-block-table-views.test.ts`; `pnpm test:e2e tests/e2e/rich-block-table-views.spec.ts --grep 'RTS21[3-5]|RTS22[1-3]|RTS233'`.",
+      "done": true
+    },
+    {
+      "id": "16",
+      "description": "5.3 Сначала RED, затем full/visible-copy distinction RTS230–232 с rich rectangle, empty result/loss/limits; legacy profiles неизменны. Проверка: `pnpm test:e2e tests/e2e/rich-block-table-views.spec.ts --grep 'RTS23[0-2]'`; `pnpm test tests/unit/rich-table-interchange.test.ts tests/unit/rich-table-clipboard.test.ts tests/parity/import-export.test.ts`.",
+      "done": true
+    },
+    {
+      "id": "17",
+      "description": "6.1 Создать RED RTS224–226: pin top/left/both/absent-header, resized/hidden columns, corner scopes, small-height fallback, zoom и horizontal overflow. Проверка: `pnpm test:e2e tests/e2e/rich-block-table-views.spec.ts --grep 'RTS22[4-6]'`.",
+      "done": true
+    },
+    {
+      "id": "18",
+      "description": "6.2 Реализовать single-semantic-DOM sticky table viewport, offsets/background/stacking/focus reveal и локальные pin preferences без graph mutation. Проверка GREEN: `pnpm test:e2e tests/e2e/rich-block-table-views.spec.ts --grep 'RTS22[4-6]'`; `pnpm test tests/contracts/rich-block-table-views.test.ts`.",
+      "done": true
+    },
+    {
+      "id": "19",
+      "description": "6.3 До принятия CSS закрепить exact fixture/raw sample метод и выполнить frozen stage1/new view/sort/scroll budgets из design; на FAIL RCA и исправление, не изменение budget. Проверка: `pnpm test:e2e tests/e2e/rich-block-table-views.spec.ts --grep performance`; `pnpm test:e2e tests/e2e/rich-block-tables.spec.ts --grep performance`.",
+      "done": true
+    },
+    {
+      "id": "20",
+      "description": "7.1 Добавить RED RTS216–219/227–229 на page/journal/event, клавиатуру/IME/Escape/live counts, 360/1280px × zoom0.5/1/2, invalid storage/legacy и non-destructive reset; затем исправить интеграцию в scope. Проверка: `pnpm test:e2e tests/e2e/rich-block-table-views.spec.ts --grep 'RTS21[6-9]|RTS22[7-9]'`; `pnpm test tests/unit/rich-table-view-preferences.test.ts`.",
+      "done": true
+    },
+    {
+      "id": "21",
+      "description": "7.2 Создать isolated Electron RED→GREEN: local view restart, saved sort restart/Undo, pending-close/stale recovery, corrupt storage; не использовать пользовательские профили. Проверка: `pnpm build:desktop`; `pnpm test:desktop tests/desktop/rich-block-table-views.spec.ts`.",
+      "done": true
+    },
+    {
+      "id": "22",
+      "description": "7.3 Обновить contextual shortcut help/source-map и traceability каждого RTS к actual fixture/test/command; архитектурные docs менять только при explicit decision. Подготовить usability script без выдачи прогнозного CX за измеренный. Проверка: `pnpm test:e2e tests/e2e/rich-block-table-views.spec.ts --grep RTS229`; `pnpm check:specs`; `pnpm exec openspec validate add-rich-block-tables-stage-2 --strict`.",
+      "done": true
+    },
+    {
+      "id": "23",
+      "description": "8.1 На immutable implementation freeze последовательно выполнить stage2 и stage1 BDD/UI, оба Electron lifecycle suites и retained editor regressions без skips/retries под видом PASS. Проверка: `pnpm test:bdd --tags @rich-tables-stage-2`; `pnpm test:bdd --tags @rich-tables-stage-1`; `pnpm test:e2e tests/e2e/rich-block-table-views.spec.ts tests/e2e/rich-block-tables.spec.ts`; `pnpm test:desktop tests/desktop/rich-block-table-views.spec.ts tests/desktop/rich-block-tables.spec.ts`; `pnpm test:e2e tests/e2e/editor-menu.spec.ts tests/e2e/rich-typography.spec.ts tests/e2e/rich-editor-section.spec.ts tests/e2e/block-structure-keys.spec.ts`.",
+      "done": true
+    },
+    {
+      "id": "24",
+      "description": "8.2 Выполнить обязательный native parity и полный verify, сохранить actual outputs/raw samples и inherited preservation audit. Проверка: `pnpm test:parity`; `pnpm verify`; `pnpm exec openspec validate --all --strict`; `pnpm check:phase-gate`.",
+      "done": true
+    },
+    {
+      "id": "25",
+      "description": "8.3 Провести OpenSpec Verify, свежий независимый POST на exact immutable fingerprints, затем actual machine POST; false model eligibility/required failure — стоп и fresh review. Проверка: `pnpm exec openspec validate add-rich-block-tables-stage-2 --strict`; `pnpm phase:post`.",
+      "done": true
+    },
+    {
+      "id": "26",
+      "description": "8.4 Только после всех exits sync/archive, byte-preserving report relocation и task update, locked HANDOFF_REQUIRED и fresh archive review; не запускать следующий этап автоматически. Проверка: `pnpm exec openspec validate --all --strict`; `pnpm check:phase-gate`; `pnpm exec openspec list --json`.",
+      "done": false
+    }
+  ],
+  "taskTrackingConfigured": true,
+  "state": "ready",
+  "instruction": "Read context files, work through pending tasks, mark complete as you go.\nPause if you hit blockers or need clarification.",
+  "context": "Product: TypeScript behavioral reimplementation of current Logseq DB-first behavior.\nLanguage: specifications and design notes may be written in Russian; identifiers and source code use English.\nRuntime: Node.js >=22.20.0, TypeScript 5.9 strict ESM, pnpm.\nArchitecture: the graph worker is the sole mutable graph authority. UI/CLI/plugins/sync use semantic commands.\nPersistence: SQLite is authoritative local persistence; search/client-op stores are rebuildable.\nIdentity: UUID is public identity; numeric SQLite ids are internal.\nUI: React renderer consumes immutable snapshots and revision-aware render deltas.\nTesting: Gherkin/Cucumber for BDD, Vitest for TDD, fast-check for invariants, Playwright for UI, differential tests against a pinned Logseq baseline.\nCompatibility: preserve observable Logseq behavior, query semantics, import/export semantics, plugin-facing contracts, and sync ordering. Do not transliterate upstream source.\nLegal/clean-room: source may be studied to specify behavior, but implementation must be independently authored.\n",
+  "operationGuidance": [
+    "Never bypass a failing compatibility test with a hardcoded fixture-only path.",
+    "Run the narrowest tests after each red/green cycle, then run pnpm verify before completion."
+  ],
+  "root": {
+    "path": "E:\\dev\\codex\\tessera_2",
+    "source": "nearest"
+  }
+}

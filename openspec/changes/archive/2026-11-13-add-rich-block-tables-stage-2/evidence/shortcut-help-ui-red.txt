@@ -1,0 +1,261 @@
+$ node --require ./scripts/windows-user-info-shim.cjs ./node_modules/@playwright/test/cli.js test tests/e2e/rich-block-table-views.spec.ts --grep RTS233 --retries=0 --reporter=json --output=openspec/changes/add-rich-block-tables-stage-2/evidence/shortcut-help-ui-red-artifacts
+(!) Your Vite config uses features that are unsupported by `configLoader: 'native'`, which is planned to become the default in a future major version of Vite:
+  - import "./scripts/editor-host" without a file extension (../../vite.config.ts:3:28). Add the file extension
+Set `VITE_CONFIG_NATIVE_IGNORE_WARNING=true` to suppress this warning.
+17:14:46 [vite] (client) Re-optimizing dependencies because vite config has changed
+{
+  "config": {
+    "argv": [
+      "E:\\Program Files\\nodejs\\node.exe",
+      "E:\\dev\\codex\\tessera_2\\node_modules\\@playwright\\test\\cli.js",
+      "test",
+      "tests/e2e/rich-block-table-views.spec.ts",
+      "--grep",
+      "RTS233",
+      "--retries=0",
+      "--reporter=json",
+      "--output=openspec/changes/add-rich-block-tables-stage-2/evidence/shortcut-help-ui-red-artifacts"
+    ],
+    "configFile": "E:\\dev\\codex\\tessera_2\\playwright.config.ts",
+    "rootDir": "E:/dev/codex/tessera_2/tests/e2e",
+    "failOnFlakyTests": false,
+    "forbidOnly": false,
+    "fullyParallel": false,
+    "globalSetup": "E:\\dev\\codex\\tessera_2\\tests\\e2e\\global-setup.ts",
+    "globalTeardown": null,
+    "globalTimeout": 0,
+    "grep": {},
+    "grepInvert": null,
+    "maxFailures": 0,
+    "metadata": {
+      "actualWorkers": 1
+    },
+    "preserveOutput": "always",
+    "projects": [
+      {
+        "outputDir": "E:/dev/codex/tessera_2/openspec/changes/add-rich-block-tables-stage-2/evidence/shortcut-help-ui-red-artifacts",
+        "repeatEach": 1,
+        "retries": 0,
+        "metadata": {
+          "actualWorkers": 1
+        },
+        "id": "",
+        "name": "",
+        "testDir": "E:/dev/codex/tessera_2/tests/e2e",
+        "testIgnore": [],
+        "testMatch": [
+          "**/*.@(spec|test).?(c|m)[jt]s?(x)"
+        ],
+        "timeout": 30000
+      }
+    ],
+    "quiet": false,
+    "reporter": [
+      [
+        "json"
+      ]
+    ],
+    "reportSlowTests": {
+      "max": 5,
+      "threshold": 300000
+    },
+    "shard": null,
+    "tags": [],
+    "updateSnapshots": "missing",
+    "updateSourceMethod": "patch",
+    "version": "1.63.0",
+    "workers": 1,
+    "webServer": null
+  },
+  "suites": [
+    {
+      "title": "rich-block-table-views.spec.ts",
+      "file": "rich-block-table-views.spec.ts",
+      "column": 0,
+      "line": 0,
+      "specs": [
+        {
+          "title": "RTS233 hidden zero-row headerless root recovers modifier navigation without graph writes",
+          "ok": true,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 30000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "",
+              "projectName": "",
+              "results": [
+                {
+                  "workerIndex": 0,
+                  "parallelIndex": 0,
+                  "status": "passed",
+                  "duration": 4505,
+                  "errors": [],
+                  "stdout": [],
+                  "stderr": [],
+                  "retry": 0,
+                  "startTime": "2026-11-13T14:14:48.355Z",
+                  "annotations": [],
+                  "attachments": []
+                }
+              ],
+              "status": "expected"
+            }
+          ],
+          "id": "4a2de7a146d311f1879f-d41e42ba35626c30350e",
+          "file": "rich-block-table-views.spec.ts",
+          "line": 1,
+          "column": 68
+        },
+        {
+          "title": "RTS233 filtered zero-row headerless root recovers modifier navigation without graph writes",
+          "ok": true,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 30000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "",
+              "projectName": "",
+              "results": [
+                {
+                  "workerIndex": 0,
+                  "parallelIndex": 0,
+                  "status": "passed",
+                  "duration": 3657,
+                  "errors": [],
+                  "stdout": [],
+                  "stderr": [],
+                  "retry": 0,
+                  "startTime": "2026-11-13T14:14:53.205Z",
+                  "annotations": [],
+                  "attachments": []
+                }
+              ],
+              "status": "expected"
+            }
+          ],
+          "id": "4a2de7a146d311f1879f-7800db29dd53fdf98656",
+          "file": "rich-block-table-views.spec.ts",
+          "line": 1,
+          "column": 68
+        },
+        {
+          "title": "RTS233 only-table zero-row headerless root recovers modifier navigation without graph writes",
+          "ok": true,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 30000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "",
+              "projectName": "",
+              "results": [
+                {
+                  "workerIndex": 0,
+                  "parallelIndex": 0,
+                  "status": "passed",
+                  "duration": 3754,
+                  "errors": [],
+                  "stdout": [],
+                  "stderr": [],
+                  "retry": 0,
+                  "startTime": "2026-11-13T14:14:56.878Z",
+                  "annotations": [],
+                  "attachments": []
+                }
+              ],
+              "status": "expected"
+            }
+          ],
+          "id": "4a2de7a146d311f1879f-05aad5cdc36143c6fc99",
+          "file": "rich-block-table-views.spec.ts",
+          "line": 1,
+          "column": 68
+        },
+        {
+          "title": "RTS233 visible-cell Tab skips omitted rows and exits without appending hidden data",
+          "ok": false,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 30000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "",
+              "projectName": "",
+              "results": [
+                {
+                  "workerIndex": 0,
+                  "parallelIndex": 0,
+                  "status": "failed",
+                  "duration": 7587,
+                  "error": {
+                    "message": "Error: \u001b[2mexpect(\u001b[22m\u001b[31mlocator\u001b[39m\u001b[2m).\u001b[22mtoContainText\u001b[2m(\u001b[22m\u001b[32mexpected\u001b[39m\u001b[2m)\u001b[22m failed\n\nLocator: getByRole('dialog', { name: 'Сочетания клавиш', exact: true }).locator('[data-shortcut=\"table.previous\"]')\nExpected substring: \u001b[32m\"первой ячейки\"\u001b[39m\nReceived string:    \u001b[31m\"Контекстные элементыПредыдущая ячейка таблицыShift+TabПереход по видимым ячейкам, также в списке; из первой — абзац перед таблицей\"\u001b[39m\nTimeout: 5000ms\n\nCall log:\n\u001b[2m  - Expect \"toContainText\" getByRole('dialog', { name: 'Сочетания клавиш', exact: true }).locator('[data-shortcut=\"table.previous\"]') with timeout 5000ms\u001b[22m\n\u001b[2m  - waiting for getByRole('dialog', { name: 'Сочетания клавиш', exact: true }).locator('[data-shortcut=\"table.previous\"]')\u001b[22m\n\u001b[2m    14 × locator resolved to <tr data-shortcut=\"table.previous\">…</tr>\u001b[22m\n\u001b[2m       - unexpected value \"Контекстные элементыПредыдущая ячейка таблицыShift+TabПереход по видимым ячейкам, также в списке; из первой — абзац перед таблицей\"\u001b[22m\n",
+                    "stack": "Error: \u001b[2mexpect(\u001b[22m\u001b[31mlocator\u001b[39m\u001b[2m).\u001b[22mtoContainText\u001b[2m(\u001b[22m\u001b[32mexpected\u001b[39m\u001b[2m)\u001b[22m failed\n\nLocator: getByRole('dialog', { name: 'Сочетания клавиш', exact: true }).locator('[data-shortcut=\"table.previous\"]')\nExpected substring: \u001b[32m\"первой ячейки\"\u001b[39m\nReceived string:    \u001b[31m\"Контекстные элементыПредыдущая ячейка таблицыShift+TabПереход по видимым ячейкам, также в списке; из первой — абзац перед таблицей\"\u001b[39m\nTimeout: 5000ms\n\nCall log:\n\u001b[2m  - Expect \"toContainText\" getByRole('dialog', { name: 'Сочетания клавиш', exact: true }).locator('[data-shortcut=\"table.previous\"]') with timeout 5000ms\u001b[22m\n\u001b[2m  - waiting for getByRole('dialog', { name: 'Сочетания клавиш', exact: true }).locator('[data-shortcut=\"table.previous\"]')\u001b[22m\n\u001b[2m    14 × locator resolved to <tr data-shortcut=\"table.previous\">…</tr>\u001b[22m\n\u001b[2m       - unexpected value \"Контекстные элементыПредыдущая ячейка таблицыShift+TabПереход по видимым ячейкам, также в списке; из первой — абзац перед таблицей\"\u001b[22m\n\n    at E:\\dev\\codex\\tessera_2\\tests\\e2e\\rich-block-table-views.spec.ts:77:1082",
+                    "location": {
+                      "file": "E:\\dev\\codex\\tessera_2\\tests\\e2e\\rich-block-table-views.spec.ts",
+                      "column": 1082,
+                      "line": 77
+                    },
+                    "snippet": "  75 | test('RTS231 visible table copy explicitly compresses physical gaps to a rich rectangle',async({page})=>{const{d,editor,panel}=await seed(page),before=await d.snapshot();await hide(panel,'row',2);await hide(panel,'column',2);const value=await copy(editor,'visible');expect(value.text).not.toContain('Row2');expect(value.text).not.toContain('Note');expect(value.text).toContain('Row1');expect(value.text).toContain('Row3');expect(value.html).toContain('data-tessera-table');expect(await d.snapshot()).toEqual(before);});\n  76 | test('RTS232 zero-result visible copy reports a reason before publishing clipboard data',async({page})=>{const{editor,panel,host}=await seed(page);await filter(panel,'20');const value=await copy(editor,'visible');expect(value).toEqual({html:'',text:''});await expect(host.getByRole('alert')).toContainText('видимых');});\n> 77 | test('RTS233 visible-cell Tab skips omitted rows and exits without appending hidden data',async({page})=>{const{d,editor,panel}=await seed(page),before=await d.snapshot();await hide(panel,'row',2);await editor.locator('tr').nth(1).locator('td p').last().click();await editor.press('Tab');expect(await editor.evaluate(el=>window.getSelection()?.anchorNode?.parentElement?.closest('tr')===el.querySelectorAll('tr')[3])).toBe(true);await editor.locator('tr').last().locator('td p').last().click();await editor.press('Tab');expect(await editor.evaluate(()=>window.getSelection()?.anchorNode?.parentElement?.closest('td,th'))).toBeNull();await expect(editor.locator('tr')).toHaveCount(4);await editor.locator('tr').nth(1).locator('td p').first().click();await page.getByRole('button',{name:'Ещё',exact:true}).click();await page.getByRole('menuitem',{name:'Сочетания клавиш',exact:true}).click();const help=page.getByRole('dialog',{name:'Сочетания клавиш',exact:true}),previous=help.locator('[data-shortcut=\"table.previous\"]');await expect(previous).toBeVisible();await expect(previous).toContainText('первой ячейки');await expect(previous).toContainText('видимых');await expect(previous).toContainText('абзац перед таблицей');await page.keyboard.press('Escape');await expect(help).toHaveCount(0);await expect(editor).toBeFocused();expect(await d.snapshot()).toEqual(before);});\n     |                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                          ^\n  78 |\n  79 | for(const surface of ['journal','event'] as const)test(`RTS229 ${surface} keyboard personal views remain usable at 360/1280 and zoom 0.5/1/2`,async({page})=>{\n  80 |  const{d,editor,panel}=await seed(page,fixture(),undefined,surface),before=await d.snapshot();"
+                  },
+                  "errors": [
+                    {
+                      "location": {
+                        "file": "E:\\dev\\codex\\tessera_2\\tests\\e2e\\rich-block-table-views.spec.ts",
+                        "column": 1082,
+                        "line": 77
+                      },
+                      "message": "Error: \u001b[2mexpect(\u001b[22m\u001b[31mlocator\u001b[39m\u001b[2m).\u001b[22mtoContainText\u001b[2m(\u001b[22m\u001b[32mexpected\u001b[39m\u001b[2m)\u001b[22m failed\n\nLocator: getByRole('dialog', { name: 'Сочетания клавиш', exact: true }).locator('[data-shortcut=\"table.previous\"]')\nExpected substring: \u001b[32m\"первой ячейки\"\u001b[39m\nReceived string:    \u001b[31m\"Контекстные элементыПредыдущая ячейка таблицыShift+TabПереход по видимым ячейкам, также в списке; из первой — абзац перед таблицей\"\u001b[39m\nTimeout: 5000ms\n\nCall log:\n\u001b[2m  - Expect \"toContainText\" getByRole('dialog', { name: 'Сочетания клавиш', exact: true }).locator('[data-shortcut=\"table.previous\"]') with timeout 5000ms\u001b[22m\n\u001b[2m  - waiting for getByRole('dialog', { name: 'Сочетания клавиш', exact: true }).locator('[data-shortcut=\"table.previous\"]')\u001b[22m\n\u001b[2m    14 × locator resolved to <tr data-shortcut=\"table.previous\">…</tr>\u001b[22m\n\u001b[2m       - unexpected value \"Контекстные элементыПредыдущая ячейка таблицыShift+TabПереход по видимым ячейкам, также в списке; из первой — абзац перед таблицей\"\u001b[22m\n\n\n  75 | test('RTS231 visible table copy explicitly compresses physical gaps to a rich rectangle',async({page})=>{const{d,editor,panel}=await seed(page),before=await d.snapshot();await hide(panel,'row',2);await hide(panel,'column',2);const value=await copy(editor,'visible');expect(value.text).not.toContain('Row2');expect(value.text).not.toContain('Note');expect(value.text).toContain('Row1');expect(value.text).toContain('Row3');expect(value.html).toContain('data-tessera-table');expect(await d.snapshot()).toEqual(before);});\n  76 | test('RTS232 zero-result visible copy reports a reason before publishing clipboard data',async({page})=>{const{editor,panel,host}=await seed(page);await filter(panel,'20');const value=await copy(editor,'visible');expect(value).toEqual({html:'',text:''});await expect(host.getByRole('alert')).toContainText('видимых');});\n> 77 | test('RTS233 visible-cell Tab skips omitted rows and exits without appending hidden data',async({page})=>{const{d,editor,panel}=await seed(page),before=await d.snapshot();await hide(panel,'row',2);await editor.locator('tr').nth(1).locator('td p').last().click();await editor.press('Tab');expect(await editor.evaluate(el=>window.getSelection()?.anchorNode?.parentElement?.closest('tr')===el.querySelectorAll('tr')[3])).toBe(true);await editor.locator('tr').last().locator('td p').last().click();await editor.press('Tab');expect(await editor.evaluate(()=>window.getSelection()?.anchorNode?.parentElement?.closest('td,th'))).toBeNull();await expect(editor.locator('tr')).toHaveCount(4);await editor.locator('tr').nth(1).locator('td p').first().click();await page.getByRole('button',{name:'Ещё',exact:true}).click();await page.getByRole('menuitem',{name:'Сочетания клавиш',exact:true}).click();const help=page.getByRole('dialog',{name:'Сочетания клавиш',exact:true}),previous=help.locator('[data-shortcut=\"table.previous\"]');await expect(previous).toBeVisible();await expect(previous).toContainText('первой ячейки');await expect(previous).toContainText('видимых');await expect(previous).toContainText('абзац перед таблицей');await page.keyboard.press('Escape');await expect(help).toHaveCount(0);await expect(editor).toBeFocused();expect(await d.snapshot()).toEqual(before);});\n     |                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                          ^\n  78 |\n  79 | for(const surface of ['journal','event'] as const)test(`RTS229 ${surface} keyboard personal views remain usable at 360/1280 and zoom 0.5/1/2`,async({page})=>{\n  80 |  const{d,editor,panel}=await seed(page,fixture(),undefined,surface),before=await d.snapshot();\n    at E:\\dev\\codex\\tessera_2\\tests\\e2e\\rich-block-table-views.spec.ts:77:1082"
+                    }
+                  ],
+                  "stdout": [],
+                  "stderr": [],
+                  "retry": 0,
+                  "startTime": "2026-11-13T14:15:00.648Z",
+                  "annotations": [],
+                  "attachments": [
+                    {
+                      "name": "error-context",
+                      "contentType": "text/markdown",
+                      "path": "E:\\dev\\codex\\tessera_2\\openspec\\changes\\add-rich-block-tables-stage-2\\evidence\\shortcut-help-ui-red-artifacts\\rich-block-table-views-RTS-5df3b-thout-appending-hidden-data\\error-context.md"
+                    },
+                    {
+                      "name": "trace",
+                      "contentType": "application/zip",
+                      "path": "E:\\dev\\codex\\tessera_2\\openspec\\changes\\add-rich-block-tables-stage-2\\evidence\\shortcut-help-ui-red-artifacts\\rich-block-table-views-RTS-5df3b-thout-appending-hidden-data\\trace.zip"
+                    }
+                  ],
+                  "errorLocation": {
+                    "file": "E:\\dev\\codex\\tessera_2\\tests\\e2e\\rich-block-table-views.spec.ts",
+                    "column": 1082,
+                    "line": 77
+                  }
+                }
+              ],
+              "status": "unexpected"
+            }
+          ],
+          "id": "4a2de7a146d311f1879f-a39feb14c3cb61f8fd9c",
+          "file": "rich-block-table-views.spec.ts",
+          "line": 1,
+          "column": 68
+        }
+      ]
+    }
+  ],
+  "errors": [],
+  "stats": {
+    "startTime": "2026-11-13T14:14:46.131Z",
+    "duration": 22515.914,
+    "expected": 3,
+    "skipped": 0,
+    "unexpected": 1,
+    "flaky": 0
+  }
+}
+[ELIFECYCLE] Command failed with exit code 1.

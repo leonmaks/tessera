@@ -1,0 +1,52 @@
+$ node --require ./scripts/windows-user-info-shim.cjs ./node_modules/@playwright/test/cli.js test tests/e2e/rich-table-view-overlay.spec.ts --grep collapsed.journal.table --workers=1 --retries=0 --max-failures=1 --output=openspec/changes/relocate-rich-table-view-controls/evidence/collapsed-r1-artifacts
+(!) Your Vite config uses features that are unsupported by `configLoader: 'native'`, which is planned to become the default in a future major version of Vite:
+  - import "./scripts/editor-host" without a file extension (../../vite.config.ts:3:28). Add the file extension
+Set `VITE_CONFIG_NATIVE_IGNORE_WARNING=true` to suppress this warning.
+
+Running 1 test using 1 worker
+
+(node:32364) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+(Use `node --trace-warnings ...` to show where the warning was created)
+  x  1 tests\e2e\rich-table-view-overlay.spec.ts:1:68 › TVP05 collapsed journal table cannot leave an orphan active-view trigger (8.0s)
+Testing stopped early after 1 maximum allowed failures.
+
+
+  1) tests\e2e\rich-table-view-overlay.spec.ts:1:68 › TVP05 collapsed journal table cannot leave an orphan active-view trigger 
+
+    Error: expect(locator).toBeHidden() failed
+
+    Locator:  locator('[data-table-owner-block="feae5b97-08d5-48c4-b16a-b1b4350bdc2f"]').getByRole('button', { name: 'Вид таблицы 1', exact: true })
+    Expected: hidden
+    Received: visible
+    Timeout:  5000ms
+
+    Call log:
+      - Expect "toBeHidden" locator('[data-table-owner-block="feae5b97-08d5-48c4-b16a-b1b4350bdc2f"]').getByRole('button', { name: 'Вид таблицы 1', exact: true }) with timeout 5000ms
+      - waiting for locator('[data-table-owner-block="feae5b97-08d5-48c4-b16a-b1b4350bdc2f"]').getByRole('button', { name: 'Вид таблицы 1', exact: true })
+        14 × locator resolved to <button aria-expanded="false" aria-haspopup="dialog" aria-label="Вид таблицы 1" data-table-view-trigger="true" class="rich-table-view-trigger">…</button>
+           - unexpected value "visible"
+
+
+      41 | test('TVP12 composition retains editor focus until deferred opening is safe',async({page})=>{const s=await seed(page,3);await s.editor.focus();await s.editor.dispatchEvent('compositionstart',{data:' composing'});await s.trigger.click();await expect(s.panel).toHaveCount(0);await expect(s.editor).toBeFocused();await s.editor.dispatchEvent('compositionend',{data:' composing'});await expect(s.panel).toBeVisible();await expect(s.editor.locator(':scope > p').first()).toHaveText('Intro');});
+      42 |
+    > 43 | test('TVP05 collapsed journal table cannot leave an orphan active-view trigger',async({page})=>{const s=await seed(page,3,0,false,'journal');await s.table.hover();await s.trigger.click();await s.panel.getByRole('button',{name:'Закрепление',exact:true}).click();await s.panel.getByRole('button',{name:'Закрепить шапку сверху',exact:true}).click();await s.panel.getByRole('button',{name:/Закрыть|Вернуться/}).first().click();await s.host.getByRole('button',{name:'Изменить высоту блока',exact:true}).press('Home');await expect(s.host.locator('.basic-block-view')).toHaveAttribute('data-basic-mode','line');await page.mouse.move(0,0);await expect(s.trigger).toBeHidden();});
+         |                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                ^
+      44 |
+      45 | test.describe('touch table views',()=>{test.use({hasTouch:true});test('TVP02 touch trigger remains available without hover and has a44px target',async({page})=>{const s=await seed(page,3,0,false);await expect(s.trigger).toBeVisible();const target=await box(s.trigger);expect(target.width).toBeGreaterThanOrEqual(44);expect(target.height).toBeGreaterThanOrEqual(44);await s.trigger.tap();await expect(s.panel).toBeVisible();await s.panel.getByRole('button',{name:/Закрыть|Вернуться/}).first().tap();await expect(s.panel).toHaveCount(0);});});
+      46 |
+        at E:\dev\codex\tessera_2\tests\e2e\rich-table-view-overlay.spec.ts:43:656
+
+    Error Context: openspec\changes\relocate-rich-table-view-controls\evidence\collapsed-r1-artifacts\rich-table-view-overlay-TV-0492b--orphan-active-view-trigger\error-context.md
+
+    attachment #2: trace (application/zip) ─────────────────────────────────────────────────────────
+    openspec\changes\relocate-rich-table-view-controls\evidence\collapsed-r1-artifacts\rich-table-view-overlay-TV-0492b--orphan-active-view-trigger\trace.zip
+    Usage:
+
+        pnpm exec playwright show-trace openspec\changes\relocate-rich-table-view-controls\evidence\collapsed-r1-artifacts\rich-table-view-overlay-TV-0492b--orphan-active-view-trigger\trace.zip
+
+    ────────────────────────────────────────────────────────────────────────────────────────────────
+
+  1 failed
+    tests\e2e\rich-table-view-overlay.spec.ts:1:68 › TVP05 collapsed journal table cannot leave an orphan active-view trigger 
+  1 error was not a part of any test, see above for details
+[ELIFECYCLE] Command failed with exit code 1.

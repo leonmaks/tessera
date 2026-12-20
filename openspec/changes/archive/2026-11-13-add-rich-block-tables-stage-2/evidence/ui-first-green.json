@@ -1,0 +1,160 @@
+$ node --require ./scripts/windows-user-info-shim.cjs ./node_modules/@playwright/test/cli.js test tests/e2e/rich-block-table-views.spec.ts --grep RTS201 --retries=0 --reporter=json --output=openspec/changes/add-rich-block-tables-stage-2/evidence/ui-first-green-traces
+(!) Your Vite config uses features that are unsupported by `configLoader: 'native'`, which is planned to become the default in a future major version of Vite:
+  - import "./scripts/editor-host" without a file extension (../../vite.config.ts:3:28). Add the file extension
+Set `VITE_CONFIG_NATIVE_IGNORE_WARNING=true` to suppress this warning.
+06:47:55 [vite] (client) dependency optimized: @tiptap/pm/view
+06:47:55 [vite] (client) optimized dependencies changed. reloading
+{
+  "config": {
+    "argv": [
+      "E:\\Program Files\\nodejs\\node.exe",
+      "E:\\dev\\codex\\tessera_2\\node_modules\\@playwright\\test\\cli.js",
+      "test",
+      "tests/e2e/rich-block-table-views.spec.ts",
+      "--grep",
+      "RTS201",
+      "--retries=0",
+      "--reporter=json",
+      "--output=openspec/changes/add-rich-block-tables-stage-2/evidence/ui-first-green-traces"
+    ],
+    "configFile": "E:\\dev\\codex\\tessera_2\\playwright.config.ts",
+    "rootDir": "E:/dev/codex/tessera_2/tests/e2e",
+    "failOnFlakyTests": false,
+    "forbidOnly": false,
+    "fullyParallel": false,
+    "globalSetup": "E:\\dev\\codex\\tessera_2\\tests\\e2e\\global-setup.ts",
+    "globalTeardown": null,
+    "globalTimeout": 0,
+    "grep": {},
+    "grepInvert": null,
+    "maxFailures": 0,
+    "metadata": {
+      "actualWorkers": 1
+    },
+    "preserveOutput": "always",
+    "projects": [
+      {
+        "outputDir": "E:/dev/codex/tessera_2/openspec/changes/add-rich-block-tables-stage-2/evidence/ui-first-green-traces",
+        "repeatEach": 1,
+        "retries": 0,
+        "metadata": {
+          "actualWorkers": 1
+        },
+        "id": "",
+        "name": "",
+        "testDir": "E:/dev/codex/tessera_2/tests/e2e",
+        "testIgnore": [],
+        "testMatch": [
+          "**/*.@(spec|test).?(c|m)[jt]s?(x)"
+        ],
+        "timeout": 30000
+      }
+    ],
+    "quiet": false,
+    "reporter": [
+      [
+        "json"
+      ]
+    ],
+    "reportSlowTests": {
+      "max": 5,
+      "threshold": 300000
+    },
+    "shard": null,
+    "tags": [],
+    "updateSnapshots": "missing",
+    "updateSourceMethod": "patch",
+    "version": "1.63.0",
+    "workers": 1,
+    "webServer": null
+  },
+  "suites": [
+    {
+      "title": "rich-block-table-views.spec.ts",
+      "file": "rich-block-table-views.spec.ts",
+      "column": 0,
+      "line": 0,
+      "specs": [
+        {
+          "title": "RTS201 stable saved sort moves complete rich rows and keeps both header roles",
+          "ok": false,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 30000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "",
+              "projectName": "",
+              "results": [
+                {
+                  "workerIndex": 0,
+                  "parallelIndex": 0,
+                  "status": "failed",
+                  "duration": 8124,
+                  "error": {
+                    "message": "Error: \u001b[2mexpect(\u001b[22m\u001b[31mreceived\u001b[39m\u001b[2m).\u001b[22mtoEqual\u001b[2m(\u001b[22m\u001b[32mexpected\u001b[39m\u001b[2m) // deep equality\u001b[22m\n\n\u001b[32m- Expected  - 1\u001b[39m\n\u001b[31m+ Received  + 1\u001b[39m\n\n\u001b[2m  Array [\u001b[22m\n\u001b[32m-   \"1\",\u001b[39m\n\u001b[2m    \"2\",\u001b[22m\n\u001b[31m+   \"1\",\u001b[39m\n\u001b[2m    \"2\",\u001b[22m\n\u001b[2m  ]\u001b[22m\n\nCall Log:\n- Timeout 5000ms exceeded while waiting on the predicate",
+                    "stack": "Error: \u001b[2mexpect(\u001b[22m\u001b[31mreceived\u001b[39m\u001b[2m).\u001b[22mtoEqual\u001b[2m(\u001b[22m\u001b[32mexpected\u001b[39m\u001b[2m) // deep equality\u001b[22m\n\n\u001b[32m- Expected  - 1\u001b[39m\n\u001b[31m+ Received  + 1\u001b[39m\n\n\u001b[2m  Array [\u001b[22m\n\u001b[32m-   \"1\",\u001b[39m\n\u001b[2m    \"2\",\u001b[22m\n\u001b[31m+   \"1\",\u001b[39m\n\u001b[2m    \"2\",\u001b[22m\n\u001b[2m  ]\u001b[22m\n\nCall Log:\n- Timeout 5000ms exceeded while waiting on the predicate\n    at E:\\dev\\codex\\tessera_2\\tests\\e2e\\rich-block-table-views.spec.ts:17:223",
+                    "location": {
+                      "file": "E:\\dev\\codex\\tessera_2\\tests\\e2e\\rich-block-table-views.spec.ts",
+                      "column": 223,
+                      "line": 17
+                    },
+                    "snippet": "  15 | async function copy(editor:Locator,mode:'full'|'visible',table=1){return editor.evaluate((element,detail)=>{element.dispatchEvent(new CustomEvent('tessera:table-copy-mode',{detail}));const data=new DataTransfer();element.dispatchEvent(new ClipboardEvent('copy',{clipboardData:data,bubbles:true,cancelable:true}));return{html:data.getData('text/html'),text:data.getData('text/plain')};},{mode,table});}\n  16 |\n> 17 | test('RTS201 stable saved sort moves complete rich rows and keeps both header roles',async({page})=>{const{d,id,editor,panel}=await seed(page,fixture(['2','1','2']));await sort(panel);await expect.poll(()=>values(editor)).toEqual(['1','2','2']);await expect(editor.locator('th').first()).toHaveText('Name');await expect(editor.locator('tr').nth(1).locator('strong')).toHaveText('Note2');await editor.press('Control+Enter');await awaitSaved(page);expect((await saved(d,id)).content.slice(1).map(r=>richTableCellText(r.content[0]))).toEqual(['Row2','Row1','Row3']);});\n     |                                                                                                                                                                                                                               ^\n  18 | test('RTS202 sorting includes manually hidden rows and carries their hiding to the new position',async({page})=>{const{d,id,editor,panel}=await seed(page);await hide(panel,'row',1);await sort(panel);await expect.poll(()=>values(editor)).toEqual(['1','3']);await panel.getByRole('button',{name:'Показать всё',exact:true}).click();await expect.poll(()=>values(editor)).toEqual(['1','2','3']);await editor.press('Control+Enter');await awaitSaved(page);expect((await saved(d,id)).content).toHaveLength(4);});\n  19 | test('RTS203 already sorted action leaves selection, document and graph revision unchanged',async({page})=>{const{d,editor,panel}=await seed(page,fixture(['1','2','3']));const before=await d.snapshot(),html=await editor.innerHTML();await sort(panel);expect(await editor.innerHTML()).toBe(html);await editor.press('Control+Enter');await awaitSaved(page);expect(await d.snapshot()).toEqual(before);});\n  20 | test('RTS204 text sort ignores rich marks and keeps empty keys last in either direction',async({page})=>{const{editor,panel}=await seed(page,fixture(['b','','A']));await sort(panel,'asc','text');await expect.poll(()=>values(editor)).toEqual(['A','b','']);await sort(panel,'desc','text');await expect.poll(()=>values(editor)).toEqual(['b','A','']);await expect(editor.locator('strong')).toHaveCount(4);});"
+                  },
+                  "errors": [
+                    {
+                      "location": {
+                        "file": "E:\\dev\\codex\\tessera_2\\tests\\e2e\\rich-block-table-views.spec.ts",
+                        "column": 223,
+                        "line": 17
+                      },
+                      "message": "Error: \u001b[2mexpect(\u001b[22m\u001b[31mreceived\u001b[39m\u001b[2m).\u001b[22mtoEqual\u001b[2m(\u001b[22m\u001b[32mexpected\u001b[39m\u001b[2m) // deep equality\u001b[22m\n\n\u001b[32m- Expected  - 1\u001b[39m\n\u001b[31m+ Received  + 1\u001b[39m\n\n\u001b[2m  Array [\u001b[22m\n\u001b[32m-   \"1\",\u001b[39m\n\u001b[2m    \"2\",\u001b[22m\n\u001b[31m+   \"1\",\u001b[39m\n\u001b[2m    \"2\",\u001b[22m\n\u001b[2m  ]\u001b[22m\n\nCall Log:\n- Timeout 5000ms exceeded while waiting on the predicate\n\n  15 | async function copy(editor:Locator,mode:'full'|'visible',table=1){return editor.evaluate((element,detail)=>{element.dispatchEvent(new CustomEvent('tessera:table-copy-mode',{detail}));const data=new DataTransfer();element.dispatchEvent(new ClipboardEvent('copy',{clipboardData:data,bubbles:true,cancelable:true}));return{html:data.getData('text/html'),text:data.getData('text/plain')};},{mode,table});}\n  16 |\n> 17 | test('RTS201 stable saved sort moves complete rich rows and keeps both header roles',async({page})=>{const{d,id,editor,panel}=await seed(page,fixture(['2','1','2']));await sort(panel);await expect.poll(()=>values(editor)).toEqual(['1','2','2']);await expect(editor.locator('th').first()).toHaveText('Name');await expect(editor.locator('tr').nth(1).locator('strong')).toHaveText('Note2');await editor.press('Control+Enter');await awaitSaved(page);expect((await saved(d,id)).content.slice(1).map(r=>richTableCellText(r.content[0]))).toEqual(['Row2','Row1','Row3']);});\n     |                                                                                                                                                                                                                               ^\n  18 | test('RTS202 sorting includes manually hidden rows and carries their hiding to the new position',async({page})=>{const{d,id,editor,panel}=await seed(page);await hide(panel,'row',1);await sort(panel);await expect.poll(()=>values(editor)).toEqual(['1','3']);await panel.getByRole('button',{name:'Показать всё',exact:true}).click();await expect.poll(()=>values(editor)).toEqual(['1','2','3']);await editor.press('Control+Enter');await awaitSaved(page);expect((await saved(d,id)).content).toHaveLength(4);});\n  19 | test('RTS203 already sorted action leaves selection, document and graph revision unchanged',async({page})=>{const{d,editor,panel}=await seed(page,fixture(['1','2','3']));const before=await d.snapshot(),html=await editor.innerHTML();await sort(panel);expect(await editor.innerHTML()).toBe(html);await editor.press('Control+Enter');await awaitSaved(page);expect(await d.snapshot()).toEqual(before);});\n  20 | test('RTS204 text sort ignores rich marks and keeps empty keys last in either direction',async({page})=>{const{editor,panel}=await seed(page,fixture(['b','','A']));await sort(panel,'asc','text');await expect.poll(()=>values(editor)).toEqual(['A','b','']);await sort(panel,'desc','text');await expect.poll(()=>values(editor)).toEqual(['b','A','']);await expect(editor.locator('strong')).toHaveCount(4);});\n    at E:\\dev\\codex\\tessera_2\\tests\\e2e\\rich-block-table-views.spec.ts:17:223"
+                    }
+                  ],
+                  "stdout": [],
+                  "stderr": [],
+                  "retry": 0,
+                  "startTime": "2026-11-13T03:47:54.498Z",
+                  "annotations": [],
+                  "attachments": [
+                    {
+                      "name": "error-context",
+                      "contentType": "text/markdown",
+                      "path": "E:\\dev\\codex\\tessera_2\\openspec\\changes\\add-rich-block-tables-stage-2\\evidence\\ui-first-green-traces\\rich-block-table-views-RTS-6160a-and-keeps-both-header-roles\\error-context.md"
+                    },
+                    {
+                      "name": "trace",
+                      "contentType": "application/zip",
+                      "path": "E:\\dev\\codex\\tessera_2\\openspec\\changes\\add-rich-block-tables-stage-2\\evidence\\ui-first-green-traces\\rich-block-table-views-RTS-6160a-and-keeps-both-header-roles\\trace.zip"
+                    }
+                  ],
+                  "errorLocation": {
+                    "file": "E:\\dev\\codex\\tessera_2\\tests\\e2e\\rich-block-table-views.spec.ts",
+                    "column": 223,
+                    "line": 17
+                  }
+                }
+              ],
+              "status": "unexpected"
+            }
+          ],
+          "id": "4a2de7a146d311f1879f-bf0ffaa23ff35f4ce051",
+          "file": "rich-block-table-views.spec.ts",
+          "line": 1,
+          "column": 68
+        }
+      ]
+    }
+  ],
+  "errors": [],
+  "stats": {
+    "startTime": "2026-11-13T03:47:52.913Z",
+    "duration": 10330.321,
+    "expected": 0,
+    "skipped": 0,
+    "unexpected": 1,
+    "flaky": 0
+  }
+}
+[ELIFECYCLE] Command failed with exit code 1.

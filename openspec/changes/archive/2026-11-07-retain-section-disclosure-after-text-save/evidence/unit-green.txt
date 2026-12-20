@@ -1,0 +1,13 @@
+$ node --require ./scripts/windows-user-info-shim.cjs ./node_modules/vitest/vitest.mjs run tests/unit/section-disclosure-preferences.test.ts tests/unit/rich-readonly-view.test.tsx packages/editor-ui/src/rich-section-extension.test.ts --maxWorkers=1
+
+ RUN  v5.0.4 E:/dev/codex/tessera_2
+
+
+ Test Files  3 passed (3)
+      Tests  25 passed (25)
+   Start at  21:12:37
+   Duration  2.11s (import 65%, tests 23%, transform 10%, worker 2%)
+
+    Isolate  3 workers spawned · ~191ms startup each (spawn + environment, per file)
+             at least ~383ms faster with isolate: false — reuses workers across files instead of one per file
+

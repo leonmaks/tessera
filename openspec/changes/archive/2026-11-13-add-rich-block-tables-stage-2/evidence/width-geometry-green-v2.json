@@ -1,0 +1,171 @@
+$ node --require ./scripts/windows-user-info-shim.cjs ./node_modules/@playwright/test/cli.js test tests/e2e/rich-block-table-views.spec.ts --grep 'RTS226 hidden resized' --retries=0 --reporter=json --output=.tmp/stage2-width-geometry-green-v2
+(!) Your Vite config uses features that are unsupported by `configLoader: 'native'`, which is planned to become the default in a future major version of Vite:
+  - import "./scripts/editor-host" without a file extension (../../vite.config.ts:3:28). Add the file extension
+Set `VITE_CONFIG_NATIVE_IGNORE_WARNING=true` to suppress this warning.
+12:09:53 [vite] (client) [Unhandled error] Error: ResizeObserver loop completed with undelivered notifications.
+ > ../../../../../@vite/client:363:50
+
+{
+  "config": {
+    "argv": [
+      "E:\\Program Files\\nodejs\\node.exe",
+      "E:\\dev\\codex\\tessera_2\\node_modules\\@playwright\\test\\cli.js",
+      "test",
+      "tests/e2e/rich-block-table-views.spec.ts",
+      "--grep",
+      "RTS226 hidden resized",
+      "--retries=0",
+      "--reporter=json",
+      "--output=.tmp/stage2-width-geometry-green-v2"
+    ],
+    "configFile": "E:\\dev\\codex\\tessera_2\\playwright.config.ts",
+    "rootDir": "E:/dev/codex/tessera_2/tests/e2e",
+    "failOnFlakyTests": false,
+    "forbidOnly": false,
+    "fullyParallel": false,
+    "globalSetup": "E:\\dev\\codex\\tessera_2\\tests\\e2e\\global-setup.ts",
+    "globalTeardown": null,
+    "globalTimeout": 0,
+    "grep": {},
+    "grepInvert": null,
+    "maxFailures": 0,
+    "metadata": {
+      "actualWorkers": 1
+    },
+    "preserveOutput": "always",
+    "projects": [
+      {
+        "outputDir": "E:/dev/codex/tessera_2/.tmp/stage2-width-geometry-green-v2",
+        "repeatEach": 1,
+        "retries": 0,
+        "metadata": {
+          "actualWorkers": 1
+        },
+        "id": "",
+        "name": "",
+        "testDir": "E:/dev/codex/tessera_2/tests/e2e",
+        "testIgnore": [],
+        "testMatch": [
+          "**/*.@(spec|test).?(c|m)[jt]s?(x)"
+        ],
+        "timeout": 30000
+      }
+    ],
+    "quiet": false,
+    "reporter": [
+      [
+        "json"
+      ]
+    ],
+    "reportSlowTests": {
+      "max": 5,
+      "threshold": 300000
+    },
+    "shard": null,
+    "tags": [],
+    "updateSnapshots": "missing",
+    "updateSourceMethod": "patch",
+    "version": "1.63.0",
+    "workers": 1,
+    "webServer": null
+  },
+  "suites": [
+    {
+      "title": "rich-block-table-views.spec.ts",
+      "file": "rich-block-table-views.spec.ts",
+      "column": 0,
+      "line": 0,
+      "specs": [
+        {
+          "title": "RTS226 hidden resized pinned reader/editor geometry and keyboard focus at supported viewport and zoom",
+          "ok": false,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 120000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "",
+              "projectName": "",
+              "results": [
+                {
+                  "workerIndex": 0,
+                  "parallelIndex": 0,
+                  "status": "failed",
+                  "duration": 9842,
+                  "error": {
+                    "message": "Error: \u001b[2mexpect(\u001b[22m\u001b[31mreceived\u001b[39m\u001b[2m).\u001b[22mtoBe\u001b[2m(\u001b[22m\u001b[32mexpected\u001b[39m\u001b[2m) // Object.is equality\u001b[22m\n\nExpected: \u001b[32mtrue\u001b[39m\nReceived: \u001b[31mfalse\u001b[39m\n\nCall Log:\n- Timeout 5000ms exceeded while waiting on the predicate",
+                    "stack": "Error: \u001b[2mexpect(\u001b[22m\u001b[31mreceived\u001b[39m\u001b[2m).\u001b[22mtoBe\u001b[2m(\u001b[22m\u001b[32mexpected\u001b[39m\u001b[2m) // Object.is equality\u001b[22m\n\nExpected: \u001b[32mtrue\u001b[39m\nReceived: \u001b[31mfalse\u001b[39m\n\nCall Log:\n- Timeout 5000ms exceeded while waiting on the predicate\n    at E:\\dev\\codex\\tessera_2\\tests\\e2e\\rich-block-table-views.spec.ts:56:352",
+                    "location": {
+                      "file": "E:\\dev\\codex\\tessera_2\\tests\\e2e\\rich-block-table-views.spec.ts",
+                      "column": 352,
+                      "line": 56
+                    },
+                    "snippet": "  54 |  const geometry=async(surface:Locator,focus=false)=>surface.evaluate((root,focus)=>{const table=root.querySelector('table')!,wrapper=table.closest<HTMLElement>('.tableWrapper')!,zoom=Number.parseFloat(getComputedStyle(document.documentElement).zoom)||1,corner=table.rows[0]!.cells[0]!,header=table.rows[0]!.cells[3]!.getBoundingClientRect(),body=table.rows[1]!.cells[3]!.getBoundingClientRect(),selection=window.getSelection(),range=selection?.rangeCount?selection.getRangeAt(0):undefined,cell=selection?.anchorNode?.parentElement?.closest<HTMLTableCellElement>('td,th'),caret=range?.getBoundingClientRect(),bounds=wrapper.getBoundingClientRect(),left=table.rows[cell?.parentElement instanceof HTMLTableRowElement?cell.parentElement.rowIndex:1]!.cells[0]!.getBoundingClientRect(),top=corner.getBoundingClientRect(),leftStyle=getComputedStyle(table.rows[1]!.cells[0]!),effectiveLeft=leftStyle.position==='sticky'&&leftStyle.left!=='auto',visibleColumns=Array.from(table.rows[0]!.cells).filter(cell=>getComputedStyle(cell).display!=='none').length,expectedLeft=wrapper.clientWidth>=left.width/zoom+(visibleColumns>1?24:0),tolerance=2*zoom;return{effectiveLeft,expectedLeft,clientWidthCss:wrapper.clientWidth,zoom,wrapperWidthCss:bounds.width/zoom,leftWidthCss:left.width/zoom,scrollLeft:wrapper.scrollLeft,scrollTop:wrapper.scrollTop,caret:caret?{left:(caret.left-bounds.left)/zoom,right:(caret.right-bounds.left)/zoom,top:(caret.top-bounds.top)/zoom,bottom:(caret.bottom-bounds.top)/zoom,collapsed:range?.collapsed}:undefined,tables:root.querySelectorAll('table').length,pinned:getComputedStyle(corner).position==='sticky',hidden:getComputedStyle(table.rows[0]!.cells[2]!).display==='none',resizedWidth:table.rows[0]!.cells[1]!.getBoundingClientRect().width/zoom,alignment:Math.abs(header.left-body.left)/zoom,overflow:wrapper.scrollWidth>wrapper.clientWidth,cornerInside:(!effectiveLeft||Math.abs(top.left-bounds.left)<=tolerance)&&Math.abs(top.top-bounds.top)<=tolerance,...(focus?{row:cell?.parentElement instanceof HTMLTableRowElement?cell.parentElement.rowIndex:-1,column:cell?.cellIndex,leftClear:!!caret&&caret.left>=(effectiveLeft?left.right:bounds.left)-tolerance,topClear:!!caret&&caret.top>=top.bottom-tolerance,rightClear:!!caret&&caret.right<=bounds.right+tolerance,bottomClear:!!caret&&caret.bottom<=bounds.bottom+tolerance}:{})};},focus);\n  55 |  for(const width of[360,1280])for(const zoom of[0.5,1,2]){\n> 56 |   await page.setViewportSize({width,height:900});await page.evaluate(z=>{document.documentElement.style.zoom=String(z);},zoom);if(await panel.locator('details').getAttribute('open')!==null)await panel.locator('summary').click();await editor.locator('.tableWrapper').scrollIntoViewIfNeeded();await expect.poll(async()=>(await geometry(editor)).pinned).toBe(true);await expect.poll(async()=>{const g=await geometry(editor);return g.effectiveLeft===g.expectedLeft;}).toBe(true);const initialGeometry=await geometry(editor);await expect(panel.getByRole('button',{name:'Закрепить шапку слева',exact:true,includeHidden:true})).toHaveAttribute('aria-pressed','true');if(!initialGeometry.expectedLeft)await expect(panel.getByRole('log')).toContainText('ширины');else await expect(panel.getByRole('log')).not.toContainText('ширины');await editor.locator('tr').nth(1).locator(':scope > *').first().locator('p').click();await editor.locator('.tableWrapper').evaluate(wrapper=>{wrapper.scrollLeft=80;wrapper.scrollTop=(wrapper.querySelectorAll('tr')[1] as HTMLTableRowElement).offsetTop;});await editor.press('Tab');await test.info().attach(`focus-${width}-${zoom}`,{body:JSON.stringify(await geometry(editor,true)),contentType:'application/json'});await expect.poll(()=>geometry(editor,true)).toMatchObject({tables:1,pinned:true,hidden:true,row:1,column:1,leftClear:true,topClear:true,rightClear:true,bottomClear:true});await editor.press('Tab');await expect.poll(()=>geometry(editor,true)).toMatchObject({row:1,column:3,leftClear:true,topClear:true,rightClear:true,bottomClear:true});const active=await geometry(editor);expect(active.alignment).toBeLessThanOrEqual(2);expect(Math.abs(active.resizedWidth-260)).toBeLessThanOrEqual(2);expect(active.overflow).toBe(true);await editor.press('Control+Enter');await awaitSaved(page);\n     |                                                                                                                                                                                                                                                                                                                                                                ^\n  57 |   const reader=host.locator('.rich-readonly');await reader.locator('.tableWrapper').scrollIntoViewIfNeeded();await expect.poll(async()=>(await geometry(reader)).pinned).toBe(true);await expect.poll(async()=>{const g=await geometry(reader);return g.effectiveLeft===g.expectedLeft;}).toBe(true);if(!(await geometry(reader)).expectedLeft)await expect(panel.getByRole('log')).toContainText('ширины');await reader.locator('.tableWrapper').evaluate(wrapper=>{wrapper.scrollTop=180;wrapper.scrollLeft=120;});await expect.poll(()=>geometry(reader)).toMatchObject({tables:1,pinned:true,hidden:true,cornerInside:true,overflow:true});const read=await geometry(reader);expect(read.alignment).toBeLessThanOrEqual(2);expect(Math.abs(read.resizedWidth-260)).toBeLessThanOrEqual(2);expect(await d.snapshot()).toEqual(before);await host.locator('.rich-readonly > p').first().click();editor=host.locator('.rich-block[contenteditable=true]');await expect(editor).toBeVisible();\n  58 |  }\n  59 |  await page.setViewportSize({width:440,height:1400});await page.evaluate(()=>{document.documentElement.style.zoom='2';});await expect.poll(async()=>{const g=await geometry(editor);return g.pinned&&!g.effectiveLeft&&!g.expectedLeft;}).toBe(true);const narrow=await geometry(editor);expect(narrow.clientWidthCss).toBeGreaterThanOrEqual(narrow.leftWidthCss);expect(narrow.clientWidthCss).toBeLessThan(narrow.leftWidthCss+24);if(await panel.locator('details').getAttribute('open')===null)await panel.locator('summary').click();for(let c=1;c<16;c++)if(c!==2)await hide(panel,'column',c);await panel.locator('summary').click();await expect.poll(async()=>{const g=await geometry(editor);return g.pinned&&g.effectiveLeft&&g.expectedLeft;}).toBe(true);await expect(panel.locator('summary')).toBeFocused();await expect(panel.getByRole('log')).not.toContainText('ширины');await panel.locator('summary').click();await panel.getByRole('button',{name:'Показать всё',exact:true}).click();await panel.locator('summary').click();await expect.poll(async()=>{const g=await geometry(editor);return g.pinned&&!g.effectiveLeft&&!g.expectedLeft;}).toBe(true);await expect(panel.locator('summary')).toBeFocused();await expect(panel.getByRole('button',{name:'Закрепить шапку слева',exact:true,includeHidden:true})).toHaveAttribute('aria-pressed','true');await expect(panel.getByRole('log')).toContainText('ширины');expect(await d.snapshot()).toEqual(before);"
+                  },
+                  "errors": [
+                    {
+                      "location": {
+                        "file": "E:\\dev\\codex\\tessera_2\\tests\\e2e\\rich-block-table-views.spec.ts",
+                        "column": 352,
+                        "line": 56
+                      },
+                      "message": "Error: \u001b[2mexpect(\u001b[22m\u001b[31mreceived\u001b[39m\u001b[2m).\u001b[22mtoBe\u001b[2m(\u001b[22m\u001b[32mexpected\u001b[39m\u001b[2m) // Object.is equality\u001b[22m\n\nExpected: \u001b[32mtrue\u001b[39m\nReceived: \u001b[31mfalse\u001b[39m\n\nCall Log:\n- Timeout 5000ms exceeded while waiting on the predicate\n\n  54 |  const geometry=async(surface:Locator,focus=false)=>surface.evaluate((root,focus)=>{const table=root.querySelector('table')!,wrapper=table.closest<HTMLElement>('.tableWrapper')!,zoom=Number.parseFloat(getComputedStyle(document.documentElement).zoom)||1,corner=table.rows[0]!.cells[0]!,header=table.rows[0]!.cells[3]!.getBoundingClientRect(),body=table.rows[1]!.cells[3]!.getBoundingClientRect(),selection=window.getSelection(),range=selection?.rangeCount?selection.getRangeAt(0):undefined,cell=selection?.anchorNode?.parentElement?.closest<HTMLTableCellElement>('td,th'),caret=range?.getBoundingClientRect(),bounds=wrapper.getBoundingClientRect(),left=table.rows[cell?.parentElement instanceof HTMLTableRowElement?cell.parentElement.rowIndex:1]!.cells[0]!.getBoundingClientRect(),top=corner.getBoundingClientRect(),leftStyle=getComputedStyle(table.rows[1]!.cells[0]!),effectiveLeft=leftStyle.position==='sticky'&&leftStyle.left!=='auto',visibleColumns=Array.from(table.rows[0]!.cells).filter(cell=>getComputedStyle(cell).display!=='none').length,expectedLeft=wrapper.clientWidth>=left.width/zoom+(visibleColumns>1?24:0),tolerance=2*zoom;return{effectiveLeft,expectedLeft,clientWidthCss:wrapper.clientWidth,zoom,wrapperWidthCss:bounds.width/zoom,leftWidthCss:left.width/zoom,scrollLeft:wrapper.scrollLeft,scrollTop:wrapper.scrollTop,caret:caret?{left:(caret.left-bounds.left)/zoom,right:(caret.right-bounds.left)/zoom,top:(caret.top-bounds.top)/zoom,bottom:(caret.bottom-bounds.top)/zoom,collapsed:range?.collapsed}:undefined,tables:root.querySelectorAll('table').length,pinned:getComputedStyle(corner).position==='sticky',hidden:getComputedStyle(table.rows[0]!.cells[2]!).display==='none',resizedWidth:table.rows[0]!.cells[1]!.getBoundingClientRect().width/zoom,alignment:Math.abs(header.left-body.left)/zoom,overflow:wrapper.scrollWidth>wrapper.clientWidth,cornerInside:(!effectiveLeft||Math.abs(top.left-bounds.left)<=tolerance)&&Math.abs(top.top-bounds.top)<=tolerance,...(focus?{row:cell?.parentElement instanceof HTMLTableRowElement?cell.parentElement.rowIndex:-1,column:cell?.cellIndex,leftClear:!!caret&&caret.left>=(effectiveLeft?left.right:bounds.left)-tolerance,topClear:!!caret&&caret.top>=top.bottom-tolerance,rightClear:!!caret&&caret.right<=bounds.right+tolerance,bottomClear:!!caret&&caret.bottom<=bounds.bottom+tolerance}:{})};},focus);\n  55 |  for(const width of[360,1280])for(const zoom of[0.5,1,2]){\n> 56 |   await page.setViewportSize({width,height:900});await page.evaluate(z=>{document.documentElement.style.zoom=String(z);},zoom);if(await panel.locator('details').getAttribute('open')!==null)await panel.locator('summary').click();await editor.locator('.tableWrapper').scrollIntoViewIfNeeded();await expect.poll(async()=>(await geometry(editor)).pinned).toBe(true);await expect.poll(async()=>{const g=await geometry(editor);return g.effectiveLeft===g.expectedLeft;}).toBe(true);const initialGeometry=await geometry(editor);await expect(panel.getByRole('button',{name:'Закрепить шапку слева',exact:true,includeHidden:true})).toHaveAttribute('aria-pressed','true');if(!initialGeometry.expectedLeft)await expect(panel.getByRole('log')).toContainText('ширины');else await expect(panel.getByRole('log')).not.toContainText('ширины');await editor.locator('tr').nth(1).locator(':scope > *').first().locator('p').click();await editor.locator('.tableWrapper').evaluate(wrapper=>{wrapper.scrollLeft=80;wrapper.scrollTop=(wrapper.querySelectorAll('tr')[1] as HTMLTableRowElement).offsetTop;});await editor.press('Tab');await test.info().attach(`focus-${width}-${zoom}`,{body:JSON.stringify(await geometry(editor,true)),contentType:'application/json'});await expect.poll(()=>geometry(editor,true)).toMatchObject({tables:1,pinned:true,hidden:true,row:1,column:1,leftClear:true,topClear:true,rightClear:true,bottomClear:true});await editor.press('Tab');await expect.poll(()=>geometry(editor,true)).toMatchObject({row:1,column:3,leftClear:true,topClear:true,rightClear:true,bottomClear:true});const active=await geometry(editor);expect(active.alignment).toBeLessThanOrEqual(2);expect(Math.abs(active.resizedWidth-260)).toBeLessThanOrEqual(2);expect(active.overflow).toBe(true);await editor.press('Control+Enter');await awaitSaved(page);\n     |                                                                                                                                                                                                                                                                                                                                                                ^\n  57 |   const reader=host.locator('.rich-readonly');await reader.locator('.tableWrapper').scrollIntoViewIfNeeded();await expect.poll(async()=>(await geometry(reader)).pinned).toBe(true);await expect.poll(async()=>{const g=await geometry(reader);return g.effectiveLeft===g.expectedLeft;}).toBe(true);if(!(await geometry(reader)).expectedLeft)await expect(panel.getByRole('log')).toContainText('ширины');await reader.locator('.tableWrapper').evaluate(wrapper=>{wrapper.scrollTop=180;wrapper.scrollLeft=120;});await expect.poll(()=>geometry(reader)).toMatchObject({tables:1,pinned:true,hidden:true,cornerInside:true,overflow:true});const read=await geometry(reader);expect(read.alignment).toBeLessThanOrEqual(2);expect(Math.abs(read.resizedWidth-260)).toBeLessThanOrEqual(2);expect(await d.snapshot()).toEqual(before);await host.locator('.rich-readonly > p').first().click();editor=host.locator('.rich-block[contenteditable=true]');await expect(editor).toBeVisible();\n  58 |  }\n  59 |  await page.setViewportSize({width:440,height:1400});await page.evaluate(()=>{document.documentElement.style.zoom='2';});await expect.poll(async()=>{const g=await geometry(editor);return g.pinned&&!g.effectiveLeft&&!g.expectedLeft;}).toBe(true);const narrow=await geometry(editor);expect(narrow.clientWidthCss).toBeGreaterThanOrEqual(narrow.leftWidthCss);expect(narrow.clientWidthCss).toBeLessThan(narrow.leftWidthCss+24);if(await panel.locator('details').getAttribute('open')===null)await panel.locator('summary').click();for(let c=1;c<16;c++)if(c!==2)await hide(panel,'column',c);await panel.locator('summary').click();await expect.poll(async()=>{const g=await geometry(editor);return g.pinned&&g.effectiveLeft&&g.expectedLeft;}).toBe(true);await expect(panel.locator('summary')).toBeFocused();await expect(panel.getByRole('log')).not.toContainText('ширины');await panel.locator('summary').click();await panel.getByRole('button',{name:'Показать всё',exact:true}).click();await panel.locator('summary').click();await expect.poll(async()=>{const g=await geometry(editor);return g.pinned&&!g.effectiveLeft&&!g.expectedLeft;}).toBe(true);await expect(panel.locator('summary')).toBeFocused();await expect(panel.getByRole('button',{name:'Закрепить шапку слева',exact:true,includeHidden:true})).toHaveAttribute('aria-pressed','true');await expect(panel.getByRole('log')).toContainText('ширины');expect(await d.snapshot()).toEqual(before);\n    at E:\\dev\\codex\\tessera_2\\tests\\e2e\\rich-block-table-views.spec.ts:56:352"
+                    }
+                  ],
+                  "stdout": [],
+                  "stderr": [],
+                  "retry": 0,
+                  "startTime": "2026-11-13T09:09:49.390Z",
+                  "annotations": [],
+                  "attachments": [
+                    {
+                      "name": "focus-360-0.5",
+                      "contentType": "application/json",
+                      "body": "eyJlZmZlY3RpdmVMZWZ0Ijp0cnVlLCJleHBlY3RlZExlZnQiOnRydWUsImNsaWVudFdpZHRoQ3NzIjo1NzksInpvb20iOjAuNSwid3JhcHBlcldpZHRoQ3NzIjo1NzksImxlZnRXaWR0aENzcyI6NjAsInNjcm9sbExlZnQiOjEwLCJzY3JvbGxUb3AiOjEwLCJjYXJldCI6eyJsZWZ0Ijo2MSwicmlnaHQiOjYxLCJ0b3AiOjg3LjUsImJvdHRvbSI6MTA1LjUsImNvbGxhcHNlZCI6dHJ1ZX0sInRhYmxlcyI6MSwicGlubmVkIjp0cnVlLCJoaWRkZW4iOnRydWUsInJlc2l6ZWRXaWR0aCI6MjYwLCJhbGlnbm1lbnQiOjAsIm92ZXJmbG93Ijp0cnVlLCJjb3JuZXJJbnNpZGUiOnRydWUsInJvdyI6MSwiY29sdW1uIjoxLCJsZWZ0Q2xlYXIiOnRydWUsInRvcENsZWFyIjp0cnVlLCJyaWdodENsZWFyIjp0cnVlLCJib3R0b21DbGVhciI6dHJ1ZX0="
+                    },
+                    {
+                      "name": "focus-360-1",
+                      "contentType": "application/json",
+                      "body": "eyJlZmZlY3RpdmVMZWZ0Ijp0cnVlLCJleHBlY3RlZExlZnQiOnRydWUsImNsaWVudFdpZHRoQ3NzIjoyMTksInpvb20iOjEsIndyYXBwZXJXaWR0aENzcyI6MjE5LCJsZWZ0V2lkdGhDc3MiOjYwLCJzY3JvbGxMZWZ0Ijo5LCJzY3JvbGxUb3AiOjksImNhcmV0Ijp7ImxlZnQiOjYxLCJyaWdodCI6NjEsInRvcCI6ODcuNSwiYm90dG9tIjoxMDQuNSwiY29sbGFwc2VkIjp0cnVlfSwidGFibGVzIjoxLCJwaW5uZWQiOnRydWUsImhpZGRlbiI6dHJ1ZSwicmVzaXplZFdpZHRoIjoyNjAsImFsaWdubWVudCI6MCwib3ZlcmZsb3ciOnRydWUsImNvcm5lckluc2lkZSI6dHJ1ZSwicm93IjoxLCJjb2x1bW4iOjEsImxlZnRDbGVhciI6dHJ1ZSwidG9wQ2xlYXIiOnRydWUsInJpZ2h0Q2xlYXIiOnRydWUsImJvdHRvbUNsZWFyIjp0cnVlfQ=="
+                    },
+                    {
+                      "name": "error-context",
+                      "contentType": "text/markdown",
+                      "path": "E:\\dev\\codex\\tessera_2\\.tmp\\stage2-width-geometry-green-v2\\rich-block-table-views-RTS-554a1-supported-viewport-and-zoom\\error-context.md"
+                    },
+                    {
+                      "name": "trace",
+                      "contentType": "application/zip",
+                      "path": "E:\\dev\\codex\\tessera_2\\.tmp\\stage2-width-geometry-green-v2\\rich-block-table-views-RTS-554a1-supported-viewport-and-zoom\\trace.zip"
+                    }
+                  ],
+                  "errorLocation": {
+                    "file": "E:\\dev\\codex\\tessera_2\\tests\\e2e\\rich-block-table-views.spec.ts",
+                    "column": 352,
+                    "line": 56
+                  }
+                }
+              ],
+              "status": "unexpected"
+            }
+          ],
+          "id": "4a2de7a146d311f1879f-f5b1b8f29f141eb22b8f",
+          "file": "rich-block-table-views.spec.ts",
+          "line": 1,
+          "column": 68
+        }
+      ]
+    }
+  ],
+  "errors": [],
+  "stats": {
+    "startTime": "2026-11-13T09:09:47.628Z",
+    "duration": 12289.915,
+    "expected": 0,
+    "skipped": 0,
+    "unexpected": 1,
+    "flaky": 0
+  }
+}
+[ELIFECYCLE] Command failed with exit code 1.

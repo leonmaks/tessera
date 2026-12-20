@@ -1,0 +1,47 @@
+$ pnpm check:boundaries && pnpm check:specs && pnpm check:phase-gate && pnpm typecheck && pnpm test
+$ node scripts/check-boundaries.mjs
+Architecture boundaries: OK
+$ node scripts/check-specs.mjs
+Specs: OK (26 capabilities)
+$ node scripts/phase-quality-gate.mjs --audit
+MODEL_RECOMMENDATION: implementation=GPT-6 (Codex, frontier model family; exact serving variant unavailable); test/fix=GPT-6 (Codex, frontier model family; exact serving variant unavailable); review=GPT-6 (Codex, frontier model family; exact serving variant unavailable); fresh read-only reviewer
+GATE_STATUS: PASS
+$ tsc -p tsconfig.json --noEmit
+$ node --require ./scripts/windows-user-info-shim.cjs ./node_modules/vitest/vitest.mjs run
+
+ RUN  v5.0.4 E:/dev/codex/tessera_2
+
+(node:47004) [DEP0190] DeprecationWarning: Passing args to a child process with shell option true can lead to security vulnerabilities, as the arguments are not escaped, only concatenated.
+(Use `node --trace-deprecation ...` to show where the warning was created)
+ ❯ tests/unit/rich-table-keyboard.test.ts (2 tests | 1 failed) 3254ms
+   × RBT10 the labelled new-paragraph action creates a paragraph from a heading caret 3249ms
+
+⎯⎯⎯⎯⎯⎯⎯ Failed Tests 1 ⎯⎯⎯⎯⎯⎯⎯
+
+ FAIL  tests/unit/rich-table-keyboard.test.ts > RBT10 the labelled new-paragraph action creates a paragraph from a heading caret
+AssertionError: expected [ 'Alpha', 'Beta' ] to deeply equal [ 'Alpha' ]
+
+- Expected
++ Received
+
+  [
+    "Alpha",
++   "Beta",
+  ]
+
+ ❯ tests/unit/rich-table-keyboard.test.ts:11:875
+
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/1]⎯
+
+
+ Test Files  1 failed | 205 passed (206)
+      Tests  1 failed | 867 passed (868)
+   Start at  00:04:26
+   Duration  244.26s (tests 85%, import 14%, worker 1%)
+
+    Isolate  206 workers spawned · ~156ms startup each (spawn + environment, per file)
+             at least ~32.00s faster with isolate: false — reuses workers across files instead of one per file
+
+[ELIFECYCLE] Test failed. See above for more details.
+[ELIFECYCLE] Command failed with exit code 1.

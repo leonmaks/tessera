@@ -1,0 +1,11 @@
+file:///E:/dev/codex/tessera_2/openspec/changes/relocate-rich-table-view-controls/evidence/assemble-final-acceptance.mjs:15
+for(const{metrics:m}of performance){if(m.allClickToLocalPaintMs){if(m.allClickToLocalPaintMs.length!==120||m.acknowledgementAfterPaintMs.length!==120||m.samples!==100||m.warmup!==20||Math.max(...m.allClickToLocalPaintMs.slice(20))>300||m.budget!==300)throw Error('Sort budget/sample mismatch');}else if(m.allViewMs){if(m.allViewMs.length!==120||m.allScrollFrameMs.length!==120||m.allHeaderDriftCssPx.length!==120||m.viewP95>150||m.scrollP95>50||m.maxHeaderDrift>2||m.samples!==100||m.warmup!==20)throw Error('View/scroll budget/sample mismatch');}else if(m.keyToNextPaintMs){if(m.keyToNextPaintMs.length!==120||m.inputs!==100||m.warmup!==20||m.mountMs>1500||m.p95>100||m.pasteMs>1000)throw Error('Stage1 budget/sample mismatch');}else throw Error('Unknown performance artifact');}
+                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                  ^
+
+Error: Stage1 budget/sample mismatch
+    at file:///E:/dev/codex/tessera_2/openspec/changes/relocate-rich-table-view-controls/evidence/assemble-final-acceptance.mjs:15:691
+    at ModuleJob.run (node:internal/modules/esm/module_job:439:25)
+    at async node:internal/modules/esm/loader:643:26
+    at async asyncRunEntryPointWithESMLoader (node:internal/modules/run_main:101:5)
+
+Node.js v24.18.0

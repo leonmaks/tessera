@@ -1,0 +1,33 @@
+$ node --require ./scripts/windows-user-info-shim.cjs ./node_modules/vitest/vitest.mjs run tests/unit/rich-table-commands.test.ts --testNamePattern 'native table plugins preserve'
+
+ RUN  v5.0.4 E:/dev/codex/tessera_2
+
+ ❯ tests/unit/rich-table-commands.test.ts (30 tests | 4 failed | 25 skipped) 39ms
+   × RBT04 native table plugins preserve saved ragged geometry through a readable guard 24ms
+   × RBT04 native table plugins preserve saved overlong-rowspan geometry through a readable guard 4ms
+   × RBT04 native table plugins preserve saved collision geometry through a readable guard 3ms
+   × RBT04 native table plugins preserve saved colwidth-mismatch geometry through a readable guard 3ms
+
+⎯⎯⎯⎯⎯⎯⎯ Failed Tests 4 ⎯⎯⎯⎯⎯⎯⎯
+
+ FAIL  tests/unit/rich-table-commands.test.ts > RBT04 native table plugins preserve saved ragged geometry through a readable guard
+ FAIL  tests/unit/rich-table-commands.test.ts > RBT04 native table plugins preserve saved overlong-rowspan geometry through a readable guard
+ FAIL  tests/unit/rich-table-commands.test.ts > RBT04 native table plugins preserve saved collision geometry through a readable guard
+ FAIL  tests/unit/rich-table-commands.test.ts > RBT04 native table plugins preserve saved colwidth-mismatch geometry through a readable guard
+AssertionError: expected 'table' to be 'richTableOpaque' // Object.is equality
+
+Expected: "richTableOpaque"
+Received: "table"
+
+ ❯ tests/unit/rich-table-commands.test.ts:158:138
+
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/4]⎯
+
+
+ Test Files  1 failed (1)
+      Tests  4 failed | 1 passed | 25 skipped (30)
+   Start at  02:36:34
+   Duration  901ms (import 75%, transform 19%, tests 6%, worker 1%)
+
+[ELIFECYCLE] Test failed. See above for more details.

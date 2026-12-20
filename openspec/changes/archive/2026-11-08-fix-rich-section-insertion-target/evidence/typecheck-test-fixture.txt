@@ -1,0 +1,12 @@
+$ tsc -p tsconfig.json --noEmit
+tests/bdd/steps/rich-editor-section-01.steps.ts(142,5): error TS2322: Type '(handler: any, ms: any, ...args: any[]) => number' is not assignable to type '{ (handler: TimerHandler, timeout?: number | undefined, ...arguments: any[]): number; (handler: TimerHandler, timeout?: number | undefined, ...arguments: any[]): number; } & typeof setTimeout'.
+  Property '__promisify__' is missing in type '(handler: any, ms: any, ...args: any[]) => number' but required in type 'typeof setTimeout'.
+tests/bdd/steps/rich-editor-section-01.steps.ts(142,24): error TS7006: Parameter 'handler' implicitly has an 'any' type.
+tests/bdd/steps/rich-editor-section-01.steps.ts(142,32): error TS7006: Parameter 'ms' implicitly has an 'any' type.
+tests/bdd/steps/rich-editor-section-01.steps.ts(142,35): error TS7019: Rest parameter 'args' implicitly has an 'any[]' type.
+tests/e2e/rich-editor-section.spec.ts(133,3): error TS2322: Type '(handler: any, ms: any, ...args: any[]) => number' is not assignable to type '{ (handler: TimerHandler, timeout?: number | undefined, ...arguments: any[]): number; (handler: TimerHandler, timeout?: number | undefined, ...arguments: any[]): number; } & typeof setTimeout'.
+  Property '__promisify__' is missing in type '(handler: any, ms: any, ...args: any[]) => number' but required in type 'typeof setTimeout'.
+tests/e2e/rich-editor-section.spec.ts(133,22): error TS7006: Parameter 'handler' implicitly has an 'any' type.
+tests/e2e/rich-editor-section.spec.ts(133,30): error TS7006: Parameter 'ms' implicitly has an 'any' type.
+tests/e2e/rich-editor-section.spec.ts(133,33): error TS7019: Rest parameter 'args' implicitly has an 'any[]' type.
+[ELIFECYCLE] Command failed with exit code 2.

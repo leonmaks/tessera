@@ -1,0 +1,45 @@
+$ node --require ./scripts/windows-user-info-shim.cjs ./node_modules/@playwright/test/cli.js test tests/e2e/rich-section-disclosure-layout.spec.ts --grep RSD03 --workers=1 --retries=0 --output=test-results/section-layout-red
+(!) Your Vite config uses features that are unsupported by `configLoader: 'native'`, which is planned to become the default in a future major version of Vite:
+  - import "./scripts/editor-host" without a file extension (../../vite.config.ts:3:28). Add the file extension
+Set `VITE_CONFIG_NATIVE_IGNORE_WARNING=true` to suppress this warning.
+18:09:49 [vite] (client) Re-optimizing dependencies because vite config has changed
+
+Running 1 test using 1 worker
+
+(node:27432) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+(Use `node --trace-warnings ...` to show where the warning was created)
+  x  1 tests\e2e\rich-section-disclosure-layout.spec.ts:1:48 › RSD03 entering the editor keeps section formatting and geometry (2.6s)
+
+
+  1) tests\e2e\rich-section-disclosure-layout.spec.ts:1:48 › RSD03 entering the editor keeps section formatting and geometry 
+
+    Error: expect(received).toContain(expected) // indexOf
+
+    Expected substring: "M8 12h8"
+    Received string:    "none"
+
+       at ..\support\rich-section-disclosure-layout.ts:86
+
+      84 |     await expect(parts.body).toBeVisible();
+      85 |     const measured = await geometry(parts);
+    > 86 |     expect(measured.glyph.mask).toContain('M8 12h8');
+         |                                 ^
+      87 |     expect(measured.glyph.mask).not.toContain('M12 8v8');
+      88 |     expect(measured.guide).not.toBeNull();
+      89 |     expect(measured.guide!.x + measured.guide!.width/2).toBe(measured.glyph.x + measured.glyph.width/2);
+        at checkExpandedGutters (E:\dev\codex\tessera_2\tests\support\rich-section-disclosure-layout.ts:86:33)
+        at E:\dev\codex\tessera_2\tests\e2e\rich-section-disclosure-layout.spec.ts:20:19
+
+    Error Context: test-results\section-layout-red\rich-section-disclosure-la-ff28f-ion-formatting-and-geometry\error-context.md
+
+    attachment #2: trace (application/zip) ─────────────────────────────────────────────────────────
+    test-results\section-layout-red\rich-section-disclosure-la-ff28f-ion-formatting-and-geometry\trace.zip
+    Usage:
+
+        pnpm exec playwright show-trace test-results\section-layout-red\rich-section-disclosure-la-ff28f-ion-formatting-and-geometry\trace.zip
+
+    ────────────────────────────────────────────────────────────────────────────────────────────────
+
+  1 failed
+    tests\e2e\rich-section-disclosure-layout.spec.ts:1:48 › RSD03 entering the editor keeps section formatting and geometry 
+[ELIFECYCLE] Command failed with exit code 1.

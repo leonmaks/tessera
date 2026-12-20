@@ -1,0 +1,54 @@
+{
+  "gateStatus": "FAIL",
+  "changeName": "add-rich-block-tables-stage-1",
+  "phase": "07",
+  "reviewerContext": "fresh-read-only",
+  "reviewerModel": "GPT-6 (Codex family; exact serving variant and numeric tier unavailable)",
+  "implementationModel": "GPT-6 (Codex, frontier model family; exact serving variant unavailable)",
+  "reviewSession": "/root/tables_post_review_r5",
+  "reviewedArtifacts": {
+    "openspec/changes/add-rich-block-tables-stage-1/evidence/frozen-implementation.json": "dbfe6623b54d32fc116b1455e7467a796b2dc7cd3d711af82ab5f570d5bd501f",
+    "openspec/changes/add-rich-block-tables-stage-1/specs/editor-ui/spec.md": "2f08e28a59cf7bebd01b930739194b88a5b009b4cceb0d87c6a14fdc42c88741",
+    "packages/editor-ui/src/rich-table-extension.ts": "6faa8c9db1a3f77e6f81a515281b5f2c0bd105df97e6fc86c003de26c20af726",
+    "tests/unit/rich-table-commands.test.ts": "c4ee0ac3f18e5d0d42ff5d8874f8a51e26d88c23e61cc53d929ced6f0bfcc7d1"
+  },
+  "preconditions": [
+    "Distinct fresh read-only reviewer context. No files edited, tests or gates invoked, browser operations performed, or application state mutated.",
+    "Read operating contract, roadmap, model/gate policies, pinned baseline, active control scope, planning artifacts, all 11 delta requirements and 43 scenario declarations, historical PRE, four preserved POST failures and their repair diagnoses.",
+    "Independently recomputed all 39 live frozen implementation SHA-256 fingerprints; zero mismatches.",
+    "Independently checked all 3719 unowned inherited entries against original existence and SHA-256; zero mismatches. The original rich-tables test file remains a byte-identical prefix of the current file.",
+    "Reviewed domain content/interchange, canonical/native preservation, table commands, clipboard, controls, reader/caret mapping, worker settlement, renderer save/history integration and associated scenario/test mappings.",
+    "Final immutable POST manifest and completed acceptance had not arrived. An earlier progress message explicitly stated that no final source clearance or POST PASS had been issued."
+  ],
+  "findings": [{
+    "priority": 2,
+    "title": "Provide the trailing paragraph when insertion precedes structural content",
+    "locations": ["packages/editor-ui/src/rich-table-extension.ts:86", "packages/editor-ui/src/rich-table-extension.ts:90", "packages/editor-ui/src/rich-table-extension.ts:91", "openspec/changes/add-rich-block-tables-stage-1/specs/editor-ui/spec.md:4", "tests/unit/rich-table-commands.test.ts:54"],
+    "requirement": "Rich tables are document content within one graph block; RBT01 insertion contract",
+    "description": "Table insertion is allowed at any collapsed caret in a root paragraph or heading. insertRichTableNode builds nodes from the optional left fragment and inserted table. It then executes `if(right.content.size>0)nodes.push(right);else if(end===state.doc.content.size)nodes.push(state.schema.nodes.paragraph!.create());`. At the end of an empty or nonempty root paragraph followed by an existing table, list or atomic legacy node, the right fragment is empty and the replaced textblock is not at document end. Neither branch appends a paragraph. The resulting document places the new table immediately before the existing structural node, without the required trailing editable paragraph. The separately invoked after-table action can subsequently create one, but insertion itself has not fulfilled its explicit contract.",
+    "evidence": "Confirmed by static inspection of the supported insertion predicate, exact transaction construction and normative requirement. No executable reproduction was performed by this read-only reviewer.",
+    "testGap": "The RBT01 command regression inserts at Alpha|Beta, so its nonempty right fragment already supplies a trailing textblock. It does not cover insertion at an empty/end-of-text root caret before structural content.",
+    "requiredRepair": [
+      "Add a permanent failing native-schema command regression for empty and end-of-text insertion immediately before an existing table, list and atomic legacy node.",
+      "Ensure successful insertion supplies an adjacent trailing editable paragraph when the right fragment and existing next node do not already provide the appropriate editable target, preserving surrounding text, marks and neighboring subtrees.",
+      "Verify the inserted table and necessary paragraph remain one undoable intention, with preceding typing preserved.",
+      "Preserve this failed report and exact reviewed inputs, freeze repaired bytes, rerun affected and required acceptance commands, and obtain another fresh read-only POST review."
+    ]
+  }],
+  "verification": [
+    {"command": "Read-only SHA-256 recomputation of frozen implementation", "status": "PASS", "result": "All 39 implementation files matched frozen fingerprints."},
+    {"command": "Read-only inherited-inventory existence/hash comparison and original-test byte-prefix comparison", "status": "PASS", "result": "All 3719 unowned inherited entries matched; original three rich-tables tests retained verbatim."},
+    {"command": "Static insertion-path and requirement review", "status": "FAIL", "result": "Supported insertion before structural content omits the required trailing editable paragraph."}
+  ],
+  "openSpecVerify": {"status": "FAIL", "reason": "The implementation does not satisfy the complete RBT01 trailing-paragraph insertion requirement."},
+  "machineGate": {"status": "BLOCKED", "reason": "Independent POST FAIL prohibits phase:post, main-spec synchronization and archive. Reviewer invoked no gate."},
+  "parity": {"status": "NOT_FINALIZED_BY_THIS_REVIEW", "reason": "Review stopped on a confirmed source defect before final immutable acceptance and transitive POST-manifest verification. Native graph parity cannot establish this candidate editor insertion behavior."},
+  "postconditions": [
+    "Preserve all five failed POST reports and their original reviewed inputs without rewriting historical evidence.",
+    "Repair within the existing active insertion scope using regression-first work and unchanged assertions, seeds, limits, performance budgets and evidence qualifications.",
+    "Do not run phase:post, synchronize main specs or archive until required exits pass and a new fresh read-only POST review accepts the repaired implementation.",
+    "Keep NEXT_PHASE_ALLOWED false."
+  ],
+  "archiveAllowed": false,
+  "reviewerVerdict": "POST FAIL: one confirmed insertion-contract defect blocks acceptance."
+}

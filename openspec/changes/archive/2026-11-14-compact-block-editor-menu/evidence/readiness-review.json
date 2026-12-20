@@ -1,0 +1,23 @@
+{
+ "gateStatus":"FAIL","reviewType":"blocked-post-readiness; not POST approval","reviewerContext":"fresh-read-only","reviewerModel":"GPT-6 / Codex frontier model family; exact serving variant unavailable","implementationModel":"GPT-6 (Codex; frontier model family, exact serving variant unavailable)","changeName":"compact-block-editor-menu","phase":"07","reviewSession":"/root/readiness_review; 2026-11-13","archiveAllowed":false,
+ "findings":["No discovered production correctness blocker in reviewed implementation","Independent AST comparison: all53 original labelled handlers unchanged","PRE/R2/R3 fingerprints match; complete original action inventory retained","Required performance remains FAIL: candidate mount1720>1500ms and p95168.2>100ms; original baseline mount1530ms also fails, but this does not exclude candidate regression","Functional checks were still running during this review","Final full verification after explicit React import, OpenSpec verification and POST transition remain outstanding"],
+ "reviewedArtifacts":{
+ "apps/web/src/main.tsx":"6b26b28ff80fadba7cf930607eb77205ea192a10a8997cab50482d4b8061bf4b",
+ "apps/web/src/style.css":"0fe09b8b56d71324f8b7d73e160cc414dcaf49da38d3aa821892d4a3f26aa6bc",
+ "packages/editor-ui/src/rich-table-controls.tsx":"116aa875cf1af587388ccc855ad4a5a36695a9395107bd1fa08d79e434bf7139",
+ "packages/editor-ui/src/editor-menu-popover.tsx":"0451c1591c4214009f98fd52158340534f87d5c26a5ec71db9b9b86408d27991",
+ "packages/editor-ui/src/editor-menu-icons.tsx":"e1686b24eb020cb8010b2ebab31c6d08fd752b05d28683f9da04e704522234e9",
+ "packages/editor-ui/src/index.ts":"775b97a7d0317add09ff2df942802f18dc3509d19142173d3dbf39c9a9edcf21",
+ "openspec/changes/compact-block-editor-menu/proposal.md":"28af451b3083f104c2c43ebbd05487dba31795095880ead545a0457f15e4caca",
+ "openspec/changes/compact-block-editor-menu/design.md":"cc015ecff1d1f9ba1ea0f7d9c2774b3aa68d54a017c15916de62a545ac9bebcf",
+ "openspec/changes/compact-block-editor-menu/specs/editor-ui/spec.md":"ff403894aa167a1ab7c0bed974d82d90154fc91490378c0b8207dc58bc2c3c5f",
+ "tests/unit/compact-editor-menu.test.tsx":"c0880823a6fb02b436923c47470f4242f3d2780a20d4e591682e32e6a11ecc60",
+ "tests/e2e/compact-editor-menu.spec.ts":"6948ef2cb0e50433371cd19fbf03caf969b6ac02aad76db5b6cb5f5a9ef16ae7",
+ "tests/bdd/features/compact-editor-menu.feature":"ec77eb838eca664a17695e9a6127fa91cfc8150dc11fef389596c3eb3dc008db",
+ "tests/bdd/steps/compact-editor-menu.steps.ts":"eff9952e8b48cfacb7a8b7340ae1ac7056d32c599f44231fccc2a382f018eabc",
+ "tests/support/editor-menu.ts":"414680e2c651b51a423f05926b23253acf8c128bca72c6b81552112df248ce1e",
+ "tests/e2e/rich-block-tables.spec.ts":"deffc65820b2d568109276de5845426dd0ac00f88d34ced921249381dd97a09e",
+ "tests/e2e/rich-block-table-views.spec.ts":"75cbd65a5519cc1467a0651e7753678b83b5c9fe575f5ac535674ee6d4bc4cdf",
+ "upstream/baseline.json":"59630cd9ee34ed05ba897a41c887c8d3f40ab08e0e33e05cb3c8e3331f44a4d8"
+ }
+}

@@ -1,0 +1,36 @@
+{
+  "gateStatus": "PASS",
+  "reviewType": "FINAL_ARCHIVE_CONFIRMATION",
+  "changeName": "add-rich-block-tables-stage-2",
+  "reviewerContext": "fresh-read-only",
+  "reviewerModel": "GPT-6 Astra; selected gpt-6-astra; hidden serving variant unavailable",
+  "reviewSession": "/root/stage2_archive_review",
+  "reviewedArtifacts": {
+    "openspec/changes/archive/2026-11-13-add-rich-block-tables-stage-2/evidence/final-archive-manifest.json": "5007db328107e5c3e2acc2fcb84c4cb824ac681d0b31e5900dc6e5606e4206c9"
+  },
+  "checks": [
+    "Recomputed final manifest SHA256 and all 18 snapshot fingerprints against both current artifacts and immutable snapshot copies: zero mismatches.",
+    "Compared reviewed 25/26 task snapshot with final tasks.md: the sole change is task 8.4 checkbox completion; its description remains byte-identical.",
+    "Independently counted 26 completed tasks and zero remaining tasks.",
+    "Recomputed all 2636 immutable archived file fingerprints: zero drift, including historical independent POST and final-10 acceptance evidence.",
+    "Recomputed all 31 frozen implementation file fingerprints: zero drift.",
+    "Recomputed all 11450 unowned inherited inventory entries: zero drift.",
+    "Inspected actual final integrity result: PASS, 2636 immutable archived files, 2351 reviewed references, 31 implementation files, 11450 inherited entries, two approved promotions, 77 BDD reports, locked=true.",
+    "Confirmed unchanged main-spec hashes, source map and control record through final snapshot verification.",
+    "Confirmed ACTIVE_CHANGE points to the archive, PHASE_STATUS is HANDOFF_REQUIRED, NEXT_PHASE_ALLOWED=false and ARCHIVE_ALLOWED=false.",
+    "Confirmed HEAD remains 14bb4077f89d4c43be28e6ad2ed57914a8799fed.",
+    "Read lifecycle-verification.md and confirmed its acceptance totals, performance measurement distinctions, upstream-equivalence limits, historical missing-trace disclosure and explicit dependency on this final confirmation.",
+    "Performed only read-only inspection and fingerprint checks; no files, tests, gates or browser sessions were executed or modified."
+  ],
+  "blockers": [],
+  "warnings": [
+    "Historical final-9 RBT02 timeout trace remains unavailable; no recovered trace is asserted.",
+    "Sort timing measures click-to-local-paint, not authoritative save acknowledgement latency.",
+    "Native parity supports graph-operation contracts; it does not establish upstream rich-table UI equivalence.",
+    "Human CX validation is not asserted.",
+    "This confirmation approves completion of the current archived change only; the next phase and a Git commit remain unauthorized."
+  ],
+  "finalClosureApproved": true,
+  "nextPhaseAllowed": false,
+  "gitCommitAuthorized": false
+}

@@ -1,0 +1,190 @@
+(!) Your Vite config uses features that are unsupported by `configLoader: 'native'`, which is planned to become the default in a future major version of Vite:
+  - import "./scripts/editor-host" without a file extension (../../vite.config.ts:3:28). Add the file extension
+Set `VITE_CONFIG_NATIVE_IGNORE_WARNING=true` to suppress this warning.
+{
+  "config": {
+    "argv": [
+      "E:\\Program Files\\nodejs\\node.exe",
+      "E:\\dev\\codex\\tessera_2\\node_modules\\@playwright\\test\\cli.js",
+      "test",
+      "tests/e2e/rich-block-tables.spec.ts",
+      "--grep",
+      "performance|sheets style",
+      "--retries=0",
+      "--reporter=json",
+      "--output=openspec/changes/add-rich-block-tables-stage-1/evidence/performance-hidden-menu-traces"
+    ],
+    "configFile": "E:\\dev\\codex\\tessera_2\\playwright.config.ts",
+    "rootDir": "E:/dev/codex/tessera_2/tests/e2e",
+    "failOnFlakyTests": false,
+    "forbidOnly": false,
+    "fullyParallel": false,
+    "globalSetup": "E:\\dev\\codex\\tessera_2\\tests\\e2e\\global-setup.ts",
+    "globalTeardown": null,
+    "globalTimeout": 0,
+    "grep": {},
+    "grepInvert": null,
+    "maxFailures": 0,
+    "metadata": {
+      "actualWorkers": 1
+    },
+    "preserveOutput": "always",
+    "projects": [
+      {
+        "outputDir": "E:/dev/codex/tessera_2/openspec/changes/add-rich-block-tables-stage-1/evidence/performance-hidden-menu-traces",
+        "repeatEach": 1,
+        "retries": 0,
+        "metadata": {
+          "actualWorkers": 1
+        },
+        "id": "",
+        "name": "",
+        "testDir": "E:/dev/codex/tessera_2/tests/e2e",
+        "testIgnore": [],
+        "testMatch": [
+          "**/*.@(spec|test).?(c|m)[jt]s?(x)"
+        ],
+        "timeout": 30000
+      }
+    ],
+    "quiet": false,
+    "reporter": [
+      [
+        "json"
+      ]
+    ],
+    "reportSlowTests": {
+      "max": 5,
+      "threshold": 300000
+    },
+    "shard": null,
+    "tags": [],
+    "updateSnapshots": "missing",
+    "updateSourceMethod": "patch",
+    "version": "1.63.0",
+    "workers": 1,
+    "webServer": null
+  },
+  "suites": [
+    {
+      "title": "rich-block-tables.spec.ts",
+      "file": "rich-block-tables.spec.ts",
+      "column": 0,
+      "line": 0,
+      "specs": [
+        {
+          "title": "performance fixed 100x20 mixed table mount input and 20x10 paste budgets",
+          "ok": false,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 120000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "",
+              "projectName": "",
+              "results": [
+                {
+                  "workerIndex": 0,
+                  "parallelIndex": 0,
+                  "status": "failed",
+                  "duration": 20378,
+                  "error": {
+                    "message": "Error: \u001b[2mexpect(\u001b[22m\u001b[31mreceived\u001b[39m\u001b[2m).\u001b[22mtoBeLessThanOrEqual\u001b[2m(\u001b[22m\u001b[32mexpected\u001b[39m\u001b[2m)\u001b[22m\n\nExpected: <= \u001b[32m1500\u001b[39m\nReceived:    \u001b[31m1734\u001b[39m",
+                    "stack": "Error: \u001b[2mexpect(\u001b[22m\u001b[31mreceived\u001b[39m\u001b[2m).\u001b[22mtoBeLessThanOrEqual\u001b[2m(\u001b[22m\u001b[32mexpected\u001b[39m\u001b[2m)\u001b[22m\n\nExpected: <= \u001b[32m1500\u001b[39m\nReceived:    \u001b[31m1734\u001b[39m\n    at E:\\dev\\codex\\tessera_2\\tests\\e2e\\rich-block-tables.spec.ts:241:56",
+                    "location": {
+                      "file": "E:\\dev\\codex\\tessera_2\\tests\\e2e\\rich-block-tables.spec.ts",
+                      "column": 56,
+                      "line": 241
+                    },
+                    "snippet": "  239 |  const sorted=[...samples.values].sort((a,b)=>a-b),p95=sorted[Math.ceil(sorted.length*.95)-1]!;\n  240 |  writeFileSync('openspec/changes/add-rich-block-tables-stage-1/evidence/performance-raw.json',JSON.stringify({host:process.platform,node:process.version,browserName,input:'native-keydown',seed:20261112,fixture:{rows:100,columns:20,words:20,listPercent:10},warmup:20,inputs:100,mountMs:timing.mount,keyToNextPaintMs:samples.values,p95,pasteMs,budgets:{mount:1500,p95:100,paste:1000}},null,2));\n> 241 |  expect(samples.cells).toBe(2000);expect(timing.mount).toBeLessThanOrEqual(1500);expect(p95).toBeLessThanOrEqual(100);expect(pasteMs).toBeLessThanOrEqual(1000);\n      |                                                        ^\n  242 | });\n  243 | for(const width of [360,1280])for(const zoom of [.5,1,2])test(`RBT18 accessibility table controls at ${width}px zoom ${zoom}`,async({page})=>{\n  244 |  await page.setViewportSize({width,height:900});const{d,editor,host}=await seed(page,documentOf([paragraph('Intro'),createRichTable({rows:3,columns:3,headers:'both'}),paragraph('Tail')]));await page.evaluate(value=>{document.documentElement.style.zoom=String(value);},zoom);await editor.locator('td p').first().click();await menu(page);const before=await d.snapshot();"
+                  },
+                  "errors": [
+                    {
+                      "location": {
+                        "file": "E:\\dev\\codex\\tessera_2\\tests\\e2e\\rich-block-tables.spec.ts",
+                        "column": 56,
+                        "line": 241
+                      },
+                      "message": "Error: \u001b[2mexpect(\u001b[22m\u001b[31mreceived\u001b[39m\u001b[2m).\u001b[22mtoBeLessThanOrEqual\u001b[2m(\u001b[22m\u001b[32mexpected\u001b[39m\u001b[2m)\u001b[22m\n\nExpected: <= \u001b[32m1500\u001b[39m\nReceived:    \u001b[31m1734\u001b[39m\n\n  239 |  const sorted=[...samples.values].sort((a,b)=>a-b),p95=sorted[Math.ceil(sorted.length*.95)-1]!;\n  240 |  writeFileSync('openspec/changes/add-rich-block-tables-stage-1/evidence/performance-raw.json',JSON.stringify({host:process.platform,node:process.version,browserName,input:'native-keydown',seed:20261112,fixture:{rows:100,columns:20,words:20,listPercent:10},warmup:20,inputs:100,mountMs:timing.mount,keyToNextPaintMs:samples.values,p95,pasteMs,budgets:{mount:1500,p95:100,paste:1000}},null,2));\n> 241 |  expect(samples.cells).toBe(2000);expect(timing.mount).toBeLessThanOrEqual(1500);expect(p95).toBeLessThanOrEqual(100);expect(pasteMs).toBeLessThanOrEqual(1000);\n      |                                                        ^\n  242 | });\n  243 | for(const width of [360,1280])for(const zoom of [.5,1,2])test(`RBT18 accessibility table controls at ${width}px zoom ${zoom}`,async({page})=>{\n  244 |  await page.setViewportSize({width,height:900});const{d,editor,host}=await seed(page,documentOf([paragraph('Intro'),createRichTable({rows:3,columns:3,headers:'both'}),paragraph('Tail')]));await page.evaluate(value=>{document.documentElement.style.zoom=String(value);},zoom);await editor.locator('td p').first().click();await menu(page);const before=await d.snapshot();\n    at E:\\dev\\codex\\tessera_2\\tests\\e2e\\rich-block-tables.spec.ts:241:56"
+                    }
+                  ],
+                  "stdout": [],
+                  "stderr": [],
+                  "retry": 0,
+                  "startTime": "2026-11-12T21:44:54.215Z",
+                  "annotations": [],
+                  "attachments": [
+                    {
+                      "name": "error-context",
+                      "contentType": "text/markdown",
+                      "path": "E:\\dev\\codex\\tessera_2\\openspec\\changes\\add-rich-block-tables-stage-1\\evidence\\performance-hidden-menu-traces\\rich-block-tables-performa-0b9b0-put-and-20x10-paste-budgets\\error-context.md"
+                    },
+                    {
+                      "name": "trace",
+                      "contentType": "application/zip",
+                      "path": "E:\\dev\\codex\\tessera_2\\openspec\\changes\\add-rich-block-tables-stage-1\\evidence\\performance-hidden-menu-traces\\rich-block-tables-performa-0b9b0-put-and-20x10-paste-budgets\\trace.zip"
+                    }
+                  ],
+                  "errorLocation": {
+                    "file": "E:\\dev\\codex\\tessera_2\\tests\\e2e\\rich-block-tables.spec.ts",
+                    "column": 56,
+                    "line": 241
+                  }
+                }
+              ],
+              "status": "unexpected"
+            }
+          ],
+          "id": "5c073e01528666e61326-d995c80ea99ff2828093",
+          "file": "rich-block-tables.spec.ts",
+          "line": 1,
+          "column": 55
+        },
+        {
+          "title": "RBT13 RBT15 sheets style HTML clipboard retains cells and safe header semantics",
+          "ok": true,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 30000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "",
+              "projectName": "",
+              "results": [
+                {
+                  "workerIndex": 1,
+                  "parallelIndex": 0,
+                  "status": "passed",
+                  "duration": 3941,
+                  "errors": [],
+                  "stdout": [],
+                  "stderr": [],
+                  "retry": 0,
+                  "startTime": "2026-11-12T21:45:16.646Z",
+                  "annotations": [],
+                  "attachments": []
+                }
+              ],
+              "status": "expected"
+            }
+          ],
+          "id": "5c073e01528666e61326-0c0376b97ecfdc457db0",
+          "file": "rich-block-tables.spec.ts",
+          "line": 1,
+          "column": 55
+        }
+      ]
+    }
+  ],
+  "errors": [],
+  "stats": {
+    "startTime": "2026-11-12T21:44:52.141Z",
+    "duration": 29029.637,
+    "expected": 1,
+    "skipped": 0,
+    "unexpected": 1,
+    "flaky": 0
+  }
+}

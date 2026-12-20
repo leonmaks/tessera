@@ -1,0 +1,51 @@
+$ node --require ./scripts/windows-user-info-shim.cjs ./node_modules/vitest/vitest.mjs run tests/unit/rich-table-commands.test.ts -t 'endpoint insertion'
+
+ RUN  v5.0.4 E:/dev/codex/tessera_2
+
+ ❯ tests/unit/rich-table-commands.test.ts (35 tests | 3 failed | 32 skipped) 28ms
+   × RBT01 empty and endpoint insertion before a atom leaves an immediate trailing paragraph and one Undo 20ms
+   × RBT01 empty and endpoint insertion before a table leaves an immediate trailing paragraph and one Undo 3ms
+   × RBT01 empty and endpoint insertion before a list leaves an immediate trailing paragraph and one Undo 3ms
+
+⎯⎯⎯⎯⎯⎯⎯ Failed Tests 3 ⎯⎯⎯⎯⎯⎯⎯
+
+ FAIL  tests/unit/rich-table-commands.test.ts > RBT01 empty and endpoint insertion before a atom leaves an immediate trailing paragraph and one Undo
+AssertionError: expected 'sectionFallback' to be 'paragraph' // Object.is equality
+
+Expected: "paragraph"
+Received: "sectionFallback"
+
+ ❯ tests/unit/rich-table-commands.test.ts:70:228
+
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/3]⎯
+
+ FAIL  tests/unit/rich-table-commands.test.ts > RBT01 empty and endpoint insertion before a table leaves an immediate trailing paragraph and one Undo
+AssertionError: expected 'table' to be 'paragraph' // Object.is equality
+
+Expected: "paragraph"
+Received: "table"
+
+ ❯ tests/unit/rich-table-commands.test.ts:70:228
+
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[2/3]⎯
+
+ FAIL  tests/unit/rich-table-commands.test.ts > RBT01 empty and endpoint insertion before a list leaves an immediate trailing paragraph and one Undo
+AssertionError: expected 'bulletList' to be 'paragraph' // Object.is equality
+
+Expected: "paragraph"
+Received: "bulletList"
+
+ ❯ tests/unit/rich-table-commands.test.ts:70:228
+
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[3/3]⎯
+
+
+ Test Files  1 failed (1)
+      Tests  3 failed | 32 skipped (35)
+   Start at  03:09:03
+   Duration  848ms (import 74%, transform 20%, tests 4%, worker 1%)
+
+[ELIFECYCLE] Test failed. See above for more details.

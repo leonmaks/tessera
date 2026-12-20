@@ -1,0 +1,46 @@
+{
+  "gateStatus": "PASS",
+  "reviewerContext": "fresh-read-only",
+  "reviewerModel": "gpt-6-astra (explicitly selected frontier interface model; exact serving build unavailable)",
+  "implementationModel": "GPT-6 (Codex; frontier model family, exact serving variant unavailable)",
+  "changeName": "compact-block-editor-menu",
+  "phase": "07",
+  "reviewSession": "/root/explicit_retry_pre_r12c",
+  "reviewType": "PRE R12c",
+  "preconditions": [
+    "This is a distinct fresh read-only review, not relabeling the earlier reviewer. No files were written and no tests, benchmarks or gates were executed.",
+    "HEAD remains 14bb4077f89d4c43be28e6ad2ed57914a8799fed; upstream baseline remains be800f171172c259d4dd942346e4d247a0783738.",
+    "R12 authorizes only assertStaleCreation in tests/support/rich-section-insertion.ts. Production changes are forbidden.",
+    "Independently recomputed all 41 R11 live source hashes and their 41 snapshot hashes: zero mismatches. Recomputed 33 retained artifact hashes: zero mismatches.",
+    "The live helper and original snapshot both remain 6ac5b60803051f8e85b580ee7cf284269f76c1b9a9b758d6b06801f8e099c989 before implementation.",
+    "Independent inherited-scope audit checked 14217 entries, including 23 provenance-anchored long paths: zero unauthorized drift. All 46717 current changed paths are accounted for.",
+    "The existing recovery contract supports explicit Retry for inspection of the edited rejected draft. Automatic stale rebase remains prohibited.",
+    "The proposal preserves all seven original assertions, adds checks for every captured complete document, retains the rejecting adapter and foreign snapshot equality, and uses the visible Retry control.",
+    "Reviewed collector now reads repair-command-receipts-r12.json. Prior failed review, metadata correction, reconstructed-variant limitation and failed model gate remain preserved.",
+    "An actual new phase:pre PASS is mandatory before applying the proposed helper. This report does not replace that transition gate."
+  ],
+  "reviewedArtifacts": {
+    "openspec/changes/compact-block-editor-menu/proposal.md": "c858403c6be4fd23ad481ecdb81f9780f0e6556426eb9ab4b9c2f6ea17df9515",
+    "openspec/changes/compact-block-editor-menu/design.md": "150925e7515b87241e1ee47f01a6c98f9af26e775dc0e87c1ce74f33b4518662",
+    "openspec/changes/compact-block-editor-menu/specs/editor-ui/spec.md": "efd9fffc77bcac0df596458aa54298af380f5377a2010a54b2d1bdd454afeef4",
+    "openspec/changes/compact-block-editor-menu/evidence/r12-start.json": "041d441f0afe2e3a9a58e718ceb2a3720503ecbb97dff1372899197ca530f65f",
+    "openspec/changes/compact-block-editor-menu/evidence/repair-start-r12/tests/support/rich-section-insertion.ts": "6ac5b60803051f8e85b580ee7cf284269f76c1b9a9b758d6b06801f8e099c989",
+    "openspec/changes/compact-block-editor-menu/evidence/r12-proposed-rich-section-insertion.ts": "46a9c62142933d1bb7e60afe088aae76bfd1917953baf016e757ede86cd973fd",
+    "openspec/changes/compact-block-editor-menu/evidence/r12-helper-proof.json": "9eb43b31c9cacd266e07eeec5595871b301e962aaee0be9c118f965e57eea15f",
+    "openspec/changes/compact-block-editor-menu/evidence/run-remaining-acceptance-r12.ps1": "4e11dbf73a7df84352dba10ea32a30853ad5b3d31aefbfb8d81d096b34dfc44b",
+    "openspec/changes/compact-block-editor-menu/evidence/collect-bdd-linked-evidence-r12.mjs": "8860fe3afe0133ac589219484c00b3675ab407c2535dc9cbc98965de61bf10cf",
+    "openspec/changes/compact-block-editor-menu/evidence/check-r12-integrity.mjs": "55f90ec20ad9546c84fce3f6b235c048abed994066fe3f0371a72c6bcd052411",
+    "openspec/changes/compact-block-editor-menu/evidence/check-ui-identity-union-r12.mjs": "577fef0863c32e5033182999b7e1c8f1b86d0fd25657549e46e3b84d6d3f9da8"
+  },
+  "findings": [],
+  "requiredAcceptance": [
+    "Rerun the entire 17-case insertion suite and 21-case typography suite; reuse none of the partial insertion passes.",
+    "Require exact 309-case identity union with the six retained complete R11 functional reports and three unchanged isolated benchmarks: one passed result per identity, retry zero, workers one, no skips, flaky results, unexpected results or global errors.",
+    "Run fresh verify, all planned BDD groups including 16 section-insertion scenarios, desktop build and seven suites, strict validation, phase audit, integrity checks, linked raw BDD collection and handler comparison.",
+    "Retain evidence only while all production and all other frozen sources remain byte-identical. Preserve every historical failure.",
+    "Require fresh POST and actual phase:post PASS before sync/archive. Keep next phase disabled."
+  ],
+  "archiveAllowed": false,
+  "nextPhaseAllowed": false,
+  "allReviewAuditsEnded": true
+}

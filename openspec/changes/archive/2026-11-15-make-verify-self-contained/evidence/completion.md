@@ -1,0 +1,7 @@
+# Self-contained pnpm verify completed
+
+package.json now invokes scripts/verify.mjs. It validates an existing POSIX shell, discovers Git usr/bin beside Git installations on any drive, prepares only the child PATH and selects one isolated Vitest worker. Same five stages execute with argument arrays/shell:false; failure stops further stages and propagates nonzero. Caller/system environment is unchanged.
+
+Expected missing-runner RED preceded production code. Unit/property5/5 and BDD3/3 passed. Ordinary literal pnpm verify passed223files/1022tests with external worker override absent and caller sh unavailable on PATH,16 CPUs; bootstrap found D:Git itself. Dedicated pinned parity49/49, full inherited integrity70208, strict OpenSpec/typecheck/boundaries/specs/audits passed. No existing tests, timeouts, seeds, run counts, retries, isolation, assertions, configs, lockfile or product code changed. Package differs from captured original only in verify script.
+
+Independent PRE/POST and actual hardPOST PASS, then CLI archived only this change with specsUpdatedfalse. Archived implementation-stage documents retain historical pending-lifecycle instructions; subsequent archive and lock are recorded here. Final control HANDOFF_REQUIRED/NEXTfalse/ARCHIVEfalse; no new phase, Git commit or unrelated repair. Fresh read-only closure audit recorded separately; historical review hashes are checked using only archived-prefix remap and captured archive-authorized control.

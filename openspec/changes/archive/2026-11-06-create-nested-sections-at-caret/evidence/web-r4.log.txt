@@ -1,0 +1,27 @@
+$ node --require ./scripts/windows-user-info-shim.cjs ./node_modules/@playwright/test/cli.js test tests/e2e/rich-section-insertion.spec.ts --workers=1 --retries=0 --output=test-results/section19-web-r4
+(!) Your Vite config uses features that are unsupported by `configLoader: 'native'`, which is planned to become the default in a future major version of Vite:
+  - import "./scripts/editor-host" without a file extension (../../vite.config.ts:3:28). Add the file extension
+Set `VITE_CONFIG_NATIVE_IGNORE_WARNING=true` to suppress this warning.
+
+Running 16 tests using 1 worker
+
+(node:48796) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+(Use `node --trace-warnings ...` to show where the warning was created)
+  ok  1 tests\e2e\rich-section-insertion.spec.ts:1:42 › RES19-01 RES19-02 interior paragraph saves exact fragments and new section (4.8s)
+  ok  2 tests\e2e\rich-section-insertion.spec.ts:1:42 › RES19-01 RES19-02 start saves exact fragments and new section (3.2s)
+  ok  3 tests\e2e\rich-section-insertion.spec.ts:1:42 › RES19-01 RES19-02 end styled heading saves exact fragments and new section (3.0s)
+  ok  4 tests\e2e\rich-section-insertion.spec.ts:1:42 › RES19-01 RES19-02 empty styled heading saves exact fragments and new section (2.9s)
+  ok  5 tests\e2e\rich-section-insertion.spec.ts:1:42 › RES19-01 RES19-02 middle of styled heading at depth3 saves exact fragments and new section (3.0s)
+  ok  6 tests\e2e\rich-section-insertion.spec.ts:1:42 › RES19-01 RES19-02 between hard breaks saves exact fragments and new section (2.8s)
+  ok  7 tests\e2e\rich-section-insertion.spec.ts:1:42 › RES19-01 RES19-02 journal body saves exact fragments and new section (2.9s)
+  ok  8 tests\e2e\rich-section-insertion.spec.ts:1:42 › RES19-01 RES19-02 event field body saves exact fragments and new section (2.7s)
+  ok  9 tests\e2e\rich-section-insertion.spec.ts:1:42 › RES19-03 keyboard menu activation focuses independent title and types without source marks (2.6s)
+  ok 10 tests\e2e\rich-section-insertion.spec.ts:1:42 › RES19-05 title and a selected range stay unavailable without changes (2.5s)
+  ok 11 tests\e2e\rich-section-insertion.spec.ts:1:42 › RES19-04 one semantic commit, reload and shared undo preserve block identity and graph descendants (4.6s)
+  ok 12 tests\e2e\rich-section-insertion.spec.ts:1:42 › RES19-05 rejected save retains full nested draft and explicit retry saves it (3.8s)
+  ok 13 tests\e2e\rich-section-insertion.spec.ts:1:42 › RES19-05 stale creation retains draft without overwriting foreign content (4.6s)
+  ok 14 tests\e2e\rich-section-insertion.spec.ts:1:42 › RES19-04 pending empty-title section can render outside the editing pass before acknowledgement (3.8s)
+  ok 15 tests\e2e\rich-section-insertion.spec.ts:1:42 › RES19-06 newly created title visits empty rows with stable native caret (4.3s)
+  ok 16 tests\e2e\rich-section-insertion.spec.ts:1:42 › RES19-06 newly created body visits empty rows with stable native caret (4.2s)
+
+  16 passed (59.9s)

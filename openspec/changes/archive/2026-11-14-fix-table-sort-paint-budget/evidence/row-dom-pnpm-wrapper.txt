@@ -1,0 +1,6 @@
+@SETLOCAL
+@SET "_PNPM_RESTORE_TITLE="
+@SETLOCAL EnableDelayedExpansion
+@SET "_PNPM_CMDLINE=!CMDCMDLINE:/c=!"
+@IF "!_PNPM_CMDLINE!"=="!CMDCMDLINE!" (ENDLOCAL & SET "_PNPM_RESTORE_TITLE=1") ELSE ENDLOCAL
+@GOTO #_undefined_# 2>NUL || (IF "%_PNPM_RESTORE_TITLE%"=="1" TITLE %COMSPEC%) & "%~dp0\..\global\v11\fc8-18ddda334b4a8cc0-0\node_modules\pnpm\pnpm.exe"  %*

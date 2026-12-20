@@ -155,3 +155,40 @@ test('cross-shell: identical editing, history, movement, search, collapse and ex
     await expect.poll(() => { try { return readFileSync(output, 'utf8'); } catch { return ''; } }).toBe(readFileSync((await downloaded.path())!, 'utf8'));
   } finally { try { await app.evaluate(({ app }) => app.exit()); } catch { /* closed */ } await browser.close(); await server.close(); }
 });
+
+test('desktop relaunch restores the active single-block journal tab and its day', async () => {
+  const profile = mkdtempSync(join(tmpdir(), 'tessera-journal-tabs-'));
+  const launch = () => electron.launch({
+    args: [resolve('dist/desktop/main.mjs')],
+    env: { ...process.env, TESSERA_USER_DATA: profile },
+  });
+  let app = await launch();
+  try {
+    let page = await app.firstWindow();
+    await page.getByRole('button', { name: 'Открыть сегодняшний день' }).click();
+    await addBlock(page);
+    const editor = activeEditor(page);
+    await editor.fill('Блок после перезапуска');
+    await commit(page, editor);
+    await row(page).locator('.journal-bullet').click();
+    const activeTab = () => page.getByRole('tab', { name: 'Блок после перезапуска' });
+    await expect(activeTab()).toHaveAttribute('aria-selected', 'true');
+    const labels = await page.getByRole('tab').allTextContents();
+    expect(labels).toEqual([expect.stringMatching(/^\d{4}-\d{2}-\d{2}$/), 'Блок после перезапуска']);
+    const before = await snapshot(page);
+    const closed = app.waitForEvent('close');
+    await app.evaluate(({ BrowserWindow }) => { BrowserWindow.getAllWindows()[0]?.close(); });
+    await closed;
+
+    app = await launch();
+    page = await app.firstWindow();
+    await expect(page.getByRole('tab')).toHaveText(labels);
+    await expect(activeTab()).toHaveAttribute('aria-selected', 'true');
+    await expect(activeEditor(page)).toBeFocused();
+    await expect(rows(page)).toHaveCount(1);
+    await expect(page.locator('.basic-block-timestamps time')).toHaveCount(2);
+    expect((await snapshot(page)).revision).toBe(before.revision);
+  } finally {
+    try { await app.evaluate(({ app }) => app.exit()); } catch { /* closed */ }
+  }
+});

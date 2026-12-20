@@ -1,0 +1,22 @@
+$ node --require ./scripts/windows-user-info-shim.cjs ./node_modules/vitest/vitest.mjs run tests/contracts/rich-block-table-views.test.ts --testNamePattern RTS207
+
+ RUN  v5.0.4 E:/dev/codex/tessera_2
+
+ ❯ tests/contracts/rich-block-table-views.test.ts (0 test)
+
+⎯⎯⎯⎯⎯⎯ Failed Suites 1 ⎯⎯⎯⎯⎯⎯⎯
+
+ FAIL  tests/contracts/rich-block-table-views.test.ts [ tests/contracts/rich-block-table-views.test.ts ]
+Error: Cannot find module '../../packages/editor-ui/src/rich-document-validation.js' imported from E:/dev/codex/tessera_2/tests/contracts/rich-block-table-views.test.ts
+ ❯ tests/contracts/rich-block-table-views.test.ts:132:1
+
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/1]⎯
+
+
+ Test Files  1 failed (1)
+      Tests  no tests
+   Start at  15:23:37
+   Duration  881ms (worker 96%, environment 4%)
+
+[ELIFECYCLE] Test failed. See above for more details.

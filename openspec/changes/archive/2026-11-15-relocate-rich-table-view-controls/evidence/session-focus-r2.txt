@@ -1,0 +1,30 @@
+(!) Your Vite config uses features that are unsupported by `configLoader: 'native'`, which is planned to become the default in a future major version of Vite:
+  - import "./scripts/editor-host" without a file extension (../../vite.config.ts:3:28). Add the file extension
+Set `VITE_CONFIG_NATIVE_IGNORE_WARNING=true` to suppress this warning.
+
+Running 10 tests using 1 worker
+
+(node:40200) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+(Use `node --trace-warnings ...` to show where the warning was created)
+  ok  1 tests\e2e\rich-table-view-overlay.spec.ts:1:68 › TVP11 removal invalidates the open table target (4.5s)
+  ok  2 tests\e2e\rich-table-view-overlay.spec.ts:1:68 › TVP11 replacement at the same root address cannot inherit an open form draft (4.0s)
+  ok  3 tests\e2e\rich-table-view-overlay.spec.ts:1:68 › TVP12 invalid filter retains input and error (2.0s)
+  ok  4 tests\e2e\rich-table-view-overlay.spec.ts:1:68 › TVP13 zero results retain local recovery (2.2s)
+  ok  5 tests\e2e\rich-table-view-overlay.spec.ts:1:68 › TVP13 reader view initializes its session and filters without activating editing (1.9s)
+  ok  6 tests\e2e\rich-table-view-overlay.spec.ts:1:68 › TVP12 composition retains editor focus until deferred opening is safe (2.1s)
+  ok  7 tests\e2e\rich-table-view-overlay.spec.ts:1:68 › TVP13 closed personal view still exposes its live result counts (2.2s)
+14:08:12 [vite] (client) [Unhandled rejection] Error: STALE: граф изменился в другой вкладке. Повторите сохранение.
+ > request ../../packages/graph-client/src/editor-client.ts:32:28
+    30 |      const response = await fetch('/local/editor', { method: 'POST', headers: { 'Content-Type': 'application/json' }, ...
+    31 |      const raw: unknown = await response.json();
+    32 |      if (!response.ok) throw new Error(raw && typeof raw === 'object' && 'error' in raw ? String(raw.error) : 'Сервер ...
+       |                              ^
+    33 |      const reply = editorReplySchema.parse(raw);
+    34 |      // Revisions are monotonic — one committed transaction advances exactly one step — so an equal
+ > ../../packages/graph-client/src/editor-client.ts:55:19
+
+  ok  8 tests\e2e\rich-table-view-overlay.spec.ts:1:68 › TVP11 replacement while sort preparation waits cannot dispatch the captured sort (2.8s)
+  ok  9 tests\e2e\rich-table-view-overlay.spec.ts:1:68 › TVP11 TVP12 replacement cancels deferred IME opening without stealing editor focus (4.0s)
+  ok 10 tests\e2e\rich-table-view-overlay.spec.ts:1:68 › TVP13 native empty-result focus request reaches an available control while the form is open (2.0s)
+
+  10 passed (30.2s)

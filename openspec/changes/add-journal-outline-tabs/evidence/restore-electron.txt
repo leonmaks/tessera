@@ -1,0 +1,9 @@
+$ node --require ./scripts/windows-user-info-shim.cjs ./node_modules/@playwright/test/cli.js test --config playwright.electron.config.ts tests/desktop/cross-shell.spec.ts --grep 'desktop relaunch restores' --output .tmp/journal-tabs-check/restart
+
+Running 1 test using 1 worker
+
+(node:44872) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+(Use `node --trace-warnings ...` to show where the warning was created)
+  ok 1 tests\desktop\cross-shell.spec.ts:159:1 › desktop relaunch restores the active single-block journal tab and its day (6.5s)
+
+  1 passed (8.4s)

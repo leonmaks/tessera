@@ -1,0 +1,67 @@
+{
+  "note": "Reviewed preview only. Main specs remain unchanged until POST and authorized archive sync.",
+  "capabilities": [
+    {
+      "capability": "editor-ui",
+      "main": "openspec/specs/editor-ui/spec.md",
+      "delta": "openspec/changes/add-rich-block-tables-stage-1/specs/editor-ui/spec.md",
+      "originalSHA256": "2803d1e2075a8f42db49dc735a9d47e65a0fce40342dc2dec4295f4010d9fc7b",
+      "mergedSHA256": "0c83b424f9ad97c52fb05b90c8c45e7ac247325bbb5698f20c596808e9f56158",
+      "changes": [
+        {
+          "kind": "ADDED",
+          "name": "Rich tables are document content within one graph block"
+        },
+        {
+          "kind": "ADDED",
+          "name": "Rich table cells support existing document formatting"
+        },
+        {
+          "kind": "ADDED",
+          "name": "Rich table headers independently identify both axes"
+        },
+        {
+          "kind": "ADDED",
+          "name": "Rich table structural actions are reversible"
+        },
+        {
+          "kind": "ADDED",
+          "name": "Rich table keys have explicit ownership"
+        },
+        {
+          "kind": "ADDED",
+          "name": "Rich table selection and clipboard preserve rectangles"
+        },
+        {
+          "kind": "ADDED",
+          "name": "Rich table layout and focus remain usable in each block surface"
+        },
+        {
+          "kind": "ADDED",
+          "name": "Rich table saves retain authority history and references"
+        },
+        {
+          "kind": "MODIFIED",
+          "name": "An editing pass never leaves an empty leaf block behind"
+        },
+        {
+          "kind": "MODIFIED",
+          "name": "Escape removes an empty childless block and releases focus"
+        }
+      ]
+    },
+    {
+      "capability": "import-export",
+      "main": "openspec/specs/import-export/spec.md",
+      "delta": "openspec/changes/add-rich-block-tables-stage-1/specs/import-export/spec.md",
+      "originalSHA256": "7b0e1e504059240d4f7db5ea7891fee3a2e4c81f43ad4225d4a51728e9836b02",
+      "mergedSHA256": "34816238f8e49c9d566f6bda4f369ed388c9060dc3b790562d7d26d3406de343",
+      "changes": [
+        {
+          "kind": "ADDED",
+          "name": "Tessera rich table interchange preserves supported cell semantics"
+        }
+      ]
+    }
+  ]
+}

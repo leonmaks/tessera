@@ -1,0 +1,39 @@
+(!) Your Vite config uses features that are unsupported by `configLoader: 'native'`, which is planned to become the default in a future major version of Vite:
+  - import "./scripts/editor-host" without a file extension (../../vite.config.ts:3:28). Add the file extension
+Set `VITE_CONFIG_NATIVE_IGNORE_WARNING=true` to suppress this warning.
+01:10:19 [vite] (client) Re-optimizing dependencies because vite config has changed
+
+Running 1 test using 1 worker
+
+
+(node:17072) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+(Use `node --trace-warnings ...` to show where the warning was created)
+
+[1/1] tests\e2e\rich-block-table-views.spec.ts:1:57 › performance fixed 100x50 stable row sort click to local paint budget
+  1) tests\e2e\rich-block-table-views.spec.ts:1:57 › performance fixed 100x50 stable row sort click to local paint budget 
+
+    Error: expect(received).toBeLessThanOrEqual(expected)
+
+    Expected: <= 300
+    Received:    309.80000001192093
+
+      125 |  test.setTimeout(600000);const input=performanceFixture(50,10),{editor,panel}=await seed(page,input),all:number[]=[],acknowledgements:number[]=[],partial=test.info().outputPath('sort-progress.jsonl');mkdirSync(dirname(partial),{recursive:true});await panel.getByLabel('Столбец сортировки',{exact:true}).selectOption({value:'0'});await panel.getByLabel('Тип сортировки',{exact:true}).selectOption('text');
+      126 |  for(let i=0;i<120;i++){all.push(await clickToPaint(page,panel,i%2===0?'Сортировать по возрастанию':'Сортировать по убыванию',true));const start=Date.now();await awaitSaved(page);acknowledgements.push(Date.now()-start);appendFileSync(partial,JSON.stringify({index:i,warmup:i<20,clickToPaintMs:all.at(-1),acknowledgementAfterPaintMs:acknowledgements.at(-1)})+'\n');}
+    > 127 |  await rawPerformance('sort',{host:process.platform,node:process.version,browserName,browserVersion:browser.version(),seed:20261113,fixture:{rows:100,columns:50,words:10,listPercent:10,sha256:createHash('sha256').update(JSON.stringify(input)).digest('hex')},warmup:20,samples:100,allClickToLocalPaintMs:all,acknowledgementAfterPaintMs:acknowledgements,max:Math.max(...all.slice(20)),budget:300});expect(await editor.locator('td,th').count()).toBe(5000);expect(all.slice(20)).toHaveLength(100);expect(Math.max(...all.slice(20))).toBeLessThanOrEqual(300);
+          |                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                 ^
+      128 | });
+      129 |
+      130 | test('RTS216 restored applied predicates are inspectable and unrelated view actions preserve a draft filter',async({page})=>{
+        at E:\dev\codex\tessera_2\tests\e2e\rich-block-table-views.spec.ts:127:529
+
+    attachment #1: sort (application/json) ─────────────────────────────────────────────────────────
+    openspec\changes\fix-rich-table-view-panel-space\evidence\perf-sort-artifacts\rich-block-table-views-per-7d92f-click-to-local-paint-budget\attachments\sort-91c0642e6851f81f0de5af96ba89e9ad1e5f99e0.json
+    ────────────────────────────────────────────────────────────────────────────────────────────────
+
+    Error Context: openspec\changes\fix-rich-table-view-panel-space\evidence\perf-sort-artifacts\rich-block-table-views-per-7d92f-click-to-local-paint-budget\error-context.md
+
+
+  Slow test file: tests\e2e\rich-block-table-views.spec.ts (5.2m)
+  Consider running tests from slow files in parallel. See: https://playwright.dev/docs/test-parallel
+  1 failed
+    tests\e2e\rich-block-table-views.spec.ts:1:57 › performance fixed 100x50 stable row sort click to local paint budget 

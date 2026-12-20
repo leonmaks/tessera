@@ -1,0 +1,156 @@
+(!) Your Vite config uses features that are unsupported by `configLoader: 'native'`, which is planned to become the default in a future major version of Vite:
+  - import "./scripts/editor-host" without a file extension (../../vite.config.ts:3:28). Add the file extension
+Set `VITE_CONFIG_NATIVE_IGNORE_WARNING=true` to suppress this warning.
+22:15:12 [vite] (client) Re-optimizing dependencies because vite config has changed
+{
+  "config": {
+    "argv": [
+      "E:\\Program Files\\nodejs\\node.exe",
+      "E:\\dev\\codex\\tessera_2\\node_modules\\@playwright\\test\\cli.js",
+      "test",
+      "tests/e2e/rich-block-tables.spec.ts",
+      "--grep",
+      "RBT21",
+      "--retries=0",
+      "--reporter=json"
+    ],
+    "configFile": "E:\\dev\\codex\\tessera_2\\playwright.config.ts",
+    "rootDir": "E:/dev/codex/tessera_2/tests/e2e",
+    "failOnFlakyTests": false,
+    "forbidOnly": false,
+    "fullyParallel": false,
+    "globalSetup": "E:\\dev\\codex\\tessera_2\\tests\\e2e\\global-setup.ts",
+    "globalTeardown": null,
+    "globalTimeout": 0,
+    "grep": {},
+    "grepInvert": null,
+    "maxFailures": 0,
+    "metadata": {
+      "actualWorkers": 1
+    },
+    "preserveOutput": "always",
+    "projects": [
+      {
+        "outputDir": "E:/dev/codex/tessera_2/test-results",
+        "repeatEach": 1,
+        "retries": 0,
+        "metadata": {
+          "actualWorkers": 1
+        },
+        "id": "",
+        "name": "",
+        "testDir": "E:/dev/codex/tessera_2/tests/e2e",
+        "testIgnore": [],
+        "testMatch": [
+          "**/*.@(spec|test).?(c|m)[jt]s?(x)"
+        ],
+        "timeout": 30000
+      }
+    ],
+    "quiet": false,
+    "reporter": [
+      [
+        "json"
+      ]
+    ],
+    "reportSlowTests": {
+      "max": 5,
+      "threshold": 300000
+    },
+    "shard": null,
+    "tags": [],
+    "updateSnapshots": "missing",
+    "updateSourceMethod": "patch",
+    "version": "1.63.0",
+    "workers": 1,
+    "webServer": null
+  },
+  "suites": [
+    {
+      "title": "rich-block-tables.spec.ts",
+      "file": "rich-block-tables.spec.ts",
+      "column": 0,
+      "line": 0,
+      "specs": [
+        {
+          "title": "RBT21 an unsaved table creation undoes locally without committing the cancelled table",
+          "ok": false,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 30000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "",
+              "projectName": "",
+              "results": [
+                {
+                  "workerIndex": 0,
+                  "parallelIndex": 0,
+                  "status": "failed",
+                  "duration": 2469,
+                  "error": {
+                    "message": "Error: \u001b[2mexpect(\u001b[22m\u001b[31mreceived\u001b[39m\u001b[2m).\u001b[22mtoBe\u001b[2m(\u001b[22m\u001b[32mexpected\u001b[39m\u001b[2m) // Object.is equality\u001b[22m\n\nExpected: \u001b[32m4\u001b[39m\nReceived: \u001b[31m5\u001b[39m",
+                    "stack": "Error: \u001b[2mexpect(\u001b[22m\u001b[31mreceived\u001b[39m\u001b[2m).\u001b[22mtoBe\u001b[2m(\u001b[22m\u001b[32mexpected\u001b[39m\u001b[2m) // Object.is equality\u001b[22m\n\nExpected: \u001b[32m4\u001b[39m\nReceived: \u001b[31m5\u001b[39m\n    at E:\\dev\\codex\\tessera_2\\tests\\e2e\\rich-block-tables.spec.ts:161:40",
+                    "location": {
+                      "file": "E:\\dev\\codex\\tessera_2\\tests\\e2e\\rich-block-tables.spec.ts",
+                      "column": 40,
+                      "line": 161
+                    },
+                    "snippet": "  159 |  await page.addInitScript(()=>{const original=window.setTimeout.bind(window);window.setTimeout=((handler:TimerHandler,delay?:number,...args:unknown[])=>original(handler,delay===700?20000:delay,...args)) as typeof window.setTimeout;});\n  160 |  const{d,editor,host}=await seed(page);await editor.press('Control+End');await menu(page);const before=await d.snapshot();await host.getByRole('button',{name:'Вставить таблицу',exact:true}).click();await expect(editor.locator('table')).toHaveCount(1);await page.getByRole('button',{name:'↶ Отменить',exact:true}).click();await expect(editor.locator('table')).toHaveCount(0);\n> 161 |  expect((await d.snapshot()).revision).toBe(before.revision);await expect(editor).toContainText('AlphaBeta');\n      |                                        ^\n  162 | });\n  163 | test('RBT24 deleting the final empty table restores reversible leaf removal',async({page})=>{\n  164 |  const input={type:'table',content:[{type:'tableRow',content:[{type:'tableCell',content:[paragraph()]}]}]};const{d,id,editor,host}=await seed(page,documentOf([input]));await editor.locator('td p').click();await menu(page);await host.getByRole('button',{name:'Удалить таблицу',exact:true}).click();await expect(editor.locator('table')).toHaveCount(0);await editor.press('Control+Enter');await expect.poll(async()=>(await d.snapshot()).blocks.some(b=>b.uuid===id)).toBe(false);await page.getByRole('button',{name:'↶ Отменить',exact:true}).click();await expect.poll(async()=>(await d.snapshot()).blocks.some(b=>b.uuid===id)).toBe(true);"
+                  },
+                  "errors": [
+                    {
+                      "location": {
+                        "file": "E:\\dev\\codex\\tessera_2\\tests\\e2e\\rich-block-tables.spec.ts",
+                        "column": 40,
+                        "line": 161
+                      },
+                      "message": "Error: \u001b[2mexpect(\u001b[22m\u001b[31mreceived\u001b[39m\u001b[2m).\u001b[22mtoBe\u001b[2m(\u001b[22m\u001b[32mexpected\u001b[39m\u001b[2m) // Object.is equality\u001b[22m\n\nExpected: \u001b[32m4\u001b[39m\nReceived: \u001b[31m5\u001b[39m\n\n  159 |  await page.addInitScript(()=>{const original=window.setTimeout.bind(window);window.setTimeout=((handler:TimerHandler,delay?:number,...args:unknown[])=>original(handler,delay===700?20000:delay,...args)) as typeof window.setTimeout;});\n  160 |  const{d,editor,host}=await seed(page);await editor.press('Control+End');await menu(page);const before=await d.snapshot();await host.getByRole('button',{name:'Вставить таблицу',exact:true}).click();await expect(editor.locator('table')).toHaveCount(1);await page.getByRole('button',{name:'↶ Отменить',exact:true}).click();await expect(editor.locator('table')).toHaveCount(0);\n> 161 |  expect((await d.snapshot()).revision).toBe(before.revision);await expect(editor).toContainText('AlphaBeta');\n      |                                        ^\n  162 | });\n  163 | test('RBT24 deleting the final empty table restores reversible leaf removal',async({page})=>{\n  164 |  const input={type:'table',content:[{type:'tableRow',content:[{type:'tableCell',content:[paragraph()]}]}]};const{d,id,editor,host}=await seed(page,documentOf([input]));await editor.locator('td p').click();await menu(page);await host.getByRole('button',{name:'Удалить таблицу',exact:true}).click();await expect(editor.locator('table')).toHaveCount(0);await editor.press('Control+Enter');await expect.poll(async()=>(await d.snapshot()).blocks.some(b=>b.uuid===id)).toBe(false);await page.getByRole('button',{name:'↶ Отменить',exact:true}).click();await expect.poll(async()=>(await d.snapshot()).blocks.some(b=>b.uuid===id)).toBe(true);\n    at E:\\dev\\codex\\tessera_2\\tests\\e2e\\rich-block-tables.spec.ts:161:40"
+                    }
+                  ],
+                  "stdout": [],
+                  "stderr": [],
+                  "retry": 0,
+                  "startTime": "2026-11-12T19:15:14.028Z",
+                  "annotations": [],
+                  "attachments": [
+                    {
+                      "name": "error-context",
+                      "contentType": "text/markdown",
+                      "path": "E:\\dev\\codex\\tessera_2\\test-results\\rich-block-tables-RBT21-an-1a935-mitting-the-cancelled-table\\error-context.md"
+                    },
+                    {
+                      "name": "trace",
+                      "contentType": "application/zip",
+                      "path": "E:\\dev\\codex\\tessera_2\\test-results\\rich-block-tables-RBT21-an-1a935-mitting-the-cancelled-table\\trace.zip"
+                    }
+                  ],
+                  "errorLocation": {
+                    "file": "E:\\dev\\codex\\tessera_2\\tests\\e2e\\rich-block-tables.spec.ts",
+                    "column": 40,
+                    "line": 161
+                  }
+                }
+              ],
+              "status": "unexpected"
+            }
+          ],
+          "id": "5c073e01528666e61326-124339682f45ddc0ef45",
+          "file": "rich-block-tables.spec.ts",
+          "line": 1,
+          "column": 55
+        }
+      ]
+    }
+  ],
+  "errors": [],
+  "stats": {
+    "startTime": "2026-11-12T19:15:12.371Z",
+    "duration": 4713.43,
+    "expected": 0,
+    "skipped": 0,
+    "unexpected": 1,
+    "flaky": 0
+  }
+}

@@ -1,0 +1,28 @@
+$ node --require ./scripts/windows-user-info-shim.cjs ./node_modules/vitest/vitest.mjs run tests/unit/rich-table-interchange.test.ts
+
+ RUN  v5.0.4 E:/dev/codex/tessera_2
+
+ ❯ tests/unit/rich-table-interchange.test.ts (5 tests | 1 failed) 31ms
+   × RBT27 HTML control characters either round-trip explicitly or produce an honest loss report 7ms
+
+⎯⎯⎯⎯⎯⎯⎯ Failed Tests 1 ⎯⎯⎯⎯⎯⎯⎯
+
+ FAIL  tests/unit/rich-table-interchange.test.ts > RBT27 HTML control characters either round-trip explicitly or produce an honest loss report
+AssertionError: expected '<table data-tessera-node="table" data…' to contain 'A&#13;B'
+
+Expected: "A&#13;B"
+Received: "<table data-tessera-node="table" data-tessera-attrs="{&quot;tesseraHeaderRows&quot;:true,&quot;tesseraHeaderColumns&quot;:true}" data-tessera-table="1"><tr data-tessera-node="tableHeaderRow"><th data-tessera-node="tableCell" scope="col"><p data-tessera-node="paragraph"><span data-tessera-node="text">A
+B</span></p></th></tr></table>"
+
+ ❯ tests/unit/rich-table-interchange.test.ts:31:201
+
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/1]⎯
+
+
+ Test Files  1 failed (1)
+      Tests  1 failed | 4 passed (5)
+   Start at  23:12:46
+   Duration  439ms (import 62%, transform 23%, tests 12%, worker 2%)
+
+[ELIFECYCLE] Test failed. See above for more details.

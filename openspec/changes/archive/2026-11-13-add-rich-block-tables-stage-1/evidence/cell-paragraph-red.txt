@@ -1,0 +1,32 @@
+$ node --require ./scripts/windows-user-info-shim.cjs ./node_modules/vitest/vitest.mjs run tests/unit/rich-table-keyboard.test.ts
+
+ RUN  v5.0.4 E:/dev/codex/tessera_2
+
+ ❯ tests/unit/rich-table-keyboard.test.ts (2 tests | 1 failed) 5566ms
+   × RBT10 the labelled new-paragraph action creates a paragraph from a heading caret 5560ms
+
+⎯⎯⎯⎯⎯⎯⎯ Failed Tests 1 ⎯⎯⎯⎯⎯⎯⎯
+
+ FAIL  tests/unit/rich-table-keyboard.test.ts > RBT10 the labelled new-paragraph action creates a paragraph from a heading caret
+AssertionError: expected [ 'Alpha', 'Beta' ] to deeply equal [ 'Alpha' ]
+
+- Expected
++ Received
+
+  [
+    "Alpha",
++   "Beta",
+  ]
+
+ ❯ tests/unit/rich-table-keyboard.test.ts:11:875
+
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/1]⎯
+
+
+ Test Files  1 failed (1)
+      Tests  1 failed | 1 passed (2)
+   Start at  00:06:17
+   Duration  6.23s (tests 93%, import 5%, transform 2%)
+
+[ELIFECYCLE] Test failed. See above for more details.

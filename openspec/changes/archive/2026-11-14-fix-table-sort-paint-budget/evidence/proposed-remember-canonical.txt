@@ -1,0 +1,15 @@
+// Replace only the existing rememberCanonicalRichTable function and add this
+// bounded weak index beside canonicalTables. Native nodes are immutable inputs.
+const canonicalPermutations:{node:WeakRef<PMNode>;table:WeakRef<RichTable>}[]=[];
+export function rememberCanonicalRichTable(node:PMNode,table:RichTable):void{
+ for(let i=canonicalPermutations.length-1;i>=0;i--){
+  const entry=canonicalPermutations[i]!,before=entry.node.deref(),value=entry.table.deref();
+  if(!before||!value){canonicalPermutations.splice(i,1);continue;}
+  if(!node.sameMarkup(before)||node.childCount!==before.childCount)continue;
+  let same=true;for(let row=0;row<node.childCount;row++)if(node.child(row)!==before.child(row)){same=false;break;}
+  if(!same)continue;
+  canonicalTables.set(node,value);canonicalPermutations.splice(i,1);canonicalPermutations.push({node:new WeakRef(node),table:entry.table});return;
+ }
+ const value=freezeOwnedJson(table);canonicalTables.set(node,value);
+ canonicalPermutations.push({node:new WeakRef(node),table:new WeakRef(value)});if(canonicalPermutations.length>32)canonicalPermutations.shift();
+}

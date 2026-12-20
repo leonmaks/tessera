@@ -1,0 +1,162 @@
+{
+  "config": {
+    "argv": [
+      "E:\\Program Files\\nodejs\\node.exe",
+      "E:\\dev\\codex\\tessera_2\\node_modules\\@playwright\\test\\cli.js",
+      "test",
+      "tests/e2e/rich-table-view-panel-space.spec.ts",
+      "--grep",
+      "TVH12",
+      "--workers=1",
+      "--retries=0",
+      "--max-failures=1",
+      "--reporter=line,json",
+      "--output=openspec/changes/fix-rich-table-view-panel-space/evidence/ui-tiny-r1-artifacts"
+    ],
+    "configFile": "E:\\dev\\codex\\tessera_2\\playwright.config.ts",
+    "rootDir": "E:/dev/codex/tessera_2/tests/e2e",
+    "failOnFlakyTests": false,
+    "forbidOnly": false,
+    "fullyParallel": false,
+    "globalSetup": "E:\\dev\\codex\\tessera_2\\tests\\e2e\\global-setup.ts",
+    "globalTeardown": null,
+    "globalTimeout": 0,
+    "grep": {},
+    "grepInvert": null,
+    "maxFailures": 1,
+    "metadata": {
+      "actualWorkers": 1
+    },
+    "preserveOutput": "always",
+    "projects": [
+      {
+        "outputDir": "E:/dev/codex/tessera_2/openspec/changes/fix-rich-table-view-panel-space/evidence/ui-tiny-r1-artifacts",
+        "repeatEach": 1,
+        "retries": 0,
+        "metadata": {
+          "actualWorkers": 1
+        },
+        "id": "",
+        "name": "",
+        "testDir": "E:/dev/codex/tessera_2/tests/e2e",
+        "testIgnore": [],
+        "testMatch": [
+          "**/*.@(spec|test).?(c|m)[jt]s?(x)"
+        ],
+        "timeout": 30000
+      }
+    ],
+    "quiet": false,
+    "reporter": [
+      [
+        "line"
+      ],
+      [
+        "json"
+      ]
+    ],
+    "reportSlowTests": {
+      "max": 5,
+      "threshold": 300000
+    },
+    "shard": null,
+    "tags": [],
+    "updateSnapshots": "missing",
+    "updateSourceMethod": "patch",
+    "version": "1.63.0",
+    "workers": 1,
+    "webServer": null
+  },
+  "suites": [
+    {
+      "title": "rich-table-view-panel-space.spec.ts",
+      "file": "rich-table-view-panel-space.spec.ts",
+      "column": 0,
+      "line": 0,
+      "specs": [
+        {
+          "title": "TVH12 tiny window gives sequential access to a useful form and the table",
+          "ok": false,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 30000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "",
+              "projectName": "",
+              "results": [
+                {
+                  "workerIndex": 0,
+                  "parallelIndex": 0,
+                  "status": "failed",
+                  "duration": 8778,
+                  "error": {
+                    "message": "Error: \u001b[2mexpect(\u001b[22m\u001b[31mlocator\u001b[39m\u001b[2m).\u001b[22mtoBeInViewport\u001b[2m(\u001b[22m\u001b[2m)\u001b[22m failed\n\nLocator: locator('[data-table-owner-block=\"af2ca423-8955-4913-8678-1db11385920e\"][data-table-owner-index=\"1\"]').getByRole('dialog').getByRole('button', { name: 'Закрыть вид таблицы', exact: true })\nExpected: in viewport\nTimeout: 5000ms\nError: element(s) not found\n\nCall log:\n\u001b[2m  - Expect \"toBeInViewport\" locator('[data-table-owner-block=\"af2ca423-8955-4913-8678-1db11385920e\"][data-table-owner-index=\"1\"]').getByRole('dialog').getByRole('button', { name: 'Закрыть вид таблицы', exact: true }) with timeout 5000ms\u001b[22m\n\u001b[2m  - waiting for locator('[data-table-owner-block=\"af2ca423-8955-4913-8678-1db11385920e\"][data-table-owner-index=\"1\"]').getByRole('dialog').getByRole('button', { name: 'Закрыть вид таблицы', exact: true })\u001b[22m\n",
+                    "stack": "Error: \u001b[2mexpect(\u001b[22m\u001b[31mlocator\u001b[39m\u001b[2m).\u001b[22mtoBeInViewport\u001b[2m(\u001b[22m\u001b[2m)\u001b[22m failed\n\nLocator: locator('[data-table-owner-block=\"af2ca423-8955-4913-8678-1db11385920e\"][data-table-owner-index=\"1\"]').getByRole('dialog').getByRole('button', { name: 'Закрыть вид таблицы', exact: true })\nExpected: in viewport\nTimeout: 5000ms\nError: element(s) not found\n\nCall log:\n\u001b[2m  - Expect \"toBeInViewport\" locator('[data-table-owner-block=\"af2ca423-8955-4913-8678-1db11385920e\"][data-table-owner-index=\"1\"]').getByRole('dialog').getByRole('button', { name: 'Закрыть вид таблицы', exact: true }) with timeout 5000ms\u001b[22m\n\u001b[2m  - waiting for locator('[data-table-owner-block=\"af2ca423-8955-4913-8678-1db11385920e\"][data-table-owner-index=\"1\"]').getByRole('dialog').getByRole('button', { name: 'Закрыть вид таблицы', exact: true })\u001b[22m\n\n    at E:\\dev\\codex\\tessera_2\\tests\\e2e\\rich-table-view-panel-space.spec.ts:50:22",
+                    "location": {
+                      "file": "E:\\dev\\codex\\tessera_2\\tests\\e2e\\rich-table-view-panel-space.spec.ts",
+                      "column": 22,
+                      "line": 50
+                    },
+                    "snippet": "  48 |  expect(Math.abs((await rect(s.panel)).height-height)).toBeLessThanOrEqual(1);\n  49 |  await s.table.evaluate((el,top)=>{el.closest('main')!.scrollTop=top;},paneStart);\n> 50 |  await expect(close).toBeInViewport();\n     |                      ^\n  51 |  await close.press('Escape');await frames(page);\n  52 |  expect(await space(s)).toBe(0);\n  53 |  await expect(s.table).toBeInViewport();"
+                  },
+                  "errors": [
+                    {
+                      "location": {
+                        "file": "E:\\dev\\codex\\tessera_2\\tests\\e2e\\rich-table-view-panel-space.spec.ts",
+                        "column": 22,
+                        "line": 50
+                      },
+                      "message": "Error: \u001b[2mexpect(\u001b[22m\u001b[31mlocator\u001b[39m\u001b[2m).\u001b[22mtoBeInViewport\u001b[2m(\u001b[22m\u001b[2m)\u001b[22m failed\n\nLocator: locator('[data-table-owner-block=\"af2ca423-8955-4913-8678-1db11385920e\"][data-table-owner-index=\"1\"]').getByRole('dialog').getByRole('button', { name: 'Закрыть вид таблицы', exact: true })\nExpected: in viewport\nTimeout: 5000ms\nError: element(s) not found\n\nCall log:\n\u001b[2m  - Expect \"toBeInViewport\" locator('[data-table-owner-block=\"af2ca423-8955-4913-8678-1db11385920e\"][data-table-owner-index=\"1\"]').getByRole('dialog').getByRole('button', { name: 'Закрыть вид таблицы', exact: true }) with timeout 5000ms\u001b[22m\n\u001b[2m  - waiting for locator('[data-table-owner-block=\"af2ca423-8955-4913-8678-1db11385920e\"][data-table-owner-index=\"1\"]').getByRole('dialog').getByRole('button', { name: 'Закрыть вид таблицы', exact: true })\u001b[22m\n\n\n  48 |  expect(Math.abs((await rect(s.panel)).height-height)).toBeLessThanOrEqual(1);\n  49 |  await s.table.evaluate((el,top)=>{el.closest('main')!.scrollTop=top;},paneStart);\n> 50 |  await expect(close).toBeInViewport();\n     |                      ^\n  51 |  await close.press('Escape');await frames(page);\n  52 |  expect(await space(s)).toBe(0);\n  53 |  await expect(s.table).toBeInViewport();\n    at E:\\dev\\codex\\tessera_2\\tests\\e2e\\rich-table-view-panel-space.spec.ts:50:22"
+                    }
+                  ],
+                  "stdout": [],
+                  "stderr": [],
+                  "retry": 0,
+                  "startTime": "2026-12-17T21:48:27.077Z",
+                  "annotations": [],
+                  "attachments": [
+                    {
+                      "name": "error-context",
+                      "contentType": "text/markdown",
+                      "path": "E:\\dev\\codex\\tessera_2\\openspec\\changes\\fix-rich-table-view-panel-space\\evidence\\ui-tiny-r1-artifacts\\rich-table-view-panel-spac-15292-a-useful-form-and-the-table\\error-context.md"
+                    },
+                    {
+                      "name": "trace",
+                      "contentType": "application/zip",
+                      "path": "E:\\dev\\codex\\tessera_2\\openspec\\changes\\fix-rich-table-view-panel-space\\evidence\\ui-tiny-r1-artifacts\\rich-table-view-panel-spac-15292-a-useful-form-and-the-table\\trace.zip"
+                    }
+                  ],
+                  "errorLocation": {
+                    "file": "E:\\dev\\codex\\tessera_2\\tests\\e2e\\rich-table-view-panel-space.spec.ts",
+                    "column": 22,
+                    "line": 50
+                  }
+                }
+              ],
+              "status": "unexpected"
+            }
+          ],
+          "id": "81948111014624d56c83-7e45c15b277acf68e9aa",
+          "file": "rich-table-view-panel-space.spec.ts",
+          "line": 1,
+          "column": 55
+        }
+      ]
+    }
+  ],
+  "errors": [
+    {
+      "message": "\u001b[31mTesting stopped early after 1 maximum allowed failures.\u001b[39m"
+    }
+  ],
+  "stats": {
+    "startTime": "2026-12-17T21:48:25.124Z",
+    "duration": 11523.288,
+    "expected": 0,
+    "skipped": 0,
+    "unexpected": 1,
+    "flaky": 0
+  }
+}
